@@ -25,6 +25,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem567/index.jsx",
-    "src/problems/Problem567/PermutationInStringVisualizer.jsx"
+    "src/problems/Problem567/PermutationInStringScene.jsx",
+    "src/problems/Problem567/algorithm.js"
   ]
 }

@@ -25,6 +25,7 @@
   ],
   "source": [
     "src/problems/Problem569/index.jsx",
-    "src/problems/Problem569/MedianEmployeeSalaryVisualizer.jsx"
+    "src/problems/Problem569/MedianEmployeeSalaryScene.jsx",
+    "src/problems/Problem569/algorithm.js"
   ]
 }

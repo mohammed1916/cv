@@ -1,5 +1,29 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./ArrayPartitionVisualizer";
+import authoredExamples from '../../config/examples/array-partition.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import ArrayPartitionScene from './ArrayPartitionScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '561',
+  parse: parseInput,
+  build: nums => assertWorkspaceRun(algorithm, buildTrace(nums)),
+  inputLabel: 'JSON array of 2n integers',
+  examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.nums) })),
+  complexity: 'Time is O(n log n) for n numbers, dominated by the sort. Space is O(n) for the sorted copy (O(log n) extra if sorting in place).',
+  question: 'Group 2n integers into n pairs so that the sum of the smaller value in each pair is as large as possible.',
+  approaches: [
+    { name: 'Sort, then take even positions', intuition: 'Adjacent values after sorting make the smallest possible losses, so add the value at every even index.', time: 'O(n log n)', space: 'O(n)' },
+  ],
+}
+
+function ArrayPartitionVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ArrayPartitionScene run={run} step={step} />} />
+}
+
+export default withProblemStory(ArrayPartitionVisualizer, storyGuide);

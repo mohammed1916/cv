@@ -25,6 +25,7 @@
   ],
   "source": [
     "src/problems/Problem566/index.jsx",
-    "src/problems/Problem566/ReshapeMatrixVisualizer.jsx"
+    "src/problems/Problem566/ReshapeMatrixScene.jsx",
+    "src/problems/Problem566/algorithm.js"
   ]
 }

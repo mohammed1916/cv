@@ -22,6 +22,7 @@
   ],
   "source": [
     "src/problems/Problem565/index.jsx",
-    "src/problems/Problem565/ArrayNestingVisualizer.jsx"
+    "src/problems/Problem565/ArrayNestingScene.jsx",
+    "src/problems/Problem565/algorithm.js"
   ]
 }

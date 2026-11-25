@@ -23,6 +23,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem563/index.jsx",
-    "src/problems/Problem563/BinaryTreeTiltVisualizer.jsx"
+    "src/problems/Problem563/BinaryTreeTiltScene.jsx",
+    "src/problems/Problem563/algorithm.js"
   ]
 }
