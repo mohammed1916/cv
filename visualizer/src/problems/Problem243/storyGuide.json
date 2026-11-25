@@ -4,9 +4,12 @@
   "goal": "Solve Shortest Word Distance: Find minimum distance between two words in an array.",
   "strategy": "Find minimum distance between two words in an array.",
   "phases": [
-    "init",
-    "processing",
-    "complete"
+    "start",
+    "scan",
+    "match1",
+    "match2",
+    "measure",
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [
@@ -16,6 +19,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem243/index.jsx",
-    "src/problems/Problem243/ShortestWordDistance.jsx"
+    "src/problems/Problem243/ShortestWordDistanceScene.jsx",
+    "src/problems/Problem243/algorithm.js"
   ]
 }

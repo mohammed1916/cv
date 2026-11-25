@@ -21,6 +21,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem230/index.jsx",
-    "src/problems/Problem230/KthSmallestVisualizer.jsx"
+    "src/problems/Problem230/KthSmallestBstScene.jsx"
   ]
 }

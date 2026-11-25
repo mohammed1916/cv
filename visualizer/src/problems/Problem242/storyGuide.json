@@ -5,9 +5,11 @@
   "strategy": "Count character frequencies in both strings; anagram iff counts match.",
   "phases": [
     "check_len",
-    "done",
     "init",
-    "incr"
+    "incr",
+    "decr",
+    "mismatch",
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [],
@@ -24,6 +26,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem242/index.jsx",
-    "src/problems/Problem242/ValidAnagramVisualizer.jsx"
+    "src/problems/Problem242/ValidAnagramScene.jsx",
+    "src/problems/Problem242/algorithm.js"
   ]
 }

@@ -1,5 +1,29 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./ImplementQueueUsingStacks";
+import authoredExamples from '../../config/examples/implement-queue-using-stacks.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import ImplementQueueUsingStacksScene from './ImplementQueueUsingStacksScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
+
+const definition = {
+  ...algorithm,
+  number: '232',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'Operations (JSON array of [name, value?])',
+  examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.input) })),
+  complexity: 'Each element moves from the inbox to the outbox at most once, so push, pop, peek and empty take amortised O(1) time. Space is O(n) for the two stacks.',
+  question: 'Build a first-in, first-out queue that supports push, pop, peek and empty, using only last-in, first-out stacks.',
+  approaches: [
+    { name: 'Two stacks with lazy transfer', intuition: 'Push onto an inbox stack. When the front is needed and the outbox is empty, pour the inbox into the outbox, which reverses the order so the oldest value is on top.', time: 'Amortised O(1)', space: 'O(n)' },
+  ],
+};
+
+function ImplementQueueUsingStacksVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ImplementQueueUsingStacksScene run={run} step={step} />} />;
+}
+
+export default withProblemStory(ImplementQueueUsingStacksVisualizer, storyGuide);

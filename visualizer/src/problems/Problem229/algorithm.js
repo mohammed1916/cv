@@ -1,0 +1,126 @@
+// Boyer-Moore voting with two candidate slots. At most two values can occur more
+// than n/3 times, so one scan keeps two (value, votes) pairs; a verification pass
+// then counts each surviving candidate and keeps only those above n/3.
+
+export const phases = [
+  { id: 'init', label: 'Start', description: 'Both candidate slots are empty with zero votes.' },
+  { id: 'match', label: 'Vote for candidate', description: 'The element equals a candidate, so that candidate gains one vote.' },
+  { id: 'adopt', label: 'Adopt candidate', description: 'An empty slot takes the element as its new candidate.' },
+  { id: 'cancel', label: 'Cancel votes', description: 'The element matches neither candidate and both slots hold votes, so each loses one.' },
+  { id: 'verify', label: 'Verify', description: 'Count each surviving candidate in the full array; keep it only if it occurs more than n/3 times.' },
+  { id: 'done', label: 'Complete', description: 'Return the verified values in ascending order.' },
+]
+
+// Authored input format: a JSON array of integers. The size and value limits below
+// are parse-time checks taken from the problem's usual constraints; they are not
+// verified against the statement archive.
+export function parseInput(text) {
+  let values
+  try {
+    values = JSON.parse(String(text ?? '').trim())
+  } catch {
+    throw new Error('Enter a JSON array of integers, for example [3, 2, 3].')
+  }
+  if (!Array.isArray(values)) throw new Error('The input must be a JSON array.')
+  if (values.length < 1 || values.length > 50000) throw new Error('Use between 1 and 50000 elements.')
+  if (!values.every(value => Number.isInteger(value) && Math.abs(value) <= 1e9)) {
+    throw new Error('Every element must be an integer with absolute value at most 1000000000.')
+  }
+  return values
+}
+
+export function buildTrace(nums) {
+  const n = nums.length
+  const frames = []
+  let cand1 = null
+  let votes1 = 0
+  let cand2 = null
+  let votes2 = 0
+  const push = (phase, activeLine, message, extra = {}) => frames.push({
+    phase, activeLine, message,
+    cand1, votes1, cand2, votes2,
+    index: -1, value: null, processed: 0, checks: [], result: [],
+    ...extra,
+  })
+
+  push('init', 2, `Start with two empty candidate slots for ${n} elements.`)
+  nums.forEach((x, i) => {
+    const processed = i + 1
+    if (x === cand1) {
+      votes1 += 1
+      push('match', 4, `${x} matches candidate 1, so its votes rise to ${votes1}.`, { index: i, value: x, processed })
+    } else if (x === cand2) {
+      votes2 += 1
+      push('match', 5, `${x} matches candidate 2, so its votes rise to ${votes2}.`, { index: i, value: x, processed })
+    } else if (votes1 === 0) {
+      cand1 = x
+      votes1 = 1
+      push('adopt', 6, `Slot 1 is empty, so ${x} becomes candidate 1 with one vote.`, { index: i, value: x, processed })
+    } else if (votes2 === 0) {
+      cand2 = x
+      votes2 = 1
+      push('adopt', 7, `Slot 2 is empty, so ${x} becomes candidate 2 with one vote.`, { index: i, value: x, processed })
+    } else {
+      votes1 -= 1
+      votes2 -= 1
+      push('cancel', 8, `${x} matches neither candidate and both slots hold votes, so each candidate loses one vote.`, { index: i, value: x, processed })
+    }
+  })
+
+  const candidates = [cand1, cand2].filter(c => c !== null).sort((a, b) => a - b)
+  const checks = []
+  const result = []
+  push('verify', 9, 'Scan is finished. The result list starts empty.', { processed: n })
+  push('verify', 10, `Check the ${candidates.length} surviving candidate${candidates.length === 1 ? '' : 's'} against the whole array.`, { processed: n })
+  for (const candidate of candidates) {
+    const count = nums.filter(v => v === candidate).length
+    const keep = 3 * count > n
+    checks.push({ value: candidate, count, keep })
+    if (keep) result.push(candidate)
+    push('verify', 11, `${candidate} occurs ${count} times, ${keep ? 'more than' : 'not more than'} n/3, so it ${keep ? 'stays' : 'is discarded'}.`,
+      { processed: n, checks: checks.map(c => ({ ...c })), result: [...result] })
+  }
+
+  push('done', 12, result.length === 0 ? 'Done: no value occurs more than n/3 times.' : `Done: ${result.join(' and ')} occur more than n/3 times.`,
+    { processed: n, checks: checks.map(c => ({ ...c })), result: [...result] })
+  return { input: nums, result: [...result], frames }
+}
+
+export const code = [
+  'FUNCTION majorityElement(nums)',
+  '  cand1 ← none, votes1 ← 0, cand2 ← none, votes2 ← 0',
+  '  FOR EACH x IN nums',
+  '    IF x = cand1 THEN votes1 ← votes1 + 1',
+  '    ELSE IF x = cand2 THEN votes2 ← votes2 + 1',
+  '    ELSE IF votes1 = 0 THEN cand1 ← x, votes1 ← 1',
+  '    ELSE IF votes2 = 0 THEN cand2 ← x, votes2 ← 1',
+  '    ELSE votes1 ← votes1 - 1, votes2 ← votes2 - 1',
+  '  result ← empty list',
+  '  FOR EACH c IN {cand1, cand2} WHERE c is set',
+  '    IF occurrences(c) × 3 > n THEN ADD c TO result',
+  '  RETURN sorted(result)',
+]
+
+export const python = `def majority_element(nums):
+    cand1 = cand2 = None
+    votes1 = votes2 = 0
+    for x in nums:
+        if x == cand1:
+            votes1 += 1
+        elif x == cand2:
+            votes2 += 1
+        elif votes1 == 0:
+            cand1, votes1 = x, 1
+        elif votes2 == 0:
+            cand2, votes2 = x, 1
+        else:
+            votes1 -= 1
+            votes2 -= 1
+    result = []
+    for c in (cand1, cand2):
+        if c is not None and nums.count(c) * 3 > len(nums):
+            result.append(c)
+    return sorted(result)`
+
+// Pseudocode line -> Python line, for every line a frame can highlight.
+export const pythonLineMap = { 1: 1, 2: 2, 3: 4, 4: 5, 5: 7, 6: 9, 7: 11, 8: 13, 9: 16, 10: 17, 11: 18, 12: 20 }

@@ -19,6 +19,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem239/index.jsx",
-    "src/problems/Problem239/SlidingWindowMaxVisualizer.jsx"
+    "src/problems/Problem239/SlidingWindowMaxScene.jsx",
+    "src/problems/Problem239/algorithm.js"
   ]
 }

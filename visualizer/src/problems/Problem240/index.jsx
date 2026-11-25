@@ -1,5 +1,30 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./SearchA2dMatrixIi";
+import authoredExamples from '../../config/examples/search-a-2d-matrix-ii.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import SearchA2dMatrixIiScene from './SearchA2dMatrixIiScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '240',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'JSON object {"matrix": [[...]], "target": t}',
+  examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ matrix: example.matrix, target: example.target }) })),
+  complexity: 'Time is O(m + n): the pointer moves left or down on every comparison and never returns. Space is O(1).',
+  question: 'Given a matrix whose rows and columns are each sorted ascending, report whether a target value appears in it.',
+  approaches: [
+    { name: 'Staircase from the top-right corner', intuition: 'A larger value rules out its column and a smaller value rules out its row, so each comparison removes a whole line of candidates.', time: 'O(m + n)', space: 'O(1)' },
+    { name: 'Scan every cell', intuition: 'Check each value. It ignores the sorted order and is slower on large grids.', time: 'O(m · n)', space: 'O(1)' },
+  ],
+}
+
+function SearchA2dMatrixIiVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SearchA2dMatrixIiScene run={run} step={step} />} />
+}
+
+export default withProblemStory(SearchA2dMatrixIiVisualizer, storyGuide);

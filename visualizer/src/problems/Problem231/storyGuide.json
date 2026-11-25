@@ -23,6 +23,6 @@
   ],
   "source": [
     "src/problems/Problem231/index.jsx",
-    "src/problems/Problem231/PowerOfTwoVisualizer.jsx"
+    "src/problems/Problem231/PowerOfTwoScene.jsx"
   ]
 }
