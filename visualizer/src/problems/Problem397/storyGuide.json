@@ -18,7 +18,8 @@
     "n must be a number"
   ],
   "source": [
-    "src/problems/Problem397/index.jsx",
-    "src/problems/Problem397/Problem397Visualizer.jsx"
+    "src/problems/Problem397/algorithm.js",
+    "src/problems/Problem397/Problem397Scene.jsx",
+    "src/problems/Problem397/index.jsx"
   ]
 }

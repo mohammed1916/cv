@@ -32,7 +32,8 @@
     "Each element must be 0-255"
   ],
   "source": [
-    "src/problems/Problem393/index.jsx",
-    "src/problems/Problem393/Problem393Visualizer.jsx"
+    "src/problems/Problem393/algorithm.js",
+    "src/problems/Problem393/Problem393Scene.jsx",
+    "src/problems/Problem393/index.jsx"
   ]
 }

@@ -11,7 +11,8 @@
   "checks": [],
   "inputRules": [],
   "source": [
-    "src/problems/Problem394/index.jsx",
-    "src/problems/Problem394/Problem394Visualizer.jsx"
+    "src/problems/Problem394/algorithm.js",
+    "src/problems/Problem394/Problem394Scene.jsx",
+    "src/problems/Problem394/index.jsx"
   ]
 }

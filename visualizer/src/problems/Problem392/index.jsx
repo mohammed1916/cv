@@ -1,5 +1,29 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./Problem392Visualizer";
+import authoredExamples from '../../config/examples/is-subsequence.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import SubsequenceScene from './SubsequenceScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '392',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'Strings s (line 1) and t (line 2)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: `${example.s}\n${example.t}` })),
+  complexity: 'Time is O(|t|): t is scanned once and the pointer in s only moves forward. Space is O(1).',
+  question: 'Given strings s and t, decide whether s can be formed by deleting some characters of t without reordering the rest.',
+  approaches: [
+    { name: 'Two pointers', intuition: 'Scan t once with a pointer into s. Advance the s pointer only on a matching character; if it reaches the end of s, every character was matched in order.', time: 'O(|t|)', space: 'O(1)' },
+  ],
+}
+
+function SubsequenceVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SubsequenceScene run={run} step={step} />} />
+}
+
+export default withProblemStory(SubsequenceVisualizer, storyGuide);

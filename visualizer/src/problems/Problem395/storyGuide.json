@@ -25,7 +25,8 @@
     "k must be a positive number"
   ],
   "source": [
-    "src/problems/Problem395/index.jsx",
-    "src/problems/Problem395/Problem395Visualizer.jsx"
+    "src/problems/Problem395/algorithm.js",
+    "src/problems/Problem395/Problem395Scene.jsx",
+    "src/problems/Problem395/index.jsx"
   ]
 }

@@ -24,7 +24,8 @@
     "Invalid number in array"
   ],
   "source": [
-    "src/problems/Problem396/index.jsx",
-    "src/problems/Problem396/Problem396Visualizer.jsx"
+    "src/problems/Problem396/algorithm.js",
+    "src/problems/Problem396/Problem396Scene.jsx",
+    "src/problems/Problem396/index.jsx"
   ]
 }
