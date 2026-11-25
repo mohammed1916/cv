@@ -21,6 +21,6 @@
   ],
   "source": [
     "src/problems/Problem415/index.jsx",
-    "src/problems/Problem415/Problem415Visualizer.jsx"
+    "src/problems/Problem415/AddStringsScene.jsx"
   ]
 }

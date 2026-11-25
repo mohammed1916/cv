@@ -21,6 +21,6 @@
   ],
   "source": [
     "src/problems/Problem414/index.jsx",
-    "src/problems/Problem414/Problem414Visualizer.jsx"
+    "src/problems/Problem414/ThirdMaxScene.jsx"
   ]
 }

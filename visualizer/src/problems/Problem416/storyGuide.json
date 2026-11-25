@@ -21,6 +21,6 @@
   ],
   "source": [
     "src/problems/Problem416/index.jsx",
-    "src/problems/Problem416/PartitionEqualSubsetVisualizer.jsx"
+    "src/problems/Problem416/PartitionSumScene.jsx"
   ]
 }

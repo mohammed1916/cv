@@ -25,6 +25,6 @@
   ],
   "source": [
     "src/problems/Problem413/index.jsx",
-    "src/problems/Problem413/Problem413Visualizer.jsx"
+    "src/problems/Problem413/ArithmeticSlicesScene.jsx"
   ]
 }

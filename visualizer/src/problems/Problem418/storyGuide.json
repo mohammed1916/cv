@@ -23,6 +23,6 @@
   ],
   "source": [
     "src/problems/Problem418/index.jsx",
-    "src/problems/Problem418/Problem418Visualizer.jsx"
+    "src/problems/Problem418/ScreenFitScene.jsx"
   ]
 }
