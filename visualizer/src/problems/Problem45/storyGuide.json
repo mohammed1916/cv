@@ -4,12 +4,12 @@
   "goal": "Solve Jump Game II: Treat reachable positions as layers: extend the farthest reach within the current jump range, then commit the next jump at its boundary.",
   "strategy": "Treat reachable positions as layers: extend the farthest reach within the current jump range, then commit the next jump at its boundary.",
   "phases": [
-    "break",
-    "check",
-    "done",
     "init",
+    "reach",
+    "check",
     "jump",
-    "reach"
+    "break",
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [
@@ -26,6 +26,7 @@
   ],
   "source": [
     "src/problems/Problem45/index.jsx",
-    "src/problems/Problem45/JumpGameIIVisualizer.jsx"
+    "src/problems/Problem45/JumpGameIIScene.jsx",
+    "src/problems/Problem45/algorithm.js"
   ]
 }

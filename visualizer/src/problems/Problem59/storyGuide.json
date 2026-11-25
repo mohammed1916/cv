@@ -4,20 +4,19 @@
   "goal": "Solve Spiral Matrix II: Fill a square matrix in spiral order while shrinking its unfilled boundary rectangle.",
   "strategy": "Fill a square matrix in spiral order while shrinking its unfilled boundary rectangle.",
   "phases": [
-    "check_left_right",
-    "check_top_bottom",
-    "check_while",
-    "done",
-    "fill",
     "init",
-    "start_down",
-    "start_left",
-    "start_right",
-    "start_up",
-    "update_bottom",
-    "update_left",
-    "update_right",
-    "update_top"
+    "check",
+    "fill_top",
+    "shrink_top",
+    "fill_right",
+    "shrink_right",
+    "check_bottom",
+    "fill_bottom",
+    "shrink_bottom",
+    "check_left",
+    "fill_left",
+    "shrink_left",
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [
@@ -29,6 +28,7 @@
   ],
   "source": [
     "src/problems/Problem59/index.jsx",
-    "src/problems/Problem59/SpiralMatrixIIVisualizer.jsx"
+    "src/problems/Problem59/SpiralMatrixIIScene.jsx",
+    "src/problems/Problem59/algorithm.js"
   ]
 }

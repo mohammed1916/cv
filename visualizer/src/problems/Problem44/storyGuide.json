@@ -4,12 +4,12 @@
   "goal": "Solve Wildcard Matching: 2D DP: '*' can match empty or extend by reusing the dp[i-1][j] state.",
   "strategy": "2D DP: '*' can match empty or extend by reusing the dp[i-1][j] state.",
   "phases": [
-    "base",
-    "done",
     "init",
+    "base",
+    "star",
     "match",
     "no-match",
-    "star"
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [
@@ -19,6 +19,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem44/index.jsx",
-    "src/problems/Problem44/WildcardMatchingVisualizer.jsx"
+    "src/problems/Problem44/WildcardMatchingScene.jsx",
+    "src/problems/Problem44/algorithm.js"
   ]
 }

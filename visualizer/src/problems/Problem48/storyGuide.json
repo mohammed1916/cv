@@ -4,16 +4,12 @@
   "goal": "Solve Rotate Image: Rotate a square matrix in place by moving each position to its quarter-turn destination while preserving values needed by later moves.",
   "strategy": "Rotate a square matrix in place by moving each position to its quarter-turn destination while preserving values needed by later moves.",
   "phases": [
-    "transpose",
-    "swap",
-    "reverse",
-    "done",
     "start",
     "swap-pre",
     "swap-post",
-    "reverse-start",
-    "reverse-row-pre",
-    "reverse-row-post"
+    "reverse-pre",
+    "reverse-post",
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [
@@ -28,6 +24,7 @@
   ],
   "source": [
     "src/problems/Problem48/index.jsx",
-    "src/problems/Problem48/RotateImageVisualizer.jsx"
+    "src/problems/Problem48/RotateImageScene.jsx",
+    "src/problems/Problem48/algorithm.js"
   ]
 }

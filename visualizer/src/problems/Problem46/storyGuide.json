@@ -4,11 +4,12 @@
   "goal": "Solve Permutations: Build permutations by choosing one unused index at each depth and undoing that choice after its subtree is explored.",
   "strategy": "Build permutations by choosing one unused index at each depth and undoing that choice after its subtree is explored.",
   "phases": [
-    "choose",
-    "done",
     "init",
+    "skip",
+    "choose",
     "record",
-    "unchoose"
+    "unchoose",
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [
@@ -25,6 +26,7 @@
   ],
   "source": [
     "src/problems/Problem46/index.jsx",
-    "src/problems/Problem46/PermutationsVisualizer.jsx"
+    "src/problems/Problem46/PermutationsScene.jsx",
+    "src/problems/Problem46/algorithm.js"
   ]
 }

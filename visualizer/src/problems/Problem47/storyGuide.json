@@ -1,0 +1,34 @@
+{
+  "number": "47",
+  "title": "Permutations II",
+  "goal": "Solve Permutations II: generate every distinct ordering of values that may repeat, by sorting and skipping duplicate branches during backtracking.",
+  "strategy": "Sort the values, then backtrack over unused positions, skipping an equal copy whose earlier copy is unused so each distinct ordering is produced once.",
+  "phases": [
+    "init",
+    "skip-used",
+    "skip-copy",
+    "choose",
+    "record",
+    "unchoose",
+    "done"
+  ],
+  "phasePurposes": {},
+  "edgeCases": [
+    "Equal values must not be interchanged: the duplicate-skip rule keeps only one branch per distinct value at each depth.",
+    "A single value and an all-equal array each produce exactly one ordering."
+  ],
+  "checks": [
+    {
+      "condition": "i > 0 and nums[i] equals nums[i - 1] and nums[i - 1] is not used",
+      "outcome": "skip the copy"
+    }
+  ],
+  "inputRules": [
+    "nums must be an array of 1 to 8 integers from -10 to 10"
+  ],
+  "source": [
+    "src/problems/Problem47/index.jsx",
+    "src/problems/Problem47/PermutationsIIScene.jsx",
+    "src/problems/Problem47/algorithm.js"
+  ]
+}

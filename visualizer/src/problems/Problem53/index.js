@@ -1,1 +1,1 @@
-export { default } from './MaximumSubarrayVisualizer'
+export { default } from './index.jsx'

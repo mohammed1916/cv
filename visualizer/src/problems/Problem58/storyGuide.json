@@ -4,10 +4,10 @@
   "goal": "Solve Length of Last Word: Skip trailing spaces and count the final contiguous run of non-space characters.",
   "strategy": "Skip trailing spaces and count the final contiguous run of non-space characters.",
   "phases": [
-    "count",
-    "done",
     "init",
-    "skip"
+    "skip",
+    "count",
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [
@@ -17,6 +17,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem58/index.jsx",
-    "src/problems/Problem58/LengthOfLastWordVisualizer.jsx"
+    "src/problems/Problem58/LengthOfLastWordScene.jsx",
+    "src/problems/Problem58/algorithm.js"
   ]
 }

@@ -4,11 +4,11 @@
   "goal": "Solve Jump Game: Maintain the farthest reachable index and extend it only from positions that are already reachable.",
   "strategy": "Maintain the farthest reachable index and extend it only from positions that are already reachable.",
   "phases": [
-    "check",
-    "done",
     "init",
+    "check",
+    "update",
     "stuck",
-    "update"
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [
@@ -21,11 +21,12 @@
     }
   ],
   "inputRules": [
-    "nums must be an array",
-    "Max 14 elements for clarity"
+    "nums must be a non-empty JSON array of non-negative integers",
+    "Visual limit: at most 14 elements in the scene; the solver has no such limit"
   ],
   "source": [
     "src/problems/Problem55/index.jsx",
-    "src/problems/Problem55/JumpGameVisualizer.jsx"
+    "src/problems/Problem55/JumpGameScene.jsx",
+    "src/problems/Problem55/algorithm.js"
   ]
 }

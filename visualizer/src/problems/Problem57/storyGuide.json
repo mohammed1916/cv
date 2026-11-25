@@ -4,13 +4,13 @@
   "goal": "Solve Insert Interval: Keep intervals before the insertion, merge all overlaps with the new interval, then append the untouched suffix.",
   "strategy": "Keep intervals before the insertion, merge all overlaps with the new interval, then append the untouched suffix.",
   "phases": [
-    "after",
-    "before",
-    "check",
-    "done",
-    "done_early",
     "init",
-    "merge"
+    "check",
+    "before",
+    "done_early",
+    "after",
+    "merge",
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [
@@ -23,6 +23,7 @@
   ],
   "source": [
     "src/problems/Problem57/index.jsx",
-    "src/problems/Problem57/InsertIntervalVisualizer.jsx"
+    "src/problems/Problem57/InsertIntervalScene.jsx",
+    "src/problems/Problem57/algorithm.js"
   ]
 }

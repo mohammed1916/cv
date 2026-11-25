@@ -4,13 +4,13 @@
   "goal": "Solve Merge Intervals: Sort intervals by start and extend the current merged end while the next interval overlaps it.",
   "strategy": "Sort intervals by start and extend the current merged end while the next interval overlaps it.",
   "phases": [
-    "append",
-    "check",
-    "done",
-    "eval",
     "init",
+    "sorted",
+    "eval",
+    "check",
+    "append",
     "merge",
-    "sorted"
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [
@@ -23,6 +23,7 @@
   ],
   "source": [
     "src/problems/Problem56/index.jsx",
-    "src/problems/Problem56/MergeIntervalsVisualizer.jsx"
+    "src/problems/Problem56/MergeIntervalsScene.jsx",
+    "src/problems/Problem56/algorithm.js"
   ]
 }
