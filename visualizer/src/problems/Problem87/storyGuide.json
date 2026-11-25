@@ -28,6 +28,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem87/index.jsx",
-    "src/problems/Problem87/ScrambleStringVisualizer.jsx"
+    "src/problems/Problem87/algorithm.js",
+    "src/problems/Problem87/ScrambleStringScene.jsx"
   ]
 }

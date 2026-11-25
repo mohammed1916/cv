@@ -1,63 +1,58 @@
-export function buildSubsequenceStory(source, target) {
-  const s = Array.from(source), t = Array.from(target);
-  if (s.length > 64 || t.length > 64) throw new Error('Use at most 64 characters per string for the visual trace.');
-  const dp = Array.from({ length: s.length + 1 }, () => Array(t.length + 1).fill(0n));
-  const writtenAt = dp.map(row => row.map(() => Infinity));
-  for (let i = 0; i <= s.length; i++) { dp[i][0] = 1n; writtenAt[i][0] = 0; }
-  for (let j = 1; j <= t.length; j++) writtenAt[0][j] = 0;
-  const frames = [{ activeLine: 4, phase: 'base', i: 0, j: 0, message: 'There is one way to make an empty target: skip every source character. An empty source cannot make a nonempty target.' }];
-  for (let i = 1; i <= s.length; i++) for (let j = 1; j <= t.length; j++) {
-    const skip = dp[i-1][j], use = s[i-1] === t[j-1] ? dp[i-1][j-1] : 0n;
-    const common = { i, j, skip: String(skip), use: String(use), matched: s[i-1] === t[j-1] };
-    frames.push({ ...common, activeLine: 7, phase: 'skip', value: String(skip), message: `Skip source character #${i-1} (${s[i-1]}): keep ${skip} ways from the row above.` });
-    frames.push({ ...common, activeLine: 8, phase: 'compare', value: String(skip), message: s[i-1] === t[j-1] ? 'Characters match. We can also use this source position to extend the shorter target prefix.' : 'Characters differ. This source position cannot finish the target prefix.' });
-    dp[i][j] = skip + use;
-    if (s[i-1] === t[j-1]) frames.push({ ...common, activeLine: 9, phase: 'match', value: String(dp[i][j]), message: `Skip ${skip} + use ${use} = ${dp[i][j]} distinct choices of source positions.` });
-    writtenAt[i][j] = frames.length - 1;
-  }
-  frames.push({ activeLine: 10, phase: 'done', i: s.length, j: t.length, value: String(dp[s.length][t.length]), message: `${dp[s.length][t.length]} distinct subsequences form the complete target.` });
-  return { s, t, frames, values: dp.map(row => row.map(String)), writtenAt };
-}
+// Two-dimensional DP: dp[i][j] counts ways to form t[0..j) from s[0..i) by choosing positions in s.
+export const phases = [
+  { id: 'init', label: 'Start', description: 'Create a zero table with one row per prefix of s and one column per prefix of t.' },
+  { id: 'base', label: 'Base column', description: 'The empty target can be formed in exactly one way from any prefix of s.' },
+  { id: 'visit', label: 'Choose cell', description: 'Fill dp[i][j]: the first i characters of s against the first j characters of t.' },
+  { id: 'skip', label: 'Skip character', description: 'Ignoring s[i-1] keeps every way counted in the row above.' },
+  { id: 'compare', label: 'Compare', description: 'If s[i-1] equals t[j-1], s[i-1] can also finish the target prefix.' },
+  { id: 'match', label: 'Use character', description: 'Add the ways that end with s[i-1] matched to t[j-1].' },
+  { id: 'done', label: 'Complete', description: 'dp[len s][len t] counts every choice of positions in s that spells t.' },
+]
 
-export function subsequenceCellAt(story, stepIndex, row, column) {
-  if (stepIndex < 0) return '0';
-  const step = story.frames[stepIndex];
-  if (step.i === row && step.j === column && step.value !== undefined) return step.value;
-  return story.writtenAt[row][column] <= stepIndex ? story.values[row][column] : '0';
-}
-
-// ─── Statement contract: parseInput / buildTrace / code / python ───
+// Visual limit: each string has 1 to 30 characters. The official bound is larger and is not checked here.
 const MAX_LEN = 30
 export function parseInput(text) {
   let data
   try { data = JSON.parse(text) } catch { throw new Error('Input must be JSON, e.g. {"s": "rabbbit", "t": "rabbit"}.') }
-  if (!data || typeof data !== 'object' || typeof data.s !== 'string' || typeof data.t !== 'string') throw new Error('Input must be an object with string fields "s" and "t".')
-  if (data.s.length > MAX_LEN || data.t.length > MAX_LEN) throw new Error(`Use at most ${MAX_LEN} characters per string for the visual trace.`)
-  if (!/^[A-Za-z]*$/.test(data.s) || !/^[A-Za-z]*$/.test(data.t)) throw new Error('Strings must contain English letters only.')
+  if (!data || typeof data !== 'object' || typeof data.s !== 'string' || typeof data.t !== 'string') {
+    throw new Error('Input must be an object with string fields "s" and "t".')
+  }
+  const s = Array.from(data.s), t = Array.from(data.t)
+  if (s.length < 1 || t.length < 1) throw new Error('Both s and t need at least one character.')
+  if (s.length > MAX_LEN || t.length > MAX_LEN) throw new Error(`Use at most ${MAX_LEN} characters per string for the visual trace.`)
   return { s: data.s, t: data.t }
 }
 
 export function buildTrace(input) {
-  const { s, t } = input
-  const rows = s.length + 1, cols = t.length + 1
-  const dp = Array.from({ length: rows }, () => Array(cols).fill(0))
+  const s = Array.from(input.s), t = Array.from(input.t)
+  const m = s.length, n = t.length
+  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0))
   const frames = []
-  for (let i = 0; i < rows; i++) dp[i][0] = 1
-  frames.push({ activeLine: L('dp[i][0] = 1'), phase: 'base', i: 0, j: 0, value: 1, message: 'One way to make an empty target: skip every source character.' })
-  for (let i = 1; i < rows; i++) for (let j = 1; j < cols; j++) {
-    const ch = s[i - 1], want = t[j - 1]
-    dp[i][j] = dp[i - 1][j]
-    frames.push({ activeLine: L('dp[i][j] = dp[i - 1][j]'), phase: 'skip', i, j, value: dp[i][j], message: `Skip source ${ch}: keep ${dp[i][j]} ways from the row above.` })
-    if (ch === want) {
-      dp[i][j] += dp[i - 1][j - 1]
-      frames.push({ activeLine: L('add dp[i - 1][j - 1]'), phase: 'match', i, j, value: dp[i][j], message: `${ch} matches ${want}: add the ${dp[i - 1][j - 1]} ways for the shorter target prefix.` })
-    } else {
-      frames.push({ activeLine: L('if s[i - 1] equals t[j - 1]'), phase: 'compare', i, j, value: dp[i][j], message: `${ch} differs from ${want}: no extra ways.` })
+  const snap = (phase, activeLine, message, extra = {}) =>
+    frames.push({ phase, activeLine, message, table: dp.map(row => [...row]), ...extra })
+
+  snap('init', 2, `Make a table with ${m + 1} rows and ${n + 1} columns, all zero.`)
+  for (let i = 0; i <= m; i++) dp[i][0] = 1
+  snap('base', 3, 'The empty target has exactly one way to form, so column 0 is 1 in every row.')
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cell = { i, j }
+      snap('visit', 5, `Fill cell (${i}, ${j}): the first ${i} source character(s) against the first ${j} target character(s).`, { cell })
+      dp[i][j] = dp[i - 1][j]
+      snap('skip', 6, `Skip s[${i - 1}] = '${s[i - 1]}': keep ${dp[i][j]} from the row above.`, { cell })
+      const matches = s[i - 1] === t[j - 1]
+      snap('compare', 7, matches
+        ? `s[${i - 1}] = '${s[i - 1]}' equals t[${j - 1}], so this source character can finish the target prefix.`
+        : `s[${i - 1}] = '${s[i - 1]}' differs from t[${j - 1}] = '${t[j - 1]}', so nothing is added.`, { cell, matches })
+      if (matches) {
+        dp[i][j] += dp[i - 1][j - 1]
+        snap('match', 7, `Add dp[${i - 1}][${j - 1}] = ${dp[i - 1][j - 1]}: the cell becomes ${dp[i][j]}.`, { cell, matches, pythonLine: 10 })
+      }
     }
   }
-  const result = dp[rows - 1][cols - 1]
-  frames.push({ activeLine: L('return dp'), phase: 'done', i: s.length, j: t.length, value: result, message: `${result} distinct subsequences of s form t.` })
-  return { input, result, frames, dp }
+  const result = dp[m][n]
+  snap('done', 8, `${result} distinct choice(s) of positions in s spell t.`)
+  return { input, result, frames }
 }
 
 export const code = [
@@ -70,18 +65,18 @@ export const code = [
   { line: 7, text: 'if s[i - 1] equals t[j - 1] add dp[i - 1][j - 1]' },
   { line: 8, text: 'return dp[len s][len t]' },
 ]
-const L = s => code.findIndex(c => c.text.includes(s)) + 1
 
-export const python = `def distinct_subsequences(s, t):
-    rows = len(s) + 1
-    cols = len(t) + 1
-    dp = [[0] * cols for _ in range(rows)]
-    for i in range(rows):
+export const python = `def num_distinct(s, t):
+    m, n = len(s), len(t)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(m + 1):
         dp[i][0] = 1
-    for i in range(1, rows):
-        for j in range(1, cols):
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
             dp[i][j] = dp[i - 1][j]
             if s[i - 1] == t[j - 1]:
                 dp[i][j] += dp[i - 1][j - 1]
-    return dp[rows - 1][cols - 1]
-`
+    return dp[m][n]`
+
+// Pseudocode line -> Python line of the same operation (match frames carry their own pythonLine).
+export const pythonLineMap = { 1: 1, 2: 3, 3: 5, 4: 6, 5: 7, 6: 8, 7: 9, 8: 11 }

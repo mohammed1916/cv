@@ -1,2 +1,27 @@
-// Preserve the dedicated teaching view; algorithm.js retains the shared solver contract.
-export { default } from "./PascalsTriangleVisualizer";
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
+import authoredExamples from '../../config/examples/pascal-triangle.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import PascalTriangleScene from './PascalTriangleScene';
+
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '118',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'Number of rows (1 to 30)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: example.input })),
+  complexity: 'Time is O(n^2) for n rows, because the output itself has n(n+1)/2 entries. Space is O(n^2) for the returned rows.',
+  question: 'Given a number of rows, return the first rows of Pascal\'s triangle, where each interior entry is the sum of the two entries above it.',
+  approaches: [
+    { name: 'Row-by-row recurrence', intuition: 'Each row starts and ends with 1. Every interior entry is the sum of the two entries directly above it in the previous row.', time: 'O(n^2)', space: 'O(n^2)' },
+  ],
+}
+
+function PascalVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PascalTriangleScene run={run} step={step} />} />
+}
+
+export default PascalVisualizer;

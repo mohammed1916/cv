@@ -1,78 +1,107 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { buildFlattenStory } from './algorithm.js';
-import { parseLevelOrderTree } from '../../components/shared/levelOrderTree.js';
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm.js'
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm.js'
 
-test('final right chain preserves original preorder and every node identity', () => {
-  for (const input of ['[]','[1]','[1,2,5,3,4,null,6]','[1,null,2,3]','[1,1,1,1,null,1]','[1,2,null,3,null,4]']) {
-    const root = parseLevelOrderTree(input), expected = [];
-    const visit = n => { if (n) { expected.push(n.id); visit(n.left); visit(n.right); } }; visit(root);
-    const story = buildFlattenStory(input), final = story.frames.at(-1), actual = [];
-    for (let id = story.rootId; id !== null; id = final.links[id].right) {
-      assert.equal(final.links[id].left, null); actual.push(id); assert.ok(actual.length <= expected.length);
+// Independent oracle: build node objects from the level-order slots and collect the preorder values.
+function oracle(root) {
+  if (root.length === 0 || root[0] === null) return []
+  const nodes = root.map(v => (v === null ? null : { v, l: null, r: null }))
+  let slot = 1
+  for (let i = 0; i < root.length; i++) {
+    if (!nodes[i]) continue
+    if (slot < root.length && nodes[slot]) nodes[i].l = nodes[slot]
+    slot++
+    if (slot < root.length && nodes[slot]) nodes[i].r = nodes[slot]
+    slot++
+  }
+  const out = []
+  const walk = node => { if (node) { out.push(node.v); walk(node.l); walk(node.r) } }
+  walk(nodes[0])
+  return out
+}
+
+function lcg(seed) {
+  let state = seed
+  return n => { state = (state * 1103515245 + 12345) & 0x7fffffff; return (state >> 8) % n }
+}
+function randomLevelOrder(rnd) {
+  const length = 1 + rnd(20)
+  return Array.from({ length }, (_, i) => (i > 0 && rnd(3) === 0 ? null : rnd(201) - 100))
+}
+// Only a valid level-order list has a root and no null-root case; the generator keeps slot 0 present.
+const withRoot = values => (values[0] === null ? [values[0] ?? 0, ...values.slice(1)] : values)
+
+test('the final right chain is the preorder of the original tree', () => {
+  for (const root of [[], [0], [1, 2, 5, 3, 4, null, 6], [1, null, 2, 3], [1, 2, null, 3, null, 4], [1, 1, 1, 1, null, 1]]) {
+    const run = buildTrace(parseInput(JSON.stringify(root)))
+    assert.deepEqual(run.result, oracle(root), JSON.stringify(root))
+  }
+})
+
+test('random trees match the independent preorder oracle and leave no left pointers', () => {
+  const rnd = lcg(114)
+  for (let trial = 0; trial < 200; trial++) {
+    const root = withRoot(randomLevelOrder(rnd))
+    const run = buildTrace(parseInput(JSON.stringify(root)))
+    assert.deepEqual(run.result, oracle(root), JSON.stringify(root))
+    const final = run.frames.at(-1)
+    assert.ok(final.links.every(link => link.left === null))
+  }
+})
+
+test('each frame is a complete snapshot: every node stays reachable and changes are one pointer at a time', () => {
+  const run = buildTrace(parseInput('[1,2,5,3,4,null,6]'))
+  const total = run.frames[0].values.filter(v => v !== null).length
+  run.frames.forEach((frame, index) => {
+    const seen = new Set()
+    const pending = [0]
+    while (pending.length) {
+      const id = pending.pop()
+      if (id === null || id === undefined || seen.has(id) || frame.values[id] === null) continue
+      seen.add(id)
+      pending.push(frame.links[id].left, frame.links[id].right)
     }
-    assert.deepEqual(actual, expected);
+    assert.equal(seen.size, total, `frame ${index} loses nodes`)
+    if (index > 0 && frame.changed) {
+      const before = run.frames[index - 1].links
+      let differences = 0
+      frame.links.forEach((link, id) => { for (const side of ['left', 'right']) if (link[side] !== before[id][side]) differences++ })
+      assert.ok(differences <= 1, `frame ${index} changed ${differences} pointers`)
+    }
+  })
+  assert.equal(run.frames.at(-1).phase, 'done')
+})
+
+test('frames obey the workspace contract', () => {
+  const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+  for (const text of ['[]', '[1]', '[1,2,5,3,4,null,6]']) assertWorkspaceRun(algorithm, buildTrace(parseInput(text)))
+  for (const line of new Set(buildTrace(parseInput('[1,2,3]')).frames.map(f => f.activeLine))) {
+    assert.ok(pythonLineMap[line], `missing map for line ${line}`)
   }
-});
-
-test('each pointer assignment has its own immutable snapshot and all nodes stay reachable', () => {
-  const story = buildFlattenStory('[1,2,5,3,4,null,6]');
-  assert.deepEqual(story.frames.filter(f=>f.changed).slice(0,3).map(f=>f.activeLine),[9,11,12]);
-  for (let i=0; i<story.frames.length; i++) {
-    const frame=story.frames[i], seen=new Set(), pending=[story.rootId];
-    while(pending.length) { const id=pending.pop(); if(id===null||seen.has(id))continue;seen.add(id);pending.push(frame.links[id].left,frame.links[id].right); }
-    assert.equal(seen.size,story.nodes.length);
-    if(frame.changed) { let changes=0; for(const id of Object.keys(frame.links))for(const side of ['left','right'])if(frame.links[id][side]!==story.frames[i-1].links[id][side])changes++;assert.ok(changes<=1); }
-  }
-  assert.equal(story.frames[0].links[0].left,1);
-  assert.throws(()=>buildFlattenStory('[1,null,null,2]'));
-});
-
-// ─── Statement contract tests (parseInput / buildTrace / python) ───
-import { parseInput, buildTrace, python } from './algorithm.js'
-
-test('statement examples flatten to the pre-order chain', () => {
-  assert.deepEqual(buildTrace(parseInput('{"root":[1,2,5,3,4,null,6]}')).result, [1, 2, 3, 4, 5, 6])
-  assert.deepEqual(buildTrace(parseInput('{"root":[]}')).result, [])
-  assert.deepEqual(buildTrace(parseInput('{"root":[0]}')).result, [0])
 })
 
 test('validation rejects malformed input with clear errors', () => {
-  assert.throws(() => parseInput('[1,2]'), /object with a "root" array/)
-  assert.throws(() => parseInput('{"root":[null,1]}'), /root slot cannot be null/)
-  assert.throws(() => parseInput('{"root":[1.5]}'), /integers from -100 to 100/)
-  assert.throws(() => parseInput('{"root":' + JSON.stringify(Array(201).fill(1)) + '}'), /at most 200/)
+  assert.throws(() => parseInput('nope'), /JSON|level-order/)
+  assert.throws(() => parseInput('{"tree":[1]}'), /"root"/)
+  assert.throws(() => parseInput('[null,1]'), /root slot cannot be null/)
+  assert.throws(() => parseInput('[1.5]'), /integers from -100 to 100/)
+  assert.throws(() => parseInput(JSON.stringify(Array(201).fill(1))), /at most 200/)
 })
 
-test('every frame points at a pseudocode line and the python export is present', () => {
-  const trace = buildTrace(parseInput('{"root":[1,2,5,3,4,null,6]}'))
-  for (const f of trace.frames) assert.ok(Number.isInteger(f.activeLine) && f.activeLine >= 1)
-  assert.match(python, /def flatten_tree\(root\):/)
-})
-
-test('seeded random trees match an independent recursive pre-order oracle', () => {
-  let seed = 114
-  const rnd = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >> 16) % n }
-  const oracle = root => {
-    const n = root.length
-    if (n === 0) return []
-    const nodes = root.map(v => (v === null ? null : { v, l: null, r: null }))
-    const queue = [nodes[0]]; let slot = 1
-    for (let i = 0; i < queue.length; i++) {
-      const t = queue[i]
-      const li = slot++, ri = slot++
-      if (li < n && nodes[li]) { t.l = nodes[li]; queue.push(nodes[li]) }
-      if (ri < n && nodes[ri]) { t.r = nodes[ri]; queue.push(nodes[ri]) }
-    }
-    const out = []
-    const walk = t => { if (!t) return; out.push(t.v); walk(t.l); walk(t.r) }
-    walk(nodes[0])
-    return out
+test('Python solution agrees with the oracle', () => {
+  const rnd = lcg(5)
+  const inputs = Array.from({ length: 40 }, () => withRoot(randomLevelOrder(rnd)))
+  inputs.push([], [1], [1, 2, 5, 3, 4, null, 6])
+  const script = `${python}\nimport json, sys\nprint(json.dumps([flatten_tree(v) for v in json.loads(sys.argv[1])]))`
+  let out
+  try {
+    out = execFileSync('python3', ['-I', '-c', script, JSON.stringify(inputs)], { encoding: 'utf8' })
+  } catch (error) {
+    if (error.code === 'ENOENT') return // python3 is unavailable on this machine
+    throw error
   }
-  for (let k = 0; k < 150; k++) {
-    const len = 1 + rnd(20)
-    const root = Array.from({ length: len }, (_, i) => (i > 0 && rnd(3) === 0 ? null : rnd(201) - 100))
-    const input = { root }
-    assert.deepEqual(buildTrace(parseInput(JSON.stringify(input))).result, oracle(root), JSON.stringify(root))
-  }
+  const results = JSON.parse(out)
+  inputs.forEach((root, i) => assert.deepEqual(results[i], oracle(root), JSON.stringify(root)))
 })

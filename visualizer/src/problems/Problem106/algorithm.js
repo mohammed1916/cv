@@ -1,12 +1,14 @@
+// Recursive reconstruction: the last postorder value is the root, its position in inorder splits the rest.
 export const phases = [
   { id: 'start', label: 'Full arrays', description: 'Start with the complete inorder and postorder arrays.' },
   { id: 'visit', label: 'Take root', description: 'The last value of the current postorder slice is this subtree root.' },
   { id: 'compare', label: 'Locate root', description: 'Find the root in the inorder slice; values before it form the left subtree.' },
-  { id: 'update', label: 'Create node', description: 'Create the node and place it under its parent, then build its children.' },
+  { id: 'update', label: 'Create node', description: 'Create the node, then attach its right and left subtrees as they are built.' },
   { id: 'return', label: 'Return', description: 'This subtree is finished, or it is empty and becomes None.' },
   { id: 'done', label: 'Complete', description: 'The reconstructed tree reproduces both traversals.' },
 ]
 
+// Input: JSON with equal-length inorder and postorder arrays of distinct integers (1 to 20 values).
 export function parseInput(text) {
   const data = JSON.parse(text)
   if (!data || typeof data !== 'object' || !Array.isArray(data.inorder) || !Array.isArray(data.postorder)) {
@@ -23,16 +25,76 @@ export function parseInput(text) {
   return { inorder, postorder }
 }
 
-const pseudo = `build(inorder, postorder):
-  if inorder is empty:
-    return None
-  root_val = last value of postorder
-  mid = position of root_val in inorder
-  root = new node holding root_val
-  root.right = build the subtree from the values after mid
-  root.left = build the subtree from the values before mid
-  return root`
-const py = `def build_tree(inorder, postorder):
+function cloneTree(node) {
+  return node && { value: node.value, left: cloneTree(node.left), right: cloneTree(node.right) }
+}
+
+// Index ranges [iLo, iHi) over inorder and [pLo, pHi) over postorder describe each call's slice.
+export function buildTrace(input) {
+  const { inorder, postorder } = input
+  const n = inorder.length
+  const position = new Map(inorder.map((value, index) => [value, index]))
+  const frames = []
+  let top = null
+  const slices = (iLo, iHi, pLo, pHi) => ({
+    range: { iLo, iHi, pLo, pHi },
+    inorderSlice: inorder.slice(iLo, iHi),
+    postorderSlice: postorder.slice(pLo, pHi),
+  })
+  const snap = (phase, activeLine, message, extra = {}) =>
+    frames.push({ phase, activeLine, message, tree: cloneTree(top), ...extra })
+
+  function build(iLo, iHi, pLo, pHi) {
+    const here = slices(iLo, iHi, pLo, pHi)
+    if (iLo === iHi) {
+      snap('compare', 2, 'The inorder slice is empty, so this child is None.', here)
+      snap('return', 3, 'Return None for the empty child.', here)
+      return null
+    }
+    const rootVal = postorder[pHi - 1]
+    snap('visit', 4, `Take ${rootVal}, the last postorder value in this slice, as the subtree root.`, { ...here, rootVal })
+    const mid = position.get(rootVal)
+    const leftCount = mid - iLo
+    const split = { ...here, rootVal, mid, leftCount }
+    snap('compare', 5, `Find ${rootVal} at inorder index ${mid}: ${leftCount} value(s) lie to its left, ${iHi - mid - 1} to its right.`, split)
+    const node = { value: rootVal, left: null, right: null }
+    if (top === null) top = node
+    snap('update', 6, `Create node ${rootVal}.`, split)
+    snap('update', 7, `Build the right subtree from inorder [${mid + 1}, ${iHi}) and postorder [${pLo + leftCount}, ${pHi - 1}).`, split)
+    node.right = build(mid + 1, iHi, pLo + leftCount, pHi - 1)
+    snap('update', 7, `Attach the right subtree under ${rootVal}.`, split)
+    snap('update', 8, `Build the left subtree from inorder [${iLo}, ${mid}) and postorder [${pLo}, ${pLo + leftCount}).`, split)
+    node.left = build(iLo, mid, pLo, pLo + leftCount)
+    snap('update', 8, `Attach the left subtree under ${rootVal}.`, split)
+    snap('return', 9, `Return node ${rootVal}.`, split)
+    return node
+  }
+
+  snap('start', 1, `Start with inorder ${JSON.stringify(inorder)} and postorder ${JSON.stringify(postorder)}.`, slices(0, n, 0, n))
+  const root = build(0, n, 0, n)
+  snap('done', 9, 'Done. The tree reproduces both traversals.', slices(0, n, 0, n))
+  return { input, result: root, frames }
+}
+
+export const code = [
+  { line: 1, text: 'build(inorder, postorder):' },
+  { line: 2, text: '  if inorder is empty:' },
+  { line: 3, text: '    return None' },
+  { line: 4, text: '  root_val = last value of postorder' },
+  { line: 5, text: '  mid = position of root_val in inorder' },
+  { line: 6, text: '  root = new node holding root_val' },
+  { line: 7, text: '  root.right = build the subtree from the values after mid' },
+  { line: 8, text: '  root.left = build the subtree from the values before mid' },
+  { line: 9, text: '  return root' },
+]
+
+export const python = `class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def build_tree(inorder, postorder):
     if not inorder:
         return None
     root_val = postorder[-1]
@@ -42,60 +104,5 @@ const py = `def build_tree(inorder, postorder):
     root.left = build_tree(inorder[:mid], postorder[:mid])
     return root`
 
-export const code = pseudo.split('\n').map((text, index) => ({ line: index + 1, text }))
-export const python = py
-
-// Line numbers (1-based) shared by the pseudocode and Python views.
-const LINE = { start: 1, empty: 3, visit: 4, compare: 5, create: 6, right: 7, left: 8, ret: 9 }
-
-function snapshotTree(node) {
-  return node ? { value: node.value, left: snapshotTree(node.left), right: snapshotTree(node.right) } : null
-}
-
-export function buildTrace(input) {
-  const { inorder: ino, postorder: post } = input
-  const pos = new Map(ino.map((v, i) => [v, i]))
-  const frames = []
-  const holder = { left: null }
-  const placed = []
-
-  const frame = (phase, activeLine, message, extra = {}) => frames.push({
-    phase, activeLine, message,
-    snapshot: { postorder: post, inorder: ino, tree: snapshotTree(holder.left), placed: [...placed], ...extra },
-  })
-
-  // ps..pe is a postorder slice and is..ie an inorder slice of the same values.
-  function build(ps, pe, is, ie, parent, side) {
-    if (ps >= pe) {
-      frame('return', LINE.empty, `An empty ${side} slice means this child is None.`, { postRange: [ps, pe], inRange: [is, ie], root: null })
-      return
-    }
-    const rootVal = post[pe - 1]
-    frame('visit', LINE.visit, `Postorder ends this slice with ${rootVal}, so it is the root here.`, { postRange: [ps, pe], inRange: [is, ie], root: rootVal })
-    const mid = pos.get(rootVal)
-    if (mid === undefined || mid < is || mid >= ie) throw new Error(`The traversals disagree at ${rootVal}: no split matches both slices.`)
-    const leftSize = mid - is
-    for (let k = ps; k < ps + leftSize; k++) {
-      if (!(pos.get(post[k]) >= is && pos.get(post[k]) < mid)) throw new Error(`The traversals disagree at ${rootVal}: its left part does not match.`)
-    }
-    for (let k = ps + leftSize; k < pe - 1; k++) {
-      if (!(pos.get(post[k]) > mid && pos.get(post[k]) < ie)) throw new Error(`The traversals disagree at ${rootVal}: its right part does not match.`)
-    }
-    frame('compare', LINE.compare, `${rootVal} sits at inorder position ${mid}. ${leftSize} values before it form the left subtree.`, { postRange: [ps, pe], inRange: [is, ie], root: rootVal, mid })
-    const node = { value: rootVal, left: null, right: null }
-    if (parent) parent[side] = node
-    else holder.left = node
-    placed.push({ value: rootVal, parent: parent ? parent.value : null, side: parent ? side : 'root' })
-    frame('update', LINE.create, `Create node ${rootVal}${parent ? ` as the ${side} child of ${parent.value}` : ' as the root'}.`, { postRange: [ps, pe], inRange: [is, ie], root: rootVal, mid })
-    // Postorder places the right subtree just before the root, so the right slice is consumed first.
-    build(ps + leftSize, pe - 1, mid + 1, ie, node, 'right')
-    build(ps, ps + leftSize, is, mid, node, 'left')
-    frame('return', LINE.ret, `Subtree rooted at ${rootVal} is complete. Return it to its parent.`, { postRange: [ps, pe], inRange: [is, ie], root: rootVal })
-  }
-
-  frame('start', LINE.start, `Start with all ${post.length} values. Postorder gives roots from the end; inorder shows which values lie on each side.`, { postRange: [0, post.length], inRange: [0, ino.length], root: null })
-  build(0, post.length, 0, ino.length, null, 'root')
-  const result = holder.left
-  frame('done', LINE.ret, 'Both traversals of the completed tree match the input.', { postRange: [0, post.length], inRange: [0, ino.length], root: null })
-  return { input, result, frames }
-}
+// Pseudocode line -> Python line of the same operation.
+export const pythonLineMap = { 1: 7, 2: 8, 3: 9, 4: 10, 5: 11, 6: 12, 7: 13, 8: 14, 9: 15 }

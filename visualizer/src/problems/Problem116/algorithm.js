@@ -1,62 +1,85 @@
+// Perfect binary tree stored in level order: node i has children 2i+1 and 2i+2, so no pointers are needed to find them.
 export const phases = [
   { id: 'start', label: 'Start', description: 'The root is the leftmost node of level 0, and no next pointers exist yet.' },
-  { id: 'level', label: 'Next level', description: 'Move the leftmost pointer down one level; its links are complete.' },
-  { id: 'link', label: 'Link children', description: 'Each node links its left child to its right child, and its right child to the next node’s left child.' },
-  { id: 'done', label: 'Result', description: 'Every node points to its right neighbour on the same level.' },
+  { id: 'level', label: 'Next level', description: 'Start a level at its leftmost node; move down once that level is linked.' },
+  { id: 'link', label: 'Link children', description: 'Link left child to right child, and this right child to the left child of the next node.' },
+  { id: 'advance', label: 'Walk the level', description: 'Follow next pointers across the current level.' },
+  { id: 'done', label: 'Complete', description: 'Every node points to its right neighbour on the same level; the last node of each level points to null.' },
 ]
 
-const SOURCE = [
-  ['head', 'function connect(root):', 'def connect(root):'],
-  ['start', '  leftmost = root', '    leftmost = root'],
-  ['cond', '  while leftmost has a left child:', '    while leftmost has a left child:'],
-  ['node', '    node = leftmost', '        node = leftmost'],
-  ['inner', '    while node is not null:', '        while node is not None:'],
-  ['l', '      node.left.next = node.right', '            node.left.next = node.right'],
-  ['r', '      if node.next is not null: node.right.next = node.next.left', '            if node.next: node.right.next = node.next.left'],
-  ['adv', '      node = node.next', '            node = node.next'],
-  ['down', '    leftmost = leftmost.left', '        leftmost = leftmost.left'],
-  ['ret', '  return root', '    return root'],
-]
-export const code = SOURCE.map(row => row[1]).join('\n')
-export const python = SOURCE.map(row => row[2]).join('\n')
-export const pythonLineMap = Object.fromEntries(SOURCE.map((_, index) => [index + 1, index + 1]))
-const L = Object.fromEntries(SOURCE.map((row, index) => [row[0], index + 1]))
-
+// Visual limit: 0, 1, 3, 7 or 15 slots, meaning up to four levels. Values are integers from -100 to 100.
+const SIZES = [0, 1, 3, 7, 15]
 export function parseInput(text) {
   let values
   try { values = JSON.parse(text) } catch { throw new Error('Enter the tree as a JSON array in level order, e.g. [1,2,3].') }
-  if (!Array.isArray(values) || ![1, 3, 7, 15].includes(values.length)) throw new Error('A perfect tree has 1, 3, 7 or 15 nodes in level order.')
-  if (!values.every(v => Number.isInteger(v) && v >= 0 && v <= 99)) throw new Error('Node values must be integers from 0 to 99.')
+  if (!Array.isArray(values) || !SIZES.includes(values.length)) throw new Error('A perfect tree has 0, 1, 3, 7 or 15 nodes in level order for this trace.')
+  if (!values.every(v => Number.isInteger(v) && v >= -100 && v <= 100)) throw new Error('Node values must be integers from -100 to 100.')
   return values
 }
 
-// Index arithmetic: node i has children 2i+1 and 2i+2; -1 means no next pointer.
+// nxt[i] is the index of the node's next pointer, or -1 when it is null.
 export function buildTrace(values) {
   const n = values.length
   const nxt = Array(n).fill(-1)
   const frames = []
-  const valueOf = i => (i === -1 ? null : values[i])
-  const snap = (extra = {}) => ({ values, nxt: [...nxt], node: null, left: null, right: null, leftmost: 0, ...extra })
-  frames.push({ phase: 'start', activeLine: L.start, message: `The root (${values[0]}) is the leftmost node of level 0. No next pointers exist yet.`, snapshot: snap() })
+  const label = i => (i === -1 ? 'null' : values[i])
+  const snap = (phase, activeLine, message, extra = {}) =>
+    frames.push({ phase, activeLine, message, values: [...values], nxt: [...nxt], ...extra })
 
   let leftmost = 0
+  snap('start', 2, n ? `Start with the root ${values[0]} as the leftmost node of level 0.` : 'Empty tree: nothing to link.', { leftmost, node: null, changed: null })
   while (2 * leftmost + 1 < n) {
-    frames.push({ phase: 'level', activeLine: L.cond, message: `Leftmost node of this level is ${values[leftmost]} (index ${leftmost}). Its children are on the next level.`, snapshot: snap({ leftmost }) })
+    snap('level', 3, `Node ${values[leftmost]} has a left child, so the next level exists.`, { leftmost, node: null, changed: null })
     let node = leftmost
+    snap('level', 4, `Start linking the level at its leftmost node ${values[node]}.`, { leftmost, node, changed: null })
     while (node !== -1) {
       const left = 2 * node + 1, right = 2 * node + 2
       nxt[left] = right
-      frames.push({ phase: 'link', activeLine: L.l, message: `Link ${values[left]} to its sibling ${values[right]}.`, snapshot: snap({ leftmost, node, left, right }) })
+      snap('link', 6, `Set ${values[left]}.next to ${values[right]}, its sibling under the same parent.`, { leftmost, node, changed: left })
       if (nxt[node] !== -1) {
         nxt[right] = 2 * nxt[node] + 1
-        frames.push({ phase: 'link', activeLine: L.r, message: `${values[node]} has next ${values[nxt[node]]}, so ${values[right]} links to ${values[nxt[right]]}.`, snapshot: snap({ leftmost, node, left, right }) })
+        snap('link', 7, `${values[node]}.next is ${values[nxt[node]]}, so ${values[right]}.next is its left child ${values[nxt[right]]}.`, { leftmost, node, changed: right, pythonLine: 12 })
+      } else {
+        snap('link', 7, `${values[node]} has no next node on this level, so ${values[right]}.next stays null.`, { leftmost, node, changed: null })
       }
       node = nxt[node]
-      if (node !== -1) frames.push({ phase: 'link', activeLine: L.adv, message: `Move along the level to ${values[node]}.`, snapshot: snap({ leftmost, node }) })
+      snap('advance', 8, node === -1 ? `End of level: ${label(node)} ends the walk.` : `Move along next to ${values[node]}.`, { leftmost, node: node === -1 ? null : node, changed: null })
     }
     leftmost = 2 * leftmost + 1
+    snap('level', 9, `Move down: the next level starts at ${values[leftmost]}.`, { leftmost, node: null, changed: null })
   }
-  const result = nxt.map(valueOf)
-  frames.push({ phase: 'done', activeLine: L.ret, message: `Every node now points to its right neighbour on its level, or to nothing at the end.`, snapshot: snap({ leftmost: null }) })
-  return { input: values, result, frames }
+  snap('done', 10, 'Every node points to its right neighbour on the same level.', { leftmost: null, node: null, changed: null })
+  return { input: values, result: nxt, frames }
 }
+
+export const code = [
+  { line: 1, text: 'connect(root): link each node to its right neighbour on its level' },
+  { line: 2, text: 'leftmost = root' },
+  { line: 3, text: 'while leftmost has a left child' },
+  { line: 4, text: 'node = leftmost' },
+  { line: 5, text: 'while node is not null' },
+  { line: 6, text: 'node.left.next = node.right' },
+  { line: 7, text: 'if node.next is not null, node.right.next = node.next.left' },
+  { line: 8, text: 'node = node.next' },
+  { line: 9, text: 'leftmost = leftmost.left' },
+  { line: 10, text: 'return root' },
+]
+
+export const python = `def connect(values):
+    n = len(values)
+    nxt = [-1] * n
+    leftmost = 0
+    while 2 * leftmost + 1 < n:
+        node = leftmost
+        while node != -1:
+            left = 2 * node + 1
+            right = 2 * node + 2
+            nxt[left] = right
+            if nxt[node] != -1:
+                nxt[right] = 2 * nxt[node] + 1
+            node = nxt[node]
+        leftmost = 2 * leftmost + 1
+    return nxt`
+
+// Pseudocode line -> Python line of the same operation.
+export const pythonLineMap = { 1: 1, 2: 4, 3: 5, 4: 6, 5: 7, 6: 10, 7: 11, 8: 13, 9: 14, 10: 15 }

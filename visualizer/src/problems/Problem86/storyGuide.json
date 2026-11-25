@@ -22,6 +22,7 @@
   ],
   "source": [
     "src/problems/Problem86/index.jsx",
-    "src/problems/Problem86/Visualizer.jsx"
+    "src/problems/Problem86/algorithm.js",
+    "src/problems/Problem86/PartitionListScene.jsx"
   ]
 }

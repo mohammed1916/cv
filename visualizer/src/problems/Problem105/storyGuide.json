@@ -20,6 +20,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem105/index.jsx",
-    "src/problems/Problem105/ConstructBTVisualizer.jsx"
+    "src/problems/Problem105/algorithm.js"
   ]
 }

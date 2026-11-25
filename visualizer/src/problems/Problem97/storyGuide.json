@@ -15,6 +15,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem97/index.jsx",
-    "src/problems/Problem97/InterleavingStringVisualizer.jsx"
+    "src/problems/Problem97/algorithm.js"
   ]
 }

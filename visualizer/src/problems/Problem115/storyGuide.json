@@ -22,8 +22,7 @@
   ],
   "source": [
     "src/problems/Problem115/index.jsx",
-    "src/problems/Problem115/DistinctSubsequencesVisualizer.jsx",
-    "src/problems/Problem115/algorithm.js",
-    "src/problems/Problem115/SubsequenceStory.jsx"
+    "src/problems/Problem115/SubsequenceTableScene.jsx",
+    "src/problems/Problem115/algorithm.js"
   ]
 }

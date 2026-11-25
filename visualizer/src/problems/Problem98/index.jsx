@@ -1,5 +1,30 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./ValidateBSTVisualizer";
+import authoredExamples from '../../config/examples/validate-bst.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import ValidateBSTScene from './ValidateBSTScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
+
+const definition = {
+  ...algorithm,
+  number: '98',
+  parse: parseInput,
+  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  inputLabel: 'Level-order array with null for missing nodes (at most 31 entries)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.arr) })),
+  complexity: 'Time is O(n) because every node is visited once. Space is O(h) for the recursion, where h is the tree height.',
+  question: 'Decide whether a binary tree is a valid binary search tree: every left descendant is strictly smaller than its ancestor and every right descendant is strictly greater.',
+  approaches: [
+    { name: 'DFS with inherited bounds', intuition: 'Pass an open interval down the tree. The left child keeps the lower bound and takes the node as its upper bound; the right child does the reverse.', time: 'O(n)', space: 'O(h)' },
+    { name: 'In-order traversal', intuition: 'The in-order sequence of a valid BST is strictly increasing, so check each value against the one before it.', time: 'O(n)', space: 'O(h)' },
+  ],
+};
+
+function ValidateBSTVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ValidateBSTScene run={run} step={step} />} />;
+}
+
+export default withProblemStory(ValidateBSTVisualizer, storyGuide);

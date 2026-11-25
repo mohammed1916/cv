@@ -1,5 +1,29 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./FlattenBinaryTreeVisualizer";
+import authoredExamples from '../../config/examples/flatten-binary-tree-to-linked-list.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import FlattenTreeScene from './FlattenTreeScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '114',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'Tree in level order (JSON array, null for a missing child)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.arr) })),
+  complexity: 'Time is O(n): each node is visited once by the outer walk, and each pre search only visits left-subtree nodes that are rewired once. Space is O(n) for the level-order links; the in-place version uses O(1) extra space.',
+  question: 'Rewrite a binary tree in place into a single chain that follows the preorder traversal, using the right pointers and clearing every left pointer.',
+  approaches: [
+    { name: 'Morris-style splice', intuition: 'For each node with a left child, find the rightmost node of its left subtree, hang the old right subtree there, then move the left subtree to the right side.', time: 'O(n)', space: 'O(1) extra' },
+  ],
+}
+
+function FlattenVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <FlattenTreeScene run={run} step={step} />} />
+}
+
+export default withProblemStory(FlattenVisualizer, storyGuide);

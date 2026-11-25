@@ -17,6 +17,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem89/index.jsx",
-    "src/problems/Problem89/GrayCodeVisualizer.jsx"
+    "src/problems/Problem89/algorithm.js",
+    "src/problems/Problem89/GrayCodeScene.jsx"
   ]
 }

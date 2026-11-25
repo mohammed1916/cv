@@ -1,5 +1,30 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./Visualizer";
+import authoredExamples from '../../config/examples/local--99.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import RecoverBSTScene from './RecoverBSTScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
+
+const definition = {
+  ...algorithm,
+  number: '99',
+  parse: parseInput,
+  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  inputLabel: 'Level-order array with null for missing children (at most 31 entries)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.tree) })),
+  complexity: 'Time is O(n) for one in-order walk. Space is O(h) for the stack, where h is the tree height (the walk is iterative).',
+  question: 'A binary search tree has exactly two node values swapped by mistake. Restore the tree without changing its shape.',
+  approaches: [
+    { name: 'Iterative in-order walk', intuition: 'In-order values of a valid BST are increasing. The first and last out-of-order nodes are the two swapped nodes, so swap their values.', time: 'O(n)', space: 'O(h)' },
+    { name: 'Morris traversal', intuition: 'The same in-order walk with threaded links, so the extra stack is O(1). It is not shown here.', time: 'O(n)', space: 'O(1)' },
+  ],
+};
+
+function RecoverBSTVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RecoverBSTScene run={run} step={step} />} />;
+}
+
+export default withProblemStory(RecoverBSTVisualizer, storyGuide);

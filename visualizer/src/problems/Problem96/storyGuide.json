@@ -20,6 +20,6 @@
   ],
   "source": [
     "src/problems/Problem96/index.jsx",
-    "src/problems/Problem96/Visualizer.jsx"
+    "src/problems/Problem96/algorithm.js"
   ]
 }

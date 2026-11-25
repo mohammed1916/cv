@@ -20,6 +20,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem106/index.jsx",
-    "src/problems/Problem106/ConstructBinaryTreeFromInorderAndPostorderTraversalVisualizer.jsx"
+    "src/problems/Problem106/ConstructBinaryTreeScene.jsx",
+    "src/problems/Problem106/algorithm.js"
   ]
 }

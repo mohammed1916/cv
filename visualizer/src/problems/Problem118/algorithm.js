@@ -1,3 +1,4 @@
+// Row-by-row construction: each interior entry is the sum of the two entries above it.
 export const phases = [
   { id: 'build', label: 'Build rows', description: 'Start each row with 1s at both ends, then fill each interior entry from the row above.' },
   { id: 'done', label: 'Complete', description: 'Return all rows.' },
@@ -26,10 +27,12 @@ const PY = [
 
 export const code = CODE.map((text, index) => ({ line: index + 1, text }))
 export const python = PY.join('\n')
+// Pseudocode and Python lines match one to one.
+export const pythonLineMap = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8 }
 
 const L = { init: 2, row: 4, cell: 6, add: 7, ret: 8 }
-const P = { init: 2, row: 4, cell: 6, add: 7, ret: 8 }
 
+// Visual limit: 1 to 30 rows.
 export function parseInput(text) {
   const n = Number(String(text).trim())
   if (!Number.isInteger(n) || n < 1 || n > 30) throw new Error('Enter one whole number of rows from 1 to 30.')
@@ -39,28 +42,38 @@ export function parseInput(text) {
 export function buildTrace(numRows) {
   const frames = []
   const rows = []
-  const state = { numRows, row: null, cell: null, current: null, rows }
-  const push = (phase, key, message) => frames.push({
-    phase, activeLine: L[key], pythonLine: P[key], message,
-    snapshot: { ...state, rows: rows.map(r => [...r]), current: state.current ? [...state.current] : null },
+  let currentRow = null, current = null, cell = null
+  const push = (key, message) => frames.push({
+    phase: key === 'ret' ? 'done' : 'build',
+    activeLine: L[key],
+    pythonLine: L[key],
+    message,
+    rows: rows.map(row => [...row]),
+    currentRow,
+    current: current ? [...current] : null,
+    cell,
   })
 
-  push('build', 'init', `Build ${numRows} row${numRows === 1 ? '' : 's'}. The list of finished rows starts empty.`)
+  push('init', `Build ${numRows} row${numRows === 1 ? '' : 's'}. The list of finished rows starts empty.`)
   for (let r = 0; r < numRows; r++) {
     const row = Array(r + 1).fill(1)
-    Object.assign(state, { row: r, cell: null, current: row })
-    push('build', 'row', `Start row ${r + 1}. Its first and last entries are 1.`)
+    current = row
+    currentRow = r
+    cell = null
+    push('row', `Start row ${r + 1}. Its first and last entries are 1.`)
     for (let c = 1; c < r; c++) {
       const above = rows[r - 1]
       row[c] = above[c - 1] + above[c]
-      Object.assign(state, { cell: c, current: row })
-      push('build', 'cell', `Entry ${c} is ${above[c - 1]} + ${above[c]} = ${row[c]}, the two entries above it.`)
+      cell = c
+      push('cell', `Entry ${c} is ${above[c - 1]} + ${above[c]} = ${row[c]}, the two entries above it.`)
     }
     rows.push(row)
-    Object.assign(state, { cell: null, current: null })
-    push('build', 'add', `Row ${r + 1} is complete: [${row.join(', ')}].`)
+    current = null
+    currentRow = null
+    cell = null
+    push('add', `Row ${r + 1} is complete: [${row.join(', ')}].`)
   }
 
-  push('done', 'ret', `The triangle has ${numRows} row${numRows === 1 ? '' : 's'}.`)
+  push('ret', `The triangle has ${numRows} row${numRows === 1 ? '' : 's'}.`)
   return { input: numRows, result: rows, frames }
 }

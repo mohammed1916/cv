@@ -20,8 +20,7 @@
   ],
   "source": [
     "src/problems/Problem114/index.jsx",
-    "src/problems/Problem114/FlattenBinaryTreeVisualizer.jsx",
-    "src/problems/Problem114/algorithm.js",
-    "src/problems/Problem114/FlattenStory.jsx"
+    "src/problems/Problem114/FlattenTreeScene.jsx",
+    "src/problems/Problem114/algorithm.js"
   ]
 }

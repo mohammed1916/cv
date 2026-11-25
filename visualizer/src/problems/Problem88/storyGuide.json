@@ -14,6 +14,7 @@
   ],
   "source": [
     "src/problems/Problem88/index.jsx",
-    "src/problems/Problem88/Visualizer.jsx"
+    "src/problems/Problem88/algorithm.js",
+    "src/problems/Problem88/MergeSortedArrayScene.jsx"
   ]
 }

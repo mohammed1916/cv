@@ -25,6 +25,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem98/index.jsx",
-    "src/problems/Problem98/ValidateBSTVisualizer.jsx"
+    "src/problems/Problem98/algorithm.js"
   ]
 }

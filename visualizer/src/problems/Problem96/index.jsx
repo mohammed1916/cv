@@ -1,5 +1,29 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./Visualizer";
+import authoredExamples from '../../config/examples/local--96.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import UniqueBSTScene from './UniqueBSTScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
+
+const definition = {
+  ...algorithm,
+  number: '96',
+  parse: parseInput,
+  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  inputLabel: 'n (keys 1 to n, from 1 to 19)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: String(example.n) })),
+  complexity: 'Time is O(n²) for the table of counts. Space is O(n) for the table.',
+  question: 'Count how many structurally different binary search trees can store the keys 1 through n.',
+  approaches: [
+    { name: 'Counting DP by root choice', intuition: 'Each root splits the remaining keys into a left and a right group; their shape counts multiply, and the products add up over all roots.', time: 'O(n²)', space: 'O(n)' },
+  ],
+};
+
+function UniqueBSTVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <UniqueBSTScene run={run} step={step} />} />;
+}
+
+export default withProblemStory(UniqueBSTVisualizer, storyGuide);

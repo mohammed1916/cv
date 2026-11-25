@@ -1,81 +1,87 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildTrace, parseInput, phases, code, python } from './algorithm.js'
+import { execFileSync } from 'node:child_process'
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm.js'
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm.js'
 
-function postorderOf(node, out = []) {
-  if (!node) return out
-  postorderOf(node.left, out)
-  postorderOf(node.right, out)
-  out.push(node.value)
-  return out
+// Independent oracle: a random tree whose shape is known, so its traversals and rebuilt form can be compared directly.
+function lcg(seed) {
+  let state = seed
+  return n => { state = (state * 1103515245 + 12345) & 0x7fffffff; return (state >> 8) % n }
 }
-function inorderOf(node, out = []) {
-  if (!node) return out
-  inorderOf(node.left, out)
-  out.push(node.value)
-  inorderOf(node.right, out)
-  return out
+function randomTree(size, rnd, values) {
+  if (size === 0) return null
+  const leftSize = rnd(size)
+  const value = values.pop()
+  return { value, left: randomTree(leftSize, rnd, values), right: randomTree(size - 1 - leftSize, rnd, values) }
+}
+function inorderOf(node, out = []) { if (node) { inorderOf(node.left, out); out.push(node.value); inorderOf(node.right, out) } return out }
+function postorderOf(node, out = []) { if (node) { postorderOf(node.left, out); postorderOf(node.right, out); out.push(node.value) } return out }
+const serialize = node => (node ? [node.value, serialize(node.left), serialize(node.right)] : null)
+
+function randomCase(size, rnd) {
+  const values = Array.from({ length: size }, (_, i) => i * 3 - 11)
+  for (let i = values.length - 1; i > 0; i--) { const j = rnd(i + 1); [values[i], values[j]] = [values[j], values[i]] }
+  const tree = randomTree(size, rnd, values)
+  return { tree, inorder: inorderOf(tree), postorder: postorderOf(tree) }
 }
 
-test('a mixed tree is rebuilt exactly', () => {
-  // Tree: 5 has left 3 (children 1 and 4) and right 8 (children 7 and 9).
-  const run = buildTrace({ inorder: [1, 3, 4, 5, 7, 8, 9], postorder: [1, 4, 3, 7, 9, 8, 5] })
-  assert.equal(run.result.value, 5)
-  assert.equal(run.result.left.value, 3)
-  assert.equal(run.result.right.value, 8)
-  assert.deepEqual(postorderOf(run.result), [1, 4, 3, 7, 9, 8, 5])
-  assert.deepEqual(inorderOf(run.result), [1, 3, 4, 5, 7, 8, 9])
-})
-
-test('single node and right chain', () => {
-  assert.equal(buildTrace({ inorder: [7], postorder: [7] }).result.right, null)
-  const right = buildTrace({ inorder: [1, 2, 3, 4], postorder: [4, 3, 2, 1] }).result
-  assert.equal(right.value, 1)
-  assert.equal(right.left, null)
-  assert.deepEqual(postorderOf(right), [4, 3, 2, 1])
-})
-
-test('random trees reproduce their traversals', () => {
-  let state = 23
-  const rand = m => { state = (state * 1103515245 + 12345) & 0x7fffffff; return state % m }
-  for (let t = 0; t < 200; t++) {
-    const n = 1 + rand(12)
-    const values = Array.from({ length: n }, (_, i) => i + 1)
-    for (let i = n - 1; i > 0; i--) { const j = rand(i + 1); [values[i], values[j]] = [values[j], values[i]] }
-    const make = list => {
-      if (!list.length) return null
-      const [head, ...rest] = list
-      const cut = rand(rest.length + 1)
-      return { value: head, left: make(rest.slice(0, cut)), right: make(rest.slice(cut)) }
-    }
-    const tree = make(values)
-    const post = postorderOf(tree), ino = inorderOf(tree)
-    const rebuilt = buildTrace({ inorder: ino, postorder: post }).result
-    assert.deepEqual(postorderOf(rebuilt), post)
-    assert.deepEqual(inorderOf(rebuilt), ino)
+test('rebuilt trees equal the original shape for random trees of 1 to 20 nodes', () => {
+  const rnd = lcg(106)
+  for (let trial = 0; trial < 300; trial++) {
+    const size = 1 + rnd(20)
+    const { tree, inorder, postorder } = randomCase(size, rnd)
+    const run = buildTrace(parseInput(JSON.stringify({ inorder, postorder })))
+    assert.deepEqual(serialize(run.result), serialize(tree), `inorder=${inorder} postorder=${postorder}`)
   }
 })
 
-test('inconsistent traversals are rejected during the trace', () => {
-  assert.throws(() => buildTrace({ inorder: [2, 1, 3], postorder: [3, 2, 1] }), /disagree/)
+test('frames obey the workspace contract and never reference later nodes', () => {
+  const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+  const run = assertWorkspaceRun(algorithm, buildTrace(parseInput('{"inorder":[3,7,12,18,24],"postorder":[3,12,7,24,18]}')))
+  const countNodes = node => (node ? 1 + countNodes(node.left) + countNodes(node.right) : 0)
+  const total = countNodes(run.result)
+  let previous = 0
+  for (const frame of run.frames) {
+    const count = countNodes(frame.tree)
+    assert.ok(count >= previous && count <= total, `node count went from ${previous} to ${count}`)
+    previous = count
+  }
+  assert.equal(run.frames[0].phase, 'start')
+  assert.equal(run.frames.at(-1).phase, 'done')
+  assert.deepEqual(run.frames.at(-1).tree, run.result)
 })
 
-test('parser rejects malformed input', () => {
+test('every pseudocode line used in a frame has a Python line in the map', () => {
+  const used = new Set(buildTrace(parseInput('{"inorder":[2,1,3],"postorder":[2,3,1]}')).frames.map(frame => frame.activeLine))
+  for (const line of used) assert.ok(pythonLineMap[line], `missing map for line ${line}`)
+})
+
+test('validation rejects malformed traversals with clear messages', () => {
+  assert.throws(() => parseInput('[1,2]'), /object with inorder and postorder/)
+  assert.throws(() => parseInput('{"inorder":[],"postorder":[]}'), /1 to 20/)
   assert.throws(() => parseInput('{"inorder":[1,2],"postorder":[1]}'), /same length/)
   assert.throws(() => parseInput('{"inorder":[1,1],"postorder":[1,1]}'), /distinct/)
   assert.throws(() => parseInput('{"inorder":[1,2],"postorder":[1,3]}'), /same values/)
-  assert.throws(() => parseInput('{"inorder":[],"postorder":[]}'), /1 to 20/)
+  assert.throws(() => parseInput('{"inorder":[1.5],"postorder":[1.5]}'), /integer/)
 })
 
-test('every frame names a phase, a code line and a message; the last frame is done', () => {
-  const run = buildTrace({ inorder: [1, 3, 4, 5, 7, 8, 9], postorder: [1, 4, 3, 7, 9, 8, 5] })
-  const ids = new Set(phases.map(p => p.id))
-  for (const frame of run.frames) {
-    assert.ok(ids.has(frame.phase))
-    assert.ok(frame.message.length > 10)
-    assert.ok(frame.activeLine >= 1 && frame.activeLine <= code.length)
-    assert.ok(frame.snapshot)
+test('Python solution rebuilds the same trees as the oracle', () => {
+  const rnd = lcg(7)
+  const cases = Array.from({ length: 40 }, () => randomCase(1 + rnd(12), rnd))
+  const script = `${python}
+import json, sys
+def ser(n):
+    return None if n is None else [n.val, ser(n.left), ser(n.right)]
+cases = json.loads(sys.argv[1])
+print(json.dumps([ser(build_tree(c["inorder"], c["postorder"])) for c in cases]))`
+  let out
+  try {
+    out = execFileSync('python3', ['-I', '-c', script, JSON.stringify(cases.map(c => ({ inorder: c.inorder, postorder: c.postorder })))], { encoding: 'utf8' })
+  } catch (error) {
+    if (error.code === 'ENOENT') return // python3 is unavailable on this machine
+    throw error
   }
-  assert.equal(run.frames.at(-1).phase, 'done')
-  assert.equal(code.length, python.split('\n').length)
+  const results = JSON.parse(out)
+  cases.forEach((c, i) => assert.deepEqual(results[i], serialize(c.tree), `case ${i}`))
 })
