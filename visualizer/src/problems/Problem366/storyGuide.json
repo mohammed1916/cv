@@ -25,6 +25,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem366/index.jsx",
-    "src/problems/Problem366/Problem366Visualizer.jsx"
+    "src/problems/Problem366/algorithm.js",
+    "src/problems/Problem366/Problem366Scene.jsx"
   ]
 }

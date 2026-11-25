@@ -18,6 +18,7 @@
   ],
   "source": [
     "src/problems/Problem362/index.jsx",
-    "src/problems/Problem362/Problem362Visualizer.jsx"
+    "src/problems/Problem362/algorithm.js",
+    "src/problems/Problem362/Problem362Scene.jsx"
   ]
 }

@@ -36,6 +36,7 @@
   ],
   "source": [
     "src/problems/Problem365/index.jsx",
-    "src/problems/Problem365/Problem365Visualizer.jsx"
+    "src/problems/Problem365/algorithm.js",
+    "src/problems/Problem365/Problem365Scene.jsx"
   ]
 }

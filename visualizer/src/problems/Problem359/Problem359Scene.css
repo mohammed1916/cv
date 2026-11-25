@@ -1,0 +1,15 @@
+.lr-scene { display: grid; gap: 14px; padding: 12px; }
+.lr-timeline { position: relative; height: 70px; border-bottom: 2px solid #94a3b8; margin: 0 8px; }
+.lr-tick { position: absolute; bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; font-size: 11px; }
+.lr-dot { width: 12px; height: 12px; border-radius: 50%; background: #cbd5e1; border: 2px solid #64748b; }
+.lr-dot--accept { background: #22c55e; border-color: #15803d; }
+.lr-dot--reject { background: #ef4444; border-color: #b91c1c; }
+.lr-tick--current .lr-label { font-weight: 700; color: #312e81; }
+.lr-label { white-space: nowrap; margin-bottom: 4px; }
+.lr-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.lr-table th, .lr-table td { border-bottom: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; }
+.lr-decision { font-size: 18px; font-weight: 700; margin: 4px 0; }
+.lr-decision--accept { color: #15803d; }
+.lr-decision--reject { color: #b91c1c; }
+.lr-output { margin: 0; padding-left: 20px; font-size: 13px; }
+.lr-muted { font-size: 12px; color: var(--text-muted, #475569); margin: 4px 0; }
