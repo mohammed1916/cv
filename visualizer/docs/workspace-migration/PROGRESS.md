@@ -29,3 +29,25 @@ Status legend:
 - `storyGuide.json` `source` arrays and `src/data/dedicatedVisualizerRecovery.json` still name deleted files in some folders.
 - Orphaned files left in place: e.g. Problem47 legacy PermutationStory, Problem84/85 Visualizer.jsx, Problem21/index.js, Problem20 placeholder.
 - No scene has been rendered in a browser. Browser acceptance is pending for all migrated folders.
+
+## Batches 07-13 (committed after node tests and vite build passed)
+
+| Batch | Folders | Commit | tests |
+| --- | --- | --- | --- |
+| 07 | Problems 183-202 | ff5d8ff | 117/117 |
+| 08 | Problems 203-223 | f9df1bc | 119/119 |
+| 09 | Problems 224-243 | 28cf578 | 120/120 |
+| 10 | Problems 244-264 | 57934a7 | 114/114 |
+| 11 | Problems 265-284 | 356ca43 | 117/117 |
+| 12 | Problems 285-304 | c07e547 | 110/110 |
+| 13 | Problems 305-324 | 91cb253 | 107/107 |
+
+Browser acceptance is pending for every batch.
+
+## Partially migrated (stopped by the account rate limit, resets 4:50pm Asia/Calcutta)
+
+These folders were in progress when the subagents hit the five-hour limit. They are NOT committed. Resume each batch by messaging its agent, or relaunch that sub-batch after the reset, and check each folder for an algorithm.test.mjs before committing.
+
+- Batch 14: partly complete on disk (18 of 20 have tests); sub-batch 3 (340-344) stopped at Problem341 done, 342 next.
+- Batch 15: partly complete (8 of 20 have tests): 345-349 and 350-356 partial; 357-361 and 362-366 partial (Problem362 done, 363 in progress).
+- Batch 16: partly complete (4 of 20): 367-371, 372-376, 377-382, 383-387 partial (383 done, 384 next).
