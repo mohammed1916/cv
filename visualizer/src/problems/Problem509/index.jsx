@@ -1,5 +1,29 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./FibonacciNumberVisualizer";
+import authoredExamples from '../../config/examples/fibonacci-number.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import FibonacciNumberScene from './FibonacciNumberScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '509',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'n (whole number, 0–30)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: String(example.n) })),
+  complexity: 'Time is O(n) additions. Space is O(n) for the table, which can be reduced to O(1) by keeping only the last two values.',
+  question: 'Given n, return the n-th number of the sequence that starts 0, 1 and adds the two previous terms.',
+  approaches: [
+    { name: 'Bottom-up table', intuition: 'Store each term once, starting from the two base cases, and build upward to n.', time: 'O(n)', space: 'O(n)' },
+  ],
+}
+
+function FibonacciNumberVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <FibonacciNumberScene run={run} step={step} />} />
+}
+
+export default withProblemStory(FibonacciNumberVisualizer, storyGuide);

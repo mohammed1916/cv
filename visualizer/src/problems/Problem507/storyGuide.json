@@ -14,6 +14,6 @@
   ],
   "source": [
     "src/problems/Problem507/index.jsx",
-    "src/problems/Problem507/PerfectNumberVisualizer.jsx"
+    "src/problems/Problem507/PerfectNumberScene.jsx"
   ]
 }

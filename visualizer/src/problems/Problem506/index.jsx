@@ -1,5 +1,29 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./RelativeRanksVisualizer";
+import authoredExamples from '../../config/examples/local--506.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
+import RelativeRanksScene from './RelativeRanksScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '506',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'Scores (unique non-negative integers)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.nums) })),
+  complexity: `Time is O(n log n) for the sort, plus O(n) to write the labels. Space is O(n). The walkthrough is capped at ${VISUAL_LIMIT} scores because each step stores a full snapshot.`,
+  question: 'Given a list of unique athlete scores, label each athlete with its rank: the top three get medal names and the others get their rank number as text.',
+  approaches: [
+    { name: 'Sort indices by score', intuition: 'Sort the positions by score, highest first. The k-th position in that order gets label k, using medal names for the first three.', time: 'O(n log n)', space: 'O(n)' },
+  ],
+}
+
+function RelativeRanksVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RelativeRanksScene run={run} step={step} />} />
+}
+
+export default withProblemStory(RelativeRanksVisualizer, storyGuide);

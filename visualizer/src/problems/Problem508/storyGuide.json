@@ -17,6 +17,6 @@
   ],
   "source": [
     "src/problems/Problem508/index.jsx",
-    "src/problems/Problem508/MostFrequentSubtreeSumVisualizer.jsx"
+    "src/problems/Problem508/MostFrequentSubtreeSumScene.jsx"
   ]
 }

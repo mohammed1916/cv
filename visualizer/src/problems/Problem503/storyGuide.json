@@ -25,6 +25,6 @@
   ],
   "source": [
     "src/problems/Problem503/index.jsx",
-    "src/problems/Problem503/NextGreaterElementIIVisualizer.jsx"
+    "src/problems/Problem503/NextGreaterElementIIScene.jsx"
   ]
 }

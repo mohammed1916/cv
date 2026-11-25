@@ -1,5 +1,29 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./GamePlayAnalysisIIVisualizer";
+import authoredExamples from '../../config/examples/game-play-analysis-ii.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import GamePlayAnalysisIIScene from './GamePlayAnalysisIIScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '512',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'activity (JSON array of rows)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.activity) })),
+  complexity: 'SQL: one window pass over the rows, O(n log n) with a sort per partition. This emulation groups in O(n) and sorts each group.',
+  question: 'For each player, report the device used in that player’s earliest activity row. The device must come from the same row as the earliest date.',
+  approaches: [
+    { name: 'Window function (row number 1 per player)', intuition: 'Number each player’s rows by date and keep the device of the row numbered 1.', time: 'O(n log n)', space: 'O(n)' },
+  ],
+}
+
+function GamePlayAnalysisIIVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <GamePlayAnalysisIIScene run={run} step={step} />} />
+}
+
+export default withProblemStory(GamePlayAnalysisIIVisualizer, storyGuide);
