@@ -1,6 +1,7 @@
 import test from 'node:test'
+import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
-import { buildTrace, parseInput, phases, code, examples } from './algorithm.js'
+import { buildTrace, parseInput, phases, code, examples, python } from './algorithm.js'
 
 // Independent reference: plain recursion on the two suffixes, with memoisation.
 function reference([first, second]) {
@@ -51,4 +52,27 @@ test('every frame has a declared phase, a valid code line, narration and a snaps
 test('invalid words are rejected with a readable message', () => {
   assert.throws(() => parseInput('["abc"]'), /exactly two/)
   assert.throws(() => parseInput('["abC","de"]'), /lowercase/)
+})
+
+test('frames pass the workspace contract and every highlighted line maps to Python', async () => {
+  const { defineWorkspaceAlgorithm, assertWorkspaceRun } = await import('../../components/shared/workspaceAlgorithm.js')
+  const { python, pythonLineMap } = await import('./algorithm.js')
+  const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+  for (const example of examples) {
+    const run = assertWorkspaceRun(algorithm, buildTrace(parseInput(example.input)))
+    for (const frame of run.frames) assert.ok(pythonLineMap[frame.activeLine], `line ${frame.activeLine}`)
+  }
+})
+
+test('Python solution agrees with the recursive reference', () => {
+  const pairs = [...examples.map(example => parseInput(example.input)), ...Array.from({ length: 60 }, (_, i) => randomWords(i + 1))]
+  const script = `${python}\nimport json,sys\nprint(json.dumps([common_length(a, b) for a, b in json.loads(sys.argv[1])]))`
+  let out
+  try {
+    out = execFileSync('python3', ['-c', script, JSON.stringify(pairs)], { encoding: 'utf8' })
+  } catch (error) {
+    if (error.code === 'ENOENT') return // python3 is unavailable on this machine
+    throw error
+  }
+  assert.deepEqual(JSON.parse(out), pairs.map(reference))
 })

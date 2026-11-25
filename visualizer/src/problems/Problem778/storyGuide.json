@@ -4,11 +4,19 @@
   "goal": "Solve Swim in Rising Water: Binary search on time t; BFS to check if destination reachable with cells <= t.",
   "strategy": "Binary search on time t; BFS to check if destination reachable with cells <= t.",
   "phases": [
-    "done",
     "init",
-    "binary_search",
-    "bfs_check",
-    "binary_search_narrow"
+    "search",
+    "mid",
+    "start_check",
+    "start_ok",
+    "pop",
+    "found",
+    "neighbour",
+    "enqueue",
+    "blocked",
+    "narrow_hi",
+    "narrow_lo",
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [],
@@ -23,6 +31,7 @@
   ],
   "source": [
     "src/problems/Problem778/index.jsx",
-    "src/problems/Problem778/SwimInRisingWaterVisualizer.jsx"
+    "src/problems/Problem778/algorithm.js",
+    "src/problems/Problem778/SwimInRisingWaterScene.jsx"
   ]
 }

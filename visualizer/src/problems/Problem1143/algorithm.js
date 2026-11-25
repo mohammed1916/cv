@@ -54,7 +54,7 @@ export const examples = [
 export function parseInput(text) {
   const pair = JSON.parse(text)
   if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(word => typeof word === 'string')) throw new Error('Enter a JSON array with exactly two strings.')
-  if (pair.some(word => word.length < 1 || word.length > 8 || !/^[a-z]+$/.test(word))) throw new Error('Each word needs 1 to 8 lowercase letters.')
+  if (pair.some(word => word.length < 1 || word.length > 10 || !/^[a-z]+$/.test(word))) throw new Error('Each word needs 1 to 10 lowercase letters (visual limit: the table is drawn for up to 10 letters per word).')
   return pair
 }
 
@@ -94,4 +94,12 @@ export function buildTrace([first, second]) {
     snapshot: snap({ cell: [a, b] }),
   })
   return { input: [first, second], result, frames }
+}
+
+// Pseudocode line -> Python line for every line a frame highlights.
+export const pythonLineMap = {
+  [at('const a = first.length')]: pyAt('a, b = len'),
+  [at('dp[i][j] = dp[i - 1][j - 1] + 1')]: pyAt('dp[i][j] = dp[i - 1][j - 1] + 1'),
+  [at('dp[i][j] = Math.max(')]: pyAt('dp[i][j] = max('),
+  [at('return dp[a][b]')]: pyAt('return dp[a][b]'),
 }

@@ -19,6 +19,7 @@
   ],
   "source": [
     "src/problems/Problem743/index.jsx",
-    "src/problems/Problem743/NetworkDelayTimeVisualizer.jsx"
+    "src/problems/Problem743/algorithm.js",
+    "src/problems/Problem743/NetworkDelayTimeScene.jsx"
   ]
 }

@@ -1,10 +1,23 @@
+// Official ranges: values 0..100000 and budgets 0..1e9. The visual limit is 30 pairs (the bar chart is drawn for up to 30).
+const MAX_ITEMS = 30
+const MAX_VALUE = 100000
+const MAX_BUDGET = 1000000000
+
+export const phases = [
+  { id: 'setup', label: 'Differences', description: 'Compute each absolute difference |nums1[i] - nums2[i]|. The budget is k1 + k2.' },
+  { id: 'search', label: 'Probe threshold', description: 'Binary search: test a threshold t. Lowering every difference above t costs the sum of the excesses.' },
+  { id: 'cap', label: 'Cap at threshold', description: 'With the smallest affordable threshold t, cap every difference at t and note the leftover operations.' },
+  { id: 'reduce', label: 'Spend leftovers', description: 'Spend the leftover operations one at a time, lowering differences that equal t by one.' },
+  { id: 'done', label: 'Result', description: 'Return the sum of the squared final differences.' },
+]
+
 export function parseInput(text) {
   const input = JSON.parse(text)
   if (!input || typeof input !== 'object' || !Array.isArray(input.nums1) || !Array.isArray(input.nums2)) throw new Error('Use an object with nums1, nums2, k1 and k2.')
   const { nums1, nums2, k1, k2 } = input
-  if (nums1.length < 1 || nums1.length > 10 || nums1.length !== nums2.length) throw new Error('nums1 and nums2 have the same length, from 1 to 10.')
-  if (![...nums1, ...nums2].every(x => Number.isInteger(x) && x >= 0 && x <= 20)) throw new Error('Each value is an integer from 0 to 20.')
-  if (!Number.isInteger(k1) || !Number.isInteger(k2) || k1 < 0 || k2 < 0 || k1 + k2 > 20) throw new Error('k1 and k2 are integers with k1 + k2 at most 20.')
+  if (nums1.length < 1 || nums1.length > MAX_ITEMS || nums1.length !== nums2.length) throw new Error(`nums1 and nums2 have the same length, from 1 to ${MAX_ITEMS} (visual limit).`)
+  if (![...nums1, ...nums2].every(x => Number.isInteger(x) && x >= 0 && x <= MAX_VALUE)) throw new Error(`Each value is an integer from 0 to ${MAX_VALUE}.`)
+  if (!Number.isInteger(k1) || !Number.isInteger(k2) || k1 < 0 || k2 < 0 || k1 > MAX_BUDGET || k2 > MAX_BUDGET) throw new Error(`k1 and k2 are integers from 0 to ${MAX_BUDGET}.`)
   return { nums1, nums2, k1, k2 }
 }
 
@@ -90,3 +103,12 @@ export const python = `def min_sum_squared_diff(nums1, nums2, k1, k2):
 `
 const PY = python.split('\n')
 const PL = s => { const i = PY.findIndex(l => l.includes(s)); if (i < 0) throw new Error(`missing ${s}`); return i + 1 }
+
+// Pseudocode line -> Python line for every line a frame highlights.
+export const pythonLineMap = {
+  [CL('const d = nums1')]: PL('d = [abs'),
+  [CL('const mid =')]: PL('mid = (lo + hi)'),
+  [CL('const t = lo')]: PL('t = lo'),
+  [CL('capped[i] = t - 1')]: PL('capped[i] = t - 1'),
+  [CL('return capped')]: PL('return sum'),
+}

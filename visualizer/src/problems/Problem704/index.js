@@ -1,1 +1,1 @@
-export { default } from './BinarySearchVisualizer'
+export { default } from './index.jsx'

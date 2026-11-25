@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { buildTrace, parseInput, python } from './algorithm.js'
+import { buildTrace, parseInput, python, phases, code, pythonLineMap } from './algorithm.js'
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm.js'
 
 const solve = (nums1, nums2, k1, k2) => buildTrace({ nums1, nums2, k1, k2 }).result
 const PY = python.split('\n')
@@ -34,7 +35,8 @@ test('2333 frames point at real python lines', () => {
 
 test('2333 rejects bad input', () => {
   assert.throws(() => parseInput('{"nums1":[1],"nums2":[1,2],"k1":0,"k2":0}'))
-  assert.throws(() => parseInput('{"nums1":[1],"nums2":[1],"k1":30,"k2":0}'))
+  assert.throws(() => parseInput('{"nums1":[1],"nums2":[1],"k1":1000000001,"k2":0}'))
+  assert.throws(() => parseInput('{"nums1":[1],"nums2":[100001],"k1":0,"k2":0}'))
 })
 
 test('2333 random inputs match a greedy oracle and the python mirror', () => {
@@ -48,4 +50,10 @@ test('2333 random inputs match a greedy oracle and the python mirror', () => {
     assert.equal(solve(nums1, nums2, k1, k2), oracle(nums1, nums2, k1, k2), JSON.stringify({ nums1, nums2, k1, k2 }))
     if (t < 8) assert.equal(runPy(nums1, nums2, k1, k2), oracle(nums1, nums2, k1, k2))
   }
+})
+
+test('2333 frames pass the workspace contract and every highlighted line maps to Python', () => {
+  const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+  const run = assertWorkspaceRun(algorithm, buildTrace({ nums1: [3, 8, 5], nums2: [1, 7, 9], k1: 1, k2: 2 }))
+  for (const frame of run.frames) assert.ok(pythonLineMap[frame.activeLine], `line ${frame.activeLine}`)
 })

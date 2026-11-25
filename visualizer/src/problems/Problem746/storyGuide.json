@@ -1,8 +1,8 @@
 {
   "number": "746",
   "title": "Min Cost Climbing Stairs",
-  "goal": "Solve Min Cost Climbing Stairs: dp[i] = min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2]); answer is min(dp[n-1], dp[n]).",
-  "strategy": "dp[i] = min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2]); answer is min(dp[n-1], dp[n]).",
+  "goal": "Solve Min Cost Climbing Stairs: dp[i] = min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2]); answer is dp[n].",
+  "strategy": "dp[i] = min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2]); answer is dp[n].",
   "phases": [
     "init",
     "loop",
@@ -21,6 +21,7 @@
   ],
   "source": [
     "src/problems/Problem746/index.jsx",
-    "src/problems/Problem746/MinCostClimbingStairsVisualizer.jsx"
+    "src/problems/Problem746/algorithm.js",
+    "src/problems/Problem746/MinCostClimbingStairsScene.jsx"
   ]
 }

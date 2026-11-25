@@ -18,6 +18,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem1143/index.jsx",
-    "src/problems/Problem1143/LCSVisualizer.jsx"
+    "src/problems/Problem1143/LCSScene.jsx"
   ]
 }

@@ -57,20 +57,30 @@ export const python = `def brace_expansion_ii(expression):
 
 const PY = python.split('\n')
 
-const STEP = {
-  start: ['let union = new Set()', 'union, product = set()'],
-  letters: ['const begin = pos', 'start = pos'],
-  group: ['product = concat(product, inner)', 'product = {a + b'],
-  comma: ['union = new Set([...union, ...product])', 'union |= product'],
-  done: ['return [...parseExpr()].sort()', 'return sorted(parse_expr())'],
-}
 function lineOf(lines, key) {
   const index = lines.findIndex(line => line.includes(key))
   if (index < 0) throw new Error(`Missing line: ${key}`)
   return index + 1
 }
-const frame = (phase, step, message, snapshot) => ({
-  phase,
+
+// Each step names the pseudocode line and the Python line it highlights.
+const STEP = {
+  start: ['let union = new Set()', 'union, product = set()'],
+  letters: ['const begin = pos', 'start = pos'],
+  group: ['product = concat(product, inner)', 'product = {a + b'],
+  comma: ['union = new Set([...union, ...product])', 'union |= product'],
+  return: ['return new Set([...union, ...product])', 'return union | product'],
+  done: ['return [...parseExpr()].sort()', 'return sorted(parse_expr())'],
+}
+
+// Pseudocode line -> Python line for every line a frame highlights.
+export const pythonLineMap = Object.fromEntries(Object.values(STEP).map(([pseudo, py]) => [
+  lineOf(CODE_LINES, pseudo),
+  lineOf(PY, py),
+]))
+
+const frame = (step, message, snapshot) => ({
+  phase: step,
   activeLine: lineOf(CODE_LINES, STEP[step][0]),
   pythonLine: lineOf(PY, STEP[step][1]),
   message,
@@ -82,6 +92,7 @@ export const phases = [
   { id: 'letters', label: 'Letters', description: 'Append a run of letters to every prefix in the product.' },
   { id: 'group', label: 'Nested group', description: 'Combine the prefixes with every word from the nested group.' },
   { id: 'comma', label: 'Alternative', description: 'Finish one comma-separated alternative and merge it into the union.' },
+  { id: 'return', label: 'Return', description: 'Return this call’s words to the parent group.' },
   { id: 'done', label: 'Result', description: 'Return the distinct words in sorted order.' },
 ]
 
@@ -140,44 +151,82 @@ const concat = (left, right) => {
   return out
 }
 
+const sorted = set => [...set].sort()
+
+// Each frame is a complete snapshot: every call node is copied when the frame is recorded.
+// Letter and group frames also carry the Cartesian operands (leftSet x rightSet -> resultSet).
 export function buildTrace(expression) {
   const s = expression
   const frames = []
+  const calls = []
   let pos = 0
-  const sorted = set => [...set].sort()
-  const snap = (depth, product, union, extra = {}) => ({
-    expression: s, depth, pos, product: sorted(product).slice(0, 64), union: sorted(union).slice(0, 64), ...extra,
-  })
 
-  function parseExpr(depth) {
+  const snapshotCalls = () => calls.map(call => ({
+    ...call,
+    children: [...call.children],
+    union: [...call.union],
+    product: [...call.product],
+    returnValue: call.returnValue ? [...call.returnValue] : null,
+  }))
+
+  function parseExpr(parentId, depth) {
+    const id = calls.length
+    const call = { id, parentId, depth, start: pos, status: 'waiting', union: [], product: [], children: [], returnValue: null }
+    calls.push(call)
+    if (parentId !== null) calls[parentId].children.push(id)
     let union = new Set()
     let product = new Set([''])
-    frames.push(frame('start', 'start', `Enter a group at depth ${depth}: union is empty, product holds the empty prefix.`, snap(depth, product, union)))
+
+    const record = (step, message, extra = {}) => {
+      call.union = sorted(union)
+      call.product = sorted(product)
+      frames.push(frame(step, message, {
+        activeCallId: id,
+        depth,
+        pos,
+        calls: snapshotCalls(),
+        union: sorted(union),
+        product: sorted(product),
+        ...extra,
+      }))
+    }
+
+    record('start', `Enter a group at depth ${depth}: union is empty, product holds the empty prefix.`)
     while (pos < s.length && s[pos] !== '}') {
       if (s[pos] === ',') {
         union = new Set([...union, ...product])
         product = new Set([''])
         pos += 1
-        frames.push(frame('comma', 'comma', 'A comma ends this alternative; its words join the union.', snap(depth, product, union)))
+        record('comma', 'A comma ends this alternative; its words join the union.')
       } else if (s[pos] === '{') {
         pos += 1
-        const inner = parseExpr(depth + 1)
+        const inner = parseExpr(id, depth + 1)
         pos += 1
+        const leftSet = sorted(product)
         product = concat(product, inner)
-        frames.push(frame('group', 'group', `Combine the prefixes with the ${inner.size} word${inner.size === 1 ? '' : 's'} from the nested group.`, snap(depth, product, union, { inner: sorted(inner) })))
+        record('group', `Combine the prefixes with the ${inner.size} word${inner.size === 1 ? '' : 's'} from the nested group.`, {
+          leftSet, rightSet: sorted(inner), resultSet: sorted(product),
+        })
       } else {
         const begin = pos
         while (pos < s.length && LETTER.test(s[pos])) pos += 1
         const word = s.slice(begin, pos)
+        const leftSet = sorted(product)
         product = concat(product, new Set([word]))
-        frames.push(frame('letters', 'letters', `Append "${word}" to every prefix.`, snap(depth, product, union, { word })))
+        record('letters', `Append "${word}" to every prefix.`, { leftSet, rightSet: [word], resultSet: sorted(product), word })
       }
     }
-    return new Set([...union, ...product])
+    const returned = new Set([...union, ...product])
+    call.status = 'returned'
+    call.returnValue = sorted(returned)
+    record('return', `Return ${returned.size} word${returned.size === 1 ? '' : 's'} from parse(${call.start}) to its parent.`)
+    return returned
   }
 
-  const words = parseExpr(0)
+  const words = parseExpr(null, 0)
   const result = sorted(words)
-  frames.push(frame('done', 'done', `Return the ${result.length} distinct word${result.length === 1 ? '' : 's'} in sorted order.`, snap(0, words, new Set(), { result })))
+  frames.push(frame('done', `Return the ${result.length} distinct word${result.length === 1 ? '' : 's'} in sorted order.`, {
+    activeCallId: null, depth: 0, pos, calls: snapshotCalls(), union: [], product: result, result,
+  }))
   return { input: expression, result, frames }
 }

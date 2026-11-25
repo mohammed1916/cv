@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { buildTrace, parseInput } from './algorithm.js'
 
@@ -53,4 +54,24 @@ test('every frame points at a real code line and a Python line', () => {
 test('rejects malformed input', () => {
   assert.throws(() => parseInput('{"words":["ab"],"result":"C"}'), /words/)
   assert.throws(() => parseInput('{"words":["ABCD","EFGH"],"result":"IJKLM"}'), /different letters/)
+})
+
+test('frames pass the workspace contract and Python agrees with the oracle', async () => {
+  const { defineWorkspaceAlgorithm, assertWorkspaceRun } = await import('../../components/shared/workspaceAlgorithm.js')
+  const { phases: p, code, python, pythonLineMap } = await import('./algorithm.js')
+  const algorithm = defineWorkspaceAlgorithm({ phases: p, code, python, pythonLineMap })
+  const run = assertWorkspaceRun(algorithm, buildTrace({ words: ['BE', 'BE'], result: 'ME' }))
+  for (const frame of run.frames) assert.ok(pythonLineMap[frame.activeLine], `line ${frame.activeLine}`)
+
+  const puzzles = [{ words: ['BE', 'BE'], result: 'ME' }, { words: ['AB', 'AB'], result: 'CC' }, { words: ['A', 'B'], result: 'AA' }, { words: ['AA', 'AA'], result: 'BB' }, { words: ['ABCD', 'DCBA'], result: 'EEEEE' }]
+  const script = `${python}\nimport json,sys\nfrom collections import defaultdict\nprint(json.dumps([verbal_arithmetic(p['words'], p['result']) for p in json.loads(sys.argv[1])]))`
+  let out
+  try {
+    out = execFileSync('python3', ['-c', script, JSON.stringify(puzzles)], { encoding: 'utf8' })
+  } catch (error) {
+    if (error.code === 'ENOENT') return // python3 is unavailable on this machine
+    throw error
+  }
+  const answers = JSON.parse(out)
+  puzzles.forEach((puzzle, i) => assert.equal(answers[i], oracle(puzzle.words, puzzle.result), JSON.stringify(puzzle)))
 })

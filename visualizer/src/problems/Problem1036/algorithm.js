@@ -6,6 +6,7 @@ export const phases = [
 ]
 
 const GRID = 1000000
+const VIEW = 15
 const MAX_WALLS = 200
 
 export function parseInput(text) {
@@ -34,7 +35,15 @@ function explore(start, goal, walls, limit, size, role, record) {
   const seen = new Set([key(start[0], start[1])])
   const queue = [start]
   let head = 0
-  const snap = (cur, status) => ({ role, origin: start, current: cur, seen: seen.size, limit, status, goal })
+  // Visual limit: the scene shows a 15 x 15 window around the current cell, not the full grid.
+  const viewOf = centre => {
+    const x0 = Math.max(0, Math.min(size - VIEW, centre[0] - 7))
+    const y0 = Math.max(0, Math.min(size - VIEW, centre[1] - 7))
+    const visited = []
+    for (let x = x0; x < x0 + VIEW; x++) for (let y = y0; y < y0 + VIEW; y++) if (seen.has(key(x, y))) visited.push([x, y])
+    return { x0, y0, visited }
+  }
+  const snap = (cur, status) => ({ role, origin: start, current: cur, seen: seen.size, limit, status, goal, view: viewOf(cur || start) })
   while (head < queue.length) {
     const [r, c] = queue[head++]
     record?.({ phase: role, activeLine: CL('const [r, c] = queue[head]'), pythonLine: PY('r, c = queue.popleft()'), message: `Expand (${r}, ${c}). ${seen.size} cell${seen.size === 1 ? '' : 's'} seen so far; the limit is ${limit}.`, snapshot: snap([r, c], 'walking') })
@@ -128,12 +137,12 @@ def can_escape(blocked, source, target, n=1_000_000):
     if source == target:
         return True
     limit = k * (k - 1) // 2
-    s = explore(source, target, walls, limit, n)
+    s = explore(tuple(source), tuple(target), walls, limit, n)
     if s == 'found':
         return True
     if s == 'closed':
         return False
-    t = explore(target, source, walls, limit, n)
+    t = explore(tuple(target), tuple(source), walls, limit, n)
     return t != 'closed'
 
 def explore(start, goal, walls, limit, n):
@@ -153,4 +162,17 @@ def explore(start, goal, walls, limit, n):
                     return 'open'
     return 'closed'`
 
-export const pythonLineMap = {}
+// Pseudocode line -> Python line for every line a frame highlights (each pair is matched by its text).
+const LINE_PAIRS = [
+  ['const [r, c] = queue[head]', 'r, c = queue.popleft()'],
+  ['if (nr === goal[0]', "return 'found'"],
+  ['if (seen.size > limit)', "return 'open'"],
+  ["return 'closed'", "return 'closed'"],
+  ['if (source[0] === target[0]', 'if source == target'],
+  ['const limit', 'limit = k * (k - 1) // 2'],
+  ['return explore(target', "return t != 'closed'"],
+]
+export const pythonLineMap = Object.fromEntries(LINE_PAIRS.map(([pseudo, py]) => [
+  code.findIndex(line => line.text.includes(pseudo)) + 1,
+  python.split('\n').findIndex(line => line.includes(py)) + 1,
+]))

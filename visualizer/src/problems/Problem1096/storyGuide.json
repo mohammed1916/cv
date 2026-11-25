@@ -1,0 +1,34 @@
+{
+  "number": "1096",
+  "title": "Brace Expansion II",
+  "goal": "Turn a brace expression into every distinct word it represents, then return those words in sorted order.",
+  "strategy": "Parse each group recursively. Adjacent operands form a Cartesian product of prefixes and choices; commas merge finished alternatives into a union.",
+  "phases": [
+    "start",
+    "letters",
+    "group",
+    "comma",
+    "return",
+    "done"
+  ],
+  "phasePurposes": {
+    "start": "Enter a group with an empty union and the empty-word prefix.",
+    "letters": "Append a letter run to every prefix.",
+    "group": "Combine prefixes with every word from a nested group.",
+    "comma": "Finish one alternative and merge it into the union.",
+    "return": "Return the group's words to its parent call.",
+    "done": "Return the distinct words in sorted order."
+  },
+  "edgeCases": [
+    "Repeated alternatives collapse to one word because results are sets.",
+    "Adjacent groups form every prefix-choice combination, not pairwise matches."
+  ],
+  "checks": [],
+  "inputRules": [
+    "Use a JSON string of 1 to 20 characters with lowercase letters, commas and balanced braces."
+  ],
+  "verification": {
+    "status": "not-run",
+    "reason": "Algorithm tests were run by the migration agent; the page itself is not browser-verified."
+  }
+}

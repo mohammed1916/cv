@@ -14,6 +14,7 @@
   ],
   "source": [
     "src/problems/Problem875/index.jsx",
-    "src/problems/Problem875/KokoEatingBananasVisualizer.jsx"
+    "src/problems/Problem875/algorithm.js",
+    "src/problems/Problem875/KokoEatingBananasScene.jsx"
   ]
 }

@@ -102,3 +102,12 @@ export const python = `def verbal_arithmetic(words, result):
         return False
     return search(0, frozenset())`
 const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
+
+// Pseudocode line -> Python line for every line a frame highlights.
+export const pythonLineMap = {
+  [L('weight[c] =')]: P('weight[c] +='),
+  [L('search(0)')]: P('return search(0, frozenset())'),
+  [L('skip it')]: P('d == 0 and c in leading'),
+  [L('digit[letter] = d')]: P('digit[c] = d'),
+  [L('return sum')]: P('return sum('),
+}

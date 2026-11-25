@@ -1,0 +1,32 @@
+{
+  "number": "2333",
+  "title": "Minimum Sum of Squared Difference",
+  "goal": "Minimize the sum of squared differences after at most k1 + k2 unit changes to the first array (and the second).",
+  "strategy": "Binary search the smallest threshold t whose cost (the excess above t) fits the budget, cap every difference at t, then spend the leftover operations one at a time.",
+  "phases": [
+    "setup",
+    "search",
+    "cap",
+    "reduce",
+    "done"
+  ],
+  "phasePurposes": {
+    "setup": "Compute the absolute differences and the budget.",
+    "search": "Probe a threshold: is lowering everything above it affordable?",
+    "cap": "Cap every difference at the chosen threshold.",
+    "reduce": "Spend leftover operations on differences equal to the threshold.",
+    "done": "Return the sum of squared final differences."
+  },
+  "edgeCases": [
+    "If the budget covers every difference, the answer is zero.",
+    "If no operations are available, the answer is the sum of squared original differences."
+  ],
+  "checks": [],
+  "inputRules": [
+    "Use two arrays of the same length from 1 to 30 (visual limit), values 0 to 100000, and budgets from 0 to 1000000000."
+  ],
+  "verification": {
+    "status": "not-run",
+    "reason": "Algorithm tests were run by the migration agent; the page itself is not browser-verified."
+  }
+}

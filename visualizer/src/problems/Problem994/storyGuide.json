@@ -25,6 +25,7 @@
   ],
   "source": [
     "src/problems/Problem994/index.jsx",
-    "src/problems/Problem994/RottingOrangesVisualizer.jsx"
+    "src/problems/Problem994/algorithm.js",
+    "src/problems/Problem994/RottingOrangesScene.jsx"
   ]
 }
