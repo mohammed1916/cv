@@ -21,6 +21,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem335/index.jsx",
-    "src/problems/Problem335/SelfCrossingVisualizer.jsx"
+    "src/problems/Problem335/SelfCrossingScene.jsx",
+    "src/problems/Problem335/algorithm.js"
   ]
 }

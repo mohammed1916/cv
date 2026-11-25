@@ -19,6 +19,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem336/index.jsx",
-    "src/problems/Problem336/PalindromePairsVisualizer.jsx"
+    "src/problems/Problem336/PalindromePairsScene.jsx",
+    "src/problems/Problem336/algorithm.js"
   ]
 }

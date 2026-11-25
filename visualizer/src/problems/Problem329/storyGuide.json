@@ -17,6 +17,6 @@
   ],
   "source": [
     "src/problems/Problem329/index.jsx",
-    "src/problems/Problem329/LongestIncreasingPathVisualizer.jsx"
+    "src/problems/Problem329/LongestIncreasingPathScene.jsx"
   ]
 }

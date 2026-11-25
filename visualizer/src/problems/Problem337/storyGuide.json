@@ -21,6 +21,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem337/index.jsx",
-    "src/problems/Problem337/HouseRobberIIIVisualizer.jsx"
+    "src/problems/Problem337/HouseRobberIIIScene.jsx",
+    "src/problems/Problem337/algorithm.js"
   ]
 }

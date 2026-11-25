@@ -16,6 +16,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem338/index.jsx",
-    "src/problems/Problem338/CountingBitsVisualizer.jsx"
+    "src/problems/Problem338/CountingBitsScene.jsx",
+    "src/problems/Problem338/algorithm.js"
   ]
 }

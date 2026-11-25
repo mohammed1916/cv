@@ -18,6 +18,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem339/index.jsx",
-    "src/problems/Problem339/NestedListWeightSumVisualizer.jsx"
+    "src/problems/Problem339/NestedListWeightSumScene.jsx",
+    "src/problems/Problem339/algorithm.js"
   ]
 }

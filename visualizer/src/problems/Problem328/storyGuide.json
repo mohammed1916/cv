@@ -21,6 +21,6 @@
   ],
   "source": [
     "src/problems/Problem328/index.jsx",
-    "src/problems/Problem328/OddEvenLinkedListVisualizer.jsx"
+    "src/problems/Problem328/OddEvenLinkedListScene.jsx"
   ]
 }

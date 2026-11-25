@@ -21,6 +21,6 @@
   ],
   "source": [
     "src/problems/Problem326/index.jsx",
-    "src/problems/Problem326/PowerofThreeVisualizer.jsx"
+    "src/problems/Problem326/PowerofThreeScene.jsx"
   ]
 }
