@@ -5,7 +5,10 @@
   "strategy": "Find all combinations of factors of a number.",
   "phases": [
     "init",
-    "process",
+    "try",
+    "skip",
+    "found",
+    "descend",
     "done"
   ],
   "phasePurposes": {},
@@ -14,10 +17,11 @@
   ],
   "checks": [],
   "inputRules": [
-    "input must be an array"
+    "n must be a positive integer (visual cap 1,000,000)"
   ],
   "source": [
     "src/problems/Problem254/index.jsx",
-    "src/problems/Problem254/Problem254Visualizer.jsx"
+    "src/problems/Problem254/algorithm.js",
+    "src/problems/Problem254/FactorCombinationsScene.jsx"
   ]
 }

@@ -4,15 +4,14 @@
   "goal": "Solve Binary Tree Paths: Generate all root-to-leaf paths in a binary tree.",
   "strategy": "Generate all root-to-leaf paths in a binary tree.",
   "phases": [
-    "done",
     "init",
-    "null",
     "visit",
     "leaf",
     "branch",
     "no-left",
     "no-right",
-    "backtrack"
+    "backtrack",
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [],
@@ -22,9 +21,12 @@
       "outcome": "return"
     }
   ],
-  "inputRules": [],
+  "inputRules": [
+    "heap-slot array: children of slot i sit at 2i+1 and 2i+2, null marks an absent node"
+  ],
   "source": [
     "src/problems/Problem257/index.jsx",
-    "src/problems/Problem257/BinaryTreePathsVisualizer.jsx"
+    "src/problems/Problem257/algorithm.js",
+    "src/problems/Problem257/BinaryTreePathsScene.jsx"
   ]
 }

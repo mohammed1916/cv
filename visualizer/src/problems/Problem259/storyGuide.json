@@ -5,7 +5,10 @@
   "strategy": "Count triplets with sum smaller than target.",
   "phases": [
     "init",
-    "process",
+    "fix",
+    "test",
+    "count",
+    "move",
     "done"
   ],
   "phasePurposes": {},
@@ -14,10 +17,11 @@
   ],
   "checks": [],
   "inputRules": [
-    "input must be an array"
+    "input is [nums, target] with integer values (visual cap 60 values)"
   ],
   "source": [
     "src/problems/Problem259/index.jsx",
-    "src/problems/Problem259/Problem259Visualizer.jsx"
+    "src/problems/Problem259/algorithm.js",
+    "src/problems/Problem259/ThreeSumSmallerScene.jsx"
   ]
 }

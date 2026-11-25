@@ -5,7 +5,9 @@
   "strategy": "Keep summing digits until single digit.",
   "phases": [
     "init",
-    "process",
+    "check",
+    "sum",
+    "replace",
     "done"
   ],
   "phasePurposes": {},
@@ -14,10 +16,11 @@
   ],
   "checks": [],
   "inputRules": [
-    "input must be an array"
+    "num must be an integer from 0 to 2^31 - 1"
   ],
   "source": [
     "src/problems/Problem258/index.jsx",
-    "src/problems/Problem258/Problem258Visualizer.jsx"
+    "src/problems/Problem258/algorithm.js",
+    "src/problems/Problem258/DigitSumScene.jsx"
   ]
 }

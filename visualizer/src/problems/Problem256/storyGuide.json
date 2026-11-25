@@ -4,9 +4,10 @@
   "goal": "Solve Paint House: Minimize cost to paint n houses with 3 colors.",
   "strategy": "Minimize cost to paint n houses with 3 colors.",
   "phases": [
-    "done",
     "init",
-    "process"
+    "choose",
+    "commit",
+    "done"
   ],
   "phasePurposes": {},
   "edgeCases": [
@@ -14,10 +15,11 @@
   ],
   "checks": [],
   "inputRules": [
-    "input must be an array"
+    "costs must be an array of [red, blue, green] rows of numbers"
   ],
   "source": [
     "src/problems/Problem256/index.jsx",
-    "src/problems/Problem256/Problem256Visualizer.jsx"
+    "src/problems/Problem256/algorithm.js",
+    "src/problems/Problem256/PaintHouseScene.jsx"
   ]
 }
