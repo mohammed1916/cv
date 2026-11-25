@@ -1,62 +1,123 @@
+// Reorder the list as front, back, front, back ... The solver splits the list at its middle with
+// slow and fast pointers, reverses the second half, then weaves the two halves together.
+
 export const phases = [
-  { id: 'start', label: 'Start', description: 'Read the values in their original order. The output will alternate between the front and the back.' },
-  { id: 'split', label: 'Find middle', description: 'A fast pointer moves two places for every one place of a slow pointer; the slow pointer marks where the first half ends.' },
-  { id: 'reverse', label: 'Reverse second half', description: 'Reverse the second half so its last value is the first to be woven in.' },
-  { id: 'weave', label: 'Weave halves', description: 'Take one value from the front half, then one from the reversed back half, until both are used.' },
+  { id: 'start', label: 'Start', description: 'Read the values in their original order. The output alternates between the front and the back.' },
+  { id: 'find_mid', label: 'Find middle', description: 'A fast pointer moves two places for every one place of a slow pointer. Slow marks where the first half ends.' },
+  { id: 'split', label: 'Split', description: 'The first half ends at the slow pointer; everything after it is the second half.' },
+  { id: 'reverse', label: 'Reverse second half', description: 'Reverse the second half one value at a time, so its last value becomes the first one woven in.' },
+  { id: 'weave', label: 'Weave halves', description: 'Take one value from the front half, then one from the reversed second half, until both are used.' },
   { id: 'done', label: 'Complete', description: 'The woven sequence is the reordered list.' },
 ]
 
-export function parseInput(text) {
-  const values = JSON.parse(text)
-  if (!Array.isArray(values) || values.length < 1 || values.length > 20 || !values.every(v => Number.isInteger(v) && Math.abs(v) <= 99)) throw new Error('Use a JSON list of 1 to 20 integers from -99 to 99.')
-  return values
+// This view accepts 0 to 20 integers from -99 to 99. These are visual limits, not the
+// problem's official constraints; the solver itself does not depend on them.
+const MAX_VALUES = 20
+const MAX_ABS = 99
+
+export function parseInput(input) {
+  let values = input
+  if (typeof input === 'string') {
+    try {
+      values = JSON.parse(input)
+    } catch {
+      throw new Error('Enter a JSON list of integers, for example [1, 2, 3, 4].')
+    }
+  }
+  if (!Array.isArray(values)) throw new Error('The input must be a JSON list.')
+  if (values.length > MAX_VALUES) throw new Error(`This view shows up to ${MAX_VALUES} values.`)
+  if (!values.every(v => Number.isInteger(v) && Math.abs(v) <= MAX_ABS)) {
+    throw new Error(`Each value must be an integer from -${MAX_ABS} to ${MAX_ABS} in this view.`)
+  }
+  return [...values]
 }
 
 export function buildTrace(values) {
   const n = values.length
+  const frames = []
+  const frame = fields => frames.push({ n, slow: -1, fast: -1, split: null, firstHalf: null, second: null, reversing: null, result: [], ...fields })
+
+  frame({ phase: 'start', activeLine: 2, message: `The list has ${n} value${n === 1 ? '' : 's'}.` })
+  if (n === 0) {
+    frame({ phase: 'done', activeLine: 3, message: 'The list is empty, so the result is empty.' })
+    return { input: values, result: [], frames }
+  }
+
   let slow = 0
-  let fast = 0
-  const snap = (extra = {}) => ({ n, slow, fast, ...extra })
-  const frames = [{ phase: 'start', activeLine: L('split = '), pythonLine: P('split = '), snapshot: snap(), message: `The list has ${n} value${n === 1 ? '' : 's'}.` }]
-  while (fast + 2 < n) {
+  let fast = 1
+  frame({ phase: 'find_mid', activeLine: 4, slow, fast, message: 'Start slow at index 0 and fast at index 1.' })
+  while (fast < n && fast + 1 < n) {
     slow += 1
     fast += 2
-    frames.push({ phase: 'split', activeLine: L('fast and slow'), pythonLine: P('split = '), snapshot: snap(), message: `Slow moves to index ${slow} while fast moves to index ${fast}.` })
+    frame({ phase: 'find_mid', activeLine: 6, slow, fast, message: `Slow moves to index ${slow}; fast moves to index ${fast}.` })
   }
+
   const split = slow + 1
-  frames.push({ phase: 'split', activeLine: L('fast and slow'), pythonLine: P('split = '), snapshot: snap({ split }), message: `The pointers stop with the first half holding ${split} value${split === 1 ? '' : 's'}; the rest form the second half.` })
-  const second = values.slice(split).reverse()
-  frames.push({ phase: 'reverse', activeLine: L('second = reverse'), pythonLine: P('second = values[split:]'), snapshot: snap({ split, second: [...second] }), message: `Reverse the second half to get ${second.join(', ') || 'nothing'}.` })
+  const firstHalf = values.slice(0, split)
+  frame({ phase: 'split', activeLine: 7, slow, fast, split, firstHalf: [...firstHalf], second: [],
+    message: `The first half is ${firstHalf.length} value${firstHalf.length === 1 ? '' : 's'}; the second half has ${n - split}.` })
+
+  const rawSecond = values.slice(split)
+  const reversed = []
+  if (rawSecond.length === 0) {
+    frame({ phase: 'reverse', activeLine: 8, split, firstHalf: [...firstHalf], second: [], reversing: [],
+      message: 'The second half is empty, so there is nothing to reverse.' })
+  }
+  for (let k = rawSecond.length - 1; k >= 0; k--) {
+    reversed.push(rawSecond[k])
+    frame({ phase: 'reverse', activeLine: 8, split, firstHalf: [...firstHalf], second: [], reversing: [...reversed],
+      message: `Reversing: take ${rawSecond[k]} from the end, so the reversed part is [${reversed.join(', ')}].` })
+  }
+
   const result = []
   for (let i = 0; i < split; i++) {
     result.push(values[i])
-    if (i < second.length) result.push(second[i])
-    frames.push({ phase: 'weave', activeLine: L('append values[i]'), pythonLine: P('result.append(values[i])'), snapshot: snap({ split, second: [...second], step: i, result: [...result] }), message: `Take ${values[i]} from the front${i < second.length ? ` and ${second[i]} from the back` : ''}.` })
+    frame({ phase: 'weave', activeLine: 11, split, firstHalf: [...firstHalf], second: [...reversed], step: i, result: [...result],
+      message: `Append ${values[i]} from the front.` })
+    if (i < reversed.length) {
+      result.push(reversed[i])
+      frame({ phase: 'weave', activeLine: 12, split, firstHalf: [...firstHalf], second: [...reversed], step: i, result: [...result],
+        message: `Append ${reversed[i]} from the reversed back.` })
+    }
   }
-  frames.push({ phase: 'done', activeLine: L('return result'), pythonLine: P('return result'), snapshot: snap({ split, second: [...second], result: [...result] }), message: `Reordered list: ${result.join(', ')}.` })
+
+  frame({ phase: 'done', activeLine: 13, split, firstHalf: [...firstHalf], second: [...reversed], result: [...result],
+    message: `Reordered list: ${result.join(', ')}.` })
   return { input: values, result, frames }
 }
 
-export const code = `reorder list (values):
-  n = number of values
-  split = (n + 1) / 2 found with fast and slow pointers
-  second = reverse of values from split to the end
-  result = empty list
-  for i from 0 to split-1:
-    append values[i] to result
-    if i < length of second: append second[i] to result
-  return result`.split('\n').map((text, index) => ({ line: index + 1, text }))
-const L = s => code.findIndex(c => c.text.includes(s)) + 1
+export const code = [
+  'FUNCTION reorderList(values)',
+  '  n ← number of values',
+  '  IF n = 0 THEN RETURN []',
+  '  slow ← 0; fast ← 1',
+  '  WHILE fast < n AND fast + 1 < n',
+  '    slow ← slow + 1; fast ← fast + 2',
+  '  split ← slow + 1',
+  '  second ← reverse of values[split..n-1]',
+  '  result ← empty list',
+  '  FOR i FROM 0 TO split - 1',
+  '    APPEND values[i] TO result',
+  '    IF i < length(second) THEN APPEND second[i] TO result',
+  '  RETURN result',
+]
+// Note: frames highlight line 8 while reversing; line 11 and 12 while weaving; line 13 when done.
 
 export const python = `def reorder_list(values):
     n = len(values)
-    split = (n + 1) // 2
+    if n == 0:
+        return []
+    slow, fast = 0, 1
+    while fast < n and fast + 1 < n:
+        slow += 1
+        fast += 2
+    split = slow + 1
     second = values[split:][::-1]
     result = []
     for i in range(split):
         result.append(values[i])
         if i < len(second):
             result.append(second[i])
-    return result
-`
-const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
+    return result`
+
+export const pythonLineMap = { 1: 1, 2: 2, 3: 3, 4: 5, 5: 6, 6: 7, 7: 9, 8: 10, 9: 11, 10: 12, 11: 13, 12: 15, 13: 16 }

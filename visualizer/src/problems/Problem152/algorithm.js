@@ -1,25 +1,42 @@
+// Track the largest and smallest product that ends at each index. A negative value
+// swaps their roles, so both must be kept.
 export const phases = [
   { id: 'start', label: 'Start', description: 'The first value is the only subarray so far, so the running maximum, minimum and answer all start there.' },
   { id: 'candidates', label: 'Compute candidates', description: 'Extend the largest and smallest products ending at the previous index by the current value.' },
-  { id: 'update', label: 'Update max and min', description: 'Keep the largest and smallest candidates; a negative value swaps their roles.' },
+  { id: 'update', label: 'Update max and min', description: 'Keep the largest and smallest candidates. A negative value makes the smallest one the new largest.' },
   { id: 'record', label: 'Record answer', description: 'The answer is the larger of the old best and the new running maximum.' },
   { id: 'done', label: 'Complete', description: 'Return the largest product over all contiguous subarrays.' },
 ]
 
+// Official constraints: 1 <= length <= 2 * 10^4 and -10 <= value <= 10.
+// Visual limit (not a solver limit): the scene draws up to 40 values.
+const OFFICIAL_MAX_LENGTH = 20000
+const VISUAL_LIMIT = 40
+
 export function parseInput(text) {
-  const nums = JSON.parse(text)
-  if (!Array.isArray(nums) || nums.length < 1 || nums.length > 200 || !nums.every(v => Number.isInteger(v) && Math.abs(v) <= 10)) throw new Error('Enter a JSON array of 1 to 200 integers from -10 to 10.')
-  return { nums: nums.map(v => v + 0) }
+  let nums
+  try {
+    nums = JSON.parse(String(text ?? ''))
+  } catch {
+    throw new Error('Enter a JSON array of integers, for example [2,3,-2,4].')
+  }
+  if (!Array.isArray(nums) || nums.length < 1) throw new Error('Enter a non-empty JSON array of integers.')
+  if (nums.length > OFFICIAL_MAX_LENGTH) throw new Error('The array may have at most 20000 values.')
+  if (!nums.every(v => Number.isInteger(v) && v >= -10 && v <= 10)) throw new Error('Every value must be an integer from -10 to 10.')
+  if (nums.length > VISUAL_LIMIT) throw new Error(`Visual limit: the scene draws at most ${VISUAL_LIMIT} values.`)
+  return nums.map(v => v + 0)
 }
 
-export const code = `max product subarray (nums):
-  cur_max = cur_min = best = nums[0]
-  for each num after the first:
-    candidates = (num, cur_max*num, cur_min*num)
-    cur_max = max(candidates)
-    cur_min = min(candidates)
-    best = max(best, cur_max)
-  return best`.split('\n').map((text, index) => ({ line: index + 1, text }))
+export const code = [
+  'FUNCTION maxProduct(nums)',
+  '  curMax ← curMin ← best ← nums[0]',
+  '  FOR EACH num IN nums[1..]',
+  '    candidates ← (num, curMax × num, curMin × num)',
+  '    curMax ← max(candidates)',
+  '    curMin ← min(candidates)',
+  '    best ← max(best, curMax)',
+  '  RETURN best',
+]
 
 export const python = `def max_product(nums):
     cur_max = cur_min = best = nums[0]
@@ -28,27 +45,31 @@ export const python = `def max_product(nums):
         cur_max = max(candidates)
         cur_min = min(candidates)
         best = max(best, cur_max)
-    return best
-`
+    return best`
 
-const LINE = { start: 2, candidates: 4, update: 5, record: 7, done: 8 }
+// Pseudocode line -> Python line. The two listings have the same shape, so the map is direct.
+export const pythonLineMap = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8 }
 
-export function buildTrace({ nums }) {
+export function buildTrace(nums) {
   let curMax = nums[0]
   let curMin = nums[0]
   let best = nums[0]
-  const snap = (index, num, candidates) => ({ index, num, candidates, curMax, curMin, best })
-  const frames = [{ phase: 'start', activeLine: LINE.start, pythonLine: LINE.start, snapshot: snap(0, nums[0], null), message: `Start with ${nums[0]} as the running maximum, minimum and answer.` }]
+  const frames = []
+  const push = fields => frames.push({ curMax, curMin, best, num: null, index: null, candidates: null, ...fields })
+
+  push({ phase: 'start', activeLine: 2, index: 0, num: nums[0], message: `Start with ${nums[0]} as the running maximum, minimum and answer.` })
   for (let i = 1; i < nums.length; i++) {
     const num = nums[i]
     const candidates = [num, curMax * num, curMin * num]
-    frames.push({ phase: 'candidates', activeLine: LINE.candidates, pythonLine: LINE.candidates, snapshot: snap(i, num, candidates), message: `Value ${num}: candidates are ${candidates.join(', ')}.` })
-    curMax = Math.max(...candidates) + 0
-    curMin = Math.min(...candidates) + 0
-    frames.push({ phase: 'update', activeLine: LINE.update, pythonLine: LINE.update, snapshot: snap(i, num, candidates), message: num < 0 ? `A negative value swaps the roles: max is now ${curMax}, min is now ${curMin}.` : `Max is now ${curMax} and min is now ${curMin}.` })
+    push({ phase: 'candidates', activeLine: 4, index: i, num, candidates, message: `Value ${num}: candidates are ${candidates.join(', ')}.` })
+    const nextMax = Math.max(...candidates) + 0
+    const nextMin = Math.min(...candidates) + 0
+    curMax = nextMax
+    curMin = nextMin
+    push({ phase: 'update', activeLine: 5, index: i, num, candidates, message: num < 0 ? `A negative value swaps the roles: max is now ${curMax}, min is now ${curMin}.` : `Max is now ${curMax} and min is now ${curMin}.` })
     best = Math.max(best, curMax) + 0
-    frames.push({ phase: 'record', activeLine: LINE.record, pythonLine: LINE.record, snapshot: snap(i, num, candidates), message: `Best product so far: ${best}.` })
+    push({ phase: 'record', activeLine: 7, index: i, num, candidates, message: `Best product so far: ${best}.` })
   }
-  frames.push({ phase: 'done', activeLine: LINE.done, pythonLine: LINE.done, snapshot: snap(null, null, null), message: `Maximum product: ${best}.` })
-  return { input: { nums }, result: best + 0, frames }
+  push({ phase: 'done', activeLine: 8, index: null, num: null, message: `Maximum product: ${best}.` })
+  return { input: nums, result: best + 0, frames }
 }

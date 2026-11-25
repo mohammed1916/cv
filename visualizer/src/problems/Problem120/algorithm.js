@@ -1,255 +1,128 @@
-export const TRIANGLE_CODE = [
-  "def minimumTotal(triangle):",
-  "    if not triangle: return 0",
-  "    dp = triangle[-1][:]",
-  "    for i in range(len(triangle) - 2, -1, -1):",
-  "        for j in range(len(triangle[i])):",
-  "            dp[j] = triangle[i][j] + min(dp[j], dp[j + 1])",
-  "    return dp[0]",
-];
+// Bottom-up dynamic programming over a triangle, using one 1D array that is
+// overwritten row by row: dp[j] holds the cheapest path sum from the current row's cell j down to the base.
 
-export function parseTriangleInput(input) {
-  let parsed;
-  if (typeof input === "string") {
-    const trimmed = input.trim();
-    if (!trimmed) throw new Error("Input cannot be empty");
+export const phases = [
+  { id: 'init', label: 'Base row', description: 'Copy the bottom row into dp: a bottom cell\'s cheapest sum is its own value.' },
+  { id: 'compare', label: 'Compare children', description: 'For cell (i, j), compare the two adjacent children in row i+1, dp[j] and dp[j+1].' },
+  { id: 'update', label: 'Relax cell', description: 'Store triangle[i][j] plus the smaller child into dp[j].' },
+  { id: 'done', label: 'Answer', description: 'dp[0] is the minimum path sum from the top to the bottom.' },
+]
+
+// Official constraints: 1 <= rows <= 200, row r has r+1 integers, each in [-10^4, 10^4].
+const MAX_ROWS = 200
+const MAX_ABS = 10000
+
+export function parseInput(input) {
+  let rows = input
+  if (typeof input === 'string') {
+    const trimmed = input.trim()
+    if (!trimmed) throw new Error('Enter the triangle as a JSON array of rows.')
     try {
-      parsed = JSON.parse(trimmed);
+      rows = JSON.parse(trimmed)
     } catch {
-      throw new Error("Invalid JSON format for triangle");
-    }
-  } else {
-    parsed = input;
-  }
-
-  if (!Array.isArray(parsed)) {
-    throw new Error("Triangle must be an array of rows");
-  }
-
-  if (parsed.length === 0) {
-    return [];
-  }
-
-  if (parsed.length > 30) {
-    throw new Error("Triangle height exceeds limit (max 30 rows)");
-  }
-
-  for (let r = 0; r < parsed.length; r++) {
-    const row = parsed[r];
-    if (!Array.isArray(row)) {
-      throw new Error(`Row ${r} must be an array`);
-    }
-    if (row.length !== r + 1) {
-      throw new Error(
-        `Row ${r} must contain exactly ${r + 1} elements (got ${row.length})`,
-      );
-    }
-    for (let c = 0; c < row.length; c++) {
-      const val = row[c];
-      if (typeof val !== "number" || !Number.isInteger(val)) {
-        throw new Error(`Invalid integer at row ${r}, col ${c}`);
-      }
-      if (val < -100000 || val > 100000) {
-        throw new Error(
-          `Value ${val} out of reasonable range [-100000, 100000]`,
-        );
-      }
+      throw new Error('The triangle must be valid JSON, for example [[2],[3,4]].')
     }
   }
-
-  return parsed;
+  if (!Array.isArray(rows)) throw new Error('The triangle must be an array of rows.')
+  if (rows.length < 1) throw new Error('The triangle needs at least one row.')
+  if (rows.length > MAX_ROWS) throw new Error(`The triangle has at most ${MAX_ROWS} rows.`)
+  rows.forEach((row, r) => {
+    if (!Array.isArray(row)) throw new Error(`Row ${r} must be an array.`)
+    if (row.length !== r + 1) throw new Error(`Row ${r} must contain exactly ${r + 1} values.`)
+    row.forEach((value, c) => {
+      if (!Number.isInteger(value)) throw new Error(`Value at row ${r}, column ${c} must be an integer.`)
+      if (Math.abs(value) > MAX_ABS) throw new Error(`Value at row ${r}, column ${c} must be between -10000 and 10000.`)
+    })
+  })
+  return rows.map(row => [...row])
 }
 
-export function buildTriangleStory(input) {
-  const triangle = parseTriangleInput(input);
-  const n = triangle.length;
+export function buildTrace(triangle) {
+  const n = triangle.length
+  const frames = []
 
-  if (n === 0) {
-    return {
-      triangle: [],
-      minTotal: 0,
-      bestPath: [],
-      frames: [
-        {
-          activeLine: 2,
-          phase: "done",
-          currentRow: -1,
-          currentCol: -1,
-          dp: [],
-          chosenBelow: null,
-          highlightRoute: [],
-          message: "Empty triangle: minimum total is 0.",
-          explanation: "With no elements, the total path sum is 0.",
-        },
-      ],
-    };
-  }
-
-  // Precompute optimal choices for full path reconstruction
-  // nextChoice[r][c] = c or c+1
-  // minCost[r][c] = minimum sum from (r, c) to bottom
-  const minCost = triangle.map((row) => [...row]);
-  const nextChoice = Array.from({ length: n }, (_, r) =>
-    new Array(r + 1).fill(-1),
-  );
-
+  // Choice table for reconstructing one optimal route after the DP finishes.
+  const best = triangle.map(row => [...row])
+  const nextCol = triangle.map((row, r) => new Array(row.length).fill(0))
   for (let r = n - 2; r >= 0; r--) {
     for (let c = 0; c <= r; c++) {
-      if (minCost[r + 1][c] <= minCost[r + 1][c + 1]) {
-        minCost[r][c] += minCost[r + 1][c];
-        nextChoice[r][c] = c;
-      } else {
-        minCost[r][c] += minCost[r + 1][c + 1];
-        nextChoice[r][c] = c + 1;
-      }
+      const left = best[r + 1][c]
+      const right = best[r + 1][c + 1]
+      nextCol[r][c] = left <= right ? c : c + 1
+      best[r][c] = triangle[r][c] + Math.min(left, right)
     }
   }
-
-  const bestPath = [{ row: 0, col: 0 }];
-  let currCol = 0;
-  for (let r = 0; r < n - 1; r++) {
-    currCol = nextChoice[r][currCol];
-    bestPath.push({ row: r + 1, col: currCol });
+  const route = [{ row: 0, col: 0 }]
+  for (let r = 0, c = 0; r < n - 1; r++) {
+    c = nextCol[r][c]
+    route.push({ row: r + 1, col: c })
   }
+  const minTotal = best[0][0]
 
-  const frames = [];
-
-  // Frame 1: Init bottom row in dp
-  let dp = [...triangle[n - 1]];
+  const dp = [...triangle[n - 1]]
   frames.push({
-    activeLine: 3,
-    phase: "init",
-    currentRow: n - 1,
-    currentCol: -1,
-    dp: [...dp],
-    comparing: null,
-    highlightRoute: [],
-    message: `Initialize DP with the bottom row: [${dp.join(", ")}].`,
-    explanation: `At the bottom level (row ${n - 1}), the path cost from each node to the bottom is just the node's own value.`,
-  });
+    phase: 'init', activeLine: 3, currentRow: n - 1, currentCol: -1, dp: [...dp], comparing: null, highlightRoute: [],
+    message: `Copy the bottom row into dp: [${dp.join(', ')}].`,
+    explanation: `At the bottom row (row ${n - 1}) each cell's cheapest path is just its own value.`,
+  })
 
-  // If single row, jump directly to return
-  if (n === 1) {
-    frames.push({
-      activeLine: 7,
-      phase: "done",
-      currentRow: 0,
-      currentCol: 0,
-      dp: [...dp],
-      comparing: null,
-      highlightRoute: bestPath,
-      message: `Minimum path sum is ${dp[0]}.`,
-      explanation: `Single element triangle: the path is just [${triangle[0][0]}].`,
-    });
-    return { triangle, minTotal: dp[0], bestPath, frames };
-  }
-
-  // Bottom-up iteration
   for (let i = n - 2; i >= 0; i--) {
     for (let j = 0; j <= i; j++) {
-      const leftChildVal = dp[j];
-      const rightChildVal = dp[j + 1];
-      const chosenOffset = leftChildVal <= rightChildVal ? 0 : 1;
-      const minChildVal = Math.min(leftChildVal, rightChildVal);
-      const cellVal = triangle[i][j];
-
-      // Frame: comparing the two options below
+      const left = dp[j]
+      const right = dp[j + 1]
+      const chosen = left <= right ? 0 : 1
+      const comparing = {
+        row: i, col: j,
+        left: { row: i + 1, col: j, val: left },
+        right: { row: i + 1, col: j + 1, val: right },
+        chosen,
+      }
       frames.push({
-        activeLine: 5,
-        phase: "compare",
-        currentRow: i,
-        currentCol: j,
-        dp: [...dp],
-        comparing: {
-          row: i,
-          col: j,
-          left: { row: i + 1, col: j, val: leftChildVal },
-          right: { row: i + 1, col: j + 1, val: rightChildVal },
-          chosen: chosenOffset,
-        },
-        highlightRoute: [],
-        message: `Row ${i}, Col ${j} (${cellVal}): compare children below dp[${j}]=${leftChildVal} and dp[${j + 1}]=${rightChildVal}.`,
-        explanation: `From (${i}, ${j}), adjacent options in the row below are index ${j} (cost ${leftChildVal}) and index ${j + 1} (cost ${rightChildVal}). Min is ${minChildVal}.`,
-      });
-
-      // Update dp[j]
-      dp[j] = cellVal + minChildVal;
-
-      // Frame: update dp[j]
+        phase: 'compare', activeLine: 6, currentRow: i, currentCol: j, dp: [...dp], comparing, highlightRoute: [],
+        message: `Cell (${i}, ${j}) compares dp[${j}] = ${left} with dp[${j + 1}] = ${right}.`,
+        explanation: `The two children of (${i}, ${j}) are (${i + 1}, ${j}) and (${i + 1}, ${j + 1}). The smaller one is ${Math.min(left, right)}.`,
+      })
+      dp[j] = triangle[i][j] + Math.min(left, right)
       frames.push({
-        activeLine: 6,
-        phase: "update",
-        currentRow: i,
-        currentCol: j,
-        dp: [...dp],
-        comparing: {
-          row: i,
-          col: j,
-          left: { row: i + 1, col: j, val: leftChildVal },
-          right: { row: i + 1, col: j + 1, val: rightChildVal },
-          chosen: chosenOffset,
-        },
-        highlightRoute: [],
-        message: `dp[${j}] = ${cellVal} + min(${leftChildVal}, ${rightChildVal}) = ${dp[j]}.`,
-        explanation: `Minimum sum starting from (${i}, ${j}) down to the base is ${dp[j]}.`,
-      });
+        phase: 'update', activeLine: 6, currentRow: i, currentCol: j, dp: [...dp], comparing, highlightRoute: [],
+        message: `dp[${j}] = ${triangle[i][j]} + min(${left}, ${right}) = ${dp[j]}.`,
+        explanation: `The cheapest path from (${i}, ${j}) to the bottom costs ${dp[j]}.`,
+      })
     }
   }
 
-  // Final return
   frames.push({
-    activeLine: 7,
-    phase: "done",
-    currentRow: 0,
-    currentCol: 0,
-    dp: [...dp],
-    comparing: null,
-    highlightRoute: bestPath,
-    message: `Done! Minimum total path sum is dp[0] = ${dp[0]}.`,
-    explanation: `The full minimal path is ${bestPath.map((p) => triangle[p.row][p.col]).join(" → ")} with sum ${dp[0]}.`,
-  });
-
-  return {
-    triangle,
-    minTotal: dp[0],
-    bestPath,
-    frames,
-  };
-}
-
-const MAX_ROWS = 30
-
-// Accepts a bare triangle array (registry shape), {"triangle": [...]} JSON, or the same as parsed values.
-export function parseInput(text) {
-  let data = text
-  if (typeof text === "string") {
-    try { data = JSON.parse(text.trim()) } catch { throw new Error('Input must be JSON: a triangle like [[2],[3,4],[6,5,7]] or {"triangle": [[2],[3,4],[6,5,7]]}.') }
-  }
-  const rows = Array.isArray(data) ? data : data && typeof data === "object" ? data.triangle : undefined
-  if (!Array.isArray(rows)) throw new Error('Input must be a triangle array or an object with a "triangle" array.')
-  if (rows.length < 1 || rows.length > MAX_ROWS) throw new Error(`Use between 1 and ${MAX_ROWS} rows for this trace.`)
-  rows.forEach((row, r) => {
-    if (!Array.isArray(row) || row.length !== r + 1) throw new Error(`Row ${r} must have exactly ${r + 1} entries.`)
-    for (const v of row) if (!Number.isInteger(v) || Math.abs(v) > 10000) throw new Error("Values must be integers between -10000 and 10000.")
+    phase: 'done', activeLine: 7, currentRow: 0, currentCol: 0, dp: [...dp], comparing: null, highlightRoute: route,
+    message: `Minimum path sum is ${dp[0]}.`,
+    explanation: `The highlighted route is one path that achieves this minimum.`,
   })
-  return { triangle: rows }
+
+  return { input: triangle, result: dp[0], frames, bestPath: route, minTotal }
 }
 
-// Frames come from the scene's story builder, so every field the scene reads is present.
-export function buildTrace(input) {
-  const story = buildTriangleStory(input.triangle)
-  return { ...story, input, result: story.minTotal }
+// Compatibility wrapper used by the narrative tests.
+export function buildTriangleStory(input) {
+  const run = buildTrace(parseInput(input))
+  return { triangle: run.input, minTotal: run.result, bestPath: run.bestPath, frames: run.frames }
 }
 
-export const code = TRIANGLE_CODE.map((text, index) => ({ line: index + 1, text }))
+export const code = [
+  'FUNCTION minimumTotal(triangle)',
+  '  IF triangle is empty THEN RETURN 0',
+  '  dp ← copy of the bottom row',
+  '  FOR row FROM the second-last row UP TO the top',
+  '    FOR each column j of row',
+  '      dp[j] ← triangle[row][j] + min(dp[j], dp[j+1])',
+  '  RETURN dp[0]',
+]
 
 export const python = `def minimum_total(triangle):
-    best = list(triangle[-1])
-    for r in range(len(triangle) - 2, -1, -1):
-        for k in range(len(triangle[r])):
-            best[k] = triangle[r][k] + min(best[k], best[k + 1])
-    return best[0]
-`
+    if not triangle:
+        return 0
+    dp = triangle[-1][:]
+    for i in range(len(triangle) - 2, -1, -1):
+        for j in range(len(triangle[i])):
+            dp[j] = triangle[i][j] + min(dp[j], dp[j + 1])
+    return dp[0]`
 
-// Python playback: pseudocode activeLine -> Python line doing the same step.
-export const pythonLineMap = { 2: 2, 3: 2, 5: 4, 6: 5, 7: 6 }
+export const pythonLineMap = { 1: 1, 2: 2, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8 }

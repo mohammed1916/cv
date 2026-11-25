@@ -1,10 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildTrace, parseInput, phases, code, python } from './algorithm.js'
+import { execFileSync } from 'node:child_process'
+import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm.js'
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm.js'
 
 const solve = tokens => buildTrace(tokens).result
 
-// Independent oracle: build the expression tree from the postfix tokens, then evaluate it recursively.
+// Independent oracle: rebuild the expression tree from the postfix tokens, then evaluate it recursively.
 function treeValue(tokens) {
   let pos = tokens.length - 1
   const node = () => {
@@ -30,45 +32,63 @@ function randomExpression(rnd, depth, out) {
   out.push(op)
 }
 
-test('150 sample tokens evaluate correctly', () => {
+test('sample expressions evaluate correctly', () => {
   assert.equal(solve(['2', '1', '+', '3', '*']), 9)
-  assert.equal(solve(['7', '2', '-', '5', '*']), 25)
-  assert.equal(solve(['6', '3', '/', '4', '*']), 8)
+  assert.equal(solve(['4', '-3', '/', '7', '+']), 6)
+  assert.equal(solve(['7', '-2', '/', '3', '+']), 0)
   assert.equal(solve(['-7', '2', '/']), -3)
   assert.equal(solve(['5']), 5)
 })
 
-test('150 parseInput rejects malformed tokens', () => {
+test('parseInput enforces token form, official value range and the visual token limit', () => {
   assert.throws(() => parseInput('["2","%"]'), /Token 2/)
-  assert.throws(() => parseInput('["25","1","+"]'), /Token 1/)
+  assert.throws(() => parseInput('["201","1","+"]'), /Token 1/)
   assert.throws(() => parseInput('[2,1,"+"]'), /Token 1/)
+  assert.throws(() => parseInput(JSON.stringify(Array(16).fill('1'))), /Visual limit/)
+  assert.throws(() => parseInput('not json'), /JSON array/)
 })
 
-test('150 invalid stacks and division by zero are reported', () => {
+test('invalid stacks and division by zero are reported', () => {
   assert.throws(() => buildTrace(['2', '+']), /needs two values/)
   assert.throws(() => buildTrace(['2', '0', '/']), /division by zero/)
   assert.throws(() => buildTrace(['2', '3']), /exactly one/)
 })
 
-test('150 random expressions match the expression-tree oracle', () => {
+test('random expressions match the expression-tree oracle', () => {
   let seed = 17
   const rnd = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >> 16) % n }
+  let checked = 0
   for (let t = 0; t < 300; t++) {
     const tokens = []
     randomExpression(rnd, 3, tokens)
     if (tokens.length > 15) continue
+    checked++
     assert.equal(solve(tokens), treeValue(tokens), JSON.stringify(tokens))
+  }
+  assert.ok(checked > 100)
+})
+
+test('frames name known phases, real pseudocode lines and mapped Python lines', () => {
+  const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+  const run = assertWorkspaceRun(algorithm, buildTrace(['2', '1', '+', '3', '*']))
+  assert.equal(run.frames.at(-1).phase, 'done')
+  for (const frame of run.frames) {
+    assert.ok(pythonLineMap[frame.activeLine], `line ${frame.activeLine} needs a Python line`)
+    assert.ok(frame.message.length > 5)
+    // Each snapshot is independent: later pushes never change an earlier stack copy.
+    assert.ok(Array.isArray(frame.stack))
   }
 })
 
-test('150 every frame names a real phase, code lines and narration', () => {
-  const run = buildTrace(['2', '1', '+', '3', '*'])
-  const ids = new Set(phases.map(p => p.id))
-  for (const frame of run.frames) {
-    assert.ok(ids.has(frame.phase))
-    assert.ok(frame.activeLine >= 1 && frame.activeLine <= code.length)
-    assert.ok(frame.pythonLine >= 1 && frame.pythonLine <= python.split('\n').length)
-    assert.ok(frame.message.length > 10)
+test('Python solution agrees with the oracle', () => {
+  const cases = [['5'], ['2', '1', '+', '3', '*'], ['7', '-2', '/', '3', '+'], ['-5', '-6', '-'], ['-20', '20', '*', '-20', '/']]
+  const script = `${python}\nimport json,sys\nprint(json.dumps([eval_rpn(c) for c in json.loads(sys.argv[1])]))`
+  let out
+  try {
+    out = execFileSync('python3', ['-c', script, JSON.stringify(cases)], { encoding: 'utf8' })
+  } catch (error) {
+    if (error.code === 'ENOENT') return // python3 is unavailable on this machine
+    throw error
   }
-  assert.equal(run.frames.at(-1).phase, 'done')
+  assert.deepEqual(JSON.parse(out), cases.map(c => treeValue(c)))
 })

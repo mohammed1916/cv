@@ -1,97 +1,107 @@
-export const phases = [
-  { id: 'start', label: 'Start', description: 'Check the small cases, where every point lies on some line.' },
-  { id: 'anchor', label: 'Choose anchor', description: 'Fix one point and group the later points by their direction from it.' },
-  { id: 'direction', label: 'Count direction', description: 'Reduce the offset to a canonical direction and add one to its bucket.' },
-  { id: 'best', label: 'Best for anchor', description: 'The largest bucket plus the anchor is the most points on one line through this anchor.' },
-  { id: 'done', label: 'Complete', description: 'Return the largest count found over all anchors.' },
-]
+// For each anchor point, count later points by reduced direction. A bucket with c points plus the anchor gives c + 1.
+// Official constraints: 1 <= points.length <= 300, coordinates in [-10^4, 10^4], points are unique.
+// Visual limit (not a solver limit): at most 30 points, so the plot and the pairwise frames stay readable.
+export const VISUAL_POINT_LIMIT = 30
 
-export function parseInput(text) {
-  const input = JSON.parse(text)
-  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Use an object such as {"points": [[1, 1], [2, 3]]}.')
-  const { points } = input
-  if (!Array.isArray(points) || points.length < 1 || points.length > 30 || !points.every(p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isInteger(v) && Math.abs(v) <= 100))) throw new Error('points is a list of 1 to 30 [x, y] integer pairs with coordinates from -100 to 100.')
-  if (new Set(points.map(p => p.join(','))).size !== points.length) throw new Error('Each point must be distinct in this model.')
-  return { points }
-}
+export const phases = [
+  { id: 'start', label: 'Start', description: 'Any one or two points lie on a common line, so start the best count at min(n, 2).' },
+  { id: 'anchor', label: 'Choose anchor', description: 'Fix one point as the anchor and start an empty direction table for it.' },
+  { id: 'pair', label: 'Pair with a later point', description: 'Look at the offset from the anchor to a later point. Only later points are counted, so each line is counted once.' },
+  { id: 'direction', label: 'Reduce direction', description: 'Divide the offset by the gcd of its parts, then fix the sign, so parallel offsets get the same key.' },
+  { id: 'count', label: 'Count and compare', description: 'Add one to that direction bucket. The anchor plus the bucket is a line with that many points.' },
+  { id: 'done', label: 'Complete', description: 'Return the largest line count found over every anchor.' },
+]
 
 const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b))
 
-export function buildTrace({ points }) {
-  const at = n => ({ activeLine: n, pythonLine: n })
-  const snap = (anchor, other, key, slopes, best) => ({ anchor, other, key, slopes: [...slopes].map(([k, count]) => ({ key: k, count })), best })
-  if (points.length <= 2) {
-    const small = snap(null, null, null, new Map(), points.length)
-    return {
-      input: { points }, result: points.length,
-      frames: [
-        { phase: 'start', ...at(3), snapshot: small, message: `Only ${points.length} point(s), so every point lies on a line.` },
-        { phase: 'done', ...at(4), snapshot: small, message: `Return ${points.length}.` },
-      ],
-    }
-  }
-  let best = 2
-  const frames = [{ phase: 'start', ...at(5), snapshot: snap(null, null, null, new Map(), best), message: 'Any two distinct points define a line, so the best is at least 2.' }]
-  points.forEach(([x1, y1], i) => {
-    const slopes = new Map()
-    frames.push({ phase: 'anchor', ...at(7), snapshot: snap(i, null, null, slopes, best), message: `Anchor ${i} at (${x1}, ${y1}). Group the later points by direction from it.` })
-    points.slice(i + 1).forEach(([x2, y2], offset) => {
-      const other = i + 1 + offset
-      let dx = x2 - x1
-      let dy = y2 - y1
-      const g = gcd(Math.abs(dx), Math.abs(dy))
-      dx /= g
-      dy /= g
-      if (dx < 0 || (dx === 0 && dy < 0)) { dx = -dx; dy = -dy }
-      const key = `${dx},${dy}`
-      slopes.set(key, (slopes.get(key) ?? 0) + 1)
-      frames.push({ phase: 'direction', ...at(14), snapshot: snap(i, other, key, slopes, best), message: `Point ${other} lies in direction ${key} from anchor ${i}. That bucket now holds ${slopes.get(key)}.` })
-    })
-    const top = Math.max(0, ...slopes.values())
-    best = Math.max(best, top + 1)
-    frames.push({ phase: 'best', ...at(15), snapshot: snap(i, null, null, slopes, best), message: `Largest bucket plus the anchor is ${top + 1}. Best so far: ${best}.` })
-  })
-  frames.push({ phase: 'done', ...at(16), snapshot: snap(null, null, null, new Map(), best), message: `Return ${best}.` })
-  return { input: { points }, result: best, frames }
+// Reduced direction of a nonzero offset, with a canonical sign, as a text key such as "2/1".
+export function reduceDirection(dx, dy) {
+  const g = gcd(Math.abs(dx), Math.abs(dy))
+  let x = dx / g
+  let y = dy / g
+  if (x < 0 || (x === 0 && y < 0)) { x = -x; y = -y }
+  return { key: `${x}/${y}`, gcd: g }
 }
 
-const pseudo = [
-  'use gcd from the math library',
-  'max points on line(points):',
-  '  if there are at most two points:',
-  '    return their count',
-  '  best = 2',
-  '  for each anchor index i with point p:',
-  '    slopes = empty map',
-  '    for each later point q after p:',
-  '      dx, dy = q - p',
-  '      g = gcd(|dx|, |dy|)',
-  '      dx, dy = dx / g, dy / g',
-  '      if dx < 0 or (dx == 0 and dy < 0):',
-  '        negate dx and dy',
-  '      slopes[(dx, dy)] += 1',
-  '    best = max(best, largest slopes count + 1)',
-  '  return best',
+export function parseInput(text) {
+  let parsed
+  try {
+    parsed = JSON.parse(String(text ?? ''))
+  } catch {
+    throw new Error('Enter a JSON array of [x, y] pairs, such as [[1,1],[2,2]].')
+  }
+  const points = Array.isArray(parsed) ? parsed : parsed?.points
+  if (!Array.isArray(points) || points.length < 1) throw new Error('points must be a list of at least one [x, y] pair.')
+  if (points.length > VISUAL_POINT_LIMIT) throw new Error(`Visual limit: at most ${VISUAL_POINT_LIMIT} points (the solver itself allows 300).`)
+  if (!points.every(p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isInteger(v) && Math.abs(v) <= 10000))) {
+    throw new Error('Each point must be [x, y] with integer coordinates from -10000 to 10000.')
+  }
+  if (new Set(points.map(p => p.join(','))).size !== points.length) throw new Error('Points must be unique, as the problem requires.')
+  return points
+}
+
+export function buildTrace(points) {
+  const n = points.length
+  const frames = []
+  let best = Math.min(n, 2)
+  const snap = (phase, activeLine, message, extra = {}) => frames.push({
+    phase, activeLine, message, anchor: -1, other: -1, key: null, buckets: [], best, ...extra,
+  })
+
+  snap('start', 2, `Start with best = min(${n}, 2) = ${best}.`)
+  for (let i = 0; i < n; i++) {
+    const [x1, y1] = points[i]
+    const counts = new Map()
+    snap('anchor', 4, `Anchor ${i} at (${x1}, ${y1}) with an empty direction table.`, { anchor: i })
+    for (let j = i + 1; j < n; j++) {
+      const [x2, y2] = points[j]
+      const rawDx = x2 - x1
+      const rawDy = y2 - y1
+      snap('pair', 6, `Offset from anchor ${i} to point ${j}: (${rawDx}, ${rawDy}).`, { anchor: i, other: j, rawDx, rawDy, buckets: [...counts].map(([key, count]) => ({ key, count })) })
+      const { key, gcd: g } = reduceDirection(rawDx, rawDy)
+      snap('direction', 7, `Divide by gcd ${g} and fix the sign: direction ${key}.`, { anchor: i, other: j, key, rawDx, rawDy, buckets: [...counts].map(([k, count]) => ({ key: k, count })) })
+      counts.set(key, (counts.get(key) ?? 0) + 1)
+      const line = counts.get(key) + 1
+      if (line > best) best = line
+      snap('count', 9, `Bucket ${key} has ${counts.get(key)} later point(s), so this line has ${line} points${line === best ? ', the best so far' : ''}.`,
+        { anchor: i, other: j, key, buckets: [...counts].map(([k, count]) => ({ key: k, count })) })
+    }
+  }
+  snap('done', 10, `Largest line count over all anchors: ${best}.`, { best })
+  return { input: points, result: best, frames }
+}
+
+export const code = [
+  'FUNCTION maxPoints(points)',
+  '  best ← min(length(points), 2)',
+  '  FOR EACH anchor i IN points',
+  '    counts ← empty map',
+  '    FOR EACH later point j AFTER i',
+  '      (dx, dy) ← points[j] − points[i]',
+  '      key ← (dx, dy) divided by gcd, sign fixed',
+  '      counts[key] ← counts[key] + 1',
+  '      best ← max(best, counts[key] + 1)',
+  '  RETURN best',
 ]
 
-const pythonLines = [
-  'import math',
-  'def max_points(points):',
-  '    if len(points) <= 2:',
-  '        return len(points)',
-  '    best = 2',
-  '    for i, (x1, y1) in enumerate(points):',
-  '        slopes = {}',
-  '        for x2, y2 in points[i + 1:]:',
-  '            dx, dy = x2 - x1, y2 - y1',
-  '            g = math.gcd(abs(dx), abs(dy))',
-  '            dx, dy = dx // g, dy // g',
-  '            if dx < 0 or (dx == 0 and dy < 0):',
-  '                dx, dy = -dx, -dy',
-  '            slopes[(dx, dy)] = slopes.get((dx, dy), 0) + 1',
-  '        best = max(best, max(slopes.values(), default=0) + 1)',
-  '    return best',
-]
+export const python = `from math import gcd
 
-export const code = pseudo.map((text, index) => ({ line: index + 1, text }))
-export const python = pythonLines.join('\n')
+def max_points(points):
+    n = len(points)
+    best = min(n, 2)
+    for i, (x1, y1) in enumerate(points):
+        counts = {}
+        for j in range(i + 1, n):
+            x2, y2 = points[j]
+            dx, dy = x2 - x1, y2 - y1
+            g = gcd(abs(dx), abs(dy))
+            dx, dy = dx // g, dy // g
+            if dx < 0 or (dx == 0 and dy < 0):
+                dx, dy = -dx, -dy
+            key = (dx, dy)
+            counts[key] = counts.get(key, 0) + 1
+            best = max(best, counts[key] + 1)
+    return best`
+
+// Pseudocode line -> Python line for every line a frame highlights.
+export const pythonLineMap = { 1: 3, 2: 5, 3: 6, 4: 7, 5: 8, 6: 10, 7: 12, 8: 16, 9: 17, 10: 18 }

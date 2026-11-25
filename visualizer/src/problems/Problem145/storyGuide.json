@@ -1,20 +1,34 @@
 {
   "number": "145",
   "title": "Binary Tree Postorder Traversal",
-  "goal": "Solve Binary Tree Postorder Traversal: Traverse a tree in postorder (left, right, root) using iteration.",
-  "strategy": "Traverse a tree in postorder (left, right, root) using iteration.",
-  "phases": [],
+  "goal": "Return the node values in postorder (left subtree, right subtree, node) using iteration.",
+  "strategy": "Walk the tree with a first stack into a second stack, pushing left before right; popping the second stack then gives left, right, node order.",
+  "phases": [
+    "setup",
+    "visit",
+    "record",
+    "push_left",
+    "push_right",
+    "unwind",
+    "done"
+  ],
   "phasePurposes": {},
-  "edgeCases": [],
+  "edgeCases": [
+    "An empty tree returns an empty list.",
+    "A single root returns itself."
+  ],
   "checks": [
     {
       "condition": "not root",
       "outcome": "return []"
     }
   ],
-  "inputRules": [],
+  "inputRules": [
+    "The tree is entered in level order, with null for each missing child; this view allows up to 30 entries."
+  ],
   "source": [
     "src/problems/Problem145/index.jsx",
-    "src/problems/Problem145/BinaryTreePostorderTraversalVisualizer.jsx"
+    "src/problems/Problem145/TreePostorderScene.jsx",
+    "src/components/shared/TreeTraversalView.jsx"
   ]
 }

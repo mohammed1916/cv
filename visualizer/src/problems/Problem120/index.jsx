@@ -1,2 +1,29 @@
-// Preserve the dedicated teaching view; algorithm.js retains the shared solver contract.
-export { default } from "./TriangleVisualizer";
+import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
+import storyGuide from './storyGuide.json';
+import authoredExamples from '../../config/examples/triangle.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import TriangleScene from './TriangleScene';
+
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '120',
+  parse: parseInput,
+  build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
+  inputLabel: 'Triangle rows (JSON array)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: example.input })),
+  complexity: 'Time is O(n²) for n rows, since every cell is relaxed once. Space is O(n) for the single dp row (the input is used in place of a copy of the triangle).',
+  question: 'Given a triangle of integers, find the smallest total of a path from the top cell to any cell in the bottom row, where each step moves to one of the two adjacent cells in the next row.',
+  approaches: [
+    { name: 'Bottom-up dynamic programming', intuition: 'Start from the bottom row and fold each row upward: each cell adds the smaller of its two children. One dp row is overwritten in place.', time: 'O(n²)', space: 'O(n)' },
+  ],
+}
+
+function TriangleVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <TriangleScene run={run} step={step} />} />
+}
+
+export default withProblemStory(TriangleVisualizer, storyGuide);

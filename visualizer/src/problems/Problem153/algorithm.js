@@ -1,31 +1,48 @@
+// Binary search for the rotation point. Comparing the middle value with the right end
+// tells which half holds the smallest value.
 export const phases = [
-  { id: 'start', label: 'Search window', description: 'The window covers the whole array. The minimum lies somewhere inside it.' },
-  { id: 'probe', label: 'Probe middle', description: 'Compare the middle value with the rightmost value to see which half holds the rotation point.' },
-  { id: 'right', label: 'Go right', description: 'The middle is larger than the right end, so the drop, and the minimum, lie strictly to its right.' },
-  { id: 'left', label: 'Keep left', description: 'The middle is not larger than the right end, so the middle may itself be the minimum and stays in the window.' },
-  { id: 'done', label: 'Minimum', description: 'The window has one position left, which holds the minimum.' },
+  { id: 'init', label: 'Search window', description: 'The window covers the whole array. The minimum lies somewhere inside it.' },
+  { id: 'loop', label: 'Check window', description: 'While the window has more than one value, keep narrowing it.' },
+  { id: 'calc_mid', label: 'Probe middle', description: 'Take the middle index. Its value is compared with the rightmost value of the window.' },
+  { id: 'go_right', label: 'Go right', description: 'The middle is larger than the right end, so the drop, and the minimum, lie strictly to its right.' },
+  { id: 'go_left', label: 'Keep left', description: 'The middle is smaller than the right end, so the middle may itself be the minimum and stays in the window.' },
+  { id: 'done', label: 'Complete', description: 'The window has one value left, and it is the minimum.' },
 ]
 
+// Official constraints: 1 <= n <= 5000, -5000 <= value <= 5000, values are unique, and the
+// array is sorted then rotated 1 to n times. Visual limit: the scene draws at most 40 values.
+const VISUAL_LIMIT = 40
+
 export function parseInput(text) {
-  const nums = JSON.parse(text)
-  if (!Array.isArray(nums) || nums.length < 1 || nums.length > 12 || !nums.every(v => Number.isInteger(v) && Math.abs(v) <= 100)) {
-    throw new Error('Enter a JSON array of 1 to 12 integers from -100 to 100.')
+  let nums
+  try {
+    nums = JSON.parse(String(text ?? ''))
+  } catch {
+    throw new Error('Enter a JSON array of integers, for example [3,4,5,1,2].')
   }
-  if (new Set(nums).size !== nums.length) throw new Error('All values must be distinct.')
-  const descents = nums.filter((v, i) => v > nums[(i + 1) % nums.length]).length
-  if (descents > 1) throw new Error('The array must be a sorted list rotated to the right.')
+  if (!Array.isArray(nums) || nums.length < 1) throw new Error('Enter a non-empty JSON array of integers.')
+  if (nums.length > 5000) throw new Error('The array may have at most 5000 values.')
+  if (!nums.every(v => Number.isInteger(v) && v >= -5000 && v <= 5000)) throw new Error('Every value must be an integer from -5000 to 5000.')
+  if (new Set(nums).size !== nums.length) throw new Error('Values must be unique.')
+  if (nums.length >= 2) {
+    const drops = nums.filter((v, i) => v > nums[(i + 1) % nums.length]).length
+    if (drops !== 1) throw new Error('The array must be sorted in increasing order and then rotated.')
+  }
+  if (nums.length > VISUAL_LIMIT) throw new Error(`Visual limit: the scene draws at most ${VISUAL_LIMIT} values.`)
   return nums
 }
 
-export const code = `find minimum (nums):
-  lo = 0, hi = n - 1
-  while lo < hi:
-    mid = (lo + hi) // 2
-    if nums[mid] > nums[hi]:
-      lo = mid + 1
-    else:
-      hi = mid
-  return nums[lo]`.split('\n').map((text, index) => ({ line: index + 1, text }))
+export const code = [
+  'FUNCTION findMin(nums)',
+  '  lo ← 0, hi ← length(nums) − 1',
+  '  WHILE lo < hi',
+  '    mid ← (lo + hi) // 2',
+  '    IF nums[mid] > nums[hi] THEN',
+  '      lo ← mid + 1',
+  '    ELSE',
+  '      hi ← mid',
+  '  RETURN nums[lo]',
+]
 
 export const python = `def find_min(nums):
     lo, hi = 0, len(nums) - 1
@@ -35,30 +52,31 @@ export const python = `def find_min(nums):
             lo = mid + 1
         else:
             hi = mid
-    return nums[lo]
-`
+    return nums[lo]`
 
-const L = s => code.findIndex(c => c.text.includes(s)) + 1
-const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
-const at = (pseudo, py) => ({ activeLine: L(pseudo), pythonLine: P(py) })
+// Same shape in pseudocode and Python, so each line maps to itself.
+export const pythonLineMap = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9 }
 
 export function buildTrace(nums) {
   const frames = []
   let lo = 0
   let hi = nums.length - 1
-  const snap = (mid, extra = {}) => ({ nums, lo, hi, mid, ...extra })
-  frames.push({ phase: 'start', ...at('lo = 0', 'lo, hi = 0'), message: `The window is positions ${lo} to ${hi}. Shrink it until one position is left.`, snapshot: snap(null) })
+  const push = fields => frames.push({ lo, hi, mid: null, compare: null, result: null, ...fields })
+
+  push({ phase: 'init', activeLine: 2, message: `Start with lo=0 and hi=${hi}. The array may be rotated.` })
   while (lo < hi) {
+    push({ phase: 'loop', activeLine: 3, message: `lo=${lo} < hi=${hi}, so the window still has more than one value.` })
     const mid = Math.floor((lo + hi) / 2)
-    frames.push({ phase: 'probe', ...at('mid = (lo + hi)', 'mid = (lo + hi)'), message: `Middle is position ${mid} with value ${nums[mid]}. The right end is ${nums[hi]} at position ${hi}.`, snapshot: snap(mid, { compared: [nums[mid], nums[hi]] }) })
+    const compare = { left: nums[mid], right: nums[hi] }
+    push({ phase: 'calc_mid', activeLine: 4, mid, compare, message: `mid = (${lo} + ${hi}) // 2 = ${mid}. nums[mid] = ${nums[mid]}, nums[hi] = ${nums[hi]}.` })
     if (nums[mid] > nums[hi]) {
       lo = mid + 1
-      frames.push({ phase: 'right', ...at('lo = mid + 1', 'lo = mid + 1'), message: `${nums[mid]} > ${nums[hi]}: the drop lies to the right, so the window becomes ${lo} to ${hi}.`, snapshot: snap(mid, { compared: [nums[mid], nums[hi]] }) })
+      push({ phase: 'go_right', activeLine: 6, mid, compare, message: `${nums[mid]} > ${nums[hi]}: the minimum is to the right of mid. lo = ${lo}.` })
     } else {
       hi = mid
-      frames.push({ phase: 'left', ...at('hi = mid', 'hi = mid'), message: `${nums[mid]} <= ${nums[hi]}: the minimum is at or left of position ${mid}, so the window becomes ${lo} to ${hi}.`, snapshot: snap(mid, { compared: [nums[mid], nums[hi]] }) })
+      push({ phase: 'go_left', activeLine: 8, mid, compare, message: `${compare.left} is not greater than ${compare.right}: the minimum is mid or to its left. hi = ${hi}.` })
     }
   }
-  frames.push({ phase: 'done', ...at('return nums[lo]', 'return nums[lo]'), message: `Position ${lo} holds ${nums[lo]}, the minimum.`, snapshot: snap(null) })
+  push({ phase: 'done', activeLine: 9, result: nums[lo], message: `lo == hi == ${lo}. The minimum is ${nums[lo]}.` })
   return { input: nums, result: nums[lo], frames }
 }

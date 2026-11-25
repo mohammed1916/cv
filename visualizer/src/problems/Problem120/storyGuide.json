@@ -1,0 +1,25 @@
+{
+  "number": "120",
+  "title": "Triangle: Minimum Path Sum",
+  "goal": "Find the minimum path sum from top to bottom in a triangle by moving only to adjacent numbers in the row below, using bottom-up dynamic programming.",
+  "strategy": "Bottom-up DP: copy the bottom row into one dp array, then fold each row upward, adding the smaller of the two children.",
+  "phases": [
+    "init",
+    "compare",
+    "update",
+    "done"
+  ],
+  "phasePurposes": {},
+  "edgeCases": [
+    "A single-row triangle answers with its only value.",
+    "Negative values are allowed, so the smaller child is not always the one with the smaller absolute value."
+  ],
+  "checks": [],
+  "inputRules": [
+    "The triangle must be an array of rows, where row r has r + 1 integers."
+  ],
+  "source": [
+    "src/problems/Problem120/index.jsx",
+    "src/problems/Problem120/TriangleScene.jsx"
+  ]
+}

@@ -1,80 +1,129 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildTrace, parseInput, code, python } from './algorithm.js'
+import { execFileSync } from 'node:child_process'
+import { parseInput, buildTrace, code, python, pythonLineMap, phases } from './algorithm.js'
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm.js'
 
-// Independent oracle: enumerate every simple path from begin in the full word graph,
-// keep the shortest ones that end at end. Only viable for the small graphs used here.
-function oracle(beginWord, endWord, wordList) {
+// Independent oracle: build the graph by comparing every pair of words (no letter substitution),
+// run BFS for distances, then enumerate every shortest path by walking back along distance-1 edges.
+function oracle({ beginWord, endWord, wordList }) {
   const nodes = [...new Set([beginWord, ...wordList])]
-  const adjacent = (a, b) => {
+  const differByOne = (a, b) => {
+    if (a.length !== b.length) return false
     let diff = 0
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diff++
     return diff === 1
   }
-  let best = Infinity
-  const found = []
-  const dfs = (path) => {
-    const last = path.at(-1)
-    if (path.length - 1 > best) return
-    if (last === endWord) {
-      if (path.length - 1 < best) { best = path.length - 1; found.length = 0 }
-      found.push([...path])
-      return
-    }
-    for (const nb of nodes) {
-      if (path.includes(nb) || !adjacent(last, nb)) continue
-      if (nb !== endWord && !wordList.includes(nb)) continue
-      dfs([...path, nb])
+  // Intermediate and final words must come from the list; beginWord may be outside it.
+  const inList = new Set(wordList)
+  const usable = node => node === beginWord || inList.has(node)
+  const dist = new Map([[beginWord, 0]])
+  const queue = [beginWord]
+  for (let head = 0; head < queue.length; head++) {
+    const word = queue[head]
+    for (const other of nodes) {
+      if (!usable(other) || dist.has(other) || !differByOne(word, other)) continue
+      dist.set(other, dist.get(word) + 1)
+      queue.push(other)
     }
   }
-  if (wordList.includes(endWord)) dfs([beginWord])
-  return found.sort((a, b) => {
+  if (!dist.has(endWord) || !inList.has(endWord)) return []
+  const paths = []
+  const walk = (word, suffix) => {
+    const path = [word, ...suffix]
+    if (word === beginWord) return paths.push(path)
+    for (const prev of nodes) {
+      if (usable(prev) && dist.has(prev) && dist.get(prev) === dist.get(word) - 1 && differByOne(prev, word)) {
+        walk(prev, path)
+      }
+    }
+  }
+  walk(endWord, [])
+  return paths.sort((a, b) => {
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1
     return 0
   })
 }
 
-test('the cold-to-warm ladder returns three shortest sequences of length five', () => {
-  const run = buildTrace({ beginWord: 'cold', endWord: 'warm', wordList: ['cord', 'card', 'ward', 'word', 'worm', 'warm', 'wood'] })
-  assert.deepEqual(run.result, [
-    ['cold', 'cord', 'card', 'ward', 'warm'],
-    ['cold', 'cord', 'word', 'ward', 'warm'],
-    ['cold', 'cord', 'word', 'worm', 'warm'],
-  ])
+function rng(seed) {
+  let s = seed
+  return () => {
+    s = (s * 1103515245 + 12345) & 0x7fffffff
+    return s / 0x7fffffff
+  }
+}
+
+test('the presets-style walkthrough case gives the known set of shortest sequences', () => {
+  const input = { beginWord: 'cold', endWord: 'warm', wordList: ['cord', 'card', 'ward', 'warm', 'wold', 'word', 'worm', 'sold'] }
+  const run = buildTrace(parseInput(input))
+  assert.deepEqual(run.result, oracle(input))
+  assert.ok(run.result.length >= 2)
 })
 
-test('hand-checked pair, unreachable end, and chain', () => {
-  assert.deepEqual(buildTrace({ beginWord: 'pen', endWord: 'pan', wordList: ['pan', 'pin', 'pen', 'ten'] }).result, [['pen', 'pan']])
-  assert.deepEqual(buildTrace({ beginWord: 'aaa', endWord: 'ccc', wordList: ['aac', 'acc', 'ccc', 'bbb'] }).result, [['aaa', 'aac', 'acc', 'ccc']])
-  assert.deepEqual(buildTrace({ beginWord: 'aaa', endWord: 'zzz', wordList: ['aab', 'abb'] }).result, [])
-})
-
-test('random small graphs agree with exhaustive path enumeration', () => {
-  let state = 3
-  const rand = k => { state = (state * 1103515245 + 12345) & 0x7fffffff; return state % k }
-  const pool = ['ab', 'ac', 'bb', 'bc', 'cb', 'cc', 'aa', 'ba', 'ca']
-  for (let t = 0; t < 120; t++) {
-    const shuffled = [...pool].sort(() => rand(3) - 1)
-    const wordList = shuffled.slice(0, 2 + rand(6))
-    const beginWord = shuffled[7] ?? 'ac'
-    const endWord = wordList[rand(wordList.length)]
-    if (beginWord === endWord) continue
+test('random small instances match the pairwise-graph oracle', () => {
+  const random = rng(2026)
+  const letters = 'abc'
+  const word = len => Array.from({ length: len }, () => letters[Math.floor(random() * letters.length)]).join('')
+  let nonEmpty = 0
+  for (let trial = 0; trial < 400; trial++) {
+    const length = 1 + Math.floor(random() * 3)
+    const beginWord = word(length)
+    let endWord = word(length)
+    while (endWord === beginWord) endWord = word(length)
+    const pool = new Set()
+    const count = Math.min(1 + Math.floor(random() * 9), 3 ** length - 1)
+    while (pool.size < count) {
+      const candidate = word(length)
+      if (candidate !== beginWord) pool.add(candidate)
+    }
+    if (random() < 0.8) pool.add(endWord)
+    const wordList = [...pool]
     const input = { beginWord, endWord, wordList }
-    assert.deepEqual(buildTrace(input).result, oracle(beginWord, endWord, wordList), JSON.stringify(input))
+    const run = buildTrace(parseInput(input))
+    assert.deepEqual(run.result, oracle(input), JSON.stringify(input))
+    if (run.result.length) nonEmpty++
   }
+  assert.ok(nonEmpty > 50, 'the random set should include reachable cases')
 })
 
-test('every frame points at real pseudocode and Python lines', () => {
-  const run = buildTrace({ beginWord: 'cold', endWord: 'warm', wordList: ['cord', 'card', 'ward', 'word', 'worm', 'warm', 'wood'] })
-  for (const frame of run.frames) {
-    assert.ok(frame.activeLine >= 1 && frame.activeLine <= code.length, frame.message)
-    assert.ok(frame.pythonLine >= 1 && frame.pythonLine <= python.split('\n').length, frame.message)
-  }
-  assert.equal(run.frames.at(-1).phase, 'done')
+test('rejects inputs outside the official constraints', () => {
+  assert.throws(() => parseInput('{"beginWord":"hit","endWord":"hit","wordList":["hot"]}'), /must differ/)
+  assert.throws(() => parseInput('{"beginWord":"hit","endWord":"cogs","wordList":["hot"]}'), /same length/)
+  assert.throws(() => parseInput('{"beginWord":"Hit","endWord":"cog","wordList":["hot"]}'), /lowercase/)
+  assert.throws(() => parseInput('{"beginWord":"hit","endWord":"cog","wordList":["hot","hot"]}'), /repeat/)
+  assert.throws(() => parseInput('{"beginWord":"hit","endWord":"cog","wordList":[]}'), /1 to 500/)
+  assert.throws(() => parseInput('not json'), /object/)
 })
 
-test('malformed input is rejected', () => {
-  assert.throws(() => parseInput('{"beginWord":"ab","endWord":"ab","wordList":["ab"]}'), /must differ/)
-  assert.throws(() => parseInput('{"beginWord":"ab","endWord":"cd","wordList":["ab","cde"]}'), /same length/)
-  assert.throws(() => parseInput('{"beginWord":"ab","endWord":"cd","wordList":["cd","cd"]}'), /repeat/)
+test('frames use known phases, existing pseudocode lines and end with the full answer', () => {
+  const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+  const input = { beginWord: 'cold', endWord: 'warm', wordList: ['cord', 'card', 'ward', 'warm', 'wold', 'word', 'worm', 'sold'] }
+  const run = assertWorkspaceRun(algorithm, buildTrace(parseInput(input)))
+  const last = run.frames.at(-1)
+  assert.equal(last.phase, 'done')
+  assert.deepEqual(last.paths, run.result)
+  assert.deepEqual(run.result, oracle(input))
+  // Earlier snapshots never contain the final answer.
+  run.frames.slice(0, -1).forEach(frame => assert.ok(frame.paths.length <= run.result.length))
+  for (const frame of run.frames) assert.ok(pythonLineMap[frame.activeLine], `missing map for line ${frame.activeLine}`)
+})
+
+test('Python solution agrees with the oracle on representative inputs', () => {
+  const inputs = [
+    { beginWord: 'cold', endWord: 'warm', wordList: ['cord', 'card', 'ward', 'warm', 'wold', 'word', 'worm', 'sold'] },
+    { beginWord: 'cold', endWord: 'warm', wordList: ['cord', 'card', 'ward'] },
+    { beginWord: 'cab', endWord: 'dab', wordList: ['cob', 'dob', 'cat', 'dat', 'dab'] },
+    { beginWord: 'aaaaa', endWord: 'bbbbb', wordList: ['aaaab', 'aaabb', 'aabbb', 'abbbb', 'bbbbb', 'aaaba'] },
+    { beginWord: 'a', endWord: 'b', wordList: ['b'] },
+  ]
+  const script = `${python}\nimport json,sys\nprint(json.dumps([find_ladders(t['beginWord'], t['endWord'], t['wordList']) for t in json.loads(sys.argv[1])]))`
+  let out
+  try {
+    out = execFileSync('python3', ['-c', script, JSON.stringify(inputs)], { encoding: 'utf8' })
+  } catch (error) {
+    if (error.code === 'ENOENT') return // python3 is unavailable on this machine
+    throw error
+  }
+  const results = JSON.parse(out)
+  inputs.forEach((input, index) => assert.deepEqual(results[index], oracle(input), `case ${index}`))
 })

@@ -1,108 +1,121 @@
+// LRU cache driven by an operation list. The first operation is LRUCache(capacity); then get and put.
+// Official constraints: 1 <= capacity <= 3000, keys 0..10^4, values 0..10^5, at most 2 * 10^5 operations.
+// Visual limits (not solver limits): capacity <= 10, keys and values 0..99, at most 30 operations.
+export const VISUAL = { capacity: 10, key: 99, operations: 30 }
+
 export const phases = [
-  { id: 'start', label: 'Empty cache', description: 'Start with no entries: an empty key-to-node map and an empty recency list.' },
-  { id: 'lookup', label: 'Look up key', description: 'Check the map first. A miss is answered at once and does not change the list.' },
-  { id: 'refresh', label: 'Mark most recent', description: 'A hit or an update moves the node to the front, the most recently used end.' },
-  { id: 'evict', label: 'Evict least recent', description: 'When a new key would exceed capacity, remove the node at the back of the list.' },
-  { id: 'insert', label: 'Insert at front', description: 'Create a node for the new key, place it at the front, and record it in the map.' },
-  { id: 'done', label: 'Complete', description: 'Return the outputs of every get, with null for put operations.' },
+  { id: 'start', label: 'Empty cache', description: 'Create an empty map and an empty recency list. Most recent entries sit at the front.' },
+  { id: 'lookup', label: 'Look up key', description: 'Check the map. A missing get returns -1 and leaves the order unchanged. A put checks whether the key exists.' },
+  { id: 'refresh', label: 'Mark most recent', description: 'A hit or an overwrite moves the entry to the front, the most recently used position.' },
+  { id: 'evict', label: 'Evict least recent', description: 'A new key on a full cache first removes the entry at the back, the least recently used one.' },
+  { id: 'insert', label: 'Insert at front', description: 'Create the entry, place it at the front, and record it in the map.' },
+  { id: 'done', label: 'Complete', description: 'Return the outputs: the value or -1 for each get, and null for each put.' },
 ]
 
+const isKey = value => Number.isInteger(value) && value >= 0 && value <= VISUAL.key
+
 export function parseInput(text) {
-  const input = JSON.parse(text)
-  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Use an object such as {"capacity": 2, "commands": ["put"], "args": [[1, 10]]}.')
-  const { capacity, commands, args } = input
-  if (!Number.isInteger(capacity) || capacity < 1 || capacity > 10) throw new Error('capacity is an integer from 1 to 10.')
-  if (!Array.isArray(commands) || !Array.isArray(args) || commands.length !== args.length) throw new Error('commands and args must be arrays of the same length.')
-  if (commands.length < 1 || commands.length > 30) throw new Error('Use 1 to 30 operations.')
+  let input
+  try {
+    input = JSON.parse(String(text ?? ''))
+  } catch {
+    throw new Error('Use an object such as {"commands": ["LRUCache", "put"], "args": [[2], [1, 10]]}.')
+  }
+  const { commands, args } = input ?? {}
+  if (!Array.isArray(commands) || !Array.isArray(args)) throw new Error('commands and args must both be arrays.')
+  if (commands.length !== args.length) throw new Error('commands and args must have the same length.')
+  if (commands.length < 1 || commands[0] !== 'LRUCache') throw new Error('The first command must be LRUCache with its capacity.')
+  if (commands.length > VISUAL.operations + 1) throw new Error(`Visual limit: at most ${VISUAL.operations} operations after LRUCache.`)
+  const [capacityArgs] = args
+  if (!Array.isArray(capacityArgs) || capacityArgs.length !== 1 || !Number.isInteger(capacityArgs[0]) || capacityArgs[0] < 1 || capacityArgs[0] > VISUAL.capacity) {
+    throw new Error(`LRUCache takes [capacity] with an integer from 1 to ${VISUAL.capacity} (visual limit).`)
+  }
   commands.forEach((command, i) => {
+    if (i === 0) return
     const argList = args[i]
     if (!Array.isArray(argList)) throw new Error(`args[${i}] must be an array.`)
     if (command === 'put') {
-      if (argList.length !== 2 || !argList.every(v => Number.isInteger(v) && v >= 0 && v <= 99)) throw new Error(`args[${i}] for put is [key, value] with integers from 0 to 99.`)
+      if (argList.length !== 2 || !argList.every((v, k) => (k === 0 ? isKey(v) : Number.isInteger(v) && v >= 0 && v <= VISUAL.key))) {
+        throw new Error(`args[${i}] for put is [key, value] with integers from 0 to ${VISUAL.key}.`)
+      }
     } else if (command === 'get') {
-      if (argList.length !== 1 || !Number.isInteger(argList[0]) || argList[0] < 0 || argList[0] > 99) throw new Error(`args[${i}] for get is [key] with an integer from 0 to 99.`)
-    } else throw new Error(`commands[${i}] must be "get" or "put".`)
+      if (argList.length !== 1 || !isKey(argList[0])) throw new Error(`args[${i}] for get is [key] with an integer from 0 to ${VISUAL.key}.`)
+    } else {
+      throw new Error(`commands[${i}] must be "get" or "put".`)
+    }
   })
-  return { capacity, commands, args }
-}
-
-// Doubly linked list with sentinels: head.next is the most recent node, tail.prev the least recent.
-function makeList() {
-  const head = { key: null, value: null, prev: null, next: null }
-  const tail = { key: null, value: null, prev: null, next: null }
-  head.next = tail
-  tail.prev = head
-  const unlink = node => { node.prev.next = node.next; node.next.prev = node.prev }
-  const linkFront = node => { node.next = head.next; node.prev = head; head.next.prev = node; head.next = node }
-  const keys = () => { const out = []; for (let n = head.next; n !== tail; n = n.next) out.push(n.key); return out }
-  return { head, tail, unlink, linkFront, keys }
+  return { capacity: capacityArgs[0], commands: commands.slice(1), args: args.slice(1) }
 }
 
 export function buildTrace({ capacity, commands, args }) {
-  const nodes = new Map()
-  const list = makeList()
-  const outputs = []
+  // Entries from most recent (front) to least recent (back), with a map for O(1) lookup.
+  let order = []
   const frames = []
-  const snap = (extra) => ({ capacity, order: list.keys(), size: nodes.size, outputs: [...outputs], ...extra })
-  frames.push({ phase: 'start', activeLine: L('nodes = empty hash map'), pythonLine: P('self.nodes = {}'), snapshot: snap({ command: null, key: null }), message: `Capacity ${capacity}. The map and the recency list are empty.` })
-  commands.forEach((command, step) => {
-    const argList = args[step]
-    const label = command === 'get' ? `get(${argList[0]})` : `put(${argList[0]}, ${argList[1]})`
+  const outputs = []
+  const snap = (phase, activeLine, message, extra = {}) => frames.push({
+    phase, activeLine, message, capacity,
+    order: order.map(entry => ({ ...entry })),
+    outputs: [...outputs],
+    command: null, key: null, value: null, hit: null, evicted: null,
+    ...extra,
+  })
+  const label = (command, argList) => (command === 'get' ? `get(${argList[0]})` : `put(${argList[0]}, ${argList[1]})`)
+
+  snap('start', 1, `Create an LRU cache with capacity ${capacity}. The cache starts empty.`)
+  commands.forEach((command, i) => {
+    const argList = args[i]
     if (command === 'get') {
-      const key = argList[0]
-      const hit = nodes.has(key)
-      frames.push({ phase: 'lookup', activeLine: L('if key not in nodes'), pythonLine: P('if key not in self.nodes'), snapshot: snap({ command, key, hit }), message: `${label}: ${hit ? 'the key is in the map.' : 'the key is not in the map, so the answer is -1.'}` })
-      if (hit) {
-        const node = nodes.get(key)
-        list.unlink(node)
-        list.linkFront(node)
-        frames.push({ phase: 'refresh', activeLine: L('move nodes[key] to front'), pythonLine: P('self._move_front(node)'), snapshot: snap({ command, key, hit, value: node.value }), message: `The key was read, so it becomes the most recent entry. Value ${node.value} is returned.` })
-        outputs.push(node.value)
+      const [key] = argList
+      const entry = order.find(e => e.key === key)
+      snap('lookup', 3, entry ? `${label(command, argList)}: key ${key} is cached.` : `${label(command, argList)}: key ${key} is not cached, so the answer is -1.`,
+        { command, key, hit: Boolean(entry), value: entry?.value ?? null })
+      if (entry) {
+        order = [entry, ...order.filter(e => e !== entry)]
+        outputs.push(entry.value)
+        snap('refresh', 4, `Key ${key} was read, so it moves to the front. The answer is ${entry.value}.`, { command, key, hit: true, value: entry.value })
       } else {
         outputs.push(-1)
       }
-    } else {
-      const [key, value] = argList
-      if (nodes.has(key)) {
-        const node = nodes.get(key)
-        node.value = value
-        list.unlink(node)
-        list.linkFront(node)
-        frames.push({ phase: 'refresh', activeLine: L('update its value and move it to front'), pythonLine: P('node.value = value'), snapshot: snap({ command, key, hit: true, value }), message: `${label} updates an existing key. The size stays ${nodes.size}, and the key becomes most recent.` })
-      } else {
-        frames.push({ phase: 'lookup', activeLine: L('if key in nodes: update'), pythonLine: P('if key in self.nodes'), snapshot: snap({ command, key, hit: false, value }), message: `${label} is a new key. The map has ${nodes.size} of ${capacity} slots in use.` })
-        if (nodes.size === capacity) {
-          const lru = list.tail.prev
-          list.unlink(lru)
-          nodes.delete(lru.key)
-          frames.push({ phase: 'evict', activeLine: L('remove back node'), pythonLine: P('lru = self.tail.prev'), snapshot: snap({ command, key, evicted: lru.key }), message: `The cache is full, so key ${lru.key} at the back of the list is evicted.` })
-        }
-        const node = { key, value, prev: null, next: null }
-        list.linkFront(node)
-        nodes.set(key, node)
-        frames.push({ phase: 'insert', activeLine: L('insert new node at front'), pythonLine: P('node = Node(key, value)'), snapshot: snap({ command, key, hit: false, value }), message: `Insert key ${key} at the front, the most recent position.` })
-      }
-      outputs.push(null)
+      return
     }
+    const [key, value] = argList
+    const entry = order.find(e => e.key === key)
+    if (entry) {
+      snap('lookup', 7, `${label(command, argList)}: key ${key} is already cached, so only its value changes.`, { command, key, value, hit: true })
+      entry.value = value
+      order = [entry, ...order.filter(e => e !== entry)]
+      snap('refresh', 8, `Key ${key} now holds ${value} and moves to the front.`, { command, key, value, hit: true })
+    } else {
+      snap('lookup', 7, `${label(command, argList)}: key ${key} is new.`, { command, key, value, hit: false })
+      if (order.length === capacity) {
+        const lru = order[order.length - 1]
+        order = order.slice(0, -1)
+        snap('evict', 10, `The cache holds ${capacity} entries, so key ${lru.key} at the back is evicted.`, { command, key, value, hit: false, evicted: lru.key })
+      }
+      order = [{ key, value }, ...order]
+      snap('insert', 11, `Key ${key} with value ${value} is inserted at the front.`, { command, key, value, hit: false })
+    }
+    outputs.push(null)
   })
-  frames.push({ phase: 'done', activeLine: L('return outputs'), pythonLine: P('self.nodes[key] = node'), snapshot: snap({ command: null, key: null }), message: `Return the ${outputs.length} outputs, one per operation.` })
+  snap('done', 12, `Return ${outputs.length} outputs, one per operation after the constructor.`, { outputs: [...outputs] })
   return { input: { capacity, commands, args }, result: outputs, frames }
 }
 
-export const code = `LRU cache of capacity c, processed command by command:
-  nodes = empty hash map; order = empty doubly linked list
-  for each command:
-    if command is get(key):
-      if key not in nodes: output -1
-      else: move nodes[key] to front; output its value
-    if command is put(key, value):
-      if key in nodes: update its value and move it to front
-      else:
-        if size == capacity: remove back node from order and nodes
-        insert new node at front; nodes[key] = node
-  return outputs`.split('\n').map((text, index) => ({ line: index + 1, text }))
-const L = s => code.findIndex(c => c.text.includes(s)) + 1
-const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
+export const code = [
+  'CONSTRUCTOR(capacity)',
+  '  nodes ← empty map;  order ← empty list (front = most recent)',
+  'FUNCTION get(key)',
+  '  IF key is not in nodes THEN RETURN -1',
+  '  node ← nodes[key];  move node to front',
+  '  RETURN node.value',
+  'FUNCTION put(key, value)',
+  '  IF key is in nodes THEN',
+  '    nodes[key].value ← value;  move node to front;  RETURN',
+  '  IF size(nodes) = capacity THEN',
+  '    lru ← back node;  unlink it;  delete nodes[lru.key]',
+  '  node ← new node(key, value);  link at front;  nodes[key] ← node',
+  'RETURN outputs: the value or -1 for each get, null for each put',
+]
 
 export const python = `class Node:
     def __init__(self, key=None, value=None):
@@ -147,5 +160,7 @@ class LRUCache:
 
     def _move_front(self, node):
         self._unlink(node)
-        self._link_front(node)
-`
+        self._link_front(node)`
+
+// Pseudocode line -> Python line for every line a frame highlights.
+export const pythonLineMap = { 1: 7, 2: 13, 3: 14, 4: 16, 5: 18, 6: 20, 7: 21, 8: 23, 9: 26, 10: 27, 11: 30, 12: 18 }

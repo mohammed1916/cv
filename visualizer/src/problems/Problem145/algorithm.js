@@ -1,118 +1,151 @@
+// Iterative postorder with two stacks. Stack 1 drives a preorder-like walk that pushes left before
+// right; stack 2 collects nodes in root, right, left order. Popping stack 2 reverses that into
+// left, right, root.
+
 export const phases = [
-  { id: 'start', label: 'Build tree', description: 'Read the level-order list into linked nodes. The root starts the stack unfinished.' },
-  { id: 'pop', label: 'Pop entry', description: 'Take the entry on top of the stack. It is a node or an empty child.' },
-  { id: 'empty', label: 'Empty child', description: 'An empty child has nothing to emit, so it is dropped.' },
-  { id: 'schedule', label: 'Schedule children', description: 'First visit: push the node back marked finished, then its right child, then its left child, so the left subtree is handled first.' },
-  { id: 'emit', label: 'Emit node', description: 'A finished node is emitted only after both of its subtrees have been emitted.' },
-  { id: 'done', label: 'Result', description: 'Return the emitted values in postorder.' },
+  { id: 'setup', label: 'Start stacks', description: 'Put the root on stack 1. Stack 2 starts empty and will collect nodes.' },
+  { id: 'visit', label: 'Pop from stack 1', description: 'Pop the top node of stack 1. It is the next node in the walk.' },
+  { id: 'record', label: 'Move to stack 2', description: 'Put the node on stack 2. Nodes on stack 2 end up in reverse of the postorder.' },
+  { id: 'push_left', label: 'Push left child', description: 'Push the left child onto stack 1 if it exists.' },
+  { id: 'push_right', label: 'Push right child', description: 'Push the right child onto stack 1 after the left one, so it is walked first.' },
+  { id: 'unwind', label: 'Unwind stack 2', description: 'Pop stack 2 one node at a time. Reversing the collected order gives left, right, root.' },
+  { id: 'done', label: 'Complete', description: 'Stack 2 is empty, so the result is in postorder.' },
 ]
 
-export const code = `function postorder(root):
-    output = []
-    stack = [(root, false)]
-    while stack is not empty:
-        node, finished = stack.pop()
-        if node is null:
-            continue
-        if finished:
-            output.append(node.value)
-        else:
-            stack.push((node, true))
-            stack.push((node.right, false))
-            stack.push((node.left, false))
-    return output`
+// This view accepts up to 30 entries in level order (null marks a missing child) and values from
+// -100 to 100. These are visual limits; the solver handles any tree the shared model can express.
+const MAX_ENTRIES = 30
+const MAX_ABS = 100
 
-export const python = `def postorder(root):
-    output = []
-    stack = [(root, False)]
-    while stack:
-        node, finished = stack.pop()
-        if node is None:
-            continue
-        if finished:
-            output.append(node.val)
-        else:
-            stack.append((node, True))
-            stack.append((node.right, False))
-            stack.append((node.left, False))
-    return output`
-
-const lineOf = (source, fragment) => source.split('\n').findIndex(line => line.includes(fragment)) + 1
-const C = fragment => lineOf(code, fragment)
-const P = fragment => lineOf(python, fragment)
-
-// Level order with nulls: each non-null node consumes the next two entries as its left and right children.
-function buildTree(values) {
-  const make = index => values[index] === null ? null : { id: index, value: values[index], left: null, right: null }
-  const root = make(0)
-  const queue = [root]
-  let next = 1
-  while (queue.length && next < values.length) {
-    const node = queue.shift()
-    node.left = make(next)
-    next += 1
-    if (node.left) queue.push(node.left)
-    if (next < values.length) {
-      node.right = make(next)
-      next += 1
-      if (node.right) queue.push(node.right)
+export function parseInput(input) {
+  let values = input
+  if (typeof input === 'string') {
+    try {
+      values = JSON.parse(input)
+    } catch {
+      throw new Error('Enter a JSON array in level order, using null for missing children.')
     }
   }
-  if (values.slice(next).some(v => v !== null)) throw new Error('Some entries have no parent node. Check the null placeholders.')
-  return root
+  if (!Array.isArray(values) || values.length > MAX_ENTRIES) throw new Error(`Use up to ${MAX_ENTRIES} entries in level order.`)
+  if (!values.every(v => v === null || (Number.isInteger(v) && Math.abs(v) <= MAX_ABS))) throw new Error(`Entries must be integers from -${MAX_ABS} to ${MAX_ABS}, or null.`)
+  if (values.length && values[0] === null) throw new Error('The first entry is the root, so it cannot be null.')
+  const used = levelOrderUsed(values)
+  if (values.some((v, index) => v !== null && !used.has(index))) throw new Error('Some entries have no parent node. Check the null placeholders.')
+  return [...values]
 }
 
-export function parseInput(text) {
-  let values
-  try { values = JSON.parse(text) } catch { throw new Error('Enter a JSON array in level order, such as [4,2,null,1,3].') }
-  if (!Array.isArray(values) || values.length < 1 || values.length > 30) throw new Error('Use 1 to 30 entries.')
-  if (values[0] === null) throw new Error('The first entry is the root, so it cannot be null.')
-  values.forEach(v => {
-    if (v !== null && (!Number.isInteger(v) || Math.abs(v) > 100)) throw new Error('Entries must be integers from -100 to 100, or null.')
-  })
-  buildTree(values)
-  return values
+// Which entries become nodes when each present node takes the next two entries as children.
+function levelOrderUsed(values) {
+  const used = new Set()
+  if (!values.length || values[0] === null) return used
+  used.add(0)
+  const queue = [0]
+  let next = 1
+  for (let head = 0; head < queue.length; head++) {
+    for (let side = 0; side < 2; side++) {
+      if (next < values.length) {
+        if (values[next] !== null) { used.add(next); queue.push(next) }
+        next++
+      }
+    }
+  }
+  return used
+}
+
+export function buildTree(values) {
+  if (!values.length || values[0] === null) return null
+  let nextId = 0
+  const make = val => ({ id: nextId++, val, left: null, right: null })
+  const root = make(values[0])
+  const queue = [root]
+  let i = 1
+  while (queue.length && i < values.length) {
+    const node = queue.shift()
+    if (values[i] !== null) { node.left = make(values[i]); queue.push(node.left) }
+    i += 1
+    if (i < values.length && values[i] !== null) { node.right = make(values[i]); queue.push(node.right) }
+    i += 1
+  }
+  return root
 }
 
 export function buildTrace(values) {
   const root = buildTree(values)
   const frames = []
-  const output = []
-  const stack = [{ node: root, finished: false }]
-  const outputIds = []
-  const snap = (current, currentId = null) => ({
-    tree: root,
-    stack: stack.map(({ node, finished }) => node ? { id: node.id, value: node.value, finished } : null),
-    stackIds: stack.filter(({ node }) => node).map(({ node }) => node.id),
-    output: output.slice(),
-    outputIds: outputIds.slice(),
-    current,
-    currentId,
+  const stack1 = root ? [root] : []
+  const stack2 = []
+  const out = []
+  const snapshot = fields => frames.push({
+    stack1: stack1.map(node => ({ id: node.id, val: node.val })),
+    stack2: stack2.map(node => ({ id: node.id, val: node.val })),
+    output: [...out], current: null, pushed: [], ...fields,
   })
-  const add = (phase, c, p, message, current = null, currentId = null) => frames.push({ phase, activeLine: C(c), pythonLine: P(p), message, snapshot: snap(current, currentId) })
 
-  add('start', 'stack = [', 'stack = [', `The root ${root.value} starts the stack, not yet expanded.`)
-  while (stack.length) {
-    const { node, finished } = stack.pop()
-    add('pop', 'node, finished = stack', 'node, finished = stack',
-      node ? `Pop node ${node.value}${finished ? ', which is finished' : ', which is not yet expanded'}.` : 'Pop an empty child.',
-      node ? node.value : null, node ? node.id : null)
-    if (node === null) {
-      add('empty', 'if node is', 'if node is', 'An empty child is dropped.')
-      continue
-    }
-    if (finished) {
-      output.push(node.value)
-      outputIds.push(node.id)
-      add('emit', 'output.append', 'output.append', `Emit ${node.value}: both of its subtrees were emitted before it.`, node.value, node.id)
-      continue
-    }
-    stack.push({ node, finished: true })
-    stack.push({ node: node.right, finished: false })
-    stack.push({ node: node.left, finished: false })
-    add('schedule', 'push((node, true))', 'append((node, True))',
-      `Node ${node.value} waits until its children are done. Its left child ${node.left ? node.left.value : 'empty'} is on top.`, node.value, node.id)
+  snapshot({ phase: 'setup', activeLine: 3, message: root ? `The root ${root.val} goes on stack 1.` : 'The tree is empty, so the traversal returns an empty list.' })
+  if (!root) {
+    snapshot({ phase: 'done', activeLine: 12, message: 'Postorder traversal of an empty tree: [].' })
+    return { input: values, result: [], frames, root }
   }
-  add('done', 'return output', 'return output', `Postorder is ${output.join(', ')}.`)
-  return { input: values, result: output, frames }
+  while (stack1.length) {
+    const node = stack1.pop()
+    snapshot({ phase: 'visit', activeLine: 5, current: node.id, message: `Pop ${node.val} from stack 1.` })
+    stack2.push(node)
+    snapshot({ phase: 'record', activeLine: 6, current: node.id, message: `Move ${node.val} to stack 2.` })
+    if (node.left) {
+      stack1.push(node.left)
+      snapshot({ phase: 'push_left', activeLine: 7, current: node.id, pushed: [node.left.id], message: `Push left child ${node.left.val} onto stack 1.` })
+    }
+    if (node.right) {
+      stack1.push(node.right)
+      snapshot({ phase: 'push_right', activeLine: 8, current: node.id, pushed: [node.right.id], message: `Push right child ${node.right.val} onto stack 1.` })
+    }
+  }
+  while (stack2.length) {
+    const node = stack2.pop()
+    out.push(node.val)
+    snapshot({ phase: 'unwind', activeLine: 11, current: node.id, message: `Pop ${node.val} from stack 2 and append it. Output is now [${out.join(', ')}].` })
+  }
+  snapshot({ phase: 'done', activeLine: 12, message: `Postorder traversal: [${out.join(', ')}].` })
+  return { input: values, result: [...out], frames, root }
 }
+
+export const code = [
+  'FUNCTION postorderTraversal(root)',
+  '  IF root is empty THEN RETURN []',
+  '  stack1 ← [root]; stack2 ← empty',
+  '  WHILE stack1 is not empty',
+  '    node ← pop from stack1',
+  '    push node onto stack2',
+  '    IF node.left exists THEN push node.left onto stack1',
+  '    IF node.right exists THEN push node.right onto stack1',
+  '  result ← empty list',
+  '  WHILE stack2 is not empty',
+  '    APPEND pop(stack2).val TO result',
+  '  RETURN result',
+]
+
+export const python = `class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def postorder_traversal(root):
+    if not root:
+        return []
+    stack1 = [root]
+    stack2 = []
+    while stack1:
+        node = stack1.pop()
+        stack2.append(node)
+        if node.left:
+            stack1.append(node.left)
+        if node.right:
+            stack1.append(node.right)
+    result = []
+    while stack2:
+        result.append(stack2.pop().val)
+    return result`
+
+// Pseudocode line -> Python line for every line a frame highlights.
+export const pythonLineMap = { 1: 7, 2: 8, 3: 10, 4: 12, 5: 13, 6: 14, 7: 15, 8: 17, 9: 19, 10: 20, 11: 21, 12: 22 }

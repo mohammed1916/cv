@@ -1,27 +1,27 @@
 {
   "number": "143",
   "title": "Reorder List",
-  "goal": "Solve Reorder List: Find mid, reverse the second half, then interleave the two halves.",
-  "strategy": "Find mid, reverse the second half, then interleave the two halves.",
+  "goal": "Rearrange the list so the front and back values alternate, using a middle split, a reversed second half and a weave.",
+  "strategy": "Find the middle with slow and fast pointers, reverse the second half, then weave one value from the front and one from the reversed back.",
   "phases": [
+    "start",
     "find_mid",
     "split",
-    "reverse_start",
-    "reversing",
-    "merge_start",
-    "merging",
+    "reverse",
+    "weave",
     "done"
   ],
   "phasePurposes": {},
   "edgeCases": [
-    "Split and reverse the second half before interleaving; an odd-length list leaves one extra node in the first half."
+    "An odd-length list leaves one extra value in the first half.",
+    "A one-value or empty list is already in its final order."
   ],
   "checks": [],
   "inputRules": [
-    "arr must be an array"
+    "The input is a list of values; this view limits it to 20 integers from -99 to 99."
   ],
   "source": [
     "src/problems/Problem143/index.jsx",
-    "src/problems/Problem143/ReorderListVisualizer.jsx"
+    "src/problems/Problem143/ReorderListScene.jsx"
   ]
 }

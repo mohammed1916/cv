@@ -1,107 +1,132 @@
+// Insertion sort on a singly linked list: the sorted prefix ends at prev, and cur is the next unsorted node.
+// Official constraints: 0 <= list length <= 5 * 10^4, values in [-5000, 5000].
+// Visual limits (not solver limits): at most 30 nodes, so each node fits on screen.
+export const VISUAL_NODE_LIMIT = 30
+
 export const phases = [
-  { id: 'start', label: 'Start', description: 'A dummy node sits before the list. The first node alone is already sorted.' },
-  { id: 'compare', label: 'Compare', description: 'Compare the current unsorted node with the last node of the sorted part.' },
-  { id: 'advance', label: 'Extend sorted part', description: 'The node is already in order, so the sorted part grows by one.' },
-  { id: 'search', label: 'Find position', description: 'Walk from the dummy node until the next sorted value is not smaller.' },
-  { id: 'insert', label: 'Insert', description: 'Unlink the node and splice it in after the position found.' },
-  { id: 'done', label: 'Complete', description: 'Return the sorted list from the dummy node.' },
+  { id: 'start', label: 'Start', description: 'The first node alone is sorted. prev marks the end of the sorted part and cur is the next node to place.' },
+  { id: 'compare', label: 'Compare', description: 'Compare cur with prev, the last node of the sorted part.' },
+  { id: 'extend', label: 'Extend sorted part', description: 'cur is not smaller than prev, so it already belongs at the end. prev moves to cur.' },
+  { id: 'search', label: 'Find position', description: 'cur is smaller, so search from the dummy head for the last node that is smaller than cur.' },
+  { id: 'insert', label: 'Insert', description: 'Unlink cur from the unsorted part, then splice it in after the position found.' },
+  { id: 'advance', label: 'Next node', description: 'cur becomes the node after prev, the next unsorted node.' },
+  { id: 'done', label: 'Complete', description: 'Return the sorted list from the dummy head.' },
 ]
 
 export function parseInput(text) {
-  const values = JSON.parse(text)
-  if (!Array.isArray(values) || values.length < 1 || values.length > 30 || !values.every(v => Number.isInteger(v) && Math.abs(v) <= 99)) {
-    throw new Error('Use a JSON array of 1 to 30 integers from -99 to 99.')
+  let values
+  try {
+    values = JSON.parse(String(text ?? ''))
+  } catch {
+    throw new Error('Enter a JSON array of integers, such as [4,2,1,3].')
   }
-  return { values }
+  if (!Array.isArray(values)) throw new Error('Enter a JSON array of integers.')
+  if (values.length > VISUAL_NODE_LIMIT) throw new Error(`Visual limit: at most ${VISUAL_NODE_LIMIT} nodes (the solver itself allows 5 * 10^4).`)
+  if (!values.every(v => Number.isInteger(v) && Math.abs(v) <= 5000)) throw new Error('Every value must be an integer from -5000 to 5000.')
+  return values
 }
 
-const at = (activeLine, pythonLine = activeLine) => ({ activeLine, pythonLine })
-// Pseudocode line -> Python line, where the two listings differ in length.
-const PYTHON_LINE = { 13: 14, 15: 16 }
-
-export function buildTrace({ values }) {
+export function buildTrace(values) {
   const nodes = values.map((value, id) => ({ id, value, next: null }))
   nodes.forEach((node, i) => { node.next = nodes[i + 1] ?? null })
-  const dummy = { id: 'dummy', value: null, next: nodes[0] }
+  const dummy = { id: 'dummy', value: null, next: nodes[0] ?? null }
+  let prev = null
+  let cur = null
+  let pos = null
+
   const walk = () => {
     const out = []
     for (let p = dummy.next; p; p = p.next) out.push({ id: p.id, value: p.value })
     return out
   }
-  const label = node => (node === dummy ? 'the dummy head' : node.value)
+  // Number of nodes in the sorted prefix, which runs from the head through prev.
+  const sortedCount = () => {
+    if (!prev) return 0
+    let count = 0
+    for (let p = dummy.next; p; p = p.next) { count++; if (p === prev) break }
+    return count
+  }
   const frames = []
-  let prev = nodes[0]
-  let cur = nodes[0].next
-  const frame = (phase, line, action, message, pos = null) => frames.push({
-    phase, ...at(line, PYTHON_LINE[line] ?? line),
-    snapshot: { action, list: walk(), prevId: prev?.id ?? null, curId: cur?.id ?? null, posId: pos?.id ?? null },
-    message,
+  const frame = (phase, activeLine, message) => frames.push({
+    phase, activeLine, message,
+    list: walk(),
+    sortedCount: sortedCount(),
+    prevId: prev?.id ?? null,
+    curId: cur?.id ?? null,
+    posId: pos ? pos.id : null,
   })
+  const label = node => (node === dummy ? 'the dummy head' : node.value)
 
-  if (!cur) {
-    frame('done', 2, 'single', `One value is already sorted. Return [${values[0]}].`)
+  if (nodes.length <= 1) {
+    frame('done', 2, nodes.length ? `One value is already sorted: [${values[0]}].` : 'The list is empty, so return it unchanged.')
   } else {
-    frame('start', 4, 'start', `The sorted part is just ${prev.value}. Next, insert ${cur.value}.`)
+    prev = nodes[0]
+    cur = nodes[0].next
+    frame('start', 4, `The sorted part is ${prev.value}. The next node to place is ${cur.value}.`)
     while (cur) {
-      frame('compare', 6, 'compare', `Compare ${cur.value} with the last sorted value ${prev.value}.`)
+      frame('compare', 6, `Compare ${cur.value} with the last sorted value ${prev.value}.`)
       if (cur.value >= prev.value) {
         prev = cur
-        frame('advance', 7, 'advance', `${cur.value} is not smaller, so it extends the sorted part.`)
+        frame('extend', 7, `${cur.value} is not smaller, so it extends the sorted part.`)
       } else {
-        let pos = dummy
-        frame('search', 9, 'search', `${cur.value} is smaller, so search from the dummy head.`, pos)
+        pos = dummy
+        frame('search', 9, `${cur.value} is smaller, so search from the dummy head.`)
         while (pos.next.value < cur.value) {
-          frame('search', 10, 'check', `${pos.next.value} is smaller than ${cur.value}, so move past it.`, pos)
+          frame('search', 10, `${pos.next.value} is smaller than ${cur.value}, so move past it.`)
           pos = pos.next
-          frame('search', 11, 'move', `Position moves forward to ${label(pos)}.`, pos)
         }
-        frame('search', 10, 'found', `${pos.next.value} is not smaller than ${cur.value}, so insert after ${label(pos)}.`, pos)
+        frame('search', 10, `${pos.next.value} is not smaller than ${cur.value}, so insert after ${label(pos)}.`)
         prev.next = cur.next
         cur.next = pos.next
         pos.next = cur
-        frame('insert', 13, 'insert', `${cur.value} is spliced in after ${label(pos)}.`, pos)
+        frame('insert', 12, `${cur.value} is spliced in after ${label(pos)}.`)
+        pos = null
       }
       cur = prev.next
+      if (cur) frame('advance', 13, `The next unsorted node is ${cur.value}.`)
     }
   }
+  cur = null
+  prev = null
   const result = walk().map(node => node.value)
-  frame('done', 15, 'done', `Return [${result.join(', ')}].`)
-  return { input: { values }, result, frames }
+  frames.push({ phase: 'done', activeLine: 14, message: `Return [${result.join(', ')}].`, list: walk(), sortedCount: result.length, prevId: null, curId: null, posId: null })
+  return { input: values, result, frames }
 }
 
 export const code = [
-  'insertion sort list (head):',
-  '  if head is empty or has one node: return head',
-  '  dummy = new node with next = head',
-  '  prev = head; cur = head.next',
-  '  while cur exists:',
-  '    if cur.value >= prev.value:',
-  '      prev = cur',
-  '    else:',
-  '      pos = dummy',
-  '      while pos.next.value < cur.value:',
-  '        pos = pos.next',
-  '      unlink cur after prev',
-  '      insert cur after pos',
-  '    cur = prev.next',
-  '  return dummy.next',
-].map((text, index) => ({ line: index + 1, text }))
+  'FUNCTION insertionSortList(head)',
+  '  IF head is empty or has one node THEN RETURN head',
+  '  dummy ← new node whose next is head',
+  '  prev ← head;  cur ← head.next',
+  '  WHILE cur is not empty',
+  '    IF cur.value ≥ prev.value THEN',
+  '      prev ← cur',
+  '    ELSE',
+  '      pos ← dummy',
+  '      WHILE pos.next.value < cur.value: pos ← pos.next',
+  '      unlink cur: prev.next ← cur.next',
+  '      cur.next ← pos.next;  pos.next ← cur',
+  '    cur ← prev.next',
+  '  RETURN dummy.next',
+]
 
-export const python = [
-  'def insertion_sort_list(head):',
-  '    if not head or not head.next: return head',
-  '    dummy = ListNode(0, head)',
-  '    prev, cur = head, head.next',
-  '    while cur:',
-  '        if cur.val >= prev.val:',
-  '            prev = cur',
-  '        else:',
-  '            pos = dummy',
-  '            while pos.next.val < cur.val:',
-  '                pos = pos.next',
-  '            prev.next = cur.next',
-  '            cur.next = pos.next',
-  '            pos.next = cur',
-  '        cur = prev.next',
-  '    return dummy.next',
-].join('\n')
+export const python = `def insertion_sort_list(head):
+    if not head or not head.next:
+        return head
+    dummy = ListNode(0, head)
+    prev, cur = head, head.next
+    while cur:
+        if cur.val >= prev.val:
+            prev = cur
+        else:
+            pos = dummy
+            while pos.next.val < cur.val:
+                pos = pos.next
+            prev.next = cur.next
+            cur.next = pos.next
+            pos.next = cur
+        cur = prev.next
+    return dummy.next`
+
+// Pseudocode line -> Python line for every line a frame highlights.
+export const pythonLineMap = { 1: 1, 2: 2, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 11: 13, 12: 14, 13: 16, 14: 17 }

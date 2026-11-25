@@ -1,30 +1,43 @@
+// Breadth-first search layers the words by distance from beginWord. Every edge that enters
+// the layer of its target word is kept as a parent link; walking parent links back from endWord
+// lists every shortest transformation sequence.
+
 export const phases = [
-  { id: 'start', label: 'Start', description: 'Put the words in a set and check that the end word can be reached at all.' },
-  { id: 'expand', label: 'Expand a layer', description: 'Breadth-first search: each word in the current layer tries every one-letter change. Unseen dictionary words join the next layer, and every edge into the shortest distance is recorded as a parent.' },
-  { id: 'trace', label: 'Trace back', description: 'Walk parent links from the end word back to the begin word. Every complete walk is one shortest transformation sequence.' },
+  { id: 'start', label: 'Start', description: 'Put the word list in a set and check that endWord is in it. Without it no sequence can end there.' },
+  { id: 'expand', label: 'Expand a word', description: 'Each word in the current layer tries every one-letter change. A dictionary word not seen before joins the next layer, and each edge into the shortest distance is recorded as a parent.' },
+  { id: 'layer', label: 'Finish a layer', description: 'The whole layer has been expanded. Stop once endWord is discovered, because longer routes cannot be shortest.' },
+  { id: 'trace', label: 'Trace back', description: 'Walk parent links from endWord back to beginWord. Each complete walk is one shortest sequence.' },
   { id: 'done', label: 'Complete', description: 'Return every shortest sequence, sorted.' },
 ]
 
+// Official constraints: words are lowercase, all the same length from 1 to 5 letters,
+// beginWord differs from endWord, and wordList has 1 to 500 distinct words.
 const WORD = /^[a-z]{1,5}$/
+const MAX_WORDS = 500
 
-export function parseInput(text) {
-  const input = JSON.parse(text)
-  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Use an object such as {"beginWord": "pen", "endWord": "pan", "wordList": ["pan", "pin"]}.')
-  const { beginWord, endWord, wordList } = input
-  if (typeof beginWord !== 'string' || !WORD.test(beginWord)) throw new Error('beginWord is 1 to 5 lowercase letters.')
-  if (typeof endWord !== 'string' || !WORD.test(endWord)) throw new Error('endWord is 1 to 5 lowercase letters.')
+export function parseInput(input) {
+  let value = input
+  if (typeof input === 'string') {
+    try {
+      value = JSON.parse(input)
+    } catch {
+      throw new Error('Enter an object such as {"beginWord": "hit", "endWord": "cog", "wordList": ["hot", "cog"]}.')
+    }
+  }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('The input must be an object with beginWord, endWord and wordList.')
+  const { beginWord, endWord, wordList } = value
+  if (typeof beginWord !== 'string' || !WORD.test(beginWord)) throw new Error('beginWord must be 1 to 5 lowercase letters.')
+  if (typeof endWord !== 'string' || !WORD.test(endWord)) throw new Error('endWord must be 1 to 5 lowercase letters.')
+  if (endWord.length !== beginWord.length) throw new Error('endWord must have the same length as beginWord.')
   if (beginWord === endWord) throw new Error('beginWord and endWord must differ.')
-  if (!Array.isArray(wordList) || wordList.length < 1 || wordList.length > 10) throw new Error('wordList holds 1 to 10 words in this view.')
-  if (!wordList.every(w => typeof w === 'string' && WORD.test(w) && w.length === beginWord.length)) {
+  if (!Array.isArray(wordList)) throw new Error('wordList must be an array.')
+  if (wordList.length < 1 || wordList.length > MAX_WORDS) throw new Error(`wordList must hold 1 to ${MAX_WORDS} words.`)
+  if (!wordList.every(word => typeof word === 'string' && WORD.test(word) && word.length === beginWord.length)) {
     throw new Error('Every word must be lowercase and the same length as beginWord.')
   }
   if (new Set(wordList).size !== wordList.length) throw new Error('wordList must not repeat a word.')
-  if (endWord.length !== beginWord.length) throw new Error('endWord must have the same length as beginWord.')
-  return { beginWord, endWord, wordList }
+  return { beginWord, endWord, wordList: [...wordList] }
 }
-
-const L = s => code.findIndex(c => c.text.includes(s)) + 1
-const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
 
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'
 function oneLetterChanges(word) {
@@ -37,54 +50,55 @@ function oneLetterChanges(word) {
 
 export function buildTrace({ beginWord, endWord, wordList }) {
   const dict = new Set(wordList)
+  const frames = []
   const layers = [[beginWord]]
-  const snap = (extra = {}) => ({ beginWord, endWord, dict: [...dict], layers: layers.map(l => [...l]), ...extra })
-  const frames = [{
-    phase: 'start', activeLine: L('dict = set(words)'), pythonLine: P('dict_ = set(words)'), snapshot: snap({ layer: [beginWord] }),
-    message: `Begin at ${beginWord} and aim for ${endWord}. Only words from the list can be used as intermediate steps.`,
-  }]
+  const dist = new Map([[beginWord, 0]])
+  const parents = new Map()
+  const snapshotDist = () => Object.fromEntries(dist)
+  const push = fields => frames.push({ layers: layers.map(layer => [...layer]), dist: snapshotDist(), paths: [], path: [], ...fields })
+
+  push({
+    phase: 'start', activeLine: 2, layer: [beginWord], depth: 0, focus: null, neighbours: [], discovered: [], from: null, to: null,
+    message: dict.has(endWord)
+      ? `Begin at ${beginWord} and aim for ${endWord}. Only list words can be intermediate steps.`
+      : `${endWord} is not in the list, so no sequence can end there.`,
+  })
 
   if (!dict.has(endWord)) {
-    frames.push({
-      phase: 'done', activeLine: L('return sorted(paths)'), pythonLine: P('if end not in dict_'), snapshot: snap({ paths: [] }),
-      message: `${endWord} is not in the word list, so no sequence can end there. Return an empty list.`,
-    })
+    push({ phase: 'done', activeLine: 3, layer: [], depth: 0, focus: null, neighbours: [], discovered: [], from: null, to: null,
+      message: `${endWord} is not in the word list. The answer is an empty list.` })
     return { input: { beginWord, endWord, wordList }, result: [], frames }
   }
 
   let layer = [beginWord]
-  const dist = new Map([[beginWord, 0]])
-  const parents = new Map()
   let depth = 0
-  while (layer.length && !dist.has(endWord)) {
+  while (layer.length > 0 && !dist.has(endWord)) {
     const next = []
     for (const word of layer) {
-      const neighbours = oneLetterChanges(word).filter(w => dict.has(w))
+      const neighbours = oneLetterChanges(word).filter(candidate => dict.has(candidate))
       const discovered = []
-      for (const nb of neighbours) {
-        if (!dist.has(nb)) {
-          dist.set(nb, dist.get(word) + 1)
-          parents.set(nb, [])
-          next.push(nb)
-          discovered.push(nb)
+      for (const neighbour of neighbours) {
+        if (!dist.has(neighbour)) {
+          dist.set(neighbour, dist.get(word) + 1)
+          parents.set(neighbour, [])
+          next.push(neighbour)
+          discovered.push(neighbour)
         }
-        if (dist.get(nb) === dist.get(word) + 1) parents.get(nb).push(word)
+        if (dist.get(neighbour) === dist.get(word) + 1) parents.get(neighbour).push(word)
       }
-      frames.push({
-        phase: 'expand', activeLine: L('for word in layer'), pythonLine: P('for word in layer'),
-        snapshot: snap({ layer: [...layer], focus: word, neighbours, discovered, depth }),
+      push({
+        phase: 'expand', activeLine: 8, layer: [...layer], depth, focus: word, neighbours, discovered, from: word, to: null,
         message: `${word} is at distance ${depth}. Dictionary neighbours: ${neighbours.length ? neighbours.join(', ') : 'none'}. ${discovered.length ? `New at distance ${depth + 1}: ${discovered.join(', ')}.` : 'Nothing new.'}`,
       })
     }
     layer = next
     depth++
     layers.push([...layer])
-    frames.push({
-      phase: 'expand', activeLine: L('layer = nxt'), pythonLine: P('layer = nxt'),
-      snapshot: snap({ layer: [...layer], depth }),
+    push({
+      phase: 'layer', activeLine: 11, layer: [...layer], depth, focus: null, neighbours: [], discovered: [], from: null, to: null,
       message: dist.has(endWord)
-        ? `Layer ${depth} contains ${endWord}. Every parent link into this layer is recorded, so stop expanding.`
-        : `Layer ${depth} is complete with ${layer.length} new word${layer.length === 1 ? '' : 's'}. Continue from it.`,
+        ? `Layer ${depth} contains ${endWord}. Stop expanding; every parent link into it is recorded.`
+        : `Layer ${depth} is complete with ${layer.length} new word${layer.length === 1 ? '' : 's'}.`,
     })
   }
 
@@ -94,19 +108,13 @@ export function buildTrace({ beginWord, endWord, wordList }) {
       const path = [word, ...suffix]
       if (word === beginWord) {
         paths.push(path)
-        frames.push({
-          phase: 'trace', activeLine: L('walk(end, [])'), pythonLine: P('paths.append(path)'),
-          snapshot: snap({ path, paths: paths.map(p => [...p]) }),
-          message: `Reached ${beginWord}. Sequence found: ${path.join(' → ')}.`,
-        })
+        push({ phase: 'trace', activeLine: 13, layer: [], depth, focus: null, neighbours: [], discovered: [], path, from: word, to: null,
+          paths: paths.map(p => [...p]), message: `Reached ${beginWord}. Sequence found: ${path.join(' → ')}.` })
         return
       }
       for (const prev of parents.get(word)) {
-        frames.push({
-          phase: 'trace', activeLine: L('walk(end, [])'), pythonLine: P('walk(prev, path)'),
-          snapshot: snap({ path, paths: paths.map(p => [...p]), from: word, to: prev }),
-          message: `Step back from ${word} to its parent ${prev}, which is one step closer to ${beginWord}.`,
-        })
+        push({ phase: 'trace', activeLine: 13, layer: [], depth, focus: null, neighbours: [], discovered: [], path, from: word, to: prev,
+          paths: paths.map(p => [...p]), message: `Step back from ${word} to its parent ${prev}, one step closer to ${beginWord}.` })
         walk(prev, path)
       }
     }
@@ -117,32 +125,32 @@ export function buildTrace({ beginWord, endWord, wordList }) {
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1
     return 0
   })
-  frames.push({
-    phase: 'done', activeLine: L('return sorted(paths)'), pythonLine: P('return sorted(paths)'),
-    snapshot: snap({ paths: result.map(p => [...p]) }),
+  push({
+    phase: 'done', activeLine: 14, layer: [], depth, focus: null, neighbours: [], discovered: [], from: null, to: null,
+    paths: result.map(p => [...p]),
     message: result.length
-      ? `${result.length} shortest sequence${result.length === 1 ? '' : 's'} found, each of length ${result[0].length}.`
+      ? `${result.length} shortest sequence${result.length === 1 ? '' : 's'} found, each with ${result[0].length} words.`
       : `${endWord} cannot be reached from ${beginWord}, so the answer is empty.`,
   })
   return { input: { beginWord, endWord, wordList }, result, frames }
 }
 
 export const code = [
-  'find_ladders(begin, end, words):',
-  '  dict = set(words)',
-  '  if end not in dict: return []',
-  '  layer = [begin]; dist = {begin: 0}; parents = {}',
-  '  while layer and end not in dist:',
-  '    nxt = []',
-  '    for word in layer:',
-  '      for nb in one-letter changes of word in dict:',
-  '        if nb is new: dist[nb] = dist[word] + 1; add to nxt',
-  '        if dist[nb] == dist[word] + 1: parents[nb].add(word)',
-  '    layer = nxt',
-  '  if end not in dist: return []',
-  '  walk(end, []) back through parents',
-  '  return sorted(paths)',
-].map((text, index) => ({ line: index + 1, text }))
+  'FUNCTION findLadders(begin, end, words)',
+  '  dict ← set(words)',
+  '  IF end is not in dict THEN RETURN []',
+  '  layer ← [begin]; dist ← {begin: 0}; parents ← {}',
+  '  WHILE layer is not empty AND end is not in dist',
+  '    nxt ← []',
+  '    FOR EACH word IN layer',
+  '      FOR EACH nb IN one-letter changes of word that are in dict',
+  '        IF nb is new THEN dist[nb] ← dist[word] + 1 and add nb to nxt',
+  '        IF dist[nb] = dist[word] + 1 THEN add word to parents[nb]',
+  '    layer ← nxt',
+  '  IF end is not in dist THEN RETURN []',
+  '  walk back from end through parents, collecting each path',
+  '  RETURN sorted paths',
+]
 
 export const python = `def one_letter_changes(word):
     for i in range(len(word)):
@@ -181,5 +189,7 @@ def find_ladders(begin, end, words):
         for prev in parents[word]:
             walk(prev, path)
     walk(end, [])
-    return sorted(paths)
-`
+    return sorted(paths)`
+
+// Pseudocode line -> Python line for every line a frame highlights.
+export const pythonLineMap = { 1: 7, 2: 8, 3: 9, 4: 11, 5: 14, 6: 15, 7: 16, 8: 17, 9: 20, 10: 24, 11: 26, 12: 27, 13: 37, 14: 38 }

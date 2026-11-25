@@ -1,2 +1,29 @@
-// Preserve the dedicated teaching view; algorithm.js retains the shared solver contract.
-export { default } from "./LongestSubstringWithAtMostTwoDistinctCharactersVisualizer";
+import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
+import storyGuide from './storyGuide.json';
+import authoredExamples from '../../config/examples/longest-substring-with-at-most-two-distinct-characters.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import LongestSubstringScene from './LongestSubstringScene';
+
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '159',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'Lowercase letters (up to 400 in this visual)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: example.s })),
+  complexity: 'Time is O(n): each index enters and leaves the window at most once. Space is O(1) because the window holds at most three distinct keys.',
+  question: 'Find the length of the longest contiguous piece of a lowercase string that uses at most two different letters.',
+  approaches: [
+    { name: 'Sliding window with letter counts', intuition: 'Extend the right edge, keep a count per letter, and move the left edge forward while three letters are present. Record the window length after each step.', time: 'O(n)', space: 'O(1)' },
+  ],
+}
+
+function LongestSubstringVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LongestSubstringScene run={run} step={step} />} />
+}
+
+export default withProblemStory(LongestSubstringVisualizer, storyGuide);

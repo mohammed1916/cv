@@ -1,20 +1,32 @@
 {
   "number": "144",
   "title": "Binary Tree Preorder Traversal",
-  "goal": "Solve Binary Tree Preorder Traversal: Traverse a tree in preorder (root, left, right) using iteration.",
-  "strategy": "Traverse a tree in preorder (root, left, right) using iteration.",
-  "phases": [],
+  "goal": "Return the node values in preorder (node, left subtree, right subtree) using iteration with an explicit stack.",
+  "strategy": "Pop a node, record it, push its right child, then push its left child so the left subtree is handled first.",
+  "phases": [
+    "setup",
+    "visit",
+    "push_right",
+    "push_left",
+    "done"
+  ],
   "phasePurposes": {},
-  "edgeCases": [],
+  "edgeCases": [
+    "An empty tree returns an empty list.",
+    "A single root returns itself."
+  ],
   "checks": [
     {
       "condition": "not root",
       "outcome": "return []"
     }
   ],
-  "inputRules": [],
+  "inputRules": [
+    "The tree is entered in level order, with null for each missing child; this view allows up to 31 entries."
+  ],
   "source": [
     "src/problems/Problem144/index.jsx",
-    "src/problems/Problem144/BinaryTreePreorderTraversalVisualizer.jsx"
+    "src/problems/Problem144/TreePreorderScene.jsx",
+    "src/components/shared/TreeTraversalView.jsx"
   ]
 }

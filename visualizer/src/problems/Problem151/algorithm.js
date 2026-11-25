@@ -1,31 +1,74 @@
+// Two-pointer word extraction, then reverse the word list and join with single spaces.
+// Official constraints: 1 <= length <= 10^4, letters, digits and spaces only, at least one word.
+// Visual limit (not a solver limit): at most 60 characters, so every character fits in the strip.
+export const VISUAL_LENGTH_LIMIT = 60
+
 export const phases = [
   { id: 'setup', label: 'Set up', description: 'Start with an empty list of words and a cursor at the beginning of the text.' },
   { id: 'skip', label: 'Skip spaces', description: 'Spaces separate words but are never part of one, so the cursor moves past them.' },
-  { id: 'word', label: 'Read a word', description: 'Scan to the next space. The characters in between form one word.' },
-  { id: 'reverse', label: 'Reverse the order', description: 'The words are reversed, so the last word becomes the first.' },
+  { id: 'scan', label: 'Scan a word', description: 'Move the end pointer j to the next space. The characters from i up to j form one word.' },
+  { id: 'append', label: 'Save word', description: 'Copy the word s[i..j) into the list, then start the next search at j.' },
+  { id: 'reverse', label: 'Reverse the order', description: 'The list is reversed, so the last word becomes the first.' },
   { id: 'join', label: 'Join', description: 'Join the words with exactly one space between them.' },
   { id: 'done', label: 'Complete', description: 'Return the reversed sentence.' },
 ]
 
 export function parseInput(text) {
-  if (typeof text !== 'string') throw new Error('Enter a sentence of up to 60 characters.')
-  if (text.length > 60) throw new Error('Keep the sentence to 60 characters or fewer.')
-  if (!/^[\x20-\x7e]*$/.test(text)) throw new Error('Use plain printable ASCII characters.')
-  if (!/[^ ]/.test(text)) throw new Error('Enter at least one non-space character.')
+  if (typeof text !== 'string') throw new Error('Enter a sentence made of letters, digits and spaces.')
+  if (text.length > VISUAL_LENGTH_LIMIT) throw new Error(`Visual limit: keep the text to ${VISUAL_LENGTH_LIMIT} characters (the solver itself allows 10^4).`)
+  if (!/^[A-Za-z0-9 ]*$/.test(text)) throw new Error('Use only English letters, digits and spaces.')
+  if (!/[^ ]/.test(text)) throw new Error('Enter at least one word.')
   return text
 }
 
-export const code = `reverse words (s):
-  words = empty list
-  i = 0
-  while i < length of s:
-    if s[i] is a space: i = i + 1, continue
-    j = i
-    while j < length of s and s[j] is not a space: j = j + 1
-    append s[i..j) to words
+export function buildTrace(s) {
+  const frames = []
+  const words = []
+  const snap = (phase, activeLine, message, i = -1, j = -1) => frames.push({
+    phase, activeLine, message, i, j, words: [...words], current: i >= 0 && j > i ? s.slice(i, j) : null,
+  })
+
+  snap('setup', 2, 'Start with an empty word list. The cursor i begins at the first character.', 0, 0)
+  let i = 0
+  while (i < s.length) {
+    if (s[i] === ' ') {
+      snap('skip', 5, `s[${i}] is a space, so move i forward.`, i, i)
+      i += 1
+      continue
+    }
+    let j = i
+    snap('scan', 7, `A word starts at ${i}. Move j until it reaches a space or the end.`, i, j)
+    while (j < s.length && s[j] !== ' ') {
+      j += 1
+      snap('scan', 7, `j moves to ${j}; s[${i}..${j}) is "${s.slice(i, j)}" so far.`, i, j)
+    }
+    words.push(s.slice(i, j))
+    snap('append', 8, `Save the word "${s.slice(i, j)}" at position ${words.length - 1}.`, i, j)
     i = j
-  reverse words
-  return words joined with single spaces`.split('\n').map((text, index) => ({ line: index + 1, text }))
+  }
+
+  words.reverse()
+  snap('reverse', 10, `Reverse the list: ${words.map(w => `"${w}"`).join(', ')}.`, s.length, s.length)
+  const result = words.join(' ')
+  snap('join', 11, `Join the words with single spaces: "${result}".`, s.length, s.length)
+  snap('done', 11, `Result: "${result}".`, s.length, s.length)
+  return { input: s, result, frames }
+}
+
+export const code = [
+  'FUNCTION reverseWords(s)',
+  '  words ← empty list',
+  '  i ← 0',
+  '  WHILE i < length(s)',
+  '    IF s[i] is a space THEN',
+  '      i ← i + 1, then continue',
+  '    j ← i',
+  '    WHILE j < length(s) AND s[j] is not a space: j ← j + 1',
+  '    append s[i..j) TO words',
+  '    i ← j',
+  '  reverse(words)',
+  '  RETURN words joined with single spaces',
+]
 
 export const python = `def reverse_words(s):
     words = []
@@ -40,50 +83,7 @@ export const python = `def reverse_words(s):
         words.append(s[i:j])
         i = j
     words.reverse()
-    return ' '.join(words)
-`
+    return ' '.join(words)`
 
-const SPOT = {
-  setup: ['words = empty list', 'words = []'],
-  skip: ['if s[i] is a space', "if s[i] == ' '"],
-  word: ['while j < length of s', 'while j < len(s)'],
-  append: ['append s[i..j)', 'words.append(s[i:j])'],
-  reverse: ['reverse words', 'words.reverse()'],
-  done: ['return words joined', "return ' '.join(words)"],
-}
-function where(key) {
-  const [pseudo, py] = SPOT[key]
-  return {
-    activeLine: code.findIndex(c => c.text.includes(pseudo)) + 1,
-    pythonLine: python.split('\n').findIndex(l => l.includes(py)) + 1,
-  }
-}
-
-export function buildTrace(s) {
-  const words = []
-  const frames = []
-  const emit = (phase, key, message, snapshot) => frames.push({ phase, ...where(key), message, snapshot })
-  const snap = (i, current) => ({ i, current, words: [...words], text: s })
-
-  emit('setup', 'setup', `Read "${s}" from left to right. The words found so far are listed below.`, snap(0, null))
-  let i = 0
-  while (i < s.length) {
-    if (s[i] === ' ') {
-      emit('skip', 'skip', `Position ${i} is a space, so the cursor moves on.`, snap(i, null))
-      i += 1
-      continue
-    }
-    let j = i
-    while (j < s.length && s[j] !== ' ') j += 1
-    const word = s.slice(i, j)
-    words.push(word)
-    emit('word', 'append', `Characters ${i} to ${j - 1} form the word "${word}". Words so far: ${words.length}.`, snap(i, word))
-    i = j
-  }
-  const reversed = [...words].reverse()
-  emit('reverse', 'reverse', `The words in order were ${words.map(w => `"${w}"`).join(', ')}. Reversing gives ${reversed.map(w => `"${w}"`).join(', ')}.`, { i: s.length, current: null, words: reversed, text: s })
-  const result = reversed.join(' ')
-  emit('join', 'done', `Join the reversed words with single spaces: "${result}".`, { i: s.length, current: null, words: reversed, text: s, result })
-  emit('done', 'done', `Result: "${result}".`, { i: s.length, current: null, words: reversed, text: s, result })
-  return { input: s, result, frames }
-}
+// Pseudocode line -> Python line for every line a frame highlights.
+export const pythonLineMap = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 9, 8: 11, 9: 12, 10: 13, 11: 14 }
