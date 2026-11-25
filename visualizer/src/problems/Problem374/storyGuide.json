@@ -26,10 +26,10 @@
     }
   ],
   "inputRules": [
-    "Use {\"n\": positive integer, \"pick\": integer from 1 to n}."
+    "Enter \"n ; pick\" with 1 <= n <= 2^31 - 1 and 1 <= pick <= n (official limits)."
   ],
   "source": [
     "src/problems/Problem374/index.jsx",
-    "src/problems/Problem374/Problem374Visualizer.jsx"
+    "src/problems/Problem374/algorithm.js"
   ]
 }

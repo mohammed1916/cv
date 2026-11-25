@@ -25,10 +25,10 @@
   "inputRules": [
     "both arrays must be non-empty",
     "k must be a positive integer",
-    "keep arrays to 12 elements or fewer"
+    "arrays may have up to 10^5 elements each (official limit); the grid is drawn only for up to 12 by 12"
   ],
   "source": [
     "src/problems/Problem373/index.jsx",
-    "src/problems/Problem373/Problem373Visualizer.jsx"
+    "src/problems/Problem373/algorithm.js"
   ]
 }

@@ -19,6 +19,6 @@
   ],
   "source": [
     "src/problems/Problem376/index.jsx",
-    "src/problems/Problem376/Problem376Visualizer.jsx"
+    "src/problems/Problem376/algorithm.js"
   ]
 }

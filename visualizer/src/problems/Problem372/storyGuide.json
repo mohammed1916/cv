@@ -12,11 +12,11 @@
   "inputRules": [
     "base must be a positive integer",
     "exponents must be a non-empty array of digits",
-    "exponents is limited to 12 digits in this visualizer",
+    "exponents may have up to 2000 digits (official limit)",
     "each exponent entry must be a single digit 0-9"
   ],
   "source": [
     "src/problems/Problem372/index.jsx",
-    "src/problems/Problem372/Problem372Visualizer.jsx"
+    "src/problems/Problem372/algorithm.js"
   ]
 }
