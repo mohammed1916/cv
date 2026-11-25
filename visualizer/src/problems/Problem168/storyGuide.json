@@ -16,6 +16,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem168/index.jsx",
-    "src/problems/Problem168/ExcelSheetColumnTitleVisualizer.jsx"
+    "src/problems/Problem168/algorithm.js",
+    "src/problems/Problem168/ExcelSheetColumnTitleScene.jsx"
   ]
 }

@@ -16,6 +16,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem175/index.jsx",
-    "src/problems/Problem175/CombineTwoTablesVisualizer.jsx"
+    "src/problems/Problem175/CombineTwoTablesScene.jsx"
   ]
 }

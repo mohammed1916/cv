@@ -14,6 +14,6 @@
   ],
   "source": [
     "src/problems/Problem173/index.jsx",
-    "src/problems/Problem173/BSTIteratorVisualizer.jsx"
+    "src/problems/Problem173/BSTIteratorScene.jsx"
   ]
 }

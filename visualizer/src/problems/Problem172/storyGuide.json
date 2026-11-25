@@ -16,6 +16,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem172/index.jsx",
-    "src/problems/Problem172/FactorialTrailingZeroesVisualizer.jsx"
+    "src/problems/Problem172/algorithm.js",
+    "src/problems/Problem172/FactorialTrailingZeroesScene.jsx"
   ]
 }

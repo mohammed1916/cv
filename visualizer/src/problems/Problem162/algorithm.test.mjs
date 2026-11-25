@@ -1,54 +1,80 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildTrace, parseInput, phases, code, python } from './algorithm.js'
+import { execFileSync } from 'node:child_process'
+import { parseInput, buildTrace, code, python, pythonLineMap, phases } from './algorithm.js'
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm.js'
 
-const solve = nums => buildTrace(nums).result
-
-// Independent oracle: a peak is an index whose value beats each existing neighbour.
-function isPeak(nums, i) {
-  const left = i === 0 || nums[i] > nums[i - 1]
-  const right = i === nums.length - 1 || nums[i] > nums[i + 1]
-  return left && right
+// Independent oracle: an index is a peak when it is strictly greater than both neighbours,
+// with the virtual -infinity beyond each end. Any peak is acceptable, so check the property.
+function isPeak(nums, index) {
+  const left = index === 0 ? -Infinity : nums[index - 1]
+  const right = index === nums.length - 1 ? -Infinity : nums[index + 1]
+  return nums[index] > left && nums[index] > right
 }
 
-test('162 hand-made arrays return a valid peak', () => {
-  assert.equal(solve([5]), 0)
-  assert.equal(solve([1, 3, 2]), 1)
-  assert.equal(solve([9, 4, 2, 7]), 0)
-  assert.ok([1, 3].includes(solve([1, 4, 3, 8, 6])))
-  assert.equal(solve([1, 2, 3, 2, 1]), 2)
-})
-
-test('162 random arrays always land on a peak', () => {
-  let seed = 21
-  const rnd = m => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >> 16) % m }
-  for (let t = 0; t < 400; t++) {
-    const len = 1 + rnd(20)
-    const nums = []
-    while (nums.length < len) {
-      const v = rnd(41) - 20
-      if (nums.length === 0 || nums[nums.length - 1] !== v) nums.push(v)
+// Deterministic pseudo-random arrays (no adjacent equal values) for broad coverage.
+function sampleArrays() {
+  let seed = 17
+  const next = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff)
+  const arrays = [[1], [4, 7], [7, 4], [1, 2, 3], [3, 2, 1], [1, 2, 1, 3, 5, 6, 4]]
+  for (let trial = 0; trial < 300; trial++) {
+    const length = 1 + (next() % 25)
+    const values = []
+    for (let i = 0; i < length; i++) {
+      let value
+      do value = (next() % 41) - 20
+      while (i > 0 && value === values[i - 1])
+      values.push(value)
     }
-    const index = solve(nums)
-    assert.ok(isPeak(nums, index), JSON.stringify(nums))
+    arrays.push(values)
+  }
+  return arrays
+}
+
+test('every sampled array yields an index that is a peak under the boundary convention', () => {
+  for (const nums of sampleArrays()) {
+    const run = buildTrace(parseInput(JSON.stringify(nums)))
+    assert.ok(isPeak(nums, run.result), `nums=${JSON.stringify(nums)} returned ${run.result}`)
   }
 })
 
-test('162 frames carry phase, code line, narration and snapshot', () => {
-  const run = buildTrace([1, 5, 3, 7, 2, 0])
-  const ids = new Set(phases.map(p => p.id))
-  for (const frame of run.frames) {
-    assert.ok(ids.has(frame.phase))
-    assert.ok(frame.activeLine >= 1 && frame.activeLine <= code.length)
-    assert.ok(frame.message.length > 5)
-    assert.ok(frame.snapshot)
-  }
-  assert.equal(run.frames.at(-1).phase, 'done')
-  assert.ok(python.includes('def find_peak'))
+test('rejects inputs outside the official shape and constraints', () => {
+  assert.throws(() => parseInput('{"nums":[1]}'), /JSON array/)
+  assert.throws(() => parseInput('[]'), /between 1 and 1000/)
+  assert.throws(() => parseInput('[1,1]'), /must differ/)
+  assert.throws(() => parseInput('[2147483648]'), /32-bit/)
+  assert.throws(() => parseInput('[1.5]'), /32-bit/)
+  assert.throws(() => parseInput('not json'), /JSON array of integers/)
 })
 
-test('162 rejects malformed input', () => {
-  assert.throws(() => parseInput('{"a":1}'), /array/)
-  assert.throws(() => parseInput('[1,2.5]'), /integer/)
-  assert.throws(() => parseInput('[1,2,2,3]'), /same value/)
+test('frames name known phases and existing pseudocode lines, and end with the result', () => {
+  const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+  for (const nums of [[9], [4, 7], [3, 9, 5, 12, 7, 4, 11, 2]]) {
+    const run = assertWorkspaceRun(algorithm, buildTrace(nums))
+    const last = run.frames.at(-1)
+    assert.equal(last.phase, 'done')
+    assert.equal(last.result, run.result)
+    assert.ok(run.frames.every(frame => frame.result === null || frame === last))
+  }
+})
+
+test('every pseudocode line used in a frame has a Python line in the map', () => {
+  const used = new Set(buildTrace([3, 9, 5, 12, 7, 4, 11, 2]).frames.map(frame => frame.activeLine))
+  for (const line of used) assert.ok(pythonLineMap[line], `missing map for line ${line}`)
+})
+
+test('Python solution returns the same index as the trace on representative inputs', () => {
+  const inputs = [[9], [4, 7], [7, 4], [1, 2, 1, 3, 5, 6, 4], [5, 1, -7, 0, 9, -3]]
+  const script = `${python}\nimport json,sys\nprint(json.dumps([find_peak_element(n) for n in json.loads(sys.argv[1])]))`
+  let out
+  try {
+    out = execFileSync('python3', ['-c', script, JSON.stringify(inputs)], { encoding: 'utf8' })
+  } catch (error) {
+    if (error.code === 'ENOENT') return // python3 is unavailable on this machine
+    throw error
+  }
+  const results = JSON.parse(out)
+  inputs.forEach((nums, index) => {
+    assert.equal(results[index], buildTrace(nums).result, `nums=${JSON.stringify(nums)}`)
+  })
 })

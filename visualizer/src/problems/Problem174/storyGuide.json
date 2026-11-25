@@ -18,6 +18,6 @@
   ],
   "source": [
     "src/problems/Problem174/index.jsx",
-    "src/problems/Problem174/DungeonGameVisualizer.jsx"
+    "src/problems/Problem174/DungeonGameScene.jsx"
   ]
 }

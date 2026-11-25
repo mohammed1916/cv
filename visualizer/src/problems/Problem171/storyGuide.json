@@ -12,6 +12,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem171/index.jsx",
-    "src/problems/Problem171/ExcelSheetColumnNumberVisualizer.jsx"
+    "src/problems/Problem171/algorithm.js",
+    "src/problems/Problem171/ExcelSheetColumnNumberScene.jsx"
   ]
 }

@@ -23,6 +23,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem170/index.jsx",
-    "src/problems/Problem170/TwoSumIii-DataStructureDesignVisualizer.jsx"
+    "src/problems/Problem170/algorithm.js",
+    "src/problems/Problem170/TwoSumIIIScene.jsx"
   ]
 }
