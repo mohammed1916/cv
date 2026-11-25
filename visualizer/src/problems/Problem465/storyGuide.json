@@ -32,6 +32,6 @@
   ],
   "source": [
     "src/problems/Problem465/index.jsx",
-    "src/problems/Problem465/OptimalAccountBalancingVisualizer.jsx"
+    "src/problems/Problem465/Problem465Scene.jsx"
   ]
 }

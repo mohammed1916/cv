@@ -22,6 +22,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem461/index.jsx",
-    "src/problems/Problem461/Problem461Visualizer.jsx"
+    "src/problems/Problem461/Problem461Scene.jsx"
   ]
 }
