@@ -26,6 +26,6 @@
   ],
   "source": [
     "src/problems/Problem211/index.jsx",
-    "src/problems/Problem211/AddAndSearchWordVisualizer.jsx"
+    "src/problems/Problem211/Problem211Scene.jsx"
   ]
 }

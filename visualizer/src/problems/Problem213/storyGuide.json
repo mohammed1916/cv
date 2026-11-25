@@ -23,6 +23,6 @@
   ],
   "source": [
     "src/problems/Problem213/index.jsx",
-    "src/problems/Problem213/HouseRobberIIVisualizer.jsx"
+    "src/problems/Problem213/Problem213Scene.jsx"
   ]
 }

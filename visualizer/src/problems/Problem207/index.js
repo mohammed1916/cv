@@ -1,1 +1,1 @@
-export { default } from './CourseScheduleVisualizer'
+export { default } from './index.jsx'

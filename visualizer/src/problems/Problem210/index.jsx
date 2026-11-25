@@ -1,5 +1,29 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./CourseScheduleIIVisualizer";
+import authoredExamples from '../../config/examples/course-schedule-ii.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import Problem210Scene from './Problem210Scene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '210',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'numCourses, [[course, pre], ...] (at most 14 courses)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: `${example.n}, ${JSON.stringify(example.p)}` })),
+  complexity: 'Time is O(V + E): every course is queued at most once and every prerequisite edge is relaxed once. Space is O(V + E) for the graph and queue.',
+  question: 'Given a number of courses and prerequisite pairs [course, pre], return one order that takes every course after its prerequisites, or [] if no such order exists.',
+  approaches: [
+    { name: "Kahn's topological sort", intuition: 'Start with courses that have no prerequisites, take one, and reduce the unfinished-prerequisite count of its dependents; a dependent that reaches zero becomes ready.', time: 'O(V + E)', space: 'O(V + E)' },
+  ],
+}
+
+function Problem210Visualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <Problem210Scene run={run} step={step} />} />
+}
+
+export default withProblemStory(Problem210Visualizer, storyGuide);

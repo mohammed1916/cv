@@ -24,6 +24,6 @@
   ],
   "source": [
     "src/problems/Problem210/index.jsx",
-    "src/problems/Problem210/CourseScheduleIIVisualizer.jsx"
+    "src/problems/Problem210/Problem210Scene.jsx"
   ]
 }

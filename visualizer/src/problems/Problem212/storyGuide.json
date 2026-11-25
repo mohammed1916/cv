@@ -20,6 +20,6 @@
   ],
   "source": [
     "src/problems/Problem212/index.jsx",
-    "src/problems/Problem212/WordSearchIIVisualizer.jsx"
+    "src/problems/Problem212/Problem212Scene.jsx"
   ]
 }
