@@ -1,0 +1,33 @@
+{
+  "number": "29",
+  "title": "Divide Two Integers",
+  "goal": "Compute the truncated quotient of two signed 32-bit integers without multiplication, division or modulo.",
+  "strategy": "Work with magnitudes, double the divisor while the doubled chunk still fits, subtract the largest fitting chunk, and add its copy count to the quotient.",
+  "phases": [
+    "init",
+    "check",
+    "build",
+    "subtract",
+    "add",
+    "done"
+  ],
+  "phasePurposes": {},
+  "edgeCases": [
+    "The only overflowing quotient is the minimum 32-bit value divided by -1; it is clamped to the 32-bit maximum.",
+    "Zero dividend returns zero without any chunk."
+  ],
+  "checks": [
+    {
+      "condition": "remaining magnitude < divisor magnitude",
+      "outcome": "stop and return the quotient"
+    }
+  ],
+  "inputRules": [
+    "dividend and divisor must be signed 32-bit integers",
+    "divisor must not be zero"
+  ],
+  "source": [
+    "src/problems/Problem29/index.jsx",
+    "src/problems/Problem29/DivideTwoIntegersScene.jsx"
+  ]
+}

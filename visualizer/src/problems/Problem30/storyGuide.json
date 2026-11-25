@@ -1,32 +1,40 @@
 {
   "number": "30",
   "title": "Substring with Concatenation of All Words",
-  "goal": "Solve Substring with Concatenation of All Words: Fixed-size window of total word length; check each position's word frequency map against the target.",
-  "strategy": "Fixed-size window of total word length; check each position's word frequency map against the target.",
+  "goal": "Find every start index where the string holds, back to back, one copy of each word in some order.",
+  "strategy": "Every candidate window has a fixed length (word length times word count). Test each start: cut the window into word-sized pieces, count them, and reject as soon as a piece is unknown or over-used.",
   "phases": [
-    "done",
-    "found",
     "init",
+    "window",
+    "read",
+    "missing",
+    "count",
     "overflow",
-    "window"
+    "found",
+    "done"
   ],
   "phasePurposes": {},
-  "edgeCases": [],
+  "edgeCases": [
+    "Repeated words need the same number of copies inside the window, so a single occurrence is not enough.",
+    "A start index is valid only when the whole window fits inside the string."
+  ],
   "checks": [
     {
-      "condition": "word not in freq",
-      "outcome": "break"
+      "condition": "word not in need",
+      "outcome": "stop this window"
     },
     {
-      "condition": "seen[word] > freq[word]",
-      "outcome": "break"
+      "condition": "seen[word] > need[word]",
+      "outcome": "stop this window"
     }
   ],
   "inputRules": [
-    "words must be an array"
+    "s must be a non-empty string",
+    "words must be a non-empty array of non-empty strings of one shared length",
+    "Visual limit in this view: s up to 60 characters and up to 8 words"
   ],
   "source": [
     "src/problems/Problem30/index.jsx",
-    "src/problems/Problem30/SubstringConcatenationVisualizer.jsx"
+    "src/problems/Problem30/SubstringConcatenationScene.jsx"
   ]
 }

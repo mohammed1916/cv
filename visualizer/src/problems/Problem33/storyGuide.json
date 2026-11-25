@@ -24,12 +24,12 @@
   ],
   "inputRules": [
     "nums must be a non-empty array",
-    "Max 14 elements for clarity",
-    "nums must contain only numbers",
-    "target must be a number"
+    "Visual limit in this view: at most 14 values shown as cells",
+    "nums must contain only integers and its values must be distinct",
+    "target must be an integer"
   ],
   "source": [
     "src/problems/Problem33/index.jsx",
-    "src/problems/Problem33/SearchInRotatedSortedArrayVisualizer.jsx"
+    "src/problems/Problem33/SearchInRotatedSortedArrayScene.jsx"
   ]
 }
