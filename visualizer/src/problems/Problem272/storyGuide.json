@@ -18,6 +18,6 @@
   ],
   "source": [
     "src/problems/Problem272/index.jsx",
-    "src/problems/Problem272/Problem272Visualizer.jsx"
+    "src/problems/Problem272/ClosestKBstScene.jsx"
   ]
 }

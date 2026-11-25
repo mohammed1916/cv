@@ -21,6 +21,6 @@
   ],
   "source": [
     "src/problems/Problem273/index.jsx",
-    "src/problems/Problem273/Problem273Visualizer.jsx"
+    "src/problems/Problem273/IntegerWordsScene.jsx"
   ]
 }

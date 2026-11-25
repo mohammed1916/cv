@@ -1,5 +1,29 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./Problem284Visualizer";
+import authoredExamples from '../../config/examples/284.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import PeekingIteratorScene from './PeekingIteratorScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '284',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'Values and operations as JSON, e.g. [[3, 7], ["peek", "next"]]',
+  examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.input) })),
+  complexity: 'Each operation is O(1): one buffer holds the look-ahead value. Space is O(1) beyond the wrapped iterator.',
+  question: 'Wrap an iterator so that, besides next and hasNext, it supports peek, which returns the upcoming value without consuming it.',
+  approaches: [
+    { name: 'One-element look-ahead buffer', intuition: 'Always keep the next value in a buffer. peek reads the buffer, next returns it and refills from the underlying iterator, and hasNext checks whether the buffer is empty.', time: 'O(1) per operation', space: 'O(1)' },
+  ],
+}
+
+function PeekingIteratorVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PeekingIteratorScene run={run} step={step} />} />
+}
+
+export default withProblemStory(PeekingIteratorVisualizer, storyGuide);

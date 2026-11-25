@@ -22,6 +22,6 @@
   ],
   "source": [
     "src/problems/Problem271/index.jsx",
-    "src/problems/Problem271/EncodeDecodeVisualizer.jsx"
+    "src/problems/Problem271/EncodeDecodeScene.jsx"
   ]
 }

@@ -14,6 +14,6 @@
   ],
   "source": [
     "src/problems/Problem270/index.jsx",
-    "src/problems/Problem270/Problem270Visualizer.jsx"
+    "src/problems/Problem270/ClosestBstScene.jsx"
   ]
 }

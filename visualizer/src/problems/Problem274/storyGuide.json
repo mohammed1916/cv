@@ -21,6 +21,6 @@
   ],
   "source": [
     "src/problems/Problem274/index.jsx",
-    "src/problems/Problem274/Problem274Visualizer.jsx"
+    "src/problems/Problem274/HIndexScene.jsx"
   ]
 }
