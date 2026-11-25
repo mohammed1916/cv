@@ -21,6 +21,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem3/index.jsx",
-    "src/problems/Problem3/LongestSubstringWithoutRepeatingVisualizer.jsx"
+    "src/problems/Problem3/LongestSubstringScene.jsx",
+    "src/problems/Problem3/algorithm.js"
   ]
 }

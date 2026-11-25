@@ -1,0 +1,20 @@
+{
+  "number": "CF-F",
+  "title": "Game on Growing Tree",
+  "goal": "Track the score of a tree that grows one vertex per query, using three branch slots per vertex.",
+  "strategy": "Each query attaches a vertex. Pass 1 sends branch lengths upward, pass 2 sends the best offer downward, then the score is the largest second slot plus one.",
+  "phases": ["setup", "arrive", "reset", "pass1", "pass2", "score", "result"],
+  "phasePurposes": {},
+  "edgeCases": [],
+  "checks": [
+    {
+      "condition": "a new branch is not longer than any slot",
+      "outcome": "it is pruned"
+    }
+  ],
+  "inputRules": [],
+  "source": [
+    "src/problems/GameOnGrowingTree/index.jsx",
+    "src/problems/GameOnGrowingTree/algorithm.js"
+  ]
+}

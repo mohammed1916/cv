@@ -1,72 +1,94 @@
+// Horizontal scanning: walk down the first string one column at a time, and stop at the first
+// column where some string is too short or holds a different character.
+
 export const phases = [
-  { id: 'start', label: 'First word', description: 'Use the first word as the starting prefix.' },
-  { id: 'compare', label: 'Check next word', description: 'Test whether the next word starts with the current prefix.' },
-  { id: 'trim', label: 'Shorten prefix', description: 'Remove the last character of the prefix and check again.' },
-  { id: 'done', label: 'Return prefix', description: 'The prefix is shared by every word.' },
-];
+  { id: 'init', label: 'Start', description: 'Check whether the list is empty, then begin with column 0 of the first string.' },
+  { id: 'check_col', label: 'Pick column', description: 'Take the character of the first string at this column as the candidate.' },
+  { id: 'check_row', label: 'Check string', description: 'Look at the next string at the same column.' },
+  { id: 'out_of_bounds', label: 'String too short', description: 'This string ends before the column, so the prefix stops before the column.' },
+  { id: 'compare_char', label: 'Compare characters', description: 'Compare the candidate character with the same position in this string.' },
+  { id: 'mismatch', label: 'Mismatch', description: 'The characters differ, so the prefix stops before this column.' },
+  { id: 'col_complete', label: 'Column shared', description: 'Every string agrees at this column, so the prefix grows by one character.' },
+  { id: 'done', label: 'Return prefix', description: 'Return the confirmed prefix.' },
+]
 
-export const examples = [
-  { label: 'Shared start', input: JSON.stringify({ words: ['lantern', 'lattice', 'latch'] }) },
-  { label: 'Nothing shared', input: JSON.stringify({ words: ['moon', 'sun'] }) },
-  { label: 'Single word', input: JSON.stringify({ words: ['flower'] }) },
-];
-
-export function parseInput(text) {
-  const data = JSON.parse(text);
-  const words = data?.words;
-  if (!Array.isArray(words) || words.length < 1 || words.length > 200
-    || words.some(w => typeof w !== 'string' || w.length > 200 || !/^[a-z]*$/.test(w))) {
-    throw new Error('Enter {"words":[...]} with 1 to 200 lowercase words, each up to 200 letters.');
+// Official constraints: 1 <= strs.length <= 200, 0 <= strs[i].length <= 200, lowercase English letters only.
+export function parseInput(raw) {
+  let input
+  try {
+    input = JSON.parse(raw)
+  } catch {
+    throw new Error('Enter a JSON object such as {"strs": ["flower", "flow", "flight"]}.')
   }
-  return { words };
+  const strs = input?.strs
+  if (!input || typeof input !== 'object' || Array.isArray(input) || !Array.isArray(strs)) {
+    throw new Error('Enter a JSON object with a "strs" array.')
+  }
+  if (strs.length < 1 || strs.length > 200) throw new Error('strs must hold 1 to 200 strings.')
+  if (strs.some(word => typeof word !== 'string' || word.length > 200 || !/^[a-z]*$/.test(word))) {
+    throw new Error('Each string must be 0 to 200 lowercase letters.')
+  }
+  return { strs }
 }
 
-export function buildTrace({ words }) {
-  let prefix = words[0];
-  const frames = [{
-    phase: 'start', activeLine: 2, message: `Start with the first word as the prefix: "${prefix}".`,
-    snapshot: { words, wordIndex: 0, word: words[0], prefix, startsWith: null },
-  }];
-  for (let i = 1; i < words.length; i++) {
-    const word = words[i];
-    while (true) {
-      const startsWith = word.startsWith(prefix);
-      frames.push({
-        phase: 'compare', activeLine: 4,
-        message: startsWith
-          ? `"${word}" starts with "${prefix}", so the prefix is kept.`
-          : `"${word}" does not start with "${prefix}".`,
-        snapshot: { words, wordIndex: i, word, prefix, startsWith },
-      });
-      if (startsWith) break;
-      prefix = prefix.slice(0, -1);
-      frames.push({
-        phase: 'trim', activeLine: 5, message: `Shorten the prefix to "${prefix}".`,
-        snapshot: { words, wordIndex: i, word, prefix, startsWith: null },
-      });
-    }
+export function buildTrace({ strs }) {
+  const frames = []
+  const first = strs[0] ?? ''
+  const push = (phase, activeLine, fields, message) => frames.push({
+    phase, activeLine, message, col: null, row: null, prefix: '', ch: null, rowChar: null, ...fields,
+  })
+
+  if (strs.length === 0) {
+    push('done', 2, { prefix: '' }, 'No strings: the answer is the empty string.')
+    return { input: { strs }, result: '', frames }
   }
-  frames.push({
-    phase: 'done', activeLine: 6, message: `Return "${prefix}".`,
-    snapshot: { words, wordIndex: words.length - 1, word: null, prefix, startsWith: null },
-  });
-  return { input: { words }, result: prefix, frames };
+
+  push('init', 2, { prefix: '' }, `Start with ${strs.length} string(s). The candidate comes from strs[0].`)
+
+  for (let col = 0; col < first.length; col++) {
+    const ch = first[col]
+    push('check_col', 4, { col, prefix: first.slice(0, col), ch }, `Column ${col}: the candidate character is '${ch}' from strs[0].`)
+    for (let row = 1; row < strs.length; row++) {
+      push('check_row', 5, { col, row, prefix: first.slice(0, col), ch }, `Check strs[${row}] at column ${col}.`)
+      if (col >= strs[row].length) {
+        push('out_of_bounds', 6, { col, row, prefix: first.slice(0, col), ch }, `strs[${row}] has length ${strs[row].length}, so column ${col} does not exist there.`)
+        push('done', 6, { prefix: first.slice(0, col) }, `Stop: the prefix is "${first.slice(0, col)}".`)
+        return { input: { strs }, result: first.slice(0, col), frames }
+      }
+      const rowChar = strs[row][col]
+      if (rowChar !== ch) {
+        push('mismatch', 6, { col, row, prefix: first.slice(0, col), ch, rowChar }, `'${ch}' and '${rowChar}' differ, so the prefix is "${first.slice(0, col)}".`)
+        push('done', 6, { prefix: first.slice(0, col) }, `Stop: the prefix is "${first.slice(0, col)}".`)
+        return { input: { strs }, result: first.slice(0, col), frames }
+      }
+      push('compare_char', 6, { col, row, prefix: first.slice(0, col), ch, rowChar }, `'${ch}' matches strs[${row}][${col}].`)
+    }
+    push('col_complete', 3, { col, prefix: first.slice(0, col + 1) }, `Every string has '${ch}' at column ${col}. Prefix is now "${first.slice(0, col + 1)}".`)
+  }
+
+  push('done', 7, { prefix: first }, `Every character of strs[0] is shared, so the prefix is "${first}".`)
+  return { input: { strs }, result: first, frames }
 }
 
 export const code = [
-  'FUNCTION longestCommonPrefix(words)',
-  '    prefix ← words[0]',
-  '    FOR EACH word IN words[1..]',
-  '        WHILE word does not start with prefix',
-  '            remove the last character of prefix',
-  '    RETURN prefix',
-].map((text, i) => ({ line: i + 1, text }));
+  'FUNCTION longestCommonPrefix(strs)',
+  '  IF strs is empty THEN RETURN ""',
+  '  FOR col ← 0 TO length(strs[0]) - 1',
+  '    ch ← strs[0][col]',
+  '    FOR row ← 1 TO length(strs) - 1',
+  '      IF col = length(strs[row]) OR strs[row][col] ≠ ch THEN RETURN strs[0][0..col)',
+  '  RETURN strs[0]',
+]
 
-export const python = `def longestCommonPrefix(words):
-    prefix = words[0]
-    for word in words[1:]:
-        while not word.startswith(prefix):
-            prefix = prefix[:-1]
-    return prefix`;
+export const python = `def longestCommonPrefix(strs):
+    if not strs:
+        return ""
+    for col in range(len(strs[0])):
+        ch = strs[0][col]
+        for row in range(1, len(strs)):
+            if col == len(strs[row]) or strs[row][col] != ch:
+                return strs[0][:col]
+    return strs[0]`
 
-export const pythonLineMap = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6 };
+// Pseudocode line -> Python line.
+export const pythonLineMap = { 1: 1, 2: 2, 3: 4, 4: 5, 5: 6, 6: 7, 7: 9 }

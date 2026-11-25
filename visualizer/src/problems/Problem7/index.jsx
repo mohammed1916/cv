@@ -1,5 +1,29 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./ReverseIntegerVisualizer";
+import authoredExamples from '../../config/examples/reverse-integer.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import ReverseIntegerScene from './ReverseIntegerScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '7',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'x (32-bit signed integer)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: String(example.x) })),
+  complexity: 'Time is O(log |x|), one step per decimal digit. Space is O(1).',
+  question: 'Reverse the decimal digits of a signed 32-bit integer, and return 0 if the reversed value does not fit in the same 32-bit range.',
+  approaches: [
+    { name: 'Pop and push with bound checks', intuition: 'Pop the last digit of x, then check res × 10 + digit against the 32-bit limits before pushing it, so the check happens before any overflow.', time: 'O(log |x|)', space: 'O(1)' },
+  ],
+}
+
+function ReverseIntegerVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ReverseIntegerScene run={run} step={step} />} />
+}
+
+export default withProblemStory(ReverseIntegerVisualizer, storyGuide);

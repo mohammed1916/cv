@@ -1,1 +1,1 @@
-export { default } from './TwoSumVisualizer'
+export { default } from './index.jsx'

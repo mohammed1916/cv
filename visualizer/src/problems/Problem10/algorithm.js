@@ -1,101 +1,130 @@
+// Bottom-up dynamic programming over text prefixes (rows) and pattern prefixes (columns).
+// dp[i][j] is true when the first i text characters match the first j pattern tokens.
+// Pseudocode indexes the pattern from 1, so pattern[j] is the j-th token.
+
 export const phases = [
-  { id: 'init', label: 'Set up table', description: 'Mark the empty text against the empty pattern as matching, and fill the first row for starred tokens.' },
-  { id: 'check', label: 'Check cell', description: 'Pick the rule for the last pattern token of this cell: a plain character, a dot, or a starred token.' },
-  { id: 'char_or_dot', label: 'Character test', description: 'Test whether the last text character equals the token, or the token is a dot.' },
-  { id: 'char_result', label: 'Character result', description: 'Both the text prefix and the pattern prefix before this token must match.' },
-  { id: 'star_check', label: 'Starred token', description: 'A starred token can be dropped entirely or can absorb one more matching character.' },
-  { id: 'star_zero', label: 'Zero copies', description: 'Drop the token and its star, then look at the same text with the shorter pattern.' },
-  { id: 'star_multi', label: 'One more copy', description: 'If the last text character matches the token, consume it and keep the same starred token.' },
+  { id: 'init', label: 'Set up table', description: 'Empty text matches empty pattern, so dp[0][0] is true. A starred token can also match empty text by being dropped.' },
+  { id: 'check', label: 'Check cell', description: 'Visit the cell for this text prefix and pattern prefix.' },
+  { id: 'star_check', label: 'Starred token', description: 'The last pattern token is starred: it can be dropped or can absorb one more matching character.' },
+  { id: 'star_zero', label: 'Zero copies', description: 'Drop the token and its star, so the cell copies the value two pattern columns back.' },
+  { id: 'star_multi', label: 'One more copy', description: 'If the last text character matches the token before the star, the same starred token can absorb it.' },
   { id: 'star_result', label: 'Starred result', description: 'The cell is true when either choice leads to a match.' },
-  { id: 'done', label: 'Complete', description: 'Return the value of the bottom-right cell.' },
+  { id: 'char_or_dot', label: 'Character test', description: 'Test whether the last text character equals the token, or the token is a dot.' },
+  { id: 'char_result', label: 'Character result', description: 'Both the character test and the diagonal cell must be true.' },
+  { id: 'done', label: 'Complete', description: 'Return the value of the bottom-right cell: the whole text against the whole pattern.' },
 ]
 
-export function parseInput(text) {
-  const input = JSON.parse(text)
-  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Use an object such as {"text": "aab", "pattern": "c*a*b"}.')
-  const { text: s, pattern: p } = input
-  if (typeof s !== 'string' || s.length > 10 || !/^[a-z]*$/.test(s)) throw new Error('text is up to 10 lowercase letters.')
-  if (typeof p !== 'string' || p.length < 1 || p.length > 10 || !/^[a-z.*]+$/.test(p)) throw new Error('pattern is 1 to 10 characters from a to z, dot and star.')
-  if (p[0] === '*' || /\*\*/.test(p)) throw new Error('A star must follow a letter or dot, and stars cannot repeat.')
-  return { text: s, pattern: p }
+// Official constraints: 0 <= text.length <= 20, 1 <= pattern.length <= 20, lowercase letters in text,
+// and pattern made of lowercase letters, '.' and '*', where every '*' follows a letter or a dot.
+export function parseInput(raw) {
+  let input
+  try {
+    input = JSON.parse(raw)
+  } catch {
+    throw new Error('Enter a JSON object such as {"text": "aab", "pattern": "c*a*b"}.')
+  }
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    throw new Error('Enter a JSON object with "text" and "pattern" fields.')
+  }
+  const { text, pattern } = input
+  if (typeof text !== 'string' || text.length > 20 || !/^[a-z]*$/.test(text)) {
+    throw new Error('text must be 0 to 20 lowercase letters.')
+  }
+  if (typeof pattern !== 'string' || pattern.length < 1 || pattern.length > 20 || !/^[a-z.*]+$/.test(pattern)) {
+    throw new Error('pattern must be 1 to 20 characters: lowercase letters, "." and "*".')
+  }
+  if (pattern[0] === '*' || pattern.includes('**')) {
+    throw new Error('Each "*" must follow a letter or a dot, and stars cannot be adjacent.')
+  }
+  return { text, pattern }
 }
 
-const matchesChar = (c, token) => token === '.' || token === c
+const matchesChar = (char, token) => token === '.' || token === char
 
-export function buildTrace({ text: s, pattern: p }) {
-  const m = s.length
-  const n = p.length
-  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(null))
+export function buildTrace({ text, pattern }) {
+  const m = text.length
+  const n = pattern.length
+  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(false))
   const frames = []
-  const add = (phase, line, pyText, message, i = null, j = null) => frames.push({ phase, activeLine: L(line), pythonLine: P(pyText), snapshot: { table: dp.map(row => [...row]), i, j, pattern: p, text: s, cell: i === null ? null : [i, j] }, message })
+  // Every frame stores its own copy of the table, so earlier frames never show later cells.
+  const push = (phase, activeLine, i, j, message) => frames.push({
+    phase, activeLine, i, j, message, table: dp.map(row => [...row]),
+  })
+
   dp[0][0] = true
-  for (let i = 1; i <= m; i++) dp[i][0] = false
-  add('init', 'dp[0][0] = true', 'dp[0][0] = True', 'Empty text matches empty pattern, so the top-left cell is true.', 0, 0)
+  push('init', 3, 0, 0, 'Empty text matches empty pattern, so dp[0][0] is true.')
   for (let j = 1; j <= n; j++) {
-    if (p[j - 1] === '*') {
+    if (pattern[j - 1] === '*') {
       dp[0][j] = dp[0][j - 2]
-      add('star_zero', 'for each pattern column j', 'dp[0][j] = dp[0][j - 2]', `With empty text, the starred token at pattern position ${j} can only be dropped, so the cell copies its value from two columns back.`, 0, j)
-    } else {
-      dp[0][j] = false
+      push('init', 5, 0, j, `With empty text, the starred token at pattern position ${j} can only be dropped, so dp[0][${j}] copies dp[0][${j - 2}] = ${dp[0][j]}.`)
     }
   }
+
   for (let i = 1; i <= m; i++) {
     for (let j = 1; j <= n; j++) {
-      const c = s[i - 1]
-      const token = p[j - 1]
-      add('check', 'for each row i and column j', 'for j in range(1, n + 1)', `Cell (${i}, ${j}): text prefix ${s.slice(0, i)} against pattern prefix ${p.slice(0, j)}.`, i, j)
+      const c = text[i - 1]
+      const token = pattern[j - 1]
+      push('check', 7, i, j, `Cell (${i}, ${j}): text prefix "${text.slice(0, i)}" against pattern prefix "${pattern.slice(0, j)}".`)
       if (token === '*') {
-        const starToken = p[j - 2]
-        add('star_check', 'if pattern[j - 1] is a star', 'if pattern[j - 1] == "*"', `The token before the star is ${starToken}. Compare the two star choices.`, i, j)
+        const starred = pattern[j - 2]
+        push('star_check', 8, i, j, `Pattern position ${j} is a star repeating "${starred}". Two choices remain: zero copies or one more copy.`)
         dp[i][j] = dp[i][j - 2]
-        add('star_zero', 'dp[i][j] = dp[i][j - 2]', 'dp[i][j] = dp[i][j - 2]', `Zero copies: the value is ${dp[i][j - 2]} from pattern prefix ${p.slice(0, j - 2)}.`, i, j)
-        if (matchesChar(c, starToken)) {
-          const multi = dp[i - 1][j]
-          dp[i][j] = dp[i][j] || multi
-          add('star_multi', 'matches pattern[j - 2]', 'if matches(text[i - 1], pattern[j - 2])', `${c} matches ${starToken}, so one more copy is possible and the cell uses dp[${i - 1}][${j}] = ${multi}.`, i, j)
-        } else {
-          add('star_multi', 'matches pattern[j - 2]', 'if matches(text[i - 1], pattern[j - 2])', `${c} does not match ${starToken}, so the extra-copy choice is unavailable.`, i, j)
-        }
-        add('star_result', 'dp[i][j] = dp[i][j - 2]', 'dp[i][j] = True', `Cell (${i}, ${j}) is ${dp[i][j]}.`, i, j)
+        push('star_zero', 9, i, j, `Zero copies: take dp[${i}][${j - 2}] = ${dp[i][j]}.`)
+        const matches = matchesChar(c, starred)
+        const oneMore = matches && dp[i - 1][j]
+        if (oneMore) dp[i][j] = true
+        push('star_multi', 10, i, j, matches
+          ? `"${c}" matches "${starred}", and dp[${i - 1}][${j}] is ${dp[i - 1][j]}, so one more copy ${oneMore ? 'makes the cell true' : 'does not help'}.`
+          : `"${c}" does not match "${starred}", so the one-more-copy choice is unavailable.`)
+        push('star_result', 10, i, j, `Cell (${i}, ${j}) is ${dp[i][j]}.`)
       } else {
-        add('char_or_dot', 'dp[i][j] = text[i - 1] matches', 'dp[i][j] = matches(text[i - 1], pattern[j - 1])', `${c} against ${token}: ${matchesChar(c, token) ? 'they match' : 'they do not match'}.`, i, j)
-        dp[i][j] = matchesChar(c, token) && dp[i - 1][j - 1]
-        add('char_result', 'dp[i][j] = text[i - 1] matches', 'dp[i][j] = matches(text[i - 1], pattern[j - 1])', `Both prefixes must match, so cell (${i}, ${j}) is ${dp[i][j]}.`, i, j)
+        const ok = matchesChar(c, token)
+        push('char_or_dot', 11, i, j, `"${c}" against "${token}": ${token === '.' ? 'a dot matches any character' : ok ? 'they are equal' : 'they differ'}.`)
+        dp[i][j] = ok && dp[i - 1][j - 1]
+        push('char_result', 11, i, j, `Cell (${i}, ${j}) is ${dp[i][j]}: the character test must pass and dp[${i - 1}][${j - 1}] must be true.`)
       }
     }
   }
+
   const result = dp[m][n]
-  frames.push({ phase: 'done', activeLine: L('return dp[m][n]'), pythonLine: P('return dp[m][n]'), snapshot: { table: dp.map(row => [...row]), i: m, j: n, pattern: p, text: s, cell: [m, n] }, message: `The whole text ${result ? 'matches' : 'does not match'} the whole pattern.` })
-  return { input: { text: s, pattern: p }, result, frames }
+  push('done', 12, m, n, `The whole text ${result ? 'matches' : 'does not match'} the whole pattern.`)
+  return { input: { text, pattern }, result, frames }
 }
 
-export const code = `regex match (text, pattern):
-  dp[0][0] = true
-  for each pattern column j, fill the empty-text row
-  for each row i and column j:
-    if pattern[j - 1] is a star:
-      dp[i][j] = dp[i][j - 2]
-      if text[i - 1] matches pattern[j - 2] then dp[i][j] = dp[i][j] or dp[i - 1][j]
-    else:
-      dp[i][j] = text[i - 1] matches pattern[j - 1] and dp[i - 1][j - 1]
-  return dp[m][n]`.split('\n').map((text, index) => ({ line: index + 1, text }))
-const L = s => code.findIndex(c => c.text.includes(s)) + 1
-const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
+export const code = [
+  'FUNCTION isMatch(text, pattern)',
+  '  m ← length(text), n ← length(pattern); pattern[j] is the j-th token (1-based)',
+  '  dp[0][0] ← true, every other cell starts false',
+  '  FOR j ← 1 TO n',
+  '    IF pattern[j] is "*" THEN dp[0][j] ← dp[0][j-2]',
+  '  FOR i ← 1 TO m',
+  '    FOR j ← 1 TO n',
+  '      IF pattern[j] is "*" THEN',
+  '        dp[i][j] ← dp[i][j-2]                              (zero copies)',
+  '        IF text[i] matches pattern[j-1] AND dp[i-1][j] THEN dp[i][j] ← true   (one more copy)',
+  '      ELSE dp[i][j] ← text[i] matches pattern[j] AND dp[i-1][j-1]',
+  '  RETURN dp[m][n]',
+]
 
-export const python = `def is_match(text, pattern):
+export const python = `def matches(char, token):
+    return token == '.' or token == char
+
+def is_match(text, pattern):
     m, n = len(text), len(pattern)
     dp = [[False] * (n + 1) for _ in range(m + 1)]
     dp[0][0] = True
     for j in range(1, n + 1):
-        if pattern[j - 1] == "*":
+        if pattern[j - 1] == '*':
             dp[0][j] = dp[0][j - 2]
     for i in range(1, m + 1):
         for j in range(1, n + 1):
-            if pattern[j - 1] == "*":
+            if pattern[j - 1] == '*':
                 dp[i][j] = dp[i][j - 2]
                 if matches(text[i - 1], pattern[j - 2]) and dp[i - 1][j]:
                     dp[i][j] = True
             else:
                 dp[i][j] = matches(text[i - 1], pattern[j - 1]) and dp[i - 1][j - 1]
-    return dp[m][n]
-`
+    return dp[m][n]`
+
+// Pseudocode line -> Python line (the if/else header or the action it governs).
+export const pythonLineMap = { 1: 4, 2: 5, 3: 7, 4: 8, 5: 9, 6: 11, 7: 12, 8: 13, 9: 14, 10: 15, 11: 18, 12: 19 }

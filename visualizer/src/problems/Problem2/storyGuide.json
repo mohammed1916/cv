@@ -21,6 +21,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem2/index.jsx",
-    "src/problems/Problem2/AddTwoNumbersVisualizer.jsx"
+    "src/problems/Problem2/AddTwoNumbersScene.jsx",
+    "src/problems/Problem2/algorithm.js"
   ]
 }

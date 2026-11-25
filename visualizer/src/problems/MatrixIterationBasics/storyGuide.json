@@ -12,6 +12,7 @@
   "inputRules": [],
   "source": [
     "src/problems/MatrixIterationBasics/index.jsx",
-    "src/problems/MatrixIterationBasics/MatrixIterationBasicsVisualizer.jsx"
+    "src/problems/MatrixIterationBasics/MatrixIterationScene.jsx",
+    "src/problems/MatrixIterationBasics/algorithm.js"
   ]
 }

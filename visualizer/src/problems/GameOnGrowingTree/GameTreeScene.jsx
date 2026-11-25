@@ -1,9 +1,9 @@
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import './GameTreeScene.css'
 
-/** One scene for every frame: the current tree, the slots of the vertex in focus, and the scores so far. */
-export default function GameTreeScene({ frame, index }) {
-  const s = frame.scene
+/** One scene for every step: the current tree, the slots of the vertex in focus, and the scores so far. */
+export default function GameTreeScene({ step }) {
+  const s = step.scene
   const slotsOf = s.panel && s.slots ? s.slots[s.panel - 1] : null
   const incoming = s.incoming && s.incoming.to === s.panel ? s.incoming : null
   return <div className="gt-scene">
@@ -24,11 +24,11 @@ export default function GameTreeScene({ frame, index }) {
             <small>slot {r + 1}</small><strong>{slotsOf[r] || '·'}</strong>
           </div>)}
         </div>
-        {incoming && <div key={index} className={`gt-chip ${incoming.rank ? 'is-kept' : 'is-pruned'}`}>
+        {incoming && <div key={step.chapter} className={`gt-chip ${incoming.rank ? 'is-kept' : 'is-pruned'}`}>
           branch {incoming.value} {incoming.rank ? `→ slot ${incoming.rank}` : '→ pruned'}
         </div>}
       </section>}
-      {frame.scene.scoreOfQuery !== undefined && <p className="gt-score">Score after query {s.query}: <strong>{frame.scene.scoreOfQuery}</strong></p>}
+      {s.scoreOfQuery !== undefined && <p className="gt-score">Score after query {s.query}: <strong>{s.scoreOfQuery}</strong></p>}
       <section className="gt-answers" aria-label="Scores so far">
         <h4>Scores so far</h4>
         {s.answers.length === 0 ? <p className="gt-muted">None yet.</p> : <div className="gt-answers__list">

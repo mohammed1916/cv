@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildTrace, parseInput } from './algorithm.js'
+import { execFileSync } from 'node:child_process'
+import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm.js'
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm.js'
 
 const solve = (nums, target) => buildTrace({ nums, target }).result
 
@@ -40,5 +42,27 @@ test('1 random arrays match a brute-force oracle', () => {
       assert.ok(got[0] < got[1], input)
       assert.equal(nums[got[0]] + nums[got[1]], target, input)
     }
+  }
+})
+
+test('frames pass the shared workspace checks and every highlighted line has a Python line', () => {
+  const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+  const run = assertWorkspaceRun(algorithm, buildTrace({ nums: [3, 8, 5, 11], target: 13 }))
+  assert.equal(run.frames.at(-1).phase, 'done')
+  for (const frame of run.frames) assert.ok(pythonLineMap[frame.activeLine], `line ${frame.activeLine}`)
+})
+
+test('Python solution agrees with the brute-force oracle', () => {
+  const cases = [{ nums: [3, 8, 5, 11], target: 13 }, { nums: [4, 1, 4, 9], target: 8 }, { nums: [1, 2, 3], target: 10 }, { nums: [0, 0], target: 0 }]
+  const script = `${python}\nimport json,sys\nprint(json.dumps(two_sum(**json.loads(sys.argv[1]))))`
+  for (const input of cases) {
+    let out
+    try {
+      out = execFileSync('python3', ['-c', script, JSON.stringify(input)], { encoding: 'utf8' })
+    } catch (error) {
+      if (error.code === 'ENOENT') return // python3 is unavailable on this machine
+      throw error
+    }
+    assert.deepEqual(JSON.parse(out), solve(input.nums, input.target), JSON.stringify(input))
   }
 })

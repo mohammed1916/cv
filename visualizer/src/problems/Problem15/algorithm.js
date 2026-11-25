@@ -1,111 +1,129 @@
+// Sort, fix the first value of each triple, then close the rest with two pointers.
+// Equal neighbours are skipped so that every distinct triple is reported once.
+
 export const phases = [
-  { id: 'start', label: 'Sort', description: 'Sort the values. Equal values become neighbours, so duplicates are easy to skip.' },
-  { id: 'anchor', label: 'Fix the first value', description: 'Pick a value as the first member and search the values after it for two that sum to its negative.' },
-  { id: 'scan', label: 'Move the ends', description: 'With two pointers at the ends of the rest, a small sum moves the left pointer right and a large sum moves the right pointer left.' },
-  { id: 'found', label: 'Record a triple', description: 'The three values sum to zero, so this triple is recorded and both pointers move past duplicates.' },
-  { id: 'done', label: 'Complete', description: 'Return every distinct triple that sums to zero.' },
+  { id: 'sort', label: 'Sort', description: 'Sort a copy of the values so equal values are adjacent and two pointers can move monotonically.' },
+  { id: 'fix_i', label: 'Fix first value', description: 'Choose nums[i] as the first member and place l just after it and r at the end.' },
+  { id: 'skip_i', label: 'Skip repeated first value', description: 'This first value equals the previous one, so every triple it could start was already found.' },
+  { id: 'calc', label: 'Compute sum', description: 'Add nums[i], nums[l] and nums[r] and compare the sum with zero.' },
+  { id: 'found', label: 'Record triple', description: 'The sum is zero, so the triple is recorded.' },
+  { id: 'move_l', label: 'Move left pointer', description: 'Move l right: after a zero sum it avoids reusing the same triple, and after a negative sum it needs a larger value.' },
+  { id: 'skip_l', label: 'Skip repeated second value', description: 'Skip values equal to the one just used at l, so duplicate triples are not recorded.' },
+  { id: 'move_r', label: 'Move right pointer', description: 'The sum is positive, so move r left to find a smaller value.' },
+  { id: 'done', label: 'Return triples', description: 'Return every distinct zero-sum triple.' },
 ]
 
-export function parseInput(text) {
-  const nums = JSON.parse(text)
-  if (!Array.isArray(nums) || nums.length < 3 || nums.length > 12 || !nums.every(v => Number.isInteger(v) && Math.abs(v) <= 10)) throw new Error('Enter a JSON array of 3 to 12 integers from -10 to 10.')
+// Official constraints: 3 <= nums.length <= 3000 and -10^5 <= nums[i] <= 10^5.
+// Visual limit (not an official constraint): the step view shows at most 12 values.
+export const VISUAL_LIMIT = 12
+
+export function parseInput(raw) {
+  let nums
+  try {
+    nums = JSON.parse(raw)
+  } catch {
+    throw new Error('Enter a JSON array such as [-1, 0, 1, 2, -1, -4].')
+  }
+  if (!Array.isArray(nums)) throw new Error('nums must be a JSON array.')
+  if (nums.length < 3 || nums.length > 3000) throw new Error('Official constraint: nums holds 3 to 3000 integers.')
+  if (nums.some(value => !Number.isInteger(value) || Math.abs(value) > 100000)) {
+    throw new Error('Official constraint: each value is an integer from -100000 to 100000.')
+  }
+  if (nums.length > VISUAL_LIMIT) {
+    throw new Error(`Visual limit: the step view shows at most ${VISUAL_LIMIT} values. The solver itself accepts up to 3000.`)
+  }
   return nums
 }
 
-export function buildTrace(values) {
-  const nums = [...values].sort((a, b) => a - b)
+export function buildTrace(nums) {
+  const frames = []
+  const result = []
   const n = nums.length
-  const triples = []
-  const snap = (i, left, right, total, triple = null) => ({ sorted: nums, i, left, right, total, triple, triples: triples.map(t => [...t]) })
-  const frames = [{
-    phase: 'start', activeLine: L('sort nums ascending'), pythonLine: P('nums.sort()'), snapshot: snap(null, null, null, null),
-    message: `Sorted: ${nums.join(', ')}. A triple that sums to zero must start with some value, and its two partners come from the values after it.`,
-  }]
+  const sorted = [...nums].sort((a, b) => a - b)
+  const snapshot = (fields) => frames.push({
+    i: null, l: null, r: null, sum: null, sorted: [...sorted], result: result.map(triple => [...triple]), ...fields,
+  })
+
+  if (n < 3) {
+    snapshot({ phase: 'done', activeLine: 15, message: 'Fewer than three values: return an empty list.' })
+    return { input: nums, result: [], frames }
+  }
+
+  snapshot({ phase: 'sort', activeLine: 2, message: `Sort a copy of the values: [${sorted.join(', ')}].` })
+
   for (let i = 0; i <= n - 3; i++) {
-    if (i > 0 && nums[i] === nums[i - 1]) {
-      frames.push({
-        phase: 'anchor', activeLine: L('if i > 0 and nums[i]'), pythonLine: P('if i > 0 and nums[i] == nums[i - 1]'), snapshot: snap(i, null, null, null),
-        message: `Anchor ${nums[i]} repeats the value before it. Every triple with it was already found, so skip it.`,
-      })
+    if (i > 0 && sorted[i] === sorted[i - 1]) {
+      snapshot({ phase: 'skip_i', activeLine: 5, i, message: `nums[${i}] = ${sorted[i]} equals nums[${i - 1}], so this first value is skipped.` })
       continue
     }
-    frames.push({
-      phase: 'anchor', activeLine: L('left = i + 1'), pythonLine: P('left, right = i + 1'), snapshot: snap(i, i + 1, n - 1, null),
-      message: `Anchor ${nums[i]} at index ${i}. Search the values after it for a pair that sums to ${-nums[i]}.`,
-    })
-    let left = i + 1, right = n - 1
-    while (left < right) {
-      const total = nums[i] + nums[left] + nums[right]
-      if (total < 0) {
-        frames.push({
-          phase: 'scan', activeLine: L('if total < 0'), pythonLine: P('if total < 0'), snapshot: snap(i, left, right, total),
-          message: `${nums[i]} + ${nums[left]} + ${nums[right]} = ${total} is too small. Move the left pointer right to a larger value.`,
-        })
-        left += 1
-      } else if (total > 0) {
-        frames.push({
-          phase: 'scan', activeLine: L('else if total > 0'), pythonLine: P('elif total > 0'), snapshot: snap(i, left, right, total),
-          message: `${nums[i]} + ${nums[left]} + ${nums[right]} = ${total} is too large. Move the right pointer left to a smaller value.`,
-        })
-        right -= 1
+    let l = i + 1
+    let r = n - 1
+    snapshot({ phase: 'fix_i', activeLine: 6, i, l, r, message: `Fix i = ${i} (value ${sorted[i]}). Set l = ${l} and r = ${r}.` })
+
+    while (l < r) {
+      const s = sorted[i] + sorted[l] + sorted[r]
+      snapshot({ phase: 'calc', activeLine: 8, i, l, r, sum: s, message: `${sorted[i]} + ${sorted[l]} + ${sorted[r]} = ${s}.` })
+
+      if (s === 0) {
+        result.push([sorted[i], sorted[l], sorted[r]])
+        snapshot({ phase: 'found', activeLine: 10, i, l, r, sum: s, message: `Sum is 0: triple [${sorted[i]}, ${sorted[l]}, ${sorted[r]}] recorded. Total ${result.length}.` })
+        l++
+        snapshot({ phase: 'move_l', activeLine: 11, i, l, r, sum: s, message: `Move l right to ${l} so the same pair is not used again.` })
+        while (l < r && sorted[l] === sorted[l - 1]) {
+          l++
+          snapshot({ phase: 'skip_l', activeLine: 12, i, l, r, sum: s, message: `nums[${l - 1}] equals the value just used, so l moves on to ${l}.` })
+        }
+      } else if (s < 0) {
+        l++
+        snapshot({ phase: 'move_l', activeLine: 13, i, l, r, sum: s, message: `Sum ${s} is negative: move l right to ${l} for a larger value.` })
       } else {
-        const triple = [nums[i], nums[left], nums[right]]
-        triples.push(triple)
-        frames.push({
-          phase: 'found', activeLine: L('add [nums[i]'), pythonLine: P('triples.append'), snapshot: snap(i, left, right, total, triple),
-          message: `${triple.join(' + ')} = 0, so [${triple.join(', ')}] is recorded. Move both pointers and skip repeated values.`,
-        })
-        left += 1
-        right -= 1
-        while (left < right && nums[left] === nums[left - 1]) left += 1
-        while (left < right && nums[right] === nums[right + 1]) right -= 1
+        r--
+        snapshot({ phase: 'move_r', activeLine: 14, i, l, r, sum: s, message: `Sum ${s} is positive: move r left to ${r} for a smaller value.` })
       }
     }
   }
-  frames.push({
-    phase: 'done', activeLine: L('return triples'), pythonLine: P('return triples'), snapshot: snap(null, null, null, null),
-    message: triples.length ? `${triples.length} distinct triple${triples.length === 1 ? '' : 's'} sum to zero.` : 'No three values sum to zero.',
-  })
-  return { input: values, result: triples, frames }
+
+  snapshot({ phase: 'done', activeLine: 15, message: `Done: ${result.length} distinct triple(s).` })
+  return { input: nums, result: result.map(triple => [...triple]), frames }
 }
 
-export const code = `three sum (nums):
-  sort nums ascending
-  triples = []
-  for i from 0 to n - 3:
-    if i > 0 and nums[i] == nums[i - 1]: continue
-    left = i + 1, right = n - 1
-    while left < right:
-      total = nums[i] + nums[left] + nums[right]
-      if total < 0: left = left + 1
-      else if total > 0: right = right - 1
-      else:
-        add [nums[i], nums[left], nums[right]] to triples
-        move both pointers, skipping repeated values
-  return triples`.split('\n').map((text, index) => ({ line: index + 1, text }))
-const L = s => code.findIndex(c => c.text.includes(s)) + 1
+export const code = [
+  'FUNCTION threeSum(nums)',
+  '  nums ← sorted copy of nums',
+  '  result ← empty list',
+  '  FOR i ← 0 TO length(nums) - 3',
+  '    IF i > 0 AND nums[i] = nums[i-1] THEN CONTINUE',
+  '    l ← i + 1, r ← length(nums) - 1',
+  '    WHILE l < r',
+  '      s ← nums[i] + nums[l] + nums[r]',
+  '      IF s = 0 THEN',
+  '        ADD [nums[i], nums[l], nums[r]] TO result',
+  '        l ← l + 1',
+  '        WHILE l < r AND nums[l] = nums[l-1] DO l ← l + 1',
+  '      ELSE IF s < 0 THEN l ← l + 1',
+  '      ELSE r ← r - 1',
+  '  RETURN result',
+]
 
 export const python = `def three_sum(nums):
-    nums.sort()
-    triples = []
+    nums = sorted(nums)
+    result = []
     for i in range(len(nums) - 2):
         if i > 0 and nums[i] == nums[i - 1]:
             continue
-        left, right = i + 1, len(nums) - 1
-        while left < right:
-            total = nums[i] + nums[left] + nums[right]
-            if total < 0:
-                left += 1
-            elif total > 0:
-                right -= 1
+        l, r = i + 1, len(nums) - 1
+        while l < r:
+            s = nums[i] + nums[l] + nums[r]
+            if s == 0:
+                result.append([nums[i], nums[l], nums[r]])
+                l += 1
+                while l < r and nums[l] == nums[l - 1]:
+                    l += 1
+            elif s < 0:
+                l += 1
             else:
-                triples.append([nums[i], nums[left], nums[right]])
-                left += 1
-                right -= 1
-                while left < right and nums[left] == nums[left - 1]:
-                    left += 1
-                while left < right and nums[right] == nums[right + 1]:
-                    right -= 1
-    return triples
-`
-const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
+                r -= 1
+    return result`
+
+// Pseudocode line -> Python line.
+export const pythonLineMap = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 7, 7: 8, 8: 9, 9: 10, 10: 11, 11: 12, 12: 13, 13: 15, 14: 17, 15: 19 }

@@ -28,7 +28,7 @@
   ],
   "source": [
     "src/problems/Problem1/index.jsx",
-    "src/problems/Problem1/TwoSumVisualizer.jsx",
-    "src/problems/Problem1/TwoSumTour.jsx"
+    "src/problems/Problem1/TwoSumScene.jsx",
+    "src/problems/Problem1/algorithm.js"
   ]
 }
