@@ -16,6 +16,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem196/index.jsx",
-    "src/problems/Problem196/DeleteDuplicateEmailsVisualizer.jsx"
+    "src/problems/Problem196/DeleteDuplicateEmailsScene.jsx"
   ]
 }

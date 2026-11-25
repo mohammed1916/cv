@@ -16,6 +16,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem193/index.jsx",
-    "src/problems/Problem193/ValidPhoneNumbersVisualizer.jsx"
+    "src/problems/Problem193/ValidPhoneNumbersScene.jsx"
   ]
 }

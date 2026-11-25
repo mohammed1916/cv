@@ -16,6 +16,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem185/index.jsx",
-    "src/problems/Problem185/DepartmentTopThreeSalariesVisualizer.jsx"
+    "src/problems/Problem185/DepartmentTopThreeSalariesScene.jsx"
   ]
 }

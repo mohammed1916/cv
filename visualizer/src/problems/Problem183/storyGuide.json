@@ -16,6 +16,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem183/index.jsx",
-    "src/problems/Problem183/CustomersWhoNeverOrderVisualizer.jsx"
+    "src/problems/Problem183/CustomersWhoNeverOrderScene.jsx"
   ]
 }

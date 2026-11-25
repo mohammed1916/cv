@@ -16,6 +16,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem187/index.jsx",
-    "src/problems/Problem187/RepeatedDnaSequencesVisualizer.jsx"
+    "src/problems/Problem187/RepeatedDnaScene.jsx"
   ]
 }

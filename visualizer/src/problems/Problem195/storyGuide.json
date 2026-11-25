@@ -16,6 +16,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem195/index.jsx",
-    "src/problems/Problem195/TenthLineVisualizer.jsx"
+    "src/problems/Problem195/TenthLineScene.jsx"
   ]
 }

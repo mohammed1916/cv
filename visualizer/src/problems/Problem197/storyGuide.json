@@ -16,6 +16,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem197/index.jsx",
-    "src/problems/Problem197/RisingTemperatureVisualizer.jsx"
+    "src/problems/Problem197/RisingTemperatureScene.jsx"
   ]
 }
