@@ -4,12 +4,21 @@
   "goal": "Solve Arithmetic Slices II: For each endpoint and difference, count earlier arithmetic subsequences that can be extended, while storing pairs as future seeds.",
   "strategy": "For each endpoint and difference, count earlier arithmetic subsequences that can be extended, while storing pairs as future seeds.",
   "phases": [
-    "arithmetic",
-    "checking",
-    "done",
-    "start"
+    "start",
+    "endpoint",
+    "pair",
+    "extend",
+    "seed",
+    "done"
   ],
-  "phasePurposes": {},
+  "phasePurposes": {
+    "start": "Create one empty difference map for every endpoint index.",
+    "endpoint": "Fix index i as the last element of the subsequences being built.",
+    "pair": "Compute the difference d = nums[i] - nums[j] and look up how many subsequences ending at j already use d.",
+    "extend": "Each of those subsequences extends to i, and each extension has length >= 3, so it is counted.",
+    "seed": "Store the pair (j, i) plus the extensions as subsequences ending at i with difference d.",
+    "done": "Return the total number of arithmetic subsequences."
+  },
   "edgeCases": [
     "Length-two pairs seed later subsequences but are not themselves counted as arithmetic subsequences of length at least three."
   ],
@@ -22,6 +31,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem446/index.jsx",
-    "src/problems/Problem446/Problem446Visualizer.jsx"
+    "src/problems/Problem446/algorithm.js",
+    "src/problems/Problem446/ArithmeticSlicesIIScene.jsx"
   ]
 }

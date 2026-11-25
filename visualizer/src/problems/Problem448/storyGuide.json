@@ -4,13 +4,21 @@
   "goal": "Solve Find All Numbers Disappeared in Array: Mark the index corresponding to every seen value, then report the indices whose markers remain untouched.",
   "strategy": "Mark the index corresponding to every seen value, then report the indices whose markers remain untouched.",
   "phases": [
-    "checking",
-    "done",
-    "found_missing",
-    "initialized",
-    "start"
+    "start",
+    "scan",
+    "mark",
+    "duplicate",
+    "collect",
+    "done"
   ],
-  "phasePurposes": {},
+  "phasePurposes": {
+    "start": "Begin with the array as given. Positions are 0 to n - 1; values are 1 to n.",
+    "scan": "Read the next value v and compute the position it marks: v - 1.",
+    "mark": "The position is still positive, so this value is seen for the first time. Negate it.",
+    "duplicate": "The position is already negative, so this value was seen before. Nothing changes.",
+    "collect": "A position that is still positive was never named. Its number i + 1 is missing.",
+    "done": "Return the missing numbers in increasing order."
+  },
   "edgeCases": [
     "Duplicates may revisit a marker; the constrained value range is required for index-based marking."
   ],
@@ -18,6 +26,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem448/index.jsx",
-    "src/problems/Problem448/Problem448Visualizer.jsx"
+    "src/problems/Problem448/algorithm.js",
+    "src/problems/Problem448/DisappearedScene.jsx"
   ]
 }

@@ -1,82 +1,191 @@
-// Doubly linked count buckets keep both extreme counts available in O(1).
-export function generateSteps(operations) {
-  const head={count:0,keys:new Set()},tail={count:Infinity,keys:new Set()};
-  head.next=tail;tail.prev=head;
-  const locations=new Map(),steps=[];
-  const insertAfter=(previous,count)=>{
-    const bucket={count,keys:new Set(),prev:previous,next:previous.next};
-    previous.next.prev=bucket;previous.next=bucket;return bucket;
-  };
-  const snapshot=(activeLine,message,extra={})=>{
-    const counts=new Map([...locations].map(([key,bucket])=>[key,bucket.count]));
-    steps.push({activeLine,message,map:counts,array:[...counts.keys()],...extra});
-  };
-  snapshot(1,'Start with no keys and two sentinel count buckets.');
-  for(const operation of operations){
-    if(!Array.isArray(operation))throw new Error('Use ["inc", "key"], ["dec", "key"], ["getMinKey"], or ["getMaxKey"].');
-    const [type,key]=operation;
-    if(type==='inc'||type==='dec'){
-      if(typeof key!=='string'||!key)throw new Error('A count update needs a nonempty key.');
-      const old=locations.get(key);
-      if(type==='dec'&&!old)throw new Error('Cannot decrement an absent key.');
-      const nextCount=(old?.count||0)+(type==='inc'?1:-1);
-      if(nextCount>0){
-        let destination;
-        if(type==='inc'){
-          const previous=old||head;
-          destination=previous.next.count===nextCount?previous.next:insertAfter(previous,nextCount);
-        }else destination=old.prev.count===nextCount?old.prev:insertAfter(old.prev,nextCount);
-        destination.keys.add(key);locations.set(key,destination);
-      }else locations.delete(key);
-      if(old){old.keys.delete(key);if(!old.keys.size){old.prev.next=old.next;old.next.prev=old.prev;}}
-      snapshot(type==='inc'?4:8,`${type}(${key}): ${nextCount?`move to count ${nextCount}`:'remove the zero-count key'}.`,{currentOp:`${type}(${key})`});
-    }else if(type==='getMinKey'||type==='getMaxKey'){
-      const bucket=type==='getMinKey'?head.next:tail.prev;
-      const result=bucket===head||bucket===tail?'':bucket.keys.values().next().value;
-      snapshot(type==='getMinKey'?11:13,`${type}(): ${result?`return ${result} at count ${bucket.count}`:'return an empty string'}.`,{result,currentOp:`${type}()`});
-    }else throw new Error(`Unsupported operation: ${type}`);
-  }
-  snapshot(14,'All count updates and extreme-key queries are complete.',{done:true});
-  return steps;
-}
+// All O(1): count buckets form a doubly linked list in ascending count order.
+// Each key stores its bucket, so inc/dec move a key only to a neighbouring bucket,
+// and the first and last real buckets expose the minimum and maximum counts.
+
+export const phases = [
+  { id: 'start', label: 'Start', description: 'Two sentinels exist: a count-0 head before the list and an unbounded tail after it.' },
+  { id: 'inc', label: 'Increment', description: 'Move the key one bucket upward, creating the next count bucket when it is missing.' },
+  { id: 'dec', label: 'Decrement', description: 'Move the key one bucket downward, or forget it when its count reaches zero.' },
+  { id: 'query', label: 'Extreme key', description: 'Read any key from the first or last real count bucket, or return an empty string.' },
+]
+
+// Official constraints (local statement cache): keys are 1–10 lowercase letters,
+// dec is only called for an existing key, and there are at most 5 * 10^4 calls.
+const KEY_PATTERN = /^[a-z]{1,10}$/
+// Visual limit only: the solver itself has no such cap.
+export const MAX_VISUAL_OPERATIONS = 200
 
 export function parseInput(input) {
-  const operations = typeof input === 'string' ? JSON.parse(input) : input
-  if (!Array.isArray(operations) || operations.length > 200) throw new Error('Use at most 200 operations for visualization.')
+  let operations = input
+  if (typeof input === 'string') {
+    try {
+      operations = JSON.parse(input)
+    } catch {
+      throw new Error('Operations must be a JSON array, for example [["inc","a"],["getMaxKey"]].')
+    }
+  }
+  if (!Array.isArray(operations)) throw new Error('Operations must be a JSON array.')
+  if (operations.length > MAX_VISUAL_OPERATIONS) {
+    throw new Error(`This visualizer shows at most ${MAX_VISUAL_OPERATIONS} operations (a visual limit; the official limit is 50,000 calls).`)
+  }
+  return validate(operations)
+}
+
+// Rejects malformed operations and decrements of absent keys, in order.
+function validate(operations) {
   const counts = new Map()
-  for (const operation of operations) {
-    if (!Array.isArray(operation)) throw new Error('Each operation must be an array.')
+  operations.forEach((operation, index) => {
+    const where = `Operation ${index + 1}`
+    if (!Array.isArray(operation)) throw new Error(`${where} must be an array.`)
     const [type, key] = operation
     if (type === 'inc' || type === 'dec') {
-      if (operation.length !== 2 || typeof key !== 'string' || !/^[a-z]{1,10}$/.test(key)) throw new Error('Use a lowercase key of 1–10 letters.')
-      const old = counts.get(key) || 0
-      if (type === 'dec' && !old) throw new Error('Cannot decrement an absent key.')
-      counts.set(key, old + (type === 'inc' ? 1 : -1))
-    } else if (!['getMinKey', 'getMaxKey'].includes(type) || operation.length !== 1) throw new Error('Unknown operation or extra arguments.')
-  }
+      if (operation.length !== 2 || typeof key !== 'string' || !KEY_PATTERN.test(key)) {
+        throw new Error(`${where}: use a key of 1–10 lowercase letters.`)
+      }
+      const current = counts.get(key) ?? 0
+      if (type === 'dec' && current === 0) throw new Error(`${where}: dec("${key}") needs the key to exist.`)
+      counts.set(key, current + (type === 'inc' ? 1 : -1))
+    } else if (type === 'getMinKey' || type === 'getMaxKey') {
+      if (operation.length !== 1) throw new Error(`${where}: ${type} takes no arguments.`)
+    } else {
+      throw new Error(`${where}: unknown operation "${type}".`)
+    }
+  })
   return operations
 }
-export function buildTrace(input) {
-  const operations = parseInput(input)
-  const frames = generateSteps(operations).map((frame, i, all) => ({ ...frame, phase: i === 0 ? 'start' : i === all.length - 1 ? 'done' : 'operation' }))
-  return { input: operations, frames, result: frames.filter(f => Object.hasOwn(f, 'result')).map(f => f.result) }
+
+function bucketList(head, tail) {
+  const list = []
+  for (let bucket = head.next; bucket !== tail; bucket = bucket.next) {
+    list.push({ count: bucket.count, keys: [...bucket.keys] })
+  }
+  return list
 }
+
+function countList(location) {
+  return [...location.entries()]
+    .map(([key, bucket]) => ({ key, count: bucket.count }))
+    .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+}
+
+export function buildTrace(operations) {
+  validate(operations)
+  const head = { count: 0, keys: new Set(), prev: null, next: null }
+  const tail = { count: Infinity, keys: new Set(), prev: null, next: null }
+  head.next = tail
+  tail.prev = head
+  const location = new Map()
+  const frames = []
+  const results = []
+  let opIndex = 0
+
+  // Every frame is a full snapshot of the buckets and counts at that moment.
+  const snapshot = fields => frames.push({
+    opIndex,
+    currentOp: null,
+    movingKey: null,
+    buckets: bucketList(head, tail),
+    counts: countList(location),
+    ...fields,
+  })
+  const insertAfter = (previous, count) => {
+    const bucket = { count, keys: new Set(), prev: previous, next: previous.next }
+    previous.next.prev = bucket
+    previous.next = bucket
+    return bucket
+  }
+  const dropIfEmpty = bucket => {
+    if (bucket.keys.size === 0) {
+      bucket.prev.next = bucket.next
+      bucket.next.prev = bucket.prev
+    }
+  }
+
+  snapshot({ phase: 'start', activeLine: 1, message: 'Start with no keys: a count-0 head sentinel and an unbounded tail sentinel.' })
+
+  for (const [index, operation] of operations.entries()) {
+    opIndex = index + 1
+    const [type, key] = operation
+    const label = type === 'inc' || type === 'dec' ? `${type}("${key}")` : `${type}()`
+
+    if (type === 'inc') {
+      const old = location.get(key) ?? head
+      snapshot({ phase: 'inc', activeLine: 4, currentOp: label, movingKey: key,
+        message: `inc("${key}"): ${old === head ? 'a new key starts at the head sentinel' : `"${key}" is in the count ${old.count} bucket`}.` })
+      const nextCount = old.count + 1
+      const existed = old.next.count === nextCount
+      const target = existed ? old.next : insertAfter(old, nextCount)
+      snapshot({ phase: 'inc', activeLine: 5, currentOp: label, movingKey: key,
+        message: existed ? `Bucket ${nextCount} already sits next to it.` : `No bucket ${nextCount} exists, so one is inserted after ${old === head ? 'the head' : `bucket ${old.count}`}.` })
+      target.keys.add(key)
+      location.set(key, target)
+      if (old !== head) {
+        old.keys.delete(key)
+        dropIfEmpty(old)
+      }
+      snapshot({ phase: 'inc', activeLine: 7, currentOp: label, movingKey: key,
+        message: `Moved "${key}" to count ${nextCount}${old !== head && old.keys.size === 0 ? ', and its old bucket is now empty and removed' : ''}.` })
+    } else if (type === 'dec') {
+      const old = location.get(key)
+      const nextCount = old.count - 1
+      snapshot({ phase: 'dec', activeLine: 9, currentOp: label, movingKey: key,
+        message: `dec("${key}"): "${key}" is in count ${old.count}; the target count is ${nextCount}.` })
+      if (nextCount > 0) {
+        const existed = old.prev.count === nextCount
+        const target = existed ? old.prev : insertAfter(old.prev, nextCount)
+        snapshot({ phase: 'dec', activeLine: 10, currentOp: label, movingKey: key,
+          message: existed ? `Bucket ${nextCount} is already the previous neighbour.` : `No bucket ${nextCount} exists, so one is inserted before bucket ${old.count}.` })
+        target.keys.add(key)
+        location.set(key, target)
+      } else {
+        location.delete(key)
+        snapshot({ phase: 'dec', activeLine: 11, currentOp: label, movingKey: key,
+          message: `Count reaches 0, so "${key}" is forgotten.` })
+      }
+      old.keys.delete(key)
+      dropIfEmpty(old)
+      snapshot({ phase: 'dec', activeLine: 12, currentOp: label, movingKey: key,
+        message: `"${key}" left count ${old.count}${nextCount > 0 ? ` and joined count ${nextCount}` : ''}.` })
+    } else {
+      const bucket = type === 'getMinKey' ? head.next : tail.prev
+      const result = bucket === head || bucket === tail ? '' : bucket.keys.values().next().value
+      results.push(result)
+      snapshot({ phase: 'query', activeLine: type === 'getMinKey' ? 14 : 16, currentOp: label, result,
+        message: result ? `${label} returns "${result}" from count ${bucket.count}.` : `${label} returns an empty string: no keys are stored.` })
+    }
+  }
+
+  return { input: operations, result: results, frames }
+}
+
+// Legacy helper used by the authored-preset test: the start frame plus the last
+// snapshot of each operation, so frame n is the state after operation n.
+// Each legacy step also carries `map`, a Map from key to count, as the authored test expects.
+export function generateSteps(operations) {
+  const { frames } = buildTrace(operations)
+  return frames
+    .filter((frame, index) => index === 0 || frames[index + 1]?.opIndex !== frame.opIndex)
+    .map(frame => ({ ...frame, map: new Map(frame.counts.map(({ key, count }) => [key, count])) }))
+}
+
 export const code = [
-  'INITIALIZE linked count buckets and a key-to-bucket map',
-  'ON inc(key)',
-  '    FIND or create the next count bucket',
-  '    MOVE key there; remove its old bucket if empty',
-  'ON dec(key)',
-  '    FIND the current bucket',
-  '    MOVE key to the preceding count, or delete a zero-count key',
-  '    REMOVE its old bucket if empty',
-  'ON getMinKey()',
-  '    READ the first count bucket',
-  '    RETURN any key in it, or an empty string',
-  'ON getMaxKey()',
-  '    RETURN any key in the last count bucket, or an empty string',
-  'FINISH the operation sequence',
-].map((text, index) => ({ line: index + 1, text }))
+  'INITIALIZE head bucket (count 0) and tail bucket (count ∞)',
+  'INITIALIZE an empty map from key to its bucket',
+  'ON inc(key):',
+  '    old ← bucket of key (head if the key is new)',
+  '    target ← old.next if its count is old + 1, else insert that bucket',
+  '    move key into target and update its bucket',
+  '    if old is a real bucket: remove key, and drop old if it is empty',
+  'ON dec(key):',
+  '    old ← bucket of key; newCount ← old − 1',
+  '    if newCount > 0: target ← old.prev if its count is newCount, else insert it; move key there',
+  '    else: forget the key',
+  '    remove key from old, and drop old if it is empty',
+  'ON getMinKey():',
+  '    RETURN any key of head.next, or "" when no keys exist',
+  'ON getMaxKey():',
+  '    RETURN any key of tail.prev, or "" when no keys exist',
+]
 
 export const python = `class Bucket:
     def __init__(self, count):
@@ -90,43 +199,42 @@ class AllOne:
         self.head.next, self.tail.prev = self.tail, self.head
         self.location = {}
 
-    def _insert(self, previous, count):
+    def _insert_after(self, previous, count):
         bucket = Bucket(count)
         bucket.prev, bucket.next = previous, previous.next
         previous.next.prev = bucket
         previous.next = bucket
         return bucket
 
-    def _remove_empty(self, bucket):
+    def _drop_if_empty(self, bucket):
         if not bucket.keys:
             bucket.prev.next = bucket.next
             bucket.next.prev = bucket.prev
 
     def inc(self, key):
         old = self.location.get(key, self.head)
-        count = old.count + 1
         target = old.next
-        if target.count != count:
-            target = self._insert(old, count)
+        if target.count != old.count + 1:
+            target = self._insert_after(old, old.count + 1)
         target.keys.add(key)
         self.location[key] = target
         if old is not self.head:
-            old.keys.remove(key)
-            self._remove_empty(old)
+            old.keys.discard(key)
+            self._drop_if_empty(old)
 
     def dec(self, key):
         old = self.location[key]
         count = old.count - 1
-        if count:
+        if count > 0:
             target = old.prev
             if target.count != count:
-                target = self._insert(old.prev, count)
+                target = self._insert_after(old.prev, count)
             target.keys.add(key)
             self.location[key] = target
         else:
             del self.location[key]
-        old.keys.remove(key)
-        self._remove_empty(old)
+        old.keys.discard(key)
+        self._drop_if_empty(old)
 
     def getMinKey(self):
         return next(iter(self.head.next.keys), '')
@@ -134,15 +242,22 @@ class AllOne:
     def getMaxKey(self):
         return next(iter(self.tail.prev.keys), '')`
 
-// Compatibility for the retained legacy visual module.
-export const CODE = code;
-
-// Maps each pseudocode activeLine used by the frames to its Python line.
+// Pseudocode line -> Python line, for every line a frame highlights.
 export const pythonLineMap = {
   1: 9,
-  4: 31,
-  8: 49,
-  11: 52,
-  13: 55,
-  14: 55,
-};
+  2: 11,
+  3: 25,
+  4: 26,
+  5: 28,
+  6: 30,
+  7: 33,
+  8: 36,
+  9: 37,
+  10: 40,
+  11: 46,
+  12: 47,
+  13: 50,
+  14: 51,
+  15: 53,
+  16: 54,
+}

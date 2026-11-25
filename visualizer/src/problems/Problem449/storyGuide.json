@@ -4,16 +4,27 @@
   "goal": "Solve Serialize and Deserialize BST: Serialize BST order information and rebuild nodes within value bounds so the BST property restores structure.",
   "strategy": "Serialize BST order information and rebuild nodes within value bounds so the BST property restores structure.",
   "phases": [
-    "deserialize_start",
-    "done",
+    "start",
+    "write_node",
     "null_node",
-    "process_node",
-    "read_node",
-    "reading",
     "serialized",
-    "start"
+    "deserialize_start",
+    "read_value",
+    "bound_reject",
+    "build_node",
+    "done"
   ],
-  "phasePurposes": {},
+  "phasePurposes": {
+    "start": "Begin serializing with an empty output list.",
+    "write_node": "Append this node value, then serialize its left subtree and then its right subtree.",
+    "null_node": "An empty child writes nothing and returns.",
+    "serialized": "The preorder values form the string.",
+    "deserialize_start": "Split the string into values and start the read position at the first value.",
+    "read_value": "Look at the next value and the bounds passed down from its ancestors.",
+    "bound_reject": "The value is outside the bounds, so it belongs to a later subtree. Return an empty child without consuming it.",
+    "build_node": "The value fits, so consume it, create the node, then build its left and right subtrees with tighter bounds.",
+    "done": "The rebuilt tree is returned."
+  },
   "edgeCases": [
     "An empty tree must round-trip; a value outside the current subtree bounds belongs to a later subtree."
   ],
@@ -21,6 +32,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem449/index.jsx",
-    "src/problems/Problem449/Problem449Visualizer.jsx"
+    "src/problems/Problem449/algorithm.js",
+    "src/problems/Problem449/SerializeBSTScene.jsx"
   ]
 }
