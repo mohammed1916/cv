@@ -30,6 +30,7 @@
   ],
   "source": [
     "src/problems/Problem549/index.jsx",
-    "src/problems/Problem549/BTLongestConsecutiveIIVisualizer.jsx"
+    "src/problems/Problem549/algorithm.js",
+    "src/problems/Problem549/BTLongestConsecutiveIIScene.jsx"
   ]
 }

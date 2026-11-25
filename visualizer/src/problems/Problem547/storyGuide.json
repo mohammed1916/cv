@@ -23,6 +23,7 @@
   ],
   "source": [
     "src/problems/Problem547/index.jsx",
-    "src/problems/Problem547/NumberOfProvincesVisualizer.jsx"
+    "src/problems/Problem547/algorithm.js",
+    "src/problems/Problem547/NumberOfProvincesScene.jsx"
   ]
 }

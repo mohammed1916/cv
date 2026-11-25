@@ -30,6 +30,7 @@
   ],
   "source": [
     "src/problems/Problem546/index.jsx",
-    "src/problems/Problem546/RemoveBoxesVisualizer.jsx"
+    "src/problems/Problem546/algorithm.js",
+    "src/problems/Problem546/RemoveBoxesScene.jsx"
   ]
 }

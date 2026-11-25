@@ -35,6 +35,7 @@
   ],
   "source": [
     "src/problems/Problem548/index.jsx",
-    "src/problems/Problem548/SplitArrayEqualSumVisualizer.jsx"
+    "src/problems/Problem548/algorithm.js",
+    "src/problems/Problem548/SplitArrayEqualSumScene.jsx"
   ]
 }

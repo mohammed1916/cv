@@ -25,6 +25,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem551/index.jsx",
-    "src/problems/Problem551/StudentAttendanceVisualizer.jsx"
+    "src/problems/Problem551/algorithm.js",
+    "src/problems/Problem551/StudentAttendanceScene.jsx"
   ]
 }
