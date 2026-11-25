@@ -18,6 +18,7 @@
   ],
   "source": [
     "src/problems/Problem308/index.jsx",
-    "src/problems/Problem308/RangeSumQuery2D-MutableVisualizer.jsx"
+    "src/problems/Problem308/algorithm.js",
+    "src/problems/Problem308/RangeSumQuery2DMutableScene.jsx"
   ]
 }

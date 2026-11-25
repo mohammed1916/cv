@@ -21,6 +21,6 @@
   ],
   "source": [
     "src/problems/Problem316/index.jsx",
-    "src/problems/Problem316/RemoveDuplicateLettersVisualizer.jsx"
+    "src/problems/Problem316/RemoveDuplicateLettersScene.jsx"
   ]
 }

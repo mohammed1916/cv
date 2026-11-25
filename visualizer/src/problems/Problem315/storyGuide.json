@@ -18,6 +18,6 @@
   ],
   "source": [
     "src/problems/Problem315/index.jsx",
-    "src/problems/Problem315/CountofSmallerNumbersAfterSelfVisualizer.jsx"
+    "src/problems/Problem315/CountofSmallerNumbersAfterSelfScene.jsx"
   ]
 }

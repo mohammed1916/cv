@@ -20,6 +20,6 @@
   ],
   "source": [
     "src/problems/Problem318/index.jsx",
-    "src/problems/Problem318/MaximumProductofWordLengthsVisualizer.jsx"
+    "src/problems/Problem318/MaximumProductofWordLengthsScene.jsx"
   ]
 }

@@ -18,6 +18,6 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem319/index.jsx",
-    "src/problems/Problem319/BulbSwitcherVisualizer.jsx"
+    "src/problems/Problem319/BulbSwitcherScene.jsx"
   ]
 }

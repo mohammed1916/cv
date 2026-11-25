@@ -16,6 +16,7 @@
   ],
   "source": [
     "src/problems/Problem307/index.jsx",
-    "src/problems/Problem307/RangeSumQuery-MutableVisualizer.jsx"
+    "src/problems/Problem307/algorithm.js",
+    "src/problems/Problem307/RangeSumQueryMutableScene.jsx"
   ]
 }

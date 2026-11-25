@@ -21,6 +21,7 @@
   ],
   "source": [
     "src/problems/Problem309/index.jsx",
-    "src/problems/Problem309/BestTimeBuySellStockCooldownVisualizer.jsx"
+    "src/problems/Problem309/algorithm.js",
+    "src/problems/Problem309/BestTimeBuySellStockCooldownScene.jsx"
   ]
 }

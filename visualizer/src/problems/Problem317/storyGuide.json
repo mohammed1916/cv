@@ -18,6 +18,6 @@
   ],
   "source": [
     "src/problems/Problem317/index.jsx",
-    "src/problems/Problem317/ShortestDistancefromAllBuildingsVisualizer.jsx"
+    "src/problems/Problem317/ShortestDistancefromAllBuildingsScene.jsx"
   ]
 }

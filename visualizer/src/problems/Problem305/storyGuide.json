@@ -18,6 +18,7 @@
   ],
   "source": [
     "src/problems/Problem305/index.jsx",
-    "src/problems/Problem305/NumberofIslandsIIVisualizer.jsx"
+    "src/problems/Problem305/algorithm.js",
+    "src/problems/Problem305/NumberOfIslandsIIScene.jsx"
   ]
 }

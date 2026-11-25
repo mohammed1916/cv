@@ -29,6 +29,7 @@
   ],
   "source": [
     "src/problems/Problem306/index.jsx",
-    "src/problems/Problem306/AdditiveNumberVisualizer.jsx"
+    "src/problems/Problem306/algorithm.js",
+    "src/problems/Problem306/AdditiveNumberScene.jsx"
   ]
 }
