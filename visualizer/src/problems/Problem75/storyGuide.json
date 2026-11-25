@@ -23,6 +23,7 @@
   ],
   "source": [
     "src/problems/Problem75/index.jsx",
-    "src/problems/Problem75/SortColorsVisualizer.jsx"
+    "src/problems/Problem75/algorithm.js",
+    "src/problems/Problem75/SortColorsScene.jsx"
   ]
 }

@@ -28,6 +28,7 @@
   ],
   "source": [
     "src/problems/Problem85/index.jsx",
-    "src/problems/Problem85/MaximalRectangleVisualizer.jsx"
+    "src/problems/Problem85/algorithm.js",
+    "src/problems/Problem85/MaximalRectangleScene.jsx"
   ]
 }

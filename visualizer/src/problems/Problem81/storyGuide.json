@@ -30,6 +30,7 @@
   ],
   "source": [
     "src/problems/Problem81/index.jsx",
-    "src/problems/Problem81/SearchRotatedArrayIIVisualizer.jsx"
+    "src/problems/Problem81/algorithm.js",
+    "src/problems/Problem81/SearchRotatedArrayIIScene.jsx"
   ]
 }

@@ -23,6 +23,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem76/index.jsx",
-    "src/problems/Problem76/MinimumWindowSubstringVisualizer.jsx"
+    "src/problems/Problem76/algorithm.js",
+    "src/problems/Problem76/MinimumWindowSubstringScene.jsx"
   ]
 }

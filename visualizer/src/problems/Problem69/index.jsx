@@ -1,5 +1,29 @@
 import withProblemStory from '../../components/shared/withProblemStory';
+import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import CatalogVisualizer from "./SqrtxVisualizer";
+import authoredExamples from '../../config/examples/sqrtx.js';
+import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import SqrtxScene from './SqrtxScene';
 
-export default withProblemStory(CatalogVisualizer, storyGuide);
+const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
+
+const definition = {
+  ...algorithm,
+  number: '69',
+  parse: parseInput,
+  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  inputLabel: 'x (a whole number from 0 to 2147483647)',
+  examples: authoredExamples.map(example => ({ label: example.label, input: String(example.x) })),
+  complexity: 'Time is O(log x) because the interval halves each step. Space is O(1). The largest midpoint is about 2^30, so its square is about 2^60; fixed-width languages still need a wider type.',
+  question: 'Given a non-negative integer x, return the floor of its square root (the largest integer whose square is at most x), without using a built-in power or root function.',
+  approaches: [
+    { name: 'Binary search on the answer', intuition: 'Search the integers from 2 to x // 2. If a midpoint squares to x return it; if its square is too small move the lower bound up, and if too big move the upper bound down. The last valid upper bound is the floor.', time: 'O(log x)', space: 'O(1)' },
+  ],
+}
+
+function SqrtxVisualizer() {
+  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SqrtxScene run={run} step={step} />} />
+}
+
+export default withProblemStory(SqrtxVisualizer, storyGuide);

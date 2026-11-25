@@ -20,6 +20,7 @@
   ],
   "source": [
     "src/problems/Problem80/index.jsx",
-    "src/problems/Problem80/Visualizer.jsx"
+    "src/problems/Problem80/algorithm.js",
+    "src/problems/Problem80/RemoveDuplicatesIIScene.jsx"
   ]
 }

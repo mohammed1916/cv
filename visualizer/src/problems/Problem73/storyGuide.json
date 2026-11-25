@@ -22,6 +22,7 @@
   ],
   "source": [
     "src/problems/Problem73/index.jsx",
-    "src/problems/Problem73/SetMatrixZeroesVisualizer.jsx"
+    "src/problems/Problem73/SetMatrixZeroesScene.jsx",
+    "src/problems/Problem73/algorithm.js"
   ]
 }

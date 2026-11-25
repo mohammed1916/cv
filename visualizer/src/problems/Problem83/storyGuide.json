@@ -14,6 +14,7 @@
   ],
   "source": [
     "src/problems/Problem83/index.jsx",
-    "src/problems/Problem83/Visualizer.jsx"
+    "src/problems/Problem83/algorithm.js",
+    "src/problems/Problem83/RemoveDuplicatesSortedListScene.jsx"
   ]
 }

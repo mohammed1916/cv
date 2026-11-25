@@ -21,6 +21,7 @@
   ],
   "source": [
     "src/problems/Problem70/index.jsx",
-    "src/problems/Problem70/ClimbingStairsVisualizer.jsx"
+    "src/problems/Problem70/ClimbingStairsScene.jsx",
+    "src/problems/Problem70/algorithm.js"
   ]
 }

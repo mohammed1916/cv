@@ -21,6 +21,7 @@
   ],
   "source": [
     "src/problems/Problem84/index.jsx",
-    "src/problems/Problem84/LargestRectangleInHistogramVisualizer.jsx"
+    "src/problems/Problem84/algorithm.js",
+    "src/problems/Problem84/LargestRectangleScene.jsx"
   ]
 }

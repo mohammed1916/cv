@@ -16,6 +16,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem72/index.jsx",
-    "src/problems/Problem72/EditDistanceVisualizer.jsx"
+    "src/problems/Problem72/EditDistanceScene.jsx",
+    "src/problems/Problem72/algorithm.js"
   ]
 }

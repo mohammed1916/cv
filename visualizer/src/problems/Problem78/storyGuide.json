@@ -21,6 +21,7 @@
   ],
   "source": [
     "src/problems/Problem78/index.jsx",
-    "src/problems/Problem78/SubsetsVisualizer.jsx"
+    "src/problems/Problem78/algorithm.js",
+    "src/problems/Problem78/SubsetsScene.jsx"
   ]
 }

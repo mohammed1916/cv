@@ -39,6 +39,7 @@
   ],
   "source": [
     "src/problems/Problem79/index.jsx",
-    "src/problems/Problem79/WordSearchVisualizer.jsx"
+    "src/problems/Problem79/algorithm.js",
+    "src/problems/Problem79/WordSearchScene.jsx"
   ]
 }

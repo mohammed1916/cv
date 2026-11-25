@@ -1,1 +1,1 @@
-export { default } from './ClimbingStairsVisualizer'
+export { default } from './index.jsx'

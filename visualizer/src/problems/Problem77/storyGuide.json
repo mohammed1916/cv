@@ -22,6 +22,7 @@
   ],
   "source": [
     "src/problems/Problem77/index.jsx",
-    "src/problems/Problem77/CombinationsVisualizer.jsx"
+    "src/problems/Problem77/algorithm.js",
+    "src/problems/Problem77/CombinationsScene.jsx"
   ]
 }

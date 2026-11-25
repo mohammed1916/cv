@@ -25,6 +25,7 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem71/index.jsx",
-    "src/problems/Problem71/Visualizer.jsx"
+    "src/problems/Problem71/SimplifyPathScene.jsx",
+    "src/problems/Problem71/algorithm.js"
   ]
 }

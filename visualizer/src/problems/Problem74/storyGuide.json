@@ -32,6 +32,7 @@
   ],
   "source": [
     "src/problems/Problem74/index.jsx",
-    "src/problems/Problem74/Search2DMatrixVisualizer.jsx"
+    "src/problems/Problem74/SearchMatrixScene.jsx",
+    "src/problems/Problem74/algorithm.js"
   ]
 }
