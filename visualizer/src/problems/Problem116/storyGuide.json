@@ -1,0 +1,29 @@
+{
+  "number": "116",
+  "title": "Populating Next Right Pointers in Each Node",
+  "goal": "Connect each node in a perfect binary tree to its right neighbour on the same level, working one level at a time from the top.",
+  "strategy": "Walk each level using the next pointers already set on the level above. Each node links its left child to its right child, and its right child to the next node's left child, then move down one level.",
+  "phases": [
+    "start",
+    "level",
+    "link",
+    "advance",
+    "done"
+  ],
+  "phasePurposes": {},
+  "edgeCases": [
+    "An empty tree has no links to make.",
+    "A single node has no right neighbour, so its next pointer stays empty."
+  ],
+  "checks": [
+    {
+      "condition": "the node is the rightmost on its level",
+      "outcome": "its next pointer stays empty"
+    }
+  ],
+  "inputRules": [],
+  "source": [
+    "src/problems/Problem116/algorithm.js",
+    "src/problems/Problem116/NextPointersTreeScene.jsx"
+  ]
+}

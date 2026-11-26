@@ -1,26 +1,30 @@
 {
   "number": "352",
-  "title": "Design Snake Game",
-  "goal": "Solve Design Snake Game: Move the snake head, check bounds and occupied cells, and update its body while growing only when food is reached.",
-  "strategy": "Move the snake head, check bounds and occupied cells, and update its body while growing only when food is reached.",
+  "title": "Data Stream as Disjoint Intervals",
+  "goal": "Keep the seen values as a sorted list of disjoint, non-adjacent ranges as each value arrives.",
+  "strategy": "Find where the new value belongs. If it touches a neighbour range, extend or merge; otherwise start a new range.",
   "phases": [
-    "collision-self",
-    "collision-wall",
-    "direction",
-    "eat-food",
-    "idle",
-    "init",
-    "move-forward",
-    "state-update"
+    "start",
+    "locate",
+    "merge",
+    "insert",
+    "done"
   ],
   "phasePurposes": {},
-  "edgeCases": [
-    "Moving into the departing tail cell is safe when the snake is not growing; eating keeps the tail in place."
+  "edgeCases": [],
+  "checks": [
+    {
+      "condition": "value touches the left and right ranges",
+      "outcome": "merge both into one range"
+    },
+    {
+      "condition": "value is adjacent to one range only",
+      "outcome": "extend that range"
+    }
   ],
-  "checks": [],
   "inputRules": [],
   "source": [
-    "src/problems/Problem352/index.jsx",
-    "src/problems/Problem352/Problem352Visualizer.jsx"
+    "src/problems/Problem352/algorithm.js",
+    "src/problems/Problem352/SummaryRangesScene.jsx"
   ]
 }

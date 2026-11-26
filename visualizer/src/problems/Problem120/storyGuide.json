@@ -1,6 +1,6 @@
 {
   "number": "120",
-  "title": "Triangle: Minimum Path Sum",
+  "title": "Triangle",
   "goal": "Find the minimum path sum from top to bottom in a triangle by moving only to adjacent numbers in the row below, using bottom-up dynamic programming.",
   "strategy": "Bottom-up DP: copy the bottom row into one dp array, then fold each row upward, adding the smaller of the two children.",
   "phases": [

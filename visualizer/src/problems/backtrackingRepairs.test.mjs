@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { buildPermutations, code, TRACE_LIMIT } from './Problem47/algorithm.js';
+import { buildPermutations, legacyCode as code, TRACE_LIMIT } from './Problem47/algorithm.js';
 import { generateSteps, SOLUTION_CODE } from './Problem52/algorithm.js';
 
 function python(source, entry, inputs) {

@@ -1,0 +1,26 @@
+{
+  "number": "118",
+  "title": "Pascal's Triangle",
+  "goal": "Build the first numRows rows of Pascal's triangle, where each interior value is the sum of the two values directly above it.",
+  "strategy": "Start from the single 1 in the first row. Each new row begins and ends with 1, and every interior entry adds the two entries from the row above.",
+  "phases": [
+    "build",
+    "done"
+  ],
+  "phasePurposes": {},
+  "edgeCases": [
+    "numRows of 1 returns only the first row.",
+    "Each row is built from the previous row only, never from later rows."
+  ],
+  "checks": [
+    {
+      "condition": "the position is at either end of the row",
+      "outcome": "write 1 without adding"
+    }
+  ],
+  "inputRules": [],
+  "source": [
+    "src/problems/Problem118/algorithm.js",
+    "src/problems/Problem118/PascalTriangleScene.jsx"
+  ]
+}

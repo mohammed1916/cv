@@ -1,3 +1,5 @@
+import withProblemStory from '../../components/shared/withProblemStory';
+import storyGuide from './storyGuide.json';
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/next-pointers-perfect.js';
@@ -24,4 +26,4 @@ function NextPointersVisualizer() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <NextPointersTreeScene run={run} step={step} />} />
 }
 
-export default NextPointersVisualizer;
+export default withProblemStory(NextPointersVisualizer, storyGuide);

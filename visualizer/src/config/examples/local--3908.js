@@ -13,7 +13,7 @@ export default [
     "input": "{\"n\":8642,\"x\":3}"
   },
   {
-    "label": "Single digit",
+    "label": "Single digit eight",
     "input": "{\"n\":8,\"x\":8}"
   },
   {
@@ -25,7 +25,7 @@ export default [
     "input": "{\"n\":0,\"x\":0}"
   },
   {
-    "label": "Single digit",
+    "label": "Single digit seven",
     "input": "{\"n\":7,\"x\":7}"
   },
   {

@@ -1,3 +1,5 @@
+import withProblemStory from '../../components/shared/withProblemStory';
+import storyGuide from './storyGuide.json';
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/pascal-triangle.js';
@@ -24,4 +26,4 @@ function PascalVisualizer() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PascalTriangleScene run={run} step={step} />} />
 }
 
-export default PascalVisualizer;
+export default withProblemStory(PascalVisualizer, storyGuide);

@@ -23,7 +23,7 @@ function reachesShell(file, seen = new Set()) {
   if (SHELL.test(file)) return true
   if (!/\.(jsx?|tsx?)$/.test(file)) return false
   const source = fs.readFileSync(file, 'utf8')
-  for (const match of source.matchAll(/(?:import[^'"]*?from\s*|import\s*|export\s+\*\s+from\s*)['"]([^'"]+)['"]/g)) {
+  for (const match of source.matchAll(/(?:import[^'"]*?from\s*|import\s*|export\s+[^'"]*?from\s*)['"]([^'"]+)['"]/g)) {
     const next = resolveImport(file, match[1])
     if (next && reachesShell(next, seen)) return true
   }

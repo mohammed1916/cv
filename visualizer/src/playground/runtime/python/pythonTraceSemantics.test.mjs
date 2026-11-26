@@ -18,7 +18,7 @@ function runTrace(source, input, maxFrames = 200) {
     'exec(sys.stdin.read(), scope, scope)',
     'print(scope["__trace_result_json"])',
   ].join('\n')
-  const result = spawnSync('python', ['-c', wrapper, JSON.stringify(traceGlobals)], {
+  const result = spawnSync(process.env.PYTHON || 'python', ['-c', wrapper, JSON.stringify(traceGlobals)], {
     input: PYTHON_TRACER_SOURCE,
     encoding: 'utf8',
   })
@@ -41,7 +41,7 @@ function runTraceError(source, input, maxFrames = 200) {
     'exec(sys.stdin.read(), scope, scope)',
     'print(scope["__trace_result_json"])',
   ].join('\n')
-  const result = spawnSync('python', ['-c', wrapper, JSON.stringify(traceGlobals)], {
+  const result = spawnSync(process.env.PYTHON || 'python', ['-c', wrapper, JSON.stringify(traceGlobals)], {
     input: PYTHON_TRACER_SOURCE,
     encoding: 'utf8',
   })

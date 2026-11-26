@@ -7,13 +7,23 @@ const frequencies = a => [...new Set(a)].map(v => a.filter(n => n === v).length)
 const triples = a => a.flatMap((x,i) => a.slice(i+1).flatMap((y,j) => a.slice(i+j+2).map(z => [x,y,z])));
 // Deliberately small exhaustive/reference versions independent of trace logic.
 const oracles = {
+  // Independent DP over cells (not the solver's greedy): state = whether the previous cell is planted.
+  // Existing plants stay planted; no two planted cells may be adjacent. Exponential masks would hang on long beds.
   605: ({flowerbed:a,n}) => {
-    let best=0;
-    for(let mask=0;mask<2**a.length;mask++) {
-      const b=a.map((v,i)=>v || (mask>>i&1));
-      if(b.every((v,i)=>!v || !b[i-1]))best=Math.max(best,sum(b)-sum(a));
+    let dp=[0,-Infinity];
+    for(const occupied of a) {
+      const next=[-Infinity,-Infinity];
+      for(const prev of [0,1]) {
+        if(dp[prev]===-Infinity) continue;
+        for(const s of (occupied ? [1] : [0,1])) {
+          if(s===1 && prev===1) continue;
+          next[s]=Math.max(next[s], dp[prev]+s);
+        }
+      }
+      dp=next;
     }
-    return best>=n;
+    const extra=Math.max(0,Math.max(...dp)-sum(a));
+    return extra>=n;
   },
   611: ({nums:a})=>triples(a).filter(([x,y,z])=>x+y>z&&x+z>y&&y+z>x).length,
   628: ({nums:a})=>Math.max(...triples(a).map(t=>t.reduce((x,y)=>x*y,1))),
@@ -40,9 +50,15 @@ const oracles = {
   1672: ({accounts:a})=>Math.max(...a.map(sum)),
 };
 
+// Set SEQ_PROGRESS=1 to print each check as it runs, so a slow oracle is visible instead of silent.
+const progress = process.env.SEQ_PROGRESS ? (...parts) => process.stderr.write(`${parts.join(' ')}\n`) : () => {};
 function check(id, input) {
-  const before=JSON.stringify(input), run=definitions[id].build(input);
-  assert.deepEqual(run.result,oracles[id](input), `${id}: ${before}`);
+  const before=JSON.stringify(input), started=Date.now();
+  progress(`[seq] ${id} size=${before.length}B start`);
+  const run=definitions[id].build(input);
+  const expected=oracles[id](input);
+  progress(`[seq] ${id} oracle done in ${Date.now()-started}ms`);
+  assert.deepEqual(run.result,expected, `${id}: ${before}`);
   assert.equal(JSON.stringify(input),before,'Input is not mutated');
   assert.equal(run.frames[0].phase,'start');
   assert.equal(run.frames.at(-1).phase,'done');
