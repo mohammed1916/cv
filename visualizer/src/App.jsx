@@ -1,5 +1,5 @@
 import ProblemNavigation from "./components/ProblemNavigation";
-import ProblemNotes, { ProblemNotesProvider } from "./components/ProblemNotes";
+import { ProblemNotesProvider } from "./components/ProblemNotes";
 import ViewMenu from './components/ViewMenu';
 import { ALL_PROBLEMS } from './data/problemRoutes.js';
 import { createPortal } from 'react-dom';
@@ -520,7 +520,6 @@ function ProblemPage({
       </header>
       <ProblemNotesProvider problem={problem}>
       <div className="problem-content" data-visualizer-root>
-        <ProblemNotes problem={problem} />
         <div className="problem-title-mobile" aria-hidden="true">
           <span className="problem-num">#{problem.number}</span>
           <h2 className="problem-title">{problem.title}</h2>
