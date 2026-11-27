@@ -112,7 +112,7 @@ Full reviews: [architecture](graph-survey/reviews/architecture.md), [narration](
 3. **Partly done (743 only).** The kit is now [graphStory/storyKit.js](../../src/components/shared/graphStory/storyKit.js) and the spec is [Problem743/story.js](../../src/problems/Problem743/story.js). The oracle is an independent Bellman-Ford, not the legacy solver, and the contract test ([story.test.mjs](../../src/problems/Problem743/story.test.mjs), 3 pass) covers the presets and 200 random graphs. **Not wired:** the visualizer and narration still use the legacy 743 code; the spec is node-tested only.
 
 **Still open**
-2. `trace.js` (structural sharing) + graph verbs + `verifyTrace`. Snapshots are still full copies in the 743 kit.
+2. **Partly done.** Structural sharing and `verifyTrace` now live in [storyKit.js](../../src/components/shared/graphStory/storyKit.js): unchanged keys reuse the previous frame's object, and `verifyTrace` checks that every changed key is declared in `writes` (743 passes on presets and 200 random graphs). Graph verbs (`scan`, `relax`, `find`) and the separate `trace.js` module are still open.
 3. Port 286, 261 (needs an n−1-edge cycle preset), 210/310 (Kahn kit) and 684 (union-find kit) to the spec method, then wire 743 into the UI.
 4. Shared view extensions listed in 6.5.
 5. Spoken-grammar rewrite of 1606 beats (question/answer code beats, relation connectives).

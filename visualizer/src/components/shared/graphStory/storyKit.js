@@ -6,7 +6,27 @@ const lineOf = (lines, text, what) => {
   if (i < 0) throw new Error(`${what}: no line containing "${text}"`)
   return i + 1
 }
+import { equal } from '../adaptive/planner.js'
 const freeze = v => structuredClone(v)
+// Structural sharing: a top-level key unchanged since the previous frame reuses that frame's object.
+function snapshotShared(state, previous) {
+  const next = {}
+  for (const key of Object.keys(state)) {
+    next[key] = previous && Object.hasOwn(previous, key) && equal(previous[key], state[key]) ? previous[key] : freeze(state[key])
+  }
+  return next
+}
+// Oracle: every top-level state key that changed between frames must be declared in that frame's writes.
+export function verifyTrace(story, run) {
+  const keys = Object.keys(story.state(run.input))
+  const failures = []
+  run.frames.forEach((frame, i) => {
+    if (i === 0) return
+    const before = run.frames[i - 1], changed = keys.filter(key => !equal(before[key], frame[key]))
+    for (const key of changed) if (!frame.writes.includes(key)) failures.push(`#${i} ${frame.kind}: ${key} changed but not declared in writes`)
+  })
+  return failures
+}
 
 export function defineStory(spec) {
   const js = spec.code, py = spec.python.split('\n')
@@ -23,7 +43,7 @@ export function defineStory(spec) {
       const writes = fields.writes ?? []
       if (writes.length > 1) throw new Error(`${spec.id}.${kind}: ${writes.length} writes in one frame`)
       frames.push({ kind, phase: k.phase ?? kind, activeLine: k.activeLine, pythonLine: k.pythonLine,
-        reads: fields.reads ?? [], writes, transfer: fields.transfer ?? null, ...freeze(state), ...freeze(fields.at ?? {}) })
+        reads: fields.reads ?? [], writes, transfer: fields.transfer ?? null, ...snapshotShared(state, frames.at(-1)), ...freeze(fields.at ?? {}) })
     }
     const result = solve(input, state, rec)
     return { input, result, frames }

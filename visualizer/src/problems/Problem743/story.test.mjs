@@ -46,3 +46,17 @@ test('743 story speaks plain words, not symbols, for a worked preset', () => {
   const spoken = run.frames.map(step => story743.tutorial({ run, step }).spoken.impact ?? '');
   for (const text of spoken) assert.doesNotMatch(text, /[\[\]{}()=<>]/, text);
 });
+
+test('743 trace declares every changed state key in its frame writes', async () => {
+  const { verifyTrace } = await import('../../components/shared/graphStory/storyKit.js');
+  for (const input of [...presets.map(p => p.input), ...random]) {
+    assert.deepEqual(verifyTrace(story743, story743.build(input)), []);
+  }
+});
+
+test('structural sharing: unchanged keys reuse the previous frame object', () => {
+  const run = story743.build(presets[0].input);
+  const pop = run.frames.findIndex((f, i) => i > 0 && f.kind === 'pop');
+  assert.ok(pop > 0, 'preset has a pop frame');
+  assert.equal(run.frames[pop].dist, run.frames[pop - 1].dist, 'dist unchanged by a pop is shared');
+});
