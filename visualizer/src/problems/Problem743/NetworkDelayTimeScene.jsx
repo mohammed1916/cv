@@ -80,16 +80,16 @@ export default function NetworkDelayTimeScene({ run, step }) {
       .nd-edge--hot{stroke:#0284c7;stroke-width:3.5}
       .nd-weight-bg{fill:var(--surface,#fff);stroke:var(--border,#cbd5e1)}
       .nd-weight{font-size:11px;font-weight:700;text-anchor:middle;fill:var(--text-muted,#334155)}
-      .nd-node circle{fill:var(--surface2,#f1f5f9);stroke:var(--border,#94a3b8);stroke-width:2}
+      .nd-node circle{fill:#e2e8f0;stroke:#64748b;stroke-width:2}
       .nd-node--done circle{fill:#bbf7d0;stroke:#16a34a}
       .nd-node--current circle{fill:#bae6fd;stroke:#0284c7;stroke-width:3.5}
       .nd-node--changed circle{stroke:#f59e0b;stroke-width:3.5}
       .nd-node-label{font-size:14px;font-weight:800;text-anchor:middle;dominant-baseline:middle;fill:#0f172a}
       .nd-src{font-size:10px;font-weight:700;text-anchor:middle;fill:#0369a1}
       .nd-dist{font-size:12px;font-weight:700;text-anchor:middle;fill:var(--text,#0f172a)}
-      .nd-callout{margin:0;padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.4;background:var(--surface2,#f1f5f9)}
-      .nd-callout--relax{background:#fef3c7}
-      .nd-callout--stale{background:#fee2e2}
+      .nd-callout{margin:0;padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.4;background:#e2e8f0;color:#0f172a}
+      .nd-callout--relax{background:#fef3c7;color:#451a03}
+      .nd-callout--stale{background:#fee2e2;color:#450a0a}
       .nd-row{display:flex;flex-direction:column;gap:4px}
       .nd-label{font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--text-muted,#475569)}
       .nd-chips{display:flex;flex-wrap:wrap;gap:4px;min-height:26px;padding:4px;border-radius:6px;background:var(--surface,#fff)}
@@ -99,7 +99,9 @@ export default function NetworkDelayTimeScene({ run, step }) {
       .nd-empty{font-size:12px;color:var(--text-muted,#475569)}
       .nd-table{border-collapse:collapse;font-size:12px;text-align:center;width:100%}
       .nd-table th,.nd-table td{padding:4px 6px;border:1px solid var(--border,#cbd5e1)}
-      .nd-table__changed{background:#fde68a;font-weight:800}
+      .nd-table td{color:#0f172a;background:#fff}
+      .nd-table__changed{background:#fde68a !important;color:#451a03 !important;font-weight:800}
+      .nd-scene .nd-chip--done{color:#052e16}
     `}</style>
   </div>;
 }
