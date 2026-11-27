@@ -25,8 +25,8 @@ function TransferOverlay({transfer, root, reduced}) {
       const container=root.current;
       if (!container) return;
       const region=id=>[...container.querySelectorAll('[data-visual-id]')].find(node=>node.dataset.visualId===id);
-      const item=id=>[...region(id)?.querySelectorAll('[data-adaptive-item]') || []].find(node=>node.dataset.adaptiveItem===transfer.item);
-      const from=item(transfer.from),to=item(transfer.to);
+      const item=(id,key)=>[...region(id)?.querySelectorAll('[data-adaptive-item]') || []].find(node=>node.dataset.adaptiveItem===key);
+      const from=item(transfer.from,transfer.fromItem ?? transfer.item),to=item(transfer.to,transfer.toItem ?? transfer.item);
       if (!from || !to) { setPoints(null); return; }
       const base=container.getBoundingClientRect(),a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
       if (!a.width || !b.width) { setPoints(null); return; }
@@ -53,7 +53,7 @@ function TransferOverlay({transfer, root, reduced}) {
     observer.observe(root.current);
     window.addEventListener('resize',measure);
     return ()=>{cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener('resize',measure);};
-  },[root,reduced,transfer?.from,transfer?.to,transfer?.item,transfer?.operation]);
+  },[root,reduced,transfer?.from,transfer?.to,transfer?.fromItem,transfer?.toItem,transfer?.item,transfer?.operation]);
   if (!transfer || !points) return null;
   return <svg className="adaptive-transfer" aria-label={`Item ${transfer.item} moves from ${transfer.from} to ${transfer.to}`} role="img">
     <defs><marker id="adaptive-transfer-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" /></marker></defs>

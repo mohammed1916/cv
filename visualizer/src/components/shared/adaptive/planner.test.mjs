@@ -57,3 +57,31 @@ test('a declared transfer requires a real insertion or removal',()=>{
  const unchanged={step:{queue:{a:1}},previousStep:{queue:{a:1}}};
  assert.equal(planTransfer(visuals,unchanged,planVisuals(visuals,unchanged)),null);
 });
+test('fromItem and toItem name different endpoints; item stays shorthand',()=>{
+ const visuals=[{id:'graph',select:()=>({2:1}),reads:()=>['2']},
+  {id:'states',select:({step})=>step.states,dependsOn:['graph'],transfer:()=>({from:'graph',to:'states',fromItem:'2',toItem:'2:red',changedVisual:'states',operation:'insert'})}];
+ const context={step:{states:{'2:red':0}},previousStep:{states:{}}};
+ const transfer=planTransfer(visuals,context,planVisuals(visuals,context));
+ assert.equal(transfer.fromItem,'2');assert.equal(transfer.toItem,'2:red');assert.equal(transfer.item,'2:red');
+ const shorthand=[{id:'graph',select:()=>({a:1}),reads:()=>['a']},{id:'queue',select:({step})=>step.queue,dependsOn:['graph'],transfer:()=>({from:'graph',to:'queue',item:'a',changedVisual:'queue',operation:'insert'})}];
+ const t=planTransfer(shorthand,{step:{queue:{a:1}},previousStep:{queue:{}}},planVisuals(shorthand,{step:{queue:{a:1}},previousStep:{queue:{}}}));
+ assert.equal(t.fromItem,'a');assert.equal(t.toItem,'a');
+});
+test('value transfers fire only when the target item really changed',()=>{
+ const visuals=[{id:'dist',select:({step})=>step.dist,reads:()=>['4'],dependsOn:[]},
+  {id:'heap',select:({step})=>step.heap,active:()=>true,dependsOn:['dist'],transfer:()=>({from:'dist',to:'heap',item:'4',changedVisual:'dist',operation:'value'})}];
+ const changed={step:{dist:{4:6},heap:{}},previousStep:{dist:{4:9},heap:{}}};
+ const t=planTransfer(visuals,changed,planVisuals(visuals,changed));
+ assert.equal(t.operation,'value');assert.equal(t.item,'4');
+ const same={step:{dist:{4:9}},previousStep:{dist:{4:9}}};
+ assert.equal(planTransfer(visuals,same,planVisuals(visuals,same)),null);
+ const inserted={step:{dist:{4:9}},previousStep:{dist:{}}};
+ assert.equal(planTransfer(visuals,inserted,planVisuals(visuals,inserted)),null);
+});
+test('removal defaults its changed item to the source endpoint',()=>{
+ const visuals=[{id:'queue',select:({step})=>step.queue,reads:()=>['x']},
+  {id:'visit',select:({step})=>step.visit,dependsOn:['queue'],transfer:()=>({from:'queue',to:'visit',fromItem:'x',toItem:'x:done',changedVisual:'queue',operation:'remove'})}];
+ const context={step:{queue:{},visit:{'x:done':true}},previousStep:{queue:{x:true},visit:{}}};
+ const t=planTransfer(visuals,context,planVisuals(visuals,context));
+ assert.equal(t.changedItem,'x');assert.equal(t.toItem,'x:done');
+});

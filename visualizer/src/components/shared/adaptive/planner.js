@@ -56,6 +56,10 @@ export function buildAdaptiveSequence(run, explain, mode) {
 
 // Transfers require an authored semantic declaration and a real item change.
 // A dependency alone never implies that an object moved.
+// `fromItem` / `toItem` name the endpoints when they differ (graph node -> heap entry,
+// node -> `2:red` state). `item` remains shorthand for both. `changedItem` names the key
+// that must change in `changedVisual`; it defaults to the target item, or the source item for removals.
+// Operations: insert (absent -> present), remove (present -> absent), value (present, changed).
 export function planTransfer(visuals, context, plans) {
   if (!context.previousStep) return null;
   for (const visual of visuals) {
@@ -64,13 +68,16 @@ export function planTransfer(visuals, context, plans) {
     const source=plans.find(plan=>plan.id===transfer.from);
     const target=plans.find(plan=>plan.id===transfer.to);
     const changed=plans.find(plan=>plan.id===transfer.changedVisual);
-    const item=String(transfer.item);
-    if (!source?.visible || !target?.visible || !changed?.changedKeys.includes(item)) continue;
-    const before=Object.hasOwn(changed.previousData,item);
-    const after=Object.hasOwn(changed.data,item);
-    if ((transfer.operation==='insert' && !before && after) || (transfer.operation==='remove' && before && !after)) {
-      return {...transfer,item};
-    }
+    const fromItem=String(transfer.fromItem ?? transfer.item);
+    const toItem=String(transfer.toItem ?? transfer.item);
+    const changedItem=String(transfer.changedItem ?? (transfer.operation==='remove' ? fromItem : toItem));
+    if (!source?.visible || !target?.visible || !changed?.changedKeys.includes(changedItem)) continue;
+    const before=Object.hasOwn(changed.previousData,changedItem);
+    const after=Object.hasOwn(changed.data,changedItem);
+    const valid=(transfer.operation==='insert' && !before && after)
+      || (transfer.operation==='remove' && before && !after)
+      || (transfer.operation==='value' && before && after);
+    if (valid) return {...transfer,fromItem,toItem,changedItem,item:toItem};
   }
   return null;
 }
