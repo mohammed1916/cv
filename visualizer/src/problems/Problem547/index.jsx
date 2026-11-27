@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--547.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_LIMIT } from './algorithm';
 import NumberOfProvincesScene from './NumberOfProvincesScene';
@@ -26,4 +24,4 @@ function NumberOfProvincesVisualizer() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <NumberOfProvincesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(NumberOfProvincesVisualizer, storyGuide);
+export default NumberOfProvincesVisualizer;

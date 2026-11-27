@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'

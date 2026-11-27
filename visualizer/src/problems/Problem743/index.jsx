@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--743.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import NetworkDelayTimeScene from './NetworkDelayTimeScene';
@@ -29,4 +27,4 @@ function NetworkDelayTimeVisualizer() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <NetworkDelayTimeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(NetworkDelayTimeVisualizer, storyGuide);
+export default NetworkDelayTimeVisualizer;

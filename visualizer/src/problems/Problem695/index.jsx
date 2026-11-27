@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/max-area-of-island.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MaxAreaOfIslandScene from './MaxAreaOfIslandScene';
@@ -27,4 +25,4 @@ function MaxAreaOfIslandVisualizer() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MaxAreaOfIslandScene run={run} step={step} />} />
 }
 
-export default withProblemStory(MaxAreaOfIslandVisualizer, storyGuide);
+export default MaxAreaOfIslandVisualizer;

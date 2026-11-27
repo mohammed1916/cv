@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/evaluate-division.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import EvaluateDivisionScene from './EvaluateDivisionScene';
@@ -29,4 +27,4 @@ function EvaluateDivisionVisualizer() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <EvaluateDivisionScene run={run} step={step} />} />
 }
 
-export default withProblemStory(EvaluateDivisionVisualizer, storyGuide);
+export default EvaluateDivisionVisualizer;

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import AlgorithmWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import CloneGraphStory from "./CloneGraphStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";

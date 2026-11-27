@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/261.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import GraphValidTreeScene from './GraphValidTreeScene';
@@ -26,4 +24,4 @@ function GraphValidTreeVisualizer() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <GraphValidTreeScene run={run} step={step} />} />
 }
 
-export default withProblemStory(GraphValidTreeVisualizer, storyGuide);
+export default GraphValidTreeVisualizer;

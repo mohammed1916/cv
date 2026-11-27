@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { edgesFromAdjacency, colourTags } from '../../components/shared/graphTraversalModel'

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/286.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import WallsAndGatesScene from './WallsAndGatesScene';
@@ -26,4 +24,4 @@ function WallsAndGates() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <WallsAndGatesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(WallsAndGates, storyGuide);
+export default WallsAndGates;

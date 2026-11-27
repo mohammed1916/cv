@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--207.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import CourseScheduleScene from './CourseScheduleScene';
@@ -27,4 +25,4 @@ function CourseScheduleVisualizer() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <CourseScheduleScene run={run} step={step} />} />
 }
 
-export default withProblemStory(CourseScheduleVisualizer, storyGuide);
+export default CourseScheduleVisualizer;

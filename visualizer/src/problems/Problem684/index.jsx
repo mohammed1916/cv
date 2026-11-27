@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/redundant-connection.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RedundantConnectionScene from './RedundantConnectionScene';
@@ -28,4 +26,4 @@ function RedundantConnectionVisualizer() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RedundantConnectionScene run={run} step={step} />} />
 }
 
-export default withProblemStory(RedundantConnectionVisualizer, storyGuide);
+export default RedundantConnectionVisualizer;

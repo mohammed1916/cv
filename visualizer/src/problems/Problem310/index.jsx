@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/minimum-height-trees.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MinimumHeightTreesScene from './MinimumHeightTreesScene';
@@ -30,4 +28,4 @@ function MinimumHeightTreesVisualizer() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MinimumHeightTreesScene run={run} step={step} />} />
 }
 
-export default withProblemStory(MinimumHeightTreesVisualizer, storyGuide);
+export default MinimumHeightTreesVisualizer;

@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/course-schedule-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import Problem210Scene from './Problem210Scene';
@@ -26,4 +24,4 @@ function Problem210Visualizer() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <Problem210Scene run={run} step={step} />} />
 }
 
-export default withProblemStory(Problem210Visualizer, storyGuide);
+export default Problem210Visualizer;

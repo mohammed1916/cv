@@ -1,7 +1,5 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/minimum-genetic-mutation.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import GeneMutationScene from './Problem433Scene';
@@ -26,4 +24,4 @@ function MinGeneticMutationVisualizer() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <GeneMutationScene run={run} step={step} />} />
 }
 
-export default withProblemStory(MinGeneticMutationVisualizer, storyGuide);
+export default MinGeneticMutationVisualizer;
