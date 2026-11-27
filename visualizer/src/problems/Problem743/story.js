@@ -17,7 +17,16 @@ const code = [
   '  return worst === Infinity ? -1 : worst',
   '}',
 ]
-const python = `def network_delay_time(times, n, k):
+const python = `import heapq
+from math import inf
+
+def adjacency(times, n):
+    graph = [[] for _ in range(n + 1)]
+    for u, v, w in times:
+        graph[u].append((v, w))
+    return graph
+
+def network_delay_time(times, n, k):
     graph = adjacency(times, n)
     dist = [inf] * (n + 1); dist[k] = 0
     heap = [(0, k)]
@@ -51,6 +60,8 @@ export const story743 = defineStory({
               show: ({ step }) => `push (${step.dist[step.v]}, ${step.v})`, say: ({ step }) => `So node ${step.v} at time ${step.dist[step.v]} joins the heap.` },
     answer: { line: 'return worst', py: 'return -1', title: 'Read the slowest arrival', why: 'Every node hears the signal at its own shortest time, so the answer is the largest one.',
               show: ({ run }) => `answer ${run.result}`, say: ({ run }) => run.result < 0 ? 'Some node is never reached, so the answer is minus one.' : `The last node hears the signal at time ${run.result}.` },
+    done:   { line: 'return worst', py: 'return -1', title: 'Return the answer', why: 'Every arrival time is final, so the function returns the answer.',
+              show: ({ run }) => `return ${run.result}`, say: ({ run }) => `So the function returns ${run.result < 0 ? 'minus one' : run.result}.` },
   },
   solve({ n, k, times }, s, rec) {
     const graph = Array.from({ length: n + 1 }, () => [])
@@ -74,6 +85,7 @@ export const story743 = defineStory({
     const worst = Math.max(...s.dist.slice(1))
     const result = worst === Infinity ? -1 : worst
     rec('answer', { reads: ['dist'] })
+    rec('done', { reads: ['dist'] })
     return result
   },
 })

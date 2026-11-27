@@ -472,7 +472,6 @@ function ProblemPage({
   utilityControls,
 }) {
   const Component = problem.component;
-  const [navHidden, setNavHidden] = useState(false);
   const { publishStep, publishDescription } = useVisualizationContext();
   useEffect(() => {
     publishStep(null, problem.title);
@@ -493,10 +492,7 @@ function ProblemPage({
     : {};
   return (
     <Shell className="problem-page" {...shellProps}>
-      <header className={`problem-header${navHidden ? " is-hidden" : ""}`}>
-        <button type="button" className="problem-nav-tab" aria-expanded={!navHidden} aria-label={navHidden ? "Show navigation" : "Hide navigation"} onClick={() => setNavHidden(hidden => !hidden)}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={navHidden ? "M6 9l6 6 6-6" : "M6 15l6-6 6 6"} /></svg>
-        </button>
+      <header className="problem-header">
         <ProblemNavigation
           variant="header"
           trailing={<ViewMenu layoutWidth={layoutWidth} onLayoutChange={onLayoutChange} showTheme />}
@@ -523,7 +519,7 @@ function ProblemPage({
         <div className="problem-utilities">{utilityControls}</div>
       </header>
       <ProblemNotesProvider problem={problem}>
-      <div className="problem-content" data-visualizer-root onPointerDown={() => { if (!navHidden && window.matchMedia("(max-width: 720px)").matches) setNavHidden(true); }}>
+      <div className="problem-content" data-visualizer-root>
         <ProblemNotes problem={problem} />
         <div className="problem-title-mobile" aria-hidden="true">
           <span className="problem-num">#{problem.number}</span>

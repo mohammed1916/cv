@@ -36,8 +36,8 @@ export default function ProblemNotes({ problem: problemProp, panel = false }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [notes]);
   const url = notes ? notes.url : isLeetCode(problem) ? `https://leetcode.com/problems/${problem.slug}/` : null;
-  return <details ref={ref} className="problem-notes" open onScroll={update}>
-    <summary>Problem</summary>
+  // No accordion and no repeated "Problem" heading: the Lumino panel already carries that title.
+  return <div ref={ref} className="problem-notes" onScroll={update}>
     {url && <p className="problem-notes__statement">
       <a className="problem-notes__statement-btn" href={url} target="_blank" rel="noreferrer">View the original statement on LeetCode ↗</a>
     </p>}
@@ -62,5 +62,5 @@ export default function ProblemNotes({ problem: problemProp, panel = false }) {
     </section>}
     {notes?.complexity ? <p>{notes.complexity}</p> : problem.description ? <p>{problem.description}</p> : null}
     {more && <div className="problem-notes__more" aria-hidden="true">↓ more below</div>}
-  </details>;
+  </div>;
 }

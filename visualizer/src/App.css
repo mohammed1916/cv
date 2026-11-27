@@ -1257,8 +1257,7 @@ img.brand-icon {
     padding: 6px 10px;
   }
 
-  .problem-header .problem-title-group,
-  .problem-header .problem-nav-tab {
+  .problem-header .problem-title-group {
     display: none;
   }
 
