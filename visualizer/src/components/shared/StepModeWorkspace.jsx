@@ -1,15 +1,17 @@
 import { useMemo, useRef } from 'react';
 import AlgorithmWorkspace from './AlgorithmWorkspace';
+import CompareStrip, { compareSentence } from './CompareStrip';
 
 // Step-by-step for a problem whose normal scene is already built: the scene is reused unchanged as one
-// adaptive visual, so "Visuals & custom inputs" and "Step-by-step" share the same component.
-// Each new phase is introduced once, with the algorithm's own phase description as its reason.
-// This replaces the old "Story" panel (withProblemStory), which is no longer rendered for these pages.
+// adaptive visual. Frames may carry two optional fields that deepen the explanation:
+//   why:     the reason this step happens, introduced before the step's effect (spoken once per reason)
+//   compare: the two values this step compares, drawn in a comparison strip and spoken with the verdict
+// A frame without them falls back to the phase description and its own message.
 export default function StepModeWorkspace({ definition, renderVisual, ...rest }) {
   const latestRender = useRef(renderVisual);
   latestRender.current = renderVisual;
   const stepMode = useMemo(() => {
-    const reasons = new Map((definition.phases || []).map(phase => [phase.id, phase.description]));
+    const phaseReasons = new Map((definition.phases || []).map(phase => [phase.id, phase.description]));
     return {
       visuals: [{
         id: 'scene',
@@ -17,17 +19,23 @@ export default function StepModeWorkspace({ definition, renderVisual, ...rest })
         active: () => true,
         select: ({ step }) => ({ phase: step?.phase ?? null, activeLine: step?.activeLine ?? null }),
         render: ({ run, step }) => latestRender.current({ run, step }),
+      }, {
+        id: 'compare',
+        title: 'Comparison',
+        active: ({ step }) => !!step?.compare,
+        select: ({ step }) => (step?.compare ? { sentence: compareSentence(step.compare) } : {}),
+        render: ({ step }) => step?.compare ? <CompareStrip compare={step.compare} /> : null,
       }],
-      // Each step speaks its own message; the phase description is the reason, spoken once per phase.
+      // Reason: the frame's own `why`, else the phase description. Spoken: the comparison sentence when there is one.
       tutorial: ({ step }) => {
-        const reason = reasons.get(step.phase) ?? '';
-        const message = step.message || step.phase || '';
-        return { reason, reasonKey: step.phase, title: step.phase ?? '', action: message,
+        const reason = step.why || phaseReasons.get(step.phase) || '';
+        const message = step.compare ? compareSentence(step.compare) : (step.message || step.phase || '');
+        return { reason, reasonKey: step.why ? `why:${step.why}` : step.phase, title: step.phase ?? '', action: message,
           spoken: { reason, impact: message } };
       },
     };
   }, [definition]);
-  // Narration uses the shared speech path (and recorded clips when present), keyed by problem number like 1606's route id.
+  // Narration uses the shared speech path; the narration id is only a label now that recorded clips are gone.
   return <AlgorithmWorkspace narration={rest.narration ?? String(definition.number ?? 'graph-step')}
     {...rest} definition={definition} renderVisual={renderVisual}
     visuals={stepMode.visuals} tutorial={stepMode.tutorial} />;

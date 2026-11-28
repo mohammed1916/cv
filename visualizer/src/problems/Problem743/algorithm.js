@@ -37,6 +37,16 @@ export function parseInput(text) {
   return { n, k, times: times.map(([u, v, w]) => [u, v, w]) }
 }
 
+// The two values each comparison in the trace checks, with the verdict the code takes from it.
+const shown = value => (value === Infinity ? '∞' : String(value))
+function compareFor(frame) {
+  const at = frame.at ?? {}
+  if (frame.kind === 'stale') return { left: { label: 'Heap entry', value: at.d }, right: { label: `Best time at ${at.u}`, value: shown(frame.dist[at.u]) }, op: '>', verdict: 'Out of date, so we drop it.' }
+  if (frame.kind === 'keep') return { left: { label: `Route via ${at.u}`, value: at.d + at.w }, right: { label: `Time at ${at.v}`, value: shown(frame.dist[at.v]) }, op: '>=', verdict: `Not faster, so node ${at.v} keeps its time.` }
+  if (frame.kind === 'relax') return { left: { label: `Route via ${at.u}`, value: at.d + at.w }, right: { label: `Old time at ${at.v}`, value: shown(at.old) }, op: '<', verdict: `Faster, so node ${at.v} takes it.` }
+  return null
+}
+
 export function buildTrace(input) {
   const run = story743.build(input)
   const frames = run.frames.map((frame, index) => {
@@ -47,6 +57,8 @@ export function buildTrace(input) {
     const message = story743.tutorial({ run, step: frame }).spoken.impact ?? ''
     return {
       phase: frame.phase, activeLine: frame.activeLine, message, kind: frame.kind,
+      why: story743.kinds[frame.kind]?.why,
+      compare: compareFor(frame),
       node, edge, candidate: at.d !== undefined && at.w !== undefined ? at.d + at.w : null,
       old: at.old === undefined ? undefined : (at.old === Infinity ? null : at.old),
       dist: dist.slice(1).map(value => (value === Infinity ? null : value)),

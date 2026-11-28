@@ -1,8 +1,7 @@
 import AdaptiveStage from './adaptive/AdaptiveStage';
 import {buildAdaptiveSequence} from './adaptive/planner.js';
-import TutorialScene from './TutorialScene';
 import { buildTutorialSequence, tutorialPosition } from './tutorialSequence.js';
-import { narrationLine, narrationUrl } from './tutorialNarration.js';
+import { narrationLine } from './tutorialNarration.js';
 import { speakScene, speechRate } from './narrationSpeech.js';
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -18,6 +17,8 @@ import ProblemNotes, { usePublishProblemNotes } from '../ProblemNotes'
 import './AlgorithmWorkspace.css'
 
 // Only the main visual shows at first; secondary panels start in the shelf and can be opened from there.
+// Pause between narrated beats, so the new state is visible before the next animation starts.
+const BEAT_GAP_MS = 700
 const SECONDARY_PANELS = []
 // Layout: problem notes and input across the top; algorithm state and solution code across the bottom.
 const PANELS = [
@@ -27,7 +28,7 @@ const PANELS = [
   { id: 'code', title: 'Solution code', dockMode: 'split-right', ref: 'visual', ratio: .5 },
 ]
 
-const TUTORIAL_PANELS = [{ id: 'story', title: 'Tutorial story' }, { id: 'input', title: 'Input & examples', dockMode: 'split-right', ratio: .3 }];
+const TUTORIAL_PANELS = [{ id: 'visual', title: 'Algorithm state' }, { id: 'input', title: 'Input & examples', dockMode: 'split-right', ratio: .3 }];
 
 // Problems own validation, execution states, and views. This owns only the shell.
 export default function AlgorithmWorkspace({ definition, renderVisual, renderReasoning, tutorial, visuals, narration }) {
@@ -52,8 +53,6 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
   const [presetIndex, setPresetIndex] = useState(() => definition.examples.findIndex(example => example.input === definition.examples[0].input))
   const [narrationOn, setNarrationOn] = useState(false)
   const [narrating, setNarrating] = useState(false)
-  const audioRef = useRef(null)
-  const missingClips = useRef(new Set())
   const adaptive = !!visuals
   const supportsTutorial = adaptive || !!tutorial
   const directed = supportsTutorial && tutorialMode !== 'off'
@@ -92,10 +91,8 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
     return starts
   }, [run])
   const seek = index => { setNarrating(false); playback.setIsPlaying(false); playback.setStepIndex(index) }
-  // Create/unlock the audio element inside a user gesture so later programmatic play() calls are allowed.
+  // Unlock the browser voice inside a user gesture so later speech calls are allowed.
   function unlockAudio() {
-    const audio = audioRef.current ??= new Audio()
-    audio.play().catch(() => {})
     if ('speechSynthesis' in window) window.speechSynthesis.resume()
   }
   function togglePlay() {
@@ -112,34 +109,18 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
     if (!narrated || !narrating || !beat) return
     // The last beat (the answer) is spoken too; narration stops after it ends.
     const last = position >= total - 1
-    const audio = audioRef.current ??= new Audio()
     const canSpeak = 'speechSynthesis' in window
     let timer = null
-    let handled = false
     const advance = () => { clearTimeout(timer); if (last) setNarrating(false); else playback.setStepIndex(position + 1) }
-    // Timed fallback keeps the tutorial moving when neither a recorded clip nor a browser voice is available.
+    // Timed fallback keeps the tutorial moving when no browser voice is available.
     const timed = () => { clearTimeout(timer); timer = setTimeout(advance, playback.speed) }
-    // A missing or blocked recorded clip is read aloud by the browser's built-in voice.
-    let stopSpeech = null
-    const speak = () => {
-      if (handled) return
-      handled = true
-      if (!canSpeak) return timed()
-      stopSpeech = speakScene(narrationLine(beat, sequence[position - 1]), { onEnd: advance, onError: timed, rate: speechRate(playback.speed) })
-    }
-    // After one missing clip for this preset, skip the clip request: waiting for a 404 before
-    // every sentence leaves an audible gap between beats.
-    const clipSet = `${narration}/${presetIndex}`
-    if (missingClips.current.has(clipSet)) speak()
-    else {
-      const miss = () => { missingClips.current.add(clipSet); speak() }
-      audio.onended = advance
-      audio.onerror = miss
-      audio.src = narrationUrl(narration, presetIndex, beat)
-      audio.play().catch(miss)
-    }
+    // The browser's built-in voice reads each beat; there are no prerecorded clips.
+    const stopSpeech = canSpeak
+      // A short pause after each beat lets the eye settle on the new state before the next animation.
+      ? speakScene(narrationLine(beat, sequence[position - 1]), { onEnd: () => { clearTimeout(timer); timer = setTimeout(advance, BEAT_GAP_MS) }, onError: timed, rate: speechRate(playback.speed) })
+      : (timed(), null)
     return () => {
-      clearTimeout(timer); audio.onended = null; audio.onerror = null; audio.pause()
+      clearTimeout(timer)
       stopSpeech?.()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -172,8 +153,9 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
       <button type="button" key={example.label} onClick={() => execute(example.input)}>{example.label}</button>)}</div>
     {error && <p role="alert">{error}</p>}
   </form>
-  const tutorialViews = adaptive ? {} : { input: inputPanel, story: run && beat
-    ? <TutorialScene beat={beat} definition={definition} step={step}>{renderVisual({run,step})}</TutorialScene>
+  // The directed view shows the visual itself; the explanation lives in the Why it works panel.
+  const tutorialViews = adaptive ? {} : { input: inputPanel, visual: run && beat
+    ? renderVisual({run,step})
     : <p role="status">Open Input & examples below to enter valid input.</p> }
   const controls = <div className="algorithm-workspace__playback">
     {run && <>
