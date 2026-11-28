@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BudgetRowView from './BudgetRowView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 
 export default function Problem3946Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <BudgetRowView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}

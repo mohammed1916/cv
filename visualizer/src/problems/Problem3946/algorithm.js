@@ -1,6 +1,7 @@
 export const phases = [
   { id: 'start', label: 'Setup', description: 'Count the grants each type earns.' },
   { id: 'type', label: 'Type', description: 'Add one type as a purchasable choice.' },
+  { id: 'compare', label: 'Compare', description: 'Each budget cell: the new candidate against the best total already known.' },
   { id: 'budget', label: 'Budget', description: 'Extend every budget row with this type.' },
   { id: 'done', label: 'Result', description: 'Report the best total within the budget.' },
 ]
@@ -31,7 +32,13 @@ export function buildTrace({ factors, prices, budget }) {
       let cand = best[b - p] + g + 1
       if (ext[b - p] > -Infinity) cand = Math.max(cand, ext[b - p] + 1)
       ext[b] = cand
+      const before = next[b]
       next[b] = Math.max(next[b], cand)
+      // One step per budget cell: the candidate is compared with the best total already known for that budget.
+      const verdict = cand > before ? `Better, so budget ${b} now holds ${cand}.` : `Not better, so budget ${b} keeps ${before}.`
+      frames.push({ phase: 'compare', activeLine: L('set ext[b] to cand'), pythonLine: P('ext[b] = cand'), type: i, grants, cell: b, row: next.slice(), budget, message: verdict,
+        why: `Type ${i} costs ${p}, so budget ${b} can be reached from budget ${b - p}.`,
+        compare: { left: { label: `Via budget ${b - p}`, value: cand }, right: { label: `Best so far at ${b}`, value: before }, op: cand > before ? '>' : '<=', verdict } })
     }
     best = next
     frames.push({ phase: 'budget', activeLine: L('set ext[b] to cand'), pythonLine: P('ext[b] = cand'), message: `Budget row updated with type ${i}.`, type: i, grants, row: best.slice(), budget })

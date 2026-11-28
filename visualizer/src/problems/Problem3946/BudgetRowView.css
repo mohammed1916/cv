@@ -5,3 +5,8 @@
 .budget-row__cells li { display: grid; justify-items: center; min-width: 24px; font-size: 12px; font-variant-numeric: tabular-nums; }
 .budget-row__cells i { display: block; width: 16px; background: #0e7490; border-radius: 3px 3px 0 0; }
 .budget-row__cells li.is-target strong { text-decoration: underline; }
+
+/* The cell being compared in this step: outlined, with its bar transitioning to the new value. */
+.budget-row__cells li.is-compared { outline: 2px solid var(--primary, #0284c7); outline-offset: 2px; }
+.budget-row__cells li i { transition: height .35s ease; }
+@media (prefers-reduced-motion: reduce) { .budget-row__cells li i { transition: none; } }

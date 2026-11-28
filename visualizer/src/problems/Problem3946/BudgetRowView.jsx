@@ -1,5 +1,8 @@
+import CompareStrip from '../../components/shared/CompareStrip'
 import './BudgetRowView.css'
 
+// The budget row: each cell is a best total for that budget. In a comparison step the cell being
+// decided is outlined, its bar animates to the new value, and the strip shows the two candidates.
 export default function BudgetRowView({ run, step }) {
   const { factors, prices, budget } = run.input
   const maxValue = Math.max(1, ...step.row)
@@ -14,9 +17,10 @@ export default function BudgetRowView({ run, step }) {
           </li>
         ))}
       </ul>
+      {step.compare && <CompareStrip compare={step.compare} />}
       <ol className="budget-row__cells" aria-label="Best total for each budget">
         {step.row.map((v, b) => (
-          <li key={b} className={b === budget ? 'is-target' : ''}>
+          <li key={b} className={[b === budget ? 'is-target' : '', b === step.cell ? 'is-compared' : ''].join(' ').trim()}>
             <span>{b}</span>
             <i style={{ height: `${(v / maxValue) * 56}px` }} />
             <strong>{v}</strong>
