@@ -28,7 +28,7 @@ export default function StepModeWorkspace({ definition, renderVisual, ...rest })
     };
   }, [definition]);
   // Narration uses the shared speech path (and recorded clips when present), keyed by problem number like 1606's route id.
-  return <AlgorithmWorkspace narration={rest.narration ?? (definition.number ? String(definition.number) : undefined)}
+  return <AlgorithmWorkspace narration={rest.narration ?? String(definition.number ?? 'graph-step')}
     {...rest} definition={definition} renderVisual={renderVisual}
     visuals={stepMode.visuals} tutorial={stepMode.tutorial} />;
 }
