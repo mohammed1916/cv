@@ -74,3 +74,46 @@ const PY = s => {
   if (index < 0) throw new Error(`Missing python line: ${s}`)
   return index + 1
 }
+
+// Scale solver for the official limits (up to 1e5 types, prices and budget up to 1e9).
+// Relaxation: a type with d recipients is d "grant" items worth 2 (price p) plus unlimited "plain" items worth 1 at the
+// cheapest price w. Any realisation of the relaxed choice has at least its value, so the optimum is the same.
+// Taking the cheapest grant items first is optimal for a fixed count m, so the answer is the maximum over m of
+//   f(m) = 2m + floor((budget - cost(m)) / w).
+// Inside one price group f is monotone (up when p <= 2w, down when p >= 2w), so only the group's endpoints matter.
+// Uses BigInt because counts and costs can exceed 2^53.
+export function maxItemsFast({ budget, types }) {
+  const cnt = new Map()
+  for (const [, f] of types) cnt.set(f, (cnt.get(f) ?? 0) + 1)
+  const maxFactor = Math.max(...types.map(([, f]) => f))
+  const multiples = new Map()
+  // Types whose factor is a multiple of f, computed once per distinct factor (harmonic total work).
+  const multipleCount = f => {
+    if (!multiples.has(f)) {
+      let total = 0
+      for (let m = f; m <= maxFactor; m += f) total += cnt.get(m) ?? 0
+      multiples.set(f, total)
+    }
+    return multiples.get(f)
+  }
+  const B = BigInt(budget)
+  const groups = types
+    .map(([price, factor]) => ({ price: BigInt(price), count: BigInt(multipleCount(factor) - 1) }))
+    .sort((a, b) => (a.price < b.price ? -1 : a.price > b.price ? 1 : 0))
+  const w = groups[0].price
+  let best = B / w
+  let spent = 0n
+  let count = 0n
+  for (const g of groups) {
+    const rest = B - spent
+    if (rest < 0n) break
+    const take = g.count < rest / g.price ? g.count : rest / g.price
+    const none = 2n * count + rest / w
+    const most = 2n * (count + take) + (rest - take * g.price) / w
+    if (none > best) best = none
+    if (most > best) best = most
+    spent += g.count * g.price
+    count += g.count
+  }
+  return Number(best)
+}

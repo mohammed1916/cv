@@ -50,3 +50,14 @@ test('3947 matches the copy-count enumeration on small inputs', () => {
     assert.equal(solve(budget, types), oracle(budget, types), JSON.stringify({ budget, types }))
   }
 })
+
+test('scale solver agrees with the knapsack trace on random small inputs', async () => {
+  const { maxItemsFast } = await import('./algorithm.js');
+  let seed = 11;
+  const rnd = m => (seed = (seed * 1103515245 + 12345) % 2 ** 31) % m;
+  for (let k = 0; k < 500; k++) {
+    const budget = rnd(31);
+    const types = Array.from({ length: 1 + rnd(6) }, () => [1 + rnd(9), 1 + rnd(12)]);
+    assert.equal(maxItemsFast({ budget, types }), buildTrace({ budget, types }).result, JSON.stringify({ budget, types }));
+  }
+});
