@@ -115,6 +115,29 @@ function bundleReportPlugin() {
   };
 }
 
+// The repo lives on an exFAT volume, where macOS adds `._name` AppleDouble sidecars next to
+// files. Vite's own public-dir copy fails on them (system error -70), so copy public/
+// ourselves and skip those sidecars and .DS_Store.
+function publicCopyPlugin() {
+  let outDir = "dist";
+  const skip = name => name.startsWith("._") || name === ".DS_Store";
+  const copy = (from, to) => {
+    fs.mkdirSync(to, { recursive: true });
+    for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+      if (skip(entry.name)) continue;
+      const source = path.join(from, entry.name), target = path.join(to, entry.name);
+      if (entry.isDirectory()) copy(source, target);
+      else if (entry.isFile()) fs.copyFileSync(source, target);
+    }
+  };
+  return {
+    name: "public-copy-skip-appledouble",
+    apply: "build",
+    configResolved(config) { outDir = path.resolve(config.root, config.build.outDir); },
+    writeBundle() { if (fs.existsSync("public")) copy(path.resolve("public"), outDir); },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   // Vite does not automatically expose `.env` values to code running inside
@@ -123,7 +146,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
 
   return {
-    plugins: [react(), chatApiPlugin(env), bundleReportPlugin()],
+    plugins: [react(), chatApiPlugin(env), bundleReportPlugin(), publicCopyPlugin()],
     optimizeDeps: {
       include: ["@monaco-editor/react", "monaco-editor"],
       exclude: ["pyodide"],
@@ -141,6 +164,8 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
+      // public/ is copied by publicCopyPlugin (skips exFAT `._*` sidecars).
+      copyPublicDir: false,
       manifest: true,
       rolldownOptions: {
         output: {

@@ -126,10 +126,18 @@ const problems = await loadProblems();
 const pagesRoot = path.join(PUBLIC, "problems");
 // Never delete committed pages: this run may load fewer problems than the site has, and removing the folder
 // first previously wiped thousands of committed pages. Existing pages are overwritten, never removed.
+// Write only changed files: rewriting ~4k unchanged pages on every build is slow on external
+// volumes and churns file metadata (and AppleDouble sidecars on exFAT).
+let written = 0;
+const writeIfChanged = (file, content) => {
+  if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === content) return;
+  fs.writeFileSync(file, content);
+  written++;
+};
 for (const p of problems) {
   const dir = path.join(pagesRoot, p.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), problemPage(p));
+  writeIfChanged(path.join(dir, "index.html"), problemPage(p));
 }
-fs.writeFileSync(path.join(PUBLIC, "sitemap.xml"), sitemap(problems));
-console.log(`wrote ${problems.length} problem pages and public/sitemap.xml (${problems.length + 3} URLs)`);
+writeIfChanged(path.join(PUBLIC, "sitemap.xml"), sitemap(problems));
+console.log(`checked ${problems.length} problem pages and public/sitemap.xml (${problems.length + 3} URLs); ${written} files changed`);

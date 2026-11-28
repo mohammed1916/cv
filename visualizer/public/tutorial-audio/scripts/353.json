@@ -14,7 +14,7 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start."
+          "text": "So, start."
         },
         {
           "key": "0-impact",
@@ -29,12 +29,12 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we move R."
+          "text": "So, move R."
         },
         {
           "key": "1-impact",
           "kind": "impact",
-          "text": "Move R: the head moves to [0,1]."
+          "text": "Move R: the head moves to 0 and 1."
         },
         {
           "key": "2-reason",
@@ -44,7 +44,7 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we slide."
+          "text": "So, slide."
         },
         {
           "key": "2-impact",
@@ -59,22 +59,17 @@
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we move D."
+          "text": "So, move D."
         },
         {
           "key": "3-impact",
           "kind": "impact",
-          "text": "Move D: the head moves to [1,1]."
-        },
-        {
-          "key": "4-reason",
-          "kind": "reason",
-          "text": "The head moved to an empty cell. The tail moves up by one, which keeps the length the same, and the score does not change."
+          "text": "Move D: the head moves to 1 and 1."
         },
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we slide."
+          "text": "Next, slide."
         },
         {
           "key": "4-impact",
@@ -82,19 +77,14 @@
           "text": "The head moves, the tail follows. Score 0."
         },
         {
-          "key": "5-reason",
-          "kind": "reason",
-          "text": "Now a move. The head goes one cell in the chosen direction, and before anything else we ask whether that cell is still on the grid. Leaving the grid ends the game."
-        },
-        {
           "key": "5-code",
           "kind": "code",
-          "text": "So we move R."
+          "text": "Next, move R."
         },
         {
           "key": "5-impact",
           "kind": "impact",
-          "text": "Move R: the head moves to [1,2]."
+          "text": "Move R: the head moves to 1 and 2."
         },
         {
           "key": "6-reason",
@@ -104,12 +94,12 @@
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we eat."
+          "text": "So, eat."
         },
         {
           "key": "6-impact",
           "kind": "impact",
-          "text": "The head reaches food. Score 1; the snake grows."
+          "text": "The head reaches food. Score 1, the snake grows."
         },
         {
           "key": "7-reason",
@@ -119,27 +109,22 @@
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we move U."
+          "text": "So, move U."
         },
         {
           "key": "7-impact",
           "kind": "impact",
-          "text": "Move U: the head moves to [0,2]."
-        },
-        {
-          "key": "8-reason",
-          "kind": "reason",
-          "text": "The head landed on the next food. Food makes the snake grow, so the tail stays where it is, and the score goes up by one."
+          "text": "Move U: the head moves to 0 and 2."
         },
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we eat."
+          "text": "Next, eat."
         },
         {
           "key": "8-impact",
           "kind": "impact",
-          "text": "The head reaches food. Score 2; the snake grows."
+          "text": "The head reaches food. Score 2, the snake grows."
         },
         {
           "key": "9-reason",
@@ -149,22 +134,17 @@
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we move L."
+          "text": "So, move L."
         },
         {
           "key": "9-impact",
           "kind": "impact",
-          "text": "Move L: the head moves to [0,1]."
-        },
-        {
-          "key": "10-reason",
-          "kind": "reason",
-          "text": "The head moved to an empty cell. The tail moves up by one, which keeps the length the same, and the score does not change."
+          "text": "Move L: the head moves to 0 and 1."
         },
         {
           "key": "10-code",
           "kind": "code",
-          "text": "So we slide."
+          "text": "Next, slide."
         },
         {
           "key": "10-impact",
@@ -172,29 +152,19 @@
           "text": "The head moves, the tail follows. Score 2."
         },
         {
-          "key": "11-reason",
-          "kind": "reason",
-          "text": "Now a move. The head goes one cell in the chosen direction, and before anything else we ask whether that cell is still on the grid. Leaving the grid ends the game."
-        },
-        {
           "key": "11-code",
           "kind": "code",
-          "text": "So we move L."
+          "text": "Next, move L."
         },
         {
           "key": "11-impact",
           "kind": "impact",
-          "text": "Move L: the head moves to [0,0]."
-        },
-        {
-          "key": "12-reason",
-          "kind": "reason",
-          "text": "The head moved to an empty cell. The tail moves up by one, which keeps the length the same, and the score does not change."
+          "text": "Move L: the head moves to 0 and 0."
         },
         {
           "key": "12-code",
           "kind": "code",
-          "text": "So we slide."
+          "text": "Next, slide."
         },
         {
           "key": "12-impact",
@@ -209,12 +179,12 @@
         {
           "key": "13-code",
           "kind": "code",
-          "text": "So we done."
+          "text": "So, done."
         },
         {
           "key": "13-impact",
           "kind": "impact",
-          "text": "Results: [0, 0, 1, 2, 2, 2]."
+          "text": "Results: 0, 0, 1, 2, 2 and 2."
         }
       ]
     },
@@ -231,7 +201,7 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start."
+          "text": "So, start."
         },
         {
           "key": "0-impact",
@@ -246,12 +216,12 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we move R."
+          "text": "So, move R."
         },
         {
           "key": "1-impact",
           "kind": "impact",
-          "text": "Move R: the head moves to [0,1]."
+          "text": "Move R: the head moves to 0 and 1."
         },
         {
           "key": "2-reason",
@@ -261,7 +231,7 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we slide."
+          "text": "So, slide."
         },
         {
           "key": "2-impact",
@@ -269,19 +239,14 @@
           "text": "The head moves, the tail follows. Score 0."
         },
         {
-          "key": "3-reason",
-          "kind": "reason",
-          "text": "Now a move. The head goes one cell in the chosen direction, and before anything else we ask whether that cell is still on the grid. Leaving the grid ends the game."
-        },
-        {
           "key": "3-code",
           "kind": "code",
-          "text": "So we move R."
+          "text": "Next, move R."
         },
         {
           "key": "3-impact",
           "kind": "impact",
-          "text": "Move R: the head moves to [0,2]."
+          "text": "Move R: the head moves to 0 and 2."
         },
         {
           "key": "4-reason",
@@ -291,7 +256,7 @@
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we lose."
+          "text": "So, lose."
         },
         {
           "key": "4-impact",
@@ -306,12 +271,12 @@
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we done."
+          "text": "So, done."
         },
         {
           "key": "5-impact",
           "kind": "impact",
-          "text": "Results: [0, -1]."
+          "text": "Results: 0 and -1."
         }
       ]
     },
@@ -328,7 +293,7 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start."
+          "text": "So, start."
         },
         {
           "key": "0-impact",
@@ -343,12 +308,12 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we move R."
+          "text": "So, move R."
         },
         {
           "key": "1-impact",
           "kind": "impact",
-          "text": "Move R: the head moves to [0,1]."
+          "text": "Move R: the head moves to 0 and 1."
         },
         {
           "key": "2-reason",
@@ -358,12 +323,12 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we eat."
+          "text": "So, eat."
         },
         {
           "key": "2-impact",
           "kind": "impact",
-          "text": "The head reaches food. Score 1; the snake grows."
+          "text": "The head reaches food. Score 1, the snake grows."
         },
         {
           "key": "3-reason",
@@ -373,12 +338,12 @@
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we move D."
+          "text": "So, move D."
         },
         {
           "key": "3-impact",
           "kind": "impact",
-          "text": "Move D: the head moves to [1,1]."
+          "text": "Move D: the head moves to 1 and 1."
         },
         {
           "key": "4-reason",
@@ -388,7 +353,7 @@
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we slide."
+          "text": "So, slide."
         },
         {
           "key": "4-impact",
@@ -403,22 +368,17 @@
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we move L."
+          "text": "So, move L."
         },
         {
           "key": "5-impact",
           "kind": "impact",
-          "text": "Move L: the head moves to [1,0]."
-        },
-        {
-          "key": "6-reason",
-          "kind": "reason",
-          "text": "The head moved to an empty cell. The tail moves up by one, which keeps the length the same, and the score does not change."
+          "text": "Move L: the head moves to 1 and 0."
         },
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we slide."
+          "text": "Next, slide."
         },
         {
           "key": "6-impact",
@@ -433,22 +393,17 @@
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we move U."
+          "text": "So, move U."
         },
         {
           "key": "7-impact",
           "kind": "impact",
-          "text": "Move U: the head moves to [0,0]."
-        },
-        {
-          "key": "8-reason",
-          "kind": "reason",
-          "text": "The head moved to an empty cell. The tail moves up by one, which keeps the length the same, and the score does not change."
+          "text": "Move U: the head moves to 0 and 0."
         },
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we slide."
+          "text": "Next, slide."
         },
         {
           "key": "8-impact",
@@ -463,12 +418,12 @@
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we done."
+          "text": "So, done."
         },
         {
           "key": "9-impact",
           "kind": "impact",
-          "text": "Results: [1, 1, 1, 1]."
+          "text": "Results: 1, 1, 1 and 1."
         }
       ]
     },
@@ -485,7 +440,7 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start."
+          "text": "So, start."
         },
         {
           "key": "0-impact",
@@ -500,12 +455,12 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we move R."
+          "text": "So, move R."
         },
         {
           "key": "1-impact",
           "kind": "impact",
-          "text": "Move R: the head moves to [0,1]."
+          "text": "Move R: the head moves to 0 and 1."
         },
         {
           "key": "2-reason",
@@ -515,12 +470,12 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we eat."
+          "text": "So, eat."
         },
         {
           "key": "2-impact",
           "kind": "impact",
-          "text": "The head reaches food. Score 1; the snake grows."
+          "text": "The head reaches food. Score 1, the snake grows."
         },
         {
           "key": "3-reason",
@@ -530,27 +485,22 @@
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we move D."
+          "text": "So, move D."
         },
         {
           "key": "3-impact",
           "kind": "impact",
-          "text": "Move D: the head moves to [1,1]."
-        },
-        {
-          "key": "4-reason",
-          "kind": "reason",
-          "text": "The head landed on the next food. Food makes the snake grow, so the tail stays where it is, and the score goes up by one."
+          "text": "Move D: the head moves to 1 and 1."
         },
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we eat."
+          "text": "Next, eat."
         },
         {
           "key": "4-impact",
           "kind": "impact",
-          "text": "The head reaches food. Score 2; the snake grows."
+          "text": "The head reaches food. Score 2, the snake grows."
         },
         {
           "key": "5-reason",
@@ -560,27 +510,22 @@
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we move L."
+          "text": "So, move L."
         },
         {
           "key": "5-impact",
           "kind": "impact",
-          "text": "Move L: the head moves to [1,0]."
-        },
-        {
-          "key": "6-reason",
-          "kind": "reason",
-          "text": "The head landed on the next food. Food makes the snake grow, so the tail stays where it is, and the score goes up by one."
+          "text": "Move L: the head moves to 1 and 0."
         },
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we eat."
+          "text": "Next, eat."
         },
         {
           "key": "6-impact",
           "kind": "impact",
-          "text": "The head reaches food. Score 3; the snake grows."
+          "text": "The head reaches food. Score 3, the snake grows."
         },
         {
           "key": "7-reason",
@@ -590,12 +535,12 @@
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we move U."
+          "text": "So, move U."
         },
         {
           "key": "7-impact",
           "kind": "impact",
-          "text": "Move U: the head moves to [0,0]."
+          "text": "Move U: the head moves to 0 and 0."
         },
         {
           "key": "8-reason",
@@ -605,7 +550,7 @@
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we slide."
+          "text": "So, slide."
         },
         {
           "key": "8-impact",
@@ -620,12 +565,12 @@
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we done."
+          "text": "So, done."
         },
         {
           "key": "9-impact",
           "kind": "impact",
-          "text": "Results: [1, 2, 3, 3]."
+          "text": "Results: 1, 2, 3 and 3."
         }
       ]
     },
@@ -642,7 +587,7 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start."
+          "text": "So, start."
         },
         {
           "key": "0-impact",
@@ -657,12 +602,12 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we move R."
+          "text": "So, move R."
         },
         {
           "key": "1-impact",
           "kind": "impact",
-          "text": "Move R: the head moves to [0,1]."
+          "text": "Move R: the head moves to 0 and 1."
         },
         {
           "key": "2-reason",
@@ -672,12 +617,12 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we eat."
+          "text": "So, eat."
         },
         {
           "key": "2-impact",
           "kind": "impact",
-          "text": "The head reaches food. Score 1; the snake grows."
+          "text": "The head reaches food. Score 1, the snake grows."
         },
         {
           "key": "3-reason",
@@ -687,27 +632,22 @@
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we move D."
+          "text": "So, move D."
         },
         {
           "key": "3-impact",
           "kind": "impact",
-          "text": "Move D: the head moves to [1,1]."
-        },
-        {
-          "key": "4-reason",
-          "kind": "reason",
-          "text": "The head landed on the next food. Food makes the snake grow, so the tail stays where it is, and the score goes up by one."
+          "text": "Move D: the head moves to 1 and 1."
         },
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we eat."
+          "text": "Next, eat."
         },
         {
           "key": "4-impact",
           "kind": "impact",
-          "text": "The head reaches food. Score 2; the snake grows."
+          "text": "The head reaches food. Score 2, the snake grows."
         },
         {
           "key": "5-reason",
@@ -717,27 +657,22 @@
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we move L."
+          "text": "So, move L."
         },
         {
           "key": "5-impact",
           "kind": "impact",
-          "text": "Move L: the head moves to [1,0]."
-        },
-        {
-          "key": "6-reason",
-          "kind": "reason",
-          "text": "The head landed on the next food. Food makes the snake grow, so the tail stays where it is, and the score goes up by one."
+          "text": "Move L: the head moves to 1 and 0."
         },
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we eat."
+          "text": "Next, eat."
         },
         {
           "key": "6-impact",
           "kind": "impact",
-          "text": "The head reaches food. Score 3; the snake grows."
+          "text": "The head reaches food. Score 3, the snake grows."
         },
         {
           "key": "7-reason",
@@ -747,12 +682,12 @@
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we move U."
+          "text": "So, move U."
         },
         {
           "key": "7-impact",
           "kind": "impact",
-          "text": "Move U: the head moves to [0,0]."
+          "text": "Move U: the head moves to 0 and 0."
         },
         {
           "key": "8-reason",
@@ -762,7 +697,7 @@
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we lose."
+          "text": "So, lose."
         },
         {
           "key": "8-impact",
@@ -777,12 +712,12 @@
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we done."
+          "text": "So, done."
         },
         {
           "key": "9-impact",
           "kind": "impact",
-          "text": "Results: [1, 2, 3, -1]."
+          "text": "Results: 1, 2, 3 and -1."
         }
       ]
     }

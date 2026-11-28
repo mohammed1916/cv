@@ -3,7 +3,7 @@ import {buildAdaptiveSequence} from './adaptive/planner.js';
 import TutorialScene from './TutorialScene';
 import { buildTutorialSequence, tutorialPosition } from './tutorialSequence.js';
 import { narrationLine, narrationUrl } from './tutorialNarration.js';
-import { speakScene } from './narrationSpeech.js';
+import { speakScene, speechRate } from './narrationSpeech.js';
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import LuminoDockPanel from '../LuminoDockPanel'
@@ -53,6 +53,7 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
   const [narrationOn, setNarrationOn] = useState(false)
   const [narrating, setNarrating] = useState(false)
   const audioRef = useRef(null)
+  const missingClips = useRef(new Set())
   const adaptive = !!visuals
   const supportsTutorial = adaptive || !!tutorial
   const directed = supportsTutorial && tutorialMode !== 'off'
@@ -109,12 +110,13 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
   }
   useEffect(() => {
     if (!narrated || !narrating || !beat) return
-    if (position >= total - 1) { setNarrating(false); return }
+    // The last beat (the answer) is spoken too; narration stops after it ends.
+    const last = position >= total - 1
     const audio = audioRef.current ??= new Audio()
     const canSpeak = 'speechSynthesis' in window
     let timer = null
     let handled = false
-    const advance = () => { clearTimeout(timer); playback.setStepIndex(position + 1) }
+    const advance = () => { clearTimeout(timer); if (last) setNarrating(false); else playback.setStepIndex(position + 1) }
     // Timed fallback keeps the tutorial moving when neither a recorded clip nor a browser voice is available.
     const timed = () => { clearTimeout(timer); timer = setTimeout(advance, playback.speed) }
     // A missing or blocked recorded clip is read aloud by the browser's built-in voice.
@@ -123,12 +125,19 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
       if (handled) return
       handled = true
       if (!canSpeak) return timed()
-      stopSpeech = speakScene(narrationLine(beat), { onEnd: advance, onError: timed })
+      stopSpeech = speakScene(narrationLine(beat, sequence[position - 1]), { onEnd: advance, onError: timed, rate: speechRate(playback.speed) })
     }
-    audio.onended = advance
-    audio.onerror = speak
-    audio.src = narrationUrl(narration, presetIndex, beat)
-    audio.play().catch(speak)
+    // After one missing clip for this preset, skip the clip request: waiting for a 404 before
+    // every sentence leaves an audible gap between beats.
+    const clipSet = `${narration}/${presetIndex}`
+    if (missingClips.current.has(clipSet)) speak()
+    else {
+      const miss = () => { missingClips.current.add(clipSet); speak() }
+      audio.onended = advance
+      audio.onerror = miss
+      audio.src = narrationUrl(narration, presetIndex, beat)
+      audio.play().catch(miss)
+    }
     return () => {
       clearTimeout(timer); audio.onended = null; audio.onerror = null; audio.pause()
       stopSpeech?.()

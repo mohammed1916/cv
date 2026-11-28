@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildTutorialSequence,tutorialPosition} from './tutorialSequence.js';
+import {buildTutorialSequence,tutorialPosition,reasonKeyOf} from './tutorialSequence.js';
 import {buildTrace as servers,buildAlternativeTrace,code as serverCode,alternativeCode} from '../../problems/Problem1606/algorithm.js';
 import {serverTutorial} from '../../problems/Problem1606/tutorial.js';
 import {buildTrace as trees,code as treeCode} from '../../problems/Problem100/algorithm.js';
@@ -16,13 +16,16 @@ for (const [name,build,adapter,code,input] of [
   const run=build(input), saved=structuredClone(run);
   for(const mode of ['steps','why']) {
     const sequence=buildTutorialSequence(run,adapter,mode);
-    const kinds=mode==='why'?['reason','code','impact']:['code','impact'];
-    assert.equal(sequence.length,run.frames.length*kinds.length);
+    // Reason-first explains each reason once, before the first frame that needs it.
+    const seen=new Set();
     for(let i=0;i<run.frames.length;i++) {
-      const start=tutorialPosition(sequence,i);
+      const start=tutorialPosition(sequence,i), key=reasonKeyOf(sequence[start].scene);
+      const kinds=mode==='why'&&!seen.has(key)?['reason','code','impact']:['code','impact'];
+      if(mode==='why')seen.add(key);
       assert.deepEqual(sequence.slice(start,start+kinds.length).map(b=>b.kind),kinds);
-      assert.equal(sequence[start].frameIndex,i);
+      assert.ok(sequence.slice(start).every((b,j)=>j<kinds.length?b.frameIndex===i:true));
     }
+    assert.equal(sequence.filter(b=>b.kind==='reason').length,mode==='why'?seen.size:0);
     for(const beat of [...sequence,...sequence.toReversed()]) {
       const frame=run.frames[beat.frameIndex];
       assert.ok(code.some(line=>line.line===frame.activeLine));

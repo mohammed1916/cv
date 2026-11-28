@@ -14,12 +14,12 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start with 3 nodes; the root is node 0."
+          "text": "So, start with 3 nodes; the root is node 0."
         },
         {
           "key": "0-impact",
           "kind": "impact",
-          "text": "Start with 3 nodes; the root is node 0."
+          "text": "Start with 3 nodes, the root is node 0."
         },
         {
           "key": "1-reason",
@@ -29,7 +29,7 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we link node 1 as a child of 0."
+          "text": "So, link node 1 as a child of 0."
         },
         {
           "key": "1-impact",
@@ -44,7 +44,7 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we link node 2 as a child of 1."
+          "text": "So, link node 2 as a child of 1."
         },
         {
           "key": "2-impact",
@@ -59,7 +59,7 @@
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we every subtree starts with size 1."
+          "text": "So, every subtree starts with size 1."
         },
         {
           "key": "3-impact",
@@ -74,7 +74,7 @@
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we push the root onto the stack."
+          "text": "So, push the root onto the stack."
         },
         {
           "key": "4-impact",
@@ -89,12 +89,12 @@
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we enter node 0 (letter a)."
+          "text": "So, enter node 0 (letter a)."
         },
         {
           "key": "5-impact",
           "kind": "impact",
-          "text": "Enter node 0 (letter a)."
+          "text": "Enter node 0 letter a."
         },
         {
           "key": "6-reason",
@@ -104,7 +104,7 @@
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we no ancestor with letter a yet."
+          "text": "So, no ancestor with letter a yet."
         },
         {
           "key": "6-impact",
@@ -119,7 +119,7 @@
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we node 0 is now the latest a on this path."
+          "text": "So, node 0 is now the latest a on this path."
         },
         {
           "key": "7-impact",
@@ -134,7 +134,7 @@
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 0, so it runs after its subtree."
+          "text": "So, push the exit marker for node 0, so it runs after its subtree."
         },
         {
           "key": "8-impact",
@@ -149,7 +149,7 @@
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we push children 1 to visit next."
+          "text": "So, push children 1 to visit next."
         },
         {
           "key": "9-impact",
@@ -164,12 +164,12 @@
         {
           "key": "10-code",
           "kind": "code",
-          "text": "So we enter node 1 (letter b)."
+          "text": "So, enter node 1 (letter b)."
         },
         {
           "key": "10-impact",
           "kind": "impact",
-          "text": "Enter node 1 (letter b)."
+          "text": "Enter node 1 letter b."
         },
         {
           "key": "11-reason",
@@ -179,7 +179,7 @@
         {
           "key": "11-code",
           "kind": "code",
-          "text": "So we no ancestor with letter b yet."
+          "text": "So, no ancestor with letter b yet."
         },
         {
           "key": "11-impact",
@@ -194,7 +194,7 @@
         {
           "key": "12-code",
           "kind": "code",
-          "text": "So we node 1 is now the latest b on this path."
+          "text": "So, node 1 is now the latest b on this path."
         },
         {
           "key": "12-impact",
@@ -209,7 +209,7 @@
         {
           "key": "13-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 1, so it runs after its subtree."
+          "text": "So, push the exit marker for node 1, so it runs after its subtree."
         },
         {
           "key": "13-impact",
@@ -224,7 +224,7 @@
         {
           "key": "14-code",
           "kind": "code",
-          "text": "So we push children 2 to visit next."
+          "text": "So, push children 2 to visit next."
         },
         {
           "key": "14-impact",
@@ -239,12 +239,12 @@
         {
           "key": "15-code",
           "kind": "code",
-          "text": "So we enter node 2 (letter a)."
+          "text": "So, enter node 2 (letter a)."
         },
         {
           "key": "15-impact",
           "kind": "impact",
-          "text": "Enter node 2 (letter a)."
+          "text": "Enter node 2 letter a."
         },
         {
           "key": "16-reason",
@@ -254,7 +254,7 @@
         {
           "key": "16-code",
           "kind": "code",
-          "text": "So we remember the previous a ancestor, node 0."
+          "text": "So, remember the previous a ancestor, node 0."
         },
         {
           "key": "16-impact",
@@ -269,7 +269,7 @@
         {
           "key": "17-code",
           "kind": "code",
-          "text": "So we node 2 is now the latest a on this path."
+          "text": "So, node 2 is now the latest a on this path."
         },
         {
           "key": "17-impact",
@@ -284,7 +284,7 @@
         {
           "key": "18-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 2, so it runs after its subtree."
+          "text": "So, push the exit marker for node 2, so it runs after its subtree."
         },
         {
           "key": "18-impact",
@@ -299,12 +299,12 @@
         {
           "key": "19-code",
           "kind": "code",
-          "text": "So we node 2 is a leaf; nothing to push."
+          "text": "So, node 2 is a leaf; nothing to push."
         },
         {
           "key": "19-impact",
           "kind": "impact",
-          "text": "Node 2 is a leaf; nothing to push."
+          "text": "Node 2 is a leaf, nothing to push."
         },
         {
           "key": "20-reason",
@@ -314,7 +314,7 @@
         {
           "key": "20-code",
           "kind": "code",
-          "text": "So we leave node 2."
+          "text": "So, leave node 2."
         },
         {
           "key": "20-impact",
@@ -329,7 +329,7 @@
         {
           "key": "21-code",
           "kind": "code",
-          "text": "So we restore the a ancestor to node 0."
+          "text": "So, restore the a ancestor to node 0."
         },
         {
           "key": "21-impact",
@@ -344,12 +344,12 @@
         {
           "key": "22-code",
           "kind": "code",
-          "text": "So we add subtree 2 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "So, add subtree 2 (size 1) to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "22-impact",
           "kind": "impact",
-          "text": "Add subtree 2 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "Add subtree 2 size 1 to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "23-reason",
@@ -359,7 +359,7 @@
         {
           "key": "23-code",
           "kind": "code",
-          "text": "So we leave node 1."
+          "text": "So, leave node 1."
         },
         {
           "key": "23-impact",
@@ -374,12 +374,12 @@
         {
           "key": "24-code",
           "kind": "code",
-          "text": "So we no earlier b ancestor; remove b from the path."
+          "text": "So, no earlier b ancestor; remove b from the path."
         },
         {
           "key": "24-impact",
           "kind": "impact",
-          "text": "No earlier b ancestor; remove b from the path."
+          "text": "No earlier b ancestor, remove b from the path."
         },
         {
           "key": "25-reason",
@@ -389,12 +389,12 @@
         {
           "key": "25-code",
           "kind": "code",
-          "text": "So we add subtree 1 (size 1) to node 0, its original parent."
+          "text": "So, add subtree 1 (size 1) to node 0, its original parent."
         },
         {
           "key": "25-impact",
           "kind": "impact",
-          "text": "Add subtree 1 (size 1) to node 0, its original parent."
+          "text": "Add subtree 1 size 1 to node 0, its original parent."
         },
         {
           "key": "26-reason",
@@ -404,7 +404,7 @@
         {
           "key": "26-code",
           "kind": "code",
-          "text": "So we leave node 0."
+          "text": "So, leave node 0."
         },
         {
           "key": "26-impact",
@@ -419,12 +419,12 @@
         {
           "key": "27-code",
           "kind": "code",
-          "text": "So we no earlier a ancestor; remove a from the path."
+          "text": "So, no earlier a ancestor; remove a from the path."
         },
         {
           "key": "27-impact",
           "kind": "impact",
-          "text": "No earlier a ancestor; remove a from the path."
+          "text": "No earlier a ancestor, remove a from the path."
         },
         {
           "key": "28-reason",
@@ -434,12 +434,12 @@
         {
           "key": "28-code",
           "kind": "code",
-          "text": "So we subtree sizes: [3, 1, 1]."
+          "text": "So, subtree sizes: [3, 1, 1]."
         },
         {
           "key": "28-impact",
           "kind": "impact",
-          "text": "Subtree sizes: [3, 1, 1]."
+          "text": "Subtree sizes: 3, 1 and 1."
         }
       ]
     },
@@ -456,12 +456,12 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start with 4 nodes; the root is node 0."
+          "text": "So, start with 4 nodes; the root is node 0."
         },
         {
           "key": "0-impact",
           "kind": "impact",
-          "text": "Start with 4 nodes; the root is node 0."
+          "text": "Start with 4 nodes, the root is node 0."
         },
         {
           "key": "1-reason",
@@ -471,7 +471,7 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we link node 1 as a child of 0."
+          "text": "So, link node 1 as a child of 0."
         },
         {
           "key": "1-impact",
@@ -486,7 +486,7 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we link node 2 as a child of 1."
+          "text": "So, link node 2 as a child of 1."
         },
         {
           "key": "2-impact",
@@ -501,7 +501,7 @@
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we link node 3 as a child of 2."
+          "text": "So, link node 3 as a child of 2."
         },
         {
           "key": "3-impact",
@@ -516,7 +516,7 @@
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we every subtree starts with size 1."
+          "text": "So, every subtree starts with size 1."
         },
         {
           "key": "4-impact",
@@ -531,7 +531,7 @@
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we push the root onto the stack."
+          "text": "So, push the root onto the stack."
         },
         {
           "key": "5-impact",
@@ -546,12 +546,12 @@
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we enter node 0 (letter a)."
+          "text": "So, enter node 0 (letter a)."
         },
         {
           "key": "6-impact",
           "kind": "impact",
-          "text": "Enter node 0 (letter a)."
+          "text": "Enter node 0 letter a."
         },
         {
           "key": "7-reason",
@@ -561,7 +561,7 @@
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we no ancestor with letter a yet."
+          "text": "So, no ancestor with letter a yet."
         },
         {
           "key": "7-impact",
@@ -576,7 +576,7 @@
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we node 0 is now the latest a on this path."
+          "text": "So, node 0 is now the latest a on this path."
         },
         {
           "key": "8-impact",
@@ -591,7 +591,7 @@
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 0, so it runs after its subtree."
+          "text": "So, push the exit marker for node 0, so it runs after its subtree."
         },
         {
           "key": "9-impact",
@@ -606,7 +606,7 @@
         {
           "key": "10-code",
           "kind": "code",
-          "text": "So we push children 1 to visit next."
+          "text": "So, push children 1 to visit next."
         },
         {
           "key": "10-impact",
@@ -621,12 +621,12 @@
         {
           "key": "11-code",
           "kind": "code",
-          "text": "So we enter node 1 (letter a)."
+          "text": "So, enter node 1 (letter a)."
         },
         {
           "key": "11-impact",
           "kind": "impact",
-          "text": "Enter node 1 (letter a)."
+          "text": "Enter node 1 letter a."
         },
         {
           "key": "12-reason",
@@ -636,7 +636,7 @@
         {
           "key": "12-code",
           "kind": "code",
-          "text": "So we remember the previous a ancestor, node 0."
+          "text": "So, remember the previous a ancestor, node 0."
         },
         {
           "key": "12-impact",
@@ -651,7 +651,7 @@
         {
           "key": "13-code",
           "kind": "code",
-          "text": "So we node 1 is now the latest a on this path."
+          "text": "So, node 1 is now the latest a on this path."
         },
         {
           "key": "13-impact",
@@ -666,7 +666,7 @@
         {
           "key": "14-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 1, so it runs after its subtree."
+          "text": "So, push the exit marker for node 1, so it runs after its subtree."
         },
         {
           "key": "14-impact",
@@ -681,7 +681,7 @@
         {
           "key": "15-code",
           "kind": "code",
-          "text": "So we push children 2 to visit next."
+          "text": "So, push children 2 to visit next."
         },
         {
           "key": "15-impact",
@@ -696,12 +696,12 @@
         {
           "key": "16-code",
           "kind": "code",
-          "text": "So we enter node 2 (letter a)."
+          "text": "So, enter node 2 (letter a)."
         },
         {
           "key": "16-impact",
           "kind": "impact",
-          "text": "Enter node 2 (letter a)."
+          "text": "Enter node 2 letter a."
         },
         {
           "key": "17-reason",
@@ -711,7 +711,7 @@
         {
           "key": "17-code",
           "kind": "code",
-          "text": "So we remember the previous a ancestor, node 1."
+          "text": "So, remember the previous a ancestor, node 1."
         },
         {
           "key": "17-impact",
@@ -726,7 +726,7 @@
         {
           "key": "18-code",
           "kind": "code",
-          "text": "So we node 2 is now the latest a on this path."
+          "text": "So, node 2 is now the latest a on this path."
         },
         {
           "key": "18-impact",
@@ -741,7 +741,7 @@
         {
           "key": "19-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 2, so it runs after its subtree."
+          "text": "So, push the exit marker for node 2, so it runs after its subtree."
         },
         {
           "key": "19-impact",
@@ -756,7 +756,7 @@
         {
           "key": "20-code",
           "kind": "code",
-          "text": "So we push children 3 to visit next."
+          "text": "So, push children 3 to visit next."
         },
         {
           "key": "20-impact",
@@ -771,12 +771,12 @@
         {
           "key": "21-code",
           "kind": "code",
-          "text": "So we enter node 3 (letter a)."
+          "text": "So, enter node 3 (letter a)."
         },
         {
           "key": "21-impact",
           "kind": "impact",
-          "text": "Enter node 3 (letter a)."
+          "text": "Enter node 3 letter a."
         },
         {
           "key": "22-reason",
@@ -786,7 +786,7 @@
         {
           "key": "22-code",
           "kind": "code",
-          "text": "So we remember the previous a ancestor, node 2."
+          "text": "So, remember the previous a ancestor, node 2."
         },
         {
           "key": "22-impact",
@@ -801,7 +801,7 @@
         {
           "key": "23-code",
           "kind": "code",
-          "text": "So we node 3 is now the latest a on this path."
+          "text": "So, node 3 is now the latest a on this path."
         },
         {
           "key": "23-impact",
@@ -816,7 +816,7 @@
         {
           "key": "24-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 3, so it runs after its subtree."
+          "text": "So, push the exit marker for node 3, so it runs after its subtree."
         },
         {
           "key": "24-impact",
@@ -831,12 +831,12 @@
         {
           "key": "25-code",
           "kind": "code",
-          "text": "So we node 3 is a leaf; nothing to push."
+          "text": "So, node 3 is a leaf; nothing to push."
         },
         {
           "key": "25-impact",
           "kind": "impact",
-          "text": "Node 3 is a leaf; nothing to push."
+          "text": "Node 3 is a leaf, nothing to push."
         },
         {
           "key": "26-reason",
@@ -846,7 +846,7 @@
         {
           "key": "26-code",
           "kind": "code",
-          "text": "So we leave node 3."
+          "text": "So, leave node 3."
         },
         {
           "key": "26-impact",
@@ -861,7 +861,7 @@
         {
           "key": "27-code",
           "kind": "code",
-          "text": "So we restore the a ancestor to node 2."
+          "text": "So, restore the a ancestor to node 2."
         },
         {
           "key": "27-impact",
@@ -876,12 +876,12 @@
         {
           "key": "28-code",
           "kind": "code",
-          "text": "So we add subtree 3 (size 1) to node 2, its nearest same-letter ancestor."
+          "text": "So, add subtree 3 (size 1) to node 2, its nearest same-letter ancestor."
         },
         {
           "key": "28-impact",
           "kind": "impact",
-          "text": "Add subtree 3 (size 1) to node 2, its nearest same-letter ancestor."
+          "text": "Add subtree 3 size 1 to node 2, its nearest same-letter ancestor."
         },
         {
           "key": "29-reason",
@@ -891,7 +891,7 @@
         {
           "key": "29-code",
           "kind": "code",
-          "text": "So we leave node 2."
+          "text": "So, leave node 2."
         },
         {
           "key": "29-impact",
@@ -906,7 +906,7 @@
         {
           "key": "30-code",
           "kind": "code",
-          "text": "So we restore the a ancestor to node 1."
+          "text": "So, restore the a ancestor to node 1."
         },
         {
           "key": "30-impact",
@@ -921,12 +921,12 @@
         {
           "key": "31-code",
           "kind": "code",
-          "text": "So we add subtree 2 (size 2) to node 1, its nearest same-letter ancestor."
+          "text": "So, add subtree 2 (size 2) to node 1, its nearest same-letter ancestor."
         },
         {
           "key": "31-impact",
           "kind": "impact",
-          "text": "Add subtree 2 (size 2) to node 1, its nearest same-letter ancestor."
+          "text": "Add subtree 2 size 2 to node 1, its nearest same-letter ancestor."
         },
         {
           "key": "32-reason",
@@ -936,7 +936,7 @@
         {
           "key": "32-code",
           "kind": "code",
-          "text": "So we leave node 1."
+          "text": "So, leave node 1."
         },
         {
           "key": "32-impact",
@@ -951,7 +951,7 @@
         {
           "key": "33-code",
           "kind": "code",
-          "text": "So we restore the a ancestor to node 0."
+          "text": "So, restore the a ancestor to node 0."
         },
         {
           "key": "33-impact",
@@ -966,12 +966,12 @@
         {
           "key": "34-code",
           "kind": "code",
-          "text": "So we add subtree 1 (size 3) to node 0, its nearest same-letter ancestor."
+          "text": "So, add subtree 1 (size 3) to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "34-impact",
           "kind": "impact",
-          "text": "Add subtree 1 (size 3) to node 0, its nearest same-letter ancestor."
+          "text": "Add subtree 1 size 3 to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "35-reason",
@@ -981,7 +981,7 @@
         {
           "key": "35-code",
           "kind": "code",
-          "text": "So we leave node 0."
+          "text": "So, leave node 0."
         },
         {
           "key": "35-impact",
@@ -996,12 +996,12 @@
         {
           "key": "36-code",
           "kind": "code",
-          "text": "So we no earlier a ancestor; remove a from the path."
+          "text": "So, no earlier a ancestor; remove a from the path."
         },
         {
           "key": "36-impact",
           "kind": "impact",
-          "text": "No earlier a ancestor; remove a from the path."
+          "text": "No earlier a ancestor, remove a from the path."
         },
         {
           "key": "37-reason",
@@ -1011,12 +1011,12 @@
         {
           "key": "37-code",
           "kind": "code",
-          "text": "So we subtree sizes: [4, 3, 2, 1]."
+          "text": "So, subtree sizes: [4, 3, 2, 1]."
         },
         {
           "key": "37-impact",
           "kind": "impact",
-          "text": "Subtree sizes: [4, 3, 2, 1]."
+          "text": "Subtree sizes: 4, 3, 2 and 1."
         }
       ]
     },
@@ -1033,12 +1033,12 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start with 1 nodes; the root is node 0."
+          "text": "So, start with 1 nodes; the root is node 0."
         },
         {
           "key": "0-impact",
           "kind": "impact",
-          "text": "Start with 1 nodes; the root is node 0."
+          "text": "Start with 1 nodes, the root is node 0."
         },
         {
           "key": "1-reason",
@@ -1048,7 +1048,7 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we every subtree starts with size 1."
+          "text": "So, every subtree starts with size 1."
         },
         {
           "key": "1-impact",
@@ -1063,7 +1063,7 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we push the root onto the stack."
+          "text": "So, push the root onto the stack."
         },
         {
           "key": "2-impact",
@@ -1078,12 +1078,12 @@
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we enter node 0 (letter a)."
+          "text": "So, enter node 0 (letter a)."
         },
         {
           "key": "3-impact",
           "kind": "impact",
-          "text": "Enter node 0 (letter a)."
+          "text": "Enter node 0 letter a."
         },
         {
           "key": "4-reason",
@@ -1093,7 +1093,7 @@
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we no ancestor with letter a yet."
+          "text": "So, no ancestor with letter a yet."
         },
         {
           "key": "4-impact",
@@ -1108,7 +1108,7 @@
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we node 0 is now the latest a on this path."
+          "text": "So, node 0 is now the latest a on this path."
         },
         {
           "key": "5-impact",
@@ -1123,7 +1123,7 @@
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 0, so it runs after its subtree."
+          "text": "So, push the exit marker for node 0, so it runs after its subtree."
         },
         {
           "key": "6-impact",
@@ -1138,12 +1138,12 @@
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we node 0 is a leaf; nothing to push."
+          "text": "So, node 0 is a leaf; nothing to push."
         },
         {
           "key": "7-impact",
           "kind": "impact",
-          "text": "Node 0 is a leaf; nothing to push."
+          "text": "Node 0 is a leaf, nothing to push."
         },
         {
           "key": "8-reason",
@@ -1153,7 +1153,7 @@
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we leave node 0."
+          "text": "So, leave node 0."
         },
         {
           "key": "8-impact",
@@ -1168,12 +1168,12 @@
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we no earlier a ancestor; remove a from the path."
+          "text": "So, no earlier a ancestor; remove a from the path."
         },
         {
           "key": "9-impact",
           "kind": "impact",
-          "text": "No earlier a ancestor; remove a from the path."
+          "text": "No earlier a ancestor, remove a from the path."
         },
         {
           "key": "10-reason",
@@ -1183,12 +1183,12 @@
         {
           "key": "10-code",
           "kind": "code",
-          "text": "So we subtree sizes: [1]."
+          "text": "So, subtree sizes: [1]."
         },
         {
           "key": "10-impact",
           "kind": "impact",
-          "text": "Subtree sizes: [1]."
+          "text": "Subtree sizes: 1."
         }
       ]
     },
@@ -1205,12 +1205,12 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start with 5 nodes; the root is node 0."
+          "text": "So, start with 5 nodes; the root is node 0."
         },
         {
           "key": "0-impact",
           "kind": "impact",
-          "text": "Start with 5 nodes; the root is node 0."
+          "text": "Start with 5 nodes, the root is node 0."
         },
         {
           "key": "1-reason",
@@ -1220,7 +1220,7 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we link node 1 as a child of 0."
+          "text": "So, link node 1 as a child of 0."
         },
         {
           "key": "1-impact",
@@ -1235,7 +1235,7 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we link node 2 as a child of 0."
+          "text": "So, link node 2 as a child of 0."
         },
         {
           "key": "2-impact",
@@ -1250,7 +1250,7 @@
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we link node 3 as a child of 0."
+          "text": "So, link node 3 as a child of 0."
         },
         {
           "key": "3-impact",
@@ -1265,7 +1265,7 @@
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we link node 4 as a child of 0."
+          "text": "So, link node 4 as a child of 0."
         },
         {
           "key": "4-impact",
@@ -1280,7 +1280,7 @@
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we every subtree starts with size 1."
+          "text": "So, every subtree starts with size 1."
         },
         {
           "key": "5-impact",
@@ -1295,7 +1295,7 @@
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we push the root onto the stack."
+          "text": "So, push the root onto the stack."
         },
         {
           "key": "6-impact",
@@ -1310,12 +1310,12 @@
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we enter node 0 (letter a)."
+          "text": "So, enter node 0 (letter a)."
         },
         {
           "key": "7-impact",
           "kind": "impact",
-          "text": "Enter node 0 (letter a)."
+          "text": "Enter node 0 letter a."
         },
         {
           "key": "8-reason",
@@ -1325,7 +1325,7 @@
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we no ancestor with letter a yet."
+          "text": "So, no ancestor with letter a yet."
         },
         {
           "key": "8-impact",
@@ -1340,7 +1340,7 @@
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we node 0 is now the latest a on this path."
+          "text": "So, node 0 is now the latest a on this path."
         },
         {
           "key": "9-impact",
@@ -1355,7 +1355,7 @@
         {
           "key": "10-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 0, so it runs after its subtree."
+          "text": "So, push the exit marker for node 0, so it runs after its subtree."
         },
         {
           "key": "10-impact",
@@ -1370,7 +1370,7 @@
         {
           "key": "11-code",
           "kind": "code",
-          "text": "So we push children 4, 3, 2, 1 to visit next."
+          "text": "So, push children 4, 3, 2, 1 to visit next."
         },
         {
           "key": "11-impact",
@@ -1385,12 +1385,12 @@
         {
           "key": "12-code",
           "kind": "code",
-          "text": "So we enter node 1 (letter a)."
+          "text": "So, enter node 1 (letter a)."
         },
         {
           "key": "12-impact",
           "kind": "impact",
-          "text": "Enter node 1 (letter a)."
+          "text": "Enter node 1 letter a."
         },
         {
           "key": "13-reason",
@@ -1400,7 +1400,7 @@
         {
           "key": "13-code",
           "kind": "code",
-          "text": "So we remember the previous a ancestor, node 0."
+          "text": "So, remember the previous a ancestor, node 0."
         },
         {
           "key": "13-impact",
@@ -1415,7 +1415,7 @@
         {
           "key": "14-code",
           "kind": "code",
-          "text": "So we node 1 is now the latest a on this path."
+          "text": "So, node 1 is now the latest a on this path."
         },
         {
           "key": "14-impact",
@@ -1430,7 +1430,7 @@
         {
           "key": "15-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 1, so it runs after its subtree."
+          "text": "So, push the exit marker for node 1, so it runs after its subtree."
         },
         {
           "key": "15-impact",
@@ -1445,12 +1445,12 @@
         {
           "key": "16-code",
           "kind": "code",
-          "text": "So we node 1 is a leaf; nothing to push."
+          "text": "So, node 1 is a leaf; nothing to push."
         },
         {
           "key": "16-impact",
           "kind": "impact",
-          "text": "Node 1 is a leaf; nothing to push."
+          "text": "Node 1 is a leaf, nothing to push."
         },
         {
           "key": "17-reason",
@@ -1460,7 +1460,7 @@
         {
           "key": "17-code",
           "kind": "code",
-          "text": "So we leave node 1."
+          "text": "So, leave node 1."
         },
         {
           "key": "17-impact",
@@ -1475,7 +1475,7 @@
         {
           "key": "18-code",
           "kind": "code",
-          "text": "So we restore the a ancestor to node 0."
+          "text": "So, restore the a ancestor to node 0."
         },
         {
           "key": "18-impact",
@@ -1490,12 +1490,12 @@
         {
           "key": "19-code",
           "kind": "code",
-          "text": "So we add subtree 1 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "So, add subtree 1 (size 1) to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "19-impact",
           "kind": "impact",
-          "text": "Add subtree 1 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "Add subtree 1 size 1 to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "20-reason",
@@ -1505,22 +1505,17 @@
         {
           "key": "20-code",
           "kind": "code",
-          "text": "So we enter node 2 (letter a)."
+          "text": "So, enter node 2 (letter a)."
         },
         {
           "key": "20-impact",
           "kind": "impact",
-          "text": "Enter node 2 (letter a)."
-        },
-        {
-          "key": "21-reason",
-          "kind": "reason",
-          "text": "Entering a node means its ancestors are the nodes already on the path. The latest same-letter entry is the candidate new parent, so we save it before overwriting."
+          "text": "Enter node 2 letter a."
         },
         {
           "key": "21-code",
           "kind": "code",
-          "text": "So we remember the previous a ancestor, node 0."
+          "text": "Next, remember the previous a ancestor, node 0."
         },
         {
           "key": "21-impact",
@@ -1535,7 +1530,7 @@
         {
           "key": "22-code",
           "kind": "code",
-          "text": "So we node 2 is now the latest a on this path."
+          "text": "So, node 2 is now the latest a on this path."
         },
         {
           "key": "22-impact",
@@ -1550,7 +1545,7 @@
         {
           "key": "23-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 2, so it runs after its subtree."
+          "text": "So, push the exit marker for node 2, so it runs after its subtree."
         },
         {
           "key": "23-impact",
@@ -1565,12 +1560,12 @@
         {
           "key": "24-code",
           "kind": "code",
-          "text": "So we node 2 is a leaf; nothing to push."
+          "text": "So, node 2 is a leaf; nothing to push."
         },
         {
           "key": "24-impact",
           "kind": "impact",
-          "text": "Node 2 is a leaf; nothing to push."
+          "text": "Node 2 is a leaf, nothing to push."
         },
         {
           "key": "25-reason",
@@ -1580,7 +1575,7 @@
         {
           "key": "25-code",
           "kind": "code",
-          "text": "So we leave node 2."
+          "text": "So, leave node 2."
         },
         {
           "key": "25-impact",
@@ -1588,14 +1583,9 @@
           "text": "Leave node 2."
         },
         {
-          "key": "26-reason",
-          "kind": "reason",
-          "text": "Leaving a node removes its letter from the path, so siblings and later branches do not see it as an ancestor."
-        },
-        {
           "key": "26-code",
           "kind": "code",
-          "text": "So we restore the a ancestor to node 0."
+          "text": "Next, restore the a ancestor to node 0."
         },
         {
           "key": "26-impact",
@@ -1610,12 +1600,12 @@
         {
           "key": "27-code",
           "kind": "code",
-          "text": "So we add subtree 2 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "So, add subtree 2 (size 1) to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "27-impact",
           "kind": "impact",
-          "text": "Add subtree 2 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "Add subtree 2 size 1 to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "28-reason",
@@ -1625,22 +1615,17 @@
         {
           "key": "28-code",
           "kind": "code",
-          "text": "So we enter node 3 (letter a)."
+          "text": "So, enter node 3 (letter a)."
         },
         {
           "key": "28-impact",
           "kind": "impact",
-          "text": "Enter node 3 (letter a)."
-        },
-        {
-          "key": "29-reason",
-          "kind": "reason",
-          "text": "Entering a node means its ancestors are the nodes already on the path. The latest same-letter entry is the candidate new parent, so we save it before overwriting."
+          "text": "Enter node 3 letter a."
         },
         {
           "key": "29-code",
           "kind": "code",
-          "text": "So we remember the previous a ancestor, node 0."
+          "text": "Next, remember the previous a ancestor, node 0."
         },
         {
           "key": "29-impact",
@@ -1655,7 +1640,7 @@
         {
           "key": "30-code",
           "kind": "code",
-          "text": "So we node 3 is now the latest a on this path."
+          "text": "So, node 3 is now the latest a on this path."
         },
         {
           "key": "30-impact",
@@ -1670,7 +1655,7 @@
         {
           "key": "31-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 3, so it runs after its subtree."
+          "text": "So, push the exit marker for node 3, so it runs after its subtree."
         },
         {
           "key": "31-impact",
@@ -1685,12 +1670,12 @@
         {
           "key": "32-code",
           "kind": "code",
-          "text": "So we node 3 is a leaf; nothing to push."
+          "text": "So, node 3 is a leaf; nothing to push."
         },
         {
           "key": "32-impact",
           "kind": "impact",
-          "text": "Node 3 is a leaf; nothing to push."
+          "text": "Node 3 is a leaf, nothing to push."
         },
         {
           "key": "33-reason",
@@ -1700,7 +1685,7 @@
         {
           "key": "33-code",
           "kind": "code",
-          "text": "So we leave node 3."
+          "text": "So, leave node 3."
         },
         {
           "key": "33-impact",
@@ -1708,14 +1693,9 @@
           "text": "Leave node 3."
         },
         {
-          "key": "34-reason",
-          "kind": "reason",
-          "text": "Leaving a node removes its letter from the path, so siblings and later branches do not see it as an ancestor."
-        },
-        {
           "key": "34-code",
           "kind": "code",
-          "text": "So we restore the a ancestor to node 0."
+          "text": "Next, restore the a ancestor to node 0."
         },
         {
           "key": "34-impact",
@@ -1730,12 +1710,12 @@
         {
           "key": "35-code",
           "kind": "code",
-          "text": "So we add subtree 3 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "So, add subtree 3 (size 1) to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "35-impact",
           "kind": "impact",
-          "text": "Add subtree 3 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "Add subtree 3 size 1 to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "36-reason",
@@ -1745,22 +1725,17 @@
         {
           "key": "36-code",
           "kind": "code",
-          "text": "So we enter node 4 (letter a)."
+          "text": "So, enter node 4 (letter a)."
         },
         {
           "key": "36-impact",
           "kind": "impact",
-          "text": "Enter node 4 (letter a)."
-        },
-        {
-          "key": "37-reason",
-          "kind": "reason",
-          "text": "Entering a node means its ancestors are the nodes already on the path. The latest same-letter entry is the candidate new parent, so we save it before overwriting."
+          "text": "Enter node 4 letter a."
         },
         {
           "key": "37-code",
           "kind": "code",
-          "text": "So we remember the previous a ancestor, node 0."
+          "text": "Next, remember the previous a ancestor, node 0."
         },
         {
           "key": "37-impact",
@@ -1775,7 +1750,7 @@
         {
           "key": "38-code",
           "kind": "code",
-          "text": "So we node 4 is now the latest a on this path."
+          "text": "So, node 4 is now the latest a on this path."
         },
         {
           "key": "38-impact",
@@ -1790,7 +1765,7 @@
         {
           "key": "39-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 4, so it runs after its subtree."
+          "text": "So, push the exit marker for node 4, so it runs after its subtree."
         },
         {
           "key": "39-impact",
@@ -1805,12 +1780,12 @@
         {
           "key": "40-code",
           "kind": "code",
-          "text": "So we node 4 is a leaf; nothing to push."
+          "text": "So, node 4 is a leaf; nothing to push."
         },
         {
           "key": "40-impact",
           "kind": "impact",
-          "text": "Node 4 is a leaf; nothing to push."
+          "text": "Node 4 is a leaf, nothing to push."
         },
         {
           "key": "41-reason",
@@ -1820,7 +1795,7 @@
         {
           "key": "41-code",
           "kind": "code",
-          "text": "So we leave node 4."
+          "text": "So, leave node 4."
         },
         {
           "key": "41-impact",
@@ -1828,14 +1803,9 @@
           "text": "Leave node 4."
         },
         {
-          "key": "42-reason",
-          "kind": "reason",
-          "text": "Leaving a node removes its letter from the path, so siblings and later branches do not see it as an ancestor."
-        },
-        {
           "key": "42-code",
           "kind": "code",
-          "text": "So we restore the a ancestor to node 0."
+          "text": "Next, restore the a ancestor to node 0."
         },
         {
           "key": "42-impact",
@@ -1850,12 +1820,12 @@
         {
           "key": "43-code",
           "kind": "code",
-          "text": "So we add subtree 4 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "So, add subtree 4 (size 1) to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "43-impact",
           "kind": "impact",
-          "text": "Add subtree 4 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "Add subtree 4 size 1 to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "44-reason",
@@ -1865,7 +1835,7 @@
         {
           "key": "44-code",
           "kind": "code",
-          "text": "So we leave node 0."
+          "text": "So, leave node 0."
         },
         {
           "key": "44-impact",
@@ -1880,12 +1850,12 @@
         {
           "key": "45-code",
           "kind": "code",
-          "text": "So we no earlier a ancestor; remove a from the path."
+          "text": "So, no earlier a ancestor; remove a from the path."
         },
         {
           "key": "45-impact",
           "kind": "impact",
-          "text": "No earlier a ancestor; remove a from the path."
+          "text": "No earlier a ancestor, remove a from the path."
         },
         {
           "key": "46-reason",
@@ -1895,12 +1865,12 @@
         {
           "key": "46-code",
           "kind": "code",
-          "text": "So we subtree sizes: [5, 1, 1, 1, 1]."
+          "text": "So, subtree sizes: [5, 1, 1, 1, 1]."
         },
         {
           "key": "46-impact",
           "kind": "impact",
-          "text": "Subtree sizes: [5, 1, 1, 1, 1]."
+          "text": "Subtree sizes: 5, 1, 1, 1 and 1."
         }
       ]
     },
@@ -1917,12 +1887,12 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start with 5 nodes; the root is node 0."
+          "text": "So, start with 5 nodes; the root is node 0."
         },
         {
           "key": "0-impact",
           "kind": "impact",
-          "text": "Start with 5 nodes; the root is node 0."
+          "text": "Start with 5 nodes, the root is node 0."
         },
         {
           "key": "1-reason",
@@ -1932,7 +1902,7 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we link node 1 as a child of 0."
+          "text": "So, link node 1 as a child of 0."
         },
         {
           "key": "1-impact",
@@ -1947,7 +1917,7 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we link node 2 as a child of 1."
+          "text": "So, link node 2 as a child of 1."
         },
         {
           "key": "2-impact",
@@ -1962,7 +1932,7 @@
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we link node 3 as a child of 2."
+          "text": "So, link node 3 as a child of 2."
         },
         {
           "key": "3-impact",
@@ -1977,7 +1947,7 @@
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we link node 4 as a child of 0."
+          "text": "So, link node 4 as a child of 0."
         },
         {
           "key": "4-impact",
@@ -1992,7 +1962,7 @@
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we every subtree starts with size 1."
+          "text": "So, every subtree starts with size 1."
         },
         {
           "key": "5-impact",
@@ -2007,7 +1977,7 @@
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we push the root onto the stack."
+          "text": "So, push the root onto the stack."
         },
         {
           "key": "6-impact",
@@ -2022,12 +1992,12 @@
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we enter node 0 (letter a)."
+          "text": "So, enter node 0 (letter a)."
         },
         {
           "key": "7-impact",
           "kind": "impact",
-          "text": "Enter node 0 (letter a)."
+          "text": "Enter node 0 letter a."
         },
         {
           "key": "8-reason",
@@ -2037,7 +2007,7 @@
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we no ancestor with letter a yet."
+          "text": "So, no ancestor with letter a yet."
         },
         {
           "key": "8-impact",
@@ -2052,7 +2022,7 @@
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we node 0 is now the latest a on this path."
+          "text": "So, node 0 is now the latest a on this path."
         },
         {
           "key": "9-impact",
@@ -2067,7 +2037,7 @@
         {
           "key": "10-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 0, so it runs after its subtree."
+          "text": "So, push the exit marker for node 0, so it runs after its subtree."
         },
         {
           "key": "10-impact",
@@ -2082,7 +2052,7 @@
         {
           "key": "11-code",
           "kind": "code",
-          "text": "So we push children 4, 1 to visit next."
+          "text": "So, push children 4, 1 to visit next."
         },
         {
           "key": "11-impact",
@@ -2097,12 +2067,12 @@
         {
           "key": "12-code",
           "kind": "code",
-          "text": "So we enter node 1 (letter b)."
+          "text": "So, enter node 1 (letter b)."
         },
         {
           "key": "12-impact",
           "kind": "impact",
-          "text": "Enter node 1 (letter b)."
+          "text": "Enter node 1 letter b."
         },
         {
           "key": "13-reason",
@@ -2112,7 +2082,7 @@
         {
           "key": "13-code",
           "kind": "code",
-          "text": "So we no ancestor with letter b yet."
+          "text": "So, no ancestor with letter b yet."
         },
         {
           "key": "13-impact",
@@ -2127,7 +2097,7 @@
         {
           "key": "14-code",
           "kind": "code",
-          "text": "So we node 1 is now the latest b on this path."
+          "text": "So, node 1 is now the latest b on this path."
         },
         {
           "key": "14-impact",
@@ -2142,7 +2112,7 @@
         {
           "key": "15-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 1, so it runs after its subtree."
+          "text": "So, push the exit marker for node 1, so it runs after its subtree."
         },
         {
           "key": "15-impact",
@@ -2157,7 +2127,7 @@
         {
           "key": "16-code",
           "kind": "code",
-          "text": "So we push children 2 to visit next."
+          "text": "So, push children 2 to visit next."
         },
         {
           "key": "16-impact",
@@ -2172,12 +2142,12 @@
         {
           "key": "17-code",
           "kind": "code",
-          "text": "So we enter node 2 (letter a)."
+          "text": "So, enter node 2 (letter a)."
         },
         {
           "key": "17-impact",
           "kind": "impact",
-          "text": "Enter node 2 (letter a)."
+          "text": "Enter node 2 letter a."
         },
         {
           "key": "18-reason",
@@ -2187,7 +2157,7 @@
         {
           "key": "18-code",
           "kind": "code",
-          "text": "So we remember the previous a ancestor, node 0."
+          "text": "So, remember the previous a ancestor, node 0."
         },
         {
           "key": "18-impact",
@@ -2202,7 +2172,7 @@
         {
           "key": "19-code",
           "kind": "code",
-          "text": "So we node 2 is now the latest a on this path."
+          "text": "So, node 2 is now the latest a on this path."
         },
         {
           "key": "19-impact",
@@ -2217,7 +2187,7 @@
         {
           "key": "20-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 2, so it runs after its subtree."
+          "text": "So, push the exit marker for node 2, so it runs after its subtree."
         },
         {
           "key": "20-impact",
@@ -2232,7 +2202,7 @@
         {
           "key": "21-code",
           "kind": "code",
-          "text": "So we push children 3 to visit next."
+          "text": "So, push children 3 to visit next."
         },
         {
           "key": "21-impact",
@@ -2247,12 +2217,12 @@
         {
           "key": "22-code",
           "kind": "code",
-          "text": "So we enter node 3 (letter c)."
+          "text": "So, enter node 3 (letter c)."
         },
         {
           "key": "22-impact",
           "kind": "impact",
-          "text": "Enter node 3 (letter c)."
+          "text": "Enter node 3 letter c."
         },
         {
           "key": "23-reason",
@@ -2262,7 +2232,7 @@
         {
           "key": "23-code",
           "kind": "code",
-          "text": "So we no ancestor with letter c yet."
+          "text": "So, no ancestor with letter c yet."
         },
         {
           "key": "23-impact",
@@ -2277,7 +2247,7 @@
         {
           "key": "24-code",
           "kind": "code",
-          "text": "So we node 3 is now the latest c on this path."
+          "text": "So, node 3 is now the latest c on this path."
         },
         {
           "key": "24-impact",
@@ -2292,7 +2262,7 @@
         {
           "key": "25-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 3, so it runs after its subtree."
+          "text": "So, push the exit marker for node 3, so it runs after its subtree."
         },
         {
           "key": "25-impact",
@@ -2307,12 +2277,12 @@
         {
           "key": "26-code",
           "kind": "code",
-          "text": "So we node 3 is a leaf; nothing to push."
+          "text": "So, node 3 is a leaf; nothing to push."
         },
         {
           "key": "26-impact",
           "kind": "impact",
-          "text": "Node 3 is a leaf; nothing to push."
+          "text": "Node 3 is a leaf, nothing to push."
         },
         {
           "key": "27-reason",
@@ -2322,7 +2292,7 @@
         {
           "key": "27-code",
           "kind": "code",
-          "text": "So we leave node 3."
+          "text": "So, leave node 3."
         },
         {
           "key": "27-impact",
@@ -2337,12 +2307,12 @@
         {
           "key": "28-code",
           "kind": "code",
-          "text": "So we no earlier c ancestor; remove c from the path."
+          "text": "So, no earlier c ancestor; remove c from the path."
         },
         {
           "key": "28-impact",
           "kind": "impact",
-          "text": "No earlier c ancestor; remove c from the path."
+          "text": "No earlier c ancestor, remove c from the path."
         },
         {
           "key": "29-reason",
@@ -2352,12 +2322,12 @@
         {
           "key": "29-code",
           "kind": "code",
-          "text": "So we add subtree 3 (size 1) to node 2, its original parent."
+          "text": "So, add subtree 3 (size 1) to node 2, its original parent."
         },
         {
           "key": "29-impact",
           "kind": "impact",
-          "text": "Add subtree 3 (size 1) to node 2, its original parent."
+          "text": "Add subtree 3 size 1 to node 2, its original parent."
         },
         {
           "key": "30-reason",
@@ -2367,7 +2337,7 @@
         {
           "key": "30-code",
           "kind": "code",
-          "text": "So we leave node 2."
+          "text": "So, leave node 2."
         },
         {
           "key": "30-impact",
@@ -2382,7 +2352,7 @@
         {
           "key": "31-code",
           "kind": "code",
-          "text": "So we restore the a ancestor to node 0."
+          "text": "So, restore the a ancestor to node 0."
         },
         {
           "key": "31-impact",
@@ -2397,12 +2367,12 @@
         {
           "key": "32-code",
           "kind": "code",
-          "text": "So we add subtree 2 (size 2) to node 0, its nearest same-letter ancestor."
+          "text": "So, add subtree 2 (size 2) to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "32-impact",
           "kind": "impact",
-          "text": "Add subtree 2 (size 2) to node 0, its nearest same-letter ancestor."
+          "text": "Add subtree 2 size 2 to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "33-reason",
@@ -2412,7 +2382,7 @@
         {
           "key": "33-code",
           "kind": "code",
-          "text": "So we leave node 1."
+          "text": "So, leave node 1."
         },
         {
           "key": "33-impact",
@@ -2427,12 +2397,12 @@
         {
           "key": "34-code",
           "kind": "code",
-          "text": "So we no earlier b ancestor; remove b from the path."
+          "text": "So, no earlier b ancestor; remove b from the path."
         },
         {
           "key": "34-impact",
           "kind": "impact",
-          "text": "No earlier b ancestor; remove b from the path."
+          "text": "No earlier b ancestor, remove b from the path."
         },
         {
           "key": "35-reason",
@@ -2442,12 +2412,12 @@
         {
           "key": "35-code",
           "kind": "code",
-          "text": "So we add subtree 1 (size 1) to node 0, its original parent."
+          "text": "So, add subtree 1 (size 1) to node 0, its original parent."
         },
         {
           "key": "35-impact",
           "kind": "impact",
-          "text": "Add subtree 1 (size 1) to node 0, its original parent."
+          "text": "Add subtree 1 size 1 to node 0, its original parent."
         },
         {
           "key": "36-reason",
@@ -2457,22 +2427,17 @@
         {
           "key": "36-code",
           "kind": "code",
-          "text": "So we enter node 4 (letter a)."
+          "text": "So, enter node 4 (letter a)."
         },
         {
           "key": "36-impact",
           "kind": "impact",
-          "text": "Enter node 4 (letter a)."
-        },
-        {
-          "key": "37-reason",
-          "kind": "reason",
-          "text": "Entering a node means its ancestors are the nodes already on the path. The latest same-letter entry is the candidate new parent, so we save it before overwriting."
+          "text": "Enter node 4 letter a."
         },
         {
           "key": "37-code",
           "kind": "code",
-          "text": "So we remember the previous a ancestor, node 0."
+          "text": "Next, remember the previous a ancestor, node 0."
         },
         {
           "key": "37-impact",
@@ -2487,7 +2452,7 @@
         {
           "key": "38-code",
           "kind": "code",
-          "text": "So we node 4 is now the latest a on this path."
+          "text": "So, node 4 is now the latest a on this path."
         },
         {
           "key": "38-impact",
@@ -2502,7 +2467,7 @@
         {
           "key": "39-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 4, so it runs after its subtree."
+          "text": "So, push the exit marker for node 4, so it runs after its subtree."
         },
         {
           "key": "39-impact",
@@ -2517,12 +2482,12 @@
         {
           "key": "40-code",
           "kind": "code",
-          "text": "So we node 4 is a leaf; nothing to push."
+          "text": "So, node 4 is a leaf; nothing to push."
         },
         {
           "key": "40-impact",
           "kind": "impact",
-          "text": "Node 4 is a leaf; nothing to push."
+          "text": "Node 4 is a leaf, nothing to push."
         },
         {
           "key": "41-reason",
@@ -2532,7 +2497,7 @@
         {
           "key": "41-code",
           "kind": "code",
-          "text": "So we leave node 4."
+          "text": "So, leave node 4."
         },
         {
           "key": "41-impact",
@@ -2540,14 +2505,9 @@
           "text": "Leave node 4."
         },
         {
-          "key": "42-reason",
-          "kind": "reason",
-          "text": "Leaving a node removes its letter from the path, so siblings and later branches do not see it as an ancestor."
-        },
-        {
           "key": "42-code",
           "kind": "code",
-          "text": "So we restore the a ancestor to node 0."
+          "text": "Next, restore the a ancestor to node 0."
         },
         {
           "key": "42-impact",
@@ -2562,12 +2522,12 @@
         {
           "key": "43-code",
           "kind": "code",
-          "text": "So we add subtree 4 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "So, add subtree 4 (size 1) to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "43-impact",
           "kind": "impact",
-          "text": "Add subtree 4 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "Add subtree 4 size 1 to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "44-reason",
@@ -2577,7 +2537,7 @@
         {
           "key": "44-code",
           "kind": "code",
-          "text": "So we leave node 0."
+          "text": "So, leave node 0."
         },
         {
           "key": "44-impact",
@@ -2592,12 +2552,12 @@
         {
           "key": "45-code",
           "kind": "code",
-          "text": "So we no earlier a ancestor; remove a from the path."
+          "text": "So, no earlier a ancestor; remove a from the path."
         },
         {
           "key": "45-impact",
           "kind": "impact",
-          "text": "No earlier a ancestor; remove a from the path."
+          "text": "No earlier a ancestor, remove a from the path."
         },
         {
           "key": "46-reason",
@@ -2607,12 +2567,12 @@
         {
           "key": "46-code",
           "kind": "code",
-          "text": "So we subtree sizes: [5, 1, 2, 1, 1]."
+          "text": "So, subtree sizes: [5, 1, 2, 1, 1]."
         },
         {
           "key": "46-impact",
           "kind": "impact",
-          "text": "Subtree sizes: [5, 1, 2, 1, 1]."
+          "text": "Subtree sizes: 5, 1, 2, 1 and 1."
         }
       ]
     },
@@ -2629,12 +2589,12 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start with 10 nodes; the root is node 0."
+          "text": "So, start with 10 nodes; the root is node 0."
         },
         {
           "key": "0-impact",
           "kind": "impact",
-          "text": "Start with 10 nodes; the root is node 0."
+          "text": "Start with 10 nodes, the root is node 0."
         },
         {
           "key": "1-reason",
@@ -2644,7 +2604,7 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we link node 1 as a child of 0."
+          "text": "So, link node 1 as a child of 0."
         },
         {
           "key": "1-impact",
@@ -2659,7 +2619,7 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we link node 2 as a child of 1."
+          "text": "So, link node 2 as a child of 1."
         },
         {
           "key": "2-impact",
@@ -2674,7 +2634,7 @@
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we link node 3 as a child of 2."
+          "text": "So, link node 3 as a child of 2."
         },
         {
           "key": "3-impact",
@@ -2689,7 +2649,7 @@
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we link node 4 as a child of 3."
+          "text": "So, link node 4 as a child of 3."
         },
         {
           "key": "4-impact",
@@ -2704,7 +2664,7 @@
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we link node 5 as a child of 4."
+          "text": "So, link node 5 as a child of 4."
         },
         {
           "key": "5-impact",
@@ -2719,7 +2679,7 @@
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we link node 6 as a child of 5."
+          "text": "So, link node 6 as a child of 5."
         },
         {
           "key": "6-impact",
@@ -2734,7 +2694,7 @@
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we link node 7 as a child of 6."
+          "text": "So, link node 7 as a child of 6."
         },
         {
           "key": "7-impact",
@@ -2749,7 +2709,7 @@
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we link node 8 as a child of 7."
+          "text": "So, link node 8 as a child of 7."
         },
         {
           "key": "8-impact",
@@ -2764,7 +2724,7 @@
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we link node 9 as a child of 8."
+          "text": "So, link node 9 as a child of 8."
         },
         {
           "key": "9-impact",
@@ -2779,7 +2739,7 @@
         {
           "key": "10-code",
           "kind": "code",
-          "text": "So we every subtree starts with size 1."
+          "text": "So, every subtree starts with size 1."
         },
         {
           "key": "10-impact",
@@ -2794,7 +2754,7 @@
         {
           "key": "11-code",
           "kind": "code",
-          "text": "So we push the root onto the stack."
+          "text": "So, push the root onto the stack."
         },
         {
           "key": "11-impact",
@@ -2809,12 +2769,12 @@
         {
           "key": "12-code",
           "kind": "code",
-          "text": "So we enter node 0 (letter a)."
+          "text": "So, enter node 0 (letter a)."
         },
         {
           "key": "12-impact",
           "kind": "impact",
-          "text": "Enter node 0 (letter a)."
+          "text": "Enter node 0 letter a."
         },
         {
           "key": "13-reason",
@@ -2824,7 +2784,7 @@
         {
           "key": "13-code",
           "kind": "code",
-          "text": "So we no ancestor with letter a yet."
+          "text": "So, no ancestor with letter a yet."
         },
         {
           "key": "13-impact",
@@ -2839,7 +2799,7 @@
         {
           "key": "14-code",
           "kind": "code",
-          "text": "So we node 0 is now the latest a on this path."
+          "text": "So, node 0 is now the latest a on this path."
         },
         {
           "key": "14-impact",
@@ -2854,7 +2814,7 @@
         {
           "key": "15-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 0, so it runs after its subtree."
+          "text": "So, push the exit marker for node 0, so it runs after its subtree."
         },
         {
           "key": "15-impact",
@@ -2869,7 +2829,7 @@
         {
           "key": "16-code",
           "kind": "code",
-          "text": "So we push children 1 to visit next."
+          "text": "So, push children 1 to visit next."
         },
         {
           "key": "16-impact",
@@ -2884,12 +2844,12 @@
         {
           "key": "17-code",
           "kind": "code",
-          "text": "So we enter node 1 (letter b)."
+          "text": "So, enter node 1 (letter b)."
         },
         {
           "key": "17-impact",
           "kind": "impact",
-          "text": "Enter node 1 (letter b)."
+          "text": "Enter node 1 letter b."
         },
         {
           "key": "18-reason",
@@ -2899,7 +2859,7 @@
         {
           "key": "18-code",
           "kind": "code",
-          "text": "So we no ancestor with letter b yet."
+          "text": "So, no ancestor with letter b yet."
         },
         {
           "key": "18-impact",
@@ -2914,7 +2874,7 @@
         {
           "key": "19-code",
           "kind": "code",
-          "text": "So we node 1 is now the latest b on this path."
+          "text": "So, node 1 is now the latest b on this path."
         },
         {
           "key": "19-impact",
@@ -2929,7 +2889,7 @@
         {
           "key": "20-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 1, so it runs after its subtree."
+          "text": "So, push the exit marker for node 1, so it runs after its subtree."
         },
         {
           "key": "20-impact",
@@ -2944,7 +2904,7 @@
         {
           "key": "21-code",
           "kind": "code",
-          "text": "So we push children 2 to visit next."
+          "text": "So, push children 2 to visit next."
         },
         {
           "key": "21-impact",
@@ -2959,12 +2919,12 @@
         {
           "key": "22-code",
           "kind": "code",
-          "text": "So we enter node 2 (letter c)."
+          "text": "So, enter node 2 (letter c)."
         },
         {
           "key": "22-impact",
           "kind": "impact",
-          "text": "Enter node 2 (letter c)."
+          "text": "Enter node 2 letter c."
         },
         {
           "key": "23-reason",
@@ -2974,7 +2934,7 @@
         {
           "key": "23-code",
           "kind": "code",
-          "text": "So we no ancestor with letter c yet."
+          "text": "So, no ancestor with letter c yet."
         },
         {
           "key": "23-impact",
@@ -2989,7 +2949,7 @@
         {
           "key": "24-code",
           "kind": "code",
-          "text": "So we node 2 is now the latest c on this path."
+          "text": "So, node 2 is now the latest c on this path."
         },
         {
           "key": "24-impact",
@@ -3004,7 +2964,7 @@
         {
           "key": "25-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 2, so it runs after its subtree."
+          "text": "So, push the exit marker for node 2, so it runs after its subtree."
         },
         {
           "key": "25-impact",
@@ -3019,7 +2979,7 @@
         {
           "key": "26-code",
           "kind": "code",
-          "text": "So we push children 3 to visit next."
+          "text": "So, push children 3 to visit next."
         },
         {
           "key": "26-impact",
@@ -3034,12 +2994,12 @@
         {
           "key": "27-code",
           "kind": "code",
-          "text": "So we enter node 3 (letter d)."
+          "text": "So, enter node 3 (letter d)."
         },
         {
           "key": "27-impact",
           "kind": "impact",
-          "text": "Enter node 3 (letter d)."
+          "text": "Enter node 3 letter d."
         },
         {
           "key": "28-reason",
@@ -3049,7 +3009,7 @@
         {
           "key": "28-code",
           "kind": "code",
-          "text": "So we no ancestor with letter d yet."
+          "text": "So, no ancestor with letter d yet."
         },
         {
           "key": "28-impact",
@@ -3064,7 +3024,7 @@
         {
           "key": "29-code",
           "kind": "code",
-          "text": "So we node 3 is now the latest d on this path."
+          "text": "So, node 3 is now the latest d on this path."
         },
         {
           "key": "29-impact",
@@ -3079,7 +3039,7 @@
         {
           "key": "30-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 3, so it runs after its subtree."
+          "text": "So, push the exit marker for node 3, so it runs after its subtree."
         },
         {
           "key": "30-impact",
@@ -3094,7 +3054,7 @@
         {
           "key": "31-code",
           "kind": "code",
-          "text": "So we push children 4 to visit next."
+          "text": "So, push children 4 to visit next."
         },
         {
           "key": "31-impact",
@@ -3109,12 +3069,12 @@
         {
           "key": "32-code",
           "kind": "code",
-          "text": "So we enter node 4 (letter e)."
+          "text": "So, enter node 4 (letter e)."
         },
         {
           "key": "32-impact",
           "kind": "impact",
-          "text": "Enter node 4 (letter e)."
+          "text": "Enter node 4 letter e."
         },
         {
           "key": "33-reason",
@@ -3124,7 +3084,7 @@
         {
           "key": "33-code",
           "kind": "code",
-          "text": "So we no ancestor with letter e yet."
+          "text": "So, no ancestor with letter e yet."
         },
         {
           "key": "33-impact",
@@ -3139,7 +3099,7 @@
         {
           "key": "34-code",
           "kind": "code",
-          "text": "So we node 4 is now the latest e on this path."
+          "text": "So, node 4 is now the latest e on this path."
         },
         {
           "key": "34-impact",
@@ -3154,7 +3114,7 @@
         {
           "key": "35-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 4, so it runs after its subtree."
+          "text": "So, push the exit marker for node 4, so it runs after its subtree."
         },
         {
           "key": "35-impact",
@@ -3169,7 +3129,7 @@
         {
           "key": "36-code",
           "kind": "code",
-          "text": "So we push children 5 to visit next."
+          "text": "So, push children 5 to visit next."
         },
         {
           "key": "36-impact",
@@ -3184,12 +3144,12 @@
         {
           "key": "37-code",
           "kind": "code",
-          "text": "So we enter node 5 (letter a)."
+          "text": "So, enter node 5 (letter a)."
         },
         {
           "key": "37-impact",
           "kind": "impact",
-          "text": "Enter node 5 (letter a)."
+          "text": "Enter node 5 letter a."
         },
         {
           "key": "38-reason",
@@ -3199,7 +3159,7 @@
         {
           "key": "38-code",
           "kind": "code",
-          "text": "So we remember the previous a ancestor, node 0."
+          "text": "So, remember the previous a ancestor, node 0."
         },
         {
           "key": "38-impact",
@@ -3214,7 +3174,7 @@
         {
           "key": "39-code",
           "kind": "code",
-          "text": "So we node 5 is now the latest a on this path."
+          "text": "So, node 5 is now the latest a on this path."
         },
         {
           "key": "39-impact",
@@ -3229,7 +3189,7 @@
         {
           "key": "40-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 5, so it runs after its subtree."
+          "text": "So, push the exit marker for node 5, so it runs after its subtree."
         },
         {
           "key": "40-impact",
@@ -3244,7 +3204,7 @@
         {
           "key": "41-code",
           "kind": "code",
-          "text": "So we push children 6 to visit next."
+          "text": "So, push children 6 to visit next."
         },
         {
           "key": "41-impact",
@@ -3259,12 +3219,12 @@
         {
           "key": "42-code",
           "kind": "code",
-          "text": "So we enter node 6 (letter b)."
+          "text": "So, enter node 6 (letter b)."
         },
         {
           "key": "42-impact",
           "kind": "impact",
-          "text": "Enter node 6 (letter b)."
+          "text": "Enter node 6 letter b."
         },
         {
           "key": "43-reason",
@@ -3274,7 +3234,7 @@
         {
           "key": "43-code",
           "kind": "code",
-          "text": "So we remember the previous b ancestor, node 1."
+          "text": "So, remember the previous b ancestor, node 1."
         },
         {
           "key": "43-impact",
@@ -3289,7 +3249,7 @@
         {
           "key": "44-code",
           "kind": "code",
-          "text": "So we node 6 is now the latest b on this path."
+          "text": "So, node 6 is now the latest b on this path."
         },
         {
           "key": "44-impact",
@@ -3304,7 +3264,7 @@
         {
           "key": "45-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 6, so it runs after its subtree."
+          "text": "So, push the exit marker for node 6, so it runs after its subtree."
         },
         {
           "key": "45-impact",
@@ -3319,7 +3279,7 @@
         {
           "key": "46-code",
           "kind": "code",
-          "text": "So we push children 7 to visit next."
+          "text": "So, push children 7 to visit next."
         },
         {
           "key": "46-impact",
@@ -3334,12 +3294,12 @@
         {
           "key": "47-code",
           "kind": "code",
-          "text": "So we enter node 7 (letter c)."
+          "text": "So, enter node 7 (letter c)."
         },
         {
           "key": "47-impact",
           "kind": "impact",
-          "text": "Enter node 7 (letter c)."
+          "text": "Enter node 7 letter c."
         },
         {
           "key": "48-reason",
@@ -3349,7 +3309,7 @@
         {
           "key": "48-code",
           "kind": "code",
-          "text": "So we remember the previous c ancestor, node 2."
+          "text": "So, remember the previous c ancestor, node 2."
         },
         {
           "key": "48-impact",
@@ -3364,7 +3324,7 @@
         {
           "key": "49-code",
           "kind": "code",
-          "text": "So we node 7 is now the latest c on this path."
+          "text": "So, node 7 is now the latest c on this path."
         },
         {
           "key": "49-impact",
@@ -3379,7 +3339,7 @@
         {
           "key": "50-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 7, so it runs after its subtree."
+          "text": "So, push the exit marker for node 7, so it runs after its subtree."
         },
         {
           "key": "50-impact",
@@ -3394,7 +3354,7 @@
         {
           "key": "51-code",
           "kind": "code",
-          "text": "So we push children 8 to visit next."
+          "text": "So, push children 8 to visit next."
         },
         {
           "key": "51-impact",
@@ -3409,12 +3369,12 @@
         {
           "key": "52-code",
           "kind": "code",
-          "text": "So we enter node 8 (letter d)."
+          "text": "So, enter node 8 (letter d)."
         },
         {
           "key": "52-impact",
           "kind": "impact",
-          "text": "Enter node 8 (letter d)."
+          "text": "Enter node 8 letter d."
         },
         {
           "key": "53-reason",
@@ -3424,7 +3384,7 @@
         {
           "key": "53-code",
           "kind": "code",
-          "text": "So we remember the previous d ancestor, node 3."
+          "text": "So, remember the previous d ancestor, node 3."
         },
         {
           "key": "53-impact",
@@ -3439,7 +3399,7 @@
         {
           "key": "54-code",
           "kind": "code",
-          "text": "So we node 8 is now the latest d on this path."
+          "text": "So, node 8 is now the latest d on this path."
         },
         {
           "key": "54-impact",
@@ -3454,7 +3414,7 @@
         {
           "key": "55-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 8, so it runs after its subtree."
+          "text": "So, push the exit marker for node 8, so it runs after its subtree."
         },
         {
           "key": "55-impact",
@@ -3469,7 +3429,7 @@
         {
           "key": "56-code",
           "kind": "code",
-          "text": "So we push children 9 to visit next."
+          "text": "So, push children 9 to visit next."
         },
         {
           "key": "56-impact",
@@ -3484,12 +3444,12 @@
         {
           "key": "57-code",
           "kind": "code",
-          "text": "So we enter node 9 (letter e)."
+          "text": "So, enter node 9 (letter e)."
         },
         {
           "key": "57-impact",
           "kind": "impact",
-          "text": "Enter node 9 (letter e)."
+          "text": "Enter node 9 letter e."
         },
         {
           "key": "58-reason",
@@ -3499,7 +3459,7 @@
         {
           "key": "58-code",
           "kind": "code",
-          "text": "So we remember the previous e ancestor, node 4."
+          "text": "So, remember the previous e ancestor, node 4."
         },
         {
           "key": "58-impact",
@@ -3514,7 +3474,7 @@
         {
           "key": "59-code",
           "kind": "code",
-          "text": "So we node 9 is now the latest e on this path."
+          "text": "So, node 9 is now the latest e on this path."
         },
         {
           "key": "59-impact",
@@ -3529,7 +3489,7 @@
         {
           "key": "60-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 9, so it runs after its subtree."
+          "text": "So, push the exit marker for node 9, so it runs after its subtree."
         },
         {
           "key": "60-impact",
@@ -3544,12 +3504,12 @@
         {
           "key": "61-code",
           "kind": "code",
-          "text": "So we node 9 is a leaf; nothing to push."
+          "text": "So, node 9 is a leaf; nothing to push."
         },
         {
           "key": "61-impact",
           "kind": "impact",
-          "text": "Node 9 is a leaf; nothing to push."
+          "text": "Node 9 is a leaf, nothing to push."
         },
         {
           "key": "62-reason",
@@ -3559,7 +3519,7 @@
         {
           "key": "62-code",
           "kind": "code",
-          "text": "So we leave node 9."
+          "text": "So, leave node 9."
         },
         {
           "key": "62-impact",
@@ -3574,7 +3534,7 @@
         {
           "key": "63-code",
           "kind": "code",
-          "text": "So we restore the e ancestor to node 4."
+          "text": "So, restore the e ancestor to node 4."
         },
         {
           "key": "63-impact",
@@ -3589,12 +3549,12 @@
         {
           "key": "64-code",
           "kind": "code",
-          "text": "So we add subtree 9 (size 1) to node 4, its nearest same-letter ancestor."
+          "text": "So, add subtree 9 (size 1) to node 4, its nearest same-letter ancestor."
         },
         {
           "key": "64-impact",
           "kind": "impact",
-          "text": "Add subtree 9 (size 1) to node 4, its nearest same-letter ancestor."
+          "text": "Add subtree 9 size 1 to node 4, its nearest same-letter ancestor."
         },
         {
           "key": "65-reason",
@@ -3604,7 +3564,7 @@
         {
           "key": "65-code",
           "kind": "code",
-          "text": "So we leave node 8."
+          "text": "So, leave node 8."
         },
         {
           "key": "65-impact",
@@ -3619,7 +3579,7 @@
         {
           "key": "66-code",
           "kind": "code",
-          "text": "So we restore the d ancestor to node 3."
+          "text": "So, restore the d ancestor to node 3."
         },
         {
           "key": "66-impact",
@@ -3634,12 +3594,12 @@
         {
           "key": "67-code",
           "kind": "code",
-          "text": "So we add subtree 8 (size 1) to node 3, its nearest same-letter ancestor."
+          "text": "So, add subtree 8 (size 1) to node 3, its nearest same-letter ancestor."
         },
         {
           "key": "67-impact",
           "kind": "impact",
-          "text": "Add subtree 8 (size 1) to node 3, its nearest same-letter ancestor."
+          "text": "Add subtree 8 size 1 to node 3, its nearest same-letter ancestor."
         },
         {
           "key": "68-reason",
@@ -3649,7 +3609,7 @@
         {
           "key": "68-code",
           "kind": "code",
-          "text": "So we leave node 7."
+          "text": "So, leave node 7."
         },
         {
           "key": "68-impact",
@@ -3664,7 +3624,7 @@
         {
           "key": "69-code",
           "kind": "code",
-          "text": "So we restore the c ancestor to node 2."
+          "text": "So, restore the c ancestor to node 2."
         },
         {
           "key": "69-impact",
@@ -3679,12 +3639,12 @@
         {
           "key": "70-code",
           "kind": "code",
-          "text": "So we add subtree 7 (size 1) to node 2, its nearest same-letter ancestor."
+          "text": "So, add subtree 7 (size 1) to node 2, its nearest same-letter ancestor."
         },
         {
           "key": "70-impact",
           "kind": "impact",
-          "text": "Add subtree 7 (size 1) to node 2, its nearest same-letter ancestor."
+          "text": "Add subtree 7 size 1 to node 2, its nearest same-letter ancestor."
         },
         {
           "key": "71-reason",
@@ -3694,7 +3654,7 @@
         {
           "key": "71-code",
           "kind": "code",
-          "text": "So we leave node 6."
+          "text": "So, leave node 6."
         },
         {
           "key": "71-impact",
@@ -3709,7 +3669,7 @@
         {
           "key": "72-code",
           "kind": "code",
-          "text": "So we restore the b ancestor to node 1."
+          "text": "So, restore the b ancestor to node 1."
         },
         {
           "key": "72-impact",
@@ -3724,12 +3684,12 @@
         {
           "key": "73-code",
           "kind": "code",
-          "text": "So we add subtree 6 (size 1) to node 1, its nearest same-letter ancestor."
+          "text": "So, add subtree 6 (size 1) to node 1, its nearest same-letter ancestor."
         },
         {
           "key": "73-impact",
           "kind": "impact",
-          "text": "Add subtree 6 (size 1) to node 1, its nearest same-letter ancestor."
+          "text": "Add subtree 6 size 1 to node 1, its nearest same-letter ancestor."
         },
         {
           "key": "74-reason",
@@ -3739,7 +3699,7 @@
         {
           "key": "74-code",
           "kind": "code",
-          "text": "So we leave node 5."
+          "text": "So, leave node 5."
         },
         {
           "key": "74-impact",
@@ -3754,7 +3714,7 @@
         {
           "key": "75-code",
           "kind": "code",
-          "text": "So we restore the a ancestor to node 0."
+          "text": "So, restore the a ancestor to node 0."
         },
         {
           "key": "75-impact",
@@ -3769,12 +3729,12 @@
         {
           "key": "76-code",
           "kind": "code",
-          "text": "So we add subtree 5 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "So, add subtree 5 (size 1) to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "76-impact",
           "kind": "impact",
-          "text": "Add subtree 5 (size 1) to node 0, its nearest same-letter ancestor."
+          "text": "Add subtree 5 size 1 to node 0, its nearest same-letter ancestor."
         },
         {
           "key": "77-reason",
@@ -3784,7 +3744,7 @@
         {
           "key": "77-code",
           "kind": "code",
-          "text": "So we leave node 4."
+          "text": "So, leave node 4."
         },
         {
           "key": "77-impact",
@@ -3799,12 +3759,12 @@
         {
           "key": "78-code",
           "kind": "code",
-          "text": "So we no earlier e ancestor; remove e from the path."
+          "text": "So, no earlier e ancestor; remove e from the path."
         },
         {
           "key": "78-impact",
           "kind": "impact",
-          "text": "No earlier e ancestor; remove e from the path."
+          "text": "No earlier e ancestor, remove e from the path."
         },
         {
           "key": "79-reason",
@@ -3814,12 +3774,12 @@
         {
           "key": "79-code",
           "kind": "code",
-          "text": "So we add subtree 4 (size 2) to node 3, its original parent."
+          "text": "So, add subtree 4 (size 2) to node 3, its original parent."
         },
         {
           "key": "79-impact",
           "kind": "impact",
-          "text": "Add subtree 4 (size 2) to node 3, its original parent."
+          "text": "Add subtree 4 size 2 to node 3, its original parent."
         },
         {
           "key": "80-reason",
@@ -3829,7 +3789,7 @@
         {
           "key": "80-code",
           "kind": "code",
-          "text": "So we leave node 3."
+          "text": "So, leave node 3."
         },
         {
           "key": "80-impact",
@@ -3844,12 +3804,12 @@
         {
           "key": "81-code",
           "kind": "code",
-          "text": "So we no earlier d ancestor; remove d from the path."
+          "text": "So, no earlier d ancestor; remove d from the path."
         },
         {
           "key": "81-impact",
           "kind": "impact",
-          "text": "No earlier d ancestor; remove d from the path."
+          "text": "No earlier d ancestor, remove d from the path."
         },
         {
           "key": "82-reason",
@@ -3859,12 +3819,12 @@
         {
           "key": "82-code",
           "kind": "code",
-          "text": "So we add subtree 3 (size 4) to node 2, its original parent."
+          "text": "So, add subtree 3 (size 4) to node 2, its original parent."
         },
         {
           "key": "82-impact",
           "kind": "impact",
-          "text": "Add subtree 3 (size 4) to node 2, its original parent."
+          "text": "Add subtree 3 size 4 to node 2, its original parent."
         },
         {
           "key": "83-reason",
@@ -3874,7 +3834,7 @@
         {
           "key": "83-code",
           "kind": "code",
-          "text": "So we leave node 2."
+          "text": "So, leave node 2."
         },
         {
           "key": "83-impact",
@@ -3889,12 +3849,12 @@
         {
           "key": "84-code",
           "kind": "code",
-          "text": "So we no earlier c ancestor; remove c from the path."
+          "text": "So, no earlier c ancestor; remove c from the path."
         },
         {
           "key": "84-impact",
           "kind": "impact",
-          "text": "No earlier c ancestor; remove c from the path."
+          "text": "No earlier c ancestor, remove c from the path."
         },
         {
           "key": "85-reason",
@@ -3904,12 +3864,12 @@
         {
           "key": "85-code",
           "kind": "code",
-          "text": "So we add subtree 2 (size 6) to node 1, its original parent."
+          "text": "So, add subtree 2 (size 6) to node 1, its original parent."
         },
         {
           "key": "85-impact",
           "kind": "impact",
-          "text": "Add subtree 2 (size 6) to node 1, its original parent."
+          "text": "Add subtree 2 size 6 to node 1, its original parent."
         },
         {
           "key": "86-reason",
@@ -3919,7 +3879,7 @@
         {
           "key": "86-code",
           "kind": "code",
-          "text": "So we leave node 1."
+          "text": "So, leave node 1."
         },
         {
           "key": "86-impact",
@@ -3934,12 +3894,12 @@
         {
           "key": "87-code",
           "kind": "code",
-          "text": "So we no earlier b ancestor; remove b from the path."
+          "text": "So, no earlier b ancestor; remove b from the path."
         },
         {
           "key": "87-impact",
           "kind": "impact",
-          "text": "No earlier b ancestor; remove b from the path."
+          "text": "No earlier b ancestor, remove b from the path."
         },
         {
           "key": "88-reason",
@@ -3949,12 +3909,12 @@
         {
           "key": "88-code",
           "kind": "code",
-          "text": "So we add subtree 1 (size 8) to node 0, its original parent."
+          "text": "So, add subtree 1 (size 8) to node 0, its original parent."
         },
         {
           "key": "88-impact",
           "kind": "impact",
-          "text": "Add subtree 1 (size 8) to node 0, its original parent."
+          "text": "Add subtree 1 size 8 to node 0, its original parent."
         },
         {
           "key": "89-reason",
@@ -3964,7 +3924,7 @@
         {
           "key": "89-code",
           "kind": "code",
-          "text": "So we leave node 0."
+          "text": "So, leave node 0."
         },
         {
           "key": "89-impact",
@@ -3979,12 +3939,12 @@
         {
           "key": "90-code",
           "kind": "code",
-          "text": "So we no earlier a ancestor; remove a from the path."
+          "text": "So, no earlier a ancestor; remove a from the path."
         },
         {
           "key": "90-impact",
           "kind": "impact",
-          "text": "No earlier a ancestor; remove a from the path."
+          "text": "No earlier a ancestor, remove a from the path."
         },
         {
           "key": "91-reason",
@@ -3994,12 +3954,12 @@
         {
           "key": "91-code",
           "kind": "code",
-          "text": "So we subtree sizes: [10, 8, 6, 4, 2, 1, 1, 1, 1, 1]."
+          "text": "So, subtree sizes: [10, 8, 6, 4, 2, 1, 1, 1, 1, 1]."
         },
         {
           "key": "91-impact",
           "kind": "impact",
-          "text": "Subtree sizes: [10, 8, 6, 4, 2, 1, 1, 1, 1, 1]."
+          "text": "Subtree sizes: 10, 8, 6, 4, 2, 1, 1, 1, 1 and 1."
         }
       ]
     },
@@ -4016,12 +3976,12 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start with 10 nodes; the root is node 0."
+          "text": "So, start with 10 nodes; the root is node 0."
         },
         {
           "key": "0-impact",
           "kind": "impact",
-          "text": "Start with 10 nodes; the root is node 0."
+          "text": "Start with 10 nodes, the root is node 0."
         },
         {
           "key": "1-reason",
@@ -4031,7 +3991,7 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we link node 1 as a child of 0."
+          "text": "So, link node 1 as a child of 0."
         },
         {
           "key": "1-impact",
@@ -4046,7 +4006,7 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we link node 2 as a child of 1."
+          "text": "So, link node 2 as a child of 1."
         },
         {
           "key": "2-impact",
@@ -4061,7 +4021,7 @@
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we link node 3 as a child of 1."
+          "text": "So, link node 3 as a child of 1."
         },
         {
           "key": "3-impact",
@@ -4076,7 +4036,7 @@
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we link node 4 as a child of 1."
+          "text": "So, link node 4 as a child of 1."
         },
         {
           "key": "4-impact",
@@ -4091,7 +4051,7 @@
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we link node 5 as a child of 1."
+          "text": "So, link node 5 as a child of 1."
         },
         {
           "key": "5-impact",
@@ -4106,7 +4066,7 @@
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we link node 6 as a child of 5."
+          "text": "So, link node 6 as a child of 5."
         },
         {
           "key": "6-impact",
@@ -4121,7 +4081,7 @@
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we link node 7 as a child of 3."
+          "text": "So, link node 7 as a child of 3."
         },
         {
           "key": "7-impact",
@@ -4136,7 +4096,7 @@
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we link node 8 as a child of 7."
+          "text": "So, link node 8 as a child of 7."
         },
         {
           "key": "8-impact",
@@ -4151,7 +4111,7 @@
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we link node 9 as a child of 0."
+          "text": "So, link node 9 as a child of 0."
         },
         {
           "key": "9-impact",
@@ -4166,7 +4126,7 @@
         {
           "key": "10-code",
           "kind": "code",
-          "text": "So we every subtree starts with size 1."
+          "text": "So, every subtree starts with size 1."
         },
         {
           "key": "10-impact",
@@ -4181,7 +4141,7 @@
         {
           "key": "11-code",
           "kind": "code",
-          "text": "So we push the root onto the stack."
+          "text": "So, push the root onto the stack."
         },
         {
           "key": "11-impact",
@@ -4196,12 +4156,12 @@
         {
           "key": "12-code",
           "kind": "code",
-          "text": "So we enter node 0 (letter a)."
+          "text": "So, enter node 0 (letter a)."
         },
         {
           "key": "12-impact",
           "kind": "impact",
-          "text": "Enter node 0 (letter a)."
+          "text": "Enter node 0 letter a."
         },
         {
           "key": "13-reason",
@@ -4211,7 +4171,7 @@
         {
           "key": "13-code",
           "kind": "code",
-          "text": "So we no ancestor with letter a yet."
+          "text": "So, no ancestor with letter a yet."
         },
         {
           "key": "13-impact",
@@ -4226,7 +4186,7 @@
         {
           "key": "14-code",
           "kind": "code",
-          "text": "So we node 0 is now the latest a on this path."
+          "text": "So, node 0 is now the latest a on this path."
         },
         {
           "key": "14-impact",
@@ -4241,7 +4201,7 @@
         {
           "key": "15-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 0, so it runs after its subtree."
+          "text": "So, push the exit marker for node 0, so it runs after its subtree."
         },
         {
           "key": "15-impact",
@@ -4256,7 +4216,7 @@
         {
           "key": "16-code",
           "kind": "code",
-          "text": "So we push children 9, 1 to visit next."
+          "text": "So, push children 9, 1 to visit next."
         },
         {
           "key": "16-impact",
@@ -4271,12 +4231,12 @@
         {
           "key": "17-code",
           "kind": "code",
-          "text": "So we enter node 1 (letter b)."
+          "text": "So, enter node 1 (letter b)."
         },
         {
           "key": "17-impact",
           "kind": "impact",
-          "text": "Enter node 1 (letter b)."
+          "text": "Enter node 1 letter b."
         },
         {
           "key": "18-reason",
@@ -4286,7 +4246,7 @@
         {
           "key": "18-code",
           "kind": "code",
-          "text": "So we no ancestor with letter b yet."
+          "text": "So, no ancestor with letter b yet."
         },
         {
           "key": "18-impact",
@@ -4301,7 +4261,7 @@
         {
           "key": "19-code",
           "kind": "code",
-          "text": "So we node 1 is now the latest b on this path."
+          "text": "So, node 1 is now the latest b on this path."
         },
         {
           "key": "19-impact",
@@ -4316,7 +4276,7 @@
         {
           "key": "20-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 1, so it runs after its subtree."
+          "text": "So, push the exit marker for node 1, so it runs after its subtree."
         },
         {
           "key": "20-impact",
@@ -4331,7 +4291,7 @@
         {
           "key": "21-code",
           "kind": "code",
-          "text": "So we push children 5, 4, 3, 2 to visit next."
+          "text": "So, push children 5, 4, 3, 2 to visit next."
         },
         {
           "key": "21-impact",
@@ -4346,12 +4306,12 @@
         {
           "key": "22-code",
           "kind": "code",
-          "text": "So we enter node 2 (letter b)."
+          "text": "So, enter node 2 (letter b)."
         },
         {
           "key": "22-impact",
           "kind": "impact",
-          "text": "Enter node 2 (letter b)."
+          "text": "Enter node 2 letter b."
         },
         {
           "key": "23-reason",
@@ -4361,7 +4321,7 @@
         {
           "key": "23-code",
           "kind": "code",
-          "text": "So we remember the previous b ancestor, node 1."
+          "text": "So, remember the previous b ancestor, node 1."
         },
         {
           "key": "23-impact",
@@ -4376,7 +4336,7 @@
         {
           "key": "24-code",
           "kind": "code",
-          "text": "So we node 2 is now the latest b on this path."
+          "text": "So, node 2 is now the latest b on this path."
         },
         {
           "key": "24-impact",
@@ -4391,7 +4351,7 @@
         {
           "key": "25-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 2, so it runs after its subtree."
+          "text": "So, push the exit marker for node 2, so it runs after its subtree."
         },
         {
           "key": "25-impact",
@@ -4406,12 +4366,12 @@
         {
           "key": "26-code",
           "kind": "code",
-          "text": "So we node 2 is a leaf; nothing to push."
+          "text": "So, node 2 is a leaf; nothing to push."
         },
         {
           "key": "26-impact",
           "kind": "impact",
-          "text": "Node 2 is a leaf; nothing to push."
+          "text": "Node 2 is a leaf, nothing to push."
         },
         {
           "key": "27-reason",
@@ -4421,7 +4381,7 @@
         {
           "key": "27-code",
           "kind": "code",
-          "text": "So we leave node 2."
+          "text": "So, leave node 2."
         },
         {
           "key": "27-impact",
@@ -4436,7 +4396,7 @@
         {
           "key": "28-code",
           "kind": "code",
-          "text": "So we restore the b ancestor to node 1."
+          "text": "So, restore the b ancestor to node 1."
         },
         {
           "key": "28-impact",
@@ -4451,12 +4411,12 @@
         {
           "key": "29-code",
           "kind": "code",
-          "text": "So we add subtree 2 (size 1) to node 1, its nearest same-letter ancestor."
+          "text": "So, add subtree 2 (size 1) to node 1, its nearest same-letter ancestor."
         },
         {
           "key": "29-impact",
           "kind": "impact",
-          "text": "Add subtree 2 (size 1) to node 1, its nearest same-letter ancestor."
+          "text": "Add subtree 2 size 1 to node 1, its nearest same-letter ancestor."
         },
         {
           "key": "30-reason",
@@ -4466,12 +4426,12 @@
         {
           "key": "30-code",
           "kind": "code",
-          "text": "So we enter node 3 (letter e)."
+          "text": "So, enter node 3 (letter e)."
         },
         {
           "key": "30-impact",
           "kind": "impact",
-          "text": "Enter node 3 (letter e)."
+          "text": "Enter node 3 letter e."
         },
         {
           "key": "31-reason",
@@ -4481,7 +4441,7 @@
         {
           "key": "31-code",
           "kind": "code",
-          "text": "So we no ancestor with letter e yet."
+          "text": "So, no ancestor with letter e yet."
         },
         {
           "key": "31-impact",
@@ -4496,7 +4456,7 @@
         {
           "key": "32-code",
           "kind": "code",
-          "text": "So we node 3 is now the latest e on this path."
+          "text": "So, node 3 is now the latest e on this path."
         },
         {
           "key": "32-impact",
@@ -4511,7 +4471,7 @@
         {
           "key": "33-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 3, so it runs after its subtree."
+          "text": "So, push the exit marker for node 3, so it runs after its subtree."
         },
         {
           "key": "33-impact",
@@ -4526,7 +4486,7 @@
         {
           "key": "34-code",
           "kind": "code",
-          "text": "So we push children 7 to visit next."
+          "text": "So, push children 7 to visit next."
         },
         {
           "key": "34-impact",
@@ -4541,22 +4501,17 @@
         {
           "key": "35-code",
           "kind": "code",
-          "text": "So we enter node 7 (letter b)."
+          "text": "So, enter node 7 (letter b)."
         },
         {
           "key": "35-impact",
           "kind": "impact",
-          "text": "Enter node 7 (letter b)."
-        },
-        {
-          "key": "36-reason",
-          "kind": "reason",
-          "text": "Entering a node means its ancestors are the nodes already on the path. The latest same-letter entry is the candidate new parent, so we save it before overwriting."
+          "text": "Enter node 7 letter b."
         },
         {
           "key": "36-code",
           "kind": "code",
-          "text": "So we remember the previous b ancestor, node 1."
+          "text": "Next, remember the previous b ancestor, node 1."
         },
         {
           "key": "36-impact",
@@ -4571,7 +4526,7 @@
         {
           "key": "37-code",
           "kind": "code",
-          "text": "So we node 7 is now the latest b on this path."
+          "text": "So, node 7 is now the latest b on this path."
         },
         {
           "key": "37-impact",
@@ -4586,7 +4541,7 @@
         {
           "key": "38-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 7, so it runs after its subtree."
+          "text": "So, push the exit marker for node 7, so it runs after its subtree."
         },
         {
           "key": "38-impact",
@@ -4601,7 +4556,7 @@
         {
           "key": "39-code",
           "kind": "code",
-          "text": "So we push children 8 to visit next."
+          "text": "So, push children 8 to visit next."
         },
         {
           "key": "39-impact",
@@ -4616,12 +4571,12 @@
         {
           "key": "40-code",
           "kind": "code",
-          "text": "So we enter node 8 (letter b)."
+          "text": "So, enter node 8 (letter b)."
         },
         {
           "key": "40-impact",
           "kind": "impact",
-          "text": "Enter node 8 (letter b)."
+          "text": "Enter node 8 letter b."
         },
         {
           "key": "41-reason",
@@ -4631,7 +4586,7 @@
         {
           "key": "41-code",
           "kind": "code",
-          "text": "So we remember the previous b ancestor, node 7."
+          "text": "So, remember the previous b ancestor, node 7."
         },
         {
           "key": "41-impact",
@@ -4646,7 +4601,7 @@
         {
           "key": "42-code",
           "kind": "code",
-          "text": "So we node 8 is now the latest b on this path."
+          "text": "So, node 8 is now the latest b on this path."
         },
         {
           "key": "42-impact",
@@ -4661,7 +4616,7 @@
         {
           "key": "43-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 8, so it runs after its subtree."
+          "text": "So, push the exit marker for node 8, so it runs after its subtree."
         },
         {
           "key": "43-impact",
@@ -4676,12 +4631,12 @@
         {
           "key": "44-code",
           "kind": "code",
-          "text": "So we node 8 is a leaf; nothing to push."
+          "text": "So, node 8 is a leaf; nothing to push."
         },
         {
           "key": "44-impact",
           "kind": "impact",
-          "text": "Node 8 is a leaf; nothing to push."
+          "text": "Node 8 is a leaf, nothing to push."
         },
         {
           "key": "45-reason",
@@ -4691,7 +4646,7 @@
         {
           "key": "45-code",
           "kind": "code",
-          "text": "So we leave node 8."
+          "text": "So, leave node 8."
         },
         {
           "key": "45-impact",
@@ -4706,7 +4661,7 @@
         {
           "key": "46-code",
           "kind": "code",
-          "text": "So we restore the b ancestor to node 7."
+          "text": "So, restore the b ancestor to node 7."
         },
         {
           "key": "46-impact",
@@ -4721,12 +4676,12 @@
         {
           "key": "47-code",
           "kind": "code",
-          "text": "So we add subtree 8 (size 1) to node 7, its nearest same-letter ancestor."
+          "text": "So, add subtree 8 (size 1) to node 7, its nearest same-letter ancestor."
         },
         {
           "key": "47-impact",
           "kind": "impact",
-          "text": "Add subtree 8 (size 1) to node 7, its nearest same-letter ancestor."
+          "text": "Add subtree 8 size 1 to node 7, its nearest same-letter ancestor."
         },
         {
           "key": "48-reason",
@@ -4736,7 +4691,7 @@
         {
           "key": "48-code",
           "kind": "code",
-          "text": "So we leave node 7."
+          "text": "So, leave node 7."
         },
         {
           "key": "48-impact",
@@ -4744,14 +4699,9 @@
           "text": "Leave node 7."
         },
         {
-          "key": "49-reason",
-          "kind": "reason",
-          "text": "Leaving a node removes its letter from the path, so siblings and later branches do not see it as an ancestor."
-        },
-        {
           "key": "49-code",
           "kind": "code",
-          "text": "So we restore the b ancestor to node 1."
+          "text": "Next, restore the b ancestor to node 1."
         },
         {
           "key": "49-impact",
@@ -4766,12 +4716,12 @@
         {
           "key": "50-code",
           "kind": "code",
-          "text": "So we add subtree 7 (size 2) to node 1, its nearest same-letter ancestor."
+          "text": "So, add subtree 7 (size 2) to node 1, its nearest same-letter ancestor."
         },
         {
           "key": "50-impact",
           "kind": "impact",
-          "text": "Add subtree 7 (size 2) to node 1, its nearest same-letter ancestor."
+          "text": "Add subtree 7 size 2 to node 1, its nearest same-letter ancestor."
         },
         {
           "key": "51-reason",
@@ -4781,7 +4731,7 @@
         {
           "key": "51-code",
           "kind": "code",
-          "text": "So we leave node 3."
+          "text": "So, leave node 3."
         },
         {
           "key": "51-impact",
@@ -4796,12 +4746,12 @@
         {
           "key": "52-code",
           "kind": "code",
-          "text": "So we no earlier e ancestor; remove e from the path."
+          "text": "So, no earlier e ancestor; remove e from the path."
         },
         {
           "key": "52-impact",
           "kind": "impact",
-          "text": "No earlier e ancestor; remove e from the path."
+          "text": "No earlier e ancestor, remove e from the path."
         },
         {
           "key": "53-reason",
@@ -4811,12 +4761,12 @@
         {
           "key": "53-code",
           "kind": "code",
-          "text": "So we add subtree 3 (size 1) to node 1, its original parent."
+          "text": "So, add subtree 3 (size 1) to node 1, its original parent."
         },
         {
           "key": "53-impact",
           "kind": "impact",
-          "text": "Add subtree 3 (size 1) to node 1, its original parent."
+          "text": "Add subtree 3 size 1 to node 1, its original parent."
         },
         {
           "key": "54-reason",
@@ -4826,22 +4776,17 @@
         {
           "key": "54-code",
           "kind": "code",
-          "text": "So we enter node 4 (letter b)."
+          "text": "So, enter node 4 (letter b)."
         },
         {
           "key": "54-impact",
           "kind": "impact",
-          "text": "Enter node 4 (letter b)."
-        },
-        {
-          "key": "55-reason",
-          "kind": "reason",
-          "text": "Entering a node means its ancestors are the nodes already on the path. The latest same-letter entry is the candidate new parent, so we save it before overwriting."
+          "text": "Enter node 4 letter b."
         },
         {
           "key": "55-code",
           "kind": "code",
-          "text": "So we remember the previous b ancestor, node 1."
+          "text": "Next, remember the previous b ancestor, node 1."
         },
         {
           "key": "55-impact",
@@ -4856,7 +4801,7 @@
         {
           "key": "56-code",
           "kind": "code",
-          "text": "So we node 4 is now the latest b on this path."
+          "text": "So, node 4 is now the latest b on this path."
         },
         {
           "key": "56-impact",
@@ -4871,7 +4816,7 @@
         {
           "key": "57-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 4, so it runs after its subtree."
+          "text": "So, push the exit marker for node 4, so it runs after its subtree."
         },
         {
           "key": "57-impact",
@@ -4886,12 +4831,12 @@
         {
           "key": "58-code",
           "kind": "code",
-          "text": "So we node 4 is a leaf; nothing to push."
+          "text": "So, node 4 is a leaf; nothing to push."
         },
         {
           "key": "58-impact",
           "kind": "impact",
-          "text": "Node 4 is a leaf; nothing to push."
+          "text": "Node 4 is a leaf, nothing to push."
         },
         {
           "key": "59-reason",
@@ -4901,7 +4846,7 @@
         {
           "key": "59-code",
           "kind": "code",
-          "text": "So we leave node 4."
+          "text": "So, leave node 4."
         },
         {
           "key": "59-impact",
@@ -4909,14 +4854,9 @@
           "text": "Leave node 4."
         },
         {
-          "key": "60-reason",
-          "kind": "reason",
-          "text": "Leaving a node removes its letter from the path, so siblings and later branches do not see it as an ancestor."
-        },
-        {
           "key": "60-code",
           "kind": "code",
-          "text": "So we restore the b ancestor to node 1."
+          "text": "Next, restore the b ancestor to node 1."
         },
         {
           "key": "60-impact",
@@ -4931,12 +4871,12 @@
         {
           "key": "61-code",
           "kind": "code",
-          "text": "So we add subtree 4 (size 1) to node 1, its nearest same-letter ancestor."
+          "text": "So, add subtree 4 (size 1) to node 1, its nearest same-letter ancestor."
         },
         {
           "key": "61-impact",
           "kind": "impact",
-          "text": "Add subtree 4 (size 1) to node 1, its nearest same-letter ancestor."
+          "text": "Add subtree 4 size 1 to node 1, its nearest same-letter ancestor."
         },
         {
           "key": "62-reason",
@@ -4946,12 +4886,12 @@
         {
           "key": "62-code",
           "kind": "code",
-          "text": "So we enter node 5 (letter c)."
+          "text": "So, enter node 5 (letter c)."
         },
         {
           "key": "62-impact",
           "kind": "impact",
-          "text": "Enter node 5 (letter c)."
+          "text": "Enter node 5 letter c."
         },
         {
           "key": "63-reason",
@@ -4961,7 +4901,7 @@
         {
           "key": "63-code",
           "kind": "code",
-          "text": "So we no ancestor with letter c yet."
+          "text": "So, no ancestor with letter c yet."
         },
         {
           "key": "63-impact",
@@ -4976,7 +4916,7 @@
         {
           "key": "64-code",
           "kind": "code",
-          "text": "So we node 5 is now the latest c on this path."
+          "text": "So, node 5 is now the latest c on this path."
         },
         {
           "key": "64-impact",
@@ -4991,7 +4931,7 @@
         {
           "key": "65-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 5, so it runs after its subtree."
+          "text": "So, push the exit marker for node 5, so it runs after its subtree."
         },
         {
           "key": "65-impact",
@@ -5006,7 +4946,7 @@
         {
           "key": "66-code",
           "kind": "code",
-          "text": "So we push children 6 to visit next."
+          "text": "So, push children 6 to visit next."
         },
         {
           "key": "66-impact",
@@ -5021,22 +4961,17 @@
         {
           "key": "67-code",
           "kind": "code",
-          "text": "So we enter node 6 (letter b)."
+          "text": "So, enter node 6 (letter b)."
         },
         {
           "key": "67-impact",
           "kind": "impact",
-          "text": "Enter node 6 (letter b)."
-        },
-        {
-          "key": "68-reason",
-          "kind": "reason",
-          "text": "Entering a node means its ancestors are the nodes already on the path. The latest same-letter entry is the candidate new parent, so we save it before overwriting."
+          "text": "Enter node 6 letter b."
         },
         {
           "key": "68-code",
           "kind": "code",
-          "text": "So we remember the previous b ancestor, node 1."
+          "text": "Next, remember the previous b ancestor, node 1."
         },
         {
           "key": "68-impact",
@@ -5051,7 +4986,7 @@
         {
           "key": "69-code",
           "kind": "code",
-          "text": "So we node 6 is now the latest b on this path."
+          "text": "So, node 6 is now the latest b on this path."
         },
         {
           "key": "69-impact",
@@ -5066,7 +5001,7 @@
         {
           "key": "70-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 6, so it runs after its subtree."
+          "text": "So, push the exit marker for node 6, so it runs after its subtree."
         },
         {
           "key": "70-impact",
@@ -5081,12 +5016,12 @@
         {
           "key": "71-code",
           "kind": "code",
-          "text": "So we node 6 is a leaf; nothing to push."
+          "text": "So, node 6 is a leaf; nothing to push."
         },
         {
           "key": "71-impact",
           "kind": "impact",
-          "text": "Node 6 is a leaf; nothing to push."
+          "text": "Node 6 is a leaf, nothing to push."
         },
         {
           "key": "72-reason",
@@ -5096,7 +5031,7 @@
         {
           "key": "72-code",
           "kind": "code",
-          "text": "So we leave node 6."
+          "text": "So, leave node 6."
         },
         {
           "key": "72-impact",
@@ -5104,14 +5039,9 @@
           "text": "Leave node 6."
         },
         {
-          "key": "73-reason",
-          "kind": "reason",
-          "text": "Leaving a node removes its letter from the path, so siblings and later branches do not see it as an ancestor."
-        },
-        {
           "key": "73-code",
           "kind": "code",
-          "text": "So we restore the b ancestor to node 1."
+          "text": "Next, restore the b ancestor to node 1."
         },
         {
           "key": "73-impact",
@@ -5126,12 +5056,12 @@
         {
           "key": "74-code",
           "kind": "code",
-          "text": "So we add subtree 6 (size 1) to node 1, its nearest same-letter ancestor."
+          "text": "So, add subtree 6 (size 1) to node 1, its nearest same-letter ancestor."
         },
         {
           "key": "74-impact",
           "kind": "impact",
-          "text": "Add subtree 6 (size 1) to node 1, its nearest same-letter ancestor."
+          "text": "Add subtree 6 size 1 to node 1, its nearest same-letter ancestor."
         },
         {
           "key": "75-reason",
@@ -5141,7 +5071,7 @@
         {
           "key": "75-code",
           "kind": "code",
-          "text": "So we leave node 5."
+          "text": "So, leave node 5."
         },
         {
           "key": "75-impact",
@@ -5156,12 +5086,12 @@
         {
           "key": "76-code",
           "kind": "code",
-          "text": "So we no earlier c ancestor; remove c from the path."
+          "text": "So, no earlier c ancestor; remove c from the path."
         },
         {
           "key": "76-impact",
           "kind": "impact",
-          "text": "No earlier c ancestor; remove c from the path."
+          "text": "No earlier c ancestor, remove c from the path."
         },
         {
           "key": "77-reason",
@@ -5171,12 +5101,12 @@
         {
           "key": "77-code",
           "kind": "code",
-          "text": "So we add subtree 5 (size 1) to node 1, its original parent."
+          "text": "So, add subtree 5 (size 1) to node 1, its original parent."
         },
         {
           "key": "77-impact",
           "kind": "impact",
-          "text": "Add subtree 5 (size 1) to node 1, its original parent."
+          "text": "Add subtree 5 size 1 to node 1, its original parent."
         },
         {
           "key": "78-reason",
@@ -5186,7 +5116,7 @@
         {
           "key": "78-code",
           "kind": "code",
-          "text": "So we leave node 1."
+          "text": "So, leave node 1."
         },
         {
           "key": "78-impact",
@@ -5201,12 +5131,12 @@
         {
           "key": "79-code",
           "kind": "code",
-          "text": "So we no earlier b ancestor; remove b from the path."
+          "text": "So, no earlier b ancestor; remove b from the path."
         },
         {
           "key": "79-impact",
           "kind": "impact",
-          "text": "No earlier b ancestor; remove b from the path."
+          "text": "No earlier b ancestor, remove b from the path."
         },
         {
           "key": "80-reason",
@@ -5216,12 +5146,12 @@
         {
           "key": "80-code",
           "kind": "code",
-          "text": "So we add subtree 1 (size 8) to node 0, its original parent."
+          "text": "So, add subtree 1 (size 8) to node 0, its original parent."
         },
         {
           "key": "80-impact",
           "kind": "impact",
-          "text": "Add subtree 1 (size 8) to node 0, its original parent."
+          "text": "Add subtree 1 size 8 to node 0, its original parent."
         },
         {
           "key": "81-reason",
@@ -5231,22 +5161,17 @@
         {
           "key": "81-code",
           "kind": "code",
-          "text": "So we enter node 9 (letter e)."
+          "text": "So, enter node 9 (letter e)."
         },
         {
           "key": "81-impact",
           "kind": "impact",
-          "text": "Enter node 9 (letter e)."
-        },
-        {
-          "key": "82-reason",
-          "kind": "reason",
-          "text": "Entering a node means its ancestors are the nodes already on the path. The latest same-letter entry is the candidate new parent, so we save it before overwriting."
+          "text": "Enter node 9 letter e."
         },
         {
           "key": "82-code",
           "kind": "code",
-          "text": "So we no ancestor with letter e yet."
+          "text": "Next, no ancestor with letter e yet."
         },
         {
           "key": "82-impact",
@@ -5261,7 +5186,7 @@
         {
           "key": "83-code",
           "kind": "code",
-          "text": "So we node 9 is now the latest e on this path."
+          "text": "So, node 9 is now the latest e on this path."
         },
         {
           "key": "83-impact",
@@ -5276,7 +5201,7 @@
         {
           "key": "84-code",
           "kind": "code",
-          "text": "So we push the exit marker for node 9, so it runs after its subtree."
+          "text": "So, push the exit marker for node 9, so it runs after its subtree."
         },
         {
           "key": "84-impact",
@@ -5291,12 +5216,12 @@
         {
           "key": "85-code",
           "kind": "code",
-          "text": "So we node 9 is a leaf; nothing to push."
+          "text": "So, node 9 is a leaf; nothing to push."
         },
         {
           "key": "85-impact",
           "kind": "impact",
-          "text": "Node 9 is a leaf; nothing to push."
+          "text": "Node 9 is a leaf, nothing to push."
         },
         {
           "key": "86-reason",
@@ -5306,7 +5231,7 @@
         {
           "key": "86-code",
           "kind": "code",
-          "text": "So we leave node 9."
+          "text": "So, leave node 9."
         },
         {
           "key": "86-impact",
@@ -5314,19 +5239,14 @@
           "text": "Leave node 9."
         },
         {
-          "key": "87-reason",
-          "kind": "reason",
-          "text": "Leaving a node removes its letter from the path, so siblings and later branches do not see it as an ancestor."
-        },
-        {
           "key": "87-code",
           "kind": "code",
-          "text": "So we no earlier e ancestor; remove e from the path."
+          "text": "Next, no earlier e ancestor; remove e from the path."
         },
         {
           "key": "87-impact",
           "kind": "impact",
-          "text": "No earlier e ancestor; remove e from the path."
+          "text": "No earlier e ancestor, remove e from the path."
         },
         {
           "key": "88-reason",
@@ -5336,12 +5256,12 @@
         {
           "key": "88-code",
           "kind": "code",
-          "text": "So we add subtree 9 (size 1) to node 0, its original parent."
+          "text": "So, add subtree 9 (size 1) to node 0, its original parent."
         },
         {
           "key": "88-impact",
           "kind": "impact",
-          "text": "Add subtree 9 (size 1) to node 0, its original parent."
+          "text": "Add subtree 9 size 1 to node 0, its original parent."
         },
         {
           "key": "89-reason",
@@ -5351,7 +5271,7 @@
         {
           "key": "89-code",
           "kind": "code",
-          "text": "So we leave node 0."
+          "text": "So, leave node 0."
         },
         {
           "key": "89-impact",
@@ -5366,12 +5286,12 @@
         {
           "key": "90-code",
           "kind": "code",
-          "text": "So we no earlier a ancestor; remove a from the path."
+          "text": "So, no earlier a ancestor; remove a from the path."
         },
         {
           "key": "90-impact",
           "kind": "impact",
-          "text": "No earlier a ancestor; remove a from the path."
+          "text": "No earlier a ancestor, remove a from the path."
         },
         {
           "key": "91-reason",
@@ -5381,12 +5301,12 @@
         {
           "key": "91-code",
           "kind": "code",
-          "text": "So we subtree sizes: [10, 8, 1, 1, 1, 1, 1, 2, 1, 1]."
+          "text": "So, subtree sizes: [10, 8, 1, 1, 1, 1, 1, 2, 1, 1]."
         },
         {
           "key": "91-impact",
           "kind": "impact",
-          "text": "Subtree sizes: [10, 8, 1, 1, 1, 1, 1, 2, 1, 1]."
+          "text": "Subtree sizes: 10, 8, 1, 1, 1, 1, 1, 2, 1 and 1."
         }
       ]
     }

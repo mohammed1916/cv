@@ -14,7 +14,7 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start."
+          "text": "So, start."
         },
         {
           "key": "0-impact",
@@ -29,12 +29,12 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "So, right."
         },
         {
           "key": "1-impact",
           "kind": "impact",
-          "text": "Extend the window to index 0 (value 1)."
+          "text": "Extend the window to index 0 value 1."
         },
         {
           "key": "2-reason",
@@ -44,57 +44,42 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "So, best."
         },
         {
           "key": "2-impact",
           "kind": "impact",
-          "text": "Window [0, 0] has length 1; best is 1."
-        },
-        {
-          "key": "3-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 0 has length 1, best is 1."
         },
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "3-impact",
           "kind": "impact",
-          "text": "Extend the window to index 1 (value 1)."
-        },
-        {
-          "key": "4-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 1 value 1."
         },
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "4-impact",
           "kind": "impact",
-          "text": "Window [0, 1] has length 2; best is 2."
-        },
-        {
-          "key": "5-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 1 has length 2, best is 2."
         },
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "5-impact",
           "kind": "impact",
-          "text": "Extend the window to index 2 (value 0)."
+          "text": "Extend the window to index 2 value 0."
         },
         {
           "key": "6-reason",
@@ -104,7 +89,7 @@
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we zero."
+          "text": "So, zero."
         },
         {
           "key": "6-impact",
@@ -112,104 +97,69 @@
           "text": "That value is 0, so the window now holds 1 zeros."
         },
         {
-          "key": "7-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
-        },
-        {
           "key": "7-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "7-impact",
           "kind": "impact",
-          "text": "Window [0, 2] has length 3; best is 3."
-        },
-        {
-          "key": "8-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 2 has length 3, best is 3."
         },
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "8-impact",
           "kind": "impact",
-          "text": "Extend the window to index 3 (value 1)."
-        },
-        {
-          "key": "9-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 3 value 1."
         },
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "9-impact",
           "kind": "impact",
-          "text": "Window [0, 3] has length 4; best is 4."
-        },
-        {
-          "key": "10-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 3 has length 4, best is 4."
         },
         {
           "key": "10-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "10-impact",
           "kind": "impact",
-          "text": "Extend the window to index 4 (value 1)."
-        },
-        {
-          "key": "11-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 4 value 1."
         },
         {
           "key": "11-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "11-impact",
           "kind": "impact",
-          "text": "Window [0, 4] has length 5; best is 5."
-        },
-        {
-          "key": "12-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 4 has length 5, best is 5."
         },
         {
           "key": "12-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "12-impact",
           "kind": "impact",
-          "text": "Extend the window to index 5 (value 0)."
-        },
-        {
-          "key": "13-reason",
-          "kind": "reason",
-          "text": "This value is a zero. It uses up the one zero we are allowed to flip, so we count it."
+          "text": "Extend the window to index 5 value 0."
         },
         {
           "key": "13-code",
           "kind": "code",
-          "text": "So we zero."
+          "text": "Next, zero."
         },
         {
           "key": "13-impact",
@@ -224,7 +174,7 @@
         {
           "key": "14-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "So, shrink."
         },
         {
           "key": "14-impact",
@@ -232,14 +182,9 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "15-reason",
-          "kind": "reason",
-          "text": "The window now has two zeros. It is no longer valid, so the left edge moves forward until one zero is left inside."
-        },
-        {
           "key": "15-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "Again, shrink."
         },
         {
           "key": "15-impact",
@@ -247,14 +192,9 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "16-reason",
-          "kind": "reason",
-          "text": "The window now has two zeros. It is no longer valid, so the left edge moves forward until one zero is left inside."
-        },
-        {
           "key": "16-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "Again, shrink."
         },
         {
           "key": "16-impact",
@@ -262,49 +202,34 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "17-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
-        },
-        {
           "key": "17-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "17-impact",
           "kind": "impact",
-          "text": "Window [3, 5] has length 3; best is 5."
-        },
-        {
-          "key": "18-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 3 and 5 has length 3, best is 5."
         },
         {
           "key": "18-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "18-impact",
           "kind": "impact",
-          "text": "Extend the window to index 6 (value 1)."
-        },
-        {
-          "key": "19-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 6 value 1."
         },
         {
           "key": "19-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "19-impact",
           "kind": "impact",
-          "text": "Window [3, 6] has length 4; best is 5."
+          "text": "Window 3 and 6 has length 4, best is 5."
         },
         {
           "key": "20-reason",
@@ -314,7 +239,7 @@
         {
           "key": "20-code",
           "kind": "code",
-          "text": "So we done."
+          "text": "So, done."
         },
         {
           "key": "20-impact",
@@ -336,7 +261,7 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start."
+          "text": "So, start."
         },
         {
           "key": "0-impact",
@@ -351,12 +276,12 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "So, right."
         },
         {
           "key": "1-impact",
           "kind": "impact",
-          "text": "Extend the window to index 0 (value 0)."
+          "text": "Extend the window to index 0 value 0."
         },
         {
           "key": "2-reason",
@@ -366,7 +291,7 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we zero."
+          "text": "So, zero."
         },
         {
           "key": "2-impact",
@@ -381,37 +306,27 @@
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "So, best."
         },
         {
           "key": "3-impact",
           "kind": "impact",
-          "text": "Window [0, 0] has length 1; best is 1."
-        },
-        {
-          "key": "4-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 0 has length 1, best is 1."
         },
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "4-impact",
           "kind": "impact",
-          "text": "Extend the window to index 1 (value 0)."
-        },
-        {
-          "key": "5-reason",
-          "kind": "reason",
-          "text": "This value is a zero. It uses up the one zero we are allowed to flip, so we count it."
+          "text": "Extend the window to index 1 value 0."
         },
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we zero."
+          "text": "Next, zero."
         },
         {
           "key": "5-impact",
@@ -426,7 +341,7 @@
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "So, shrink."
         },
         {
           "key": "6-impact",
@@ -434,44 +349,29 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "7-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
-        },
-        {
           "key": "7-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "7-impact",
           "kind": "impact",
-          "text": "Window [1, 1] has length 1; best is 1."
-        },
-        {
-          "key": "8-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 1 and 1 has length 1, best is 1."
         },
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "8-impact",
           "kind": "impact",
-          "text": "Extend the window to index 2 (value 0)."
-        },
-        {
-          "key": "9-reason",
-          "kind": "reason",
-          "text": "This value is a zero. It uses up the one zero we are allowed to flip, so we count it."
+          "text": "Extend the window to index 2 value 0."
         },
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we zero."
+          "text": "Next, zero."
         },
         {
           "key": "9-impact",
@@ -479,14 +379,9 @@
           "text": "That value is 0, so the window now holds 2 zeros."
         },
         {
-          "key": "10-reason",
-          "kind": "reason",
-          "text": "The window now has two zeros. It is no longer valid, so the left edge moves forward until one zero is left inside."
-        },
-        {
           "key": "10-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "Next, shrink."
         },
         {
           "key": "10-impact",
@@ -494,19 +389,14 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "11-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
-        },
-        {
           "key": "11-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "11-impact",
           "kind": "impact",
-          "text": "Window [2, 2] has length 1; best is 1."
+          "text": "Window 2 and 2 has length 1, best is 1."
         },
         {
           "key": "12-reason",
@@ -516,7 +406,7 @@
         {
           "key": "12-code",
           "kind": "code",
-          "text": "So we done."
+          "text": "So, done."
         },
         {
           "key": "12-impact",
@@ -538,7 +428,7 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start."
+          "text": "So, start."
         },
         {
           "key": "0-impact",
@@ -553,12 +443,12 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "So, right."
         },
         {
           "key": "1-impact",
           "kind": "impact",
-          "text": "Extend the window to index 0 (value 1)."
+          "text": "Extend the window to index 0 value 1."
         },
         {
           "key": "2-reason",
@@ -568,102 +458,72 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "So, best."
         },
         {
           "key": "2-impact",
           "kind": "impact",
-          "text": "Window [0, 0] has length 1; best is 1."
-        },
-        {
-          "key": "3-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 0 has length 1, best is 1."
         },
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "3-impact",
           "kind": "impact",
-          "text": "Extend the window to index 1 (value 1)."
-        },
-        {
-          "key": "4-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 1 value 1."
         },
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "4-impact",
           "kind": "impact",
-          "text": "Window [0, 1] has length 2; best is 2."
-        },
-        {
-          "key": "5-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 1 has length 2, best is 2."
         },
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "5-impact",
           "kind": "impact",
-          "text": "Extend the window to index 2 (value 1)."
-        },
-        {
-          "key": "6-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 2 value 1."
         },
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "6-impact",
           "kind": "impact",
-          "text": "Window [0, 2] has length 3; best is 3."
-        },
-        {
-          "key": "7-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 2 has length 3, best is 3."
         },
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "7-impact",
           "kind": "impact",
-          "text": "Extend the window to index 3 (value 1)."
-        },
-        {
-          "key": "8-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 3 value 1."
         },
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "8-impact",
           "kind": "impact",
-          "text": "Window [0, 3] has length 4; best is 4."
+          "text": "Window 0 and 3 has length 4, best is 4."
         },
         {
           "key": "9-reason",
@@ -673,7 +533,7 @@
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we done."
+          "text": "So, done."
         },
         {
           "key": "9-impact",
@@ -695,7 +555,7 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start."
+          "text": "So, start."
         },
         {
           "key": "0-impact",
@@ -710,12 +570,12 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "So, right."
         },
         {
           "key": "1-impact",
           "kind": "impact",
-          "text": "Extend the window to index 0 (value 1)."
+          "text": "Extend the window to index 0 value 1."
         },
         {
           "key": "2-reason",
@@ -725,57 +585,42 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "So, best."
         },
         {
           "key": "2-impact",
           "kind": "impact",
-          "text": "Window [0, 0] has length 1; best is 1."
-        },
-        {
-          "key": "3-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 0 has length 1, best is 1."
         },
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "3-impact",
           "kind": "impact",
-          "text": "Extend the window to index 1 (value 1)."
-        },
-        {
-          "key": "4-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 1 value 1."
         },
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "4-impact",
           "kind": "impact",
-          "text": "Window [0, 1] has length 2; best is 2."
-        },
-        {
-          "key": "5-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 1 has length 2, best is 2."
         },
         {
           "key": "5-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "5-impact",
           "kind": "impact",
-          "text": "Extend the window to index 2 (value 0)."
+          "text": "Extend the window to index 2 value 0."
         },
         {
           "key": "6-reason",
@@ -785,7 +630,7 @@
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we zero."
+          "text": "So, zero."
         },
         {
           "key": "6-impact",
@@ -793,134 +638,89 @@
           "text": "That value is 0, so the window now holds 1 zeros."
         },
         {
-          "key": "7-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
-        },
-        {
           "key": "7-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "7-impact",
           "kind": "impact",
-          "text": "Window [0, 2] has length 3; best is 3."
-        },
-        {
-          "key": "8-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 2 has length 3, best is 3."
         },
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "8-impact",
           "kind": "impact",
-          "text": "Extend the window to index 3 (value 1)."
-        },
-        {
-          "key": "9-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 3 value 1."
         },
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "9-impact",
           "kind": "impact",
-          "text": "Window [0, 3] has length 4; best is 4."
-        },
-        {
-          "key": "10-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 3 has length 4, best is 4."
         },
         {
           "key": "10-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "10-impact",
           "kind": "impact",
-          "text": "Extend the window to index 4 (value 1)."
-        },
-        {
-          "key": "11-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 4 value 1."
         },
         {
           "key": "11-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "11-impact",
           "kind": "impact",
-          "text": "Window [0, 4] has length 5; best is 5."
-        },
-        {
-          "key": "12-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 4 has length 5, best is 5."
         },
         {
           "key": "12-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "12-impact",
           "kind": "impact",
-          "text": "Extend the window to index 5 (value 1)."
-        },
-        {
-          "key": "13-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 5 value 1."
         },
         {
           "key": "13-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "13-impact",
           "kind": "impact",
-          "text": "Window [0, 5] has length 6; best is 6."
-        },
-        {
-          "key": "14-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 5 has length 6, best is 6."
         },
         {
           "key": "14-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "14-impact",
           "kind": "impact",
-          "text": "Extend the window to index 6 (value 0)."
-        },
-        {
-          "key": "15-reason",
-          "kind": "reason",
-          "text": "This value is a zero. It uses up the one zero we are allowed to flip, so we count it."
+          "text": "Extend the window to index 6 value 0."
         },
         {
           "key": "15-code",
           "kind": "code",
-          "text": "So we zero."
+          "text": "Next, zero."
         },
         {
           "key": "15-impact",
@@ -935,7 +735,7 @@
         {
           "key": "16-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "So, shrink."
         },
         {
           "key": "16-impact",
@@ -943,14 +743,9 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "17-reason",
-          "kind": "reason",
-          "text": "The window now has two zeros. It is no longer valid, so the left edge moves forward until one zero is left inside."
-        },
-        {
           "key": "17-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "Again, shrink."
         },
         {
           "key": "17-impact",
@@ -958,14 +753,9 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "18-reason",
-          "kind": "reason",
-          "text": "The window now has two zeros. It is no longer valid, so the left edge moves forward until one zero is left inside."
-        },
-        {
           "key": "18-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "Again, shrink."
         },
         {
           "key": "18-impact",
@@ -973,49 +763,34 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "19-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
-        },
-        {
           "key": "19-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "19-impact",
           "kind": "impact",
-          "text": "Window [3, 6] has length 4; best is 6."
-        },
-        {
-          "key": "20-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 3 and 6 has length 4, best is 6."
         },
         {
           "key": "20-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "20-impact",
           "kind": "impact",
-          "text": "Extend the window to index 7 (value 1)."
-        },
-        {
-          "key": "21-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 7 value 1."
         },
         {
           "key": "21-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "21-impact",
           "kind": "impact",
-          "text": "Window [3, 7] has length 5; best is 6."
+          "text": "Window 3 and 7 has length 5, best is 6."
         },
         {
           "key": "22-reason",
@@ -1025,7 +800,7 @@
         {
           "key": "22-code",
           "kind": "code",
-          "text": "So we done."
+          "text": "So, done."
         },
         {
           "key": "22-impact",
@@ -1047,7 +822,7 @@
         {
           "key": "0-code",
           "kind": "code",
-          "text": "So we start."
+          "text": "So, start."
         },
         {
           "key": "0-impact",
@@ -1062,12 +837,12 @@
         {
           "key": "1-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "So, right."
         },
         {
           "key": "1-impact",
           "kind": "impact",
-          "text": "Extend the window to index 0 (value 1)."
+          "text": "Extend the window to index 0 value 1."
         },
         {
           "key": "2-reason",
@@ -1077,27 +852,22 @@
         {
           "key": "2-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "So, best."
         },
         {
           "key": "2-impact",
           "kind": "impact",
-          "text": "Window [0, 0] has length 1; best is 1."
-        },
-        {
-          "key": "3-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 0 has length 1, best is 1."
         },
         {
           "key": "3-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "3-impact",
           "kind": "impact",
-          "text": "Extend the window to index 1 (value 0)."
+          "text": "Extend the window to index 1 value 0."
         },
         {
           "key": "4-reason",
@@ -1107,7 +877,7 @@
         {
           "key": "4-code",
           "kind": "code",
-          "text": "So we zero."
+          "text": "So, zero."
         },
         {
           "key": "4-impact",
@@ -1115,134 +885,89 @@
           "text": "That value is 0, so the window now holds 1 zeros."
         },
         {
-          "key": "5-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
-        },
-        {
           "key": "5-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "5-impact",
           "kind": "impact",
-          "text": "Window [0, 1] has length 2; best is 2."
-        },
-        {
-          "key": "6-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 1 has length 2, best is 2."
         },
         {
           "key": "6-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "6-impact",
           "kind": "impact",
-          "text": "Extend the window to index 2 (value 1)."
-        },
-        {
-          "key": "7-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 2 value 1."
         },
         {
           "key": "7-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "7-impact",
           "kind": "impact",
-          "text": "Window [0, 2] has length 3; best is 3."
-        },
-        {
-          "key": "8-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 2 has length 3, best is 3."
         },
         {
           "key": "8-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "8-impact",
           "kind": "impact",
-          "text": "Extend the window to index 3 (value 1)."
-        },
-        {
-          "key": "9-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 3 value 1."
         },
         {
           "key": "9-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "9-impact",
           "kind": "impact",
-          "text": "Window [0, 3] has length 4; best is 4."
-        },
-        {
-          "key": "10-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 3 has length 4, best is 4."
         },
         {
           "key": "10-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "10-impact",
           "kind": "impact",
-          "text": "Extend the window to index 4 (value 1)."
-        },
-        {
-          "key": "11-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 4 value 1."
         },
         {
           "key": "11-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "11-impact",
           "kind": "impact",
-          "text": "Window [0, 4] has length 5; best is 5."
-        },
-        {
-          "key": "12-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 0 and 4 has length 5, best is 5."
         },
         {
           "key": "12-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "12-impact",
           "kind": "impact",
-          "text": "Extend the window to index 5 (value 0)."
-        },
-        {
-          "key": "13-reason",
-          "kind": "reason",
-          "text": "This value is a zero. It uses up the one zero we are allowed to flip, so we count it."
+          "text": "Extend the window to index 5 value 0."
         },
         {
           "key": "13-code",
           "kind": "code",
-          "text": "So we zero."
+          "text": "Next, zero."
         },
         {
           "key": "13-impact",
@@ -1257,7 +982,7 @@
         {
           "key": "14-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "So, shrink."
         },
         {
           "key": "14-impact",
@@ -1265,14 +990,9 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "15-reason",
-          "kind": "reason",
-          "text": "The window now has two zeros. It is no longer valid, so the left edge moves forward until one zero is left inside."
-        },
-        {
           "key": "15-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "Again, shrink."
         },
         {
           "key": "15-impact",
@@ -1280,74 +1000,49 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "16-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
-        },
-        {
           "key": "16-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "16-impact",
           "kind": "impact",
-          "text": "Window [2, 5] has length 4; best is 5."
-        },
-        {
-          "key": "17-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 2 and 5 has length 4, best is 5."
         },
         {
           "key": "17-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "17-impact",
           "kind": "impact",
-          "text": "Extend the window to index 6 (value 1)."
-        },
-        {
-          "key": "18-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 6 value 1."
         },
         {
           "key": "18-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "18-impact",
           "kind": "impact",
-          "text": "Window [2, 6] has length 5; best is 5."
-        },
-        {
-          "key": "19-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 2 and 6 has length 5, best is 5."
         },
         {
           "key": "19-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "19-impact",
           "kind": "impact",
-          "text": "Extend the window to index 7 (value 0)."
-        },
-        {
-          "key": "20-reason",
-          "kind": "reason",
-          "text": "This value is a zero. It uses up the one zero we are allowed to flip, so we count it."
+          "text": "Extend the window to index 7 value 0."
         },
         {
           "key": "20-code",
           "kind": "code",
-          "text": "So we zero."
+          "text": "Next, zero."
         },
         {
           "key": "20-impact",
@@ -1355,14 +1050,9 @@
           "text": "That value is 0, so the window now holds 2 zeros."
         },
         {
-          "key": "21-reason",
-          "kind": "reason",
-          "text": "The window now has two zeros. It is no longer valid, so the left edge moves forward until one zero is left inside."
-        },
-        {
           "key": "21-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "Next, shrink."
         },
         {
           "key": "21-impact",
@@ -1370,14 +1060,9 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "22-reason",
-          "kind": "reason",
-          "text": "The window now has two zeros. It is no longer valid, so the left edge moves forward until one zero is left inside."
-        },
-        {
           "key": "22-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "Again, shrink."
         },
         {
           "key": "22-impact",
@@ -1385,14 +1070,9 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "23-reason",
-          "kind": "reason",
-          "text": "The window now has two zeros. It is no longer valid, so the left edge moves forward until one zero is left inside."
-        },
-        {
           "key": "23-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "Again, shrink."
         },
         {
           "key": "23-impact",
@@ -1400,14 +1080,9 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "24-reason",
-          "kind": "reason",
-          "text": "The window now has two zeros. It is no longer valid, so the left edge moves forward until one zero is left inside."
-        },
-        {
           "key": "24-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "Again, shrink."
         },
         {
           "key": "24-impact",
@@ -1415,44 +1090,29 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "25-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
-        },
-        {
           "key": "25-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "25-impact",
           "kind": "impact",
-          "text": "Window [6, 7] has length 2; best is 5."
-        },
-        {
-          "key": "26-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 6 and 7 has length 2, best is 5."
         },
         {
           "key": "26-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "26-impact",
           "kind": "impact",
-          "text": "Extend the window to index 8 (value 0)."
-        },
-        {
-          "key": "27-reason",
-          "kind": "reason",
-          "text": "This value is a zero. It uses up the one zero we are allowed to flip, so we count it."
+          "text": "Extend the window to index 8 value 0."
         },
         {
           "key": "27-code",
           "kind": "code",
-          "text": "So we zero."
+          "text": "Next, zero."
         },
         {
           "key": "27-impact",
@@ -1460,14 +1120,9 @@
           "text": "That value is 0, so the window now holds 2 zeros."
         },
         {
-          "key": "28-reason",
-          "kind": "reason",
-          "text": "The window now has two zeros. It is no longer valid, so the left edge moves forward until one zero is left inside."
-        },
-        {
           "key": "28-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "Next, shrink."
         },
         {
           "key": "28-impact",
@@ -1475,14 +1130,9 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "29-reason",
-          "kind": "reason",
-          "text": "The window now has two zeros. It is no longer valid, so the left edge moves forward until one zero is left inside."
-        },
-        {
           "key": "29-code",
           "kind": "code",
-          "text": "So we shrink."
+          "text": "Again, shrink."
         },
         {
           "key": "29-impact",
@@ -1490,109 +1140,74 @@
           "text": "2 zeros is too many, so move the left edge."
         },
         {
-          "key": "30-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
-        },
-        {
           "key": "30-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "30-impact",
           "kind": "impact",
-          "text": "Window [8, 8] has length 1; best is 5."
-        },
-        {
-          "key": "31-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 8 and 8 has length 1, best is 5."
         },
         {
           "key": "31-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "31-impact",
           "kind": "impact",
-          "text": "Extend the window to index 9 (value 1)."
-        },
-        {
-          "key": "32-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 9 value 1."
         },
         {
           "key": "32-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "32-impact",
           "kind": "impact",
-          "text": "Window [8, 9] has length 2; best is 5."
-        },
-        {
-          "key": "33-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 8 and 9 has length 2, best is 5."
         },
         {
           "key": "33-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "33-impact",
           "kind": "impact",
-          "text": "Extend the window to index 10 (value 1)."
-        },
-        {
-          "key": "34-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 10 value 1."
         },
         {
           "key": "34-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "34-impact",
           "kind": "impact",
-          "text": "Window [8, 10] has length 3; best is 5."
-        },
-        {
-          "key": "35-reason",
-          "kind": "reason",
-          "text": "Now the right edge moves one step forward. Adding a value can only make the window longer, so we check whether the window is still valid."
+          "text": "Window 8 and 10 has length 3, best is 5."
         },
         {
           "key": "35-code",
           "kind": "code",
-          "text": "So we right."
+          "text": "Next, right."
         },
         {
           "key": "35-impact",
           "kind": "impact",
-          "text": "Extend the window to index 11 (value 1)."
-        },
-        {
-          "key": "36-reason",
-          "kind": "reason",
-          "text": "The window is valid now. Its length is a candidate for the answer, so we keep the larger of the two."
+          "text": "Extend the window to index 11 value 1."
         },
         {
           "key": "36-code",
           "kind": "code",
-          "text": "So we best."
+          "text": "Next, best."
         },
         {
           "key": "36-impact",
           "kind": "impact",
-          "text": "Window [8, 11] has length 4; best is 5."
+          "text": "Window 8 and 11 has length 4, best is 5."
         },
         {
           "key": "37-reason",
@@ -1602,7 +1217,7 @@
         {
           "key": "37-code",
           "kind": "code",
-          "text": "So we done."
+          "text": "So, done."
         },
         {
           "key": "37-impact",
