@@ -2,6 +2,14 @@ import { useMemo, useRef } from 'react';
 import AlgorithmWorkspace from './AlgorithmWorkspace';
 import CompareStrip, { compareSentence } from './CompareStrip';
 
+// The opening card: the question in plain words and the intuition behind the method.
+function IdeaCard({ definition }) {
+  return <div className="idea-card">
+    {definition.question && <p><strong>Question.</strong> {definition.question}</p>}
+    {definition.intuition && <p><strong>Intuition.</strong> {definition.intuition}</p>}
+  </div>;
+}
+
 // Step-by-step for a problem whose normal scene is already built: the scene is reused unchanged as one
 // adaptive visual. Frames may carry two optional fields that deepen the explanation:
 //   why:     the reason this step happens, introduced before the step's effect (spoken once per reason)
@@ -14,6 +22,12 @@ export default function StepModeWorkspace({ definition, renderVisual, ...rest })
     const phaseReasons = new Map((definition.phases || []).map(phase => [phase.id, phase.description]));
     return {
       visuals: [{
+        id: 'idea',
+        title: 'Idea',
+        active: ({ run, step }) => step === run?.frames?.[0],
+        select: ({ step }) => (step ? { idea: 1 } : {}),
+        render: () => <IdeaCard definition={definition} />,
+      }, {
         id: 'scene',
         title: 'Algorithm state',
         active: () => true,
@@ -27,7 +41,12 @@ export default function StepModeWorkspace({ definition, renderVisual, ...rest })
         render: ({ step }) => step?.compare ? <CompareStrip compare={step.compare} /> : null,
       }],
       // Reason: the frame's own `why`, else the phase description. Spoken: the comparison sentence when there is one.
-      tutorial: ({ step }) => {
+      tutorial: ({ run, step }) => {
+        // The first beat opens with the idea and its intuition, before any step is shown.
+        if (step === run?.frames?.[0] && (definition.intuition || definition.question)) {
+          const idea = definition.intuition || definition.question;
+          return { reason: idea, reasonKey: 'intro', title: 'The idea', action: idea, spoken: { reason: idea, impact: step.message || '' } };
+        }
         const reason = step.why || phaseReasons.get(step.phase) || '';
         const message = step.compare ? compareSentence(step.compare) : (step.message || step.phase || '');
         return { reason, reasonKey: step.why ? `why:${step.why}` : step.phase, title: step.phase ?? '', action: message,
