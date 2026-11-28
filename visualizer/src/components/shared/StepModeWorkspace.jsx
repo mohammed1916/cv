@@ -18,9 +18,17 @@ export default function StepModeWorkspace({ definition, renderVisual, ...rest })
         select: ({ step }) => ({ phase: step?.phase ?? null, activeLine: step?.activeLine ?? null }),
         render: ({ run, step }) => latestRender.current({ run, step }),
       }],
-      tutorial: ({ step }) => ({ reason: reasons.get(step.phase) ?? '', reasonKey: step.phase }),
+      // Each step speaks its own message; the phase description is the reason, spoken once per phase.
+      tutorial: ({ step }) => {
+        const reason = reasons.get(step.phase) ?? '';
+        const message = step.message || step.phase || '';
+        return { reason, reasonKey: step.phase, title: step.phase ?? '', action: message,
+          spoken: { reason, impact: message } };
+      },
     };
   }, [definition]);
-  return <AlgorithmWorkspace {...rest} definition={definition} renderVisual={renderVisual}
+  // Narration uses the shared speech path (and recorded clips when present), keyed by problem number like 1606's route id.
+  return <AlgorithmWorkspace narration={rest.narration ?? (definition.number ? String(definition.number) : undefined)}
+    {...rest} definition={definition} renderVisual={renderVisual}
     visuals={stepMode.visuals} tutorial={stepMode.tutorial} />;
 }
