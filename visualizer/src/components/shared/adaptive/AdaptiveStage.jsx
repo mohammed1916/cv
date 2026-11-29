@@ -1,6 +1,7 @@
 import {motion,useReducedMotion} from 'framer-motion';
 import {useLayoutEffect, useRef, useState} from 'react';
 import {planTransfer,planVisuals} from './planner.js';
+import {STEP_TWEEN} from '../CompareStrip.jsx';
 import './adaptive.css';
 
 export function TrackedValues({data,previousData={},focusKeys=[],changedKeys=[],reads=[],focused=false,format=String}) {
@@ -9,7 +10,7 @@ export function TrackedValues({data,previousData={},focusKeys=[],changedKeys=[],
   return <div className="adaptive-values">{keys.map(key=>{
     const removed=!Object.hasOwn(data,key);
     const visible=!focused || !focusKeys.length || focusKeys.includes(key);
-    return <motion.div layout={!reduced} key={key} hidden={!visible} data-adaptive-item={key} data-read={focused && reads.includes(key)} data-changed={focused && changedKeys.includes(key)} data-removed={removed}>
+    return <motion.div layout={!reduced} transition={{duration:STEP_TWEEN}} key={key} hidden={!visible} data-adaptive-item={key} data-read={focused && reads.includes(key)} data-changed={focused && changedKeys.includes(key)} data-removed={removed}>
       <small>{key}</small><strong>{removed ? 'removed' : format(data[key])}</strong>
       {focused && changedKeys.includes(key) && Object.hasOwn(previousData,key) && <small>was {format(previousData[key])}</small>}
     </motion.div>;
@@ -59,7 +60,7 @@ function TransferOverlay({transfer, root, reduced}) {
     <defs><marker id="adaptive-transfer-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" /></marker></defs>
     <line x1={points.x1} y1={points.y1} x2={points.x2} y2={points.y2} markerEnd="url(#adaptive-transfer-arrow)" />
     {!reduced && <motion.circle key={`${transfer.operation}:${transfer.item}`} r="5"
-      initial={{cx:points.x1,cy:points.y1,opacity:1}} animate={{cx:points.x2,cy:points.y2,opacity:0}} transition={{duration:.8,ease:'easeInOut'}} />}
+      initial={{cx:points.x1,cy:points.y1,opacity:1}} animate={{cx:points.x2,cy:points.y2,opacity:0}} transition={{duration:STEP_TWEEN*2,ease:'easeInOut'}} />}
   </svg>;
 }
 
@@ -87,7 +88,7 @@ export default function AdaptiveStage({visuals,run,step,previousStep,mode,beat,d
       return <motion.section key={visual.id} layout={!reduced} className="adaptive-region" data-visual-id={visual.id}
         aria-hidden={!visible} inert={!visible} initial={false}
         animate={{opacity:visible?1:0,height:visible?'auto':0,marginBottom:visible?16:0}}
-        transition={{duration:reduced?0:.32}} style={{overflow:'hidden',pointerEvents:visible?'auto':'none'}}>
+        transition={{duration:reduced?0:STEP_TWEEN}} style={{overflow:'hidden',pointerEvents:visible?'auto':'none'}}>
         <h3>{visual.title || visual.id}</h3>
         {visual.render ? visual.render(props) : <TrackedValues {...props} />}
       </motion.section>;

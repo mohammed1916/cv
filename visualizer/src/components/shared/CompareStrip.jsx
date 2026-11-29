@@ -1,6 +1,11 @@
 // Shared comparison view for step-by-step mode. A frame that compares two values carries
 //   compare: { left: {label, value}, right: {label, value}, op: '<' | '<=' | '>' | '>=' | '=' | '≠', verdict }
 // The strip shows both values side by side and the outcome, so the learner sees what is compared and why it matters.
+// Numeric values tween from their previous reading to the new one; other values change in place.
+import { useEffect, useRef, useState } from 'react';
+import { animate, useReducedMotion } from 'framer-motion';
+
+export const STEP_TWEEN = 0.3; // seconds; the one duration shared by every step transition
 const OPS = { '<': 'is less than', '<=': 'is at most', '>': 'is more than', '>=': 'is at least', '=': 'equals', '≠': 'differs from' };
 
 export function compareSentence({ left, right, op, verdict }) {
@@ -9,13 +14,30 @@ export function compareSentence({ left, right, op, verdict }) {
   return verdict ? `${head} ${verdict}` : head;
 }
 
+function TweenValue({ value }) {
+  const reduced = useReducedMotion();
+  const num = typeof value === 'number' && Number.isFinite(value) ? value : null;
+  const [shown, setShown] = useState(num);
+  const previous = useRef(num);
+  useEffect(() => {
+    const from = previous.current;
+    previous.current = num;
+    if (num === null || from === null || reduced || from === num) { setShown(num); return; }
+    const controls = animate(from, num, { duration: STEP_TWEEN, ease: 'easeOut', onUpdate: v => setShown(v) });
+    return () => controls.stop();
+  }, [num, reduced]);
+  // Render the exact value when not tweening, so the final reading is never rounded away.
+  const text = num === null || reduced || shown === null ? String(value) : Number.isInteger(num) ? String(Math.round(shown)) : shown.toFixed(2);
+  return <strong>{text}</strong>;
+}
+
 export default function CompareStrip({ compare }) {
   const { left, right, op, verdict } = compare;
   return <figure className="compare-strip" aria-label="Comparison">
     <div className="compare-strip__sides">
-      <span className="compare-strip__side compare-strip__side--left"><small>{left.label}</small><strong>{String(left.value)}</strong></span>
+      <span className="compare-strip__side compare-strip__side--left"><small>{left.label}</small><TweenValue value={left.value} /></span>
       <span className="compare-strip__op" aria-hidden="true">{op}</span>
-      <span className="compare-strip__side compare-strip__side--right"><small>{right.label}</small><strong>{String(right.value)}</strong></span>
+      <span className="compare-strip__side compare-strip__side--right"><small>{right.label}</small><TweenValue value={right.value} /></span>
     </div>
     {verdict && <figcaption className="compare-strip__verdict">{verdict}</figcaption>}
     <style>{`
@@ -25,7 +47,7 @@ export default function CompareStrip({ compare }) {
       .compare-strip__side--left{background:#bae6fd}
       .compare-strip__side--right{background:#fde68a}
       .compare-strip__side small{font-size:11px;font-weight:700;color:#334155}
-      .compare-strip__side strong{font-family:ui-monospace,monospace;font-size:16px}
+      .compare-strip__side strong{font-family:ui-monospace,monospace;font-size:16px;font-variant-numeric:tabular-nums}
       .compare-strip__op{font-size:20px;font-weight:800}
       .compare-strip__verdict{font-size:13px;line-height:1.4;text-align:center}
     `}</style>
