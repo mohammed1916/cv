@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { StoryGuideContext } from './shared/StoryGuideContext';
 import './ProblemNotes.css';
 
 // One "Problem" section per page. A visualizer publishes its goal, question and approaches; every page shows them
@@ -22,6 +23,8 @@ export default function ProblemNotes({ problem: problemProp, panel = false }) {
   const context = useContext(NotesContext);
   const problem = problemProp ?? context?.problem;
   const notes = context?.notes ?? null;
+  const guide = useContext(StoryGuideContext);
+  const edgeCases = guide?.edgeCases ?? [];
   if (!problem) return null;
   if (!panel && notes?.hosted) return null;
   const ref = useRef(null);
@@ -55,6 +58,10 @@ export default function ProblemNotes({ problem: problemProp, panel = false }) {
         <thead><tr><th>Approach</th><th>Intuition</th><th>Time</th><th>Space</th></tr></thead>
         <tbody>{notes.approaches.map(row => <tr key={row.name}><td>{row.name}</td><td>{row.intuition}</td><td>{row.time}</td><td>{row.space}</td></tr>)}</tbody>
       </table> : null}
+    </section>}
+    {edgeCases.length > 0 && <section className="problem-notes__section" aria-label="Edge cases">
+      <h3>Edge cases</h3>
+      <ul>{edgeCases.map(item => <li key={item}>{item}</li>)}</ul>
     </section>}
     {notes?.story && <section className="problem-notes__section" aria-label="Story">
       <h3>Story</h3>
