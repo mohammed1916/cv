@@ -63,7 +63,7 @@ export function buildTrace(accounts) {
     emails: [...emails], parent: [...parent], owner: [...owner], groups: [], pair: null, highlighted: [], ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 2, message: `There are ${emails.length} distinct emails, and each starts in its own set.` })
+  snap({ why: 'Each email starts alone, so every set is its own group before any account is read.', phase: 'init', activeLine: 2, message: `There are ${emails.length} distinct emails, and each starts in its own set.` })
 
   for (const [, first, ...rest] of accounts) {
     for (const email of rest) {
@@ -71,14 +71,14 @@ export function buildTrace(accounts) {
       const b = indexOf.get(email)
       const ra = find(a)
       const rb = find(b)
-      snap({ phase: 'pair', activeLine: 4, pair: [first, email], highlighted: [first, email],
+      snap({ why: 'Emails from one account must end in one set, so check whether their roots already match.', phase: 'pair', activeLine: 4, pair: [first, email], highlighted: [first, email], compare: { left: { label: `Root of ${first}`, value: emails[ra] }, right: { label: `Root of ${email}`, value: emails[rb] }, op: ra !== rb ? '≠' : '=', verdict: ra !== rb ? 'Different sets, so join them.' : 'Same set, so nothing to do.' },
         message: `Compare ${first} with ${email}. Their set roots are ${emails[ra]} and ${emails[rb]}.` })
       if (ra !== rb) {
         parent[rb] = ra
-        snap({ phase: 'union', activeLine: 5, pair: [first, email], highlighted: [first, email],
+        snap({ why: 'Attaching one root under the other joins the two sets into one group.', phase: 'union', activeLine: 5, pair: [first, email], highlighted: [first, email],
           message: `The two sets are different, so attach the set of ${email} under ${emails[ra]}.` })
       } else {
-        snap({ phase: 'same', activeLine: 5, pair: [first, email], highlighted: [first, email],
+        snap({ why: 'The emails already share a root, so joining them again would change nothing.', phase: 'same', activeLine: 5, pair: [first, email], highlighted: [first, email],
           message: `${first} and ${email} are already in one set, so nothing changes.` })
       }
     }
@@ -92,11 +92,11 @@ export function buildTrace(accounts) {
     const root = emails[find(i)]
     if (!collected.has(root)) collected.set(root, [])
     collected.get(root).push(email)
-    snap({ phase: 'collect', activeLine: 6, pair: null, highlighted: [email],
+    snap({ why: 'Each email joins the list of its final root, so every group is gathered.', phase: 'collect', activeLine: 6, pair: null, highlighted: [email],
       groups: [...collected.values()].map(list => [...list]),
       message: `${email} belongs to the group whose root is ${root}.` })
   })
-  snap({ phase: 'done', activeLine: 7, pair: null, highlighted: [], groups: groupsOf(),
+  snap({ why: 'All emails are gathered into groups, so each group can be output with its owner.', phase: 'done', activeLine: 7, pair: null, highlighted: [], groups: groupsOf(),
     message: `${result.length} merged account${result.length === 1 ? '' : 's'}.` })
   return { input: accounts, result, frames }
 }
