@@ -52,7 +52,7 @@ export function buildTrace({ n, edges }) {
     graph[u].push(v)
     graph[v].push(u)
   })
-  frames.push(snapshot({ phase: 'init', activeLine: 3, message: `Adjacency lists built for ${n} nodes and ${edges.length} edges.` }))
+  frames.push(snapshot({ phase: 'init', activeLine: 3, message: `The graph is built: ${n} nodes and ${edges.length} edges, each stored in both directions.` }))
 
   for (let start = 0; start < n; start += 1) {
     if (visited.has(start)) continue
@@ -68,7 +68,7 @@ export function buildTrace({ n, edges }) {
       componentOf[node] = components
       for (const neighbour of graph[node]) if (!visited.has(neighbour)) stack.push(neighbour)
       frames.push(snapshot({ phase: 'traverse', activeLine: 11, activeNode: node, stack: [...stack],
-        message: `Visit ${node}: mark it as component ${components}; its unvisited neighbours wait on the stack.` }))
+        message: `Visit node ${node} and mark it as part of component ${components}. Its unvisited neighbours wait on the stack.` }))
     }
   }
 

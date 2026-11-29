@@ -36,7 +36,7 @@ export function buildTrace(edges) {
   const find = x => { while (parent[x] !== x) x = parent[x]; return x }
 
   snap({ phase: 'init', edge: null, index: -1, roots: null, redundant: null, activeLine: 2,
-    message: `Start with ${n} nodes labelled 1..${n}; every node is its own root.` })
+    message: `Start with ${n} nodes numbered 1 to ${n}. Each node is its own root.` })
 
   let answer = []
   for (let index = 0; index < n; index++) {
@@ -44,18 +44,18 @@ export function buildTrace(edges) {
     const ru = find(u)
     const rv = find(v)
     snap({ phase: 'check', edge: [u, v], index, roots: [ru, rv], redundant: null, activeLine: 4,
-      message: `Edge [${u}, ${v}]: root of ${u} is ${ru}, root of ${v} is ${rv}.` })
+      message: `Check edge ${u} and ${v}: the root of ${u} is ${ru}, and the root of ${v} is ${rv}.` })
     if (ru === rv) {
       answer = [u, v]
       snap({ phase: 'done', edge: [u, v], index, roots: [ru, rv], redundant: [u, v], activeLine: 5,
-        message: `Same root ${ru}: [${u}, ${v}] closes a cycle. It is the redundant edge.` })
+        message: `Both ends share root ${ru}, so edge ${u} and ${v} closes a cycle. It is the redundant edge.` })
       return { input: edges, result: answer, frames }
     }
     if (rank[ru] < rank[rv]) parent[ru] = rv
     else if (rank[ru] > rank[rv]) parent[rv] = ru
     else { parent[rv] = ru; rank[ru] += 1 }
     snap({ phase: 'union', edge: [u, v], index, roots: [ru, rv], redundant: null, activeLine: 6,
-      message: `Union [${u}, ${v}]: different roots ${ru} and ${rv}, so join the sets.` })
+      message: `Edge ${u} and ${v} have different roots, ${ru} and ${rv}, so join their sets.` })
   }
 
   // Unreachable under the official constraints (n edges on n nodes always contain a cycle).

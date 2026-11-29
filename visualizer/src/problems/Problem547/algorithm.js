@@ -72,18 +72,18 @@ export function buildTrace(matrix) {
     if (parent[x] !== x) {
       const before = parent[x]
       parent[x] = find(parent[x])
-      if (before !== parent[x]) push({ phase: 'find', activeLine: 5, pair: [x], message: `Compress: city ${x} now points at root ${parent[x]}.` })
+      if (before !== parent[x]) push({ phase: 'find', activeLine: 5, pair: [x], message: `Shorten the path: city ${x} now points straight at root ${parent[x]}.` })
     }
     return parent[x]
   }
 
-  push({ phase: 'init', activeLine: 3, message: `${n} cities, each its own province. Provinces: ${n}.` })
+  push({ phase: 'init', activeLine: 3, message: `${n} cities start as ${n} separate provinces, each city being its own root.` })
 
   for (let i = 0; i < n; i++) {
     for (let j = i + 1; j < n; j++) {
-      push({ phase: 'scan', activeLine: 8, pair: [i, j], message: `Check isConnected[${i}][${j}].` })
+      push({ phase: 'scan', activeLine: 8, pair: [i, j], message: `Check whether cities ${i} and ${j} are directly connected.` })
       if (matrix[i][j] !== 1) {
-        push({ phase: 'skip', activeLine: 9, pair: [i, j], message: `isConnected[${i}][${j}] = 0, so cities ${i} and ${j} are not linked directly.` })
+        push({ phase: 'skip', activeLine: 9, pair: [i, j], message: `Cities ${i} and ${j} are not directly connected, so there is nothing to merge.` })
         continue
       }
       const rootI = find(i)
@@ -94,7 +94,7 @@ export function buildTrace(matrix) {
         continue
       }
       parent[rootI] = rootJ
-      push({ phase: 'union', activeLine: 11, pair: [i, j], roots: [rootI, rootJ], message: `Attach root ${rootI} under root ${rootJ}. Provinces now ${countRoots()}.` })
+      push({ phase: 'union', activeLine: 11, pair: [i, j], roots: [rootI, rootJ], message: `Join the two groups by attaching root ${rootI} under root ${rootJ}. Provinces now ${countRoots()}.` })
     }
   }
 

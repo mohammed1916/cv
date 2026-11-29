@@ -60,17 +60,17 @@ export function buildTrace(parsed) {
     graph.get(from).push([to, weight])
   }
 
-  push({ phase: 'init', activeLine: 2, message: 'Start with an empty adjacency map.' })
+  push({ phase: 'init', activeLine: 2, message: 'Start with an empty graph that has no variables yet.' })
   equations.forEach(([a, b], index) => {
     const value = values[index]
     addEdge(a, b, value)
     addEdge(b, a, 1 / value)
-    push({ phase: 'build_edge', activeLine: 4, edge: { from: a, to: b, value }, message: `${a}/${b} = ${value}: add ${a}→${b} (${value}) and ${b}→${a} (${fmt(1 / value)}).` })
+    push({ phase: 'build_edge', activeLine: 4, edge: { from: a, to: b, value }, message: `${a} divided by ${b} equals ${value}. Add an edge from ${a} to ${b} with weight ${value}, and from ${b} to ${a} with weight ${fmt(1 / value)}.` })
   })
 
   queries.forEach(([num, den], qi) => {
     const query = { index: qi, num, den }
-    push({ phase: 'query_start', activeLine: 6, query, message: `Query ${num} / ${den}.` })
+    push({ phase: 'query_start', activeLine: 6, query, message: `Query: what is ${num} divided by ${den}?` })
     if (!graph.has(num) || !graph.has(den)) {
       results.push(-1)
       const missing = graph.has(num) ? den : num
@@ -88,13 +88,13 @@ export function buildTrace(parsed) {
       }
       stack.push(node)
       visited.add(node)
-      push({ phase: 'dfs_visit', activeLine: 12, query, stack: [...stack], visited: [...visited], acc, message: `Visit ${node}; running product ${fmt(acc)}.` })
+      push({ phase: 'dfs_visit', activeLine: 12, query, stack: [...stack], visited: [...visited], acc, message: `Visit ${node}. The running product so far is ${fmt(acc)}.` })
       for (const [next, weight] of graph.get(node)) {
         if (visited.has(next)) {
           push({ phase: 'dfs_skip', activeLine: 14, query, stack: [...stack], visited: [...visited], acc, edge: { from: node, to: next, value: weight }, message: `${next} is already visited, so skip it.` })
           continue
         }
-        push({ phase: 'dfs_edge', activeLine: 15, query, stack: [...stack], visited: [...visited], acc: acc * weight, edge: { from: node, to: next, value: weight }, message: `Follow ${node}→${next} (${fmt(weight)}): product ${fmt(acc * weight)}.` })
+        push({ phase: 'dfs_edge', activeLine: 15, query, stack: [...stack], visited: [...visited], acc: acc * weight, edge: { from: node, to: next, value: weight }, message: `Follow the edge from ${node} to ${next}, with weight ${fmt(weight)}. The product becomes ${fmt(acc * weight)}.` })
         const found = dfs(next, acc * weight)
         if (found > 0) return found
       }
@@ -105,7 +105,7 @@ export function buildTrace(parsed) {
 
     const answer = dfs(num, 1)
     results.push(answer)
-    push({ phase: 'query_end', activeLine: 8, query, acc: answer, visited: [...visited], message: `Query ${num} / ${den} = ${fmt(answer)}.` })
+    push({ phase: 'query_end', activeLine: 8, query, acc: answer, visited: [...visited], message: `${num} divided by ${den} gives ${fmt(answer)}. Store this result.` })
   })
 
   push({ phase: 'done', activeLine: 9, message: `All queries answered: [${results.map(fmt).join(', ')}].` })

@@ -56,17 +56,17 @@ export function buildTrace(parsed) {
     snap('found', 2, 'Start equals end, so 0 mutations are needed.', { result: 0 })
     return { input: parsed, result: 0, frames }
   }
-  snap('start', 3, `Put the ${bankSet.size} distinct bank genes into a set and queue ${start} with 0 steps.`)
+  snap('start', 3, `Store the ${bankSet.size} distinct bank genes in a set for fast lookup. Queue ${start} with 0 mutations.`)
 
   while (head < pending.length) {
     const { gene, steps } = pending[head++]
-    snap('dequeue', 5, `Dequeue ${gene} at ${steps} steps.`, { current: gene })
+    snap('dequeue', 5, `Take ${gene} from the front of the queue. It is ${steps} mutations from the start.`, { current: gene })
     for (let index = 0; index < gene.length; index++) {
       for (const letter of BASES) {
         if (letter === gene[index]) continue
         const next = gene.slice(0, index) + letter + gene.slice(index + 1)
         const candidate = { index, letter, gene: next }
-        snap('mutate', 7, `Change position ${index + 1} of ${gene} to ${letter}: ${next}.`, { current: gene, candidate })
+        snap('mutate', 7, `Change position ${index + 1} of ${gene} to ${letter}, giving ${next}.`, { current: gene, candidate })
         if (!bankSet.has(next) || visitedSet.has(next)) {
           const outcome = bankSet.has(next) ? 'visited' : 'not-in-bank'
           snap('mutate', 8, bankSet.has(next) ? `${next} was already visited, so skip it.` : `${next} is not in the bank, so skip it.`,
@@ -74,20 +74,20 @@ export function buildTrace(parsed) {
           continue
         }
         if (next === end) {
-          snap('found', 9, `${next} is the end gene: ${steps + 1} mutations.`,
+          snap('found', 9, `${next} is the end gene, reached after ${steps + 1} mutations.`,
             { current: gene, candidate: { ...candidate, outcome: 'found' }, outcome: 'found', result: steps + 1 })
           return { input: parsed, result: steps + 1, frames }
         }
         visitedSet.add(next)
         visited.push(next)
         pending.push({ gene: next, steps: steps + 1 })
-        snap('enqueue', 10, `${next} is an unseen bank gene: enqueue it at ${steps + 1} steps.`,
+        snap('enqueue', 10, `${next} is a bank gene we have not seen. Queue it at ${steps + 1} mutations.`,
           { current: gene, candidate, outcome: 'enqueued' })
       }
     }
   }
 
-  snap('fail', 11, 'The queue is empty before the end gene is reached: the answer is -1.', { result: -1 })
+  snap('fail', 11, 'The queue ran out before reaching the end gene, so there is no path. The answer is -1.', { result: -1 })
   return { input: parsed, result: -1, frames }
 }
 
