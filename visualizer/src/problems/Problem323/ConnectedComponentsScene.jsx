@@ -50,6 +50,14 @@ export default function ConnectedComponentsScene({ run, step }) {
       .ccc-chip{padding:3px 8px;border:1px solid var(--border);border-radius:4px;font:600 12px monospace;background:rgba(148,163,184,.1)}
       .ccc-empty{color:var(--text-muted);font-style:italic}
       .ccc-count{margin:0}
+      .ccc-scene{min-width:0;max-width:100%}
+      .ccc-chip{max-width:100%;overflow-wrap:anywhere}
+      @media (max-width:420px){
+        .ccc-scene{gap:8px;font-size:12px}
+        .ccc-svg{max-width:100%}
+        .ccc-legend,.ccc-stack{gap:4px}
+        .ccc-chip{padding:2px 6px}
+      }
     `}</style>
   </div>
 }

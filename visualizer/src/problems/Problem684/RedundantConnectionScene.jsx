@@ -48,6 +48,17 @@ export default function RedundantConnectionScene({ run, step }) {
       .rc-node--touched{border:2px solid #0ea5e9;background:#e0f2fe;color:#0f172a;}
       .rc-node b{color:#0b7db0;font-size:12px}
       .rc-result{margin:0;padding:10px;border-radius:8px;background:#fee2e2;color:#991b1b;font-weight:700;border:1px solid #fecaca}
+      .rc-scene{min-width:0;max-width:100%}
+      .rc-edge{max-width:100%;overflow-wrap:anywhere}
+      .rc-text,.rc-result{overflow-wrap:anywhere}
+      .rc-node{min-width:0;overflow-wrap:anywhere}
+      @media (max-width:420px){
+        .rc-scene{gap:10px}
+        .rc-grid{grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:4px}
+        .rc-node{padding:6px}
+        .rc-edges{gap:4px}
+        .rc-edge{padding:4px 6px;font-size:11px}
+      }
     `}</style>
   </div>
 }

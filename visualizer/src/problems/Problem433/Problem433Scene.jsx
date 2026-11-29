@@ -62,6 +62,18 @@ export default function GeneMutationScene({ run, step }) {
       .gm-outcome--visited,.gm-outcome--not-in-bank{background:#fee2e2;color:#991b1b}
       .gm-answer{margin:6px 0 0;font-size:12px;font-weight:700;color:#15803d}
       .gm-empty{color:var(--text-muted);font-size:12px}
+      .gm-scene{min-width:0;max-width:100%}
+      .gm-row{flex-wrap:wrap;min-width:0}
+      .gm-strip{max-width:100%;overflow-x:auto}
+      .gm-chip{max-width:100%;overflow-wrap:anywhere}
+      @media (max-width:420px){
+        .gm-scene{gap:10px}
+        .gm-row{gap:4px 8px}
+        .gm-row>span:first-child{min-width:0;width:100%}
+        .gm-strip b{padding:1px 3px;font-size:12px}
+        .gm-bank,.gm-queue{gap:3px}
+        .gm-chip{padding:2px 5px;font-size:10px}
+      }
     `}</style>
   </div>
 }

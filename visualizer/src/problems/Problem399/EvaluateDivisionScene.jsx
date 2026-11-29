@@ -75,6 +75,16 @@ export default function EvaluateDivisionScene({ run, step }) {
       .de-swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
       .de-swatch--num{background:#fde68a;color:#0f172a;}.de-swatch--den{background:#c4b5fd;color:#0f172a;}.de-swatch--path{background:#bae6fd;color:#0f172a;}.de-swatch--visited{background:#e2e8f0;color:#0f172a;}
       .de-state{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+      .de-scene{min-width:0;max-width:100%}
+      .de-state span,.de-legend span{overflow-wrap:anywhere;max-width:100%}
+      @media (max-width:420px){
+        .de-scene{gap:8px}
+        .de-scene svg{max-width:100%}
+        .de-name{font-size:10px}
+        .de-label{font-size:9px}
+        .de-legend{gap:6px;font-size:11px}
+        .de-state{gap:6px 10px;font-size:12px}
+      }
     `}</style>
   </div>
 }

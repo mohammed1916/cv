@@ -55,6 +55,17 @@ export default function NumberOfProvincesScene({ run, step }) {
         .np-count{font-size:13px}
         .np-count b{font-variant-numeric:tabular-nums}
         .np-final{color:#15803d}
+        .np-scene{min-width:0;max-width:100%}
+        .np-tile{max-width:100%;overflow-wrap:anywhere}
+        .np-matrix{width:100%;max-width:min(420px,100%)}
+        .np-cell{min-width:0;overflow:hidden}
+        @media (max-width:420px){
+          .np-scene{gap:10px}
+          .np-tiles{gap:4px}
+          .np-tile{padding:4px 6px;font-size:10px}
+          .np-matrix{gap:3px}
+          .np-cell{font-size:10px}
+        }
       `}</style>
     </div>
   )
