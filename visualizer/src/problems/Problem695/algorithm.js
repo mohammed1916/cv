@@ -37,7 +37,7 @@ export function buildTrace(grid) {
     ...fields, ids: Int16Array.from(ids), areas: [...areas], path: [...path], maxArea, islandId,
   })
 
-  snap({ phase: 'init', cell: null, activeLine: 2, message: `Start on a ${rows}x${cols} grid with maxArea = 0 and no visited cells.` })
+  snap({ phase: 'init', cell: null, activeLine: 2, message: `Start on a ${rows} by ${cols} grid. The largest island so far is zero, and no cell is visited yet.` })
 
   // Recursive DFS that mirrors the pseudocode; the path array shows the live recursion stack.
   function dfs(r, c) {
@@ -45,7 +45,7 @@ export function buildTrace(grid) {
     ids[r * cols + c] = islandId
     areas[islandId] += 1
     path = [...path, [r, c]]
-    snap({ phase: 'visit', cell: [r, c], activeLine: 10, message: `dfs(${r}, ${c}) marks land visited. Island ${islandId} area is now ${areas[islandId]}.` })
+    snap({ phase: 'visit', cell: [r, c], activeLine: 10, message: `The search marks row ${r}, column ${c} as visited and counts it toward island ${islandId}, which now has ${areas[islandId]} cells.` })
     const area = 1 + dfs(r + 1, c) + dfs(r - 1, c) + dfs(r, c + 1) + dfs(r, c - 1)
     path = path.slice(0, -1)
     return area
@@ -55,19 +55,19 @@ export function buildTrace(grid) {
     for (let c = 0; c < cols; c++) {
       const value = grid[r][c]
       const unvisited = ids[r * cols + c] === -1
-      const verdict = value === 0 ? 'water, skip.' : unvisited ? 'unvisited land.' : 'already visited, skip.'
-      snap({ phase: 'scan', cell: [r, c], activeLine: 4, message: `Check (${r}, ${c}): value ${value}, ${verdict}` })
+      const verdict = value === 0 ? 'It is water, so skip it.' : unvisited ? 'It is unvisited land, so it starts a new island.' : 'It was already visited, so skip it.'
+      snap({ phase: 'scan', cell: [r, c], activeLine: 4, message: `Check row ${r}, column ${c}. ${verdict}` })
       if (value === 1 && unvisited) {
         islandId = areas.length
         areas.push(0)
-        snap({ phase: 'start', cell: [r, c], activeLine: 5, message: `New island ${islandId} starts at (${r}, ${c}). Call dfs.` })
+        snap({ phase: 'start', cell: [r, c], activeLine: 5, message: `A new island ${islandId} starts at row ${r}, column ${c}, so the search begins there.` })
         const area = dfs(r, c)
         maxArea = Math.max(maxArea, area)
-        snap({ phase: 'record', cell: [r, c], activeLine: 6, message: `Island ${islandId} has area ${area}. maxArea = ${maxArea}.` })
+        snap({ phase: 'record', cell: [r, c], activeLine: 6, message: `Island ${islandId} is complete with area ${area}. The largest area so far is ${maxArea}.` })
       }
     }
   }
-  snap({ phase: 'done', cell: null, activeLine: 7, message: `Scan finished. Maximum island area is ${maxArea}.` })
+  snap({ phase: 'done', cell: null, activeLine: 7, message: `Every cell has been checked. The largest island has area ${maxArea}.` })
   return { input: grid, result: maxArea, frames }
 }
 

@@ -63,7 +63,7 @@ export function buildTrace(accounts) {
     emails: [...emails], parent: [...parent], owner: [...owner], groups: [], pair: null, highlighted: [], ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 2, message: `${emails.length} distinct emails, each in its own set.` })
+  snap({ phase: 'init', activeLine: 2, message: `There are ${emails.length} distinct emails, and each starts in its own set.` })
 
   for (const [, first, ...rest] of accounts) {
     for (const email of rest) {
@@ -72,14 +72,14 @@ export function buildTrace(accounts) {
       const ra = find(a)
       const rb = find(b)
       snap({ phase: 'pair', activeLine: 4, pair: [first, email], highlighted: [first, email],
-        message: `Account pair: ${first} and ${email}. Roots ${emails[ra]} and ${emails[rb]}.` })
+        message: `Compare ${first} with ${email}. Their set roots are ${emails[ra]} and ${emails[rb]}.` })
       if (ra !== rb) {
         parent[rb] = ra
         snap({ phase: 'union', activeLine: 5, pair: [first, email], highlighted: [first, email],
-          message: `Join ${email} under ${emails[ra]}.` })
+          message: `The two sets are different, so attach the set of ${email} under ${emails[ra]}.` })
       } else {
         snap({ phase: 'same', activeLine: 5, pair: [first, email], highlighted: [first, email],
-          message: `${first} and ${email} are already in one set.` })
+          message: `${first} and ${email} are already in one set, so nothing changes.` })
       }
     }
   }
@@ -94,7 +94,7 @@ export function buildTrace(accounts) {
     collected.get(root).push(email)
     snap({ phase: 'collect', activeLine: 6, pair: null, highlighted: [email],
       groups: [...collected.values()].map(list => [...list]),
-      message: `${email} belongs to root ${root}.` })
+      message: `${email} belongs to the group whose root is ${root}.` })
   })
   snap({ phase: 'done', activeLine: 7, pair: null, highlighted: [], groups: groupsOf(),
     message: `${result.length} merged account${result.length === 1 ? '' : 's'}.` })
