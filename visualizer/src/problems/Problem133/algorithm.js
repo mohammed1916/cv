@@ -170,6 +170,25 @@ export function buildCloneGraphStory(input) {
 
   const frames = [];
 
+  // One sentence per step type: why the step happens.
+  const WHY = {
+    "start": "We begin at the root, because cloning walks outward from it.",
+    "check-null": "An empty input has no root, so we check for one first.",
+    "init-map": "A map from original to copy lets us reuse each copy instead of making it twice.",
+    "init-queue": "The queue holds nodes waiting for their neighbours to be checked, so the walk is breadth first.",
+    "clone-start": "The root needs a copy before any edge can point to it.",
+    "check-queue": "We keep going while some node is still waiting in the queue.",
+    "pop": "Take the oldest waiting node so its neighbours can be processed.",
+    "scan-neighbors": "A node with no neighbours adds no edges, so there is nothing more to copy here.",
+    "next-neighbor": "Each neighbour must be linked into the copy of the current node.",
+    "check-neighbor": "We check for an existing copy so no node is copied twice.",
+    "clone-node": "This neighbour has no copy yet, so we make one and record it.",
+    "enqueue": "The new copy's own neighbours still need exploring, so it joins the queue.",
+    "clone-edge": "The copy of the current node must point to the copy of this neighbour.",
+    "queue-empty": "Every reachable node has been visited, so the copy is complete.",
+    "done": "The root copy is the entry point to the whole new graph.",
+  };
+
   // Helper to snapshot a frame immutably
   function addFrame({
     activeLine,
@@ -184,6 +203,7 @@ export function buildCloneGraphStory(input) {
     activeCloneNode = null,
     activeEdge = null,
     highlightCloneEdge = null,
+    compare = null,
     result = undefined,
   }) {
     const clonesSnapshot = {};
@@ -208,6 +228,8 @@ export function buildCloneGraphStory(input) {
     frames.push({
       activeLine,
       phase,
+      why: WHY[phase] ?? null,
+      ...(compare ? { compare } : {}),
       explanation,
       message: message || explanation,
       queue: [...queue],
@@ -380,6 +402,12 @@ export function buildCloneGraphStory(input) {
       addFrame({
         activeLine: 9,
         phase: "check-neighbor",
+        compare: {
+          left: { label: `Copy of Node ${nbr} exists?`, value: notInClones ? "no" : "yes" },
+          right: { label: "Needed to make a new copy", value: "no" },
+          op: "=",
+          verdict: notInClones ? "No copy yet, so make one." : "Copy exists, so reuse it.",
+        },
         explanation: notInClones
           ? `Neighbor Node(${nbr}) is not in clones map yet. Needs instantiation.`
           : `Neighbor Node(${nbr}) is already in clones map (clones[${nbr}] exists).`,

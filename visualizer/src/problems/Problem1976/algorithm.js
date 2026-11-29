@@ -93,15 +93,17 @@ export function buildTrace({ n, roads }) {
     for (let x = 0; x < n; x++) if (!done[x] && dist[x] < Infinity && (u === -1 || dist[x] < dist[u])) u = x
     if (u === -1) break
     done[u] = true
-    frames.push({ phase: 'settle', activeLine: L('let u = -1'), pythonLine: P('u = -1'), message: `Settle intersection ${u}. Its shortest time is ${dist[u]}, reached by ${ways[u]} route(s).`, current: u, neighbour: null, settled: done.map((d, i) => (d ? i : -1)).filter(i => i >= 0), tags: snapshot() })
+    frames.push({ phase: 'settle', why: 'The closest unsettled intersection has its final time, so its roads can be used next.', activeLine: L('let u = -1'), pythonLine: P('u = -1'), message: `Settle intersection ${u}. Its shortest time is ${dist[u]}, reached by ${ways[u]} route(s).`, current: u, neighbour: null, settled: done.map((d, i) => (d ? i : -1)).filter(i => i >= 0), tags: snapshot() })
     for (const [v, w] of adj[u]) {
+      const route = dist[u] + w, old = dist[v]
       if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; ways[v] = ways[u] }
       else if (dist[u] + w === dist[v]) ways[v] = (ways[v] + ways[u]) % MOD
       const kind = dist[u] + w === dist[v] ? 'equal' : 'other'
-      frames.push({ phase: 'relax', activeLine: L('if (dist[u] + w < dist[v])'), pythonLine: P('if dist[u] + w < dist[v]'), message: `Road from ${u} to ${v} takes ${w}. The best time to ${v} is now ${dist[v]}, with ${ways[v]} route(s)${kind === 'equal' ? ', since a tie adds routes' : ''}.`, current: u, neighbour: v, settled: done.map((d, i) => (d ? i : -1)).filter(i => i >= 0), tags: snapshot() })
+      const verdict = route < old ? 'Shorter, so it replaces the best time and resets the count.' : route === old ? 'Ties the best time, so its routes are added.' : 'Longer, so it is ignored.'
+      frames.push({ phase: 'relax', why: 'Each road from a settled intersection may give a faster or equal way to its neighbour.', compare: { left: { label: `Route via ${u}`, value: route }, right: { label: `Best time to ${v}`, value: old === Infinity ? null : old }, op: route < old ? '<' : route === old ? '=' : '>', verdict }, activeLine: L('if (dist[u] + w < dist[v])'), pythonLine: P('if dist[u] + w < dist[v]'), message: `Road from ${u} to ${v} takes ${w}. The best time to ${v} is now ${dist[v]}, with ${ways[v]} route(s)${kind === 'equal' ? ', since a tie adds routes' : ''}.`, current: u, neighbour: v, settled: done.map((d, i) => (d ? i : -1)).filter(i => i >= 0), tags: snapshot() })
     }
   }
   const result = ways[n - 1]
-  frames.push({ phase: 'done', activeLine: L('return ways[n - 1]'), pythonLine: P('return ways[n - 1]'), message: `${result} shortest route(s) reach the last intersection, ${n - 1}.`, current: null, neighbour: null, settled: done.map((d, i) => (d ? i : -1)).filter(i => i >= 0), tags: snapshot(), result })
+  frames.push({ phase: 'done', why: 'Every intersection is settled, so the count at the last one is the answer.', activeLine: L('return ways[n - 1]'), pythonLine: P('return ways[n - 1]'), message: `${result} shortest route(s) reach the last intersection, ${n - 1}.`, current: null, neighbour: null, settled: done.map((d, i) => (d ? i : -1)).filter(i => i >= 0), tags: snapshot(), result })
   return { input: { n, roads }, result, frames }
 }

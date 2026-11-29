@@ -28,37 +28,37 @@ export function buildTrace(input) {
   const stack = [], finished = [], bridges = []
   let timer = 0
   const snap = extra => ({ disc: [...disc], low: [...low], stack: [...stack], finished: [...finished], bridges: bridges.map(b => [...b]), timer, ...extra })
-  const frames = [snap({ phase: 'start', activeLine: L('set timer to 0'), pythonLine: PY('timer = 0'), u: -1, v: -1, message: 'Start a depth-first search at node 0. disc is the visit time; low is the earliest time a node can reach back up the tree.' })]
+  const frames = [snap({ phase: 'start', why: 'A depth-first walk from node 0 visits every node, and disc and low record when each was reached.', activeLine: L('set timer to 0'), pythonLine: PY('timer = 0'), u: -1, v: -1, message: 'Start a depth-first search at node 0. disc is the visit time; low is the earliest time a node can reach back up the tree.' })]
   const visit = (u, parent) => {
     disc[u] = low[u] = timer++
     stack.push(u)
-    frames.push(snap({ phase: 'enter', activeLine: L('set disc[u]'), pythonLine: PY('disc[u] = low[u] = timer'), u, v: -1, message: `Visit node ${u}. Its disc and low both start at ${disc[u]}.` }))
+    frames.push(snap({ phase: 'enter', why: 'A new node gets a visit time, and its low starts equal to it since nothing is known yet.', activeLine: L('set disc[u]'), pythonLine: PY('disc[u] = low[u] = timer'), u, v: -1, message: `Visit node ${u}. Its disc and low both start at ${disc[u]}.` }))
     for (const v of graph[u]) {
       if (v === parent) {
-        frames.push(snap({ phase: 'parent', activeLine: L('if v is parent'), pythonLine: PY('if v == parent'), u, v, message: `Node ${v} is the parent of node ${u}, so skip that edge.` }))
+        frames.push(snap({ phase: 'parent', why: 'The edge we came in on is not a second route, so it must be skipped.', compare: { left: { label: `Neighbour ${v}`, value: v }, right: { label: `Parent of ${u}`, value: parent }, op: '=', verdict: 'It is the parent, so skip it.' }, activeLine: L('if v is parent'), pythonLine: PY('if v == parent'), u, v, message: `Node ${v} is the parent of node ${u}, so skip that edge.` }))
         continue
       }
       if (disc[v] === -1) {
-        frames.push(snap({ phase: 'descend', activeLine: L('call visit(v, u)'), pythonLine: PY('visit(v, u)'), u, v, message: `Node ${v} is unseen, so go down the tree edge from ${u} to ${v}.` }))
+        frames.push(snap({ phase: 'descend', why: 'An unseen neighbour is a tree edge, so the search must go down it to learn its low value.', compare: { left: { label: `Visit time of ${v}`, value: disc[v] }, right: { label: 'Unseen', value: -1 }, op: '=', verdict: 'Unseen, so go down this edge.' }, activeLine: L('call visit(v, u)'), pythonLine: PY('visit(v, u)'), u, v, message: `Node ${v} is unseen, so go down the tree edge from ${u} to ${v}.` }))
         visit(v, u)
         low[u] = Math.min(low[u], low[v])
-        frames.push(snap({ phase: 'return', activeLine: L('set low[u] to the smaller of low[u] and low[v]'), pythonLine: PY('low[u] = min(low[u], low[v])'), u, v, message: `Back at node ${u} from node ${v}. Its low becomes ${low[u]}.` }))
+        frames.push(snap({ phase: 'return', why: 'The child\'s low tells us how far back its subtree can reach, so we pass it up.', activeLine: L('set low[u] to the smaller of low[u] and low[v]'), pythonLine: PY('low[u] = min(low[u], low[v])'), u, v, message: `Back at node ${u} from node ${v}. Its low becomes ${low[u]}.` }))
         if (low[v] > disc[u]) {
           bridges.push([Math.min(u, v), Math.max(u, v)])
-          frames.push(snap({ phase: 'bridge', activeLine: L('if low[v] is greater'), pythonLine: PY('if low[v] > disc[u]'), u, v, message: `Node ${v}'s low is ${low[v]}, later than node ${u}'s disc of ${disc[u]}. Nothing below ${v} reaches ${u} or above, so this edge is a bridge.` }))
+          frames.push(snap({ phase: 'bridge', why: 'If the child cannot reach back above this node, removing the edge would disconnect it.', compare: { left: { label: `Low of ${v}`, value: low[v] }, right: { label: `Disc of ${u}`, value: disc[u] }, op: '>', verdict: 'Greater, so this edge is a bridge.' }, activeLine: L('if low[v] is greater'), pythonLine: PY('if low[v] > disc[u]'), u, v, message: `Node ${v}'s low is ${low[v]}, later than node ${u}'s disc of ${disc[u]}. Nothing below ${v} reaches ${u} or above, so this edge is a bridge.` }))
         }
       } else {
         low[u] = Math.min(low[u], disc[v])
-        frames.push(snap({ phase: 'back', activeLine: L('set low[u] to the smaller of low[u] and disc[v]'), pythonLine: PY('low[u] = min(low[u], disc[v])'), u, v, message: `Node ${v} was already visited, so the edge from ${u} to ${v} is a back edge. Node ${u}'s low becomes ${low[u]}.` }))
+        frames.push(snap({ phase: 'back', why: 'Reaching an already visited node gives a loop back, so it can lower low.', compare: { left: { label: `Visit time of ${v}`, value: disc[v] }, right: { label: 'Unseen', value: -1 }, op: '≠', verdict: 'Already visited, so it is a back edge.' }, activeLine: L('set low[u] to the smaller of low[u] and disc[v]'), pythonLine: PY('low[u] = min(low[u], disc[v])'), u, v, message: `Node ${v} was already visited, so the edge from ${u} to ${v} is a back edge. Node ${u}'s low becomes ${low[u]}.` }))
       }
     }
     stack.pop()
     finished.push(u)
-    frames.push(snap({ phase: 'finish', activeLine: L('for each neighbour'), pythonLine: PY('for v in graph[u]'), u, v: -1, message: `All neighbours of node ${u} are handled, so node ${u} is finished.` }))
+    frames.push(snap({ phase: 'finish', why: 'All neighbours are handled, so this node\'s subtree is complete and we step back.', activeLine: L('for each neighbour'), pythonLine: PY('for v in graph[u]'), u, v: -1, message: `All neighbours of node ${u} are handled, so node ${u} is finished.` }))
   }
   visit(0, -1)
   bridges.sort((x, y) => x[0] - y[0] || x[1] - y[1])
-  frames.push(snap({ phase: 'done', activeLine: L('return bridges'), pythonLine: PY('return sorted(bridges)'), u: -1, v: -1, message: `Bridges found: ${bridges.map(([a, b]) => `from ${a} to ${b}`).join(', ') || 'none'}.` }))
+  frames.push(snap({ phase: 'done', why: 'The search has covered the whole network, so every bridge found is final.', activeLine: L('return bridges'), pythonLine: PY('return sorted(bridges)'), u: -1, v: -1, message: `Bridges found: ${bridges.map(([a, b]) => `from ${a} to ${b}`).join(', ') || 'none'}.` }))
   return { input: { n, connections }, result: bridges.map(b => [...b]), frames }
 }
 
