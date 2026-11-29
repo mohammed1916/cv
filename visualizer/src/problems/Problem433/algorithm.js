@@ -14,6 +14,15 @@ export const phases = [
 
 // Official constraints (local statement cache, verified): genes are exactly 8 letters from
 // A, C, G, T, and the bank holds 0 to 10 genes.
+const WHY = {
+  start: 'Setting up the queue and bank set lets every later check be a quick lookup.',
+  dequeue: 'The queue is first-in first-out, so the oldest gene has the fewest mutations.',
+  mutate: 'Each one-letter change is a possible next gene, and it counts only if the bank holds it.',
+  enqueue: 'A new bank gene is queued once, one mutation further than its parent.',
+  found: 'The first time the end gene is produced, this is the fewest mutations possible.',
+  fail: 'Every reachable bank gene was tried, and the end gene never appeared.',
+}
+
 const GENE_PATTERN = /^[ACGT]{8}$/
 const MAX_BANK = 10
 
@@ -43,6 +52,7 @@ export function buildTrace(parsed) {
     phase,
     activeLine,
     message,
+    why: WHY[phase],
     current: null,
     candidate: null,
     outcome: null,
@@ -53,7 +63,9 @@ export function buildTrace(parsed) {
 
   snap('start', 1, `Find the fewest one-letter mutations from ${start} to ${end}.`)
   if (start === end) {
-    snap('found', 2, 'Start equals end, so 0 mutations are needed.', { result: 0 })
+    snap('found', 2, 'Start equals end, so 0 mutations are needed.', { result: 0,
+      why: 'The start and end genes are the same, so no mutation is needed.',
+      compare: { left: { label: 'Start gene', value: start }, right: { label: 'End gene', value: end }, op: '=', verdict: 'Same gene, so 0 mutations.' } })
     return { input: parsed, result: 0, frames }
   }
   snap('start', 3, `Store the ${bankSet.size} distinct bank genes in a set for fast lookup. Queue ${start} with 0 mutations.`)
@@ -75,7 +87,8 @@ export function buildTrace(parsed) {
         }
         if (next === end) {
           snap('found', 9, `${next} is the end gene, reached after ${steps + 1} mutations.`,
-            { current: gene, candidate: { ...candidate, outcome: 'found' }, outcome: 'found', result: steps + 1 })
+            { current: gene, candidate: { ...candidate, outcome: 'found' }, outcome: 'found', result: steps + 1,
+              compare: { left: { label: 'New gene', value: next }, right: { label: 'End gene', value: end }, op: '=', verdict: 'Matches the end, so we stop.' } })
           return { input: parsed, result: steps + 1, frames }
         }
         visitedSet.add(next)

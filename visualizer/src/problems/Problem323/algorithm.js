@@ -52,13 +52,13 @@ export function buildTrace({ n, edges }) {
     graph[u].push(v)
     graph[v].push(u)
   })
-  frames.push(snapshot({ phase: 'init', activeLine: 3, message: `The graph is built: ${n} nodes and ${edges.length} edges, each stored in both directions.` }))
+  frames.push(snapshot({ phase: 'init', activeLine: 3, why: 'Adjacency lists let the search reach each neighbour directly.', message: `The graph is built: ${n} nodes and ${edges.length} edges, each stored in both directions.` }))
 
   for (let start = 0; start < n; start += 1) {
     if (visited.has(start)) continue
     components += 1
     const stack = [start]
-    frames.push(snapshot({ phase: 'component', activeLine: 7, activeNode: start, stack: [...stack],
+    frames.push(snapshot({ phase: 'component', activeLine: 7, activeNode: start, stack: [...stack], why: 'The loop reached a node no earlier search visited, so it belongs to a new component.',
       message: `Node ${start} is unvisited, so it starts component ${components}.` }))
 
     while (stack.length > 0) {
@@ -67,12 +67,12 @@ export function buildTrace({ n, edges }) {
       visited.add(node)
       componentOf[node] = components
       for (const neighbour of graph[node]) if (!visited.has(neighbour)) stack.push(neighbour)
-      frames.push(snapshot({ phase: 'traverse', activeLine: 11, activeNode: node, stack: [...stack],
+      frames.push(snapshot({ phase: 'traverse', activeLine: 11, activeNode: node, stack: [...stack], why: 'Marking the node now means it is never handled twice, and its neighbours can wait.',
         message: `Visit node ${node} and mark it as part of component ${components}. Its unvisited neighbours wait on the stack.` }))
     }
   }
 
-  frames.push(snapshot({ phase: 'done', activeLine: 13, activeNode: null, stack: [],
+  frames.push(snapshot({ phase: 'done', activeLine: 13, activeNode: null, stack: [], why: 'Each new search pass started a new component, so the pass count is the answer.',
     message: `All nodes are visited. There ${components === 1 ? 'is 1 connected component' : `are ${components} connected components`}.` }))
   return { input: { n, edges }, result: components, frames }
 }

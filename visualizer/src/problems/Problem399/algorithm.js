@@ -83,23 +83,26 @@ export function buildTrace(parsed) {
     const visited = new Set()
     const dfs = (node, acc) => {
       if (node === den) {
-        push({ phase: 'dfs_end', activeLine: 11, query, stack: [...stack, node], visited: [...visited], acc, message: `Reached ${den} with product ${fmt(acc)}.` })
+        push({ phase: 'dfs_end', activeLine: 11, query, stack: [...stack, node], visited: [...visited], acc,
+          why: 'The search has reached the denominator, so the product along this path is the answer.',
+          compare: { left: { label: 'Current node', value: node }, right: { label: 'Denominator', value: den }, op: '=', verdict: 'Same variable, so this path ends here.' }, message: `Reached ${den} with product ${fmt(acc)}.` })
         return acc
       }
       stack.push(node)
       visited.add(node)
-      push({ phase: 'dfs_visit', activeLine: 12, query, stack: [...stack], visited: [...visited], acc, message: `Visit ${node}. The running product so far is ${fmt(acc)}.` })
+      push({ phase: 'dfs_visit', activeLine: 12, query, stack: [...stack], visited: [...visited], acc, why: 'Marking the variable visited stops the search from looping back through it.', message: `Visit ${node}. The running product so far is ${fmt(acc)}.` })
       for (const [next, weight] of graph.get(node)) {
         if (visited.has(next)) {
-          push({ phase: 'dfs_skip', activeLine: 14, query, stack: [...stack], visited: [...visited], acc, edge: { from: node, to: next, value: weight }, message: `${next} is already visited, so skip it.` })
+          push({ phase: 'dfs_skip', activeLine: 14, query, stack: [...stack], visited: [...visited], acc, edge: { from: node, to: next, value: weight },
+            why: 'A visited variable was already explored, so checking it again cannot add a new path.', message: `${next} is already visited, so skip it.` })
           continue
         }
-        push({ phase: 'dfs_edge', activeLine: 15, query, stack: [...stack], visited: [...visited], acc: acc * weight, edge: { from: node, to: next, value: weight }, message: `Follow the edge from ${node} to ${next}, with weight ${fmt(weight)}. The product becomes ${fmt(acc * weight)}.` })
+        push({ phase: 'dfs_edge', activeLine: 15, query, stack: [...stack], visited: [...visited], acc: acc * weight, edge: { from: node, to: next, value: weight }, why: 'Multiplying by this edge weight converts the running ratio into the next variable unit.', message: `Follow the edge from ${node} to ${next}, with weight ${fmt(weight)}. The product becomes ${fmt(acc * weight)}.` })
         const found = dfs(next, acc * weight)
         if (found > 0) return found
       }
       stack.pop()
-      push({ phase: 'dfs_back', activeLine: 17, query, stack: [...stack], visited: [...visited], acc, message: `No neighbour of ${node} reaches ${den}, so return -1.` })
+      push({ phase: 'dfs_back', activeLine: 17, query, stack: [...stack], visited: [...visited], acc, why: 'Every neighbour was tried without reaching the denominator, so this branch has no answer.', message: `No neighbour of ${node} reaches ${den}, so return -1.` })
       return -1
     }
 

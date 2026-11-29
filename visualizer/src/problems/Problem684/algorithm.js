@@ -32,10 +32,11 @@ export function buildTrace(edges) {
   const parent = Array.from({ length: n + 1 }, (_, i) => i)
   const rank = Array(n + 1).fill(1)
   const frames = []
-  const snap = (fields) => frames.push({ ...fields, parent: [...parent], rank: [...rank] })
+  const snap = (fields) => frames.push({ why: '', compare: null, ...fields, parent: [...parent], rank: [...rank] })
   const find = x => { while (parent[x] !== x) x = parent[x]; return x }
 
   snap({ phase: 'init', edge: null, index: -1, roots: null, redundant: null, activeLine: 2,
+    why: 'Each node starts as its own set, so any edge joining two nodes of one set must close a cycle.',
     message: `Start with ${n} nodes numbered 1 to ${n}. Each node is its own root.` })
 
   let answer = []
@@ -44,10 +45,13 @@ export function buildTrace(edges) {
     const ru = find(u)
     const rv = find(v)
     snap({ phase: 'check', edge: [u, v], index, roots: [ru, rv], redundant: null, activeLine: 4,
+      why: 'The roots show which set each endpoint belongs to, so we can tell if they already connect.',
       message: `Check edge ${u} and ${v}: the root of ${u} is ${ru}, and the root of ${v} is ${rv}.` })
     if (ru === rv) {
       answer = [u, v]
       snap({ phase: 'done', edge: [u, v], index, roots: [ru, rv], redundant: [u, v], activeLine: 5,
+        why: 'Both ends already share a root, so this edge creates a cycle and is the redundant one.',
+        compare: { left: { label: `Root of ${u}`, value: ru }, right: { label: `Root of ${v}`, value: rv }, op: '=', verdict: 'Same root, so this edge closes a cycle.' },
         message: `Both ends share root ${ru}, so edge ${u} and ${v} closes a cycle. It is the redundant edge.` })
       return { input: edges, result: answer, frames }
     }
@@ -55,11 +59,14 @@ export function buildTrace(edges) {
     else if (rank[ru] > rank[rv]) parent[rv] = ru
     else { parent[rv] = ru; rank[ru] += 1 }
     snap({ phase: 'union', edge: [u, v], index, roots: [ru, rv], redundant: null, activeLine: 6,
+      why: 'Different roots mean the edge joins two sets without making a cycle, so the sets merge.',
+      compare: { left: { label: `Root of ${u}`, value: ru }, right: { label: `Root of ${v}`, value: rv }, op: '≠', verdict: 'Different roots, so merge them.' },
       message: `Edge ${u} and ${v} have different roots, ${ru} and ${rv}, so join their sets.` })
   }
 
   // Unreachable under the official constraints (n edges on n nodes always contain a cycle).
   snap({ phase: 'done', edge: null, index: -1, roots: null, redundant: null, activeLine: 7,
+    why: 'Every edge joined two different sets, so no cycle appeared.',
     message: 'No cycle found, so no redundant edge is returned.' })
   return { input: edges, result: answer, frames }
 }
