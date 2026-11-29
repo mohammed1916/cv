@@ -1,3 +1,4 @@
+import CompareStrip from '../../components/shared/CompareStrip'
 import './Problem3947View.css'
 
 // Type cards show price, factor and how many grants the type can make. The strip below shows the best value for
@@ -38,9 +39,10 @@ export default function Problem3947View({ run, step }) {
         </div>
         <div className="si-row" role="row">
           <span className="si-head" role="rowheader">best</span>
-          {step.dp.map((v, b) => <span key={b} role="cell" className={`si-val${b === budget ? ' si-val--answer' : ''}`}>{v}</span>)}
+          {step.dp.map((v, b) => <span key={b} role="cell" className={`si-val${b === budget ? ' si-val--answer' : ''}${b === step.cell ? ' si-val--compared' : ''}`}>{v}</span>)}
         </div>
       </div>
+      {step.compare && <CompareStrip compare={step.compare} />}
       <p className="si-message">{step.message}</p>
       <p className="si-note">The answer is the last cell, for budget {budget}.</p>
     </section>

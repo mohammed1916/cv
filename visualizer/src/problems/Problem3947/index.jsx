@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import Problem3947View from './Problem3947View'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -6,6 +6,7 @@ const definition = {
   phases: [
     { id: 'start', label: 'Budget table', description: 'Start with zero value for every budget.' },
     { id: 'type', label: 'Type', description: 'Read a type\'s price and how many grants it can make.' },
+    { id: 'compare', label: 'Compare', description: 'Each budget cell: the candidate from a copy against the best value already known.' },
     { id: 'granted', label: 'Granted copies', description: 'Copies that receive a grant are worth two.' },
     { id: 'plain', label: 'Plain copies', description: 'Further copies are worth one.' },
     { id: 'done', label: 'Result', description: 'Report the best value for the full budget.' },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function Problem3947Visualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <Problem3947View run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <Problem3947View run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A type that can grant d times contributes two per copy up to d copies and one per copy after that, so a knapsack over the budget picks the best mix.</p>
   </>} />

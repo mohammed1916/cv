@@ -42,3 +42,7 @@
 .si-head { background: var(--si-card); color: var(--si-muted); font-weight: 600; }
 .si-val { font-weight: 700; color: var(--si-ink); }
 .si-val--answer { background: var(--si-answer-fill); color: var(--si-answer); }
+
+/* The cell being compared in this step is outlined; its value transitions in place. */
+.si-val--compared { outline: 2px solid var(--primary, #0284c7); outline-offset: -2px; transition: background-color .3s ease; }
+@media (prefers-reduced-motion: reduce) { .si-val--compared { transition: none; } }
