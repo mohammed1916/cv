@@ -66,47 +66,49 @@ export function buildTrace({ numCourses, prerequisites }) {
     finished: [...finished],
     added: added.map(([course, prereq]) => ({ course, prereq })),
     result: extra.result ?? null,
+    why: extra.why ?? null,
+    compare: extra.compare ?? null,
   })
 
-  snap('init', 1, `Can all ${numCourses} courses be finished?`)
+  snap('init', 1, `Can all ${numCourses} courses be finished?`, { why: 'The question asks whether the prerequisite pairs contain a loop that blocks some course.' })
   for (const [course, prereq] of prerequisites) {
     graph[course].push(prereq)
     added.push([course, prereq])
-    snap('build', 3, `Course ${course} needs course ${prereq} first, so add that prerequisite.`)
+    snap('build', 3, `Course ${course} needs course ${prereq} first, so add that prerequisite.`, { why: 'Each pair is a rule that one course must wait for another, so it becomes a directed edge.' })
   }
-  snap('build', 4, 'Every course starts unvisited.')
+  snap('build', 4, 'Every course starts unvisited.', { why: 'Before the search, every course has state 0, meaning it has not been visited yet.' })
 
   function visit(node) {
     if (state[node] === 2) {
-      snap('visit', 6, `Course ${node} is already finished, so there is nothing to redo.`, { node })
+      snap('visit', 6, `Course ${node} is already finished, so there is nothing to redo.`, { node, why: 'A finished course was already checked, so the search does not need to repeat its work.', compare: { left: { label: `State of course ${node}`, value: state[node] }, right: { label: 'Finished', value: 2 }, op: '=', verdict: 'It is finished, so skip it.' } })
       return true
     }
     if (state[node] === 1) {
-      snap('cycle', 7, `Course ${node} is still in progress, so a prerequisite path loops back to it.`, { node })
+      snap('cycle', 7, `Course ${node} is still in progress, so a prerequisite path loops back to it.`, { node, why: 'Reaching a course that is still in progress means the path returned to itself, which is a cycle.', compare: { left: { label: `State of course ${node}`, value: state[node] }, right: { label: 'In progress', value: 1 }, op: '=', verdict: 'It is still in progress, so the path loops back.' } })
       return false
     }
     state[node] = 1
     stack.push(node)
-    snap('visit', 8, `Mark course ${node} as in progress.`, { node })
+    snap('visit', 8, `Mark course ${node} as in progress.`, { node, why: 'An unvisited course is marked in progress before its prerequisites are searched.' })
     for (const next of graph[node]) {
-      snap('explore', 9, `Follow the prerequisite from course ${node} to course ${next}.`, { node, next })
+      snap('explore', 9, `Follow the prerequisite from course ${node} to course ${next}.`, { node, next, why: 'The course cannot finish until each prerequisite finishes, so the search must follow this prerequisite first.' })
       if (!visit(next)) return false
     }
     stack.pop()
     state[node] = 2
     finished.push(node)
-    snap('finish', 11, `All prerequisites of course ${node} are finished, so mark it finished.`, { node })
+    snap('finish', 11, `All prerequisites of course ${node} are finished, so mark it finished.`, { node, why: 'Every prerequisite returned without a cycle, so this course can be recorded as finished.' })
     return true
   }
 
   for (let course = 0; course < numCourses; course++) {
-    snap('start', 13, `Search from course ${course}.`, { node: course })
+    snap('start', 13, `Search from course ${course}.`, { node: course, why: 'The outer loop searches every course, including ones not reached from earlier searches.' })
     if (!visit(course)) {
-      snap('done', 7, 'Cycle found, so not all courses can be finished.', { node: course, result: false })
+      snap('done', 7, 'Cycle found, so not all courses can be finished.', { node: course, result: false, why: 'A cycle means the prerequisites cannot all be met, so the answer is false.' })
       return { input: { numCourses, prerequisites }, result: false, frames }
     }
   }
-  snap('done', 15, 'No cycle was found, so every course can be finished.', { result: true })
+  snap('done', 15, 'No cycle was found, so every course can be finished.', { result: true, why: 'Every course finished without a cycle, so all of them can be completed.' })
   return { input: { numCourses, prerequisites }, result: true, frames }
 }
 

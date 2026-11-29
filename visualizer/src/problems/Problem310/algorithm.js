@@ -46,7 +46,7 @@ export function buildTrace({ n, edges }) {
   const result = []
   if (n <= 2) {
     const all = Array.from({ length: n }, (_, i) => i)
-    frames.push({ phase: 'done', activeLine: 2, message: `${n} node${n === 1 ? '' : 's'}: every node is a centre.`,
+    frames.push({ phase: 'done', activeLine: 2, why: 'With two or fewer nodes, no peeling is needed because every node is already a centre.', compare: { left: { label: 'Nodes', value: n }, right: { label: 'Small-case limit', value: 2 }, op: '<=', verdict: 'Two or fewer nodes, so every node is a centre.' }, message: `${n} node${n === 1 ? '' : 's'}: every node is a centre.`,
       removed: Array(n).fill(false), degree: Array(n).fill(0), leaves: all, nextLeaves: [], remaining: n, active: null, neighbor: null })
     return { input: { n, edges }, result: all, frames, edgesList: edges }
   }
@@ -61,28 +61,28 @@ export function buildTrace({ n, edges }) {
 
   const snap = fields => frames.push({
     removed: [...removed], degree: [...degree], leaves: [...leaves], remaining,
-    nextLeaves: [], active: null, neighbor: null, ...fields,
+    nextLeaves: [], active: null, neighbor: null, why: null, compare: null, ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 4, message: `Leaves ${leaves.join(', ')} form the first layer, and ${n} nodes remain.` })
+  snap({ phase: 'init', activeLine: 4, why: 'Leaves have one neighbour, so they are the outermost nodes and are peeled first.', message: `Leaves ${leaves.join(', ')} form the first layer, and ${n} nodes remain.` })
   while (remaining > 2) {
     remaining -= leaves.length
     for (const leaf of leaves) removed[leaf] = true
-    snap({ phase: 'layer', activeLine: 8, message: `Remove the leaves ${leaves.join(', ')}; ${remaining} nodes remain.` })
+    snap({ phase: 'layer', activeLine: 8, why: 'Every current leaf is removed together, because they all sit on the same outer layer.', message: `Remove the leaves ${leaves.join(', ')}; ${remaining} nodes remain.` })
     const next = []
     for (const leaf of leaves) {
       for (const neighbor of adj[leaf]) {
         if (removed[neighbor]) continue
         degree[neighbor] -= 1
         if (degree[neighbor] === 1) next.push(neighbor)
-        snap({ phase: 'trim', activeLine: 11, active: leaf, neighbor, nextLeaves: [...next],
+        snap({ phase: 'trim', activeLine: 11, active: leaf, neighbor, nextLeaves: [...next], why: 'Removing a leaf takes one link away from its neighbour, so that neighbour degree must be lowered.', compare: { left: { label: `Links at node ${neighbor}`, value: degree[neighbor] }, right: { label: 'One link', value: 1 }, op: degree[neighbor] === 1 ? '=' : '≠', verdict: degree[neighbor] === 1 ? 'Now a single link, so it joins the next layer.' : 'More than one link, so it stays.' },
           message: `Leaf ${leaf} lowers the number of links at node ${neighbor} to ${degree[neighbor]}${degree[neighbor] === 1 ? ', so it joins the next layer' : ''}.` })
       }
     }
     leaves = next
   }
   result.push(...leaves.slice().sort((x, y) => x - y))
-  snap({ phase: 'done', activeLine: 13, leaves: [...result], message: `${result.length === 1 ? 'Centre' : 'Centres'} ${result.join(', ')} ${result.length === 1 ? 'minimises' : 'minimise'} the height.` })
+  snap({ phase: 'done', activeLine: 13, leaves: [...result], why: 'The loop stops at two or fewer nodes, and those middle nodes minimise the height.', compare: { left: { label: 'Nodes remaining', value: remaining }, right: { label: 'Limit', value: 2 }, op: '<=', verdict: 'Two or fewer remain, so these are the centres.' }, message: `${result.length === 1 ? 'Centre' : 'Centres'} ${result.join(', ')} ${result.length === 1 ? 'minimises' : 'minimise'} the height.` })
   return { input: { n, edges }, result, frames, edgesList: edges }
 }
 

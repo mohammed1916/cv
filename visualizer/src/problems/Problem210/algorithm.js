@@ -64,32 +64,34 @@ export function buildTrace({ numCourses, prerequisites }) {
     node: null,
     nxt: null,
     ok: null,
+    why: null,
+    compare: null,
     ...extra,
   })
 
-  frame('init', 2, `Start with ${numCourses} course${numCourses === 1 ? '' : 's'}, each with no unfinished prerequisites counted yet.`)
+  frame('init', 2, `Start with ${numCourses} course${numCourses === 1 ? '' : 's'}, each with no unfinished prerequisites counted yet.`, { why: 'Each course needs a count of unfinished prerequisites, and a queue will hold the ready ones.' })
 
   for (const [course, pre] of prerequisites) {
     adj[pre].push(course)
     indegree[course] += 1
     edges.push([pre, course])
-    frame('build', 4, `Course ${course} needs course ${pre}, so it now has ${indegree[course]} unfinished prerequisite(s).`, { edge: [pre, course] })
+    frame('build', 4, `Course ${course} needs course ${pre}, so it now has ${indegree[course]} unfinished prerequisite(s).`, { edge: [pre, course], why: 'Each pair is an arrow from the prerequisite to the course that needs it, so that course gains one unfinished prerequisite.' })
   }
 
   for (let course = 0; course < numCourses; course++) if (indegree[course] === 0) queue.push(course)
-  frame('seed', 5, `Put the courses with no unfinished prerequisites in the queue: [${queue.join(', ')}].`)
+  frame('seed', 5, `Put the courses with no unfinished prerequisites in the queue: [${queue.join(', ')}].`, { why: 'A course with a count of zero has nothing blocking it, so it can be taken first.' })
 
   while (queue.length > 0) {
     const node = queue.shift()
     order.push(node)
-    frame('pop', 7, `Take course ${node} from the queue; the order so far is [${order.join(', ')}].`, { node })
+    frame('pop', 7, `Take course ${node} from the queue; the order so far is [${order.join(', ')}].`, { node, why: 'The front of the queue has no unfinished prerequisites, so it is safe to take now.' })
 
     for (const nxt of adj[node]) {
       indegree[nxt] -= 1
-      frame('relax', 9, `Course ${nxt} loses its prerequisite ${node}, leaving ${indegree[nxt]} unfinished.`, { node, nxt })
+      frame('relax', 9, `Course ${nxt} loses its prerequisite ${node}, leaving ${indegree[nxt]} unfinished.`, { node, nxt, why: 'Taking this course satisfies one prerequisite of each course that depends on it, so each count drops by one.', compare: { left: { label: `Unfinished for course ${nxt}`, value: indegree[nxt] }, right: { label: 'Ready', value: 0 }, op: indegree[nxt] === 0 ? '=' : '≠', verdict: indegree[nxt] === 0 ? 'Zero, so it is ready.' : 'Not zero, so it still waits.' } })
       if (indegree[nxt] === 0) {
         queue.push(nxt)
-        frame('enqueue', 10, `Course ${nxt} has no unfinished prerequisites left, so add it to the queue.`, { node, nxt })
+        frame('enqueue', 10, `Course ${nxt} has no unfinished prerequisites left, so add it to the queue.`, { node, nxt, why: 'Its count reached zero, so every prerequisite has been taken and it can join the queue.' })
       }
     }
   }
@@ -98,7 +100,7 @@ export function buildTrace({ numCourses, prerequisites }) {
   const result = ok ? [...order] : []
   frame('done', 11, ok
     ? `All ${numCourses} courses are taken, so return [${result.join(', ')}].`
-    : `Only ${order.length} of ${numCourses} courses could be taken, because a cycle blocks the rest. Return an empty list.`, { ok })
+    : `Only ${order.length} of ${numCourses} courses could be taken, because a cycle blocks the rest. Return an empty list.`, { ok, why: 'The order is valid only if every course was taken, which shows whether a cycle blocked some courses.', compare: { left: { label: 'Courses taken', value: order.length }, right: { label: 'Courses in total', value: numCourses }, op: ok ? '=' : '≠', verdict: ok ? 'All courses are taken, so return the order.' : 'Some courses are left, so return an empty list.' } })
 
   return { input: { numCourses, prerequisites: prerequisites.map(edge => [...edge]) }, result, frames }
 }

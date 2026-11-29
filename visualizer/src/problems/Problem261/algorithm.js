@@ -41,19 +41,19 @@ export function buildTrace(parsed) {
   let parent = []
   let components = n
   const push = fields => frames.push({
-    edge: null, roots: null, output: null,
+    edge: null, roots: null, output: null, why: null, compare: null,
     parent: [...parent], components, accepted: accepted.map(edge => [...edge]),
     ...fields,
   })
 
-  push({ phase: 'count', activeLine: 2, message: `The graph has ${edges.length} edges. A tree with ${n} nodes needs ${n - 1}.` })
+  push({ phase: 'count', activeLine: 2, why: 'A tree needs exactly n minus 1 edges, so the edge count is the first check.', compare: { left: { label: 'Edges given', value: edges.length }, right: { label: 'Edges in a tree', value: n - 1 }, op: edges.length === n - 1 ? '=' : '≠', verdict: edges.length === n - 1 ? 'The count matches, so keep checking.' : 'The count is wrong, so it is not a tree.' }, message: `The graph has ${edges.length} edges. A tree with ${n} nodes needs ${n - 1}.` })
   if (edges.length !== n - 1) {
-    push({ phase: 'done', activeLine: 2, output: false, message: `A tree with ${n} nodes needs ${n - 1} edges, so this graph is not a tree.` })
+    push({ phase: 'done', activeLine: 2, output: false, why: 'A wrong edge count rules out a tree immediately, so the answer is false.', message: `A tree with ${n} nodes needs ${n - 1} edges, so this graph is not a tree.` })
     return { input: parsed, result: false, frames }
   }
 
   parent = Array.from({ length: n }, (_, index) => index)
-  push({ phase: 'init', activeLine: 3, message: `Start with ${n} separate components.` })
+  push({ phase: 'init', activeLine: 3, why: 'Each node starts as its own root, so every node is a separate group.', message: `Start with ${n} separate components.` })
 
   const find = node => {
     while (parent[node] !== node) {
@@ -66,18 +66,18 @@ export function buildTrace(parsed) {
   for (const [a, b] of edges) {
     const ra = find(a)
     const rb = find(b)
-    push({ phase: 'find', activeLine: 5, edge: [a, b], roots: [ra, rb], message: `The edge from node ${a} to node ${b} has group roots ${ra} and ${rb}.` })
+    push({ phase: 'find', activeLine: 5, edge: [a, b], roots: [ra, rb], why: 'Equal roots would mean both ends are already connected, so we compare the roots of the endpoints.', compare: { left: { label: `Root of ${a}`, value: ra }, right: { label: `Root of ${b}`, value: rb }, op: ra === rb ? '=' : '≠', verdict: ra === rb ? 'Same root, so this edge closes a cycle.' : 'Different roots, so the edge can join them.' }, message: `The edge from node ${a} to node ${b} has group roots ${ra} and ${rb}.` })
     if (ra === rb) {
-      push({ phase: 'cycle', activeLine: 6, edge: [a, b], roots: [ra, rb], output: false, message: `Both ends already share root ${ra}, so the edge from ${a} to ${b} closes a cycle.` })
+      push({ phase: 'cycle', activeLine: 6, edge: [a, b], roots: [ra, rb], output: false, why: 'Equal roots mean both ends are already connected, so this new edge would form a cycle.', compare: { left: { label: `Root of ${a}`, value: ra }, right: { label: `Root of ${b}`, value: rb }, op: '=', verdict: 'Same root, so this edge closes a cycle.' }, message: `Both ends already share root ${ra}, so the edge from ${a} to ${b} closes a cycle.` })
       return { input: parsed, result: false, frames }
     }
     parent[ra] = rb
     components -= 1
     accepted.push([a, b])
-    push({ phase: 'union', activeLine: 7, edge: [a, b], roots: [ra, rb], message: `Join the two groups by attaching root ${ra} under root ${rb}; ${components} component${components === 1 ? ' remains' : 's remain'}.` })
+    push({ phase: 'union', activeLine: 7, edge: [a, b], roots: [ra, rb], why: 'Different roots mean different groups, so joining them adds an edge without creating a cycle.', message: `Join the two groups by attaching root ${ra} under root ${rb}; ${components} component${components === 1 ? ' remains' : 's remain'}.` })
   }
 
-  push({ phase: 'done', activeLine: 8, output: true, message: 'No cycle appeared, and the edge count is exactly one less than the node count, so the graph is a tree.' })
+  push({ phase: 'done', activeLine: 8, output: true, why: 'The edges join every node without a cycle, and the count is right, so the graph is a tree.', message: 'No cycle appeared, and the edge count is exactly one less than the node count, so the graph is a tree.' })
   return { input: parsed, result: true, frames }
 }
 

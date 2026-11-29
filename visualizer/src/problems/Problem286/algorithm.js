@@ -43,7 +43,7 @@ export function buildTrace(grid) {
   let head = 0
   let active = null
   let neighbour = null
-  const emit = (phase, activeLine, message) => frames.push({
+  const emit = (phase, activeLine, message, extra = {}) => frames.push({
     phase,
     activeLine,
     message,
@@ -51,33 +51,35 @@ export function buildTrace(grid) {
     queue: queue.slice(head).map(cell => [...cell]),
     active: active ? [...active] : null,
     neighbour: neighbour ? [...neighbour] : null,
+    why: extra.why ?? null,
+    compare: extra.compare ?? null,
   })
 
-  emit('init', 2, `Start with ${queue.length} gate${queue.length === 1 ? '' : 's'} in the queue.`)
+  emit('init', 2, `Start with ${queue.length} gate${queue.length === 1 ? '' : 's'} in the queue.`, { why: 'Every gate is a distance zero source, so the search starts from all of them together.' })
   while (head < queue.length) {
     active = queue[head]
     head += 1
     neighbour = null
     const [row, col] = active
-    emit('pop', 4, `Take the cell (${row}, ${col}) from the front of the queue; its distance is final.`)
+    emit('pop', 4, `Take the cell (${row}, ${col}) from the front of the queue; its distance is final.`, { why: 'The queue is first in, first out, so this cell has the smallest distance among those waiting.' })
     for (const [nr, nc] of [[row - 1, col], [row + 1, col], [row, col - 1], [row, col + 1]]) {
       if (nr < 0 || nc < 0 || nr >= rowsCount || nc >= colsCount) continue
       neighbour = [nr, nc]
       if (rooms[nr][nc] === INF) {
-        emit('inspect', 6, `Cell (${nr}, ${nc}) is an empty room that no gate has reached yet.`)
+        emit('inspect', 6, `Cell (${nr}, ${nc}) is an empty room that no gate has reached yet.`, { why: 'An empty room no gate has reached yet needs a distance, so the search sets it now.', compare: { left: { label: 'Cell value', value: rooms[nr][nc] }, right: { label: 'Empty room', value: INF }, op: '=', verdict: 'Empty room, so it gets a distance.' } })
         rooms[nr][nc] = rooms[row][col] + 1
-        emit('set', 7, `Set cell (${nr}, ${nc}) to distance ${rooms[nr][nc]}, one step past the cell we came from.`)
+        emit('set', 7, `Set cell (${nr}, ${nc}) to distance ${rooms[nr][nc]}, one step past the cell we came from.`, { why: 'Each move costs one step, so this room is one more than the cell that reached it.' })
         queue.push([nr, nc])
-        emit('enqueue', 8, `Add cell (${nr}, ${nc}) to the back of the queue so its neighbours are reached later.`)
+        emit('enqueue', 8, `Add cell (${nr}, ${nc}) to the back of the queue so its neighbours are reached later.`, { why: 'The new room must spread its distance to its own neighbours, so it waits at the back of the queue.' })
       } else {
         const kind = rooms[nr][nc] === -1 ? 'a wall' : rooms[nr][nc] === 0 ? 'a gate' : 'already set'
-        emit('inspect', 6, `Cell (${nr}, ${nc}) is ${kind}, so skip it.`)
+        emit('inspect', 6, `Cell (${nr}, ${nc}) is ${kind}, so skip it.`, { why: 'A wall or a cell that already has a distance cannot be improved by this search, so it is skipped.', compare: { left: { label: 'Cell value', value: rooms[nr][nc] }, right: { label: 'Empty room', value: INF }, op: '≠', verdict: 'Not empty, so skip it.' } })
       }
     }
     neighbour = null
   }
   active = null
-  emit('done', 9, 'The queue is empty. Every reachable room has its nearest-gate distance.')
+  emit('done', 9, 'The queue is empty. Every reachable room has its nearest-gate distance.', { why: 'Rooms are reached in order of distance, so each room was first reached from its nearest gate.' })
   return { input: grid, result: rooms, frames }
 }
 
