@@ -1,3 +1,54 @@
 /* Problem 133: Clone Graph
    Shell layout and controls are managed by AlgorithmStoryWorkspace.
-   Specific story and graph styling is scoped in CloneGraphStory.css. */
+   Specific story and graph styling is scoped in CloneGraphStory.css.
+
+   Phone layout (360-420px): the two graph cards stack vertically, the SVGs
+   keep their viewBox and scale to the card width, and the queue rail scrolls
+   inside its own box. */
+@media (max-width: 480px) {
+  .cg-story {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .cg-story .cg-story__graphs-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cg-story .cg-story__graph-card {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .cg-story .cg-story__transfer-indicator {
+    justify-content: center;
+  }
+
+  .cg-story .cg-card-header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cg-story .cg-svg-wrap {
+    min-height: 0;
+    max-width: 100%;
+  }
+
+  .cg-story .cg-svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .cg-story .cg-queue-rail {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .cg-story .queue-items {
+    min-width: 0;
+    overflow-x: auto;
+  }
+}
