@@ -1,0 +1,51 @@
+/*
+ * Shared scene tint pairs. Each pair is a fixed pastel fill with a fixed dark
+ * ink, so it reads the same in light and dark themes. Scenes reference these
+ * as var(--tint-<name>-bg) and var(--tint-<name>-ink).
+ */
+:root {
+  --tint-amber-bg: #fde68a;
+  --tint-amber-ink: #0f172a;
+
+  --tint-amber-deep-bg: #fde68a;
+  --tint-amber-deep-ink: #78350f;
+
+  --tint-amber-pale-bg: #fef3c7;
+  --tint-amber-pale-ink: #92400e;
+
+  --tint-amber-cocoa-bg: #fef3c7;
+  --tint-amber-cocoa-ink: #451a03;
+
+  --tint-green-bg: #dcfce7;
+  --tint-green-ink: #14532d;
+
+  --tint-green-ink-dark-bg: #dcfce7;
+  --tint-green-ink-dark-ink: #0f172a;
+
+  --tint-grey-bg: #f3f4f6;
+  --tint-grey-ink: #111827;
+
+  --tint-grey-water-bg: #e5e7eb;
+  --tint-grey-water-ink: #374151;
+
+  --tint-red-bg: #fee2e2;
+  --tint-red-ink: #7f1d1d;
+
+  --tint-red-alert-bg: #fee2e2;
+  --tint-red-alert-ink: #991b1b;
+
+  --tint-red-deep-bg: #fee2e2;
+  --tint-red-deep-ink: #450a0a;
+
+  --tint-sky-bg: #dbeafe;
+  --tint-sky-ink: #1e3a8a;
+
+  --tint-sky-pale-bg: #e0f2fe;
+  --tint-sky-pale-ink: #0f172a;
+
+  --tint-violet-bg: #c4b5fd;
+  --tint-violet-ink: #0f172a;
+
+  --tint-charcoal-bg: #1f2937;
+  --tint-charcoal-ink: #f9fafb;
+}

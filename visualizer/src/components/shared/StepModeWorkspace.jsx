@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react';
 import AlgorithmWorkspace from './AlgorithmWorkspace';
 import CompareStrip, { compareSentence } from './CompareStrip';
+import './sceneTints.css';
 
 // The opening card: the question in plain words and the intuition behind the method.
 function IdeaCard({ definition }) {

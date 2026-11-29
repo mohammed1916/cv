@@ -56,27 +56,27 @@ export default function CourseScheduleScene({ run, step }) {
       .cs-scene h4{margin:0 0 6px;font-size:12px}
       .cs-legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
       .cs-chip{padding:3px 8px;border-radius:999px;border:1px solid var(--border)}
-      .cs-chip--0{background:#f3f4f6;color:#111827}
-      .cs-chip--1{background:#fef3c7;border-color:#f59e0b;color:#92400e}
-      .cs-chip--2{background:#dcfce7;border-color:#16a34a;color:#14532d}
+      .cs-chip--0{background:var(--tint-grey-bg);color:var(--tint-grey-ink)}
+      .cs-chip--1{background:var(--tint-amber-pale-bg);border-color:#f59e0b;color:var(--tint-amber-pale-ink)}
+      .cs-chip--2{background:var(--tint-green-bg);border-color:#16a34a;color:var(--tint-green-ink)}
       .cs-nodes{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border-radius:6px;background:var(--surface)}
       .cs-node{display:flex;flex-direction:column;align-items:center;min-width:72px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px}
       .cs-node strong{font-size:16px}
       .cs-node small{font-size:10px;color:var(--text-muted)}
-      .cs-node--0{background:#f3f4f6;color:#111827}
-      .cs-node--1{background:#fef3c7;border-color:#f59e0b;color:#92400e}
-      .cs-node--2{background:#dcfce7;border-color:#16a34a;color:#14532d}
+      .cs-node--0{background:var(--tint-grey-bg);color:var(--tint-grey-ink)}
+      .cs-node--1{background:var(--tint-amber-pale-bg);border-color:#f59e0b;color:var(--tint-amber-pale-ink)}
+      .cs-node--2{background:var(--tint-green-bg);border-color:#16a34a;color:var(--tint-green-ink)}
       .cs-node--current{outline:3px solid #2563eb;outline-offset:1px}
-      .cs-node--cycle{outline-color:#dc2626;background:#fee2e2;color:#7f1d1d}
+      .cs-node--cycle{outline-color:#dc2626;background:var(--tint-red-bg);color:var(--tint-red-ink)}
       .cs-path,.cs-edges{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;padding:6px;border-radius:6px;background:var(--surface)}
       .cs-step{padding:4px 9px;border-radius:4px;background:#dbeafe;border:1px solid #2563eb;color:#1e40af;font-weight:700}
-      .cs-done{padding:4px 9px;border-radius:4px;background:#dcfce7;border:1px solid #16a34a;color:#14532d;font-weight:700}
+      .cs-done{padding:4px 9px;border-radius:4px;background:var(--tint-green-bg);border:1px solid #16a34a;color:var(--tint-green-ink);font-weight:700}
       .cs-edge{padding:3px 8px;border-radius:4px;border:1px solid var(--border);font-size:12px}
       .cs-edge--now{background:#fef3c7;border-color:#f59e0b;font-weight:700;color:#0f172a;}
       .cs-empty{font-size:12px;color:var(--text-muted)}
       .cs-result{margin:0;padding:8px;border-radius:6px;font-weight:700;font-size:13px}
-      .cs-result--yes{background:#dcfce7;color:#14532d}
-      .cs-result--no{background:#fee2e2;color:#7f1d1d}
+      .cs-result--yes{background:var(--tint-green-bg);color:var(--tint-green-ink)}
+      .cs-result--no{background:var(--tint-red-bg);color:var(--tint-red-ink)}
       .cs-scene{max-width:100%;min-width:0}
       @media (max-width:420px){
         .cs-nodes{gap:6px;padding:6px}

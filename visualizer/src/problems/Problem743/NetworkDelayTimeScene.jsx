@@ -91,14 +91,14 @@ export default function NetworkDelayTimeScene({ run, step }) {
       .nd-src{font-size:10px;font-weight:700;text-anchor:middle;fill:#0369a1}
       .nd-dist{font-size:12px;font-weight:700;text-anchor:middle;fill:var(--text,#0f172a)}
       .nd-callout{margin:0;padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.4;background:#e2e8f0;color:#0f172a}
-      .nd-callout--relax{background:#fef3c7;color:#451a03}
-      .nd-callout--stale{background:#fee2e2;color:#450a0a}
+      .nd-callout--relax{background:var(--tint-amber-cocoa-bg);color:var(--tint-amber-cocoa-ink)}
+      .nd-callout--stale{background:var(--tint-red-deep-bg);color:var(--tint-red-deep-ink)}
       .nd-row{display:flex;flex-direction:column;gap:4px}
       .nd-label{font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--text-muted,#475569)}
       .nd-chips{display:flex;flex-wrap:wrap;gap:4px;min-height:26px;padding:4px;border-radius:6px;background:var(--surface,#fff)}
       .nd-chip{padding:3px 8px;border:1px solid var(--border,#cbd5e1);border-radius:999px;font-size:12px;font-family:ui-monospace,monospace;background:#fff;color:#0f172a}
       .nd-chip--next{border-color:#0284c7;box-shadow:0 0 0 2px #bae6fd}
-      .nd-chip--done{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
+      .nd-chip--done{background:var(--tint-green-ink-dark-bg);border-color:#16a34a;color:var(--tint-green-ink-dark-ink);}
       .nd-empty{font-size:12px;color:var(--text-muted,#475569)}
       .nd-table{border-collapse:collapse;font-size:12px;text-align:center;width:100%}
       .nd-table th,.nd-table td{padding:4px 6px;border:1px solid var(--border,#cbd5e1)}

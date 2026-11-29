@@ -38,16 +38,16 @@ export default function RedundantConnectionScene({ run, step }) {
       .rc-scene h4{margin:0 0 6px;font-size:12px}
       .rc-edges{display:flex;gap:6px;flex-wrap:wrap}
       .rc-edge{border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-family:monospace;font-size:12px}
-      .rc-edge--current{border:2px solid #0ea5e9;background:#dbeafe;color:#1e3a8a;font-weight:700}
-      .rc-edge--cycle{border:2px solid #dc2626;background:#fee2e2;color:#991b1b;font-weight:700}
+      .rc-edge--current{border:2px solid #0ea5e9;background:var(--tint-sky-bg);color:var(--tint-sky-ink);font-weight:700}
+      .rc-edge--cycle{border:2px solid #dc2626;background:var(--tint-red-alert-bg);color:var(--tint-red-alert-ink);font-weight:700}
       .rc-text{margin:0;font-family:monospace;font-size:13px}
       .rc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
       .rc-node{border:1px solid var(--border);border-radius:8px;padding:8px;display:grid;gap:2px;font-size:12px;background:var(--surface)}
       .rc-node span{color:var(--text-muted);font-size:11px}
       .rc-node--root{border-color:#16a34a}
-      .rc-node--touched{border:2px solid #0ea5e9;background:#e0f2fe;color:#0f172a;}
+      .rc-node--touched{border:2px solid #0ea5e9;background:var(--tint-sky-pale-bg);color:var(--tint-sky-pale-ink);}
       .rc-node b{color:#0b7db0;font-size:12px}
-      .rc-result{margin:0;padding:10px;border-radius:8px;background:#fee2e2;color:#991b1b;font-weight:700;border:1px solid #fecaca}
+      .rc-result{margin:0;padding:10px;border-radius:8px;background:var(--tint-red-alert-bg);color:var(--tint-red-alert-ink);font-weight:700;border:1px solid #fecaca}
       .rc-scene{min-width:0;max-width:100%}
       .rc-edge{max-width:100%;overflow-wrap:anywhere}
       .rc-text,.rc-result{overflow-wrap:anywhere}

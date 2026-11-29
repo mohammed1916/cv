@@ -44,7 +44,7 @@ export default function AccountsMergeScene({ run, step }) {
       .am-email span{font-family:monospace;font-size:11px}
       .am-email small,.am-empty{color:var(--text-muted);font-size:11px}
       .am-email--root{font-weight:700}
-      .am-email--hot{box-shadow:0 0 0 2px #0ea5e9;background:#e0f2fe;color:#0f172a;}
+      .am-email--hot{box-shadow:0 0 0 2px #0ea5e9;background:var(--tint-sky-pale-bg);color:var(--tint-sky-pale-ink);}
       .am-group{border:2px solid;border-radius:8px;padding:6px 8px;display:grid;gap:2px;font-size:12px}
       .am-group span{font-family:monospace;font-size:11px;word-break:break-all}
       .am-text{margin:0;font-family:monospace;font-size:13px}

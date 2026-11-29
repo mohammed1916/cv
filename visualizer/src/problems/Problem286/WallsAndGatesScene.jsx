@@ -27,8 +27,8 @@ export default function WallsAndGatesScene({ step }) {
       .wg-scene{display:flex;flex-direction:column;gap:10px}
       .wg-legend{margin:0;display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
       .wg-chip{padding:2px 8px;border-radius:999px;border:1px solid var(--border)}
-      .wg-chip--wall{background:#1f2937;color:#f9fafb}
-      .wg-chip--gate{background:#fde68a;color:#0f172a;}
+      .wg-chip--wall{background:var(--tint-charcoal-bg);color:var(--tint-charcoal-ink)}
+      .wg-chip--gate{background:var(--tint-amber-bg);color:var(--tint-amber-ink);}
       .wg-scene{max-width:100%;min-width:0}
       .wg-grid{display:flex;flex-direction:column;gap:4px;align-items:flex-start;max-width:100%;overflow-x:auto}
       .wg-row{display:flex;gap:4px;width:max-content}
@@ -44,10 +44,10 @@ export default function WallsAndGatesScene({ step }) {
       }
       .wg-cell{width:46px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--border);font-weight:700;font-size:13px;background:var(--surface)}
       .wg-cell small{font-size:9px;font-weight:600;color:var(--text-muted)}
-      .wg-cell--wall{background:#1f2937;color:#f9fafb}
-      .wg-cell--gate{background:#fde68a;color:#78350f}
+      .wg-cell--wall{background:var(--tint-charcoal-bg);color:var(--tint-charcoal-ink)}
+      .wg-cell--gate{background:var(--tint-amber-deep-bg);color:var(--tint-amber-deep-ink)}
       .wg-cell--open{color:var(--text-muted)}
-      .wg-cell--set{background:#dbeafe;color:#1e3a8a}
+      .wg-cell--set{background:var(--tint-sky-bg);color:var(--tint-sky-ink)}
       .wg-cell--active{outline:3px solid #2563eb;outline-offset:1px}
       .wg-cell--neighbour{outline:2px dashed #f59e0b;outline-offset:1px}
       .wg-queue{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;min-height:28px}

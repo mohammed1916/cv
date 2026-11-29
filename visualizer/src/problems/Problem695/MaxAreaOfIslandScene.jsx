@@ -47,7 +47,7 @@ export default function MaxAreaOfIslandScene({ run, step }) {
       .mai-scene h4{margin:0 0 6px;font-size:12px}
       .mai-grid{display:grid;gap:3px;width:100%;max-width:100%;min-width:0}
       .mai-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:12px;font-family:monospace;border:1px solid var(--border)}
-      .mai-water{background:#e5e7eb;color:#374151}
+      .mai-water{background:var(--tint-grey-water-bg);color:var(--tint-grey-water-ink)}
       .mai-land{background:#fef3c7;color:#78350f;font-weight:700}
       .mai-visited{opacity:1}
       .mai-path{box-shadow:inset 0 0 0 2px #0ea5e9}
@@ -56,7 +56,7 @@ export default function MaxAreaOfIslandScene({ run, step }) {
       .mai-legend,.mai-empty{margin:4px 0 0;font-size:11px;color:var(--text-muted)}
       .mai-areas,.mai-path{display:flex;flex-wrap:wrap;gap:6px}
       .mai-area{border:2px solid;border-radius:6px;padding:4px 8px;font-size:12px}
-      .mai-step{border:1px solid #0ea5e9;border-radius:4px;padding:2px 6px;font-family:monospace;font-size:12px;background:#dbeafe;color:#1e3a8a}
+      .mai-step{border:1px solid #0ea5e9;border-radius:4px;padding:2px 6px;font-family:monospace;font-size:12px;background:var(--tint-sky-bg);color:var(--tint-sky-ink)}
       @media (max-width:480px){.mai-cell{font-size:10px;min-width:0;overflow:hidden}.mai-area,.mai-step{font-size:11px;padding:3px 6px;max-width:100%;overflow-wrap:anywhere}.mai-areas,.mai-path{max-width:100%}}
     `}</style>
   </div>

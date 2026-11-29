@@ -59,7 +59,7 @@ export default function GeneMutationScene({ run, step }) {
       .gm-outcome{font-style:normal;font-size:11px;padding:2px 6px;border-radius:4px;background:#f3f4f6;color:#0f172a;}
       .gm-outcome--enqueued{background:#dcfce7;color:#166534}
       .gm-outcome--found{background:#86efac;color:#14532d;font-weight:700}
-      .gm-outcome--visited,.gm-outcome--not-in-bank{background:#fee2e2;color:#991b1b}
+      .gm-outcome--visited,.gm-outcome--not-in-bank{background:var(--tint-red-alert-bg);color:var(--tint-red-alert-ink)}
       .gm-answer{margin:6px 0 0;font-size:12px;font-weight:700;color:#15803d}
       .gm-empty{color:var(--text-muted);font-size:12px}
       .gm-scene{min-width:0;max-width:100%}
