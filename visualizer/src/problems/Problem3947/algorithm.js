@@ -26,18 +26,18 @@ export function buildTrace({ budget, types }) {
   const dp = Array(budget + 1).fill(0)
   const d = grantCounts(types)
   const snap = extra => ({ dp: dp.slice(), ...extra })
-  frames.push(snap({ pythonLine: PY('dp = [0]'), phase: 'start', activeLine: L('dp = zeros for each budget'), type: -1, grants: null, value: null, message: `Budget ${budget}; no copies bought yet.` }))
+  frames.push(snap({ pythonLine: PY('dp = [0]'), phase: 'start', activeLine: L('dp = zeros for each budget'), type: -1, grants: null, value: null, message: `The budget is ${budget}, and no copies are bought yet.` }))
   types.forEach(([price, factor], s) => {
-    frames.push(snap({ pythonLine: PY('for s, (price, factor)'), phase: 'type', activeLine: L('for each type s with price'), type: s, grants: d[s], price, value: null, message: `Type ${s}: price ${price}, factor ${factor}; ${d[s]} other type${d[s] === 1 ? '' : 's'} can receive a grant.` }))
+    frames.push(snap({ pythonLine: PY('for s, (price, factor)'), phase: 'type', activeLine: L('for each type s with price'), type: s, grants: d[s], price, value: null, message: `Type ${s} costs ${price} and has factor ${factor}. ${d[s]} other type${d[s] === 1 ? '' : 's'} can receive a grant from it.` }))
     // One comparison step per budget cell: the candidate from a copy against the best value already known there.
     const compareCell = (b, weight, line, pyLine, kind) => {
       const before = dp[b]
       const cand = dp[b - price] + weight
       dp[b] = Math.max(before, cand)
-      const verdict = cand > before ? `Better, so budget ${b} now holds ${cand}.` : `Not better, so budget ${b} keeps ${before}.`
+      const verdict = cand > before ? `Better, so the best at budget ${b} is now ${cand}.` : `Not better, so the best at budget ${b} stays ${before}.`
       frames.push(snap({ pythonLine: PY(pyLine), phase: 'compare', activeLine: L(line), type: s, grants: d[s], price, value: weight, cell: b, kind,
         why: `Copies of type ${s} cost ${price}, so budget ${b} can be reached from budget ${b - price}.`,
-        compare: { left: { label: `Via budget ${b - price}`, value: cand }, right: { label: `Best so far at ${b}`, value: before }, op: cand > before ? '>' : '<=', verdict },
+        compare: { left: { label: `Via budget ${b - price}`, value: cand }, right: { label: `Best so far at budget ${b}`, value: before }, op: cand > before ? '>' : '<=', verdict },
         message: verdict }))
     }
     for (let g = 0; g < d[s]; g += 1) {
@@ -45,10 +45,10 @@ export function buildTrace({ budget, types }) {
     }
     frames.push(snap({ pythonLine: PY('for _ in range(d)'), phase: 'granted', activeLine: L('repeat d times'), type: s, grants: d[s], price, value: 2, message: `Granted copies of type ${s} are worth two each.` }))
     for (let b = price; b <= budget; b += 1) compareCell(b, 1, 'for each budget from low to high', 'dp[b] = max(dp[b], dp[b - price] + 1)', 'plain')
-    frames.push(snap({ pythonLine: PY('for b in range(price, budget + 1)'), phase: 'plain', activeLine: L('for each budget from low to high'), type: s, grants: d[s], price, value: 1, message: `Extra copies of type ${s} are worth one each; best with budget ${budget} is ${dp[budget]}.` }))
+    frames.push(snap({ pythonLine: PY('for b in range(price, budget + 1)'), phase: 'plain', activeLine: L('for each budget from low to high'), type: s, grants: d[s], price, value: 1, message: `Extra copies of type ${s} are worth one each. The best at budget ${budget} is now ${dp[budget]}.` }))
   })
   const answer = dp[budget]
-  frames.push(snap({ pythonLine: PY('return dp[budget]'), phase: 'done', activeLine: L('if the best value is needed'), type: -1, grants: null, value: null, message: `Maximum purchased plus free copies: ${answer}.` }))
+  frames.push(snap({ pythonLine: PY('return dp[budget]'), phase: 'done', activeLine: L('if the best value is needed'), type: -1, grants: null, value: null, message: `The best total of bought and free copies is ${answer}.` }))
   return { input: { budget, types }, result: answer, frames }
 }
 

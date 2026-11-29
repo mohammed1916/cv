@@ -21,13 +21,13 @@ export function buildTrace({ factors, prices, budget }) {
   const n = factors.length
   const grants = factors.map((f, i) => factors.filter((g, j) => j !== i && g % f === 0).length)
   let best = Array(budget + 1).fill(0)
-  const frames = [{ phase: 'start', activeLine: L('let grants'), pythonLine: P('grants = []'), message: `Grants per type: ${grants.join(', ')}. A type bought once earns its grants whatever its copy count.`, type: -1, grants, row: best.slice(), budget }]
+  const frames = [{ phase: 'start', activeLine: L('let grants'), pythonLine: P('grants = []'), message: `Grant counts per type: ${grants.join(', ')}. A type earns its grants once, however many copies are bought.`, type: -1, grants, row: best.slice(), budget }]
   for (let i = 0; i < n; i++) {
     const p = prices[i]
     const g = grants[i]
     const ext = Array(budget + 1).fill(-Infinity)
     const next = best.slice()
-    frames.push({ phase: 'type', activeLine: L('for each type i'), pythonLine: P('p = prices[i]'), message: `Type ${i}: price ${p}, grants ${g}. The first copy is worth ${g + 1}, extra copies are worth 1.`, type: i, grants, row: best.slice(), budget })
+    frames.push({ phase: 'type', activeLine: L('for each type i'), pythonLine: P('p = prices[i]'), message: `Type ${i} costs ${p} and grants ${g} other types. Its first copy is worth ${g + 1}; extra copies are worth 1.`, type: i, grants, row: best.slice(), budget })
     for (let b = p; b <= budget; b++) {
       let cand = best[b - p] + g + 1
       if (ext[b - p] > -Infinity) cand = Math.max(cand, ext[b - p] + 1)
@@ -35,15 +35,15 @@ export function buildTrace({ factors, prices, budget }) {
       const before = next[b]
       next[b] = Math.max(next[b], cand)
       // One step per budget cell: the candidate is compared with the best total already known for that budget.
-      const verdict = cand > before ? `Better, so budget ${b} now holds ${cand}.` : `Not better, so budget ${b} keeps ${before}.`
+      const verdict = cand > before ? `Better, so the best at budget ${b} is now ${cand}.` : `Not better, so the best at budget ${b} stays ${before}.`
       frames.push({ phase: 'compare', activeLine: L('set ext[b] to cand'), pythonLine: P('ext[b] = cand'), type: i, grants, cell: b, row: next.slice(), budget, message: verdict,
-        why: `Type ${i} costs ${p}, so budget ${b} can be reached from budget ${b - p}.`,
-        compare: { left: { label: `Via budget ${b - p}`, value: cand }, right: { label: `Best so far at ${b}`, value: before }, op: cand > before ? '>' : '<=', verdict } })
+        why: `Buying type ${i} costs ${p}, so budget ${b} can be reached from budget ${b - p}.`,
+        compare: { left: { label: `Via budget ${b - p}`, value: cand }, right: { label: `Best so far at budget ${b}`, value: before }, op: cand > before ? '>' : '<=', verdict } })
     }
     best = next
-    frames.push({ phase: 'budget', activeLine: L('set ext[b] to cand'), pythonLine: P('ext[b] = cand'), message: `Budget row updated with type ${i}.`, type: i, grants, row: best.slice(), budget })
+    frames.push({ phase: 'budget', activeLine: L('set ext[b] to cand'), pythonLine: P('ext[b] = cand'), message: `Every budget has now been checked against type ${i}.`, type: i, grants, row: best.slice(), budget })
   }
-  frames.push({ phase: 'done', activeLine: L('return best[budget]'), pythonLine: P('return best[budget]'), message: `The best total within budget ${budget} is ${best[budget]}.`, type: -1, grants, row: best.slice(), budget })
+  frames.push({ phase: 'done', activeLine: L('return best[budget]'), pythonLine: P('return best[budget]'), message: `The best total at budget ${budget} is ${best[budget]}.`, type: -1, grants, row: best.slice(), budget })
   return { input: { factors, prices, budget }, result: best[budget], frames }
 }
 
