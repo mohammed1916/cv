@@ -10,7 +10,7 @@ export default function MaxAreaOfIslandScene({ run, step }) {
   return <div className="mai-scene">
     <section aria-label="Grid">
       <h4>Grid (land 1, water 0)</h4>
-      <div className="mai-grid" style={{ gridTemplateColumns: `repeat(${cols}, minmax(24px, 1fr))` }}>
+      <div className="mai-grid" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
         {grid.flatMap((row, r) => row.map((cell, c) => {
           const id = step.ids[r * cols + c]
           const visited = id >= 0
@@ -43,9 +43,9 @@ export default function MaxAreaOfIslandScene({ run, step }) {
       </div>
     </section>
     <style>{`
-      .mai-scene{display:flex;flex-direction:column;gap:12px}
+      .mai-scene{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:100%}
       .mai-scene h4{margin:0 0 6px;font-size:12px}
-      .mai-grid{display:grid;gap:3px}
+      .mai-grid{display:grid;gap:3px;width:100%;max-width:100%;min-width:0}
       .mai-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:12px;font-family:monospace;border:1px solid var(--border)}
       .mai-water{background:#e5e7eb;color:#374151}
       .mai-land{background:#fef3c7;color:#78350f;font-weight:700}
@@ -57,6 +57,7 @@ export default function MaxAreaOfIslandScene({ run, step }) {
       .mai-areas,.mai-path{display:flex;flex-wrap:wrap;gap:6px}
       .mai-area{border:2px solid;border-radius:6px;padding:4px 8px;font-size:12px}
       .mai-step{border:1px solid #0ea5e9;border-radius:4px;padding:2px 6px;font-family:monospace;font-size:12px;background:#dbeafe;color:#1e3a8a}
+      @media (max-width:480px){.mai-cell{font-size:10px;min-width:0;overflow:hidden}.mai-area,.mai-step{font-size:11px;padding:3px 6px;max-width:100%;overflow-wrap:anywhere}.mai-areas,.mai-path{max-width:100%}}
     `}</style>
   </div>
 }

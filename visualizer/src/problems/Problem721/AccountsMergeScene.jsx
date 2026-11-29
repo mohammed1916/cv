@@ -37,7 +37,7 @@ export default function AccountsMergeScene({ run, step }) {
       </div>
     </section>
     <style>{`
-      .am-scene{display:flex;flex-direction:column;gap:12px}
+      .am-scene{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:100%}
       .am-scene h4{margin:0 0 6px;font-size:12px}
       .am-emails,.am-groups{display:flex;flex-wrap:wrap;gap:6px}
       .am-email{border:2px solid;border-radius:6px;padding:6px 8px;display:grid;gap:2px;font-size:12px;background:var(--surface)}
@@ -48,6 +48,9 @@ export default function AccountsMergeScene({ run, step }) {
       .am-group{border:2px solid;border-radius:8px;padding:6px 8px;display:grid;gap:2px;font-size:12px}
       .am-group span{font-family:monospace;font-size:11px;word-break:break-all}
       .am-text{margin:0;font-family:monospace;font-size:13px}
+      .am-email,.am-group{min-width:0;max-width:100%;box-sizing:border-box}
+      .am-email span,.am-group span{overflow-wrap:anywhere;word-break:break-all}
+      @media (max-width:480px){.am-emails,.am-groups{gap:4px}.am-email,.am-group{font-size:11px;padding:5px 6px}.am-text{font-size:12px;overflow-wrap:anywhere}}
     `}</style>
   </div>
 }

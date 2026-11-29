@@ -67,14 +67,17 @@ export default function NetworkDelayTimeScene({ run, step }) {
       <div className="nd-chips">{step.settled.length === 0 ? <span className="nd-empty">none yet</span>
         : step.settled.map(node => <span key={node} className="nd-chip nd-chip--done">{node}</span>)}</div>
     </div>
+    <div className="nd-table-scroll">
     <table className="nd-table" aria-label={`Distance from ${k}`}>
       <thead><tr><th>node</th>{step.dist.map((_, index) => <th key={index}>{index + 1}</th>)}</tr></thead>
       <tbody><tr><th>time</th>{step.dist.map((value, index) => (
         <td key={index} className={changed === index + 1 ? 'nd-table__changed' : undefined}>{label(value)}</td>))}</tr></tbody>
     </table>
+    </div>
 
     <style>{`
-      .nd-scene{display:flex;flex-direction:column;gap:12px}
+      .nd-scene{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:100%}
+      .nd-table-scroll{max-width:100%;overflow-x:auto}
       .nd-scene svg{width:100%;max-width:440px;height:auto;align-self:center}
       .nd-edge{stroke:#94a3b8;stroke-width:2}
       .nd-edge--hot{stroke:#0284c7;stroke-width:3.5}
@@ -102,6 +105,8 @@ export default function NetworkDelayTimeScene({ run, step }) {
       .nd-table td{color:#0f172a;background:#fff}
       .nd-table__changed{background:#fde68a !important;color:#451a03 !important;font-weight:800}
       .nd-scene .nd-chip--done{color:#052e16}
+      .nd-chips{max-width:100%;box-sizing:border-box}
+      @media (max-width:480px){.nd-chip{font-size:11px;padding:2px 6px;max-width:100%;overflow-wrap:anywhere}.nd-callout{font-size:12px}.nd-table{font-size:11px;min-width:max-content}.nd-table th,.nd-table td{padding:3px 4px}.nd-node-label{font-size:12px}}
     `}</style>
   </div>;
 }
