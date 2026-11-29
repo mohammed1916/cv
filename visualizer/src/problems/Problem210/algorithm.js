@@ -67,29 +67,29 @@ export function buildTrace({ numCourses, prerequisites }) {
     ...extra,
   })
 
-  frame('init', 2, `Start with ${numCourses} course${numCourses === 1 ? '' : 's'}, every indegree 0.`)
+  frame('init', 2, `Start with ${numCourses} course${numCourses === 1 ? '' : 's'}, each with no unfinished prerequisites counted yet.`)
 
   for (const [course, pre] of prerequisites) {
     adj[pre].push(course)
     indegree[course] += 1
     edges.push([pre, course])
-    frame('build', 4, `Add edge ${pre} → ${course}, so indegree[${course}] = ${indegree[course]}.`, { edge: [pre, course] })
+    frame('build', 4, `Course ${course} needs course ${pre}, so it now has ${indegree[course]} unfinished prerequisite(s).`, { edge: [pre, course] })
   }
 
   for (let course = 0; course < numCourses; course++) if (indegree[course] === 0) queue.push(course)
-  frame('seed', 5, `Seed the queue with indegree-0 courses: [${queue.join(', ')}].`)
+  frame('seed', 5, `Put the courses with no unfinished prerequisites in the queue: [${queue.join(', ')}].`)
 
   while (queue.length > 0) {
     const node = queue.shift()
     order.push(node)
-    frame('pop', 7, `Take course ${node}; order is now [${order.join(', ')}].`, { node })
+    frame('pop', 7, `Take course ${node} from the queue; the order so far is [${order.join(', ')}].`, { node })
 
     for (const nxt of adj[node]) {
       indegree[nxt] -= 1
-      frame('relax', 9, `Course ${nxt} loses prerequisite ${node}; indegree[${nxt}] = ${indegree[nxt]}.`, { node, nxt })
+      frame('relax', 9, `Course ${nxt} loses its prerequisite ${node}, leaving ${indegree[nxt]} unfinished.`, { node, nxt })
       if (indegree[nxt] === 0) {
         queue.push(nxt)
-        frame('enqueue', 10, `Course ${nxt} has no unfinished prerequisites, so enqueue it.`, { node, nxt })
+        frame('enqueue', 10, `Course ${nxt} has no unfinished prerequisites left, so add it to the queue.`, { node, nxt })
       }
     }
   }
@@ -97,8 +97,8 @@ export function buildTrace({ numCourses, prerequisites }) {
   const ok = order.length === numCourses
   const result = ok ? [...order] : []
   frame('done', 11, ok
-    ? `All ${numCourses} courses taken. Return [${result.join(', ')}].`
-    : `Only ${order.length} of ${numCourses} courses could be taken: a cycle blocks the rest. Return [].`, { ok })
+    ? `All ${numCourses} courses are taken, so return [${result.join(', ')}].`
+    : `Only ${order.length} of ${numCourses} courses could be taken, because a cycle blocks the rest. Return an empty list.`, { ok })
 
   return { input: { numCourses, prerequisites: prerequisites.map(edge => [...edge]) }, result, frames }
 }

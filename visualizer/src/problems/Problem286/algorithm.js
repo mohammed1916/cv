@@ -59,19 +59,19 @@ export function buildTrace(grid) {
     head += 1
     neighbour = null
     const [row, col] = active
-    emit('pop', 4, `Take (${row}, ${col}) from the front of the queue.`)
+    emit('pop', 4, `Take the cell (${row}, ${col}) from the front of the queue; its distance is final.`)
     for (const [nr, nc] of [[row - 1, col], [row + 1, col], [row, col - 1], [row, col + 1]]) {
       if (nr < 0 || nc < 0 || nr >= rowsCount || nc >= colsCount) continue
       neighbour = [nr, nc]
       if (rooms[nr][nc] === INF) {
-        emit('inspect', 6, `(${nr}, ${nc}) is an empty room: it has not been reached yet.`)
+        emit('inspect', 6, `Cell (${nr}, ${nc}) is an empty room that no gate has reached yet.`)
         rooms[nr][nc] = rooms[row][col] + 1
-        emit('set', 7, `Set (${nr}, ${nc}) to distance ${rooms[nr][nc]}.`)
+        emit('set', 7, `Set cell (${nr}, ${nc}) to distance ${rooms[nr][nc]}, one step past the cell we came from.`)
         queue.push([nr, nc])
-        emit('enqueue', 8, `Queue (${nr}, ${nc}) so its neighbours are reached later.`)
+        emit('enqueue', 8, `Add cell (${nr}, ${nc}) to the back of the queue so its neighbours are reached later.`)
       } else {
         const kind = rooms[nr][nc] === -1 ? 'a wall' : rooms[nr][nc] === 0 ? 'a gate' : 'already set'
-        emit('inspect', 6, `(${nr}, ${nc}) is ${kind}: skip it.`)
+        emit('inspect', 6, `Cell (${nr}, ${nc}) is ${kind}, so skip it.`)
       }
     }
     neighbour = null

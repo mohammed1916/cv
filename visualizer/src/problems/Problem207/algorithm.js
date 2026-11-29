@@ -72,30 +72,30 @@ export function buildTrace({ numCourses, prerequisites }) {
   for (const [course, prereq] of prerequisites) {
     graph[course].push(prereq)
     added.push([course, prereq])
-    snap('build', 3, `Course ${course} needs course ${prereq} first. Add that edge.`)
+    snap('build', 3, `Course ${course} needs course ${prereq} first, so add that prerequisite.`)
   }
-  snap('build', 4, 'Every course starts unvisited (0).')
+  snap('build', 4, 'Every course starts unvisited.')
 
   function visit(node) {
     if (state[node] === 2) {
-      snap('visit', 6, `Course ${node} is already finished (2). Nothing to redo.`, { node })
+      snap('visit', 6, `Course ${node} is already finished, so there is nothing to redo.`, { node })
       return true
     }
     if (state[node] === 1) {
-      snap('cycle', 7, `Course ${node} is still in progress (1). A prerequisite path loops back to it.`, { node })
+      snap('cycle', 7, `Course ${node} is still in progress, so a prerequisite path loops back to it.`, { node })
       return false
     }
     state[node] = 1
     stack.push(node)
-    snap('visit', 8, `Mark course ${node} in progress (1).`, { node })
+    snap('visit', 8, `Mark course ${node} as in progress.`, { node })
     for (const next of graph[node]) {
-      snap('explore', 9, `Follow the prerequisite edge ${node} → ${next}.`, { node, next })
+      snap('explore', 9, `Follow the prerequisite from course ${node} to course ${next}.`, { node, next })
       if (!visit(next)) return false
     }
     stack.pop()
     state[node] = 2
     finished.push(node)
-    snap('finish', 11, `Every prerequisite of course ${node} is finished, so mark it finished (2).`, { node })
+    snap('finish', 11, `All prerequisites of course ${node} are finished, so mark it finished.`, { node })
     return true
   }
 
@@ -106,7 +106,7 @@ export function buildTrace({ numCourses, prerequisites }) {
       return { input: { numCourses, prerequisites }, result: false, frames }
     }
   }
-  snap('done', 15, 'No cycle: every course can be finished.', { result: true })
+  snap('done', 15, 'No cycle was found, so every course can be finished.', { result: true })
   return { input: { numCourses, prerequisites }, result: true, frames }
 }
 

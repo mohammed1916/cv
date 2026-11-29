@@ -46,7 +46,7 @@ export function buildTrace(parsed) {
     ...fields,
   })
 
-  push({ phase: 'count', activeLine: 2, message: `${edges.length} edges against n − 1 = ${n - 1}.` })
+  push({ phase: 'count', activeLine: 2, message: `The graph has ${edges.length} edges. A tree with ${n} nodes needs ${n - 1}.` })
   if (edges.length !== n - 1) {
     push({ phase: 'done', activeLine: 2, output: false, message: `A tree with ${n} nodes needs ${n - 1} edges, so this graph is not a tree.` })
     return { input: parsed, result: false, frames }
@@ -66,18 +66,18 @@ export function buildTrace(parsed) {
   for (const [a, b] of edges) {
     const ra = find(a)
     const rb = find(b)
-    push({ phase: 'find', activeLine: 5, edge: [a, b], roots: [ra, rb], message: `Edge ${a}–${b}: roots are ${ra} and ${rb}.` })
+    push({ phase: 'find', activeLine: 5, edge: [a, b], roots: [ra, rb], message: `The edge from node ${a} to node ${b} has group roots ${ra} and ${rb}.` })
     if (ra === rb) {
-      push({ phase: 'cycle', activeLine: 6, edge: [a, b], roots: [ra, rb], output: false, message: `Both ends share root ${ra}, so edge ${a}–${b} closes a cycle.` })
+      push({ phase: 'cycle', activeLine: 6, edge: [a, b], roots: [ra, rb], output: false, message: `Both ends already share root ${ra}, so the edge from ${a} to ${b} closes a cycle.` })
       return { input: parsed, result: false, frames }
     }
     parent[ra] = rb
     components -= 1
     accepted.push([a, b])
-    push({ phase: 'union', activeLine: 7, edge: [a, b], roots: [ra, rb], message: `Attach root ${ra} under ${rb}; ${components} component(s) remain.` })
+    push({ phase: 'union', activeLine: 7, edge: [a, b], roots: [ra, rb], message: `Join the two groups by attaching root ${ra} under root ${rb}; ${components} component${components === 1 ? ' remains' : 's remain'}.` })
   }
 
-  push({ phase: 'done', activeLine: 8, output: true, message: 'No cycle and exactly n − 1 edges: the graph is a tree.' })
+  push({ phase: 'done', activeLine: 8, output: true, message: 'No cycle appeared, and the edge count is exactly one less than the node count, so the graph is a tree.' })
   return { input: parsed, result: true, frames }
 }
 

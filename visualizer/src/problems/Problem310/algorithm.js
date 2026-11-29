@@ -64,11 +64,11 @@ export function buildTrace({ n, edges }) {
     nextLeaves: [], active: null, neighbor: null, ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 4, message: `Leaves ${leaves.join(', ')} start the first layer; ${n} nodes remain.` })
+  snap({ phase: 'init', activeLine: 4, message: `Leaves ${leaves.join(', ')} form the first layer, and ${n} nodes remain.` })
   while (remaining > 2) {
     remaining -= leaves.length
     for (const leaf of leaves) removed[leaf] = true
-    snap({ phase: 'layer', activeLine: 8, message: `Remove layer [${leaves.join(', ')}]; ${remaining} nodes remain.` })
+    snap({ phase: 'layer', activeLine: 8, message: `Remove the leaves ${leaves.join(', ')}; ${remaining} nodes remain.` })
     const next = []
     for (const leaf of leaves) {
       for (const neighbor of adj[leaf]) {
@@ -76,13 +76,13 @@ export function buildTrace({ n, edges }) {
         degree[neighbor] -= 1
         if (degree[neighbor] === 1) next.push(neighbor)
         snap({ phase: 'trim', activeLine: 11, active: leaf, neighbor, nextLeaves: [...next],
-          message: `Leaf ${leaf} lowers degree(${neighbor}) to ${degree[neighbor]}${degree[neighbor] === 1 ? ', so it joins the next layer' : ''}.` })
+          message: `Leaf ${leaf} lowers the number of links at node ${neighbor} to ${degree[neighbor]}${degree[neighbor] === 1 ? ', so it joins the next layer' : ''}.` })
       }
     }
     leaves = next
   }
   result.push(...leaves.slice().sort((x, y) => x - y))
-  snap({ phase: 'done', activeLine: 13, leaves: [...result], message: `Centre${result.length === 1 ? '' : 's'} ${result.join(', ')} minimise the height.` })
+  snap({ phase: 'done', activeLine: 13, leaves: [...result], message: `${result.length === 1 ? 'Centre' : 'Centres'} ${result.join(', ')} ${result.length === 1 ? 'minimises' : 'minimise'} the height.` })
   return { input: { n, edges }, result, frames, edgesList: edges }
 }
 
