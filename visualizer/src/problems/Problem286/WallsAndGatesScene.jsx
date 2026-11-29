@@ -29,8 +29,19 @@ export default function WallsAndGatesScene({ step }) {
       .wg-chip{padding:2px 8px;border-radius:999px;border:1px solid var(--border)}
       .wg-chip--wall{background:#1f2937;color:#f9fafb}
       .wg-chip--gate{background:#fde68a;color:#0f172a;}
-      .wg-grid{display:flex;flex-direction:column;gap:4px;align-items:center;overflow-x:auto}
-      .wg-row{display:flex;gap:4px}
+      .wg-scene{max-width:100%;min-width:0}
+      .wg-grid{display:flex;flex-direction:column;gap:4px;align-items:flex-start;max-width:100%;overflow-x:auto}
+      .wg-row{display:flex;gap:4px;width:max-content}
+      .wg-queue{max-width:100%}
+      .wg-q{overflow-wrap:anywhere}
+      @media (max-width:420px){
+        .wg-scene{gap:8px}
+        .wg-cell{width:38px;height:34px;font-size:12px}
+        .wg-cell small{font-size:8px}
+        .wg-row{gap:3px}
+        .wg-grid{gap:3px}
+        .wg-queue{font-size:11px;gap:4px}
+      }
       .wg-cell{width:46px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--border);font-weight:700;font-size:13px;background:var(--surface)}
       .wg-cell small{font-size:9px;font-weight:600;color:var(--text-muted)}
       .wg-cell--wall{background:#1f2937;color:#f9fafb}

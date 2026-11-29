@@ -77,6 +77,16 @@ export default function CourseScheduleScene({ run, step }) {
       .cs-result{margin:0;padding:8px;border-radius:6px;font-weight:700;font-size:13px}
       .cs-result--yes{background:#dcfce7;color:#14532d}
       .cs-result--no{background:#fee2e2;color:#7f1d1d}
+      .cs-scene{max-width:100%;min-width:0}
+      @media (max-width:420px){
+        .cs-nodes{gap:6px;padding:6px}
+        .cs-node{min-width:0;flex:1 1 60px;padding:4px 6px}
+        .cs-node strong{font-size:14px}
+        .cs-node small{overflow-wrap:anywhere}
+        .cs-path,.cs-edges,.cs-legend{gap:4px}
+        .cs-edge{font-size:11px;overflow-wrap:anywhere;max-width:100%}
+        .cs-step,.cs-done{padding:3px 6px}
+      }
     `}</style>
   </div>
 }

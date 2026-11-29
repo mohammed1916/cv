@@ -36,9 +36,17 @@ export default function MinimumHeightTreesScene({ run, step }) {
     <p className="mht-key">Amber: layer being removed · Blue: neighbour being updated · Grey: removed · Green: centre</p>
     <style>{`
       .mht-scene{display:flex;flex-direction:column;gap:8px;align-items:center}
-      .mht-scene svg{width:100%;max-width:260px;height:auto}
-      .mht-facts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+      .mht-scene{max-width:100%;min-width:0}
+      .mht-scene svg{display:block;width:100%;max-width:260px;height:auto}
+      .mht-facts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;max-width:100%}
+      .mht-facts span{overflow-wrap:anywhere}
       .mht-key{margin:0;font-size:11px;color:var(--text-muted)}
+      @media (max-width:420px){
+        .mht-scene{gap:6px}
+        .mht-scene svg{max-width:min(260px,100%)}
+        .mht-facts{gap:2px 8px;font-size:11px}
+        .mht-key{font-size:10px}
+      }
     `}</style>
   </div>
 }

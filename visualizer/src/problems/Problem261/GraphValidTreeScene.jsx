@@ -43,7 +43,14 @@ export default function GraphValidTreeScene({ run, step }) {
     </div>
     <style>{`
       .gv-scene{display:flex;flex-direction:column;gap:10px;align-items:center}
-      .gv-graph{width:min(300px,100%);height:auto}
+      .gv-scene{max-width:100%;min-width:0}
+      .gv-graph{display:block;width:100%;max-width:300px;height:auto}
+      .gv-readout{overflow-wrap:anywhere}
+      @media (max-width:420px){
+        .gv-scene{gap:8px}
+        .gv-readout{font-size:11px}
+        .gv-label{font-size:11px}
+      }
       .gv-edge--todo{stroke:var(--border,#d1d5db);stroke-width:2;opacity:.6}
       .gv-edge--accepted{stroke:#22c55e;stroke-width:3}
       .gv-edge--current{stroke:#f59e0b;stroke-width:4}

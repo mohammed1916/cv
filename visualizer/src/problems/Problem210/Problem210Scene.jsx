@@ -59,5 +59,19 @@ export default function Problem210Scene({ run, step }) {
         {cycle && <span className="cs2-empty"> (cycle)</span>}
       </div>
     </section>
+    <style>{`
+      .cs2-scene{display:grid;gap:12px;max-width:100%;min-width:0}
+      .cs2-canvas{max-width:100%}
+      .cs2-canvas svg,.cs2-canvas canvas{display:block;max-width:100%;height:auto}
+      .cs2-list{overflow-wrap:anywhere}
+      .cs2-result{overflow-wrap:anywhere}
+      @media (max-width:420px){
+        .cs2-scene{gap:10px}
+        .cs2-canvas{min-height:0}
+        .cs2-list span{width:24px;height:24px;font-size:12px}
+        .cs2-result{font-size:12px;padding:8px 10px}
+        .cs2-key{font-size:11px;overflow-wrap:anywhere}
+      }
+    `}</style>
   </div>
 }
