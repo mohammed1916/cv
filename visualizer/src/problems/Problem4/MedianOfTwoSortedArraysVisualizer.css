@@ -424,11 +424,13 @@
 .median-cell.left {
     background: color-mix(in srgb, var(--info) 14%, var(--surface));
     border-color: var(--info);
+    color: var(--text);
 }
 
 .median-cell.right {
     background: color-mix(in srgb, var(--success) 14%, var(--surface));
     border-color: var(--success);
+    color: var(--text);
 }
 
 .median-cell.boundary-left {
@@ -551,6 +553,7 @@
     border-radius: 12px;
     background: var(--median-raised-bg);
     border: 1px solid var(--median-border);
+    color: var(--text);
     font-size: 12px;
 }
 
@@ -605,6 +608,7 @@
     border-radius: 12px;
     border: 1px solid var(--median-border);
     background: var(--median-raised-bg);
+    color: var(--text);
     transition:
         transform 0.18s ease,
         border-color 0.18s ease,

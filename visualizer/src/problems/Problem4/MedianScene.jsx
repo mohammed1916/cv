@@ -64,7 +64,7 @@ export default function MedianScene({ run, step }) {
       .med-tape-sub{font-weight:400;font-size:12px;color:var(--text-muted)}
       .med-tape-cells{position:relative;display:flex;flex-wrap:wrap;gap:4px;padding:6px 0 10px}
       .med-cell{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:3px 5px;border-radius:5px;background:#f8fafc;border:1px solid #e2e8f0;font-family:monospace;color:#0f172a;}
-      .med-cell i{font-style:normal;font-size:10px;color:var(--text-muted)}
+      .med-cell i{font-style:normal;font-size:10px;color:#0f172a}
       .med-cell b{font-size:14px}
       .med-cell--left{background:#e0f2fe;color:#0f172a;}
       .med-cell--right{background:#fef9c3;color:#0f172a;}
