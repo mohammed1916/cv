@@ -93,15 +93,15 @@ export function buildTrace({ n, roads }) {
     for (let x = 0; x < n; x++) if (!done[x] && dist[x] < Infinity && (u === -1 || dist[x] < dist[u])) u = x
     if (u === -1) break
     done[u] = true
-    frames.push({ phase: 'settle', activeLine: L('let u = -1'), pythonLine: P('u = -1'), message: `Settle intersection ${u} at time ${dist[u]} with ${ways[u]} shortest route(s).`, current: u, neighbour: null, settled: done.map((d, i) => (d ? i : -1)).filter(i => i >= 0), tags: snapshot() })
+    frames.push({ phase: 'settle', activeLine: L('let u = -1'), pythonLine: P('u = -1'), message: `Settle intersection ${u}. Its shortest time is ${dist[u]}, reached by ${ways[u]} route(s).`, current: u, neighbour: null, settled: done.map((d, i) => (d ? i : -1)).filter(i => i >= 0), tags: snapshot() })
     for (const [v, w] of adj[u]) {
       if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; ways[v] = ways[u] }
       else if (dist[u] + w === dist[v]) ways[v] = (ways[v] + ways[u]) % MOD
       const kind = dist[u] + w === dist[v] ? 'equal' : 'other'
-      frames.push({ phase: 'relax', activeLine: L('if (dist[u] + w < dist[v])'), pythonLine: P('if dist[u] + w < dist[v]'), message: `Road ${u}–${v} (${w}): best to ${v} is ${dist[v]} with ${ways[v]} route(s)${kind === 'equal' ? ' (ties add routes)' : ''}.`, current: u, neighbour: v, settled: done.map((d, i) => (d ? i : -1)).filter(i => i >= 0), tags: snapshot() })
+      frames.push({ phase: 'relax', activeLine: L('if (dist[u] + w < dist[v])'), pythonLine: P('if dist[u] + w < dist[v]'), message: `Road from ${u} to ${v} takes ${w}. The best time to ${v} is now ${dist[v]}, with ${ways[v]} route(s)${kind === 'equal' ? ', since a tie adds routes' : ''}.`, current: u, neighbour: v, settled: done.map((d, i) => (d ? i : -1)).filter(i => i >= 0), tags: snapshot() })
     }
   }
   const result = ways[n - 1]
-  frames.push({ phase: 'done', activeLine: L('return ways[n - 1]'), pythonLine: P('return ways[n - 1]'), message: `${result} shortest route(s) reach intersection ${n - 1}.`, current: null, neighbour: null, settled: done.map((d, i) => (d ? i : -1)).filter(i => i >= 0), tags: snapshot(), result })
+  frames.push({ phase: 'done', activeLine: L('return ways[n - 1]'), pythonLine: P('return ways[n - 1]'), message: `${result} shortest route(s) reach the last intersection, ${n - 1}.`, current: null, neighbour: null, settled: done.map((d, i) => (d ? i : -1)).filter(i => i >= 0), tags: snapshot(), result })
   return { input: { n, roads }, result, frames }
 }

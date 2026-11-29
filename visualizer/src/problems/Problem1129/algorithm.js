@@ -23,7 +23,7 @@ export function buildTrace(input) {
   const frames = [{ phase: 'start', activeLine: L('start a queue with node 0'), pythonLine: P('queue = [(0, None, 0)]'), current: 0, last: 'none', answers: [...answer], message: 'Start at node 0. Either colour may be taken first.' }]
   for (let head = 0; head < queue.length; head++) {
     const here = queue[head]
-    frames.push({ phase: 'pop', activeLine: L('take the next node'), pythonLine: P('node, last, dist = queue[head]'), current: here.node, last: here.last, answers: [...answer], message: `At node ${here.node} after ${here.dist} edge(s), last colour ${here.last}.` })
+    frames.push({ phase: 'pop', activeLine: L('take the next node'), pythonLine: P('node, last, dist = queue[head]'), current: here.node, last: here.last, answers: [...answer], message: `At node ${here.node} after ${here.dist} edge(s). ${here.last === 'none' ? 'No edge has been taken yet.' : `The last edge was ${here.last}, so the next must differ.`}` })
     for (const edge of adj[here.node]) {
       if (edge.colour === here.last) continue
       const k2 = `${edge.to}:${edge.colour}`
@@ -32,10 +32,10 @@ export function buildTrace(input) {
       const first = answer[edge.to] === -1
       if (first) answer[edge.to] = here.dist + 1
       queue.push({ node: edge.to, last: edge.colour, dist: here.dist + 1 })
-      frames.push({ phase: first ? 'reach' : 'extend', activeLine: L(first ? 'if the target has no answer yet' : 'add the target with this edge colour'), pythonLine: first ? P('answer[target] = dist + 1') : P('queue.append((target, colour, dist + 1))'), current: edge.to, last: edge.colour, answers: [...answer], message: first ? `Node ${edge.to} is first reached by a ${edge.colour} edge in ${here.dist + 1} step(s).` : `Node ${edge.to} is reached by a ${edge.colour} edge, but already has an answer.` })
+      frames.push({ phase: first ? 'reach' : 'extend', activeLine: L(first ? 'if the target has no answer yet' : 'add the target with this edge colour'), pythonLine: first ? P('answer[target] = dist + 1') : P('queue.append((target, colour, dist + 1))'), current: edge.to, last: edge.colour, answers: [...answer], message: first ? `Node ${edge.to} is reached for the first time by a ${edge.colour} edge, in ${here.dist + 1} steps.` : `Node ${edge.to} is reached by a ${edge.colour} edge, but it already has an answer, so keep the first.` })
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return the answers'), pythonLine: P('return answer'), current: null, last: null, answers: [...answer], message: `Answers by node: ${answer.join(', ')}.` })
+  frames.push({ phase: 'done', activeLine: L('return the answers'), pythonLine: P('return answer'), current: null, last: null, answers: [...answer], message: `Final answers for nodes 0 to ${answer.length - 1}: ${answer.join(', ')}. A value of -1 means unreachable.` })
   return { input, result: answer, frames }
 }
 
