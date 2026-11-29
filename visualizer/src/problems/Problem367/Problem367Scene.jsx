@@ -27,7 +27,7 @@ export default function Problem367Scene({ run, step }) {
       .p367-scene h4{margin:0;font-size:12px;color:var(--text-muted)}
       .p367-line{position:relative;height:56px;margin:0 6px}
       .p367-track{position:absolute;left:0;right:0;top:22px;height:4px;border-radius:2px;background:var(--border)}
-      .p367-range{position:absolute;top:18px;height:12px;border-radius:6px;background:#dbeafe}
+      .p367-range{position:absolute;top:18px;height:12px;border-radius:6px;background:#dbeafe;color:#0f172a;}
       .p367-marker{position:absolute;top:0;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap;padding:2px 5px;border-radius:4px;border:1px solid var(--border);background:var(--surface)}
       .p367-marker--left{top:0;color:#15803d;border-color:#86efac}
       .p367-marker--right{top:34px;color:#1d4ed8;border-color:#93c5fd}

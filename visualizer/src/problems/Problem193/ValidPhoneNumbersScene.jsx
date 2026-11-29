@@ -32,7 +32,7 @@ export default function ValidPhoneNumbersScene({ run, step }) {
       .vpn-scene h4{margin:0 0 6px;font-size:12px}
       .vpn-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
       .vpn-line{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px}
-      .vpn-line--ok{border-color:#22c55e;background:#f0fdf4}
+      .vpn-line--ok{border-color:#22c55e;background:#f0fdf4;color:#0f172a;}
       .vpn-line--no{opacity:.6}
       .vpn-line--current{outline:2px solid #f59e0b}
       .vpn-tag{font-size:11px;color:var(--text-muted)}

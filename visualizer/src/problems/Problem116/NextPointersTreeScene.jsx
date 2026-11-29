@@ -35,7 +35,7 @@ export default function NextPointersTreeScene({ run, step }) {
       .np-node strong{font-size:14px}
       .np-node small{font-size:10px;color:var(--text-muted)}
       .np-node--leftmost{border:1px dashed #8b5cf6}
-      .np-node--current{background:#fde68a;border-color:#d97706}
+      .np-node--current{background:#fde68a;border-color:#d97706;color:#0f172a;}
       .np-node--changed{box-shadow:0 0 0 2px #22c55e}
     `}</style>
   </div>

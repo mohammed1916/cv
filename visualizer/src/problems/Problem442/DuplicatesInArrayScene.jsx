@@ -37,12 +37,12 @@ export default function DuplicatesInArrayScene({ run, step }) {
       .dia-cell strong{font-size:14px}
       .dia-cell small{min-height:12px;color:var(--text-muted);font-size:10px}
       .dia-idx{color:var(--text-muted);font-size:10px}
-      .dia-cell--seen{background:#ecfdf5;border-color:#10b981}
+      .dia-cell--seen{background:#ecfdf5;border-color:#10b981;color:#0f172a;}
       .dia-cell--target{border-color:#f59e0b;border-style:dashed}
-      .dia-cell--read{border-color:#dc2626;background:#fef2f2}
+      .dia-cell--read{border-color:#dc2626;background:#fef2f2;color:#0f172a;}
       .dia-found{display:flex;gap:6px;flex-wrap:wrap;min-height:30px}
       .dia-hit{padding:4px 10px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700}
-      .dia-hit--new{border:2px solid #22c55e;background:#86efac}
+      .dia-hit--new{border:2px solid #22c55e;background:#86efac;color:#0f172a;}
       .dia-empty{color:var(--text-muted)}
     `}</style>
   </div>

@@ -45,7 +45,7 @@ export default function ExpressionOperatorsScene({ run, step }) {
       .eo-expr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px}
       .eo-expr code{padding:4px 8px;border-radius:4px;background:var(--surface);font-size:14px}
       .eo-value,.eo-target,.eo-op{padding:3px 8px;border-radius:999px;border:1px solid var(--border)}
-      .eo-target{background:#dbeafe}
+      .eo-target{background:#dbeafe;color:#0f172a;}
       .eo-results{display:flex;gap:6px;flex-wrap:wrap;min-height:30px}
       .eo-result{padding:4px 8px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d}
       .eo-result--new{border:2px solid #22c55e}

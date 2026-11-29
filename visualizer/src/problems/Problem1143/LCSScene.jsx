@@ -40,9 +40,9 @@ export default function LCSScene({ run, step }) {
       .lcs-table th{padding:4px 6px;color:var(--text-muted);font-weight:600}
       .lcs-table .lcs-cell{min-width:34px;height:34px;text-align:center;border:1px solid var(--border);border-radius:4px;font-weight:700}
       .lcs-active-row,.lcs-active-col{color:#0f766e}
-      .lcs-active{background:#fef3c7}
-      .lcs-match{background:#bbf7d0}
-      .lcs-miss{background:#fecaca}
+      .lcs-active{background:#fef3c7;color:#0f172a;}
+      .lcs-match{background:#bbf7d0;color:#0f172a;}
+      .lcs-miss{background:#fecaca;color:#0f172a;}
       .lcs-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;font-size:12px}
       .lcs-info div{padding:6px;border:1px solid var(--border);border-radius:6px}
       .lcs-info dt{color:var(--text-muted)}

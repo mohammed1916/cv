@@ -50,8 +50,8 @@ export default function SerializeNaryScene({ run, step }) {
       .sn-scene h4{margin:0 0 6px;font-size:12px}
       .sn-node{margin-left:0}
       .sn-children{margin-left:16px;padding-left:8px;border-left:2px solid #c4b5fd}
-      .sn-label{display:inline-flex;gap:6px;align-items:baseline;padding:3px 8px;margin:3px 0;border:1px solid #c4b5fd;border-radius:4px;background:#f5f3ff;font-size:12px}
-      .sn-label--current{background:#fde68a;border-color:#d97706}
+      .sn-label{display:inline-flex;gap:6px;align-items:baseline;padding:3px 8px;margin:3px 0;border:1px solid #c4b5fd;border-radius:4px;background:#f5f3ff;font-size:12px;color:#0f172a;}
+      .sn-label--current{background:#fde68a;border-color:#d97706;color:#0f172a;}
       .sn-count{color:var(--text-muted);font-size:11px}
       .sn-tokens{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .sn-token{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 8px;border-radius:4px;font-family:monospace;font-weight:700;font-size:13px;border:1px solid #c4b5fd;background:#ede9fe;color:#5b21b6}

@@ -69,7 +69,7 @@ export default function Problem462Scene({ run, step }) {
       .p462-tile{padding:10px;border:1px solid var(--border);border-radius:6px;display:flex;flex-direction:column;gap:4px;font-size:12px}
       .p462-tile strong{font-size:20px;font-family:monospace}
       .p462-tile small{color:var(--text-muted)}
-      .p462-tile--total{background:#fecdd3;border-color:#f87171}
+      .p462-tile--total{background:#fecdd3;border-color:#f87171;color:#0f172a;}
       .p462-note{margin:0;font-size:12px;color:var(--text-muted)}
     `}</style>
   </div>

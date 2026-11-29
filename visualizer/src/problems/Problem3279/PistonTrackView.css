@@ -72,8 +72,7 @@
   border: 2px solid #94a3b8;
   border-radius: 6px;
   background: #f8fafc;
-  overflow: hidden;
-}
+  overflow: hidden;color:#0f172a;}
 
 .ptv-meter__fill {
   position: absolute;

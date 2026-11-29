@@ -39,14 +39,14 @@ export default function LetterCombinationsScene({ run, step }) {
       .lc-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
       .lc-key{padding:6px;border:1px solid var(--border);border-radius:6px;text-align:center;font-size:12px}
       .lc-key--used{border-color:#0ea5e9}
-      .lc-key--current{background:#dbeafe}
+      .lc-key--current{background:#dbeafe;color:#0f172a;}
       .lc-key span{display:flex;gap:2px;justify-content:center}
       .lc-key b{padding:1px 3px;border-radius:3px;background:#f3f4f6;color:#111827}
-      .lc-letter--chosen{background:#fbbf24!important}
+      .lc-letter--chosen{background:#fbbf24!important;color:#0f172a;}
       .lc-path,.lc-results{display:flex;gap:4px;flex-wrap:wrap;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .lc-path .lc-letter{padding:6px 10px;border:1px solid #0ea5e9;border-radius:4px;background:#dbeafe;color:#1e40af;font-weight:700}
       .lc-result{padding:6px 10px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700}
-      .lc-result--new{border:2px solid #22c55e;background:#86efac}
+      .lc-result--new{border:2px solid #22c55e;background:#86efac;color:#0f172a;}
       .lc-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

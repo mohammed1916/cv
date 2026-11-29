@@ -40,7 +40,7 @@ export default function IslandGridScene({ run, step }) {
       .isl-cell--cur{background:#f59e0b!important;color:#111827!important}
       .isl-cell--nb{background:#a855f7!important;color:#fff!important}
       .isl-queue{display:flex;gap:4px;flex-wrap:wrap;min-height:30px;padding:6px;border-radius:4px;background:var(--surface)}
-      .isl-chip{padding:3px 7px;border:1px solid #60a5fa;border-radius:4px;background:#dbeafe;font-size:12px}
+      .isl-chip{padding:3px 7px;border:1px solid #60a5fa;border-radius:4px;background:#dbeafe;font-size:12px;color:#0f172a;}
       .isl-empty{color:var(--text-muted);font-size:12px}
       .isl-legend{margin:6px 0 0;font-size:11px;color:var(--text-muted)}
     `}</style>

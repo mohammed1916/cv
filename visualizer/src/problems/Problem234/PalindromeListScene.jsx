@@ -53,13 +53,13 @@ export default function PalindromeListScene({ step }) {
         .pal-ll-cell small{color:var(--text-muted);font-size:10px}
         .pal-ll-cell em{font-size:10px;font-style:normal;color:#0369a1;min-height:12px}
         .pal-ll-node{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;border:1px solid var(--border);border-radius:6px;font-weight:700;background:var(--surface)}
-        .pal-ll-node.is-second{background:#f5f3ff;border-color:#a78bfa}
+        .pal-ll-node.is-second{background:#f5f3ff;border-color:#a78bfa;color:#0f172a;}
         .pal-ll-node.is-slow{border:2px solid #0ea5e9}
         .pal-ll-node.is-fast{border:2px solid #f97316}
-        .pal-ll-node.is-left{background:#dbeafe;border-color:#2563eb}
-        .pal-ll-node.is-right{background:#fef9c3;border-color:#ca8a04;outline:2px solid #fbbf24}
-        .pal-ll-node.is-mismatch{background:#fee2e2;border-color:#dc2626}
-        .pal-ll-node.is-reversed{background:#f5f3ff;border-color:#a78bfa}
+        .pal-ll-node.is-left{background:#dbeafe;border-color:#2563eb;color:#0f172a;}
+        .pal-ll-node.is-right{background:#fef9c3;border-color:#ca8a04;outline:2px solid #fbbf24;color:#0f172a;}
+        .pal-ll-node.is-mismatch{background:#fee2e2;border-color:#dc2626;color:#0f172a;}
+        .pal-ll-node.is-reversed{background:#f5f3ff;border-color:#a78bfa;color:#0f172a;}
         .pal-ll-null{align-self:center;font-size:11px;color:var(--text-muted)}
         .pal-ll-pointers{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
         .pal-ll-empty{font-size:12px;color:var(--text-muted)}

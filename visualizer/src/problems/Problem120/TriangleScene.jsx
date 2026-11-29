@@ -66,7 +66,7 @@ export default function TriangleScene({ run, step }) {
       .tri-dp-cell{min-width:52px;padding:6px 4px;border:1px solid var(--border);border-radius:6px;text-align:center}
       .tri-dp-cell strong{display:block}
       .tri-dp-cell small{font-size:10px;color:var(--text-muted)}
-      .tri-dp-cell--updated{border:2px solid #2563eb;background:#dbeafe}
+      .tri-dp-cell--updated{border:2px solid #2563eb;background:#dbeafe;color:#0f172a;}
     `}</style>
   </div>
 }

@@ -2,8 +2,8 @@
 .wording-board__side h4 { margin: 0 0 0.35rem; font-size: 0.95rem; color: #0f172a; }
 .wording-board__list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .wording-board__word { padding: 0.3rem 0.55rem; border-radius: 8px; background: #e2e8f0; border: 2px solid transparent; color: #0f172a; font-weight: 600; }
-.wording-board__side:first-child .wording-board__word { background: #fde68a; }
-.wording-board__side:last-child .wording-board__word { background: #bfdbfe; }
+.wording-board__side:first-child .wording-board__word { background: #fde68a;color:#0f172a;}
+.wording-board__side:last-child .wording-board__word { background: #bfdbfe;color:#0f172a;}
 .wording-board__word.is-legal { border-color: #15803d; box-shadow: 0 0 0 2px #bbf7d0; }
 .wording-board__word.is-tried { border-color: #f59e0b; }
 .wording-board__word.is-played { text-decoration: line-through; opacity: 0.55; }

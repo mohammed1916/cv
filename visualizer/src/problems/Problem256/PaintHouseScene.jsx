@@ -43,7 +43,7 @@ const SCENE_CSS = `
   .ph-scene h4{margin:0 0 6px;font-size:12px}
   .ph-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .ph-cell{display:flex;flex-direction:column;gap:3px;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:12px}
-  .ph-cell--active{border:2px solid #f59e0b;background:#fef3c7}
+  .ph-cell--active{border:2px solid #f59e0b;background:#fef3c7; color:#0f172a; }
   .ph-pick{color:#1e40af}
   .ph-chips{display:flex;gap:6px;flex-wrap:wrap}
   .ph-chip{padding:4px 8px;border-radius:4px;background:#f3f4f6;color:#111827;font-size:12px}

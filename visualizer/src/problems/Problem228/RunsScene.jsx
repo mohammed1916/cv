@@ -32,11 +32,11 @@ export default function RunsScene({ run, step }) {
       .rs-scene h4{margin:0 0 6px;font-size:12px}
       .rs-values,.rs-ranges{display:flex;gap:6px;flex-wrap:wrap;padding:8px;border-radius:4px;background:var(--surface);min-height:40px}
       .rs-chip{padding:6px 9px;border:1px solid var(--border);border-radius:4px;font-weight:700;font-size:13px;background:#f3f4f6;color:#111827}
-      .rs-chip--run{background:#d1fae5;border-color:#10b981}
+      .rs-chip--run{background:#d1fae5;border-color:#10b981;color:#0f172a;}
       .rs-chip--current{outline:3px solid #f59e0b;outline-offset:1px}
       .rs-hint{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
       .rs-range{padding:6px 10px;border:1px solid #10b981;border-radius:4px;background:#ecfdf5;color:#065f46;font-weight:700;font-size:13px}
-      .rs-range--new{border:2px solid #059669;background:#a7f3d0}
+      .rs-range--new{border:2px solid #059669;background:#a7f3d0;color:#0f172a;}
       .rs-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

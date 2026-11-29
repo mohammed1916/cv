@@ -50,7 +50,7 @@ export default function ThirdMaxScene({ run, step }) {
       .tm-cell small{font-size:10px;color:var(--text-muted)}
       .tm-cell strong{font-size:14px}
       .tm-cell--seen{opacity:.6}
-      .tm-cell--current{border-color:#6366f1;background:#c7d2fe}
+      .tm-cell--current{border-color:#6366f1;background:#c7d2fe;color:#0f172a;}
       .tm-ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
       .tm-slot{display:flex;flex-direction:column;gap:4px;padding:10px;border:2px solid #0284c7;border-radius:6px;background:#dbeafe;color:#0c4a6e;font-size:12px}
       .tm-slot strong{font-size:18px;font-family:monospace}

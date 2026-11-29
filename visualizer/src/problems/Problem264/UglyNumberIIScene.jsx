@@ -42,11 +42,11 @@ export default function UglyNumberIIScene({ run, step }) {
       .u2-scene h4{margin:0 0 6px;font-size:12px}
       .u2-sequence{display:flex;gap:4px;flex-wrap:wrap;font-family:monospace;font-size:12px;max-height:160px;overflow:auto}
       .u2-value{padding:3px 6px;border:1px solid var(--border);border-radius:4px}
-      .u2-value--last{background:#dbeafe;border-color:#0ea5e9;font-weight:700}
-      .u2-value--answer{background:#bbf7d0;border-color:#22c55e;font-weight:700}
+      .u2-value--last{background:#dbeafe;border-color:#0ea5e9;font-weight:700;color:#0f172a;}
+      .u2-value--answer{background:#bbf7d0;border-color:#22c55e;font-weight:700;color:#0f172a;}
       .u2-table{border-collapse:collapse;font-size:12px}
       .u2-table th,.u2-table td{border:1px solid var(--border);padding:3px 8px;text-align:right}
-      .u2-row--picked{background:#fef3c7;font-weight:700}
+      .u2-row--picked{background:#fef3c7;font-weight:700;color:#0f172a;}
       .u2-note{margin:0;font-size:12px}
       .u2-answer{margin:0;font-weight:700;color:#15803d}
     `}</style>

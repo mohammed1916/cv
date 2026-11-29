@@ -41,8 +41,8 @@ export default function MaxProductSubarrayScene({ run, step }) {
       .mps-row{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
       .mps-cell{display:flex;flex-direction:column;align-items:center;min-width:38px;padding:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
       .mps-cell span{font-size:11px;color:var(--text-muted)}
-      .mps-cell--negative{background:#fee2e2}
-      .mps-cell--zero{background:#f3f4f6}
+      .mps-cell--negative{background:#fee2e2;color:#0f172a;}
+      .mps-cell--zero{background:#f3f4f6;color:#0f172a;}
       .mps-cell--current{border:2px solid #f97316;transform:translateY(-6px)}
       .mps-candidate{padding:4px 8px;border-radius:4px;border:1px solid #fcd34d;background:#fef3c7;color:#92400e;font-weight:700;font-size:12px}
       .mps-candidate--max{background:#dcfce7;border-color:#86efac;color:#15803d}

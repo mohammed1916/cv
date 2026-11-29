@@ -53,7 +53,7 @@ export default function CombinationsScene({ run, step }) {
       .cmb77-scene h4{margin:0 0 6px;font-size:12px}
       .cmb77-line{display:flex;gap:6px;flex-wrap:wrap}
       .cmb77-cell{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--border);font-weight:700;color:#111827;background:#f9fafb}
-      .cmb77-cell--candidate{background:#e0e7ff}
+      .cmb77-cell--candidate{background:#e0e7ff;color:#0f172a;}
       .cmb77-cell--path{background:#2563eb;color:#fff;border-color:#1d4ed8}
       .cmb77-cell--current{outline:3px solid #f59e0b}
       .cmb77-cell--skipped{background:#e5e7eb;color:#6b7280}
@@ -62,7 +62,7 @@ export default function CombinationsScene({ run, step }) {
       .cmb77-path,.cmb77-results{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .cmb77-chip{padding:6px 10px;border:1px solid #1d4ed8;border-radius:4px;background:#dbeafe;color:#1e3a8a;font-weight:700}
       .cmb77-group{padding:6px 10px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700;font-size:13px}
-      .cmb77-group--new{border:2px solid #22c55e;background:#bbf7d0}
+      .cmb77-group--new{border:2px solid #22c55e;background:#bbf7d0;color:#0f172a;}
       .cmb77-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

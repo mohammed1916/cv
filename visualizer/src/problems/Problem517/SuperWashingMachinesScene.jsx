@@ -53,11 +53,11 @@ export default function SuperWashingMachinesScene({ run, step }) {
       .wm-machine{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:8px;border:2px solid var(--border);border-radius:6px;background:var(--surface2);font-size:11px}
       .wm-machine em{font-style:normal;font-size:10px;color:var(--text-muted)}
       .wm-count{font-family:monospace;font-size:20px;font-weight:700}
-      .wm-machine--processed{background:#d1fae5;border-color:#6ee7b7}
-      .wm-machine--current{background:#a7f3d0;border-color:#10b981;transform:scale(1.08)}
+      .wm-machine--processed{background:#d1fae5;border-color:#6ee7b7;color:#0f172a;}
+      .wm-machine--current{background:#a7f3d0;border-color:#10b981;transform:scale(1.08);color:#0f172a;}
       .wm-flows{display:flex;gap:6px;flex-wrap:wrap}
-      .wm-flow{display:flex;flex-direction:column;align-items:center;padding:6px 8px;border:1px solid #10b981;border-radius:4px;font-size:11px;background:#ecfdf5}
-      .wm-flow--left{border-color:#ef4444;background:#fef2f2}
+      .wm-flow{display:flex;flex-direction:column;align-items:center;padding:6px 8px;border:1px solid #10b981;border-radius:4px;font-size:11px;background:#ecfdf5;color:#0f172a;}
+      .wm-flow--left{border-color:#ef4444;background:#fef2f2;color:#0f172a;}
       .wm-flow--none{background:var(--surface2)}
       .wm-flow--unknown{opacity:.55}
       .wm-flow strong{font-family:monospace;font-size:14px}

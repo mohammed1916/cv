@@ -50,9 +50,9 @@ export default function InterleavingStringScene({ run, step }) {
       .is-scene h4{margin:0 0 6px;font-size:12px}
       .is-s3{display:flex;flex-wrap:wrap;gap:4px;min-height:30px}
       .is-s3-char{padding:4px 7px;border:1px solid var(--border);border-radius:4px;font-family:monospace;font-weight:700}
-      .is-s3-used{background:#dcfce7;border-color:#86efac}
-      .is-s3-now{background:#fbbf24;border-color:#d97706}
-      .is-s3-ok{background:#bbf7d0}
+      .is-s3-used{background:#dcfce7;border-color:#86efac;color:#0f172a;}
+      .is-s3-now{background:#fbbf24;border-color:#d97706;color:#0f172a;}
+      .is-s3-ok{background:#bbf7d0;color:#0f172a;}
       .is-empty,.is-sub{color:var(--text-muted);font-size:12px;margin:4px 0}
       .is-grid-wrap{overflow:auto}
       .is-grid{border-collapse:separate;border-spacing:3px;font-size:12px}

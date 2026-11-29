@@ -36,7 +36,7 @@ export default function UniqueAbbreviationScene({ run, step }) {
       .ua-scene h4{margin:0 0 6px;font-size:12px}
       .ua-buckets{display:flex;flex-direction:column;gap:6px}
       .ua-bucket{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-size:12px}
-      .ua-bucket--current{border:2px solid #d97706;background:#fef3c7}
+      .ua-bucket--current{border:2px solid #d97706;background:#fef3c7;color:#0f172a;}
       .ua-bucket strong{min-width:48px;font-family:monospace}
       .ua-bucket span{display:flex;gap:4px;flex-wrap:wrap}
       .ua-bucket b{padding:2px 6px;border-radius:4px;background:#f3f4f6;color:#111827;font-weight:600}

@@ -27,8 +27,8 @@ export default function ReverseWordsScene({ run, step }) {
       .rwii-scene h4{margin:0 0 6px;font-size:12px}
       .rwii-tiles{display:flex;flex-wrap:wrap;gap:4px}
       .rwii-cell{display:flex;flex-direction:column;align-items:center;min-width:24px;padding:4px 3px;border:1px solid var(--border);border-radius:4px;font-size:12px}
-      .rwii-cell--word{background:#f1f5f9}
-      .rwii-cell--swap{background:#fde68a;font-weight:700}
+      .rwii-cell--word{background:#f1f5f9;color:#0f172a;}
+      .rwii-cell--swap{background:#fde68a;font-weight:700;color:#0f172a;}
       .rwii-pointer{min-height:14px;color:#0369a1;font-weight:700;font-size:10px}
       .rwii-char{font-family:ui-monospace,monospace;font-size:14px}
       .rwii-index{color:var(--text-muted);font-size:10px}

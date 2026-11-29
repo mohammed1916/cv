@@ -27,7 +27,7 @@ export default function RangeSumQuery2DMutableScene({ run, step }) {
       .rs2-total{margin:6px 0 0;font-size:13px}
       .rs2-answers{display:flex;gap:4px;flex-wrap:wrap}
       .rs2-answer{padding:4px 8px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700}
-      .rs2-answer--new{border:2px solid #22c55e;background:#86efac}
+      .rs2-answer--new{border:2px solid #22c55e;background:#86efac;color:#0f172a;}
       .rs2-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

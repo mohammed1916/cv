@@ -53,12 +53,12 @@ export default function MajorityElementIiScene({ run, step }) {
       .me2-tile small{display:block;color:var(--text-muted)}
       .me2-tile strong{display:block;font-size:14px}
       .me2-tile span{display:block;min-height:14px;font-size:10px;color:var(--text-muted)}
-      .me2-tile--done{background:#e0f2fe;border-color:#0ea5e9}
-      .me2-tile--current{background:#fbbf24;border-color:#b45309;font-weight:700}
+      .me2-tile--done{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
+      .me2-tile--current{background:#fbbf24;border-color:#b45309;font-weight:700;color:#0f172a;}
       .me2-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
       .me2-slot{padding:8px;border:1px solid var(--border);border-radius:6px;display:flex;flex-direction:column;gap:4px;font-size:12px}
       .me2-slot strong{font-size:14px}
-      .me2-slot--hit{background:#dcfce7;border-color:#16a34a}
+      .me2-slot--hit{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
       .me2-cancel{margin:6px 0 0;font-size:12px;color:#b45309;font-weight:700}
       .me2-checks{margin:0;padding-left:18px;font-size:12px}
       .me2-check--keep{color:#15803d;font-weight:700}

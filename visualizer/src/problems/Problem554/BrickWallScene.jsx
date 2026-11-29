@@ -67,7 +67,7 @@ export default function BrickWallScene({ run, step }) {
       .bw-counts{display:flex;flex-wrap:wrap;gap:4px;font-family:monospace;font-size:12px}
       .bw-count{padding:3px 6px;border:1px solid var(--border);border-radius:4px}
       .bw-count--new{border:2px solid #0ea5e9}
-      .bw-count--best{background:#dcfce7;border-color:#22c55e;font-weight:700}
+      .bw-count--best{background:#dcfce7;border-color:#22c55e;font-weight:700;color:#0f172a;}
       .bw-empty{color:var(--text-muted);font-size:12px}
       .bw-result strong{font-size:20px;font-family:monospace}
     `}</style>

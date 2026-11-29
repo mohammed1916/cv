@@ -52,7 +52,7 @@ export default function BinaryTreeVerticalOrderTraversalScene({ run, step }) {
       .bt-scene h4{margin:0 0 6px;font-size:12px}
       .bt-columns{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
       .bt-column,.bt-queued{padding:4px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface)}
-      .bt-queued{background:#dbeafe}
+      .bt-queued{background:#dbeafe;color:#0f172a;}
       .bt-empty{color:var(--text-muted);font-size:12px}
       .bt-key{margin:0;font-size:11px;color:var(--text-muted)}
     `}</style>

@@ -35,7 +35,7 @@ export default function ConsecutiveNumbersScene({ step }) {
       .cn-cell{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px}
       .cn-cell small{font-size:10px;color:var(--text-muted)}
       .cn-cell b{font-family:monospace;font-size:14px}
-      .cn-cell--current{background:#fbbf24;border-color:#b45309}
+      .cn-cell--current{background:#fbbf24;border-color:#b45309;color:#0f172a;}
       .cn-cell--answer{border-color:#16a34a}
       .cn-run{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}
       .cn-slot{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%}

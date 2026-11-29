@@ -51,7 +51,7 @@ export default function DivideTwoIntegersScene({ run, step }) {
       .di-count{padding:4px 8px;border-radius:4px;background:#e0e7ff;color:#3730a3;font-weight:700}
       .di-note{font-size:12px;color:var(--text-muted)}
       .di-taken{display:flex;flex-wrap:wrap;gap:6px;min-height:30px}
-      .di-term{padding:4px 8px;border:1px solid #f9a8d4;border-radius:4px;font-family:monospace;font-size:12px;background:#fdf2f8}
+      .di-term{padding:4px 8px;border:1px solid #f9a8d4;border-radius:4px;font-family:monospace;font-size:12px;background:#fdf2f8;color:#0f172a;}
       .di-term--new{border:2px solid #ec4899}
       .di-result{font-weight:700;font-size:16px;margin:0}
     `}</style>

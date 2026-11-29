@@ -33,10 +33,10 @@ export default function SearchInRotatedSortedArrayScene({ run, step }) {
       .sirs-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px}
       .sirs-target,.sirs-half,.sirs-range{padding:3px 8px;border-radius:4px;border:1px solid var(--border)}
       .sirs-target{font-family:monospace;font-weight:700}
-      .sirs-half--left{background:#e0f2fe;border-color:#0ea5e9}
-      .sirs-half--right{background:#fef3c7;border-color:#f59e0b}
+      .sirs-half--left{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
+      .sirs-half--right{background:#fef3c7;border-color:#f59e0b;color:#0f172a;}
       .sirs-range{color:var(--text-muted)}
-      .sirs-scene .pointer-rail .sirs-hit{box-shadow:inset 0 0 0 3px #22c55e;background:#dcfce7}
+      .sirs-scene .pointer-rail .sirs-hit{box-shadow:inset 0 0 0 3px #22c55e;background:#dcfce7;color:#0f172a;}
       .sirs-caption{margin:0;font-size:12px;color:var(--text-muted)}
     `}</style>
   </div>

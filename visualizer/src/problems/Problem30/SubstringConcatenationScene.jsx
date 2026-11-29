@@ -51,13 +51,13 @@ export default function SubstringConcatenationScene({ run, step }) {
       .sc-scene{display:flex;flex-direction:column;gap:12px}
       .sc-scene h4{margin:0 0 6px;font-size:12px}
       .sc-words{display:flex;flex-wrap:wrap;gap:6px}
-      .sc-word{padding:4px 8px;border:1px solid #fca5a5;border-radius:4px;background:#fef2f2;font-family:monospace;font-size:12px}
+      .sc-word{padding:4px 8px;border:1px solid #fca5a5;border-radius:4px;background:#fef2f2;font-family:monospace;font-size:12px;color:#0f172a;}
       .sc-string{display:flex;flex-wrap:wrap;gap:2px;padding:6px;border-radius:4px;background:var(--surface)}
       .sc-ch{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:28px;border-radius:3px;font-family:monospace;font-weight:700;font-size:13px;color:var(--text)}
       .sc-ch i{position:absolute;top:-12px;left:0;right:0;text-align:center;font-style:normal;font-size:9px;font-weight:400;color:var(--text-muted)}
-      .sc-ch--window{background:#e0f2fe}
+      .sc-ch--window{background:#e0f2fe;color:#0f172a;}
       .sc-ch--hit{box-shadow:inset 0 -3px 0 #22c55e}
-      .sc-ch--word{background:#fbbf24;transform:translateY(-3px)}
+      .sc-ch--word{background:#fbbf24;transform:translateY(-3px);color:#0f172a;}
       .sc-caption{margin:8px 0 0;font-size:12px;color:var(--text-muted)}
       .sc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
       .sc-half{min-width:0}

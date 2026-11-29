@@ -48,13 +48,13 @@ export default function MaxSubarrayScene({ run, step }) {
       .ms-cell{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-weight:600}
       .ms-cell small{font-size:10px;color:var(--text-muted);font-weight:400}
       .ms-cell--neg{color:#b91c1c}
-      .ms-cell--running{background:#e0f2fe;border-color:#0ea5e9}
-      .ms-cell--best{box-shadow:0 0 0 3px #22c55e inset;background:#dcfce7}
+      .ms-cell--running{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
+      .ms-cell--best{box-shadow:0 0 0 3px #22c55e inset;background:#dcfce7;color:#0f172a;}
       .ms-cell--current{transform:translateY(-4px);border:2px solid #f59e0b}
       .ms-legend{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0;font-size:11px}
       .ms-key{padding:2px 6px;border-radius:4px;border:1px solid var(--border)}
-      .ms-key--running{background:#e0f2fe}
-      .ms-key--best{background:#dcfce7}
+      .ms-key--running{background:#e0f2fe;color:#0f172a;}
+      .ms-key--best{background:#dcfce7;color:#0f172a;}
       .ms-key--current{border:2px solid #f59e0b}
       .ms-values{display:flex;gap:10px;flex-wrap:wrap}
       .ms-values span{display:flex;flex-direction:column;padding:6px 10px;border:1px solid var(--border);border-radius:6px;min-width:90px}

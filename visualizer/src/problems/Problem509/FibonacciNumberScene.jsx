@@ -31,8 +31,8 @@ export default function FibonacciNumberScene({ run, step }) {
       .fib-cell{min-width:58px;padding:6px;border:2px solid var(--border);border-radius:6px;text-align:center;font-size:12px;background:var(--surface2)}
       .fib-cell small,.fib-cell em{display:block;color:var(--text-muted);font-style:normal}
       .fib-cell strong{display:block;font-family:monospace;font-size:16px;color:var(--text)}
-      .fib-cell--filled{border-color:#c084fc;background:#f3e8ff}
-      .fib-cell--current{border-color:#8b5cf6;background:#ddd6fe;transform:scale(1.08)}
+      .fib-cell--filled{border-color:#c084fc;background:#f3e8ff;color:#0f172a;}
+      .fib-cell--current{border-color:#8b5cf6;background:#ddd6fe;transform:scale(1.08);color:#0f172a;}
       .fib-cell--pending{opacity:.6;border-style:dashed}
       .fib-formula{margin:0;font-family:monospace;font-size:12px;white-space:pre-wrap}
     `}</style>

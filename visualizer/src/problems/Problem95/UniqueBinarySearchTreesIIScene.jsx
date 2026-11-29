@@ -74,7 +74,7 @@ export default function UniqueBinarySearchTreesIIScene({ run, step }) {
       .ubst-limit,.ubst-split{margin:0;font-size:12px;color:var(--text-muted)}
       .ubst-grid{display:flex;flex-wrap:wrap;gap:8px}
       .ubst-cell{display:flex;flex-direction:column;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--code-bg);padding:4px}
-      .ubst-cell--hot{border:2px solid #10b981;background:#ecfdf5}
+      .ubst-cell--hot{border:2px solid #10b981;background:#ecfdf5;color:#0f172a;}
       .ubst-cell small{font-size:10px;color:var(--text-muted)}
       .ubst-empty{color:var(--text-muted);font-size:12px}
     `}</style>

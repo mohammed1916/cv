@@ -41,7 +41,7 @@ export default function FactorCombinationsScene({ run, step }) {
       .fc-verdict--no{background:#f3f4f6;color:#374151}
       .fc-results{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .fc-result{padding:6px 10px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700}
-      .fc-result--new{border:2px solid #22c55e;background:#86efac}
+      .fc-result--new{border:2px solid #22c55e;background:#86efac;color:#0f172a;}
     `}</style>
   </div>
 }

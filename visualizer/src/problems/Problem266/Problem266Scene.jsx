@@ -24,10 +24,10 @@ export default function Problem266Scene({ run, step }) {
       .p266-scene h4{margin:0 0 6px;font-size:12px}
       .p266-tiles,.p266-bank{display:flex;flex-wrap:wrap;gap:6px;min-height:30px}
       .p266-tile{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 6px;border:1px solid var(--border);border-radius:4px;font-family:monospace}
-      .p266-tile--seen{background:#f3f4f6}
-      .p266-tile--current{background:#fbbf24;border-color:#d97706;font-weight:700}
-      .p266-chip{padding:4px 8px;border:1px solid #0ea5e9;border-radius:4px;background:#f0f9ff;font-size:12px}
-      .p266-chip--odd{border-color:#f97316;background:#ffedd5;font-weight:700}
+      .p266-tile--seen{background:#f3f4f6;color:#0f172a;}
+      .p266-tile--current{background:#fbbf24;border-color:#d97706;font-weight:700;color:#0f172a;}
+      .p266-chip{padding:4px 8px;border:1px solid #0ea5e9;border-radius:4px;background:#f0f9ff;font-size:12px;color:#0f172a;}
+      .p266-chip--odd{border-color:#f97316;background:#ffedd5;font-weight:700;color:#0f172a;}
       .p266-result{font-size:14px}
       .p266-empty{color:var(--text-muted);font-size:12px}
     `}</style>

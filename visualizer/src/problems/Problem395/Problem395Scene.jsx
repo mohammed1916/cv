@@ -37,12 +37,12 @@ export default function Problem395Scene({ run, step }) {
       .lsk-scene h4{margin:0 0 6px;font-size:12px}
       .lsk-chars{display:flex;flex-wrap:wrap;gap:3px}
       .lsk-char{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:4px;border:1px solid var(--border);font:700 12px monospace;color:#111827;background:#f3f4f6}
-      .lsk-char--rare{background:#fecaca;border:2px solid #ef4444}
+      .lsk-char--rare{background:#fecaca;border:2px solid #ef4444;color:#0f172a;}
       .lsk-piece{padding:8px;border-radius:6px;background:#dbeafe;font:700 13px monospace;word-break:break-all;color:#111827}
       .lsk-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
       .lsk-count{display:flex;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:4px;font-size:12px;border:1px solid var(--border)}
-      .lsk-count--ok{background:#dcfce7}
-      .lsk-count--low{background:#fee2e2}
+      .lsk-count--ok{background:#dcfce7;color:#0f172a;}
+      .lsk-count--low{background:#fee2e2;color:#0f172a;}
       .lsk-stack{display:flex;flex-direction:column;gap:4px}
       .lsk-frame{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:4px;border:1px solid var(--border);font-size:12px}
       .lsk-frame--top{border:2px solid #3b82f6}

@@ -7,8 +7,8 @@ const CSS = `
   .parser-char--done { opacity: .45; }
   .parser-char--current { border: 2px solid #a855f7; background: #f3e8ff; color: #6b21a8; font-weight: 700; }
   .parser-stack { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; min-height: 48px; }
-  .parser-list { border: 2px solid #a855f7; border-radius: 6px; padding: 6px; min-width: 60px; background: #faf5ff; }
-  .parser-list--top { background: #f3e8ff; }
+  .parser-list { border: 2px solid #a855f7; border-radius: 6px; padding: 6px; min-width: 60px; background: #faf5ff; color:#0f172a; }
+  .parser-list--top { background: #f3e8ff; color:#0f172a; }
   .parser-items { display: flex; gap: 4px; flex-wrap: wrap; font-family: monospace; font-size: 12px; }
   .parser-item { padding: 2px 6px; border-radius: 3px; background: #ede9fe; color: #5b21b6; }
   .parser-pending { display: inline-block; padding: 3px 8px; border-radius: 4px; background: #fef3c7; border: 1px dashed #f59e0b; font-family: monospace; font-size: 12px; color: #92400e; }

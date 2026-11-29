@@ -40,7 +40,7 @@ export default function FactorialTrailingZeroesScene({ run, step }) {
       .ftz-facts dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
       .ftz-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
       .ftz-cell{padding:3px 0;text-align:center;font-size:11px;border-radius:3px;border:1px solid var(--border);font-variant-numeric:tabular-nums}
-      .ftz-cell--five{background:#cffafe;border-color:#06b6d4}
+      .ftz-cell--five{background:#cffafe;border-color:#06b6d4;color:#0f172a;}
       .ftz-cell--level{background:#f59e0b;color:#111827;font-weight:700;border-color:#b45309}
       .ftz-note{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
     `}</style>

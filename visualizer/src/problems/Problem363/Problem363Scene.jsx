@@ -51,8 +51,8 @@ export default function Problem363Scene({ run, step }) {
       .p363-cell--best{outline:3px solid #22c55e}
       .p363-row{display:flex;gap:4px;flex-wrap:wrap;min-height:30px;padding:6px;border-radius:4px;background:var(--surface)}
       .p363-sum{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px;font-weight:700}
-      .p363-sum--active{background:#fbbf24}
-      .p363-sum--found{background:#bbf7d0;border-color:#16a34a}
+      .p363-sum--active{background:#fbbf24;color:#0f172a;}
+      .p363-sum--found{background:#bbf7d0;border-color:#16a34a;color:#0f172a;}
       .p363-caption{margin:4px 0 0;font-size:11px;color:var(--text-muted)}
       .p363-empty{color:var(--text-muted);font-size:12px}
       .p363-best{padding:8px;border-radius:6px;border:2px solid #86efac;background:#dcfce7;color:#15803d;font-weight:700;text-align:center}

@@ -43,10 +43,10 @@ export default function TopKFrequentScene({ run, step }) {
       .tk-card{display:flex;flex-direction:column;align-items:center;padding:6px 10px;border:1px solid #a855f7;border-radius:6px;background:#f5f3ff;color:#581c87;font-weight:700}
       .tk-card small{font-size:11px;font-weight:600}
       .tk-card--active{outline:3px solid #f59e0b}
-      .tk-card--picked{background:#ede9fe;border-width:2px}
+      .tk-card--picked{background:#ede9fe;border-width:2px;color:#0f172a;}
       .tk-buckets{display:flex;flex-direction:column;gap:6px}
       .tk-row{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;padding:6px;border:1px solid var(--border,#d1d5db);border-radius:6px}
-      .tk-row--current{border-color:#f59e0b;background:#fffbeb}
+      .tk-row--current{border-color:#f59e0b;background:#fffbeb;color:#0f172a;}
       .tk-row-values{display:flex;gap:6px;flex-wrap:wrap}
       .tk-chip{padding:4px 8px;border-radius:4px;background:#ede9fe;color:#581c87;font-weight:700}
       .tk-chip--active{background:#fbbf24;color:#111827}

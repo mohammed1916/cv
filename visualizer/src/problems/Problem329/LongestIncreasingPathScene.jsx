@@ -46,11 +46,11 @@ export default function LongestIncreasingPathScene({ run, step }) {
       .oled-grids section{flex:1 1 180px;min-width:0}
       .oled-grid{display:grid;gap:4px}
       .oled-cell{padding:6px 2px;text-align:center;border:1px solid var(--border);border-radius:4px;font-weight:700;font-size:13px;background:var(--surface)}
-      .oled-cell--known{background:#ecfccb}
+      .oled-cell--known{background:#ecfccb;color:#0f172a;}
       .oled-cell--stack{border:2px dashed #7c3aed}
-      .oled-cell--neighbor{border:2px solid #0ea5e9;background:#e0f2fe}
-      .oled-cell--active{border:2px solid #d97706;background:#fef3c7}
-      .oled-cell--best{background:#bbf7d0;border-color:#16a34a}
+      .oled-cell--neighbor{border:2px solid #0ea5e9;background:#e0f2fe;color:#0f172a;}
+      .oled-cell--active{border:2px solid #d97706;background:#fef3c7;color:#0f172a;}
+      .oled-cell--best{background:#bbf7d0;border-color:#16a34a;color:#0f172a;}
       .oled-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}
       .oled-note{margin:0;font-size:12px}
     `}</style>

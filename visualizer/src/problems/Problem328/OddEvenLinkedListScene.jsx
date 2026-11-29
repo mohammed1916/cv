@@ -49,8 +49,8 @@ export default function OddEvenLinkedListScene({ run, step }) {
       .oel-chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:32px}
       .oel-link{display:inline-flex;align-items:center;gap:4px}
       .oel-chip{padding:4px 8px;border-radius:4px;font-weight:700;border:1px solid var(--border)}
-      .oel-chip--odd-pos{background:#e0f2fe}
-      .oel-chip--even-pos{background:#fef3c7}
+      .oel-chip--odd-pos{background:#e0f2fe;color:#0f172a;}
+      .oel-chip--even-pos{background:#fef3c7;color:#0f172a;}
       .oel-empty{font-size:12px;color:var(--text-muted)}
       .oel-note{margin:6px 0 0;font-size:12px}
     `}</style>

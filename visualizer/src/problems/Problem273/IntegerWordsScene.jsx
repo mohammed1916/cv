@@ -24,7 +24,7 @@ export default function IntegerWordsScene({ run, step }) {
       .iw-group{display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--border,#cbd5e1);border-radius:6px;font-size:12px;text-align:center}
       .iw-group strong{font-size:20px;letter-spacing:2px}
       .iw-group--current{outline:3px solid #f59e0b;outline-offset:1px}
-      .iw-group--spoken{background:#ede9fe;border-color:#c4b5fd}
+      .iw-group--spoken{background:#ede9fe;border-color:#c4b5fd;color:#0f172a;}
       .iw-group--skipped{border-style:dashed;color:var(--text-muted,#6b7280)}
       .iw-scale,.iw-text{font-size:12px}
       .iw-words,.iw-legend{margin:0;font-size:12px}

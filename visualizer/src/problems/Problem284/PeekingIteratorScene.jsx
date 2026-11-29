@@ -44,11 +44,11 @@ export default function PeekingIteratorScene({ run, step }) {
       .pi-col small{font-size:11px;color:var(--text-muted);min-height:14px}
       .pi-cell{min-width:36px;text-align:center;padding:6px;border:1px solid var(--border);border-radius:6px;font-weight:700;background:var(--surface)}
       .pi-cell--consumed{opacity:.45;text-decoration:line-through}
-      .pi-cell--buffer{background:#fde68a;border:2px solid #d97706}
+      .pi-cell--buffer{background:#fde68a;border:2px solid #d97706;color:#0f172a;}
       .pi-caption{margin:6px 0 0;font-size:12px}
       .pi-op{padding:3px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px}
       .pi-op--past{opacity:.5}
-      .pi-op--current{background:#dbeafe;border-color:#2563eb;font-weight:700}
+      .pi-op--current{background:#dbeafe;border-color:#2563eb;font-weight:700;color:#0f172a;}
       .pi-output{padding:4px 8px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700}
       .pi-empty{color:var(--text-muted);font-size:12px}
     `}</style>

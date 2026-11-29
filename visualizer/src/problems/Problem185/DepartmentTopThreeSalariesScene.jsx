@@ -48,13 +48,13 @@ export default function DepartmentTopThreeSalariesScene({ run, step }) {
       .dts-scene h4{margin:0 0 6px;font-size:12px}
       .dts-table{width:100%;border-collapse:collapse;font-size:12px}
       .dts-table th,.dts-table td{border:1px solid var(--border);padding:4px 6px;text-align:left}
-      .dts-partition td{background:#f1f5f9}
+      .dts-partition td{background:#f1f5f9;color:#0f172a;}
       .dts-current{outline:2px solid #0ea5e9}
-      .dts-kept td{background:#f0fdf4;font-weight:700}
+      .dts-kept td{background:#f0fdf4;font-weight:700;color:#0f172a;}
       .dts-dropped td{color:var(--text-muted)}
       .dts-chips,.dts-results{display:flex;gap:6px;flex-wrap:wrap;min-height:28px}
       .dts-chip{padding:4px 8px;border-radius:4px;border:1px solid var(--border);font-size:12px}
-      .dts-chip--current{border:2px solid #0ea5e9;background:#dbeafe;font-weight:700}
+      .dts-chip--current{border:2px solid #0ea5e9;background:#dbeafe;font-weight:700;color:#0f172a;}
       .dts-result{padding:4px 8px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-size:12px;font-weight:700}
       .dts-empty{color:var(--text-muted);font-size:12px}
     `}</style>

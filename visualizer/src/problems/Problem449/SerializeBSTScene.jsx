@@ -45,7 +45,7 @@ export default function SerializeBSTScene({ run, step }) {
       .sb-tokens{display:flex;gap:4px;flex-wrap:wrap;min-height:30px}
       .sb-token{padding:4px 8px;border:1px solid #cbd5e1;border-radius:4px;background:var(--surface);font-size:12px;font-weight:600}
       .sb-token--used{opacity:.5}
-      .sb-token--next{border:2px solid #b45309;background:#fde68a}
+      .sb-token--next{border:2px solid #b45309;background:#fde68a;color:#0f172a;}
       .sb-empty,.sb-bounds{font-size:12px;color:var(--text-muted)}
       .sb-bounds{margin:6px 0 0}
     `}</style>

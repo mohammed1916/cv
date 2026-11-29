@@ -33,7 +33,7 @@ export default function FindMinRotatedScene({ run, step }) {
       .fmr-array{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:12px 4px}
       .fmr-col{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:40px}
       .fmr-cell{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-weight:700}
-      .fmr-cell--mid{border:2px solid #f97316;background:#ffedd5}
+      .fmr-cell--mid{border:2px solid #f97316;background:#ffedd5;color:#0f172a;}
       .fmr-cell--result{border:3px solid #16a34a;background:#dcfce7;color:#15803d}
       .fmr-cell--dim{opacity:.35;text-decoration:line-through}
       .fmr-idx{font-size:11px;color:var(--text-muted)}

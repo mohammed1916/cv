@@ -91,14 +91,14 @@ export default function Problem465Scene({ run, step }) {
       .p465-debt{padding:6px 8px;border:1px solid var(--border);border-radius:6px;display:flex;flex-direction:column;align-items:center;min-width:56px;font-size:12px}
       .p465-debt strong{font-family:monospace}
       .p465-debt--cursor{outline:3px solid #eab308;outline-offset:1px}
-      .p465-debt--partner{border-color:#6366f1;background:#eef2ff}
+      .p465-debt--partner{border-color:#6366f1;background:#eef2ff;color:#0f172a;}
       .p465-debt--zero{opacity:.45}
       .p465-list{margin:0;padding-left:18px;font-size:12px;display:flex;flex-direction:column;gap:3px}
       .p465-mono{font-family:monospace}
       .p465-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
       .p465-tile{padding:10px;border:1px solid var(--border);border-radius:6px;display:flex;flex-direction:column;gap:4px;font-size:12px}
       .p465-tile strong{font-size:20px;font-family:monospace}
-      .p465-tile--best{background:#fef3c7;border-color:#fcd34d}
+      .p465-tile--best{background:#fef3c7;border-color:#fcd34d;color:#0f172a;}
     `}</style>
   </div>
 }

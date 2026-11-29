@@ -47,12 +47,12 @@ export default function EncodeScene({ run, step }) {
       .en-tree{padding-left:4px}
       .en-node{display:inline-block;min-width:28px;padding:2px 8px;border:1px solid var(--border);border-radius:14px;text-align:center;font-weight:700}
       .en-node--built{border-color:#0ea5e9}
-      .en-node--path{background:#e0f2fe}
-      .en-node--current{background:#fbbf24;border-color:#b45309}
+      .en-node--path{background:#e0f2fe;color:#0f172a;}
+      .en-node--current{background:#fbbf24;border-color:#b45309;color:#0f172a;}
       .en-binary{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
       .en-bin{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px}
       .en-bin strong{min-width:28px;color:#0c4a6e}
-      .en-bin--latest{border:2px solid #22c55e;background:#f0fdf4}
+      .en-bin--latest{border:2px solid #22c55e;background:#f0fdf4;color:#0f172a;}
       .en-legend{margin:6px 0 0;font-size:11px;color:var(--text-muted)}
       .en-empty{color:var(--text-muted);font-size:12px}
     `}</style>

@@ -32,7 +32,7 @@ export default function CalculatorStackScene({ run, step }) {
       .cs-strip{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border-radius:4px;background:var(--surface);min-height:40px}
       .cs-char{padding:4px 7px;border-radius:4px;background:#f3f4f6;color:#111827;font-weight:700;font-size:14px}
       .cs-char--seen{opacity:.45}
-      .cs-char--cursor{background:#fbbf24;transform:scale(1.2)}
+      .cs-char--cursor{background:#fbbf24;transform:scale(1.2);color:#0f172a;}
       .cs-hint{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
       .cs-stack{display:flex;gap:6px;flex-wrap:wrap;padding:8px;border-radius:4px;background:var(--surface);min-height:40px}
       .cs-item{padding:6px 10px;border:1px solid #06b6d4;border-radius:4px;background:#cffafe;color:#155e75;font-weight:700;font-size:12px}

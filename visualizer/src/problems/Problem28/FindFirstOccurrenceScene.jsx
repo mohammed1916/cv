@@ -36,11 +36,11 @@ export default function FindFirstOccurrenceScene({ run, step }) {
       .ffo-row{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:0}
       .ffo-cell{display:flex;flex-direction:column;align-items:center;width:24px;padding:4px 0;border:1px solid var(--border);border-radius:4px;background:var(--surface)}
       .ffo-cell strong{font-size:13px}
-      .ffo-cell--window{background:#e0e7ff;border-color:#6366f1}
-      .ffo-cell--needle{background:#f3f4f6}
-      .ffo-cell--ok{background:#dcfce7;border-color:#22c55e}
+      .ffo-cell--window{background:#e0e7ff;border-color:#6366f1;color:#0f172a;}
+      .ffo-cell--needle{background:#f3f4f6;color:#0f172a;}
+      .ffo-cell--ok{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
       .ffo-cell--current{outline:2px solid #f59e0b}
-      .ffo-cell--bad{background:#fee2e2;border-color:#ef4444}
+      .ffo-cell--bad{background:#fee2e2;border-color:#ef4444;color:#0f172a;}
       .ffo-index{font-size:9px;color:var(--text-muted)}
       .ffo-result{margin:0;font-size:12px;font-weight:700;color:#15803d}
     `}</style>

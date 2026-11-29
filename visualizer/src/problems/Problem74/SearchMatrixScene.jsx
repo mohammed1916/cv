@@ -45,8 +45,8 @@ export default function SearchMatrixScene({ run, step }) {
       .s2m2-cell small{display:block;font-size:10px;color:var(--text-muted)}
       .s2m2-cell b{font-size:14px}
       .s2m2-cell--outside{opacity:.35}
-      .s2m2-cell--mid{background:#fde68a;border:2px solid #d97706}
-      .s2m2-cell--found{background:#bbf7d0;border-color:#16a34a}
+      .s2m2-cell--mid{background:#fde68a;border:2px solid #d97706;color:#0f172a;}
+      .s2m2-cell--found{background:#bbf7d0;border-color:#16a34a;color:#0f172a;}
       .s2m2-map p{margin:0;font-size:13px}
     `}</style>
   </div>

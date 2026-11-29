@@ -32,13 +32,13 @@ export default function TicTacToeScene({ run, step }) {
       .tt-cell--diag{box-shadow:inset 0 0 0 1px #c4b5fd}
       .tt-cell--p1{color:#1d4ed8}
       .tt-cell--p2{color:#be123c}
-      .tt-cell--active{border-width:3px;border-color:#f59e0b;background:#fef3c7}
+      .tt-cell--active{border-width:3px;border-color:#f59e0b;background:#fef3c7;color:#0f172a;}
       .tt-counters{display:flex;flex-direction:column;gap:6px;font-size:12px}
       .tt-counter{display:inline-block;margin:0 4px;padding:2px 6px;border-radius:4px;background:#f3f4f6;color:#111827}
-      .tt-counter--full{background:#fde68a;font-weight:800}
+      .tt-counter--full{background:#fde68a;font-weight:800;color:#0f172a;}
       .tt-results{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
       .tt-result{padding:3px 8px;border-radius:4px;border:1px solid #d1d5db}
-      .tt-result--win{border-color:#f59e0b;background:#fef3c7;font-weight:700}
+      .tt-result--win{border-color:#f59e0b;background:#fef3c7;font-weight:700;color:#0f172a;}
     `}</style>
   </div>
 }

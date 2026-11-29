@@ -38,17 +38,17 @@ export default function MaxConsecutiveOnesScene({ run, step }) {
       .mc-bit--one{border-color:#10b981;background:#f0fdf4;color:#166534}
       .mc-bit--zero{border-color:#94a3b8;background:#f1f5f9;color:#475569}
       .mc-bit--run{box-shadow:0 0 0 3px #bfdbfe inset}
-      .mc-bit--best{background:#fde68a !important;border-color:#f59e0b !important}
+      .mc-bit--best{background:#fde68a !important;border-color:#f59e0b !important;color:#0f172a;}
       .mc-bit--cursor{outline:3px solid #7c3aed}
       .mc-legend{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--text-muted)}
       .mc-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border)}
-      .mc-swatch--run{background:#bfdbfe}
-      .mc-swatch--best{background:#fde68a}
+      .mc-swatch--run{background:#bfdbfe;color:#0f172a;}
+      .mc-swatch--best{background:#fde68a;color:#0f172a;}
       .mc-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
       .mc-facts div{display:flex;flex-direction:column;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px}
       .mc-facts b{font-size:11px;font-weight:600;color:var(--text-muted)}
       .mc-facts span{font-family:monospace;font-weight:700;font-size:15px}
-      .mc-fact--new{border-color:#10b981 !important;background:#ecfdf5}
+      .mc-fact--new{border-color:#10b981 !important;background:#ecfdf5;color:#0f172a;}
       .mc-note{margin:6px 0 0;font-size:11px;color:var(--text-muted)}
     `}</style>
   </div>

@@ -76,7 +76,7 @@ export default function RegexMatchScene({ run, step }) {
       .rx-chars{display:flex;gap:4px;flex-wrap:wrap;min-height:30px}
       .rx-char{min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;font-family:monospace;position:relative}
       .rx-char small{position:absolute;bottom:-14px;font-size:10px;color:#1d4ed8}
-      .rx-char--active{background:#dbeafe;border-color:#2563eb;font-weight:700}
+      .rx-char--active{background:#dbeafe;border-color:#2563eb;font-weight:700;color:#0f172a;}
       .rx-char--done{opacity:.6}
       .rx-empty{font-size:12px;color:var(--text-muted)}
       .rx-grid{display:inline-block;overflow:auto;max-width:100%;border:1px solid var(--border);border-radius:6px;padding:4px}

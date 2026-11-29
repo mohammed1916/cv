@@ -53,7 +53,7 @@ export default function AddStringsScene({ run, step }) {
       .as2-cell--active{border:2px solid #6366f1;background:#c7d2fe;color:#312e81}
       .as2-carry{justify-self:start;min-width:32px;padding:4px 10px;border-radius:4px;border:2px solid #f59e0b;background:#fef3c7;color:#92400e;font-weight:700;font-family:monospace}
       .as2-sum{margin:0;padding:6px 10px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);font-size:12px;font-family:monospace}
-      .as2-answer{display:flex;gap:4px;flex-wrap:wrap;min-height:34px;padding:6px;border-radius:6px;background:#fce7f3}
+      .as2-answer{display:flex;gap:4px;flex-wrap:wrap;min-height:34px;padding:6px;border-radius:6px;background:#fce7f3;color:#0f172a;}
       .as2-out{padding:6px 9px;border:2px solid #be185d;border-radius:4px;background:#fff;color:#be185d;font-weight:700;font-family:monospace}
       .as2-empty{color:var(--text-muted);font-size:12px;align-self:center}
     `}</style>

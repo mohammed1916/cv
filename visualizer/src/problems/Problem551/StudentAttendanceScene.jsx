@@ -58,7 +58,7 @@ export default function StudentAttendanceScene({ run, step }) {
         .sat-table th{font-size:11px;font-weight:600;background:var(--surface2)}
         .sat-table td{background:var(--surface);font-variant-numeric:tabular-nums}
         .sat-source{outline:2px solid #0ea5e9;outline-offset:-2px}
-        .sat-target{background:#fde68a!important}
+        .sat-target{background:#fde68a!important;color:#0f172a;}
         .sat-note{margin:0;font-size:12px;color:var(--text-muted)}
         .sat-final{padding:8px;border-radius:6px;background:#dcfce7;color:#14532d;font-weight:700;font-size:13px}
       `}</style>

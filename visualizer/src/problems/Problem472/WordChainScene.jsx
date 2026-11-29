@@ -38,15 +38,15 @@ export default function WordChainScene({ run, step }) {
       .wc-scene h4{margin:0 0 6px;font-size:12px}
       .wc-words{display:flex;flex-wrap:wrap;gap:6px}
       .wc-word{padding:4px 8px;border:1px solid #94a3b8;border-radius:4px;font-family:monospace;font-size:12px}
-      .wc-word--current{border:2px solid #0ea5e9;background:#dbeafe}
-      .wc-word--found{border-color:#22c55e;background:#dcfce7}
+      .wc-word--current{border:2px solid #0ea5e9;background:#dbeafe;color:#0f172a;}
+      .wc-word--found{border-color:#22c55e;background:#dcfce7;color:#0f172a;}
       .wc-table{display:flex;flex-direction:column;gap:6px}
       .wc-row{display:flex;flex-wrap:wrap;gap:3px}
       .wc-cell{display:flex;flex-direction:column;align-items:center;min-width:24px;padding:4px;border:1px solid #cbd5e1;border-radius:4px;font-family:monospace;font-size:12px}
       .wc-cell small{font-size:9px;color:var(--text-muted)}
       .wc-cell--letter{font-weight:700;background:var(--surface)}
-      .wc-cell--piece{background:#fef08a;border-color:#eab308}
-      .wc-cell--true{background:#dcfce7;border-color:#22c55e}
+      .wc-cell--piece{background:#fef08a;border-color:#eab308;color:#0f172a;}
+      .wc-cell--true{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
       .wc-cell--now{border:2px solid #0ea5e9}
       .wc-note{margin:0;font-size:12px;color:var(--text-muted)}
     `}</style>

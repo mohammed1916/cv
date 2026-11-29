@@ -45,7 +45,7 @@ export default function SqrtxScene({ run, step }) {
       .sx-scene{display:flex;flex-direction:column;gap:12px}
       .sx-scene h4{margin:0 0 6px;font-size:12px}
       .sx-track{position:relative;height:56px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);margin-top:20px}
-      .sx-range{position:absolute;top:18px;height:14px;border-radius:4px;background:#bfdbfe}
+      .sx-range{position:absolute;top:18px;height:14px;border-radius:4px;background:#bfdbfe;color:#0f172a;}
       .sx-mark{position:absolute;top:-18px;transform:translateX(-50%);font:700 11px monospace;white-space:nowrap;color:var(--text)}
       .sx-mark--mid{top:36px;color:#7c3aed}
       .sx-mark--left{color:#0369a1}

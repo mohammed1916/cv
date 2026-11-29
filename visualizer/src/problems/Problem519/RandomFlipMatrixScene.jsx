@@ -49,12 +49,12 @@ export default function RandomFlipMatrixScene({ run, step }) {
       .rf-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;width:40px;height:40px;border:2px solid var(--border);border-radius:4px;background:var(--surface2)}
       .rf-cell small{font-size:9px;color:var(--text-muted)}
       .rf-cell strong{font-family:monospace;font-size:13px}
-      .rf-cell--flipped{background:#e9d5ff;border-color:#c084fc}
+      .rf-cell--flipped{background:#e9d5ff;border-color:#c084fc;color:#0f172a;}
       .rf-cell--current{background:#f472b6;border-color:#ec4899;color:#fff}
       .rf-legend{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;margin:6px 0 0}
       .rf-chip{padding:2px 6px;border-radius:4px;border:1px solid var(--border)}
       .rf-chip--current{background:#f472b6;border-color:#ec4899;color:#fff}
-      .rf-chip--flipped{background:#e9d5ff;border-color:#c084fc}
+      .rf-chip--flipped{background:#e9d5ff;border-color:#c084fc;color:#0f172a;}
       .rf-note{font-size:12px;margin:0 0 6px}
       .rf-map,.rf-returned{display:flex;gap:6px;flex-wrap:wrap;min-height:30px;padding:6px;border-radius:4px;background:var(--surface)}
       .rf-pair{padding:4px 8px;border:1px solid #c084fc;border-radius:4px;font-family:monospace;font-size:11px;background:var(--surface2)}

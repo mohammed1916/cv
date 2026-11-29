@@ -32,10 +32,10 @@ export default function SequenceReconstructionScene({ run, step }) {
       .sr-scene h4{margin:0 0 6px;font-size:12px}
       .sr-row,.sr-edges{display:flex;gap:6px;flex-wrap:wrap;min-height:30px}
       .sr-cell,.sr-avail{min-width:28px;text-align:center;padding:4px 8px;border:2px solid var(--border);border-radius:5px;font-weight:700}
-      .sr-cell--matched{background:#ecfdf5;border-color:#10b981}
+      .sr-cell--matched{background:#ecfdf5;border-color:#10b981;color:#0f172a;}
       .sr-cell--next{border-color:#f59e0b;border-style:dashed}
-      .sr-avail{background:#dbeafe;border-color:#60a5fa}
-      .sr-avail--many{background:#fee2e2;border-color:#dc2626}
+      .sr-avail{background:#dbeafe;border-color:#60a5fa;color:#0f172a;}
+      .sr-avail--many{background:#fee2e2;border-color:#dc2626;color:#0f172a;}
       .sr-edge{padding:2px 8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border)}
       .sr-indeg{padding:2px 6px;color:var(--text-muted)}
       .sr-empty{color:var(--text-muted)}

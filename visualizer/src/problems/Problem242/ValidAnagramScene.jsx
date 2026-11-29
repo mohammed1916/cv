@@ -43,10 +43,10 @@ export default function ValidAnagramScene({ step }) {
       .va-name{font-family:monospace;font-size:12px;width:14px;color:var(--text-muted)}
       .va-chars{display:flex;flex-wrap:wrap;gap:3px}
       .va-char{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:26px;border:1px solid var(--border);border-radius:4px;background:var(--surface);font-family:monospace}
-      .va-char--active{background:#fbbf24;border-color:#b45309;font-weight:700}
-      .va-char--fail{background:#fca5a5;border-color:#b91c1c}
+      .va-char--active{background:#fbbf24;border-color:#b45309;font-weight:700;color:#0f172a;}
+      .va-char--fail{background:#fca5a5;border-color:#b91c1c;color:#0f172a;}
       .va-row{display:grid;grid-template-columns:40px 1fr 36px;gap:8px;align-items:center;font-family:monospace;font-size:12px;padding:2px 4px;border-radius:4px}
-      .va-row--active{background:#fef3c7}
+      .va-row--active{background:#fef3c7;color:#0f172a;}
       .va-row--neg .va-val{color:#b91c1c;font-weight:700}
       .va-bar{height:10px;background:var(--surface);border:1px solid var(--border);border-radius:3px;overflow:hidden}
       .va-bar span{display:block;height:100%;background:#22c55e}

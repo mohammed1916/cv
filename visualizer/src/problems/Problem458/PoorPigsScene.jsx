@@ -50,14 +50,14 @@ export default function PoorPigsScene({ run, step }) {
       .pp-tile small{font-size:10px}
       .pp-tile--blue{background:#dbeafe;border-color:#3b82f6;color:#1e40af}
       .pp-tile--amber{background:#fef3c7;border-color:#fcd34d;color:#92400e}
-      .pp-meter{height:18px;border-radius:6px;background:#f3f4f6;border:1px solid #d1d5db;overflow:hidden}
+      .pp-meter{height:18px;border-radius:6px;background:#f3f4f6;border:1px solid #d1d5db;overflow:hidden;color:#0f172a;}
       .pp-meter-fill{height:100%;background:#60a5fa;transition:width .2s}
       .pp-meter-fill--done{background:#22c55e}
       .pp-note{font-size:11px;color:var(--text-muted);margin:6px 0 0}
       .pp-table{width:100%;border-collapse:collapse;font-size:12px}
       .pp-table th,.pp-table td{border:1px solid var(--border);padding:4px 8px;text-align:left}
       .pp-pigs{display:flex;gap:6px;flex-wrap:wrap}
-      .pp-pig{padding:4px 8px;border:1px solid #92400e;border-radius:4px;background:#fef3c7;font-size:12px}
+      .pp-pig{padding:4px 8px;border:1px solid #92400e;border-radius:4px;background:#fef3c7;font-size:12px;color:#0f172a;}
       .pp-more{font-size:12px;color:var(--text-muted)}
     `}</style>
   </div>

@@ -60,7 +60,7 @@ export default function SelfCrossingScene({ run, step }) {
       .sc-distances{display:flex;gap:6px;flex-wrap:wrap}
       .sc-chip{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px;background:var(--surface)}
       .sc-chip--ref{border-color:#0ea5e9}
-      .sc-chip--current{background:#fbbf24;border-color:#f59e0b;font-weight:700}
+      .sc-chip--current{background:#fbbf24;border-color:#f59e0b;font-weight:700;color:#0f172a;}
       .sc-status{font-size:12px;color:var(--text-muted)}
     `}</style>
   </div>

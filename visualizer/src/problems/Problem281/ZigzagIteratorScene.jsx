@@ -37,8 +37,8 @@ export default function ZigzagIteratorScene({ run, step }) {
       .zz-cells,.zz-queue{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;align-items:center}
       .zz-cell,.zz-out,.zz-chip{padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-weight:600;font-size:13px}
       .zz-cell--used{opacity:.45}
-      .zz-cell--cursor{border:2px solid #4338ca;background:#c7d2fe}
-      .zz-chip{background:#e0e7ff;font-size:12px}
+      .zz-cell--cursor{border:2px solid #4338ca;background:#c7d2fe;color:#0f172a;}
+      .zz-chip{background:#e0e7ff;font-size:12px;color:#0f172a;}
       .zz-out{background:#f0fdf4;border-color:#86efac;color:#15803d}
       .zz-out--new{border:2px solid #16a34a}
       .zz-empty{color:var(--text-muted);font-size:12px}

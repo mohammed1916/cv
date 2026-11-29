@@ -32,13 +32,13 @@ export default function BudgetTableScene({ run, step }) {
       .bt-strs{display:flex;flex-wrap:wrap;gap:6px}
       .bt-str{padding:4px 8px;border:1px solid #94a3b8;border-radius:4px;font-family:monospace;font-size:12px}
       .bt-str small{color:var(--text-muted);font-size:10px}
-      .bt-str--current{border:2px solid #eab308;background:#fef08a}
-      .bt-str--done{background:#dcfce7;border-color:#22c55e}
+      .bt-str--current{border:2px solid #eab308;background:#fef08a;color:#0f172a;}
+      .bt-str--done{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
       .bt-grid{display:grid;gap:3px;align-items:center;font-size:12px;font-family:monospace}
       .bt-head,.bt-corner{text-align:center;color:var(--text-muted);font-size:11px}
       .bt-cell{text-align:center;padding:4px 2px;border:1px solid #cbd5e1;border-radius:3px;background:var(--surface)}
-      .bt-cell--now{border:2px solid #0ea5e9;background:#dbeafe}
-      .bt-cell--changed{background:#dcfce7}
+      .bt-cell--now{border:2px solid #0ea5e9;background:#dbeafe;color:#0f172a;}
+      .bt-cell--changed{background:#dcfce7;color:#0f172a;}
       .bt-note{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
     `}</style>
   </div>

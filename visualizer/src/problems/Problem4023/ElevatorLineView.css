@@ -4,7 +4,7 @@
 .el-line__base { position: absolute; left: 0; right: 0; top: 1.4rem; height: 3px; background: #64748b; }
 .el-line__visited { position: absolute; top: 1.15rem; height: 9px; border-radius: 999px; background: rgba(15, 118, 110, 0.35); }
 .el-stop { position: absolute; top: 0; transform: translateX(-50%); display: grid; justify-items: center; gap: 0.2rem; }
-.el-dot { width: 0.9rem; height: 0.9rem; margin-top: 1rem; border-radius: 50%; border: 2px solid #64748b; background: #fff; }
+.el-dot { width: 0.9rem; height: 0.9rem; margin-top: 1rem; border-radius: 50%; border: 2px solid #64748b; background: #fff;color:#0f172a;}
 .el-dot--request { border-color: #2563eb; background: #2563eb; }
 .el-dot--start { border-color: #0f766e; background: #0f766e; width: 1.1rem; height: 1.1rem; }
 .el-dot--end { box-shadow: 0 0 0 3px #f59e0b; }

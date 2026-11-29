@@ -41,10 +41,10 @@ export default function GamePlayAnalysisIScene({ run, step }) {
       .gpa1-scene h4{margin:0 0 6px;font-size:12px}
       .gpa1-table{border-collapse:collapse;width:100%;font-size:12px}
       .gpa1-table th,.gpa1-table td{border:1px solid var(--border);padding:4px 6px;text-align:left}
-      .gpa1-row--group td{background:#fef3c7}
-      .gpa1-row--current td{background:#fde68a;font-weight:700}
+      .gpa1-row--group td{background:#fef3c7;color:#0f172a;}
+      .gpa1-row--current td{background:#fde68a;font-weight:700;color:#0f172a;}
       .gpa1-cards{display:flex;gap:8px;flex-wrap:wrap}
-      .gpa1-card{padding:8px 10px;border:1px solid #f59e0b;border-radius:6px;background:#fef3c7;font-size:12px;display:flex;flex-direction:column;gap:2px}
+      .gpa1-card{padding:8px 10px;border:1px solid #f59e0b;border-radius:6px;background:#fef3c7;font-size:12px;display:flex;flex-direction:column;gap:2px;color:#0f172a;}
       .gpa1-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

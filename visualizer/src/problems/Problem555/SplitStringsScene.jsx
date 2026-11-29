@@ -35,7 +35,7 @@ export default function SplitStringsScene({ run, step }) {
       .ss-scene h4{margin:0 0 6px;font-size:12px}
       .ss-row,.ss-candidate{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
       .ss-word{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-family:monospace}
-      .ss-word--cut{border:2px solid #22c55e;background:#dcfce7;font-weight:700}
+      .ss-word--cut{border:2px solid #22c55e;background:#dcfce7;font-weight:700;color:#0f172a;}
       .ss-part{padding:6px 8px;border-radius:4px;font-family:monospace;font-weight:700}
       .ss-part--suffix{background:#dbeafe;color:#1e40af}
       .ss-part--rest{background:#fef3c7;color:#92400e}

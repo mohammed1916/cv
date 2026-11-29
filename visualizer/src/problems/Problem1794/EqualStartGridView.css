@@ -5,7 +5,7 @@
 .gap-grid__table th { font-size: 12px; font-weight: 600; padding: 2px 6px; white-space: nowrap; }
 .gap-grid__table th.is-col, .gap-grid__table th.is-row { color: #b45309; }
 .gap-grid__letter { display: block; font-size: 15px; font-weight: 700; }
-.gap-grid__table td { width: 40px; height: 40px; text-align: center; border-radius: 8px; background: #f1f5f9; border: 1px solid #cbd5e1; font-variant-numeric: tabular-nums; font-weight: 600; }
+.gap-grid__table td { width: 40px; height: 40px; text-align: center; border-radius: 8px; background: #f1f5f9; border: 1px solid #cbd5e1; font-variant-numeric: tabular-nums; font-weight: 600;color:#0f172a;}
 .gap-grid__table td.is-match { background: #bfdbfe; border-color: #1d4ed8; color: #1e3a8a; }
 .gap-grid__table td.is-best { background: #1d4ed8; color: #fff; }
 .gap-grid__table td.is-current { outline: 3px solid #b45309; outline-offset: 1px; }

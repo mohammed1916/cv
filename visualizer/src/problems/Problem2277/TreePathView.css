@@ -1,5 +1,5 @@
 .tree-path-view { display: grid; gap: 10px; }
-.tree-svg { width: 100%; max-width: 380px; height: auto; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; }
+.tree-svg { width: 100%; max-width: 380px; height: auto; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;color:#0f172a;}
 .tree-edge { stroke: #cbd5e1; stroke-width: 2; }
 .tree-edge--path { stroke: #4f46e5; stroke-width: 4; }
 .tree-node { fill: #fff; stroke: #64748b; stroke-width: 1.5; }

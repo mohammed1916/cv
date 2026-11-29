@@ -51,13 +51,13 @@ export default function PalindromeTallyScene({ run, step }) {
       .pt-scene h4{margin:0 0 6px;font-size:12px}
       .pt-row{display:flex;gap:3px;flex-wrap:wrap}
       .pt-letter{padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-family:monospace;font-weight:700;background:var(--surface2)}
-      .pt-letter--seen{background:#fce7f3;border-color:#f9a8d4}
+      .pt-letter--seen{background:#fce7f3;border-color:#f9a8d4;color:#0f172a;}
       .pt-letter--current{border:2px solid #ec4899;background:#fbcfe8;color:#831843}
       .pt-tally{display:flex;gap:8px;flex-wrap:wrap}
       .pt-col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:72px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);font-size:12px}
       .pt-col strong{font-family:monospace;font-size:16px}
       .pt-col--current{border:2px solid #ec4899}
-      .pt-col--done{background:#f0fdf4;border-color:#86efac}
+      .pt-col--done{background:#f0fdf4;border-color:#86efac;color:#0f172a;}
       .pt-count{color:var(--text-muted)}
       .pt-pairs{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
       .pt-pair{font-style:normal;font-family:monospace;padding:2px 4px;border-radius:3px;background:#d1fae5;color:#065f46;font-weight:700}

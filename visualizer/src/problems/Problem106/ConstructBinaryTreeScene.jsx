@@ -47,8 +47,8 @@ export default function ConstructBinaryTreeScene({ run, step }) {
       .cbt-cell{display:inline-flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-weight:600}
       .cbt-cell small{font-size:9px;font-weight:400}
       .cbt-cell--outside{opacity:.45}
-      .cbt-cell--slice{background:#e0f2fe;border-color:#0ea5e9}
-      .cbt-cell--mark{background:#fde68a;border-color:#d97706}
+      .cbt-cell--slice{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
+      .cbt-cell--mark{background:#fde68a;border-color:#d97706;color:#0f172a;}
       .cbt-legend{margin:0;font-size:12px;color:var(--text-muted)}
       .cbt-tree,.cbt-tree ul{list-style:none;margin:0;padding-left:18px}
       .cbt-tree li{position:relative}

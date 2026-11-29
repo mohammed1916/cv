@@ -48,13 +48,13 @@ export default function NQueensScene({ run, step }) {
       .nq-scene h4{margin:0 0 6px;font-size:12px}
       .nq-grid{display:grid;gap:2px;width:100%;max-width:340px;aspect-ratio:1/1}
       .nq-cell{display:flex;align-items:center;justify-content:center;background:#f8fafc;border:1px solid var(--border);border-radius:3px;font-size:clamp(12px,3vw,20px);color:#111827}
-      .nq-cell--dark{background:#e2e8f0}
+      .nq-cell--dark{background:#e2e8f0;color:#0f172a;}
       .nq-cell--queen{font-weight:700;color:#1e3a8a;background:#dbeafe}
-      .nq-cell--candidate{background:#fef08a;font-weight:700}
-      .nq-cell--attacker{background:#fee2e2}
+      .nq-cell--candidate{background:#fef08a;font-weight:700;color:#0f172a;}
+      .nq-cell--attacker{background:#fee2e2;color:#0f172a;}
       .nq-legend{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0;font-size:11px}
       .nq-key{padding:2px 6px;border-radius:4px;border:1px solid var(--border)}
-      .nq-key--candidate{background:#fef08a}
+      .nq-key--candidate{background:#fef08a;color:#0f172a;}
       .nq-sets{display:flex;gap:8px;flex-wrap:wrap;margin:0;font-size:12px}
       .nq-sets div{padding:6px 8px;border:1px solid var(--border);border-radius:6px;min-width:110px}
       .nq-sets dt{color:var(--text-muted);font-size:11px}

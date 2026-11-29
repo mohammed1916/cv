@@ -39,10 +39,10 @@ export default function CountofRangeSumScene({ run, step }) {
       .crs-target{margin:0;font-size:13px}
       .crs-row{display:flex;gap:6px;flex-wrap:wrap}
       .crs-cell{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
-      .crs-cell--segment{background:#f5f3ff}
+      .crs-cell--segment{background:#f5f3ff;color:#0f172a;}
       .crs-cell--left{border-color:#7c3aed}
       .crs-cell--right{border-color:#0ea5e9}
-      .crs-cell--i{border:2px solid #7c3aed;background:#ede9fe}
+      .crs-cell--i{border:2px solid #7c3aed;background:#ede9fe;color:#0f172a;}
       .crs-index{font-size:11px;color:var(--text-muted)}
       .crs-label{font-size:10px;font-weight:700;color:#b45309;min-height:14px}
       .crs-note{margin:6px 0 0;font-size:12px}

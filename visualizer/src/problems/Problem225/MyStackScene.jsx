@@ -53,7 +53,7 @@ export default function MyStackScene({ run, step }) {
       .ms-item small{position:absolute;bottom:-14px;left:0;right:0;text-align:center;font-size:10px;color:var(--text-muted);font-weight:400}
       .ms-outputs{display:flex;gap:6px;flex-wrap:wrap}
       .ms-output{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px}
-      .ms-output--new{border:2px solid #22c55e;background:#f0fdf4}
+      .ms-output--new{border:2px solid #22c55e;background:#f0fdf4;color:#0f172a;}
       .ms-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

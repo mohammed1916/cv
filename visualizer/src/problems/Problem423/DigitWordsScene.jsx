@@ -54,13 +54,13 @@ export default function DigitWordsScene({ run, step }) {
       .dw-letters{display:flex;flex-wrap:wrap;gap:4px}
       .dw-letter{padding:2px 6px;border:1px solid var(--border);border-radius:4px;font-family:monospace;font-size:12px}
       .dw-letter b{margin-left:4px;color:var(--text-muted)}
-      .dw-letter--key{border-color:#7c3aed;background:#f3e8ff}
+      .dw-letter--key{border-color:#7c3aed;background:#f3e8ff;color:#0f172a;}
       .dw-digits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
       .dw-digit{display:flex;flex-direction:column;align-items:center;padding:6px;border:1px solid var(--border);border-radius:6px;font-size:11px}
       .dw-digit strong{font-size:15px}
       .dw-digit b{font-size:14px;color:#6d28d9}
       .dw-digit small{color:var(--text-muted);font-size:9px}
-      .dw-digit--active{background:#ede9fe;border-color:#7c3aed}
+      .dw-digit--active{background:#ede9fe;border-color:#7c3aed;color:#0f172a;}
       .dw-output{font-family:monospace;font-weight:700;word-break:break-all}
     `}</style>
   </div>

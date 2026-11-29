@@ -32,8 +32,8 @@ export default function SwapNodesInPairsScene({ step }) {
       .snp-chain{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;list-style:none;margin:0;padding:0}
       .snp-node{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
       .snp-node strong{font-size:14px}
-      .snp-node--pointed{border-color:#0ea5e9;background:#dbeafe}
-      .snp-node--detached{border-style:dashed;border-color:#f59e0b;background:#fef3c7}
+      .snp-node--pointed{border-color:#0ea5e9;background:#dbeafe;color:#0f172a;}
+      .snp-node--detached{border-style:dashed;border-color:#f59e0b;background:#fef3c7;color:#0f172a;}
       .snp-tags{display:flex;gap:2px;min-height:14px}
       .snp-tags em{font-size:10px;font-style:normal;font-weight:700;color:#1e40af}
       .snp-null{padding:6px 8px;font-size:12px;color:var(--text-muted)}

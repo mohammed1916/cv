@@ -20,9 +20,9 @@ export default function DeleteBSTNodeScene({ run, step }) {
       .bd-key{margin:0;font-size:13px}
       .bd-legend{margin:0;font-size:11px;color:var(--text-muted)}
       .bd-swatch{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
-      .bd-swatch--current{background:#fde68a;border:2px solid #b45309}
-      .bd-swatch--found{background:#fecaca;border:2px solid #b91c1c}
-      .bd-swatch--successor{background:#bbf7d0;border:2px solid #15803d}
+      .bd-swatch--current{background:#fde68a;border:2px solid #b45309;color:#0f172a;}
+      .bd-swatch--found{background:#fecaca;border:2px solid #b91c1c;color:#0f172a;}
+      .bd-swatch--successor{background:#bbf7d0;border:2px solid #15803d;color:#0f172a;}
     `}</style>
   </div>
 }

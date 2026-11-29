@@ -1,7 +1,7 @@
 .flip-view { display: grid; gap: 10px; }
 .flip-view__string { display: grid;  gap: 4px; }
 .flip-view__bit { display: grid; justify-items: center; padding: 6px 2px; border: 2px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: #0f172a; }
-.flip-view__bit.is-in-window { background: #dbeafe; border-color: #2563eb; }
+.flip-view__bit.is-in-window { background: #dbeafe; border-color: #2563eb;color:#0f172a;}
 .flip-view__bit.is-pivot { border: 3px solid #b45309; }
 .flip-view__index { font-size: 10px; color: #475569; }
 .flip-view__windows { display: grid;  gap: 4px; }

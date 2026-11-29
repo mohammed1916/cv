@@ -36,9 +36,9 @@ export default function SimplifyPathScene({ run, step }) {
       .sp-piece{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px}
       .sp-piece small{font-size:10px;color:var(--text-muted)}
       .sp-piece--done{opacity:.6}
-      .sp-piece--current{border:2px solid #0ea5e9;background:#dbeafe;opacity:1}
+      .sp-piece--current{border:2px solid #0ea5e9;background:#dbeafe;opacity:1;color:#0f172a;}
       .sp-dir{padding:6px 10px;border:1px solid #0ea5e9;border-radius:4px;background:#e0f2fe;color:#075985;font-weight:700}
-      .sp-dir--top{background:#bae6fd;border-width:2px}
+      .sp-dir--top{background:#bae6fd;border-width:2px;color:#0f172a;}
       .sp-result{display:block;padding:8px;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700;word-break:break-all}
       .sp-empty{color:var(--text-muted);font-size:12px}
     `}</style>

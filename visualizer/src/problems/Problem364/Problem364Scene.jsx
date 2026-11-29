@@ -50,7 +50,7 @@ export default function Problem364Scene({ run, step }) {
       .p364-sub--current{outline:3px solid #f59e0b}
       .p364-int{padding:4px 8px;border-radius:4px;border:1px solid var(--border);font-weight:700;font-size:13px;background:var(--surface2)}
       .p364-int small{font-weight:400;color:#6d28d9}
-      .p364-int--seen{background:#ede9fe;border-color:#a78bfa}
+      .p364-int--seen{background:#ede9fe;border-color:#a78bfa;color:#0f172a;}
       .p364-int--current{background:#fbbf24;border-color:#f59e0b;color:#8a3c0d}
       .p364-row{display:flex;gap:6px;flex-wrap:wrap;min-height:28px}
       .p364-chip{padding:4px 8px;border:1px solid #c4b5fd;border-radius:4px;background:#f5f3ff;font-size:12px;color:#5b21b6}

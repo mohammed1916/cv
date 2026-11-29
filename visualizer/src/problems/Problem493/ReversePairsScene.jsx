@@ -44,16 +44,16 @@ export default function ReversePairsScene({ run, step }) {
       .rp-scene h4{margin:0 0 6px;font-size:12px}
       .rp-tiles{display:flex;flex-wrap:wrap;gap:6px}
       .rp-tile{position:relative;min-width:48px;padding:14px 6px 6px;border:1px solid var(--border);border-radius:6px;text-align:center;background:var(--surface2)}
-      .rp-tile--range{background:#f5f3ff}
+      .rp-tile--range{background:#f5f3ff;color:#0f172a;}
       .rp-tile--mid{border-right:3px solid #8b5cf6}
-      .rp-tile--left{border:3px solid #0284c7;background:#dbeafe}
-      .rp-tile--right{border:2px solid #06b6d4;background:#cffafe}
+      .rp-tile--left{border:3px solid #0284c7;background:#dbeafe;color:#0f172a;}
+      .rp-tile--right{border:2px solid #06b6d4;background:#cffafe;color:#0f172a;}
       .rp-tile strong{display:block;font-family:monospace;font-size:14px}
       .rp-tile small{display:block;min-height:12px;font-weight:700;color:#0c4a6e}
       .rp-index{position:absolute;top:2px;left:4px;font-size:9px;color:var(--text-muted)}
       .rp-compare{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border-radius:6px;border:1px solid var(--border);font-size:12px}
-      .rp-compare--advance{border-color:#22c55e;background:#dcfce7}
-      .rp-compare--stop{border-color:#ef4444;background:#fee2e2}
+      .rp-compare--advance{border-color:#22c55e;background:#dcfce7;color:#0f172a;}
+      .rp-compare--stop{border-color:#ef4444;background:#fee2e2;color:#0f172a;}
       .rp-empty{color:var(--text-muted);font-size:12px}
       .rp-count{display:flex;align-items:baseline;gap:10px;padding:10px;border-radius:6px;background:#fef3c7;border:1px solid #f59e0b;font-size:12px;color:#92400e}
       .rp-count strong{font-family:monospace;font-size:18px;color:#a36907}

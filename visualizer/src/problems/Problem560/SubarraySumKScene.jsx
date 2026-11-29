@@ -43,7 +43,7 @@ export default function SubarraySumKScene({ run, step }) {
       .ss-cell b{font-size:13px;color:var(--text)}
       .ss-cell small{font-size:9px;color:var(--text-muted)}
       .ss-cell--past{opacity:.55}
-      .ss-cell--active{border:2px solid #22c55e;background:#dcfce7}
+      .ss-cell--active{border:2px solid #22c55e;background:#dcfce7;color:#0f172a;}
       .ss-cell--active b{color:#111827}
       .ss-freq{padding:4px 8px;border:1px solid #38bdf8;border-radius:4px;font-family:monospace;font-size:12px;background:#e0f2fe;color:#0c4a6e}
       .ss-freq--need{border:2px solid #f59e0b;background:#fef3c7;color:#111827;font-weight:700}

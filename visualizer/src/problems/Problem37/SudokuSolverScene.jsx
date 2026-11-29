@@ -35,15 +35,15 @@ export default function SudokuSolverScene({ run, step }) {
     <p className="sks-key">Bold outlined digits are clues. Amber digits are guesses. Red marks the cell that blocked a digit.</p>
     <style>{`
       .sks-scene{display:flex;flex-direction:column;gap:10px}
-      .sks-board{display:inline-flex;flex-direction:column;align-self:center;border:2px solid #374151;background:#fff}
+      .sks-board{display:inline-flex;flex-direction:column;align-self:center;border:2px solid #374151;background:#fff;color:#0f172a;}
       .sks-row{display:flex}
       .sks-cell{display:flex;align-items:center;justify-content:center;width:28px;height:28px;box-sizing:border-box;border:1px solid #d1d5db;font-size:13px;color:#111827;background:#fff}
       .sks-cell--edge-right{border-right:2px solid #374151}
       .sks-cell--edge-bottom{border-bottom:2px solid #374151}
-      .sks-cell--unit{background:#eff6ff}
+      .sks-cell--unit{background:#eff6ff;color:#0f172a;}
       .sks-cell--clue{font-weight:800;outline:1px solid #111827}
       .sks-cell--guess{background:#fef3c7;color:#92400e;font-weight:600}
-      .sks-cell--focus{background:#fbbf24;outline:2px solid #b45309;z-index:1}
+      .sks-cell--focus{background:#fbbf24;outline:2px solid #b45309;z-index:1;color:#0f172a;}
       .sks-cell--blocked{background:#fecaca;color:#991b1b;outline:2px solid #dc2626}
       .sks-status,.sks-key{margin:0;font-size:12px;color:var(--text-muted,#4b5563)}
     `}</style>

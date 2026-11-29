@@ -54,7 +54,7 @@ export default function InorderTraversalScene({ run, step }) {
       .ino-stack{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .ino-pill{padding:4px 10px;border:1px solid #86efac;border-radius:999px;background:#f0fdf4;color:#15803d;font-weight:700;font-size:12px}
       .ino-pill--stack{border-color:#a78bfa;background:#ede9fe;color:#5b21b6}
-      .ino-pill--new{border:2px solid #22c55e;background:#86efac}
+      .ino-pill--new{border:2px solid #22c55e;background:#86efac;color:#0f172a;}
       .ino-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

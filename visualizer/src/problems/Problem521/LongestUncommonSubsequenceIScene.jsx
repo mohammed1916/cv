@@ -27,8 +27,8 @@ export default function LongestUncommonSubsequenceIScene({ run, step }) {
       .lus1-bar{height:10px;background:var(--surface2);border-radius:5px;overflow:hidden}
       .lus1-bar div{height:100%;background:#f59e0b;transition:width .2s}
       .lus1-check{padding:8px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-weight:600}
-      .lus1-check--same{background:#fee2e2;border-color:#ef4444}
-      .lus1-check--diff{background:#d1fae5;border-color:#10b981}
+      .lus1-check--same{background:#fee2e2;border-color:#ef4444;color:#0f172a;}
+      .lus1-check--diff{background:#d1fae5;border-color:#10b981;color:#0f172a;}
       .lus1-result{display:flex;justify-content:space-between;align-items:center;padding:10px;border:2px solid #f59e0b;border-radius:6px;font-size:12px}
       .lus1-result strong{font-size:22px}
     `}</style>

@@ -49,8 +49,8 @@ export default function BattleshipsScene({ run, step }) {
       .bs-cell--water{color:var(--text-muted)}
       .bs-cell--ship{background:#fed7aa;border-color:#f97316;color:#7c2d12}
       .bs-cell--neighbour{outline:2px dashed #0284c7}
-      .bs-cell--current{background:#fbcfe8;border-color:#be185d}
-      .bs-cell--start{background:#bbf7d0;border-color:#15803d}
+      .bs-cell--current{background:#fbcfe8;border-color:#be185d;color:#0f172a;}
+      .bs-cell--start{background:#bbf7d0;border-color:#15803d;color:#0f172a;}
       .bs-check{margin:0;font-size:12px}
     `}</style>
   </div>

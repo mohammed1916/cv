@@ -44,8 +44,8 @@ export default function BeautifulArrangementScene({ run, step }) {
       .ba-cell--filled{background:#dbeafe;border-color:#0284c7;color:#0c4a6e}
       .ba-cell--current{outline:2px dashed #8b5cf6}
       .ba-value--used{opacity:.45;text-decoration:line-through}
-      .ba-value--ok{background:#dcfce7;border-color:#22c55e}
-      .ba-value--no{background:#fee2e2;border-color:#f87171}
+      .ba-value--ok{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .ba-value--no{background:#fee2e2;border-color:#f87171;color:#0f172a;}
       .ba-summary{margin:0;font-size:13px;font-weight:600}
     `}</style>
   </div>

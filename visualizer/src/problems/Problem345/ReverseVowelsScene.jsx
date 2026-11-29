@@ -46,11 +46,11 @@ export default function ReverseVowelsScene({ run, step }) {
       .rv-slot small{font-size:11px;color:var(--text-muted,#6b7280)}
       .rv-pointers{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
       .rv-tag{padding:8px;border-radius:6px;border:1px solid}
-      .rv-tag--left{border-color:#e11d48;background:#fff1f2}
-      .rv-tag--right{border-color:#ea580c;background:#fff7ed}
+      .rv-tag--left{border-color:#e11d48;background:#fff1f2;color:#0f172a;}
+      .rv-tag--right{border-color:#ea580c;background:#fff7ed;color:#0f172a;}
       .rv-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
       .rv-key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:middle}
-      .rv-key--vowel{background:#dbeafe}.rv-key--consonant{background:var(--surface,#f9fafb);border:1px solid #d1d5db}.rv-key--swapped{background:#bbf7d0}
+      .rv-key--vowel{background:#dbeafe;color:#0f172a;}.rv-key--consonant{background:var(--surface,#f9fafb);border:1px solid #d1d5db}.rv-key--swapped{background:#bbf7d0;color:#0f172a;}
     `}</style>
   </div>
 }

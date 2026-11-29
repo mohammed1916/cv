@@ -31,7 +31,7 @@ export default function ReverseWordsScene({ run, step }) {
       .rwias-char{min-width:22px;padding:4px 3px;border:1px solid var(--border);border-radius:4px;text-align:center;font-size:12px;display:flex;flex-direction:column;align-items:center}
       .rwias-char small{min-height:12px;color:#b45309;font-weight:700}
       .rwias-char span{color:var(--text-muted);font-size:10px}
-      .rwias-char--word{background:#fef3c7;border-color:#f59e0b}
+      .rwias-char--word{background:#fef3c7;border-color:#f59e0b;color:#0f172a;}
       .rwias-char--space strong{color:var(--text-muted)}
       .rwias-char--end{min-width:40px}
       .rwias-current{font-size:12px;margin:6px 0 0}

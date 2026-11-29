@@ -33,13 +33,13 @@ export default function Problem265Scene({ run, step }) {
       .p265-scene h4{margin:0 0 6px;font-size:12px}
       .p265-grid{border-collapse:collapse;font-size:12px}
       .p265-grid th,.p265-grid td{border:1px solid var(--border);padding:4px 8px;text-align:center}
-      .p265-current th{background:#dbeafe}
-      .p265-first{background:#fbbf24;font-weight:700}
-      .p265-second{background:#fde68a}
+      .p265-current th{background:#dbeafe;color:#0f172a;}
+      .p265-first{background:#fbbf24;font-weight:700;color:#0f172a;}
+      .p265-second{background:#fde68a;color:#0f172a;}
       .p265-row{display:flex;flex-wrap:wrap;gap:6px;min-height:30px}
-      .p265-cell{padding:5px 8px;border:1px solid #0ea5e9;border-radius:4px;background:#f0f9ff;font-size:12px}
-      .p265-cell--marked{background:#fef3c7;border-color:#f59e0b;font-weight:700}
-      .p265-cell--next{border-color:#22c55e;background:#f0fdf4}
+      .p265-cell{padding:5px 8px;border:1px solid #0ea5e9;border-radius:4px;background:#f0f9ff;font-size:12px;color:#0f172a;}
+      .p265-cell--marked{background:#fef3c7;border-color:#f59e0b;font-weight:700;color:#0f172a;}
+      .p265-cell--next{border-color:#22c55e;background:#f0fdf4;color:#0f172a;}
       .p265-result{font-size:14px}
       .p265-empty{color:var(--text-muted);font-size:12px}
     `}</style>

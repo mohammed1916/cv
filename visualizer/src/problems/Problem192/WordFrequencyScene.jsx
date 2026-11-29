@@ -36,10 +36,10 @@ export default function WordFrequencyScene({ step }) {
       .wf-scene h4{margin:0 0 6px;font-size:12px}
       .wf-chips{display:flex;flex-wrap:wrap;gap:4px;min-height:28px}
       .wf-chip{padding:3px 7px;border:1px solid var(--border);border-radius:4px;background:#f3f4f6;color:#111827;font-size:12px}
-      .wf-chip--active{background:#fbbf24;border-color:#b45309;font-weight:700}
+      .wf-chip--active{background:#fbbf24;border-color:#b45309;font-weight:700;color:#0f172a;}
       .wf-table{border-collapse:collapse;font-size:12px}
       .wf-table th,.wf-table td{padding:3px 8px;border:1px solid var(--border);text-align:left}
-      .wf-row--active td{background:#fde68a}
+      .wf-row--active td{background:#fde68a;color:#0f172a;}
       .wf-output{margin:0;padding-left:20px;font-size:12px;font-family:monospace}
       .wf-line--new{font-weight:700;color:#15803d}
       .wf-empty{font-size:12px;color:var(--text-muted)}

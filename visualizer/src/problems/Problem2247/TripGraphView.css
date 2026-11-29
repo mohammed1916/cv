@@ -1,5 +1,5 @@
 .trip-view { display: grid; gap: 10px; }
-.trip-svg { width: 100%; max-width: 380px; height: auto; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; }
+.trip-svg { width: 100%; max-width: 380px; height: auto; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;color:#0f172a;}
 .trip-edge { stroke: #94a3b8; stroke-width: 2; }
 .trip-edge--best { stroke: #15803d; stroke-width: 4; }
 .trip-edge--current { stroke: #ea580c; stroke-width: 4; }

@@ -50,16 +50,16 @@ export default function OneThreeTwoPatternScene({ run, step }) {
       .o132-scene h4{margin:0 0 6px;font-size:12px}
       .o132-bars{display:flex;gap:6px;align-items:flex-end;min-height:130px;flex-wrap:wrap}
       .o132-col{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:28px}
-      .o132-bar{width:24px;border-radius:4px 4px 0 0;background:#e5e7eb;border:1px solid #9ca3af}
-      .o132-bar--stack{background:#bfdbfe;border-color:#2563eb}
-      .o132-bar--current{background:#fde68a;border-color:#d97706}
-      .o132-bar--found{background:#86efac;border-color:#16a34a}
+      .o132-bar{width:24px;border-radius:4px 4px 0 0;background:#e5e7eb;border:1px solid #9ca3af;color:#0f172a;}
+      .o132-bar--stack{background:#bfdbfe;border-color:#2563eb;color:#0f172a;}
+      .o132-bar--current{background:#fde68a;border-color:#d97706;color:#0f172a;}
+      .o132-bar--found{background:#86efac;border-color:#16a34a;color:#0f172a;}
       .o132-val{font-size:12px;font-weight:700}
       .o132-idx{font-size:10px;color:var(--text-muted)}
       .o132-legend{display:flex;gap:12px;font-size:11px;margin-top:6px;flex-wrap:wrap}
       .o132-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
-      .o132-sw--current{background:#fde68a}
-      .o132-sw--stack{background:#bfdbfe}
+      .o132-sw--current{background:#fde68a;color:#0f172a;}
+      .o132-sw--stack{background:#bfdbfe;color:#0f172a;}
       .o132-state{display:grid;grid-template-columns:1fr 1fr;gap:12px}
       .o132-stack{display:flex;flex-direction:column-reverse;gap:4px;min-height:34px;align-items:flex-start}
       .o132-chip{padding:4px 10px;border:1px solid #2563eb;border-radius:4px;background:#dbeafe;color:#1e40af;font-weight:700}

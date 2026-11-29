@@ -43,11 +43,11 @@ export default function GenerateParenthesesScene({ run, step }) {
       .gp-char--close{background:#fce7f3;color:#9d174d;border:1px solid #f472b6}
       .gp-counts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:12px}
       .gp-meter{display:inline-flex;align-items:center;gap:6px}
-      .gp-meter-track{display:inline-block;width:72px;height:8px;border-radius:4px;background:#e5e7eb;overflow:hidden}
+      .gp-meter-track{display:inline-block;width:72px;height:8px;border-radius:4px;background:#e5e7eb;overflow:hidden;color:#0f172a;}
       .gp-meter-fill{display:block;height:100%;background:#7c3aed}
       .gp-rule{margin:0;font-size:13px}
       .gp-result{padding:4px 7px;border:1px solid #c4b5fd;border-radius:4px;background:#f5f3ff;color:#5b21b6;font-family:monospace;font-size:13px}
-      .gp-result--latest{border:2px solid #7c3aed;background:#ddd6fe}
+      .gp-result--latest{border:2px solid #7c3aed;background:#ddd6fe;color:#0f172a;}
       .gp-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

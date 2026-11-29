@@ -44,12 +44,11 @@
   height: 14px;
   border-radius: 50%;
   border: 2px solid #64748b;
-  background: #f8fafc;
-}
+  background: #f8fafc;color:#0f172a;}
 
 .tmv-key--source { border-style: dashed; }
-.tmv-key--first { background: #ede9fe; border-color: #6d28d9; }
-.tmv-key--second { background: #ffedd5; border-color: #c2410c; }
+.tmv-key--first { background: #ede9fe; border-color: #6d28d9;color:#0f172a;}
+.tmv-key--second { background: #ffedd5; border-color: #c2410c;color:#0f172a;}
 
 .tmv-note { margin: 0; font-size: 0.95rem; text-align: center; }
 

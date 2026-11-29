@@ -41,9 +41,9 @@ export default function ContainsDuplicateIIIScene({ step }) {
       .cd3-tile{display:flex;flex-direction:column;align-items:center;min-width:40px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
       .cd3-index{font-size:10px;color:var(--text-muted)}
       .cd3-tile strong{font-family:monospace}
-      .cd3-tile--window{background:#dbeafe;border-color:#2563eb}
+      .cd3-tile--window{background:#dbeafe;border-color:#2563eb;color:#0f172a;}
       .cd3-tile--current{outline:2px solid #f59e0b;outline-offset:1px}
-      .cd3-tile--compared{background:#fde68a;border-color:#b45309}
+      .cd3-tile--compared{background:#fde68a;border-color:#b45309;color:#0f172a;}
       .cd3-tile--removed{border-style:dashed;opacity:.6}
       .cd3-compare{margin:0;font-family:monospace;font-size:13px}
       .cd3-result{margin:0;font-weight:700;font-size:13px}

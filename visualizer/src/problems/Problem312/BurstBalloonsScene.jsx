@@ -40,16 +40,16 @@ export default function BurstBalloonsScene({ run, step }) {
       .bb-balloon{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
       .bb-balloon b{font-size:15px}
       .bb-balloon small{font-size:10px;color:var(--text-muted)}
-      .bb-balloon--pad{background:#f3f4f6;border-style:dashed}
-      .bb-balloon--inside{background:#e0f2fe}
-      .bb-balloon--k{background:#fde68a;border-color:#d97706;font-weight:700}
+      .bb-balloon--pad{background:#f3f4f6;border-style:dashed;color:#0f172a;}
+      .bb-balloon--inside{background:#e0f2fe;color:#0f172a;}
+      .bb-balloon--k{background:#fde68a;border-color:#d97706;font-weight:700;color:#0f172a;}
       .bb-key{margin:6px 0 0;font-size:11px;color:var(--text-muted)}
       .bb-table-wrap{overflow:auto}
       .bb-table{border-collapse:separate;border-spacing:2px;font-size:12px;margin:0 auto}
       .bb-table th{font-weight:500;color:var(--text-muted);padding:2px 4px}
       .bb-cell{min-width:28px;text-align:center;padding:3px 4px;border:1px solid var(--border);border-radius:3px;font-variant-numeric:tabular-nums}
       .bb-cell--blank{border-color:transparent}
-      .bb-cell--active{background:#fde68a;font-weight:700;outline:2px solid #d97706}
+      .bb-cell--active{background:#fde68a;font-weight:700;outline:2px solid #d97706;color:#0f172a;}
     `}</style>
   </div>
 }

@@ -38,7 +38,7 @@ export default function BasicCalculatorScene({ run, step }) {
       .bc-strip{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border-radius:4px;background:var(--surface);min-height:40px}
       .bc-char{padding:4px 7px;border-radius:4px;background:#f3f4f6;color:#111827;font-weight:700;font-size:14px}
       .bc-char--seen{opacity:.45}
-      .bc-char--cursor{background:#fbbf24;transform:scale(1.2)}
+      .bc-char--cursor{background:#fbbf24;transform:scale(1.2);color:#0f172a;}
       .bc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
       .bc-stack{display:flex;flex-direction:column-reverse;gap:4px;min-height:48px;padding:8px;border-radius:4px;background:var(--surface)}
       .bc-saved{padding:6px 10px;border:1px solid #0ea5e9;border-radius:4px;background:#dbeafe;color:#1e3a8a;font-size:12px;font-weight:700}

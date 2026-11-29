@@ -43,11 +43,11 @@ export default function ContinuousSubarraySumScene({ run, step }) {
       .css-cell strong{font-family:monospace;font-size:15px}
       .css-cell span{font-size:10px;color:var(--text-muted)}
       .css-cell--done{background:var(--surface2)}
-      .css-cell--current{background:#dbeafe;border-color:#0284c7}
-      .css-cell--window{background:#d1fae5;border-color:#10b981}
+      .css-cell--current{background:#dbeafe;border-color:#0284c7;color:#0f172a;}
+      .css-cell--window{background:#d1fae5;border-color:#10b981;color:#0f172a;}
       .css-table{border-collapse:collapse;font-size:12px}
       .css-table th,.css-table td{border:1px solid var(--border);padding:4px 10px;text-align:center}
-      .css-row--active td{background:#dbeafe;font-weight:700}
+      .css-row--active td{background:#dbeafe;font-weight:700;color:#0f172a;}
       .css-current{margin:0;font-size:12px;font-weight:600}
     `}</style>
   </div>

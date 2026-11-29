@@ -23,8 +23,7 @@
   font-variant-numeric: tabular-nums;
   border: 2px solid #94a3b8;
   border-radius: 10px;
-  background: #f8fafc;
-}
+  background: #f8fafc;color:#0f172a;}
 
 .rsv-cell--current { outline: 3px solid #b45309; outline-offset: 2px; }
 
@@ -57,9 +56,9 @@
   border: 2px solid transparent;
 }
 
-.rsv-run--up { background: #dcfce7; border-color: #15803d; }
-.rsv-run--down { background: #ffedd5; border-color: #c2410c; }
-.rsv-run--total { background: #e0e7ff; border-color: #4338ca; }
+.rsv-run--up { background: #dcfce7; border-color: #15803d;color:#0f172a;}
+.rsv-run--down { background: #ffedd5; border-color: #c2410c;color:#0f172a;}
+.rsv-run--total { background: #e0e7ff; border-color: #4338ca;color:#0f172a;}
 
 .rsv-run__label { font-size: 0.85rem; }
 .rsv-run strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }

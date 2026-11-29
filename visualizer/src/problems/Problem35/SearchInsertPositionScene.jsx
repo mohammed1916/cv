@@ -34,9 +34,9 @@ export default function SearchInsertPositionScene({ run, step }) {
       .sip-gap{display:flex;align-items:center;justify-content:center;min-width:8px;width:8px;border-radius:2px;font-size:9px;font-weight:700;color:#92400e;overflow:visible;white-space:nowrap}
       .sip-gap--lo{min-width:26px;width:auto;padding:0 3px;background:#fbbf24;color:#451a03}
       .sip-cell{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 6px;border:1px solid var(--border,#d1d5db);border-radius:4px;background:#fff;color:#111827;font-size:12px}
-      .sip-cell--window{background:#eff6ff;border-color:#93c5fd}
+      .sip-cell--window{background:#eff6ff;border-color:#93c5fd;color:#0f172a;}
       .sip-cell--mid{border:2px solid #2563eb}
-      .sip-cell--target{font-weight:700;background:#dcfce7}
+      .sip-cell--target{font-weight:700;background:#dcfce7;color:#0f172a;}
       .sip-value{font-weight:600}
       .sip-index{color:#6b7280;font-size:10px}
       .sip-marks{min-height:14px;font-size:10px;font-weight:700;color:#b45309}

@@ -43,11 +43,11 @@ export default function PathSumScene({ run, step }) {
       .ps-level small{width:56px;font-size:10px;color:var(--text-muted)}
       .ps-node{min-width:34px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;text-align:center;font-size:12px;background:var(--surface)}
       .ps-node--empty{color:var(--text-muted);border-style:dashed}
-      .ps-node--path{background:#e0f2fe;border-color:#0284c7}
-      .ps-node--current{background:#fde68a;border:2px solid #b45309;font-weight:700}
+      .ps-node--path{background:#e0f2fe;border-color:#0284c7;color:#0f172a;}
+      .ps-node--current{background:#fde68a;border:2px solid #b45309;font-weight:700;color:#0f172a;}
       .ps-counts{display:flex;gap:6px;flex-wrap:wrap}
       .ps-count{padding:3px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px}
-      .ps-count--now{background:#fef3c7;font-weight:700}
+      .ps-count--now{background:#fef3c7;font-weight:700;color:#0f172a;}
       .ps-empty,.ps-note{font-size:12px;color:var(--text-muted);margin:4px 0}
     `}</style>
   </div>

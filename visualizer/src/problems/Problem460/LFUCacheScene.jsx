@@ -48,12 +48,12 @@ export default function LFUCacheScene({ run, step }) {
       .lfu-tile span{font-size:10px;color:var(--text-muted)}
       .lfu-tile strong{font-size:13px}
       .lfu-columns{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
-      .lfu-col{min-width:110px;padding:6px;border:1px solid #9ca3af;border-radius:6px;background:#f9fafb;display:flex;flex-direction:column;gap:4px}
-      .lfu-col--min{border-color:#d97706;background:#fffbeb}
+      .lfu-col{min-width:110px;padding:6px;border:1px solid #9ca3af;border-radius:6px;background:#f9fafb;display:flex;flex-direction:column;gap:4px;color:#0f172a;}
+      .lfu-col--min{border-color:#d97706;background:#fffbeb;color:#0f172a;}
       .lfu-col-head{font-size:11px;font-weight:700}
-      .lfu-entry{display:flex;gap:6px;align-items:center;padding:4px 6px;border:1px solid #d1d5db;border-radius:4px;background:#fff;font-size:12px}
-      .lfu-entry--active{border:2px solid #2563eb;background:#dbeafe}
-      .lfu-entry--victim{border:2px dashed #dc2626;background:#fee2e2}
+      .lfu-entry{display:flex;gap:6px;align-items:center;padding:4px 6px;border:1px solid #d1d5db;border-radius:4px;background:#fff;font-size:12px;color:#0f172a;}
+      .lfu-entry--active{border:2px solid #2563eb;background:#dbeafe;color:#0f172a;}
+      .lfu-entry--victim{border:2px dashed #dc2626;background:#fee2e2;color:#0f172a;}
       .lfu-entry em{font-size:10px;color:#92400e;margin-left:auto}
       .lfu-evicted{font-size:12px;font-weight:700;color:#b91c1c;margin:6px 0 0}
       .lfu-outputs{display:flex;gap:4px;flex-wrap:wrap;min-height:30px}

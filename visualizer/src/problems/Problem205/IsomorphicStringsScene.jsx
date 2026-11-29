@@ -42,7 +42,7 @@ export default function IsomorphicStringsScene({ run, step }) {
       .iso-name{width:16px;font-weight:700;font-size:12px}
       .iso-char{display:flex;flex-direction:column;align-items:center;min-width:22px;padding:3px 4px;border-radius:4px;border:1px solid var(--border);font-family:monospace;font-size:13px}
       .iso-char small{font-size:9px;color:var(--text-muted)}
-      .iso-char--current{background:#fef3c7;border-color:#f59e0b;font-weight:700}
+      .iso-char--current{background:#fef3c7;border-color:#f59e0b;font-weight:700;color:#0f172a;}
       .iso-char--conflict{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
       .iso-now{margin:6px 0 0;font-size:12px}
       .iso-maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}

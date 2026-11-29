@@ -209,8 +209,7 @@
 .mr-button:hover {
   background: #c5f5b8;
   transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(166, 227, 161, 0.3);
-}
+  box-shadow: 0 4px 8px rgba(166, 227, 161, 0.3);color:#0f172a;}
 
 .mr-button:active {
   transform: translateY(0);

@@ -32,13 +32,13 @@ export default function MinimumMovesScene({ run, step }) {
       .mm-lead{margin:0;font-size:12px;color:var(--text-muted);line-height:1.4}
       .mm-columns{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;min-height:170px;padding:8px;border-radius:6px;background:var(--surface)}
       .mm-col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:46px;padding:6px 4px;border:1px solid var(--border);border-radius:6px}
-      .mm-col--added{border-color:#22c55e;background:#f0fdf4}
-      .mm-col--current{border:2px solid #eab308;background:#fef9c3}
+      .mm-col--added{border-color:#22c55e;background:#f0fdf4;color:#0f172a;}
+      .mm-col--current{border:2px solid #eab308;background:#fef9c3;color:#0f172a;}
       .mm-moves{font-size:11px;font-weight:700;color:#15803d;min-height:14px}
       .mm-bar-zone{display:flex;align-items:flex-end;height:120px;border-bottom:2px dashed #64748b;width:100%;justify-content:center}
       .mm-bar{width:28px;border-radius:3px 3px 0 0;background:#60a5fa}
       .mm-col--added .mm-bar{background:#22c55e}
-      .mm-col--current .mm-bar{background:#eab308}
+      .mm-col--current .mm-bar{background:#eab308;color:#0f172a;}
       .mm-value{font-family:monospace;font-size:12px;font-weight:700}
       .mm-target,.mm-total{font-size:12px}
       .mm-total strong{font-size:18px;color:#15803d}

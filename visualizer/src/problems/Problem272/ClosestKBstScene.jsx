@@ -37,8 +37,8 @@ export default function ClosestKBstScene({ run, step }) {
       .ckbst-strip{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none}
       .ckbst-strip li{position:relative;min-width:30px;padding:4px 6px;border:1px solid var(--border,#cbd5e1);border-radius:4px;text-align:center;font-size:12px;font-weight:600}
       .ckbst-strip li small{display:block;font-size:10px;color:var(--text-muted,#6b7280)}
-      .ckbst-strip .is-left{background:#fef3c7;border-color:#f59e0b}
-      .ckbst-strip .is-right{background:#e0f2fe;border-color:#0ea5e9}
+      .ckbst-strip .is-left{background:#fef3c7;border-color:#f59e0b;color:#0f172a;}
+      .ckbst-strip .is-right{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
     `}</style>
   </div>
 }

@@ -1,7 +1,7 @@
 .digit-square { display: grid; gap: 14px; }
 .digit-square__digits { display: flex; flex-wrap: wrap; gap: 8px; }
 .digit-square__tile { display: grid; justify-items: center; min-width: 72px; padding: 10px; border-radius: 10px; border: 2px solid #94a3b8; background: #f8fafc; color: #0f172a; }
-.digit-square__tile--active { border-color: #2563eb; background: #dbeafe; }
+.digit-square__tile--active { border-color: #2563eb; background: #dbeafe;color:#0f172a;}
 .digit-square__tile--done { opacity: 0.75; }
 .digit-square__digit { font-size: 1.6rem; font-weight: 700; }
 .digit-square__sq { font-size: 0.8rem; color: #475569; }

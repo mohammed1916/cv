@@ -39,14 +39,14 @@ export default function RelativeRanksScene({ run, step }) {
       .rr-scene h4{margin:0 0 6px;font-size:12px}
       .rr-row{display:flex;gap:6px;flex-wrap:wrap}
       .rr-cell{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px}
-      .rr-cell--active{border:2px solid #dc2626;background:#fee2e2;transform:scale(1.05)}
-      .rr-cell--answer{border-color:#10b981;background:#dcfce7}
-      .rr-cell--written{border:2px solid #047857;background:#bbf7d0}
+      .rr-cell--active{border:2px solid #dc2626;background:#fee2e2;transform:scale(1.05);color:#0f172a;}
+      .rr-cell--answer{border-color:#10b981;background:#dcfce7;color:#0f172a;}
+      .rr-cell--written{border:2px solid #047857;background:#bbf7d0;color:#0f172a;}
       .rr-idx{font-size:10px;color:var(--text-muted)}
       .rr-val{font-family:monospace;font-weight:700;white-space:nowrap}
       .rr-board{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:12px}
       .rr-rank{padding:4px 8px;border:1px solid var(--border);border-radius:4px;list-style-position:inside}
-      .rr-rank--medal{border-color:#f59e0b;background:#fef3c7}
+      .rr-rank--medal{border-color:#f59e0b;background:#fef3c7;color:#0f172a;}
       .rr-rank--current{border:2px solid #2563eb;font-weight:700}
       .rr-empty{color:var(--text-muted);list-style:none}
       .rr-count{margin:0;font-size:11px;color:var(--text-muted)}

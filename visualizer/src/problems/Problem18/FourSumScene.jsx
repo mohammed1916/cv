@@ -46,18 +46,18 @@ export default function FourSumScene({ run, step }) {
       .fs4-cell-wrap{display:flex;flex-direction:column;align-items:center;gap:2px}
       .fs4-cell{min-width:40px;padding:8px 6px;text-align:center;border:1px solid var(--border);border-radius:6px;font-family:monospace;transition:transform .2s}
       .fs4-cell--lift{transform:translateY(-6px) scale(1.08);font-weight:700}
-      .fs4-cell--i{background:#dbeafe;border-color:#2563eb}
-      .fs4-cell--j{background:#ede9fe;border-color:#7c3aed}
-      .fs4-cell--l{background:#e0f2fe;border-color:#0284c7}
-      .fs4-cell--r{background:#fef3c7;border-color:#d97706}
-      .fs4-cell--found{background:#dcfce7;border-color:#16a34a}
+      .fs4-cell--i{background:#dbeafe;border-color:#2563eb;color:#0f172a;}
+      .fs4-cell--j{background:#ede9fe;border-color:#7c3aed;color:#0f172a;}
+      .fs4-cell--l{background:#e0f2fe;border-color:#0284c7;color:#0f172a;}
+      .fs4-cell--r{background:#fef3c7;border-color:#d97706;color:#0f172a;}
+      .fs4-cell--found{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
       .fs4-index{font-size:10px;color:var(--text-muted)}
       .fs4-tags{display:flex;gap:2px;min-height:14px}
       .fs4-tag{font-size:10px;font-weight:700;padding:0 3px;border-radius:3px;color:#111827}
-      .fs4-tag--i{background:#bfdbfe}.fs4-tag--j{background:#ddd6fe}.fs4-tag--l{background:#bae6fd}.fs4-tag--r{background:#fde68a}
+      .fs4-tag--i{background:#bfdbfe;color:#0f172a;}.fs4-tag--j{background:#ddd6fe;color:#0f172a;}.fs4-tag--l{background:#bae6fd;color:#0f172a;}.fs4-tag--r{background:#fde68a;color:#0f172a;}
       .fs4-sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:monospace}
       .fs4-sum b{font-size:15px}
-      .fs4-verdict{padding:3px 8px;border-radius:4px;background:#f3f4f6;font-weight:600}
+      .fs4-verdict{padding:3px 8px;border-radius:4px;background:#f3f4f6;font-weight:600;color:#0f172a;}
       .fs4-list{display:flex;flex-direction:column;gap:6px}
       .fs4-quad{padding:6px 10px;border:1px solid #86efac;border-radius:6px;background:#f0fdf4;color:#15803d;font-family:monospace;font-size:12px}
       .fs4-empty{font-size:12px;color:var(--text-muted)}

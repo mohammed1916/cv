@@ -47,10 +47,10 @@ export default function IPOScene({ run, step }) {
       .ipo-projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
       .ipo-project{display:flex;flex-direction:column;gap:2px;padding:6px;border:1px solid var(--border);border-radius:4px;font-family:monospace;font-size:12px;opacity:.6}
       .ipo-project small{font-family:inherit;font-size:10px;color:var(--text-muted)}
-      .ipo-project--ok{opacity:1;border-color:#0ea5e9;background:#e0f2fe}
-      .ipo-project--admitted{border-color:#16a34a;background:#dcfce7}
+      .ipo-project--ok{opacity:1;border-color:#0ea5e9;background:#e0f2fe;color:#0f172a;}
+      .ipo-project--admitted{border-color:#16a34a;background:#dcfce7;color:#0f172a;}
       .ipo-pool{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
-      .ipo-pool-item{padding:6px 10px;border:1px solid #8b5cf6;border-radius:4px;background:#ede9fe;font-family:monospace;font-weight:700}
+      .ipo-pool-item{padding:6px 10px;border:1px solid #8b5cf6;border-radius:4px;background:#ede9fe;font-family:monospace;font-weight:700;color:#0f172a;}
       .ipo-pool-item--top{outline:2px solid #f59e0b;outline-offset:1px}
       .ipo-empty{color:var(--text-muted);font-size:12px}
       .ipo-result{padding:10px;border:2px solid #16a34a;border-radius:6px;text-align:center;font-weight:700;color:#15803d}

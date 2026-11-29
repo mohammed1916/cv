@@ -41,7 +41,7 @@ export default function Problem362Scene({ run, step }) {
       .p362-dot{position:absolute;top:14px;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#111827}
       .p362-dot--pending{border:1px dashed #9ca3af;background:transparent;color:#6b7280}
       .p362-dot--live{background:#10b981;border:2px solid #059669;color:#fff}
-      .p362-dot--expired{background:#fde68a;border:2px solid #d97706}
+      .p362-dot--expired{background:#fde68a;border:2px solid #d97706;color:#0f172a;}
       .p362-dot--evicted{background:#fee2e2;border:2px solid #dc2626;color:#991b1b;text-decoration:line-through}
       .p362-dot--current{box-shadow:0 0 0 3px #fbbf24}
       .p362-query{position:absolute;bottom:2px;transform:translateX(-50%);font-size:10px;color:#1e40af;font-weight:700}

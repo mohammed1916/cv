@@ -32,13 +32,11 @@
 
 .mc-tile--left {
   border-color: #0f766e;
-  background: #ccfbf1;
-}
+  background: #ccfbf1;color:#0f172a;}
 
 .mc-tile--right {
   border-color: #b45309;
-  background: #fef3c7;
-}
+  background: #fef3c7;color:#0f172a;}
 
 .mc-char {
   font-size: 1.25rem;
@@ -55,8 +53,7 @@
   font-size: 0.85rem;
   padding: 0.35rem 0.6rem;
   border-radius: 6px;
-  background: #f1f5f9;
-}
+  background: #f1f5f9;color:#0f172a;}
 
 .mc-gap--match {
   background: #dcfce7;

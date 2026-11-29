@@ -39,7 +39,7 @@ export default function Problem365Scene({ run, step }) {
       .p365-fill--no{background:#ef4444}
       .p365-row{display:flex;gap:6px;flex-wrap:wrap;min-height:28px}
       .p365-chip{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px;background:var(--surface2)}
-      .p365-chip--gcd{border-color:#0ea5e9;background:#e0f2fe;font-weight:700}
+      .p365-chip--gcd{border-color:#0ea5e9;background:#e0f2fe;font-weight:700;color:#0f172a;}
       .p365-caption{margin:0;font-size:12px;color:var(--text-muted)}
       .p365-verdict{padding:10px;border-radius:6px;border:2px solid var(--border);text-align:center;font-weight:700}
       .p365-verdict--yes{border-color:#86efac;background:#dcfce7;color:#15803d}

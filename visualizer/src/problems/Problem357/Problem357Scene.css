@@ -3,7 +3,7 @@
 .cud-place { display: flex; flex-direction: column; align-items: center; min-width: 52px; padding: 6px 10px; border: 2px solid #0ea5e9; border-radius: 6px; background: #e0f2fe; color: #0c4a6e; }
 .cud-place--new { background: #fde68a; border-color: #b45309; color: #78350f; }
 .cud-place span { font-size: 11px; }
-.cud-bar { height: 16px; border-radius: 8px; background: #e2e8f0; overflow: hidden; }
+.cud-bar { height: 16px; border-radius: 8px; background: #e2e8f0; overflow: hidden;color:#0f172a;}
 .cud-bar span { display: block; height: 100%; background: #0ea5e9; transition: width .3s; }
 .cud-groups { margin: 0; padding-left: 18px; }
 .cud-muted, .cud-note { font-size: 12px; color: var(--text-muted, #475569); margin: 4px 0; }

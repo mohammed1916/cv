@@ -40,9 +40,9 @@ export default function ContainsDuplicateIIScene({ run, step }) {
       .cd2-tile{display:flex;flex-direction:column;align-items:center;min-width:40px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
       .cd2-index{font-size:10px;color:var(--text-muted)}
       .cd2-tile strong{font-family:monospace}
-      .cd2-tile--window{background:#dbeafe;border-color:#2563eb}
+      .cd2-tile--window{background:#dbeafe;border-color:#2563eb;color:#0f172a;}
       .cd2-tile--current{outline:2px solid #f59e0b;outline-offset:1px}
-      .cd2-tile--match{background:#fca5a5;border-color:#b91c1c}
+      .cd2-tile--match{background:#fca5a5;border-color:#b91c1c;color:#0f172a;}
       .cd2-tile--removed{border-style:dashed;opacity:.6}
       .cd2-chip{padding:4px 8px;border:1px solid #2563eb;border-radius:4px;background:#dbeafe;color:#1e3a8a;font-family:monospace;font-size:12px}
       .cd2-empty{color:var(--text-muted);font-size:12px}

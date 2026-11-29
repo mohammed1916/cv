@@ -39,7 +39,7 @@ export default function ThreeSumClosestScene({ run, step }) {
       .tsc-value{font-family:monospace;font-size:15px}
       .tsc-side{padding:3px 8px;border-radius:4px;background:#f3f4f6;color:#111827;font-weight:600}
       .tsc-side.exact{background:#dcfce7;color:#14532d}
-      .tsc-distance{padding:3px 8px;border-radius:4px;background:#f3f4f6;font-family:monospace}
+      .tsc-distance{padding:3px 8px;border-radius:4px;background:#f3f4f6;font-family:monospace;color:#0f172a;}
       .tsc-distance.updated{background:#fef3c7;color:#78350f;font-weight:700}
       .tsc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
       .tsc-card{display:flex;flex-direction:column;align-items:center;padding:8px;border:1px solid var(--border);border-radius:6px}

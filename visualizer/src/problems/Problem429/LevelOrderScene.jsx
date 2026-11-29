@@ -64,7 +64,7 @@ export default function LevelOrderScene({ run, step }) {
       .lo-depth{width:64px;font-size:11px;color:var(--text-muted)}
       .lo-nodes{display:flex;flex-wrap:wrap;gap:8px}
       .lo-node{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;border-radius:999px;border:1px solid #bbf7d0;background:#f0fdf4;color:#14532d;font-weight:700;font-size:13px}
-      .lo-node--queued{border:2px solid #86efac;background:#dcfce7}
+      .lo-node--queued{border:2px solid #86efac;background:#dcfce7;color:#0f172a;}
       .lo-node--level{background:#16a34a;color:#fff;border-color:#15803d}
       .lo-node--current{box-shadow:0 0 0 3px #facc15}
       .lo-queue,.lo-result{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;padding:6px;border-radius:4px;background:var(--surface)}

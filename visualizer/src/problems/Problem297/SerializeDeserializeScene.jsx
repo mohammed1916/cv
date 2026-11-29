@@ -45,7 +45,7 @@ export default function SerializeDeserializeScene({ run, step }) {
       .p297-tokens{display:flex;flex-wrap:wrap;gap:5px;min-height:30px;align-items:center}
       .p297-token{padding:4px 8px;border:1px solid var(--border,#d1d5db);border-radius:4px;font-family:ui-monospace,monospace;font-size:12px}
       .p297-token--consumed{opacity:.5}
-      .p297-token--active{border:2px solid #d97706;background:#fef3c7;font-weight:700}
+      .p297-token--active{border:2px solid #d97706;background:#fef3c7;font-weight:700;color:#0f172a;}
       .p297-empty{color:var(--text-muted,#6b7280);font-size:12px}
       .p297-status{margin:0;font-size:12px}
     `}</style>

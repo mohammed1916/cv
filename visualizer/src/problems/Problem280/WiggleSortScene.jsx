@@ -27,10 +27,10 @@ export default function WiggleSortScene({ run, step }) {
       .ws-scene{display:flex;flex-direction:column;gap:10px}
       .ws-rule{margin:0;font-size:13px;font-weight:600}
       .ws-bars{display:flex;align-items:flex-end;gap:6px;min-height:140px;padding:8px;border:1px solid var(--border);border-radius:6px;overflow-x:auto}
-      .ws-bar{flex:0 0 38px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;border-radius:4px 4px 0 0;background:#e0e7ff;border:1px solid #6366f1;transition:height .25s ease}
-      .ws-bar--pair{background:#c7d2fe;border:2px solid #4338ca}
-      .ws-bar--broken{background:#fecaca;border-color:#b91c1c}
-      .ws-bar--swapped{background:#bbf7d0;border-color:#15803d}
+      .ws-bar{flex:0 0 38px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;border-radius:4px 4px 0 0;background:#e0e7ff;border:1px solid #6366f1;transition:height .25s ease;color:#0f172a;}
+      .ws-bar--pair{background:#c7d2fe;border:2px solid #4338ca;color:#0f172a;}
+      .ws-bar--broken{background:#fecaca;border-color:#b91c1c;color:#0f172a;}
+      .ws-bar--swapped{background:#bbf7d0;border-color:#15803d;color:#0f172a;}
       .ws-value{font-size:12px;font-weight:700;padding-top:4px}
       .ws-index{font-size:10px;color:var(--text-muted);padding-bottom:3px}
       .ws-verdict{margin:0;font-size:12px;color:var(--text-muted);min-height:18px}

@@ -33,13 +33,13 @@ export default function PaintFenceScene({ run, step }) {
       .pf-scene h4{margin:0 0 6px;font-size:12px}
       .pf-fence{display:flex;gap:4px;flex-wrap:wrap}
       .pf-post{width:30px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;background:var(--surface);font-size:12px}
-      .pf-post--current{border:2px solid #8b5cf6;background:#ede9fe;font-weight:700}
+      .pf-post--current{border:2px solid #8b5cf6;background:#ede9fe;font-weight:700;color:#0f172a;}
       .pf-post--future{opacity:.4}
       .pf-bars{display:flex;flex-direction:column;gap:6px;font-size:12px}
       .pf-bars>div{display:grid;grid-template-columns:70px 1fr 40px;align-items:center;gap:6px}
       .pf-bar{height:14px;border-radius:3px;min-width:2px;transition:width .3s}
       .pf-bar--same{background:#a78bfa}
-      .pf-bar--diff{background:#34d399}
+      .pf-bar--diff{background:#34d399;color:#0f172a;}
       .pf-formula,.pf-answer{margin:0;font-size:12px}
       .pf-answer{font-weight:700}
     `}</style>

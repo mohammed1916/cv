@@ -40,10 +40,10 @@ export default function GamePlayAnalysisIIScene({ run, step }) {
       .gpa2-scene h4{margin:0 0 6px;font-size:12px}
       .gpa2-table{border-collapse:collapse;width:100%;font-size:12px}
       .gpa2-table th,.gpa2-table td{border:1px solid var(--border);padding:4px 6px;text-align:left}
-      .gpa2-row--group td{background:#d1fae5}
-      .gpa2-row--current td{background:#a7f3d0;font-weight:700}
+      .gpa2-row--group td{background:#d1fae5;color:#0f172a;}
+      .gpa2-row--current td{background:#a7f3d0;font-weight:700;color:#0f172a;}
       .gpa2-cards{display:flex;gap:8px;flex-wrap:wrap}
-      .gpa2-card{padding:8px 10px;border:1px solid #10b981;border-radius:6px;background:#d1fae5;font-size:12px;display:flex;flex-direction:column;gap:2px}
+      .gpa2-card{padding:8px 10px;border:1px solid #10b981;border-radius:6px;background:#d1fae5;font-size:12px;display:flex;flex-direction:column;gap:2px;color:#0f172a;}
       .gpa2-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

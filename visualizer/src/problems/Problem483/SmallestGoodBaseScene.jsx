@@ -38,10 +38,10 @@ export default function SmallestGoodBaseScene({ run, step }) {
       .gb-facts b{font-size:11px;font-weight:600;color:var(--text-muted)}
       .gb-facts span{font-family:monospace;font-weight:700;overflow-wrap:anywhere}
       .gb-bar{position:relative;height:18px;border-radius:4px;background:var(--surface);border:1px solid var(--border);overflow:hidden}
-      .gb-bar-fill{height:100%;background:#93c5fd}
-      .gb-bar-fill--less{background:#fbbf24}
+      .gb-bar-fill{height:100%;background:#93c5fd;color:#0f172a;}
+      .gb-bar-fill--less{background:#fbbf24;color:#0f172a;}
       .gb-bar-fill--greater{background:#f87171}
-      .gb-bar-fill--equal{background:#34d399}
+      .gb-bar-fill--equal{background:#34d399;color:#0f172a;}
       .gb-bar-mark{position:absolute;top:0;right:0;bottom:0;width:2px;background:var(--text)}
       .gb-note{margin:6px 0 0;font-size:11px;color:var(--text-muted)}
       .gb-digits{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-radius:6px;background:var(--surface);min-height:30px}

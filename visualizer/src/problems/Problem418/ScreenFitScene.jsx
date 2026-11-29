@@ -46,7 +46,7 @@ export default function ScreenFitScene({ run, step }) {
       .sf-screen{display:grid;gap:2px;padding:6px;border:2px solid var(--border);border-radius:6px;background:var(--surface2)}
       .sf-cell{display:flex;align-items:center;justify-content:center;min-height:22px;border-radius:2px;border:1px solid var(--border);font-family:monospace;font-size:11px;background:var(--surface)}
       .sf-cell--filled{background:#dbeafe;border-color:#0284c7;color:#0c4a6e;font-weight:700}
-      .sf-cell--space{background:#f3f4f6}
+      .sf-cell--space{background:#f3f4f6;color:#0f172a;}
       .sf-legend{margin:6px 0 0;font-size:11px;color:var(--text-muted)}
       .sf-rows{margin:0;padding-left:18px;font-size:12px}
       .sf-rows code{font-family:monospace}

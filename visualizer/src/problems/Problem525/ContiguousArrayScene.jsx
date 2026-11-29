@@ -40,7 +40,7 @@ export default function ContiguousArrayScene({ run, step }) {
       .ca-cell--current{background:#dbeafe;border-color:#0284c7;color:#0c4a6e;transform:scale(1.1)}
       .ca-balance{padding:4px 8px;border-radius:4px;border:1px solid var(--border);font-family:monospace;font-size:12px}
       .ca-balance--now{border:2px solid #8b5cf6;font-weight:700}
-      .ca-chip{padding:4px 8px;border-radius:4px;background:#dcfce7;border:1px solid #10b981;font-size:12px}
+      .ca-chip{padding:4px 8px;border-radius:4px;background:#dcfce7;border:1px solid #10b981;font-size:12px;color:#0f172a;}
       .ca-summary{margin:0;font-size:13px;font-weight:600}
       .ca-empty{color:var(--text-muted);font-size:12px}
     `}</style>

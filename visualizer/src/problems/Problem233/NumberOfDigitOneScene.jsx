@@ -45,19 +45,19 @@ export default function NumberOfDigitOneScene({ run, step }) {
       .d1-digit{min-width:48px;padding:6px;border:1px solid var(--border,#cbd5e1);border-radius:6px;text-align:center;background:var(--surface,#fff)}
       .d1-digit span{display:block;font-size:20px;font-weight:700}
       .d1-digit small{display:block;font-size:10px;color:var(--text-muted,#64748b)}
-      .d1-digit--high{background:#e0f2fe;border-color:#0ea5e9}
-      .d1-digit--cur{background:#fbbf24;border-color:#b45309}
-      .d1-digit--low{background:#f3e8ff;border-color:#a855f7}
+      .d1-digit--high{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
+      .d1-digit--cur{background:#fbbf24;border-color:#b45309;color:#0f172a;}
+      .d1-digit--low{background:#f3e8ff;border-color:#a855f7;color:#0f172a;}
       .d1-legend{display:flex;gap:8px;margin-top:6px;font-size:11px}
       .d1-key{padding:2px 6px;border-radius:4px}
-      .d1-key--high{background:#e0f2fe}
-      .d1-key--cur{background:#fbbf24}
-      .d1-key--low{background:#f3e8ff}
+      .d1-key--high{background:#e0f2fe;color:#0f172a;}
+      .d1-key--cur{background:#fbbf24;color:#0f172a;}
+      .d1-key--low{background:#f3e8ff;color:#0f172a;}
       .d1-metrics{display:flex;gap:14px;font-size:12px}
       .d1-metrics strong{font-size:14px}
       .d1-contrib{margin:6px 0 0;font-size:12px;font-weight:700;color:#15803d}
       .d1-list{display:flex;flex-wrap:wrap;gap:6px}
-      .d1-chip{padding:2px 8px;border-radius:4px;background:#f3f4f6;font-size:12px}
+      .d1-chip{padding:2px 8px;border-radius:4px;background:#f3f4f6;font-size:12px;color:#0f172a;}
       .d1-empty{font-size:12px;color:var(--text-muted,#64748b)}
     `}</style>
   </div>

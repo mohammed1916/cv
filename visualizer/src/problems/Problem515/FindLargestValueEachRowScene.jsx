@@ -78,9 +78,9 @@ export default function FindLargestValueEachRowScene({ run, step }) {
       .fl-scene h4{margin:0 0 6px;font-size:12px}
       .fl-legend{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;margin:6px 0 0}
       .fl-chip{padding:2px 6px;border-radius:4px;border:1px solid var(--border)}
-      .fl-chip--current{background:#fbcfe8;border-color:#db2777}
-      .fl-chip--queued{background:#e0f2fe;border-color:#0284c7}
-      .fl-chip--visited{background:#fce7f3;border-color:#f472b6}
+      .fl-chip--current{background:#fbcfe8;border-color:#db2777;color:#0f172a;}
+      .fl-chip--queued{background:#e0f2fe;border-color:#0284c7;color:#0f172a;}
+      .fl-chip--visited{background:#fce7f3;border-color:#f472b6;color:#0f172a;}
       .fl-max{font-family:monospace;font-size:12px;margin:0}
       .fl-results{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .fl-result{padding:6px 10px;border:1px solid #f472b6;border-radius:4px;background:#fce7f3;color:#9d174d;font-weight:700;font-size:12px}

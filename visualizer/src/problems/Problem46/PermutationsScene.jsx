@@ -43,14 +43,14 @@ export default function PermutationsScene({ run, step }) {
       .perm-empty{color:var(--text-muted);font-size:12px;line-height:34px}
       .perm-cell{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;font-size:13px}
       .perm-cell--path{justify-content:center;min-height:34px;background:#dbeafe;border-color:#0ea5e9;color:#1e40af;font-weight:700}
-      .perm-cell--used{background:#f0fdf4;border-color:#86efac}
+      .perm-cell--used{background:#f0fdf4;border-color:#86efac;color:#0f172a;}
       .perm-cell--active{outline:3px solid #f59e0b;outline-offset:1px}
       .perm-value{font-weight:700}
       .perm-flag{font-size:11px;color:#15803d}
       .perm-index{font-size:10px;color:var(--text-muted)}
       .perm-results{display:flex;gap:6px;flex-wrap:wrap;min-height:34px}
       .perm-result{padding:5px 9px;border:1px solid #86efac;border-radius:5px;background:#f0fdf4;color:#15803d;font-family:ui-monospace,monospace;font-size:12px}
-      .perm-result--new{border:2px solid #22c55e;background:#bbf7d0}
+      .perm-result--new{border:2px solid #22c55e;background:#bbf7d0;color:#0f172a;}
     `}</style>
   </div>
 }

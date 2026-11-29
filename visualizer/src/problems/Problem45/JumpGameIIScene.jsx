@@ -39,7 +39,7 @@ export default function JumpGameIIScene({ run, step }) {
       .jg2-tag{height:14px;font-size:10px;font-weight:700;color:#b45309}
       .jg2-track{display:flex;align-items:flex-end;width:24px;border-radius:4px;background:var(--surface,#f3f4f6);padding:0 2px}
       .jg2-bar{width:100%;border-radius:3px 3px 0 0;background:#94a3b8}
-      .jg2-col--range .jg2-bar{background:#7dd3fc}
+      .jg2-col--range .jg2-bar{background:#7dd3fc;color:#0f172a;}
       .jg2-col--current .jg2-bar{background:#f59e0b}
       .jg2-col--current .jg2-value{color:#b45309}
       .jg2-value{font-size:12px}

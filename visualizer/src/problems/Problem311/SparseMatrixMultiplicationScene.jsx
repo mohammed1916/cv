@@ -37,8 +37,8 @@ export default function SparseMatrixMultiplicationScene({ run, step }) {
       .smm-grid{border-collapse:separate;border-spacing:3px}
       .smm-grid td{min-width:30px;padding:5px 6px;text-align:center;border:1px solid var(--border);border-radius:4px;font-variant-numeric:tabular-nums}
       .smm-grid td.smm-cell--zero{color:#9ca3af;background:#f9fafb}
-      .smm-grid tr.smm-row--active td{background:#e0f2fe}
-      .smm-grid td.smm-cell--active{outline:2px solid #f59e0b;background:#fef3c7;font-weight:700}
+      .smm-grid tr.smm-row--active td{background:#e0f2fe;color:#0f172a;}
+      .smm-grid td.smm-cell--active{outline:2px solid #f59e0b;background:#fef3c7;font-weight:700;color:#0f172a;}
       .smm-op{font-size:20px;color:var(--text-muted)}
       .smm-key{margin:0;font-size:11px;color:var(--text-muted);text-align:center}
     `}</style>

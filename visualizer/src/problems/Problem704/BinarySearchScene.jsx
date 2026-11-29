@@ -21,9 +21,9 @@ export default function BinarySearchScene({ run, step }) {
       .bs-scene{display:flex;flex-direction:column;gap:12px}
       .bs-legend{display:flex;gap:6px;flex-wrap:wrap}
       .bs-chip{border-radius:999px;padding:2px 8px;font-size:11px;border:1px solid var(--border)}
-      .bs-chip--left{background:#dbeafe}
-      .bs-chip--mid{background:#fde68a}
-      .bs-chip--right{background:#dcfce7}
+      .bs-chip--left{background:#dbeafe;color:#0f172a;}
+      .bs-chip--mid{background:#fde68a;color:#0f172a;}
+      .bs-chip--right{background:#dcfce7;color:#0f172a;}
       .bs-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
       .bs-stats div{border:1px solid var(--border);border-radius:8px;padding:8px;display:grid;gap:2px;background:var(--surface)}
       .bs-stats span{font-size:11px;color:var(--text-muted)}

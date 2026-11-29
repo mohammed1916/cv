@@ -34,7 +34,7 @@ export default function ReverseBitsScene({ run, step }) {
       .rb-bits{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;font-family:monospace}
       .rb-bit{display:flex;align-items:center;justify-content:center;height:24px;border:1px solid var(--border);border-radius:3px;background:#f3f4f6;color:#6b7280;font-size:11px}
       .rb-bit--one{background:#dbeafe;color:#1e3a8a;font-weight:700}
-      .rb-bit--take{outline:2px solid #f59e0b;background:#fde68a}
+      .rb-bit--take{outline:2px solid #f59e0b;background:#fde68a;color:#0f172a;}
       .rb-bit--new{outline:2px solid #22c55e}
       .rb-positions{display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted)}
       .rb-note{margin:0;font-size:12px;color:var(--text-muted)}

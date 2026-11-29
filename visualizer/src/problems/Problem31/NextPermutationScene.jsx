@@ -40,10 +40,10 @@ export default function NextPermutationScene({ step }) {
       .np-leg--swap{color:#be123c}
       .np-leg--reversed{color:#15803d}
       .np-status{margin:0;font-size:12px;color:var(--text-muted)}
-      .np-scene .pointer-rail .np-pivot{box-shadow:inset 0 0 0 3px #d97706;background:#fef3c7}
-      .np-scene .pointer-rail .np-swap{box-shadow:inset 0 0 0 3px #e11d48;background:#ffe4e6}
+      .np-scene .pointer-rail .np-pivot{box-shadow:inset 0 0 0 3px #d97706;background:#fef3c7;color:#0f172a;}
+      .np-scene .pointer-rail .np-swap{box-shadow:inset 0 0 0 3px #e11d48;background:#ffe4e6;color:#0f172a;}
       .np-scene .pointer-rail .np-scan{box-shadow:inset 0 0 0 2px #0284c7}
-      .np-scene .pointer-rail .np-reversed{background:#dcfce7}
+      .np-scene .pointer-rail .np-reversed{background:#dcfce7;color:#0f172a;}
     `}</style>
   </div>
 }

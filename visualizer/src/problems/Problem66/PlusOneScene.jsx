@@ -49,7 +49,7 @@ export default function PlusOneScene({ run, step }) {
       .po-card{padding:8px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);display:flex;flex-direction:column;gap:2px}
       .po-card small{font-size:11px;color:var(--text-muted)}
       .po-card strong{font-size:16px}
-      .po-card--carry{background:#fef3c7;border-color:#fcd34d}
+      .po-card--carry{background:#fef3c7;border-color:#fcd34d;color:#0f172a;}
       .po-message{margin:0;font-size:13px}
       .po-result{padding:10px;border-radius:6px;border:2px solid #86efac;background:#f0fdf4;color:#15803d;display:flex;flex-direction:column;gap:4px}
       .po-result code{font:700 16px monospace}

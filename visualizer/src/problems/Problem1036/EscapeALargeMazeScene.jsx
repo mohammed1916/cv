@@ -49,7 +49,7 @@ export default function EscapeALargeMazeScene({ run, step }) {
       .mz-viewport{display:grid;grid-template-columns:repeat(${VIEW},minmax(0,1fr));gap:1px;max-width:360px;width:100%;aspect-ratio:1;background:var(--border);border:1px solid var(--border)}
       .mz-cell{display:flex;align-items:center;justify-content:center;background:var(--surface);font-size:10px;font-weight:700;color:var(--text)}
       .mz-blocked{background:#374151;color:#f9fafb}
-      .mz-visited{background:#bfdbfe}
+      .mz-visited{background:#bfdbfe;color:#0f172a;}
       .mz-source{background:#22c55e;color:#052e16}
       .mz-target{background:#f97316;color:#431407}
       .mz-current{background:#fbbf24;color:#111827}

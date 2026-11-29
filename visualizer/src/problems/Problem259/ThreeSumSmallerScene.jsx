@@ -37,7 +37,7 @@ export default function ThreeSumSmallerScene({ run, step }) {
       .ts-scene h4{margin:0 0 6px;font-size:12px}
       .ts-array{display:flex;gap:6px;flex-wrap:wrap}
       .ts-cell{display:flex;flex-direction:column;align-items:center;min-width:38px;padding:4px 6px;border:1px solid var(--border);border-radius:6px}
-      .ts-cell--on{border:2px solid #0ea5e9;background:#dbeafe}
+      .ts-cell--on{border:2px solid #0ea5e9;background:#dbeafe;color:#0f172a;}
       .ts-mark{font-size:11px;font-weight:700;color:#1e40af;min-height:14px}
       .ts-legend,.ts-empty{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
       .ts-sum{margin:0;font-size:14px;font-family:var(--font-mono, monospace);display:flex;gap:8px;align-items:center;flex-wrap:wrap}

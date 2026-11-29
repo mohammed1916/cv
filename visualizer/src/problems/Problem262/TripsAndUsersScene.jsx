@@ -54,9 +54,9 @@ export default function TripsAndUsersScene({ run, step }) {
       .tu-empty{color:var(--text-muted);font-size:12px}
       .tu-trips{margin:0;padding-left:20px;font-size:12px;display:flex;flex-direction:column;gap:3px}
       .tu-trip{padding:2px 4px;border-radius:3px}
-      .tu-trip--current{background:#fef3c7;font-weight:700}
+      .tu-trip--current{background:#fef3c7;font-weight:700;color:#0f172a;}
       .tu-trip--excluded{color:#9ca3af;text-decoration:line-through}
-      .tu-trip--cancelled{background:#fee2e2}
+      .tu-trip--cancelled{background:#fee2e2;color:#0f172a;}
       .tu-table{border-collapse:collapse;font-size:12px}
       .tu-table th,.tu-table td{border:1px solid var(--border);padding:3px 8px;text-align:right}
       .tu-table th:first-child,.tu-table td:first-child{text-align:left}

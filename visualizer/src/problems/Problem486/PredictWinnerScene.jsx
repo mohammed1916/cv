@@ -70,14 +70,14 @@ export default function PredictWinnerScene({ run, step }) {
       .pw-num{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
       .pw-num small{font-size:10px;opacity:.7}
       .pw-num strong{font-size:16px}
-      .pw-num--in{background:#e0f2fe;border-color:#0ea5e9}
+      .pw-num--in{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
       .pw-num--end{background:#fbbf24;border-color:#b45309;color:#111827}
       .pw-table{display:grid;gap:2px;font-size:12px;overflow:auto}
       .pw-head{font-weight:600;text-align:center;opacity:.75}
       .pw-cell{min-height:24px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:3px}
       .pw-cell--off{border-color:transparent}
       .pw-cell--solved{background:#dcfce7;color:#14532d;font-weight:700}
-      .pw-cell--current{outline:2px solid #f59e0b;background:#fef3c7}
+      .pw-cell--current{outline:2px solid #f59e0b;background:#fef3c7;color:#0f172a;}
       .pw-stack{display:flex;gap:6px;flex-wrap:wrap;min-height:28px}
       .pw-call{padding:3px 8px;border-radius:4px;background:#dbeafe;color:#1e3a8a;font-family:monospace;font-size:12px}
       .pw-empty{font-size:12px;opacity:.7}

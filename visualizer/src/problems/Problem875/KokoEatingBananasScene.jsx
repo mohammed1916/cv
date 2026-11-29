@@ -41,7 +41,7 @@ export default function KokoEatingBananasScene({ run, step }) {
       .kb-scene{display:flex;flex-direction:column;gap:12px}
       .kb-scene h4{margin:0 0 6px;font-size:12px}
       .kb-track{position:relative;height:44px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
-      .kb-span{position:absolute;top:14px;height:12px;border-radius:4px;background:#dbeafe}
+      .kb-span{position:absolute;top:14px;height:12px;border-radius:4px;background:#dbeafe;color:#0f172a;}
       .kb-mark{position:absolute;top:0;transform:translateX(-50%);font-size:10px;font-weight:700;white-space:nowrap}
       .kb-mark--lo{top:2px;color:#1e40af}
       .kb-mark--hi{bottom:2px;color:#7c2d12}

@@ -32,7 +32,7 @@ export default function GrayCodeScene({ run, step }) {
       .gc2-table{display:flex;flex-direction:column;gap:3px;max-height:360px;overflow:auto;font-family:monospace;font-size:13px}
       .gc2-row{display:grid;grid-template-columns:56px 1fr 96px;gap:8px;align-items:center;padding:4px 8px;border-radius:4px;background:var(--surface2)}
       .gc2-row--head{background:transparent;font-weight:700;color:var(--text-muted);font-size:11px;text-transform:uppercase}
-      .gc2-row--new{background:#fef9c3;outline:2px solid #f59e0b}
+      .gc2-row--new{background:#fef9c3;outline:2px solid #f59e0b;color:#0f172a;}
       .gc2-bits{display:flex;gap:2px}
       .gc2-bit{display:inline-block;min-width:14px;text-align:center;padding:1px 2px;border-radius:3px;background:#f3f4f6;color:#111827;font-weight:700}
       .gc2-bit--new{background:#fbbf24;color:#111827}

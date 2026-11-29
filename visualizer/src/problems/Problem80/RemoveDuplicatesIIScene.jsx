@@ -42,8 +42,8 @@ export default function RemoveDuplicatesIIScene({ run, step }) {
       .rd2-pointer--write{color:#7c3aed}
       .rd2-cell{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted)}
       .rd2-cell--kept{background:#bae6fd;color:#0c4a6e}
-      .rd2-cell--just-kept{background:#a7f3d0;border:2px solid #059669}
-      .rd2-cell--skipped{background:#fecaca;border:2px solid #dc2626}
+      .rd2-cell--just-kept{background:#a7f3d0;border:2px solid #059669;color:#0f172a;}
+      .rd2-cell--skipped{background:#fecaca;border:2px solid #dc2626;color:#0f172a;}
       .rd2-cell--read{border:3px solid #f59e0b}
       .rd2-index{font-size:10px;color:var(--text-muted)}
       .rd2-summary{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}

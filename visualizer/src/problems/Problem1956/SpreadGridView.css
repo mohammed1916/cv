@@ -11,7 +11,7 @@
 .spread-grid__facts div { border: 1px solid #94a3b8; border-radius: 8px; padding: 6px 10px; }
 .spread-grid__facts dt { font-size: 0.75rem; color: #475569; }
 .spread-grid__facts dd { margin: 0; font-weight: 700; }
-.spread-grid__track { position: relative; height: 10px; background: #e2e8f0; border-radius: 6px; }
+.spread-grid__track { position: relative; height: 10px; background: #e2e8f0; border-radius: 6px;color:#0f172a;}
 .spread-grid__span { position: absolute; top: 0; bottom: 0; background: #0f766e; border-radius: 6px; }
 .spread-grid__mid { position: absolute; top: -5px; bottom: -5px; width: 3px; background: #be185d; }
 @media (prefers-color-scheme: dark) {

@@ -36,10 +36,10 @@ export default function DailyTemperaturesScene({ step }) {
       .dt-cell strong{font-family:monospace;font-size:13px}
       .dt-cell small{color:var(--text-muted);font-size:10px}
       .dt-cell--stack{border-color:#0ea5e9}
-      .dt-cell--current{background:#fde68a;border:2px solid #f59e0b;transform:translateY(-3px)}
-      .dt-cell--popped{background:#fee2e2;border:2px solid #dc2626}
+      .dt-cell--current{background:#fde68a;border:2px solid #f59e0b;transform:translateY(-3px);color:#0f172a;}
+      .dt-cell--popped{background:#fee2e2;border:2px solid #dc2626;color:#0f172a;}
       .dt-answer{min-width:44px;border-radius:6px;padding:6px;text-align:center;font-family:monospace;font-weight:700;border:1px solid #86efac;background:#f0fdf4;color:#15803d}
-      .dt-answer--new{border:2px solid #22c55e;background:#bbf7d0}
+      .dt-answer--new{border:2px solid #22c55e;background:#bbf7d0;color:#0f172a;}
     `}</style>
   </div>
 }

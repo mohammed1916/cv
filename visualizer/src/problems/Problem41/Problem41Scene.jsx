@@ -47,11 +47,11 @@ export default function FirstMissingPositiveScene({ run, step }) {
       .fmp-row{display:flex;gap:6px;flex-wrap:wrap}
       .fmp-cell,.fmp-slot{min-width:44px;padding:6px;border:1px solid var(--border);border-radius:6px;text-align:center;display:flex;flex-direction:column;align-items:center}
       .fmp-cell small,.fmp-slot small{font-size:10px;color:var(--text-muted)}
-      .fmp-cell--current{background:#fbbf24;border-color:#b45309}
-      .fmp-cell--target{background:#dbeafe;border-color:#0ea5e9}
-      .fmp-cell--placed{background:#dcfce7;border-color:#22c55e}
-      .fmp-slot--home{background:#dcfce7;border-color:#22c55e}
-      .fmp-slot--elsewhere{background:#fef3c7;border-color:#d97706}
+      .fmp-cell--current{background:#fbbf24;border-color:#b45309;color:#0f172a;}
+      .fmp-cell--target{background:#dbeafe;border-color:#0ea5e9;color:#0f172a;}
+      .fmp-cell--placed{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .fmp-slot--home{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .fmp-slot--elsewhere{background:#fef3c7;border-color:#d97706;color:#0f172a;}
       .fmp-answer{font-size:18px;font-weight:700}
     `}</style>
   </div>

@@ -27,11 +27,11 @@ export default function Problem269Scene({ run, step }) {
       .p269-scene h4{margin:0 0 6px;font-size:12px}
       .p269-row{display:flex;flex-wrap:wrap;gap:6px;min-height:30px}
       .p269-word{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-family:monospace}
-      .p269-word--pair{background:#fbbf24;border-color:#d97706;font-weight:700}
-      .p269-letter{padding:4px 8px;border:1px solid #0ea5e9;border-radius:4px;background:#f0f9ff;font-family:monospace;font-size:12px}
-      .p269-letter--ready{background:#dcfce7;border-color:#22c55e}
-      .p269-letter--current{background:#fbbf24;border-color:#d97706;font-weight:700}
-      .p269-edge{padding:4px 8px;border:1px solid #f97316;border-radius:4px;background:#ffedd5;font-family:monospace;font-size:12px}
+      .p269-word--pair{background:#fbbf24;border-color:#d97706;font-weight:700;color:#0f172a;}
+      .p269-letter{padding:4px 8px;border:1px solid #0ea5e9;border-radius:4px;background:#f0f9ff;font-family:monospace;font-size:12px;color:#0f172a;}
+      .p269-letter--ready{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .p269-letter--current{background:#fbbf24;border-color:#d97706;font-weight:700;color:#0f172a;}
+      .p269-edge{padding:4px 8px;border:1px solid #f97316;border-radius:4px;background:#ffedd5;font-family:monospace;font-size:12px;color:#0f172a;}
       .p269-result{font-size:14px}
       .p269-empty{color:var(--text-muted);font-size:12px}
     `}</style>

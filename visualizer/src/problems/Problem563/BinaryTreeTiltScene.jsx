@@ -47,8 +47,8 @@ export default function BinaryTreeTiltScene({ run, step }) {
       .tilt-node{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;border:2px solid #a78bfa;background:var(--surface2,#fff);font-size:12px;font-weight:700;box-sizing:border-box;overflow:visible}
       .tilt-node small{position:absolute;top:100%;white-space:nowrap;font-size:10px;font-weight:600;color:#6d28d9;margin-top:2px}
       .tilt-node--stack{border-style:dashed}
-      .tilt-node--done{background:#ede9fe}
-      .tilt-node--current{background:#fbbf24;border-color:#b45309;box-shadow:0 0 0 4px rgba(251,191,36,.35)}
+      .tilt-node--done{background:#ede9fe;color:#0f172a;}
+      .tilt-node--current{background:#fbbf24;border-color:#b45309;box-shadow:0 0 0 4px rgba(251,191,36,.35);color:#0f172a;}
       .tilt-readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:12px;text-align:center}
       .tilt-readout div{border:1px solid var(--border,#ddd);border-radius:6px;padding:6px}
       .tilt-readout code{display:block;font-size:15px;font-weight:700}

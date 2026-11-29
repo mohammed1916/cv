@@ -45,8 +45,8 @@ export default function SwimInRisingWaterScene({ run, step }) {
       .sw-grid{display:grid;gap:4px}
       .sw-cell{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;border:1px solid var(--border);border-radius:4px;background:var(--surface2);font-size:12px}
       .sw-cell small{position:absolute;bottom:1px;right:3px;font-size:9px;font-weight:700}
-      .sw-cell--pass{background:#94e2d5}
-      .sw-cell--high{background:#f5a97f}
+      .sw-cell--pass{background:#94e2d5;color:#0f172a;}
+      .sw-cell--high{background:#f5a97f;color:#0f172a;}
       .sw-cell--visited{outline:2px solid #0f766e;outline-offset:-2px}
       .sw-cell--queued{box-shadow:inset 0 0 0 3px #fbbf24}
       .sw-cell--current{box-shadow:0 0 0 3px #2563eb}
@@ -56,7 +56,7 @@ export default function SwimInRisingWaterScene({ run, step }) {
       .sw-metrics div{padding:6px;border:1px solid var(--border);border-radius:6px;text-align:center}
       .sw-metrics span{display:block;font-size:10px;color:var(--text-muted)}
       .sw-chips{display:flex;flex-wrap:wrap;gap:4px;min-height:24px}
-      .sw-chip{padding:3px 7px;border:1px solid #0f766e;border-radius:4px;font-size:11px;font-family:monospace;background:#ccfbf1}
+      .sw-chip{padding:3px 7px;border:1px solid #0f766e;border-radius:4px;font-size:11px;font-family:monospace;background:#ccfbf1;color:#0f172a;}
       .sw-empty{font-size:11px;color:var(--text-muted)}
     `}</style>
   </div>

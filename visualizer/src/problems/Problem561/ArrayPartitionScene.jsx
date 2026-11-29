@@ -45,9 +45,9 @@ export default function ArrayPartitionScene({ step }) {
       .ap-cell{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface2);font-family:monospace}
       .ap-cell b{font-size:13px;color:var(--text)}
       .ap-cell small{font-size:9px;color:var(--text-muted)}
-      .ap-cell--current{border:2px solid #f97316;background:#ffedd5}
+      .ap-cell--current{border:2px solid #f97316;background:#ffedd5;color:#0f172a;}
       .ap-cell--current b{color:#111827}
-      .ap-cell--counted{border:2px solid #0ea5e9;background:#e0f2fe}
+      .ap-cell--counted{border:2px solid #0ea5e9;background:#e0f2fe;color:#0f172a;}
       .ap-cell--counted b{color:#0c4a6e}
       .ap-pair{font-family:monospace;font-size:13px}
       .ap-empty{color:var(--text-muted);font-size:12px}

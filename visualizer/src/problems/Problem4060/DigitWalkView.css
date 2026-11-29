@@ -47,8 +47,7 @@
 }
 
 .dw-digit--past {
-  background: #ecfdf5;
-}
+  background: #ecfdf5;color:#0f172a;}
 
 .dw-readout {
   display: flex;

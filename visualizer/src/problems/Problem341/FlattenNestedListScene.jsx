@@ -54,7 +54,7 @@ export default function FlattenNestedListScene({ step }) {
       .fn-kind{margin-left:auto;font-size:11px;color:var(--text-muted)}
       .fn-output{display:flex;gap:6px;flex-wrap:wrap;min-height:34px}
       .fn-value{padding:6px 10px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700;font-family:monospace}
-      .fn-value--new{border:2px solid #22c55e;background:#86efac}
+      .fn-value--new{border:2px solid #22c55e;background:#86efac;color:#0f172a;}
       .fn-empty{color:var(--text-muted);font-size:12px;font-style:italic}
       @media (max-width:640px){.fn-columns{grid-template-columns:1fr}}
     `}</style>

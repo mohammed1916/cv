@@ -42,7 +42,7 @@ export default function WordAbbreviationScene({ run, step }) {
       .wa-kept{background:#dbeafe;color:#1e40af;padding:1px 3px;border-radius:3px;font-weight:700}
       .wa-omit{background:#f3f4f6;color:#111827;padding:1px 3px;border-radius:3px}
       .wa-last{background:#dcfce7;color:#166534;padding:1px 3px;border-radius:3px;font-weight:700}
-      .wa-row--clash{background:#fef3c7}
+      .wa-row--clash{background:#fef3c7;color:#0f172a;}
       .wa-summary{margin:0;font-size:13px;font-weight:600}
     `}</style>
   </div>

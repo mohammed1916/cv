@@ -39,10 +39,10 @@ export default function MedianEmployeeSalaryScene({ run, step }) {
       .median-group table{border-collapse:collapse;font-size:12px;width:100%}
       .median-group th,.median-group td{border-bottom:1px solid var(--border,#e5e7eb);padding:3px 6px;text-align:left}
       .median-bound{margin:0 0 4px;font-size:11px;color:#6d28d9}
-      .median-row--current{background:#fef3c7}
+      .median-row--current{background:#fef3c7;color:#0f172a;}
       .median-row--kept td:last-child{color:#15803d;font-weight:700}
       .median-kept{display:flex;gap:6px;flex-wrap:wrap}
-      .median-chip{padding:4px 8px;border:1px solid #22c55e;background:#dcfce7;border-radius:4px;font-size:12px}
+      .median-chip{padding:4px 8px;border:1px solid #22c55e;background:#dcfce7;border-radius:4px;font-size:12px;color:#0f172a;}
       .median-empty{color:var(--text-muted,#6b7280);font-size:12px}
     `}</style>
   </div>

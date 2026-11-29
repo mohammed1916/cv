@@ -44,7 +44,7 @@ export default function PhoneDirectoryScene({ run, step }) {
       .pd-slot--free{background:#dbeafe;border-color:#2563eb;color:#1e3a8a}
       .pd-slot--active{outline:3px solid #0ea5e9;outline-offset:1px}
       .pd-stack{display:flex;gap:6px;flex-wrap:wrap;min-height:30px;padding:6px;border-radius:4px;background:var(--surface)}
-      .pd-stack-item{padding:4px 10px;border:1px solid #d97706;border-radius:4px;background:#fde68a;font-weight:700;font-size:12px}
+      .pd-stack-item{padding:4px 10px;border:1px solid #d97706;border-radius:4px;background:#fde68a;font-weight:700;font-size:12px;color:#0f172a;}
       .pd-empty{color:var(--text-muted);font-size:12px}
       .pd-status{margin:0;font-size:12px;font-weight:600}
     `}</style>

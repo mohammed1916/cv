@@ -83,7 +83,7 @@ export default function LargestBSTSubtreeScene({ run, step }) {
       .bst-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
       .bst-dot--valid{background:#22c55e}
       .bst-dot--invalid{background:#64748b}
-      .bst-dot--current{background:#f9e2af}
+      .bst-dot--current{background:#f9e2af;color:#0f172a;}
       .bst-tree-wrap{overflow:auto}
       .bst-empty{color:var(--text-muted);font-size:13px}
     `}</style>

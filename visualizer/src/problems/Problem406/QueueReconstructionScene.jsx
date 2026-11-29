@@ -51,7 +51,7 @@ export default function QueueReconstructionScene({ run, step }) {
       .queue-card{padding:6px 10px;border:1px solid #f59e0b;border-radius:6px;background:#fef3c7;color:#78350f;font-weight:700;white-space:nowrap}
       .queue-card small{color:#92400e;font-weight:600}
       .queue-card--waiting{border-style:dashed;background:var(--surface2);color:var(--text)}
-      .queue-card--new{border:2px solid #d97706;background:#fde68a}
+      .queue-card--new{border:2px solid #d97706;background:#fde68a;color:#0f172a;}
       .queue-slot{padding:4px 8px;border:1px dashed #0284c7;border-radius:4px;color:#0c4a6e;background:#e0f2fe;font-weight:700}
       .queue-empty{color:var(--text-muted);font-size:12px}
       .queue-line{margin:0;color:var(--text)}

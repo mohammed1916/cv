@@ -37,10 +37,10 @@ export default function AddTwoNumbersScene({ run, step }) {
       .atn-stacks{display:flex;gap:16px;flex-wrap:wrap}
       .atn-stack{display:flex;gap:4px;flex-wrap:wrap;min-height:32px}
       .atn-digit{min-width:26px;text-align:center;padding:4px 6px;border:2px solid var(--border);border-radius:5px;font-weight:700;background:var(--surface)}
-      .atn-digit--top{border-color:#0ea5e9;background:#dbeafe}
+      .atn-digit--top{border-color:#0ea5e9;background:#dbeafe;color:#0f172a;}
       .atn-digit--popped{opacity:.35;text-decoration:line-through}
-      .atn-digit--now{border-color:#f59e0b;background:#fef3c7}
-      .atn-digit--result{border-color:#10b981;background:#ecfdf5}
+      .atn-digit--now{border-color:#f59e0b;background:#fef3c7;color:#0f172a;}
+      .atn-digit--result{border-color:#10b981;background:#ecfdf5;color:#0f172a;}
       .atn-stats{display:flex;gap:12px;flex-wrap:wrap}
       .atn-empty{color:var(--text-muted)}
     `}</style>

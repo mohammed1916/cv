@@ -44,7 +44,7 @@ export default function CelebrityScene({ run, step }) {
       .cel-head{text-align:center;color:var(--text-muted)}
       .cel-head--cand{color:#047857;font-weight:700}
       .cel-cell{height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;background:var(--surface)}
-      .cel-cell--asked{border:2px solid #f59e0b;background:#fef3c7;font-weight:700}
+      .cel-cell--asked{border:2px solid #f59e0b;background:#fef3c7;font-weight:700;color:#0f172a;}
       .cel-cell--self{outline:2px dashed #10b981}
       .cel-rowhead{text-align:right;padding-right:6px;color:var(--text-muted)}
       .cel-status,.cel-answer,.cel-note{margin:0;font-size:12px}

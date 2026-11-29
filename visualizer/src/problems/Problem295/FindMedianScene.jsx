@@ -60,11 +60,11 @@ export default function FindMedianScene({ run, step }) {
       .p295-stream,.p295-heap,.p295-medians{display:flex;gap:6px;flex-wrap:wrap;min-height:32px;align-items:center}
       .p295-num{padding:4px 8px;border-radius:4px;border:1px solid var(--border,#d1d5db);font-size:12px}
       .p295-num--done{opacity:.55}
-      .p295-num--current{border:2px solid #2563eb;background:#dbeafe;font-weight:700}
+      .p295-num--current{border:2px solid #2563eb;background:#dbeafe;font-weight:700;color:#0f172a;}
       .p295-heaps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
       .p295-chip{padding:6px 9px;border:1px solid #64748b;border-radius:4px;font-size:12px;background:var(--surface,#fff)}
       .p295-chip--top{border-color:#2563eb;font-weight:700}
-      .p295-chip--moved{background:#fde68a}
+      .p295-chip--moved{background:#fde68a;color:#0f172a;}
       .p295-median{padding:5px 9px;border-radius:4px;background:#f0fdf4;border:1px solid #86efac;color:#15803d;font-weight:700;font-size:12px}
       .p295-median--latest{border:2px solid #16a34a}
       .p295-sizes{margin:0;font-size:12px;color:var(--text-muted,#6b7280)}

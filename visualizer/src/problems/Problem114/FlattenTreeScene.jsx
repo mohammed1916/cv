@@ -38,8 +38,8 @@ export default function FlattenTreeScene({ run, step }) {
       .flt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
       .flt-node{display:flex;flex-direction:column;gap:2px;padding:6px;border:1px solid var(--border);border-radius:6px;font-size:11px;position:relative}
       .flt-node strong{font-size:14px}
-      .flt-node--settled{background:#f0fdf4}
-      .flt-node--cur{border:2px solid #f97316;background:#ffedd5}
+      .flt-node--settled{background:#f0fdf4;color:#0f172a;}
+      .flt-node--cur{border:2px solid #f97316;background:#ffedd5;color:#0f172a;}
       .flt-node--pre{border:2px dashed #0ea5e9}
       .flt-node--changed{box-shadow:0 0 0 2px #fbbf24}
       .flt-node em{position:absolute;top:2px;right:4px;font-style:normal;font-size:10px;color:#9a3412}

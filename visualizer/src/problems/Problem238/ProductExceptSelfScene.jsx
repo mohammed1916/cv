@@ -42,8 +42,8 @@ export default function ProductExceptSelfScene({ step }) {
         .prod-cell{display:flex;flex-direction:column;align-items:center;gap:2px}
         .prod-cell small{font-size:10px;color:var(--text-muted)}
         .prod-value{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:36px;padding:0 6px;border:1px solid var(--border);border-radius:6px;font-weight:700;background:var(--surface);box-sizing:border-box}
-        .prod-output{background:#f0fdf4;border-color:#86efac}
-        .prod-cell.is-active .prod-value{border:2px solid #f59e0b;background:#fef3c7}
+        .prod-output{background:#f0fdf4;border-color:#86efac;color:#0f172a;}
+        .prod-cell.is-active .prod-value{border:2px solid #f59e0b;background:#fef3c7;color:#0f172a;}
         .prod-running{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}
         .prod-message{margin:0;padding:8px;border-radius:6px;background:var(--surface);border:1px solid var(--border);font-size:12px}
       `}</style>

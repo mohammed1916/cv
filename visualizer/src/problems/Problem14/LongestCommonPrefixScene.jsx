@@ -52,7 +52,7 @@ export default function LongestCommonPrefixScene({ run, step }) {
       .lcp-row--base .lcp-row-label{font-weight:700}
       .lcp-row-label{width:64px;flex:none;font-size:12px;font-family:monospace;color:var(--text-muted)}
       .lcp-empty{font-size:12px;color:var(--text-muted)}
-      .lcp-prefix{display:flex;align-items:baseline;gap:12px;padding:8px;border:1px solid #86efac;border-radius:6px;background:#f0fdf4}
+      .lcp-prefix{display:flex;align-items:baseline;gap:12px;padding:8px;border:1px solid #86efac;border-radius:6px;background:#f0fdf4;color:#0f172a;}
       .lcp-prefix-value{font-family:monospace;font-size:16px;font-weight:700;color:#15803d}
       .lcp-prefix-length{font-size:12px;color:var(--text-muted)}
       .lcp-compare{margin:6px 0 0;font-size:12px;font-family:monospace}

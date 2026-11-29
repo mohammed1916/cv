@@ -80,7 +80,7 @@ export default function InsertionSortListScene({ run, step }) {
       .isl-label{font-size:12px;font-weight:600}
       .isl-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;min-height:24px}
       .isl-chip{padding:3px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px}
-      .isl-chip--sorted{border-color:#16a34a;background:#dcfce7}
+      .isl-chip--sorted{border-color:#16a34a;background:#dcfce7;color:#0f172a;}
       .isl-chips em{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

@@ -52,13 +52,13 @@ export default function FindRightIntervalScene({ run, step }) {
       .fri-cell{min-width:58px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;text-align:center;background:var(--surface);display:flex;flex-direction:column;gap:2px}
       .fri-cell strong{font-size:13px}
       .fri-cell small{font-size:10px;color:var(--text-muted)}
-      .fri-cell--window{background:#e0f2fe}
+      .fri-cell--window{background:#e0f2fe;color:#0f172a;}
       .fri-cell--mid{border:2px solid #0284c7}
-      .fri-cell--best{background:#bbf7d0}
+      .fri-cell--best{background:#bbf7d0;color:#0f172a;}
       .fri-note,.fri-empty{margin:4px 0;font-size:12px}
       .fri-table{width:100%;border-collapse:collapse;font-size:12px}
       .fri-table th,.fri-table td{border-bottom:1px solid var(--border);padding:4px 6px;text-align:left}
-      .fri-row--current{background:#fef9c3}
+      .fri-row--current{background:#fef9c3;color:#0f172a;}
       .fri-answer{font-weight:700;color:#15803d}
       .fri-answer--none{color:#b91c1c}
     `}</style>

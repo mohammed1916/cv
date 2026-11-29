@@ -42,13 +42,13 @@ export default function DiagonalTraverseScene({ run, step }) {
       .dz-grid{display:grid;gap:4px}
       .dz-cell{position:relative;min-height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;background:var(--surface);font-size:12px}
       .dz-cell small{font-size:10px;color:var(--text-muted)}
-      .dz-cell--diagonal{background:#ecfeff;border-color:#06b6d4}
-      .dz-cell--visited{background:#dbeafe;border-color:#3b82f6}
-      .dz-cell--current{outline:3px solid #f59e0b;outline-offset:1px;background:#fef3c7}
+      .dz-cell--diagonal{background:#ecfeff;border-color:#06b6d4;color:#0f172a;}
+      .dz-cell--visited{background:#dbeafe;border-color:#3b82f6;color:#0f172a;}
+      .dz-cell--current{outline:3px solid #f59e0b;outline-offset:1px;background:#fef3c7;color:#0f172a;}
       .dz-scene h4{margin:0 0 6px;font-size:12px}
       .dz-result{display:flex;flex-wrap:wrap;gap:4px;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .dz-value{padding:4px 8px;border:1px solid #93c5fd;border-radius:4px;background:#eff6ff;color:#1e40af;font-weight:700}
-      .dz-value--new{border:2px solid #2563eb;background:#bfdbfe}
+      .dz-value--new{border:2px solid #2563eb;background:#bfdbfe;color:#0f172a;}
       .dz-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

@@ -34,13 +34,13 @@ export default function FractionToRecurringDecimalScene({ run, step }) {
       .fr-equation{margin:0;font-size:14px;font-weight:700}
       .fr-text{font-family:ui-monospace,monospace;font-size:20px;padding:10px;border-radius:6px;background:var(--surface);border:1px solid var(--border);min-height:40px;word-break:break-all}
       .fr-char--paren{color:#7c3aed;font-weight:700}
-      .fr-char--new{background:#fde68a;border-radius:3px}
+      .fr-char--new{background:#fde68a;border-radius:3px;color:#0f172a;}
       .fr-caret{color:#0ea5e9;animation:none}
       .fr-remainder,.fr-note{margin:0;font-size:13px}
       .fr-table strong{font-size:12px}
       .fr-rows{display:flex;flex-direction:column;gap:4px;margin-top:4px;font-size:12px;font-family:ui-monospace,monospace}
       .fr-row{padding:3px 6px;border:1px solid var(--border);border-radius:4px}
-      .fr-row--repeat{border:2px solid #7c3aed;background:#f5f3ff;font-weight:700}
+      .fr-row--repeat{border:2px solid #7c3aed;background:#f5f3ff;font-weight:700;color:#0f172a;}
       .fr-empty,.fr-note{color:var(--text-muted)}
     `}</style>
   </div>

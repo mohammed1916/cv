@@ -49,12 +49,12 @@ export default function HexConversionScene({ run, step }) {
       .hex-nibble{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);font-family:monospace}
       .hex-nibble b{font-size:12px;color:var(--text)}
       .hex-nibble small{font-size:11px;color:#6d28d9;font-weight:700}
-      .hex-nibble--active{border:2px solid #8b5cf6;background:#ede9fe}
+      .hex-nibble--active{border:2px solid #8b5cf6;background:#ede9fe;color:#0f172a;}
       .hex-working{padding:8px;border-radius:6px;background:var(--surface);font-family:monospace;word-break:break-all}
       .hex-note,.hex-line{margin:6px 0 0;color:var(--text-muted);font-size:12px}
       .hex-digits{display:flex;gap:6px;flex-wrap:wrap;min-height:32px;padding:6px;border-radius:6px;background:var(--surface)}
       .hex-digit{padding:4px 10px;border:1px solid #8b5cf6;border-radius:4px;background:#ede9fe;color:#5b21b6;font-family:monospace;font-weight:700}
-      .hex-digit--new{border:2px solid #7c3aed;background:#ddd6fe}
+      .hex-digit--new{border:2px solid #7c3aed;background:#ddd6fe;color:#0f172a;}
       .hex-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

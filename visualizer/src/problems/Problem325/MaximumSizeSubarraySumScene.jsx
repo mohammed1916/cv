@@ -42,14 +42,14 @@ export default function MaximumSizeSubarraySumScene({ run, step }) {
       .mss-target{margin:0;font-size:13px}
       .mss-row{display:flex;gap:6px;flex-wrap:wrap}
       .mss-cell{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
-      .mss-cell--current{border:2px solid #0ea5e9;background:#dbeafe}
-      .mss-cell--best{background:#dcfce7}
+      .mss-cell--current{border:2px solid #0ea5e9;background:#dbeafe;color:#0f172a;}
+      .mss-cell--best{background:#dcfce7;color:#0f172a;}
       .mss-index{font-size:11px;color:var(--text-muted)}
       .mss-prefix{font-size:11px;color:#7c3aed}
       .mss-map{display:flex;gap:6px;flex-wrap:wrap;min-height:30px}
       .mss-chip{padding:3px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px}
-      .mss-chip--needed{border-color:#f59e0b;background:#fef3c7}
-      .mss-chip--match{border-color:#16a34a;background:#dcfce7}
+      .mss-chip--needed{border-color:#f59e0b;background:#fef3c7;color:#0f172a;}
+      .mss-chip--match{border-color:#16a34a;background:#dcfce7;color:#0f172a;}
       .mss-note{margin:6px 0 0;font-size:12px}
     `}</style>
   </div>

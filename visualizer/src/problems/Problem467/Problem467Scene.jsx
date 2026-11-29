@@ -58,8 +58,8 @@ export default function Problem467Scene({ run, step }) {
         .wrap-more{font-size:12px;color:var(--text-muted)}
         .wrap-grid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}
         .wrap-letter{display:flex;flex-direction:column;align-items:center;padding:4px 2px;border:1px solid var(--border);border-radius:4px;font-size:11px}
-        .wrap-letter--filled{background:#ecfdf5;border-color:#34d399}
-        .wrap-letter--active{background:#fef08a;border:2px solid #eab308;font-weight:700}
+        .wrap-letter--filled{background:#ecfdf5;border-color:#34d399;color:#0f172a;}
+        .wrap-letter--active{background:#fef08a;border:2px solid #eab308;font-weight:700;color:#0f172a;}
         .wrap-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
         .wrap-totals div{display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:12px}
         .wrap-totals strong{font-size:18px;color:#0c865d}

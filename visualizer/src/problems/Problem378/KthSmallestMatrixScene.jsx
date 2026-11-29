@@ -39,8 +39,8 @@ export default function KthSmallestMatrixScene({ run, step }) {
       .kth-cell{padding:8px 4px;border:1px solid var(--border);border-radius:6px;text-align:center;background:var(--surface2);font-size:12px}
       .kth-cell small{display:block;font-size:10px;color:var(--text-muted);min-height:12px}
       .kth-cell--frontier{border-color:#0ea5e9}
-      .kth-cell--popped{background:#fde68a;border:2px solid #f59e0b}
-      .kth-cell--pushed{background:#bbf7d0;border:2px solid #22c55e}
+      .kth-cell--popped{background:#fde68a;border:2px solid #f59e0b;color:#0f172a;}
+      .kth-cell--pushed{background:#bbf7d0;border:2px solid #22c55e;color:#0f172a;}
       .kth-heap{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .kth-heap-item{padding:4px 8px;border:1px solid #0ea5e9;border-radius:4px;background:#dbeafe;color:#1e40af;font-weight:700;font-size:12px}
       .kth-heap-item small{font-weight:400;margin-left:4px;font-size:10px}

@@ -61,7 +61,7 @@ export default function Problem466Scene({ run, step }) {
         .rep-note{font-size:12px;color:var(--text-muted);margin:6px 0 0}
         .rep-table{border-collapse:collapse;font-size:12px}
         .rep-table th,.rep-table td{border:1px solid var(--border);padding:4px 10px;text-align:center}
-        .rep-row--active td{background:#dbeafe;font-weight:700}
+        .rep-row--active td{background:#dbeafe;font-weight:700;color:#0f172a;}
         .rep-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
         .rep-totals div{display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:12px}
         .rep-totals strong{font-size:18px;color:#0c865d}

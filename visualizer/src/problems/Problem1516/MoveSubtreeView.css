@@ -72,9 +72,9 @@
   border: 2px solid transparent;
 }
 
-.move-subtree__swatch--moving { background: #dbeafe; border-color: #1d4ed8; }
-.move-subtree__swatch--target { background: #dcfce7; border-color: #15803d; }
-.move-subtree__swatch--edge { background: #fef3c7; border-color: #b45309; }
+.move-subtree__swatch--moving { background: #dbeafe; border-color: #1d4ed8;color:#0f172a;}
+.move-subtree__swatch--target { background: #dcfce7; border-color: #15803d;color:#0f172a;}
+.move-subtree__swatch--edge { background: #fef3c7; border-color: #b45309;color:#0f172a;}
 
 @media (prefers-color-scheme: dark) {
   .move-subtree { color: #e2e8f0; }

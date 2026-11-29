@@ -28,7 +28,7 @@ export default function SubsequenceTableScene({ run, step }) {
       .dst-row{display:flex;gap:3px}
       .dst-head,.dst-cell{min-width:34px;padding:4px 6px;text-align:center;font-size:12px;border-radius:4px;border:1px solid var(--border)}
       .dst-head{font-weight:700;background:var(--surface)}
-      .dst-head--active{background:#e0f2fe;border-color:#0ea5e9}
+      .dst-head--active{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
       .dst-cell{background:transparent;color:var(--text-muted)}
       .dst-cell--filled{color:var(--text);font-weight:600}
       .dst-cell--source{outline:2px solid #0ea5e9}

@@ -41,7 +41,7 @@ export default function IntersectionScene({ run, step }) {
       .ix-node{position:relative;display:inline-flex;flex-direction:column;align-items:center;min-width:44px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
       .ix-node b{font-size:14px}
       .ix-node small{font-size:10px;color:var(--text-muted)}
-      .ix-node--shared{border:2px solid #14b8a6;background:#ccfbf1}
+      .ix-node--shared{border:2px solid #14b8a6;background:#ccfbf1;color:#0f172a;}
       .ix-node--here{outline:2px solid #f59e0b;outline-offset:1px}
       .ix-null{padding:4px 6px;border:1px dashed var(--border);border-radius:6px;font-family:monospace;font-size:12px;color:var(--text-muted)}
       .ix-null--here{border-color:#f59e0b;color:#92400e;font-weight:700}

@@ -1,7 +1,7 @@
 .mex-cut { display: grid; gap: 12px; }
 .mex-cut__row { display: flex; flex-wrap: wrap; gap: 6px; }
 .mex-cut__cell { display: grid; justify-items: center; min-width: 44px; padding: 8px 6px; border: 2px solid #94a3b8; border-radius: 8px; background: #f8fafc; color: #0f172a; }
-.mex-cut__cell--segment { border-color: #0f766e; background: #ccfbf1; }
+.mex-cut__cell--segment { border-color: #0f766e; background: #ccfbf1;color:#0f172a;}
 .mex-cut__cell--done { opacity: 0.45; }
 .mex-cut__cell--cut { border-style: dashed; border-color: #b45309; }
 .mex-cut__value { font-weight: 700; font-size: 1.1rem; }

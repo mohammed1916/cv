@@ -58,9 +58,9 @@ export default function EditDistanceScene({ run, step }) {
       .ed-table th{background:var(--surface);font-weight:700}
       .ed-td{font-variant-numeric:tabular-nums}
       .ed-td--empty{color:var(--text-muted)}
-      .ed-td--neighbor{background:#e0f2fe}
-      .ed-td--current{background:#fde68a;font-weight:700;outline:2px solid #d97706}
-      .ed-td--match{background:#bbf7d0;font-weight:700;outline:2px solid #16a34a}
+      .ed-td--neighbor{background:#e0f2fe;color:#0f172a;}
+      .ed-td--current{background:#fde68a;font-weight:700;outline:2px solid #d97706;color:#0f172a;}
+      .ed-td--match{background:#bbf7d0;font-weight:700;outline:2px solid #16a34a;color:#0f172a;}
       .ed-compare p{margin:0 0 4px;font-size:13px}
       .ed-legend{color:var(--text-muted)}
     `}</style>

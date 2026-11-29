@@ -42,10 +42,10 @@ export default function ShortestPalindromeScene({ run, step }) {
       .sp214-strip{display:flex;flex-wrap:wrap;gap:4px}
       .sp214-cell{min-width:28px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;text-align:center;font-size:13px}
       .sp214-cell small{display:block;font-size:10px;color:var(--text-muted)}
-      .sp214-cell--sep{background:#e5e7eb}
+      .sp214-cell--sep{background:#e5e7eb;color:#0f172a;}
       .sp214-cell--i{outline:2px solid #2563eb}
-      .sp214-cell--k{background:#fde68a}
-      .sp214-cell--prefix{background:#bbf7d0}
+      .sp214-cell--k{background:#fde68a;color:#0f172a;}
+      .sp214-cell--prefix{background:#bbf7d0;color:#0f172a;}
       .sp214-cell--fail{min-width:34px}
       .sp214-cell--pending{opacity:.4}
       .sp214-key{font-size:11px;color:var(--text-muted);margin:6px 0 0}

@@ -45,7 +45,7 @@ export default function MovingAverageScene({ run, step }) {
       .ma-slot{padding:6px 10px;border-radius:4px;border:1px solid #06b6d4;background:#cffafe;color:#155e75;font-weight:700}
       .ma-slot--front{border-width:3px;border-color:#0e7490}
       .ma-result{padding:4px 8px;border-radius:4px;border:1px solid #86efac;background:#f0fdf4;color:#15803d;font-weight:700}
-      .ma-result--new{border-width:2px;border-color:#22c55e;background:#bbf7d0}
+      .ma-result--new{border-width:2px;border-color:#22c55e;background:#bbf7d0;color:#0f172a;}
       .ma-sum{margin:6px 0;font-size:13px}
       .ma-evict{margin:0;font-size:12px;color:#b45309}
       .ma-empty{color:var(--text-muted,#6b7280);font-size:12px}

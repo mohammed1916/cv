@@ -58,10 +58,10 @@ export default function CountCompleteTreeNodesScene({ step }) {
       .ct-note{font-size:12px;color:var(--text-muted);margin:0}
       .ct-level{display:flex;justify-content:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
       .ct-node{display:inline-flex;align-items:center;justify-content:center;min-width:30px;padding:4px 6px;border:1px solid var(--border);border-radius:14px;font-family:monospace;font-size:12px;background:var(--surface)}
-      .ct-node--visited{background:#f3f4f6}
-      .ct-node--left{border-color:#2563eb;background:#dbeafe}
-      .ct-node--right{border-color:#7c3aed;background:#ede9fe}
-      .ct-node--perfect{border-color:#16a34a;background:#dcfce7}
+      .ct-node--visited{background:#f3f4f6;color:#0f172a;}
+      .ct-node--left{border-color:#2563eb;background:#dbeafe;color:#0f172a;}
+      .ct-node--right{border-color:#7c3aed;background:#ede9fe;color:#0f172a;}
+      .ct-node--perfect{border-color:#16a34a;background:#dcfce7;color:#0f172a;}
       .ct-node--focus{outline:2px solid #f59e0b;outline-offset:1px;font-weight:700}
       .ct-key{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:11px}
       .ct-call{font-family:monospace;font-size:12px;padding:2px 0}

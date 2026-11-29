@@ -27,10 +27,10 @@ export default function UniquePathsScene({ run, step }) {
 
     <style>{`
       .up62-scene{display:flex;flex-direction:column;gap:10px}
-      .up62-scene .grid-board__cell.is-current{background:#dbeafe;border:2px solid #2563eb;font-weight:700}
-      .up62-scene .grid-board__cell.is-above{background:#fde68a}
-      .up62-scene .grid-board__cell.is-left{background:#bbf7d0}
-      .up62-scene .grid-board__cell.is-result{background:#86efac;font-weight:700}
+      .up62-scene .grid-board__cell.is-current{background:#dbeafe;border:2px solid #2563eb;font-weight:700;color:#0f172a;}
+      .up62-scene .grid-board__cell.is-above{background:#fde68a;color:#0f172a;}
+      .up62-scene .grid-board__cell.is-left{background:#bbf7d0;color:#0f172a;}
+      .up62-scene .grid-board__cell.is-result{background:#86efac;font-weight:700;color:#0f172a;}
       .up62-sum{margin:0;font-weight:700}
       .up62-legend{margin:0;font-size:12px;color:var(--text-muted)}
     `}</style>

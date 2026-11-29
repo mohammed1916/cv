@@ -45,9 +45,9 @@ export default function CustomersWhoNeverOrderScene({ run, step }) {
       .cwno-table{width:100%;border-collapse:collapse;font-size:12px}
       .cwno-table th,.cwno-table td{border:1px solid var(--border);padding:4px 6px;text-align:left}
       .cwno-current{outline:2px solid #0ea5e9}
-      .cwno-checking td{background:#dbeafe}
+      .cwno-checking td{background:#dbeafe;color:#0f172a;}
       .cwno-excluded td{color:var(--text-muted)}
-      .cwno-kept td{background:#f0fdf4;font-weight:700}
+      .cwno-kept td{background:#f0fdf4;font-weight:700;color:#0f172a;}
       .cwno-chips{display:flex;gap:6px;flex-wrap:wrap;min-height:28px}
       .cwno-chip,.cwno-kept,.cwno-null{padding:4px 8px;border-radius:4px;font-size:12px}
       .cwno-chip{border:1px solid #0ea5e9;background:#dbeafe;color:#1e40af}

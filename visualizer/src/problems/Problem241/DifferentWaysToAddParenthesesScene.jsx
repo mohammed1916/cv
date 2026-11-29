@@ -58,16 +58,16 @@ export default function DifferentWaysToAddParenthesesScene({ run, step }) {
       .dwp-row{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;min-height:30px}
       .dwp-num{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-weight:700}
       .dwp-num i{font-style:normal;font-size:10px;color:var(--text-muted);font-weight:400}
-      .dwp-num--range{background:#e0f2fe;border-color:#0ea5e9}
+      .dwp-num--range{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
       .dwp-op{padding:4px 8px;font-weight:700;color:var(--text-muted)}
       .dwp-op--range{color:#0369a1}
       .dwp-op--split{background:#fbbf24;border-radius:4px;color:#111827}
       .dwp-frame{padding:3px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px}
-      .dwp-frame--top{background:#dbeafe;border-color:#3b82f6;font-weight:700}
+      .dwp-frame--top{background:#dbeafe;border-color:#3b82f6;font-weight:700;color:#0f172a;}
       .dwp-list{display:flex;flex-direction:column;gap:4px;font-size:12px}
       .dwp-memo{padding:4px 8px;border-radius:4px;background:var(--surface);border:1px solid var(--border)}
       .dwp-value{padding:4px 8px;border:1px solid #c4b5fd;border-radius:4px;background:#f5f3ff;color:#5b21b6;font-weight:700}
-      .dwp-value--final{border:2px solid #7c3aed;background:#ddd6fe}
+      .dwp-value--final{border:2px solid #7c3aed;background:#ddd6fe;color:#0f172a;}
       .dwp-empty{color:var(--text-muted);font-size:12px}
       .dwp-note{margin:6px 0 0;font-size:11px;color:var(--text-muted)}
     `}</style>

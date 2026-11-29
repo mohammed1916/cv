@@ -43,7 +43,7 @@ export default function ReadNCharactersIIScene({ run, step }) {
       .rn2-cell--unread{color:#9ca3af}
       .rn2-cell--cache{border:2px solid #a855f7;background:#f3e8ff;color:#6b21a8;font-weight:700}
       .rn2-cell--out{border:1px solid #22c55e;background:#dcfce7;color:#166534;font-weight:700}
-      .rn2-cell--take{border:2px solid #d97706;background:#fde68a}
+      .rn2-cell--take{border:2px solid #d97706;background:#fde68a;color:#0f172a;}
       .rn2-result{padding:4px 8px;border:1px solid #fb923c;border-radius:4px;background:#fff7ed;color:#9a3412;font-size:12px}
       .rn2-note{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
       .rn2-empty{color:var(--text-muted);font-size:12px}

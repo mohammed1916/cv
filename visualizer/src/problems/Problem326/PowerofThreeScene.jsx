@@ -38,7 +38,7 @@ export default function PowerofThreeScene({ run, step }) {
       .pot-digits{display:flex;gap:4px;flex-wrap:wrap}
       .pot-digit{min-width:28px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;text-align:center;font-family:monospace;font-weight:700;background:var(--surface)}
       .pot-digit--removed{opacity:.35;text-decoration:line-through}
-      .pot-digit--test{border:2px solid #f59e0b;background:#fef3c7}
+      .pot-digit--test{border:2px solid #f59e0b;background:#fef3c7;color:#0f172a;}
       .pot-chain{display:flex;flex-wrap:wrap;gap:2px;align-items:center;font-size:14px}
       .pot-value{padding:4px 8px;border-radius:4px;border:1px solid var(--border)}
       .pot-value--current{border:2px solid #d97706;font-weight:700}

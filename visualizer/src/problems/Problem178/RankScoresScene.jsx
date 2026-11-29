@@ -39,13 +39,13 @@ export default function RankScoresScene({ run, step }) {
       .rs-scene h4{margin:0 0 6px;font-size:12px}
       .rs-table{border-collapse:collapse;font-size:12px;min-width:200px}
       .rs-table th,.rs-table td{border:1px solid var(--border);padding:4px 10px;text-align:left}
-      .rs-row--current td{background:#dbeafe}
+      .rs-row--current td{background:#dbeafe;color:#0f172a;}
       .rs-rank{font-weight:700;color:#15803d}
       .rs-note{font-size:12px;margin:6px 0 0}
       .rs-ladder,.rs-output{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .rs-step{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px}
       .rs-step b{color:#15803d;font-weight:700}
-      .rs-step--current{background:#fbbf24;border-color:#b45309}
+      .rs-step--current{background:#fbbf24;border-color:#b45309;color:#0f172a;}
       .rs-out{padding:4px 8px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700;font-size:12px}
       .rs-out--new{border:2px solid #22c55e}
       .rs-empty{color:var(--text-muted);font-size:12px}

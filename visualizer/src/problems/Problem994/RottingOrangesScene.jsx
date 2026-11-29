@@ -50,7 +50,7 @@ export default function RottingOrangesScene({ run, step }) {
       .ro-metrics div{padding:6px;border:1px solid var(--border);border-radius:6px;text-align:center}
       .ro-metrics span{display:block;font-size:10px;color:var(--text-muted)}
       .ro-chips{display:flex;flex-wrap:wrap;gap:4px;min-height:24px}
-      .ro-chip{padding:3px 7px;border:1px solid #c2410c;border-radius:4px;font-size:11px;font-family:monospace;background:#ffedd5}
+      .ro-chip{padding:3px 7px;border:1px solid #c2410c;border-radius:4px;font-size:11px;font-family:monospace;background:#ffedd5;color:#0f172a;}
       .ro-empty{font-size:11px;color:var(--text-muted)}
       .ro-result{padding:8px;border-radius:6px;font-weight:700;font-size:12px;text-align:center}
       .ro-result--ok{background:#dcfce7;color:#15803d}

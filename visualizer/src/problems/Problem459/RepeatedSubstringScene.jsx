@@ -38,8 +38,8 @@ export default function RepeatedSubstringScene({ run, step }) {
       .rs-scene{display:flex;flex-direction:column;gap:12px}
       .rs-scene h4{margin:0 0 6px;font-size:12px}
       .rs-cells,.rs-copies,.rs-tried{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-      .rs-cell{min-width:22px;text-align:center;padding:4px 4px;border:1px solid #9ca3af;border-radius:4px;font-family:monospace;font-weight:700;background:#f3f4f6}
-      .rs-cell--pattern{background:#fde68a;border-color:#d97706}
+      .rs-cell{min-width:22px;text-align:center;padding:4px 4px;border:1px solid #9ca3af;border-radius:4px;font-family:monospace;font-weight:700;background:#f3f4f6;color:#0f172a;}
+      .rs-cell--pattern{background:#fde68a;border-color:#d97706;color:#0f172a;}
       .rs-copy{padding:4px 8px;border:1px solid #2563eb;border-radius:4px;background:#dbeafe;color:#1e40af;font-family:monospace;font-weight:700}
       .rs-more,.rs-empty{font-size:12px;color:var(--text-muted)}
       .rs-verdict{font-size:12px;font-weight:700;margin:6px 0 0}

@@ -39,13 +39,13 @@ export default function RobberStreetScene({ run, step }) {
       .rob-house small{display:block;color:var(--text-muted);font-size:10px}
       .rob-house strong{font-size:16px}
       .rob-house--done{opacity:.55}
-      .rob-house--active{border:2px solid #a855f7;background:#f3e8ff}
+      .rob-house--active{border:2px solid #a855f7;background:#f3e8ff;color:#0f172a;}
       .rob-tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:10px;background:#a855f7;color:#fff;border-radius:4px;padding:0 4px}
       .rob-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
       .rob-metrics div{padding:6px;border:1px solid var(--border);border-radius:6px;text-align:center}
       .rob-metrics span{display:block;font-size:11px;color:var(--text-muted)}
       .rob-metrics strong{font-size:16px}
-      .rob-formula--live{background:#f3e8ff;border-color:#a855f7}
+      .rob-formula--live{background:#f3e8ff;border-color:#a855f7;color:#0f172a;}
       .rob-text{margin:0;font-size:12px}
     `}</style>
   </div>

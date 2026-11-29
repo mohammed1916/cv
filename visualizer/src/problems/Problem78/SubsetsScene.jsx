@@ -53,7 +53,7 @@ export default function SubsetsScene({ run, step }) {
       .sub78-tree--root{padding-left:0;border-left:none}
       .sub78-item{margin:4px 0;position:relative}
       .sub78-node{display:inline-block;padding:3px 8px;border-radius:6px;border:1px solid var(--border);font-family:monospace;font-size:12px;background:#f9fafb;color:#111827}
-      .sub78-node--active{background:#fde68a;border:2px solid #b45309;font-weight:700}
+      .sub78-node--active{background:#fde68a;border:2px solid #b45309;font-weight:700;color:#0f172a;}
       .sub78-here{font-size:11px;color:#b45309;font-weight:700}
       .sub78-path,.sub78-results{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .sub78-chip{padding:6px 10px;border:1px solid #1d4ed8;border-radius:4px;background:#dbeafe;color:#1e3a8a;font-weight:700}

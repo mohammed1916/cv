@@ -44,10 +44,10 @@ export default function DecodeWaysScene({ run, step }) {
       .dw-row{display:flex;flex-wrap:wrap;gap:6px}
       .dw-char,.dw-cell{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:13px}
       .dw-char span,.dw-cell span{font-size:10px;color:var(--text-muted)}
-      .dw-char--one{border:2px solid #0ea5e9;background:#dbeafe}
-      .dw-char--two{border:2px dashed #f59e0b;background:#fef3c7}
-      .dw-cell--current{border:2px solid #0ea5e9;background:#dbeafe;transform:translateY(-4px)}
-      .dw-cell--result{border:2px solid #22c55e;background:#dcfce7}
+      .dw-char--one{border:2px solid #0ea5e9;background:#dbeafe;color:#0f172a;}
+      .dw-char--two{border:2px dashed #f59e0b;background:#fef3c7;color:#0f172a;}
+      .dw-cell--current{border:2px solid #0ea5e9;background:#dbeafe;transform:translateY(-4px);color:#0f172a;}
+      .dw-cell--result{border:2px solid #22c55e;background:#dcfce7;color:#0f172a;}
       .dw-checks{display:flex;flex-direction:column;gap:4px;font-size:12px}
       .dw-ok{color:#15803d}
       .dw-no{color:#b91c1c}

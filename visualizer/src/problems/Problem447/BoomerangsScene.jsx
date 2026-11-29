@@ -69,7 +69,7 @@ export default function BoomerangsScene({ run, step }) {
       .bm-note{margin:6px 0 0;font-size:12px}
       .bm-groups{display:flex;flex-wrap:wrap;gap:6px}
       .bm-group{padding:4px 8px;border:2px solid #cbd5e1;border-radius:6px;background:var(--surface);font-size:12px}
-      .bm-group--hit{font-weight:700;background:#dcfce7}
+      .bm-group--hit{font-weight:700;background:#dcfce7;color:#0f172a;}
       .bm-empty{font-size:11px;color:var(--text-muted)}
       .bm-total{margin:0;font-size:13px}
     `}</style>

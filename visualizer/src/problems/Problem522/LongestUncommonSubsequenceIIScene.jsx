@@ -33,11 +33,11 @@ export default function LongestUncommonSubsequenceIIScene({ run, step }) {
       .lus2-card{display:flex;flex-direction:column;align-items:center;padding:6px 10px;border:2px solid var(--border);border-radius:6px;font-size:12px;min-width:64px}
       .lus2-card code{font-weight:700}
       .lus2-card small{font-size:10px;margin-top:2px}
-      .lus2-card--candidate{background:#fef3c7;border-color:#f59e0b}
+      .lus2-card--candidate{background:#fef3c7;border-color:#f59e0b;color:#0f172a;}
       .lus2-card--compare{background:var(--surface2);border-style:dashed}
-      .lus2-card--contains{background:#fee2e2;border-color:#ef4444}
-      .lus2-card--blocked{background:#fee2e2;border-color:#ef4444;text-decoration:line-through}
-      .lus2-card--found{background:#d1fae5;border-color:#10b981}
+      .lus2-card--contains{background:#fee2e2;border-color:#ef4444;color:#0f172a;}
+      .lus2-card--blocked{background:#fee2e2;border-color:#ef4444;text-decoration:line-through;color:#0f172a;}
+      .lus2-card--found{background:#d1fae5;border-color:#10b981;color:#0f172a;}
       .lus2-message{margin:0;font-size:12px}
       .lus2-result{display:flex;justify-content:space-between;align-items:center;padding:10px;border:2px solid #f59e0b;border-radius:6px;font-size:12px}
       .lus2-result strong{font-size:22px}

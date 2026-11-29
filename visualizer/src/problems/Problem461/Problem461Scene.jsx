@@ -69,14 +69,14 @@ export default function Problem461Scene({ run, step }) {
       .p461-label{min-width:86px;font-size:12px;font-weight:600}
       .p461-bit,.p461-pos{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;font-family:monospace;font-size:12px}
       .p461-pos{border:none;color:var(--text-muted);font-size:10px}
-      .p461-bit--diff{background:#fecaca;border-color:#ef4444;font-weight:700}
+      .p461-bit--diff{background:#fecaca;border-color:#ef4444;font-weight:700;color:#0f172a;}
       .p461-bit--current{outline:3px solid #3b82f6;outline-offset:1px}
       .p461-value{margin-left:6px;font-family:monospace;font-size:12px;color:var(--text-muted)}
       .p461-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
       .p461-tile{padding:10px;border:1px solid var(--border);border-radius:6px;display:flex;flex-direction:column;gap:4px;font-size:12px}
       .p461-tile strong{font-size:20px;font-family:monospace}
       .p461-tile small{color:var(--text-muted)}
-      .p461-tile--count{background:#d1fae5;border-color:#10b981}
+      .p461-tile--count{background:#d1fae5;border-color:#10b981;color:#0f172a;}
       .p461-note{margin:0;font-size:12px;color:var(--text-muted)}
     `}</style>
   </div>

@@ -46,19 +46,19 @@ export default function BullsAndCowsScene({ step }) {
       .p299-digit{width:26px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border,#d1d5db);border-radius:4px;font-family:ui-monospace,monospace;font-weight:700;font-size:13px}
       .p299-digit--bull{background:#bbf7d0;border-color:#16a34a;color:#14532d}
       .p299-digit--cow{background:#fde68a;border-color:#d97706;color:#78350f}
-      .p299-digit--tallied{background:#e0f2fe;border-color:#0284c7}
+      .p299-digit--tallied{background:#e0f2fe;border-color:#0284c7;color:#0f172a;}
       .p299-digit--miss{background:#f3f4f6;color:var(--text-muted,#6b7280)}
       .p299-digit--scan{outline:2px solid #7c3aed;outline-offset:1px}
       .p299-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--text-muted,#6b7280)}
       .p299-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:middle}
-      .p299-sw--bull{background:#bbf7d0;border:1px solid #16a34a}
-      .p299-sw--cow{background:#fde68a;border:1px solid #d97706}
-      .p299-sw--tallied{background:#e0f2fe;border:1px solid #0284c7}
-      .p299-sw--miss{background:#f3f4f6;border:1px solid #9ca3af}
+      .p299-sw--bull{background:#bbf7d0;border:1px solid #16a34a;color:#0f172a;}
+      .p299-sw--cow{background:#fde68a;border:1px solid #d97706;color:#0f172a;}
+      .p299-sw--tallied{background:#e0f2fe;border:1px solid #0284c7;color:#0f172a;}
+      .p299-sw--miss{background:#f3f4f6;border:1px solid #9ca3af;color:#0f172a;}
       .p299-counts{margin:0;font-size:13px}
       .p299-tally{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
       .p299-tally-cell{border:1px solid var(--border,#d1d5db);border-radius:4px;padding:4px;text-align:center;font-size:12px;display:flex;justify-content:space-between}
-      .p299-tally-cell--on{border-color:#0284c7;background:#e0f2fe}
+      .p299-tally-cell--on{border-color:#0284c7;background:#e0f2fe;color:#0f172a;}
       .p299-tally-cell b{font-weight:700}
     `}</style>
   </div>

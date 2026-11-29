@@ -47,18 +47,18 @@ export default function SlidingWindowMaxScene({ run, step }) {
       .swm-scene h4{margin:0 0 6px;font-size:12px}
       .swm-row{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;align-items:flex-start}
       .swm-cell{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
-      .swm-cell--window{background:#e0f2fe;border-color:#7dd3fc}
+      .swm-cell--window{background:#e0f2fe;border-color:#7dd3fc;color:#0f172a;}
       .swm-cell--deque{outline:2px solid #3b82f6}
-      .swm-cell--max{background:#fbbf24;border-color:#b45309;font-weight:700}
+      .swm-cell--max{background:#fbbf24;border-color:#b45309;font-weight:700;color:#0f172a;}
       .swm-cell--right{box-shadow:0 0 0 2px #0f766e}
-      .swm-cell--removed{background:#fee2e2;border-color:#dc2626}
+      .swm-cell--removed{background:#fee2e2;border-color:#dc2626;color:#0f172a;}
       .swm-val{font-weight:700}
       .swm-idx{font-size:10px;color:var(--text-muted)}
-      .swm-deq{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border:1px solid #3b82f6;border-radius:6px;background:#dbeafe;font-size:12px}
-      .swm-deq--front{background:#fbbf24;border-color:#b45309}
+      .swm-deq{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border:1px solid #3b82f6;border-radius:6px;background:#dbeafe;font-size:12px;color:#0f172a;}
+      .swm-deq--front{background:#fbbf24;border-color:#b45309;color:#0f172a;}
       .swm-deq i{font-style:normal;font-size:10px}
       .swm-res{padding:6px 10px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700}
-      .swm-res--new{border:2px solid #22c55e;background:#86efac}
+      .swm-res--new{border:2px solid #22c55e;background:#86efac;color:#0f172a;}
       .swm-empty{color:var(--text-muted);font-size:12px}
       .swm-legend{margin:6px 0 0;font-size:11px;color:var(--text-muted)}
     `}</style>

@@ -40,12 +40,12 @@ export default function KthLargestElementScene({ run, step }) {
       .kl215-stream{display:flex;flex-wrap:wrap;gap:4px}
       .kl215-num{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:13px}
       .kl215-num--seen{opacity:.55}
-      .kl215-num--current{background:#fde68a;font-weight:700}
+      .kl215-num--current{background:#fde68a;font-weight:700;color:#0f172a;}
       .kl215-tree{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:60px}
       .kl215-level{display:flex;gap:10px;justify-content:center}
       .kl215-node{min-width:38px;padding:5px 7px;border:1px solid #0ea5e9;border-radius:999px;text-align:center;font-weight:700;font-size:13px;background:var(--surface)}
       .kl215-node small{display:block;font-weight:400;font-size:10px;color:var(--text-muted)}
-      .kl215-node--root{background:#dbeafe}
+      .kl215-node--root{background:#dbeafe;color:#0f172a;}
       .kl215-node--cursor{outline:2px solid #f59e0b}
       .kl215-empty{color:var(--text-muted);font-size:12px}
       .kl215-stats{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}

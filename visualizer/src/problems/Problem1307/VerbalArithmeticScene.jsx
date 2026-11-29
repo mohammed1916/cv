@@ -33,8 +33,8 @@ export default function VerbalArithmeticScene({ run, step }) {
       .va-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;list-style:none;padding:0;margin:0}
       .va-tile{display:flex;flex-direction:column;gap:2px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-size:12px}
       .va-tile strong{font-size:16px}
-      .va-tile--set{background:#dcfce7}
-      .va-tile--active{border:2px solid #f59e0b;background:#fef3c7}
+      .va-tile--set{background:#dcfce7;color:#0f172a;}
+      .va-tile--active{border:2px solid #f59e0b;background:#fef3c7;color:#0f172a;}
       .va-digit{font-weight:700}
       .va-weight{color:var(--text-muted)}
       .va-note{color:#b45309;font-size:11px}

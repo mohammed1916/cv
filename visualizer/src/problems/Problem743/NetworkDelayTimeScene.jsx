@@ -95,7 +95,7 @@ export default function NetworkDelayTimeScene({ run, step }) {
       .nd-chips{display:flex;flex-wrap:wrap;gap:4px;min-height:26px;padding:4px;border-radius:6px;background:var(--surface,#fff)}
       .nd-chip{padding:3px 8px;border:1px solid var(--border,#cbd5e1);border-radius:999px;font-size:12px;font-family:ui-monospace,monospace;background:#fff;color:#0f172a}
       .nd-chip--next{border-color:#0284c7;box-shadow:0 0 0 2px #bae6fd}
-      .nd-chip--done{background:#dcfce7;border-color:#16a34a}
+      .nd-chip--done{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
       .nd-empty{font-size:12px;color:var(--text-muted,#475569)}
       .nd-table{border-collapse:collapse;font-size:12px;text-align:center;width:100%}
       .nd-table th,.nd-table td{padding:4px 6px;border:1px solid var(--border,#cbd5e1)}

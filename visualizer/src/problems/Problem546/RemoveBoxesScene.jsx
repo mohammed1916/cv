@@ -77,7 +77,7 @@ export default function RemoveBoxesScene({ run, step }) {
         .rb-final{color:#15803d}
         .rb-memo{display:flex;flex-wrap:wrap;gap:6px}
         .rb-entry{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px;font-family:monospace}
-        .rb-entry--hit{background:#fef08a;border-color:#eab308}
+        .rb-entry--hit{background:#fef08a;border-color:#eab308;color:#0f172a;}
       `}</style>
     </div>
   )

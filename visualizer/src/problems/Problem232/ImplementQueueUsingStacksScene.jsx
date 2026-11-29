@@ -43,8 +43,8 @@ export default function ImplementQueueUsingStacksScene({ run, step }) {
       .q2-stack{display:flex;flex-direction:column;gap:4px;min-width:110px}
       .q2-stack-label{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted,#64748b)}
       .q2-stack-body{display:flex;flex-direction:column-reverse;gap:4px;min-height:140px;padding:6px;border:2px dashed var(--border,#cbd5e1);border-radius:8px}
-      .q2-stack--in .q2-stack-body{background:#f0f9ff}
-      .q2-stack--out .q2-stack-body{background:#fdf4ff}
+      .q2-stack--in .q2-stack-body{background:#f0f9ff;color:#0f172a;}
+      .q2-stack--out .q2-stack-body{background:#fdf4ff;color:#0f172a;}
       .q2-item{padding:4px 8px;border-radius:5px;border:1px solid var(--border,#cbd5e1);background:var(--surface,#fff);text-align:center;font-weight:700}
       .q2-item--top{border-color:#7c3aed;box-shadow:0 0 0 2px #ddd6fe}
       .q2-arrow{align-self:center;font-size:12px;color:var(--text-muted,#64748b)}
@@ -52,9 +52,9 @@ export default function ImplementQueueUsingStacksScene({ run, step }) {
       .q2-front{padding:8px 12px;border:1px solid var(--border,#cbd5e1);border-radius:6px;font-size:16px}
       .q2-moved{margin:6px 0 0;font-size:12px;color:#b45309;font-weight:700}
       .q2-answers{display:flex;flex-wrap:wrap;gap:6px}
-      .q2-answer{padding:3px 8px;border-radius:4px;background:#f3f4f6;font-size:12px}
-      .q2-answer--done{background:#e0f2fe}
-      .q2-answer--current{background:#fbbf24;font-weight:700}
+      .q2-answer{padding:3px 8px;border-radius:4px;background:#f3f4f6;font-size:12px;color:#0f172a;}
+      .q2-answer--done{background:#e0f2fe;color:#0f172a;}
+      .q2-answer--current{background:#fbbf24;font-weight:700;color:#0f172a;}
     `}</style>
   </div>
 }

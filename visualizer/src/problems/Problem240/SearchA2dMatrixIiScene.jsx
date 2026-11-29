@@ -37,9 +37,9 @@ export default function SearchA2dMatrixIiScene({ run, step }) {
       .s2m-scene h4{margin:0 0 6px;font-size:12px}
       .s2m-grid{display:grid;gap:4px}
       .s2m-cell{display:flex;align-items:center;justify-content:center;min-height:34px;border:1px solid var(--border);border-radius:4px;background:var(--surface);font-size:12px;font-weight:600}
-      .s2m-cell--dropped{opacity:.4;background:#f3f4f6}
-      .s2m-cell--current{background:#fbbf24;border-color:#b45309;font-weight:700}
-      .s2m-cell--found{background:#86efac;border-color:#15803d}
+      .s2m-cell--dropped{opacity:.4;background:#f3f4f6;color:#0f172a;}
+      .s2m-cell--current{background:#fbbf24;border-color:#b45309;font-weight:700;color:#0f172a;}
+      .s2m-cell--found{background:#86efac;border-color:#15803d;color:#0f172a;}
       .s2m-legend{margin:6px 0 0;font-size:11px;color:var(--text-muted)}
       .s2m-state{margin:0 0 4px;font-size:12px}
     `}</style>

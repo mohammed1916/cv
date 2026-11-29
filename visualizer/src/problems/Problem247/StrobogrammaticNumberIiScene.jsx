@@ -45,7 +45,7 @@ export default function StrobogrammaticNumberIiScene({ run, step }) {
       .sn2-chip--result{background:#dcfce7;border-color:#16a34a;color:#166534}
       .sn2-chip--hot{outline:2px solid #111827}
       .sn2-candidate{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:34px}
-      .sn2-pair{padding:4px 10px;border-radius:6px;font-size:16px;font-weight:700;background:#fef3c7;border:1px solid #f59e0b}
+      .sn2-pair{padding:4px 10px;border-radius:6px;font-size:16px;font-weight:700;background:#fef3c7;border:1px solid #f59e0b;color:#0f172a;}
       .sn2-inner{padding:4px 8px;border-radius:6px;font-size:14px;background:var(--surface);border:1px dashed var(--border)}
       .sn2-caption{font-size:12px;font-weight:700}
       .sn2-empty{color:var(--text-muted);font-size:12px}

@@ -39,12 +39,12 @@ export default function Problem393Scene({ run, step }) {
       .utf8-index{font:600 12px monospace}
       .utf8-bits{display:flex;gap:3px;font:700 13px monospace}
       .utf8-bits b{width:16px;text-align:center;border-radius:3px;background:#f3f4f6;color:#111827}
-      .utf8-bits b.bit-lead{background:#dbeafe}
+      .utf8-bits b.bit-lead{background:#dbeafe;color:#0f172a;}
       .utf8-counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
       .utf8-counters div{padding:8px;border-radius:6px;border:1px solid var(--border);display:flex;flex-direction:column;gap:4px;font-size:12px}
       .utf8-counters strong{font-size:18px}
-      .utf8-status--valid{background:#dcfce7}
-      .utf8-status--invalid{background:#fee2e2}
+      .utf8-status--valid{background:#dcfce7;color:#0f172a;}
+      .utf8-status--invalid{background:#fee2e2;color:#0f172a;}
     `}</style>
   </div>
 }

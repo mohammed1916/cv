@@ -40,8 +40,8 @@ export default function TransposeFileScene({ run, step }) {
       .tf-scene h4{margin:0 0 6px;font-size:12px}
       .tf-grid{border-collapse:collapse;font-size:12px}
       .tf-grid td{border:1px solid var(--border);padding:4px 8px}
-      .tf-grid td.tf-col{background:#e0f2fe}
-      .tf-grid td.tf-cell--current{background:#fbbf24;font-weight:700}
+      .tf-grid td.tf-col{background:#e0f2fe;color:#0f172a;}
+      .tf-grid td.tf-cell--current{background:#fbbf24;font-weight:700;color:#0f172a;}
       .tf-note{font-size:12px;color:var(--text-muted);margin:6px 0 0}
       .tf-cells,.tf-output{display:flex;flex-wrap:wrap;gap:4px;min-height:28px;padding:6px;border-radius:4px;background:var(--surface)}
       .tf-output{flex-direction:column;align-items:flex-start}

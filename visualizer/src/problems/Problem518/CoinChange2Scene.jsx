@@ -45,15 +45,15 @@ export default function CoinChange2Scene({ run, step }) {
       .cc-coins{display:flex;gap:8px;flex-wrap:wrap}
       .cc-coin{display:flex;flex-direction:column;align-items:center;padding:8px 12px;border:2px solid var(--border);border-radius:6px;font-family:monospace;font-weight:700;background:var(--surface2)}
       .cc-coin small{font-family:system-ui;font-weight:400;font-size:10px;color:var(--text-muted)}
-      .cc-coin--active{background:#dbeafe;border-color:#0284c7;transform:scale(1.08)}
-      .cc-coin--done{background:#e0f2fe;border-color:#7dd3fc}
+      .cc-coin--active{background:#dbeafe;border-color:#0284c7;transform:scale(1.08);color:#0f172a;}
+      .cc-coin--done{background:#e0f2fe;border-color:#7dd3fc;color:#0f172a;}
       .cc-table{display:flex;gap:4px;flex-wrap:wrap}
       .cc-cell{display:flex;flex-direction:column;align-items:center;min-width:46px;padding:5px;border:2px solid var(--border);border-radius:4px;background:var(--surface2)}
       .cc-cell small{font-size:10px;color:var(--text-muted)}
       .cc-cell strong{font-family:monospace;font-size:15px}
-      .cc-cell--source{background:#e0f2fe;border-color:#7dd3fc}
-      .cc-cell--active{background:#dbeafe;border-color:#0284c7;transform:scale(1.1)}
-      .cc-cell--answer{background:#bae6fd;border-color:#027bba}
+      .cc-cell--source{background:#e0f2fe;border-color:#7dd3fc;color:#0f172a;}
+      .cc-cell--active{background:#dbeafe;border-color:#0284c7;transform:scale(1.1);color:#0f172a;}
+      .cc-cell--answer{background:#bae6fd;border-color:#027bba;color:#0f172a;}
       .cc-note{font-size:13px;margin:0}
     `}</style>
   </div>

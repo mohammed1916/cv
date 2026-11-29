@@ -44,10 +44,10 @@ export default function SingleNumberIIIScene({ run, step }) {
       .sn-scene h4{margin:0 0 6px;font-size:12px}
       .sn-chips{display:flex;flex-wrap:wrap;gap:6px}
       .sn-chip{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-family:monospace;font-size:12px}
-      .sn-chip--seen{background:#f3f4f6}
-      .sn-chip--current{border:2px solid #f59e0b;background:#fef3c7}
-      .sn-chip--first{background:#dbeafe}
-      .sn-chip--second{background:#fce7f3}
+      .sn-chip--seen{background:#f3f4f6;color:#0f172a;}
+      .sn-chip--current{border:2px solid #f59e0b;background:#fef3c7;color:#0f172a;}
+      .sn-chip--first{background:#dbeafe;color:#0f172a;}
+      .sn-chip--second{background:#fce7f3;color:#0f172a;}
       .sn-bits{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;font-family:monospace;font-size:11px}
       .sn-bits b{text-align:center;font-weight:400;color:var(--text-muted);padding:1px 0}
       .sn-bit--on{color:#111827;font-weight:700}
@@ -55,8 +55,8 @@ export default function SingleNumberIIIScene({ run, step }) {
       .sn-note{margin:4px 0 0;font-size:12px}
       .sn-groups{display:grid;grid-template-columns:1fr 1fr;gap:8px}
       .sn-group{padding:8px;border-radius:6px;font-size:12px}
-      .sn-group--first{background:#dbeafe}
-      .sn-group--second{background:#fce7f3}
+      .sn-group--first{background:#dbeafe;color:#0f172a;}
+      .sn-group--second{background:#fce7f3;color:#0f172a;}
       .sn-result{font-weight:700;color:#15803d;margin:0}
     `}</style>
   </div>

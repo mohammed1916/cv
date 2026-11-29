@@ -59,10 +59,10 @@ export default function MinimumPathSumScene({ run, step }) {
       .mps-scene{display:flex;flex-direction:column;gap:10px}
       .mps-scene h4{margin:0 0 6px;font-size:12px}
       .mps-boards{display:flex;flex-wrap:wrap;gap:16px}
-      .mps-scene .grid-board__cell.is-current{background:#dbeafe;border:2px solid #2563eb;font-weight:700}
-      .mps-scene .grid-board__cell.is-winner{background:#bbf7d0;font-weight:700}
+      .mps-scene .grid-board__cell.is-current{background:#dbeafe;border:2px solid #2563eb;font-weight:700;color:#0f172a;}
+      .mps-scene .grid-board__cell.is-winner{background:#bbf7d0;font-weight:700;color:#0f172a;}
       .mps-scene .grid-board__cell.is-loser{background:#e5e7eb;color:#6b7280}
-      .mps-scene .grid-board__cell.is-result{background:#86efac;font-weight:700}
+      .mps-scene .grid-board__cell.is-result{background:#86efac;font-weight:700;color:#0f172a;}
       .mps-sum{margin:0;font-weight:700}
       .mps-legend{margin:0;font-size:12px;color:var(--text-muted)}
     `}</style>

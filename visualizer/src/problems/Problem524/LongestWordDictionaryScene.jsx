@@ -42,13 +42,13 @@ export default function LongestWordDictionaryScene({ run, step }) {
       .lw-letters{display:flex;gap:4px;flex-wrap:wrap;min-height:30px}
       .lw-letter{display:flex;flex-direction:column;align-items:center;min-width:22px;padding:3px 5px;border:1px solid var(--border);border-radius:4px;font:700 14px monospace}
       .lw-letter small{font:500 9px sans-serif;color:var(--text-muted)}
-      .lw-letter--seen{background:#e0f2fe}
-      .lw-letter--pointer{background:#fbbf24;border-color:#d97706}
+      .lw-letter--seen{background:#e0f2fe;color:#0f172a;}
+      .lw-letter--pointer{background:#fbbf24;border-color:#d97706;color:#0f172a;}
       .lw-letter--matched{background:#d1fae5;border-color:#10b981;color:#065f46}
       .lw-empty{font-size:12px;color:var(--text-muted)}
       .lw-list{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font:600 12px monospace}
       .lw-list li{padding:4px 8px;border:1px solid var(--border);border-radius:4px}
-      .lw-item--current{background:#ede9fe;border-color:#8b5cf6}
+      .lw-item--current{background:#ede9fe;border-color:#8b5cf6;color:#0f172a;}
       .lw-item--done{opacity:.45}
       .lw-result{display:flex;justify-content:space-between;align-items:center;padding:10px;border:2px solid #8b5cf6;border-radius:6px;font-size:12px}
       .lw-result strong{font:700 18px monospace}

@@ -40,11 +40,11 @@ export default function MinesweeperScene({ step }) {
       .ms-cell{display:flex;align-items:center;justify-content:center;height:36px;border:1px solid var(--border);border-radius:4px;background:var(--surface2);font-family:monospace;font-size:14px;font-weight:700}
       .ms-cell--blank{background:#f3f4f6;color:#6b7280}
       .ms-cell--queued{border:2px solid #0ea5e9}
-      .ms-cell--current{background:#fbbf24;border:2px solid #b45309}
+      .ms-cell--current{background:#fbbf24;border:2px solid #b45309;color:#0f172a;}
       .ms-cell--clicked{outline:2px dashed #8b5cf6;outline-offset:1px}
       .ms-cell--hit{background:#fecaca;color:#991b1b}
       .ms-queue{display:flex;gap:6px;flex-wrap:wrap;min-height:28px}
-      .ms-chip{padding:4px 8px;border-radius:4px;background:#e0f2fe;border:1px solid #0ea5e9;font-family:monospace;font-size:12px}
+      .ms-chip{padding:4px 8px;border-radius:4px;background:#e0f2fe;border:1px solid #0ea5e9;font-family:monospace;font-size:12px;color:#0f172a;}
       .ms-empty{color:var(--text-muted);font-size:12px}
       .ms-summary{margin:0;font-size:13px;font-weight:600}
     `}</style>

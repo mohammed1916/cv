@@ -43,15 +43,15 @@ export default function LongestPalindromicSubsequenceScene({ run, step }) {
       .lps-char{display:flex;flex-direction:column;align-items:center;padding:4px 8px;border:2px solid var(--border);border-radius:4px;background:var(--surface2)}
       .lps-char b{font-family:monospace;font-size:15px}
       .lps-char small{font-size:10px;color:var(--text-muted)}
-      .lps-char--range{background:#fef08a;border-color:#f59e0b}
+      .lps-char--range{background:#fef08a;border-color:#f59e0b;color:#0f172a;}
       .lps-note{font-size:12px;margin:6px 0 0}
       .lps-scroll{overflow-x:auto}
       .lps-table{border-collapse:collapse;font-size:11px}
       .lps-table th{padding:4px;border:1px solid #e5e7eb;background:#f3f4f6;color:#111827}
       .lps-table td{padding:5px;min-width:22px;text-align:center;border:1px solid #e5e7eb;color:#111827}
       .lps-cell--lower{background:#f9fafb;color:#9ca3af}
-      .lps-cell--active{background:#fef08a;font-weight:700}
-      .lps-cell--answer{background:#fcd34d;font-weight:700;border:2px solid #b45309}
+      .lps-cell--active{background:#fef08a;font-weight:700;color:#0f172a;}
+      .lps-cell--answer{background:#fcd34d;font-weight:700;border:2px solid #b45309;color:#0f172a;}
       .lps-result{font-size:24px;font-weight:700;color:#a36907;text-align:center;padding:8px;border:2px solid #f59e0b;border-radius:6px;background:#fef3c7}
     `}</style>
   </div>

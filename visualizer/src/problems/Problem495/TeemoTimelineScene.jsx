@@ -40,7 +40,7 @@ export default function TeemoTimelineScene({ run, step }) {
       .tm-row--current .tm-label{font-weight:800;color:#0f766e}
       .tm-label{color:var(--text)}
       .tm-track{position:relative;height:18px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
-      .tm-window{position:absolute;top:0;bottom:0;background:#ccfbf1}
+      .tm-window{position:absolute;top:0;bottom:0;background:#ccfbf1;color:#0f172a;}
       .tm-counted{position:absolute;top:0;bottom:0;background:#14b8a6}
       .tm-value{font-family:monospace;font-weight:700;color:#0f766e;text-align:right}
       .tm-total{display:flex;gap:10px;align-items:baseline;padding:10px;border-radius:6px;background:#ccfbf1;border:1px solid #14b8a6;font-size:12px;color:#134e4a}

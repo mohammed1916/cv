@@ -31,7 +31,7 @@ export default function RemoveDuplicatesSortedListScene({ run, step }) {
       .rdl-column{display:flex;flex-direction:column;align-items:center;min-width:44px}
       .rdl-pointer{height:16px;font-size:11px;font-weight:700;color:#b45309}
       .rdl-node{min-width:44px;height:44px;padding:0 8px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;border:1px solid var(--border);background:var(--surface2);color:var(--text-main)}
-      .rdl-node--current{background:#fde68a;border:3px solid #f59e0b}
+      .rdl-node--current{background:#fde68a;border:3px solid #f59e0b;color:#0f172a;}
       .rdl-node--compare{outline:2px dashed #0891b2;outline-offset:2px}
       .rdl-index{font-size:10px;color:var(--text-muted)}
       .rdl-empty{font-size:13px;color:var(--text-muted)}

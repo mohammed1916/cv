@@ -47,10 +47,10 @@ export default function MinimumWindowSubstringScene({ run, step }) {
       .mws76-column{display:flex;flex-direction:column;align-items:center;min-width:26px}
       .mws76-mark{font-size:11px;font-weight:700;color:#1d4ed8;min-height:14px}
       .mws76-tile{width:26px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:4px;border:1px solid var(--border);font-family:monospace;font-weight:700;color:#111827;background:#f9fafb}
-      .mws76-tile--window{background:#dbeafe;border-color:#2563eb}
+      .mws76-tile--window{background:#dbeafe;border-color:#2563eb;color:#0f172a;}
       .mws76-tile--left{border:2px solid #1d4ed8}
       .mws76-tile--right{border:2px solid #0ea5e9}
-      .mws76-tile--best{background:#bbf7d0;border-color:#15803d}
+      .mws76-tile--best{background:#bbf7d0;border-color:#15803d;color:#0f172a;}
       .mws76-metrics{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}
       .mws76-table{border-collapse:collapse;font-size:12px}
       .mws76-table th,.mws76-table td{padding:3px 8px;border:1px solid var(--border);text-align:left}

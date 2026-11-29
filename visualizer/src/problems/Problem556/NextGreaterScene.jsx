@@ -35,9 +35,9 @@ export default function NextGreaterScene({ run, step }) {
       .ng-tile{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
       .ng-tile b{font-size:18px;font-family:monospace}
       .ng-tile small{font-size:10px;color:var(--text-muted);min-height:12px}
-      .ng-tile--pivot{border:2px solid #a78bfa;background:#ede9fe}
-      .ng-tile--succ{border:2px solid #22c55e;background:#dcfce7}
-      .ng-tile--tail{background:#fef9c3}
+      .ng-tile--pivot{border:2px solid #a78bfa;background:#ede9fe;color:#0f172a;}
+      .ng-tile--succ{border:2px solid #22c55e;background:#dcfce7;color:#0f172a;}
+      .ng-tile--tail{background:#fef9c3;color:#0f172a;}
       .ng-note{margin:0;font-size:12px;color:var(--text-muted)}
       .ng-result strong{font-size:20px;font-family:monospace}
     `}</style>

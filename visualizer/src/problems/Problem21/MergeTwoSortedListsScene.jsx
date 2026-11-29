@@ -55,11 +55,11 @@ export default function MergeTwoSortedListsScene({ step }) {
       .mts-node--l1{border-color:#e90d33}
       .mts-node--l2{border-color:#0b7db0}
       .mts-node--done{opacity:.4}
-      .mts-node--head{background:#fde68a;border-width:2px}
+      .mts-node--head{background:#fde68a;border-width:2px;color:#0f172a;}
       .mts-node--comparing{outline:2px solid #f59e0b}
-      .mts-node--attached{background:#dcfce7}
-      .mts-node--new{background:#86efac;border-width:2px}
-      .mts-node--dummy{background:#e5e7eb;font-style:italic;font-weight:500}
+      .mts-node--attached{background:#dcfce7;color:#0f172a;}
+      .mts-node--new{background:#86efac;border-width:2px;color:#0f172a;}
+      .mts-node--dummy{background:#e5e7eb;font-style:italic;font-weight:500;color:#0f172a;}
       .mts-tag{font-size:10px;color:#b45309;font-weight:700}
       .mts-null{font-size:12px;font-style:italic;color:var(--text-muted)}
     `}</style>

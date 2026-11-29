@@ -52,11 +52,11 @@ export default function SortedPairsScene({ run, step }) {
       .sp-index{display:block;font-size:9px;color:var(--text-muted)}
       .sp-tag{display:block;min-height:12px;font-size:9px;font-weight:700;color:#0c4a6e;text-transform:uppercase}
       .sp-cell--out{opacity:.35}
-      .sp-cell--pair{background:#ddd6fe;border-color:#8b5cf6}
-      .sp-cell--lo{border-color:#16a34a;background:#dcfce7}
-      .sp-cell--hi{border-color:#d97706;background:#fef3c7}
-      .sp-cell--mid{border-color:#0ea5e9;background:#bae6fd;transform:scale(1.12)}
-      .sp-cell--answer{border-color:#22c55e;background:#86efac}
+      .sp-cell--pair{background:#ddd6fe;border-color:#8b5cf6;color:#0f172a;}
+      .sp-cell--lo{border-color:#16a34a;background:#dcfce7;color:#0f172a;}
+      .sp-cell--hi{border-color:#d97706;background:#fef3c7;color:#0f172a;}
+      .sp-cell--mid{border-color:#0ea5e9;background:#bae6fd;transform:scale(1.12);color:#0f172a;}
+      .sp-cell--answer{border-color:#22c55e;background:#86efac;color:#0f172a;}
       .sp-readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
       .sp-readout div{padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);font-size:11px;color:var(--text-muted)}
       .sp-readout strong{display:block;font-family:monospace;font-size:16px;color:var(--text)}

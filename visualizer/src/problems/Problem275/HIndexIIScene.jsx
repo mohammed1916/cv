@@ -39,7 +39,7 @@ export default function HIndexIIScene({ run, step }) {
       .hi2-cell small{display:block;font-size:10px;color:var(--text-muted)}
       .hi2-cell em{position:absolute;left:0;right:0;bottom:-16px;font-size:10px;font-style:normal;color:#0369a1}
       .hi2-cell--out{opacity:.35}
-      .hi2-cell--mid{border:2px solid #f59e0b;background:#fef3c7}
+      .hi2-cell--mid{border:2px solid #f59e0b;background:#fef3c7;color:#0f172a;}
       .hi2-compare{margin:0;font-size:13px}
       .hi2-note{margin:0;font-size:12px;color:var(--text-muted)}
     `}</style>

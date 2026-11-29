@@ -61,7 +61,7 @@ export default function RightSideScene({ run, step }) {
       .rsv2-canvas{position:relative;margin:0 auto}
       .rsv2-row{display:flex;gap:6px;flex-wrap:wrap;min-height:32px;padding:6px;border-radius:4px;background:var(--surface)}
       .rsv2-cell{padding:4px 9px;border:1px solid var(--border);border-radius:4px;font-weight:700}
-      .rsv2-cell--queued{background:#dbeafe;border-color:#60a5fa}
+      .rsv2-cell--queued{background:#dbeafe;border-color:#60a5fa;color:#0f172a;}
       .rsv2-cell--view{background:#dcfce7;border-color:#22c55e;color:#166534}
       .rsv2-empty{color:var(--text-muted);font-size:12px}
       .rsv2-legend{margin:6px 0 0;font-size:11px;color:var(--text-muted)}

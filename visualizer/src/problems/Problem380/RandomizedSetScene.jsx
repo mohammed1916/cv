@@ -32,8 +32,8 @@ export default function RandomizedSetScene({ step }) {
       .rs-slot small{display:block;font-size:10px;color:var(--text-muted)}
       .rs-slot strong{font-size:12px}
       .rs-slot--last{border:2px dashed #7c3aed}
-      .rs-slot--swap{background:#fde68a;border:2px solid #f59e0b}
-      .rs-slot--pick{background:#bbf7d0;border:2px solid #16a34a}
+      .rs-slot--swap{background:#fde68a;border:2px solid #f59e0b;color:#0f172a;}
+      .rs-slot--pick{background:#bbf7d0;border:2px solid #16a34a;color:#0f172a;}
       .rs-map-item{padding:4px 8px;border-radius:4px;border:1px solid #7c3aed;background:#ede9fe;color:#4c1d95;font-size:12px;font-weight:600}
       .rs-empty{color:var(--text-muted);font-size:12px}
       .rs-status{margin:0;font-size:12px;font-weight:600}

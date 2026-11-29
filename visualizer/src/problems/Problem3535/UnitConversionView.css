@@ -11,7 +11,7 @@
 .unit-conversion-view .unit-amount { font-size: 10px; text-anchor: middle; fill: #134e4a; }
 .unit-conversion-view__queries { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .query { border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 8px; font-size: 13px; }
-.query--done { border-color: #0f766e; background: #ccfbf1; }
+.query--done { border-color: #0f766e; background: #ccfbf1;color:#0f172a;}
 @media (prefers-color-scheme: dark) {
   .unit-conversion-view { color: #e5e7eb; }
   .unit-conversion-view .unit circle { fill: #1f2937; }

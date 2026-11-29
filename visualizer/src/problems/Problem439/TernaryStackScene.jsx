@@ -33,9 +33,9 @@ export default function TernaryStackScene({ run, step }) {
       .ts-strip{display:flex;gap:3px;flex-wrap:wrap}
       .ts-cell{min-width:24px;padding:4px 4px 2px;border:1px solid var(--border);border-radius:4px;text-align:center;font-family:monospace;font-size:14px;background:var(--surface)}
       .ts-cell small{display:block;font-size:9px;color:var(--text-muted)}
-      .ts-cell--cursor{outline:2px solid #0284c7;background:#e0f2fe}
+      .ts-cell--cursor{outline:2px solid #0284c7;background:#e0f2fe;color:#0f172a;}
       .ts-cell--skip{opacity:.5;text-decoration:line-through}
-      .ts-cell--cond{background:#fef3c7;border-color:#b45309}
+      .ts-cell--cond{background:#fef3c7;border-color:#b45309;color:#0f172a;}
       .ts-stack{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-height:34px}
       .ts-value{padding:4px 12px;border:1px solid var(--border);border-radius:4px;font-family:monospace;background:var(--surface)}
       .ts-value--top{border:2px solid #0284c7;font-weight:700}

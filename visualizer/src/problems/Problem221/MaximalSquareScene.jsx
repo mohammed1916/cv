@@ -38,9 +38,9 @@ export default function MaximalSquareScene({ run, step }) {
       .ms-grids{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
       .ms-table{border-collapse:separate;border-spacing:2px}
       .ms-cell{width:28px;height:28px;text-align:center;font-family:monospace;font-size:12px;border:1px solid var(--border);border-radius:3px;background:var(--surface)}
-      .ms-cell--one{background:#dbeafe}
+      .ms-cell--one{background:#dbeafe;color:#0f172a;}
       .ms-cell--dp{font-weight:700;color:#1e3a8a}
-      .ms-cell--neighbour{background:#fde68a}
+      .ms-cell--neighbour{background:#fde68a;color:#0f172a;}
       .ms-cell--current{outline:2px solid #f59e0b;outline-offset:1px}
       .ms-cell--best{box-shadow:inset 0 0 0 2px #16a34a}
       .ms-note{font-size:12px;color:var(--text-muted)}

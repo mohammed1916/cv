@@ -40,13 +40,13 @@ export default function ReshapeMatrixScene({ run, step }) {
       .reshape-row{display:flex;gap:16px;flex-wrap:wrap}
       .reshape-grid{border-collapse:separate;border-spacing:4px}
       .reshape-grid td{min-width:36px;height:34px;text-align:center;border:1px solid var(--border,#d1d5db);border-radius:4px;font-weight:700;background:var(--surface2,#fff)}
-      .reshape-grid .rs-read{background:#dcfce7;border-color:#22c55e}
-      .reshape-grid .rs-current{background:#fbbf24;border-color:#b45309}
-      .reshape-grid .rs-placed{background:#dbeafe;border-color:#3b82f6}
+      .reshape-grid .rs-read{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .reshape-grid .rs-current{background:#fbbf24;border-color:#b45309;color:#0f172a;}
+      .reshape-grid .rs-placed{background:#dbeafe;border-color:#3b82f6;color:#0f172a;}
       .reshape-grid .rs-empty-cell{color:var(--text-muted,#9ca3af);background:transparent;border-style:dashed}
       .reshape-flat{display:flex;gap:4px;flex-wrap:wrap;min-height:34px}
-      .rs-flat{padding:6px 8px;border:1px solid #3b82f6;border-radius:4px;background:#dbeafe;font-weight:700}
-      .rs-flat--used{background:#fbbf24;border-color:#b45309}
+      .rs-flat{padding:6px 8px;border:1px solid #3b82f6;border-radius:4px;background:#dbeafe;font-weight:700;color:#0f172a;}
+      .rs-flat--used{background:#fbbf24;border-color:#b45309;color:#0f172a;}
       .rs-empty{color:var(--text-muted,#6b7280);font-size:12px}
       .rs-message{margin:0;font-size:12px;color:var(--text-muted,#555)}
     `}</style>

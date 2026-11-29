@@ -10,9 +10,9 @@
 .house-ring-view__table { display: grid; gap: 3px; font-size: 12px; width: 100%; overflow-x: auto; }
 .house-ring-view__row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(48px, 1fr); gap: 3px; }
 .house-ring-view__row span { border: 1px solid #e2e8f0; border-radius: 4px; padding: 3px 4px; text-align: center; }
-.house-ring-view__row--head span { font-weight: 700; background: #f8fafc; }
-.house-ring-view .cell--settled { background: #ede9fe; }
-.house-ring-view .cell--current { background: #fde68a; border-color: #b45309; font-weight: 700; }
+.house-ring-view__row--head span { font-weight: 700; background: #f8fafc;color:#0f172a;}
+.house-ring-view .cell--settled { background: #ede9fe;color:#0f172a;}
+.house-ring-view .cell--current { background: #fde68a; border-color: #b45309; font-weight: 700;color:#0f172a;}
 .house-ring-view__note { margin: 0; font-size: 13px; }
 @media (prefers-color-scheme: dark) {
   .house-ring-view { color: #e5e7eb; }

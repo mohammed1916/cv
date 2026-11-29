@@ -40,8 +40,8 @@ export default function DeleteDuplicateEmailsScene({ run, step }) {
       .dde-scene h4{margin:0 0 6px;font-size:12px}
       .dde-table{border-collapse:collapse;font-size:12px;width:100%}
       .dde-table th,.dde-table td{border:1px solid var(--border);padding:4px 8px;text-align:left}
-      .dde-row--kept td{background:#f0fdf4}
-      .dde-row--marked td{background:#fef2f2;text-decoration:line-through;opacity:.75}
+      .dde-row--kept td{background:#f0fdf4;color:#0f172a;}
+      .dde-row--marked td{background:#fef2f2;text-decoration:line-through;opacity:.75;color:#0f172a;}
       .dde-row--p1 td{outline:0;font-weight:700;box-shadow:inset 0 0 0 1px #6366f1}
       .dde-row--p2 td{box-shadow:inset 0 0 0 1px #f59e0b}
       .dde-chips{display:flex;flex-wrap:wrap;gap:4px}

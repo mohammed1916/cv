@@ -54,20 +54,20 @@ export default function SortColorsScene({ step }) {
       .sc75-scene{display:flex;flex-direction:column;gap:12px}
       .sc75-regions{display:flex;flex-wrap:wrap;gap:6px}
       .sc75-tag{padding:4px 8px;border-radius:6px;font-size:12px;border:1px solid var(--border)}
-      .sc75-tag--red{background:#fee2e2}
-      .sc75-tag--white{background:#f3f4f6}
-      .sc75-tag--unknown{background:#fef9c3}
-      .sc75-tag--blue{background:#dbeafe}
+      .sc75-tag--red{background:#fee2e2;color:#0f172a;}
+      .sc75-tag--white{background:#f3f4f6;color:#0f172a;}
+      .sc75-tag--unknown{background:#fef9c3;color:#0f172a;}
+      .sc75-tag--blue{background:#dbeafe;color:#0f172a;}
       .sc75-array{display:flex;gap:6px;overflow-x:auto;padding:6px 2px}
       .sc75-column{display:flex;flex-direction:column;align-items:center;min-width:34px}
       .sc75-pointer{min-height:16px;font-size:11px;font-weight:700;color:#1d4ed8}
       .sc75-cell{width:34px;height:44px;border-radius:6px;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111827}
       .sc75-cell strong{font-size:15px}
       .sc75-cell small{font-size:10px}
-      .sc75-cell--red{background:#fecaca}
-      .sc75-cell--white{background:#e5e7eb}
-      .sc75-cell--unknown{background:#fef08a;border-style:dashed;border-color:#a16207}
-      .sc75-cell--blue{background:#bfdbfe}
+      .sc75-cell--red{background:#fecaca;color:#0f172a;}
+      .sc75-cell--white{background:#e5e7eb;color:#0f172a;}
+      .sc75-cell--unknown{background:#fef08a;border-style:dashed;border-color:#a16207;color:#0f172a;}
+      .sc75-cell--blue{background:#bfdbfe;color:#0f172a;}
       .sc75-cell--inspect{outline:3px solid #7c3aed}
       .sc75-cell--swap{border-color:#dc2626}
       .sc75-index{font-size:11px;color:var(--text-muted)}

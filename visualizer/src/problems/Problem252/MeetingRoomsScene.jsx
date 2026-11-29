@@ -26,10 +26,10 @@ export default function MeetingRoomsScene({ run, step }) {
       .mr-scene h4{margin:0 0 6px;font-size:12px}
       .mr-muted,.mr-legend{color:var(--text-muted);font-size:12px;margin:0}
       .mr-row{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:6px;border:1px solid transparent;margin-bottom:4px}
-      .mr-row--active{border-color:#06b6d4;background:#ecfeff}
-      .mr-row--conflict{border-color:#dc2626;background:#fef2f2}
+      .mr-row--active{border-color:#06b6d4;background:#ecfeff;color:#0f172a;}
+      .mr-row--conflict{border-color:#dc2626;background:#fef2f2;color:#0f172a;}
       .mr-label{width:72px;font-size:12px;font-family:monospace}
-      .mr-track{position:relative;flex:1;height:16px;background:#f3f4f6;border-radius:4px}
+      .mr-track{position:relative;flex:1;height:16px;background:#f3f4f6;border-radius:4px;color:#0f172a;}
       .mr-bar{position:absolute;top:0;bottom:0;background:#06b6d4;border-radius:4px;min-width:4px}
       .mr-row--conflict .mr-bar{background:#dc2626}
       .mr-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-left:80px}

@@ -62,8 +62,8 @@ export default function PasswordCheckerScene({ run, step }) {
       .pc-char--upper{color:#0369a1}
       .pc-char--digit{color:#b45309}
       .pc-char--symbol{color:#6b7280}
-      .pc-char--run{background:#fee2e2;border-color:#b91c1c}
-      .pc-char--current{background:#c7d2fe;border-color:#4338ca}
+      .pc-char--run{background:#fee2e2;border-color:#b91c1c;color:#0f172a;}
+      .pc-char--current{background:#c7d2fe;border-color:#4338ca;color:#0f172a;}
       .pc-ok{color:#065f46}
       .pc-missing{color:#7f1d1d;font-weight:600}
       .pc-run--spend{font-weight:700;color:#4338ca}

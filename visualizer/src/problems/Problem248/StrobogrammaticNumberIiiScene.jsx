@@ -46,7 +46,7 @@ export default function StrobogrammaticNumberIiiScene({ run, step }) {
       .sn3-bounds,.sn3-lengths,.sn3-counted{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
       .sn3-bound{padding:4px 10px;border-radius:6px;background:#ede9fe;border:1px solid #8b5cf6;font-size:12px;font-weight:700;color:#5b21b6}
       .sn3-length{padding:4px 10px;border-radius:6px;border:1px solid var(--border);font-size:12px}
-      .sn3-length--active{background:#dbeafe;border-color:#0ea5e9;font-weight:700}
+      .sn3-length--active{background:#dbeafe;border-color:#0ea5e9;font-weight:700;color:#0f172a;}
       .sn3-candidate{margin:0;font-size:13px}
       .sn3-chip{padding:4px 8px;border-radius:4px;background:#dcfce7;border:1px solid #16a34a;color:#166534;font-size:12px;font-weight:700}
       .sn3-chip--new{outline:2px solid #111827}

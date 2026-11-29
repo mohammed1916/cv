@@ -32,12 +32,12 @@ export default function CompareVersionNumbersScene({ run, step }) {
       .cv-scene{display:flex;flex-direction:column;gap:10px}
       .cv-rail strong{font-size:12px}
       .cv-cells{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-      .cv-cell{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:6px;border:1px solid #93c5fd;border-radius:6px;background:#eff6ff}
+      .cv-cell{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:6px;border:1px solid #93c5fd;border-radius:6px;background:#eff6ff;color:#0f172a;}
       .cv-cell small{font-size:10px;color:var(--text-muted)}
       .cv-cell b{font-size:15px}
       .cv-cell em{font-size:10px;font-style:normal;color:var(--text-muted)}
       .cv-cell--implied{border-style:dashed;background:transparent}
-      .cv-cell--current{background:#fde68a;border-color:#b45309;border-width:2px}
+      .cv-cell--current{background:#fde68a;border-color:#b45309;border-width:2px;color:#0f172a;}
       .cv-compare{margin:0;font-weight:700}
       .cv-result{margin:0;font-weight:700;color:#15803d}
       .cv-note{margin:0;font-size:13px}

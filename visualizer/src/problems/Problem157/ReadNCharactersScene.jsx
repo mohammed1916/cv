@@ -47,7 +47,7 @@ export default function ReadNCharactersScene({ run, step }) {
       .rnc-cell--unread{color:#9ca3af}
       .rnc-cell--chunk{border:2px solid #0ea5e9;background:#e0f2fe;color:#0c4a6e;font-weight:700}
       .rnc-cell--buf{border:2px solid #0ea5e9;background:#bae6fd;color:#0c4a6e;font-weight:700}
-      .rnc-cell--take{background:#fde68a;border-color:#d97706}
+      .rnc-cell--take{background:#fde68a;border-color:#d97706;color:#0f172a;}
       .rnc-cell--copied,.rnc-cell--answer{background:#dcfce7;border-color:#22c55e;color:#166534;font-weight:700}
       .rnc-eof{font-size:11px;color:var(--text-muted);margin-left:4px}
       .rnc-pointer{margin:6px 0 0;font-size:12px;color:var(--text-muted)}

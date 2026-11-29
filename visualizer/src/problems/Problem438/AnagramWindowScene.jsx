@@ -50,15 +50,15 @@ export default function AnagramWindowScene({ run, step }) {
       .aw-strip{display:flex;gap:3px;flex-wrap:wrap}
       .aw-cell{min-width:24px;padding:4px 4px 2px;border:1px solid var(--border);border-radius:4px;text-align:center;font-family:monospace;font-size:14px;background:var(--surface);position:relative}
       .aw-cell small{display:block;font-size:9px;color:var(--text-muted)}
-      .aw-cell--window{background:#e0f2fe;border-color:#0284c7}
+      .aw-cell--window{background:#e0f2fe;border-color:#0284c7;color:#0f172a;}
       .aw-cell--edge{outline:2px solid #b45309}
-      .aw-cell--leaving{background:#fee2e2;border-color:#dc2626}
-      .aw-cell--found{background:#bbf7d0}
+      .aw-cell--leaving{background:#fee2e2;border-color:#dc2626;color:#0f172a;}
+      .aw-cell--found{background:#bbf7d0;color:#0f172a;}
       .aw-table{border-collapse:collapse;font-size:12px}
       .aw-table th,.aw-table td{border:1px solid var(--border);padding:2px 8px;text-align:center}
-      .aw-row--ok td{background:#dcfce7}
+      .aw-row--ok td{background:#dcfce7;color:#0f172a;}
       .aw-row--off td{background:transparent}
-      .aw-chip{display:inline-block;margin:2px;padding:2px 8px;border-radius:999px;background:#bbf7d0;font-size:12px}
+      .aw-chip{display:inline-block;margin:2px;padding:2px 8px;border-radius:999px;background:#bbf7d0;font-size:12px;color:#0f172a;}
       .aw-note,.aw-empty{font-size:12px;color:var(--text-muted);margin:4px 0}
       .aw-found{display:flex;flex-wrap:wrap}
     `}</style>

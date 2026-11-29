@@ -34,9 +34,9 @@ export default function LengthOfLastWordScene({ run, step }) {
       .lw-readout{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px}
       .lw-legend{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--text-muted);font-size:12px}
       .lw-key{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border)}
-      .lw-key--skipped{background:#e5e7eb}
-      .lw-key--counted{background:#dcfce7;border-color:#16a34a}
-      .lw-key--pointer{background:#fff;box-shadow:0 0 0 2px #f59e0b}
+      .lw-key--skipped{background:#e5e7eb;color:#0f172a;}
+      .lw-key--counted{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
+      .lw-key--pointer{background:#fff;box-shadow:0 0 0 2px #f59e0b;color:#0f172a;}
     `}</style>
   </div>
 }

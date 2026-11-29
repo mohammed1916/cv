@@ -43,11 +43,11 @@ export default function DisappearedScene({ run, step }) {
       .dn-cell{min-width:52px;padding:6px 4px;border-radius:6px;text-align:center;border:1px solid #d1d5db;display:flex;flex-direction:column;gap:2px}
       .dn-cell strong{font-size:14px}
       .dn-cell small{font-size:10px;color:#6b7280}
-      .dn-cell--open{background:#f3f4f6}
-      .dn-cell--marked{background:#fee2e2;border-color:#fca5a5}
+      .dn-cell--open{background:#f3f4f6;color:#0f172a;}
+      .dn-cell--marked{background:#fee2e2;border-color:#fca5a5;color:#0f172a;}
       .dn-cell--source{outline:2px solid #2563eb}
-      .dn-cell--target{border:2px solid #d97706;background:#fef3c7}
-      .dn-cell--missing{border:2px solid #16a34a;background:#dcfce7}
+      .dn-cell--target{border:2px solid #d97706;background:#fef3c7;color:#0f172a;}
+      .dn-cell--missing{border:2px solid #16a34a;background:#dcfce7;color:#0f172a;}
       .dn-note{margin:8px 0 0;font-size:12px}
       .dn-result{display:flex;gap:6px;flex-wrap:wrap;min-height:30px}
       .dn-chip{padding:4px 8px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700}

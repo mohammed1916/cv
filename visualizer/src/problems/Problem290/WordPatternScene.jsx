@@ -46,7 +46,7 @@ export default function WordPatternScene({ run, step }) {
       .wp-col b{font-size:16px}
       .wp-col span{font-size:12px;color:var(--text-muted)}
       .wp-col--done{opacity:.7}
-      .wp-col--current{border:2px solid #f59e0b;background:#fef3c7}
+      .wp-col--current{border:2px solid #f59e0b;background:#fef3c7;color:#0f172a;}
       .wp-maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
       .wp-map{display:flex;flex-wrap:wrap;gap:6px;min-height:28px;padding:6px;border-radius:4px;background:var(--surface)}
       .wp-map span{padding:4px 8px;border:1px solid var(--border);border-radius:5px;font-size:12px}

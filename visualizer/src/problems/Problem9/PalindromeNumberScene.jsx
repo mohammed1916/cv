@@ -79,7 +79,7 @@ export default function PalindromeNumberScene({ run, step }) {
       .pn-tape-head{display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted)}
       .pn-tape-cells{display:flex;flex-wrap:wrap;gap:4px;min-height:34px;margin:6px 0;align-items:center}
       .pn-cell{min-width:24px;padding:4px 6px;border-radius:4px;background:#f3f4f6;color:#111827;text-align:center;font-weight:600}
-      .pn-cell--active{background:#fde68a;outline:2px solid #f59e0b}
+      .pn-cell--active{background:#fde68a;outline:2px solid #f59e0b;color:#0f172a;}
       .pn-sign,.pn-empty,.pn-empty-text{color:var(--text-muted);font-size:12px}
       .pn-tape-value{font-size:12px;font-family:monospace}
       .pn-connector{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--text-muted)}

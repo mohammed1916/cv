@@ -37,12 +37,12 @@ export default function WordPatternIIScene({ run, step }) {
       .wp2-scene h4{margin:0 0 6px;font-size:12px}
       .wp2-pattern,.wp2-strip,.wp2-map{display:flex;flex-wrap:wrap;gap:4px;min-height:30px;padding:6px;border-radius:4px;background:var(--surface)}
       .wp2-letter{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-weight:700}
-      .wp2-letter--current{border:2px solid #f59e0b;background:#fef3c7}
+      .wp2-letter--current{border:2px solid #f59e0b;background:#fef3c7;color:#0f172a;}
       .wp2-letter--done{opacity:.6}
       .wp2-strip span{padding:3px 5px;border-radius:3px;font-family:monospace;font-size:14px}
       .wp2-char{border:1px solid var(--border)}
       .wp2-char--used{color:var(--text-muted);opacity:.6}
-      .wp2-char--piece{background:#fef3c7;border:2px solid #f59e0b;font-weight:700}
+      .wp2-char--piece{background:#fef3c7;border:2px solid #f59e0b;font-weight:700;color:#0f172a;}
       .wp2-map span{padding:4px 8px;border:1px solid var(--border);border-radius:5px;font-size:12px}
       .wp2-empty{color:var(--text-muted);font-size:12px}
       .wp2-yes{color:#15803d}

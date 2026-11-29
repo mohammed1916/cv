@@ -43,16 +43,16 @@ export default function LongestValidParenthesesScene({ run, step }) {
       .lvp-strip{display:flex;flex-wrap:wrap;gap:4px;padding:8px 6px 4px;border-radius:4px;background:var(--surface)}
       .lvp-ch{position:relative;display:inline-flex;align-items:center;justify-content:center;width:26px;height:30px;border-radius:4px;font-family:monospace;font-weight:700;font-size:15px;color:var(--text)}
       .lvp-ch i{position:absolute;top:-13px;left:0;right:0;text-align:center;font-style:normal;font-size:9px;font-weight:400;color:var(--text-muted)}
-      .lvp-ch--open{background:#dbeafe}
-      .lvp-ch--close{background:#fee2e2}
+      .lvp-ch--open{background:#dbeafe;color:#0f172a;}
+      .lvp-ch--close{background:#fee2e2;color:#0f172a;}
       .lvp-ch--settled{box-shadow:inset 0 -3px 0 #22c55e}
-      .lvp-ch--current{background:#fbbf24;outline:2px solid #d97706}
+      .lvp-ch--current{background:#fbbf24;outline:2px solid #d97706;color:#0f172a;}
       .lvp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
       .lvp-half{min-width:0}
       .lvp-stack{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:4px;background:var(--surface);min-height:60px}
       .lvp-slot{padding:4px 8px;border:1px solid #c7d2fe;border-radius:4px;background:#e0e7ff;font-family:monospace;font-size:12px;color:#1e1b4b}
-      .lvp-slot--top{border:2px solid #0ea5e9;background:#dbeafe}
-      .lvp-slot--base{background:#f3f4f6;border-style:dashed}
+      .lvp-slot--top{border:2px solid #0ea5e9;background:#dbeafe;color:#0f172a;}
+      .lvp-slot--base{background:#f3f4f6;border-style:dashed;color:#0f172a;}
       .lvp-measure{display:flex;justify-content:space-between;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px;margin-bottom:4px}
       .lvp-measure b{font-family:monospace}
       .lvp-empty{color:var(--text-muted);font-size:12px}

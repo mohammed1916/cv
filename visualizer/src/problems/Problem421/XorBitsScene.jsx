@@ -54,7 +54,7 @@ export default function XorBitsScene({ run, step }) {
       .xb-bits{display:flex;gap:2px;font-family:monospace}
       .xb-bit{width:14px;text-align:center;border:1px solid var(--border);border-radius:3px;font-size:11px;font-weight:600}
       .xb-bit--focus{background:#e0e7ff;border-color:#4338ca;color:#312e81}
-      .xb-bit--witness{background:#dcfce7;border-color:#15803d}
+      .xb-bit--witness{background:#dcfce7;border-color:#15803d;color:#0f172a;}
       .xb-muted{color:var(--text-muted)}
     `}</style>
   </div>

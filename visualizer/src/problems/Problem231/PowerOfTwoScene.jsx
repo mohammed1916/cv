@@ -38,7 +38,7 @@ export default function PowerOfTwoScene({ run, step }) {
     <style>{`
       .p2-scene{display:flex;flex-direction:column;gap:12px}
       .p2-insight{padding:10px 14px;border:1px solid var(--code-line,#cbd5e1);border-left:4px solid #89b4fa;border-radius:8px;font-size:13px;line-height:1.5}
-      .p2-insight code{padding:1px 5px;border-radius:4px;background:#f3f4f6}
+      .p2-insight code{padding:1px 5px;border-radius:4px;background:#f3f4f6;color:#0f172a;}
       .p2-note{margin:0;font-size:13px}
       .p2-panel{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--code-line,#cbd5e1);border-radius:10px}
       .p2-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted,#64748b);margin-bottom:4px}

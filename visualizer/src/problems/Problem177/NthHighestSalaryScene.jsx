@@ -41,13 +41,13 @@ export default function NthHighestSalaryScene({ run, step }) {
       .nh-rank span{font-size:11px}
       .nh-rank strong{font-size:18px}
       .nh-rank.is-target{box-shadow:0 0 0 2px #0d9488}
-      .nh-rank.is-inserted{background:#ccfbf1;box-shadow:0 0 0 3px #fbbf24}
+      .nh-rank.is-inserted{background:#ccfbf1;box-shadow:0 0 0 3px #fbbf24;color:#0f172a;}
       .nh-overflow,.nh-answer{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
       .nh-answer{font-weight:700;color:#134e4a}
       .nh-rows{display:flex;flex-wrap:wrap;gap:6px}
       .nh-row{display:flex;gap:6px;align-items:baseline;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface);font-size:12px}
       .nh-row.is-done{opacity:.7}
-      .nh-row.is-read{outline:2px solid #f59e0b;background:#fef3c7}
+      .nh-row.is-read{outline:2px solid #f59e0b;background:#fef3c7;color:#0f172a;}
       .nh-id{color:var(--text-muted)}
       .nh-row em{font-style:normal;font-weight:700;color:#92400e}
     `}</style>

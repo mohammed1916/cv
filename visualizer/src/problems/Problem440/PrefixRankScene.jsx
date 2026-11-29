@@ -30,8 +30,8 @@ export default function PrefixRankScene({ run, step }) {
     <style>{`
       .pr-scene{display:flex;flex-direction:column;gap:12px}
       .pr-scene h4{margin:0 0 6px;font-size:12px}
-      .pr-prefix strong{display:inline-block;padding:6px 14px;border:2px solid #0284c7;border-radius:8px;font-size:18px;background:#e0f2fe}
-      .pr-answer{background:#bbf7d0!important;border-color:#15803d!important}
+      .pr-prefix strong{display:inline-block;padding:6px 14px;border:2px solid #0284c7;border-radius:8px;font-size:18px;background:#e0f2fe;color:#0f172a;}
+      .pr-answer{background:#bbf7d0!important;border-color:#15803d!important;color:#0f172a;}
       .pr-table{border-collapse:collapse;font-size:12px}
       .pr-table th,.pr-table td{border:1px solid var(--border);padding:2px 10px;text-align:right}
       .pr-note{font-size:12px;color:var(--text-muted);margin:4px 0}

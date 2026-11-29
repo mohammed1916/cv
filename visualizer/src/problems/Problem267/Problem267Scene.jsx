@@ -27,13 +27,13 @@ export default function Problem267Scene({ run, step }) {
       .p267-scene{display:flex;flex-direction:column;gap:12px}
       .p267-scene h4{margin:0 0 6px;font-size:12px}
       .p267-row{display:flex;flex-wrap:wrap;gap:6px;min-height:30px}
-      .p267-chip{padding:4px 8px;border:1px solid #0ea5e9;border-radius:4px;background:#f0f9ff;font-size:12px}
-      .p267-chip--odd{border-color:#f97316;background:#ffedd5;font-weight:700}
+      .p267-chip{padding:4px 8px;border:1px solid #0ea5e9;border-radius:4px;background:#f0f9ff;font-size:12px;color:#0f172a;}
+      .p267-chip--odd{border-color:#f97316;background:#ffedd5;font-weight:700;color:#0f172a;}
       .p267-chip--spent{opacity:.5}
       .p267-tile{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border:1px solid var(--border);border-radius:4px;font-family:monospace}
-      .p267-tile--current{background:#fbbf24;border-color:#d97706;font-weight:700}
+      .p267-tile--current{background:#fbbf24;border-color:#d97706;font-weight:700;color:#0f172a;}
       .p267-result{padding:4px 8px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-family:monospace;font-weight:700}
-      .p267-result--new{border:2px solid #22c55e;background:#bbf7d0}
+      .p267-result--new{border:2px solid #22c55e;background:#bbf7d0;color:#0f172a;}
       .p267-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

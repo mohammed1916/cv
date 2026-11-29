@@ -40,7 +40,7 @@ export default function SecondHighestSalaryScene({ run, step }) {
       .sh-rows{display:flex;flex-wrap:wrap;gap:6px}
       .sh-row{display:flex;gap:6px;align-items:baseline;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface);font-size:12px}
       .sh-row.is-done{opacity:.7}
-      .sh-row.is-read{outline:2px solid #f59e0b;background:#fef3c7}
+      .sh-row.is-read{outline:2px solid #f59e0b;background:#fef3c7;color:#0f172a;}
       .sh-id{color:var(--text-muted)}
       .sh-row em{font-style:normal;font-weight:700;color:#92400e}
     `}</style>

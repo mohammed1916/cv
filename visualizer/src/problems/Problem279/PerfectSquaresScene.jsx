@@ -44,15 +44,15 @@ export default function PerfectSquaresScene({ run, step }) {
       .ps2-scene h4{margin:0 0 6px;font-size:12px}
       .ps2-squares{display:flex;gap:6px;flex-wrap:wrap}
       .ps2-square{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px;background:var(--surface)}
-      .ps2-square--active{border:2px solid #06b6d4;background:#cffafe;font-weight:700}
+      .ps2-square--active{border:2px solid #06b6d4;background:#cffafe;font-weight:700;color:#0f172a;}
       .ps2-row{display:flex;gap:4px;flex-wrap:wrap}
       .ps2-cell{min-width:36px;padding:6px 4px;border:1px solid var(--border);border-radius:4px;text-align:center;font-size:12px;background:var(--surface)}
       .ps2-cell strong{display:block}
       .ps2-cell small{display:block;font-size:10px;color:var(--text-muted)}
       .ps2-cell--unknown{opacity:.45}
-      .ps2-cell--target{border:2px solid #0891b2;background:#cffafe}
-      .ps2-cell--source{border:2px dashed #f59e0b;background:#fef3c7}
-      .ps2-cell--final{border:2px solid #10b981;background:#d1fae5}
+      .ps2-cell--target{border:2px solid #0891b2;background:#cffafe;color:#0f172a;}
+      .ps2-cell--source{border:2px dashed #f59e0b;background:#fef3c7;color:#0f172a;}
+      .ps2-cell--final{border:2px solid #10b981;background:#d1fae5;color:#0f172a;}
       .ps2-formula,.ps2-answer{margin:0;font-size:12px}
       .ps2-answer{font-weight:700}
     `}</style>

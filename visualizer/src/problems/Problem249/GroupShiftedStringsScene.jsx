@@ -40,11 +40,11 @@ export default function GroupShiftedStringsScene({ run, step }) {
       .gss-tile{padding:6px 10px;border:1px solid #06b6d4;border-radius:4px;background:#cffafe;color:#155e75;font-weight:700}
       .gss-gap{font-size:11px;color:var(--text-muted);min-width:24px;text-align:center}
       .gss-group{display:flex;gap:8px;align-items:center;padding:6px;border:1px solid var(--border);border-radius:6px;margin-bottom:4px;flex-wrap:wrap}
-      .gss-group--current{border:2px solid #0891b2;background:#ecfeff}
+      .gss-group--current{border:2px solid #0891b2;background:#ecfeff;color:#0f172a;}
       .gss-sig{font-family:monospace;font-size:12px;color:var(--text-muted)}
       .gss-members{display:flex;gap:4px;flex-wrap:wrap}
       .gss-members b{padding:3px 8px;border-radius:4px;background:#f3f4f6;color:#111827}
-      .gss-member--new{background:#fde68a!important}
+      .gss-member--new{background:#fde68a!important;color:#0f172a;}
     `}</style>
   </div>
 }

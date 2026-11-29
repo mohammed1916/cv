@@ -55,10 +55,10 @@ export default function TrappingWaterScene({ run, step }) {
       .trap-grid{display:grid;gap:2px;width:max-content}
       .trap-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;background:var(--surface2);color:var(--text);font-size:11px;font-weight:700;position:relative}
       .trap-cell small{font-size:9px;color:#1d4ed8;font-weight:800}
-      .trap-cell--border{background:#f3f4f6}
+      .trap-cell--border{background:#f3f4f6;color:#0f172a;}
       .trap-cell--visited{border-style:dashed;border-color:#64748b}
-      .trap-cell--current{border:2px solid #ea580c;background:#ffedd5}
-      .trap-cell--neighbour{border:2px solid #16a34a;background:#dcfce7}
+      .trap-cell--current{border:2px solid #ea580c;background:#ffedd5;color:#0f172a;}
+      .trap-cell--neighbour{border:2px solid #16a34a;background:#dcfce7;color:#0f172a;}
       .trap-note,.trap-line{margin:6px 0 0;color:var(--text-muted);font-size:12px}
       .trap-heap{display:flex;gap:6px;flex-wrap:wrap;min-height:30px;padding:6px;border-radius:6px;background:var(--surface)}
       .trap-chip{padding:3px 8px;border:1px solid #3b82f6;border-radius:4px;background:#dbeafe;color:#1e3a8a;font-family:monospace;font-size:12px}

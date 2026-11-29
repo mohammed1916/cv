@@ -62,7 +62,7 @@ export default function RandomRectanglesScene({ run, step }) {
       .rr-scene h4{margin:0 0 6px;font-size:12px}
       .rr-weights{position:relative;height:30px;background:var(--surface2);border:1px solid var(--border);border-radius:4px;overflow:hidden}
       .rr-weight{position:absolute;top:0;bottom:0;background:#ede9fe;border-right:1px solid #8b5cf6;font-size:10px;font-weight:700;color:#4c1d95;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
-      .rr-weight--active{background:#c4b5fd}
+      .rr-weight--active{background:#c4b5fd;color:#0f172a;}
       .rr-marker{position:absolute;top:-4px;bottom:-4px;width:3px;background:#f59e0b}
       .rr-caption{font-size:11px;color:var(--text-muted);margin-top:4px}
       .rr-map{position:relative;width:100%;aspect-ratio:2/1;min-height:140px;background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden}

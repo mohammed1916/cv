@@ -37,10 +37,10 @@ export default function BalloonArrowsScene({ run, step }) {
       .ba-scene h4{margin:0 0 6px;font-size:12px}
       .ba-row{display:flex;align-items:center;gap:8px;height:26px}
       .ba-label{width:72px;flex:none;text-align:right;font-family:monospace;font-size:11px}
-      .ba-track{position:relative;flex:1;height:100%;background:#f1f5f9;border-radius:3px}
-      .ba-bar{position:absolute;top:5px;height:16px;border-radius:3px;background:#bfdbfe;border:1px solid #3b82f6}
-      .ba-bar--covered{background:#86efac;border-color:#22c55e}
-      .ba-bar--current{background:#fef08a;border-color:#eab308}
+      .ba-track{position:relative;flex:1;height:100%;background:#f1f5f9;border-radius:3px;color:#0f172a;}
+      .ba-bar{position:absolute;top:5px;height:16px;border-radius:3px;background:#bfdbfe;border:1px solid #3b82f6;color:#0f172a;}
+      .ba-bar--covered{background:#86efac;border-color:#22c55e;color:#0f172a;}
+      .ba-bar--current{background:#fef08a;border-color:#eab308;color:#0f172a;}
       .ba-arrow{position:absolute;top:0;bottom:0;width:2px;background:#dc2626}
       .ba-axis{display:flex;justify-content:space-between;padding-left:80px;font-size:10px;color:var(--text-muted)}
       .ba-count{font-size:13px}

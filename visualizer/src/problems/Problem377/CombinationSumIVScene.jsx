@@ -29,7 +29,7 @@ export default function CombinationSumIVScene({ run, step }) {
       .cs4-scene h4{margin:0 0 6px;font-size:12px}
       .cs4-row,.cs4-table{display:flex;gap:6px;flex-wrap:wrap}
       .cs4-num{padding:6px 10px;border:1px solid #d97706;border-radius:4px;background:#fcd34d;color:#78350f;font-weight:600;font-size:12px}
-      .cs4-num--active{background:#fbbf24;border:2px solid #f59e0b}
+      .cs4-num--active{background:#fbbf24;border:2px solid #f59e0b;color:#0f172a;}
       .cs4-cell{min-width:38px;padding:6px;border:1px solid var(--border);border-radius:4px;text-align:center;background:var(--surface2)}
       .cs4-cell small{display:block;font-size:10px;color:var(--text-muted)}
       .cs4-cell strong{font-size:12px}
@@ -38,7 +38,7 @@ export default function CombinationSumIVScene({ run, step }) {
       .cs4-legend{font-size:11px;color:var(--text-muted);display:flex;gap:6px;align-items:center}
       .cs4-swatch{display:inline-block;width:12px;height:12px;border-radius:3px}
       .cs4-swatch--current{background:#0ea5e9}
-      .cs4-swatch--source{background:#bfdbfe}
+      .cs4-swatch--source{background:#bfdbfe;color:#0f172a;}
       .cs4-answer{margin:0;font-weight:700;color:#15803d;font-size:13px}
     `}</style>
   </div>

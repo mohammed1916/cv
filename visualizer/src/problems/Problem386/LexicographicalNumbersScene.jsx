@@ -4,7 +4,7 @@ const CSS = `
   .lex-label { font-size: 11px; font-weight: 600; color: var(--text-muted); }
   .lex-chips { display: flex; flex-wrap: wrap; gap: 4px; min-height: 30px; }
   .lex-chip { padding: 4px 8px; border-radius: 4px; border: 1px solid #86efac; background: #f0fdf4; color: #15803d; font-family: monospace; font-size: 12px; font-weight: 600; }
-  .lex-chip--new { border: 2px solid #22c55e; background: #bbf7d0; }
+  .lex-chip--new { border: 2px solid #22c55e; background: #bbf7d0; color:#0f172a; }
   .lex-children { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
   .lex-child { padding: 6px 2px; border-radius: 4px; border: 1px solid var(--border); font-family: monospace; font-size: 11px; text-align: center; background: var(--surface2); }
   .lex-child--next { border: 2px solid #2563eb; background: #dbeafe; color: #1e3a8a; }

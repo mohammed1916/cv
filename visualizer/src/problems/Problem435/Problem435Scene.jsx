@@ -45,9 +45,9 @@ export default function IntervalTimelineScene({ run, step }) {
       .iv-label{font-family:monospace}
       .iv-line{position:relative;height:22px;background:var(--surface2);border-radius:4px;overflow:hidden}
       .iv-bar{position:absolute;top:3px;bottom:3px;border-radius:3px;color:#111827;font-size:10px;line-height:16px;padding:0 4px;overflow:hidden;white-space:nowrap;font-style:normal}
-      .iv-bar--kept{background:#86efac;border:1px solid #16a34a}
-      .iv-bar--removed{background:#fecaca;border:1px solid #dc2626;text-decoration:line-through}
-      .iv-bar--pending{background:#e5e7eb;border:1px solid #9ca3af}
+      .iv-bar--kept{background:#86efac;border:1px solid #16a34a;color:#0f172a;}
+      .iv-bar--removed{background:#fecaca;border:1px solid #dc2626;text-decoration:line-through;color:#0f172a;}
+      .iv-bar--pending{background:#e5e7eb;border:1px solid #9ca3af;color:#0f172a;}
       .iv-kept-end{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #f59e0b}
       .iv-status{font-size:11px;text-align:center;border-radius:4px;padding:2px 0}
       .iv-status--kept{background:#dcfce7;color:#166534}

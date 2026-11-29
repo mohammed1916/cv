@@ -37,8 +37,8 @@ export default function ArithmeticSlicesIIScene({ run, step }) {
       .aps-row{display:flex;gap:6px;flex-wrap:wrap}
       .aps-cell{min-width:44px;padding:6px;border:1px solid #d1d5db;border-radius:6px;text-align:center;background:#f3f4f6;color:#374151}
       .aps-cell small{display:block;font-size:10px;color:#6b7280}
-      .aps-cell--endpoint{border:2px solid #2563eb;background:#dbeafe}
-      .aps-cell--earlier{border:2px solid #d97706;background:#fef3c7}
+      .aps-cell--endpoint{border:2px solid #2563eb;background:#dbeafe;color:#0f172a;}
+      .aps-cell--earlier{border:2px solid #d97706;background:#fef3c7;color:#0f172a;}
       .aps-equation{margin:8px 0 0;font-size:12px}
       .aps-maps{display:flex;flex-direction:column;gap:4px}
       .aps-map{display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding:4px 6px;border-radius:4px;background:var(--surface)}

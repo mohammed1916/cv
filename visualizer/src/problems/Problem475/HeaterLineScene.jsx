@@ -43,7 +43,7 @@ export default function HeaterLineScene({ run, step }) {
       .ht-axis{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--border)}
       .ht-house,.ht-heater{position:absolute;top:calc(50% - 10px);transform:translateX(-50%);font-size:11px;font-weight:700}
       .ht-house{width:12px;height:12px;border-radius:50%;background:#60a5fa;top:calc(50% - 6px)}
-      .ht-house--now{background:#eab308;outline:2px solid #854d0e}
+      .ht-house--now{background:#eab308;outline:2px solid #854d0e;color:#0f172a;}
       .ht-heater{width:20px;height:20px;border-radius:4px;background:#f59e0b;color:#fff;text-align:center;line-height:20px}
       .ht-heater--pointer{outline:2px solid #0ea5e9}
       .ht-heater small,.ht-house small{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-weight:400;color:var(--text-muted);white-space:nowrap}

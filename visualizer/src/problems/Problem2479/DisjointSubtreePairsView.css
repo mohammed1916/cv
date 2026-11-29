@@ -8,5 +8,5 @@
 .disjoint-sum { font-size: 13px; font-weight: 800; text-anchor: middle; fill: #0f172a; }
 .disjoint-table { border-collapse: collapse; font-size: 13px; }
 .disjoint-table th, .disjoint-table td { border: 1px solid #cbd5e1; padding: 4px 8px; text-align: left; }
-.disjoint-row--active { background: #fef3c7; }
+.disjoint-row--active { background: #fef3c7;color:#0f172a;}
 .disjoint-legend, .disjoint-empty { margin: 0; font-size: 13px; opacity: 0.85; }

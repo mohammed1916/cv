@@ -40,8 +40,8 @@ export default function ShortestWordDistanceIiScene({ run, step }) {
       .swd2-strip{display:flex;flex-wrap:wrap;gap:4px}
       .swd2-cell{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;font-size:12px}
       .swd2-cell small{color:var(--text-muted)}
-      .swd2-cell--a{border-color:#0ea5e9;background:#e0f2fe}
-      .swd2-cell--b{border-color:#f59e0b;background:#fef3c7}
+      .swd2-cell--a{border-color:#0ea5e9;background:#e0f2fe;color:#0f172a;}
+      .swd2-cell--b{border-color:#f59e0b;background:#fef3c7;color:#0f172a;}
       .swd2-cell--current{outline:2px solid #111827}
       .swd2-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:32px;margin-bottom:6px}
       .swd2-label{font-size:12px;font-weight:700;margin-right:6px}

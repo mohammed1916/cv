@@ -31,7 +31,7 @@ export default function ClimbingStairsScene({ run, step }) {
       .cs-cell span{color:var(--text-muted)}
       .cs-cell b{font-size:14px}
       .cs-cell em{min-height:14px;font-style:normal;font-size:11px;color:#1e40af}
-      .cs-cell--current{background:#dbeafe;border-color:#0ea5e9}
+      .cs-cell--current{background:#dbeafe;border-color:#0ea5e9;color:#0f172a;}
       .cs-cell--unknown b{color:var(--text-muted)}
       .cs-vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
       .cs-vars div{display:flex;flex-direction:column;padding:8px;border:1px solid var(--border);border-radius:6px}

@@ -34,9 +34,9 @@ export default function BinaryTreeUpsideDownScene({ run, step }) {
       .ud-nodes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
       .ud-node{display:flex;flex-direction:column;gap:2px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-size:12px}
       .ud-node strong{font-size:16px}
-      .ud-node--cur{border:2px solid #2563eb;background:#dbeafe}
-      .ud-node--prev{border:2px solid #16a34a;background:#dcfce7}
-      .ud-node--saved{border:2px dashed #d97706;background:#fef3c7}
+      .ud-node--cur{border:2px solid #2563eb;background:#dbeafe;color:#0f172a;}
+      .ud-node--prev{border:2px solid #16a34a;background:#dcfce7;color:#0f172a;}
+      .ud-node--saved{border:2px dashed #d97706;background:#fef3c7;color:#0f172a;}
       .ud-tags{display:flex;gap:4px;flex-wrap:wrap;min-height:16px}
       .ud-tags em{font-style:normal;font-size:10px;padding:0 4px;border-radius:3px;background:var(--text);color:var(--surface)}
       .ud-result{padding:10px;border-radius:6px;border:2px solid #86efac;background:#f0fdf4;color:#15803d;font-weight:600;text-align:center}

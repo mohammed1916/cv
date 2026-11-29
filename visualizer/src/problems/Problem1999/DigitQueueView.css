@@ -11,7 +11,7 @@
 .digit-queue__chips li.is-front { border: 2px solid #0f766e; font-weight: 700; }
 .digit-queue__more { border-style: dashed !important; color: #475569; }
 .digit-queue__current strong { font-size: 1.8rem; font-variant-numeric: tabular-nums; }
-.digit-queue__meter { height: 10px; background: #e2e8f0; border-radius: 6px; overflow: hidden; margin: 6px 0; }
+.digit-queue__meter { height: 10px; background: #e2e8f0; border-radius: 6px; overflow: hidden; margin: 6px 0;color:#0f172a;}
 .digit-queue__meter span { display: block; height: 100%; background: #0f766e; }
 .digit-queue p { margin: 4px 0; }
 @media (prefers-color-scheme: dark) {

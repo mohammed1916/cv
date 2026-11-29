@@ -6,8 +6,8 @@
 .brightness__caption { margin: 0; font-weight: 600; }
 .brightness__bulbs { display: flex; flex-wrap: wrap; gap: 6px; }
 .brightness__bulb { display: grid; justify-items: center; min-width: 46px; padding: 6px; border-radius: 8px; border: 1px solid #94a3b8; background: #f1f5f9; color: #0f172a; }
-.brightness__bulb--lit { background: #fef9c3; border-color: #ca8a04; }
-.brightness__bulb--active { background: #fde047; border: 2px solid #a16207; font-weight: 700; }
+.brightness__bulb--lit { background: #fef9c3; border-color: #ca8a04;color:#0f172a;}
+.brightness__bulb--active { background: #fde047; border: 2px solid #a16207; font-weight: 700;color:#0f172a;}
 .brightness__bulb small { color: #475569; }
 @media (prefers-color-scheme: dark) {
   .brightness__time { background: #1e293b; color: #cbd5e1; border-color: #475569; }

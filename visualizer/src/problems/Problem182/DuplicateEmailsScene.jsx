@@ -38,10 +38,10 @@ export default function DuplicateEmailsScene({ step }) {
       .de-rows,.de-output{display:flex;gap:6px;flex-wrap:wrap;padding:6px;border-radius:4px;background:var(--surface);min-height:34px}
       .de-row{display:flex;flex-direction:column;padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-family:monospace;font-size:12px}
       .de-row small{font-size:10px;color:var(--text-muted)}
-      .de-row--current{background:#fed7aa;border-color:#c2410c}
+      .de-row--current{background:#fed7aa;border-color:#c2410c;color:#0f172a;}
       .de-table{border-collapse:collapse;font-size:12px}
       .de-table th,.de-table td{border:1px solid var(--border);padding:4px 10px;text-align:left}
-      .de-table tr.de-row--current td{background:#fed7aa}
+      .de-table tr.de-row--current td{background:#fed7aa;color:#0f172a;}
       .de-many{font-weight:700;color:#c2410c}
       .de-out{padding:4px 10px;border:1px solid #fdba74;border-radius:4px;background:#fff7ed;color:#9a3412;font-weight:700;font-family:monospace;font-size:12px}
       .de-empty{color:var(--text-muted);font-size:12px;margin:0}

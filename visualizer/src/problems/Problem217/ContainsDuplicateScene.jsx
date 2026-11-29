@@ -34,13 +34,13 @@ export default function ContainsDuplicateScene({ run, step }) {
       .cd217-num{min-width:40px;padding:5px 7px;border:1px solid var(--border);border-radius:6px;text-align:center;font-size:13px;font-weight:700}
       .cd217-num small{display:block;font-size:10px;font-weight:400;color:var(--text-muted)}
       .cd217-num--seen{opacity:.5}
-      .cd217-num--current{background:#fde68a;border-color:#d97706}
-      .cd217-num--dup{background:#fecaca;border-color:#dc2626}
+      .cd217-num--current{background:#fde68a;border-color:#d97706;color:#0f172a;}
+      .cd217-num--dup{background:#fecaca;border-color:#dc2626;color:#0f172a;}
       .cd217-set{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .cd217-chip{padding:4px 9px;border:1px solid #0ea5e9;border-radius:999px;background:#e0f2fe;color:#0c4a6e;font-weight:700;font-size:13px}
       .cd217-empty{color:var(--text-muted);font-size:12px}
       .cd217-answer{padding:8px 10px;border-radius:4px;background:var(--surface);font-size:13px;font-weight:600}
-      .cd217-answer--done{background:#dbeafe}
+      .cd217-answer--done{background:#dbeafe;color:#0f172a;}
     `}</style>
   </div>
 }

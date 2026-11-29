@@ -81,9 +81,9 @@ export default function MostFrequentSubtreeSumScene({ run, step }) {
       .mfs-scene h4{margin:0 0 6px;font-size:12px}
       .mfs-svg{width:100%;height:auto;max-height:420px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
       .mfs-table{display:flex;gap:8px;flex-wrap:wrap;min-height:40px}
-      .mfs-entry{display:flex;flex-direction:column;align-items:center;min-width:90px;padding:6px 8px;border:1px solid #10b981;border-radius:6px;background:#dcfce7;font-size:12px}
+      .mfs-entry{display:flex;flex-direction:column;align-items:center;min-width:90px;padding:6px 8px;border:1px solid #10b981;border-radius:6px;background:#dcfce7;font-size:12px;color:#0f172a;}
       .mfs-entry--latest{border:2px solid #0284c7}
-      .mfs-entry--best{background:#fef3c7;border-color:#f59e0b;font-weight:700}
+      .mfs-entry--best{background:#fef3c7;border-color:#f59e0b;font-weight:700;color:#0f172a;}
       .mfs-empty{font-size:12px;color:var(--text-muted)}
       .mfs-card{padding:12px;border:2px solid #0284c7;border-radius:6px;background:var(--surface2);text-align:center;display:flex;flex-direction:column;gap:6px}
       .mfs-label{font-size:11px;font-weight:600;color:var(--text-muted)}

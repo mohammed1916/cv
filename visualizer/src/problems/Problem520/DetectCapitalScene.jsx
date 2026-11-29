@@ -44,8 +44,8 @@ export default function DetectCapitalScene({ run, step }) {
       .dc-chip--lower{background:var(--surface2);color:var(--text)}
       .dc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
       .dc-card{display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:12px}
-      .dc-card--match{background:#dcfce7;border-color:#22c55e}
-      .dc-card--miss{background:#fee2e2;border-color:#ef4444}
+      .dc-card--match{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .dc-card--miss{background:#fee2e2;border-color:#ef4444;color:#0f172a;}
       .dc-result{padding:10px;border:1px solid var(--border);border-radius:6px;font-weight:700;text-align:center}
       .dc-result--ok{color:#15803d;border-color:#22c55e}
       .dc-result--bad{color:#b91c1c;border-color:#ef4444}

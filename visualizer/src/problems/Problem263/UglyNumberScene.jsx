@@ -37,13 +37,13 @@ export default function UglyNumberScene({ run, step }) {
       .ug-scene h4{margin:0 0 6px;font-size:12px}
       .ug-factors{display:flex;gap:8px}
       .ug-factor{padding:4px 10px;border:1px solid var(--border);border-radius:4px;font-family:monospace}
-      .ug-factor--current{background:#fef3c7;border-color:#f59e0b;font-weight:700}
+      .ug-factor--current{background:#fef3c7;border-color:#f59e0b;font-weight:700;color:#0f172a;}
       .ug-value{font-size:28px;font-weight:700;font-family:monospace;padding:8px 12px;border-radius:6px;background:var(--surface);display:inline-block}
       .ug-value--no{color:#b91c1c}
       .ug-note{margin:6px 0 0;font-size:12px}
       .ug-trail{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-family:monospace;font-size:13px}
       .ug-step{padding:3px 8px;border:1px solid var(--border);border-radius:4px}
-      .ug-step--last{background:#dbeafe;border-color:#0ea5e9;font-weight:700}
+      .ug-step--last{background:#dbeafe;border-color:#0ea5e9;font-weight:700;color:#0f172a;}
     `}</style>
   </div>
 }

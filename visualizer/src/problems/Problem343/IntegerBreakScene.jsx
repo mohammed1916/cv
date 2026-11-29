@@ -29,7 +29,7 @@ export default function IntegerBreakScene({ run, step }) {
       .ib-table{display:flex;flex-wrap:wrap;gap:4px}
       .ib-cell{min-width:44px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);text-align:center;font-family:monospace;font-size:13px;display:flex;flex-direction:column;gap:2px}
       .ib-cell--filled{border-color:#14b8a6}
-      .ib-cell--split{background:#fef3c7;border-color:#d97706}
+      .ib-cell--split{background:#fef3c7;border-color:#d97706;color:#0f172a;}
       .ib-cell--i{outline:2px solid #0ea5e9}
       .ib-index{font-size:10px;color:var(--text-muted)}
       .ib-facts{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}

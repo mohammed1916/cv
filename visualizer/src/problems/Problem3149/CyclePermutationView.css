@@ -45,8 +45,7 @@
 
 .cycle-view__node--placed {
   background: #ccfbf1;
-  border-color: #0f766e;
-}
+  border-color: #0f766e;color:#0f172a;}
 
 .cycle-view__node--candidate {
   border-style: dashed;
@@ -56,8 +55,7 @@
 .cycle-view__node--chosen {
   box-shadow: 0 0 0 3px #f59e0b;
   border-color: #b45309;
-  background: #fef3c7;
-}
+  background: #fef3c7;color:#0f172a;}
 
 .cycle-view__value {
   font-size: 1.05rem;

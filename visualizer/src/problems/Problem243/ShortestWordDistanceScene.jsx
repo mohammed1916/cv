@@ -41,8 +41,8 @@ export default function ShortestWordDistanceScene({ run, step }) {
       .swd-word{position:relative;display:flex;flex-direction:column;align-items:center;min-width:56px;padding:8px 8px 4px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-size:13px}
       .swd-word i{font-style:normal;font-size:10px;color:var(--text-muted)}
       .swd-word--current{outline:2px solid #0ea5e9}
-      .swd-word--latest{background:#fef3c7;border-color:#b45309}
-      .swd-word--pair{background:#fbbf24;font-weight:700}
+      .swd-word--latest{background:#fef3c7;border-color:#b45309;color:#0f172a;}
+      .swd-word--pair{background:#fbbf24;font-weight:700;color:#0f172a;}
       .swd-tag{position:absolute;top:-8px;font-size:9px;padding:0 4px;border-radius:3px;background:#0ea5e9;color:#fff}
       .swd-tag--2{background:#8b5cf6}
       .swd-state{margin:0 0 4px;font-size:12px}

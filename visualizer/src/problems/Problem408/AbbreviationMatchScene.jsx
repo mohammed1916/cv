@@ -50,7 +50,7 @@ export default function AbbreviationMatchScene({ run, step }) {
       .am-cell--matched{background:#d1fae5;border-color:#10b981;color:#065f46}
       .am-cell--skipped{background:repeating-linear-gradient(45deg,#e5e7eb,#e5e7eb 4px,#f9fafb 4px,#f9fafb 8px);border-style:dashed;color:#6b7280}
       .am-cell--digit{color:#7c3aed}
-      .am-cell--done{background:#d1fae5;border-color:#10b981}
+      .am-cell--done{background:#d1fae5;border-color:#10b981;color:#0f172a;}
       .am-cell--current{border:2px solid #0284c7;background:#dbeafe;color:#0c4a6e;outline:2px solid #bae6fd}
       .am-past{font-size:12px;color:#991b1b;font-weight:600}
       .am-summary{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;align-items:center}

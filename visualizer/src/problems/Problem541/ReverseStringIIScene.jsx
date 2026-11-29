@@ -51,10 +51,10 @@ export default function ReverseStringIIScene({ run, step }) {
       .rs2-tile strong{font-family:monospace;font-size:16px}
       .rs2-index{font-size:10px;color:var(--text-muted)}
       .rs2-state{font-size:10px;min-height:12px;color:var(--text-muted)}
-      .rs2-tile--segment{background:#dbeafe;border-color:#0ea5e9}
-      .rs2-tile--reversed{background:#ede9fe;border-color:#8b5cf6}
-      .rs2-tile--settled{background:#f0fdf4;border-color:#86efac}
-      .rs2-tile--untouched{background:#fef9c3;border-color:#eab308}
+      .rs2-tile--segment{background:#dbeafe;border-color:#0ea5e9;color:#0f172a;}
+      .rs2-tile--reversed{background:#ede9fe;border-color:#8b5cf6;color:#0f172a;}
+      .rs2-tile--settled{background:#f0fdf4;border-color:#86efac;color:#0f172a;}
+      .rs2-tile--untouched{background:#fef9c3;border-color:#eab308;color:#0f172a;}
       .rs2-tile--pending{opacity:.6}
       .rs2-legend{display:flex;flex-wrap:wrap;gap:8px 14px;list-style:none;margin:0;padding:0;font-size:11px}
       .rs2-legend li{display:flex;align-items:center;gap:6px}

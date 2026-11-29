@@ -1,10 +1,10 @@
 .cm-view { display: flex; flex-direction: column; gap: 10px; color: var(--text, #1f2937); font-size: 14px; }
 .cm-empty { color: #64748b; }
 .cm-head { display: flex; flex-wrap: wrap; gap: 6px; }
-.cm-chip { border: 1px solid #cbd5e1; border-radius: 999px; padding: 2px 10px; background: #f8fafc; }
-.cm-chip--strong { border-color: #0f766e; background: #ccfbf1; font-weight: 600; }
+.cm-chip { border: 1px solid #cbd5e1; border-radius: 999px; padding: 2px 10px; background: #f8fafc;color:#0f172a;}
+.cm-chip--strong { border-color: #0f766e; background: #ccfbf1; font-weight: 600;color:#0f172a;}
 .cm-body { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
-.cm-graph { width: min(340px, 100%); height: auto; background: #f8fafc; border-radius: 12px; }
+.cm-graph { width: min(340px, 100%); height: auto; background: #f8fafc; border-radius: 12px;color:#0f172a;}
 .cm-graph line { stroke: #94a3b8; stroke-width: 1.6; }
 .cm-graph text { font-size: 11px; fill: #475569; }
 .cm-arrowhead { fill: #94a3b8; }
@@ -22,7 +22,7 @@
 .cm-dist { text-anchor: middle; font-size: 11px !important; }
 .cm-table { border-collapse: collapse; min-width: 200px; flex: 1; }
 .cm-table th, .cm-table td { border-bottom: 1px solid #e2e8f0; padding: 4px 8px; text-align: left; }
-.cm-row--current { background: #fef3c7; }
+.cm-row--current { background: #fef3c7;color:#0f172a;}
 .cm-relax, .cm-answer { margin: 0; }
 .cm-answer { font-weight: 700; color: #15803d; }
 @media (max-width: 480px) { .cm-body { flex-direction: column; } }

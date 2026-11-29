@@ -50,10 +50,10 @@ export default function MergeKSortedListsScene({ step }) {
       .mk-label{min-width:26px;font-size:12px;font-weight:700;color:var(--text-muted)}
       .mk-cell{display:inline-flex;flex-direction:column;align-items:center;min-width:28px;padding:4px 6px;border:1px solid var(--border);border-radius:5px;background:#f3f4f6;color:#111827;font-weight:700;font-size:13px}
       .mk-cell--consumed{opacity:.4}
-      .mk-cell--head{border:2px solid #d97706;background:#fef3c7}
-      .mk-cell--popped{background:#fca5a5;border-color:#dc2626}
-      .mk-cell--pushed{background:#bfdbfe;border-color:#2563eb}
-      .mk-cell--dummy{background:#e5e7eb;font-style:italic;font-weight:500}
+      .mk-cell--head{border:2px solid #d97706;background:#fef3c7;color:#0f172a;}
+      .mk-cell--popped{background:#fca5a5;border-color:#dc2626;color:#0f172a;}
+      .mk-cell--pushed{background:#bfdbfe;border-color:#2563eb;color:#0f172a;}
+      .mk-cell--dummy{background:#e5e7eb;font-style:italic;font-weight:500;color:#0f172a;}
       .mk-cell--out{background:#dcfce7;border-color:#16a34a;color:#166534}
       .mk-cell--new{border-width:2px}
       .mk-tag{font-size:9px;font-weight:600;color:#b45309}

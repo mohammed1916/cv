@@ -49,10 +49,10 @@ export default function MaximalRectangleScene({ run, step }) {
       .mrs-heights{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
       .mrs-height{min-width:36px;padding:6px 4px;border-radius:6px;display:flex;flex-direction:column;align-items:center;border:1px solid var(--border);background:var(--surface2);font-size:12px}
       .mrs-height span{font-size:10px;color:var(--text-muted)}
-      .mrs-height--stack{border:2px solid #7c3aed;background:#ede9fe}
-      .mrs-height--span{background:#bae6fd}
+      .mrs-height--stack{border:2px solid #7c3aed;background:#ede9fe;color:#0f172a;}
+      .mrs-height--span{background:#bae6fd;color:#0f172a;}
       .mrs-height--popped{border:2px solid #dc2626}
-      .mrs-height--reading{background:#fde68a}
+      .mrs-height--reading{background:#fde68a;color:#0f172a;}
       .mrs-legend{font-size:11px;color:var(--text-muted);margin:6px 0 0}
       .mrs-summary{margin:0;font-size:13px}
       .mrs-message{margin:0;padding:8px 10px;border-radius:6px;border:1px solid #0891b2;font-size:12px}

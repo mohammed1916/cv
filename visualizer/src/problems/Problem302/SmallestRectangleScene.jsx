@@ -6,7 +6,7 @@ const style = `
   .sr-px{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;font-size:12px;font-weight:700;color:var(--text-muted,#6b7280);background:var(--surface,#fff)}
   .sr-px--black{background:#e5e7eb;color:#111827}
   .sr-px--inside{outline:2px solid #22c55e;outline-offset:-2px}
-  .sr-px--probe{background:#fde68a}
+  .sr-px--probe{background:#fde68a; color:#0f172a; }
   .sr-px--origin{box-shadow:inset 0 0 0 3px #2563eb}
   .sr-legend{font-size:12px;color:var(--text-muted,#6b7280)}
   .sr-bounds{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}

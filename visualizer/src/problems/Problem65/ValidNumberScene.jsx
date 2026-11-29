@@ -49,13 +49,13 @@ export default function ValidNumberScene({ run, step }) {
       .vn-empty{font-size:12px;color:var(--text-muted);font-style:italic}
       .vn-flags{display:flex;flex-wrap:wrap;gap:8px}
       .vn-flag{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:92px;padding:8px 10px;border-radius:8px;border:2px solid var(--border);background:var(--surface2)}
-      .vn-flag--on{background:#dcfce7;border-color:#16a34a}
+      .vn-flag--on{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
       .vn-flag b{font:700 11px monospace;color:var(--text-muted)}
       .vn-flag span{font-weight:800;font-size:13px;color:var(--text-muted)}
       .vn-flag--on span{color:#15803d}
-      .vn-verdict{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:8px;border:2px solid #8b5cf6;background:#faf5ff;font-size:13px}
-      .vn-verdict--ok{border-color:#16a34a;background:#f0fdf4}
-      .vn-verdict--bad{border-color:#dc2626;background:#fef2f2}
+      .vn-verdict{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:8px;border:2px solid #8b5cf6;background:#faf5ff;font-size:13px;color:#0f172a;}
+      .vn-verdict--ok{border-color:#16a34a;background:#f0fdf4;color:#0f172a;}
+      .vn-verdict--bad{border-color:#dc2626;background:#fef2f2;color:#0f172a;}
       .vn-verdict small{color:var(--text-muted)}
     `}</style>
   </div>

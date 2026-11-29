@@ -42,8 +42,7 @@
 
 .rt-tile--inside {
   border-color: #0e7490;
-  background: #cffafe;
-}
+  background: #cffafe;color:#0f172a;}
 
 .rt-tile--now {
   outline: 3px solid #f59e0b;

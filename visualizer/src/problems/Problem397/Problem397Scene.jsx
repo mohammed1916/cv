@@ -45,12 +45,12 @@ export default function Problem397Scene({ run, step }) {
       .ir-current strong{font-size:24px}
       .ir-bits{display:flex;gap:2px;flex-wrap:wrap;font:700 12px monospace}
       .ir-bits b{min-width:14px;text-align:center;border-radius:3px;background:#f3f4f6;color:#111827}
-      .ir-bits b.ir-bit--low{background:#fbbf24}
+      .ir-bits b.ir-bit--low{background:#fbbf24;color:#0f172a;}
       .ir-mod{font-size:12px}
       .ir-decision{padding:8px;border-radius:6px;background:#dbeafe;color:#111827;font-weight:600;font-size:13px}
       .ir-options{display:flex;gap:6px;margin-top:6px;font:12px monospace}
       .ir-option{padding:4px 8px;border-radius:4px;border:1px solid var(--border)}
-      .ir-option--chosen{background:#dcfce7;border:2px solid #22c55e}
+      .ir-option--chosen{background:#dcfce7;border:2px solid #22c55e;color:#0f172a;}
       .ir-counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
       .ir-counters div{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:6px;border:1px solid var(--border);font-size:12px}
       .ir-counters strong{font-size:18px}

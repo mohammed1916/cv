@@ -46,7 +46,7 @@ export default function CoinChangeScene({ run, step }) {
       .cc-cell strong{font:700 13px monospace}
       .cc-cell--current{border:2px solid #0ea5e9;background:#dbeafe;color:#0f172a}
       .cc-cell--read{border:2px dashed #a855f7}
-      .cc-cell--written{background:#bbf7d0;border-color:#16a34a}
+      .cc-cell--written{background:#bbf7d0;border-color:#16a34a;color:#0f172a;}
       .cc-state{display:flex;flex-wrap:wrap;gap:12px;padding:8px;border-radius:4px;background:var(--surface)}
       .cc-empty{color:var(--text-muted);font-style:italic}
     `}</style>

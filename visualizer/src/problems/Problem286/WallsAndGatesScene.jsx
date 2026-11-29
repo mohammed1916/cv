@@ -28,7 +28,7 @@ export default function WallsAndGatesScene({ step }) {
       .wg-legend{margin:0;display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
       .wg-chip{padding:2px 8px;border-radius:999px;border:1px solid var(--border)}
       .wg-chip--wall{background:#1f2937;color:#f9fafb}
-      .wg-chip--gate{background:#fde68a}
+      .wg-chip--gate{background:#fde68a;color:#0f172a;}
       .wg-grid{display:flex;flex-direction:column;gap:4px;align-items:center;overflow-x:auto}
       .wg-row{display:flex;gap:4px}
       .wg-cell{width:46px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--border);font-weight:700;font-size:13px;background:var(--surface)}

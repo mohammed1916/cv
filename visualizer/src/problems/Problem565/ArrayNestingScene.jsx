@@ -43,15 +43,15 @@ export default function ArrayNestingScene({ run, step }) {
       .nest-cell{border:1px solid var(--border,#d1d5db);border-radius:6px;padding:4px;text-align:center;font-size:11px;background:var(--surface2,#fff)}
       .nest-cell strong{display:block;font-size:16px}
       .nest-cell small,.nest-cell em{display:block;color:var(--text-muted,#6b7280);font-style:normal}
-      .nest-cell--visited{background:#dcfce7;border-color:#22c55e}
+      .nest-cell--visited{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
       .nest-cell--path{box-shadow:inset 0 -4px 0 #38bdf8}
       .nest-cell--start{border:2px solid #7c3aed}
-      .nest-cell--curr{border:2px solid #f59e0b;background:#fef3c7}
+      .nest-cell--curr{border:2px solid #f59e0b;background:#fef3c7;color:#0f172a;}
       .nest-chain{display:flex;gap:6px;flex-wrap:wrap;min-height:30px;align-items:center;font-size:13px}
       .nest-link{padding:4px 8px;border-radius:4px;background:#e0f2fe;color:#0c4a6e;font-weight:700}
-      .nest-next{padding:4px 8px;border-radius:4px;background:#fef3c7;font-weight:700}
+      .nest-next{padding:4px 8px;border-radius:4px;background:#fef3c7;font-weight:700;color:#0f172a;}
       .nest-cycle{padding:4px 8px;border-radius:4px;border:1px solid #cbd5e1}
-      .nest-cycle--best{border:2px solid #16a34a;background:#dcfce7;font-weight:700}
+      .nest-cycle--best{border:2px solid #16a34a;background:#dcfce7;font-weight:700;color:#0f172a;}
       .nest-empty{color:var(--text-muted,#6b7280);font-size:12px}
     `}</style>
   </div>

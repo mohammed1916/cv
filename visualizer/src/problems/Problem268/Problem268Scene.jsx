@@ -29,9 +29,9 @@ export default function Problem268Scene({ run, step }) {
       .p268-scene h4{margin:0 0 6px;font-size:12px}
       .p268-line{display:flex;flex-wrap:wrap;gap:4px}
       .p268-cell{min-width:30px;padding:5px 6px;text-align:center;border:1px solid var(--border);border-radius:4px;font-family:monospace;font-size:12px}
-      .p268-cell--added{background:#dcfce7;border-color:#22c55e;font-weight:700}
-      .p268-cell--current{background:#fbbf24;border-color:#d97706;font-weight:700}
-      .p268-cell--missing{background:#fecaca;border:2px solid #dc2626;font-weight:700}
+      .p268-cell--added{background:#dcfce7;border-color:#22c55e;font-weight:700;color:#0f172a;}
+      .p268-cell--current{background:#fbbf24;border-color:#d97706;font-weight:700;color:#0f172a;}
+      .p268-cell--missing{background:#fecaca;border:2px solid #dc2626;font-weight:700;color:#0f172a;}
       .p268-sums{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}
       .p268-empty{color:var(--text-muted);font-size:12px}
     `}</style>

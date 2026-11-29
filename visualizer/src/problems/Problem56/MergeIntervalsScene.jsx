@@ -46,7 +46,7 @@ export default function MergeIntervalsScene({ run, step }) {
       .mi-bar--done{opacity:.55}
       .mi-bar--current{background:#fde68a;border-color:#b45309;color:#78350f;box-shadow:0 0 0 2px #fbbf24}
       .mi-bar--merged{background:#dcfce7;border-color:#16a34a;color:#14532d}
-      .mi-bar--changed{background:#86efac;box-shadow:0 0 0 2px #22c55e}
+      .mi-bar--changed{background:#86efac;box-shadow:0 0 0 2px #22c55e;color:#0f172a;}
       .mi-empty{font-size:12px;color:var(--text-muted)}
       .mi-note{margin:0;font-size:13px}
     `}</style>

@@ -41,11 +41,11 @@ export default function ArithmeticSlicesScene({ run, step }) {
       .as-cell{display:flex;flex-direction:column;align-items:center;min-width:48px;padding:6px 8px;border:2px solid var(--border);border-radius:6px;background:var(--surface2)}
       .as-cell small{font-size:10px;color:var(--text-muted)}
       .as-cell strong{font-size:14px}
-      .as-cell--triple{border-color:#f59e0b;background:#fef3c7}
-      .as-cell--current{border-color:#6366f1;background:#c7d2fe}
+      .as-cell--triple{border-color:#f59e0b;background:#fef3c7;color:#0f172a;}
+      .as-cell--current{border-color:#6366f1;background:#c7d2fe;color:#0f172a;}
       .as-dp{min-width:40px;padding:6px;border:2px solid var(--border);border-radius:4px;text-align:center;font-weight:700;background:var(--surface2)}
       .as-dp--current{border-color:#f59e0b}
-      .as-dp--changed{background:#86efac}
+      .as-dp--changed{background:#86efac;color:#0f172a;}
       .as-verdict{margin:0;padding:6px 10px;border-radius:4px;font-size:12px;font-weight:600}
       .as-verdict--yes{background:#f0fdf4;color:#065f46;border:1px solid #10b981}
       .as-verdict--no{background:var(--surface2);color:var(--text-muted);border:1px solid var(--border)}

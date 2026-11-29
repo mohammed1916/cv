@@ -36,14 +36,14 @@ export default function ValidSudokuScene({ run, step }) {
     </p>
     <style>{`
       .vsd-scene{display:flex;flex-direction:column;gap:10px}
-      .vsd-board{display:inline-flex;flex-direction:column;align-self:center;border:2px solid #374151;background:#fff}
+      .vsd-board{display:inline-flex;flex-direction:column;align-self:center;border:2px solid #374151;background:#fff;color:#0f172a;}
       .vsd-row{display:flex}
       .vsd-cell{display:flex;align-items:center;justify-content:center;width:30px;height:30px;box-sizing:border-box;border:1px solid #d1d5db;font-size:13px;font-weight:600;color:#111827;background:#fff}
       .vsd-cell--edge-right{border-right:2px solid #374151}
       .vsd-cell--edge-bottom{border-bottom:2px solid #374151}
-      .vsd-cell--unit{background:#eff6ff}
-      .vsd-cell--recorded{background:#e0f2fe}
-      .vsd-cell--current{background:#fbbf24;outline:2px solid #b45309;z-index:1}
+      .vsd-cell--unit{background:#eff6ff;color:#0f172a;}
+      .vsd-cell--recorded{background:#e0f2fe;color:#0f172a;}
+      .vsd-cell--current{background:#fbbf24;outline:2px solid #b45309;z-index:1;color:#0f172a;}
       .vsd-cell--conflict{background:#fecaca;color:#991b1b;outline:2px solid #dc2626}
       .vsd-units{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin:0;font-size:12px}
       .vsd-units div{padding:6px;border:1px solid var(--border,#d1d5db);border-radius:6px}

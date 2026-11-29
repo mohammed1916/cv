@@ -47,15 +47,15 @@ export default function PermutationInStringScene({ run, step }) {
       .perm-cell{min-width:34px;text-align:center;padding:4px 6px;border:1px solid var(--border,#d1d5db);border-radius:6px;background:var(--surface2,#fff)}
       .perm-cell small{display:block;font-size:10px;color:var(--text-muted,#6b7280)}
       .perm-cell strong{font-size:16px}
-      .perm-cell--window{background:#dbeafe;border-color:#3b82f6}
-      .perm-cell--enter{border:2px solid #16a34a;background:#dcfce7}
-      .perm-cell--leave{border:2px dashed #dc2626;background:#fee2e2}
-      .perm-cell--match{background:#86efac;border-color:#15803d}
+      .perm-cell--window{background:#dbeafe;border-color:#3b82f6;color:#0f172a;}
+      .perm-cell--enter{border:2px solid #16a34a;background:#dcfce7;color:#0f172a;}
+      .perm-cell--leave{border:2px dashed #dc2626;background:#fee2e2;color:#0f172a;}
+      .perm-cell--match{background:#86efac;border-color:#15803d;color:#0f172a;}
       .perm-note,.perm-status{margin:6px 0 0;font-size:12px}
       .perm-counts{border-collapse:collapse;font-size:12px}
       .perm-counts th,.perm-counts td{border:1px solid var(--border,#d1d5db);padding:3px 6px;text-align:center;min-width:24px}
-      .perm-diff{background:#fef3c7;font-weight:700}
-      .perm-same{background:#dcfce7}
+      .perm-diff{background:#fef3c7;font-weight:700;color:#0f172a;}
+      .perm-same{background:#dcfce7;color:#0f172a;}
     `}</style>
   </div>
 }

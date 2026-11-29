@@ -55,7 +55,7 @@ export default function SplitBoundScene({ run, step }) {
       .sb-stick{display:block;width:14px;border-radius:3px;background:#64748b}
       .sb-index{font-size:10px;color:var(--text-muted)}
       .sb-axis{position:relative;height:46px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);margin-top:18px}
-      .sb-range{position:absolute;top:14px;height:12px;border-radius:6px;background:#bae6fd}
+      .sb-range{position:absolute;top:14px;height:12px;border-radius:6px;background:#bae6fd;color:#0f172a;}
       .sb-marker{position:absolute;top:-16px;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap}
       .sb-marker--lo{color:#047857}
       .sb-marker--hi{color:#b45309;top:34px}

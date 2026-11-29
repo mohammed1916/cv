@@ -51,9 +51,9 @@ export default function MultilevelListScene({ step }) {
       .ml-line{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
       .ml-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:2px 0}
       .ml-node{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;border-radius:6px;border:1px solid #cbd5e1;background:var(--surface2);font-weight:700;font-size:13px}
-      .ml-node--current{background:#dbeafe;border-color:#2563eb}
-      .ml-node--saved{background:#fef3c7;border-color:#d97706}
-      .ml-node--flat{background:#dcfce7;border-color:#16a34a}
+      .ml-node--current{background:#dbeafe;border-color:#2563eb;color:#0f172a;}
+      .ml-node--saved{background:#fef3c7;border-color:#d97706;color:#0f172a;}
+      .ml-node--flat{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
       .ml-label{font-size:10px;color:var(--text-muted)}
       .ml-child{margin-top:4px;padding:6px;border-left:2px dashed #94a3b8;font-size:11px;color:var(--text-muted)}
       .ml-order{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;padding:6px;border-radius:4px;background:var(--surface)}

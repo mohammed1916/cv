@@ -46,9 +46,9 @@ export default function CombineTwoTablesScene({ run, step }) {
       .ct-table{width:100%;border-collapse:collapse;font-size:12px}
       .ct-table th,.ct-table td{border:1px solid var(--border);padding:4px 6px;text-align:left}
       .ct-table th{background:var(--surface);font-weight:700}
-      .ct-table tr.is-current td{background:#fde68a;font-weight:700}
-      .ct-table tr.is-matched td{background:#dbeafe}
-      .ct-table tr.is-new td{background:#dcfce7}
+      .ct-table tr.is-current td{background:#fde68a;font-weight:700;color:#0f172a;}
+      .ct-table tr.is-matched td{background:#dbeafe;color:#0f172a;}
+      .ct-table tr.is-new td{background:#dcfce7;color:#0f172a;}
       .ct-table td.is-null{color:#b45309;font-style:italic}
       .ct-empty{color:var(--text-muted);font-size:12px}
     `}</style>

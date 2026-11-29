@@ -34,7 +34,7 @@ export default function MaximumGapScene({ run, step }) {
       .mg-facts{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
       .mg-facts span{padding:3px 8px;border:1px solid var(--border);border-radius:4px}
       .mg-values{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
-      .mg-value{padding:3px 7px;border:1px solid #fca5a5;border-radius:4px;background:#fef2f2}
+      .mg-value{padding:3px 7px;border:1px solid #fca5a5;border-radius:4px;background:#fef2f2;color:#0f172a;}
       .mg-value--current{background:#f87171;color:#fff;font-weight:700}
       .mg-status{margin:0;font-size:13px}
     `}</style>

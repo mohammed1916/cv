@@ -41,14 +41,14 @@ export default function FilePathTreeScene({ run, step }) {
       .fpt-tree{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
       .fpt-node{padding:6px 10px;border:1px solid var(--border);border-radius:4px;font-size:12px;background:var(--surface2)}
       .fpt-node--file{border-style:dashed}
-      .fpt-node--current{background:#fed7aa;border:2px solid #f59e0b}
+      .fpt-node--current{background:#fed7aa;border:2px solid #f59e0b;color:#0f172a;}
       .fpt-kind{font-size:10px;text-transform:uppercase;color:var(--text-muted);margin-right:4px}
       .fpt-note{color:#92400e;font-weight:600}
       .fpt-depths{display:flex;gap:6px;flex-wrap:wrap}
       .fpt-depth{padding:6px 10px;border-radius:4px;border:1px solid #10b981;background:#f0fdf4;color:#047857;font-size:12px}
-      .fpt-depth--changed{border:2px solid #047857;background:#bbf7d0}
+      .fpt-depth--changed{border:2px solid #047857;background:#bbf7d0;color:#0f172a;}
       .fpt-best{padding:8px 12px;border-radius:4px;background:var(--surface);font-weight:700;font-size:13px}
-      .fpt-best--new{background:#dcfce7;border:2px solid #10b981}
+      .fpt-best--new{background:#dcfce7;border:2px solid #10b981;color:#0f172a;}
     `}</style>
   </div>
 }

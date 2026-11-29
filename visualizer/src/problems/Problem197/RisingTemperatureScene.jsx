@@ -35,9 +35,9 @@ export default function RisingTemperatureScene({ run, step }) {
       .rt-days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
       .rt-day{display:grid;grid-template-columns:110px 56px 1fr;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px}
       .rt-day--unindexed{border-style:dashed;opacity:.8}
-      .rt-day--prior{background:#eef2ff}
+      .rt-day--prior{background:#eef2ff;color:#0f172a;}
       .rt-day--current{outline:2px solid #6366f1}
-      .rt-day--hit{border-color:#22c55e;background:#f0fdf4}
+      .rt-day--hit{border-color:#22c55e;background:#f0fdf4;color:#0f172a;}
       .rt-tag{font-size:11px;color:var(--text-muted)}
       .rt-note{font-size:12px;color:var(--text-muted);margin:6px 0 0}
       .rt-chips{display:flex;flex-wrap:wrap;gap:4px}

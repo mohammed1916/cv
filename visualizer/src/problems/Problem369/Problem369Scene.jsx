@@ -31,10 +31,10 @@ export default function Problem369Scene({ step }) {
       .p369-arrow{color:var(--text-muted);padding-bottom:12px}
       .p369-node{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;font-weight:700}
       .p369-node--sentinel{border-style:dashed;color:var(--text-muted)}
-      .p369-node--new{background:#bbf7d0;border-color:#16a34a}
-      .p369-node--anchor{background:#fde68a;border-color:#b45309}
+      .p369-node--new{background:#bbf7d0;border-color:#16a34a;color:#0f172a;}
+      .p369-node--anchor{background:#fde68a;border-color:#b45309;color:#0f172a;}
       .p369-node--cursor{outline:2px solid #0ea5e9}
-      .p369-node--zero{background:#e0f2fe;border-color:#0ea5e9}
+      .p369-node--zero{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
       .p369-tag{font-size:11px;color:#b45309;min-height:14px}
       .p369-null{font-size:12px;color:var(--text-muted);padding-bottom:12px}
       .p369-result{margin:0;font-weight:700}

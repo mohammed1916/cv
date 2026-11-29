@@ -131,12 +131,12 @@
   background: currentColor;
 }
 
-.hr-bar.hr-hen-0 { background: #7dd3fc; }
-.hr-bar.hr-hen-1 { background: #fdba74; }
-.hr-bar.hr-hen-2 { background: #c4b5fd; }
-.hr-bar.hr-hen-3 { background: #5eead4; }
-.hr-bar.hr-hen-4 { background: #f9a8d4; }
-.hr-bar.hr-hen-5 { background: #fde047; }
+.hr-bar.hr-hen-0 { background: #7dd3fc;color:#0f172a;}
+.hr-bar.hr-hen-1 { background: #fdba74;color:#0f172a;}
+.hr-bar.hr-hen-2 { background: #c4b5fd;color:#0f172a;}
+.hr-bar.hr-hen-3 { background: #5eead4;color:#0f172a;}
+.hr-bar.hr-hen-4 { background: #f9a8d4;color:#0f172a;}
+.hr-bar.hr-hen-5 { background: #fde047;color:#0f172a;}
 
 /* Time search strip. */
 .hr-search__track {
@@ -151,8 +151,7 @@
   top: 0;
   bottom: 0;
   background: #7dd3fc;
-  border-radius: 6px;
-}
+  border-radius: 6px;color:#0f172a;}
 
 .hr-search__mid {
   position: absolute;

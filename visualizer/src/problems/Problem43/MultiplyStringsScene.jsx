@@ -39,11 +39,11 @@ export default function MultiplyStringsScene({ run, step }) {
       .ms-scene h4{margin:0 0 6px;font-size:12px}
       .ms-row{display:flex;gap:4px;flex-wrap:wrap}
       .ms-digit{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-weight:700}
-      .ms-digit--current{background:#fbbf24;border-color:#b45309}
+      .ms-digit--current{background:#fbbf24;border-color:#b45309;color:#0f172a;}
       .ms-cell{min-width:34px;padding:6px;border:1px solid var(--border);border-radius:6px;text-align:center;display:flex;flex-direction:column;align-items:center}
       .ms-cell small{font-size:10px;color:var(--text-muted)}
-      .ms-cell--tens{background:#dbeafe;border-color:#0ea5e9}
-      .ms-cell--ones{background:#dcfce7;border-color:#22c55e}
+      .ms-cell--tens{background:#dbeafe;border-color:#0ea5e9;color:#0f172a;}
+      .ms-cell--ones{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
       .ms-text{margin:6px 0 0;font-size:12px}
       .ms-answer{font-size:18px;font-weight:700;word-break:break-all}
     `}</style>

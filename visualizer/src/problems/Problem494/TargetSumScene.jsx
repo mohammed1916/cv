@@ -38,10 +38,10 @@ export default function TargetSumScene({ run, step }) {
       .ts-cell{min-width:44px;padding:6px;border:1px solid var(--border);border-radius:6px;text-align:center;background:var(--surface2)}
       .ts-cell small{display:block;font-weight:800;font-size:14px;color:var(--text-muted)}
       .ts-cell strong{font-family:monospace;font-size:13px}
-      .ts-cell--plus{background:#dcfce7;border-color:#22c55e}
-      .ts-cell--minus{background:#fee2e2;border-color:#ef4444}
+      .ts-cell--plus{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .ts-cell--minus{background:#fee2e2;border-color:#ef4444;color:#0f172a;}
       .ts-cell--current{outline:3px solid #ec4899}
-      .ts-total{display:flex;gap:10px;align-items:baseline;padding:10px;border-radius:6px;background:#fce7f3;border:1px solid #ec4899;font-size:12px}
+      .ts-total{display:flex;gap:10px;align-items:baseline;padding:10px;border-radius:6px;background:#fce7f3;border:1px solid #ec4899;font-size:12px;color:#0f172a;}
       .ts-total span{font-family:monospace;font-size:18px;font-weight:700;color:#831843}
       .ts-total em{font-style:normal;color:#831843}
       .ts-hits{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}

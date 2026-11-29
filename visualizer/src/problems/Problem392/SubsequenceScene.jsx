@@ -32,10 +32,10 @@ export default function SubsequenceScene({ run, step }) {
       .ss-row{display:flex;gap:4px;flex-wrap:wrap;padding:6px;border-radius:4px;background:var(--surface2);min-height:34px}
       .ss-char{padding:6px 9px;border-radius:4px;border:1px solid var(--border);background:var(--surface);font-size:13px}
       .ss-char--matched{background:#dcfce7;border:1px solid #10b981;color:#047857}
-      .ss-char--next{border:2px solid #0284c7;background:#dbeafe}
+      .ss-char--next{border:2px solid #0284c7;background:#dbeafe;color:#0f172a;}
       .ss-char--scanned{opacity:0.55}
-      .ss-char--current{border:2px solid #f59e0b;background:#fef3c7}
-      .ss-char--hit{background:#86efac}
+      .ss-char--current{border:2px solid #f59e0b;background:#fef3c7;color:#0f172a;}
+      .ss-char--hit{background:#86efac;color:#0f172a;}
       .ss-verdict{padding:8px;border-radius:4px;background:var(--surface);font-weight:700;font-size:13px}
       .ss-empty,.ss-note{font-size:12px;color:var(--text-muted);margin:0}
     `}</style>

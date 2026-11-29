@@ -35,10 +35,10 @@ export default function Problem370Scene({ run, step }) {
       .p370-slot{display:flex;flex-direction:column;align-items:center;min-width:40px}
       .p370-cell{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:monospace;transition:background .2s}
       .p370-cell strong{font-size:13px}
-      .p370-cell--mark{background:#fde68a;border-color:#b45309}
+      .p370-cell--mark{background:#fde68a;border-color:#b45309;color:#0f172a;}
       .p370-cell--update{outline:2px solid #0ea5e9}
-      .p370-cell--cursor{background:#fbcfe8;border-color:#be185d}
-      .p370-cell--done{background:#dcfce7;border-color:#16a34a}
+      .p370-cell--cursor{background:#fbcfe8;border-color:#be185d;color:#0f172a;}
+      .p370-cell--done{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
       .p370-cell--empty{color:var(--text-muted);border-style:dashed}
       .p370-index{font-size:11px;color:var(--text-muted);margin-top:3px}
       .p370-note{margin:0;font-size:13px}

@@ -72,7 +72,7 @@ export default function CourseScheduleScene({ run, step }) {
       .cs-step{padding:4px 9px;border-radius:4px;background:#dbeafe;border:1px solid #2563eb;color:#1e40af;font-weight:700}
       .cs-done{padding:4px 9px;border-radius:4px;background:#dcfce7;border:1px solid #16a34a;color:#14532d;font-weight:700}
       .cs-edge{padding:3px 8px;border-radius:4px;border:1px solid var(--border);font-size:12px}
-      .cs-edge--now{background:#fef3c7;border-color:#f59e0b;font-weight:700}
+      .cs-edge--now{background:#fef3c7;border-color:#f59e0b;font-weight:700;color:#0f172a;}
       .cs-empty{font-size:12px;color:var(--text-muted)}
       .cs-result{margin:0;padding:8px;border-radius:6px;font-weight:700;font-size:13px}
       .cs-result--yes{background:#dcfce7;color:#14532d}

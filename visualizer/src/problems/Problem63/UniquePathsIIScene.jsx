@@ -60,10 +60,10 @@ export default function UniquePathsIIScene({ run, step }) {
       .upii-scene h4{margin:0 0 6px;font-size:12px}
       .upii-boards{display:flex;flex-wrap:wrap;gap:16px}
       .upii-scene .grid-board__cell.is-blocked{background:#374151;color:#f9fafb}
-      .upii-scene .grid-board__cell.is-current{background:#dbeafe;border:2px solid #2563eb;font-weight:700}
-      .upii-scene .grid-board__cell.is-above{background:#fde68a}
-      .upii-scene .grid-board__cell.is-left{background:#bbf7d0}
-      .upii-scene .grid-board__cell.is-result{background:#86efac;font-weight:700}
+      .upii-scene .grid-board__cell.is-current{background:#dbeafe;border:2px solid #2563eb;font-weight:700;color:#0f172a;}
+      .upii-scene .grid-board__cell.is-above{background:#fde68a;color:#0f172a;}
+      .upii-scene .grid-board__cell.is-left{background:#bbf7d0;color:#0f172a;}
+      .upii-scene .grid-board__cell.is-result{background:#86efac;font-weight:700;color:#0f172a;}
       .upii-sum{margin:0;font-weight:700}
       .upii-legend{margin:0;font-size:12px;color:var(--text-muted)}
     `}</style>

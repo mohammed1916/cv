@@ -39,7 +39,7 @@ export default function BitRangeScene({ run, step }) {
       .bit-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
       .bit-metrics div{padding:6px;border:1px solid var(--border);border-radius:6px;text-align:center}
       .bit-metrics span{display:block;font-size:11px;color:var(--text-muted)}
-      .bit-metric--ok{background:#dcfce7}
+      .bit-metric--ok{background:#dcfce7;color:#0f172a;}
       .bit-text{margin:6px 0 0;font-size:12px}
     `}</style>
   </div>

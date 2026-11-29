@@ -49,7 +49,7 @@ export default function CombinationSumIIIScene({ run, step }) {
       .cs3-path,.cs3-results{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .cs3-chip{padding:5px 10px;border:1px solid #2563eb;border-radius:4px;background:#dbeafe;color:#1e3a8a;font-weight:700}
       .cs3-result{padding:5px 9px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700;font-size:13px}
-      .cs3-result--new{border:2px solid #22c55e;background:#bbf7d0}
+      .cs3-result--new{border:2px solid #22c55e;background:#bbf7d0;color:#0f172a;}
       .cs3-empty{color:var(--text-muted);font-size:12px}
       .cs3-stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:6px}
     `}</style>

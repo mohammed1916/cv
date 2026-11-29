@@ -29,18 +29,18 @@ export default function Problem211Scene({ run, step }) {
       .p211-scene h4{margin:0 0 6px;font-size:12px}
       .p211-ops{display:flex;flex-wrap:wrap;gap:4px}
       .p211-op{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-family:monospace}
-      .p211-op--current{background:#dbeafe;border-color:#3b82f6;font-weight:700}
+      .p211-op--current{background:#dbeafe;border-color:#3b82f6;font-weight:700;color:#0f172a;}
       .p211-op--done{opacity:.6}
       .p211-word{display:flex;gap:3px}
       .p211-letter{padding:4px 7px;border-radius:4px;background:#f3f4f6;color:#111827;font-family:monospace}
-      .p211-letter--now{background:#fbbf24;font-weight:700}
+      .p211-letter--now{background:#fbbf24;font-weight:700;color:#0f172a;}
       .p211-tree,.p211-tree ul{list-style:none;margin:0;padding-left:16px;border-left:1px dashed var(--border)}
       .p211-tree{padding-left:0;border-left:none}
       .p211-tree li{margin:4px 0}
       .p211-node{display:inline-block;padding:2px 7px;border:1px solid var(--text-muted);border-radius:4px;font-family:monospace;font-weight:600}
       .p211-node small{color:var(--text-muted);font-weight:400}
       .p211-node.word{border:2px solid #06b6d4}
-      .p211-node.on-path{background:#fed7aa}
+      .p211-node.on-path{background:#fed7aa;color:#0f172a;}
       .p211-node.current{background:#fbbf24;color:#000}
       .p211-node.created{background:#86efac;color:#000}
       .p211-answers{display:flex;gap:4px;flex-wrap:wrap}

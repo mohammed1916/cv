@@ -36,9 +36,9 @@ export default function ReverseKGroupScene({ run, step }) {
       .rkg-chain{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;list-style:none;margin:0;padding:0}
       .rkg-node{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
       .rkg-node strong{font-size:14px}
-      .rkg-node--walk{background:#e0e7ff;border-color:#6366f1}
+      .rkg-node--walk{background:#e0e7ff;border-color:#6366f1;color:#0f172a;}
       .rkg-node--pointed{border-color:#0ea5e9;box-shadow:inset 0 0 0 1px #0ea5e9}
-      .rkg-node--detached{border-style:dashed;border-color:#f59e0b;background:#fef3c7}
+      .rkg-node--detached{border-style:dashed;border-color:#f59e0b;background:#fef3c7;color:#0f172a;}
       .rkg-tags{display:flex;gap:2px;min-height:14px;flex-wrap:wrap;justify-content:center}
       .rkg-tags em{font-size:10px;font-style:normal;font-weight:700;color:#1e40af}
       .rkg-null{padding:6px 8px;font-size:12px;color:var(--text-muted)}

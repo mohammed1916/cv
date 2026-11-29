@@ -44,7 +44,7 @@ export default function CountAndSayScene({ run, step }) {
       .cas-run b{font-weight:800}
       .cas-run small{font-size:11px}
       .cas-run--current{background:#fbbf24;border-color:#b45309;color:#451a03;outline:2px solid #b45309}
-      .cas-next{display:block;padding:8px;border-radius:6px;background:#fff;border:1px solid var(--border,#d1d5db);font-size:12px;word-break:break-all;max-height:140px;overflow:auto}
+      .cas-next{display:block;padding:8px;border-radius:6px;background:#fff;border:1px solid var(--border,#d1d5db);font-size:12px;word-break:break-all;max-height:140px;overflow:auto;color:#0f172a;}
     `}</style>
   </div>
 }

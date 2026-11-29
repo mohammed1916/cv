@@ -43,9 +43,9 @@ export default function EncodeStringScene({ run, step }) {
       .enc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;margin-bottom:4px}
       .enc-best,.enc-cand{padding:4px 8px;border-radius:4px;background:var(--surface);font-family:monospace}
       .enc-cand{border:1px solid #94a3b8}
-      .enc-cand--kept{border:2px solid #22c55e;background:#dcfce7}
+      .enc-cand--kept{border:2px solid #22c55e;background:#dcfce7;color:#0f172a;}
       .enc-memo{display:flex;flex-wrap:wrap;gap:6px}
-      .enc-entry{padding:3px 6px;border:1px solid #a78bfa;border-radius:4px;font-family:monospace;font-size:12px;background:#f5f3ff}
+      .enc-entry{padding:3px 6px;border:1px solid #a78bfa;border-radius:4px;font-family:monospace;font-size:12px;background:#f5f3ff;color:#0f172a;}
       .enc-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

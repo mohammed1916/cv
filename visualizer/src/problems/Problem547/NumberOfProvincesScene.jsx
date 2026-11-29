@@ -50,7 +50,7 @@ export default function NumberOfProvincesScene({ run, step }) {
         .np-tile--pair{border:2px solid #0ea5e9}
         .np-matrix{display:grid;gap:4px;max-width:420px}
         .np-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;font-size:12px;font-weight:600;background:#f5f5f5;color:#111827}
-        .np-cell--link{background:#dcfce7}
+        .np-cell--link{background:#dcfce7;color:#0f172a;}
         .np-cell--hit{background:#ef4444;color:#fff;border-color:#b91c1c}
         .np-count{font-size:13px}
         .np-count b{font-variant-numeric:tabular-nums}

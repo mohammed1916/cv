@@ -32,14 +32,14 @@ export default function AllOneScene({ run, step }) {
       .ao-scene h4{margin:0 0 6px;font-size:12px}
       .ao-chain{display:flex;gap:6px;align-items:stretch;overflow-x:auto;padding:6px;border-radius:6px;background:var(--surface)}
       .ao-sentinel{display:flex;align-items:center;padding:6px 8px;border:1px dashed var(--border);border-radius:6px;font-size:11px;color:var(--text-muted);white-space:nowrap}
-      .ao-bucket{display:flex;flex-direction:column;gap:4px;min-width:90px;padding:6px 8px;border:1px solid #0ea5e9;border-radius:6px;background:#e0f2fe;font-size:12px}
-      .ao-bucket--new{border-style:dashed;background:#fef9c3;border-color:#ca8a04}
+      .ao-bucket{display:flex;flex-direction:column;gap:4px;min-width:90px;padding:6px 8px;border:1px solid #0ea5e9;border-radius:6px;background:#e0f2fe;font-size:12px;color:#0f172a;}
+      .ao-bucket--new{border-style:dashed;background:#fef9c3;border-color:#ca8a04;color:#0f172a;}
       .ao-bucket span{display:flex;gap:4px;flex-wrap:wrap}
       .ao-bucket b{padding:1px 5px;border-radius:3px;background:#fff;color:#111827}
-      .ao-key--moving{background:#fbbf24!important}
+      .ao-key--moving{background:#fbbf24!important;color:#0f172a;}
       .ao-counts{display:flex;gap:6px;flex-wrap:wrap;min-height:30px}
       .ao-count{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px}
-      .ao-count--moving{border-color:#f59e0b;background:#fef3c7;font-weight:700}
+      .ao-count--moving{border-color:#f59e0b;background:#fef3c7;font-weight:700;color:#0f172a;}
       .ao-op{font-family:monospace;font-weight:700}
       .ao-answer{margin:6px 0 0;font-size:12px;color:#15803d}
       .ao-empty{color:var(--text-muted);font-size:12px}

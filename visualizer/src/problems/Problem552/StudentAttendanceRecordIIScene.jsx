@@ -50,7 +50,7 @@ export default function StudentAttendanceRecordIIScene({ run, step }) {
       .sar-head,.sar-rowhead{font-weight:600;color:var(--text-muted);padding:4px}
       .sar-cell{padding:8px;border:1px solid var(--border);border-radius:4px;text-align:center;font-family:monospace;background:var(--surface)}
       .sar-cell--zero{color:var(--text-muted)}
-      .sar-cell--changed{background:#ede9fe;border:2px solid #7c3aed;font-weight:700}
+      .sar-cell--changed{background:#ede9fe;border:2px solid #7c3aed;font-weight:700;color:#0f172a;}
       .sar-result strong{font-size:20px;font-family:monospace}
     `}</style>
   </div>

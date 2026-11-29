@@ -67,15 +67,15 @@ export default function FrogJumpScene({ run, step }) {
       .frog-scene h4{margin:0 0 6px;font-size:12px}
       .frog-track{position:relative;height:56px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);margin:0 18px}
       .frog-stone{position:absolute;top:12px;transform:translateX(-50%);min-width:26px;padding:4px 4px;border:2px solid var(--border);border-radius:50%;text-align:center;font-size:10px;font-weight:700;background:var(--surface)}
-      .frog-stone--start{border-color:#0284c7;background:#dbeafe}
-      .frog-stone--end{border-color:#10b981;background:#d1fae5}
-      .frog-stone--target{border-color:#f59e0b;background:#fef3c7}
-      .frog-stone--current{border-color:#dc2626;background:#fee2e2;transform:translateX(-50%) scale(1.25)}
+      .frog-stone--start{border-color:#0284c7;background:#dbeafe;color:#0f172a;}
+      .frog-stone--end{border-color:#10b981;background:#d1fae5;color:#0f172a;}
+      .frog-stone--target{border-color:#f59e0b;background:#fef3c7;color:#0f172a;}
+      .frog-stone--current{border-color:#dc2626;background:#fee2e2;transform:translateX(-50%) scale(1.25);color:#0f172a;}
       .frog-note,.frog-legend{margin:6px 0 0;font-size:11px;color:var(--text-muted)}
       .frog-line{margin:0;color:var(--text)}
       .frog-states{display:flex;gap:4px;flex-wrap:wrap;min-height:30px;padding:6px;border-radius:4px;background:var(--surface)}
       .frog-state{padding:4px 8px;border:1px solid #f59e0b;border-radius:4px;background:#fef3c7;color:#92400e;font-weight:600;font-family:monospace}
-      .frog-state--new{border:2px solid #d97706;background:#fde68a}
+      .frog-state--new{border:2px solid #d97706;background:#fde68a;color:#0f172a;}
       .frog-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

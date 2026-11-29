@@ -52,15 +52,15 @@ export default function NextGreaterElementIIScene({ run, step }) {
       .ngi-scene h4{margin:0 0 6px;font-size:12px}
       .ngi-row{display:flex;gap:6px;flex-wrap:wrap;min-height:40px;align-items:stretch}
       .ngi-cell{display:flex;flex-direction:column;align-items:center;min-width:48px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px}
-      .ngi-cell--cursor{border:2px solid #0284c7;background:#dbeafe;transform:scale(1.05)}
+      .ngi-cell--cursor{border:2px solid #0284c7;background:#dbeafe;transform:scale(1.05);color:#0f172a;}
       .ngi-cell--stacked{border-color:#a78bfa}
-      .ngi-cell--resolved{border:2px solid #22c55e;background:#dcfce7}
+      .ngi-cell--resolved{border:2px solid #22c55e;background:#dcfce7;color:#0f172a;}
       .ngi-cell--result{border-color:#94a3b8}
-      .ngi-cell--filled{background:#f0fdf4;border-color:#86efac}
+      .ngi-cell--filled{background:#f0fdf4;border-color:#86efac;color:#0f172a;}
       .ngi-idx{color:var(--text-muted);font-size:10px}
       .ngi-val{font-family:monospace;font-weight:700}
       .ngi-tag{font-size:10px;color:#6d28d9;min-height:12px}
-      .ngi-chip{padding:4px 8px;border:1px solid #a78bfa;border-radius:4px;background:#f5f3ff;font-family:monospace;font-size:12px}
+      .ngi-chip{padding:4px 8px;border:1px solid #a78bfa;border-radius:4px;background:#f5f3ff;font-family:monospace;font-size:12px;color:#0f172a;}
       .ngi-chip--top{border:2px solid #7c3aed;font-weight:700}
       .ngi-empty{color:var(--text-muted);font-size:12px}
       .ngi-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}

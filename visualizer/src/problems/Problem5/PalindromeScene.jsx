@@ -44,8 +44,8 @@ export default function PalindromeScene({ run, step }) {
       .pal-char{display:flex;flex-direction:column;align-items:center;min-width:24px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;font-family:monospace}
       .pal-char b{font-size:15px}
       .pal-char i{font-style:normal;font-size:10px;color:var(--text-muted)}
-      .pal-char--best{background:#dcfce7;border-color:#22c55e}
-      .pal-char--inner{background:#e0f2fe}
+      .pal-char--best{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .pal-char--inner{background:#e0f2fe;color:#0f172a;}
       .pal-char--end{outline:2px solid #f59e0b}
       .pal-best{font-size:13px}
       .pal-best code{font-size:14px}

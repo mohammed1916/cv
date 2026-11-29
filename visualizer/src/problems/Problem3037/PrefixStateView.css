@@ -46,8 +46,7 @@
 
 .psMatched {
   background: #bbf7d0;
-  border-color: #15803d;
-}
+  border-color: #15803d;color:#0f172a;}
 
 .psNext {
   border-color: #b45309;
@@ -68,8 +67,7 @@
 
 .psBit {
   background: #e0f2fe;
-  border-color: #0284c7;
-}
+  border-color: #0284c7;color:#0f172a;}
 
 .psLast {
   box-shadow: 0 0 0 3px #facc15;

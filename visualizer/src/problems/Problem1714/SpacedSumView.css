@@ -3,8 +3,7 @@
 .spaced-sum__row { display: flex; flex-wrap: wrap; gap: 6px; }
 .spaced-sum__cell {
   min-width: 52px; padding: 6px 4px; border-radius: 8px; text-align: center;
-  border: 2px solid #cbd5e1; background: #f8fafc; display: grid; gap: 2px;
-}
+  border: 2px solid #cbd5e1; background: #f8fafc; display: grid; gap: 2px;color:#0f172a;}
 .spaced-sum__cell.is-target { border-style: dashed; border-color: #b45309; }
 .spaced-sum__cell.is-visited { background: #0f766e; color: #fff; border-color: #0f766e; }
 .spaced-sum__cell.is-current { outline: 3px solid #b45309; outline-offset: 2px; }

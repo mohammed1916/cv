@@ -33,7 +33,7 @@ export default function TenthLineScene({ run, step }) {
       .tl-lines{margin:0;padding-left:44px;display:flex;flex-direction:column;gap:3px}
       .tl-line{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border:1px solid var(--border);border-radius:5px;font-size:12px;opacity:.55}
       .tl-line--read{opacity:1}
-      .tl-line--target{border-color:#f59e0b;background:#fef3c7;font-weight:700}
+      .tl-line--target{border-color:#f59e0b;background:#fef3c7;font-weight:700;color:#0f172a;}
       .tl-line--current{outline:2px solid #0ea5e9}
       .tl-tag{font-size:11px;color:#92400e}
       .tl-note{font-size:12px;color:var(--text-muted);margin:6px 0 0}

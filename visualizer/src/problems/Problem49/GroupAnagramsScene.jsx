@@ -65,7 +65,7 @@ export default function GroupAnagramsScene({ run, step }) {
       .ga-row,.ga-groups{display:flex;flex-wrap:wrap;gap:6px}
       .ga-word{position:relative;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-weight:600;font-size:13px}
       .ga-word small{position:absolute;top:-8px;right:-4px;font-size:10px;color:var(--text-muted)}
-      .ga-word--done{background:#f8fafc}
+      .ga-word--done{background:#f8fafc;color:#0f172a;}
       .ga-word--current{border:2px solid #f59e0b;background:#fef3c7;color:#111827}
       .ga-word i{font-style:normal;color:var(--text-muted)}
       .ga-key{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font-size:12px;min-height:24px}

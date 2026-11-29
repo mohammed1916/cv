@@ -35,8 +35,8 @@ export default function EmployeesEarningMoreScene({ step }) {
       .em-scene h4{margin:0 0 6px;font-size:12px}
       .em-table{border-collapse:collapse;font-size:12px}
       .em-table th,.em-table td{border:1px solid var(--border);padding:4px 10px;text-align:left}
-      .em-row--current td{background:#fbbf24}
-      .em-row--manager td{background:#e0e7ff}
+      .em-row--current td{background:#fbbf24;color:#0f172a;}
+      .em-row--manager td{background:#e0e7ff;color:#0f172a;}
       .em-compare{font-size:13px;margin:0}
       .em-output{display:flex;gap:6px;flex-wrap:wrap;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .em-out{padding:4px 10px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700;font-size:12px}

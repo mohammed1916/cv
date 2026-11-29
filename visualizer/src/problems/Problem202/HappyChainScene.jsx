@@ -33,11 +33,11 @@ export default function HappyChainScene({ run, step }) {
       .hap-chain{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:32px}
       .hap-node{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-weight:700;font-size:13px}
       .hap-node i{font-style:normal;color:var(--text-muted);margin-left:6px}
-      .hap-node--current{background:#fef3c7;border-color:#f59e0b}
+      .hap-node--current{background:#fef3c7;border-color:#f59e0b;color:#0f172a;}
       .hap-node--repeat{background:#fee2e2;border-color:#dc2626;color:#991b1b}
       .hap-seen{display:flex;flex-wrap:wrap;gap:4px;min-height:30px;padding:6px;border-radius:4px;background:var(--surface)}
-      .hap-chip{padding:2px 7px;border-radius:999px;background:#e0e7ff;font-size:12px}
-      .hap-chip--repeat{background:#fca5a5}
+      .hap-chip{padding:2px 7px;border-radius:999px;background:#e0e7ff;font-size:12px;color:#0f172a;}
+      .hap-chip--repeat{background:#fca5a5;color:#0f172a;}
       .hap-sum{padding:6px;font-size:14px;min-height:24px}
       .hap-empty{color:var(--text-muted);font-size:12px}
       .hap-note{margin:6px 0 0;font-size:12px}

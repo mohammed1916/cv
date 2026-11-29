@@ -35,10 +35,10 @@ export default function StringCompressionScene({ run, step }) {
       .sc-cell{min-width:28px;display:flex;flex-direction:column;align-items:center;padding:3px 4px;border:2px solid var(--border);border-radius:5px;background:var(--surface)}
       .sc-cell strong{font-size:13px}
       .sc-idx{color:var(--text-muted);font-size:10px}
-      .sc-cell--run{background:#dbeafe;border-color:#60a5fa}
+      .sc-cell--run{background:#dbeafe;border-color:#60a5fa;color:#0f172a;}
       .sc-cell--read{border-color:#dc2626;border-style:dashed}
       .sc-cell--written{opacity:.7}
-      .sc-cell--out{background:#ecfdf5;border-color:#10b981}
+      .sc-cell--out{background:#ecfdf5;border-color:#10b981;color:#0f172a;}
       .sc-cell--last{border-color:#16a34a;border-width:3px}
       .sc-empty{color:var(--text-muted)}
     `}</style>

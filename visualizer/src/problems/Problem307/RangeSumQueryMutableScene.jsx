@@ -50,13 +50,13 @@ export default function RangeSumQueryMutableScene({ step }) {
       .rsm-cell small{font-size:10px;color:#475569}
       .rsm-cell b{font-size:13px}
       .rsm-cell em{font-style:normal;font-size:9px;color:#475569}
-      .rsm-cell--tree{background:#ecfeff;border-color:#06b6d4}
-      .rsm-cell--active{background:#fde68a;border-color:#b45309;outline:2px solid #b45309}
+      .rsm-cell--tree{background:#ecfeff;border-color:#06b6d4;color:#0f172a;}
+      .rsm-cell--active{background:#fde68a;border-color:#b45309;outline:2px solid #b45309;color:#0f172a;}
       .rsm-note,.rsm-message{font-size:12px;margin:6px 0 0;color:var(--text-muted)}
       .rsm-total{margin:6px 0 0;font-size:13px}
       .rsm-answers{display:flex;gap:4px;flex-wrap:wrap}
       .rsm-answer{padding:4px 8px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700}
-      .rsm-answer--new{border:2px solid #22c55e;background:#86efac}
+      .rsm-answer--new{border:2px solid #22c55e;background:#86efac;color:#0f172a;}
       .rsm-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

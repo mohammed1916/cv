@@ -47,9 +47,9 @@ export default function PermutationsIIScene({ run, step }) {
       .pii-empty{color:var(--text-muted);font-size:12px;line-height:34px}
       .pii-cell{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;font-size:13px}
       .pii-cell--copy{border-style:dashed}
-      .pii-cell--used{background:#f0fdf4;border-color:#86efac}
+      .pii-cell--used{background:#f0fdf4;border-color:#86efac;color:#0f172a;}
       .pii-cell--active{outline:3px solid #f59e0b;outline-offset:1px}
-      .pii-cell--pruned{background:#fee2e2;border-color:#f87171}
+      .pii-cell--pruned{background:#fee2e2;border-color:#f87171;color:#0f172a;}
       .pii-value{font-weight:700}
       .pii-flag{font-size:10px;color:var(--text-muted)}
       .pii-index{font-size:10px;color:var(--text-muted)}
@@ -57,7 +57,7 @@ export default function PermutationsIIScene({ run, step }) {
       .pii-note{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
       .pii-results{display:flex;gap:6px;flex-wrap:wrap;min-height:34px}
       .pii-result{padding:5px 9px;border:1px solid #86efac;border-radius:5px;background:#f0fdf4;color:#15803d;font-family:ui-monospace,monospace;font-size:12px}
-      .pii-result--new{border:2px solid #22c55e;background:#bbf7d0}
+      .pii-result--new{border:2px solid #22c55e;background:#bbf7d0;color:#0f172a;}
     `}</style>
   </div>
 }

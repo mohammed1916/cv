@@ -32,8 +32,8 @@ export default function RandomNodeScene({ run, step }) {
       .rn-node{display:inline-flex;flex-direction:column;align-items:center;min-width:44px;padding:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);font-size:12px}
       .rn-node small{font-size:10px;color:var(--text-muted)}
       .rn-node--seen{border-color:#ec4899}
-      .rn-node--visit{background:#fbcfe8;border:2px solid #db2777}
-      .rn-node--kept{background:#fde68a;border:2px solid #f59e0b}
+      .rn-node--visit{background:#fbcfe8;border:2px solid #db2777;color:#0f172a;}
+      .rn-node--kept{background:#fde68a;border:2px solid #f59e0b;color:#0f172a;}
       .rn-arrow{color:var(--text-muted);font-size:12px}
       .rn-draw,.rn-result{margin:0;font-size:12px;font-weight:600}
       .rn-result{color:#be185d}

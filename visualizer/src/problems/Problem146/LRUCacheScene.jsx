@@ -59,9 +59,9 @@ export default function LRUCacheScene({ step }) {
       .lru-scene__evicted{margin:6px 0 0;color:#b91c1c;font-weight:700}
       .lru-scene__map{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
       .lru-scene__map li{display:flex;gap:8px;align-items:center;padding:4px 8px;border:1px solid var(--border);border-radius:4px}
-      .lru-scene__map li.is-focus{border-color:#f59e0b;background:#fef3c7}
+      .lru-scene__map li.is-focus{border-color:#f59e0b;background:#fef3c7;color:#0f172a;}
       .lru-scene__outputs{display:flex;flex-wrap:wrap;gap:4px}
-      .lru-scene__out{padding:3px 8px;border:1px solid #86efac;background:#f0fdf4;border-radius:4px;font-weight:700}
+      .lru-scene__out{padding:3px 8px;border:1px solid #86efac;background:#f0fdf4;border-radius:4px;font-weight:700;color:#0f172a;}
       .lru-scene__empty{color:var(--text-muted)}
       .lru-scene__cmd b{font-family:monospace}
     `}</style>

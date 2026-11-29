@@ -45,18 +45,18 @@ export default function JumpGameScene({ run, step }) {
       .jg-arc{position:absolute;top:-14px;left:50%;height:12px;border:2px solid #0ea5e9;border-bottom:none;border-radius:12px 12px 0 0;transform:translateX(-50%)}
       .jg-cell{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:var(--surface);transition:transform .2s}
       .jg-cell strong{font-family:monospace}
-      .jg-cell--reachable{background:#e0f2fe;border-color:#0ea5e9}
-      .jg-cell--beyond{background:#f3f4f6;border-style:dashed}
-      .jg-cell--current{transform:translateY(-8px) scale(1.1);background:#fde68a;border-color:#b45309;font-weight:700}
-      .jg-cell--stuck{background:#fecaca;border-color:#dc2626}
-      .jg-cell--ok{background:#bbf7d0;border-color:#16a34a}
+      .jg-cell--reachable{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
+      .jg-cell--beyond{background:#f3f4f6;border-style:dashed;color:#0f172a;}
+      .jg-cell--current{transform:translateY(-8px) scale(1.1);background:#fde68a;border-color:#b45309;font-weight:700;color:#0f172a;}
+      .jg-cell--stuck{background:#fecaca;border-color:#dc2626;color:#0f172a;}
+      .jg-cell--ok{background:#bbf7d0;border-color:#16a34a;color:#0f172a;}
       .jg-index{font-size:11px;color:var(--text-muted);margin-top:3px}
       .jg-tag{position:absolute;bottom:-18px;font-size:11px;font-weight:700;color:#b45309}
       .jg-tag--reach{top:-18px;bottom:auto;color:#0369a1}
       .jg-legend{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0}
       .jg-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border)}
-      .jg-swatch--reachable{background:#e0f2fe;border-color:#0ea5e9}
-      .jg-swatch--current{background:#fde68a;border-color:#b45309}
+      .jg-swatch--reachable{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
+      .jg-swatch--current{background:#fde68a;border-color:#b45309;color:#0f172a;}
       .jg-note{margin:0;font-size:13px}
     `}</style>
   </div>

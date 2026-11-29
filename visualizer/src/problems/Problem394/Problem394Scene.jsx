@@ -34,9 +34,9 @@ export default function Problem394Scene({ run, step }) {
       .ds-scene h4{margin:0 0 6px;font-size:12px}
       .ds-chars{display:flex;flex-wrap:wrap;gap:4px}
       .ds-char{min-width:26px;text-align:center;padding:4px 6px;border-radius:4px;border:1px solid var(--border);font:700 13px monospace;color:#111827}
-      .ds-char--digit{background:#dbeafe}
-      .ds-char--bracket{background:#fecaca}
-      .ds-char--letter{background:#dcfce7}
+      .ds-char--digit{background:#dbeafe;color:#0f172a;}
+      .ds-char--bracket{background:#fecaca;color:#0f172a;}
+      .ds-char--letter{background:#dcfce7;color:#0f172a;}
       .ds-char--current{border:3px solid #0ea5e9}
       .ds-stack{display:flex;gap:6px;flex-wrap:wrap;min-height:44px;align-items:flex-end}
       .ds-group{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface2);font:12px monospace}

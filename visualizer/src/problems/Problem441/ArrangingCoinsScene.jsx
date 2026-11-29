@@ -27,7 +27,7 @@ export default function ArrangingCoinsScene({ run, step }) {
       .ac-stats{display:flex;gap:12px;flex-wrap:wrap}
       .ac-stair{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
       .ac-row{display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:4px}
-      .ac-row--done{background:#dbeafe}
+      .ac-row--done{background:#dbeafe;color:#0f172a;}
       .ac-row--next{border:2px dashed #94a3b8}
       .ac-row--ok{border-color:#16a34a}
       .ac-row--short{border-color:#dc2626}

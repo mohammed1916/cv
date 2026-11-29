@@ -69,10 +69,10 @@ export default function PermutationSequenceScene({ run, step }) {
       .pseq-digit small{font-size:10px;font-weight:400}
       .pseq-digit.is-chosen{background:#6366f1;color:#fff}
       .pseq-block{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);font-size:12px;min-width:120px}
-      .pseq-block.is-target{border:2px solid #6366f1;background:#eef2ff}
+      .pseq-block.is-target{border:2px solid #6366f1;background:#eef2ff;color:#0f172a;}
       .pseq-block.is-skipped{opacity:.6}
       .pseq-fact{padding:3px 6px;border-radius:4px;background:var(--surface3,#f3f4f6);font-size:12px}
-      .pseq-fact.is-current{background:#fde68a;font-weight:700}
+      .pseq-fact.is-current{background:#fde68a;font-weight:700;color:#0f172a;}
       .pseq-empty,.pseq-formula{color:var(--text-muted);font-size:12px;margin:0}
       .pseq-final{padding:8px 10px;border-radius:6px;background:#f0fdf4;color:#15803d;font-weight:700}
     `}</style>

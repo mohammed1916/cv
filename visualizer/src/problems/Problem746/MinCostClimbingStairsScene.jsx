@@ -42,9 +42,9 @@ export default function MinCostClimbingStairsScene({ run, step }) {
       .mcs-cell small{display:block;font-size:10px;color:var(--text-muted)}
       .mcs-cell b{font-size:14px}
       .mcs-cell--empty{opacity:.55;border-style:dashed}
-      .mcs-cell--set{background:#dcfce7;border-color:#22c55e}
-      .mcs-cell--current{background:#dbeafe;border:2px solid #0ea5e9}
-      .mcs-cost--used{background:#fef3c7;border-color:#f59e0b}
+      .mcs-cell--set{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .mcs-cell--current{background:#dbeafe;border:2px solid #0ea5e9;color:#0f172a;}
+      .mcs-cost--used{background:#fef3c7;border-color:#f59e0b;color:#0f172a;}
       .mcs-candidates{display:flex;flex-direction:column;gap:6px;font-size:12px}
       .mcs-candidate{padding:6px 10px;border:1px dashed var(--border);border-radius:6px;color:var(--text-muted)}
       .mcs-candidate--on{border-style:solid;border-color:#0ea5e9;color:var(--text)}

@@ -48,8 +48,8 @@ export default function SquareSidesScene({ run, step }) {
       .sq-fill--over{background:#ef4444}
       .sq-sticks{display:flex;flex-wrap:wrap;gap:6px}
       .sq-stick{padding:4px 8px;border:1px solid #94a3b8;border-radius:4px;font-family:monospace;font-size:12px}
-      .sq-stick--placed{background:#dcfce7;border-color:#22c55e}
-      .sq-stick--current{background:#fef08a;border:2px solid #eab308}
+      .sq-stick--placed{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .sq-stick--current{background:#fef08a;border:2px solid #eab308;color:#0f172a;}
       .sq-note{margin:0;font-size:12px;color:var(--text-muted)}
     `}</style>
   </div>

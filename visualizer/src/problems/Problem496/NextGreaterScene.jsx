@@ -50,8 +50,8 @@ export default function NextGreaterScene({ run, step }) {
       .ng-cell small{display:block;color:var(--text-muted);font-size:9px}
       .ng-cell strong{display:block;font-family:monospace;font-size:14px}
       .ng-cell em{display:block;min-height:12px;font-style:normal;color:#b45309;font-size:11px;font-weight:700}
-      .ng-cell--current{outline:3px solid #f59e0b;background:#fef3c7}
-      .ng-cell--stack{border-color:#1b6df5;background:#dbeafe}
+      .ng-cell--current{outline:3px solid #f59e0b;background:#fef3c7;color:#0f172a;}
+      .ng-cell--stack{border-color:#1b6df5;background:#dbeafe;color:#0f172a;}
       .ng-cell--resolved{opacity:0.7}
       .ng-stack{display:flex;flex-direction:column-reverse;gap:4px;min-height:34px;align-items:flex-start;padding:6px;border-radius:6px;background:var(--surface)}
       .ng-stack-item{padding:4px 10px;border:1px solid #1b6df5;border-radius:4px;background:#dbeafe;color:#1e3a8a;font-family:monospace;font-weight:700}
@@ -60,7 +60,7 @@ export default function NextGreaterScene({ run, step }) {
       .ng-answers{display:flex;flex-wrap:wrap;gap:6px}
       .ng-answer{display:flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-family:monospace;font-size:12px}
       .ng-answer b{color:#b45309}
-      .ng-answer--current{border-color:#f59e0b;background:#fef3c7}
+      .ng-answer--current{border-color:#f59e0b;background:#fef3c7;color:#0f172a;}
       .ng-message{margin:0;font-size:12px;color:var(--text)}
     `}</style>
   </div>

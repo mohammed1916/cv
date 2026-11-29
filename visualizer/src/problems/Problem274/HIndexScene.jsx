@@ -30,7 +30,7 @@ export default function HIndexScene({ run, step }) {
       .hi-chart{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;padding:6px 4px 2px;border-bottom:1px solid var(--border,#cbd5e1)}
       .hi-col{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:28px;padding:2px;border-radius:4px}
       .hi-col--current{outline:2px solid #f59e0b;outline-offset:1px}
-      .hi-col--stop{background:#fee2e2}
+      .hi-col--stop{background:#fee2e2;color:#0f172a;}
       .hi-plot{position:relative;width:20px;display:flex;align-items:flex-end}
       .hi-bar{width:100%;border-radius:3px 3px 0 0}
       .hi-bar--ok{background:#22c55e}

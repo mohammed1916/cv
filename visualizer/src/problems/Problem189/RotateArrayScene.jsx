@@ -45,8 +45,8 @@ export default function RotateArrayScene({ run, step }) {
       .ra-strip{display:flex;flex-wrap:wrap;gap:4px}
       .ra-cell{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:#f3f4f6;color:#111827}
       .ra-cell small{font-size:10px;color:var(--text-muted)}
-      .ra-cell--range{background:#dbeafe;border-color:#0ea5e9}
-      .ra-cell--swap{background:#fbbf24;border-color:#b45309;font-weight:700}
+      .ra-cell--range{background:#dbeafe;border-color:#0ea5e9;color:#0f172a;}
+      .ra-cell--swap{background:#fbbf24;border-color:#b45309;font-weight:700;color:#0f172a;}
       .ra-note{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
     `}</style>
   </div>

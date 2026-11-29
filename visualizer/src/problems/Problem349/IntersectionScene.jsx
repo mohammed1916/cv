@@ -36,14 +36,14 @@ export default function IntersectionScene({ run, step }) {
       .ix-chips,.ix-strip{display:flex;gap:6px;flex-wrap:wrap;min-height:34px}
       .ix-chip{padding:4px 10px;border-radius:999px;font-weight:700;border:1px solid var(--border,#d1d5db)}
       .ix-chip--set{background:#e0f2fe;color:#075985;border-color:#38bdf8}
-      .ix-chip--hit{background:#fde68a;border-color:#f59e0b}
+      .ix-chip--hit{background:#fde68a;border-color:#f59e0b;color:#0f172a;}
       .ix-chip--out{background:#dcfce7;color:#14532d;border-color:#22c55e}
       .ix-cell{display:flex;flex-direction:column;align-items:center;min-width:38px;padding:6px;border:1px solid var(--border,#d1d5db);border-radius:6px;background:var(--surface,#f9fafb)}
       .ix-cell small{font-size:10px;color:var(--text-muted,#6b7280)}
       .ix-cell--done{opacity:.55}
       .ix-cell--current{outline:3px solid #0284c7}
-      .ix-cell--hit{background:#dcfce7;border-color:#22c55e}
-      .ix-cell--miss{background:#fee2e2;border-color:#f87171}
+      .ix-cell--hit{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .ix-cell--miss{background:#fee2e2;border-color:#f87171;color:#0f172a;}
       .ix-status{margin:6px 0 0;font-size:13px}
       .ix-empty{color:var(--text-muted,#6b7280);font-size:12px}
     `}</style>

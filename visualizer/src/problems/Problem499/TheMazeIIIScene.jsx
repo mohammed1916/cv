@@ -48,7 +48,7 @@ export default function TheMazeIIIScene({ run, step }) {
       .mz-grid{display:grid;gap:3px}
       .mz-cell{min-height:34px;display:flex;align-items:center;justify-content:center;border:1px solid #f59e0b;border-radius:4px;background:#fef3c7;font-size:12px;color:#92400e}
       .mz-cell--wall{background:#1f2937;border-color:#1f2937}
-      .mz-cell--final{background:#fde68a}
+      .mz-cell--final{background:#fde68a;color:#0f172a;}
       .mz-cell--current{outline:3px solid #dc2626;outline-offset:1px}
       .mz-cell--target{outline:3px solid #2563eb;outline-offset:1px}
       .mz-stats{display:flex;flex-wrap:wrap;gap:10px;font-size:12px}

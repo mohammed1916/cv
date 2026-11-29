@@ -53,16 +53,16 @@ export default function NumberOfIslandsIIScene({ run, step }) {
       .ni2-grid{display:grid;gap:4px}
       .ni2-cell{display:flex;flex-direction:column;align-items:center;padding:4px;border:1px solid var(--border);border-radius:4px;font-size:11px;background:#f8fafc;color:#111827}
       .ni2-cell small{font-size:9px;color:#475569}
-      .ni2-cell--land{background:#bbf7d0;border-color:#16a34a}
+      .ni2-cell--land{background:#bbf7d0;border-color:#16a34a;color:#0f172a;}
       .ni2-cell--neighbor{outline:2px solid #0ea5e9}
-      .ni2-cell--active{background:#fde68a;border-color:#b45309;font-weight:700}
+      .ni2-cell--active{background:#fde68a;border-color:#b45309;font-weight:700;color:#0f172a;}
       .ni2-legend,.ni2-message{font-size:12px;margin:6px 0 0;color:var(--text-muted)}
       .ni2-ops,.ni2-answers{display:flex;gap:4px;flex-wrap:wrap}
       .ni2-op{padding:3px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px}
-      .ni2-op--done{background:#f1f5f9}
-      .ni2-op--current{background:#fde68a;font-weight:700}
+      .ni2-op--done{background:#f1f5f9;color:#0f172a;}
+      .ni2-op--current{background:#fde68a;font-weight:700;color:#0f172a;}
       .ni2-answer{padding:4px 8px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700}
-      .ni2-answer--new{border:2px solid #22c55e;background:#86efac}
+      .ni2-answer--new{border:2px solid #22c55e;background:#86efac;color:#0f172a;}
       .ni2-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

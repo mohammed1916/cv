@@ -40,12 +40,12 @@ export default function TwoHeapWindowScene({ run, step }) {
       .tw-scene h4{margin:0 0 6px;font-size:12px}
       .tw-strip{display:flex;gap:4px;flex-wrap:wrap}
       .tw-num{padding:4px 6px;border:1px solid var(--border);border-radius:4px;font:600 12px monospace;background:var(--surface2)}
-      .tw-num--in{background:#dbeafe;border-color:#2563eb}
+      .tw-num--in{background:#dbeafe;border-color:#2563eb;color:#0f172a;}
       .tw-num--now{outline:2px solid #f59e0b}
       .tw-heaps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
       .tw-cells{display:flex;gap:4px;flex-wrap:wrap;min-height:30px;padding:6px;border-radius:4px;background:var(--surface)}
       .tw-cell{padding:4px 7px;border:1px solid #2563eb;border-radius:4px;background:#eff6ff;color:#1e3a8a;font:700 12px monospace}
-      .tw-cell--top{border-width:2px;background:#dbeafe}
+      .tw-cell--top{border-width:2px;background:#dbeafe;color:#0f172a;}
       .tw-cell--stale{border:1px dashed #dc2626;background:#fee2e2;color:#991b1b;text-decoration:line-through}
       .tw-empty,.tw-message{font-size:12px;color:var(--text-muted)}
       .tw-message{margin:0}

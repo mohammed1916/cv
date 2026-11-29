@@ -43,14 +43,14 @@ export default function CombinationSumIIScene({ run, step }) {
       .cs40-scene h4{margin:0 0 6px;font-size:12px}
       .cs40-row{display:flex;gap:6px;flex-wrap:wrap;min-height:32px}
       .cs40-chip{padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-weight:700}
-      .cs40-chip--current{background:#fbbf24;border-color:#b45309}
+      .cs40-chip--current{background:#fbbf24;border-color:#b45309;color:#0f172a;}
       .cs40-chip--skipped{background:#e5e7eb;text-decoration:line-through;color:#6b7280}
       .cs40-chip small{font-weight:400}
       .cs40-meter{height:10px;border-radius:5px;background:var(--surface);overflow:hidden}
       .cs40-meter-fill{height:100%;background:#14b8a6}
       .cs40-tree{list-style:none;margin:0;padding:0;max-height:200px;overflow:auto;font-family:ui-monospace,monospace;font-size:12px}
       .cs40-node{padding:2px 4px;border-left:2px solid transparent}
-      .cs40-node--active{background:#dbeafe;border-left-color:#0ea5e9;font-weight:700}
+      .cs40-node--active{background:#dbeafe;border-left-color:#0ea5e9;font-weight:700;color:#0f172a;}
       .cs40-result{padding:4px 8px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700}
       .cs40-result--new{border:2px solid #22c55e}
       .cs40-empty{color:var(--text-muted);font-size:12px}

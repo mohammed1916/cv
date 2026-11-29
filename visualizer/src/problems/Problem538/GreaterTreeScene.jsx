@@ -75,8 +75,8 @@ export default function GreaterTreeScene({ run, step }) {
       .gt-node{position:absolute;width:${RADIUS * 2}px;height:${RADIUS * 2}px;border-radius:50%;border:2px solid var(--text-muted);background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:monospace;font-size:11px;box-sizing:border-box}
       .gt-node small{font-size:9px;color:var(--text-muted);white-space:nowrap;position:absolute;top:${RADIUS * 2 + 2}px}
       .gt-node--waiting{opacity:.75}
-      .gt-node--current{background:#fbbf24;border-color:#b45309}
-      .gt-node--done{background:#dcfce7;border-color:#16a34a}
+      .gt-node--current{background:#fbbf24;border-color:#b45309;color:#0f172a;}
+      .gt-node--done{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
       .gt-total{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2)}
       .gt-total span{font-size:11px;color:var(--text-muted)}
       .gt-total strong{font-family:monospace;font-size:22px;color:#178740}

@@ -50,13 +50,13 @@ export default function GeneMutationScene({ run, step }) {
       .gm-strip--start{border-color:#0ea5e9}
       .gm-strip--end{border-color:#16a34a}
       .gm-strip--candidate{border-color:#f59e0b}
-      .gm-base--changed{background:#fbbf24!important;font-weight:700}
+      .gm-base--changed{background:#fbbf24!important;font-weight:700;color:#0f172a;}
       .gm-bank,.gm-queue{display:flex;flex-wrap:wrap;gap:4px;min-height:26px}
       .gm-chip{padding:3px 7px;border-radius:4px;border:1px solid var(--border);font-family:monospace;font-size:11px}
-      .gm-chip--queued{background:#dbeafe;border-color:#0ea5e9}
-      .gm-chip--visited{background:#e5e7eb}
-      .gm-chip--unseen{background:#fff}
-      .gm-outcome{font-style:normal;font-size:11px;padding:2px 6px;border-radius:4px;background:#f3f4f6}
+      .gm-chip--queued{background:#dbeafe;border-color:#0ea5e9;color:#0f172a;}
+      .gm-chip--visited{background:#e5e7eb;color:#0f172a;}
+      .gm-chip--unseen{background:#fff;color:#0f172a;}
+      .gm-outcome{font-style:normal;font-size:11px;padding:2px 6px;border-radius:4px;background:#f3f4f6;color:#0f172a;}
       .gm-outcome--enqueued{background:#dcfce7;color:#166534}
       .gm-outcome--found{background:#86efac;color:#14532d;font-weight:700}
       .gm-outcome--visited,.gm-outcome--not-in-bank{background:#fee2e2;color:#991b1b}

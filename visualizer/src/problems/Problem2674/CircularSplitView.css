@@ -93,12 +93,10 @@
 }
 
 .cs-list--first {
-  background: #dcfce7;
-}
+  background: #dcfce7;color:#0f172a;}
 
 .cs-list--second {
-  background: #ede9fe;
-}
+  background: #ede9fe;color:#0f172a;}
 
 .cs-list__name {
   font-weight: 700;

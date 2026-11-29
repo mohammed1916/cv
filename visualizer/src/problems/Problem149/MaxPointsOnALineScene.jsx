@@ -79,7 +79,7 @@ export default function MaxPointsOnALineScene({ run, step }) {
       .mpl-legend,.mpl-empty{font-size:12px;color:var(--text-muted);margin:4px 0 0}
       .mpl-buckets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:12px}
       .mpl-buckets li{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border:1px solid var(--border);border-radius:4px}
-      .mpl-buckets li.is-active{border-color:#f59e0b;background:#fef3c7}
+      .mpl-buckets li.is-active{border-color:#f59e0b;background:#fef3c7;color:#0f172a;}
       .mpl-trackers{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}
     `}</style>
   </div>

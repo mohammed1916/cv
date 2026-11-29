@@ -71,7 +71,7 @@ export default function AbbreviationSearchScene({ run, step }) {
       .as-dict{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
       .as-word{display:flex;gap:10px;align-items:center;padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px}
       .as-word code{font-weight:700;min-width:70px}
-      .as-word--active{border-color:#7c3aed;background:#ede9fe}
+      .as-word--active{border-color:#7c3aed;background:#ede9fe;color:#0f172a;}
       .as-word--conflict{border-color:#dc2626;background:#fee2e2;color:#991b1b}
       .as-word--clear{border-color:#10b981}
       .as-note{margin:0;font-size:12px;color:#065f46;font-weight:600}

@@ -40,7 +40,7 @@ export default function FlipGameIIScene({ run, step }) {
       .fg2-cell--minus{background:#f3f4f6;color:#374151}
       .fg2-cell--flip{outline:3px solid #f59e0b;outline-offset:1px}
       .fg2-item{padding:4px 7px;border:1px solid var(--border);border-radius:4px;font-size:12px}
-      .fg2-item--current{border:2px solid #3b82f6;background:#dbeafe}
+      .fg2-item--current{border:2px solid #3b82f6;background:#dbeafe;color:#0f172a;}
       .fg2-memo{padding:4px 7px;border-radius:4px;font-size:12px;border:1px solid var(--border)}
       .fg2-memo--win{background:#f0fdf4;color:#15803d}
       .fg2-memo--lose{background:#fef2f2;color:#b91c1c}

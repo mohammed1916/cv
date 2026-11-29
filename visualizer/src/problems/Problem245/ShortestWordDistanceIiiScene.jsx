@@ -38,9 +38,9 @@ export default function ShortestWordDistanceIiiScene({ run, step }) {
       .swd3-strip{display:flex;flex-wrap:wrap;gap:4px}
       .swd3-cell{display:flex;flex-direction:column;align-items:center;min-width:56px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;font-size:12px}
       .swd3-cell small{color:var(--text-muted)}
-      .swd3-cell--query{border-color:#8b5cf6;background:#ede9fe}
+      .swd3-cell--query{border-color:#8b5cf6;background:#ede9fe;color:#0f172a;}
       .swd3-cell--current{outline:2px solid #111827}
-      .swd3-cell--paired{border-color:#16a34a;background:#dcfce7}
+      .swd3-cell--paired{border-color:#16a34a;background:#dcfce7;color:#0f172a;}
       .swd3-latest{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0;font-size:12px}
       .swd3-latest dt{color:var(--text-muted)}
       .swd3-latest dd{margin:0;font-weight:700}

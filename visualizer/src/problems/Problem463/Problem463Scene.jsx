@@ -60,13 +60,13 @@ export default function Problem463Scene({ run, step }) {
       .p463-legend{margin:6px 0 0;font-size:11px;color:var(--text-muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
       .p463-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border)}
       .p463-swatch--land{background:#10b981}
-      .p463-swatch--water{background:#dbeafe}
-      .p463-swatch--current{background:#fef08a;border-color:#eab308}
+      .p463-swatch--water{background:#dbeafe;color:#0f172a;}
+      .p463-swatch--current{background:#fef08a;border-color:#eab308;color:#0f172a;}
       .p463-ledger{display:flex;flex-direction:column;gap:4px;font-size:12px}
       .p463-entry{padding:4px 8px;border-radius:4px;border:1px solid #86efac;background:#f0fdf4;color:#166534}
       .p463-entry--add{border-color:#0ea5e9;background:#e0f2fe;color:#0c4a6e}
       .p463-entry--remove{border-color:#f59e0b;background:#fef3c7;color:#92400e;font-weight:600}
-      .p463-tile{padding:10px;border:1px solid #f87171;border-radius:6px;background:#fecdd3;display:flex;flex-direction:column;gap:4px;font-size:12px;max-width:220px}
+      .p463-tile{padding:10px;border:1px solid #f87171;border-radius:6px;background:#fecdd3;display:flex;flex-direction:column;gap:4px;font-size:12px;max-width:220px;color:#0f172a;}
       .p463-tile strong{font-size:22px;font-family:monospace;color:#dc2626}
     `}</style>
   </div>

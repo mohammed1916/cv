@@ -63,9 +63,9 @@ export default function LCABinaryTreeScene({ run, step }) {
         .lca-tree-scene{display:flex;flex-direction:column;gap:10px;max-width:100%}
         .lca-tree-canvas{position:relative;max-width:100%;overflow:hidden}
         .lca-tree-node{position:absolute;width:40px;height:40px;border-radius:50%;border:2px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;box-sizing:border-box}
-        .lca-tree-node.is-found{background:#dbeafe;border-color:#2563eb}
-        .lca-tree-node.is-current{background:#fef9c3;border-color:#ca8a04;box-shadow:0 0 0 3px #fde68a}
-        .lca-tree-node.is-lca{background:#dcfce7;border-color:#16a34a}
+        .lca-tree-node.is-found{background:#dbeafe;border-color:#2563eb;color:#0f172a;}
+        .lca-tree-node.is-current{background:#fef9c3;border-color:#ca8a04;box-shadow:0 0 0 3px #fde68a;color:#0f172a;}
+        .lca-tree-node.is-lca{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
         .lca-tree-tag{position:absolute;font-size:10px;padding:0 4px;border-radius:3px;color:#fff;background:#64748b}
         .lca-tree-tag.is-p{left:-8px;top:-16px;background:#2563eb}
         .lca-tree-tag.is-q{right:-8px;top:-16px;background:#db2777}

@@ -43,8 +43,8 @@ export default function XorDifferenceScene({ run, step }) {
       .xd-row{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
       .xd-label{font-size:12px;font-weight:700;width:16px;color:var(--text-muted)}
       .xd-char{padding:6px 9px;border-radius:4px;border:1px solid var(--border);background:var(--surface2);font-size:13px}
-      .xd-char--s{background:#dbeafe;border:2px solid #0284c7}
-      .xd-char--t{background:#dcfce7;border:2px solid #10b981}
+      .xd-char--s{background:#dbeafe;border:2px solid #0284c7;color:#0f172a;}
+      .xd-char--t{background:#dcfce7;border:2px solid #10b981;color:#0f172a;}
       .xd-empty{font-size:12px;color:var(--text-muted)}
       .xd-acc{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;padding:8px;border-radius:4px;background:var(--surface)}
       .xd-acc b{font-size:14px}

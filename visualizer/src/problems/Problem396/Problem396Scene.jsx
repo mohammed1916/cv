@@ -46,7 +46,7 @@ export default function Problem396Scene({ run, step }) {
       .rf-history{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
       .rf-f{padding:4px 8px;border-radius:4px;border:1px solid var(--border);font:12px monospace;background:var(--surface)}
       .rf-f--current{border:2px solid #3b82f6}
-      .rf-f--best{background:#dcfce7}
+      .rf-f--best{background:#dcfce7;color:#0f172a;}
     `}</style>
   </div>
 }

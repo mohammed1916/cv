@@ -40,12 +40,12 @@ export default function EncodeDecodeScene({ run, step }) {
       .ed-scene h4{margin:0 0 6px;font-size:12px}
       .ed-row{display:flex;flex-wrap:wrap;gap:4px;min-height:30px;padding:6px;border-radius:4px;background:var(--surface,#f8fafc)}
       .ed-chip{padding:4px 8px;border:1px solid var(--border,#cbd5e1);border-radius:4px;font-size:12px}
-      .ed-chip--active{background:#fef3c7;border-color:#f59e0b}
+      .ed-chip--active{background:#fef3c7;border-color:#f59e0b;color:#0f172a;}
       .ed-chip--decoded{background:#dcfce7;border-color:#22c55e;color:#166534}
-      .ed-char{min-width:14px;padding:3px 2px;border-radius:3px;text-align:center;font-family:ui-monospace,monospace;font-size:13px;background:#f1f5f9}
-      .ed-char--hl{background:#ddd6fe;font-weight:700}
+      .ed-char{min-width:14px;padding:3px 2px;border-radius:3px;text-align:center;font-family:ui-monospace,monospace;font-size:13px;background:#f1f5f9;color:#0f172a;}
+      .ed-char--hl{background:#ddd6fe;font-weight:700;color:#0f172a;}
       .ed-char--cursor{outline:2px solid #0ea5e9}
-      .ed-char--hash{background:#fde68a;font-weight:700}
+      .ed-char--hash{background:#fde68a;font-weight:700;color:#0f172a;}
       .ed-note{margin:4px 0 0;font-size:12px;color:var(--text-muted,#6b7280)}
       .ed-empty{font-size:12px;color:var(--text-muted,#6b7280)}
     `}</style>

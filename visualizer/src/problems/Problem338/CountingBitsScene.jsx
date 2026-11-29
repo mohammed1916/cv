@@ -29,8 +29,8 @@ export default function CountingBitsScene({ run, step }) {
       .cb-cell{min-width:46px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;border:1px solid var(--border);border-radius:4px;background:var(--surface2);font-size:12px}
       .cb-cell span{color:var(--text-muted);font-size:10px}
       .cb-cell small{color:#627794;font-size:9px}
-      .cb-cell--half{background:#dbeafe;border-color:#0ea5e9}
-      .cb-cell--active{background:#fbbf24;border:2px solid #f59e0b;transform:translateY(-4px)}
+      .cb-cell--half{background:#dbeafe;border-color:#0ea5e9;color:#0f172a;}
+      .cb-cell--active{background:#fbbf24;border:2px solid #f59e0b;transform:translateY(-4px);color:#0f172a;}
       .cb-formula{padding:8px;border-radius:6px;border:1px solid var(--border);font-size:12px;display:flex;flex-direction:column;gap:3px}
       .cb-formula-result{font-weight:700;color:#0b7db0}
       .cb-done{padding:8px 10px;border-radius:6px;background:#f0fdf4;border:2px solid #86efac;color:#15803d;font-weight:700;font-size:12px}

@@ -30,8 +30,8 @@ export default function RemoveElementScene({ step }) {
       .re-row{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
       .re-cell{display:flex;flex-direction:column;align-items:center;min-width:42px;padding:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)}
       .re-cell strong{font-size:14px}
-      .re-cell--kept{background:#dcfce7;border-color:#22c55e}
-      .re-cell--match{background:#fee2e2;border-color:#ef4444}
+      .re-cell--kept{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .re-cell--match{background:#fee2e2;border-color:#ef4444;color:#0f172a;}
       .re-cell--i{outline:2px solid #f59e0b}
       .re-index{font-size:10px;color:var(--text-muted)}
       .re-marker{font-size:11px;font-weight:700;color:#1e40af;min-height:14px}

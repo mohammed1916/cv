@@ -34,12 +34,12 @@ export default function RepeatedDnaScene({ run, step }) {
       .rdna-scene h4{margin:0 0 6px;font-size:12px}
       .rdna-strip{display:flex;flex-wrap:wrap;gap:2px;font-family:ui-monospace,monospace}
       .rdna-letter{padding:2px 3px;border-radius:3px;font-size:13px;background:var(--surface);border:1px solid var(--border)}
-      .rdna-letter--window{background:#dbeafe;border-color:#0ea5e9;font-weight:700}
+      .rdna-letter--window{background:#dbeafe;border-color:#0ea5e9;font-weight:700;color:#0f172a;}
       .rdna-current{margin:6px 0 0;font-size:12px}
       .rdna-chips{display:flex;gap:6px;flex-wrap:wrap;min-height:26px}
       .rdna-chip,.rdna-repeat{padding:3px 6px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px}
       .rdna-chip{border:1px solid var(--border)}
-      .rdna-chip--current{border:2px solid #0ea5e9;background:#dbeafe}
+      .rdna-chip--current{border:2px solid #0ea5e9;background:#dbeafe;color:#0f172a;}
       .rdna-repeat{border:1px solid #86efac;background:#f0fdf4;color:#15803d;font-weight:700}
       .rdna-empty{color:var(--text-muted);font-size:12px}
     `}</style>

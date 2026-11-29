@@ -48,11 +48,11 @@ export default function AdditiveNumberScene({ step }) {
       .ad-scene h4{margin:0 0 6px;font-size:12px}
       .ad-digits{display:flex;flex-wrap:wrap;gap:4px}
       .ad-digit{min-width:26px;padding:6px 4px;text-align:center;border:1px solid var(--border);border-radius:4px;font-weight:700;background:#f8fafc;color:#111827}
-      .ad-digit--first{background:#dbeafe;border-color:#2563eb}
-      .ad-digit--second{background:#dcfce7;border-color:#16a34a}
-      .ad-digit--rest{background:#f1f5f9}
-      .ad-digit--expect{background:#fde68a;border-color:#b45309}
-      .ad-digit--bad{background:#fecaca;border-color:#dc2626}
+      .ad-digit--first{background:#dbeafe;border-color:#2563eb;color:#0f172a;}
+      .ad-digit--second{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
+      .ad-digit--rest{background:#f1f5f9;color:#0f172a;}
+      .ad-digit--expect{background:#fde68a;border-color:#b45309;color:#0f172a;}
+      .ad-digit--bad{background:#fecaca;border-color:#dc2626;color:#0f172a;}
       .ad-digit--cursor{outline:2px solid #111827;outline-offset:1px}
       .ad-legend,.ad-pair{font-size:12px;margin:6px 0 0;color:var(--text-muted)}
       .ad-terms{display:flex;flex-wrap:wrap;gap:4px}

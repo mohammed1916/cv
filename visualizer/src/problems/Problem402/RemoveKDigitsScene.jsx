@@ -31,7 +31,7 @@ export default function RemoveKDigitsScene({ run, step }) {
       .rk-scene h4{margin:0 0 6px;font-size:12px}
       .rk-digits{display:flex;gap:4px;flex-wrap:wrap}
       .rk-digit{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:5px;font-weight:700;font-size:13px}
-      .rk-digit--read{background:#ede9fe}
+      .rk-digit--read{background:#ede9fe;color:#0f172a;}
       .rk-digit--current{background:#a78bfa;color:#111827;border:2px solid #7c3aed}
       .rk-digit--settled{opacity:.6}
       .rk-stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}

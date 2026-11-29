@@ -60,8 +60,8 @@ export default function ValidateBSTScene({ run, step }) {
       .vbst-bounds{font-size:12px;font-family:monospace;color:var(--text-muted)}
       .vbst-legend{display:flex;flex-wrap:wrap;gap:6px;margin:0;font-size:11px}
       .vbst-chip{padding:2px 8px;border-radius:999px;border:1px solid var(--border)}
-      .vbst-chip--ok{background:#dcfce7;border-color:#16a34a}
-      .vbst-chip--bad{background:#fee2e2;border-color:#dc2626}
+      .vbst-chip--ok{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
+      .vbst-chip--bad{background:#fee2e2;border-color:#dc2626;color:#0f172a;}
       .vbst-chip--active{border:3px solid #2563eb}
       .vbst-result{padding:8px 10px;border-radius:6px;font-weight:700;font-size:13px}
       .vbst-result--yes{background:#dcfce7;color:#166534}

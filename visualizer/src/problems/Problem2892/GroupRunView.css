@@ -18,7 +18,7 @@
 }
 .group-run__gauge { display: grid; gap: 6px; }
 .group-run__gauge-label { display: flex; justify-content: space-between; font-size: 14px; color: #0f172a; }
-.group-run__track { position: relative; height: 14px; border-radius: 7px; background: #e2e8f0; overflow: visible; }
+.group-run__track { position: relative; height: 14px; border-radius: 7px; background: #e2e8f0; overflow: visible;color:#0f172a;}
 .group-run__fill { height: 100%; border-radius: 7px; background: #2563eb; transition: width 0.2s; }
 .group-run__fill.is-over { background: #dc2626; }
 .group-run__limit { position: absolute; top: -4px; bottom: -4px; width: 3px; background: #0f172a; }

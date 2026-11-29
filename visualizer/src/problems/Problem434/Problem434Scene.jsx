@@ -41,16 +41,16 @@ export default function SegmentScanScene({ run, step }) {
       .sg-char{display:flex;flex-direction:column;align-items:center;min-width:22px;padding:4px 3px;border:1px solid var(--border);border-radius:4px;background:var(--surface)}
       .sg-glyph{font-family:monospace;font-size:13px;font-weight:700}
       .sg-index{font-size:9px;color:var(--text-muted)}
-      .sg-char--start{background:#86efac;border-color:#16a34a}
-      .sg-char--inside{background:#dbeafe;border-color:#0ea5e9}
-      .sg-char--space{background:#f3f4f6;border-style:dashed}
+      .sg-char--start{background:#86efac;border-color:#16a34a;color:#0f172a;}
+      .sg-char--inside{background:#dbeafe;border-color:#0ea5e9;color:#0f172a;}
+      .sg-char--space{background:#f3f4f6;border-style:dashed;color:#0f172a;}
       .sg-char--pointer{outline:2px solid #f59e0b;outline-offset:1px}
       .sg-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--text-muted)}
       .sg-swatch{display:inline-block;width:10px;height:10px;border:1px solid var(--border);border-radius:2px;margin-right:3px;vertical-align:middle}
       .sg-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}
       .sg-stat strong{font-family:monospace}
       .sg-words{display:flex;gap:6px;flex-wrap:wrap}
-      .sg-word{padding:4px 8px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;font-size:12px}
+      .sg-word{padding:4px 8px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;font-size:12px;color:#0f172a;}
       .sg-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

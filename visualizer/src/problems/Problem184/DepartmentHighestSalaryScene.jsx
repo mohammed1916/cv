@@ -49,10 +49,10 @@ export default function DepartmentHighestSalaryScene({ run, step }) {
       .dhs-scene h4{margin:0 0 6px;font-size:12px}
       .dhs-table{width:100%;border-collapse:collapse;font-size:12px}
       .dhs-table th,.dhs-table td{border:1px solid var(--border);padding:4px 6px;text-align:left}
-      .dhs-group td{background:#f1f5f9}
+      .dhs-group td{background:#f1f5f9;color:#0f172a;}
       .dhs-outer{outline:2px solid #0ea5e9}
-      .dhs-probe td{background:#fde68a}
-      .dhs-kept td{background:#f0fdf4;font-weight:700}
+      .dhs-probe td{background:#fde68a;color:#0f172a;}
+      .dhs-kept td{background:#f0fdf4;font-weight:700;color:#0f172a;}
       .dhs-dropped td{color:var(--text-muted)}
       .dhs-max{font-size:13px}
       .dhs-results{display:flex;gap:6px;flex-wrap:wrap;min-height:28px}

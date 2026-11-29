@@ -48,10 +48,10 @@ export default function ZeroOneMatrixScene({ run, step }) {
       .zo-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font-size:12px}
       .zo-cell strong{font-family:monospace;font-size:15px}
       .zo-coord{font-size:9px;color:var(--text-muted)}
-      .zo-cell--source{background:#dcfce7;border-color:#22c55e}
-      .zo-cell--current{background:#fef3c7;border-color:#f59e0b}
-      .zo-cell--updated{background:#ede9fe;border-color:#8b5cf6}
-      .zo-cell--queued{background:#dbeafe;border-color:#0ea5e9}
+      .zo-cell--source{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .zo-cell--current{background:#fef3c7;border-color:#f59e0b;color:#0f172a;}
+      .zo-cell--updated{background:#ede9fe;border-color:#8b5cf6;color:#0f172a;}
+      .zo-cell--queued{background:#dbeafe;border-color:#0ea5e9;color:#0f172a;}
       .zo-cell--known{background:var(--surface);border-color:var(--text-muted)}
       .zo-cell--unknown{opacity:.6}
       .zo-queue{display:flex;flex-wrap:wrap;gap:4px;min-height:28px;padding:6px;border-radius:4px;background:var(--surface)}

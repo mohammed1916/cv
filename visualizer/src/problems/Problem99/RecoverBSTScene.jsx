@@ -60,8 +60,8 @@ export default function RecoverBSTScene({ run, step }) {
       .rbst-label{color:var(--text-muted);font-weight:600}
       .rbst-empty,.rbst-sub{color:var(--text-muted);font-size:12px;margin:0}
       .rbst-chip{padding:3px 8px;border-radius:6px;font-family:monospace;font-weight:700;border:1px solid var(--border)}
-      .rbst-chip--stack{background:#ccfbf1;border-color:#0d9488}
-      .rbst-chip--visited{background:#dcfce7;border-color:#86efac}
+      .rbst-chip--stack{background:#ccfbf1;border-color:#0d9488;color:#0f172a;}
+      .rbst-chip--visited{background:#dcfce7;border-color:#86efac;color:#0f172a;}
     `}</style>
   </div>
 }

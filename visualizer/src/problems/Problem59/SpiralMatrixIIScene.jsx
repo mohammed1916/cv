@@ -31,15 +31,15 @@ export default function SpiralMatrixIIScene({ run, step }) {
       .sm-scroll{overflow:auto;max-width:100%;padding:2px}
       .sm-grid{display:grid;gap:2px;width:max-content}
       .sm-cell{display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:12px;border-radius:3px;background:var(--surface);border:1px solid var(--border)}
-      .sm-ring-0{background:#e0f2fe}
-      .sm-ring-1{background:#dcfce7}
-      .sm-ring-2{background:#fef3c7}
-      .sm-ring-3{background:#fce7f3}
+      .sm-ring-0{background:#e0f2fe;color:#0f172a;}
+      .sm-ring-1{background:#dcfce7;color:#0f172a;}
+      .sm-ring-2{background:#fef3c7;color:#0f172a;}
+      .sm-ring-3{background:#fce7f3;color:#0f172a;}
       .sm-cell--open{background:#f8fafc;border:1px dashed #64748b;color:transparent}
       .sm-cell--current{background:#f59e0b!important;color:#111827;font-weight:700;box-shadow:0 0 0 2px #b45309}
       .sm-legend{margin:0;font-size:12px;color:var(--text-muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
       .sm-key{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border)}
-      .sm-key--open{background:#f8fafc;border:1px dashed #64748b}
+      .sm-key--open{background:#f8fafc;border:1px dashed #64748b;color:#0f172a;}
       .sm-key--current{background:#f59e0b}
     `}</style>
   </div>

@@ -66,7 +66,7 @@ export default function SplitArrayEqualSumScene({ run, step }) {
         .sa-row{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
         .sa-cell{position:relative;min-width:34px;padding:14px 6px 14px;border:1px solid var(--border);border-radius:6px;text-align:center;background:var(--surface2);color:#111827}
         .sa-cell strong{font-size:13px}
-        .sa-cell--cut{background:#fee2e2;border:2px solid #dc2626}
+        .sa-cell--cut{background:#fee2e2;border:2px solid #dc2626;color:#0f172a;}
         .sa-label{position:absolute;top:1px;left:0;right:0;font-size:10px;font-weight:700;color:#7f1d1d}
         .sa-index{position:absolute;bottom:1px;left:0;right:0;font-size:10px;color:#374151}
         .sa-note,.sa-empty{font-size:12px;color:var(--text-muted);margin:6px 0 0}

@@ -87,7 +87,7 @@ export default function FindModeInBSTScene({ run, step }) {
       .fm-scene h4{margin:0 0 6px;font-size:12px}
       .fm-counts{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
       .fm-count{padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-family:monospace;font-size:12px}
-      .fm-count--top{border-color:#16a34a;background:#dcfce7;font-weight:700}
+      .fm-count--top{border-color:#16a34a;background:#dcfce7;font-weight:700;color:#0f172a;}
       .fm-max{padding:8px 12px;border:2px solid #8b5cf6;border-radius:6px;font-weight:700;font-size:13px}
       .fm-status{margin:0;font-size:12px}
       .fm-empty{color:var(--text-muted);font-size:12px}

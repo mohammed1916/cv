@@ -40,10 +40,10 @@ export default function FindFirstLastPositionScene({ run, step }) {
       .ffl-summary,.ffl-bounds,.ffl-empty{margin:0;font-size:12px;color:var(--text-muted,#4b5563)}
       .ffl-track{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border-radius:6px;background:var(--surface,#f9fafb)}
       .ffl-cell{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 6px;border:1px solid var(--border,#d1d5db);border-radius:4px;background:#fff;color:#111827;font-size:12px}
-      .ffl-cell--window{background:#eff6ff;border-color:#93c5fd}
+      .ffl-cell--window{background:#eff6ff;border-color:#93c5fd;color:#0f172a;}
       .ffl-cell--target{font-weight:700}
-      .ffl-cell--first{border:2px solid #16a34a;background:#dcfce7}
-      .ffl-cell--last{border:2px solid #7c3aed;background:#ede9fe}
+      .ffl-cell--first{border:2px solid #16a34a;background:#dcfce7;color:#0f172a;}
+      .ffl-cell--last{border:2px solid #7c3aed;background:#ede9fe;color:#0f172a;}
       .ffl-value{font-weight:600}
       .ffl-index{color:#6b7280;font-size:10px}
       .ffl-marks{min-height:14px;font-size:10px;font-weight:700;color:#b45309}

@@ -32,8 +32,8 @@ export default function NimGameScene({ run, step }) {
       .nim-scene h4{margin:0 0 6px;font-size:12px}
       .nim-pile{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:8px;border-radius:6px;background:var(--surface)}
       .nim-stone{display:block;height:22px;border-radius:5px;border:1px solid var(--border)}
-      .nim-stone--even{background:#e0e7ff}
-      .nim-stone--odd{background:#c7d2fe}
+      .nim-stone--even{background:#e0e7ff;color:#0f172a;}
+      .nim-stone--odd{background:#c7d2fe;color:#0f172a;}
       .nim-stone--rest{outline:2px solid #f59e0b}
       .nim-stone--take{background:#f97316;border-color:#c2410c}
       .nim-sum,.nim-take{margin:0;font-size:12px}

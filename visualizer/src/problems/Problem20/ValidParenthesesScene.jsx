@@ -32,8 +32,8 @@ export default function ValidParenthesesScene({ run, step }) {
       .vp-strip{display:flex;flex-wrap:wrap;gap:6px}
       .vp-char{display:inline-flex;flex-direction:column;align-items:center;min-width:30px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;font-weight:700;font-size:16px;background:#f3f4f6;color:#111827}
       .vp-char small{font-size:9px;font-weight:500;color:var(--text-muted)}
-      .vp-char--read{background:#e0e7ff}
-      .vp-char--current{background:#fbbf24;border-color:#d97706;transform:scale(1.1)}
+      .vp-char--read{background:#e0e7ff;color:#0f172a;}
+      .vp-char--current{background:#fbbf24;border-color:#d97706;transform:scale(1.1);color:#0f172a;}
       .vp-verdict{margin:0;font-size:13px}
       .vp-verdict.success{color:#15803d;font-weight:700}
       .vp-verdict.fail{color:#b91c1c;font-weight:700}

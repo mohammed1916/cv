@@ -46,7 +46,7 @@ export default function PairSumScene({ run, step }) {
       .ps-row--focus{background:#fef08a;border-color:#eab308;color:#713f12;font-weight:700}
       .ps-empty{font-size:12px;color:var(--text-muted);font-style:italic}
       .ps-note{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
-      .ps-total{padding:12px;text-align:center;border:2px solid #22c55e;border-radius:6px;background:#dcfce7}
+      .ps-total{padding:12px;text-align:center;border:2px solid #22c55e;border-radius:6px;background:#dcfce7;color:#0f172a;}
       .ps-total strong{font-size:28px;color:#15803d}
     `}</style>
   </div>

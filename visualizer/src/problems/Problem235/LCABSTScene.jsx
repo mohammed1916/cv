@@ -64,9 +64,9 @@ export default function LCABSTScene({ run, step }) {
         .lca-bst-scene{display:flex;flex-direction:column;gap:10px;max-width:100%}
         .lca-bst-canvas{position:relative;max-width:100%;overflow:hidden}
         .lca-bst-node{position:absolute;width:40px;height:40px;border-radius:50%;border:2px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;box-sizing:border-box}
-        .lca-bst-node.is-visited{background:#e0f2fe;border-color:#7dd3fc}
-        .lca-bst-node.is-current{background:#fef9c3;border-color:#ca8a04;box-shadow:0 0 0 3px #fde68a}
-        .lca-bst-node.is-lca{background:#dcfce7;border-color:#16a34a}
+        .lca-bst-node.is-visited{background:#e0f2fe;border-color:#7dd3fc;color:#0f172a;}
+        .lca-bst-node.is-current{background:#fef9c3;border-color:#ca8a04;box-shadow:0 0 0 3px #fde68a;color:#0f172a;}
+        .lca-bst-node.is-lca{background:#dcfce7;border-color:#16a34a;color:#0f172a;}
         .lca-bst-tag{position:absolute;top:-16px;font-size:10px;padding:0 4px;border-radius:3px;color:#fff;background:#64748b}
         .lca-bst-tag.is-p{left:-8px;background:#2563eb}
         .lca-bst-tag.is-q{right:-8px;background:#db2777}

@@ -17,13 +17,11 @@
   padding: 6px 8px;
   border: 2px solid #cbd5e1;
   border-radius: 8px;
-  background: #f8fafc;
-}
+  background: #f8fafc;color:#0f172a;}
 
 .spc-cell--hot {
   border-color: #7c3aed;
-  background: #ede9fe;
-}
+  background: #ede9fe;color:#0f172a;}
 
 .spc-cell--now {
   outline: 3px solid #f59e0b;
@@ -55,8 +53,7 @@
 
 .spc-current td {
   background: #f5f3ff;
-  font-weight: 600;
-}
+  font-weight: 600;color:#0f172a;}
 
 .spc-count {
   font-weight: 700;

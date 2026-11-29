@@ -42,7 +42,7 @@ export default function StrobogrammaticNumberScene({ run, step }) {
       .sn1-column--done{opacity:.55}
       .sn1-pointer{min-height:14px;font-weight:700;color:#0369a1}
       .sn1-digit{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-size:18px;font-weight:700;color:var(--text)}
-      .sn1-digit--active{background:#dbeafe;border-color:#0ea5e9}
+      .sn1-digit--active{background:#dbeafe;border-color:#0ea5e9;color:#0f172a;}
       .sn1-verdict{margin:0;font-size:13px;font-weight:700}
     `}</style>
   </div>

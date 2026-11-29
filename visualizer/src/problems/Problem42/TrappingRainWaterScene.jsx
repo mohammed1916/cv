@@ -35,9 +35,9 @@ export default function TrappingRainWaterScene({ run, step }) {
       .trw-col em{font-style:normal;font-weight:700;font-size:11px;color:#b45309;min-height:14px}
       .trw-water-label{font-size:10px;color:#0369a1;min-height:12px}
       .trw-stack{width:100%;display:flex;flex-direction:column;justify-content:flex-end}
-      .trw-water{width:100%;background:#7dd3fc;border:1px solid #0284c7;box-sizing:border-box}
+      .trw-water{width:100%;background:#7dd3fc;border:1px solid #0284c7;box-sizing:border-box;color:#0f172a;}
       .trw-bar{width:100%;background:#94a3b8}
-      .trw-bar--current{background:#fbbf24}
+      .trw-bar--current{background:#fbbf24;color:#0f172a;}
       .trw-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700}
     `}</style>
   </div>

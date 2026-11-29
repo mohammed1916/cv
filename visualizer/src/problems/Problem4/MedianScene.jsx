@@ -63,19 +63,19 @@ export default function MedianScene({ run, step }) {
       .med-tape-head{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
       .med-tape-sub{font-weight:400;font-size:12px;color:var(--text-muted)}
       .med-tape-cells{position:relative;display:flex;flex-wrap:wrap;gap:4px;padding:6px 0 10px}
-      .med-cell{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:3px 5px;border-radius:5px;background:#f8fafc;border:1px solid #e2e8f0;font-family:monospace}
+      .med-cell{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:3px 5px;border-radius:5px;background:#f8fafc;border:1px solid #e2e8f0;font-family:monospace;color:#0f172a;}
       .med-cell i{font-style:normal;font-size:10px;color:var(--text-muted)}
       .med-cell b{font-size:14px}
-      .med-cell--left{background:#e0f2fe}
-      .med-cell--right{background:#fef9c3}
+      .med-cell--left{background:#e0f2fe;color:#0f172a;}
+      .med-cell--right{background:#fef9c3;color:#0f172a;}
       .med-cell--window{outline:2px solid #6366f1}
       .med-cut-mark{position:absolute;top:0;bottom:0;width:2px;background:#dc2626}
       .med-cut-label{font-size:12px;font-family:monospace;color:var(--text-muted)}
       .med-empty{font-size:12px;color:var(--text-muted)}
       .med-board{display:flex;flex-direction:column;gap:6px}
       .med-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);font-size:13px;font-family:monospace}
-      .med-row.pass{background:#f0fdf4}
-      .med-row.fail{background:#fef2f2}
+      .med-row.pass{background:#f0fdf4;color:#0f172a;}
+      .med-row.fail{background:#fef2f2;color:#0f172a;}
       .med-state{font-weight:700}
       .med-window{font-size:12px;font-family:monospace;color:var(--text-muted)}
       .med-answer{font-size:18px;font-weight:700}

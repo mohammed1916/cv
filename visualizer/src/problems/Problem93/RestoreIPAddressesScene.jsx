@@ -33,13 +33,13 @@ export default function RestoreIPAddressesScene({ run, step }) {
       .ip-row{display:flex;flex-wrap:wrap;gap:5px}
       .ip-char{display:flex;flex-direction:column;align-items:center;min-width:28px;padding:5px 6px;border:1px solid var(--border);border-radius:6px;font-size:13px}
       .ip-char span{font-size:10px;color:var(--text-muted)}
-      .ip-char--seg{background:#dbeafe;border:2px solid #0ea5e9}
+      .ip-char--seg{background:#dbeafe;border:2px solid #0ea5e9;color:#0f172a;}
       .ip-char--start{outline:2px solid #f59e0b;outline-offset:1px}
-      .ip-char--bad{background:#fee2e2;border:2px solid #ef4444}
+      .ip-char--bad{background:#fee2e2;border:2px solid #ef4444;color:#0f172a;}
       .ip-state{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}
       .ip-results{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .ip-result{padding:5px 9px;border:1px solid #86efac;border-radius:4px;background:#f0fdf4;color:#15803d;font-weight:700;font-size:12px}
-      .ip-result--new{border:2px solid #22c55e;background:#86efac}
+      .ip-result--new{border:2px solid #22c55e;background:#86efac;color:#0f172a;}
       .ip-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

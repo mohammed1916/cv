@@ -50,7 +50,7 @@ export default function SearchRotatedArrayIIScene({ run, step }) {
       .sr2-cell--mid{border:3px solid #7c3aed}
       .sr2-cell--sorted{background:#bae6fd;color:#0c4a6e}
       .sr2-cell--duplicate{border:2px dashed #f59e0b}
-      .sr2-cell--found{background:#a7f3d0;border:2px solid #059669}
+      .sr2-cell--found{background:#a7f3d0;border:2px solid #059669;color:#0f172a;}
       .sr2-cell--target{outline:2px solid #0891b2;outline-offset:2px}
       .sr2-cell--dim{opacity:.4}
       .sr2-index{font-size:10px;color:var(--text-muted)}

@@ -44,7 +44,7 @@ export default function AddBinaryScene({ run, step }) {
       .ab-row>span:first-child{font:700 12px monospace;color:var(--text-muted)}
       .ab-cell{display:flex;align-items:center;justify-content:center;height:30px;border:2px solid var(--border);border-radius:6px;font:700 13px monospace;background:var(--surface)}
       .ab-cell--pad{border-style:dashed;color:var(--text-muted);background:transparent}
-      .ab-cell--past{background:#d1fae5;border-color:#34d399}
+      .ab-cell--past{background:#d1fae5;border-color:#34d399;color:#0f172a;}
       .ab-cell--current{background:#dbeafe;border-color:#0ea5e9;color:#0c4a6e}
       .ab-cell--carry{background:transparent;border-style:dashed;border-color:#f59e0b;color:#92400e}
       .ab-column{display:flex;flex-wrap:wrap;gap:8px;font-size:12px}

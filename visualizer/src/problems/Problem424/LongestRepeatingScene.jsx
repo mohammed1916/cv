@@ -43,7 +43,7 @@ export default function LongestRepeatingScene({ run, step }) {
       .lr-scene h4{margin:0 0 6px;font-size:12px}
       .lr-strip{display:flex;flex-wrap:wrap;gap:4px}
       .lr-cell{width:34px;text-align:center;padding:4px 0;border:1px solid var(--border);border-radius:4px;background:var(--surface2)}
-      .lr-cell--in{background:#e0f2fe;border-color:#0ea5e9}
+      .lr-cell--in{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
       .lr-cell--left{border-left:3px solid #2563eb}
       .lr-cell--right{border-right:3px solid #ea580c}
       .lr-ptr{display:block;font-size:10px;color:var(--text-muted);min-height:12px}
@@ -51,7 +51,7 @@ export default function LongestRepeatingScene({ run, step }) {
       .lr-best strong{color:#0369a1}
       .lr-counts{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;padding:6px;border-radius:4px;background:var(--surface)}
       .lr-count{display:flex;gap:6px;align-items:center;padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:12px}
-      .lr-count--max{border:2px solid #16a34a;background:#dcfce7}
+      .lr-count--max{border:2px solid #16a34a;background:#dcfce7;color:#0f172a;}
       .lr-empty{color:var(--text-muted);font-size:12px}
     `}</style>
   </div>

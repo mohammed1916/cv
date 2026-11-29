@@ -51,7 +51,7 @@ export default function ZigzagScene({ run, step }) {
       .zz-note{margin:0;font-size:12px;color:var(--text-muted)}
       .zz-rows{display:flex;flex-direction:column;gap:4px}
       .zz-row{display:flex;gap:10px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:13px}
-      .zz-row--active{border-color:#f59e0b;background:#fffbeb}
+      .zz-row--active{border-color:#f59e0b;background:#fffbeb;color:#0f172a;}
       .zz-row-label{min-width:64px;color:var(--text-muted)}
       .zz-row-value{font-family:monospace;word-break:break-all}
       .zz-detail{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--text-muted)}

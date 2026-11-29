@@ -45,9 +45,9 @@ export default function SetMatrixZeroesScene({ run, step }) {
       .smz2-grid th,.smz2-grid td{border:1px solid var(--border);padding:4px 7px;min-width:30px;text-align:center}
       .smz2-grid th{background:var(--surface);font-size:12px;font-weight:600}
       .smz2-row-marked,.smz2-col-marked{background:#fee2e2!important;color:#991b1b}
-      .smz2-cell--marked{background:#fef2f2}
+      .smz2-cell--marked{background:#fef2f2;color:#0f172a;}
       .smz2-cell--zero{font-weight:700;color:#b91c1c}
-      .smz2-cell--active{outline:2px solid #2563eb;background:#dbeafe!important}
+      .smz2-cell--active{outline:2px solid #2563eb;background:#dbeafe!important;color:#0f172a;}
       .smz2-note{margin:0;font-size:13px;color:var(--text-muted)}
     `}</style>
   </div>

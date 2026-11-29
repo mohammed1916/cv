@@ -51,7 +51,7 @@ export default function NthDigitScene({ run, step }) {
       .nd-scene h4{margin:0 0 6px;font-size:12px}
       .nd-ladder{width:100%;border-collapse:collapse;font-size:12px}
       .nd-ladder th,.nd-ladder td{padding:4px 6px;border-bottom:1px solid var(--border);text-align:left}
-      .nd-row--current td{background:#fef3c7;font-weight:700}
+      .nd-row--current td{background:#fef3c7;font-weight:700;color:#0f172a;}
       .nd-row--skipped td{color:var(--text-muted);text-decoration:line-through}
       .nd-stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
       .nd-window{display:flex;gap:10px;flex-wrap:wrap;align-items:center}

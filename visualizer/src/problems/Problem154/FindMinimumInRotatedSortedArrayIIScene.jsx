@@ -37,7 +37,7 @@ export default function FindMinimumInRotatedSortedArrayIIScene({ run, step }) {
       .fmr2-array{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:12px 4px}
       .fmr2-col{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:40px}
       .fmr2-cell{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-weight:700}
-      .fmr2-cell--mid{border:2px solid #f97316;background:#ffedd5}
+      .fmr2-cell--mid{border:2px solid #f97316;background:#ffedd5;color:#0f172a;}
       .fmr2-cell--result{border:3px solid #16a34a;background:#dcfce7;color:#15803d}
       .fmr2-cell--dim{opacity:.35;text-decoration:line-through}
       .fmr2-idx{font-size:11px;color:var(--text-muted)}

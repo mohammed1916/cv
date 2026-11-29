@@ -29,16 +29,14 @@
 
 .br-on {
   background: #dbeafe;
-  font-weight: 700;
-}
+  font-weight: 700;color:#0f172a;}
 
 .br-off {
   opacity: 0.55;
 }
 
 .br-row--new th {
-  background: #fef3c7;
-}
+  background: #fef3c7;color:#0f172a;}
 
 .br-readout,
 .br-empty {

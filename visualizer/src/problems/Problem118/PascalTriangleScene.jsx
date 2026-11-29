@@ -30,8 +30,8 @@ export default function PascalTriangleScene({ run, step }) {
       .pt-cell{min-width:30px;padding:3px 5px;text-align:center;border:1px solid var(--border);border-radius:4px;font-size:12px;background:var(--surface)}
       .pt-cell--row{border-color:#94a3b8}
       .pt-cell--pending{color:var(--text-muted);background:transparent;border-style:dashed}
-      .pt-cell--parent{background:#e0f2fe;border-color:#0ea5e9}
-      .pt-cell--current{background:#fde68a;border-color:#d97706;font-weight:700}
+      .pt-cell--parent{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
+      .pt-cell--current{background:#fde68a;border-color:#d97706;font-weight:700;color:#0f172a;}
       .pt-empty{color:var(--text-muted);font-size:11px;padding:3px 5px}
     `}</style>
   </div>

@@ -61,7 +61,7 @@ export default function WordSquaresScene({ run, step }) {
       .ws-cell--filled{color:var(--text)}
       .ws-cell--diagonal{box-shadow:inset 0 0 0 1px #0284c7}
       .ws-cell--forced{background:#fde68a!important;color:#78350f}
-      .ws-cell--mirror{background:#e0f2fe}
+      .ws-cell--mirror{background:#e0f2fe;color:#0f172a;}
       .ws-row--active td{border-top:2px solid #0284c7;border-bottom:2px solid #0284c7}
       .ws-note{margin:6px 0 0;font-size:12px}
       .ws-results{display:flex;flex-wrap:wrap;gap:6px;min-height:30px}

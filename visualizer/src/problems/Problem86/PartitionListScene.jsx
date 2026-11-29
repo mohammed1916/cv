@@ -43,7 +43,7 @@ export default function PartitionListScene({ run, step }) {
       .p86-node--ge{background:#fee2e2;border-color:#7f1d1d;color:#7f1d1d}
       .p86-node--join{background:#dbeafe;border-color:#1d4ed8;color:#1e3a8a}
       .p86-node--pending{opacity:.75}
-      .p86-node--current{background:#fde047!important;border:3px solid #f59e0b!important;box-shadow:0 0 12px rgba(253,224,71,.6)}
+      .p86-node--current{background:#fde047!important;border:3px solid #f59e0b!important;box-shadow:0 0 12px rgba(253,224,71,.6);color:#0f172a;}
       .p86-tail{color:var(--text-muted);font-size:13px}
       .p86-empty{color:var(--text-muted);font-size:12px;font-style:italic}
     `}</style>

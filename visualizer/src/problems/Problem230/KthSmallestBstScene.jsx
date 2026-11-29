@@ -68,15 +68,15 @@ export default function KthSmallestBstScene({ run, step }) {
       .bst-edges{position:absolute;left:0;top:0;pointer-events:none}
       .bst-edges line{stroke:var(--code-line,#94a3b8);stroke-width:1.5}
       .bst-node{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--border,#cbd5e1);background:var(--surface,#fff);font-size:12px;font-weight:700;box-sizing:border-box}
-      .bst-node--visited{background:#e0f2fe;border-color:#0ea5e9}
-      .bst-node--active{background:#fbbf24;border-color:#b45309;transform:scale(1.15)}
-      .bst-node--answer{background:#86efac;border-color:#15803d}
+      .bst-node--visited{background:#e0f2fe;border-color:#0ea5e9;color:#0f172a;}
+      .bst-node--active{background:#fbbf24;border-color:#b45309;transform:scale(1.15);color:#0f172a;}
+      .bst-node--answer{background:#86efac;border-color:#15803d;color:#0f172a;}
       .bst-badge{position:absolute;top:-8px;right:-8px;min-width:16px;height:16px;border-radius:8px;background:#1e40af;color:#fff;font-size:10px;line-height:16px;text-align:center}
       .bst-metrics{display:flex;gap:14px;font-size:12px}
       .bst-metrics strong{font-size:14px}
       .bst-order{display:flex;flex-wrap:wrap;gap:6px}
-      .bst-chip{padding:2px 8px;border-radius:4px;background:#f3f4f6;font-size:12px}
-      .bst-chip--kth{background:#86efac;font-weight:700}
+      .bst-chip{padding:2px 8px;border-radius:4px;background:#f3f4f6;font-size:12px;color:#0f172a;}
+      .bst-chip--kth{background:#86efac;font-weight:700;color:#0f172a;}
       .bst-empty{color:var(--text-muted,#64748b);font-size:12px}
     `}</style>
   </div>

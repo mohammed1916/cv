@@ -37,8 +37,8 @@ export default function MoveZeroesScene({ run, step }) {
       .mz-col small{font-size:11px;font-weight:700;color:var(--text-muted);min-height:14px}
       .mz-cell{min-width:40px;text-align:center;padding:8px 6px;border:1px solid var(--border);border-radius:6px;font-weight:700;background:var(--surface)}
       .mz-cell--zero{background:#e5e7eb;color:#374151;border-style:dashed}
-      .mz-cell--i{background:#fde68a;border:2px solid #d97706}
-      .mz-cell--k{background:#bfdbfe;border:2px solid #2563eb}
+      .mz-cell--i{background:#fde68a;border:2px solid #d97706;color:#0f172a;}
+      .mz-cell--k{background:#bfdbfe;border:2px solid #2563eb;color:#0f172a;}
       .mz-cell--tail{opacity:.85}
       .mz-legend{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
       .mz-trackers{display:flex;gap:8px;flex-wrap:wrap}

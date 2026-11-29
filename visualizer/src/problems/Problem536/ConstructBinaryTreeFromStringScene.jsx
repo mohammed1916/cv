@@ -77,15 +77,15 @@ export default function ConstructBinaryTreeFromStringScene({ run, step }) {
       .ct-char--end{font-style:italic;color:var(--text-muted)}
       .ct-note{margin:6px 0 0;font-size:12px;color:var(--text-muted)}
       .ct-stack{display:flex;gap:4px;flex-wrap:wrap;min-height:30px;padding:6px;border-radius:4px;background:var(--surface)}
-      .ct-stack-node{padding:4px 8px;border:1px solid #0ea5e9;border-radius:4px;background:#e0f2fe;font-family:monospace;font-size:12px;font-weight:700}
-      .ct-stack-node--focus{background:#fbbf24;border-color:#b45309}
+      .ct-stack-node{padding:4px 8px;border:1px solid #0ea5e9;border-radius:4px;background:#e0f2fe;font-family:monospace;font-size:12px;font-weight:700;color:#0f172a;}
+      .ct-stack-node--focus{background:#fbbf24;border-color:#b45309;color:#0f172a;}
       .ct-empty{color:var(--text-muted);font-size:12px}
       .ct-tree{position:relative;overflow:auto;max-width:100%}
       .ct-tree svg{position:absolute;left:0;top:0}
       .ct-tree line{stroke:var(--text-muted);stroke-width:2}
       .ct-node{position:absolute;width:${RADIUS * 2}px;height:${RADIUS * 2}px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #0284c7;background:var(--surface2);font-family:monospace;font-size:11px;font-weight:700;box-sizing:border-box}
-      .ct-node--open{background:#e0f2fe}
-      .ct-node--focus{background:#fbbf24;border-color:#b45309}
+      .ct-node--open{background:#e0f2fe;color:#0f172a;}
+      .ct-node--focus{background:#fbbf24;border-color:#b45309;color:#0f172a;}
     `}</style>
   </div>
 }

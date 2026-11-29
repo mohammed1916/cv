@@ -24,10 +24,10 @@ export default function MeetingRoomsIIScene({ run, step }) {
       .mr2-scene h4{margin:0 0 6px;font-size:12px}
       .mr2-muted,.mr2-legend{color:var(--text-muted);font-size:12px;margin:0}
       .mr2-room{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:6px;border:1px solid var(--border);margin-bottom:4px}
-      .mr2-room--assigned{border:2px solid #f59e0b;background:#fffbeb}
+      .mr2-room--assigned{border:2px solid #f59e0b;background:#fffbeb;color:#0f172a;}
       .mr2-name{width:64px;font-size:12px;font-weight:700}
       .mr2-end{width:64px;font-size:11px;font-family:monospace;color:var(--text-muted)}
-      .mr2-track{position:relative;flex:1;height:16px;background:#f3f4f6;border-radius:4px}
+      .mr2-track{position:relative;flex:1;height:16px;background:#f3f4f6;border-radius:4px;color:#0f172a;}
       .mr2-bar{position:absolute;top:0;bottom:0;background:#8b5cf6;border-radius:4px;min-width:4px}
       .mr2-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-left:72px;margin-right:72px}
       .mr2-status{margin:0;font-size:13px}

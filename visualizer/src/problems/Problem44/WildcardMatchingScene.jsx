@@ -67,8 +67,8 @@ export default function WildcardMatchingScene({ run, step }) {
       .wm-label{width:18px;font-weight:700;font-size:12px}
       .wm-empty{color:var(--text-muted);font-size:12px}
       .wm-char{padding:3px 6px;border:1px solid var(--border);border-radius:4px;font-size:13px}
-      .wm-char--s{background:#dbeafe;border-color:#2563eb;font-weight:700}
-      .wm-char--p{background:#fef3c7;border-color:#d97706;font-weight:700}
+      .wm-char--s{background:#dbeafe;border-color:#2563eb;font-weight:700;color:#0f172a;}
+      .wm-char--p{background:#fef3c7;border-color:#d97706;font-weight:700;color:#0f172a;}
       .wm-char--star{color:#b91c1c}
       .wm-char--qmark{color:#7c3aed}
       .wm-table-wrap{overflow:auto;max-width:100%}

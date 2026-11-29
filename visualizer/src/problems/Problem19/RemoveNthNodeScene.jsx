@@ -45,9 +45,9 @@ export default function RemoveNthNodeScene({ run, step }) {
       .rnn-mark--fast{background:#2563eb}
       .rnn-mark--slow{background:#16a34a}
       .rnn-node{min-width:38px;padding:6px 8px;text-align:center;border:1px solid var(--border);border-radius:6px;background:#f3f4f6;color:#111827;font-weight:700}
-      .rnn-node--dummy{background:#e5e7eb;font-style:italic;font-weight:500}
+      .rnn-node--dummy{background:#e5e7eb;font-style:italic;font-weight:500;color:#0f172a;}
       .rnn-node--null{background:transparent;border-style:dashed;font-weight:500;color:var(--text-muted)}
-      .rnn-node--target{background:#fde68a;border-color:#d97706}
+      .rnn-node--target{background:#fde68a;border-color:#d97706;color:#0f172a;}
       .rnn-node--removed{opacity:.35;text-decoration:line-through}
       .rnn-pos{font-size:10px;color:var(--text-muted)}
       .rnn-target-tag{font-size:10px;color:#b45309;font-weight:700}

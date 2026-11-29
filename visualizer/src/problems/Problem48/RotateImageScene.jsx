@@ -35,11 +35,11 @@ export default function RotateImageScene({ step }) {
       .ri-pass{margin:0;font-size:12px;font-weight:600}
       .ri-grid-wrap{overflow:auto;max-width:100%}
       .ri-grid{border-collapse:separate;border-spacing:4px;font-family:ui-monospace,monospace;font-size:13px}
-      .ri-cell{min-width:44px;height:40px;text-align:center;border:1px solid var(--border);border-radius:6px;background:#f8fafc;padding:0 6px}
+      .ri-cell{min-width:44px;height:40px;text-align:center;border:1px solid var(--border);border-radius:6px;background:#f8fafc;padding:0 6px;color:#0f172a;}
       .ri-cell--diagonal{outline:2px dashed #94a3b8;outline-offset:-3px}
-      .ri-cell--pair{background:#fef3c7;border-color:#f59e0b;font-weight:700}
+      .ri-cell--pair{background:#fef3c7;border-color:#f59e0b;font-weight:700;color:#0f172a;}
       .ri-cell--origin{box-shadow:inset 0 0 0 2px #b45309}
-      .ri-row--active .ri-cell{background:#dbeafe;border-color:#2563eb}
+      .ri-row--active .ri-cell{background:#dbeafe;border-color:#2563eb;color:#0f172a;}
       .ri-index{font-size:11px;color:var(--text-muted);font-weight:600;padding:0 4px}
       .ri-legend{margin:0;font-size:11px;color:var(--text-muted)}
     `}</style>

@@ -65,14 +65,14 @@ export default function BottomLeftTreeScene({ run, step }) {
       .bl-node--current circle{fill:#dbeafe;stroke:#0284c7;stroke-width:3}
       .bl-node--answer circle{fill:#cffafe;stroke:#06b6d4;stroke-width:3}
       .bl-queue{display:flex;gap:6px;flex-wrap:wrap;min-height:28px}
-      .bl-chip{padding:4px 8px;border:1px solid #10b981;border-radius:4px;background:#d1fae5;font-family:monospace;font-size:12px}
+      .bl-chip{padding:4px 8px;border:1px solid #10b981;border-radius:4px;background:#d1fae5;font-family:monospace;font-size:12px;color:#0f172a;}
       .bl-legend{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0;font-size:11px}
       .bl-key{padding:2px 6px;border-radius:4px;border:1px solid var(--border)}
-      .bl-key--leftmost{background:#fef3c7}
-      .bl-key--current{background:#dbeafe}
-      .bl-key--queued{background:#d1fae5}
-      .bl-key--processed{background:#e5e7eb}
-      .bl-key--answer{background:#cffafe}
+      .bl-key--leftmost{background:#fef3c7;color:#0f172a;}
+      .bl-key--current{background:#dbeafe;color:#0f172a;}
+      .bl-key--queued{background:#d1fae5;color:#0f172a;}
+      .bl-key--processed{background:#e5e7eb;color:#0f172a;}
+      .bl-key--answer{background:#cffafe;color:#0f172a;}
     `}</style>
   </div>
 }

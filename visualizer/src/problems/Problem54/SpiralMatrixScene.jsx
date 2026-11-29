@@ -55,14 +55,14 @@ export default function SpiralMatrixScene({ run, step }) {
       .sm2-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:40px;border:1px solid var(--border);border-radius:4px;background:#f8fafc;color:#111827;font-size:13px}
       .sm2-cell strong{font-size:14px}
       .sm2-cell small{position:absolute;top:1px;right:3px;font-size:9px;color:#1e3a8a;font-weight:700}
-      .sm2-cell--region{background:#eef2ff}
-      .sm2-cell--done{background:#dcfce7;border-color:#22c55e}
-      .sm2-cell--current{outline:3px solid #f59e0b;outline-offset:-3px;background:#fef3c7;font-weight:700}
+      .sm2-cell--region{background:#eef2ff;color:#0f172a;}
+      .sm2-cell--done{background:#dcfce7;border-color:#22c55e;color:#0f172a;}
+      .sm2-cell--current{outline:3px solid #f59e0b;outline-offset:-3px;background:#fef3c7;font-weight:700;color:#0f172a;}
       .sm2-legend{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0;font-size:11px}
       .sm2-key{padding:2px 6px;border-radius:4px;border:1px solid var(--border)}
-      .sm2-key--region{background:#eef2ff}
-      .sm2-key--done{background:#dcfce7}
-      .sm2-key--current{background:#fef3c7}
+      .sm2-key--region{background:#eef2ff;color:#0f172a;}
+      .sm2-key--done{background:#dcfce7;color:#0f172a;}
+      .sm2-key--current{background:#fef3c7;color:#0f172a;}
       .sm2-bounds{display:flex;gap:8px;flex-wrap:wrap;margin:0;font-size:12px}
       .sm2-bounds div{padding:6px 8px;border:1px solid var(--border);border-radius:6px;min-width:70px}
       .sm2-bounds dt{color:var(--text-muted);font-size:11px}

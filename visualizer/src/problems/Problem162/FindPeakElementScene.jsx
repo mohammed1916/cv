@@ -53,7 +53,7 @@ export default function FindPeakElementScene({ run, step }) {
       .fp162-scroll{overflow-x:auto}
       .fp162-bars{display:grid;gap:0;width:max-content;min-width:100%;align-items:end}
       .fp162-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-      .fp162-bar{width:70%;min-height:8px;border-radius:4px 4px 0 0;background:#c4b5fd;border:1px solid #7c3aed;transition:opacity .2s}
+      .fp162-bar{width:70%;min-height:8px;border-radius:4px 4px 0 0;background:#c4b5fd;border:1px solid #7c3aed;transition:opacity .2s;color:#0f172a;}
       .fp162-bar.is-mid{background:#a78bfa;outline:2px solid #6d28d9}
       .fp162-bar.is-peak{background:#22c55e;border-color:#15803d}
       .fp162-bar.is-outside{opacity:.3}

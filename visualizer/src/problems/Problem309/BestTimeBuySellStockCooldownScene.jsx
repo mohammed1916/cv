@@ -39,9 +39,9 @@ export default function BestTimeBuySellStockCooldownScene({ step }) {
       .bc-cell{display:flex;flex-direction:column;align-items:center;min-width:42px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:#f8fafc;color:#111827}
       .bc-cell small{font-size:10px;color:#475569}
       .bc-cell b{font-size:13px}
-      .bc-price{background:#dbeafe;border-color:#2563eb}
+      .bc-price{background:#dbeafe;border-color:#2563eb;color:#0f172a;}
       .bc-cell--today{outline:2px solid #0ea5e9;font-weight:700}
-      .bc-cell--read{background:#fde68a;border-color:#b45309}
+      .bc-cell--read{background:#fde68a;border-color:#b45309;color:#0f172a;}
       .bc-message{font-size:12px;margin:0;color:var(--text-muted)}
       .bc-result{margin:6px 0 0;font-size:13px}
     `}</style>

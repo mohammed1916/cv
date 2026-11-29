@@ -35,7 +35,7 @@ export default function Flatten2DVectorScene({ run, step }) {
       .f2v-scene h4{margin:0 0 6px;font-size:12px}
       .f2v-muted,.f2v-legend{color:var(--text-muted);font-size:12px;margin:0}
       .f2v-row{display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:4px;border-radius:6px;margin-bottom:4px;border:1px solid transparent}
-      .f2v-row--current{border-color:#ec4899;background:#fdf2f8}
+      .f2v-row--current{border-color:#ec4899;background:#fdf2f8;color:#0f172a;}
       .f2v-label{width:52px;font-size:11px;color:var(--text-muted)}
       .f2v-empty{font-size:11px;color:var(--text-muted);font-style:italic}
       .f2v-cell{min-width:30px;padding:5px 7px;text-align:center;border:1px solid var(--border);border-radius:4px;background:#f9fafb;color:#111827;font-weight:600}

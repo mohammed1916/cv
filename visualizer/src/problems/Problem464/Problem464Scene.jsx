@@ -69,12 +69,12 @@ export default function Problem464Scene({ run, step }) {
       .p464-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
       .p464-tile{padding:10px;border:1px solid var(--border);border-radius:6px;display:flex;flex-direction:column;gap:4px;font-size:12px}
       .p464-tile strong{font-size:20px;font-family:monospace}
-      .p464-tile--win{background:#d1fae5;border-color:#10b981}
-      .p464-tile--loss{background:#fecdd3;border-color:#f87171}
+      .p464-tile--win{background:#d1fae5;border-color:#10b981;color:#0f172a;}
+      .p464-tile--loss{background:#fecdd3;border-color:#f87171;color:#0f172a;}
       .p464-memo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;max-height:180px;overflow:auto;font-size:12px}
       .p464-memo li{padding:3px 6px;border-radius:4px;border:1px solid var(--border)}
-      .p464-memo--win{background:#f0fdf4;border-color:#86efac}
-      .p464-memo--loss{background:#fef2f2;border-color:#fca5a5}
+      .p464-memo--win{background:#f0fdf4;border-color:#86efac;color:#0f172a;}
+      .p464-memo--loss{background:#fef2f2;border-color:#fca5a5;color:#0f172a;}
       .p464-mono{font-family:monospace}
     `}</style>
   </div>
