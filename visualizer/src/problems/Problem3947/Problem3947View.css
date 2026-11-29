@@ -46,3 +46,16 @@
 /* The cell being compared in this step is outlined; its value transitions in place. */
 .si-val--compared { outline: 2px solid var(--primary, #0284c7); outline-offset: -2px; transition: background-color .3s ease; }
 @media (prefers-reduced-motion: reduce) { .si-val--compared { transition: none; } }
+
+/* Phone (360–420px): type cards stack full width; the budget strip scrolls inside its own box, never the page. */
+@media (max-width: 480px) {
+  .si-view { padding: 12px; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .si-cards { flex-direction: column; flex-wrap: nowrap; }
+  .si-card { min-width: 0; width: 100%; box-sizing: border-box; }
+  .si-strip { max-width: 100%; box-sizing: border-box; }
+  .si-row { grid-auto-columns: minmax(28px, 1fr); }
+  .si-head, .si-val { padding: 5px 3px; font-size: 0.82rem; }
+  .si-view .compare-strip { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .si-view .compare-strip__sides { flex-wrap: wrap; gap: 6px; }
+  .si-view .compare-strip__side { min-width: 0; flex: 1 1 96px; padding: 4px 6px; }
+}

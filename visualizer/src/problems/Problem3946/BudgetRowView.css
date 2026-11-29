@@ -10,3 +10,16 @@
 .budget-row__cells li.is-compared { outline: 2px solid var(--primary, #0284c7); outline-offset: 2px; }
 .budget-row__cells li i { transition: height .35s ease; }
 @media (prefers-reduced-motion: reduce) { .budget-row__cells li i { transition: none; } }
+
+/* Phone (360–420px): type cards stack full width, cells shrink and scroll inside the row box, never the page. */
+@media (max-width: 480px) {
+  .budget-row { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .budget-row__types { flex-direction: column; flex-wrap: nowrap; }
+  .budget-row__types li { min-width: 0; width: 100%; box-sizing: border-box; }
+  .budget-row .compare-strip { max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .budget-row .compare-strip__sides { flex-wrap: wrap; gap: 6px; }
+  .budget-row .compare-strip__side { min-width: 0; flex: 1 1 96px; padding: 4px 6px; }
+  .budget-row__cells { max-width: 100%; box-sizing: border-box; gap: 3px; -webkit-overflow-scrolling: touch; }
+  .budget-row__cells li { min-width: 18px; flex: 0 0 auto; }
+  .budget-row__cells i { width: 12px; }
+}
