@@ -46,10 +46,11 @@ export function buildTrace({ values, val }) {
     return ids
   }
   // Each frame is a complete snapshot: copies of the chain, the node states and the pointers.
-  const push = (phase, activeLine, message, currId = null) => frames.push({
+  const push = (phase, activeLine, message, currId = null, extra = {}) => frames.push({
     phase,
     activeLine,
     message,
+    ...extra,
     val,
     prevId: prev.id,
     currId,
@@ -57,24 +58,33 @@ export function buildTrace({ values, val }) {
     nodes: nodes.map(node => ({ id: node.id, val: node.val, state: node.removed ? 'removed' : kept.has(node.id) ? 'kept' : 'pending' })),
   })
 
-  push('init', 2, `Create a dummy node whose next is the head. Remove every ${val}.`)
-  push('init', 3, 'Set prev to the dummy node.')
+  push('init', 2, `Create a dummy node whose next is the head. Remove every ${val}.`, null, {
+    why: `We walk the list and repeat one step until prev reaches the last node. Each step looks at the node after prev and either removes it or keeps it. The dummy node lets the head be removed like any other node, so the first node needs no special case. Here we remove every ${val}.` })
+  push('init', 3, 'Set prev to the dummy node.', null, {
+    why: `prev starts on the dummy node, which sits just before the head. So prev.next is the first real node, and the walk can start there.` })
   while (prev.next) {
     const node = prev.next
-    push('check', 5, `Read node ${node.val}, the node after prev.`, node.id)
-    push('check', 6, `Compare ${node.val} with ${val}.`, node.id)
+    push('check', 5, `Read node ${node.val}, the node after prev.`, node.id, {
+      why: `prev.next is node ${node.val}, so this is the node to decide about now. Its value alone decides whether it stays.` })
+    push('check', 6, `Compare ${node.val} with ${val}.`, node.id, {
+      why: `We compare the value of this node with val, which is ${val}. The result decides the branch.`,
+      compare: { left: { label: 'Node value', value: node.val }, right: { label: 'val', value: val }, op: node.val === val ? '=' : '≠',
+        verdict: node.val === val ? 'Equal, so this node must be removed.' : 'Different, so this node stays.' } })
     if (node.val === val) {
       prev.next = node.next
       node.removed = true
-      push('remove', 7, `${node.val} matches. prev now skips over it.`, node.id)
+      push('remove', 7, `${node.val} matches. prev now skips over it.`, node.id, {
+        why: `${node.val} equals ${val}, so it must go. Setting prev.next to the node after it unlinks it from the chain. prev stays put, so the next node is inspected next.` })
     } else {
       kept.add(node.id)
       prev = node
-      push('keep', 9, `${node.val} stays, so prev moves onto it.`)
+      push('keep', 9, `${node.val} stays, so prev moves onto it.`, null, {
+        why: `${node.val} differs from ${val}, so it belongs in the result. prev moves onto it, so the next node will be linked after it.` })
     }
   }
   const result = chainIds().map(id => nodes[id].val)
-  push('done', 10, `Done. ${result.length} value${result.length === 1 ? '' : 's'} remain.`)
+  push('done', 10, `Done. ${result.length} value${result.length === 1 ? '' : 's'} remain.`, null, {
+    why: `The loop stops here because prev.next is empty, so no nodes are left to inspect. The list after the dummy node is the answer.` })
   return { input: { values, val }, result, frames }
 }
 
