@@ -40,32 +40,38 @@ export function buildTrace(input) {
     nums: [...nums], output: [...output], prefix: 1, suffix: 1, activeIdx: null, pass: 'none', message: '', ...fields,
   })
 
-  snap({ phase: 'start', activeLine: 2, message: `The array has ${n} elements.` })
-  snap({ phase: 'init', activeLine: 3, message: 'Start with every output value set to 1.' })
+  snap({ phase: 'start', activeLine: 2, why: `We do this step and repeat it until every index has been visited. The array has ${n} elements, so there are ${n} output slots to fill.`, compare: null, message: `The array has ${n} elements.` })
+  snap({ phase: 'init', activeLine: 3, why: `Every output slot starts at 1. Multiplying by 1 changes nothing, so each slot can be filled in by the two passes that follow.`, compare: null, message: 'Start with every output value set to 1.' })
 
   let prefix = 1
-  snap({ phase: 'left_start', activeLine: 4, prefix, pass: 'left', message: 'Left pass: prefix = 1, sweeping left to right.' })
+  snap({ phase: 'left_start', activeLine: 4, prefix, pass: 'left', why: 'The left pass starts with prefix = 1. Nothing is to the left of index 0, so the empty product is 1.', compare: null, message: 'Left pass: prefix = 1, sweeping left to right.' })
   for (let i = 0; i < n; i++) {
     output[i] = prefix
     snap({ phase: 'left_assign', activeLine: 6, prefix, activeIdx: i, pass: 'left',
+      why: `output[${i}] takes the prefix ${prefix}, which is the product of every number left of index ${i}. The number at index ${i} itself is left out.`, compare: null,
       message: `output[${i}] = prefix = ${prefix}, the product of everything left of index ${i}.` })
     prefix = prefix * nums[i] + 0
     snap({ phase: 'left_update', activeLine: 7, prefix, activeIdx: i, pass: 'left',
+      why: `Multiply the prefix by nums[${i}] (${nums[i]}) so it covers indices 0 to ${i}. The next index will read this value.`, compare: null,
       message: `prefix × nums[${i}] (${nums[i]}) gives prefix = ${prefix}.` })
   }
 
   let suffix = 1
-  snap({ phase: 'right_start', activeLine: 8, prefix, suffix, pass: 'right', message: 'Right pass: suffix = 1, sweeping right to left.' })
+  snap({ phase: 'right_start', activeLine: 8, prefix, suffix, pass: 'right', why: 'The right pass starts with suffix = 1. Nothing is to the right of the last index, so its empty product is 1.', compare: null, message: 'Right pass: suffix = 1, sweeping right to left.' })
   for (let i = n - 1; i >= 0; i--) {
     output[i] = output[i] * suffix + 0 // + 0 turns -0 (zero times a negative) into 0
     snap({ phase: 'right_assign', activeLine: 10, prefix, suffix, activeIdx: i, pass: 'right',
+      why: `output[${i}] already holds the prefix product. Multiplying by the suffix ${suffix}, the product of every number right of index ${i}, gives ${output[i]}.`, compare: null,
       message: `output[${i}] × suffix (${suffix}) gives ${output[i]}: prefix product times suffix product.` })
     suffix = suffix * nums[i] + 0
     snap({ phase: 'right_update', activeLine: 11, prefix, suffix, activeIdx: i, pass: 'right',
+      why: `Multiply the suffix by nums[${i}] (${nums[i]}) so it covers indices ${i} to ${n - 1}. The next index to the left will read this value.`, compare: null,
       message: `suffix × nums[${i}] (${nums[i]}) gives suffix = ${suffix}.` })
   }
 
-  snap({ phase: 'done', activeLine: 12, prefix, suffix, pass: 'done', message: `Done: output = [${output.join(', ')}].` })
+  snap({ phase: 'done', activeLine: 12, prefix, suffix, pass: 'done',
+    why: `The loop stops here because the right pass has reached index 0 and every index has its prefix and suffix product. The output is [${output.join(', ')}].`, compare: null,
+    message: `Done: output = [${output.join(', ')}].` })
   return { input: nums, result: [...output], frames }
 }
 
