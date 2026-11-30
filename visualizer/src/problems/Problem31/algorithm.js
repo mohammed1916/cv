@@ -21,16 +21,6 @@ export function buildTrace(input) {
   const nums = [...input]
   const n = nums.length
   const frames = []
-  const whyFor = {
-    2: 'Begin at the second-to-last index, because the pivot must have a value to its right.',
-    3: 'A non-increasing tail cannot be the pivot, so keep moving left.',
-    4: 'This is the first place where the value rises, so it becomes the pivot.',
-    5: 'Start scanning from the right end to find the smallest value larger than the pivot.',
-    6: 'Look for the rightmost value above the pivot, which is the smallest such value.',
-    7: 'Swapping raises the pivot to the smallest larger value, the smallest step up.',
-    8: 'The suffix after the pivot is now non-increasing, so reversing it gives the smallest order.',
-    9: 'The reversed array is the next permutation in dictionary order.',
-  }
   // Two-value comparison each condition checks, read from the same values the code compares.
   const compareFor = (activeLine, nums, i, j) => {
     if (activeLine === 3) return { left: { label: `nums[${i}]`, value: nums[i] }, right: { label: `nums[${i + 1}]`, value: nums[i + 1] }, op: '>=', verdict: 'Not smaller, so move i left.' }
@@ -45,43 +35,43 @@ export function buildTrace(input) {
     const merged = { i: -1, j: -1, swapJ: -1, reverseStart: -1, ...extra }
     frames.push({
       phase, activeLine, message, nums: [...nums], pythonLine: pythonLineMap[activeLine],
-      ...merged, why: whyFor[activeLine], compare: compareFor(activeLine, nums, merged.i, merged.j),
+      ...merged, compare: compareFor(activeLine, nums, merged.i, merged.j),
     })
   }
 
   let i = n - 2
-  snap('find-pivot', 2, { i }, `Start with i = ${i}. Look for the rightmost index where nums[i] < nums[i+1].`)
+  snap('find-pivot', 2, { i, why: `Start at index ${i}, the second-to-last, because the pivot needs a value to its right.` }, `Start with i = ${i}. Look for the rightmost index where nums[i] < nums[i+1].`)
   while (i >= 0 && nums[i] >= nums[i + 1]) {
-    snap('find-pivot', 3, { i }, `nums[${i}] = ${nums[i]} is not smaller than nums[${i + 1}] = ${nums[i + 1]}, so move i left.`)
+    snap('find-pivot', 3, { i, why: `nums[${i}] = ${nums[i]} is not below nums[${i + 1}] = ${nums[i + 1]}, so this position cannot be the pivot; move left.` }, `nums[${i}] = ${nums[i]} is not smaller than nums[${i + 1}] = ${nums[i + 1]}, so move i left.`)
     i--
   }
   if (i < 0) {
     nums.reverse()
-    snap('reverse', 8, { i: -1, reverseStart: 0 }, 'No pivot: the array is fully non-increasing, so the next permutation wraps. Reverse all of it.')
-    snap('done', 9, {}, `Return [${nums.join(', ')}], the smallest arrangement.`)
+    snap('reverse', 8, { i: -1, reverseStart: 0, why: `No rising pair exists, so the whole array is reversed to reach the smallest arrangement.` }, 'No pivot: the array is fully non-increasing, so the next permutation wraps. Reverse all of it.')
+    snap('done', 9, { why: `The array [${nums.join(', ')}] is the smallest arrangement, so it is returned.` }, `Return [${nums.join(', ')}], the smallest arrangement.`)
     return { input, result: nums, frames }
   }
-  snap('found-pivot', 4, { i }, `Pivot at i = ${i}: nums[${i}] = ${nums[i]} < nums[${i + 1}] = ${nums[i + 1]}.`)
+  snap('found-pivot', 4, { i, why: `nums[${i}] = ${nums[i]} is below nums[${i + 1}] = ${nums[i + 1]}, so index ${i} is the pivot.` }, `Pivot at i = ${i}: nums[${i}] = ${nums[i]} < nums[${i + 1}] = ${nums[i + 1]}.`)
 
   let j = n - 1
-  snap('found-swap', 5, { i, j }, `Start j at the end, index ${j}.`)
+  snap('found-swap', 5, { i, j, why: `The successor search starts from the far end, index ${j}.` }, `Start j at the end, index ${j}.`)
   while (nums[j] <= nums[i]) {
-    snap('found-swap', 6, { i, j }, `nums[${j}] = ${nums[j]} is not larger than the pivot ${nums[i]}; move j left.`)
+    snap('found-swap', 6, { i, j, why: `${nums[j]} is not above the pivot ${nums[i]}, so the successor must lie further left.` }, `nums[${j}] = ${nums[j]} is not larger than the pivot ${nums[i]}; move j left.`)
     j--
   }
-  snap('found-swap', 6, { i, j }, `nums[${j}] = ${nums[j]} is the smallest value larger than the pivot ${nums[i]}.`)
+  snap('found-swap', 6, { i, j, why: `${nums[j]} is the first value above the pivot ${nums[i]} found from the right, so it is the smallest larger value.` }, `nums[${j}] = ${nums[j]} is the smallest value larger than the pivot ${nums[i]}.`)
 
   ;[nums[i], nums[j]] = [nums[j], nums[i]]
-  snap('swapped', 7, { i, j, swapJ: j }, `Swap nums[${i}] and nums[${j}] → [${nums.join(', ')}].`)
+  snap('swapped', 7, { i, j, swapJ: j, why: `Index ${i} now holds ${nums[i]} and index ${j} holds the old pivot, the smallest step up.` }, `Swap nums[${i}] and nums[${j}] → [${nums.join(', ')}].`)
 
   let lo = i + 1, hi = n - 1
-  snap('reverse', 8, { i, reverseStart: lo }, `Reverse the suffix after index ${i}; it was non-increasing, so it becomes the smallest arrangement.`)
+  snap('reverse', 8, { i, reverseStart: lo, why: `The suffix from index ${lo} is non-increasing, so reversing it gives its smallest order.` }, `Reverse the suffix after index ${i}; it was non-increasing, so it becomes the smallest arrangement.`)
   while (lo < hi) {
     ;[nums[lo], nums[hi]] = [nums[hi], nums[lo]]
     lo++; hi--
-    if (lo < hi) snap('reverse', 8, { i, reverseStart: i + 1 }, `Swap the ends of the suffix. The unfinished middle is indices ${lo}..${hi}.`)
+    if (lo < hi) snap('reverse', 8, { i, reverseStart: i + 1, why: `Swap the suffix ends at ${lo - 1} and ${hi + 1}, moving toward the middle.` }, `Swap the ends of the suffix. The unfinished middle is indices ${lo}..${hi}.`)
   }
-  snap('done', 9, {}, `Return [${nums.join(', ')}].`)
+  snap('done', 9, { why: `The reversed suffix completes the next permutation [${nums.join(', ')}].` }, `Return [${nums.join(', ')}].`)
   return { input, result: nums, frames }
 }
 
