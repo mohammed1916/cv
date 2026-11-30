@@ -50,11 +50,20 @@ export function buildTrace(parsed) {
   const daily = () => Object.keys(totals).sort().map(day => ({ day, total: totals[day].total, cancelled: totals[day].cancelled }))
   const push = fields => frames.push({ index: null, trip: null, output: null, banned: [...banned].sort((a, b) => a - b), daily: daily(), ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `Ban list has ${banned.size} user(s).` })
+  const bannedList = [...banned].sort((a, b) => a - b)
+  push({
+    phase: 'init', activeLine: 2, why: `We do this step and repeat it until every trip has been checked. First, the ban list holds ${banned.size} user(s): ${bannedList.length ? bannedList.join(', ') : 'none'}. A trip touching any of them is dropped.`,
+    compare: null, message: `Ban list has ${banned.size} user(s).`,
+  })
   trips.forEach((trip, index) => {
     const snapshot = { client_id: trip.client_id, driver_id: trip.driver_id, status: trip.status, request_at: trip.request_at }
     if (banned.has(trip.client_id) || banned.has(trip.driver_id)) {
-      push({ phase: 'skip', activeLine: 5, index, trip: snapshot, message: `Trip ${index} has a banned client or driver, so it is excluded.` })
+      const bannedId = banned.has(trip.client_id) ? trip.client_id : trip.driver_id
+      push({
+        phase: 'skip', activeLine: 5, index, trip: snapshot,
+        why: `Trip ${index} has client ${trip.client_id} and driver ${trip.driver_id}. User ${bannedId} is in the ban list, so this trip is dropped and no day counter changes.`,
+        compare: null, message: `Trip ${index} has a banned client or driver, so it is excluded.`,
+      })
       return
     }
     const entry = totals[trip.request_at] ?? (totals[trip.request_at] = { total: 0, cancelled: 0 })
@@ -63,12 +72,18 @@ export function buildTrace(parsed) {
     if (cancelled) entry.cancelled += 1
     push({
       phase: 'count', activeLine: cancelled ? 7 : 6, index, trip: snapshot,
+      why: `Trip ${index} falls on ${trip.request_at}. Its status is "${trip.status}", so ${cancelled ? 'it also counts as cancelled' : 'it only adds to the total'}. ${trip.request_at} now has ${entry.total} total and ${entry.cancelled} cancelled.`,
+      compare: { left: { label: 'Status', value: trip.status }, right: { label: 'Completed', value: 'completed' }, op: cancelled ? '!=' : '==', verdict: cancelled ? 'Not completed, so the cancelled count goes up.' : 'Completed, so only the total goes up.' },
       message: `Trip ${index} on ${trip.request_at} is ${cancelled ? 'cancelled' : 'completed'}.`,
     })
   })
 
   const output = Object.keys(totals).sort().map(day => ({ day, rate: rateOf(totals[day].cancelled, totals[day].total) }))
-  push({ phase: 'done', activeLine: 8, output, message: `Rates for ${output.length} day(s) computed.` })
+  push({
+    phase: 'done', activeLine: 8, output,
+    why: `The loop stops here because every trip has been checked. Each day's rate is cancelled divided by total, rounded half-up: ${output.map(row => `${row.day} ${row.rate.toFixed(2)}`).join(', ') || 'no days'}.`,
+    compare: null, message: `Rates for ${output.length} day(s) computed.`,
+  })
   return { input: parsed, result: output, frames }
 }
 
