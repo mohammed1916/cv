@@ -41,10 +41,12 @@ export function buildTrace(board) {
   let neighbours = []
   let live = null
   let decided = null
-  const emit = (phase, activeLine, message) => frames.push({
+  const emit = (phase, activeLine, message, why = null, compare = null) => frames.push({
     phase,
     activeLine,
     message,
+    why,
+    compare,
     board: board.map(row => [...row]),
     next: next.map(row => [...row]),
     current: current ? [...current] : null,
@@ -53,7 +55,8 @@ export function buildTrace(board) {
     decided,
   })
 
-  emit('init', 2, `A ${rowsCount} × ${colsCount} board. The next generation starts all dead.`)
+  emit('init', 2, `A ${rowsCount} × ${colsCount} board. The next generation starts all dead.`,
+    `We do this step and repeat it until every cell has been decided. Each cell is read from the untouched board, so the next generation starts as an all-dead ${rowsCount} × ${colsCount} grid and nothing on the board changes yet.`)
   for (let r = 0; r < rowsCount; r += 1) {
     for (let c = 0; c < colsCount; c += 1) {
       current = [r, c]
@@ -62,7 +65,8 @@ export function buildTrace(board) {
         .filter(([nr, nc]) => nr >= 0 && nc >= 0 && nr < rowsCount && nc < colsCount)
       live = neighbours.reduce((sum, [nr, nc]) => sum + board[nr][nc], 0)
       decided = null
-      emit('count', 4, `(${r}, ${c}) has ${live} live neighbour${live === 1 ? '' : 's'}.`)
+      emit('count', 4, `(${r}, ${c}) has ${live} live neighbour${live === 1 ? '' : 's'}.`,
+        `Cell (${r}, ${c}) looks at its ${neighbours.length} in-bounds neighbours on the board. ${live === 0 ? 'None are live, so the count is 0.' : `${live} of them ${live === 1 ? 'is' : 'are'} live, so the count is ${live}.`}`)
 
       const alive = board[r][c] === 1
       let activeLine
@@ -81,16 +85,24 @@ export function buildTrace(board) {
       decided = value
       const rule = activeLine === 5 ? 'a live cell with 2 or 3 neighbours lives'
         : activeLine === 6 ? 'a dead cell with 3 neighbours becomes live' : 'otherwise the cell is dead'
-      emit('decide', activeLine, `${alive ? 'Live' : 'Dead'} cell (${r}, ${c}): ${rule}, so it is ${value ? 'live' : 'dead'} next.`)
+      const compare = alive
+        ? { left: { label: 'Live neighbours', value: live }, right: { label: 'Survival minimum', value: 2 }, op: live < 2 ? '<' : '>=',
+          verdict: live < 2 ? 'Too few neighbours, so it dies.' : live <= 3 ? 'Two or three neighbours, so it survives.' : 'Too many neighbours, so it dies.' }
+        : { left: { label: 'Live neighbours', value: live }, right: { label: 'Birth count', value: 3 }, op: live === 3 ? '=' : '≠',
+          verdict: live === 3 ? 'Exactly three, so the cell is born.' : 'Not three, so it stays dead.' }
+      emit('decide', activeLine, `${alive ? 'Live' : 'Dead'} cell (${r}, ${c}): ${rule}, so it is ${value ? 'live' : 'dead'} next.`,
+        `${alive ? 'This cell is live' : 'This cell is dead'} and has ${live} live neighbour${live === 1 ? '' : 's'}, so ${rule}. Its next state is ${value ? 'live' : 'dead'}.`, compare)
     }
   }
   current = null
   neighbours = []
   live = null
   decided = null
-  emit('copy', 8, 'Copy the next-generation grid over the board.')
+  emit('copy', 8, 'Copy the next-generation grid over the board.',
+    `Every cell has now been decided from the original board, so the next-generation grid is complete and can replace the board.`)
   const result = next.map(row => [...row])
-  emit('done', 9, `Generation complete: ${result.flat().filter(cell => cell === 1).length} live cells.`)
+  emit('done', 9, `Generation complete: ${result.flat().filter(cell => cell === 1).length} live cells.`,
+    `The loop stops here because every cell in the ${rowsCount} × ${colsCount} board has been decided. The board now shows the next generation with ${result.flat().filter(cell => cell === 1).length} live cells.`)
   return { input: board, result, frames }
 }
 
