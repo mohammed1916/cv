@@ -60,12 +60,12 @@ function whyFor({ phase, mid, expansionType, l, r, comparing, prevValue, updated
     }
     return l >= 0 && r < n
       ? `Wings move to l = ${l} and r = ${r}, so the next outer pair is checked.`
-      : `The pointers have left the string at l = ${l} and r = ${r}, so centre ${mid} is finished.`
+      : `The loop stops here because the pointers left the string at l = ${l} and r = ${r}, so centre ${mid} is finished.`
   }
   if (phase === "check" && comparing) {
     return comparing.match
       ? `s[${comparing.l}] and s[${comparing.r}] are both '${comparing.leftChar}', so s[${comparing.l}..${comparing.r}] is a palindrome.`
-      : `s[${comparing.l}] is '${comparing.leftChar}' but s[${comparing.r}] is '${comparing.rightChar}', so this expansion stops.`
+      : `The loop stops here because s[${comparing.l}] is '${comparing.leftChar}' but s[${comparing.r}] is '${comparing.rightChar}', so no wider palindrome exists around this centre.`
   }
   if (phase === "dp") {
     return improved

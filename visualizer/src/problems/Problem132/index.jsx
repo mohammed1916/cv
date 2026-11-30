@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import MinCutStory from "./MinCutStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -24,6 +24,7 @@ const definition = {
   url: "https://leetcode.com/problems/palindrome-partitioning-ii/",
   complexity: "O(n^2) time and space for n characters. The visualization caps the string at 40 characters.",
   question: "Find the fewest cuts that split a string into palindromic pieces.",
+  intuition: "We expand around each centre and repeat until the characters stop matching or the pointers leave the string.",
   approaches: [
     { name: "Palindrome table with cut DP", intuition: "Check every substring once, then use the table to take the minimum cut per prefix.", time: "O(n^2)", space: "O(n^2)" },
     { name: "Expand around centers", intuition: "Grow palindromes from each center and update the cut count as each one is found.", time: "O(n^2)", space: "O(n)" },
@@ -33,7 +34,7 @@ const definition = {
 
 export default function PalindromePartitioningIIVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <MinCutStory story={run} step={step} />
