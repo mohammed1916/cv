@@ -47,24 +47,38 @@ export function buildTrace(rows) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 1, message: `Start with ${rows.length} rows. No rank is assigned yet.` })
+  push({ phase: 'init', activeLine: 1, why: `We do this step and repeat it until every one of the ${rows.length} rows has been read and given its dense rank. No rank is assigned yet.`, compare: null, message: `Start with ${rows.length} rows. No rank is assigned yet.` })
 
   for (const row of rows) {
     current = row.score
+    const matches = distinct.filter(value => value === row.score).length
     if (!distinct.includes(row.score)) distinct.push(row.score)
-    push({ phase: 'distinct', activeLine: 3, message: `Score ${row.score} (id ${row.id}). Distinct values so far: ${distinct.length}.` })
+    push({
+      phase: 'distinct',
+      activeLine: 3,
+      why: matches
+        ? `Score ${row.score} from id ${row.id} is already in the distinct list, so it is skipped. Each score is kept once.`
+        : `Score ${row.score} from id ${row.id} is not in the distinct list yet, so it is appended. The list now has ${distinct.length} distinct value${distinct.length === 1 ? '' : 's'}.`,
+      compare: {
+        left: { label: 'Matches for this score', value: matches },
+        right: { label: 'Matches needed to add it', value: 0 },
+        op: matches ? '≠' : '=',
+        verdict: matches ? 'Already listed, so skip it.' : 'Not listed yet, so append it.',
+      },
+      message: `Score ${row.score} (id ${row.id}). Distinct values so far: ${distinct.length}.`,
+    })
   }
   current = null
 
   distinct.sort((a, b) => b - a)
-  push({ phase: 'sort', activeLine: 4, message: `Sorted distinct scores, highest first: ${distinct.join(', ')}.` })
+  push({ phase: 'sort', activeLine: 4, why: distinct.length ? `The distinct list is sorted from highest to lowest, so the top score, ${distinct[0]}, will get rank 1.` : 'There are no scores, so the sorted list is empty and no rank is given.', compare: null, message: `Sorted distinct scores, highest first: ${distinct.join(', ')}.` })
 
   rank = 0
   for (const value of distinct) {
     rank += 1
     rankOf.set(value, rank)
     current = value
-    push({ phase: 'rank', activeLine: 7, message: `Score ${value} takes dense rank ${rank}.` })
+    push({ phase: 'rank', activeLine: 7, why: `Walking down the sorted list, score ${value} is the ${rank === 1 ? 'highest' : 'next lower'} distinct value, so it takes rank ${rank}. Every row with ${value} shares this rank.`, compare: null, message: `Score ${value} takes dense rank ${rank}.` })
   }
   current = null
   rank = null
@@ -81,11 +95,13 @@ export function buildTrace(rows) {
       output: output.map(entry => ({ ...entry })),
       phase: 'emit',
       activeLine: 8,
+      why: `Id ${row.id} has score ${row.score}, which was given rank ${rankOf.get(row.score)}. Rows are emitted from the highest score down, so this row joins the result next.`,
+      compare: null,
       message: `Emit score ${row.score} with rank ${rankOf.get(row.score)}.`,
     })
   }
 
-  push({ phase: 'done', activeLine: 9, output: output.map(entry => ({ ...entry })), message: `Done. ${output.length} rows, ${distinct.length} distinct ranks.` })
+  push({ phase: 'done', activeLine: 9, why: `The loop stops here because all ${output.length} rows have been emitted with their ranks. Scores that tie keep one rank, and the ranks have no gaps.`, compare: null, output: output.map(entry => ({ ...entry })), message: `Done. ${output.length} rows, ${distinct.length} distinct ranks.` })
   return { input: rows, result: output, frames }
 }
 
