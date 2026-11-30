@@ -104,6 +104,7 @@ export function buildSurroundedStory(input) {
           activeLine: 2,
           phase: "done",
           action: "done",
+          why: "There are no cells to check, so nothing is captured.",
           currentCell: null,
           recentCell: null,
           activeNeighbors: [],
@@ -131,18 +132,6 @@ export function buildSurroundedStory(input) {
   const restoredCells = [];
   const frames = [];
 
-  const WHY = {
-    init: "Only O cells that can reach the border can escape capture, so the search starts from the border.",
-    "scan-vertical": "The left and right edges are checked first, since any O there is connected to the border.",
-    "scan-horizontal": "The top and bottom edges are checked next for the same reason.",
-    "border-start": "A border O starts a flood fill that marks every O connected to it as safe.",
-    "dfs-visit": "This cell is connected to the border, so it cannot be surrounded and is marked safe.",
-    "dfs-neighbor": "Each adjacent O is also connected to the border, so the fill continues into it.",
-    "sweep-start": "Any O still unmarked after the border fills is surrounded, and any E must be restored.",
-    "sweep-capture": "This O was never reached from the border, so it is surrounded and becomes X.",
-    "sweep-restore": "This E was reached from the border, so it goes back to O.",
-    done: "Every surrounded O is captured and every border-connected O is kept.",
-  };
   const addFrame = ({
     activeLine,
     phase,
@@ -150,6 +139,7 @@ export function buildSurroundedStory(input) {
     currentCell = null,
     recentCell = null,
     activeNeighbors = [],
+    why,
     message,
     explanation,
   }) => {
@@ -157,7 +147,7 @@ export function buildSurroundedStory(input) {
       activeLine,
       phase,
       action,
-      why: WHY[action],
+      why,
       compare: null,
       currentCell,
       recentCell,
@@ -183,7 +173,7 @@ export function buildSurroundedStory(input) {
     activeLine: 1,
     phase: "init",
     action: "init",
-    message: `Initialized solve(board) on a ${R}×${C} matrix with ${initialOCount} 'O' cells.`,
+    why: `The board is ${R} by ${C} with ${initialOCount} O cells, so the search starts from the border.`, message: `Initialized solve(board) on a ${R}×${C} matrix with ${initialOCount} 'O' cells.`,
     explanation: "Any region of 'O's completely enclosed by 'X' will be captured. Any 'O' connected to a boundary border can escape.",
   });
 
@@ -192,7 +182,7 @@ export function buildSurroundedStory(input) {
     activeLine: 3,
     phase: "init",
     action: "init",
-    message: `Matrix dimensions established: R = ${R}, C = ${C}.`,
+    why: `With R = ${R} and C = ${C}, the four border lines are the only starting points.`, message: `Matrix dimensions established: R = ${R}, C = ${C}.`,
     explanation: "Phase 1: Scan all 4 borders (top, bottom, left, right). Any border 'O' triggers DFS to flood-fill and mark safe connected cells as 'E' (Escape).",
   });
 
@@ -211,7 +201,7 @@ export function buildSurroundedStory(input) {
       action: "dfs-visit",
       currentCell: [r, c],
       recentCell: [r, c],
-      message: `Border connection at (${r}, ${c}): marked as 'E' (Safe Escape).`,
+      why: `(${r}, ${c}) is an O reached from the border, so no surrounding X can trap it.`, message: `Border connection at (${r}, ${c}): marked as 'E' (Safe Escape).`,
       explanation: `Cell (${r}, ${c}) is connected to the boundary. It cannot be surrounded, so it is temporarily marked 'E' (safe).`,
     });
 
@@ -233,7 +223,7 @@ export function buildSurroundedStory(input) {
         action: "dfs-neighbor",
         currentCell: [r, c],
         activeNeighbors: validONeighbors,
-        message: `DFS flood-fill expanding from (${r}, ${c}) to connected 'O' neighbor(s).`,
+        why: `(${r}, ${c}) has ${validONeighbors.length} unmarked O neighbour${validONeighbors.length === 1 ? '' : 's'} to explore next.`, message: `DFS flood-fill expanding from (${r}, ${c}) to connected 'O' neighbor(s).`,
         explanation: `Flood-fill wave propagates to adjacent unvisited 'O' cells: ${validONeighbors.map(([nr, nc]) => `(${nr}, ${nc})`).join(", ")}.`,
       });
     }
@@ -248,7 +238,7 @@ export function buildSurroundedStory(input) {
     activeLine: 9,
     phase: "border-scan",
     action: "scan-vertical",
-    message: `Scanning vertical borders: Column 0 (left) and Column ${C - 1} (right).`,
+    why: `Columns 0 and ${C - 1} hold the side border cells, so each O there is a starting point.`, message: `Scanning vertical borders: Column 0 (left) and Column ${C - 1} (right).`,
     explanation: "Iterating through all rows to find any 'O' situated on the left or right edges of the board.",
   });
 
@@ -259,7 +249,7 @@ export function buildSurroundedStory(input) {
         phase: "border-scan",
         action: "border-start",
         currentCell: [r, 0],
-        message: `Found border 'O' at left edge (${r}, 0). Initiating DFS flood-fill.`,
+        why: `The O at (${r}, 0) is on the left edge, so it is connected to the border.`, message: `Found border 'O' at left edge (${r}, 0). Initiating DFS flood-fill.`,
         explanation: `Starting DFS from left border cell (${r}, 0).`,
       });
       dfs(r, 0);
@@ -270,7 +260,7 @@ export function buildSurroundedStory(input) {
         phase: "border-scan",
         action: "border-start",
         currentCell: [r, C - 1],
-        message: `Found border 'O' at right edge (${r}, ${C - 1}). Initiating DFS flood-fill.`,
+        why: `The O at (${r}, ${C - 1}) is on the right edge, so it is connected to the border.`, message: `Found border 'O' at right edge (${r}, ${C - 1}). Initiating DFS flood-fill.`,
         explanation: `Starting DFS from right border cell (${r}, ${C - 1}).`,
       });
       dfs(r, C - 1);
@@ -282,7 +272,7 @@ export function buildSurroundedStory(input) {
     activeLine: 11,
     phase: "border-scan",
     action: "scan-horizontal",
-    message: `Scanning horizontal borders: Row 0 (top) and Row ${R - 1} (bottom).`,
+    why: `Rows 0 and ${R - 1} hold the top and bottom border cells, so each O there is a starting point.`, message: `Scanning horizontal borders: Row 0 (top) and Row ${R - 1} (bottom).`,
     explanation: "Iterating through all columns to find any 'O' situated on the top or bottom edges of the board.",
   });
 
@@ -293,7 +283,7 @@ export function buildSurroundedStory(input) {
         phase: "border-scan",
         action: "border-start",
         currentCell: [0, c],
-        message: `Found border 'O' at top edge (0, ${c}). Initiating DFS flood-fill.`,
+        why: `The O at (0, ${c}) is on the top edge, so it is connected to the border.`, message: `Found border 'O' at top edge (0, ${c}). Initiating DFS flood-fill.`,
         explanation: `Starting DFS from top border cell (0, ${c}).`,
       });
       dfs(0, c);
@@ -304,7 +294,7 @@ export function buildSurroundedStory(input) {
         phase: "border-scan",
         action: "border-start",
         currentCell: [R - 1, c],
-        message: `Found border 'O' at bottom edge (${R - 1}, ${c}). Initiating DFS flood-fill.`,
+        why: `The O at (${R - 1}, ${c}) is on the bottom edge, so it is connected to the border.`, message: `Found border 'O' at bottom edge (${R - 1}, ${c}). Initiating DFS flood-fill.`,
         explanation: `Starting DFS from bottom border cell (${R - 1}, ${c}).`,
       });
       dfs(R - 1, c);
@@ -317,7 +307,7 @@ export function buildSurroundedStory(input) {
     phase: "sweep",
     action: "sweep-start",
     currentCell: null,
-    message: `Phase 2: Sweeping entire ${R}×${C} board to capture surrounded 'O' and restore safe 'E'.`,
+    why: `${board.flat().filter(v => v === 'O').length} O cells remain unmarked, so they are enclosed; E cells go back to O.`, message: `Phase 2: Sweeping entire ${R}×${C} board to capture surrounded 'O' and restore safe 'E'.`,
     explanation: "Any cell still labeled 'O' was never reached from any border, meaning it is surrounded by 'X'. We capture it to 'X'. Any cell labeled 'E' is restored to 'O'.",
   });
 
@@ -332,7 +322,7 @@ export function buildSurroundedStory(input) {
           action: "sweep-capture",
           currentCell: [r, c],
           recentCell: [r, c],
-          message: `Captured surrounded 'O' at (${r}, ${c}): flipped to 'X'.`,
+          why: `(${r}, ${c}) was never reached from the border, so it is enclosed and becomes X.`, message: `Captured surrounded 'O' at (${r}, ${c}): flipped to 'X'.`,
           explanation: `Cell (${r}, ${c}) has no escape path to the border and is completely encircled by 'X'. It is captured and turned into 'X'.`,
         });
       } else if (board[r][c] === "E") {
@@ -344,7 +334,7 @@ export function buildSurroundedStory(input) {
           action: "sweep-restore",
           currentCell: [r, c],
           recentCell: [r, c],
-          message: `Restored safe cell at (${r}, ${c}): 'E' -> 'O'.`,
+          why: `(${r}, ${c}) was marked E during the border fill, so it returns to O.`, message: `Restored safe cell at (${r}, ${c}): 'E' -> 'O'.`,
           explanation: `Cell (${r}, ${c}) escaped capture via a border path. Its safe status is finalized by restoring it to 'O'.`,
         });
       }
@@ -358,7 +348,7 @@ export function buildSurroundedStory(input) {
     phase: "done",
     action: "done",
     currentCell: null,
-    message: `Algorithm finished: ${capturedCells.length} surrounded 'O' captured, ${escapedCells.length} safe 'O' preserved.`,
+    why: `${capturedCells.length} enclosed O cell(s) became X and ${escapedCells.length} border-connected cell(s) stayed O.`, message: `Algorithm finished: ${capturedCells.length} surrounded 'O' captured, ${escapedCells.length} safe 'O' preserved.`,
     explanation: `All surrounded regions of 'O' have been flipped to 'X'. All border-connected regions have been preserved as 'O'.`,
   });
 
