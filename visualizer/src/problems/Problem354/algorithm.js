@@ -46,6 +46,8 @@ export function buildTrace(envelopes) {
     return chain
   }
   const push = fields => frames.push({
+    why: null,
+    compare: null,
     sorted: order.map(entry => ({ w: entry.w, h: entry.h, index: entry.index })),
     tails: tails.map(entry => ({ ...entry })),
     chain: chainOf(tails.length ? tails.at(-1).idx : -1),
@@ -56,26 +58,38 @@ export function buildTrace(envelopes) {
     ...fields,
   })
 
-  push({ phase: 'start', activeLine: 2, message: `Start with ${envelopes.length} envelope${envelopes.length === 1 ? '' : 's'}. tails = [].` })
-  push({ phase: 'sorted', activeLine: 3, message: 'Sorted by width ascending, then height descending.' })
+  push({ phase: 'start', activeLine: 2,
+    why: `We take the envelopes one by one in sorted order and repeat until all are placed. The tails list keeps the smallest ending height for each chain length. With ${envelopes.length} envelope${envelopes.length === 1 ? '' : 's'}, tails starts empty.`,
+    message: `Start with ${envelopes.length} envelope${envelopes.length === 1 ? '' : 's'}. tails = [].` })
+  push({ phase: 'sorted', activeLine: 3,
+    why: 'Sorting by width ascending, and height descending for equal widths, stops two envelopes with the same width from chaining together.',
+    message: 'Sorted by width ascending, then height descending.' })
 
   order.forEach((entry, pos) => {
     const h = entry.h
-    push({ phase: 'process', activeLine: 5, currentIdx: pos, message: `Envelope (${entry.w}, ${h}) at sorted position ${pos}.` })
+    push({ phase: 'process', activeLine: 5, currentIdx: pos,
+      why: `Take envelope (${entry.w}, ${h}) next. Its height ${h} must be placed in tails, so we look for the first tail that is not smaller than ${h}.`,
+      message: `Envelope (${entry.w}, ${h}) at sorted position ${pos}.` })
     let left = 0
     let right = tails.length
-    push({ phase: 'process', activeLine: 6, currentIdx: pos, left, right, message: `Search tails[0..${right - 1}] for height ${h}.` })
+    push({ phase: 'process', activeLine: 6, currentIdx: pos, left, right,
+      why: `Set the search window to the whole tails list, indexes 0 to ${right - 1}. An empty list means the search ends at once.`,
+      message: `Search tails[0..${right - 1}] for height ${h}.` })
     while (left < right) {
       const mid = Math.floor((left + right) / 2)
       push({ phase: 'search', activeLine: 8, currentIdx: pos, left, right, mid,
+        why: `Check the middle tail at index ${mid} to narrow the window. The search keeps the half that can still hold the first tail not smaller than ${h}.`,
+        compare: { left: { label: `tails[${mid}]`, value: tails[mid].h }, right: { label: 'h', value: h }, op: tails[mid].h < h ? '<' : '>=', verdict: tails[mid].h < h ? 'The tail is too small, so the answer lies to the right.' : 'The tail is big enough, so the answer is here or to the left.' },
         message: `mid=${mid}: tails[${mid}]=${tails[mid].h}, compared with h=${h}.` })
       if (tails[mid].h < h) {
         left = mid + 1
         push({ phase: 'search', activeLine: 9, currentIdx: pos, left, right, mid,
+          why: `The tail at ${mid} is smaller than ${h}, so no tail up to ${mid} can be the answer. The window moves right to start at ${left}.`,
           message: `${tails[mid].h} < ${h}: move left to ${left}.` })
       } else {
         right = mid
         push({ phase: 'search', activeLine: 10, currentIdx: pos, left, right, mid,
+          why: `The tail at ${mid} is not smaller than ${h}, so it could be the answer. The window moves left to end at ${right}, keeping ${mid} in range.`,
           message: `${tails[mid].h} >= ${h}: move right to ${right}.` })
       }
     }
@@ -83,17 +97,21 @@ export function buildTrace(envelopes) {
       prev.push(tails.length ? tails.at(-1).idx : -1)
       tails.push({ h, idx: pos })
       push({ phase: 'append', activeLine: 12, currentIdx: pos, left, right: left,
+        why: `The search ended at ${left}, which is the length of tails, so every tail is smaller than ${h}. ${h} extends the longest chain by one.`,
         message: `No tail is at least ${h}: append. The longest chain is now ${tails.length}.` })
     } else {
       prev[pos] = left > 0 ? tails[left - 1].idx : -1
       const old = tails[left].h
       tails[left] = { h, idx: pos }
       push({ phase: 'replace', activeLine: 13, currentIdx: pos, left, right: left,
+        why: `The search ended at ${left}, and tails[${left}] is ${old}, which is not smaller than ${h}. Replacing it with ${h} keeps a chain of this length ending as low as possible.`,
         message: `tails[${left}] goes from ${old} to ${h}.` })
     }
   })
 
-  push({ phase: 'done', activeLine: 14, currentIdx: -1, message: `Done. Longest chain = ${tails.length}.` })
+  push({ phase: 'done', activeLine: 14, currentIdx: -1,
+    why: `The loop stops here because every envelope has been placed. The length of tails, ${tails.length}, is the longest nesting chain.`,
+    message: `Done. Longest chain = ${tails.length}.` })
   return { input: envelopes.map(pair => [...pair]), result: tails.length, frames }
 }
 
