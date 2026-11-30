@@ -223,7 +223,7 @@ export function buildStock2Story(input) {
 const MAX_PRICES = 60
 // Spoken reason for each phase of the greedy trace.
 const WHY = {
-  init: "Profit starts at zero, so every rise found later adds to a running total.",
+  init: "We do this step and repeat it until every neighbouring pair of days has been compared. Profit starts at zero, so every rise found later adds to a running total.",
   compare: "A rise from one day to the next can be captured, so each adjacent pair is compared.",
   update: "Buying the day before and selling the day after captures the rise as profit.",
   done: "Every adjacent pair has been checked, so the accumulated profit is final.",
