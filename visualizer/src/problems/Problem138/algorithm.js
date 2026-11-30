@@ -143,34 +143,50 @@ export function parseListWithRandom(input) {
   });
 }
 
-// One plain sentence per step kind, used as the frame's why. No frame here compares two values, so compare stays null.
+// The reason behind each step, written from that frame's own values. A null or out-of-range index reads as None.
+// No frame here compares two values (the code only tests for None), so compare stays null.
 const WHY_BY_ACTION = {
-  check_empty: "An empty list has no nodes to copy, so the function can return straight away.",
-  return_none: "Returning None is the correct copy of an empty list.",
-  check_head: "The copy needs at least one node, so the head is checked before any work.",
-  init_curr: "The first pass starts at the head so every original node is visited once.",
-  loop_interleave: "Each original node gets a clone placed right after it in the chain.",
-  create_copy: "A new node holds the same value as the original but is not linked yet.",
-  link_copy_next: "The clone takes over the original's old next pointer, so the chain continues.",
-  link_curr_copy: "Splicing the clone after its original lets each clone be found from its original.",
-  advance_curr: "Stepping past the clone returns to the next original node.",
-  complete_phase1: "Every original now sits directly before its clone.",
-  init_random_pass: "The random pass restarts from the head to set each clone's random pointer.",
-  loop_random: "Each original node's random pointer is copied onto its clone.",
-  check_random: "A random pointer only needs copying when the original has one.",
-  wire_clone_random: "The clone's random pointer is the clone of the node the original points to.",
-  advance_random: "Moving two steps skips over the clone just handled.",
-  complete_phase2: "Every clone's random pointer is set.",
-  init_decouple: "The split restarts from the head to separate the interleaved lists.",
-  set_copy_head: "The first clone is kept as the head of the copied list.",
-  loop_decouple: "Each original is restored to its own next node while its clone is pulled out.",
-  get_copy: "The clone is read before its link is changed so it is not lost.",
-  restore_orig_next: "The original's next pointer goes back to its own original neighbour.",
-  check_copy_next: "The clone's next pointer is only rewired when a further clone exists.",
-  wire_clone_next: "The clone's next pointer skips over the original that follows it.",
-  advance_decouple: "Moving along the restored originals reaches the next node to split.",
-  complete_decouple: "Both lists now stand alone, one of originals and one of copies.",
-  return_head: "The head of the copied list is returned, and the original list is unchanged.",
+  check_empty: ({ n }) => `The head is None, so the list has ${n} nodes and there is nothing to copy.`,
+  return_none: () => "Returning None is the copy of an empty list, since there are no nodes to clone.",
+  check_head: ({ at, n }) => `The head holds ${at(0)} and the list has ${n} nodes, so copying can start.`,
+  init_curr: ({ at, n }) => `curr starts at the head, ${at(0)}, so the first pass reaches all ${n} originals.`,
+  loop_interleave: ({ at }) => `Original ${at(0)} still needs a clone, so the loop makes one for it.`,
+  create_copy: ({ at }) => `A new clone of ${at(0)} is made; it has no links yet.`,
+  link_copy_next: ({ at, nextAt }) => `The clone takes over the next pointer of ${at(0)}, which leads to ${nextAt}.`,
+  link_curr_copy: ({ at }) => `${at(0)} now points to its clone, so each clone sits directly after its original.`,
+  advance_curr: ({ at }) => `Stepping past the clone moves curr on to the original ${at(0)}.`,
+  complete_phase1: ({ n }) => `The while loop stops here because curr is None: all ${n} originals now have a clone after them.`,
+  init_random_pass: ({ at }) => `The random pass restarts curr at the head, ${at(0)}, to set each clone's random pointer.`,
+  loop_random: ({ at }) => `Original ${at(0)} is checked so its random pointer can be copied onto its clone.`,
+  check_random: ({ at, randomAt }) => randomAt === null
+    ? `${at(0)} has a random of None, so its clone's random stays None.`
+    : `${at(0)} has a random pointer to ${randomAt}, so its clone needs the same pointer.`,
+  wire_clone_random: ({ at, randomAt }) => `The clone of ${at(0)} points to the clone of ${randomAt}, which is the random target's clone.`,
+  advance_random: ({ at, nextAt }) => `curr moves two nodes on, to ${nextAt}, so the clone just handled is skipped.`,
+  complete_phase2: ({ n }) => `The while loop stops here because curr is None: all ${n} clones have their random pointers set.`,
+  init_decouple: ({ at }) => `The split restarts at the head, ${at(0)}, and the first clone becomes the copied head.`,
+  set_copy_head: ({ at }) => `The first clone, ${at(0)}, is kept as the head of the copied list.`,
+  loop_decouple: ({ at }) => `The original ${at(0)} is restored to its own next node while its clone is pulled out.`,
+  get_copy: ({ at }) => `The clone of ${at(0)} is read before its link changes, so it is not lost.`,
+  restore_orig_next: ({ at, nextAt }) => `The original ${at(0)} points back to its own neighbour, ${nextAt}.`,
+  check_copy_next: ({ at }) => `The clone of ${at(0)} is only rewired when another clone follows it.`,
+  wire_clone_next: ({ at, nextAt }) => `The clone of ${at(0)} skips the original ${nextAt} so the copied chain holds only clones.`,
+  advance_decouple: ({ at }) => `curr moves on to the original ${at(0)}, the next node to split.`,
+  complete_decouple: ({ n }) => `The while loop stops here because curr is None: both lists stand alone, with ${n} originals and ${n} copies.`,
+  return_head: ({ at }) => `The head of the copied list, ${at(0)}, is returned, and the original list is unchanged.`,
+}
+
+function whyFor(action, { original, curr, currRandom }) {
+  const n = original.length;
+  const valueAt = i => (i === null || i === undefined || i < 0 || i >= n ? null : original[i].val);
+  const at = i => (valueAt(i) === null ? "None" : `node ${i} (value ${valueAt(i)})`);
+  const ctx = {
+    n,
+    at: i => at(i ?? curr ?? 0),
+    nextAt: valueAt((curr ?? 0) + 1) === null ? "None" : `node ${(curr ?? 0) + 1} (value ${valueAt((curr ?? 0) + 1)})`,
+    randomAt: currRandom === null || currRandom === undefined ? null : `node ${currRandom} (value ${valueAt(currRandom)})`,
+  };
+  return WHY_BY_ACTION[action](ctx);
 }
 
 function makeFrame({
@@ -240,7 +256,7 @@ function makeFrame({
       copyHead: copyHead !== null ? `clone-${copyHead}` : null,
     },
     totalNodes: n,
-    why: WHY_BY_ACTION[action],
+    why: whyFor(action, { original, curr, currRandom }),
     compare: null,
   };
 }
@@ -265,7 +281,7 @@ export function buildCopyRandomListStory(input) {
       currRandom: null,
       targetCloneRandom: null,
       action: "check_empty",
-      why: WHY_BY_ACTION.check_empty,
+      why: whyFor("check_empty", { original, curr: null, currRandom: null }),
       compare: null,
       originalNodes: [],
       clonedNodes: [],
@@ -287,7 +303,7 @@ export function buildCopyRandomListStory(input) {
       currRandom: null,
       targetCloneRandom: null,
       action: "return_none",
-      why: WHY_BY_ACTION.return_none,
+      why: whyFor("return_none", { original, curr: null, currRandom: null }),
       compare: null,
       originalNodes: [],
       clonedNodes: [],
@@ -902,6 +918,10 @@ export function buildCopyRandomListStory(input) {
     })
   );
 
+  // Idea line, spoken once on the intro frame: the repeated step and its stop condition.
+  if (frames.length) {
+    frames[0] = { ...frames[0], why: `We copy one node at a time and repeat until curr is None, so every node gets its clone. ${frames[0].why}` };
+  }
   return { original, frames };
 }
 

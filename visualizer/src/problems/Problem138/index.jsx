@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import CopyRandomStory from "./CopyRandomStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -23,6 +23,7 @@ const definition = {
   url: "https://leetcode.com/problems/copy-list-with-random-pointer/",
   complexity: "O(n) time and O(1) extra space for n nodes, excluding the copy. The visualization caps the list at 30 nodes.",
   question: "Copy a linked list where each node also has a random pointer.",
+  intuition: "Splice each clone right after its original, so every clone can find its random target through the original's random pointer. Then split the two lists apart.",
   approaches: [
     { name: "Hash map of copies", intuition: "Create copies in one pass and link next and random pointers through the map.", time: "O(n)", space: "O(n)" },
     { name: "Interleaved copies", intuition: "Insert each copy after its original, then wire random pointers without extra memory.", time: "O(n)", space: "O(1)" },
@@ -32,7 +33,7 @@ const definition = {
 
 export default function CopyListRandomVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <CopyRandomStory story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />
