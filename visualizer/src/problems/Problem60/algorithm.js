@@ -67,14 +67,14 @@ export function buildTrace({ n, k }) {
     why: 'Subtracting one turns the one-based rank into a zero-based block index.',
     compare: { left: { label: 'Rank k', value: k }, right: { label: 'Zero-based rank', value: rank }, op: '-1', verdict: 'Shifted to zero-based.' } })
   emit({ phase: 'init', activeLine: 4, message: `Pool of available digits: [${pool.join(', ')}].`,
-    why: 'Every digit still available is a candidate for the next position.' })
+    why: `All ${n} digits are unused, so each one is a candidate for the first position.` })
   emit({ phase: 'init', activeLine: 5, message: 'The answer starts empty.',
-    why: 'No digits are chosen yet, so the answer list starts empty.' })
+    why: `Nothing is chosen yet, and ${n} positions must be filled.` })
 
   for (let position = 0; position < n; position++) {
     const block = factorials[n - 1 - position]
     emit({ phase: 'calc', activeLine: 7, block, exponent: n - 1 - position, message: `Position ${position + 1}: each remaining digit owns a block of ${n - 1 - position}! = ${block} permutations.`,
-      why: 'Each remaining digit starts a block whose size is the factorial of the positions left after it.' })
+      why: `Each of the ${pool.length} remaining digits starts a block of ${block} arrangements, because ${n - 1 - position} positions follow this one.` })
 
     const index = Math.floor(rank / block)
     const buckets = pool.map((digit, j) => ({
@@ -85,28 +85,28 @@ export function buildTrace({ n, k }) {
       state: j === index ? 'target' : j < index ? 'skipped' : 'beyond',
     }))
     emit({ phase: 'calc', activeLine: 8, block, exponent: n - 1 - position, index, buckets, message: `index = floor(${rank} / ${block}) = ${index}, so the block of digit ${pool[index]} holds the target.`,
-      why: 'Dividing the rank by the block size gives how many whole blocks to skip.',
+      why: `${rank} ÷ ${block} = ${index} whole blocks skipped, so digit ${pool[index]} owns the target.`,
       compare: { left: { label: 'Rank', value: rank }, right: { label: 'Block size', value: block }, op: '÷', verdict: `Whole blocks skipped: ${index}.` } })
 
     const digit = pool[index]
     result.push(digit)
     emit({ phase: 'select', activeLine: 9, block, exponent: n - 1 - position, index, chosen: digit, buckets, message: `Append ${digit}. Answer so far: ${result.join('')}.`,
-      why: 'The digit that owns the selected block is the next digit of the answer.' })
+      why: `Digit ${digit} owns block ${index}, so it is digit ${position + 1} of the answer.` })
 
     pool.splice(index, 1)
     emit({ phase: 'remove', activeLine: 10, block, exponent: n - 1 - position, chosen: digit, message: `Remove ${digit} from the pool. Remaining: [${pool.join(', ')}].`,
-      why: 'A used digit cannot appear again, so it leaves the pool.' })
+      why: `${digit} is used, so ${pool.length} digits remain for the other ${pool.length} positions.` })
 
     const previous = rank
     rank = previous % block
     emit({ phase: 'update', activeLine: 11, block, exponent: n - 1 - position, message: `Rank inside the block: ${previous} mod ${block} = ${rank}.`,
-      why: 'The remainder is the rank inside the chosen block, which drives the remaining positions.',
+      why: `${previous} mod ${block} = ${rank}: the target is rank ${rank} inside the chosen block.`,
       compare: { left: { label: 'Previous rank', value: previous }, right: { label: 'Block size', value: block }, op: 'mod', verdict: `Remainder ${rank} stays in the block.` } })
   }
 
   const answer = result.join('')
   emit({ phase: 'done', activeLine: 12, rank, message: `Done. The answer is "${answer}".`,
-    why: 'Every position has a digit, so the collected digits form the k-th permutation.' })
+    why: `All ${n} positions have a digit, so "${answer}" is permutation ${k}.` })
   return { input: { n, k }, result: answer, frames }
 }
 
