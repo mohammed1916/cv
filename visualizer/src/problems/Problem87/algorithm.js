@@ -48,17 +48,20 @@ export function buildTrace({ s1, s2 }) {
 
   function solve(a, b, depth) {
     const key = `${a}|${b}`
-    push({ phase: 'check', activeLine: 1, a, b, depth, message: `Can "${a}" become "${b}"?` })
+    push({ phase: 'check', activeLine: 1, a, b, depth, why: `"${a}" and "${b}" form a pair we have not answered in this run, so the question is asked before any split.`, message: `Can "${a}" become "${b}"?` })
 
     if (memo.has(key)) {
       const value = memo.get(key)
-      push({ phase: 'memo', activeLine: 2, a, b, depth, result: value, message: `Memo hit: "${a}" → "${b}" is already ${value}.` })
+      push({ phase: 'memo', activeLine: 2, a, b, depth, result: value, why: `The pair "${a}" and "${b}" was already decided as ${value}, so that answer is reused.`, message: `Memo hit: "${a}" → "${b}" is already ${value}.` })
       return value
     }
 
     if (a === b) {
       memo.set(key, true)
-      push({ phase: 'base', activeLine: 3, a, b, depth, result: true, message: `"${a}" equals "${b}", so true.` })
+      push({ phase: 'base', activeLine: 3, a, b, depth, result: true,
+        why: `"${a}" and "${b}" are the same text, so no rearranging is needed and the pair is a scramble.`,
+        compare: { left: { label: `"${a}"`, value: a }, right: { label: `"${b}"`, value: b }, op: '=', verdict: 'Identical, so true.' },
+        message: `"${a}" equals "${b}", so true.` })
       return true
     }
 
@@ -67,6 +70,7 @@ export function buildTrace({ s1, s2 }) {
     if (sortedA !== sortedB) {
       memo.set(key, false)
       push({ phase: 'char_check', activeLine: 4, a, b, depth, result: false,
+        why: `Sorting "${a}" gives "${sortedA}" and sorting "${b}" gives "${sortedB}". Those letters differ, so "${b}" cannot be built from "${a}" by any split.`,
         compare: { left: { label: `Sorted "${a}"`, value: sortedA }, right: { label: `Sorted "${b}"`, value: sortedB }, op: '!=', verdict: 'Different letters, so no split can help.' },
         message: `Letters differ: sorted "${a}" is "${sortedA}", sorted "${b}" is "${sortedB}", so false.` })
       return false
@@ -74,30 +78,40 @@ export function buildTrace({ s1, s2 }) {
 
     const n = a.length
     for (let i = 1; i < n; i++) {
-      push({ phase: 'recurse', activeLine: 5, a, b, depth, splitIndex: i, message: `Try split ${i}: "${a.slice(0, i)} | ${a.slice(i)}".` })
+      push({ phase: 'recurse', activeLine: 5, a, b, depth, splitIndex: i,
+        why: `Split "${a}" after ${i} letter${i === 1 ? '' : 's'} into "${a.slice(0, i)}" and "${a.slice(i)}". The scramble must have halves that match one of the two possible orders.`,
+        message: `Try split ${i}: "${a.slice(0, i)} | ${a.slice(i)}".` })
 
-      push({ phase: 'recurse', activeLine: 6, a, b, depth, splitIndex: i, branch: 'keep', message: `Keep orientation: "${a.slice(0, i)}"→"${b.slice(0, i)}" and "${a.slice(i)}"→"${b.slice(i)}".` })
+      push({ phase: 'recurse', activeLine: 6, a, b, depth, splitIndex: i, branch: 'keep',
+        why: `Keeping the order means "${a.slice(0, i)}" must match the first ${i} letters of "${b}", and "${a.slice(i)}" must match the rest.`,
+        message: `Keep orientation: "${a.slice(0, i)}"→"${b.slice(0, i)}" and "${a.slice(i)}"→"${b.slice(i)}".` })
       if (solve(a.slice(0, i), b.slice(0, i), depth + 1) && solve(a.slice(i), b.slice(i), depth + 1)) {
         memo.set(key, true)
-        push({ phase: 'recurse', activeLine: 6, a, b, depth, splitIndex: i, branch: 'keep', result: true, message: `Keeping the orientation works at split ${i}, so true.` })
+        push({ phase: 'recurse', activeLine: 6, a, b, depth, splitIndex: i, branch: 'keep', result: true,
+          why: `Both kept halves matched at split ${i}, so "${b}" is a scramble of "${a}".`,
+          message: `Keeping the orientation works at split ${i}, so true.` })
         return true
       }
 
-      push({ phase: 'recurse', activeLine: 7, a, b, depth, splitIndex: i, branch: 'swap', message: `Keep failed. Swap: "${a.slice(0, i)}"→"${b.slice(n - i)}" and "${a.slice(i)}"→"${b.slice(0, n - i)}".` })
+      push({ phase: 'recurse', activeLine: 7, a, b, depth, splitIndex: i, branch: 'swap',
+        why: `The kept order failed at split ${i}, so try the halves swapped: "${a.slice(0, i)}" against the last ${i} letters of "${b}".`,
+        message: `Keep failed. Swap: "${a.slice(0, i)}"→"${b.slice(n - i)}" and "${a.slice(i)}"→"${b.slice(0, n - i)}".` })
       if (solve(a.slice(0, i), b.slice(n - i), depth + 1) && solve(a.slice(i), b.slice(0, n - i), depth + 1)) {
         memo.set(key, true)
-        push({ phase: 'recurse', activeLine: 7, a, b, depth, splitIndex: i, branch: 'swap', result: true, message: `Swapping the halves works at split ${i}, so true.` })
+        push({ phase: 'recurse', activeLine: 7, a, b, depth, splitIndex: i, branch: 'swap', result: true,
+          why: `Both swapped halves matched at split ${i}, so "${b}" is a scramble of "${a}".`,
+          message: `Swapping the halves works at split ${i}, so true.` })
         return true
       }
     }
 
     memo.set(key, false)
-    push({ phase: 'not_found', activeLine: 8, a, b, depth, result: false, message: `No split and orientation works for "${a}"→"${b}", so false.` })
+    push({ phase: 'not_found', activeLine: 8, a, b, depth, result: false, why: `Every split of "${a}" failed in both orders against "${b}", so this pair is stored as false.`, message: `No split and orientation works for "${a}"→"${b}", so false.` })
     return false
   }
 
   const result = solve(s1, s2, 0)
-  push({ phase: 'done', activeLine: 9, a: s1, b: s2, depth: 0, result, message: `Done. "${s2}" ${result ? 'is' : 'is not'} a scramble of "${s1}".` })
+  push({ phase: 'done', activeLine: 9, a: s1, b: s2, depth: 0, result, why: `The whole pair "${s1}" and "${s2}" is decided: "${s2}" ${result ? 'is' : 'is not'} a scramble.`, message: `Done. "${s2}" ${result ? 'is' : 'is not'} a scramble of "${s1}".` })
   return { input: { s1, s2 }, result, frames }
 }
 
