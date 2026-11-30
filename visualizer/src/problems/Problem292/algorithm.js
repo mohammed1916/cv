@@ -19,10 +19,17 @@ export function buildTrace(n) {
   const win = remainder !== 0
   const frames = []
   const base = { n, remainder: null, groups: Math.floor(n / 4), take: null, result: null }
-  frames.push({ ...base, phase: 'init', activeLine: 1, message: `Start with ${n} stone(s). Each turn removes 1 to 3.` })
-  frames.push({ ...base, remainder, phase: 'group', activeLine: 2,
+  frames.push({ ...base, phase: 'init', activeLine: 1, compare: null,
+    why: `We do one remainder check and stop straight away, because the answer depends only on ${n} mod 4. No move has been made yet.`,
+    message: `Start with ${n} stone(s). Each turn removes 1 to 3.` })
+  frames.push({ ...base, remainder, phase: 'group', activeLine: 2, compare: null,
+    why: `Dividing ${n} by four gives ${Math.floor(n / 4)} full group(s) and a leftover of ${remainder}. Only that leftover decides the first move.`,
     message: `${n} = ${Math.floor(n / 4)} full group(s) of four plus ${remainder}.` })
   frames.push({ ...base, remainder, take: win ? remainder : null, phase: 'done', activeLine: 3, result: win,
+    compare: { left: { label: 'Remainder', value: remainder }, right: { label: 'Losing remainder', value: 0 }, op: '≠', verdict: win ? 'Not zero, so the first player can win.' : 'Zero, so the first player cannot force a win.' },
+    why: win
+      ? `The function returns here because the remainder ${remainder} is not zero. Taking ${remainder} now leaves a multiple of four for the opponent.`
+      : 'The function returns here because the remainder is zero. Every move of 1 to 3 leaves the opponent a pile that the opponent can answer back to a multiple of four.',
     message: win
       ? `Remainder ${remainder} is not zero: take ${remainder} now, leaving a multiple of four for the opponent.`
       : `Remainder 0: every move of 1 to 3 leaves 1 to 3 more than a multiple of four for the opponent to reduce.` })

@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/292.js';
@@ -15,6 +15,7 @@ const definition = {
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Number of stones',
   examples: authoredExamples.map(example => ({ label: example.label, input: String(example.input[0]) })),
+  intuition: 'A pile that is a multiple of four is losing for the player to move: whatever 1 to 3 stones they take, the opponent can take the rest of that four.',
   complexity: 'Time is O(1): one remainder operation decides the game. Space is O(1).',
   question: 'Two players alternate removing 1 to 3 stones from one pile, and the player who takes the last stone wins. Decide whether the first player can force a win.',
   approaches: [
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function NimGameVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <NimGameScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <NimGameScene run={run} step={step} />} />
 }
 
 export default withProblemStory(NimGameVisualizer, storyGuide);
