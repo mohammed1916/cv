@@ -32,35 +32,44 @@ export function parseInput(text) {
 export function buildTrace({ employees, n }) {
   const frames = []
   let top = []
-  const snap = (fields) => frames.push({ top: [...top], n, ...fields })
+  const snap = (fields) => frames.push({ top: [...top], n, why: '', compare: null, ...fields })
 
   snap({ phase: 'init', activeLine: 2, index: null, salary: null, dropped: null,
-    message: `Start with no ranks. We keep at most ${n} distinct salaries.` })
+    message: `Start with no ranks. We keep at most ${n} distinct salaries.`,
+    why: 'The list starts empty and can hold at most n distinct salaries.' })
 
   employees.forEach((row, index) => {
     const s = row.salary
     snap({ phase: 'scan', activeLine: 4, index, salary: s, dropped: null,
-      message: `Read salary ${s} (employee ${row.id ?? index + 1}).` })
+      message: `Read salary ${s} (employee ${row.id ?? index + 1}).`,
+      why: 'Each salary is checked against the distinct ranks kept so far.' })
     if (top.includes(s)) {
       snap({ phase: 'duplicate', activeLine: 5, index, salary: s, dropped: null,
-        message: `${s} is already ranked, so it adds nothing.` })
+        message: `${s} is already ranked, so it adds nothing.`,
+        why: 'Ranks count distinct values, so a repeated salary is skipped.',
+        compare: { left: { label: 'Salary', value: s }, right: { label: 'Already ranked', value: s }, op: '=', verdict: 'Repeat, so skip it.' } })
       return
     }
     top = [...top, s].sort((a, b) => b - a)
     snap({ phase: 'insert', activeLine: 6, index, salary: s, dropped: null,
-      message: `Insert ${s} in descending order: [${top.join(', ')}].` })
+      message: `Insert ${s} in descending order: [${top.join(', ')}].`,
+      why: 'Keeping the list sorted from highest to lowest makes the nth entry easy to read.' })
     if (top.length > n) {
       const dropped = top[top.length - 1]
       top = top.slice(0, -1)
       snap({ phase: 'trim', activeLine: 7, index, salary: s, dropped,
-        message: `${n + 1} distinct values are kept, but only ${n} are needed: drop ${dropped}.` })
+        message: `${n + 1} distinct values are kept, but only ${n} are needed: drop ${dropped}.`,
+        why: 'Only the n highest distinct salaries can matter, so the smallest one is removed.',
+        compare: { left: { label: 'Kept values', value: n + 1 }, right: { label: 'Needed', value: n }, op: '>', verdict: `Drop ${dropped}.` } })
     }
   })
 
   const result = top.length === n ? top[n - 1] : null
   snap({ phase: 'done', activeLine: 8, index: null, salary: null, dropped: null,
     message: result === null ? `Only ${top.length} distinct salaries exist, fewer than ${n}, so the answer is null.`
-      : `The ${n}th highest distinct salary is ${result}.` })
+      : `The ${n}th highest distinct salary is ${result}.`,
+    why: 'The answer is the last kept entry when exactly n distinct salaries exist, otherwise null.',
+    compare: { left: { label: 'Kept values', value: top.length }, right: { label: 'Needed', value: n }, op: '=', verdict: result === null ? 'Too few, so null.' : 'Enough, so read entry n.' } })
   return { input: { employees, n }, result, frames }
 }
 

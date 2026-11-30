@@ -59,34 +59,34 @@ export function buildTrace({ s: originalS, t: originalT }) {
   let t = originalT
   const frames = []
   // Frames hold copies of the strings as they stand at that moment.
-  const snap = extra => ({ s, t, i: null, swapped: false, mismatch: null, ...extra })
+  const snap = extra => ({ s, t, i: null, swapped: false, mismatch: null, compare: null, ...extra })
 
-  frames.push({ phase: 'start', activeLine: 1, message: `s has length ${s.length} and t has length ${t.length}.`, ...snap() })
+  frames.push({ phase: 'start', activeLine: 1, why: 'Compare the lengths first, since one edit changes a length by at most one.', message: `s has length ${s.length} and t has length ${t.length}.`, ...snap() })
   if (Math.abs(s.length - t.length) > 1) {
-    frames.push({ phase: 'length', activeLine: 2, message: `The lengths differ by ${Math.abs(s.length - t.length)}, which one edit cannot bridge.`, ...snap() })
-    frames.push({ phase: 'done', activeLine: 2, message: 'Answer: false.', ...snap({ result: false }) })
+    frames.push({ phase: 'length', activeLine: 2, why: 'If the lengths differ by more than one, no single insert, delete or replace can fix that.', compare: { left: { label: 'Length gap', value: Math.abs(s.length - t.length) }, right: { label: 'Allowed gap', value: 1 }, op: '>', verdict: 'The gap is too wide for one edit.' }, message: `The lengths differ by ${Math.abs(s.length - t.length)}, which one edit cannot bridge.`, ...snap() })
+    frames.push({ phase: 'done', activeLine: 2, why: 'The length check already answers the question, so the function returns false.', message: 'Answer: false.', ...snap({ result: false }) })
     return { input: { s: originalS, t: originalT }, result: false, frames }
   }
-  frames.push({ phase: 'length', activeLine: 2, message: `The lengths differ by ${Math.abs(s.length - t.length)}, so a single edit may work.`, ...snap() })
+  frames.push({ phase: 'length', activeLine: 2, why: 'Lengths within one of each other might be bridged by a single edit, so scanning is needed.', compare: { left: { label: 'Length gap', value: Math.abs(s.length - t.length) }, right: { label: 'Allowed gap', value: 1 }, op: '<=', verdict: 'The gap is small enough for one edit.' }, message: `The lengths differ by ${Math.abs(s.length - t.length)}, so a single edit may work.`, ...snap() })
   let swapped = false
   if (s.length > t.length) {
     ;[s, t] = [t, s]
     swapped = true
-    frames.push({ phase: 'length', activeLine: 3, message: `Swap so s is the shorter string: s = "${s}", t = "${t}".`, ...snap({ swapped }) })
+    frames.push({ phase: 'length', activeLine: 3, why: 'Swapping keeps the shorter string as s, so the edit logic only needs one direction.', message: `Swap so s is the shorter string: s = "${s}", t = "${t}".`, ...snap({ swapped }) })
   }
   let i = 0
-  frames.push({ phase: 'scan', activeLine: 4, message: 'Start scanning at index 0.', ...snap({ swapped, i }) })
+  frames.push({ phase: 'scan', activeLine: 4, why: 'Scan from the front, because the first difference shows where the one edit must go.', message: 'Start scanning at index 0.', ...snap({ swapped, i }) })
   while (i < s.length && s[i] === t[i]) {
     i++
-    frames.push({ phase: 'scan', activeLine: 6, message: `Index ${i - 1} matches ("${s[i - 1]}"), so keep scanning.`, ...snap({ swapped, i }) })
+    frames.push({ phase: 'scan', activeLine: 6, why: 'Matching characters need no edit, so the scan moves forward.', compare: { left: { label: `s[${i - 1}]`, value: s[i - 1] }, right: { label: `t[${i - 1}]`, value: t[i - 1] }, op: '=', verdict: 'Equal, so keep scanning.' }, message: `Index ${i - 1} matches ("${s[i - 1]}"), so keep scanning.`, ...snap({ swapped, i }) })
   }
   if (i === s.length) {
     const result = t.length === s.length + 1
-    frames.push({ phase: 'tail', activeLine: 7, message: `s is a prefix of t. One extra character in t is needed: ${result ? 'it has exactly one.' : 'the length gap is not exactly one.'}`, ...snap({ swapped, i }) })
-    frames.push({ phase: 'done', activeLine: 7, message: `Answer: ${result}.`, ...snap({ swapped, i, result }) })
+    frames.push({ phase: 'tail', activeLine: 7, why: 's is fully matched, so the only possible edit is one extra character at the end of t.', compare: { left: { label: '|t|', value: t.length }, right: { label: '|s| + 1', value: s.length + 1 }, op: result ? '=' : '≠', verdict: result ? 'Exactly one extra character.' : 'The length gap is not one.' }, message: `s is a prefix of t. One extra character in t is needed: ${result ? 'it has exactly one.' : 'the length gap is not exactly one.'}`, ...snap({ swapped, i }) })
+    frames.push({ phase: 'done', activeLine: 7, why: 'The prefix check decides the answer, so the function returns it.', message: `Answer: ${result}.`, ...snap({ swapped, i, result }) })
     return { input: { s: originalS, t: originalT }, result, frames }
   }
-  frames.push({ phase: 'mismatch', activeLine: 5, message: `Index ${i} differs: "${s[i]}" against "${t[i]}". The one edit must happen here.`, ...snap({ swapped, i, mismatch: i }) })
+  frames.push({ phase: 'mismatch', activeLine: 5, why: 'The first differing index is the only place an edit can fix the strings.', compare: { left: { label: `s[${i}]`, value: s[i] }, right: { label: `t[${i}]`, value: t[i] }, op: '≠', verdict: 'Different, so the one edit goes here.' }, message: `Index ${i} differs: "${s[i]}" against "${t[i]}". The one edit must happen here.`, ...snap({ swapped, i, mismatch: i }) })
   let result
   let activeLine
   let message
@@ -99,7 +99,7 @@ export function buildTrace({ s: originalS, t: originalT }) {
     activeLine = 9
     message = `Insert into t at index ${i}. Then "${s.slice(i)}" must equal "${t.slice(i + 1)}": ${result ? 'it does.' : 'it does not.'}`
   }
-  frames.push({ phase: 'tail', activeLine, message, ...snap({ swapped, i, mismatch: i, result }) })
-  frames.push({ phase: 'done', activeLine, message: `Answer: ${result}.`, ...snap({ swapped, i, mismatch: i, result }) })
+  frames.push({ phase: 'tail', activeLine, message, why: 'Compare what remains after that index to see whether one edit makes the strings equal.', compare: activeLine === 8 ? { left: { label: 's tail', value: s.slice(i + 1) }, right: { label: 't tail', value: t.slice(i + 1) }, op: result ? '=' : '≠', verdict: result ? 'The tails match.' : 'The tails differ.' } : { left: { label: 's from i', value: s.slice(i) }, right: { label: 't after i', value: t.slice(i + 1) }, op: result ? '=' : '≠', verdict: result ? 'It matches.' : 'It does not match.' }, ...snap({ swapped, i, mismatch: i, result }) })
+  frames.push({ phase: 'done', activeLine, why: 'The remaining tails decide the answer, so the function returns it.', message: `Answer: ${result}.`, ...snap({ swapped, i, mismatch: i, result }) })
   return { input: { s: originalS, t: originalT }, result, frames }
 }

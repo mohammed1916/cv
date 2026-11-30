@@ -68,3 +68,11 @@ test('Python solution agrees with the oracle', () => {
     assert.equal(JSON.parse(out), oracle(s), JSON.stringify(s))
   }
 })
+
+test('each step explains itself with its own values, not a repeated phase sentence', () => {
+  const run = buildTrace('pqrsptuvqwxypz')
+  const reads = run.frames.filter(frame => frame.phase === 'check_right').map(frame => frame.why)
+  assert.equal(new Set(reads).size, reads.length)
+  const bests = run.frames.filter(frame => frame.phase === 'update_max' || frame.phase === 'skip_max').map(frame => frame.why)
+  assert.equal(new Set(bests).size, bests.length)
+})
