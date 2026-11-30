@@ -43,28 +43,32 @@ export function buildTrace({ person, address }) {
   const frames = []
   const result = []
   const emitted = () => result.map(row => [...row])
-  frames.push({ phase: 'init', activeLine: 2, why: "The result starts empty, and every person row will be carried into it.", compare: null, personIndex: null, personId: null, matches: [], emitted: [],
+  frames.push({ phase: 'init', activeLine: 2, why: `We take each person in turn and repeat: find that person's addresses, then emit rows, until every person has been read. Here the result is empty, and ${person.length} people and ${address.length} addresses are waiting to be joined.`, compare: null, personIndex: null, personId: null, matches: [], emitted: [],
     message: `Start with an empty result. ${person.length} people and ${address.length} addresses.` })
 
   person.forEach((p, personIndex) => {
     const matches = address.filter(a => a.personId === p.personId).map(a => a.addressId)
-    frames.push({ phase: 'person', activeLine: 4, why: "Each person is matched against the address rows, so the matching ones can be found.", compare: null, personIndex, personId: p.personId, matches: [...matches], emitted: emitted(),
+    frames.push({ phase: 'person', activeLine: 4, why: `Person ${p.firstName} ${p.lastName} has personId ${p.personId}. Their address rows are the ones whose personId equals ${p.personId}, and the count of those decides the next branch.`,
+      compare: { left: { label: 'Matching addresses', value: matches.length }, right: { label: 'Empty check', value: 0 }, op: matches.length === 0 ? '=' : '>', verdict: matches.length === 0 ? 'No matches, so this person takes the NULL branch.' : 'Matches exist, so each one becomes an output row.' },
+      personIndex, personId: p.personId, matches: [...matches], emitted: emitted(),
       message: `${p.firstName} ${p.lastName} (personId ${p.personId}): ${matches.length === 0 ? 'no address matches' : `${matches.length} matching address${matches.length === 1 ? '' : 'es'}`}.` })
     if (matches.length === 0) {
       result.push([p.firstName, p.lastName, null, null])
-      frames.push({ phase: 'unmatched', activeLine: 6, why: "A LEFT JOIN keeps people with no address, so this person still gets a row with blanks.", compare: null, personIndex, personId: p.personId, matches: [], emitted: emitted(),
+      frames.push({ phase: 'unmatched', activeLine: 6, why: `${p.firstName} has no address rows, so the LEFT JOIN keeps this person and fills city and state with NULL. The row is (${p.firstName}, ${p.lastName}, NULL, NULL).`, compare: null, personIndex, personId: p.personId, matches: [], emitted: emitted(),
         message: `No match: emit ${p.firstName} with null city and state.` })
       return
     }
     for (const a of address) {
       if (a.personId !== p.personId) continue
       result.push([p.firstName, p.lastName, a.city, a.state])
-      frames.push({ phase: 'match', activeLine: 9, why: "Each matching address produces its own output row for this person.", compare: null, personIndex, personId: p.personId, matches: [...matches], emitted: emitted(), addressId: a.addressId,
+      frames.push({ phase: 'match', activeLine: 9, why: `Address ${a.addressId} belongs to personId ${a.personId}, which equals ${p.firstName}'s personId, so it joins. It produces the row (${p.firstName}, ${p.lastName}, ${a.city}, ${a.state}).`,
+        compare: { left: { label: 'address.personId', value: a.personId }, right: { label: 'person.personId', value: p.personId }, op: '=', verdict: 'Equal, so this address joins to this person.' },
+        personIndex, personId: p.personId, matches: [...matches], emitted: emitted(), addressId: a.addressId,
         message: `Join addressId ${a.addressId}: emit ${p.firstName} with ${a.city}, ${a.state}.` })
     }
   })
 
-  frames.push({ phase: 'done', activeLine: 10, why: "Every person and every match has been emitted, so the result is complete.", compare: null, personIndex: null, personId: null, matches: [], emitted: emitted(),
+  frames.push({ phase: 'done', activeLine: 10, why: `The loop stops here because every one of the ${person.length} people has been read. Every person and every match has been emitted, so the result of ${result.length} rows is complete.`, compare: null, personIndex: null, personId: null, matches: [], emitted: emitted(),
     message: `Done: ${result.length} rows, one per person-address pair, plus one row for each person without an address.` })
   return { input: { person, address }, result: emitted(), frames }
 }
