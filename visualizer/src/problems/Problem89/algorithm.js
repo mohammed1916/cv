@@ -16,6 +16,12 @@ export function parseInput(text) {
   return n
 }
 
+function popcount(x) {
+  let count = 0
+  for (let v = x; v; v &= v - 1) count++
+  return count
+}
+
 export function buildTrace(n) {
   const result = [0]
   const frames = []
@@ -39,7 +45,11 @@ export function buildTrace(n) {
       const added = value | (1 << bit)
       result.push(added)
       push('add', 5, `Mirror ${value} and set bit ${bit}: add ${added}.`,
-        { added, source: value, why: `${added} differs from ${value} only in bit ${bit}, so it is one step from its source.` })
+        {
+          added, source: value,
+          why: `${added} differs from ${value} only in bit ${bit}, so it is one step from its source.`,
+          compare: { left: { label: 'Bits that differ', value: popcount(added ^ value) }, right: { label: 'Allowed', value: 1 }, op: '=', verdict: 'Exactly one bit differs, so this neighbour is a valid step.' },
+        })
     }
   }
   push('done', 6, `Done. ${result.length} codes: [${result.join(', ')}].`,
