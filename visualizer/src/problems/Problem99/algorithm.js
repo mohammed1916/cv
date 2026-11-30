@@ -91,37 +91,47 @@ export function buildTrace(arr) {
   const frame = fields => frames.push({
     activeLine: 1, currentId: null, prevId: prev?.id ?? null, firstId: first?.id ?? null, secondId: second?.id ?? null,
     stackIds: stack.map(node => node.id), visitedIds: [...visited], vals: vals.slice(), swapped: false, message: '',
+    why: '', compare: null,
     ...fields,
   })
 
-  frame({ phase: 'init', activeLine: 3, message: 'Start the in-order walk with an empty stack. No previous node and no violation yet.' })
+  frame({ phase: 'init', activeLine: 3, message: 'Start the in-order walk with an empty stack. No previous node and no violation yet.',
+    why: 'The walk needs an empty stack and no previous node before it visits anything.' })
 
   let node = root
   while (stack.length || node) {
     while (node) {
       stack.push(node)
       frame({ phase: 'inorder', activeLine: 6, currentId: node.id,
-        message: `Go left from ${node.val}: push it onto the stack.` })
+        message: `Go left from ${node.val}: push it onto the stack.`,
+        why: 'Going left first reaches the smallest unvisited value of this subtree.' })
       node = node.left
     }
     node = stack.pop()
     frame({ phase: 'inorder', activeLine: 7, currentId: node.id,
-      message: `Pop ${node.val}: this is the next value in in-order sequence.` })
+      message: `Pop ${node.val}: this is the next value in in-order sequence.`,
+      why: 'Popping gives the next node in sorted order, since in-order visits a BST ascending.' })
 
     if (prev && prev.val > node.val) {
       frame({ phase: 'compare', activeLine: 8, currentId: node.id,
-        message: `${prev.val} comes before ${node.val} but is larger: an out-of-order pair.` })
+        message: `${prev.val} comes before ${node.val} but is larger: an out-of-order pair.`,
+        why: 'A sorted walk must increase, so a previous value larger than this one is a violation.',
+        compare: { left: { label: 'Previous value', value: prev.val }, right: { label: 'Current value', value: node.val }, op: '>', verdict: 'Out of order.' } })
       if (first === null) {
         first = prev
         frame({ phase: 'violation', activeLine: 9, currentId: node.id,
-          message: `First violation: mark ${prev.val} as first.` })
+          message: `First violation: mark ${prev.val} as first.`,
+          why: 'The first out-of-order node is the earlier of the two swapped values.' })
       }
       second = node
       frame({ phase: 'violation', activeLine: 10, currentId: node.id,
-        message: `Mark ${node.val} as second (the latest out-of-order node).` })
+        message: `Mark ${node.val} as second (the latest out-of-order node).`,
+        why: 'The latest out-of-order node is the second swapped value, so it is recorded as second.' })
     } else {
       frame({ phase: 'compare', activeLine: 8, currentId: node.id,
-        message: prev ? `${prev.val} < ${node.val}: in order.` : `${node.val} is the first value in in-order sequence.` })
+        message: prev ? `${prev.val} < ${node.val}: in order.` : `${node.val} is the first value in in-order sequence.`,
+        why: prev ? 'The previous value is smaller, so this pair is in order.' : 'The first visited value has no earlier neighbour to compare with.',
+        compare: prev ? { left: { label: 'Previous value', value: prev.val }, right: { label: 'Current value', value: node.val }, op: '<', verdict: 'In order.' } : null })
     }
 
     visited.push(node.id)
@@ -134,9 +144,11 @@ export function buildTrace(arr) {
   vals[first.id] = vals[second.id]
   vals[second.id] = swapFirst
   frame({ phase: 'swap', activeLine: 12, currentId: null, prevId: null, firstId: first.id, secondId: second.id, swapped: true,
-    message: `Swap the values of ${first.val} and ${second.val}. Shape unchanged.` })
+    message: `Swap the values of ${first.val} and ${second.val}. Shape unchanged.`,
+    why: 'Exchanging the two misplaced values restores ascending in-order without changing the shape.' })
   frame({ phase: 'done', activeLine: 13, currentId: null, prevId: null, firstId: first.id, secondId: second.id, swapped: true,
-    message: 'Done: the in-order values are sorted, so the tree is a valid BST again.' })
+    message: 'Done: the in-order values are sorted, so the tree is a valid BST again.',
+    why: 'With the two values swapped back, every in-order step increases, so the tree is valid again.' })
 
   return { input: arr, result: vals, frames, nodes, rootId: root.id }
 }

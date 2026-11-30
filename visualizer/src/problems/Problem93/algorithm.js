@@ -29,7 +29,24 @@ export function buildTrace(s) {
   const frames = []
   const result = []
   const parts = []
+  // One plain reason per phase; compare is set only on frames that check two values.
+  const WHY = {
+    init: 'The search begins with no octets chosen and the full string still unused.',
+    enter: 'Each call decides the octet that starts at its index, or checks whether the string is finished.',
+    check_parts: 'With four octets chosen, only an index at the end of the string can form an address.',
+    valid_ip: 'Four octets that use every digit form one valid address, so it is recorded.',
+    extra_chars: 'Leftover digits mean the four octets do not cover the string, so this path fails.',
+    try_part: 'Each segment length from one to three is a candidate octet from this index.',
+    check_valid: 'An octet must not exceed 255 and must not have a leading zero unless it is 0.',
+    reject: 'A segment that breaks the octet rule cannot be part of any valid address.',
+    recurse: 'A valid segment is kept, and the remaining octets are chosen from the next index.',
+    undo: 'Removing the segment restores the state so the next length can be tried.',
+    dead_end: 'Every length from this index has been tried, so this call adds nothing.',
+    done: 'Every valid split of the digits has been explored and recorded.',
+  }
   const push = fields => frames.push({
+    why: WHY[fields.phase] ?? '',
+    compare: null,
     start: null, end: null, segment: null, valid: null, depth: parts.length,
     parts: [...parts], result: [...result], ...fields,
   })
@@ -39,13 +56,13 @@ export function buildTrace(s) {
   function backtrack(start) {
     push({ phase: 'enter', activeLine: 3, start, message: `backtrack(${start}): ${parts.length} octet(s) chosen so far.` })
     if (parts.length === 4) {
-      push({ phase: 'check_parts', activeLine: 4, start, message: `Four octets chosen. Is index ${start} the end of "${s}"?` })
+      push({ phase: 'check_parts', activeLine: 4, start, compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '===', verdict: start === s.length ? 'Index is at the end, so this may be an address.' : 'Index is not at the end, so it is not an address.' }, message: `Four octets chosen. Is index ${start} the end of "${s}"?` })
       if (start === s.length) {
         const address = parts.join('.')
         result.push(address)
-        push({ phase: 'valid_ip', activeLine: 5, start, message: `Every digit is used. Record "${address}".` })
+        push({ phase: 'valid_ip', activeLine: 5, start, compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '===', verdict: 'Equal, so every digit is used.' }, message: `Every digit is used. Record "${address}".` })
       } else {
-        push({ phase: 'extra_chars', activeLine: 5, start, message: `Digits remain after four octets, so this path is not an address.` })
+        push({ phase: 'extra_chars', activeLine: 5, start, compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '!==', verdict: 'Not equal, so digits remain.' }, message: `Digits remain after four octets, so this path is not an address.` })
       }
       push({ phase: 'enter', activeLine: 6, start, message: 'Return from this call.' })
       return
@@ -56,7 +73,7 @@ export function buildTrace(s) {
       const segment = s.slice(start, end + 1)
       push({ phase: 'try_part', activeLine: 8, start, end, segment, message: `Try segment "${segment}" (indices ${start} to ${end}).` })
       const valid = isOctet(segment)
-      push({ phase: 'check_valid', activeLine: 9, start, end, segment, valid,
+      push({ phase: 'check_valid', activeLine: 9, start, end, segment, valid, compare: { left: { label: 'segment value', value: Number(segment) }, right: { label: 'limit', value: 255 }, op: '<=', verdict: valid ? 'Within the octet limit.' : 'Over the limit or has a leading zero.' },
         message: `"${segment}": ${Number(segment)} ${Number(segment) <= 255 ? 'is at most 255' : 'is above 255'}, ${segment.length > 1 && segment[0] === '0' ? 'has a leading zero' : 'no leading zero'} → ${valid ? 'valid' : 'invalid'}.` })
       if (!valid) {
         push({ phase: 'reject', activeLine: 9, start, end, segment, valid, message: `"${segment}" is not an octet. Skip it.` })

@@ -39,23 +39,25 @@ export function buildTrace({ nums1, m, nums2, n }) {
   let j = n - 1
   let k = m + n - 1
 
-  const push = (phase, activeLine, message, written = null) => frames.push({
+  const push = (phase, activeLine, message, written = null, extra = {}) => frames.push({
     phase, activeLine, message, written, i, j, k, m, n,
     a: [...a],
     b: [...nums2],
+    why: '', compare: null, ...extra,
   })
 
-  push('init', 2, `Start with i=${i}, j=${j} and k=${k}: fill from the back of nums1.`)
+  push('init', 2, `Start with i=${i}, j=${j} and k=${k}: fill from the back of nums1.`, null, { why: 'Filling from the back means no unread nums1 value is overwritten.' })
 
   while (i >= 0 && j >= 0) {
-    push('compare', 4, `Compare nums1[${i}]=${a[i]} with nums2[${j}]=${nums2[j]}.`)
+    const cmp = { left: { label: `nums1[${i}]`, value: a[i] }, right: { label: `nums2[${j}]`, value: nums2[j] }, op: '>=' }
+    push('compare', 4, `Compare nums1[${i}]=${a[i]} with nums2[${j}]=${nums2[j]}.`, null, { why: 'The larger of the two unread values belongs in the largest free slot.', compare: { ...cmp, verdict: 'The result decides which list gives the next value.' } })
     if (a[i] >= nums2[j]) {
       a[k] = a[i]
-      push('place_nums1', 5, `${a[k]} from nums1 goes to slot ${k}; then i moves left.`, k)
+      push('place_nums1', 5, `${a[k]} from nums1 goes to slot ${k}; then i moves left.`, k, { why: 'The nums1 value is at least as large, so it moves to slot k.', compare: { ...cmp, verdict: 'Not smaller, so the nums1 value goes first.' } })
       i--
     } else {
       a[k] = nums2[j]
-      push('place_nums2', 7, `${a[k]} from nums2 goes to slot ${k}; then j moves left.`, k)
+      push('place_nums2', 7, `${a[k]} from nums2 goes to slot ${k}; then j moves left.`, k, { why: 'The nums2 value is larger, so it moves to slot k.', compare: { ...cmp, op: '<', verdict: 'Smaller, so the nums2 value goes first.' } })
       j--
     }
     k--
@@ -63,12 +65,12 @@ export function buildTrace({ nums1, m, nums2, n }) {
 
   while (j >= 0) {
     a[k] = nums2[j]
-    push('drain', 10, `nums1 is used up: copy nums2[${j}]=${a[k]} to slot ${k}.`, k)
+    push('drain', 10, `nums1 is used up: copy nums2[${j}]=${a[k]} to slot ${k}.`, k, { why: 'nums1 is used up, so the remaining nums2 values copy straight into the free slots.' })
     j--
     k--
   }
 
-  push('done', 11, `Done. nums1 = [${a.join(', ')}].`)
+  push('done', 11, `Done. nums1 = [${a.join(', ')}].`, null, { why: 'Every slot is filled, so nums1 holds the merged sorted values.' })
   return { input: { nums1: [...nums1], m, nums2: [...nums2], n }, result: a, frames }
 }
 
