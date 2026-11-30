@@ -67,55 +67,89 @@ export function buildTrace({ k, prices }) {
   const frozenPrices = Object.freeze([...prices])
   const push = fields => frames.push({
     k, n, prices: frozenPrices, mode: 'dp', t: -1, i: -1, best: null, profit: null,
-    doneRows: [], curRow: null, result: null, ...fields,
+    doneRows: [], curRow: null, result: null, why: null, compare: null, ...fields,
   })
   const floorHalf = Math.floor(n / 2)
 
   if (n < 2 || k === 0) {
-    push({ mode: 'trivial', phase: 'init', activeLine: 2, message: `n = ${n}, k = ${k}: no buy-then-sell pair can profit.` })
-    push({ mode: 'trivial', phase: 'done', activeLine: 3, result: 0, message: 'Done. Profit 0.' })
+    push({
+      mode: 'trivial', phase: 'init', activeLine: 2,
+      why: `We do this step and repeat it until the last day is read or the last transaction row is filled. Here n = ${n} and k = ${k}, so there is nothing to trade: we check whether at least two days exist and whether k is zero.`,
+      compare: { left: { label: 'Days n', value: n }, right: { label: 'Need at least', value: 2 }, op: n < 2 ? '<' : '>=', verdict: n < 2 ? 'Fewer than two days, so no pair can exist.' : 'Two days exist, so the k = 0 check decides.' },
+      message: `n = ${n}, k = ${k}: no buy-then-sell pair can profit.`,
+    })
+    push({
+      mode: 'trivial', phase: 'done', activeLine: 3, result: 0,
+      why: `The loop stops here because the early return fires: with n = ${n} or k = ${k} no profitable pair exists, so the answer is 0.`,
+      message: 'Done. Profit 0.',
+    })
     return { input, result: 0, frames }
   }
 
   if (k >= floorHalf) {
-    push({ mode: 'greedy', phase: 'init', activeLine: 2, message: `n = ${n}, k = ${k} ≥ ${floorHalf}: the cap never binds.` })
+    push({
+      mode: 'greedy', phase: 'init', activeLine: 2,
+      why: `We do this step and repeat it until every day has been read once. Here the cap is checked first: k = ${k} against ${floorHalf} = floor(${n} / 2).`,
+      compare: { left: { label: 'k', value: k }, right: { label: 'floor(n / 2)', value: floorHalf }, op: '>=', verdict: 'k is large enough, so the transaction cap never binds and the shortcut applies.' },
+      message: `n = ${n}, k = ${k} ≥ ${floorHalf}: the cap never binds.`,
+    })
     let profit = 0
-    push({ mode: 'greedy', phase: 'shortcut', activeLine: 4, i: 0, profit, message: 'Start the running total at 0.' })
+    push({ mode: 'greedy', phase: 'shortcut', activeLine: 4, i: 0, profit, why: `The running total starts at ${profit} before any day pair is compared.`, message: 'Start the running total at 0.' })
     for (let i = 1; i < n; i++) {
       const rise = Math.max(0, prices[i] - prices[i - 1])
       profit += rise
       push({
         mode: 'greedy', phase: 'shortcut', activeLine: 4, i, profit,
+        why: rise > 0
+          ? `Day ${i} is ${prices[i]} and day ${i - 1} is ${prices[i - 1]}, so the price rose by ${rise}. The rise is added to the total, giving ${profit}.`
+          : `Day ${i} is ${prices[i]} and day ${i - 1} is ${prices[i - 1]}, so there is no rise. Nothing is added and the total stays ${profit}.`,
+        compare: { left: { label: `Day ${i}`, value: prices[i] }, right: { label: `Day ${i - 1}`, value: prices[i - 1] }, op: rise > 0 ? '>' : '<=', verdict: rise > 0 ? 'Higher, so the rise is taken.' : 'Not higher, so nothing is added.' },
         message: rise > 0
           ? `Rise ${prices[i - 1]} → ${prices[i]}: add ${rise}, total ${profit}.`
           : `${prices[i - 1]} → ${prices[i]} is not a rise: total stays ${profit}.`,
       })
     }
-    push({ mode: 'greedy', phase: 'done', activeLine: 4, i: n - 1, profit, result: profit, message: `Done. Profit ${profit}.` })
+    push({
+      mode: 'greedy', phase: 'done', activeLine: 4, i: n - 1, profit, result: profit,
+      why: `The loop stops here because every day pair from 1 to ${n - 1} has been checked. The total ${profit} is the answer.`,
+      message: `Done. Profit ${profit}.`,
+    })
     return { input, result: profit, frames }
   }
 
   // Each completed row is frozen once, so frames can share it without aliasing mutable state.
   const rows = [Object.freeze(new Array(n).fill(0))]
-  push({ phase: 'init', activeLine: 5, doneRows: rows.slice(), message: `Allocate dp with ${k + 1} rows of ${n} zeros.` })
+  push({
+    phase: 'init', activeLine: 5, doneRows: rows.slice(),
+    why: `We do this step and repeat it once for each transaction count t from 1 to ${k}, filling one row per count. Here row 0 is all zeros because zero transactions earn nothing.`,
+    message: `Allocate dp with ${k + 1} rows of ${n} zeros.`,
+  })
 
   for (let t = 1; t <= k; t++) {
     const prev = rows[t - 1]
     const cur = new Array(n).fill(null)
     cur[0] = 0
     let best = -prices[0]
-    push({ phase: 't-init', activeLine: 7, t, i: 0, best, doneRows: rows.slice(), curRow: cur.slice(), message: `t=${t}: best = -prices[0] = ${best}.` })
+    push({
+      phase: 't-init', activeLine: 7, t, i: 0, best, doneRows: rows.slice(), curRow: cur.slice(),
+      why: `Row ${t} starts a new transaction budget. The best value starts at -${prices[0]}, which is buying on day 0 at price ${prices[0]}.`,
+      message: `t=${t}: best = -prices[0] = ${best}.`,
+    })
     for (let i = 1; i < n; i++) {
       const candidate = prev[i - 1] - prices[i - 1]
       const oldBest = best
       best = Math.max(best, candidate)
       push({
         phase: 'fill', activeLine: 9, t, i, best, doneRows: rows.slice(), curRow: cur.slice(),
+        why: `On day ${i}, the buy can happen on day ${i - 1}. Using ${t - 1} earlier transactions, that buy scores ${candidate}. We keep it only if it beats the best so far, ${oldBest}.`,
+        compare: { left: { label: 'Best so far', value: oldBest }, right: { label: `Buy on day ${i - 1}`, value: candidate }, op: candidate > oldBest ? '<' : '>=', verdict: candidate > oldBest ? 'The new buy is better, so best moves up.' : 'The old best is still better, so best stays.' },
         message: `t=${t}, i=${i}: best = max(${oldBest}, dp[${t - 1}][${i - 1}] - prices[${i - 1}]) = max(${oldBest}, ${candidate}) = ${best}.`,
       })
       cur[i] = Math.max(cur[i - 1], prices[i] + best)
       push({
         phase: 'fill', activeLine: 10, t, i, best, doneRows: rows.slice(), curRow: cur.slice(),
+        why: `Day ${i} has two options: skip it and keep ${cur[i - 1]}, or sell it at ${prices[i]} with the best buy, which gives ${prices[i]} + ${best} = ${prices[i] + best}. The cell keeps the larger one.`,
+        compare: { left: { label: `Skip day ${i}`, value: cur[i - 1] }, right: { label: `Sell on day ${i}`, value: prices[i] + best }, op: prices[i] + best > cur[i - 1] ? '<' : '>=', verdict: prices[i] + best > cur[i - 1] ? 'Selling today is better, so the cell takes it.' : 'Skipping is at least as good, so the cell keeps the earlier value.' },
         message: `dp[${t}][${i}] = max(dp[${t}][${i - 1}], prices[${i}] + best) = max(${cur[i - 1]}, ${prices[i]} + ${best}) = ${cur[i]}.`,
       })
     }
@@ -125,6 +159,7 @@ export function buildTrace({ k, prices }) {
   const result = rows[k][n - 1]
   push({
     phase: 'done', activeLine: 11, t: k, i: n - 1, doneRows: rows.slice(), curRow: null, result,
+    why: `The loop stops here because every row from 1 to ${k} is complete. The last cell of row ${k} holds the best profit with at most ${k} transactions: ${result}.`,
     message: `Done. dp[${k}][${n - 1}] = ${result}.`,
   })
   return { input, result, frames }
