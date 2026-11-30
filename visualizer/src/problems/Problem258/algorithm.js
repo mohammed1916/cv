@@ -24,22 +24,35 @@ export function buildTrace(num) {
   const digitsOf = value => String(value).split('').map(Number)
   const snap = fields => frames.push({ index: -1, running: null, num: current, digits: digitsOf(current), history: [...history], ...fields })
 
-  snap({ phase: 'init', activeLine: 1, message: `Start with ${num}.` })
+  snap({ phase: 'init', activeLine: 1, compare: null,
+    why: `We add the digits of the number and repeat until one digit is left. Here we start with ${num}.`,
+    message: `Start with ${num}.` })
   for (;;) {
+    const twoOrMore = current >= 10
     snap({ phase: 'check', activeLine: 2,
-      message: current >= 10 ? `${current} has ${digitsOf(current).length} digits, so sum them.` : `${current} is a single digit, so stop.` })
+      compare: { left: { label: 'Current number', value: current }, right: { label: 'Two-digit threshold', value: 10 }, op: twoOrMore ? '>=' : '<', verdict: twoOrMore ? 'Two or more digits, so another round runs.' : 'One digit, so the loop stops.' },
+      why: twoOrMore
+        ? `${current} has ${digitsOf(current).length} digits, so it is at least 10 and another digit-sum round is needed.`
+        : `The loop stops here because ${current} is below 10 and has only one digit.`,
+      message: twoOrMore ? `${current} has ${digitsOf(current).length} digits, so sum them.` : `${current} is a single digit, so stop.` })
     if (current < 10) break
     const digits = digitsOf(current)
     let total = 0
     digits.forEach((digit, index) => {
       total += digit
-      snap({ phase: 'sum', activeLine: 4, index, running: total, message: `Add digit ${digit}: running total ${total}.` })
+      snap({ phase: 'sum', activeLine: 4, index, running: total, compare: null,
+        why: `Digit ${digit} is position ${index + 1} of ${digits.length} in ${current}. The running total becomes ${total}.`,
+        message: `Add digit ${digit}: running total ${total}.` })
     })
     current = total
     history.push(current)
-    snap({ phase: 'replace', activeLine: 5, running: total, message: `The digit sum is ${total}; it replaces the number.` })
+    snap({ phase: 'replace', activeLine: 5, running: total, compare: null,
+      why: `The digit sum of this round is ${total}. It replaces the number, so the next round starts from ${total}.`,
+      message: `The digit sum is ${total}; it replaces the number.` })
   }
-  snap({ phase: 'done', activeLine: 6, message: `Single digit ${current}: the answer.` })
+  snap({ phase: 'done', activeLine: 6, compare: null,
+    why: `Return ${current}. It is the only digit left, so it is the answer.`,
+    message: `Single digit ${current}: the answer.` })
   return { input: num, result: current, frames }
 }
 
