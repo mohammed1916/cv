@@ -36,7 +36,20 @@ export function parseInput(text) {
 export function buildTrace(nums) {
   const frames = []
   const n = nums.length
-  const push = fields => frames.push({ n, lo: null, hi: null, size: null, buckets: [], bucket: null, x: null, best: 0, prevMax: null, values: nums, result: null, ...fields })
+  const WHY = {
+    init: 'Equal-width buckets spread the values out, and the largest gap must lie between buckets.',
+    fill: 'Each value lands in one bucket, and only that bucket’s min and max are kept.',
+    empty: 'An empty bucket has no minimum to compare, so it cannot end a gap.',
+    scan: 'Buckets are visited in order, so this minimum minus the previous maximum is a gap.',
+    done: 'The best gap seen across all buckets is the answer.',
+  }
+  const push = fields => frames.push({
+    n, lo: null, hi: null, size: null, buckets: [], bucket: null, x: null, best: 0, prevMax: null, values: nums, result: null, ...fields,
+    why: WHY[fields.phase] ?? null,
+    compare: fields.phase === 'scan'
+      ? { left: { label: 'Bucket minimum', value: fields.gap + fields.prevMax }, right: { label: 'Previous maximum', value: fields.prevMax }, op: '>=', verdict: `The gap is ${fields.gap}, so the best is ${fields.best}.` }
+      : null,
+  })
 
   if (n < 2) {
     push({ phase: 'done', activeLine: 2, result: 0, message: 'Fewer than two values, so the answer is 0.' })

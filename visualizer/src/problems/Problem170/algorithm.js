@@ -40,10 +40,35 @@ export function buildTrace(ops) {
   const counts = new Map()
   const answers = []
   const state = { call: 0, op: null, value: null, candidate: null, complement: null, scanned: 0 }
+  const WHY = {
+    start: "An empty counter is the starting point before any numbers are added.",
+    add: "Storing a copy of the number lets later find calls use it as a partner.",
+    scan: "Each distinct stored number is tried once as the first half of a pair.",
+    check: "The partner must be stored, or the same number must be stored twice.",
+    hit: "A valid partner exists, so this find call can answer true at once.",
+    miss: "No stored number has a valid partner, so this find call answers false.",
+    done: "All calls are handled, so the answers are listed in call order.",
+  }
+  // Compare the partner with the candidate, or the copy count with one, on the pairing checks.
+  const compareFor = (phase, activeLine) => {
+    const { candidate, complement } = state
+    if (candidate === null || complement === null) return null
+    if (activeLine === 9) {
+      const count = counts.get(candidate) ?? 0
+      return { left: { label: `copies of ${candidate}`, value: count }, right: { label: "Needed", value: 2 }, op: count > 1 ? ">=" : "<", verdict: count > 1 ? "Two copies are stored, so they make the value." : "Only one copy is stored." }
+    }
+    if (phase === "check" || phase === "hit") {
+      const same = complement === candidate
+      return { left: { label: "Partner", value: complement }, right: { label: "Candidate", value: candidate }, op: same ? "===" : "!==", verdict: same ? "The same number, so it needs two copies." : "A different number, so look it up." }
+    }
+    return null
+  }
   const frame = (phase, activeLine, message) => frames.push({
     ...state, phase, activeLine, message,
     counts: [...counts.entries()],
     answers: [...answers],
+    why: WHY[phase],
+    compare: compareFor(phase, activeLine),
   })
 
   frame('start', 1, 'Create an empty counter. Nothing has been added yet.')

@@ -32,7 +32,15 @@ export function buildTrace({ employees }) {
   const frames = []
   let first = null
   let second = null
-  const snap = (fields) => frames.push({ first, second, ...fields })
+  const WHY = {
+    init: 'Both slots start empty, so the first salary read will fill the highest slot.',
+    scan: 'Each salary is compared with the two slots to see whether it changes the answer.',
+    first: 'A larger salary is the new highest, and the previous highest becomes the candidate for second.',
+    second: 'A salary under the highest but above the second slot is the new second distinct salary.',
+    skip: 'A salary equal to the highest or not above the second slot cannot change either slot.',
+    done: 'The second slot holds the answer once every salary has been read.',
+  }
+  const snap = (fields) => frames.push({ first, second, why: WHY[fields.phase], compare: null, ...fields })
 
   snap({ phase: 'init', activeLine: 3, index: null, salary: null,
     message: 'Both slots are empty: no highest and no second highest salary yet.' })
@@ -40,7 +48,8 @@ export function buildTrace({ employees }) {
   employees.forEach((row, index) => {
     const s = row.salary
     snap({ phase: 'scan', activeLine: 5, index, salary: s,
-      message: `Read salary ${s} (employee ${row.id ?? index + 1}).` })
+      message: `Read salary ${s} (employee ${row.id ?? index + 1}).`,
+      compare: { left: { label: 'Salary', value: s }, right: { label: 'Highest', value: first ?? 'none' }, op: first === null || s > first ? '>' : '<=', verdict: first === null || s > first ? 'Above the highest, so it takes the top slot.' : 'Not above the highest, so check the second slot.' } })
     if (first === null || s > first) {
       const oldFirst = first
       second = oldFirst
@@ -55,7 +64,8 @@ export function buildTrace({ employees }) {
     } else {
       const reason = s === first ? `${s} equals the highest, so duplicates do not count.`
         : `${s} is not above the second slot ${second}.`
-      snap({ phase: 'skip', activeLine: 9, index, salary: s, message: reason })
+      snap({ phase: 'skip', activeLine: 9, index, salary: s, message: reason,
+        compare: { left: { label: 'Salary', value: s }, right: { label: 'Second', value: second ?? 'none' }, op: s === first ? '=' : '<=', verdict: reason } })
     }
   })
 

@@ -26,7 +26,25 @@ const PY = { header: 1, pointers: 2, loop: 3, total: 4, equal: 5, found: 6, less
 
 export function buildTrace({ numbers, target }) {
   const frames = []
-  const push = (phase, line, pyLine, message, snapshot) => frames.push({ phase, activeLine: C[line], pythonLine: PY[pyLine], snapshot, message })
+  const WHY = {
+    start: 'Sorted values let the two ends shrink toward a pair with the right sum.',
+    loop: 'While the pointers have not crossed, a pair of values still remains to check.',
+    compare: 'The sum of the two pointed values is the quantity compared with the target.',
+    'equal-check': 'Only an exact match is an answer, so the sum is tested against the target first.',
+    'less-check': 'The sum being too small or too large tells us which pointer must move.',
+    'move-left': 'A larger left value is needed to raise the sum, so left moves right.',
+    'move-right': 'A smaller right value is needed to lower the sum, so right moves left.',
+    found: 'The sum matches the target, so this pair is returned.',
+    done: 'The pointers crossed without a match, so the search ends with no answer.',
+  }
+  const compareFor = (phase, snapshot) => {
+    const { total, target: goal } = snapshot
+    if (total === null || goal === undefined) return null
+    if (phase === 'equal-check' || phase === 'found') return { left: { label: 'Sum', value: total }, right: { label: 'Target', value: goal }, op: '==', verdict: total === goal ? 'Equal, so this is the answer.' : 'Not equal, so the size test decides which pointer moves.' }
+    if (phase === 'less-check') return { left: { label: 'Sum', value: total }, right: { label: 'Target', value: goal }, op: total < goal ? '<' : '>=', verdict: total < goal ? 'Smaller, so move left right.' : 'Not smaller, so move right left.' }
+    return null
+  }
+  const push = (phase, line, pyLine, message, snapshot) => frames.push({ phase, activeLine: C[line], pythonLine: PY[pyLine], snapshot, message, why: WHY[phase], compare: compareFor(phase, snapshot) })
   let left = 0
   let right = numbers.length - 1
   let result = null

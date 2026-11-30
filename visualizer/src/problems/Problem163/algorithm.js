@@ -42,24 +42,34 @@ export function buildTrace({ nums, lower, upper }) {
   const frames = []
   const result = []
   let prev = lower - 1
-  const push = fields => frames.push({ nums, lower, upper, prev, num: null, gap: null, ranges: [...result], index: null, result: null, ...fields })
+  const WHY = {
+    init: 'Starting prev one below lower means the first gap is measured from lower.',
+    scan: 'Each number is compared with the range bounds and with the covered value before it.',
+    skip: 'A number below lower sits outside the range, so it cannot close a gap.',
+    stop: 'The list is ascending, so once a number passes upper nothing later can matter.',
+    gap: 'If the number is more than one past prev, the integers in between are missing.',
+    advance: 'The number is covered by the list, so it becomes the new prev.',
+    tail: 'Integers after the last covered value up to upper are missing.',
+    done: 'Every recorded range is returned in ascending order.',
+  }
+  const push = fields => frames.push({ nums, lower, upper, prev, num: null, gap: null, ranges: [...result], index: null, result: null, why: WHY[fields.phase], compare: null, ...fields })
 
   push({ phase: 'init', activeLine: 3, message: `prev = lower − 1 = ${prev}.` })
   for (let index = 0; index < nums.length; index++) {
     const num = nums[index]
     push({ phase: 'scan', activeLine: 4, index, num, message: `Read ${num}.` })
     if (num < lower) {
-      push({ phase: 'skip', activeLine: 5, index, num, message: `${num} < ${lower}: skip it.` })
+      push({ phase: 'skip', activeLine: 5, index, num, compare: { left: { label: 'num', value: num }, right: { label: 'lower', value: lower }, op: '<', verdict: 'Below the range, so skip it.' }, message: `${num} < ${lower}: skip it.` })
       continue
     }
     if (num > upper) {
-      push({ phase: 'stop', activeLine: 6, index, num, message: `${num} > ${upper}: stop scanning.` })
+      push({ phase: 'stop', activeLine: 6, index, num, compare: { left: { label: 'num', value: num }, right: { label: 'upper', value: upper }, op: '>', verdict: 'Above the range, so stop.' }, message: `${num} > ${upper}: stop scanning.` })
       break
     }
     if (num > prev + 1) {
       const gap = { low: prev + 1, high: num - 1 }
       result.push(formatRange(gap.low, gap.high))
-      push({ phase: 'gap', activeLine: 7, index, num, gap, message: `Missing ${gap.low} to ${gap.high}: record ${formatRange(gap.low, gap.high)}.` })
+      push({ phase: 'gap', activeLine: 7, index, num, gap, compare: { left: { label: 'num', value: num }, right: { label: 'prev + 1', value: prev + 1 }, op: '>', verdict: 'Larger, so integers between are missing.' }, message: `Missing ${gap.low} to ${gap.high}: record ${formatRange(gap.low, gap.high)}.` })
     }
     prev = num
     push({ phase: 'advance', activeLine: 8, index, num, message: `${num} is covered, so prev = ${prev}.` })
@@ -67,7 +77,7 @@ export function buildTrace({ nums, lower, upper }) {
   if (prev < upper) {
     const gap = { low: prev + 1, high: upper }
     result.push(formatRange(gap.low, gap.high))
-    push({ phase: 'tail', activeLine: 9, gap, message: `Missing ${gap.low} to ${upper}: record ${formatRange(gap.low, gap.high)}.` })
+    push({ phase: 'tail', activeLine: 9, gap, compare: { left: { label: 'prev', value: prev }, right: { label: 'upper', value: upper }, op: '<', verdict: 'Smaller, so the tail is missing.' }, message: `Missing ${gap.low} to ${upper}: record ${formatRange(gap.low, gap.high)}.` })
   }
   push({ phase: 'done', activeLine: 10, result: [...result], message: `Done: ${result.length} missing range${result.length === 1 ? '' : 's'}.` })
   return { input: { nums, lower, upper }, result: [...result], frames }

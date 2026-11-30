@@ -40,20 +40,20 @@ const at = (pseudo, py) => ({ activeLine: L(pseudo), pythonLine: P(py) })
 export function buildTrace(nums) {
   let candidate = null
   let count = 0
-  const frames = [{ phase: 'start', ...at('candidate = none', 'candidate, count = None'), snapshot: { nums, index: -1, candidate, count }, message: 'No candidate yet and the vote count is 0.' }]
+  const frames = [{ phase: 'start', why: 'No candidate exists before any value is read, so the vote count starts at zero.', compare: null, ...at('candidate = none', 'candidate, count = None'), snapshot: { nums, index: -1, candidate, count }, message: 'No candidate yet and the vote count is 0.' }]
   nums.forEach((v, i) => {
     if (count === 0) {
       candidate = v
-      frames.push({ phase: 'adopt', ...at('if count == 0', 'if count == 0'), snapshot: { nums, index: i, candidate, count }, message: `The count is 0, so ${v} at index ${i} becomes the candidate.` })
+      frames.push({ phase: 'adopt', why: 'With no votes left, the current value is the best candidate so far.', compare: { left: { label: 'Vote count', value: count }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'The count is zero, so the value becomes the candidate.' }, ...at('if count == 0', 'if count == 0'), snapshot: { nums, index: i, candidate, count }, message: `The count is 0, so ${v} at index ${i} becomes the candidate.` })
     }
     if (v === candidate) {
       count += 1
-      frames.push({ phase: 'vote', ...at('if v == candidate', 'count += 1 if'), snapshot: { nums, index: i, candidate, count }, message: `${v} matches the candidate, so the count rises to ${count}.` })
+      frames.push({ phase: 'vote', why: 'A matching value supports the candidate, so the vote count rises.', compare: { left: { label: 'Value', value: v }, right: { label: 'Candidate', value: candidate }, op: '=', verdict: 'The value matches the candidate.' }, ...at('if v == candidate', 'count += 1 if'), snapshot: { nums, index: i, candidate, count }, message: `${v} matches the candidate, so the count rises to ${count}.` })
     } else {
       count -= 1
-      frames.push({ phase: 'vote', ...at('count -= 1', 'count += 1 if'), snapshot: { nums, index: i, candidate, count }, message: `${v} differs from the candidate ${candidate}, so one vote cancels and the count falls to ${count}.` })
+      frames.push({ phase: 'vote', why: 'A differing value cancels one vote for the candidate.', compare: { left: { label: 'Value', value: v }, right: { label: 'Candidate', value: candidate }, op: '≠', verdict: 'The value differs, so one vote cancels.' }, ...at('count -= 1', 'count += 1 if'), snapshot: { nums, index: i, candidate, count }, message: `${v} differs from the candidate ${candidate}, so one vote cancels and the count falls to ${count}.` })
     }
   })
-  frames.push({ phase: 'done', ...at('return candidate', 'return candidate'), snapshot: { nums, index: nums.length, candidate, count }, message: `${candidate} is the candidate that survives the vote, so it is the majority value.` })
+  frames.push({ phase: 'done', why: 'The value that survives the vote is the only possible majority element.', compare: null, ...at('return candidate', 'return candidate'), snapshot: { nums, index: nums.length, candidate, count }, message: `${candidate} is the candidate that survives the vote, so it is the majority value.` })
   return { input: nums, result: candidate, frames }
 }
