@@ -33,10 +33,10 @@ export function buildTrace(nums) {
   const dp = Array.from({ length: n }, () => Array(n).fill(0))
   const frames = []
   const snap = fields => frames.push({
-    dp: dp.map(row => [...row]), balloons: [...balloons], left: null, right: null, k: null, coins: null, total: null, ...fields,
+    dp: dp.map(row => [...row]), balloons: [...balloons], left: null, right: null, k: null, coins: null, total: null, why: null, compare: null, ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 4, message: `Padded to [${balloons.join(', ')}]. dp[l][r] is the best total strictly between l and r.` })
+  snap({ phase: 'init', activeLine: 4, why: 'We pick a last balloon for each interval and repeat until every interval of the padded row is scored. We start with the empty table, because the shortest intervals have nothing inside them yet.', message: `Padded to [${balloons.join(', ')}]. dp[l][r] is the best total strictly between l and r.` })
   for (let length = 2; length < n; length++) {
     for (let left = 0; left < n - length; left++) {
       const right = left + length
@@ -44,17 +44,23 @@ export function buildTrace(nums) {
         const coins = balloons[left] * balloons[k] * balloons[right]
         const total = dp[left][k] + coins + dp[k][right]
         snap({ phase: 'choose', activeLine: 9, left, right, k, coins,
+          why: `Assume balloon ${k} is the last one burst between ${left} and ${right}. Then its neighbours are ${balloons[left]} and ${balloons[right]}, so it earns ${balloons[left]}×${balloons[k]}×${balloons[right]} = ${coins}. The two sides are already in the table: dp[${left}][${k}] = ${dp[left][k]} and dp[${k}][${right}] = ${dp[k][right]}.`,
           message: `(${left}, ${right}): if balloon ${k} is last, it earns ${balloons[left]}×${balloons[k]}×${balloons[right]} = ${coins}.` })
-        const improved = total > dp[left][right]
+        const previous = dp[left][right]
+        const improved = total > previous
         if (improved) dp[left][right] = total
         snap({ phase: 'update', activeLine: 11, left, right, k, coins, total,
+          why: `Total for k = ${k} is ${dp[left][k]} + ${coins} + ${dp[k][right]} = ${total}. We compare it with the best so far for (${left}, ${right}).`,
+          compare: { left: { label: 'Total with k', value: total }, right: { label: 'Best before', value: previous }, op: improved ? '>' : '<=', verdict: improved ? 'It is larger, so it becomes the new best.' : 'It is not larger, so the best stays.' },
           message: improved
             ? `Total ${total} beats the previous best, so dp[${left}][${right}] = ${total}.`
             : `Total ${total} does not beat dp[${left}][${right}] = ${dp[left][right]}.` })
       }
     }
   }
-  snap({ phase: 'done', activeLine: 12, left: 0, right: n - 1, message: `Maximum coins = dp[0][${n - 1}] = ${dp[0][n - 1]}.` })
+  snap({ phase: 'done', activeLine: 12, left: 0, right: n - 1,
+    why: `The loop stops here because every interval from length 2 up to the full row has been scored. The whole row is the last interval, so its best total is the answer: ${dp[0][n - 1]}.`,
+    message: `Maximum coins = dp[0][${n - 1}] = ${dp[0][n - 1]}.` })
   return { input: [...nums], result: dp[0][n - 1], frames }
 }
 
