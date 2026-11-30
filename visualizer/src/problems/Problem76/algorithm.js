@@ -53,21 +53,26 @@ export function buildTrace({ s, t }) {
     const ch = s[right]
     have[ch] = (have[ch] || 0) + 1
     if (need[ch] && have[ch] === need[ch]) formed += 1
-    push({ phase: 'expand', activeLine: 6, right, why: 'Adding one character can complete a requirement, so the window may now cover t.', compare: { left: { label: 'Requirements met', value: formed }, right: { label: 'Required', value: required }, op: formed === required ? '=' : '<', verdict: formed === required ? 'Every requirement is met.' : 'Some requirement is still missing.' }, message: `Add '${ch}' at index ${right}. Requirements met: ${formed} of ${required}.` })
+    push({ phase: 'expand', activeLine: 6, right, why: `Adding '${ch}' brings its count to ${have[ch]}${need[ch] ? ` against a need of ${need[ch]}` : ', which t does not need'}.`, compare: { left: { label: 'Requirements met', value: formed }, right: { label: 'Required', value: required }, op: formed === required ? '=' : '<', verdict: formed === required ? 'Every requirement is met.' : 'Some requirement is still missing.' }, message: `Add '${ch}' at index ${right}. Requirements met: ${formed} of ${required}.` })
 
     while (left <= right && formed === required) {
       const length = right - left + 1
       if (!best || length < best.length) {
         best = { start: left, end: right, length, value: s.slice(left, right + 1) }
-        push({ phase: 'best', activeLine: 8, right, message: `Window [${left}, ${right}] covers t and is why: 'A shorter covering window replaces the best one seen so far.', the shortest so far: "${best.value}".` })
+        push({ phase: 'best', activeLine: 8, right,
+          why: best.length === length && best.start === left ? `The window [${left}, ${right}] is the first covering window found, so it becomes the best answer.` : `The window [${left}, ${right}] covers t with length ${length}, shorter than any earlier covering window, so it replaces the best.`,
+          message: `Window [${left}, ${right}] covers t. The shortest so far is now "${best.value}".` })
       } else {
-        push({ phase: 'best', activeLine: 8, right, message: `Window [${left}, ${right}] covers t, but it is not shorter why: 'This covering window is not shorter, so the best one stays.', compare: { left: { label: 'Window length', value: length }, right: { label: 'Best length', value: best.length }, op: '>=', verdict: 'The current best window stays.' }, than "${best.value}".` })
+        push({ phase: 'best', activeLine: 8, right,
+          why: `The window [${left}, ${right}] covers t, but it is not shorter than the best window, so the best window stays.`,
+          compare: { left: { label: 'Window length', value: length }, right: { label: 'Best length', value: best.length }, op: '>=', verdict: 'The current best window stays.' },
+          message: `Window [${left}, ${right}] covers t but is not shorter than "${best.value}".` })
       }
       const drop = s[left]
       have[drop] -= 1
       if (need[drop] && have[drop] < need[drop]) formed -= 1
       left += 1
-      push({ phase: 'shrink', activeLine: 9, right, why: 'Dropping the left character may break a requirement, so the window may stop covering t.', message: `Remove '${drop}' from the left. Requirements met: ${formed} of ${required}.` })
+      push({ phase: 'shrink', activeLine: 9, right, why: `Removing '${drop}' from the left ${formed === required ? 'keeps every requirement met, so the loop continues shrinking' : 'drops a requirement, so the window no longer covers t and the loop stops'}.`, compare: { left: { label: 'Requirements met', value: formed }, right: { label: 'Required', value: required }, op: formed === required ? '=' : '<', verdict: formed === required ? 'The window still covers t.' : 'The window no longer covers t.' }, message: `Remove '${drop}' from the left. Requirements met: ${formed} of ${required}.` })
     }
   }
 
