@@ -862,3 +862,20 @@
   white-space: nowrap;
   pointer-events: none;
 }
+
+/* While any floating panel is being dragged, both sides of the divider show that they accept a drop. */
+.local-dock-split.is-group > .local-dock-divider[data-dragging] .local-dock-rail-zone {
+  outline: 1px dashed rgba(167, 139, 250, 0.6);
+  outline-offset: -3px;
+  border-radius: 999px;
+  background: rgba(167, 139, 250, 0.07);
+}
+
+.local-dock-split.is-group > .local-dock-divider[data-dragging] .local-dock-rail-zone::after {
+  content: "Drop to dock";
+  padding: 0 10px;
+  font-size: 11px;
+  color: var(--text-muted, #9493ab);
+  white-space: nowrap;
+  pointer-events: none;
+}

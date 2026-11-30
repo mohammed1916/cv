@@ -155,6 +155,11 @@ export default function FloatingPanel({
       offsetX: event.clientX - rect.left,
       offsetY: event.clientY - rect.top,
     };
+    // Show the divider's drop zones as soon as the drag starts, not only once the pointer is over them.
+    if (railKey) {
+      const rail = document.querySelector('[data-dock-rail]');
+      if (rail) rail.dataset.dragging = railKey;
+    }
 
     event.currentTarget.setPointerCapture(
       event.pointerId,
@@ -200,7 +205,10 @@ export default function FloatingPanel({
     const drop = dragState.current.drop;
     dragState.current = null;
     const rail = document.querySelector('[data-dock-rail]');
-    if (rail) rail.dataset.dropActive = '';
+    if (rail) {
+      rail.dataset.dropActive = '';
+      delete rail.dataset.dragging;
+    }
     if (drop && onRailDrop) {
       onRailDrop(drop);
       return;

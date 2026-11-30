@@ -15,21 +15,38 @@ export function RailTab({ title, icon, children, onFloat }) {
   const flyout = useRef(null);
 
   // Place the flyout above the rail when the tab sits in the lower half of the viewport, otherwise below it.
+  // While open, follow the tab every frame: the divider's arrows move the rail without re-rendering this component.
   useLayoutEffect(() => {
-    if (!open || !tab.current) return;
-    const rect = tab.current.getBoundingClientRect();
-    const above = rect.top > window.innerHeight / 2;
-    const left = Math.min(Math.max(8, rect.left), Math.max(8, window.innerWidth - FLYOUT_WIDTH - 8));
-    setPlace(above
-      ? { left, bottom: window.innerHeight - rect.top + 8, top: undefined, placement: 'above' }
-      : { left, top: rect.bottom + 8, bottom: undefined, placement: 'below' });
+    if (!open) return undefined;
+    let frame = 0;
+    let last = '';
+    const place = () => {
+      if (tab.current) {
+        const rect = tab.current.getBoundingClientRect();
+        const above = rect.top > window.innerHeight / 2;
+        const left = Math.min(Math.max(8, rect.left), Math.max(8, window.innerWidth - FLYOUT_WIDTH - 8));
+        const next = above
+          ? { left, bottom: Math.round(window.innerHeight - rect.top + 8), top: undefined, placement: 'above' }
+          : { left, top: Math.round(rect.bottom + 8), bottom: undefined, placement: 'below' };
+        const key = JSON.stringify(next);
+        if (key !== last) {
+          last = key;
+          setPlace(next);
+        }
+      }
+      frame = requestAnimationFrame(place);
+    };
+    place();
+    return () => cancelAnimationFrame(frame);
   }, [open]);
 
-  // An unpinned flyout closes when the user clicks anywhere outside it and the tab.
+  // An unpinned flyout closes when the user clicks outside it and the tab. The divider is part of the rail,
+  // so its arrows and grip keep the flyout open.
   useEffect(() => {
     if (!open || pinned) return undefined;
     const onDown = (event) => {
       if (flyout.current?.contains(event.target) || tab.current?.contains(event.target)) return;
+      if (event.target.closest?.('[data-dock-rail]')) return;
       setOpen(false);
     };
     document.addEventListener('pointerdown', onDown, true);
@@ -51,8 +68,11 @@ export function RailTab({ title, icon, children, onFloat }) {
           </svg>
         </button>
       </span>
+      {/* React bubbles events through portals, so the flyout stops pointerdown itself; otherwise the divider's
+          drag handler captures the pointer and the flyout's buttons and controls never receive their clicks. */}
       {open && place && createPortal(
         <div ref={flyout} className="rail-flyout" data-placement={place.placement} role="dialog" aria-label={title}
+          onPointerDown={(event) => event.stopPropagation()}
           style={{ position: 'fixed', left: place.left, top: place.top, bottom: place.bottom, width: FLYOUT_WIDTH, maxWidth: 'min(620px, 90vw)' }}>
           <div className="rail-flyout-bar">
             <span className="rail-flyout-title">{title}</span>
