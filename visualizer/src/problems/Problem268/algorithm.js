@@ -29,18 +29,18 @@ export function buildTrace(nums) {
   const n = nums.length
   const snap = fields => ({ index: -1, total: 0, expected: null, result: null, ...fields })
 
-  frames.push(snap({ phase: 'init', activeLine: 2, message: `n = length = ${n}.` }))
+  frames.push(snap({ phase: 'init', activeLine: 2, why: `We add each given value to a running total and repeat that step until every value has been added. Then the gap between the full range and that total is the missing number. Here n is the count of values, ${n}.`, message: `n = length = ${n}.` }))
   const expected = (n * (n + 1)) / 2
-  frames.push(snap({ phase: 'expected', activeLine: 3, expected, message: `expected = ${n}×${n + 1}/2 = ${expected}.` }))
+  frames.push(snap({ phase: 'expected', activeLine: 3, expected, why: `The values 0 to ${n} are ${n + 1} numbers, and their sum is n(n+1)/2 = ${n}×${n + 1}/2 = ${expected}. That is the total we would see if nothing were missing.`, message: `expected = ${n}×${n + 1}/2 = ${expected}.` }))
 
   let total = 0
   nums.forEach((value, index) => {
     total += value
-    frames.push(snap({ phase: 'accumulate', activeLine: 6, index, total, expected, message: `Add nums[${index}] = ${value}; total is ${total}.` }))
+    frames.push(snap({ phase: 'accumulate', activeLine: 6, index, total, expected, why: `This step adds the value ${value} at position ${index} to the running total, which becomes ${total}. The loop repeats for the next value until none are left.`, message: `Add nums[${index}] = ${value}; total is ${total}.` }))
   })
 
   const result = expected - total
-  frames.push(snap({ phase: 'done', activeLine: 7, index: n - 1, total, expected, result, message: `${expected} − ${total} = ${result}: the missing number is ${result}.` }))
+  frames.push(snap({ phase: 'done', activeLine: 7, index: n - 1, total, expected, result, why: `The loop stops here because every given value has been added, so the total is final at ${total}. The full range sums to ${expected}, so the missing number is ${expected} − ${total} = ${result}.`, message: `${expected} − ${total} = ${result}: the missing number is ${result}.` }))
   return { input: nums, result, frames }
 }
 
