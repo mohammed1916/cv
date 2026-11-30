@@ -35,10 +35,12 @@ export function generateSteps(pArr, qArr) {
       qNodes: qSnap.nodes,
       message,
       finalResult,
+      why: meta.why ?? null,
+      compare: meta.compare ?? null,
     });
   }
 
-  push(2, null, null, "Call isSameTree(p, q). Begin recursive DFS.", null, { kind: 'start' });
+  push(2, null, null, "Call isSameTree(p, q). Begin recursive DFS.", null, { kind: 'start', why: 'We walk both trees together, starting from their roots.' });
 
   // Returns boolean
   function dfs(p, q) {
@@ -51,14 +53,16 @@ export function generateSteps(pArr, qArr) {
       pId,
       qId,
       `Check: p=${p ? p.val : "null"}, q=${q ? q.val : "null"} — both null?`,
+      null,
+      { why: 'Both trees must end at the same place, so we first test whether both positions are empty.' },
     );
     if (!p && !q) {
-      push(4, pId, qId, "Both nodes are null → return True (base case)", null, { kind: 'return', returned: true });
+      push(4, pId, qId, "Both nodes are null → return True (base case)", null, { kind: 'return', returned: true, why: 'Two empty positions match, so this branch is fine.' });
       return true;
     }
 
     // One null
-    push(5, pId, qId, `One of p/q is null — structural mismatch?`);
+    push(5, pId, qId, `One of p/q is null — structural mismatch?`, null, { why: 'If only one side is empty, the shapes differ, so the trees cannot be the same.' });
     if (!p || !q) {
       if (pId) nodeStates[pId] = "mismatch";
       if (qId) nodeStates[qId] = "mismatch";
@@ -68,17 +72,17 @@ export function generateSteps(pArr, qArr) {
         qId,
         `One node is null, other is ${p ? p.val : q.val} → return False`,
         null,
-        { kind: 'return', returned: false },
+        { kind: 'return', returned: false, why: 'One side is empty and the other is not, so the trees differ here.' },
       );
       return false;
     }
 
     // Value check
-    push(7, pId, qId, `Compare values: p.val=${p.val} vs q.val=${q.val}`);
+    push(7, pId, qId, `Compare values: p.val=${p.val} vs q.val=${q.val}`, null, { why: 'Both nodes must hold the same value to be equal at this position.', compare: { left: { label: 'p.val', value: p.val }, right: { label: 'q.val', value: q.val }, op: p.val === q.val ? '=' : '≠', verdict: p.val === q.val ? 'Values match, so keep checking children.' : 'Values differ, so the trees differ.' } });
     if (p.val !== q.val) {
       nodeStates[pId] = "mismatch";
       nodeStates[qId] = "mismatch";
-      push(8, pId, qId, `p.val (${p.val}) ≠ q.val (${q.val}) → return False`, null, { kind: 'return', returned: false });
+      push(8, pId, qId, `p.val (${p.val}) ≠ q.val (${q.val}) → return False`, null, { kind: 'return', returned: false, why: 'A differing value means the trees are not the same, so we stop here.', compare: { left: { label: 'p.val', value: p.val }, right: { label: 'q.val', value: q.val }, op: '≠', verdict: 'Different values, so return False.' } });
       return false;
     }
 
@@ -92,7 +96,7 @@ export function generateSteps(pArr, qArr) {
       qId,
       `Values match (${p.val}) — call the left children`,
       null,
-      { kind: 'call', side: 'left', childP: p.left?.id ?? null, childQ: q.left?.id ?? null },
+      { why: 'Matching values mean the left subtrees must match too, so we check them next.', kind: 'call', side: 'left', childP: p.left?.id ?? null, childQ: q.left?.id ?? null },
     );
     const leftOk = dfs(p.left, q.left);
 
@@ -103,7 +107,7 @@ export function generateSteps(pArr, qArr) {
       qId,
       `Left child returned ${leftOk} → left_ok = ${leftOk}`,
       null,
-      { kind: 'receive', side: 'left', childP: p.left?.id ?? null, childQ: q.left?.id ?? null, returned: leftOk },
+      { why: 'The left check reported its answer, which we need before deciding this node.', kind: 'receive', side: 'left', childP: p.left?.id ?? null, childQ: q.left?.id ?? null, returned: leftOk },
     );
 
     push(
@@ -112,7 +116,7 @@ export function generateSteps(pArr, qArr) {
       qId,
       `Call the right children`,
       null,
-      { kind: 'call', side: 'right', childP: p.right?.id ?? null, childQ: q.right?.id ?? null },
+      { why: 'The left subtrees agree, so the right subtrees must agree as well.', kind: 'call', side: 'right', childP: p.right?.id ?? null, childQ: q.right?.id ?? null },
     );
     const rightOk = dfs(p.right, q.right);
 
@@ -122,7 +126,7 @@ export function generateSteps(pArr, qArr) {
       qId,
       `Right child returned ${rightOk} → right_ok = ${rightOk}`,
       null,
-      { kind: 'receive', side: 'right', childP: p.right?.id ?? null, childQ: q.right?.id ?? null, returned: rightOk },
+      { why: 'The right check reported its answer, so we can combine both results.', kind: 'receive', side: 'right', childP: p.right?.id ?? null, childQ: q.right?.id ?? null, returned: rightOk },
     );
 
     if (!leftOk || !rightOk) {
@@ -131,7 +135,7 @@ export function generateSteps(pArr, qArr) {
     }
 
     const result = leftOk && rightOk;
-    push(11, pId, qId, `Return ${result} for node ${p.val}`, null, { kind: 'return', returned: result });
+    push(11, pId, qId, `Return ${result} for node ${p.val}`, null, { kind: 'return', returned: result, why: 'Both subtree checks must be true for this node to match.' });
     return result;
     return result;
   }
@@ -146,6 +150,7 @@ export function generateSteps(pArr, qArr) {
       ? "Trees are identical! isSameTree returns True."
       : "Trees differ. isSameTree returns False.",
     result,
+    { why: 'Every position has been compared, so the final answer is known.' },
   );
 
   return steps;
