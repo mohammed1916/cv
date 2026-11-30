@@ -146,7 +146,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
 
   return {
-    plugins: [react(), chatApiPlugin(env), bundleReportPlugin(), publicCopyPlugin()],
+    plugins: [react(), chatApiPlugin(env), ...(process.env.BUNDLE_REPORT ? [bundleReportPlugin()] : []), publicCopyPlugin()],
     optimizeDeps: {
       include: ["@monaco-editor/react", "monaco-editor"],
       exclude: ["pyodide"],
