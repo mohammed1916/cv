@@ -50,41 +50,53 @@ export function buildTrace(parsed) {
     pair: null,
     p: null,
     q: null,
+    why: null,
+    compare: null,
     ...fields,
     best: Number.isFinite(best) ? best : null,
     a: [...(positions.get(word1) ?? [])],
     b: [...(positions.get(word2) ?? [])],
   })
 
-  emit({ phase: 'init', activeLine: 3, message: 'Start with an empty index from each word to its positions.' })
+  emit({ phase: 'init', activeLine: 3, why: 'We do this step and repeat it until every word has been indexed. Then each query walks two sorted position lists. Here the index is still empty.', message: 'Start with an empty index from each word to its positions.' })
 
   words.forEach((word, i) => {
     if (!positions.has(word)) positions.set(word, [])
     positions.get(word).push(i)
-    emit({ phase: 'index', activeLine: 5, i, word, message: `Index '${word}' at position ${i}.` })
+    emit({ phase: 'index', activeLine: 5, i, word, why: `Position ${i} is the next occurrence of '${word}'. Appending it keeps that word's list in increasing order, which the query relies on.`, message: `Index '${word}' at position ${i}.` })
   })
 
   const a = positions.get(word1)
   const b = positions.get(word2)
   p = 0
   q = 0
-  emit({ phase: 'query', activeLine: 7, p, q, message: `Query '${word1}' and '${word2}': both lists are sorted, so start both pointers at their first entry.` })
+  emit({ phase: 'query', activeLine: 7, p, q, why: `'${word1}' has ${a.length} position${a.length === 1 ? '' : 's'} and '${word2}' has ${b.length}. Both lists are sorted, so the first entries are the earliest occurrences and both pointers start there.`, message: `Query '${word1}' and '${word2}': both lists are sorted, so start both pointers at their first entry.` })
 
   while (p < a.length && q < b.length) {
     const x = a[p]
     const y = b[q]
     best = Math.min(best, Math.abs(x - y))
-    emit({ phase: 'compare', activeLine: 9, p, q, pair: [x, y], message: `Positions ${x} and ${y} give gap ${Math.abs(x - y)}; best is now ${best}.` })
+    const op = x < y ? '<' : '>'
+    emit({ phase: 'compare', activeLine: 9, p, q, pair: [x, y],
+      why: `The two pointers sit on positions ${x} and ${y}. Their gap ${Math.abs(x - y)} is a candidate, so the best is updated if it is smaller.`,
+      compare: { left: { label: `'${word1}' at`, value: x }, right: { label: `'${word2}' at`, value: y }, op, verdict: `Gap ${Math.abs(x - y)}. Best is now ${best}.` },
+      message: `Positions ${x} and ${y} give gap ${Math.abs(x - y)}; best is now ${best}.` })
     if (x < y) {
       p += 1
-      emit({ phase: 'advance', activeLine: 10, p, q, pair: [x, y], message: `${x} is the smaller position, so move the '${word1}' pointer on.` })
+      emit({ phase: 'advance', activeLine: 10, p, q, pair: [x, y],
+        why: `${x} is behind ${y}. Every remaining '${word2}' position is at least ${y}, so pairing ${x} with a later partner can never give a smaller gap. Move the '${word1}' pointer on.`,
+        compare: { left: { label: `'${word1}' at`, value: x }, right: { label: `'${word2}' at`, value: y }, op, verdict: 'The smaller position moves on.' },
+        message: `${x} is the smaller position, so move the '${word1}' pointer on.` })
     } else {
       q += 1
-      emit({ phase: 'advance', activeLine: 10, p, q, pair: [x, y], message: `${y} is the smaller or equal position, so move the '${word2}' pointer on.` })
+      emit({ phase: 'advance', activeLine: 10, p, q, pair: [x, y],
+        why: `${y} is at or behind ${x}. Every remaining '${word1}' position is at least ${x}, so pairing ${y} with a later partner can never give a smaller gap. Move the '${word2}' pointer on.`,
+        compare: { left: { label: `'${word1}' at`, value: x }, right: { label: `'${word2}' at`, value: y }, op, verdict: 'The smaller position moves on.' },
+        message: `${y} is the smaller or equal position, so move the '${word2}' pointer on.` })
     }
   }
 
-  emit({ phase: 'done', activeLine: 11, p, q, message: `One list is exhausted. Return ${best}.` })
+  emit({ phase: 'done', activeLine: 11, p, q, why: `The loop stops here because one list has no entries left to pair. Every pair that remains would need a position past the end of a list, so the best gap found is the answer: ${best}.`, message: `One list is exhausted. Return ${best}.` })
   return { input: parsed, result: best, frames }
 }
 
