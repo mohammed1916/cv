@@ -76,3 +76,8 @@
 .plan-card .plan-checks li{display:flex;gap:8px;align-items:flex-start}
 .plan-card .plan-checks svg{width:16px;height:16px;flex-shrink:0;margin-top:4px;color:#4A6600}
 :root[data-theme="dark"] .plan-card .plan-checks svg{color:#C6FF00}
+
+/* Features a plan does not include: a red cross in place of the check mark. */
+.plan-card .plan-checks .plan-cross{width:16px;height:16px;flex-shrink:0;margin-top:4px;color:#dc2626}
+:root[data-theme="dark"] .plan-card .plan-checks .plan-cross{color:#f87171}
+.plan-card .plan-checks .plan-unavailable{color:var(--text-muted, #71717a)}

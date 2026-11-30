@@ -131,6 +131,13 @@ function loadCheckout() {
 // Check mark shown in front of each plan feature, in place of a bullet. Colour comes from access.css per theme.
 const PLAN_CHECK = <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-check mt-0.5 h-4 w-4 shrink-0 text-[#4A6600] dark:text-[#C6FF00]" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>;
 
+// Red cross in front of a feature the plan does not include. Colour comes from access.css per theme.
+const PLAN_CROSS = <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="plan-cross" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>;
+
+// Problem counts shown on the plan cards. Taken from the catalogue for this build: the Free set is Basics, all Easy
+// and the curated Medium list (see FREE_MEDIUM). Update these when the catalogue changes.
+const FREE_PROBLEM_COUNTS = { free: 1012, pro: 3077, total: 4089 };
+
 export function Plans({ access, reason }) {
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState('');
@@ -173,7 +180,15 @@ export function Plans({ access, reason }) {
     <p>{BETA_FREE_ACCESS ? 'Everything is free during beta. Sign in to unlock Pro problems; no payment required.' : reason || 'Learn the foundations free. Go further with Pro.'}</p>
     <div className="plan-grid">
       <section className="plan-card"><span className="access-eyebrow">FREE</span><h3>$0</h3>
-        <ul className="plan-checks"><li>{PLAN_CHECK}All Basics and Easy visualizers, after Google sign-in</li><li>{PLAN_CHECK}{FREE_MEDIUM.size} selected Medium problems</li><li>{PLAN_CHECK}Beginner tutorial</li><li>{PLAN_CHECK}Free visualizer practice without a daily timer</li></ul>
+        <ul className="plan-checks">
+          <li>{PLAN_CHECK}All Basics and Easy visualizers, after Google sign-in</li>
+          <li>{PLAN_CHECK}{FREE_MEDIUM.size} selected Medium problems</li>
+          <li>{PLAN_CHECK}Guided tour in Help &amp; tutorial</li>
+          <li>{PLAN_CHECK}AI assistant: 3 chats a day</li>
+          <li className="plan-unavailable">{PLAN_CROSS}Code playground (Pro only)</li>
+          <li className="plan-unavailable">{PLAN_CROSS}About {FREE_PROBLEM_COUNTS.pro.toLocaleString('en-US')} more visualizers, including the rest of Medium and all Hard problems (Pro only)</li>
+          <li className="plan-unavailable">{PLAN_CROSS}AI assistant with a monthly chat and token budget (Pro only)</li>
+        </ul>
         <small>{BETA_FREE_ACCESS ? "Beta also includes every Pro feature below, for everyone." : "Pro includes full playground access."}</small>
       </section>
       <section className="plan-card plan-pro"><span className="access-eyebrow">VISUALIZER PRO</span><h3>Unlimited playground. More practice.</h3>
