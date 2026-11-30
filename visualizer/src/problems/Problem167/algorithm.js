@@ -26,16 +26,25 @@ const PY = { header: 1, pointers: 2, loop: 3, total: 4, equal: 5, found: 6, less
 
 export function buildTrace({ numbers, target }) {
   const frames = []
-  const WHY = {
-    start: 'Sorted values let the two ends shrink toward a pair with the right sum.',
-    loop: 'While the pointers have not crossed, a pair of values still remains to check.',
-    compare: 'The sum of the two pointed values is the quantity compared with the target.',
-    'equal-check': 'Only an exact match is an answer, so the sum is tested against the target first.',
-    'less-check': 'The sum being too small or too large tells us which pointer must move.',
-    'move-left': 'A larger left value is needed to raise the sum, so left moves right.',
-    'move-right': 'A smaller right value is needed to lower the sum, so right moves left.',
-    found: 'The sum matches the target, so this pair is returned.',
-    done: 'The pointers crossed without a match, so the search ends with no answer.',
+  // Each why reads the values of its own frame, so the narration follows the actual numbers.
+  const explain = (phase, snap) => {
+    const { left: l, right: r, total: t } = snap
+    const lv = numbers[l], rv = numbers[r]
+    const pos = (i) => i + 1
+    switch (phase) {
+      case 'start': return `We do this step and repeat it until the pointers meet or a pair matches. Start: the smallest value is ${numbers[0]} and the largest is ${numbers[numbers.length - 1]}, so the two ends bracket every possible pair sum.`
+      case 'loop': return `Left is at position ${pos(l)} (value ${lv}) and right is at position ${pos(r)} (value ${rv}), so the window still holds a pair to check.`
+      case 'compare': return `${lv} + ${rv} gives ${t}. This one sum is what we compare with the target ${target}.`
+      case 'equal-check': return `${t} is not ${target}, so this pair is rejected and both pointers stay put until the size test chooses a side.`
+      case 'less-check': return t < target
+        ? `${t} is below ${target}, so a larger sum is needed. The left value ${lv} pairs with nothing at or before right that gives more, so it is the one to move.`
+        : `${t} is above ${target}, so a smaller sum is needed. The right value ${rv} pairs with nothing at or after left that gives less, so it is the one to move.`
+      case 'move-left': return `Left moves from position ${pos(l)} to position ${pos(snap.to)}, dropping value ${lv}. Right stays at value ${rv}.`
+      case 'move-right': return `Right moves from position ${pos(r + 1)} to position ${pos(snap.to)}, dropping value ${rv}. Left stays at value ${lv}.`
+      case 'found': return `${t} equals ${target}. The loop stops here because the pair at positions ${pos(l)} and ${pos(r)} matches the target, so it is returned.`
+      case 'done': return `The loop stops here because left (position ${pos(l)}) is no longer before right (position ${pos(r)}). Every remaining pair was ruled out, so there is no answer.`
+      default: return ''
+    }
   }
   const compareFor = (phase, snapshot) => {
     const { total, target: goal } = snapshot
@@ -44,7 +53,7 @@ export function buildTrace({ numbers, target }) {
     if (phase === 'less-check') return { left: { label: 'Sum', value: total }, right: { label: 'Target', value: goal }, op: total < goal ? '<' : '>=', verdict: total < goal ? 'Smaller, so move left right.' : 'Not smaller, so move right left.' }
     return null
   }
-  const push = (phase, line, pyLine, message, snapshot) => frames.push({ phase, activeLine: C[line], pythonLine: PY[pyLine], snapshot, message, why: WHY[phase], compare: compareFor(phase, snapshot) })
+  const push = (phase, line, pyLine, message, snapshot) => frames.push({ phase, activeLine: C[line], pythonLine: PY[pyLine], snapshot, message, why: explain(phase, snapshot), compare: compareFor(phase, snapshot) })
   let left = 0
   let right = numbers.length - 1
   let result = null
