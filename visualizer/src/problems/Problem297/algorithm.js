@@ -30,30 +30,36 @@ export function buildTrace(values) {
     pointer: null,
     built: [],
     rebuilt: null,
+    compare: null,
     ...fields,
   })
 
-  frames.push(snap({ phase: 'init', activeLine: 2, message: 'Start the pre-order walk with an empty token list.' }))
+  frames.push(snap({ phase: 'init', activeLine: 2, message: 'Start the pre-order walk with an empty token list.',
+    why: 'We write each node, then repeat for its left and right children, until every position is written, missing ones included. The walk starts at the root with an empty token list.' }))
 
   const dfs = (node, path) => {
     if (node === null) {
       tokens.push('N')
       visited.push(path)
-      frames.push(snap({ phase: 'serialize', activeLine: 4, current: path, currentMissing: true, message: 'This child is missing: write N.' }))
+      frames.push(snap({ phase: 'serialize', activeLine: 4, current: path, currentMissing: true, message: 'This child is missing: write N.',
+        why: `This branch at ${path === '' ? 'the root' : path} has no node, so we write N to mark the gap. The branch stops here because there is nothing below it.` }))
       return
     }
     tokens.push(String(node.val))
     visited.push(path)
-    frames.push(snap({ phase: 'serialize', activeLine: 5, current: path, message: `Write ${node.val}.` }))
+    frames.push(snap({ phase: 'serialize', activeLine: 5, current: path, message: `Write ${node.val}.`,
+      why: `Node ${node.val} exists, so we write its value. Its left subtree comes next, and then its right subtree.` }))
     dfs(node.left, path + 'L')
     dfs(node.right, path + 'R')
   }
   dfs(root, '')
 
   const serialized = tokens.join(',')
-  frames.push(snap({ phase: 'serialize_done', activeLine: 8, serialized, message: `Serialized: "${serialized}".` }))
+  frames.push(snap({ phase: 'serialize_done', activeLine: 8, serialized, message: `Serialized: "${serialized}".`,
+    why: `Every position has a token now, so joining them with commas gives the full string: "${serialized}".` }))
 
-  frames.push(snap({ phase: 'deserialize', activeLine: 10, serialized, message: 'Split the string into tokens; the read pointer starts at 0.' }))
+  frames.push(snap({ phase: 'deserialize', activeLine: 10, serialized, message: 'Split the string into tokens; the read pointer starts at 0.',
+    why: 'To rebuild, we split the string back into tokens and start a read pointer at the first token.' }))
   const parts = serialized.split(',')
   let pointer = 0
   const built = []
@@ -62,16 +68,21 @@ export function buildTrace(values) {
     const token = parts[index]
     pointer += 1
     frames.push(snap({ phase: 'deserialize', activeLine: 12, serialized, pointer: index, current: path, built: built.map(node => ({ ...node })),
-      message: `Read token ${token}${path === '' ? ' for the root' : ` for ${path}`}.` }))
+      message: `Read token ${token}${path === '' ? ' for the root' : ` for ${path}`}.`,
+      why: `The pointer is at token ${index}, which is "${token}". It is read for ${path === '' ? 'the root' : `position ${path}`}.` }))
     if (token === 'N') {
       frames.push(snap({ phase: 'deserialize', activeLine: 13, serialized, pointer: index, current: path, currentMissing: true, built: built.map(node => ({ ...node })),
-        message: 'N: no node here.' }))
+        message: 'N: no node here.',
+        compare: { left: { label: 'Token', value: token }, right: { label: 'Marker', value: 'N' }, op: '=', verdict: 'Matches the missing marker, so this branch stops with no node.' },
+        why: `The token is N, so there is no node at ${path === '' ? 'the root' : path}. This branch stops here and the read goes back to the parent.` }))
       return null
     }
     const node = { val: Number(token), left: null, right: null }
     built.push({ path, value: node.val })
     frames.push(snap({ phase: 'deserialize', activeLine: 14, serialized, pointer: index, current: path, built: built.map(node => ({ ...node })),
-      message: `Create node ${node.val}.` }))
+      message: `Create node ${node.val}.`,
+      compare: { left: { label: 'Token', value: token }, right: { label: 'Marker', value: 'N' }, op: '≠', verdict: 'Not a marker, so a node is created with this value.' },
+      why: `The token is ${node.val}, not N, so we create node ${node.val} at ${path === '' ? 'the root' : path}. Its children are read next.` }))
     node.left = build(path + 'L')
     node.right = build(path + 'R')
     return node
@@ -80,7 +91,8 @@ export function buildTrace(values) {
 
   const rebuilt = toLevelOrder(rebuiltRoot)
   frames.push(snap({ phase: 'done', activeLine: 17, serialized, built: built.map(node => ({ ...node })), rebuilt,
-    message: `Rebuilt the tree: ${rebuilt.length === 0 ? 'empty tree' : JSON.stringify(rebuilt)}.` }))
+    message: `Rebuilt the tree: ${rebuilt.length === 0 ? 'empty tree' : JSON.stringify(rebuilt)}.`,
+    why: `The loop stops here because every token has been read and every branch has ended. The rebuilt tree is ${rebuilt.length === 0 ? 'empty' : JSON.stringify(rebuilt)}, the same shape as the input.` }))
   return { input: toLevelOrder(root), result: { serialized, rebuilt }, frames }
 }
 
