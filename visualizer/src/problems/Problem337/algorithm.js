@@ -72,28 +72,28 @@ export function buildTrace(values) {
   const snapshot = () => ({ ...dp })
   const push = fields => frames.push({ dp: snapshot(), answer: null, robbed: [], nodeId: null, ...fields })
 
-  push({ phase: 'init', activeLine: 1, message: root
+  push({ phase: 'init', activeLine: 1, why: 'A node can be robbed, which forces its children to be skipped, or skipped, which frees each child to choose. The DFS works out both options from the bottom up.', message: root
     ? 'Run a postorder DFS from the root. Each node returns a pair (rob, skip).'
     : 'The tree is empty, so the answer is 0.' })
 
   const dfs = node => {
     if (!node) {
-      push({ phase: 'base', nodeId: null, activeLine: 3, message: 'Empty child: return (0, 0).' })
+      push({ phase: 'base', nodeId: null, activeLine: 3, why: 'An empty child has nothing to rob or skip, so it contributes zero to its parent.', message: 'Empty child: return (0, 0).' })
       return { rob: 0, skip: 0 }
     }
-    push({ phase: 'enter', nodeId: node.id, activeLine: 4, message: `Enter node ${node.val} (entry ${node.id}). Evaluate both children first.` })
+    push({ phase: 'enter', nodeId: node.id, activeLine: 4, why: `Node ${node.val} cannot choose until both children report their (rob, skip) pairs, so the DFS goes down into them first.`, message: `Enter node ${node.val} (entry ${node.id}). Evaluate both children first.` })
     const left = dfs(node.left)
     const right = dfs(node.right)
     const rob = node.val + left.skip + right.skip
     const skip = Math.max(left.rob, left.skip) + Math.max(right.rob, right.skip)
     dp[node.id] = { rob, skip }
-    push({ phase: 'compute', nodeId: node.id, activeLine: 6,
+    push({ phase: 'compute', nodeId: node.id, activeLine: 6, why: `Node ${node.val} takes its own value plus the children's skip values, or skips and takes the better child option. Those two numbers are its pair.`, compare: { left: { label: 'Rob here', value: rob }, right: { label: 'Skip here', value: skip }, op: rob >= skip ? '>=' : '<', verdict: rob >= skip ? 'Robbing this node is at least as good here.' : 'Skipping this node is better here.' },
       message: `Node ${node.val}: rob = ${node.val} + ${left.skip} + ${right.skip} = ${rob}; skip = max(${left.rob}, ${left.skip}) + max(${right.rob}, ${right.skip}) = ${skip}.` })
     return { rob, skip }
   }
 
   if (!root) {
-    push({ phase: 'done', activeLine: 8, answer: 0, message: 'Done. The answer is 0.' })
+    push({ phase: 'done', activeLine: 8, answer: 0, why: 'The tree is empty, so there is no node to rob and the answer is zero.', message: 'Done. The answer is 0.' })
     return { input: values, result: 0, frames }
   }
 
@@ -112,7 +112,7 @@ export function buildTrace(values) {
   }
   choose(root, false)
 
-  push({ phase: 'done', nodeId: null, answer, robbed: [...robbed], activeLine: 8,
+  push({ phase: 'done', nodeId: null, answer, robbed: [...robbed], activeLine: 8, why: 'The loop stops here because the root has been decided. The answer is the larger root option, and the highlighted nodes are one choice that reaches it.', compare: { left: { label: 'Root rob', value: top.rob }, right: { label: 'Root skip', value: top.skip }, op: top.rob >= top.skip ? '>=' : '<', verdict: top.rob >= top.skip ? 'Robbing the root wins.' : 'Skipping the root wins.' },
     message: `Answer = max(rob=${top.rob}, skip=${top.skip}) = ${answer}. Robbed nodes are highlighted.` })
   return { input: values, result: answer, frames }
 }

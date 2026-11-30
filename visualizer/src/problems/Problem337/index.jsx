@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/house-robber-iii.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '337',
+  intuition: 'We visit the tree bottom-up and repeat at each node until the root has been decided.',
   parse: parseInput,
   build: values => assertWorkspaceRun(algorithm, buildTrace(values)),
   inputLabel: 'Tree (level-order JSON, null for missing; at most 31 entries here)',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function HouseRobberIIIVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <HouseRobberIIIScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <HouseRobberIIIScene run={run} step={step} />} />
 }
 
 export default withProblemStory(HouseRobberIIIVisualizer, storyGuide);
