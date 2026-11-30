@@ -272,8 +272,7 @@
   background: #2dd4bf;
 
   box-shadow:
-    0 0 10px var(--primary-glow);
-}
+    0 0 10px var(--primary-glow);color:#0f172a;}
 
 .floating-panel-resizer:active {
   background: #0f766e;

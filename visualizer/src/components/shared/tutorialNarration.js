@@ -5,8 +5,6 @@ import { speakable } from './speakable.js';
 
 export const narrationKey = beat => `${beat.frameIndex}-${beat.kind}`;
 
-export const narrationUrl = (routeId, presetIndex, beat) =>
-  `/tutorial-audio/${routeId}/${presetIndex}/${narrationKey(beat)}.mp3`;
 
 const lower = text => text ? text.charAt(0).toLowerCase() + text.slice(1) : '';
 // Varied, deterministic connectives so consecutive code beats do not all start the same way.
