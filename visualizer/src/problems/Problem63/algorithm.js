@@ -40,37 +40,42 @@ export function buildTrace({ obstacleGrid }) {
   const n = obstacleGrid[0].length
   const dp = Array.from({ length: m }, () => Array(n).fill(0))
   const snapshot = () => dp.map(row => [...row])
-  const frame = fields => frames.push({ m, n, dp: snapshot(), r: -1, c: -1, above: null, left: null, value: null, ...fields })
+  const frame = fields => frames.push({ m, n, dp: snapshot(), r: -1, c: -1, above: null, left: null, value: null, why: null, compare: null, ...fields })
 
   if (obstacleGrid[0][0] === 1 || obstacleGrid[m - 1][n - 1] === 1) {
     const where = obstacleGrid[0][0] === 1 ? 'start' : 'end'
-    frame({ phase: 'blocked-end', activeLine: 3, r: where === 'start' ? 0 : m - 1, c: where === 'start' ? 0 : n - 1, value: 0,
+    frame({ phase: 'blocked-end', activeLine: 3,
+      why: 'A blocked start or end means no route can exist, so the answer is 0 without filling the table.',
+      compare: { left: { label: `${obstacleGrid[0][0] === 1 ? 'start' : 'end'} cell`, value: 1 }, right: { label: 'blocked', value: 1 }, op: '=', verdict: 'That cell is blocked, so no route passes.' }, r: where === 'start' ? 0 : m - 1, c: where === 'start' ? 0 : n - 1, value: 0,
       message: `The ${where} cell is blocked, so there are 0 routes.` })
-    frame({ phase: 'done', activeLine: 3, r: m - 1, c: n - 1, value: 0, message: 'Return 0 from the check above.' })
+    frame({ phase: 'done', activeLine: 3, why: 'The check has settled the answer, so the function returns 0.', r: m - 1, c: n - 1, value: 0, message: 'Return 0 from the check above.' })
     return { input: { obstacleGrid: obstacleGrid.map(row => [...row]) }, result: 0, frames }
   }
 
   dp[0][0] = 1
-  frame({ phase: 'init', activeLine: 5, r: 0, c: 0, value: 1, message: 'The start cell is open. It begins with one route.' })
+  frame({ phase: 'init', activeLine: 5, why: 'The start cell is the first place a route can begin, so it gets one route.', r: 0, c: 0, value: 1, message: 'The start cell is open. It begins with one route.' })
 
   for (let r = 0; r < m; r++) {
     for (let c = 0; c < n; c++) {
       if (r === 0 && c === 0) continue
       if (obstacleGrid[r][c] === 1) {
         dp[r][c] = 0
-        frame({ phase: 'obstacle', activeLine: 9, r, c, value: 0, message: `dp[${r}][${c}] is blocked, so it holds 0 routes.` })
+        frame({ phase: 'obstacle', activeLine: 9, r, c, value: 0,
+        why: 'A blocked cell cannot be entered, so no route can pass through it.',
+        compare: { left: { label: `grid[${r}][${c}]`, value: 1 }, right: { label: 'blocked', value: 1 }, op: '=', verdict: 'Blocked, so this cell holds 0 routes.' }, message: `dp[${r}][${c}] is blocked, so it holds 0 routes.` })
         continue
       }
       const above = r > 0 ? dp[r - 1][c] : 0
       const left = c > 0 ? dp[r][c - 1] : 0
       dp[r][c] = above + left
       frame({ phase: 'fill', activeLine: 10, r, c, above, left, value: dp[r][c],
+        why: 'Every route reaches this cell from above or from the left, so their counts add up.',
         message: `dp[${r}][${c}] = ${above} (above) + ${left} (left) = ${dp[r][c]}.` })
     }
   }
 
   const result = dp[m - 1][n - 1]
-  frame({ phase: 'done', activeLine: 11, r: m - 1, c: n - 1, value: result, message: `Bottom-right cell = ${result}. There are ${result} routes that avoid the obstacles.` })
+  frame({ phase: 'done', activeLine: 11, why: 'The bottom-right cell collects every route that avoids the obstacles.', r: m - 1, c: n - 1, value: result, message: `Bottom-right cell = ${result}. There are ${result} routes that avoid the obstacles.` })
   return { input: { obstacleGrid: obstacleGrid.map(row => [...row]) }, result, frames }
 }
 
