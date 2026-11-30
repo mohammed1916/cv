@@ -32,11 +32,11 @@ export function buildTrace(s) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Start with all flags cleared. Scan "${s}" left to right.` })
+  push({ why: 'Every flag starts cleared, so the scan begins with no digit, dot or exponent.', compare: null, phase: 'init', activeLine: 2, message: `Start with all flags cleared. Scan "${s}" left to right.` })
 
   const reject = (i, line, reason) => {
-    push({ phase: 'invalid', activeLine: line, idx: i, valid: false, message: reason })
-    push({ phase: 'done', activeLine: 15, idx: -1, valid: false, done: true, result: false,
+    push({ why: 'This character breaks the grammar at this position, so the scan cannot continue.', compare: null, phase: 'invalid', activeLine: line, idx: i, valid: false, message: reason })
+    push({ why: 'A rejected string cannot become valid later, so the verdict is false.', compare: null, phase: 'done', activeLine: 15, idx: -1, valid: false, done: true, result: false,
       message: `Not a valid number: ${reason}` })
     return { input: s, result: false, frames }
   }
@@ -46,27 +46,27 @@ export function buildTrace(s) {
     if (c >= '0' && c <= '9') {
       flags.seenDigit = true
       flags.digitAfterExp = true
-      push({ phase: 'digit', activeLine: 5, idx: i,
+      push({ why: 'A digit adds to the mantissa and completes any pending exponent.', compare: null, phase: 'digit', activeLine: 5, idx: i,
         message: `'${c}' is a digit: seenDigit = true, and any exponent now has a digit after it.` })
     } else if (c === '+' || c === '-') {
       if (i > 0 && chars[i - 1] !== 'e' && chars[i - 1] !== 'E') {
         return reject(i, 7, `sign '${c}' at index ${i} is not at the start or right after e or E.`)
       }
-      push({ phase: 'sign', activeLine: 7, idx: i,
+      push({ why: 'A sign is valid only at the start or right after an exponent marker, so the previous character is compared.', compare: { left: { label: 'previous character', value: i > 0 ? `'${chars[i - 1]}'` : 'none' }, right: { label: 'required', value: "'e' or 'E'" }, op: i === 0 || chars[i - 1] === 'e' || chars[i - 1] === 'E' ? '=' : '≠', verdict: 'Allowed here, so the sign is accepted.' }, phase: 'sign', activeLine: 7, idx: i,
         message: `Sign '${c}' is allowed here (${i === 0 ? 'at the start' : 'right after e or E'}).` })
     } else if (c === '.') {
       if (flags.seenDot || flags.seenExp) {
         return reject(i, 9, flags.seenDot ? 'a second dot is not allowed.' : "a dot cannot come after an exponent.")
       }
       flags.seenDot = true
-      push({ phase: 'dot', activeLine: 10, idx: i, message: "A first dot is allowed: seenDot = true." })
+      push({ why: 'Only one dot is allowed in the mantissa, so the dot count is compared with the limit.', compare: { left: { label: 'dots after this one', value: 1 }, right: { label: 'dots allowed', value: 1 }, op: '=', verdict: 'Within the single allowed dot, so it is accepted.' }, phase: 'dot', activeLine: 10, idx: i, message: "A first dot is allowed: seenDot = true." })
     } else if (c === 'e' || c === 'E') {
       if (flags.seenExp || !flags.seenDigit) {
         return reject(i, 12, flags.seenExp ? 'only one exponent is allowed.' : `'${c}' needs at least one digit before it.`)
       }
       flags.seenExp = true
       flags.digitAfterExp = false
-      push({ phase: 'exp', activeLine: 13, idx: i,
+      push({ why: 'An exponent needs a digit before it, so seenDigit is checked.', compare: { left: { label: 'digit seen before e', value: flags.seenDigit ? 'yes' : 'no' }, right: { label: 'required', value: 'yes' }, op: '=', verdict: 'A digit came first, so the exponent may start.' }, phase: 'exp', activeLine: 13, idx: i,
         message: `'${c}' starts the exponent: it still needs at least one digit after it.` })
     } else {
       return reject(i, 14, `'${c}' is not a character a number may contain.`)
@@ -78,7 +78,7 @@ export function buildTrace(s) {
     ? `"${s}" is a valid number.`
     : !flags.seenDigit ? 'Not a valid number: no digit was seen.'
       : "Not a valid number: the exponent 'e' or 'E' has no digit after it."
-  push({ phase: 'done', activeLine: 15, idx: -1, valid: ok, done: true, result: ok, message })
+  push({ why: 'Every character was accepted, so the result depends on whether digits were seen and follow any exponent.', compare: null, phase: 'done', activeLine: 15, idx: -1, valid: ok, done: true, result: ok, message })
   return { input: s, result: ok, frames }
 }
 

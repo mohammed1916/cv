@@ -18,6 +18,28 @@ export function parseInput(text) {
   return path
 }
 
+const WHY = {
+  split: "Splitting at each slash exposes every piece, including the empty ones from repeated slashes.",
+  init: "The stack starts empty, so the root is the only location before any piece is read.",
+  skip: "An empty piece or a current-directory marker does not move the location, so it is ignored.",
+  pop: "A parent marker moves one level up, so the innermost directory is removed from the stack.",
+  "pop-empty": "A parent marker at the root has nothing to remove, so the stack stays empty.",
+  push: "A regular directory name moves the location one level deeper, so it goes on the stack.",
+  join: "The stack holds the canonical path components, so joining them with slashes gives the answer.",
+}
+
+// Two values each comparison frame checks: a piece against a marker, or the stack size against zero.
+function compareFor(frame) {
+  if (frame.action === "skip") {
+    const piece = frame.parts[frame.index]
+    const marker = piece === "" ? "\"\"" : "\".\""
+    return { left: { label: "Piece", value: "\"" + piece + "\"" }, right: { label: "Marker", value: marker }, op: "=", verdict: "It matches an ignored marker, so the stack is unchanged." }
+  }
+  if (frame.action === "pop") return { left: { label: "Stack size before pop", value: frame.stack.length + 1 }, right: { label: "Minimum", value: 0 }, op: ">", verdict: "The stack is not empty, so the innermost directory is removed." }
+  if (frame.action === "pop-empty") return { left: { label: "Stack size", value: 0 }, right: { label: "Minimum", value: 0 }, op: ">", verdict: "The stack is empty, so there is nothing to pop." }
+  return null
+}
+
 export function buildTrace(path) {
   const frames = []
   const parts = path.split('/')
@@ -55,7 +77,8 @@ export function buildTrace(path) {
   const result = built()
   frames.push({ phase: 'done', index: parts.length, action: 'join', parts: [...parts], stack: [...stack], result,
     activeLine: 9, message: `Join the stack with "/": "${result}".` })
-  return { input: path, result, frames }
+  const annotated = frames.map(frame => ({ ...frame, why: WHY[frame.action], compare: compareFor(frame) }))
+  return { input: path, result, frames: annotated }
 }
 
 export const code = [

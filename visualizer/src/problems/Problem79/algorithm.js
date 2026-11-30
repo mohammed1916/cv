@@ -62,13 +62,16 @@ export function buildTrace({ board, word }) {
       attempts,
       cell: null,
       matched: 0,
+      why: '',
+      compare: null,
       ...fields,
       path: path.map(([r, c]) => [r, c, board[r][c]]),
       found: outcome,
     })
   }
 
-  push({ phase: 'init', activeLine: 2, message: `Start a search for "${word}" from each cell in turn.` })
+  push({ phase: 'init', activeLine: 2, message: `Start a search for "${word}" from each cell in turn.`,
+    why: 'The search tries every cell as a possible first letter of the word.' })
 
   // Returns true when the word is found from (r, c) matching word[i].
   function dfs(r, c, i) {
@@ -77,28 +80,36 @@ export function buildTrace({ board, word }) {
     const seen = !outside && used[r][c]
     if (outside || wrong || seen) {
       const reason = outside ? 'outside the grid' : seen ? 'already on the path' : `letter ${board[r][c]} is not ${word[i]}`
+      const compare = outside ? null : { left: { label: `Letter at (${r}, ${c})`, value: board[r][c] }, right: { label: `word[${i}]`, value: word[i] }, op: '≠', verdict: 'Rejected.' }
       push({ phase: 'check', activeLine: 6, cell: [r, c], matched: i,
-        message: `Cell (${r}, ${c}) rejected: ${reason}.` })
+        message: `Cell (${r}, ${c}) rejected: ${reason}.`,
+        why: 'A cell is rejected when it is off the grid, already used on this path, or has the wrong letter.',
+        compare })
       return false
     }
     push({ phase: 'check', activeLine: 6, cell: [r, c], matched: i,
-      message: `Cell (${r}, ${c}) holds '${board[r][c]}', which matches word[${i}].` })
+      message: `Cell (${r}, ${c}) holds '${board[r][c]}', which matches word[${i}].`,
+      why: 'The cell is inside the grid, unused, and holds the letter this step needs.',
+      compare: { left: { label: `Letter at (${r}, ${c})`, value: board[r][c] }, right: { label: `word[${i}]`, value: word[i] }, op: '=', verdict: 'Matches, so keep going.' } })
     if (i === word.length - 1) {
       push({ phase: 'success', activeLine: 7, cell: [r, c], matched: i + 1,
-        message: `Matched all ${word.length} letters of "${word}".` })
+        message: `Matched all ${word.length} letters of "${word}".`,
+        why: 'The last letter matched, so the current path spells the whole word.' })
       return true
     }
     used[r][c] = true
     path.push([r, c])
     push({ phase: 'choose', activeLine: 8, cell: [r, c], matched: i + 1,
-      message: `Mark (${r}, ${c}) and look for word[${i + 1}] = '${word[i + 1]}' next to it.` })
+      message: `Mark (${r}, ${c}) and look for word[${i + 1}] = '${word[i + 1]}' next to it.`,
+      why: 'Marking the cell keeps this path from reusing it while the neighbours are searched.' })
     for (const [dr, dc] of DIRECTIONS) {
       if (dfs(r + dr, c + dc, i + 1)) return true
     }
     used[r][c] = false
     path.pop()
     push({ phase: 'backtrack', activeLine: 11, cell: [r, c], matched: i,
-      message: `No neighbour continues the word. Unmark (${r}, ${c}).` })
+      message: `No neighbour continues the word. Unmark (${r}, ${c}).`,
+      why: 'No neighbour continued the word, so this cell is unmarked for other paths.' })
     return false
   }
 
@@ -107,11 +118,13 @@ export function buildTrace({ board, word }) {
       startCell = [r, c]
       attempts += 1
       push({ phase: 'start_cell', activeLine: 3, cell: [r, c], matched: 0,
-        message: `Try a search starting at (${r}, ${c}).` })
+        message: `Try a search starting at (${r}, ${c}).`,
+        why: 'Each cell is tried as the start, so every possible first position is covered.' })
       if (dfs(r, c, 0)) {
         outcome = true
         push({ phase: 'done', activeLine: 3, cell: [r, c], matched: word.length,
-          message: `The word exists in the board. Return true.` })
+          message: `The word exists in the board. Return true.`,
+          why: 'A start cell produced a full match, so the answer is true.' })
         return { input: { board, word }, result: true, frames }
       }
     }
@@ -119,8 +132,10 @@ export function buildTrace({ board, word }) {
 
   outcome = false
   startCell = null
-  push({ phase: 'not_found', activeLine: 4, matched: 0, message: 'No start cell works. The word cannot be formed.' })
-  push({ phase: 'done', activeLine: 4, matched: 0, message: 'Return false.' })
+  push({ phase: 'not_found', activeLine: 4, matched: 0, message: 'No start cell works. The word cannot be formed.',
+    why: 'Every start cell failed, so no path spells the word.' })
+  push({ phase: 'done', activeLine: 4, matched: 0, message: 'Return false.',
+    why: 'With no matching path found, the answer is false.' })
   return { input: { board, word }, result: false, frames }
 }
 

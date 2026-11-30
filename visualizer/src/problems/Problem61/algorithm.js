@@ -41,11 +41,13 @@ export function buildTrace({ list, k }) {
   const frames = []
   const n = list.length
 
-  const emit = fields => frames.push({ n, k, effectiveK: null, steps: null, newTail: -1, newHead: -1, ...fields })
+  const emit = fields => frames.push({ n, k, effectiveK: null, steps: null, newTail: -1, newHead: -1, why: '', compare: null, ...fields })
 
   if (n <= 1) {
     emit({
       phase: 'done', activeLine: 2, nodes: chain(list), pointers: [{ label: 'head', nodeId: n ? 'n0' : null }],
+      why: 'A list with fewer than two nodes has no link to rotate, so it is returned as it is.',
+      compare: { left: { label: 'Node count', value: n }, right: { label: 'Two nodes needed', value: 2 }, op: '<', verdict: 'Too short to rotate, so return it.' },
       highlightedIds: [], ring: 'linear', result: [...list],
       message: n === 0 ? 'The list is empty, so there is nothing to rotate. Return null.' : 'One node cannot change when rotated. Return it unchanged.',
     })
@@ -54,12 +56,15 @@ export function buildTrace({ list, k }) {
 
   emit({
     phase: 'init', activeLine: 2, nodes: chain(list), pointers: [{ label: 'head', nodeId: 'n0' }],
+    why: 'The head is checked first, because only a list with two or more nodes can change.',
+    compare: { left: { label: 'Node count', value: n }, right: { label: 'Two nodes needed', value: 2 }, op: '>=', verdict: 'Enough nodes, so rotate.' },
     highlightedIds: ['n0'], ring: 'linear', result: null,
     message: `Two or more nodes, so rotate right by k = ${k}.`,
   })
 
   emit({
     phase: 'measure', activeLine: 3, nodes: chain(list), count: 1,
+    why: 'The length is needed to reduce k, so we count the nodes by walking the list once.',
     pointers: [{ label: 'head', nodeId: 'n0' }, { label: 'tail', nodeId: 'n0' }],
     highlightedIds: ['n0'], ring: 'linear', result: null,
     message: 'Start the count at 1 with tail on the head.',
@@ -67,6 +72,7 @@ export function buildTrace({ list, k }) {
   for (let index = 1; index < n; index++) {
     emit({
       phase: 'measure', activeLine: 5, nodes: chain(list), count: index + 1,
+      why: 'Each step moves the tail forward and adds one to the count until no next node remains.',
       pointers: [{ label: 'head', nodeId: 'n0' }, { label: 'tail', nodeId: `n${index}` }],
       highlightedIds: [`n${index}`], ring: 'linear', result: null,
       message: `Move tail to node ${list[index]} and count ${index + 1} nodes.`,
@@ -74,6 +80,7 @@ export function buildTrace({ list, k }) {
   }
   emit({
     phase: 'measure', activeLine: 4, nodes: chain(list), count: n,
+    why: 'The tail has no next node, so the walk is complete and the count is the length.',
     pointers: [{ label: 'head', nodeId: 'n0' }, { label: 'tail', nodeId: `n${n - 1}` }],
     highlightedIds: [`n${n - 1}`], ring: 'linear', result: null,
     message: `The tail has no next node, so n = ${n}.`,
@@ -81,6 +88,7 @@ export function buildTrace({ list, k }) {
 
   emit({
     phase: 'form_ring', activeLine: 6, nodes: chain(list, { closed: true }), count: n,
+    why: 'Closing the list into a ring makes the rotation a matter of choosing a new starting point.',
     pointers: [{ label: 'head', nodeId: 'n0' }, { label: 'tail', nodeId: `n${n - 1}` }],
     highlightedIds: ['n0', `n${n - 1}`], ring: 'closed', result: null,
     message: `Link tail ${list[n - 1]} back to head ${list[0]}, forming a ring of ${n} nodes.`,
@@ -89,6 +97,8 @@ export function buildTrace({ list, k }) {
   const effectiveK = k % n
   emit({
     phase: 'locate', activeLine: 7, nodes: chain(list, { closed: true }), count: n, effectiveK,
+    why: 'Rotating by n or more lands in the same place, so only k modulo n matters.',
+    compare: { left: { label: 'k', value: k }, right: { label: 'n', value: n }, op: k >= n ? '>=' : '<', verdict: k >= n ? 'k is at least n, so reduce it.' : 'k is already below n.' },
     pointers: [{ label: 'head', nodeId: 'n0' }], highlightedIds: [], ring: 'closed', result: null,
     message: `Reduce the rotation: k mod n = ${k} mod ${n} = ${effectiveK}.`,
   })
@@ -96,6 +106,7 @@ export function buildTrace({ list, k }) {
   const steps = n - effectiveK - 1
   emit({
     phase: 'locate', activeLine: 8, nodes: chain(list, { closed: true }), count: n, effectiveK, steps,
+    why: 'The new tail sits n minus k minus one steps after the head on the ring.',
     pointers: [{ label: 'head', nodeId: 'n0' }], highlightedIds: [], ring: 'closed', result: null,
     message: `The new tail is ${steps} step(s) past the head: n - k - 1 = ${n} - ${effectiveK} - 1 = ${steps}.`,
   })
@@ -103,12 +114,14 @@ export function buildTrace({ list, k }) {
   let newTail = 0
   emit({
     phase: 'locate', activeLine: 9, nodes: chain(list, { closed: true }), count: n, effectiveK, steps, newTail,
+    why: 'The search for the new tail starts from the head, since the walk is counted from there.',
     pointers: [{ label: 'head', nodeId: 'n0' }, { label: 'newTail', nodeId: 'n0' }],
     highlightedIds: ['n0'], ring: 'closed', result: null,
     message: 'Start newTail on the head.',
   })
   emit({
     phase: 'locate', activeLine: 10, nodes: chain(list, { closed: true }), count: n, effectiveK, steps, newTail,
+    why: 'The walk takes exactly the computed number of steps, so the loop runs that many times.',
     pointers: [{ label: 'head', nodeId: 'n0' }, { label: 'newTail', nodeId: 'n0' }],
     highlightedIds: [], ring: 'closed', result: null,
     message: `Repeat ${steps} time(s) to advance newTail.`,
@@ -117,6 +130,7 @@ export function buildTrace({ list, k }) {
     newTail = step + 1
     emit({
       phase: 'locate', activeLine: 11, nodes: chain(list, { closed: true }), count: n, effectiveK, steps, newTail,
+      why: 'Each step moves the candidate new tail one node forward around the ring.',
       pointers: [{ label: 'head', nodeId: 'n0' }, { label: 'newTail', nodeId: `n${newTail}` }],
       highlightedIds: [`n${newTail}`], ring: 'closed', result: null,
       message: `Advance newTail to node ${list[newTail]} (step ${step + 1} of ${steps}).`,
@@ -126,12 +140,14 @@ export function buildTrace({ list, k }) {
   const newHead = (newTail + 1) % n
   emit({
     phase: 'break_ring', activeLine: 12, nodes: chain(list, { closed: true }), count: n, effectiveK, steps, newTail, newHead,
+    why: 'The node after the new tail is the first node of the rotated list.',
     pointers: [{ label: 'newTail', nodeId: `n${newTail}` }, { label: 'newHead', nodeId: `n${newHead}` }],
     highlightedIds: [`n${newTail}`, `n${newHead}`], ring: 'closed', result: null,
     message: `newHead = newTail.next, which is node ${list[newHead]}.`,
   })
   emit({
     phase: 'break_ring', activeLine: 13, nodes: chain(list, { closed: true, cutAt: newTail }), count: n, effectiveK, steps, newTail, newHead,
+    why: 'Cutting the link after the new tail turns the ring back into a straight list that ends there.',
     pointers: [{ label: 'newTail', nodeId: `n${newTail}` }, { label: 'newHead', nodeId: `n${newHead}` }],
     highlightedIds: [`n${newTail}`], ring: 'cut', result: null,
     message: `Cut the ring after node ${list[newTail]}: newTail.next = null.`,
@@ -139,7 +155,7 @@ export function buildTrace({ list, k }) {
 
   const rotated = Array.from({ length: n }, (_, offset) => list[(newHead + offset) % n])
   emit({
-    phase: 'done', activeLine: 14, nodes: chain(rotated, { prefix: 'r' }), count: n, effectiveK, steps, newTail, newHead,
+    phase: 'done', activeLine: 14, why: 'The new head starts the rotated list, so the rotation is complete.', nodes: chain(rotated, { prefix: 'r' }), count: n, effectiveK, steps, newTail, newHead,
     pointers: [{ label: 'head', nodeId: 'r0' }], highlightedIds: rotated.map((_, index) => `r${index}`),
     ring: 'linear', result: rotated,
     message: `Return newHead: [${rotated.join(', ')}].`,
