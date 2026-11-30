@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/invert-binary-tree.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.input) })),
   complexity: 'Time is O(n) for n nodes: each node is visited once. Space is O(h) for the recursion depth h, which is O(n) in the worst case.',
   question: 'Mirror a binary tree: every node swaps its left and right subtrees.',
+  intuition: 'We swap the two children of a node and repeat this on each child subtree until every node is done. A null node has nothing to swap, so it stops the recursion.',
   approaches: [
     { name: 'Recursive swap', intuition: 'Swap the two children of the current node, then mirror each child subtree. A null node is already mirrored.', time: 'O(n)', space: 'O(h)' },
   ],
 }
 
 function InvertBinaryTreeVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <InvertTreeScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <InvertTreeScene run={run} step={step} />} />
 }
 
 export default withProblemStory(InvertBinaryTreeVisualizer, storyGuide);

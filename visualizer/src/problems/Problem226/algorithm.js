@@ -83,34 +83,58 @@ export function buildTrace(values) {
   const frames = []
   const path = []
   const swapped = []
-  const snap = (phase, activeLine, message, node) => frames.push({
+  const snap = (phase, activeLine, message, node, extra = {}) => frames.push({
     phase, activeLine, message, node,
     root, path: [...path], swapped: [...swapped], tree: nodes.map(entry => ({ ...entry })),
+    ...extra,
   })
+  const label = id => (id === null ? 'null' : nodes[id].val)
 
   function mirror(id) {
     if (id === null) {
-      snap('visit', 2, 'Empty subtree: return null.', null)
+      snap('visit', 2, 'Empty subtree: return null.', null, {
+        why: 'This is the stop case: there is no node here, so there is nothing to swap. The call returns null at once.',
+        compare: { left: { label: 'Node', value: 'null' }, right: { label: 'Null check', value: 'null' }, op: '===', verdict: 'They match, so the call stops here.' },
+      })
       return
     }
     const node = nodes[id]
     path.push(id)
-    snap('visit', 2, `Visit node ${node.val}; it is not null, so continue.`, id)
+    snap('visit', 2, `Visit node ${node.val}; it is not null, so continue.`, id, {
+      why: `Node ${node.val} is not null, so it has a subtree to mirror. Only a real node has children that can be swapped.`,
+      compare: { left: { label: 'Node', value: node.val }, right: { label: 'Null check', value: 'null' }, op: '!==', verdict: 'Not null, so the call goes on to the swap.' },
+    })
+    const oldLeft = label(node.left)
+    const oldRight = label(node.right)
     ;[node.left, node.right] = [node.right, node.left]
     swapped.push(id)
-    snap('swap', 3, `Swap the children of ${node.val}: left and right exchange places.`, id)
-    snap('descend', 4, `Mirror the left subtree of ${node.val}.`, id)
+    snap('swap', 3, `Swap the children of ${node.val}: left and right exchange places.`, id, {
+      why: `Swap the children of ${node.val}: the left child ${oldLeft} and the right child ${oldRight} exchange places. Now ${node.val} has left ${label(node.left)} and right ${label(node.right)}.`,
+    })
+    snap('descend', 4, `Mirror the left subtree of ${node.val}.`, id, {
+      why: `Next, mirror the left subtree of ${node.val}. Its root is now ${label(node.left)}, which is the old right child, so its own children get swapped too.`,
+    })
     mirror(node.left)
-    snap('descend', 5, `Mirror the right subtree of ${node.val}.`, id)
+    snap('descend', 5, `Mirror the right subtree of ${node.val}.`, id, {
+      why: `The left subtree of ${node.val} is finished. Now mirror the right subtree, rooted at ${label(node.right)}.`,
+    })
     mirror(node.right)
     path.pop()
-    snap('return', 6, `Both subtrees of ${node.val} are mirrored; return.`, id)
+    snap('return', 6, `Both subtrees of ${node.val} are mirrored; return.`, id, {
+      why: `Backtrack from ${node.val}: both of its subtrees are mirrored, so this call returns to its parent. The recursion stops at this node because there is nothing left to do here.`,
+    })
   }
 
-  snap('init', 1, root === null ? 'Empty tree: nothing to invert.' : `Start at the root ${nodes[root].val}.`, root)
+  snap('init', 1, root === null ? 'Empty tree: nothing to invert.' : `Start at the root ${nodes[root].val}.`, root, {
+    why: root === null
+      ? 'We do this step and repeat it until every node is mirrored. The tree is empty, so there is nothing to swap and the method stops at once.'
+      : `We do this step and repeat it until every node is mirrored. Here we start at the root ${nodes[root].val}, and each child subtree gets the same swap.`,
+  })
   mirror(root)
   const result = serialize(root, nodes)
-  snap('done', 6, `Done. Level order of the mirrored tree: [${result.map(val => val === null ? 'null' : val).join(', ')}].`, null)
+  snap('done', 6, `Done. Level order of the mirrored tree: [${result.map(val => val === null ? 'null' : val).join(', ')}].`, null, {
+    why: `The recursion stops here: every node has had its children swapped, and the root call has returned. The mirrored level order is [${result.map(val => val === null ? 'null' : val).join(', ')}].`,
+  })
   return { input: values, result, frames }
 }
 
