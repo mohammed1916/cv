@@ -35,20 +35,27 @@ export function buildTrace(nums) {
   const frames = []
   const emit = fields => frames.push({ nums, seen: [...seen], i: -1, value: null, found: false, ...fields })
 
-  emit({ phase: 'init', activeLine: 2, message: 'Start with an empty set.' })
+  emit({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it until a number is already in the set or the array ends. The set starts empty, so no value has been seen yet.', compare: null, message: 'Start with an empty set.' })
   for (let i = 0; i < nums.length; i++) {
     const value = nums[i]
-    emit({ phase: 'scan', activeLine: 3, i, value, message: `Take nums[${i}] = ${value}.` })
+    emit({ phase: 'scan', activeLine: 3, i, value, why: `We read nums[${i}] = ${value}, the next value from left to right.`, compare: null, message: `Take nums[${i}] = ${value}.` })
     if (seen.has(value)) {
-      emit({ phase: 'found', activeLine: 4, i, value, found: true, message: `${value} is already in the set: duplicate found.` })
-      emit({ phase: 'done', activeLine: 4, i, value, found: true, result: true, message: 'Return true.' })
+      emit({ phase: 'found', activeLine: 4, i, value, found: true,
+        why: `${value} is already in the set, so an earlier number matches it. The loop stops here because a duplicate is proven.`,
+        compare: { left: { label: 'Copies in set', value: 1 }, right: { label: 'Needed for duplicate', value: 1 }, op: '>=', verdict: `A copy of ${value} is already seen, so the answer is true.` },
+        message: `${value} is already in the set: duplicate found.` })
+      emit({ phase: 'done', activeLine: 4, i, value, found: true, result: true, why: 'The loop stops here because a repeat was found. The rest of the array does not need to be checked.', compare: null, message: 'Return true.' })
       return { input: nums, result: true, frames }
     }
-    emit({ phase: 'check', activeLine: 4, i, value, message: `${value} is not in the set yet.` })
+    emit({ phase: 'check', activeLine: 4, i, value, why: `Before adding ${value}, we check whether it is already in the set. The set holds ${seen.size} earlier value${seen.size === 1 ? '' : 's'}.`,
+      compare: { left: { label: 'Copies in set', value: 0 }, right: { label: 'Needed for duplicate', value: 1 }, op: '<', verdict: `${value} has no copy yet, so it is new.` },
+      message: `${value} is not in the set yet.` })
     seen.add(value)
-    emit({ phase: 'add', activeLine: 5, i, value, message: `Add ${value} to the set.` })
+    emit({ phase: 'add', activeLine: 5, i, value, why: `${value} is new, so we add it to the set. A later copy of ${value} will now be caught.`, compare: null, message: `Add ${value} to the set.` })
   }
-  emit({ phase: 'done', activeLine: 6, i: nums.length - 1, value: null, result: false, message: 'No value repeated: return false.' })
+  emit({ phase: 'done', activeLine: 6, i: nums.length - 1, value: null, result: false,
+    why: `The loop stops here because all ${nums.length} number${nums.length === 1 ? '' : 's'} were checked and none matched an earlier one. The answer is false.`,
+    compare: null, message: 'No value repeated: return false.' })
   return { input: nums, result: false, frames }
 }
 
