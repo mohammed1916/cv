@@ -47,37 +47,47 @@ export function buildTrace(rows) {
     current,
     manager: manager ? { ...manager } : null,
     output: [...output],
+    compare: null,
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 1, message: `Start with ${rows.length} employees.` })
+  push({ phase: 'init', activeLine: 1, why: `We do this step and repeat it until every employee has been checked against a manager. Here there are ${rows.length} employees, and no name has been reported yet.`, message: `Start with ${rows.length} employees.` })
 
   for (const row of rows) byId.set(row.id, row)
-  push({ phase: 'index', activeLine: 2, message: `Indexed ${byId.size} employees by id.` })
+  push({ phase: 'index', activeLine: 2, why: `Each manager is found by id, so every row is stored under its id once. Each later lookup is then a direct jump instead of a scan. ${byId.size} ids are stored now.`, message: `Indexed ${byId.size} employees by id.` })
 
   for (const row of ordered) {
     current = row.id
     manager = null
     if (row.managerId === null) {
-      push({ phase: 'check', activeLine: 5, message: `${row.name} has no manager, so ${row.name} does not qualify.` })
+      push({ phase: 'check', activeLine: 5, why: `${row.name} has managerId null, so there is no manager row to compare with. This employee is skipped and the loop moves on.`, message: `${row.name} has no manager, so ${row.name} does not qualify.` })
       continue
     }
     manager = byId.get(row.managerId) ?? null
-    push({ phase: 'lookup', activeLine: 6, message: manager
+    push({ phase: 'lookup', activeLine: 6, why: manager
+      ? `${row.name} points at manager id ${row.managerId}, which is ${manager.name}. Both salaries are needed next, so the manager row is fetched now.`
+      : `${row.name} points at manager id ${row.managerId}, but no row has that id. Without a manager row there is nothing to compare, so this employee is skipped.`,
+      message: manager
       ? `${row.name}'s manager is ${manager.name} (id ${manager.id}, salary ${manager.salary}).`
       : `No employee has id ${row.managerId}, so ${row.name} does not qualify.` })
     if (!manager) continue
     if (row.salary > manager.salary) {
       output.push(row.name)
-      push({ phase: 'match', activeLine: 7, message: `${row.name} (${row.salary}) earns more than ${manager.name} (${manager.salary}): report ${row.name}.` })
+      push({ phase: 'match', activeLine: 7,
+        why: `${row.name} earns ${row.salary} and ${manager.name} earns ${manager.salary}. The rule is strictly more, and ${row.salary} is more than ${manager.salary}, so ${row.name} joins the result.`,
+        compare: { left: { label: `Salary of ${row.name}`, value: row.salary }, right: { label: `Salary of ${manager.name}`, value: manager.salary }, op: '>', verdict: 'Strictly more, so the name is reported.' },
+        message: `${row.name} (${row.salary}) earns more than ${manager.name} (${manager.salary}): report ${row.name}.` })
     } else {
-      push({ phase: 'compare', activeLine: 7, message: `${row.name} (${row.salary}) does not earn more than ${manager.name} (${manager.salary}).` })
+      push({ phase: 'compare', activeLine: 7,
+        why: `${row.name} earns ${row.salary} and ${manager.name} earns ${manager.salary}. ${row.salary} is not more than ${manager.salary}, so the rule fails and ${row.name} is not reported.`,
+        compare: { left: { label: `Salary of ${row.name}`, value: row.salary }, right: { label: `Salary of ${manager.name}`, value: manager.salary }, op: '<=', verdict: 'Not strictly more, so the name is not reported.' },
+        message: `${row.name} (${row.salary}) does not earn more than ${manager.name} (${manager.salary}).` })
     }
   }
 
   current = null
   manager = null
-  push({ phase: 'done', activeLine: 8, message: output.length ? `Done: ${output.join(', ')}.` : 'Done: nobody earns more than their manager.' })
+  push({ phase: 'done', activeLine: 8, why: `The loop stops here because every employee has been checked against their manager. The names that passed the strict salary test are: ${output.length ? output.join(', ') : 'none'}.`, message: output.length ? `Done: ${output.join(', ')}.` : 'Done: nobody earns more than their manager.' })
   return { input: rows, result: [...output], frames }
 }
 
