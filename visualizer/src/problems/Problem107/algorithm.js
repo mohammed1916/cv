@@ -25,21 +25,41 @@ const PSEUDO_LINE_FOR_LEGACY = { 3: 3, 4: 4, 7: 6, 8: 7, 9: 8, 10: 9, 11: 9, 12:
 export function buildTrace(input) {
   const arr = parseInput(input)
   const legacy = generateSteps(JSON.stringify(arr))
-  const WHY = {
-    init: 'The queue starts with the root, so the walk begins at the top level.',
-    'level-start': 'Freezing the size keeps this level separate from the children that join later.',
-    dequeue: 'Taking from the front keeps nodes in left-to-right order within each level.',
-    visit: 'Each dequeued value joins the current level, in the order the nodes were taken.',
-    enqueue: 'Children go to the back of the queue, so they are handled on the next level.',
-    'level-done': 'A finished level is saved, which later gets reversed.',
-    done: 'Reversing the saved levels puts the deepest level first.',
+  const rootValue = arr.length && arr[0] !== null ? arr[0] : null
+  const whyFor = (frame, index) => {
+    const levelNo = frame.levels.length
+    const row = frame.currentLevel.join(', ')
+    switch (frame.phase) {
+      case 'init':
+        return `We do this step and repeat it until the queue is empty. The queue starts with the root${rootValue === null ? '' : ` ${rootValue}`}, so the first level is just the root.`
+      case 'level-start':
+        return `Freeze the size at ${frame.remaining}: exactly ${frame.remaining} node${frame.remaining === 1 ? '' : 's'} belong to level ${levelNo}. Children added from now on wait for the next level.`
+      case 'dequeue':
+        return `Take the front node first, so level ${levelNo} keeps left-to-right order. ${frame.remaining} node${frame.remaining === 1 ? '' : 's'} of this level are still to take, counting this one.`
+      case 'visit':
+        return `Append ${frame.currentLevel.at(-1)} to row [${row}]. The row now has ${frame.currentLevel.length} value${frame.currentLevel.length === 1 ? '' : 's'}.`
+      case 'enqueue': {
+        const side = frame.activeLine === 10 ? 'left' : 'right'
+        return frame.message.startsWith('No ')
+          ? `There is no ${side} child, so nothing joins the queue on this side.`
+          : `The ${side} child joins the back of the queue. It waits behind the nodes of level ${levelNo} and is handled on level ${levelNo + 1}.`
+      }
+      case 'level-done':
+        return `Level ${levelNo - 1} is finished as [${row}]. Saving it now keeps the order before the final reverse.`
+      case 'done':
+        return arr.length === 0
+          ? 'The loop never starts because there is no root, so the result stays empty.'
+          : `The loop stops here because the queue is empty, so no node is left to visit. Reversing [${frame.levels.map(l => `[${l.join(', ')}]`).join(', ')}] puts the deepest level first.`
+      default:
+        return frame.message
+    }
   }
-  const frames = legacy.map(frame => ({
+  const frames = legacy.map((frame, index) => ({
     ...frame,
     legacyLine: frame.activeLine,
     activeLine: PSEUDO_LINE_FOR_LEGACY[frame.activeLine],
     explanation: frame.message,
-    why: WHY[frame.phase],
+    why: whyFor(frame, index),
     // traceLevelOrder frames carry no two values to compare, so no comparison is shown.
     compare: null,
   }))
