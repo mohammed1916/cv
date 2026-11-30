@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { IntegerToRomanScene } from "./IntegerToRomanVisualizer";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -30,7 +30,7 @@ const definition = {
 
 export default function IntegerToRomanVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <IntegerToRomanScene num={run.input} step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}
