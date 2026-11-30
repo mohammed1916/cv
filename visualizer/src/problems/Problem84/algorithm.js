@@ -44,27 +44,27 @@ export function buildTrace(heights) {
   for (let i = 0; i < n; i++) {
     const h = heights[i]
     let start = i
-    emit({ why: 'Each bar is read in order, and its left edge can reach back over taller bars.', phase: 'iterate', activeLine: 4, i, h, message: `Bar ${i} has height ${h}. Its start is ${i} for now.` })
+    emit({ why: `Bar ${i} is ${h}. Until a shorter bar appears, it can reach back over every taller bar before it.`, phase: 'iterate', activeLine: 4, i, h, message: `Bar ${i} has height ${h}. Its start is ${i} for now.` })
 
     while (stack.length && stack[stack.length - 1].h > h) {
       const top = stack.pop()
       const area = top.h * (i - top.start)
       best = Math.max(best, area)
       start = top.start
-      emit({ why: 'A taller bar on the stack cannot extend past this shorter bar, so its rectangle ends here.', compare: { left: { label: 'Top bar height', value: top.h }, right: { label: 'Current bar', value: h }, op: '>', verdict: 'Taller, so this rectangle ends here.' }, phase: 'pop', activeLine: 6, i, h, area,
+      emit({ why: `The stack top is ${top.h} and the current bar is ${h}. The top cannot extend past ${h}, so its rectangle ends at bar ${i - 1}.`, compare: { left: { label: 'Top bar height', value: top.h }, right: { label: 'Current bar', value: h }, op: '>', verdict: 'Taller, so this rectangle ends here.' }, phase: 'pop', activeLine: 6, i, h, area,
         rect: { start: top.start, end: i - 1, height: top.h },
         message: `Pop height ${top.h} (start ${top.start}). Width ${i - top.start}, area ${area}.` })
     }
 
     stack.push({ start, h })
-    emit({ why: 'The current bar waits on the stack, reaching back to the earliest start it can extend to.', phase: 'push', activeLine: 9, i, h,
+    emit({ why: `No taller bar is left on top, so bar ${i} (height ${h}) waits on the stack and can reach back to start ${start}.`, phase: 'push', activeLine: 9, i, h,
       message: `Push (start ${start}, height ${h}). The stack now has ${stack.length} bar${stack.length === 1 ? '' : 's'}.` })
   }
 
   for (const entry of [...stack]) {
     const area = entry.h * (n - entry.start)
     best = Math.max(best, area)
-    emit({ why: 'Bars still on the stack reach the right end, so their rectangles are measured now.', phase: 'finalize', activeLine: 11, i: n - 1, h: entry.h, area,
+    emit({ why: `The bar of height ${entry.h} starting at ${entry.start} reaches the right end, so its width is ${n - entry.start}.`, phase: 'finalize', activeLine: 11, i: n - 1, h: entry.h, area,
       rect: { start: entry.start, end: n - 1, height: entry.h },
       message: `Flush height ${entry.h} (start ${entry.start}) to the right end. Width ${n - entry.start}, area ${area}.` })
   }
