@@ -41,23 +41,23 @@ export function buildTrace({ nums1, nums2 }) {
     nums1, nums2, seen: [...seen], result: [...result], index: -1, value: null, matched: false, ...fields,
   })
 
-  frames.push(snapshot({ phase: 'init', activeLine: 2, message: `Store ${seen.size} distinct values of nums1 in a set.` }))
+  frames.push(snapshot({ phase: 'init', activeLine: 2, why: `We put every value of nums1 into a set. A set answers whether a value is present in one step, so nums2 does not need a rescan. The set holds ${seen.size} distinct values.`, compare: null, message: `Store ${seen.size} distinct values of nums1 in a set.` }))
 
   nums2.forEach((value, index) => {
-    frames.push(snapshot({ phase: 'scan', activeLine: 4, index, value, message: `Read nums2[${index}] = ${value}.` }))
+    frames.push(snapshot({ phase: 'scan', activeLine: 4, why: `We read nums2[${index}] = ${value}. Next we test whether this value is in the set of nums1 values.`, compare: null, index, value, message: `Read nums2[${index}] = ${value}.` }))
     if (seen.has(value)) {
       const isNew = !result.has(value)
       result.add(value)
-      frames.push(snapshot({ phase: 'hit', activeLine: 5, index, value, matched: true,
+      frames.push(snapshot({ phase: 'hit', activeLine: 5, why: isNew ? `${value} is in the set of nums1, and the result does not have it yet, so it joins the result.` : `${value} is in the set, but the result already has it. Adding it again changes nothing, so the result stays free of duplicates.`, compare: null, index, value, matched: true,
         message: isNew ? `${value} is in nums1: add it to the result.` : `${value} is in nums1, but the result already has it.` }))
     } else {
-      frames.push(snapshot({ phase: 'miss', activeLine: 5, index, value,
+      frames.push(snapshot({ phase: 'miss', activeLine: 5, why: `${value} is not in the set of nums1, so it cannot be in the intersection. We skip it and move on.`, compare: null, index, value,
         message: `${value} is not in nums1: skip it.` }))
     }
   })
 
   const output = [...result]
-  frames.push(snapshot({ phase: 'done', activeLine: 6, message: `Result: [${output.join(', ')}].` }))
+  frames.push(snapshot({ phase: 'done', activeLine: 6, why: `The loop stops here because every value of nums2 has been checked. The result holds ${output.length} distinct value${output.length === 1 ? '' : 's'}, and the function returns it.`, compare: null, message: `Result: [${output.join(', ')}].` }))
   return { input: { nums1, nums2 }, result: output, frames }
 }
 
