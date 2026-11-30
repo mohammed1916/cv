@@ -7,6 +7,7 @@ export const NVIDIA_CHAT_URL = 'https://integrate.api.nvidia.com/v1/chat/complet
 // Models the site may call. Anything else is rejected before a paid request is made.
 export const ALLOWED_MODELS = new Set(['moonshotai/kimi-k3.1-pro']);
 export const MAX_TOKENS_CAP = 4096;
+export const REASONING_EFFORTS = ['low', 'medium', 'high'];
 export const MAX_MESSAGES = 40;
 export const MAX_CHARS_PER_MESSAGE = 8000;
 
@@ -26,10 +27,11 @@ export function sanitizeChatRequest(body = {}) {
   });
   const requested = Number(body.max_tokens ?? 1024);
   const maxTokens = Number.isFinite(requested) ? Math.min(Math.max(1, Math.floor(requested)), MAX_TOKENS_CAP) : 1024;
-  return { model, messages, max_tokens: maxTokens, stream: body.stream !== false };
+  const effort = REASONING_EFFORTS.includes(body.reasoning_effort) ? body.reasoning_effort : 'low';
+  return { model, messages, max_tokens: maxTokens, stream: body.stream !== false, reasoning_effort: effort };
 }
 
 // The upstream body the server sends. Fixed fields only, so the caller cannot change the endpoint or add options.
 export function upstreamBody(clean) {
-  return { model: clean.model, messages: clean.messages, max_tokens: clean.max_tokens, stream: clean.stream, seed: 0 };
+  return { model: clean.model, messages: clean.messages, max_tokens: clean.max_tokens, stream: clean.stream, seed: 0, reasoning_effort: clean.reasoning_effort };
 }

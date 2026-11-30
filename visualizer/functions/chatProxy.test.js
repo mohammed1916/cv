@@ -21,6 +21,6 @@ test('caps tokens and message counts', () => {
 });
 test('upstream body has fixed fields only', () => {
   const body = upstreamBody({ ...sanitizeChatRequest(ok), extra: 'x' });
-  assert.deepEqual(Object.keys(body).sort(), ['max_tokens', 'messages', 'model', 'seed', 'stream']);
+  assert.deepEqual(Object.keys(body).sort(), ['max_tokens', 'messages', 'model', 'reasoning_effort', 'seed', 'stream']);
   assert.ok(ALLOWED_MODELS.has(body.model));
 });
