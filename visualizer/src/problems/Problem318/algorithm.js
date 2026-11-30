@@ -30,12 +30,12 @@ export function buildTrace({ words }) {
   const masks = []
   const push = fields => frames.push({ ...fields, words, masks: [...masks], pair: fields.pair ?? null, best: fields.best ?? 0 })
 
-  push({ phase: 'init', activeLine: 2, activeWord: null, message: 'Encode each word as a 26-bit set of the letters it contains.', best: 0 })
+  push({ phase: 'init', activeLine: 2, activeWord: null, why: `We do this step and repeat it for every pair of words until all pairs are checked. Each word becomes a set of letters, and a pair counts only when its sets do not overlap.`, compare: null, message: 'Encode each word as a 26-bit set of the letters it contains.', best: 0 })
   words.forEach((word, index) => {
     let mask = 0
     for (const ch of word) mask |= 1 << (ch.charCodeAt(0) - 97)
     masks.push(mask)
-    push({ phase: 'encode', activeLine: 4, activeWord: index, message: `${word} becomes the set {${letters(word)}}.`, best: 0 })
+    push({ phase: 'encode', activeLine: 4, activeWord: index, why: `Word ${index}, "${word}", gets one bit for each distinct letter {${letters(word)}}. Comparing two words then becomes one bitwise AND.`, compare: null, message: `${word} becomes the set {${letters(word)}}.`, best: 0 })
   })
 
   let best = 0
@@ -47,15 +47,20 @@ export function buildTrace({ words }) {
       const shared = letters(words[i]).split('').filter(ch => letters(words[j]).includes(ch)).join('')
       push({
         phase: 'compare', activeLine: 8, activeWord: null, pair: [i, j], overlap, product, improves, best,
+        why: overlap
+          ? `We AND the masks of "${words[i]}" and "${words[j]}". The result is not zero because they share {${shared}}, so this pair is rejected.`
+          : `We AND the masks of "${words[i]}" and "${words[j]}". The result is zero because they share no letter, so the pair is disjoint with product ${product}.`,
+        compare: { left: { label: `${words[i]} letters`, value: `{${letters(words[i])}}` }, right: { label: `${words[j]} letters`, value: `{${letters(words[j])}}` }, op: overlap ? 'AND != 0' : 'AND = 0', verdict: overlap ? 'They share a letter, so reject this pair.' : 'No shared letter, so the pair is valid.' },
         message: overlap ? `${words[i]} and ${words[j]} share {${shared}}, so reject this pair.` : `${words[i]} and ${words[j]} are disjoint: product = ${product}.`,
       })
       if (improves) {
+        const previousBest = best
         best = product
-        push({ phase: 'accept', activeLine: 9, pair: [i, j], overlap, product, improves, best, message: `New best product ${best} from ${words[i]} and ${words[j]}.` })
+        push({ phase: 'accept', activeLine: 9, pair: [i, j], overlap, product, improves, best, why: `The pair is disjoint and its product ${product} beats the previous best ${previousBest}, so it replaces the best.`, compare: { left: { label: 'Product', value: product }, right: { label: 'Best before', value: previousBest }, op: '>', verdict: 'Larger, so it becomes the new best.' }, message: `New best product ${best} from ${words[i]} and ${words[j]}.` })
       }
     }
   }
-  push({ phase: 'done', activeLine: 10, pair: null, best, message: `Every pair is checked. The maximum product is ${best}.` })
+  push({ phase: 'done', activeLine: 10, pair: null, best, why: `The loop stops here because every pair (i, j) with i < j has been checked. The largest product of a disjoint pair is ${best}.`, compare: null, message: `Every pair is checked. The maximum product is ${best}.` })
   return { input: { words }, result: best, frames }
 }
 
