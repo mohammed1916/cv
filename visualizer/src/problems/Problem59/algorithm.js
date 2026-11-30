@@ -56,23 +56,29 @@ export function buildTrace(n) {
   push({ phase: 'init', activeLine: 3, message: `Boundaries: top=${top}, bottom=${bottom}, left=${left}, right=${right}. Next value is ${num}.` })
 
   while (top <= bottom && left <= right) {
-    push({ phase: 'check', activeLine: 4, message: `Unfilled rectangle rows ${top}..${bottom}, columns ${left}..${right}.` })
+    push({ phase: 'check', activeLine: 4, message: `Unfilled rectangle rows ${top}..${bottom}, columns ${left}..${right}.`,
+      why: `The loop continues while top (${top}) ≤ bottom (${bottom}) and left (${left}) ≤ right (${right}).`,
+      compare: { left: { label: 'Top', value: top }, right: { label: 'Bottom', value: bottom }, op: '<=', verdict: 'Rows remain, so the ring continues.' } })
 
     for (let j = left; j <= right; j++) {
       matrix[top][j] = num
       num++
-      push({ phase: 'fill_top', activeLine: 5, cell: [top, j], message: `Write ${matrix[top][j]} at row ${top}, column ${j}.` })
+      push({ phase: 'fill_top', activeLine: 5, cell: [top, j], message: `Write ${matrix[top][j]} at row ${top}, column ${j}.`,
+        why: `Column ${j} of the top row (${top}) is the next cell on the clockwise path, so it gets ${matrix[top][j]}.` })
     }
     top++
-    push({ phase: 'shrink_top', activeLine: 6, message: `Top boundary moves down to ${top}.` })
+    push({ phase: 'shrink_top', activeLine: 6, message: `Top boundary moves down to ${top}.`,
+      why: `Row ${top - 1} is full, so the unfilled rectangle now starts at row ${top}.` })
 
     for (let i = top; i <= bottom; i++) {
       matrix[i][right] = num
       num++
-      push({ phase: 'fill_right', activeLine: 7, cell: [i, right], message: `Write ${matrix[i][right]} at row ${i}, column ${right}.` })
+      push({ phase: 'fill_right', activeLine: 7, cell: [i, right], message: `Write ${matrix[i][right]} at row ${i}, column ${right}.`,
+        why: `Row ${i} of the right column (${right}) continues the spiral downward, so it gets ${matrix[i][right]}.` })
     }
     right--
-    push({ phase: 'shrink_right', activeLine: 8, message: `Right boundary moves left to ${right}.` })
+    push({ phase: 'shrink_right', activeLine: 8, message: `Right boundary moves left to ${right}.`,
+      why: `Column ${right + 1} is full, so the unfilled rectangle now ends at column ${right}.` })
 
     push({ phase: 'check_bottom', activeLine: 9, message: `Is top (${top}) ≤ bottom (${bottom})? ${top <= bottom ? 'Yes, fill the bottom row.' : 'No, skip the bottom row.'}`,
       compare: { left: { label: 'Top', value: top }, right: { label: 'Bottom', value: bottom }, op: top <= bottom ? '<=' : '>', verdict: top <= bottom ? 'Yes, fill the bottom row.' : 'No, skip the bottom row.' } })
@@ -80,7 +86,8 @@ export function buildTrace(n) {
       for (let j = right; j >= left; j--) {
         matrix[bottom][j] = num
         num++
-        push({ phase: 'fill_bottom', activeLine: 10, cell: [bottom, j], message: `Write ${matrix[bottom][j]} at row ${bottom}, column ${j}.` })
+        push({ phase: 'fill_bottom', activeLine: 10, cell: [bottom, j], message: `Write ${matrix[bottom][j]} at row ${bottom}, column ${j}.`,
+          why: `Column ${j} of the bottom row (${bottom}) is written right to left, so it gets ${matrix[bottom][j]}.` })
       }
       bottom--
       push({ phase: 'shrink_bottom', activeLine: 11, message: `Bottom boundary moves up to ${bottom}.` })
@@ -92,7 +99,8 @@ export function buildTrace(n) {
       for (let i = bottom; i >= top; i--) {
         matrix[i][left] = num
         num++
-        push({ phase: 'fill_left', activeLine: 13, cell: [i, left], message: `Write ${matrix[i][left]} at row ${i}, column ${left}.` })
+        push({ phase: 'fill_left', activeLine: 13, cell: [i, left], message: `Write ${matrix[i][left]} at row ${i}, column ${left}.`,
+          why: `Row ${i} of the left column (${left}) is written bottom to top, so it gets ${matrix[i][left]}.` })
       }
       left++
       push({ phase: 'shrink_left', activeLine: 14, message: `Left boundary moves right to ${left}.` })
