@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import SingleNumber2Story from "./SingleNumber2Story";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -23,6 +23,7 @@ const definition = {
   url: "https://leetcode.com/problems/single-number-ii/",
   complexity: "O(n) time and O(1) space for n numbers. The visualization caps the input at 3001 values.",
   question: "Find the one number that appears once while every other number appears three times.",
+  intuition: "We fold each number into two bit counters and repeat until every number has been read. Bits seen three times clear out, so only the single value's bits remain in ones.",
   approaches: [
     { name: "Bit counts modulo three", intuition: "Count each bit position modulo three to reveal the single value's bits.", time: "O(n)", space: "O(1)" },
     { name: "Hash count", intuition: "Count occurrences and return the value with count one.", time: "O(n)", space: "O(n)" },
@@ -32,7 +33,7 @@ const definition = {
 
 export default function SingleNumberIIVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <SingleNumber2Story story={run} step={step} />
