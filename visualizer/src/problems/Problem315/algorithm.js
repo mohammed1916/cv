@@ -31,21 +31,21 @@ export function buildTrace({ nums }) {
   const push = fields => frames.push({ ...fields, nums, ranks: vals, tree: [...tree], answer: [...answer] })
   const prefix = count => { let total = 0; for (let p = count; p > 0; p -= p & -p) total += tree[p]; return total }
 
-  push({ phase: 'init', activeLine: 2, index: null, rank: null, query: null, message: `Compress the values to ranks: ${vals.join(', ')}.` })
-  push({ phase: 'init', activeLine: 3, index: null, rank: null, query: null, message: `Fenwick tree of ${size} ranks, all zero. Answer starts as all zeros.` })
+  push({ phase: 'init', activeLine: 2, index: null, rank: null, query: null, why: `We do this step and repeat it until every value has been counted from right to left. First the values are replaced by small ranks (${vals.join(', ')}), so the tree needs only ${size} slots.`, compare: null, message: `Compress the values to ranks: ${vals.join(', ')}.` })
+  push({ phase: 'init', activeLine: 3, index: null, rank: null, query: null, why: `The tree has one slot per rank, all zero, because nothing has been counted yet.`, compare: null, message: `Fenwick tree of ${size} ranks, all zero. Answer starts as all zeros.` })
 
   for (let i = nums.length - 1; i >= 0; i -= 1) {
     const r = rank.get(nums[i])
-    push({ phase: 'scan', activeLine: 4, index: i, rank: null, query: null, message: `Visit index ${i} (value ${nums[i]}), scanning right to left.` })
-    push({ phase: 'rank', activeLine: 5, index: i, rank: r, query: null, message: `${nums[i]} has compressed rank ${r}.` })
+    push({ phase: 'scan', activeLine: 4, index: i, rank: null, query: null, why: `We move left from the right end, so every value already counted sits to the right of index ${i}.`, compare: null, message: `Visit index ${i} (value ${nums[i]}), scanning right to left.` })
+    push({ phase: 'rank', activeLine: 5, index: i, rank: r, query: null, why: `Value ${nums[i]} maps to rank ${r} in the tree, so the tree can compare it with the other values by position.`, compare: null, message: `${nums[i]} has compressed rank ${r}.` })
     const smaller = prefix(r - 1)
     answer[i] = smaller
-    push({ phase: 'query', activeLine: 6, index: i, rank: r, query: smaller, message: `${smaller} smaller value(s) already sit to the right of ${nums[i]}, so answer[${i}] = ${smaller}.` })
+    push({ phase: 'query', activeLine: 6, index: i, rank: r, query: smaller, why: `Summing ranks below ${r} counts the values to the right that are strictly smaller than ${nums[i]}. That count is ${smaller}.`, compare: null, message: `${smaller} smaller value(s) already sit to the right of ${nums[i]}, so answer[${i}] = ${smaller}.` })
     for (let p = r; p <= size; p += p & -p) tree[p] += 1
-    push({ phase: 'update', activeLine: 7, index: i, rank: r, query: smaller, message: `Add 1 at rank ${r} in the Fenwick tree.` })
+    push({ phase: 'update', activeLine: 7, index: i, rank: r, query: smaller, why: `Later elements further left must count ${nums[i]}, so its rank ${r} gets one more in the tree.`, compare: null, message: `Add 1 at rank ${r} in the Fenwick tree.` })
   }
 
-  push({ phase: 'done', activeLine: 8, index: null, rank: null, query: null, message: `Counts: [${answer.join(', ')}].` })
+  push({ phase: 'done', activeLine: 8, index: null, rank: null, query: null, why: `The loop stops here because every index from 0 to ${nums.length - 1} has been visited. The counts are complete.`, compare: null, message: `Counts: [${answer.join(', ')}].` })
   return { input: { nums }, result: [...answer], frames }
 }
 
