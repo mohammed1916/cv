@@ -36,37 +36,49 @@ export function buildTrace({ nums, k, t }) {
   const window = [] // indices within distance k, oldest first
   const push = fields => frames.push({ nums, k, t, window: [...window], ...fields })
 
-  push({ phase: 'start', i: -1, j: null, diff: null, removed: null, activeLine: 2,
+  push({ phase: 'start', i: -1, j: null, diff: null, removed: null, activeLine: 2, compare: null,
+    why: `We do this step and repeat it until a pair within distance ${k} and value gap ${t} is found, or the array runs out.${t < 0 ? ` Here t = ${t} is negative, so no pair can qualify.` : ''}`,
     message: t < 0 ? `t = ${t} is negative, so no pair can qualify. Return false.` : `Check every pair within distance ${k} whose values differ by at most ${t}.` })
   if (t < 0) {
-    push({ phase: 'done', i: -1, j: null, diff: null, removed: null, activeLine: 2, message: 'Return false.' })
+    push({ phase: 'done', i: -1, j: null, diff: null, removed: null, activeLine: 2, compare: null,
+      why: `The function stops here because t = ${t} is negative, and a value gap can never be below zero, so no pair can qualify.`,
+      message: 'Return false.' })
     return { input: { nums, k, t }, result: false, frames }
   }
 
   for (let i = 0; i < nums.length; i++) {
-    push({ phase: 'loop', i, j: null, diff: null, removed: null, activeLine: 4,
+    push({ phase: 'loop', i, j: null, diff: null, removed: null, activeLine: 4, compare: null,
+      why: `Take index ${i} with value ${nums[i]}. Before any old index is dropped, the window holds ${window.length} earlier index(es); only these can pair with index ${i}.`,
       message: `Index ${i}: value ${nums[i]}. The window holds ${window.length} earlier index(es).` })
     if (i > k) {
       const removed = window.shift()
       push({ phase: 'remove', i, j: null, diff: null, removed, activeLine: 5,
+        compare: { left: { label: 'Index i', value: i }, right: { label: 'k', value: k }, op: '>', verdict: `So index ${removed} is too far away and leaves the window.` },
+        why: `Index ${removed} is more than k = ${k} positions before ${i}, so no later index can pair with it. Drop it to keep the window at most k long.`,
         message: `Index ${removed} is more than k = ${k} away from ${i}. Remove it.` })
     }
     for (const j of window) {
       const diff = Math.abs(nums[i] - nums[j])
       if (diff <= t) {
         push({ phase: 'match', i, j, diff, removed: null, activeLine: 7,
+          compare: { left: { label: `|nums[${i}] − nums[${j}]|`, value: diff }, right: { label: 't', value: t }, op: '<=', verdict: 'Both checks pass, so this pair qualifies.' },
+          why: `The loop stops here because indices ${j} and ${i} are ${i - j} apart (within k = ${k}) and their values differ by ${diff} (within t = ${t}). The answer is true.`,
           message: `|${nums[i]} − ${nums[j]}| = ${diff} ≤ ${t} at indices ${j} and ${i} (distance ${i - j} ≤ ${k}). Return true.` })
         return { input: { nums, k, t }, result: true, frames }
       }
       push({ phase: 'scan', i, j, diff, removed: null, activeLine: 7,
+        compare: { left: { label: `|nums[${i}] − nums[${j}]|`, value: diff }, right: { label: 't', value: t }, op: '>', verdict: 'Too far in value, so this pair does not qualify. Keep scanning.' },
+        why: `Compare index ${i} with the window index ${j}. Their values differ by ${diff}, which is more than t = ${t}, so this pair fails the value check.`,
         message: `|${nums[i]} − ${nums[j]}| = ${diff} > ${t}, keep scanning.` })
     }
     window.push(i)
-    push({ phase: 'add', i, j: null, diff: null, removed: null, activeLine: 8,
+    push({ phase: 'add', i, j: null, diff: null, removed: null, activeLine: 8, compare: null,
+      why: `No index in the window matched index ${i}, so add it. Later positions may still be within k of ${i}.`,
       message: `Add index ${i} to the window.` })
   }
 
-  push({ phase: 'done', i: nums.length, j: null, diff: null, removed: null, activeLine: 9,
+  push({ phase: 'done', i: nums.length, j: null, diff: null, removed: null, activeLine: 9, compare: null,
+    why: `The loop stops here because every index has been checked and no pair within distance k has a value gap of at most t. The answer is false.`,
     message: 'No qualifying pair. Return false.' })
   return { input: { nums, k, t }, result: false, frames }
 }
