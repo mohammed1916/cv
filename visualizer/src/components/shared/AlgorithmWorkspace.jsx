@@ -51,12 +51,13 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
   const floatingOn = !!floatingByMode[modeKey]
   const setFloating = value => setFloatingByMode(current => ({ ...current, [modeKey]: value }))
   // Docked onto the group divider in Interactive Lab: null while floating or inline, otherwise 'left' or 'right'.
+  const [desktopHintDismissed, setDesktopHintDismissed] = useState(false)
   const [rail, setRail] = useState({ controls: null, why: null })
   // Phones stack the panels in one column instead of the dock layout.
   // Phones: playback controls and the Why panel sit inline, shown as part of the page.
-  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches)
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches)
   useEffect(() => {
-    const query = window.matchMedia('(max-width: 720px)')
+    const query = window.matchMedia('(max-width: 768px)')
     const update = () => setNarrow(query.matches)
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
@@ -88,6 +89,7 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
   }, [definition, publishNotes, run, step])
   useEffect(() => () => publishNotes(null), [publishNotes])
   function changeMode(mode) {
+    setNarrating(false)
     playback.setIsPlaying(false)
     const nextMode = mode === 'steps' ? 'why' : mode
     const next = adaptive ? buildAdaptiveSequence(run, tutorial, nextMode) : buildTutorialSequence(run, tutorial, nextMode)
@@ -217,21 +219,33 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
   ]
   return <div className={`algorithm-workspace ${directed ? 'algorithm-workspace--tutorial' : ''}`}>
     <div className="algorithm-workspace__tabs">
-      {supportsTutorial && <LearningModeSwitch label="Learning mode" className="tutorial-mode-switch" value={tutorialMode === 'off' ? 'off' : 'steps'} onChange={changeMode}
+      {narrow && directed && <div className="algorithm-workspace__player-header">
+        <span>Guided Walkthrough</span>
+        <button type="button" className="algorithm-workspace__exit-guided" aria-label="Exit Guided Walkthrough and stop playback" title="Exit Guided Walkthrough"
+          onClick={() => { changeMode('off'); requestAnimationFrame(() => document.querySelector('.algorithm-workspace button[data-mode="off"]')?.focus()) }}>×</button>
+      </div>}
+      {supportsTutorial && !(narrow && directed) && <LearningModeSwitch label="Learning mode" className="tutorial-mode-switch" value={tutorialMode === 'off' ? 'off' : 'steps'} onChange={changeMode}
         options={MODE_OPTIONS} />}
       {supportsTutorial && !narrow && <button type="button" className="panel-layout-toggle" aria-pressed={floatingOn}
         title={floatingOn ? 'Dock the playback and explanation panels into the page' : 'Float the playback and explanation panels over the page'}
         onClick={() => setFloating(!floatingOn)}>{floatingOn ? 'Dock panels' : 'Float panels'}</button>}
     </div>
-    {tutorial && !adaptive && <div className="algorithm-workspace__dock" style={!directed ? {display:'none'} : undefined}>
+    {!narrow && tutorial && !adaptive && <div className="algorithm-workspace__dock" style={!directed ? {display:'none'} : undefined}>
       <LuminoDockPanel panels={TUTORIAL_PANELS} initialCollapsed={['input']} onPanelReady={setTutorialDivs} />
       {Object.entries(tutorialViews).map(([id, content]) => tutorialDivs?.[id]
         ? createPortal(<div className="algorithm-workspace__panel">{content}</div>, tutorialDivs[id], id) : null)}
     </div>}
-    {narrow && !directed && !adaptive ? <div className="algorithm-workspace__stack">
-      {['notes', 'input', 'visual', 'code'].map(id => {
-        const content = id === 'input' ? inputPanel : views[id]
-        return content ? <section key={id} className={`algorithm-workspace__stack-panel${id === 'visual' ? ' is-visual' : ''}`} aria-label={PANELS.find(panel => panel.id === id)?.title || id}>{content}</section> : null
+    {narrow && !directed && !desktopHintDismissed && <aside className="algorithm-workspace__desktop-hint">
+      <span>Best experienced on desktop</span><button type="button" aria-label="Dismiss desktop suggestion" onClick={() => setDesktopHintDismissed(true)}>×</button>
+    </aside>}
+    {narrow ? <div className="algorithm-workspace__stack">
+      {(directed ? ['visual'] : ['notes', 'input', 'visual', 'code']).map(id => {
+        const content = id === 'input' ? inputPanel : directed && id === 'visual' && run
+          ? <><div className="algorithm-workspace__player-scene">{renderVisual ? renderVisual({ run, step: beat?.kind === 'reason' && run.frames[frameIndex - 1] ? run.frames[frameIndex - 1] : step }) : views.visual}</div>
+            <p className="algorithm-workspace__player-caption" role="status">{beat?.kind === 'reason' ? beat.lesson.reason : step.message}</p></>
+          : views[id]
+        const title = PANELS.find(panel => panel.id === id)?.title || id
+        return content ? <section key={id} className={`algorithm-workspace__stack-panel${id === 'visual' ? ' is-visual' : ''}`} aria-label={PANELS.find(panel => panel.id === id)?.title || id}><h2>{title}</h2>{content}</section> : null
       })}
     </div> : <div className="algorithm-workspace__dock" style={directed && !adaptive ? {display:'none'} : undefined}>
       <LuminoDockPanel panels={PANELS} initialCollapsed={SECONDARY_PANELS} focusPanel={adaptive && directed ? "visual" : null} onPanelReady={setPanelDivs} groupSplit={!directed}
@@ -239,7 +253,12 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
       {Object.entries({...views, input: inputPanel}).map(([id, content]) => panelDivs?.[id]
         ? createPortal(<div className={`algorithm-workspace__panel${id === "visual" ? " is-visual" : ""}`}>{content}</div>, panelDivs[id], id) : null)}
     </div>}
-    {!railControls && floatingOn && !narrow ? createPortal(<FloatingPanel title="Playback Controls" storageKey="algorithm-workspace-playback-size"
+    {narrow ? <div className="algorithm-workspace__mobile-playback">
+      {run && <CompactPlayback isPlaying={narrated ? narrating : playback.isPlaying} isDone={position >= total - 1}
+        onPlayToggle={togglePlay} onPrev={() => seek(Math.max(0, position - 1))} onNext={() => seek(Math.min(total - 1, position + 1))}
+        prevDisabled={!playback.canPrev} nextDisabled={!playback.canNext} stepIndex={position} total={total} onSeek={seek} />}
+      <details><summary>Playback options · {run ? `${position + 1} / ${total}` : 'No valid input'}</summary>{controls}</details>
+    </div> : !railControls && floatingOn && !narrow ? createPortal(<FloatingPanel title="Playback Controls" storageKey="algorithm-workspace-playback-size"
       railKey={directed ? null : 'controls'} onRailDrop={side => setRail(current => ({ ...current, controls: side }))}
       collapseWhen={!directed && (narrated ? narrating : playback.isPlaying)}
       defaultSize={{ width: Math.min(520, window.innerWidth - 16), height: Math.min(380, window.innerHeight - 32) }}
@@ -249,7 +268,7 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
         onNext={() => seek(Math.min(total - 1, position + 1))}
         prevDisabled={!playback.canPrev} nextDisabled={!playback.canNext}
         stepIndex={position} total={total} onSeek={seek} />}>{controls}</FloatingPanel>, document.body) : railControls ? null : <div className="algorithm-workspace__tools">{controls}</div>}
-    {!railWhy && floatingOn && !narrow ? createPortal(<FloatingPanel title="Why it works" storageKey="algorithm-workspace-why-size"
+    {narrow && directed ? null : !railWhy && floatingOn && !narrow ? createPortal(<FloatingPanel title="Why it works" storageKey="algorithm-workspace-why-size"
       railKey={directed ? null : 'why'} railSide="right" onRailDrop={side => setRail(current => ({ ...current, why: side }))}
       defaultSize={{ width: Math.min(360, window.innerWidth - 16), height: 150 }}
       defaultPosition={{ x: Math.max(8, window.innerWidth - Math.min(360, window.innerWidth - 16) - 16), y: 96 }}>{whyPanel}</FloatingPanel>, document.body) : railWhy ? null : <div className="algorithm-workspace__tools">{whyPanel}</div>}

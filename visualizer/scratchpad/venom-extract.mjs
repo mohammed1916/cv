@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const require = createRequire(process.cwd() + '/package.json');
+const { transformSync } = require('rolldown/experimental');
+const src = fs.readFileSync('src/components/ui/venom-button.jsx', 'utf8');
+const start = src.indexOf('"use client";');
+const fence = src.indexOf('\n```', start);
+const code = src.slice(start, fence);
+const res = transformSync('venom-button.tsx', code, { lang: 'tsx', jsx: { runtime: 'preserve' } });
+const out = res.code;
+fs.writeFileSync('src/components/ui/venom-button.jsx', out);
+console.log('lines', out.split('\n').length, 'ts-leftovers', /interface |: CSSProperties|import type|\bas [A-Z]/.test(out));

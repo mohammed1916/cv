@@ -26,13 +26,15 @@ function middleKey(a, b) {
 export function buildTrace({ m, n }) {
   const frames = []
   let total = 0
-  const snap = extra => ({ path: [], blocked: null, length: 0, total, counted: false, ...extra })
-  frames.push(snap({ phase: 'start', activeLine: L('let total = 0'), pythonLine: P('total = 0'), message: `Count patterns with between ${m} and ${n} keys.` }))
+  const snap = extra => ({ path: [], blocked: null, length: 0, total, counted: false, why: null, compare: null, ...extra })
+  frames.push(snap({ phase: 'start', activeLine: L('let total = 0'), pythonLine: P('total = 0'), why: `We extend a pattern one key at a time and repeat until it reaches ${n} keys. Each pattern of ${m} to ${n} keys is counted once. Nothing is counted yet, so the total is 0.`, message: `Count patterns with between ${m} and ${n} keys.` }))
   const dfs = (path, visited) => {
     const last = path[path.length - 1]
     if (path.length >= m) {
       total += 1
       frames.push(snap({ phase: 'count', activeLine: L('total += 1'), pythonLine: P('total += 1'), path: [...path], length: path.length, total, counted: true,
+        why: `The pattern has ${path.length} key${path.length === 1 ? '' : 's'}, and the range asks for at least ${m}. It is in range, so the total grows to ${total}.`,
+        compare: { left: { label: 'Pattern length', value: path.length }, right: { label: 'Minimum m', value: m }, op: '>=', verdict: 'In range, so this pattern is counted.' },
         message: `Pattern ${path.join(' - ')} has ${path.length} key${path.length === 1 ? '' : 's'}: counted.` }))
     }
     if (path.length === n) return
@@ -41,12 +43,14 @@ export function buildTrace({ m, n }) {
       const between = middleKey(last, next)
       if (between && !visited.has(between)) {
         frames.push(snap({ phase: 'blocked', activeLine: L('if (between && !visited.has(between))'), pythonLine: P('if between and between not in visited'), path: [...path], blocked: between, length: path.length, total,
+          why: `Moving from ${last} to ${next} jumps over key ${between}, and ${between} is not in the pattern yet. The move is skipped, and the search tries the next key.`,
           message: `${last} to ${next} passes key ${between}, which is not visited yet: this move is not allowed.` }))
         continue
       }
       visited.add(next)
       path.push(next)
       frames.push(snap({ phase: 'extend', activeLine: L('visited.add(next)'), pythonLine: P('visited.add(nxt)'), path: [...path], length: path.length, total,
+        why: `Key ${next} is not visited and the move from ${last} is allowed, so it joins the pattern. The pattern now has ${path.length} key${path.length === 1 ? '' : 's'}, and the search continues from ${next}.`,
         message: `Move to key ${next}; the pattern now has ${path.length} key${path.length === 1 ? '' : 's'}.` }))
       dfs(path, visited)
       path.pop()
@@ -54,7 +58,8 @@ export function buildTrace({ m, n }) {
     }
   }
   for (let start = 1; start <= 9; start++) dfs([start], new Set([start]))
-  frames.push(snap({ phase: 'done', activeLine: L('return total'), pythonLine: P('return total'), total, message: `${total} valid unlock patterns with between ${m} and ${n} keys.` }))
+  frames.push(snap({ phase: 'done', activeLine: L('return total'), pythonLine: P('return total'), total,
+    why: `The loop stops here because every start key from 1 to 9 has been searched to length ${n}. The total of ${total} patterns is the answer.`, message: `${total} valid unlock patterns with between ${m} and ${n} keys.` }))
   return { input: { m, n }, result: total, frames }
 }
 

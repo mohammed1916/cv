@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -47,7 +47,7 @@ function KeypadGrid({ path, blocked }) {
 }
 
 export default function UnlockPatterns() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <KeypadGrid path={step.path} blocked={step.blocked} />
     <output aria-label="Pattern state">{`${step.path.length ? `pattern ${step.path.join(' - ')}` : 'no pattern yet'} · counted ${step.total} of ${run.input.n} max length`}</output>
   </>} renderReasoning={({ step }) => <>

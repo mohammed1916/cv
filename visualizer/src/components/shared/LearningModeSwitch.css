@@ -3,8 +3,8 @@
   gap: 6px;
   padding: 5px;
   max-width: 100%;
-  background: #101022;
-  border: 1px solid #2d2c42;
+  background: var(--surface2, #101022);
+  border: 1px solid var(--border, #2d2c42);
   border-radius: 12px;
   box-sizing: border-box;
 }
@@ -18,7 +18,7 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: 8px;
-  color: #a5a4bd;
+  color: var(--text-muted, #a5a4bd);
   cursor: pointer;
   font-family: inherit;
   text-align: left;
@@ -40,36 +40,36 @@
 .learning-mode-switch .mode-title {
   font-size: 13px;
   font-weight: 600;
-  color: #e8e7f2;
+  color: var(--text, #e8e7f2);
 }
 
 .learning-mode-switch .mode-description {
   font-size: 11px;
   font-weight: 400;
-  color: #9493ab;
+  color: var(--text-muted, #9493ab);
 }
 
 .learning-mode-switch .mode-button:hover {
-  background: #1d1b30;
-  border-color: #49405f;
+  background: var(--surface3, #1d1b30);
+  border-color: var(--border, #49405f);
 }
 
 .learning-mode-switch .mode-button.active {
-  background: #29233f;
-  border-color: #a78bfa;
-  color: #b49aff;
+  background: color-mix(in srgb, var(--primary, var(--primary, #a78bfa)) 14%, var(--surface, #29233f));
+  border-color: var(--primary, #a78bfa);
+  color: var(--primary, #b49aff);
 }
 
 .learning-mode-switch .mode-button.active .mode-title {
-  color: #f5f0ff;
+  color: var(--text, #f5f0ff);
 }
 
 .learning-mode-switch .mode-button.active .mode-description {
-  color: #b9a9d9;
+  color: var(--text-muted, #b9a9d9);
 }
 
 .learning-mode-switch .mode-button:focus-visible {
-  outline: 2px solid #a78bfa;
+  outline: 2px solid var(--primary, #a78bfa);
   outline-offset: 3px;
 }
 
@@ -109,10 +109,10 @@
   align-self: center;
   margin-left: auto;
   padding: 8px 12px;
-  border: 1px solid #2d2c42;
+  border: 1px solid var(--border, #2d2c42);
   border-radius: 8px;
   background: transparent;
-  color: #b9a9d9;
+  color: var(--text-muted, #b9a9d9);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -120,17 +120,17 @@
 }
 
 .panel-layout-toggle:hover {
-  background: #1d1b30;
-  border-color: #49405f;
+  background: var(--surface3, #1d1b30);
+  border-color: var(--border, #49405f);
 }
 
 .panel-layout-toggle[aria-pressed="true"] {
-  background: #29233f;
-  border-color: #a78bfa;
-  color: #f5f0ff;
+  background: color-mix(in srgb, var(--primary, var(--primary, #a78bfa)) 14%, var(--surface, #29233f));
+  border-color: var(--primary, #a78bfa);
+  color: var(--text, #f5f0ff);
 }
 
 .panel-layout-toggle:focus-visible {
-  outline: 2px solid #a78bfa;
+  outline: 2px solid var(--primary, #a78bfa);
   outline-offset: 3px;
 }

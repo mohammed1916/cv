@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { accessCall, backendEnabled, checkoutEnabled } from './firebase';
 import { PLANS, PRICES, FREE_MEDIUM, BETA_FREE_ACCESS, planFor, formatPrice, defaultCurrency, countPlanProblems } from './policy';
+import { VenomButton } from '../components/ui/venom-button';
 import './access.css';
 import './PlansToggle.css';
 
@@ -222,12 +223,16 @@ export function Plans({ access, reason }) {
         </ul>
         {BETA_FREE_ACCESS ? <p role="status"><strong>Beta stage: no payment required.</strong> Sign in for free access to every Pro problem during beta. Free problems and the code playground remain open without sign-in.</p> : <p>Try Pro free for 3 days. No card required and no automatic charge.</p>}
         {access.account?.trialActive && access.pro && <p role="status">Free trial active until {new Date(access.account.trialEndsAt).toLocaleString()}.</p>}
-        {!BETA_FREE_ACCESS && (!access.user || access.account?.trialAvailable) && <button className="access-primary" disabled={pending || access.busy || !backendEnabled} onClick={access.startTrial}>
+        {!BETA_FREE_ACCESS && (!access.user || access.account?.trialAvailable) && <VenomButton contained topOnly flood={false} captureRadius={18} senseRadius={80} holdRadius={65} maxTendrils={3} thickness={0.5} className="plan-venom-action" disabled={pending || access.busy || !backendEnabled} onClick={access.startTrial}>
           {access.user ? 'Start 3-day free trial' : 'Sign in to start your free trial'}
-        </button>}
+        </VenomButton>}
         {access.account?.trialEndsAt && !access.pro ? <p>Your free trial has ended. Subscribe to continue with Pro, or keep using the free problem visualizers.</p> : null}
-        {!BETA_FREE_ACCESS && <button className="access-primary" disabled={pending || access.busy || !checkoutEnabled || (access.pro && access.account?.paid)} onClick={(event) => purchase(cycle, event.currentTarget.closest('dialog'))}>
-          {access.pro && access.account?.paid ? 'Paid Pro active' : `${selected.display} / ${selected.label}`}
+        {!BETA_FREE_ACCESS && <button type="button" className="plan-purchase-action" disabled={pending || access.busy || !checkoutEnabled || (access.pro && access.account?.paid)} onClick={(event) => purchase(cycle, event.currentTarget.closest('dialog'))}>
+          <span className="plan-purchase-copy">
+            <strong>{access.pro && access.account?.paid ? 'Paid Pro active' : pending ? 'Opening checkout…' : 'Get Pro'}</strong>
+            <span>{selected.display} / {selected.label}</span>
+          </span>
+          <span className="plan-purchase-arrow" aria-hidden="true">↗</span>
         </button>}
         {!BETA_FREE_ACCESS && <small>Yearly plan: {planFor('annual', currency).display} for 365 days, instead of {planFor('monthly', currency).display} a month. Lifetime is a one-time {planFor('lifetime', currency).display} with no renewal. If you buy during your trial, your paid time starts after the trial ends.</small>}
         <small>{BETA_FREE_ACCESS ? "No payment, trial countdown or automatic charge. Reference prices are not charged during beta." : "One-time payment. No automatic renewal."} Catalog-only entries are coming soon. AI provider limits remain separate.</small>

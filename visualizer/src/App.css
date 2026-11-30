@@ -1329,3 +1329,39 @@ img.brand-icon {
     width: 17px;
   }
 }
+
+/* Shared workspace mobile flow; desktop dock geometry is unchanged. */
+@media (max-width: 768px) {
+  .app:has(.algorithm-workspace) { height: auto; min-height: 100dvh; margin-left: 0; }
+  .app:has(.algorithm-workspace) #zoom-content-wrapper { height: auto; overflow: visible; }
+  .problem-page:has(.algorithm-workspace) { flex: 0 0 auto; height: auto; overflow: visible; }
+  .problem-content:has(.algorithm-workspace) { display: block; flex: 0 0 auto; overflow: visible; padding: 8px 8px 80px; }
+  .problem-page:has(.algorithm-workspace) .problem-header { position: relative; flex-wrap: wrap; gap: 6px; padding: 6px 8px; min-height: 0; }
+  .problem-page:has(.algorithm-workspace) .problem-title-group { display: flex; flex: 1 1 180px; min-width: 0; gap: 5px; }
+  .problem-page:has(.algorithm-workspace) .problem-title { font-size: .85rem; white-space: normal; line-height: 1.3; }
+  body:has(.algorithm-workspace) .prerequisite-edge-track { display: none; }
+  body:has(.algorithm-workspace) .prerequisite-edge { inset: auto auto 10px 8px; height: 30px; width: auto !important; min-width: 0; padding: 4px 10px; flex-direction: row; gap: 6px; border: 1px solid var(--border); border-radius: 16px; cursor: pointer; touch-action: auto; }
+  body:has(.algorithm-workspace) .prerequisite-edge-label { writing-mode: horizontal-tb; transform: none; letter-spacing: 0; font-size: 11px; }
+}
+
+@media (max-width: 768px) {
+  body:has(.algorithm-workspace--tutorial) { overflow: hidden; }
+  .problem-page:has(.algorithm-workspace--tutorial) { position: fixed; inset: 0; transform: none !important; z-index: 200; background: var(--surface); }
+  .problem-page:has(.algorithm-workspace--tutorial) > .problem-header,
+  .problem-page:has(.algorithm-workspace--tutorial) > .problem-info-bar { display: none; }
+  .problem-content:has(.algorithm-workspace--tutorial) { padding: 0; max-width: none; }
+  body:has(.algorithm-workspace--tutorial) .prerequisite-edge,
+  body:has(.algorithm-workspace--tutorial) .chat-launcher { display: none; }
+  body:has(.algorithm-workspace:not(.algorithm-workspace--tutorial)) .chat-launcher { bottom: 8px; }
+}
+
+@media (max-width: 768px) {
+  .problem-page:has(.algorithm-workspace--tutorial) .problem-title-mobile,
+  body:has(.algorithm-workspace--tutorial) .feedback-fab { display: none; }
+  body:has(.algorithm-workspace:not(.algorithm-workspace--tutorial)) .feedback-fab { bottom: 8px; }
+}
+
+@media (max-width: 768px) {
+  .problem-page:has(.algorithm-workspace) .problem-title-mobile { display: none; }
+  .algorithm-workspace:not(.algorithm-workspace--tutorial) > .algorithm-workspace__mobile-playback { bottom: 44px; }
+}
