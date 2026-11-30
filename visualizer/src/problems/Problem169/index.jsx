@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -9,6 +9,7 @@ const definition = {
   url: 'https://leetcode.com/problems/majority-element/',
   complexity: 'O(n) time and O(1) extra space: one pass that keeps a single candidate and a vote count.',
   question: "Find the element that appears more than half the time in an array.",
+  intuition: "We read each value and repeat until the whole array is read; the candidate that survives the votes is the majority.",
   approaches: [
     { name: "Boyer-Moore vote", intuition: "Keep one candidate and a counter; matching values raise the counter and others lower it.", time: "O(n)", space: "O(1)" },
     { name: "Hash count", intuition: "Count occurrences in a map and take the highest.", time: "O(n)", space: "O(n)" },
@@ -25,7 +26,7 @@ const definition = {
 }
 
 export default function MajorityElementVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { index, candidate, count } = step.snapshot
     return <>
       <IndexedSequence label="Input array (pointer i marks the value being read)" length={run.input.length}
