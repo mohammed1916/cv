@@ -33,34 +33,51 @@ export function buildTrace(strs) {
   const frames = []
   const decodedWords = []
   let shown = 0
-  const push = fields => frames.push({ shown, cursor: null, hashAt: null, highlight: null, decoded: decodedWords.length, ...fields })
+  const push = fields => frames.push({ shown, cursor: null, hashAt: null, highlight: null, decoded: decodedWords.length, compare: null, ...fields })
 
-  push({ phase: 'encode_init', word: null, activeLine: 2, message: 'Start with an empty encoded string.' })
+  push({ phase: 'encode_init', word: null, activeLine: 2,
+    why: 'We do this step and repeat it until every word is written into one string, then we read that string back. Encoding starts with an empty string, so nothing is written yet.',
+    message: 'Start with an empty encoded string.' })
   strs.forEach((text, word) => {
     const start = shown
     shown += chunks[word].length
     push({
       phase: 'encode_word', word, activeLine: 4, highlight: { start, length: chunks[word].length },
+      why: `Word ${word} is "${text}" with ${text.length} character(s). We write its length, then #, then the word, so the chunk is "${chunks[word]}".`,
       message: `Write "${text.length}#" then "${text}": chunk "${chunks[word]}".`,
     })
   })
   shown = encoded.length
-  push({ phase: 'encode_done', word: null, activeLine: 5, message: `Encoded string has ${encoded.length} character(s).` })
+  push({ phase: 'encode_done', word: null, activeLine: 5,
+    why: `The loop stops here because every word has been written. The encoded string has ${encoded.length} character(s).`,
+    message: `Encoded string has ${encoded.length} character(s).` })
 
   shown = encoded.length
   let i = 0
-  push({ phase: 'decode_init', word: null, activeLine: 7, cursor: 0, message: 'Start decoding at position 0.' })
+  push({ phase: 'decode_init', word: null, activeLine: 7, cursor: 0,
+    why: `Decoding starts at position 0 of the ${encoded.length}-character string. The read position i marks where the next chunk begins.`,
+    message: 'Start decoding at position 0.' })
   while (i < encoded.length) {
     const j = encoded.indexOf('#', i)
-    push({ phase: 'decode_find', word: null, activeLine: 9, cursor: i, hashAt: j, highlight: { start: i, length: j - i + 1 }, message: `From position ${i}, the next # is at ${j}.` })
+    push({ phase: 'decode_find', word: null, activeLine: 9, cursor: i, hashAt: j, highlight: { start: i, length: j - i + 1 },
+      why: `The loop continues because ${i} is less than ${encoded.length}, so another chunk is left to read. The first # after position ${i} is at ${j}.`,
+      compare: { left: { label: 'Read position', value: i }, right: { label: 'Encoded length', value: encoded.length }, op: '<', verdict: 'Still inside the string, so another chunk is read.' },
+      message: `From position ${i}, the next # is at ${j}.` })
     const length = Number(encoded.slice(i, j))
-    push({ phase: 'decode_find', word: null, activeLine: 10, cursor: i, hashAt: j, highlight: { start: i, length: j - i }, message: `The digits before # give a length of ${length}.` })
+    push({ phase: 'decode_find', word: null, activeLine: 10, cursor: i, hashAt: j, highlight: { start: i, length: j - i },
+      why: `The digits "${encoded.slice(i, j)}" before the # form the number ${length}, so the word is the next ${length} character(s).`,
+      message: `The digits before # give a length of ${length}.` })
     const word = encoded.slice(j + 1, j + 1 + length)
     decodedWords.push(word)
     i = j + 1 + length
-    push({ phase: 'decode_extract', word: decodedWords.length - 1, activeLine: 11, cursor: i, highlight: { start: j + 1, length }, message: `Take ${length} character(s): "${word}".` })
+    push({ phase: 'decode_extract', word: decodedWords.length - 1, activeLine: 11, cursor: i, highlight: { start: j + 1, length },
+      why: `Skip the # at ${j} and take ${length} character(s) to get "${word}". The next chunk starts at position ${i}.`,
+      message: `Take ${length} character(s): "${word}".` })
   }
-  push({ phase: 'decode_done', word: null, activeLine: 13, cursor: null, message: `Decoded ${decodedWords.length} string(s).` })
+  push({ phase: 'decode_done', word: null, activeLine: 13, cursor: null,
+    why: `The loop stops here because the read position ${i} has reached the end of the ${encoded.length}-character string. All ${decodedWords.length} word(s) are in order.`,
+    compare: { left: { label: 'Read position', value: i }, right: { label: 'Encoded length', value: encoded.length }, op: '>=', verdict: 'Reached the end, so the loop stops.' },
+    message: `Decoded ${decodedWords.length} string(s).` })
   return { input: strs, encoded, result: decodedWords, frames }
 }
 
