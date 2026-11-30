@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/252.js';
@@ -23,7 +23,10 @@ const definition = {
 }
 
 function MeetingRoomsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MeetingRoomsScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <MeetingRoomsScene run={run} step={step} />} renderReasoning={({ step }) => <>
+    <p>{step.message}</p>
+    <p>Meetings are sorted by start, so an overlap can only show up between neighbours. Checking each pair with the previous one is enough.</p>
+  </>} />
 }
 
 export default withProblemStory(MeetingRoomsVisualizer, storyGuide);

@@ -29,22 +29,30 @@ export function parseInput(text) {
 export function buildTrace(meetings) {
   const sorted = meetings.map(([start, end]) => [start, end]).sort((a, b) => a[0] - b[0])
   const frames = []
-  const push = fields => frames.push({ index: null, verdict: null, ...fields, sorted: sorted.map(pair => [...pair]) })
+  const push = fields => frames.push({ index: null, verdict: null, why: null, compare: null, ...fields, sorted: sorted.map(pair => [...pair]) })
 
-  push({ phase: 'init', activeLine: 2, message: `Sort ${sorted.length} meeting(s) by start time.` })
+  push({ phase: 'init', activeLine: 2, why: `We do this step and repeat it until every neighbouring pair has been checked, or an overlap is found. First the meetings are sorted by start time, so ${sorted.length} meeting(s) are in order.`,
+    message: `Sort ${sorted.length} meeting(s) by start time.` })
   for (let index = 1; index < sorted.length; index++) {
     const previous = sorted[index - 1]
     const current = sorted[index]
-    if (current[0] < previous[1]) {
-      push({ phase: 'conflict', index, activeLine: 5, verdict: false,
+    const overlaps = current[0] < previous[1]
+    const compare = { left: { label: 'Next start', value: current[0] }, right: { label: 'Previous end', value: previous[1] }, op: overlaps ? '<' : '>=',
+      verdict: overlaps ? 'Starts earlier, so they overlap.' : 'Starts at or after the previous end, so no overlap.' }
+    if (overlaps) {
+      push({ phase: 'conflict', index, activeLine: 5, verdict: false, compare,
+        why: `The loop stops here because meeting ${current[0]}–${current[1]} starts at ${current[0]}, before ${previous[0]}–${previous[1]} ends at ${previous[1]}. Both cannot be attended, so the answer is false.`,
         message: `Meeting ${current[0]}–${current[1]} starts before ${previous[0]}–${previous[1]} ends, so return false.` })
-      push({ phase: 'done', index, activeLine: 5, verdict: false, message: 'Done: the meetings overlap, so false.' })
+      push({ phase: 'done', index, activeLine: 5, verdict: false, why: 'Returning false now, so the remaining meetings are not checked.', message: 'Done: the meetings overlap, so false.' })
       return { input: meetings, result: false, frames }
     }
-    push({ phase: 'compare', index, activeLine: 5, verdict: null,
+    push({ phase: 'compare', index, activeLine: 5, verdict: null, compare,
+      why: `Meeting ${current[0]}–${current[1]} is checked against the previous end ${previous[1]}. Its start ${current[0]} is not before ${previous[1]}, so the pair is fine and the loop moves on.`,
       message: `Meeting ${current[0]}–${current[1]} starts at ${current[0]}, not before ${previous[1]}: no overlap.` })
   }
-  push({ phase: 'done', index: null, activeLine: 6, verdict: true, message: 'Done: no neighbouring pair overlaps, so true.' })
+  push({ phase: 'done', index: null, activeLine: 6, verdict: true,
+    why: `The loop stops here because every neighbouring pair has been checked and none overlaps. So one person can attend all ${sorted.length} meeting(s).`,
+    message: 'Done: no neighbouring pair overlaps, so true.' })
   return { input: meetings, result: true, frames }
 }
 
