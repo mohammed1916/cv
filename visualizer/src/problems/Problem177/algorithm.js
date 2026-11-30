@@ -42,7 +42,7 @@ export function buildTrace({ employees, n }) {
     const s = row.salary
     snap({ phase: 'scan', activeLine: 4, index, salary: s, dropped: null,
       message: `Read salary ${s} (employee ${row.id ?? index + 1}).`,
-      why: 'Each salary is checked against the distinct ranks kept so far.' })
+      why: `Salary ${s} is checked against the ${top.length} distinct ${top.length === 1 ? 'rank' : 'ranks'} kept so far.` })
     if (top.includes(s)) {
       snap({ phase: 'duplicate', activeLine: 5, index, salary: s, dropped: null,
         message: `${s} is already ranked, so it adds nothing.`,
@@ -53,13 +53,13 @@ export function buildTrace({ employees, n }) {
     top = [...top, s].sort((a, b) => b - a)
     snap({ phase: 'insert', activeLine: 6, index, salary: s, dropped: null,
       message: `Insert ${s} in descending order: [${top.join(', ')}].`,
-      why: 'Keeping the list sorted from highest to lowest makes the nth entry easy to read.' })
+      why: `Sorted high to low, ${s} sits at position ${top.indexOf(s) + 1} of ${top.length}, so the list stays in rank order.` })
     if (top.length > n) {
       const dropped = top[top.length - 1]
       top = top.slice(0, -1)
       snap({ phase: 'trim', activeLine: 7, index, salary: s, dropped,
         message: `${n + 1} distinct values are kept, but only ${n} are needed: drop ${dropped}.`,
-        why: 'Only the n highest distinct salaries can matter, so the smallest one is removed.',
+        why: `With ${n + 1} entries kept, the ${n}th highest cannot change if ${dropped} is removed, so ${dropped} is dropped.`,
         compare: { left: { label: 'Kept values', value: n + 1 }, right: { label: 'Needed', value: n }, op: '>', verdict: `Drop ${dropped}.` } })
     }
   })
@@ -68,7 +68,7 @@ export function buildTrace({ employees, n }) {
   snap({ phase: 'done', activeLine: 8, index: null, salary: null, dropped: null,
     message: result === null ? `Only ${top.length} distinct salaries exist, fewer than ${n}, so the answer is null.`
       : `The ${n}th highest distinct salary is ${result}.`,
-    why: 'The answer is the last kept entry when exactly n distinct salaries exist, otherwise null.',
+    why: `${top.length} distinct salaries are kept against a need of ${n}, so the answer is ${result === null ? 'null' : 'entry ' + n}.`,
     compare: { left: { label: 'Kept values', value: top.length }, right: { label: 'Needed', value: n }, op: '=', verdict: result === null ? 'Too few, so null.' : 'Enough, so read entry n.' } })
   return { input: { employees, n }, result, frames }
 }
