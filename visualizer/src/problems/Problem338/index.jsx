@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/counting-bits.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '338',
+  intuition: 'We fill the counts one number at a time and repeat until n, reusing a count already known.',
   parse: parseInput,
   build: n => assertWorkspaceRun(algorithm, buildTrace(n)),
   inputLabel: 'n (0–20 in this view)',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function CountingBitsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <CountingBitsScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <CountingBitsScene run={run} step={step} />} />
 }
 
 export default withProblemStory(CountingBitsVisualizer, storyGuide);

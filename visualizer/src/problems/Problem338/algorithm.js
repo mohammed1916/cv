@@ -31,7 +31,7 @@ export function buildTrace(n) {
   const frames = []
   const dp = new Array(n + 1).fill(0)
   frames.push({
-    phase: 'init', i: 0, half: null, lsb: null, binary: '0', dp: [...dp], activeLine: 2,
+    phase: 'init', i: 0, half: null, lsb: null, binary: '0', dp: [...dp], activeLine: 2, why: 'Each count is built from a smaller index. Dropping the last bit of i gives half = i >> 1, whose count is already known, so we reuse it.',
     message: `Create dp with ${n + 1} zero(s). dp[0] = 0 because zero has no set bits.`,
   })
   for (let i = 1; i <= n; i++) {
@@ -39,12 +39,12 @@ export function buildTrace(n) {
     const lsb = i & 1
     dp[i] = dp[half] + lsb
     frames.push({
-      phase: 'fill', i, half, lsb, binary: i.toString(2), dp: [...dp], activeLine: 4,
+      phase: 'fill', i, half, lsb, binary: i.toString(2), dp: [...dp], activeLine: 4, why: `${i} is ${i.toString(2)} in binary. Dropping its last bit gives ${half}, whose count is ${dp[half]}. Adding the last bit ${lsb} gives the count for ${i}.`,
       message: `dp[${i}] = dp[${half}] + (${i} & 1) = ${dp[half]} + ${lsb} = ${dp[i]}  (${i} is ${i.toString(2)} in binary).`,
     })
   }
   frames.push({
-    phase: 'done', i: n, half: null, lsb: null, binary: null, dp: [...dp], activeLine: 5,
+    phase: 'done', i: n, half: null, lsb: null, binary: null, dp: [...dp], activeLine: 5, why: `The loop stops here because i has reached n = ${n}. Every index from 0 to ${n} now has its count.`,
     message: `Done. dp = [${dp.join(', ')}].`,
   })
   return { input: n, result: dp, frames }
