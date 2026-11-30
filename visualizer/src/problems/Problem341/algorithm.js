@@ -70,6 +70,9 @@ export function buildTrace(nestedList) {
 
   snap({
     phase: 'init', activeLine: 3,
+    why: nestedList.length
+      ? `We expand the top of the stack and repeat until it holds an integer or the stack is empty. The stack starts with ${nestedList.length} top-level item(s) pushed in reverse, so the first item is on top.`
+      : 'We repeat until the stack is empty. The input list is empty, so there is nothing to flatten.',
     message: nestedList.length ? 'Push the list in reverse, so the first element sits on top.' : 'Empty input list.',
   })
 
@@ -77,9 +80,9 @@ export function buildTrace(nestedList) {
     let found = false
     while (stack.length > 0) {
       const top = stack[stack.length - 1]
-      snap({ phase: 'loop', activeLine: 7, topId: top.id, message: `hasNext(): peek at the top -> ${top.display}.` })
+      snap({ phase: 'loop', activeLine: 7, topId: top.id, why: `hasNext() looks at the top, ${top.display}, without removing it. An integer there means a value is ready; a list must be opened first.`, message: `hasNext(): peek at the top -> ${top.display}.` })
       if (top.isInteger) {
-        snap({ phase: 'loop', activeLine: 9, topId: top.id, hasNextResult: true, message: `Top ${top.display} is an integer, so hasNext() returns True.` })
+        snap({ phase: 'loop', activeLine: 9, topId: top.id, hasNextResult: true, why: `${top.display} is an integer, so it is the next value. hasNext() returns True and leaves it on the stack for next() to pop.`, message: `Top ${top.display} is an integer, so hasNext() returns True.` })
         found = true
         break
       }
@@ -87,6 +90,9 @@ export function buildTrace(nestedList) {
       stack.push(...top.value.slice().reverse().map(makeItem))
       snap({
         phase: 'expand', activeLine: 12,
+        why: top.value.length
+          ? `${top.display} is a list, so its items are not values yet. Popping it and pushing its items in reverse brings the first of them to the top.`
+          : `${top.display} is an empty list, so it contributes no values. Popping it removes it from the stack.`,
         message: top.value.length
           ? `Top ${top.display} is a list: pop it and push its ${top.value.length} item(s) back in reverse.`
           : `Top ${top.display} is an empty list: pop it and push nothing.`,
@@ -94,7 +100,7 @@ export function buildTrace(nestedList) {
     }
 
     if (!found) {
-      snap({ phase: 'done', activeLine: 13, hasNextResult: false, message: 'Stack is empty, so hasNext() returns False. Iteration ends.' })
+      snap({ phase: 'done', activeLine: 13, hasNextResult: false, why: 'The loop stops here because the stack is empty: every list has been opened and no integer is left. hasNext() returns False.', message: 'Stack is empty, so hasNext() returns False. Iteration ends.' })
       break
     }
 
@@ -102,6 +108,7 @@ export function buildTrace(nestedList) {
     output.push(item.value)
     snap({
       phase: 'update', activeLine: 16, emitted: item.value,
+      why: `next() pops ${item.value} off the top. It is the next value in left-to-right order, so it goes to the consumer.`,
       message: `next(): pop ${item.value} and return it. Output now holds ${output.length} value(s).`,
     })
   }
