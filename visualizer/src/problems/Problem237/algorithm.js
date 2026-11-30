@@ -39,20 +39,24 @@ export function buildTrace({ list, node }) {
   const snap = fields => frames.push({ values: [], target, source: null, unlinked: false, message: '', ...fields })
 
   snap({ phase: 'start', activeLine: 1, values: [...list],
+    why: `We copy one value and skip one node, then stop. There is no loop, so the method is one pass with no searching. Here the target is ${node} at index ${target}, and the chain is [${list.join(', ')}].`,
     message: `Delete ${node}. The head is not given, so the node itself must be changed.` })
 
   // Step 1: copy the successor's value into the target node. The successor is still in the chain.
   const copied = [...list]
   copied[target] = list[target + 1]
   snap({ phase: 'copy', activeLine: 2, values: copied, source: target + 1, unlinked: false,
+    why: `The node cannot reach its predecessor, so it takes the next node's value instead. ${list[target + 1]} overwrites ${node} at index ${target}, and the next node still holds ${list[target + 1]}.`,
     message: `Copy ${list[target + 1]} from the next node into this node (${node} is overwritten). The next node is still linked.` })
 
   // Step 2: skip the successor, which removes it from the chain.
   const result = copied.filter((_, index) => index !== target + 1)
   snap({ phase: 'unlink', activeLine: 3, values: [...result], source: null, unlinked: true,
+    why: `Now the node points past index ${target + 1}. That node held ${list[target + 1]}, so it is no longer reachable and drops out of the chain.`,
     message: `Point this node past the old next node. The chain is now [${result.join(', ')}].` })
 
   snap({ phase: 'done', activeLine: 3, values: [...result], source: null, unlinked: true,
+    why: `The procedure stops here because both assignments are done. ${node} is gone and the chain has ${result.length} nodes, one fewer than before.`,
     message: `Done: ${node} is gone from the chain.` })
   return { input: { list: [...list], node }, result, frames }
 }

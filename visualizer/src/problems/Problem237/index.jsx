@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/delete-node-in-a-linked-list.js';
@@ -18,6 +18,7 @@ const definition = {
     label: example.label,
     input: JSON.stringify({ list: example.input[0], node: example.input[1] }),
   })),
+  intuition: 'The node cannot reach the node before it, so the list cannot be relinked from behind. Instead, copy the next node into this one and skip the next node. The chain then reads as if this node had been removed.',
   complexity: 'Time is O(1): one value copy and one pointer change, no traversal. Space is O(1).',
   question: 'Delete a node from a singly linked list when you are given only that node (not the head). The node is never the tail, and values are unique.',
   approaches: [
@@ -26,7 +27,7 @@ const definition = {
 };
 
 function DeleteNodeInALinkedListVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <DeleteNodeScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <DeleteNodeScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(DeleteNodeInALinkedListVisualizer, storyGuide);
