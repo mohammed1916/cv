@@ -29,21 +29,33 @@ export function buildTrace(values) {
     ...fields,
   })
 
-  frames.push(snap({ phase: 'init', activeLine: 2, message: 'Best starts at 0.' }))
+  frames.push(snap({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it until every node has been visited. Best starts at 0, because no node has been counted yet.',
+    message: 'Best starts at 0.' }))
 
   const dfs = (node, path, length) => {
     runs[path] = length
+    const prevBest = best
     best = Math.max(best, length)
-    frames.push(snap({ phase: 'visit', activeLine: 4, current: path, length, message: `Node ${node.val} has a run of ${length}. Best is ${best}.` }))
+    frames.push(snap({ phase: 'visit', activeLine: 4, current: path, length,
+      why: `Node ${node.val} is reached with a run of ${length}, so this run is a candidate for the answer. Best was ${prevBest} before this node.`,
+      compare: { left: { label: 'Run length', value: length }, right: { label: 'Best before', value: prevBest }, op: length > prevBest ? '>' : '<=',
+        verdict: length > prevBest ? 'Longer, so it becomes the new best.' : 'Not longer, so the best stays.' },
+      message: `Node ${node.val} has a run of ${length}. Best is ${best}.` }))
     for (const [side, child] of [['L', node.left], ['R', node.right]]) {
       if (!child) continue
       const childPath = path + side
       if (child.val === node.val + 1) {
         frames.push(snap({ phase: 'extend', activeLine: 6, current: childPath, parent: path, length: length + 1,
+          why: `${child.val} is one more than ${node.val}, so the chain continues and the run grows from ${length} to ${length + 1}.`,
+          compare: { left: { label: 'Child value', value: child.val }, right: { label: 'Parent + 1', value: node.val + 1 }, op: '==',
+            verdict: 'Equal, so the run extends.' },
           message: `${child.val} is ${node.val} + 1, so the run grows to ${length + 1}.` }))
         dfs(child, childPath, length + 1)
       } else {
         frames.push(snap({ phase: 'restart', activeLine: 7, current: childPath, parent: path, length: 1,
+          why: `${child.val} is not ${node.val} + 1, so the chain breaks at this edge. The run for this child starts over at 1.`,
+          compare: { left: { label: 'Child value', value: child.val }, right: { label: 'Parent + 1', value: node.val + 1 }, op: '!=',
+            verdict: 'Not equal, so the run restarts at 1.' },
           message: `${child.val} is not ${node.val} + 1, so its run restarts at 1.` }))
         dfs(child, childPath, 1)
       }
@@ -51,7 +63,9 @@ export function buildTrace(values) {
   }
 
   if (root) dfs(root, '', 1)
-  frames.push(snap({ phase: 'done', activeLine: 9, message: `Done. Longest consecutive chain has ${best} node${best === 1 ? '' : 's'}.` }))
+  frames.push(snap({ phase: 'done', activeLine: 9,
+    why: `The walk stops here because every node has been visited. The longest consecutive chain has ${best} node${best === 1 ? '' : 's'}.`,
+    message: `Done. Longest consecutive chain has ${best} node${best === 1 ? '' : 's'}.` }))
   return { input: toLevelOrder(root), result: best, frames }
 }
 
