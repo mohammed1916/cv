@@ -34,25 +34,34 @@ export function buildTrace({ words, word1, word2 }) {
     phase, activeLine, message, i: -1, index1, index2, best, ...fields,
   })
 
-  snap('start', 2, `Start with no index for ${word1} or ${word2}.`)
+  snap('start', 2, `Start with no index for ${word1} or ${word2}.`, { why: `We read the list one word at a time and repeat until the list ends. Each word is checked against word1 and word2, and a gap is measured once both words have appeared. Nothing has been read yet, so both latest indexes are -1 and the best is not set.` })
 
   for (let i = 0; i < words.length; i++) {
-    snap('scan', 4, `Read words[${i}] = "${words[i]}".`, { i })
+    snap('scan', 4, `Read words[${i}] = "${words[i]}".`, { i, why: `We read words[${i}] = "${words[i]}" and check whether it is word1 or word2.` })
     if (words[i] === word1) {
       index1 = i
-      snap('match1', 5, `"${word1}" is word1, so its latest index is ${i}.`, { i, index1, index2 })
+      snap('match1', 5, `"${word1}" is word1, so its latest index is ${i}.`, { i, index1, index2,
+        why: `"${word1}" matches word1, so we replace the latest index of word1 with ${i}. Only the nearest occurrence matters for the gap.`,
+        compare: { left: { label: 'words[i]', value: words[i] }, right: { label: 'word1', value: word1 }, op: '=', verdict: 'Equal, so this is word1.' } })
     } else if (words[i] === word2) {
       index2 = i
-      snap('match2', 6, `"${word2}" is word2, so its latest index is ${i}.`, { i, index1, index2 })
+      snap('match2', 6, `"${word2}" is word2, so its latest index is ${i}.`, { i, index1, index2,
+        why: `"${word1}" does not match word1, but "${word2}" matches word2, so the latest index of word2 becomes ${i}.`,
+        compare: { left: { label: 'words[i]', value: words[i] }, right: { label: 'word2', value: word2 }, op: '=', verdict: 'Equal, so this is word2.' } })
     }
     if (index1 >= 0 && index2 >= 0) {
       const distance = Math.abs(index1 - index2)
+      const previousBest = best === null ? Infinity : best
       best = best === null ? distance : Math.min(best, distance)
-      snap('measure', 7, `Gap |${index1} − ${index2}| = ${distance}. Best so far: ${best}.`, { i, index1, index2, distance, best })
+      snap('measure', 7, `Gap |${index1} − ${index2}| = ${distance}. Best so far: ${best}.`, { i, index1, index2, distance, best,
+        why: `Both words have appeared, so the gap between their latest indexes is |${index1} − ${index2}| = ${distance}. We keep the smaller of this gap and the best so far.`,
+        compare: { left: { label: 'Gap', value: distance }, right: { label: 'Best before', value: previousBest }, op: distance < previousBest ? '<' : '>=',
+          verdict: distance < previousBest ? 'Smaller, so it becomes the new best.' : 'Not smaller, so the best stays.' } })
     }
   }
 
-  snap('done', 8, `Done. The shortest distance is ${best}.`, { i: words.length, index1, index2, best })
+  snap('done', 8, `Done. The shortest distance is ${best}.`, { i: words.length, index1, index2, best,
+    why: `The loop stops here because every word from index 0 to ${words.length - 1} has been read. The shortest distance is ${best}.` })
   return { input: { words, word1, word2 }, result: best, frames }
 }
 
