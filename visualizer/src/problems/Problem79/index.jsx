@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/word-search.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function WordSearchVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <WordSearchScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <WordSearchScene run={run} step={step} />} />
 }
 
 export default withProblemStory(WordSearchVisualizer, storyGuide);

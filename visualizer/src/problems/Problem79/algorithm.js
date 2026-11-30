@@ -89,7 +89,7 @@ export function buildTrace({ board, word }) {
     }
     push({ phase: 'check', activeLine: 6, cell: [r, c], matched: i,
       message: `Cell (${r}, ${c}) holds '${board[r][c]}', which matches word[${i}].`,
-      why: 'The cell is inside the grid, unused, and holds the letter this step needs.',
+      why: `The cell is inside the grid and unused, and its letter '${board[r][c]}' must equal word[${i}] = '${word[i]}' for the path to continue.`,
       compare: { left: { label: `Letter at (${r}, ${c})`, value: board[r][c] }, right: { label: `word[${i}]`, value: word[i] }, op: '=', verdict: 'Matches, so keep going.' } })
     if (i === word.length - 1) {
       push({ phase: 'success', activeLine: 7, cell: [r, c], matched: i + 1,
@@ -101,7 +101,7 @@ export function buildTrace({ board, word }) {
     path.push([r, c])
     push({ phase: 'choose', activeLine: 8, cell: [r, c], matched: i + 1,
       message: `Mark (${r}, ${c}) and look for word[${i + 1}] = '${word[i + 1]}' next to it.`,
-      why: 'Marking the cell keeps this path from reusing it while the neighbours are searched.' })
+      why: `Cell (${r}, ${c}) is marked so the next letter '${word[i + 1]}' cannot reuse it while its neighbours are searched.` })
     for (const [dr, dc] of DIRECTIONS) {
       if (dfs(r + dr, c + dc, i + 1)) return true
     }
@@ -109,7 +109,7 @@ export function buildTrace({ board, word }) {
     path.pop()
     push({ phase: 'backtrack', activeLine: 11, cell: [r, c], matched: i,
       message: `No neighbour continues the word. Unmark (${r}, ${c}).`,
-      why: 'No neighbour continued the word, so this cell is unmarked for other paths.' })
+      why: `None of the neighbours of (${r}, ${c}) continued the word with '${word[i + 1]}', so (${r}, ${c}) is unmarked for other paths.` })
     return false
   }
 
@@ -119,7 +119,7 @@ export function buildTrace({ board, word }) {
       attempts += 1
       push({ phase: 'start_cell', activeLine: 3, cell: [r, c], matched: 0,
         message: `Try a search starting at (${r}, ${c}).`,
-        why: 'Each cell is tried as the start, so every possible first position is covered.' })
+        why: `Cell (${r}, ${c}) is the next untried start, so its letter '${board[r][c]}' is compared with word[0] = '${word[0]}'.` })
       if (dfs(r, c, 0)) {
         outcome = true
         push({ phase: 'done', activeLine: 3, cell: [r, c], matched: word.length,
