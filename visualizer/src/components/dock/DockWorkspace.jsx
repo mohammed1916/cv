@@ -48,7 +48,7 @@ function HostSlot({ host, parking, active }) {
   </div>;
 }
 
-function Split({ node, children, resize }) {
+function Split({ node, children, resize, group = false, onPreset, animating = false }) {
   const root = useRef(null);
   const drag = useRef(null);
 
@@ -58,8 +58,11 @@ function Split({ node, children, resize }) {
     resize(node.key, Math.max(0.08, Math.min(0.92, value)));
   };
 
+  // Group split (the top-level divider between the upper and lower groups): a collapsed side gets a progressive blur.
+  const groupState = !group ? "" : node.ratio <= 0.2 ? " is-upper-collapsed" : node.ratio >= 0.8 ? " is-lower-collapsed" : "";
+
   return (
-    <div ref={root} className={`local-dock-split ${node.axis}`}>
+    <div ref={root} className={`local-dock-split ${node.axis}${group ? " is-group" : ""}${groupState}${animating ? " is-animating" : ""}`}>
       <div className="local-dock-branch" style={{ flex: `${node.ratio} 1 0` }}>
         {children[0]}
       </div>
@@ -127,7 +130,24 @@ function Split({ node, children, resize }) {
         onLostPointerCapture={() => {
           drag.current = null;
         }}
-      />
+      >
+        {group && (
+          <div className="local-dock-group-controls" onPointerDown={(event) => event.stopPropagation()}>
+            <button type="button" className="local-dock-group-button" aria-label="Expand the lower group"
+              title="Expand the lower group: Algorithm state and Solution code" onClick={() => onPreset(0.15)}>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 10l4-4 4 4" /></svg>
+            </button>
+            <span className="local-dock-group-grip" aria-hidden="true" title="Double-click to restore the balanced 35:65 layout"
+              onDoubleClick={() => onPreset(0.35)}>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.2" /><circle cx="11" cy="5" r="1.2" /><circle cx="5" cy="8" r="1.2" /><circle cx="11" cy="8" r="1.2" /><circle cx="5" cy="11" r="1.2" /><circle cx="11" cy="11" r="1.2" /></svg>
+            </span>
+            <button type="button" className="local-dock-group-button" aria-label="Expand the upper group"
+              title="Expand the upper group: Problem and Input & examples" onClick={() => onPreset(0.85)}>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+            </button>
+          </div>
+        )}
+      </div>
 
       <div
         className="local-dock-branch"
@@ -190,7 +210,20 @@ function RestoreSizeIcon() {
   );
 }
 
-export default function DockWorkspace({ panels, onPanelReady, initialCollapsed = [], focusPanel = null }) {
+// Group split: the upper and lower groups share one divider. Its ratio is remembered per browser.
+const GROUP_RATIO_KEY = "cpviz.labSplitRatio";
+const BALANCED_RATIO = 0.35;
+
+function readGroupRatio() {
+  try {
+    const value = Number(window.localStorage.getItem(GROUP_RATIO_KEY));
+    return value >= 0.15 && value <= 0.85 ? value : BALANCED_RATIO;
+  } catch {
+    return BALANCED_RATIO;
+  }
+}
+
+export default function DockWorkspace({ panels, onPanelReady, initialCollapsed = [], focusPanel = null, groupSplit = false }) {
   const container = useRef(null);
   const parking = useRef(null);
 
@@ -205,6 +238,15 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
   const openingAnimations = useRef(new Set());
 
   const [tree, setTree] = useState(null);
+  const [groupAnimating, setGroupAnimating] = useState(false);
+  const groupApplied = useRef(false);
+  // Apply the remembered (or balanced 35:65) ratio once, when the first layout tree exists.
+  useEffect(() => {
+    if (!groupSplit || !tree || tree.type !== "split" || groupApplied.current) return;
+    groupApplied.current = true;
+    const ratio = readGroupRatio();
+    setTree((current) => (current && current.type === "split" ? update(current, current.key, (value) => ({ ...value, ratio })) : current));
+  }, [groupSplit, tree]);
   // Keep collapse stable: the external-panel effect must only release its
   // hosts on unmount, not whenever docking or resizing changes the tree.
   const treeRef = useRef(null);
@@ -656,18 +698,38 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
     if (!node) return null;
 
     if (node.type === "split") {
+      const isGroup = groupSplit && node === tree;
       return (
         <Split
           key={node.key}
           node={node}
-          resize={(key, ratio) =>
+          group={isGroup}
+          animating={isGroup && groupAnimating}
+          onPreset={(ratio) => {
+            setGroupAnimating(true);
+            setTree((current) => update(current, node.key, (value) => ({ ...value, ratio })));
+            try {
+              window.localStorage.setItem(GROUP_RATIO_KEY, String(ratio));
+            } catch {
+              // Private browsing can refuse storage; the layout still works for this visit.
+            }
+            window.setTimeout(() => setGroupAnimating(false), 320);
+          }}
+          resize={(key, ratio) => {
+            if (isGroup) {
+              try {
+                window.localStorage.setItem(GROUP_RATIO_KEY, String(ratio));
+              } catch {
+                // Same as above: remembering the split is best effort.
+              }
+            }
             setTree((current) =>
               update(current, key, (value) => ({
                 ...value,
                 ratio,
               })),
-            )
-          }
+            );
+          }}
         >
           {[renderNode(node.first), renderNode(node.second)]}
         </Split>
