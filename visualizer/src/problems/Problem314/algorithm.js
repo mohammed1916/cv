@@ -58,36 +58,41 @@ export function buildTrace({ tree }) {
   const layout = nodes.map(node => ({ id: node.id, val: node.val, col: null, depth: null, children: [node.left?.id ?? null, node.right?.id ?? null] }))
   const snapCols = () => Object.fromEntries(Object.entries(columns).map(([col, values]) => [col, [...values]]))
   const snap = fields => frames.push({
-    columns: snapCols(), queue: [], visited: [...visited], current: null, ...fields,
+    columns: snapCols(), queue: [], visited: [...visited], current: null, why: null, compare: null, ...fields,
   })
   const queueView = queue => queue.map(([node, col]) => ({ id: node.id, val: node.val, col }))
 
   if (!root) {
-    frames.push({ phase: 'done', activeLine: 2, columns: {}, queue: [], visited: [], current: null, message: 'An empty tree has no vertical columns.' })
+    frames.push({ phase: 'done', activeLine: 2, columns: {}, queue: [], visited: [], current: null, why: 'We do this step and repeat it until the queue is empty. The tree is empty, so there is no root to queue and no column to fill. The result is an empty list.', compare: null, message: 'An empty tree has no vertical columns.' })
     return { input: { tree }, result: [], frames, nodes: layout }
   }
 
   const queue = [[root, 0]]
   layout[root.id].col = 0
   layout[root.id].depth = 0
-  snap({ phase: 'init', activeLine: 3, queue: queueView(queue), message: 'Queue the root at column 0.' })
+  snap({ phase: 'init', activeLine: 3, queue: queueView(queue), why: `We do this step and repeat it until the queue is empty. The root ${root.val} starts the queue at column 0, and every column is empty until a node lands in it.`, message: 'Queue the root at column 0.' })
   while (queue.length) {
     const [node, col] = queue.shift()
     visited.push(node.id)
     ;(columns[col] ??= []).push(node.val)
-    snap({ phase: 'visit', activeLine: 6, queue: queueView(queue), current: node.id, message: `Visit ${node.val} and append it to column ${col}.` })
+    snap({ phase: 'visit', activeLine: 6, queue: queueView(queue), current: node.id,
+      why: `The queue gives the next node in top-to-bottom, left-to-right order: ${node.val}. It sits in column ${col}, so ${node.val} is appended to column ${col}, which now holds ${columns[col].length} value${columns[col].length === 1 ? '' : 's'}.`,
+      message: `Visit ${node.val} and append it to column ${col}.` })
     for (const [child, delta, line] of [[node.left, -1, 7], [node.right, 1, 8]]) {
       if (!child) continue
       layout[child.id].col = col + delta
       layout[child.id].depth = layout[node.id].depth + 1
       queue.push([child, col + delta])
+      const side = delta < 0 ? 'left' : 'right'
       snap({ phase: 'enqueue', activeLine: line, queue: queueView(queue), current: node.id,
+        why: `${node.val} has a ${side} child, ${child.val}. A ${side} child sits one column ${delta < 0 ? 'left' : 'right'} of its parent, so ${child.val} is queued for column ${col + delta}.`,
         message: `Queue ${child.val} for column ${col + delta}.` })
     }
   }
   const keys = Object.keys(columns).map(Number).sort((a, b) => a - b)
   const result = keys.map(col => [...columns[col]])
   snap({ phase: 'done', activeLine: 9, queue: [], current: null,
+    why: `The loop stops here because the queue is empty, so every node has been visited. The columns are now read from column ${keys[0]} to column ${keys.at(-1)}.`,
     message: `Read the columns left to right: ${result.map(values => `[${values.join(', ')}]`).join(', ')}.` })
   return { input: { tree }, result, frames, nodes: layout }
 }

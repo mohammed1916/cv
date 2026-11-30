@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/binary-tree-vertical-order.js';
@@ -24,7 +24,7 @@ const definition = {
 }
 
 function BinaryTreeVerticalOrderTraversalVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BinaryTreeVerticalOrderTraversalScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <BinaryTreeVerticalOrderTraversalScene run={run} step={step} />} />
 }
 
 export default withProblemStory(BinaryTreeVerticalOrderTraversalVisualizer, storyGuide);
