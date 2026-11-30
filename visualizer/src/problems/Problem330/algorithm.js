@@ -44,25 +44,42 @@ export function buildTrace(input) {
     patches,
     covered: miss - 1,
     patchValues: [...patchValues],
+    why: null,
+    compare: null,
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, value: null, message: `miss = 1: nothing is covered yet. Every value through ${n} must become reachable.` })
+  push({ phase: 'init', activeLine: 2, value: null,
+    why: `We do this step and repeat it until miss passes n. Here miss = 1 because nothing is covered yet, so every value from 1 to ${n} still has to become reachable.`,
+    message: `miss = 1: nothing is covered yet. Every value through ${n} must become reachable.` })
   while (miss <= n) {
     if (index < nums.length && nums[index] <= miss) {
       const value = nums[index]
+      const before = miss
       miss += value
       index += 1
-      push({ phase: 'consume', activeLine: 5, value, message: `Use ${value}: it is at most miss. Coverage grows to [1, ${miss - 1}].` })
+      push({ phase: 'consume', activeLine: 5, value,
+        why: `The next sorted number ${value} is at most miss = ${before}, so it can join the covered run without a patch. Coverage grows to [1, ${miss - 1}].`,
+        compare: { left: { label: 'Next number', value }, right: { label: 'miss', value: before }, op: '<=', verdict: 'Fits under miss, so use it.' },
+        message: `Use ${value}: it is at most miss. Coverage grows to [1, ${miss - 1}].` })
     } else {
       const patch = miss
+      const waiting = index < nums.length
       patches += 1
       miss += patch
       patchValues.push(patch)
-      push({ phase: 'patch', activeLine: 7, value: patch, message: `No available number fits under ${patch}. Patch ${patch}; coverage doubles to [1, ${miss - 1}].` })
+      push({ phase: 'patch', activeLine: 7, value: patch,
+        why: waiting
+          ? `The next number ${nums[index]} is larger than miss = ${patch}, so it cannot cover ${patch}. Patch ${patch} instead, which doubles coverage to [1, ${miss - 1}].`
+          : `No numbers are left, so ${patch} must be added as a patch. It doubles coverage to [1, ${miss - 1}].`,
+        compare: waiting ? { left: { label: 'Next number', value: nums[index] }, right: { label: 'miss', value: patch }, op: '>', verdict: 'Too large to fill the gap, so add a patch.' } : null,
+        message: `No available number fits under ${patch}. Patch ${patch}; coverage doubles to [1, ${miss - 1}].` })
     }
   }
-  push({ phase: 'done', activeLine: 8, value: null, message: `${patches} patch${patches === 1 ? '' : 'es'} make every value through ${n} reachable.` })
+  push({ phase: 'done', activeLine: 8, value: null,
+    why: `The loop stops here because miss = ${miss} is greater than n = ${n}, so every value through ${n} is reachable. Patches added: ${patches}.`,
+    compare: { left: { label: 'miss', value: miss }, right: { label: 'n', value: n }, op: '>', verdict: 'Past n, so no more patches are needed.' },
+    message: `${patches} patch${patches === 1 ? '' : 'es'} make every value through ${n} reachable.` })
   return { input, result: patches, frames }
 }
 
