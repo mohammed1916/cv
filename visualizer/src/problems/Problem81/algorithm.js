@@ -69,10 +69,10 @@ export function buildTrace(parsed) {
   emit({ phase: 'init', activeLine: 2, lo, hi, message: `Start with lo = ${lo} and hi = ${hi}. Target = ${target}.` })
 
   while (lo <= hi) {
-    emit({ phase: 'check_loop', activeLine: 3, compare: { left: { label: 'Window low', value: lo }, right: { label: 'Window high', value: hi }, op: '<=', verdict: 'Window is not empty.' }, lo, hi, message: `lo = ${lo} ≤ hi = ${hi}, so the window is not empty.` })
+    emit({ phase: 'check_loop', activeLine: 3, why: `lo = ${lo} and hi = ${hi} still leave at least one value unchecked.`, compare: { left: { label: 'Window low', value: lo }, right: { label: 'Window high', value: hi }, op: '<=', verdict: 'Window is not empty.' }, lo, hi, message: `lo = ${lo} ≤ hi = ${hi}, so the window is not empty.` })
 
     const mid = Math.floor((lo + hi) / 2)
-    emit({ phase: 'calc_mid', activeLine: 4, compare: { left: { label: 'nums[mid]', value: nums[mid] }, right: { label: 'Target', value: target }, op: nums[mid] === target ? '=' : '≠', verdict: nums[mid] === target ? 'Equal, so the target is found.' : 'Not equal, so compare the halves.' }, lo, hi, mid, message: `mid = ⌊(${lo} + ${hi}) / 2⌋ = ${mid}, and nums[mid] = ${nums[mid]}.` })
+    emit({ phase: 'calc_mid', activeLine: 4, why: `The midpoint ${mid} splits the window at ${nums[mid]}, which decides which half can be trusted.`, compare: { left: { label: 'nums[mid]', value: nums[mid] }, right: { label: 'Target', value: target }, op: nums[mid] === target ? '=' : '≠', verdict: nums[mid] === target ? 'Equal, so the target is found.' : 'Not equal, so compare the halves.' }, lo, hi, mid, message: `mid = ⌊(${lo} + ${hi}) / 2⌋ = ${mid}, and nums[mid] = ${nums[mid]}.` })
 
     if (nums[mid] === target) {
       emit({ phase: 'found', activeLine: 5, compare: { left: { label: 'nums[mid]', value: nums[mid] }, right: { label: 'Target', value: target }, op: '=', verdict: 'Equal, so the target is found.' }, lo, hi, mid, result: true, message: `nums[${mid}] = ${nums[mid]} equals the target. Return true.` })
@@ -82,39 +82,39 @@ export function buildTrace(parsed) {
     if (nums[lo] === nums[mid] && nums[mid] === nums[hi]) {
       lo += 1
       hi -= 1
-      emit({ phase: 'handle_duplicates', activeLine: 7, lo, hi, mid, compare: { left: { label: 'nums[lo]', value: nums[lo] }, right: { label: 'nums[mid]', value: nums[mid] }, op: '=', verdict: 'The ends match the middle, so shrink both ends.' },
+      emit({ phase: 'handle_duplicates', activeLine: 7, lo, hi, mid, why: `nums[lo], nums[mid] and nums[hi] are all ${nums[mid]}, so no half can be identified as sorted.`, compare: { left: { label: 'nums[lo]', value: nums[lo] }, right: { label: 'nums[mid]', value: nums[mid] }, op: '=', verdict: 'The ends match the middle, so shrink both ends.' },
         message: `nums[lo] = nums[mid] = nums[hi] = ${nums[mid]}. The ends cannot show which half is sorted, so shrink both ends: lo = ${lo}, hi = ${hi}.` })
       continue
     }
 
     if (nums[lo] <= nums[mid]) {
-      emit({ phase: 'left_sorted', activeLine: 8, lo, hi, mid, sortedHalf: 'left', compare: { left: { label: 'nums[lo]', value: nums[lo] }, right: { label: 'nums[mid]', value: nums[mid] }, op: nums[lo] <= nums[mid] ? '<=' : '>', verdict: nums[lo] <= nums[mid] ? 'Left end is not above the middle, so the left half is sorted.' : 'Left end is above the middle.' },
+      emit({ phase: 'left_sorted', activeLine: 8, lo, hi, mid, sortedHalf: 'left', why: `nums[lo] = ${nums[lo]} is not above nums[mid] = ${nums[mid]}, so the left half is in order.`, compare: { left: { label: 'nums[lo]', value: nums[lo] }, right: { label: 'nums[mid]', value: nums[mid] }, op: nums[lo] <= nums[mid] ? '<=' : '>', verdict: nums[lo] <= nums[mid] ? 'Left end is not above the middle, so the left half is sorted.' : 'Left end is above the middle.' },
         message: `nums[lo] = ${nums[lo]} ≤ nums[mid] = ${nums[mid]}, so the left half [${lo}..${mid}] is sorted.` })
       if (nums[lo] <= target && target < nums[mid]) {
         hi = mid - 1
-        emit({ phase: 'move_hi', activeLine: 9, lo, hi, mid, sortedHalf: 'left', compare: { left: { label: 'Target', value: target }, right: { label: 'nums[mid]', value: nums[mid] }, op: '<', verdict: 'Target is below the middle, so search the left half.' },
+        emit({ phase: 'move_hi', activeLine: 9, lo, hi, mid, sortedHalf: 'left', why: `${nums[lo]} ≤ ${target} < ${nums[mid]} puts the target inside the sorted left half.`, compare: { left: { label: 'Target', value: target }, right: { label: 'nums[mid]', value: nums[mid] }, op: '<', verdict: 'Target is below the middle, so search the left half.' },
           message: `${nums[lo]} ≤ ${target} < ${nums[mid]}, so the target is in the sorted left half. hi = mid − 1 = ${hi}.` })
       } else {
         lo = mid + 1
-        emit({ phase: 'move_lo', activeLine: 9, lo, hi, mid, sortedHalf: 'left', compare: { left: { label: 'Target', value: target }, right: { label: 'nums[mid]', value: nums[mid] }, op: '>=', verdict: 'Target is not in the sorted left half.' },
+        emit({ phase: 'move_lo', activeLine: 9, lo, hi, mid, sortedHalf: 'left', why: `${target} is outside [${nums[lo]}, ${nums[mid]}), so the left half cannot hold it.`, compare: { left: { label: 'Target', value: target }, right: { label: 'nums[mid]', value: nums[mid] }, op: '>=', verdict: 'Target is not in the sorted left half.' },
           message: `The target ${target} is not in the sorted left half. lo = mid + 1 = ${lo}.` })
       }
     } else {
-      emit({ phase: 'right_sorted', activeLine: 10, lo, hi, mid, sortedHalf: 'right', compare: { left: { label: 'nums[lo]', value: nums[lo] }, right: { label: 'nums[mid]', value: nums[mid] }, op: '>', verdict: 'Left end is above the middle, so the right half is sorted.' },
+      emit({ phase: 'right_sorted', activeLine: 10, lo, hi, mid, sortedHalf: 'right', why: `nums[lo] = ${nums[lo]} is above nums[mid] = ${nums[mid]}, so the right half is in order.`, compare: { left: { label: 'nums[lo]', value: nums[lo] }, right: { label: 'nums[mid]', value: nums[mid] }, op: '>', verdict: 'Left end is above the middle, so the right half is sorted.' },
         message: `nums[lo] = ${nums[lo]} > nums[mid] = ${nums[mid]}, so the right half [${mid}..${hi}] is sorted.` })
       if (nums[mid] < target && target <= nums[hi]) {
         lo = mid + 1
-        emit({ phase: 'move_lo', activeLine: 11, lo, hi, mid, sortedHalf: 'right', compare: { left: { label: 'nums[mid]', value: nums[mid] }, right: { label: 'Target', value: target }, op: '<', verdict: 'Target is above the middle, so search the right half.' },
+        emit({ phase: 'move_lo', activeLine: 11, lo, hi, mid, sortedHalf: 'right', why: `${nums[mid]} < ${target} ≤ ${nums[hi]} puts the target inside the sorted right half.`, compare: { left: { label: 'nums[mid]', value: nums[mid] }, right: { label: 'Target', value: target }, op: '<', verdict: 'Target is above the middle, so search the right half.' },
           message: `${nums[mid]} < ${target} ≤ ${nums[hi]}, so the target is in the sorted right half. lo = mid + 1 = ${lo}.` })
       } else {
         hi = mid - 1
-        emit({ phase: 'move_hi', activeLine: 11, lo, hi, mid, sortedHalf: 'right', compare: { left: { label: 'Target', value: target }, right: { label: 'nums[hi]', value: nums[hi] }, op: '>', verdict: 'Target is above the right half, so search the left side.' },
+        emit({ phase: 'move_hi', activeLine: 11, lo, hi, mid, sortedHalf: 'right', why: `${target} is outside (${nums[mid]}, ${nums[hi]}], so the right half cannot hold it.`, compare: { left: { label: 'Target', value: target }, right: { label: 'nums[hi]', value: nums[hi] }, op: '>', verdict: 'Target is above the right half, so search the left side.' },
           message: `The target ${target} is not in the sorted right half. hi = mid − 1 = ${hi}.` })
       }
     }
   }
 
-  emit({ phase: 'not_found', activeLine: 12, lo, hi, mid: -1, result: false, compare: { left: { label: 'Window low', value: lo }, right: { label: 'Window high', value: hi }, op: '>', verdict: 'Window is empty, so the target is absent.' },
+  emit({ phase: 'not_found', activeLine: 12, lo, hi, mid: -1, result: false, why: `lo = ${lo} has passed hi = ${hi}, so no window remains to hold ${target}.`, compare: { left: { label: 'Window low', value: lo }, right: { label: 'Window high', value: hi }, op: '>', verdict: 'Window is empty, so the target is absent.' },
     message: `lo = ${lo} > hi = ${hi}, so the target ${target} is absent. Return false.` })
   return { input: parsed, result: false, frames }
 }
