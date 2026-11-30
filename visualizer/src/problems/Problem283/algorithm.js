@@ -46,21 +46,28 @@ export function buildTrace(parsed) {
   const arr = [...parsed]
   const frames = []
   let k = 0
-  const push = fields => frames.push({ i: -1, k, arr: [...arr], ...fields })
+  const push = fields => frames.push({ i: -1, k, arr: [...arr], why: null, compare: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: 'k = 0: the next non-zero value goes to position 0.' })
+  push({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it until i has read every position. Each non-zero value is moved forward to the write pointer k, so zeroes end up at the tail. Here k starts at 0, so the first non-zero value will land at position 0.', message: 'k = 0: the next non-zero value goes to position 0.' })
   for (let i = 0; i < arr.length; i++) {
     if (arr[i] === 0) {
-      push({ phase: 'skip', activeLine: 4, i, message: `i=${i}: nums[${i}] = 0, so skip it.` })
+      push({ phase: 'skip', activeLine: 4, i, why: `i=${i} reads nums[${i}] = 0. The check "nums[i] ≠ 0" fails, so this zero stays where it is and k does not move.`,
+        compare: { left: { label: `nums[${i}]`, value: arr[i] }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Equal to zero, so skip it.' }, message: `i=${i}: nums[${i}] = 0, so skip it.` })
       continue
     }
-    push({ phase: 'scan', activeLine: 4, i, message: `i=${i}: nums[${i}] = ${arr[i]} is non-zero, so move it to k=${k}.` })
+    push({ phase: 'scan', activeLine: 4, i, why: `i=${i} reads nums[${i}] = ${arr[i]}. The check "nums[i] ≠ 0" passes, so this value must move to the write slot k=${k}.`,
+      compare: { left: { label: `nums[${i}]`, value: arr[i] }, right: { label: 'Zero', value: 0 }, op: '≠', verdict: 'Not zero, so it moves forward.' }, message: `i=${i}: nums[${i}] = ${arr[i]} is non-zero, so move it to k=${k}.` })
     ;[arr[k], arr[i]] = [arr[i], arr[k]]
-    push({ phase: 'swap', activeLine: 5, i, message: k === i ? `Swap nums[${k}] with itself: no change.` : `Swap nums[${k}] and nums[${i}].` })
+    push({ phase: 'swap', activeLine: 5, i, why: k === i
+      ? `k and i are both ${i}, so swapping nums[${k}] with itself changes nothing. The value is already in its final slot.`
+      : `Swapping nums[${k}] and nums[${i}] puts the non-zero value at the write slot and moves the zero back to position ${i}.`,
+      compare: { left: { label: 'k', value: k }, right: { label: 'i', value: i }, op: k === i ? '=' : '≠', verdict: k === i ? 'The same slot, so the swap is a no-op.' : 'Different slots, so the swap moves a zero back.' },
+      message: k === i ? `Swap nums[${k}] with itself: no change.` : `Swap nums[${k}] and nums[${i}].` })
     k++
-    push({ phase: 'advance', activeLine: 6, i, message: `k is now ${k}.` })
+    push({ phase: 'advance', activeLine: 6, i, why: `The slot at k now holds a non-zero value, so the write pointer moves forward to k=${k}. The next non-zero value will go there.`, message: `k is now ${k}.` })
   }
-  push({ phase: 'done', activeLine: 7, i: -1, message: `Done: [${arr.join(', ')}].` })
+  push({ phase: 'done', activeLine: 7, i: -1, why: `The loop stops here because i has passed every index from 0 to ${arr.length - 1}. Every non-zero value sits before k=${k}, and every zero sits after it.`,
+    message: `Done: [${arr.join(', ')}].` })
   return { input: parsed, result: [...arr], frames }
 }
 
