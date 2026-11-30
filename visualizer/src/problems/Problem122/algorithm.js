@@ -237,8 +237,27 @@ const withMessages = frames => frames.map(frame => {
         verdict: frame.currentPrice > frame.prevPrice ? "Higher, so the rise is captured." : "Not higher, so nothing is captured.",
       }
     : null
-  return { ...frame, message: frame.message ?? frame.explanation ?? "", why: WHY[frame.phase] ?? null, compare }
+  return { ...frame, message: frame.message ?? frame.explanation ?? "", why: whyFor(frame), compare }
 })
+
+// One sentence per frame, built from that frame's own prices, days and running profit.
+function whyFor(frame) {
+  const { phase, currentDay, prevDay, currentPrice, prevPrice, diff, profit, transactions } = frame
+  if (phase === "compare") {
+    return diff > 0
+      ? `Day ${currentDay} ($${currentPrice}) is above day ${prevDay} ($${prevPrice}), so the $${diff} rise can be captured.`
+      : `Day ${currentDay} ($${currentPrice}) is not above day ${prevDay} ($${prevPrice}), so nothing is captured here.`
+  }
+  if (phase === "update") {
+    return `Buy at $${prevPrice} on day ${prevDay} and sell at $${currentPrice} on day ${currentDay}: running profit is now $${profit}.`
+  }
+  if (phase === "done") {
+    if (currentPrice !== null) return "Only one price exists, so no buy and sell pair is possible."
+    if (String(frame.message).startsWith("Empty")) return "There are no prices, so the total profit is $0."
+    return `Every adjacent pair is checked; the final profit of $${profit} from ${transactions.length} trade(s) is complete.`
+  }
+  return WHY[phase] ?? null
+}
 
 // Accepts {"prices": [...]} JSON (the registry values shape) and returns validated prices.
 export function parseInput(text) {
