@@ -77,7 +77,8 @@ export function buildTrace(input) {
   const snapshot = fields => ({ nums1: [...nums1], nums2: [...nums2], k, best: [...best], ...fields })
 
   frames.push(snapshot({ phase: 'init', activeLine: 2, take1: null, take2: null, chosen1: [], chosen2: [], candidate: null, sources: [],
-    replacesBest: false, message: `Build the largest ${k}-digit sequence by trying every valid split.` }))
+    replacesBest: false, why: 'Each split of k digits between the two arrays gives a different candidate, so every valid split must be tried.',
+    message: `Build the largest ${k}-digit sequence by trying every valid split.` }))
 
   const start = Math.max(0, k - nums2.length)
   const end = Math.min(k, nums1.length)
@@ -86,21 +87,28 @@ export function buildTrace(input) {
     const chosen1 = pickMax(nums1, take1)
     const chosen2 = pickMax(nums2, take2)
     frames.push(snapshot({ phase: 'choose', activeLine: 4, take1, take2, chosen1: [...chosen1], chosen2: [...chosen2], candidate: null, sources: [],
-      replacesBest: false, message: `Split ${take1} from nums1 and ${take2} from nums2. Each side keeps its largest subsequence (monotonic stack).` }))
+      replacesBest: false, why: `With ${take1} digits from nums1 and ${take2} from nums2, the largest sequence on each side is found first, and the stack keeps the larger digits earlier.`,
+      message: `Split ${take1} from nums1 and ${take2} from nums2. Each side keeps its largest subsequence (monotonic stack).` }))
 
     const { merged, sources } = mergeWithSources(chosen1, chosen2)
     frames.push(snapshot({ phase: 'merge', activeLine: 6, take1, take2, chosen1: [...chosen1], chosen2: [...chosen2], candidate: [...merged],
-      sources: [...sources], replacesBest: false, message: `Merge the picks: candidate ${merged.join('')}.` }))
+      sources: [...sources], replacesBest: false,
+      why: `The two picks keep their own digit order. The merge takes each next digit from the side whose remaining digits are larger, so the result stays as large as possible.`,
+      message: `Merge the picks: candidate ${merged.join('')}.` }))
 
-    const replacesBest = best.length === 0 || merged.join('') > best.join('')
+    const previousBest = best.join('')
+    const candidateText = merged.join('')
+    const replacesBest = best.length === 0 || candidateText > previousBest
     if (replacesBest) best = [...merged]
     frames.push(snapshot({ phase: 'compare', activeLine: 7, take1, take2, chosen1: [...chosen1], chosen2: [...chosen2], candidate: [...merged],
       sources: [...sources], replacesBest,
+      compare: { left: { label: 'candidate', value: candidateText }, right: { label: 'best', value: previousBest || 'empty' }, op: '>', verdict: replacesBest ? 'candidate wins' : 'best stays' },
+      why: replacesBest ? `The candidate ${candidateText} is larger than the best ${previousBest || 'empty'} (or there was no best yet), so it is kept.` : `The candidate ${candidateText} is not larger than the best ${previousBest}, so the best stays.`,
       message: replacesBest ? `Candidate ${merged.join('')} is larger, so it becomes the best answer.` : `Best ${best.join('')} stays larger than candidate ${merged.join('')}.` }))
   }
 
   frames.push(snapshot({ phase: 'done', activeLine: 8, take1: null, take2: null, chosen1: [], chosen2: [], candidate: null, sources: [],
-    replacesBest: false, message: `All splits are checked. The maximum number is ${best.join('') || 'empty'}.` }))
+    replacesBest: false, why: 'Every valid split has been compared, so the largest candidate found is the answer.', message: `All splits are checked. The maximum number is ${best.join('') || 'empty'}.` }))
   return { input, result: [...best], frames }
 }
 
