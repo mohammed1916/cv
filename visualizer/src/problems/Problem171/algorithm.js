@@ -23,31 +23,31 @@ export function parseInput(text) {
 export function buildTrace(title) {
   const frames = []
   let result = 0
-  // One plain reason per phase; compare is set only on the letter-value frames.
-  const WHY = {
-    start: 'The column number starts at zero, before any letter has been read.',
-    read: 'Each letter is a base-26 digit, so the title is read from left to right.',
-    value: "Each letter's alphabet position is its digit value, counting A as 1.",
-    update: 'Shifting the running result by 26 makes room for the new letter digit.',
-    done: 'All letters are read, so the running result is the column number.',
-  }
-  const frame = (phase, activeLine, message, extra = {}) => frames.push({
-    why: WHY[phase], compare: null,
+  const frame = (phase, activeLine, message, why, extra = {}) => frames.push({
+    why, compare: null,
     phase, activeLine, message, title,
     index: null, letter: null, value: null, before: result, result, ...extra,
   })
 
-  frame('start', 2, `Start with result 0 for "${title}".`)
+  frame('start', 2, `Start with result 0 for "${title}".`,
+    `The running result starts at 0, before any of the ${title.length} letters of "${title}" is read.`)
   for (let index = 0; index < title.length; index++) {
     const letter = title[index]
-    frame('read', 3, `Read letter ${index + 1} of ${title.length}: '${letter}'.`, { index, letter })
+    frame('read', 3, `Read letter ${index + 1} of ${title.length}: '${letter}'.`,
+      `The loop continues because letter ${index + 1} of ${title.length} ('${letter}') is still unread, so it is read next.`,
+      { index, letter })
     const value = letter.charCodeAt(0) - 'A'.charCodeAt(0) + 1
-    frame('value', 4, `'${letter}' is position ${value} in the alphabet.`, { index, letter, value, compare: { left: { label: 'letter code', value: letter.charCodeAt(0) }, right: { label: 'code of A', value: 'A'.charCodeAt(0) }, op: '>=', verdict: 'At or after A, so the position is at least 1.' } })
+    frame('value', 4, `'${letter}' is position ${value} in the alphabet.`,
+      `'${letter}' has code ${letter.charCodeAt(0)}, which is at or after the code of A, so its digit value is ${value}.`,
+      { index, letter, value, compare: { left: { label: 'letter code', value: letter.charCodeAt(0) }, right: { label: 'code of A', value: 'A'.charCodeAt(0) }, op: '>=', verdict: `At or after A, so the position is ${value}.` } })
     const before = result
     result = result * 26 + value
-    frame('update', 5, `${before} × 26 + ${value} = ${result}.`, { index, letter, value, before })
+    frame('update', 5, `${before} × 26 + ${value} = ${result}.`,
+      `Shift the running result ${before} up one place (× 26) to make room for digit ${value}, then add ${value}.`,
+      { index, letter, value, before })
   }
-  frame('done', 6, `Done. "${title}" is column ${result}.`)
+  frame('done', 6, `Done. "${title}" is column ${result}.`,
+    `The loop stops here because all ${title.length} letters have been read, so ${result} is the column number.`)
   return { input: title, result, frames }
 }
 
