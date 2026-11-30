@@ -27,6 +27,23 @@ export function parseInput(text) {
   return { nums: parsed.nums, a: parsed.a, b: parsed.b, c: parsed.c }
 }
 
+// Narration: each frame's `why` is built from that frame's own values. The first frame opens with the idea line.
+const WHY = {
+  init: f => `We do this step and repeat it until the two ends meet. The parabola is extreme at its ends, so we fill the output from the outside in, from the ${f.a >= 0 ? 'back' : 'front'} because a = ${f.a}.`,
+  transform: f => `We transform both ends and compare them: the left end gives ${f.lv} and the right end gives ${f.rv}. The one that wins this comparison goes into the current slot.`,
+  merge: f => `Slot ${f.pos} is filled from the ${f.a >= 0 ? 'back' : 'front'}. ${f.picked === 'left' ? 'The left end' : 'The right end'} holds the value that belongs there, so its pointer moves inward.`,
+  done: f => `The loop stops here because the two pointers have crossed and every slot is filled. The sorted output is [${f.result.join(', ')}].`,
+}
+// Merge frames carry the comparison of the two transformed ends, read from the frame's own values.
+const explain = frame => {
+  const why = (WHY[frame.phase] ?? (() => frame.message))(frame)
+  if (frame.phase !== 'merge') return { ...frame, why }
+  const up = frame.a >= 0
+  const op = up ? (frame.lv >= frame.rv ? '>=' : '<') : (frame.lv <= frame.rv ? '<=' : '>')
+  return { ...frame, why, compare: { left: { label: 'Left end f(x)', value: frame.lv }, right: { label: 'Right end f(x)', value: frame.rv }, op,
+    verdict: frame.picked === 'left' ? 'The left end wins, so its pointer moves inward.' : 'The right end wins, so its pointer moves inward.' } }
+}
+
 export function buildTrace({ nums, a, b, c }) {
   const frames = []
   const f = x => a * x * x + b * x + c
@@ -37,14 +54,15 @@ export function buildTrace({ nums, a, b, c }) {
   let right = n - 1
   let pos = a >= 0 ? n - 1 : 0
   const step = a >= 0 ? -1 : 1
-  const push = fields => frames.push({
+  const push = fields => frames.push(explain({
     transformed: [...transformed],
     result: [...result],
     left,
     right,
     pos,
+    a,
     ...fields,
-  })
+  }))
 
   push({ phase: 'init', activeLine: 3, lv: null, rv: null, picked: null,
     message: `Fill from the ${a >= 0 ? 'back' : 'front'} because a = ${a} ${a >= 0 ? '≥' : '<'} 0.` })
