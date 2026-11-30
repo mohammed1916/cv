@@ -32,11 +32,11 @@ export function buildTrace({ word1, word2 }) {
 
   for (let i = 0; i <= m; i++) {
     dp[i][0] = i
-    push({ phase: 'base', i, j: 0, activeLine: 4, neighbors: null, why: 'An empty word2 prefix needs one deletion for each character of word1.', compare: null, message: `Prefix of word1 length ${i} becomes "" with ${i} deletion${i === 1 ? '' : 's'}.` })
+    push({ phase: 'base', i, j: 0, activeLine: 4, neighbors: null, why: `The first ${i} character${i === 1 ? '' : 's'} of word1 have no partner in the empty word2, so each one is deleted.`, compare: null, message: `Prefix of word1 length ${i} becomes "" with ${i} deletion${i === 1 ? '' : 's'}.` })
   }
   for (let j = 0; j <= n; j++) {
     dp[0][j] = j
-    push({ phase: 'base', i: 0, j, activeLine: 5, neighbors: null, why: 'An empty word1 prefix needs one insertion for each character of word2.', compare: null, message: `"" becomes prefix of word2 length ${j} with ${j} insertion${j === 1 ? '' : 's'}.` })
+    push({ phase: 'base', i: 0, j, activeLine: 5, neighbors: null, why: `The first ${j} character${j === 1 ? '' : 's'} of word2 have no partner in the empty word1, so each one is inserted.`, compare: null, message: `"" becomes prefix of word2 length ${j} with ${j} insertion${j === 1 ? '' : 's'}.` })
   }
 
   for (let i = 1; i <= m; i++) {
@@ -50,7 +50,7 @@ export function buildTrace({ word1, word2 }) {
       } else {
         const neighbors = { delete: dp[i - 1][j], insert: dp[i][j - 1], replace: dp[i - 1][j - 1] }
         dp[i][j] = 1 + Math.min(neighbors.delete, neighbors.insert, neighbors.replace)
-        push({ phase: 'mismatch', i, j, activeLine: 9, neighbors, why: 'Different last characters cost one operation, plus the cheapest of the three neighbours.', compare: { left: { label: `word1[${i - 1}]`, value: a }, right: { label: `word2[${j - 1}]`, value: b }, op: '!==', verdict: 'Different, so pay one operation and take the cheapest neighbour.' },
+        push({ phase: 'mismatch', i, j, activeLine: 9, neighbors, why: `'${a}' and '${b}' differ, so one edit is needed; the cheapest neighbour is ${Math.min(neighbors.delete, neighbors.insert, neighbors.replace)}.`, compare: { left: { label: `word1[${i - 1}]`, value: a }, right: { label: `word2[${j - 1}]`, value: b }, op: '!==', verdict: 'Different, so pay one operation and take the cheapest neighbour.' },
           message: `'${a}' ≠ '${b}': 1 + min(delete ${neighbors.delete}, insert ${neighbors.insert}, replace ${neighbors.replace}) = ${dp[i][j]}.` })
       }
     }
