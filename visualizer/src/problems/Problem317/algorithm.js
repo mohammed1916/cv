@@ -33,12 +33,12 @@ export function buildTrace({ grid }) {
   const frames = []
   const push = fields => frames.push({ ...fields, grid, total: total.map(row => [...row]), reach: reach.map(row => [...row]), building: fields.building ?? null, cell: fields.cell ?? null, best: fields.best ?? null, bestCell: fields.bestCell ?? null })
 
-  push({ phase: 'init', activeLine: 2, message: `There are ${buildings.length} building(s). Each one will run its own BFS.` })
+  push({ phase: 'init', activeLine: 2, why: `We do this step and repeat it for each building until every building has walked the grid. There are ${buildings.length} building(s), and each one adds its distances to the empty cells it can reach.`, compare: null, message: `There are ${buildings.length} building(s). Each one will run its own BFS.` })
 
   for (const [br, bc] of buildings) {
     const queue = [[br, bc, 0]]
     const seen = new Set([`${br},${bc}`])
-    push({ phase: 'start', activeLine: 4, building: [br, bc], message: `Start BFS from building (${br}, ${bc}).` })
+    push({ phase: 'start', activeLine: 4, building: [br, bc], why: `Building (${br}, ${bc}) starts its own walk at distance 0. Every empty cell it reaches gets a distance measured from this building only.`, compare: null, message: `Start BFS from building (${br}, ${bc}).` })
     for (let head = 0; head < queue.length; head += 1) {
       const [r, c, d] = queue[head]
       for (const [nr, nc] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) {
@@ -47,7 +47,7 @@ export function buildTrace({ grid }) {
         queue.push([nr, nc, d + 1])
         total[nr][nc] += d + 1
         reach[nr][nc] += 1
-        push({ phase: 'reach', activeLine: 8, building: [br, bc], cell: [nr, nc], message: `Reach empty cell (${nr}, ${nc}) in ${d + 1} step(s); its total is now ${total[nr][nc]}.` })
+        push({ phase: 'reach', activeLine: 8, building: [br, bc], cell: [nr, nc], why: `The empty cell (${nr}, ${nc}) is reached for the first time from building (${br}, ${bc}) after ${d + 1} step(s). Its total gains ${d + 1}, and one more building now reaches it.`, compare: null, message: `Reach empty cell (${nr}, ${nc}) in ${d + 1} step(s); its total is now ${total[nr][nc]}.` })
       }
     }
   }
@@ -62,9 +62,12 @@ export function buildTrace({ grid }) {
       }
     }
   }
-  push({ phase: 'best', activeLine: 9, cell: bestCell, best, bestCell, message: bestCell ? `Best meeting cell (${bestCell.join(', ')}) has total ${best}.` : 'No empty cell is reached by every building.' })
+  const bestCompare = bestCell
+    ? { left: { label: 'Buildings reaching it', value: reach[bestCell[0]][bestCell[1]] }, right: { label: 'Total buildings', value: buildings.length }, op: '=', verdict: 'Every building reaches this cell, so it is a candidate. The smallest total wins.' }
+    : null
+  push({ phase: 'best', activeLine: 9, cell: bestCell, best, bestCell, why: bestCell ? `Only cells reached by every building qualify. (${bestCell.join(', ')}) qualifies with total ${best}, and no other qualifying cell has a smaller total.` : 'No empty cell is reached by all buildings, so there is no valid meeting cell.', compare: bestCompare, message: bestCell ? `Best meeting cell (${bestCell.join(', ')}) has total ${best}.` : 'No empty cell is reached by every building.' })
   const result = best === null ? -1 : best
-  push({ phase: 'done', activeLine: 10, best: result, bestCell, message: `Result: ${result}.` })
+  push({ phase: 'done', activeLine: 10, best: result, bestCell, why: `The loop stops here because every building has finished its walk and every cell has been checked. The result is ${result}.`, compare: null, message: `Result: ${result}.` })
   return { input: { grid }, result, frames }
 }
 
