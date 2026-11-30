@@ -78,15 +78,15 @@ export function buildTrace({ s: originalS, t: originalT }) {
   frames.push({ phase: 'scan', activeLine: 4, why: 'Scan from the front, because the first difference shows where the one edit must go.', message: 'Start scanning at index 0.', ...snap({ swapped, i }) })
   while (i < s.length && s[i] === t[i]) {
     i++
-    frames.push({ phase: 'scan', activeLine: 6, why: 'Matching characters need no edit, so the scan moves forward.', compare: { left: { label: `s[${i - 1}]`, value: s[i - 1] }, right: { label: `t[${i - 1}]`, value: t[i - 1] }, op: '=', verdict: 'Equal, so keep scanning.' }, message: `Index ${i - 1} matches ("${s[i - 1]}"), so keep scanning.`, ...snap({ swapped, i }) })
+    frames.push({ phase: 'scan', activeLine: 6, why: `s[${i - 1}] and t[${i - 1}] are both "${s[i - 1]}", so no edit is needed at this index and the scan moves forward.`, compare: { left: { label: `s[${i - 1}]`, value: s[i - 1] }, right: { label: `t[${i - 1}]`, value: t[i - 1] }, op: '=', verdict: 'Equal, so keep scanning.' }, message: `Index ${i - 1} matches ("${s[i - 1]}"), so keep scanning.`, ...snap({ swapped, i }) })
   }
   if (i === s.length) {
     const result = t.length === s.length + 1
-    frames.push({ phase: 'tail', activeLine: 7, why: 's is fully matched, so the only possible edit is one extra character at the end of t.', compare: { left: { label: '|t|', value: t.length }, right: { label: '|s| + 1', value: s.length + 1 }, op: result ? '=' : '≠', verdict: result ? 'Exactly one extra character.' : 'The length gap is not one.' }, message: `s is a prefix of t. One extra character in t is needed: ${result ? 'it has exactly one.' : 'the length gap is not exactly one.'}`, ...snap({ swapped, i }) })
+    frames.push({ phase: 'tail', activeLine: 7, why: 'The loop stops at the end of s: every character of s matched, so the only possible edit left is one extra character at the end of t.', compare: { left: { label: '|t|', value: t.length }, right: { label: '|s| + 1', value: s.length + 1 }, op: result ? '=' : '≠', verdict: result ? 'Exactly one extra character.' : 'The length gap is not one.' }, message: `s is a prefix of t. One extra character in t is needed: ${result ? 'it has exactly one.' : 'the length gap is not exactly one.'}`, ...snap({ swapped, i }) })
     frames.push({ phase: 'done', activeLine: 7, why: 'The prefix check decides the answer, so the function returns it.', message: `Answer: ${result}.`, ...snap({ swapped, i, result }) })
     return { input: { s: originalS, t: originalT }, result, frames }
   }
-  frames.push({ phase: 'mismatch', activeLine: 5, why: 'The first differing index is the only place an edit can fix the strings.', compare: { left: { label: `s[${i}]`, value: s[i] }, right: { label: `t[${i}]`, value: t[i] }, op: '≠', verdict: 'Different, so the one edit goes here.' }, message: `Index ${i} differs: "${s[i]}" against "${t[i]}". The one edit must happen here.`, ...snap({ swapped, i, mismatch: i }) })
+  frames.push({ phase: 'mismatch', activeLine: 5, why: `The loop stops here because s[${i}] and t[${i}] differ, so the one allowed edit must fix index ${i}.`, compare: { left: { label: `s[${i}]`, value: s[i] }, right: { label: `t[${i}]`, value: t[i] }, op: '≠', verdict: 'Different, so the one edit goes here.' }, message: `Index ${i} differs: "${s[i]}" against "${t[i]}". The one edit must happen here.`, ...snap({ swapped, i, mismatch: i }) })
   let result
   let activeLine
   let message
