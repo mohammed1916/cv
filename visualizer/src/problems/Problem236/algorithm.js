@@ -47,44 +47,58 @@ export function buildTrace({ root, p, q }) {
   const frames = []
   const found = []
   const snap = fields => frames.push({
-    found: [...found], current: null, leftResult: null, rightResult: null, returned: null, lca: null,
+    found: [...found], current: null, leftResult: null, rightResult: null, returned: null, lca: null, why: null, compare: null,
     result: null, pVal: p, qVal: q, ...fields,
   })
 
   function search(index) {
     if (index >= root.length || root[index] === null) {
-      snap({ phase: 'empty', activeLine: 2, current: index, returned: null, message: `Position ${index} is empty: return null.` })
+      snap({ phase: 'empty', activeLine: 2, current: index, returned: null,
+        why: `Position ${index} is past the array or holds no node, so there is nothing to search here. Return null to the parent, which means nothing was found on this side.`,
+        message: `Position ${index} is empty: return null.` })
       return null
     }
     const value = root[index]
     if (value === p || value === q) {
       found.push(value)
       snap({ phase: 'found-target', activeLine: 3, current: index, returned: index,
+        why: `${value} is a target, so return it at once. If the other target sits below it, the parent still receives this node as its answer.`,
+        compare: { left: { label: 'Node value', value }, right: { label: value === p ? 'p' : 'q', value: value === p ? p : q }, op: '=', verdict: 'They match, so this node is one of the targets.' },
         message: `${value} is ${value === p ? 'p' : 'q'}: return it without searching below.` })
       return index
     }
-    snap({ phase: 'recurse-left', activeLine: 4, current: index, message: `Node ${value}: search its left subtree.` })
+    snap({ phase: 'recurse-left', activeLine: 4, current: index,
+      why: `Node ${value} is not a target, so the answer could still be in its left subtree. Search the left child at position ${2 * index + 1} first.`,
+      message: `Node ${value}: search its left subtree.` })
     const left = search(2 * index + 1)
     const leftValue = left === null ? null : root[left]
     snap({ phase: 'recurse-right', activeLine: 5, current: index, leftResult: leftValue,
+      why: `The left search returned ${leftValue ?? 'null'}. Node ${value} still needs its right subtree, so search the right child at position ${2 * index + 2}.`,
       message: `Left subtree returned ${leftValue ?? 'null'}. Now search the right subtree of ${value}.` })
     const right = search(2 * index + 2)
     const rightValue = right === null ? null : root[right]
     if (left !== null && right !== null) {
       snap({ phase: 'lca-found', activeLine: 6, current: index, lca: index, returned: index, leftResult: leftValue, rightResult: rightValue,
+        why: `Both sides returned a node, so ${value} is the split point. The search stops here and does not look higher.`,
+        compare: { left: { label: 'Left result', value: leftValue }, right: { label: 'Null', value: 'null' }, op: '≠', verdict: 'Neither side is null, so this node is the lowest common ancestor.' },
         message: `Both sides returned a target (${leftValue} and ${rightValue}): ${value} is the lowest common ancestor.` })
       return index
     }
     const returned = left ?? right
     snap({ phase: 'pass-up', activeLine: 7, current: index, returned, leftResult: leftValue, rightResult: rightValue,
+      why: `Backtrack: ${returned === null ? 'neither side found a target, so this branch returns null.' : `only one side returned ${root[returned]}, so ${root[returned]} moves up unchanged.`}`,
       message: `Only one side returned a result (${returned === null ? 'null' : root[returned]}), so pass it up.` })
     return returned
   }
 
-  snap({ phase: 'start', activeLine: 1, current: 0, message: `Start the search at the root (${root[0]}) for ${p} and ${q}.` })
+  snap({ phase: 'start', activeLine: 1, current: 0,
+    why: `We do this step and repeat it on each child until the root returns the lowest common ancestor. The root holds ${root[0]}, so the search begins there.`,
+    message: `Start the search at the root (${root[0]}) for ${p} and ${q}.` })
   const answer = search(0)
   if (answer === null) throw new Error('Neither target was found; the input should have been rejected earlier.')
-  snap({ phase: 'done', activeLine: 7, current: answer, lca: answer, returned: answer, result: root[answer], message: `Return ${root[answer]}.` })
+  snap({ phase: 'done', activeLine: 7, current: answer, lca: answer, returned: answer, result: root[answer],
+    why: `The search stops here because the root has returned, so every branch has been checked. The lowest common ancestor is ${root[answer]}.`,
+    message: `Return ${root[answer]}.` })
   return { input: { root: [...root], p, q }, result: root[answer], frames }
 }
 
