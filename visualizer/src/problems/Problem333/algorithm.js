@@ -65,7 +65,7 @@ export function buildTrace(input) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: 'best = 0. Start the postorder walk; each subtree reports (isBST, min, max, size).' })
+  push({ phase: 'init', activeLine: 2, why: 'We check each node after its children and repeat until every node has been checked. best starts at zero and grows whenever a valid subtree is larger.', compare: null, message: 'best = 0. Start the postorder walk; each subtree reports (isBST, min, max, size).' })
 
   // Returns (isBST, min, max, size) for the subtree at node. An empty subtree is a BST of size 0.
   function postorder(node) {
@@ -74,6 +74,8 @@ export function buildTrace(input) {
     const right = postorder(node.right)
     const isBinarySearchTree = left.isBST && right.isBST && left.max < node.val && node.val < right.min
     push({ phase: 'visit', activeLine: 7, current: node.id, left, right,
+      why: `Node ${node.val} waits for its children. Its test is left.max < ${node.val} < right.min, with both sides BSTs.`,
+      compare: { left: { label: 'Left max', value: fmt(left.max) }, right: { label: 'Node value', value: node.val }, op: left.max < node.val ? '<' : '>=', verdict: left.max < node.val ? 'The left side passes this half.' : 'The left side fails this half.' },
       message: `Node ${node.val}: children reported. Check ${fmt(left.max)} < ${node.val} < ${fmt(right.min)} with both children BSTs.` })
     if (isBinarySearchTree) {
       const size = left.size + right.size + 1
@@ -81,18 +83,22 @@ export function buildTrace(input) {
       const result = { isBST: true, min: Math.min(left.min, node.val), max: Math.max(right.max, node.val), size }
       computed[node.id] = { isBST: true, size, min: result.min, max: result.max }
       push({ phase: 'valid', activeLine: 9, current: node.id, left, right,
+        why: `Both sides are BSTs and the value fits between them, so this subtree of size ${size} is a BST. best may grow.`,
+        compare: { left: { label: 'Subtree size', value: size }, right: { label: 'Best so far', value: best }, op: '<=', verdict: `${size} is at most ${best}, so best = ${best}.` },
         message: `Node ${node.val} roots a BST of size ${size}. best = ${best}.` })
       return result
     }
     const size = Math.max(left.size, right.size)
     computed[node.id] = { isBST: false, size }
     push({ phase: 'invalid', activeLine: 11, current: node.id, left, right,
+      why: `Node ${node.val} breaks the BST rule, so its subtree is not counted. The largest BST below it has size ${size}, and that is passed up.`,
+      compare: { left: { label: 'Largest BST below', value: size }, right: { label: 'Best so far', value: best }, op: '<=', verdict: 'This subtree is not a BST, so only the best below it counts.' },
       message: `Node ${node.val} is not a BST root. The largest BST below it has size ${size}.` })
     return { isBST: false, min: -Infinity, max: Infinity, size }
   }
 
   postorder(root)
-  push({ phase: 'done', activeLine: 13, current: null, message: `Done. The largest BST subtree has size ${best}.` })
+  push({ phase: 'done', activeLine: 13, current: null, why: 'Every node has been checked, so best holds the largest BST size found.', compare: null, message: `Done. The largest BST subtree has size ${best}.` })
   return { input, result: best, frames }
 }
 
