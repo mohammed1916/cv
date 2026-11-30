@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import SurroundedStory from "./SurroundedStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -22,6 +22,7 @@ const definition = {
   url: "https://leetcode.com/problems/surrounded-regions/",
   complexity: "O(R*C) time and space for an R by C board. The visualization caps the board at 20 by 20.",
   question: "Flip every region of O letters that is not connected to the border.",
+  intuition: "Cells connected to the border cannot be enclosed, so mark them safe first. Whatever O remains unmarked is surrounded.",
   approaches: [
     { name: "Border flood fill", intuition: "Mark regions connected to the border as safe, then flip the remaining O cells.", time: "O(R x C)", space: "O(R x C)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 
 export default function SurroundedRegionsVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <SurroundedStory story={run} step={step} />
