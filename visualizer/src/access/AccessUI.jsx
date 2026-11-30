@@ -6,6 +6,22 @@ import { PLANS, PRICES, FREE_MEDIUM, BETA_FREE_ACCESS, planFor, formatPrice, def
 import { VenomButton } from '../components/ui/venom-button';
 import './access.css';
 import './PlansToggle.css';
+import { AnimatePresence, motion } from 'framer-motion';
+
+// Arrow keys move between tabs in a tablist (Left/Right, Home/End), and the chosen tab gets focus.
+function tabKeyNav(event, keys, current, choose) {
+  const i = keys.indexOf(current);
+  let next = null;
+  if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = keys[(i + 1) % keys.length];
+  else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = keys[(i - 1 + keys.length) % keys.length];
+  else if (event.key === 'Home') next = keys[0];
+  else if (event.key === 'End') next = keys[keys.length - 1];
+  if (next == null) return;
+  event.preventDefault();
+  choose(next);
+  const tabs = event.currentTarget.querySelectorAll('[role="tab"]');
+  tabs[keys.indexOf(next)]?.focus();
+}
 
 // Amounts are stored in paise; the saving is 12 monthly payments minus one annual payment.
 const CYCLES = {
@@ -33,7 +49,7 @@ export function AccessDialog({ title, onClose, children, glass = false }) {
 export function GoogleSignIn({ access }) {
   return <div className="access-signin">
     <button className="glass-signin-button" disabled={access.busy || !access.ready} onClick={access.login}>
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4ZM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 .9-3.4.9-2.6 0-4.8-1.7-5.6-4H3.1v2.6A10 10 0 0 0 12 22ZM6.4 14a6 6 0 0 1 0-4V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14ZM12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8A9.5 9.5 0 0 0 12 2a10 10 0 0 0-8.9 5.4L6.4 10C7.2 7.7 9.4 6 12 6Z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.4-.2-2.1H12v4h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4ZM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 .9-3.4.9-2.6 0-4.8-1.7-5.6-4H3.1v2.6A10 10 0 0 0 12 22ZM6.4 14a6 6 0 0 1 0-4V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14ZM12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8A9.5 9.5 0 0 0 12 2a10 10 0 0 0-8.9 5.4L6.4 10C7.2 7.7 9.4 6 12 6Z" /></svg>
       <span>{access.busy ? 'Signing in…' : !access.ready ? 'Checking sign-in…' : 'Continue with Google'}</span>
       <span aria-hidden="true">↗</span>
     </button>
@@ -136,116 +152,562 @@ const PLAN_CHECK = <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24
 const PLAN_CROSS = <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="plan-cross" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>;
 
 
+
+
+
+function RollingDigit({ digit }) {
+  const [shownDigit, setShownDigit] = useState(digit);
+
+  useEffect(() => {
+    setShownDigit(digit);
+  }, [digit]);
+
+  return (
+    <span className="plans-digit-window" aria-hidden="true">
+      <motion.span
+        className="plans-digit-reel"
+        initial={false}
+        animate={{ y: `-${shownDigit * 1.2}em` }}
+        transition={{
+          type: 'spring',
+          stiffness: 160,
+          damping: 22,
+          mass: 0.85,
+        }}
+      >
+        {Array.from({ length: 10 }, (_, number) => (
+          <span className="plans-reel-number" key={number}>
+            {number}
+          </span>
+        ))}
+      </motion.span>
+    </span>
+  );
+}
+
+function RollingPriceDigits({ value }) {
+  const characters = Array.from(String(value));
+  const digitPositions = new Array(characters.length);
+
+  let position = 0;
+
+  // Identify digits from right to left. This preserves columns when
+  // the price changes from, for example, $9.99 to $10.99.
+  for (let i = characters.length - 1; i >= 0; i--) {
+    if (/^\d$/.test(characters[i])) {
+      digitPositions[i] = position++;
+    }
+  }
+
+  return (
+    <span
+      className="plans-rolling-price"
+      aria-label={String(value)}
+    >
+      {characters.map((character, index) => {
+        if (/^\d$/.test(character)) {
+          return (
+            <RollingDigit
+              key={`digit-${digitPositions[index]}`}
+              digit={Number(character)}
+            />
+          );
+        }
+
+        return (
+          <span
+            className="plans-static-character"
+            key={`symbol-${index}-${character}`}
+            aria-hidden="true"
+          >
+            {character === ' ' ? '\u00A0' : character}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+function AnimatedBillingPeriod({ children }) {
+  return (
+    <span className="plans-period-window">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={children}
+          className="plans-period-label"
+          initial={{ y: -8, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 8, opacity: 0 }}
+          transition={{
+            duration: 0.22,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
+          {children}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+
 export function Plans({ access, reason }) {
   const [pending, setPending] = useState(false);
-  // Problem counts for the cards, read from the catalogue when the dialog opens. The tail loads on demand.
+
+  // Problem counts for the cards, read from the catalogue when the dialog opens.
+  // The tail loads on demand.
   const [counts, setCounts] = useState(null);
+
   useEffect(() => {
     let cancelled = false;
-    Promise.all([import('../data/problemCatalog.head.generated.js'), import('../data/problemCatalog.tail.generated.js')])
-      .then(([head, tail]) => { if (!cancelled) setCounts(countPlanProblems([...head.PROBLEM_CATALOG_HEAD, ...tail.PROBLEM_CATALOG_TAIL])); })
-      .catch(() => {});
-    return () => { cancelled = true; };
+
+    Promise.all([
+      import('../data/problemCatalog.head.generated.js'),
+      import('../data/problemCatalog.tail.generated.js'),
+    ])
+      .then(([head, tail]) => {
+        if (!cancelled) {
+          setCounts(
+            countPlanProblems([
+              ...head.PROBLEM_CATALOG_HEAD,
+              ...tail.PROBLEM_CATALOG_TAIL,
+            ])
+          );
+        }
+      })
+      .catch(() => { });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
   const [message, setMessage] = useState('');
   const [cycle, setCycle] = useState('monthly');
   const [currency, setCurrency] = useState(defaultCurrency);
+
   const selected = planFor(cycle, currency);
+
   async function purchase(plan, dialog) {
     if (BETA_FREE_ACCESS) return;
-    if (!access.user) { await access.login(); return; }
+
+    if (!access.user) {
+      await access.login();
+      return;
+    }
+
     const restoreDialog = () => {
-      if (dialog?.isConnected && !dialog.open) dialog.showModal();
+      if (dialog?.isConnected && !dialog.open) {
+        dialog.showModal();
+      }
     };
-    setPending(true); setMessage('');
+
+    setPending(true);
+    setMessage('');
+
     try {
       await loadCheckout();
-      const order = await accessCall('createProOrder', { plan, currency });
-      trackEvent('begin_checkout', { plan, currency: order.currency, value: order.amount / 100 });
+
+      const order = await accessCall('createProOrder', {
+        plan,
+        currency,
+      });
+
+      trackEvent('begin_checkout', {
+        plan,
+        currency: order.currency,
+        value: order.amount / 100,
+      });
+
       const checkout = new window.Razorpay({
-        key: order.key, order_id: order.id, amount: order.amount, currency: order.currency,
-        name: 'Visualizer Pro', description: `Pro · ${planFor(plan, currency).label}`,
-        prefill: { email: access.user.email || '' },
-        modal: { ondismiss: () => { setPending(false); restoreDialog(); } },
+        key: order.key,
+        order_id: order.id,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'Visualizer Pro',
+        description: `Pro · ${planFor(plan, currency).label}`,
+        prefill: {
+          email: access.user.email || '',
+        },
+        modal: {
+          ondismiss: () => {
+            setPending(false);
+            restoreDialog();
+          },
+        },
         handler: async (payment) => {
           try {
             await accessCall('verifyProPayment', payment);
-            trackEvent('purchase', { plan, currency: order.currency, value: order.amount / 100, transaction_id: payment.razorpay_payment_id });
-            await access.refresh(); setMessage('Payment verified. Your Pro access is ready.');
-          } catch { setMessage('We could not confirm access yet. Use Refresh access below; do not pay again.'); }
-          finally { setPending(false); restoreDialog(); }
+
+            trackEvent('purchase', {
+              plan,
+              currency: order.currency,
+              value: order.amount / 100,
+              transaction_id: payment.razorpay_payment_id,
+            });
+
+            await access.refresh();
+            setMessage('Payment verified. Your Pro access is ready.');
+          } catch {
+            setMessage(
+              'We could not confirm access yet. Use Refresh access below; do not pay again.'
+            );
+          } finally {
+            setPending(false);
+            restoreDialog();
+          }
         },
       });
-      checkout.on('payment.failed', () => { setPending(false); setMessage('Payment failed. No Pro access was activated.'); });
+
+      checkout.on('payment.failed', () => {
+        setPending(false);
+        setMessage('Payment failed. No Pro access was activated.');
+      });
+
       // Native dialogs sit above Razorpay's body-mounted iframe and make it
       // inert. Yield the top layer until checkout completes or is dismissed.
       dialog?.close();
       checkout.open();
-    } catch (err) { setMessage(err.message || 'Checkout could not start. Please retry.'); setPending(false); restoreDialog(); }
+    } catch (err) {
+      setMessage(
+        err.message || 'Checkout could not start. Please retry.'
+      );
+      setPending(false);
+      restoreDialog();
+    }
   }
-  return <>
-    <p>{BETA_FREE_ACCESS ? 'Everything is free during beta. Sign in to unlock Pro problems; no payment required.' : reason || 'Learn the foundations free. Go further with Pro.'}</p>
-    <div className="plan-grid">
-      <section className="plan-card"><span className="access-eyebrow">FREE</span><h3>$0</h3>
-        <ul className="plan-checks">
-          <li>{PLAN_CHECK}All Basics and Easy visualizers, after Google sign-in</li>
-          <li>{PLAN_CHECK}{FREE_MEDIUM.size} selected Medium problems</li>
-          <li>{PLAN_CHECK}Guided tour in Help &amp; tutorial</li>
-          <li>{PLAN_CHECK}AI assistant on the hosted model: 3 chats a day</li>
-          <li>{PLAN_CHECK}AI assistant with your own Ollama Local, Ollama Cloud or Gemini key</li>
-          <li className="plan-unavailable">{PLAN_CROSS}Code playground (Pro only)</li>
-          <li className="plan-unavailable">{PLAN_CROSS}About {counts ? counts.pro.toLocaleString('en-US') : 'many'} more visualizers, including the rest of Medium and all Hard problems (Pro only)</li>
-          <li className="plan-unavailable">{PLAN_CROSS}Kimi K3.1 Pro assistant with its monthly chat and token budget (Pro only)</li>
-        </ul>
-        <small>{BETA_FREE_ACCESS ? "Beta also includes every Pro feature below, for everyone." : "Pro includes full playground access."}</small>
-      </section>
-      <section className="plan-card plan-pro"><span className="access-eyebrow">VISUALIZER PRO</span><h3>Unlimited playground. More practice.</h3>
-        <div className="plans-toggle" role="group" aria-label="Billing period">
-          {Object.keys(CYCLES).map((key) => <button type="button" key={key} className="plans-toggle-btn" aria-pressed={cycle === key} onClick={() => setCycle(key)}>
-            {key === 'monthly' ? 'Monthly' : key === 'annual' ? 'Yearly' : 'Lifetime'}
-          </button>)}
-        </div>
-        <div className="plans-toggle" role="group" aria-label="Currency">
-          {['USD', 'INR'].map((code) => <button type="button" key={code} className="plans-toggle-btn" aria-pressed={currency === code} onClick={() => setCurrency(code)}>{code}</button>)}
-        </div>
-        <div className="plans-price">
-          <strong className="plans-price-amount">{BETA_FREE_ACCESS ? '$0' : selected.display}</strong>
-          {!BETA_FREE_ACCESS && <span className="plans-price-period">{CYCLES[cycle].period}</span>}
-          {BETA_FREE_ACCESS && <span className="plans-price-beta">Free during beta</span>}
-        </div>
-        {!BETA_FREE_ACCESS && cycle === 'annual' && <p className="plans-saving">Save {formatPrice(12 * PRICES[currency].monthly - PRICES[currency].annual, currency)} a year</p>}
-        <ul className="plan-checks">
-          <li>{PLAN_CHECK}Everything in Free</li>
-          <li>{PLAN_CHECK}Unlimited code playground time</li>
-          <li>{PLAN_CHECK}All {counts ? counts.total.toLocaleString('en-US') : 'all'} visualizers, including {counts ? counts.pro.toLocaleString('en-US') : 'many'} Pro-only problems</li>
-          <li>{PLAN_CHECK}Kimi K3.1 Pro assistant on every problem: 80 chats and 640,000 tokens a month</li>
-          <li>{PLAN_CHECK}New visualizers included during beta</li>
-        </ul>
-        {BETA_FREE_ACCESS ? <p role="status"><strong>Beta stage: no payment required.</strong> Sign in for free access to every Pro problem during beta. Free problems and the code playground remain open without sign-in.</p> : <p>Try Pro free for 3 days. No card required and no automatic charge.</p>}
-        {access.account?.trialActive && access.pro && <p role="status">Free trial active until {new Date(access.account.trialEndsAt).toLocaleString()}.</p>}
-        {!BETA_FREE_ACCESS && (!access.user || access.account?.trialAvailable) && <VenomButton contained topOnly flood={false} captureRadius={18} senseRadius={80} holdRadius={65} maxTendrils={3} thickness={0.5} className="plan-venom-action" disabled={pending || access.busy || !backendEnabled} onClick={access.startTrial}>
-          {access.user ? 'Start 3-day free trial' : 'Sign in to start your free trial'}
-        </VenomButton>}
-        {access.account?.trialEndsAt && !access.pro ? <p>Your free trial has ended. Subscribe to continue with Pro, or keep using the free problem visualizers.</p> : null}
-        {!BETA_FREE_ACCESS && <button type="button" className="plan-purchase-action" disabled={pending || access.busy || !checkoutEnabled || (access.pro && access.account?.paid)} onClick={(event) => purchase(cycle, event.currentTarget.closest('dialog'))}>
-          <span className="plan-purchase-copy">
-            <strong>{access.pro && access.account?.paid ? 'Paid Pro active' : pending ? 'Opening checkout…' : 'Get Pro'}</strong>
-            <span>{selected.display} / {selected.label}</span>
-          </span>
-          <span className="plan-purchase-arrow" aria-hidden="true">↗</span>
-        </button>}
-        {!BETA_FREE_ACCESS && <small>Yearly plan: {planFor('annual', currency).display} for 365 days, instead of {planFor('monthly', currency).display} a month. Lifetime is a one-time {planFor('lifetime', currency).display} with no renewal. If you buy during your trial, your paid time starts after the trial ends.</small>}
-        <small>{BETA_FREE_ACCESS ? "No payment, trial countdown or automatic charge. Reference prices are not charged during beta." : "One-time payment. No automatic renewal."} Catalog-only entries are coming soon. AI provider limits remain separate.</small>
-        {!BETA_FREE_ACCESS && !checkoutEnabled && <p className="access-notice">Pro purchases are coming soon. Checkout is not open yet.</p>}
-      </section>
-    </div>
-    {!BETA_FREE_ACCESS && !access.user && <>
-      <GoogleSignIn access={access} />
-    </>}
-    {!BETA_FREE_ACCESS && access.user && <button onClick={access.refresh}>Refresh access</button>}
-    <p role="status">{message || access.error}</p>
-  </>;
+
+  return (
+    <>
+      <p>
+        {BETA_FREE_ACCESS
+          ? 'Everything is free during beta. Sign in to unlock Pro problems; no payment required.'
+          : reason || 'Learn the foundations free. Go further with Pro.'}
+      </p>
+
+      <div className="plan-grid">
+        {/* FREE PLAN */}
+        <section className="plan-card">
+          <span className="access-eyebrow">FREE</span>
+
+          <h3>$0</h3>
+
+          <ul className="plan-checks">
+            <li>
+              {PLAN_CHECK}All Basics and Easy visualizers, after Google sign-in
+            </li>
+            <li>
+              {PLAN_CHECK}{FREE_MEDIUM.size} selected Medium problems
+            </li>
+            <li>
+              {PLAN_CHECK}Guided tour in Help &amp; tutorial
+            </li>
+            <li>
+              {PLAN_CHECK}AI assistant on the hosted model: 3 chats a day
+            </li>
+            <li>
+              {PLAN_CHECK}AI assistant with your own Ollama Local, Ollama Cloud or Gemini key
+            </li>
+            <li className="plan-unavailable">
+              {PLAN_CROSS}Code playground (Pro only)
+            </li>
+            <li className="plan-unavailable">
+              {PLAN_CROSS}About {counts
+                ? counts.pro.toLocaleString('en-US')
+                : 'many'} more visualizers, including the rest of Medium and all Hard problems (Pro only)
+            </li>
+            <li className="plan-unavailable">
+              {PLAN_CROSS}Kimi K3.1 Pro assistant with its monthly chat and token budget (Pro only)
+            </li>
+          </ul>
+
+          <small>
+            {BETA_FREE_ACCESS
+              ? 'Beta also includes every Pro feature below, for everyone.'
+              : 'Pro includes full playground access.'}
+          </small>
+        </section>
+
+        {/* PRO PLAN */}
+        <section className="plan-card plan-pro">
+          <span className="access-eyebrow">VISUALIZER PRO</span>
+
+          <h3>Unlimited playground. More practice.</h3>
+
+          {/* BILLING CYCLE */}
+          <div
+            className="plans-toggle"
+            role="tablist"
+            aria-label="Billing period"
+            onKeyDown={(event) =>
+              tabKeyNav(event, Object.keys(CYCLES), cycle, setCycle)
+            }
+          >
+            {Object.keys(CYCLES).map((key) => (
+              <button
+                type="button"
+                role="tab"
+                key={key}
+                id={'billing-tab-' + key}
+                className="plans-toggle-btn"
+                aria-selected={cycle === key}
+                tabIndex={cycle === key ? 0 : -1}
+                onClick={() => setCycle(key)}
+              >
+                {cycle === key && (
+                  <motion.span
+                    className="plans-toggle-indicator"
+                    layoutId="billing-toggle-indicator"
+                    transition={{
+                      type: 'spring',
+                      stiffness: 420,
+                      damping: 34,
+                    }}
+                  />
+                )}
+
+                <span className="plans-toggle-label">
+                  {key === 'monthly'
+                    ? 'Monthly'
+                    : key === 'annual'
+                      ? 'Yearly'
+                      : 'Lifetime'}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* CURRENCY */}
+          <div
+            className="plans-toggle plans-currency-toggle"
+            role="tablist"
+            aria-label="Currency"
+            onKeyDown={(event) =>
+              tabKeyNav(event, ['USD', 'INR'], currency, setCurrency)
+            }
+          >
+            {['USD', 'INR'].map((code) => (
+              <button
+                type="button"
+                role="tab"
+                key={code}
+                id={'currency-tab-' + code}
+                className="plans-toggle-btn"
+                aria-selected={currency === code}
+                tabIndex={currency === code ? 0 : -1}
+                onClick={() => setCurrency(code)}
+              >
+                {currency === code && (
+                  <motion.span
+                    className="plans-toggle-indicator"
+                    layoutId="currency-toggle-indicator"
+                    transition={{
+                      type: 'spring',
+                      stiffness: 420,
+                      damping: 34,
+                    }}
+                  />
+                )}
+
+                <span className="plans-toggle-label">{code}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* ANIMATED PRICE */}
+          <div className="plans-price" aria-live="polite">
+            <strong className="plans-price-amount">
+              <RollingPriceDigits
+                value={BETA_FREE_ACCESS ? '$0' : selected.display}
+              />
+            </strong>
+
+            {!BETA_FREE_ACCESS && (
+              <AnimatedBillingPeriod>
+                {CYCLES[cycle].period}
+              </AnimatedBillingPeriod>
+            )}
+
+            {BETA_FREE_ACCESS && (
+              <span className="plans-price-beta">
+                Free during beta
+              </span>
+            )}
+          </div>
+
+          {/* ANIMATED SAVINGS */}
+          <div className="plans-saving-slot">
+            <AnimatePresence initial={false}>
+              {!BETA_FREE_ACCESS && cycle === 'annual' && (
+                <motion.p
+                  key="annual-saving"
+                  className="plans-saving"
+                  initial={{ opacity: 0, y: 7, filter: 'blur(3px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: -5, filter: 'blur(2px)' }}
+                  transition={{ duration: 0.22 }}
+                >
+                  <span className="plans-saving-icon">✦</span>
+                  Save{' '}
+                  {formatPrice(
+                    12 * PRICES[currency].monthly -
+                    PRICES[currency].annual,
+                    currency
+                  )}{' '}
+                  a year
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <ul className="plan-checks">
+            <li>{PLAN_CHECK}Everything in Free</li>
+            <li>{PLAN_CHECK}Unlimited code playground time</li>
+            <li>
+              {PLAN_CHECK}All {counts
+                ? counts.total.toLocaleString('en-US')
+                : 'all'} visualizers, including {counts
+                  ? counts.pro.toLocaleString('en-US')
+                  : 'many'} Pro-only problems
+            </li>
+            <li>
+              {PLAN_CHECK}Kimi K3.1 Pro assistant on every problem: 80 chats and 640,000 tokens a month
+            </li>
+            <li>
+              {PLAN_CHECK}New visualizers included during beta
+            </li>
+          </ul>
+
+          {BETA_FREE_ACCESS ? (
+            <p role="status">
+              <strong>Beta stage: no payment required.</strong> Sign in for
+              free access to every Pro problem during beta. Free problems and
+              the code playground remain open without sign-in.
+            </p>
+          ) : (
+            <p>
+              Try Pro free for 3 days. No card required and no automatic charge.
+            </p>
+          )}
+
+          {access.account?.trialActive && access.pro && (
+            <p role="status">
+              Free trial active until{' '}
+              {new Date(access.account.trialEndsAt).toLocaleString()}.
+            </p>
+          )}
+
+          {!BETA_FREE_ACCESS &&
+            (!access.user || access.account?.trialAvailable) && (
+              <VenomButton
+                contained
+                topOnly
+                flood={false}
+                captureRadius={18}
+                senseRadius={80}
+                holdRadius={65}
+                maxTendrils={3}
+                thickness={0.5}
+                className="plan-venom-action"
+                disabled={pending || access.busy || !backendEnabled}
+                onClick={access.startTrial}
+              >
+                {access.user
+                  ? 'Start 3-day free trial'
+                  : 'Sign in to start your free trial'}
+              </VenomButton>
+            )}
+
+          {access.account?.trialEndsAt && !access.pro ? (
+            <p>
+              Your free trial has ended. Subscribe to continue with Pro, or
+              keep using the free problem visualizers.
+            </p>
+          ) : null}
+
+          {!BETA_FREE_ACCESS && (
+            <button
+              type="button"
+              className="plan-purchase-action"
+              disabled={
+                pending ||
+                access.busy ||
+                !checkoutEnabled ||
+                (access.pro && access.account?.paid)
+              }
+              onClick={(event) =>
+                purchase(
+                  cycle,
+                  event.currentTarget.closest('dialog')
+                )
+              }
+            >
+              <span className="plan-purchase-copy">
+                <strong>
+                  {access.pro && access.account?.paid
+                    ? 'Paid Pro active'
+                    : pending
+                      ? 'Opening checkout…'
+                      : 'Get Pro'}
+                </strong>
+
+                <span>
+                  <RollingPriceDigits value={selected.display} />
+                  {' / '}
+                  <AnimatedBillingPeriod>
+                    {selected.label}
+                  </AnimatedBillingPeriod>
+                </span>
+              </span>
+
+              <span
+                className="plan-purchase-arrow"
+                aria-hidden="true"
+              >
+                ↗
+              </span>
+            </button>
+          )}
+
+          {!BETA_FREE_ACCESS && (
+            <small>
+              Yearly plan: {planFor('annual', currency).display} for 365 days,
+              instead of {planFor('monthly', currency).display} a month.
+              Lifetime is a one-time {planFor('lifetime', currency).display}
+              {' '}with no renewal. If you buy during your trial, your paid
+              time starts after the trial ends.
+            </small>
+          )}
+
+          <small>
+            {BETA_FREE_ACCESS
+              ? 'No payment, trial countdown or automatic charge. Reference prices are not charged during beta.'
+              : 'One-time payment. No automatic renewal.'}{' '}
+            Catalog-only entries are coming soon. AI provider limits remain
+            separate.
+          </small>
+
+          {!BETA_FREE_ACCESS && !checkoutEnabled && (
+            <p className="access-notice">
+              Pro purchases are coming soon. Checkout is not open yet.
+            </p>
+          )}
+        </section>
+      </div>
+
+      {!BETA_FREE_ACCESS && !access.user && (
+        <GoogleSignIn access={access} />
+      )}
+
+      {!BETA_FREE_ACCESS && access.user && (
+        <button onClick={access.refresh}>Refresh access</button>
+      )}
+
+      <p role="status">{message || access.error}</p>
+    </>
+  );
 }
+
 
 // Playground uses the same account-level Pro entitlement as the catalogue.
 // No timers, session leases, daily quotas or per-run network checks.

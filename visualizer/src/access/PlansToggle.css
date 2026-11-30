@@ -1,12 +1,395 @@
-.plans-toggle{display:inline-flex;gap:4px;padding:4px;margin:10px 0 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface2)}
-.plans-toggle-btn{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:0;border-radius:999px;padding:7px 16px;background:transparent;color:var(--text-muted)}
-.plans-toggle-btn[aria-pressed="true"]{background:var(--primary);color:var(--surface)}
-.plans-toggle-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-.plans-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
-.plans-price-amount{font-size:2.6rem;line-height:1.1;color:var(--text)}
-.plans-price-period{font-size:15px;color:var(--text-muted)}
-.plans-saving{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--primary)}
+/* =========================================================
+   VISUALIZER PRO — PLANS & BILLING UI
+   ========================================================= */
 
-/* Beta pricing: the regular price is struck through beside the beta price. */
-.plans-price-regular { color: var(--text-muted); font-size: 1.1rem; margin-right: 8px; }
-.plans-price-beta { display: inline-block; margin-left: 8px; padding: 2px 8px; border: 1px solid var(--primary); border-radius: 999px; color: var(--primary); font-size: 0.75rem; font-weight: 600; }
+.plan-pro {
+    --plans-accent: #7775ed;
+    --plans-accent-strong: #625ee8;
+    --plans-accent-soft: color-mix(in srgb, var(--plans-accent) 12%, transparent);
+    --plans-accent-glow: color-mix(in srgb, var(--plans-accent) 22%, transparent);
+    --plans-success: #199b70;
+}
+
+/* =========================================================
+   BILLING CYCLE — SEGMENTED CONTROL
+   ========================================================= */
+
+.plan-pro .plans-toggle {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px;
+    margin: 12px 8px 8px 0;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    background:
+        linear-gradient(145deg,
+            color-mix(in srgb, var(--surface2) 94%, white 6%),
+            var(--surface2));
+
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, white 12%, transparent),
+        0 2px 7px color-mix(in srgb, black 5%, transparent);
+}
+
+/* Individual tab */
+
+.plan-pro .plans-toggle-btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 76px;
+    min-height: 36px;
+    padding: 0 15px;
+
+    border: 0;
+    border-radius: 9px;
+    outline: none;
+
+    background: transparent;
+    color: var(--text-muted);
+
+    font: inherit;
+    font-size: 0.83rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        color 180ms ease,
+        transform 180ms ease;
+}
+
+.plan-pro .plans-toggle-btn:hover {
+    color: var(--text);
+}
+
+.plan-pro .plans-toggle-btn:active {
+    transform: scale(0.96);
+}
+
+.plan-pro .plans-toggle-btn:focus-visible {
+    outline: 2px solid var(--plans-accent);
+    outline-offset: 3px;
+    z-index: 3;
+}
+
+/* Animated selected indicator */
+
+.plan-pro .plans-toggle-indicator {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    border: 1px solid color-mix(in srgb, var(--plans-accent) 32%, var(--border));
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(145deg,
+            color-mix(in srgb, var(--plans-accent) 17%, var(--surface)),
+            color-mix(in srgb, var(--plans-accent) 9%, var(--surface)));
+
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, white 30%, transparent),
+        0 2px 5px color-mix(in srgb, var(--plans-accent) 12%, transparent),
+        0 0 12px color-mix(in srgb, var(--plans-accent) 7%, transparent);
+
+    pointer-events: none;
+}
+
+.plan-pro .plans-toggle-btn[aria-selected="true"] {
+    color: var(--text);
+    font-weight: 750;
+}
+
+.plan-pro .plans-toggle-label {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================================
+   CURRENCY SELECTOR — SMALL & RIGHT ALIGNED
+   ========================================================= */
+
+.plan-pro .plans-currency-toggle {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+
+    margin: 12px 0 8px auto;
+    padding: 3px;
+
+    gap: 2px;
+    border-radius: 10px;
+}
+
+.plan-pro .plans-currency-toggle .plans-toggle-btn {
+    min-width: 43px;
+    min-height: 29px;
+    padding: 0 9px;
+
+    border-radius: 7px;
+
+    font-size: 0.70rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+}
+
+.plan-pro .plans-currency-toggle .plans-toggle-indicator {
+    border-radius: 7px;
+}
+
+/* =========================================================
+   ANIMATED PRICE AREA
+   ========================================================= */
+
+.plan-pro .plans-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    min-height: 65px;
+    margin: 16px 0 0;
+
+    color: var(--text);
+}
+
+.plan-pro .plans-price-amount {
+    display: inline-flex;
+    align-items: baseline;
+
+    overflow: visible;
+    padding-right: 0.12em;
+
+    font-size: clamp(2.35rem, 5vw, 3rem);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   ROLLING DIGITS
+   ========================================================= */
+
+.plans-rolling-price {
+    display: inline-flex;
+    align-items: baseline;
+
+    overflow: visible;
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.plans-digit-window {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+
+    overflow: hidden;
+    vertical-align: bottom;
+
+    height: 1.2em;
+    line-height: 1.2;
+}
+
+/* Give numerals enough room to avoid clipping */
+
+.plans-digit-window.is-number {
+    width: 0.64em;
+}
+
+/* Currency symbols, commas and decimal points */
+
+.plans-digit-window.is-symbol {
+    width: auto;
+    min-width: 0.3em;
+    overflow: visible;
+}
+
+.plans-digit-reel {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    will-change: transform;
+}
+
+.plans-reel-number {
+    display: flex;
+    flex: 0 0 100%;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.plans-static-character {
+    display: inline-block;
+
+    line-height: 1.2;
+    white-space: pre;
+}
+
+/* =========================================================
+   BILLING PERIOD LABEL ANIMATION
+   ========================================================= */
+
+.plans-period-window {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+
+    overflow: hidden;
+    min-height: 1.4em;
+
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    vertical-align: baseline;
+}
+
+.plans-period-label {
+    display: inline-block;
+    white-space: nowrap;
+    color: var(--text);
+
+    will-change: transform, opacity, filter;
+}
+
+/* =========================================================
+   BETA PRICE LABEL
+   ========================================================= */
+
+.plan-pro .plans-price-beta {
+    color: var(--plans-success);
+
+    font-size: 0.9rem;
+    font-weight: 650;
+    letter-spacing: 0;
+}
+
+/* =========================================================
+   ANNUAL SAVINGS
+   ========================================================= */
+
+.plan-pro .plans-saving-slot {
+    position: relative;
+    min-height: 30px;
+}
+
+.plan-pro .plans-saving {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    width: fit-content;
+    margin: 5px 0 12px;
+    padding: 5px 10px;
+
+    border: 1px solid color-mix(in srgb, var(--plans-success) 23%, transparent);
+
+    border-radius: 20px;
+
+    background:
+        color-mix(in srgb, var(--plans-success) 8%, var(--surface));
+
+    color: var(--plans-success);
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+}
+
+.plan-pro .plans-saving-icon {
+    font-size: 0.85rem;
+}
+
+/* =========================================================
+   PURCHASE BUTTON
+   ========================================================= */
+
+.plan-pro .plan-purchase-copy>span {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .plan-pro .plans-toggle {
+        gap: 2px;
+        padding: 3px;
+        border-radius: 11px;
+    }
+
+    .plan-pro .plans-toggle-btn {
+        min-width: 65px;
+        min-height: 34px;
+        padding-inline: 10px;
+
+        font-size: 0.78rem;
+    }
+
+    .plan-pro .plans-currency-toggle .plans-toggle-btn {
+        min-width: 48px;
+        min-height: 29px;
+        font-size: 0.70rem;
+    }
+
+    .plan-pro .plans-price {
+        gap: 7px;
+    }
+
+    .plan-pro .plans-price-amount {
+        font-size: 2.4rem;
+    }
+
+    .plan-pro .plans-period-window {
+        font-size: 0.84rem;
+    }
+
+    .plans-digit-window.is-number {
+        width: 0.64em;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .plan-pro .plans-toggle-btn,
+    .plans-digit,
+    .plans-digit-reel,
+    .plans-period-label {
+        transition: none !important;
+        animation: none !important;
+    }
+}
