@@ -37,22 +37,12 @@ export function buildTrace({ x, n }) {
   let power = x
   const trail = [] // base^(2^k) for each bit k already processed
 
-  const whyFor = {
-    2: 'A negative exponent is handled by inverting the base and flipping the sign of n.',
-    3: 'The result starts at 1, so multiplying it by powers builds the answer.',
-    4: 'The power starts as the base, which is x raised to 2^0.',
-    5: 'The loop continues while exponent bits remain to be read.',
-    6: 'The lowest bit of the exponent decides whether the current power is multiplied in.',
-    7: 'Squaring the power moves it to the next power of two.',
-    8: 'Halving the exponent removes the bit just read.',
-    9: 'All bits are processed, so the accumulated result is the answer.',
-  }
   const push = fields => frames.push({
     ...fields,
     x, n, base, flipped,
     remaining, result, power,
     trail: [...trail],
-    why: whyFor[fields.activeLine],
+    why: fields.why,
     compare: fields.activeLine === 5
       ? { left: { label: 'Remaining exponent', value: remaining }, right: { label: 'Zero', value: 0 }, op: '>', verdict: remaining > 0 ? 'Above zero, so keep reading bits.' : 'Not above zero, so stop.' }
       : fields.activeLine === 6 && fields.bit !== null
@@ -64,39 +54,39 @@ export function buildTrace({ x, n }) {
     base = 1 / x
     remaining = -n
     flipped = true
-    push({ phase: 'setup', activeLine: 2, bitIndex: -1, bit: null, message: `n = ${n} is negative. Use base 1/x = ${base} and exponent ${remaining}.` })
+    push({ why: `n is ${n}, so x is replaced by 1/x and the exponent becomes ${remaining}.`, phase: 'setup', activeLine: 2, bitIndex: -1, bit: null, message: `n = ${n} is negative. Use base 1/x = ${base} and exponent ${remaining}.` })
   } else {
-    push({ phase: 'setup', activeLine: 2, bitIndex: -1, bit: null, message: `n = ${n} is not negative, so the base stays ${x}.` })
+    push({ why: `n = ${n} is not negative, so x^${n} uses x directly.`, phase: 'setup', activeLine: 2, bitIndex: -1, bit: null, message: `n = ${n} is not negative, so the base stays ${x}.` })
   }
 
   power = base
-  push({ phase: 'init', activeLine: 3, bitIndex: -1, bit: null, message: 'Set result = 1.' })
-  push({ phase: 'init', activeLine: 4, bitIndex: -1, bit: null, message: `Set power = ${power}.` })
+  push({ why: 'The empty product starts at 1, so no bit has changed it yet.', phase: 'init', activeLine: 3, bitIndex: -1, bit: null, message: 'Set result = 1.' })
+  push({ why: `The power starts at the base ${power}, which is the base raised to 2^0.`, phase: 'init', activeLine: 4, bitIndex: -1, bit: null, message: `Set power = ${power}.` })
 
   let bitIndex = 0
   while (true) {
-    push({ phase: 'check', activeLine: 5, bitIndex, bit: null, message: remaining > 0 ? `Remaining exponent ${remaining} > 0, so read another bit.` : `Remaining exponent is 0, so stop.` })
+    push({ why: remaining > 0 ? `${remaining} still has bits to read, so the loop continues.` : 'Every bit has been read, so the loop stops.', phase: 'check', activeLine: 5, bitIndex, bit: null, message: remaining > 0 ? `Remaining exponent ${remaining} > 0, so read another bit.` : `Remaining exponent is 0, so stop.` })
     if (remaining <= 0) break
 
     const bit = remaining % 2
     if (bit === 1) {
-      push({ phase: 'bit', activeLine: 6, bitIndex, bit, message: `Bit ${bitIndex} is 1, so multiply the result by power ${power}.` })
+      push({ why: `Bit ${bitIndex} of the exponent is 1, so base^${2 ** bitIndex} joins the answer.`, phase: 'bit', activeLine: 6, bitIndex, bit, message: `Bit ${bitIndex} is 1, so multiply the result by power ${power}.` })
       result *= power
-      push({ phase: 'multiply', activeLine: 6, bitIndex, bit, message: `result = ${result}.` })
+      push({ why: `Multiply the result by ${power}, which is base^${2 ** bitIndex}.`, phase: 'multiply', activeLine: 6, bitIndex, bit, message: `result = ${result}.` })
     } else {
-      push({ phase: 'bit', activeLine: 6, bitIndex, bit, message: `Bit ${bitIndex} is 0, so skip the multiply.` })
+      push({ why: `Bit ${bitIndex} of the exponent is 0, so base^${2 ** bitIndex} is left out.`, phase: 'bit', activeLine: 6, bitIndex, bit, message: `Bit ${bitIndex} is 0, so skip the multiply.` })
     }
 
     power *= power
     trail.push({ bitIndex, power })
-    push({ phase: 'square', activeLine: 7, bitIndex, bit, message: `Square the power to ${power}.` })
+    push({ why: `Squaring gives base^${2 ** (bitIndex + 1)}, the power needed for the next bit.`, phase: 'square', activeLine: 7, bitIndex, bit, message: `Square the power to ${power}.` })
 
     remaining = Math.floor(remaining / 2)
-    push({ phase: 'shift', activeLine: 8, bitIndex, bit, message: `Halve the exponent to ${remaining}.` })
+    push({ why: `Halving the exponent drops bit ${bitIndex}, leaving ${remaining}.`, phase: 'shift', activeLine: 8, bitIndex, bit, message: `Halve the exponent to ${remaining}.` })
     bitIndex += 1
   }
 
-  push({ phase: 'done', activeLine: 9, bitIndex, bit: null, message: `Done. ${x}^${n} = ${result}.` })
+  push({ why: `No bits remain, so the accumulated result ${result} is the answer.`, phase: 'done', activeLine: 9, bitIndex, bit: null, message: `Done. ${x}^${n} = ${result}.` })
   return { input: { x, n }, result, frames }
 }
 
