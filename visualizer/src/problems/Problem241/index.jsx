@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/different-ways-to-add-parentheses.js';
@@ -16,6 +16,7 @@ const definition = {
   inputLabel: 'Expression of digits and + - * (text)',
   examples: authoredExamples.map(example => ({ label: example.label, input: example.input[0] })),
   complexity: 'Time grows with the Catalan number of groupings, but each number range is solved once with memo. Space is O(n²) for the memo table plus the output.',
+  intuition: 'We split the expression at each operator and repeat until every range of numbers has its full list of values.',
   question: 'Given an expression of numbers and the operators + - *, return every value that different groupings with parentheses can produce.',
   approaches: [
     { name: 'Split at each operator with memo', intuition: 'Pick an operator as the last one evaluated, solve both sides, and combine every pair of values. Memoise each range of numbers.', time: 'O(n · C(n)) for n operators, C is the Catalan number', space: 'O(n²) memo plus output' },
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function DifferentWaysToAddParenthesesVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <DifferentWaysToAddParenthesesScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <DifferentWaysToAddParenthesesScene run={run} step={step} />} />
 }
 
 export default withProblemStory(DifferentWaysToAddParenthesesVisualizer, storyGuide);

@@ -49,24 +49,41 @@ export function buildTrace(parsed) {
   function ways(i, j) {
     const key = `${i},${j}`
     stack.push([i, j])
-    snap('enter', 1, `Solve numbers ${i} to ${j}.`, { range: [i, j] })
+    const single = i === j
+    snap('enter', 1, `Solve numbers ${i} to ${j}.`, {
+      range: [i, j],
+      why: single
+        ? `The range starts and ends at number ${i}, so it holds one number and nothing to split.`
+        : `The range runs from number ${i} to number ${j}, so it has ${j - i} operator(s) inside. Its values are needed before the operators can combine them.`,
+      compare: { left: { label: 'Start index', value: i }, right: { label: 'End index', value: j }, op: '=', verdict: single ? 'Equal, so this is a single number.' : 'Not equal, so the range has operators to split.' },
+    })
 
     if (i === j) {
-      snap('leaf', 2, `Only number ${nums[i]} is in this range, so its one value is ${nums[i]}.`, { range: [i, j], results: [nums[i]] })
+      snap('leaf', 2, `Only number ${nums[i]} is in this range, so its one value is ${nums[i]}.`, {
+        range: [i, j], results: [nums[i]],
+        why: `This is a return: the range holds only number ${nums[i]}, so its single value is ${nums[i]} and the call stops here.`,
+      })
       stack.pop()
       return [nums[i]]
     }
 
     if (memo.has(key)) {
       const values = memo.get(key).values
-      snap('memo_hit', 3, `Range ${i} to ${j} is already memoised with ${values.length} value(s).`, { range: [i, j], results: [...values] })
+      snap('memo_hit', 3, `Range ${i} to ${j} is already memoised with ${values.length} value(s).`, {
+        range: [i, j], results: [...values],
+        why: `This is a return: range ${i} to ${j} was solved earlier, so the ${values.length} stored value(s) are reused and the call stops here.`,
+      })
       stack.pop()
       return values
     }
 
     const results = []
     for (let k = i; k < j; k++) {
-      snap('split', 5, `Split range ${i} to ${j} at operator ${ops[k]} (between numbers ${k} and ${k + 1}).`, { range: [i, j], split: k, op: ops[k], results: [...results] })
+      snap('split', 5, `Split range ${i} to ${j} at operator ${ops[k]} (between numbers ${k} and ${k + 1}).`, {
+        range: [i, j], split: k, op: ops[k], results: [...results],
+        why: `Operator ${ops[k]} is chosen as the last one evaluated. Numbers ${i} to ${k} go to the left side and numbers ${k + 1} to ${j} go to the right side.`,
+        compare: { left: { label: 'Split index', value: k }, right: { label: 'Last split index', value: j - 1 }, op: k < j - 1 ? '<' : '=', verdict: k < j - 1 ? 'Another split is left, so the loop continues.' : 'This is the last split, so the loop ends after it.' },
+      })
       const lefts = ways(i, k)
       const rights = ways(k + 1, j)
       const produced = []
@@ -75,17 +92,25 @@ export function buildTrace(parsed) {
       }
       results.push(...produced)
       snap('combine', 7, `${lefts.length} left value(s) × ${rights.length} right value(s) with ${ops[k]} give [${produced.join(', ')}].`,
-        { range: [i, j], split: k, op: ops[k], produced: [...produced], results: [...results] })
+        { range: [i, j], split: k, op: ops[k], produced: [...produced], results: [...results],
+          why: `Every left value meets every right value with ${ops[k]}. The ${produced.length} result(s) are added to the list for this range.`,
+          compare: { left: { label: 'Pairs made', value: produced.length }, right: { label: 'Left × right', value: lefts.length * rights.length }, op: '=', verdict: 'Equal, so every pair was combined once.' } })
     }
 
     memo.set(key, { range: [i, j], values: results })
-    snap('store', 8, `Store ${results.length} value(s) for range ${i} to ${j}.`, { range: [i, j], results: [...results] })
+    snap('store', 8, `Store ${results.length} value(s) for range ${i} to ${j}.`, {
+      range: [i, j], results: [...results],
+      why: `The loop stops here because every operator from ${i} to ${j} has been tried. Range ${i} to ${j} keeps ${results.length} value(s) in the memo for later reuse.`,
+    })
     stack.pop()
     return results
   }
 
   const result = ways(0, nums.length - 1)
-  snap('done', 9, `Done. ${result.length} value(s) for the whole expression.`, { range: [0, nums.length - 1], results: [...result] })
+  snap('done', 9, `Done. ${result.length} value(s) for the whole expression.`, {
+    range: [0, nums.length - 1], results: [...result],
+    why: `The walk stops here because the whole expression, numbers 0 to ${nums.length - 1}, is solved. Its ${result.length} value(s) are the answer.`,
+  })
   return { input: parsed, result: [...result], frames }
 }
 
