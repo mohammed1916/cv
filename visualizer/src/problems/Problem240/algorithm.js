@@ -43,26 +43,49 @@ export function buildTrace({ matrix, target }) {
   let col = cols - 1
   const snap = (phase, activeLine, message, extra = {}) => frames.push({ phase, activeLine, message, row, col, target, ...extra })
 
-  snap('start', 2, `Start at row 0, column ${col}. Target ${target}.`)
+  snap('start', 2, `Start at row 0, column ${col}. Target ${target}.`, {
+    why: `We check one cell and move, and repeat until we find ${target} or the pointer leaves the matrix. The pointer starts at the top-right corner, where row 0 is the smallest and the last column is the largest.`,
+  })
 
   while (row < rows && col >= 0) {
     const value = matrix[row][col]
+    const cmp = { left: { label: `matrix[${row}][${col}]`, value }, right: { label: 'target', value: target } }
     if (value === target) {
-      snap('found', 4, `matrix[${row}][${col}] = ${value} equals the target.`, { value, found: true })
-      snap('done', 7, 'Return true.', { value, found: true })
+      snap('found', 4, `matrix[${row}][${col}] = ${value} equals the target.`, {
+        value, found: true,
+        why: `The cell at row ${row}, column ${col} holds ${value}, which equals the target ${target}, so the search is over.`,
+        compare: { ...cmp, op: '=', verdict: `${value} equals ${target}: found.` },
+      })
+      snap('done', 7, 'Return true.', {
+        value, found: true,
+        why: `The loop stops here because the target was found at row ${row}, column ${col}. Return true.`,
+      })
       return { input: { matrix, target }, result: true, frames }
     }
-    snap('compare', 4, `matrix[${row}][${col}] = ${value} compared with target ${target}.`, { value, found: null })
+    snap('compare', 4, `matrix[${row}][${col}] = ${value} compared with target ${target}.`, {
+      value, found: null,
+      why: `The pointer is at row ${row}, column ${col}. Compare ${value} with the target ${target} to decide which line can be removed.`,
+      compare: { ...cmp, op: value > target ? '>' : '<', verdict: value > target ? `${value} is larger, so column ${col} cannot hold the target.` : `${value} is smaller, so row ${row} cannot hold the target.` },
+    })
     if (value > target) {
       col -= 1
-      snap('drop_col', 5, `${value} > ${target}: column ${col + 1} is eliminated, so move left to column ${col}.`, { value, found: null })
+      snap('drop_col', 5, `${value} > ${target}: column ${col + 1} is eliminated, so move left to column ${col}.`, {
+        value, found: null,
+        why: `${value} is larger than ${target}. Every value below it in column ${col + 1} is also larger, so the whole column is removed. Move left to column ${col}.`,
+      })
     } else {
       row += 1
-      snap('drop_row', 6, `${value} < ${target}: row ${row - 1} is eliminated, so move down to row ${row}.`, { value, found: null })
+      snap('drop_row', 6, `${value} < ${target}: row ${row - 1} is eliminated, so move down to row ${row}.`, {
+        value, found: null,
+        why: `${value} is smaller than ${target}. Every value left of it in row ${row - 1} is also smaller, so the whole row is removed. Move down to row ${row}.`,
+      })
     }
   }
 
-  snap('done', 7, `The position left the matrix without ${target}. Return false.`, { value: null, found: false })
+  snap('done', 7, `The position left the matrix without ${target}. Return false.`, {
+    value: null, found: false,
+    why: `The loop stops here because the pointer left the matrix (row ${row} of ${rows}, column ${col}). Every row or column that could hold ${target} has been removed, so return false.`,
+  })
   return { input: { matrix, target }, result: false, frames }
 }
 
