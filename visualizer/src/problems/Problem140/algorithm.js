@@ -114,26 +114,6 @@ function cloneTreeNodes(nodes) {
   return nodes.map((node) => ({ ...node }));
 }
 
-// One plain sentence per frame: why this step happens. Chosen by phase, refined by pseudocode line.
-function whyFor(activeLine, phase) {
-  if (phase === "init") {
-    if (activeLine === 2) return "A set gives constant-time membership checks for every substring.";
-    if (activeLine === 3) return "The memo table stores completions so each suffix is solved only once.";
-    return "The first call starts the search from index 0 over the whole string.";
-  }
-  if (phase === "cache_hit") return "This suffix was already solved, so its stored completions are reused.";
-  if (phase === "solution") return activeLine === 6
-    ? "Reaching the end of the string completes one sentence, so it is recorded."
-    : "Each completed path is joined with spaces to form the final sentences.";
-  if (phase === "check") return "Each prefix is tested against the dictionary to decide whether it can be used.";
-  if (phase === "recursive_search") return "A valid word splits the problem, so the suffix after it must be explored.";
-  if (phase === "merge") return activeLine === 12
-    ? "Each completion of the suffix gets this word added in front."
-    : "The function returns its completions to the caller that asked for them.";
-  if (phase === "memo") return "Storing the results means later calls for this start are answered at once.";
-  return "Every start index has been handled, so the sentence list is final.";
-}
-
 export function buildWordBreak2Story(sInput, dictInput) {
   const { s, wordDict } = parseWordBreak2Input(sInput, dictInput);
   const words = new Set(wordDict);
@@ -147,6 +127,8 @@ export function buildWordBreak2Story(sInput, dictInput) {
   function addFrame({
     activeLine,
     phase,
+    why,
+    compare: compareOverride = null,
     message,
     explanation,
     relatedLines = [activeLine],
@@ -163,15 +145,15 @@ export function buildWordBreak2Story(sInput, dictInput) {
       frameIndex: frames.length,
       activeLine,
       phase,
-      why: whyFor(activeLine, phase),
-      compare: phase === "check" && inDict !== null
+      why,
+      compare: compareOverride ?? (phase === "check" && inDict !== null
         ? {
             left: { label: "Substring", value: inDict ? "listed" : "not listed" },
             right: { label: "Dictionary", value: "listed" },
             op: inDict ? "=" : "≠",
             verdict: inDict ? "Listed, so this prefix can start a word." : "Not listed, so try a longer prefix.",
           }
-        : null,
+        : null),
       message,
       explanation,
       relatedLines,
@@ -196,6 +178,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
   addFrame({
     activeLine: 2,
     phase: "init",
+    why: `The set turns each of the ${wordDict.length} dictionary words into a constant-time lookup, so every substring test is one check.`,
     message: `Convert wordDict to set: {${wordDict.map((w) => `"${w}"`).join(", ")}}`,
     explanation: `Starting Word Break II for string "${s}" (|s|=${s.length}). Initialize words set with ${wordDict.length} unique words for O(1) membership checks.`,
     relatedLines: [1, 2],
@@ -207,6 +190,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
   addFrame({
     activeLine: 3,
     phase: "init",
+    why: `The memo table is empty, so no start index has been solved yet. Each index will be stored here once its loop finishes.`,
     message: "Initialize memoization cache: memo = {}",
     explanation: "Create an empty memo table. memo[start] will store all valid sentence completions starting from index start to avoid redundant DFS sub-tree explorations.",
     relatedLines: [3],
@@ -218,6 +202,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
   addFrame({
     activeLine: 15,
     phase: "init",
+    why: `The search begins at index 0, so the whole string "${s}" is still unsplit.`,
     message: "Call dfs(0) to discover all valid sentence segmentations.",
     explanation: `Begin recursive DFS exploration from index 0 on full string "${s}".`,
     relatedLines: [4, 15],
@@ -250,6 +235,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
       addFrame({
         activeLine: 5,
         phase: "cache_hit",
+        why: `start=${start} is already a key in memo, so the stored list is returned and the loop below is skipped.`,
         message: `Cache hit at start=${start}! Reusing memo[${start}] (${memo[start].length} completion(s)).`,
         explanation: `Substring "${s.slice(start)}" at index ${start} was already evaluated. Reusing cached result: ${JSON.stringify(memo[start])}. No sub-search needed!`,
         relatedLines: [5],
@@ -273,6 +259,13 @@ export function buildWordBreak2Story(sInput, dictInput) {
       addFrame({
         activeLine: 6,
         phase: "solution",
+        compare: {
+          left: { label: "Start index", value: String(start) },
+          right: { label: "Length of s", value: String(s.length) },
+          op: "=",
+          verdict: "Equal, so every character is used and the sentence is complete.",
+        },
+        why: `start=${start} has reached len(s), so the path so far is one complete sentence and this branch stops.`,
         message: `Base case reached! start=${start} == len(s). Formed: "${completedSentence}"`,
         explanation: `Reached end of string s (index ${start}). All characters consumed! Return [[]] as the base empty tail to let parent callers prepend their words.`,
         relatedLines: [6],
@@ -289,6 +282,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
     addFrame({
       activeLine: 7,
       phase: "init",
+      why: `An empty result list is opened for the suffix "${s.slice(start)}", which begins at index ${start}.`,
       message: `dfs(start=${start}): Initialize res = [] for suffix "${s.slice(start)}"`,
       explanation: `Exploring all valid prefixes starting at index ${start} (remaining suffix: "${s.slice(start)}"). Initialize empty res list.`,
       relatedLines: [7],
@@ -309,6 +303,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
         addFrame({
           activeLine: 9,
           phase: "check",
+          why: `"${word}" is not a dictionary word, so this cut cannot end a word and the loop tries a longer piece.`,
           message: `Check s[${start}:${end}] = "${word}": Not in dictionary.`,
           explanation: `Substring "${word}" is not in words. Increment end pointer to test longer prefix.`,
           relatedLines: [8, 9, 10],
@@ -326,6 +321,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
         addFrame({
           activeLine: 10,
           phase: "check",
+          why: `"${word}" is a dictionary word, so the text after index ${end} must also be split into words.`,
           message: `Match found! s[${start}:${end}] = "${word}" is in dictionary.`,
           explanation: `Prefix "${word}" matches dictionary! Next, recursively call dfs(end=${end}) for suffix "${s.slice(end) || "ε"}".`,
           relatedLines: [10],
@@ -343,6 +339,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
         addFrame({
           activeLine: 11,
           phase: "recursive_search",
+          why: `After "${word}", the suffix "${s.slice(end) || 'empty'}" needs its own sentences before this word can be placed in front.`,
           message: `Recurse: Call dfs(end=${end}) on suffix "${s.slice(end) || "ε"}".`,
           explanation: `Branching DFS into suffix starting at index ${end} after choosing word "${word}".`,
           relatedLines: [11],
@@ -366,6 +363,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
           addFrame({
             activeLine: 12,
             phase: "merge",
+            why: `"${word}" is added in front of each sentence from the suffix, so each one becomes a longer sentence.`,
             message: `dfs(${start}): Prepend "${word}" + [${r.join(", ")}] -> [${combined.join(", ")}]`,
             explanation: `Merged prefix "${word}" with suffix completion [${r.join(", ")}] to create sentence piece [${combined.join(", ")}].`,
             relatedLines: [11, 12],
@@ -390,6 +388,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
     addFrame({
       activeLine: 13,
       phase: "memo",
+      why: `Every cut from index ${start} has been tried, so its ${res.length} result(s) are saved for reuse.`,
       message: `Memoize index ${start}: memo[${start}] = ${res.length} completion(s).`,
       explanation: `Finished checking all prefixes from index ${start}. Cached ${res.length} completion(s) in memo[${start}]: ${JSON.stringify(res)}.`,
       relatedLines: [13],
@@ -404,6 +403,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
     addFrame({
       activeLine: 14,
       phase: "merge",
+      why: `dfs(${start}) hands its ${res.length} result(s) back to the caller that asked for this suffix.`,
       message: `dfs(${start}) returns ${res.length} completion(s).`,
       explanation: `Return ${res.length} valid sentence completion(s) from index ${start} back to caller.`,
       relatedLines: [14],
@@ -424,6 +424,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
   addFrame({
     activeLine: 15,
     phase: "solution",
+    why: `The recursion has finished, so each path from index 0 is joined with spaces into one sentence.`,
     message: `Format final sentences: ${sentences.length} found.`,
     explanation: `Join word tokens in each complete path with spaces: ${sentences.map((st) => `"${st}"`).join(", ") || "(none)"}.`,
     relatedLines: [15],
@@ -436,6 +437,7 @@ export function buildWordBreak2Story(sInput, dictInput) {
   addFrame({
     activeLine: 16,
     phase: "done",
+    why: `Every start index has been handled, so the ${sentences.length} sentence(s) are final.`,
     message: `Complete! Found ${sentences.length} valid sentence combination(s).`,
     explanation: `Word Break II execution finished. Total memoized states: ${Object.keys(memo).length}, cache hits: ${cacheHitCount}, valid sentences: ${sentences.length}.`,
     relatedLines: [16],
