@@ -69,6 +69,9 @@ export function buildTrace(n) {
   emit({
     phase: 'init',
     activeLine: 3,
+    why: n % 2 === 1
+      ? `We do this step and repeat it until all ${half} pairs are added around the centre. Odd length ${n} has one centre digit, so the starting strings are 0, 1 and 8.`
+      : `We do this step and repeat it until all ${half} pairs are added around the centre. Even length ${n} has no centre digit, so the starting string is empty.`,
     message: n % 2 === 1
       ? `Odd length ${n}: start from the centre digits 0, 1 and 8.`
       : `Even length ${n}: start from an empty centre and add ${half} pairs.`,
@@ -77,23 +80,33 @@ export function buildTrace(n) {
   for (k = 1; k <= half; k++) {
     const final = k === half
     next = []
-    emit({ phase: 'layer', activeLine: 4, message: `Wrap layer ${k} of ${half}${final ? ' (outermost: no leading 0)' : ''}.` })
+    emit({ phase: 'layer', activeLine: 4, why: `Layer ${k} wraps every string from the layer before it with one mirrored pair. ${final ? `This is the outermost layer, so its outer digit cannot be 0.` : `Inner layers may start with 0 because the outer layers still fix the number's first digit.`}`,
+      compare: { left: { label: 'Layer', value: k }, right: { label: 'Outermost layer', value: half }, op: '=', verdict: final ? 'Equal, so the outer-digit rule applies.' : 'Not equal, so the outer-digit rule does not apply yet.' },
+      message: `Wrap layer ${k} of ${half}${final ? ' (outermost: no leading 0)' : ''}.` })
     for (const s of layer) {
       for (const [a, b] of PAIRS) {
         const candidate = a + s + b
         if (final && n > 1 && a === '0') {
-          emit({ phase: 'skip', activeLine: 7, candidate, skipped: true, message: `'${candidate}' would start with 0: skipped.` })
+          emit({ phase: 'skip', activeLine: 7, candidate, skipped: true,
+            why: `The outer digit of the pair is ${a}. Placed first, it would give '${candidate}' a leading zero, so this pair is rejected for a length-${n} number.`,
+            compare: { left: { label: 'Outer digit', value: a }, right: { label: 'Forbidden leading digit', value: '0' }, op: '=', verdict: 'Equal, so the pair is skipped.' },
+            message: `'${candidate}' would start with 0: skipped.` })
           continue
         }
         next.push(candidate)
-        emit({ phase: 'wrap', activeLine: 8, candidate, message: `Wrap '${s}' with the pair (${a}, ${b}) to get '${candidate}'.` })
+        emit({ phase: 'wrap', activeLine: 8, candidate,
+          why: `Put the pair (${a}, ${b}) around '${s}'. The mirror of ${a} is ${b}, so the new string '${candidate}' still reads the same after a turn.`,
+          compare: { left: { label: 'Outer digit', value: a }, right: { label: 'Forbidden leading digit', value: '0' }, op: '≠', verdict: 'Not equal, so the pair is kept.' },
+          message: `Wrap '${s}' with the pair (${a}, ${b}) to get '${candidate}'.` })
       }
     }
     layer = next
   }
 
   k = half
-  emit({ phase: 'done', activeLine: 10, result: [...layer], message: `Return ${layer.length} number(s).` })
+  emit({ phase: 'done', activeLine: 10, result: [...layer],
+    why: `The loop stops here because all ${half} layers are built. The last layer holds the ${layer.length} strobogrammatic number(s) of length ${n}.`,
+    message: `Return ${layer.length} number(s).` })
   return { input: n, result: layer, frames }
 }
 

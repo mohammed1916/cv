@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/strobogrammatic-number-ii.js';
@@ -16,6 +16,7 @@ const definition = {
   inputLabel: 'Length n (whole number, 1 to 14; the step view covers up to 6)',
   examples: authoredExamples.map(example => ({ label: example.label, input: String(example.input[0]) })),
   complexity: 'Time and output size are O(5^(n/2) * n): every layer multiplies the count by five pairs and each string is copied. Space is the output plus one layer.',
+  intuition: 'We do this step and repeat it until every layer has added one mirrored pair. Start from the centre, wrap each string outward, and forbid a leading 0 on the outermost layer.',
   question: 'Given n, list every n-digit number that looks the same after a 180-degree turn. Leading zeros are not allowed, except that the single digit 0 is valid when n is 1.',
   approaches: [
     { name: 'Build outward from the centre', intuition: 'Start with the centre digit for odd n (or an empty string for even n). Each layer wraps every string with a mirrored pair, and the outermost layer forbids a leading 0.', time: 'O(5^(n/2) * n)', space: 'O(5^(n/2) * n)' },
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function StrobogrammaticNumberIiVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <StrobogrammaticNumberIiScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <StrobogrammaticNumberIiScene run={run} step={step} />} />
 }
 
 export default withProblemStory(StrobogrammaticNumberIiVisualizer, storyGuide);
