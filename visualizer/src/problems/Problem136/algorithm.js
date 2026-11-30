@@ -247,7 +247,7 @@ export function buildSingleNumberStory(input) {
   // Frame 0: Init result = 0 (Line 2)
   frames.push({
     activeLine: 2,
-    phase: "init",
+    phase: "init", why: "Starting at zero gives XOR an identity value to combine with the first number.",
     currentIndex: -1,
     currentNum: null,
     prevResult: 0,
@@ -275,7 +275,7 @@ export function buildSingleNumberStory(input) {
     // Frame: Loop iteration header (Line 3)
     frames.push({
       activeLine: 3,
-      phase: "loop",
+      phase: "loop", why: "Each number is checked against the running result to see whether it pairs with an earlier one.", compare: { left: { label: "Earlier copies", value: isAlreadySeen ? 1 : 0 }, right: { label: "Copies allowed", value: 0 }, op: isAlreadySeen ? ">" : "=", verdict: isAlreadySeen ? "This value has a partner, so the pair cancels." : "No partner yet, so the value waits." },
       currentIndex: i,
       currentNum: num,
       prevResult: oldResult,
@@ -342,7 +342,7 @@ export function buildSingleNumberStory(input) {
 
     frames.push({
       activeLine: 4,
-      phase: "xor",
+      phase: "xor", why: "XOR of equal bits gives zero, so matching pairs cancel out of the result.",
       currentIndex: i,
       currentNum: num,
       prevResult: oldResult,
@@ -369,7 +369,7 @@ export function buildSingleNumberStory(input) {
   // Frame: Done (Line 5)
   frames.push({
     activeLine: 5,
-    phase: "done",
+    phase: "done", why: "After every pair cancels, only the value without a partner remains.",
     currentIndex: -1,
     currentNum: null,
     prevResult: currentResult,

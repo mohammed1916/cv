@@ -131,6 +131,18 @@ export function buildSurroundedStory(input) {
   const restoredCells = [];
   const frames = [];
 
+  const WHY = {
+    init: "Only O cells that can reach the border can escape capture, so the search starts from the border.",
+    "scan-vertical": "The left and right edges are checked first, since any O there is connected to the border.",
+    "scan-horizontal": "The top and bottom edges are checked next for the same reason.",
+    "border-start": "A border O starts a flood fill that marks every O connected to it as safe.",
+    "dfs-visit": "This cell is connected to the border, so it cannot be surrounded and is marked safe.",
+    "dfs-neighbor": "Each adjacent O is also connected to the border, so the fill continues into it.",
+    "sweep-start": "Any O still unmarked after the border fills is surrounded, and any E must be restored.",
+    "sweep-capture": "This O was never reached from the border, so it is surrounded and becomes X.",
+    "sweep-restore": "This E was reached from the border, so it goes back to O.",
+    done: "Every surrounded O is captured and every border-connected O is kept.",
+  };
   const addFrame = ({
     activeLine,
     phase,
@@ -145,6 +157,8 @@ export function buildSurroundedStory(input) {
       activeLine,
       phase,
       action,
+      why: WHY[action],
+      compare: null,
       currentCell,
       recentCell,
       activeNeighbors,

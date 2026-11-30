@@ -293,7 +293,28 @@ export function buildPartitionStory(input) {
 }
 
 const MAX_LEN = 16
-const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "" }))
+const WHY = {
+  init: "Start with an empty result, then begin backtracking from index 0.",
+  inspect: "Each start index tries every end position, so each substring that can begin a partition is checked.",
+  validate: "A cut is allowed only when the candidate reads the same forwards and backwards.",
+  branch: "A palindrome cut is accepted, so the search continues from its end position.",
+  backtrack: "After exploring a branch, the path is restored so the next candidate can be tried.",
+  complete: "Reaching the end of the string means the current path is a full valid partition.",
+  done: "All cut combinations have been explored, so the collected partitions are the answer.",
+};
+
+// The two values each comparison frame checks: a candidate against its reverse, or the start against the length.
+const compareFor = frame => {
+  if (frame.phase === "validate") {
+    const reversed = frame.candidate.split("").reverse().join("");
+    return { left: { label: "Candidate", value: frame.candidate }, right: { label: "Reversed", value: reversed }, op: frame.isPalindrome ? "=" : "≠", verdict: frame.isPalindrome ? "The candidate reads the same both ways." : "The candidate is not a palindrome." };
+  }
+  if (frame.phase === "inspect" && frame.activeLine === 4) return { left: { label: "start", value: frame.start }, right: { label: "len(s)", value: frame.s.length }, op: "<", verdict: "There are still characters left to partition." };
+  if (frame.phase === "complete") return { left: { label: "start", value: frame.start }, right: { label: "len(s)", value: frame.s.length }, op: "=", verdict: "The whole string has been partitioned." };
+  return null;
+};
+
+const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "", why: WHY[frame.phase] ?? null, compare: compareFor(frame) }))
 
 // Accepts {"s": "..."} JSON or raw lowercase text.
 export function parseInput(text) {

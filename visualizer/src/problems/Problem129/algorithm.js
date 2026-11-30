@@ -380,6 +380,24 @@ export function buildSumNumbersStory(input) {
 const MAX_NODES = 15
 const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "" }))
 
+const WHY_BY_PHASE = {
+  init: 'The walk starts at the root with an empty running number of 0.',
+  null: 'An empty child adds nothing, so the function returns 0 for it.',
+  compute: 'Each step shifts the number one place left and appends the node digit.',
+  leaf: 'A leaf ends a root-to-leaf path, so its number is added to the total.',
+  'recurse-left': 'The number so far is carried down into the left subtree.',
+  'recurse-right': 'The number so far is carried down into the right subtree.',
+  combine: 'The two subtree results are added, because each adds its own paths.',
+  done: 'Every root-to-leaf path has been summed, so the total is final.',
+}
+// Frames that test a condition get a compare object; the leaf test checks the child count against zero.
+const compareFor = frame => {
+  if (frame.phase === 'null') return { left: { label: 'Node', value: 'None' }, right: { label: 'Empty', value: 'None' }, op: '==', verdict: 'Yes, so return 0.' }
+  if (frame.phase === 'leaf') return { left: { label: 'Children', value: 0 }, right: { label: 'Count', value: 0 }, op: '==', verdict: 'No children, so this is a leaf.' }
+  return null
+}
+const withWhy = frames => frames.map(frame => ({ ...frame, why: WHY_BY_PHASE[frame.phase] ?? '', compare: compareFor(frame) }))
+
 // Level-order array of digits with null for missing children, e.g. {"root": [4,9,0,5,1]}.
 export function parseInput(text) {
   let data = text
@@ -399,7 +417,7 @@ export function parseInput(text) {
 // The scene's story builder runs unchanged; its frames carry phase, activeLine and message.
 export function buildTrace(input) {
   const story = buildSumNumbersStory(JSON.stringify(input.root))
-  return { ...story, input, result: story.totalSum, frames: withMessages(story.frames) }
+  return { ...story, input, result: story.totalSum, frames: withWhy(withMessages(story.frames)) }
 }
 
 export const code = CODE.map((text, index) => ({ line: index + 1, text }))

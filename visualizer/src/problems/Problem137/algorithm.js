@@ -241,6 +241,8 @@ export function buildSingleNumber2Story(input) {
   // Frame 1: Line 2 - Initialize ones and twos
   frames.push({
     activeLine: 2,
+    why: "Both counters start at zero, so no value has been seen yet.",
+    compare: null,
     phase: "init",
     currentIndex: -1,
     currentNum: null,
@@ -270,6 +272,8 @@ export function buildSingleNumber2Story(input) {
     // Frame A: Line 3 - Loop start for nums[i]
     frames.push({
       activeLine: 3,
+      why: "Each number is fed into the two counters in turn.",
+      compare: null,
       phase: "loop",
       currentIndex: i,
       currentNum: num,
@@ -292,6 +296,8 @@ export function buildSingleNumber2Story(input) {
     const nextOnes = (prevOnes ^ num) & ~prevTwos;
     frames.push({
       activeLine: 4,
+      why: "The ones counter flips for this number, but bits already seen twice are masked out.",
+      compare: null,
       phase: "update",
       subphase: "ones",
       currentIndex: i,
@@ -319,6 +325,8 @@ export function buildSingleNumber2Story(input) {
 
     frames.push({
       activeLine: 5,
+      why: "The twos counter takes the new ones state, so bits counted three times are cleared.",
+      compare: null,
       phase: "update",
       subphase: "twos",
       currentIndex: i,
@@ -342,6 +350,8 @@ export function buildSingleNumber2Story(input) {
   // Frame Final: Line 6 - Return ones
   frames.push({
     activeLine: 6,
+    why: "After every number, the bits left in ones form the value that appears once.",
+    compare: null,
     phase: "done",
     currentIndex: nums.length,
     currentNum: null,
