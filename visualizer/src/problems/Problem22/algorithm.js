@@ -39,38 +39,38 @@ export function buildTrace(n) {
       results.push(current)
       push({ phase: 'record', activeLine: 5, current, open, close, found: results.length, latest: current,
         message: `${shown(current)} has ${2 * n} characters and is balanced. Record it.`,
-        why: 'A prefix of full length 2n that the rules allowed is a valid answer.',
+        why: `The prefix has ${current.length} characters, which equals 2n = ${2 * n}, and every step followed the rules, so it is a valid answer.`,
         compare: cmp('Length', current.length, '=', '2n', 2 * n, 'Full length, so record it.') })
       return
     }
     push({ phase: 'enter', activeLine: 4, current, open, close,
       message: `${shown(current)} has ${current.length} of ${2 * n} characters, so keep building.`,
-      why: 'The prefix is not full yet, so the search must keep extending it.',
+      why: `The prefix has ${current.length} characters and needs ${2 * n}, so the search must keep extending it.`,
       compare: cmp('Length', current.length, '<', '2n', 2 * n, 'Not full yet, so keep building.') })
 
     if (open < n) {
       push({ phase: 'add_open', activeLine: 7, current, open, close,
         message: `open ${open} < n ${n}, so an opener may be added.`,
-        why: 'Fewer than n openers are used, so one more opener stays within the limit.',
+        why: `${open} openers are used and the limit is ${n}, so one more opener stays within the limit.`,
         compare: cmp('Openers used', open, '<', 'n', n, 'Room for another opener.') })
       backtrack(current + '(', open + 1, close)
     } else {
       push({ phase: 'blocked_open', activeLine: 6, current, open, close,
         message: `open ${open} = n ${n}, so no more '(' can be added.`,
-        why: 'All n openers are already used, so an opener would exceed the limit.',
+        why: `${open} openers are used and the limit is ${n}, so another opener would exceed the limit.`,
         compare: cmp('Openers used', open, '=', 'n', n, 'No room for another opener.') })
     }
 
     if (close < open) {
       push({ phase: 'add_close', activeLine: 9, current, open, close,
         message: `close ${close} < open ${open}, so a closer may be added.`,
-        why: 'More openers than closers are open, so a closer keeps the prefix balanced.',
+        why: `${open} openers and ${close} closers are used, so an unmatched opener is waiting and a closer keeps the prefix balanced.`,
         compare: cmp('Closers used', close, '<', 'Openers used', open, 'A closer matches an open bracket.') })
       backtrack(current + ')', open, close + 1)
     } else {
       push({ phase: 'blocked_close', activeLine: 8, current, open, close,
         message: `close ${close} = open ${open}, so a ')' would be unmatched.`,
-        why: 'Closers equal openers, so a closer would have nothing to match.',
+        why: `${close} closers and ${open} openers are used, so every opener is already matched and a closer would have nothing to match.`,
         compare: cmp('Closers used', close, '=', 'Openers used', open, 'A closer would be unmatched.') })
     }
   }
