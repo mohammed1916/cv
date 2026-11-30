@@ -66,7 +66,10 @@ export function buildTrace(input) {
 
   input.employees.forEach((employee, i) => {
     statuses[i] = 'checking'
-    snapshot({ phase: 'scan', current: i, partition: [], activeLine: 11, message: `Next row: ${employee.name}, department ${employee.departmentId}, salary ${employee.salary}.` })
+    const intro = i === 0 ? 'We do this step and repeat until every employee row has a rank and a keep-or-drop decision. ' : ''
+    snapshot({ phase: 'scan', current: i, partition: [], activeLine: 11,
+      why: `${intro}Row ${i + 1} of ${input.employees.length} is ${employee.name}, in department ${employee.departmentId} with salary ${employee.salary}. Its rank depends only on the other rows in that department.`,
+      message: `Next row: ${employee.name}, department ${employee.departmentId}, salary ${employee.salary}.` })
 
     const sameDepartment = input.employees.filter(x => x.departmentId === employee.departmentId)
     const partition = [...new Set(sameDepartment.map(x => x.salary))].sort((a, b) => b - a)
@@ -74,10 +77,13 @@ export function buildTrace(input) {
     const rank = higher.length + 1
     ranks[i] = rank
     snapshot({ phase: 'rank', current: i, partition, activeLine: 7,
+      why: `DENSE_RANK counts distinct salaries, not rows. In department ${employee.departmentId}, the distinct salaries above ${employee.salary} are [${higher.join(', ') || 'none'}], so ${employee.name} gets rank ${rank}.`,
       message: `DENSE_RANK in department ${employee.departmentId}: distinct salaries above ${employee.salary} are [${higher.join(', ') || 'none'}], so rank ${rank}.` })
 
     const keep = rank <= 3
     snapshot({ phase: 'filter', current: i, partition, activeLine: 20,
+      why: `The WHERE keeps rows with rnk <= 3. ${employee.name} has rnk ${rank}, so the row ${keep ? 'stays in the result candidates' : 'is dropped and never reaches the join'}.`,
+      compare: { left: { label: 'rnk', value: rank }, right: { label: 'Top rank kept', value: 3 }, op: keep ? '<=' : '>', verdict: keep ? 'Within the top three, so the row stays.' : 'Above the top three, so the row is dropped.' },
       message: keep ? `rnk ${rank} <= 3: keep ${employee.name}.` : `rnk ${rank} is above 3: drop ${employee.name}.` })
 
     if (!keep) {
@@ -87,19 +93,23 @@ export function buildTrace(input) {
     if (!names.has(employee.departmentId)) {
       statuses[i] = 'dropped'
       snapshot({ phase: 'join', current: i, partition, activeLine: 18,
+        why: `The JOIN needs a Department row with id ${employee.departmentId}. There is none, so the join drops ${employee.name} even though rnk is ${rank}.`,
         message: `No Department row with id ${employee.departmentId}: the join drops ${employee.name}.` })
       return
     }
     const departmentName = names.get(employee.departmentId)
     snapshot({ phase: 'join', current: i, partition, activeLine: 18,
+      why: `The JOIN looks up department ${employee.departmentId} and finds "${departmentName}". That name is attached to ${employee.name}'s row.`,
       message: `Join department ${employee.departmentId} to "${departmentName}".` })
     statuses[i] = 'kept'
     result.push({ Department: departmentName, Employee: employee.name, Salary: employee.salary })
     snapshot({ phase: 'emit', current: i, partition, activeLine: 14,
+      why: `${employee.name} passed the rank filter and the join, so the SELECT emits ${departmentName}, ${employee.name} and ${employee.salary}.`,
       message: `Emit ${departmentName} / ${employee.name} / ${employee.salary} (rank ${rank}).` })
   })
 
   snapshot({ phase: 'done', current: -1, partition: [], activeLine: 13,
+    why: `The loop stops here because every employee row has been checked. ${result.length} row${result.length === 1 ? '' : 's'} survived the rank filter and the join.`,
     message: `Done. ${result.length} row${result.length === 1 ? '' : 's'} with rank 1 to 3.` })
   return { input, result: result.map(row => ({ ...row })), frames }
 }
