@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-substring-with-at-most-two-distinct-characters.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function LongestSubstringVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LongestSubstringScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <LongestSubstringScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
 }
 
 export default withProblemStory(LongestSubstringVisualizer, storyGuide);

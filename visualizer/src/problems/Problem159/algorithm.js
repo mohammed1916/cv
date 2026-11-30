@@ -63,17 +63,17 @@ export function buildTrace(s) {
     out: null,
     ...extra,
   })
-  frames.push({ phase: 'start', activeLine: 2, why: 'An empty window and a best of zero are the starting point before any character is read.', compare: null, message: `Read "${s}" with an empty window.`, ...snap(-1) })
+  frames.push({ phase: 'start', activeLine: 2, why: 'We slide a window across the string and repeat: add a letter on the right, shrink on the left while there are more than two letters, then record the window. This stops after the last letter. Here the window is empty and the best is zero.', compare: null, message: `Read "${s}" with an empty window.`, ...snap(-1) })
   for (let right = 0; right < s.length; right++) {
     const ch = s[right]
     counts.set(ch, (counts.get(ch) || 0) + 1)
-    frames.push({ phase: 'expand', activeLine: 4, why: 'The window grows to the right, so the new character joins the counts.', compare: null, message: `Add "${ch}" at index ${right}. Distinct characters: ${counts.size}.`, ...snap(right, { ch }) })
+    frames.push({ phase: 'expand', activeLine: 4, why: `The window grows to the right. "${ch}" joins the counts, so the window now holds ${counts.size} distinct letter${counts.size === 1 ? '' : 's'}.`, compare: null, message: `Add "${ch}" at index ${right}. Distinct characters: ${counts.size}.`, ...snap(right, { ch }) })
     while (counts.size > 2) {
       const out = s[left]
       counts.set(out, counts.get(out) - 1)
       if (counts.get(out) === 0) counts.delete(out)
       left++
-      frames.push({ phase: 'shrink', activeLine: 6, why: 'A window may hold at most two distinct characters, so the left edge moves until it does.',
+      frames.push({ phase: 'shrink', activeLine: 6, why: `The window may hold at most two distinct letters, and it now holds ${counts.size}. Dropping "${out}" from the left edge moves the window forward.`,
         compare: { left: { label: 'Distinct characters', value: counts.size }, right: { label: 'Allowed', value: 2 }, op: counts.size > 2 ? '>' : '<=', verdict: counts.size > 2 ? 'Still too many, so keep shrinking.' : 'Within the limit, so the window is valid.' }, message: `Remove "${out}" from the left. Distinct characters now ${counts.size}.`, ...snap(right, { ch, out }) })
     }
     const length = right - left + 1
@@ -83,9 +83,9 @@ export function buildTrace(s) {
       bestStart = left
       bestEnd = right
     }
-    frames.push({ phase: 'record', activeLine: 7, why: 'A valid window is a candidate, and it only replaces the best if it is longer.',
+    frames.push({ phase: 'record', activeLine: 7, why: `The window from index ${left} to ${right} is valid with length ${length}. It replaces the best only if it beats ${prevBest}.`,
       compare: { left: { label: 'Window length', value: length }, right: { label: 'Best before', value: prevBest }, op: length > prevBest ? '>' : '<=', verdict: length > prevBest ? 'Longer, so it becomes the best.' : 'Not longer, so the best stays.' }, message: `Window length ${length}. Best is ${best}.`, ...snap(right, { ch }) })
   }
-  frames.push({ phase: 'done', activeLine: 8, why: 'Every character has been scanned, so the longest valid window is the answer.', compare: null, message: `Return ${best}.`, ...snap(s.length - 1) })
+  frames.push({ phase: 'done', activeLine: 8, why: `The loop stops here because every index from 0 to ${s.length - 1} has been scanned. The longest valid window had length ${best}.`, compare: null, message: `Return ${best}.`, ...snap(s.length - 1) })
   return { input: s, result: best, window: s.slice(bestStart, bestStart + best), frames }
 }
