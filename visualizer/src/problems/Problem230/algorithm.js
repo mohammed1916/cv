@@ -92,36 +92,46 @@ export function buildTrace({ levels, k }) {
   const visited = []
   let count = 0
   let answer = null
-  const push = (phase, activeLine, message, activeId) => frames.push({
-    phase, activeLine, message, activeId, count, k, answer, visited: [...visited],
+  const push = (phase, activeLine, message, activeId, why, compare = null) => frames.push({
+    phase, activeLine, message, activeId, count, k, answer, visited: [...visited], why, compare,
   })
 
-  push('init', 2, `Start the in-order walk at the root with count 0, looking for k = ${k}.`, 0)
+  push('init', 2, `Start the in-order walk at the root with count 0, looking for k = ${k}.`, 0,
+    `We do this step and repeat it until the count reaches k = ${k}. The walk starts at the root, where no node has been counted yet, so the count is 0.`)
 
   function inorder(id) {
     if (id === null || answer !== null) {
-      push('descend', 4, id === null ? 'Empty child: return at once.' : 'Answer already found: return.', id)
+      push('descend', 4, id === null ? 'Empty child: return at once.' : 'Answer already found: return.', id,
+        id === null
+          ? 'This child is empty, so there are no smaller values to count here. The call returns at once and the walk backtracks to the parent.'
+          : `The loop stops here because the answer is already set. Nothing else is visited, so the walk unwinds without counting more nodes.`)
       return
     }
     const node = layout[id]
-    push('descend', 5, `Node ${node.val}: recurse into the left subtree first.`, id)
+    push('descend', 5, `Node ${node.val}: recurse into the left subtree first.`, id,
+      `Every value in the left subtree of ${node.val} is smaller than ${node.val}. So the walk finishes the left side before it counts ${node.val}.`)
     inorder(node.left)
     if (answer !== null) return
     count += 1
     visited.push(id)
-    push('visit', 7, `Visit node ${node.val}: count = ${count}.`, id)
+    push('visit', 7, `Visit node ${node.val}: count = ${count}.`, id,
+      `The left side of ${node.val} is finished, so ${node.val} is the next smallest value. Counting it makes the count ${count}.`)
     if (count === k) {
       answer = id
-      push('found', 8, `count = k = ${k}, so node ${node.val} is the k-th smallest.`, id)
-      return
+      push('found', 8, `count = k = ${k}, so node ${node.val} is the k-th smallest.`, id,
+        `The loop stops here because count = ${count} equals k = ${k}. Node ${node.val} is the ${k}-th smallest value, so its right subtree is not visited.`,
+        { left: { label: 'Count', value: count }, right: { label: 'k', value: k }, op: '=', verdict: 'Equal, so this node is the answer and the walk stops.' })
     }
-    push('right', 9, `count = ${count} is below k = ${k}, so recurse into the right subtree.`, id)
+    push('right', 9, `count = ${count} is below k = ${k}, so recurse into the right subtree.`, id,
+      `The walk backtracks to ${node.val} with count ${count}, which is below k = ${k}. The answer is still ahead, and the larger values sit in the right subtree of ${node.val}.`,
+      { left: { label: 'Count', value: count }, right: { label: 'k', value: k }, op: '<', verdict: 'Still below, so search the right subtree.' })
     inorder(node.right)
   }
 
   inorder(0)
   const value = answer === null ? null : layout[answer].val
-  push('done', 11, value === null ? 'No answer.' : `Done: the ${k}-th smallest value is ${value}.`, answer ?? -1)
+  push('done', 11, value === null ? 'No answer.' : `Done: the ${k}-th smallest value is ${value}.`, answer ?? -1,
+    value === null ? 'The loop stops here because the walk has finished without a count of k.' : `The loop stops here because the walk has finished. The answer is ${value}, the value recorded when count reached k = ${k}.`)
   return { input: { levels, k }, result: value, frames, tree }
 }
 
