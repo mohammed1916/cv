@@ -15,6 +15,13 @@ function fmt(val) {
   return String(val);
 }
 
+const compareOf = (label, prev, cand, updated) => ({
+  left: { label: `${label} before`, value: fmt(prev) },
+  right: { label: 'Candidate', value: fmt(cand) },
+  op: updated ? '<' : '>=',
+  verdict: updated ? 'The candidate is better, so it replaces the old value.' : 'The old value is as good or better, so it stays.',
+});
+
 export function parsePricesInput(input) {
   if (input === null || input === undefined) {
     throw new Error("Input must be provided");
@@ -190,6 +197,7 @@ export function buildStock3Story(input) {
       prevStates: { b1: prevB1, s1, b2, s2 },
       activeVar: "b1",
       updated: updatedB1,
+      compare: compareOf('b1', prevB1, candB1, updatedB1),
       comparison: {
         target: "b1",
         label: "Buy 1 net cash",
@@ -227,6 +235,7 @@ export function buildStock3Story(input) {
       prevStates: { b1, s1: prevS1, b2, s2 },
       activeVar: "s1",
       updated: updatedS1,
+      compare: compareOf('s1', prevS1, candS1, updatedS1),
       comparison: {
         target: "s1",
         label: "Sell 1 net cash",
@@ -264,6 +273,7 @@ export function buildStock3Story(input) {
       prevStates: { b1, s1, b2: prevB2, s2 },
       activeVar: "b2",
       updated: updatedB2,
+      compare: compareOf('b2', prevB2, candB2, updatedB2),
       comparison: {
         target: "b2",
         label: "Buy 2 net cash",
@@ -311,6 +321,7 @@ export function buildStock3Story(input) {
       prevStates: { b1, s1, b2, s2: prevS2 },
       activeVar: "s2",
       updated: updatedS2,
+      compare: compareOf('s2', prevS2, candS2, updatedS2),
       comparison: {
         target: "s2",
         label: "Sell 2 final profit",
@@ -357,7 +368,16 @@ export function buildStock3Story(input) {
 }
 
 const MAX_PRICES = 60
-const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "" }))
+const WHY = {
+  init: 'Starting values say we hold nothing yet, so buy balances are unset and sell profits are zero.',
+  iterate: 'Each day updates four states in order: first buy, first sell, second buy, second sell.',
+  buy1: 'Buying today is better only if its price is lower than the best earlier buy.',
+  sell1: 'Selling today pays off only if the best buy plus today price beats the earlier sale profit.',
+  buy2: 'The second buy reuses profit from the first sale, so it is measured against that money.',
+  sell2: 'Completing the second sale is worth it only if it beats the best total profit so far.',
+  done: 'All days are processed, so the last sell2 holds the best profit with at most two trades.',
+}
+const withMessages = frames => frames.map(frame => ({ why: WHY[frame.phase] ?? null, compare: null, ...frame, message: frame.message ?? frame.explanation ?? "" }))
 
 // Accepts {"prices": [...]} JSON (the registry values shape) and returns validated prices.
 export function parseInput(text) {

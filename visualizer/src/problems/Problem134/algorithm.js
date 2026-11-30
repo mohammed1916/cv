@@ -137,6 +137,23 @@ export function parseGasCostInput(gasInput, costInput) {
   };
 }
 
+// One plain sentence per event explaining why the frame happens.
+const WHY = {
+  init: "Every station's fuel and cost are compared only with what the car carries forward, so the scan starts with empty tanks.",
+  impossible: "If total fuel is below total cost, no starting station can finish the circle.",
+  "feasible-check": "Total fuel covering total cost is the condition that makes a valid start possible.",
+  "init-state": "The accumulators start at zero, and the candidate start is station 0.",
+  "arrive-station": "The car reaches this station and collects its fuel before paying the cost to leave.",
+  "update-total": "The running total tracks whether the full circuit balances over all stations.",
+  "update-tank": "The current tank tracks only the fuel since the candidate start.",
+  "deficit-check": "A negative tank means the car cannot reach the next station from the candidate start.",
+  "tank-ok": "A nonnegative tank means the candidate start can still reach this station.",
+  "reset-candidate": "Every station up to this one fails from the candidate start, so the next station becomes the candidate.",
+  "reset-tank": "The tank restarts at zero for the new candidate's journey.",
+  success: "The total balance is nonnegative, so the candidate start completes the circuit.",
+  failure: "The total balance is negative, so no starting station works.",
+};
+
 /**
  * Creates an immutable snapshot of station states for a frame.
  */
@@ -210,6 +227,7 @@ export function buildGasStationStory(gasInput, costInput, options = {}) {
     event = "step",
     explanation,
     message,
+    compare = null,
   }) => {
     frames.push({
       activeLine,
@@ -226,6 +244,8 @@ export function buildGasStationStory(gasInput, costInput, options = {}) {
       stationStates: createStationSnapshots(gas, cost, currentIndex, candidateStart, currTank),
       explanation,
       message,
+      why: WHY[event] ?? null,
+      compare,
     });
   };
 
@@ -252,6 +272,7 @@ export function buildGasStationStory(gasInput, costInput, options = {}) {
       totalTank: totalGas - totalCost,
       currTank: 0,
       event: "impossible",
+      compare: { left: { label: 'sum(gas)', value: totalGas }, right: { label: 'sum(cost)', value: totalCost }, op: '<', verdict: 'Impossible from any station.' },
       explanation: `sum(gas) = ${totalGas} < sum(cost) = ${totalCost}. Total fuel is strictly less than total required fuel (${totalGas} < ${totalCost}). Impossible to complete the circuit from any station. Return -1.`,
       message: `Deficit: sum(gas) (${totalGas}) < sum(cost) (${totalCost}) -> return -1`,
     });
@@ -277,6 +298,7 @@ export function buildGasStationStory(gasInput, costInput, options = {}) {
     totalTank: 0,
     currTank: 0,
     event: "feasible-check",
+      compare: { left: { label: 'sum(gas)', value: totalGas }, right: { label: 'sum(cost)', value: totalCost }, op: totalDeficit ? '<' : '>=', verdict: totalDeficit ? 'Simulation only.' : 'A valid start exists.' },
     explanation: totalDeficit
       ? `sum(gas) = ${totalGas} < sum(cost) = ${totalCost}. [Full simulation mode]: Continuing greedy walk to demonstrate station-by-station deficits.`
       : `sum(gas) = ${totalGas} >= sum(cost) = ${totalCost}. Total gas meets or exceeds total cost. By mathematical invariant, at least one valid starting station is guaranteed to exist.`,
@@ -369,6 +391,7 @@ export function buildGasStationStory(gasInput, costInput, options = {}) {
       costToNext: cost[i],
       netGain: diff,
       event: isDeficit ? "deficit-check" : "tank-ok",
+      compare: { left: { label: 'curr_tank', value: curr_tank }, right: { label: 'zero', value: 0 }, op: isDeficit ? '<' : '>=', verdict: isDeficit ? 'Deficit, so the candidate resets.' : 'Tank is still fine.' },
       explanation: isDeficit
         ? `Fuel deficit encountered! curr_tank = ${curr_tank} (< 0). The car cannot make the journey from Station ${i} to Station ${(i + 1) % n}.`
         : `curr_tank = ${curr_tank} (>= 0). Sufficient fuel exists to reach Station ${(i + 1) % n}.`,
@@ -428,6 +451,7 @@ export function buildGasStationStory(gasInput, costInput, options = {}) {
     totalTank: total_tank,
     currTank: curr_tank,
     event: canComplete ? "success" : "failure",
+      compare: { left: { label: 'total_tank', value: total_tank }, right: { label: 'zero', value: 0 }, op: canComplete ? '>=' : '<', verdict: canComplete ? 'Return the candidate start.' : 'Return -1.' },
     explanation: canComplete
       ? `One-pass scan complete. Overall balance total_tank = ${total_tank} (>= 0). Return start_station = ${startStation}. Starting at Station ${startStation} allows completing the full circular circuit!`
       : `One-pass scan complete. Overall balance total_tank = ${total_tank} (< 0). Return -1. Total fuel is insufficient to complete the circuit from any station.`,

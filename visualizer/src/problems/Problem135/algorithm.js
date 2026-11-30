@@ -101,6 +101,8 @@ export function buildCandyStory(input) {
   frames.push(
     Object.freeze({
       activeLine: 2,
+      why: "Counting the children fixes the size of the arrays the two passes will use.",
+      compare: null,
       phase: "init",
       pass: "init",
       direction: "none",
@@ -121,6 +123,8 @@ export function buildCandyStory(input) {
   frames.push(
     Object.freeze({
       activeLine: 3,
+      why: "Every child starts with one candy, which satisfies the minimum rule before any comparison.",
+      compare: null,
       phase: "init",
       pass: "init",
       direction: "none",
@@ -143,6 +147,8 @@ export function buildCandyStory(input) {
     frames.push(
       Object.freeze({
         activeLine: 4,
+        why: "The left pass looks at each child against the left neighbour, so right-sloping runs are rewarded.",
+        compare: null,
         phase: "loop",
         pass: "left-to-right",
         direction: "ltr",
@@ -166,6 +172,8 @@ export function buildCandyStory(input) {
     frames.push(
       Object.freeze({
         activeLine: 5,
+        why: "Comparing a child with its left neighbour decides whether it needs more candy than that neighbour.",
+        compare: { left: { label: `ratings[${i}]`, value: ratings[i] }, right: { label: `ratings[${i - 1}]`, value: ratings[i - 1] }, op: isHigher ? ">" : "<=", verdict: isHigher ? "Higher rating, so the child must get more." : "Not higher, so no extra candy is needed." },
         phase: "compare",
         pass: "left-to-right",
         direction: "ltr",
@@ -194,6 +202,8 @@ export function buildCandyStory(input) {
       frames.push(
         Object.freeze({
           activeLine: 6,
+          why: "A higher-rated child must hold one more candy than its lower left neighbour.",
+          compare: null,
           phase: "update",
           pass: "left-to-right",
           direction: "ltr",
@@ -218,6 +228,8 @@ export function buildCandyStory(input) {
     frames.push(
       Object.freeze({
         activeLine: 7,
+        why: "The right pass looks at each child against the right neighbour, so left-sloping runs are rewarded too.",
+        compare: null,
         phase: "loop",
         pass: "right-to-left",
         direction: "rtl",
@@ -242,6 +254,8 @@ export function buildCandyStory(input) {
     frames.push(
       Object.freeze({
         activeLine: 8,
+        why: "Comparing a child with its right neighbour decides whether the left-pass count must also satisfy that side.",
+        compare: { left: { label: `ratings[${i}]`, value: ratings[i] }, right: { label: `ratings[${i + 1}]`, value: ratings[i + 1] }, op: isHigher ? ">" : "<=", verdict: isHigher ? "Higher rating, so the child must keep more." : "Not higher, so no change is needed." },
         phase: "compare",
         pass: "right-to-left",
         direction: "rtl",
@@ -270,6 +284,8 @@ export function buildCandyStory(input) {
       frames.push(
         Object.freeze({
           activeLine: 9,
+          why: "Taking the maximum keeps the left-pass count and also satisfies the right neighbour.",
+          compare: null,
           phase: "update",
           pass: "right-to-left",
           direction: "rtl",
@@ -298,6 +314,8 @@ export function buildCandyStory(input) {
   frames.push(
     Object.freeze({
       activeLine: 10,
+      why: "Both passes are finished, so the total of the candy counts is the answer.",
+      compare: null,
       phase: "done",
       pass: "done",
       direction: "none",

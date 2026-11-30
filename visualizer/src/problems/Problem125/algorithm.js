@@ -123,6 +123,7 @@ export function buildPalindromeStory(input) {
       comparing: null,
       matchedIndices: [],
       result: true,
+      compare: { left: { label: "l", value: 0 }, right: { label: "r", value: -1 }, op: ">", verdict: "The pointers have already crossed, so the loop is skipped." },
       message: "Loop condition l < r (0 < -1) is False. Return True.",
       explanation:
         "An empty string reads the same forward and backward. Returns True.",
@@ -145,6 +146,7 @@ export function buildPalindromeStory(input) {
       comparing: null,
       matchedIndices: [0],
       result: true,
+      compare: { left: { label: "l", value: 0 }, right: { label: "r", value: 0 }, op: "=", verdict: "The pointers meet on one character, so the loop is skipped." },
       message: "Loop condition l < r (0 < 0) is False. Return True.",
       explanation: `A single character ('${cleaned[0]}') is trivially a palindrome. Returns True.`,
       relatedLines: [7],
@@ -163,6 +165,7 @@ export function buildPalindromeStory(input) {
       frames.push({
         activeLine: 5,
         phase: "compare",
+        compare: { left: { label: `s[${l}]`, value: `'${leftChar}'` }, right: { label: `s[${r}]`, value: `'${rightChar}'` }, op: match ? "=" : "≠", verdict: match ? "Equal, so both pointers move inward." : "Different, so the string is not a palindrome." },
         l,
         r,
         cleaned,
@@ -189,6 +192,7 @@ export function buildPalindromeStory(input) {
     frames.push({
       activeLine: 5,
       phase: "compare",
+        compare: { left: { label: `s[${l}]`, value: `'${leftChar}'` }, right: { label: `s[${r}]`, value: `'${rightChar}'` }, op: match ? "=" : "≠", verdict: match ? "Equal, so both pointers move inward." : "Different, so the string is not a palindrome." },
       l,
       r,
       cleaned,
@@ -253,6 +257,7 @@ export function buildPalindromeStory(input) {
     comparing: null,
     matchedIndices: [...matchedIndices],
     result: true,
+    compare: { left: { label: "l", value: l }, right: { label: "r", value: r }, op: l >= r ? "≥" : "<", verdict: "The pointers met or crossed, so every pair matched." },
     message: `Pointers crossed (l = ${l}, r = ${r}). All characters matched! Return True.`,
     explanation: `The two pointers met or crossed without finding any mismatched characters. The string "${cleaned}" is a valid palindrome. Return True.`,
     relatedLines: [7],
@@ -268,7 +273,13 @@ export function buildPalindromeStory(input) {
   };
 }
 
-const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "" }))
+const WHY = {
+  init: "Set up the cleaned string and the two pointers before any comparison is made.",
+  compare: "Only the two endpoints must agree, so their characters are compared.",
+  update: "Matching endpoints are removed from consideration, so both pointers move inward.",
+  done: "The pointers met or crossed, so the answer depends only on the comparisons made.",
+}
+const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "", why: frame.why ?? WHY[frame.phase] ?? "", compare: frame.compare ?? null }))
 
 // Accepts {"s": "..."} JSON or raw text; the cleaning and matching happen in the scene's builder.
 export function parseInput(text) {
