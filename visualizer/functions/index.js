@@ -181,6 +181,20 @@ export const paymentWebhook = onRequest({ ...options, secrets: [webhookSecret, k
 // `feedback` collection, which clients cannot read or write directly.
 const FEEDBACK_RATINGS = new Set(['terrible', 'bad', 'okay', 'good', 'amazing']);
 const FEEDBACK_CATEGORIES = new Set(['bug', 'ui', 'ux', 'pricing', 'loading', 'animation', 'support', 'payment']);
+// Update e-mails. Subscription records are written only by this backend; clients have no Firestore access.
+export const updatesSubscription = onCall(options, async request => {
+  const data = (await db.doc(`updateSubscribers/${uid(request)}`).get()).data();
+  return { subscribed: data?.subscribed === true, answered: data?.updatedAt != null };
+});
+export const setUpdatesSubscription = onCall(options, async request => {
+  const user = uid(request), token = request.auth.token, subscribed = request.data?.subscribed === true;
+  // Opting out never needs a verified address, so the prompt can always be dismissed.
+  if (subscribed && (token.email_verified !== true || !token.email)) throw new HttpsError('failed-precondition', 'Verify your Google email to get updates.');
+  const record = { email: token.email ? String(token.email).toLowerCase() : null, subscribed, updatedAt: Date.now() };
+  await db.doc(`updateSubscribers/${user}`).set(record, { merge: true });
+  return { subscribed, answered: true };
+});
+
 export const submitFeedback = onCall(options, async request => {
   const user = uid(request);
   const data = request.data || {};
