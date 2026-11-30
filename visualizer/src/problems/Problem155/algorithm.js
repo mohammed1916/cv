@@ -87,9 +87,19 @@ export function buildTrace(ops) {
   const minStack = []
   const result = []
   const frames = []
+  const WHY = {
+    init: 'Two stacks stay in step, so the minimum is always available on top.',
+    push_start: 'The value goes on the main stack first.',
+    push_min: 'Keeping the smaller of the new value and the old minimum gives the minimum at this depth.',
+    push_done: 'Storing the minimum here means it is ready for any later query.',
+    pop: 'Removing the top of both stacks keeps the minimum below correct.',
+    top: 'Reading the top does not change either stack.',
+    get_min: 'The minimum stack holds the smallest value at the current depth.',
+    done: 'The recorded results are the answers to the queries.',
+  }
   const snap = fields => frames.push({
     stack: [...stack], minStack: [...minStack], op: null, opIndex: null, arg: null,
-    minVal: null, returned: null, popped: [], ...fields,
+    minVal: null, returned: null, popped: [], compare: null, why: WHY[fields.phase], ...fields,
   })
 
   snap({ phase: 'init', activeLine: 2, message: 'Start with empty stacks.' })
@@ -99,7 +109,10 @@ export function buildTrace(ops) {
       snap({ phase: 'push_start', activeLine: 4, op: 'push', opIndex, arg: val, message: `push(${val}): append ${val} to the value stack.` })
       stack.push(val)
       const minVal = minStack.length === 0 ? val : Math.min(val, minStack[minStack.length - 1])
-      snap({ phase: 'push_min', activeLine: 5, op: 'push', opIndex, arg: val, minVal, message: `push(${val}): the minimum at this depth is ${minVal}.` })
+      const below = minStack.length ? minStack[minStack.length - 1] : null
+      snap({ phase: 'push_min', activeLine: 5, op: 'push', opIndex, arg: val, minVal,
+        compare: below === null ? null : { left: { label: 'New value', value: val }, right: { label: 'Minimum below', value: below }, op: val < below ? '<' : '>=', verdict: val < below ? 'The new value becomes the minimum.' : 'The old minimum stays.' },
+        message: `push(${val}): the minimum at this depth is ${minVal}.` })
       minStack.push(minVal)
       snap({ phase: 'push_done', activeLine: 6, op: 'push', opIndex, arg: val, minVal, message: `push(${val}): append ${minVal} to the minimum stack.` })
     } else if (op.type === 'pop') {

@@ -52,11 +52,21 @@ export function buildTrace({ capacity, commands, args }) {
   let order = []
   const frames = []
   const outputs = []
+  // One reason per phase; only the eviction check compares two values.
+  const WHY = {
+    start: 'An empty cache has no entries, so every lookup starts from scratch.',
+    lookup: 'Checking the map first tells us whether the key is cached, which decides the next step.',
+    refresh: 'Moving an entry to the front records that it was used most recently.',
+    evict: 'A full cache must drop its least recently used entry before it can store a new one.',
+    insert: 'The new entry becomes the most recent, so it goes to the front and into the map.',
+    done: 'All operations have run, so we return the collected outputs.',
+  }
   const snap = (phase, activeLine, message, extra = {}) => frames.push({
     phase, activeLine, message, capacity,
     order: order.map(entry => ({ ...entry })),
     outputs: [...outputs],
     command: null, key: null, value: null, hit: null, evicted: null,
+    why: WHY[phase], compare: null,
     ...extra,
   })
   const label = (command, argList) => (command === 'get' ? `get(${argList[0]})` : `put(${argList[0]}, ${argList[1]})`)
@@ -90,7 +100,8 @@ export function buildTrace({ capacity, commands, args }) {
       if (order.length === capacity) {
         const lru = order[order.length - 1]
         order = order.slice(0, -1)
-        snap('evict', 10, `The cache holds ${capacity} entries, so key ${lru.key} at the back is evicted.`, { command, key, value, hit: false, evicted: lru.key })
+        snap('evict', 10, `The cache holds ${capacity} entries, so key ${lru.key} at the back is evicted.`, { command, key, value, hit: false, evicted: lru.key,
+          compare: { left: { label: 'Entries held', value: order.length + 1 }, right: { label: 'Capacity', value: capacity }, op: '=', verdict: 'Full, so the least recent entry must go.' } })
       }
       order = [{ key, value }, ...order]
       snap('insert', 11, `Key ${key} with value ${value} is inserted at the front.`, { command, key, value, hit: false })

@@ -44,8 +44,16 @@ export function buildTrace(points) {
   const n = points.length
   const frames = []
   let best = Math.min(n, 2)
+  const WHY = {
+    start: 'Any two points define a line, so the answer is at least the smaller of n and 2.',
+    anchor: 'Counting from one fixed point lets every other point be grouped by the line through them.',
+    pair: 'Only later points are paired with the anchor, so each line is counted once.',
+    direction: 'Reducing the offset gives parallel offsets the same key, so they fall into one bucket.',
+    count: 'The anchor plus its bucket is one line, so the bucket size tells how many points that line holds.',
+    done: 'The largest line count over all anchors is the answer.',
+  }
   const snap = (phase, activeLine, message, extra = {}) => frames.push({
-    phase, activeLine, message, anchor: -1, other: -1, key: null, buckets: [], best, ...extra,
+    phase, activeLine, message, anchor: -1, other: -1, key: null, buckets: [], best, why: WHY[phase], compare: null, ...extra,
   })
 
   snap('start', 2, `Start with best = min(${n}, 2) = ${best}.`)
@@ -62,9 +70,11 @@ export function buildTrace(points) {
       snap('direction', 7, `Divide by gcd ${g} and fix the sign: direction ${key}.`, { anchor: i, other: j, key, rawDx, rawDy, buckets: [...counts].map(([k, count]) => ({ key: k, count })) })
       counts.set(key, (counts.get(key) ?? 0) + 1)
       const line = counts.get(key) + 1
+      const bestBefore = best
       if (line > best) best = line
       snap('count', 9, `Bucket ${key} has ${counts.get(key)} later point(s), so this line has ${line} points${line === best ? ', the best so far' : ''}.`,
-        { anchor: i, other: j, key, buckets: [...counts].map(([k, count]) => ({ key: k, count })) })
+        { anchor: i, other: j, key, buckets: [...counts].map(([k, count]) => ({ key: k, count })),
+          compare: { left: { label: 'Line points', value: line }, right: { label: 'Best so far', value: bestBefore }, op: line > bestBefore ? '>' : '<=', verdict: line > bestBefore ? 'Larger, so it becomes the best.' : 'Not larger, so the best stays.' } })
     }
   }
   snap('done', 10, `Largest line count over all anchors: ${best}.`, { best })

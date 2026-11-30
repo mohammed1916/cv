@@ -24,8 +24,24 @@ export function parseInput(text) {
 export function buildTrace(s) {
   const frames = []
   const words = []
+  const WHY = {
+    setup: "Begin with no words and the cursor at the first character.",
+    skip: "A space is never part of a word, so the cursor moves past it.",
+    scan: "The end pointer grows until it reaches a space or the end of the text.",
+    append: "The finished word is copied into the list before the next search starts.",
+    reverse: "Reversing the list puts the last word first.",
+    join: "Single spaces join the words back into one sentence.",
+    done: "The reversed sentence is ready to return.",
+  }
+  // Compare the character under the pointer with a space on skip and scan frames.
+  const compareAt = (phase, i, j) => {
+    if (phase === "skip") return { left: { label: `s[${i}]`, value: s[i] }, right: { label: "Space", value: " " }, op: "===", verdict: "A space, so skip it." }
+    if (phase === "scan" && j < s.length) return { left: { label: `s[${j}]`, value: s[j] }, right: { label: "Space", value: " " }, op: "!==", verdict: s[j] === " " ? "A space, so the word ends." : "Not a space, so the word continues." }
+    return null
+  }
   const snap = (phase, activeLine, message, i = -1, j = -1) => frames.push({
     phase, activeLine, message, i, j, words: [...words], current: i >= 0 && j > i ? s.slice(i, j) : null,
+    why: WHY[phase], compare: compareAt(phase, i, j),
   })
 
   snap('setup', 2, 'Start with an empty word list. The cursor i begins at the first character.', 0, 0)

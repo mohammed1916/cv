@@ -53,10 +53,19 @@ export function buildTrace(values) {
   const out = []
   const outIds = []
   const stack = root ? [root] : []
+  const WHY = {
+    setup: 'A preorder walk starts from the root, which goes on the stack first.',
+    visit: 'Popping the top node records it, since preorder reports a node before its children.',
+    push_right: 'The right child goes under the left child, so the left subtree is handled first.',
+    push_left: 'The left child is pushed last, so it is the next node popped.',
+    done: 'The stack is empty, so every node has been recorded in preorder.',
+  }
   const frame = fields => frames.push({
     stack: stack.map(node => ({ id: node.id, val: node.val })),
-    output: [...out], outputIds: [...outIds], current: null, pushed: [], ...fields,
+    output: [...out], outputIds: [...outIds], current: null, pushed: [],
+    why: WHY[fields.phase], compare: null, ...fields,
   })
+  const sizeCompare = () => ({ left: { label: 'stack size after push', value: stack.length }, right: { label: 'stack size before push', value: stack.length - 1 }, op: '>', verdict: 'One larger, so the new child waits on top of the stack.' })
 
   frame({ phase: 'setup', activeLine: 4, message: root ? `The root ${root.val} goes on the stack.` : 'The tree is empty, so the traversal returns an empty list.' })
   if (!root) {
@@ -70,12 +79,12 @@ export function buildTrace(values) {
     frame({ phase: 'visit', activeLine: 7, current: node.id, message: `Pop ${node.val} and record it. Output is now [${out.join(', ')}].` })
     if (node.right) {
       stack.push(node.right)
-      frame({ phase: 'push_right', activeLine: 8, current: node.id, pushed: [node.right.id],
+      frame({ phase: 'push_right', activeLine: 8, current: node.id, pushed: [node.right.id], compare: sizeCompare(),
         message: `Push right child ${node.right.val}.` })
     }
     if (node.left) {
       stack.push(node.left)
-      frame({ phase: 'push_left', activeLine: 9, current: node.id, pushed: [node.left.id],
+      frame({ phase: 'push_left', activeLine: 9, current: node.id, pushed: [node.left.id], compare: sizeCompare(),
         message: `Push left child ${node.left.val}, so it is popped next.` })
     }
   }

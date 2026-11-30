@@ -496,7 +496,30 @@ export const parseInput = (input) => {
   }
   return parseLinkedListCycleInput(input.values ?? input.nodes, input.pos);
 };
-export const buildTrace = (input) => buildCycleStory(input.values, input.pos);
+// Spoken reason for each phase of the tortoise and hare trace.
+const WHY_BY_PHASE = {
+  init: "Both pointers start at the head, so they begin at the same place.",
+  check: "The hare needs two nodes ahead; if it cannot move twice, the list ends and has no cycle.",
+  move_slow: "The tortoise moves one node, so it advances more slowly than the hare.",
+  move_fast: "The hare moves two nodes, so it closes any gap in a cycle by one each round.",
+  compare: "If the two pointers ever stand on the same node, the list must loop back on itself.",
+  done: "The search has finished, so the answer is known.",
+};
+export const buildTrace = (input) => {
+  const story = buildCycleStory(input.values, input.pos);
+  const frames = story.frames.map(frame => {
+    let compare = null;
+    if (frame.phase === "compare") {
+      const same = frame.slow !== null && frame.fast !== null && frame.slow === frame.fast;
+      compare = { left: { label: "Tortoise node", value: frame.slowVal }, right: { label: "Hare node", value: frame.fastVal }, op: same ? "=" : "≠", verdict: same ? "Same node, so a cycle exists." : "Different nodes, so keep going." };
+    } else if (frame.phase === "check") {
+      const ok = frame.fast !== null && frame.fastNext !== null;
+      compare = { left: { label: "Hare's next node", value: frame.fastNext }, right: { label: "Empty", value: null }, op: ok ? "≠" : "=", verdict: ok ? "There is a next node, so continue." : "No next node, so stop." };
+    }
+    return { ...frame, why: WHY_BY_PHASE[frame.phase] ?? null, compare };
+  });
+  return { ...story, frames };
+};
 
 // Maps each pseudocode activeLine used by the frames to its Python line.
 export const pythonLineMap = {

@@ -37,6 +37,21 @@ export function buildTrace(tokens) {
     phase, activeLine, message, ti: -1, token: null, stack: [...stack], a: null, b: null, op: null, value: null, ...extra,
   })
 
+  // Annotated after the run: each frame gets a plain reason, and operator reads compare stack size with 2.
+  const WHY = {
+    start: "An empty stack means no values are waiting for an operator yet.",
+    read: "The next token decides the step: a number is pushed, while an operator needs two values first.",
+    "pop-right": "An operator takes the top value first, because it was pushed last.",
+    "pop-left": "The value under the right operand is the left operand, because it was pushed earlier.",
+    apply: "The operator combines the two popped values, so this result replaces them.",
+    push: "The new value goes on the stack, where a later token can use it.",
+    done: "With the tokens used up, the single remaining value is the expression result.",
+  };
+  const compareFor = frame => (frame.phase === "read" && frame.op !== null
+    ? { left: { label: "Stack size", value: frame.stack.length }, right: { label: "Needed", value: 2 }, op: "≥", verdict: "The stack holds enough values for this operator." }
+    : null);
+  const annotate = () => frames.map(frame => ({ ...frame, why: WHY[frame.phase], compare: compareFor(frame) }));
+
   snap('start', 2, 'The stack is empty. Read the tokens from left to right.')
   tokens.forEach((token, ti) => {
     if (!OPERATORS.includes(token)) {
@@ -64,7 +79,7 @@ export function buildTrace(tokens) {
   if (stack.length !== 1) throw new Error(`The tokens leave ${stack.length} values on the stack; exactly one must remain.`)
   const result = stack[0]
   snap('done', 11, `Only ${result} is left, so that is the value of the expression.`, { value: result, stack: [result] })
-  return { input: tokens, result, frames }
+  return { input: tokens, result, frames: annotate() }
 }
 
 export const code = [

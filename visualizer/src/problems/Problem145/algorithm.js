@@ -75,10 +75,22 @@ export function buildTrace(values) {
   const stack1 = root ? [root] : []
   const stack2 = []
   const out = []
+  const WHY = {
+    setup: 'Stack 1 drives the walk, and stack 2 gathers nodes so their order can be reversed later.',
+    visit: 'The top of stack 1 is the next node in the walk, so it is taken now.',
+    record: 'Moving the node to stack 2 saves it, so its children can be handled first.',
+    push_left: 'The left child is pushed first, so it is walked after the right child.',
+    push_right: 'The right child is pushed last, so it is popped first and walked earlier.',
+    unwind: 'Popping stack 2 reverses the collected order into left, right, root.',
+    done: 'Stack 2 is empty, so the output is complete in postorder.',
+  }
   const snapshot = fields => frames.push({
     stack1: stack1.map(node => ({ id: node.id, val: node.val })),
     stack2: stack2.map(node => ({ id: node.id, val: node.val })),
     output: [...out], current: null, pushed: [], ...fields,
+    why: WHY[fields.phase],
+    // Frames here test whether a child exists, not two values, so no comparison is shown.
+    compare: null,
   })
 
   snapshot({ phase: 'setup', activeLine: 3, message: root ? `The root ${root.val} goes on stack 1.` : 'The tree is empty, so the traversal returns an empty list.' })

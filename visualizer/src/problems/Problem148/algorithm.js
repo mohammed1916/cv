@@ -74,6 +74,8 @@ function merge(a, b, frames, out) {
     frames.push({
       phase: 'merge', activeLine: takeA ? L('attach a, advance a') : L('attach b, advance b'), pythonLine: P(takeA ? 'tail.next = a' : 'tail.next = b'),
       message: `Compare ${a.val} from the left run with ${b.val} from the right run. ${taken} is smaller, so it goes next in the merged list.`,
+      why: 'Merging always takes the smaller front value, which keeps the merged run in order.',
+      compare: { left: { label: 'Left front', value: a.val }, right: { label: 'Right front', value: b.val }, op: takeA ? '<=' : '>', verdict: takeA ? 'Left is not larger, so take it.' : 'Left is larger, so take the right.' },
       scene: { segment: null, left: toArray(a), right: toArray(b), merged: [...out], slow: null, fast: null },
     })
     out.push(taken)
@@ -88,6 +90,8 @@ function merge(a, b, frames, out) {
   frames.push({
     phase: 'merge', activeLine: L('attach the remaining list'), pythonLine: P('tail.next = a or b'),
     message: rest ? 'One run is used up, so the rest of the other run is already in order and is attached as one piece.' : 'Both runs are used up, so the merged list is complete.',
+    why: 'Once one run is empty, the other run is already sorted, so it can be attached whole.',
+    compare: null,
     scene: { segment: null, left: [], right: [], merged: [...out], slow: null, fast: null },
   })
   return dummy.next
@@ -102,6 +106,8 @@ function sortList(head, frames) {
   frames.push({
     phase: 'split', activeLine: L('right = slow.next'), pythonLine: P('right = slow.next'),
     message: `Slow stops at index ${slowIndex} and fast reaches the end, so the list is cut after index ${slowIndex} into two halves.`,
+    why: 'Cutting at the midpoint gives two shorter lists, each of which can be sorted on its own.',
+    compare: null,
     scene: { segment, left: null, right: null, merged: null, slow: slowIndex, fast: segment.length - 1 },
   })
   slow.next = null
@@ -115,12 +121,16 @@ export function buildTrace(values) {
   frames.push({
     phase: 'start', activeLine: L('sort list (head)'), pythonLine: P('def sort_list'),
     message: values.length ? `Start with the list ${values.join(' → ')}. Split it at its midpoint until every piece has one node, then merge pieces back in order.` : 'The list is empty, so there is nothing to sort.',
+    why: 'Merge sort splits the list until each piece is trivially sorted, then combines them.',
+    compare: null,
     scene: { segment: values, left: null, right: null, merged: null, slow: null, fast: null },
   })
   const sorted = toArray(sortList(makeList(values), frames))
   frames.push({
     phase: 'done', activeLine: L('return merge (left'), pythonLine: P('return merge(sort_list(head)'),
     message: `The list is sorted: ${sorted.length ? sorted.join(', ') : 'empty'}.`,
+    why: 'Every merge preserved order, so the final list is sorted.',
+    compare: null,
     scene: { segment: sorted, left: null, right: null, merged: null, slow: null, fast: null },
   })
   return { input: values, result: sorted, frames }
