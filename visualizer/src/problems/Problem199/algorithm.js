@@ -71,42 +71,50 @@ export function buildTrace(values) {
   const base = () => ({ nodes, rightmostIds: [...rightmostIds], result: [...result] })
 
   if (root === null) {
-    frames.push({ ...base(), phase: 'init', activeId: null, levelIds: [], queueIds: [], activeLine: 2,
+    frames.push({ ...base(), phase: 'init', activeId: null, levelIds: [], queueIds: [], activeLine: 2, why: 'We do this step and repeat it until the queue is empty. The tree has no nodes, so there is nothing to visit and the view starts empty.', compare: null,
       message: 'The tree is empty, so the answer is [].' })
-    frames.push({ ...base(), phase: 'done', activeId: null, levelIds: [], queueIds: [], activeLine: 11,
+    frames.push({ ...base(), phase: 'done', activeId: null, levelIds: [], queueIds: [], activeLine: 11, why: 'The loop stops here because there was no root to start from. The view is [].', compare: null,
       message: 'Right side view: [].' })
     return { input: values, result: [], nodes, frames }
   }
 
   let queue = [root]
-  frames.push({ ...base(), phase: 'init', activeId: null, levelIds: [], queueIds: [...queue], activeLine: 3,
+  frames.push({ ...base(), phase: 'init', activeId: null, levelIds: [], queueIds: [...queue], activeLine: 3, why: `We do this step and repeat it until the queue is empty. First, the root ${lookup[root].val} goes in the queue, since it is the only node of the first level.`, compare: null,
     message: `Start with the root ${lookup[root].val} in the queue.` })
 
   while (queue.length > 0) {
     const size = queue.length
     const levelIds = [...queue]
     frames.push({ ...base(), phase: 'level', activeId: null, levelIds, queueIds: [...queue], activeLine: 5,
+      why: `The queue holds ${size} node${size === 1 ? '' : 's'}, and the loop keeps going while it is not empty. Together they are exactly one level, so the level is processed as a block.`,
+      compare: { left: { label: 'Nodes in queue', value: size }, right: { label: 'Empty check', value: 0 }, op: '>', verdict: 'Not empty, so the loop runs for this level.' },
       message: `This level has ${size} node${size === 1 ? '' : 's'}.` })
     const nextQueue = []
     for (let i = 0; i < size; i++) {
       const id = queue[i]
       const node = lookup[id]
       frames.push({ ...base(), phase: 'dequeue', activeId: id, levelIds, queueIds: [...queue.slice(i + 1)], activeLine: 7,
+        why: `Node ${node.val} is at position ${i} in this level. Its children will wait in the queue for the next level, which keeps the scan going from top to bottom.`,
+        compare: { left: { label: 'Position', value: i }, right: { label: 'Last position', value: size - 1 }, op: i === size - 1 ? '=' : '<', verdict: i === size - 1 ? 'This is the last node of the level.' : 'Not the last, so it is not recorded yet.' },
         message: `Dequeue ${node.val} (position ${i} of ${size - 1} in this level).` })
       if (node.left !== null) {
         nextQueue.push(node.left)
         frames.push({ ...base(), phase: 'enqueue-left', activeId: id, levelIds, queueIds: [...queue.slice(i + 1), ...nextQueue], activeLine: 8,
+          why: `Node ${node.val} has a left child ${lookup[node.left].val}, so that child joins the queue for the next level.`, compare: null,
           message: `Enqueue left child ${lookup[node.left].val}.` })
       }
       if (node.right !== null) {
         nextQueue.push(node.right)
         frames.push({ ...base(), phase: 'enqueue-right', activeId: id, levelIds, queueIds: [...queue.slice(i + 1), ...nextQueue], activeLine: 9,
+          why: `Node ${node.val} has a right child ${lookup[node.right].val}, so that child joins the queue after the left child.`, compare: null,
           message: `Enqueue right child ${lookup[node.right].val}.` })
       }
       if (i === size - 1) {
         rightmostIds.push(id)
         result.push(node.val)
         frames.push({ ...base(), phase: 'rightmost', activeId: id, levelIds, queueIds: [...nextQueue], activeLine: 10,
+          why: `Position ${i} is the last position of this level of ${size}, so ${node.val} is the node seen from the right. It is recorded, and no later node in this level can replace it.`,
+          compare: { left: { label: 'Position', value: i }, right: { label: 'Last position', value: size - 1 }, op: '=', verdict: 'Equal, so the node is appended to the view.' },
           message: `${node.val} is the last node of this level, so it is visible: append it.` })
       }
     }
@@ -114,6 +122,7 @@ export function buildTrace(values) {
   }
 
   frames.push({ ...base(), phase: 'done', activeId: null, levelIds: [], queueIds: [], activeLine: 11,
+    why: `The loop stops here because the queue is empty, so no level is left to scan. The view, top to bottom, is [${result.join(', ')}].`, compare: null,
     message: `Right side view: [${result.join(', ')}].` })
   return { input: values, result: [...result], nodes, frames }
 }
