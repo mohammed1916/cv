@@ -41,20 +41,21 @@ export function buildTrace(input) {
   const negative = (dividend < 0) !== (divisor < 0)
   let remaining = total, quotient = 0, chunk = 0, count = 0, taken = [], result = null
   const frames = []
-  const WHY = {
+  // Each reason is computed when its frame is pushed, so it uses that frame's own values.
+  const whyAt = legacyLine => ({
     2: 'Overflow is the only case where the answer cannot fit, so it is checked first.',
-    3: 'The one overflow case has a known answer, so we return it directly.',
-    4: 'The sign of the result depends on whether exactly one input is negative.',
-    6: 'Working with magnitudes lets us divide positive numbers and fix the sign at the end.',
-    7: 'A divisor can only be taken off if the remaining magnitude is at least the divisor.',
-    8: 'The smallest chunk is one copy of the divisor, so we start there.',
-    9: 'Doubling the chunk tells us how many copies of the divisor can still be taken.',
-    10: 'Doubling the chunk doubles how much it removes, so we shift it left.',
-    11: 'The copy count doubles along with the chunk, so the quotient tracks the chunk size.',
-    12: 'The largest fitting chunk is removed from what remains.',
-    13: 'Each removed chunk contributes its copy count to the quotient.',
-    14: 'Only the sign and truncation remain, so we return the final quotient.',
-  }
+    3: `The one overflow case has a known answer: 2147483648 would be one more than INT_MAX, so the result is clamped to ${INT_MAX}.`,
+    4: `Dividend and divisor have ${negative ? 'different' : 'the same'} signs, so the quotient is ${negative ? 'negative' : 'non-negative'}.`,
+    6: `Working with magnitudes ${total} and ${base} lets us divide positive numbers and fix the sign at the end.`,
+    7: `Only a full divisor can be taken off, so ${remaining} is compared with ${base}.`,
+    8: `The smallest chunk is one copy of the divisor, so it starts at ${base}.`,
+    9: `Doubling the chunk to ${chunk + chunk} tells us whether more copies of ${base} still fit in ${remaining}.`,
+    10: `The doubled chunk fit, so the chunk moves to ${chunk} and represents more copies.`,
+    11: `The copy count doubles with the chunk: ${count} copies of ${base} make ${chunk}.`,
+    12: `The largest fitting chunk of ${chunk} is removed from ${remaining + chunk} to leave ${remaining}.`,
+    13: `The chunk stands for ${count} copies of the divisor, so the quotient grows by ${count}.`,
+    14: `Only ${remaining} is left, which is smaller than ${base}, so the quotient is final.`,
+  }[legacyLine])
   const compareAt = legacyLine => {
     if (legacyLine === 7) return { left: { label: 'Remaining', value: remaining }, right: { label: 'Divisor', value: base }, op: '>=', verdict: remaining >= base ? 'A divisor fits, so keep going.' : 'No full divisor fits, so stop.' }
     if (legacyLine === 9) return { left: { label: 'Doubled chunk', value: chunk + chunk }, right: { label: 'Remaining', value: remaining }, op: '<=', verdict: chunk + chunk <= remaining ? 'It fits, so double again.' : 'It does not fit, so take this chunk.' }
@@ -62,7 +63,7 @@ export function buildTrace(input) {
   }
   const push = (legacyLine, message) => frames.push({
     phase: LEGACY_PHASE[legacyLine], activeLine: PSEUDO_LINE_FOR_LEGACY[legacyLine], legacyLine,
-    message, explanation: message, why: WHY[legacyLine], compare: compareAt(legacyLine),
+    message, explanation: message, why: whyAt(legacyLine), compare: compareAt(legacyLine),
     remaining, quotient, chunk, count, taken: [...taken], result, negative, base, total,
   })
 
