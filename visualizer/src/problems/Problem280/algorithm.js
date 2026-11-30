@@ -33,23 +33,36 @@ export function buildTrace(input) {
   const push = fields => frames.push({ ...fields, nums: [...work] })
 
   push({ phase: 'init', activeLine: 1, index: null, wantLarger: null, broken: null,
+    why: work.length > 1
+      ? `We do this step and repeat it until every index from 1 to ${work.length - 1} has been checked. The pattern is fixed before any check: even positions are valleys and odd positions are peaks, so nums[0] ≤ nums[1] ≥ nums[2] ≤ …`
+      : 'We do this step and repeat it until every index has been checked. With one value there is no pair, so nothing needs to change.',
     message: `Start with ${work.length} value(s). Pattern: nums[0] ≤ nums[1] ≥ nums[2] ≤ …` })
 
   for (let index = 1; index < work.length; index++) {
     const wantLarger = index % 2 === 1
     push({ phase: 'compare', activeLine: 3, index, wantLarger, broken: null,
+      why: `Position ${index} is ${wantLarger ? 'odd' : 'even'}, so the pattern asks for nums[${index}] ${wantLarger ? '≥' : '≤'} nums[${index - 1}]. The pair (${index - 1}, ${index}) is checked against that rule.`,
       message: `Index ${index} is ${wantLarger ? `odd, so nums[${index}] must be ≥ nums[${index - 1}]` : `even, so nums[${index}] must be ≤ nums[${index - 1}]`}.` })
     const broken = wantLarger ? work[index] < work[index - 1] : work[index] > work[index - 1]
     push({ phase: 'compare', activeLine: 4, index, wantLarger, broken,
+      why: broken
+        ? `The values are ${work[index - 1]} at ${index - 1} and ${work[index]} at ${index}. The rule needs nums[${index}] ${wantLarger ? '≥' : '≤'} nums[${index - 1}], which fails, so this pair must change.`
+        : `The values are ${work[index - 1]} at ${index - 1} and ${work[index]} at ${index}. The rule holds, so this pair is left alone.`,
+      compare: { left: { label: `nums[${index}]`, value: work[index] }, right: { label: `nums[${index - 1}]`, value: work[index - 1] }, op: wantLarger ? '>=' : '<=',
+        verdict: broken ? 'The rule is not met, so this pair must swap.' : 'The rule is met, so this pair stays.' },
       message: broken ? `${work[index - 1]}, ${work[index]} breaks the rule.` : `${work[index - 1]}, ${work[index]} already follows the rule.` })
     if (broken) {
       ;[work[index - 1], work[index]] = [work[index], work[index - 1]]
       push({ phase: 'swap', activeLine: 5, index, wantLarger, broken,
+        why: `The two values trade places, so nums[${index - 1}] = ${work[index - 1]} and nums[${index}] = ${work[index]}. This pair now follows its rule, and the value that moved to ${index - 1} also fits the pair before it.`,
         message: `Swap positions ${index - 1} and ${index}: now ${work[index - 1]}, ${work[index]}.` })
     }
   }
 
   push({ phase: 'done', activeLine: 6, index: null, wantLarger: null, broken: null,
+    why: work.length > 1
+      ? `The loop stops here because every index from 1 to ${work.length - 1} has been checked. Every adjacent pair now follows its rule, so the array is returned.`
+      : 'The loop stops here because there are no pairs to check. The single value is returned.',
     message: `Wiggle order: [${work.join(', ')}].` })
   return { input: [...input], result: [...work], frames }
 }
