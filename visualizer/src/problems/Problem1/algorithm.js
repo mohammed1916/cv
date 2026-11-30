@@ -34,32 +34,34 @@ export function buildTrace({ nums, target }) {
     seen: [...seen].map(([value, index]) => ({ value, index })),
   })
   const frames = [{
-    phase: 'start', activeLine: L.start, snapshot: snap(null, null, null),
+    phase: 'start', why: 'An empty map is needed first so each earlier value can be looked up later.', activeLine: L.start, snapshot: snap(null, null, null),
     message: `Target ${target}. Scan left to right; each value asks whether an earlier value completes it.`,
   }]
   let result = null
   for (let i = 0; i < nums.length; i++) {
-    frames.push({ phase: 'loop', activeLine: L.loop, snapshot: snap(i, null, null), message: `Check element nums[${i}] = ${nums[i]}.` })
+    frames.push({ phase: 'loop', why: 'Each element is examined once, left to right, so earlier values are known when needed.', activeLine: L.loop, snapshot: snap(i, null, null), message: `Check element nums[${i}] = ${nums[i]}.` })
     const need = target - nums[i]
-    frames.push({ phase: 'calc', activeLine: L.calc, snapshot: snap(i, need, null), message: `Complement = target (${target}) − ${nums[i]} = ${need}.` })
+    frames.push({ phase: 'calc', why: 'The partner must make the sum equal the target, so it must be target minus this value.', activeLine: L.calc, snapshot: snap(i, need, null), message: `Complement = target (${target}) − ${nums[i]} = ${need}.` })
     const hit = seen.has(need)
     frames.push({
       phase: 'check', activeLine: L.check, snapshot: snap(i, need, null),
+      why: 'A map lookup tells us at once whether the needed partner was already seen.',
+      compare: { left: { label: `Complement ${need} seen earlier?`, value: hit ? 'yes' : 'no' }, right: { label: 'Needed for a pair', value: 'yes' }, op: '=', verdict: hit ? 'Seen earlier, so a pair exists.' : 'Not seen, so keep scanning.' },
       message: hit ? `${need} is stored at index ${seen.get(need)}.` : `${need} has not appeared yet.`,
     })
     if (hit) {
       result = [seen.get(need), i]
       frames.push({
-        phase: 'found', activeLine: L.found, snapshot: snap(i, need, result),
+        phase: 'found', why: 'The stored partner and this element sum to the target, so their indices are the answer.', activeLine: L.found, snapshot: snap(i, need, result),
         message: `Indices ${result[0]} and ${i} sum to ${target}, so the pair is returned.`,
       })
       break
     }
     seen.set(nums[i], i)
-    frames.push({ phase: 'store', activeLine: L.store, snapshot: snap(i, need, null), message: `Store ${nums[i]} at index ${i} for the elements that follow.` })
+    frames.push({ phase: 'store', why: 'This value may complete a later element, so it is saved with its index.', activeLine: L.store, snapshot: snap(i, need, null), message: `Store ${nums[i]} at index ${i} for the elements that follow.` })
   }
   frames.push({
-    phase: 'done', activeLine: L.done, snapshot: snap(null, null, result),
+    phase: 'done', why: 'The scan is finished, so the stored result, or none, is the final answer.', activeLine: L.done, snapshot: snap(null, null, result),
     message: result ? `Return [${result.join(', ')}].` : 'No pair reaches the target, so the answer is none.',
   })
   return { input: { nums, target }, result, frames }

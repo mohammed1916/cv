@@ -10,17 +10,17 @@ export function buildTrace(input) {
   const { s } = input
   const frames = []
   const stack = []
-  frames.push({ phase: 'start', activeLine: L('set stack to empty'), pythonLine: P('stack = []'), cursor: -1, consumed: 0, stack: [], removed: [], result: null, message: 'Start with an empty stack. Each letter is pushed, and whenever the top three form abc they are removed.' })
+  frames.push({ phase: 'start', activeLine: L('set stack to empty'), pythonLine: P('stack = []'), cursor: -1, consumed: 0, stack: [], removed: [], result: null, why: 'We need a stack to hold letters that might still form abc.', compare: null, message: 'Start with an empty stack. Each letter is pushed, and whenever the top three form abc they are removed.' })
   for (let i = 0; i < s.length; i++) {
     stack.push(s[i])
-    frames.push({ phase: 'push', activeLine: L('push ch onto the stack'), pythonLine: P('stack.append(ch)'), cursor: i, consumed: i + 1, stack: [...stack], removed: [], result: null, message: `Push ${s[i]}. Stack is ${stack.join('') || 'empty'}.` })
+    frames.push({ phase: 'push', activeLine: L('push ch onto the stack'), pythonLine: P('stack.append(ch)'), cursor: i, consumed: i + 1, stack: [...stack], removed: [], result: null, why: 'Each letter goes on top, so the newest letters are always checked first.', compare: { left: { label: 'Letters on stack', value: stack.length }, right: { label: 'Needed for abc', value: 3 }, op: '>=', verdict: stack.length >= 3 ? 'Enough letters, so check the top three.' : 'Too few letters to form abc yet.' }, message: `Push ${s[i]}. Stack is ${stack.join('') || 'empty'}.` })
     if (stack.length >= 3 && stack.slice(-3).join('') === 'abc') {
       const removed = stack.splice(-3)
-      frames.push({ phase: 'pop', activeLine: L('remove the top three letters'), pythonLine: P('del stack[-3:]'), cursor: i, consumed: i + 1, stack: [...stack], removed, result: null, message: `The top three form abc, so remove them. Stack is ${stack.join('') || 'empty'}.` })
+      frames.push({ phase: 'pop', activeLine: L('remove the top three letters'), pythonLine: P('del stack[-3:]'), cursor: i, consumed: i + 1, stack: [...stack], removed, result: null, why: 'Removing an abc block is allowed, so it cannot block a later match.', compare: { left: { label: 'Top three letters', value: removed.join('') }, right: { label: 'Target', value: 'abc' }, op: '===', verdict: 'They match, so remove them.' }, message: `The top three form abc, so remove them. Stack is ${stack.join('') || 'empty'}.` })
     }
   }
   const result = stack.length === 0
-  frames.push({ phase: 'done', activeLine: L('return true when'), pythonLine: P('return not stack'), cursor: -1, consumed: s.length, stack: [...stack], removed: [], result, message: result ? 'The stack is empty, so the word is valid.' : `${stack.join('')} remains on the stack, so the word is invalid.` })
+  frames.push({ phase: 'done', activeLine: L('return true when'), pythonLine: P('return not stack'), cursor: -1, consumed: s.length, stack: [...stack], removed: [], result, why: 'A valid word reduces completely, leaving nothing on the stack.', compare: { left: { label: 'Letters left', value: stack.length }, right: { label: 'Empty stack', value: 0 }, op: '===', verdict: result ? 'Nothing is left, so the word is valid.' : 'Letters remain, so the word is invalid.' }, message: result ? 'The stack is empty, so the word is valid.' : `${stack.join('')} remains on the stack, so the word is invalid.` })
   return { input, result, frames }
 }
 

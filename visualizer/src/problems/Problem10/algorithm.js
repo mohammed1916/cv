@@ -47,16 +47,17 @@ export function buildTrace({ text, pattern }) {
   const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(false))
   const frames = []
   // Every frame stores its own copy of the table, so earlier frames never show later cells.
-  const push = (phase, activeLine, i, j, message) => frames.push({
+  const push = (phase, activeLine, i, j, message, extra = {}) => frames.push({
     phase, activeLine, i, j, message, table: dp.map(row => [...row]),
+    why: extra.why ?? null, compare: extra.compare ?? null,
   })
 
   dp[0][0] = true
-  push('init', 3, 0, 0, 'Empty text matches empty pattern, so dp[0][0] is true.')
+  push('init', 3, 0, 0, 'Empty text matches empty pattern, so dp[0][0] is true.', { why: 'The empty prefix matches the empty pattern, which is the base case for every other cell.' })
   for (let j = 1; j <= n; j++) {
     if (pattern[j - 1] === '*') {
       dp[0][j] = dp[0][j - 2]
-      push('init', 5, 0, j, `With empty text, the starred token at pattern position ${j} can only be dropped, so dp[0][${j}] copies dp[0][${j - 2}] = ${dp[0][j]}.`)
+      push('init', 5, 0, j, `With empty text, the starred token at pattern position ${j} can only be dropped, so dp[0][${j}] copies dp[0][${j - 2}] = ${dp[0][j]}.`, { why: 'With no text left, a starred token can only be dropped together with its star.' })
     }
   }
 
@@ -64,30 +65,33 @@ export function buildTrace({ text, pattern }) {
     for (let j = 1; j <= n; j++) {
       const c = text[i - 1]
       const token = pattern[j - 1]
-      push('check', 7, i, j, `Cell (${i}, ${j}): text prefix "${text.slice(0, i)}" against pattern prefix "${pattern.slice(0, j)}".`)
+      push('check', 7, i, j, `Cell (${i}, ${j}): text prefix "${text.slice(0, i)}" against pattern prefix "${pattern.slice(0, j)}".`, { why: 'Each cell answers whether one text prefix matches one pattern prefix, built from smaller answers.' })
       if (token === '*') {
         const starred = pattern[j - 2]
-        push('star_check', 8, i, j, `Pattern position ${j} is a star repeating "${starred}". Two choices remain: zero copies or one more copy.`)
+        push('star_check', 8, i, j, `Pattern position ${j} is a star repeating "${starred}". Two choices remain: zero copies or one more copy.`, { why: 'A star can repeat its token zero times or absorb more characters, so both choices must be checked.' })
         dp[i][j] = dp[i][j - 2]
-        push('star_zero', 9, i, j, `Zero copies: take dp[${i}][${j - 2}] = ${dp[i][j]}.`)
+        push('star_zero', 9, i, j, `Zero copies: take dp[${i}][${j - 2}] = ${dp[i][j]}.`, { why: 'Dropping the starred token leaves the answer two pattern columns back, so that value is copied.' })
         const matches = matchesChar(c, starred)
         const oneMore = matches && dp[i - 1][j]
         if (oneMore) dp[i][j] = true
         push('star_multi', 10, i, j, matches
           ? `"${c}" matches "${starred}", and dp[${i - 1}][${j}] is ${dp[i - 1][j]}, so one more copy ${oneMore ? 'makes the cell true' : 'does not help'}.`
-          : `"${c}" does not match "${starred}", so the one-more-copy choice is unavailable.`)
-        push('star_result', 10, i, j, `Cell (${i}, ${j}) is ${dp[i][j]}.`)
+          : `"${c}" does not match "${starred}", so the one-more-copy choice is unavailable.`, {
+          why: 'One more copy is allowed only when the newest text character fits the token before the star.',
+          compare: { left: { label: 'Text character', value: c }, right: { label: 'Starred token', value: starred }, op: matches ? '=' : '≠', verdict: matches ? 'It matches, so one more copy may be possible.' : 'It does not match, so this choice is unavailable.' },
+        })
+        push('star_result', 10, i, j, `Cell (${i}, ${j}) is ${dp[i][j]}.`, { why: 'A starred cell is true when either the zero-copy or the one-more-copy choice succeeds.' })
       } else {
         const ok = matchesChar(c, token)
-        push('char_or_dot', 11, i, j, `"${c}" against "${token}": ${token === '.' ? 'a dot matches any character' : ok ? 'they are equal' : 'they differ'}.`)
+        push('char_or_dot', 11, i, j, `"${c}" against "${token}": ${token === '.' ? 'a dot matches any character' : ok ? 'they are equal' : 'they differ'}.`, { why: 'A plain token must equal the newest text character, unless it is a dot that matches anything.', compare: { left: { label: 'Text character', value: c }, right: { label: 'Pattern token', value: token }, op: ok ? '=' : '≠', verdict: token === '.' ? 'A dot matches any character.' : ok ? 'They are equal, so the diagonal cell decides.' : 'They differ, so this cell is false.' } })
         dp[i][j] = ok && dp[i - 1][j - 1]
-        push('char_result', 11, i, j, `Cell (${i}, ${j}) is ${dp[i][j]}: the character test must pass and dp[${i - 1}][${j - 1}] must be true.`)
+        push('char_result', 11, i, j, `Cell (${i}, ${j}) is ${dp[i][j]}: the character test must pass and dp[${i - 1}][${j - 1}] must be true.`, { why: 'A plain token consumes one character, so the cell needs both the character test and the diagonal cell.' })
       }
     }
   }
 
   const result = dp[m][n]
-  push('done', 12, m, n, `The whole text ${result ? 'matches' : 'does not match'} the whole pattern.`)
+  push('done', 12, m, n, `The whole text ${result ? 'matches' : 'does not match'} the whole pattern.`, { why: 'The bottom-right cell covers the full text and the full pattern, so its value is the answer.' })
   return { input: { text, pattern }, result, frames }
 }
 

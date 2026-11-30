@@ -10,15 +10,15 @@ export function buildTrace({ n }) {
   const width = Math.max(1, n.toString(2).length)
   const bits = n.toString(2).padStart(width, '0')
   const frames = []
-  frames.push({ phase: 'start', activeLine: L('const width ='), pythonLine: P('width = max'), message: `n = ${n} is written as ${bits} with ${width} binary digit(s). Zero keeps its single digit.`, state: { bits, flipped: '', position: -1, width } })
+  frames.push({ phase: 'start', activeLine: L('const width ='), pythonLine: P('width = max'), message: `n = ${n} is written as ${bits} with ${width} binary digit(s). Zero keeps its single digit.`, state: { bits, flipped: '', position: -1, width }, why: 'Write n in binary first, so every digit can be flipped one at a time.', compare: { left: { label: 'Binary digits', value: width }, right: { label: 'Minimum width', value: 1 }, op: '>=', verdict: 'At least one digit is kept, even for zero.' } })
   let flipped = ''
   for (let i = 0; i < bits.length; i++) {
     const flip = bits[i] === '0' ? '1' : '0'
     flipped += flip
-    frames.push({ phase: 'flip', activeLine: L('for (const bit of bits)'), pythonLine: P('flipped += '), message: `Digit ${i + 1} is ${bits[i]}, so the complement digit is ${flip}.`, state: { bits, flipped, position: i, width } })
+    frames.push({ phase: 'flip', activeLine: L('for (const bit of bits)'), pythonLine: P('flipped += '), message: `Digit ${i + 1} is ${bits[i]}, so the complement digit is ${flip}.`, state: { bits, flipped, position: i, width }, why: 'Each digit is flipped: a 0 becomes 1 and a 1 becomes 0.', compare: { left: { label: `Digit ${i + 1}`, value: bits[i] }, right: { label: 'Zero', value: '0' }, op: '===', verdict: flip === '1' ? 'Zero, so the complement digit is 1.' : 'One, so the complement digit is 0.' } })
   }
   const result = parseInt(flipped, 2)
-  frames.push({ phase: 'done', activeLine: L('return parseInt(flipped, 2)'), pythonLine: P('return int'), message: `Complemented digits ${flipped} read as ${result}.`, state: { bits, flipped, position: -1, width } })
+  frames.push({ phase: 'done', activeLine: L('return parseInt(flipped, 2)'), pythonLine: P('return int'), message: `Complemented digits ${flipped} read as ${result}.`, state: { bits, flipped, position: -1, width }, why: 'Read the flipped binary string as a number to get the complement.', compare: { left: { label: 'Flipped digits', value: flipped.length }, right: { label: 'Width', value: width }, op: '===', verdict: 'The flipped string keeps the original width.' } })
   return { input: { n }, result, frames }
 }
 

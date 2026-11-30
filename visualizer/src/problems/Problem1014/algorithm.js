@@ -11,23 +11,25 @@ export function buildTrace({ values }) {
   let leftIndex = 0
   let best = -Infinity
   let bestPair = null
-  const frames = [{ phase: 'start', activeLine: L('left = values[0]'), pythonLine: P('left = values'), message: `Seed the best left contribution with index 0: value ${values[0]} plus position 0.`, state: { j: -1, score: null, best: null, bestPair: null, left, leftIndex } }]
+  const frames = [{ phase: 'start', activeLine: L('left = values[0]'), pythonLine: P('left = values'), why: 'The first spot starts as the left end of every pair, so it is the first candidate to pair with.', message: `Seed the best left contribution with index 0: value ${values[0]} plus position 0.`, state: { j: -1, score: null, best: null, bestPair: null, left, leftIndex } }]
 
   for (let j = 1; j < values.length; j++) {
     const score = left + values[j] - j
+    const prevBest = best
     if (score > best) {
       best = score
       bestPair = [leftIndex, j]
     }
-    frames.push({ phase: 'score', activeLine: L('best = Math.max(best, left'), pythonLine: P('best = max'), message: `Pair (${leftIndex}, ${j}) scores ${left} + ${values[j]} - ${j} = ${score}. Best so far is ${best}.`, state: { j, score, best, bestPair, left, leftIndex } })
+    frames.push({ phase: 'score', activeLine: L('best = Math.max(best, left'), pythonLine: P('best = max'), why: 'Each new right spot is paired with the best left spot seen so far, and the pair score is compared with the best.', compare: { left: { label: `Pair (${leftIndex}, ${j}) score`, value: score }, right: { label: 'Best before this spot', value: prevBest === -Infinity ? '-∞' : prevBest }, op: score > prevBest ? '>' : '<=', verdict: score > prevBest ? 'Better, so it becomes the best pair.' : 'Not better, so the best stays.' }, message: `Pair (${leftIndex}, ${j}) scores ${left} + ${values[j]} - ${j} = ${score}. Best so far is ${best}.`, state: { j, score, best, bestPair, left, leftIndex } })
+    const prevLeft = left
     if (values[j] + j > left) {
       left = values[j] + j
       leftIndex = j
     }
-    frames.push({ phase: 'left', activeLine: L('left = Math.max(left'), pythonLine: P('left = max(left'), message: `Index ${j} can serve as a left spot later, with contribution ${values[j] + j}. The strongest left contribution is now ${left}.`, state: { j, score, best, bestPair, left, leftIndex } })
+    frames.push({ phase: 'left', activeLine: L('left = Math.max(left'), pythonLine: P('left = max(left'), why: 'A spot can also serve as the left end of a later pair, so its own left contribution is kept if it is stronger.', compare: { left: { label: `Index ${j} contribution`, value: values[j] + j }, right: { label: 'Strongest left before', value: prevLeft }, op: values[j] + j > prevLeft ? '>' : '<=', verdict: values[j] + j > prevLeft ? 'Stronger, so it replaces the left spot.' : 'Not stronger, so the left spot stays.' }, message: `Index ${j} can serve as a left spot later, with contribution ${values[j] + j}. The strongest left contribution is now ${left}.`, state: { j, score, best, bestPair, left, leftIndex } })
   }
 
-  frames.push({ phase: 'done', activeLine: L('return best'), pythonLine: P('return best'), message: `Best pair score is ${best}.`, state: { j: values.length - 1, score: null, best, bestPair, left, leftIndex } })
+  frames.push({ phase: 'done', activeLine: L('return best'), pythonLine: P('return best'), why: 'All spots have been read, so the best pair found is the answer.', message: `Best pair score is ${best}.`, state: { j: values.length - 1, score: null, best, bestPair, left, leftIndex } })
   return { input: { values }, result: best, frames }
 }
 
