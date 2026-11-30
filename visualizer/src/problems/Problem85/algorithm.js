@@ -51,14 +51,14 @@ export function buildTrace(matrix) {
   const emit = fields => frames.push({ row: -1, col: -1, i: -1, h: null, idx: null, span: null, area: 0,
     stack: [], rowBest: 0, ...fields, matrix: rows.map(r => [...r]), heights: [...heights], best })
 
-  emit({ why: 'Heights start at zero, so each column counts 1s only from the rows read so far.', compare: null, phase: 'init', activeLine: 3, message: `Matrix ${m} × ${n}. Start with heights = [0] × ${n} and best = 0.` })
+  emit({ why: `Heights start at zero for all ${n} columns, so no column has a run of 1s yet.`, compare: null, phase: 'init', activeLine: 3, message: `Matrix ${m} × ${n}. Start with heights = [0] × ${n} and best = 0.` })
 
   for (let row = 0; row < m; row++) {
-    emit({ why: 'Each row is treated as a new bottom edge for the histogram of heights above it.', compare: null, phase: 'row_start', activeLine: 4, row, message: `Read row ${row}: [${rows[row].join(', ')}].` })
+    emit({ why: `Row ${row} becomes the bottom edge, so each height now counts the 1s from this row upward.`, compare: null, phase: 'row_start', activeLine: 4, row, message: `Read row ${row}: [${rows[row].join(', ')}].` })
 
     for (let c = 0; c < n; c++) {
       heights[c] = rows[row][c] === '1' ? heights[c] + 1 : 0
-      emit({ why: 'A 1 extends the column above, while a 0 breaks it, so the cell is compared with 1.', compare: { left: { label: 'cell', value: rows[row][c] }, right: { label: 'needed', value: '1' }, op: rows[row][c] === '1' ? '=' : '≠', verdict: rows[row][c] === '1' ? 'A 1 extends the height.' : 'A 0 resets the height to 0.' }, phase: 'height_update', activeLine: 5, row, col: c,
+      emit({ why: rows[row][c] === '1' ? `A 1 extends column ${c}, so its run grows to ${heights[c]}.` : `A 0 breaks column ${c}, so its run resets to 0.`, compare: { left: { label: 'cell', value: rows[row][c] }, right: { label: 'needed', value: '1' }, op: rows[row][c] === '1' ? '=' : '≠', verdict: rows[row][c] === '1' ? 'A 1 extends the height.' : 'A 0 resets the height to 0.' }, phase: 'height_update', activeLine: 5, row, col: c,
         message: `Cell (${row}, ${c}) is ${rows[row][c]}, so heights[${c}] becomes ${heights[c]}.` })
     }
 
@@ -66,7 +66,7 @@ export function buildTrace(matrix) {
     let rowBest = 0
     for (let i = 0; i <= n; i++) {
       const h = i < n ? heights[i] : 0
-      emit({ why: 'The histogram sweep reads each column height in turn, ending with a zero to flush the stack.', compare: null, phase: 'stack_sweep', activeLine: 11, row, i, h, stack: [...stack], rowBest,
+      emit({ why: i < n ? `Column ${i} has height ${h}, so it is the next bar the sweep reads.` : 'Past the last column, height 0 flushes every column still on the stack.', compare: null, phase: 'stack_sweep', activeLine: 11, row, i, h, stack: [...stack], rowBest,
         message: i < n ? `Sweep column ${i} with height ${h}.` : 'Past the last column, use height 0 to flush the stack.' })
 
       while (stack.length && heights[stack[stack.length - 1]] > h) {
@@ -75,23 +75,23 @@ export function buildTrace(matrix) {
         const width = i - left
         const area = heights[idx] * width
         rowBest = Math.max(rowBest, area)
-        emit({ why: 'A popped column is taller than the incoming height, so the rectangle it forms is measured now.', compare: { left: { label: 'popped height', value: heights[idx] }, right: { label: 'incoming height', value: h }, op: heights[idx] > h ? '>' : '≤', verdict: 'Taller, so its rectangle ends here.' }, phase: 'area_calc', activeLine: 13, row, i, h, idx, area, rowBest, stack: [...stack],
+        emit({ why: `Column ${idx} (height ${heights[idx]}) is taller than the incoming height ${h}, so its rectangle ends at column ${i - 1}.`, compare: { left: { label: 'popped height', value: heights[idx] }, right: { label: 'incoming height', value: h }, op: heights[idx] > h ? '>' : '≤', verdict: 'Taller, so its rectangle ends here.' }, phase: 'area_calc', activeLine: 13, row, i, h, idx, area, rowBest, stack: [...stack],
           span: { left, right: i - 1 },
           message: `Pop column ${idx} (height ${heights[idx]}). Columns ${left}..${i - 1} give width ${width}, area ${area}.` })
       }
 
       if (i < n) {
         stack.push(i)
-        emit({ why: 'A column that is not taller than the one below keeps extending, so its index is pushed.', compare: null, phase: 'stack_push', activeLine: 15, row, i, h, stack: [...stack], rowBest,
+        emit({ why: `Column ${i} (height ${h}) waits on the stack, because later columns may still extend it.`, compare: null, phase: 'stack_push', activeLine: 15, row, i, h, stack: [...stack], rowBest,
           message: `Push column ${i}. Stack from bottom to top: [${stack.join(', ')}].` })
       }
     }
 
     best = Math.max(best, rowBest)
-    emit({ why: 'The best rectangle for this row is compared with the best found so far.', compare: { left: { label: 'row best', value: rowBest }, right: { label: 'best so far', value: best }, op: rowBest === best ? '=' : '<', verdict: rowBest === best ? 'Equal, so the overall best is unchanged.' : 'Smaller, so the overall best stays.' }, phase: 'row_end', activeLine: 6, row, rowBest, message: `Row ${row} gives a best of ${rowBest} for rectangles with their bottom edge here. Best so far: ${best}.` })
+    emit({ why: `Row ${row} gives a best of ${rowBest}, which is checked against the overall best.`, compare: { left: { label: 'row best', value: rowBest }, right: { label: 'best so far', value: best }, op: rowBest === best ? '=' : '<', verdict: rowBest === best ? 'Equal, so the overall best is unchanged.' : 'Smaller, so the overall best stays.' }, phase: 'row_end', activeLine: 6, row, rowBest, message: `Row ${row} gives a best of ${rowBest} for rectangles with their bottom edge here. Best so far: ${best}.` })
   }
 
-  emit({ why: 'All rows are processed, so the overall best is the largest rectangle of 1s.', compare: null, phase: 'done', activeLine: 7, row: m, message: `Done. The largest rectangle of 1s has area ${best}.` })
+  emit({ why: `All ${m} rows are processed, so ${best} is the largest rectangle of 1s.`, compare: null, phase: 'done', activeLine: 7, row: m, message: `Done. The largest rectangle of 1s has area ${best}.` })
   return { input: rows, result: best, frames }
 }
 

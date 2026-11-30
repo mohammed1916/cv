@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--85.js';
@@ -16,6 +16,7 @@ const definition = {
   inputLabel: 'Binary matrix (JSON array of rows of "0" and "1")',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.input) })),
   complexity: `Time is O(m × n): each row updates n heights and runs one stack sweep over n columns. Space is O(n) for heights and the stack. The visual shows at most ${VISUAL_LIMIT} rows and columns.`,
+  intuition: 'Count the 1s above each cell in its column, then reuse the histogram method on every row.',
   question: 'Given a rectangular grid of 0s and 1s, find the area of the largest rectangle that contains only 1s.',
   approaches: [
     { name: 'Row heights with a histogram sweep', intuition: 'Treat each row as the bottom edge of a histogram whose bar heights count consecutive 1s above it. Then find the largest histogram rectangle for that row with a monotonic stack.', time: 'O(m × n)', space: 'O(n)' },
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function MaximalRectangleVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MaximalRectangleScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <MaximalRectangleScene run={run} step={step} />} />
 }
 
 export default withProblemStory(MaximalRectangleVisualizer, storyGuide);
