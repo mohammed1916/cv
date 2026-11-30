@@ -70,23 +70,23 @@ export function buildTrace(nestedList) {
   let total = 0
   const push = fields => frames.push({ total, contributions: { ...contributions }, nodeId: null, depth: 1, value: null, contribution: null, ...fields })
 
-  push({ phase: 'init', activeLine: 10, message: 'Start: call dfs(nestedList, depth = 1).' })
+  push({ phase: 'init', activeLine: 10, why: 'Each integer is multiplied by how many lists enclose it, so the outer list has depth 1 and every nested list adds one.', message: 'Start: call dfs(nestedList, depth = 1).' })
 
   const dfs = (items, depth, prefix) => {
     items.forEach((item, index) => {
       const id = prefix === '' ? `${index}` : `${prefix}.${index}`
       if (typeof item === 'number') {
-        push({ phase: 'visit', nodeId: id, depth, value: item, activeLine: 5,
+        push({ phase: 'visit', nodeId: id, depth, value: item, activeLine: 5, why: `Element ${item} sits at depth ${depth}, so its weight will be ${item} times ${depth}.`,
           message: `Depth ${depth}: element ${item} is an integer.` })
         const contribution = item * depth
         total += contribution
         contributions[id] = { depth, value: item, contribution }
-        push({ phase: 'update', nodeId: id, depth, value: item, contribution, activeLine: 6,
+        push({ phase: 'update', nodeId: id, depth, value: item, contribution, activeLine: 6, why: `Adding ${contribution} to the running total. Each integer is counted once, with its own depth.`,
           message: `Add ${item} × ${depth} = ${contribution}. Running total = ${total}.` })
       } else {
-        push({ phase: 'visit', nodeId: id, depth, value: null, activeLine: 5,
+        push({ phase: 'visit', nodeId: id, depth, value: null, activeLine: 5, why: `Element ${id} is a list, not a number, so it has no weight of its own. Its numbers are counted inside it.`,
           message: `Depth ${depth}: element is a list, not an integer.` })
-        push({ phase: 'recurse', nodeId: id, depth: depth + 1, value: null, activeLine: 8,
+        push({ phase: 'recurse', nodeId: id, depth: depth + 1, value: null, activeLine: 8, why: `The list's numbers are one level deeper than this list, so the depth goes from ${depth} to ${depth + 1}.`,
           message: `Enter the list. Depth becomes ${depth + 1}.` })
         dfs(item, depth + 1, id)
       }
@@ -94,7 +94,7 @@ export function buildTrace(nestedList) {
   }
 
   dfs(nestedList, 1, '')
-  push({ phase: 'done', nodeId: null, depth: 1, activeLine: 10, message: `Done. Weighted depth sum = ${total}.` })
+  push({ phase: 'done', nodeId: null, depth: 1, activeLine: 10, why: `The loop stops here because every element has been visited. The weighted depth sum is ${total}.`, message: `Done. Weighted depth sum = ${total}.` })
   return { input: nestedList, result: total, frames }
 }
 

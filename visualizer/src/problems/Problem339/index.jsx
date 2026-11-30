@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/nested-list-weight-sum.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '339',
+  intuition: 'We walk the list and repeat for each element, going deeper into each nested list until every element has been visited.',
   parse: parseInput,
   build: list => assertWorkspaceRun(algorithm, buildTrace(list)),
   inputLabel: 'Nested list (JSON; at most 30 elements and depth 6 in this view)',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function NestedListWeightSumVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <NestedListWeightSumScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <NestedListWeightSumScene run={run} step={step} />} />
 }
 
 export default withProblemStory(NestedListWeightSumVisualizer, storyGuide);
