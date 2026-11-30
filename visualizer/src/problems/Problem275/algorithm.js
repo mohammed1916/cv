@@ -35,25 +35,35 @@ export function buildTrace(citations) {
   let low = 0
   let high = n - 1
   push({ phase: 'init', activeLine: 3, low, high, mid: null, papers: null, value: null, output: null,
+    why: `We do this step and repeat it until the search window is empty, meaning low passes high. The window starts as the whole array, from 0 to ${high}.`,
+    compare: null,
     message: `Search ${n} sorted citation counts with low = 0 and high = ${high}.` })
   while (low <= high) {
     const mid = Math.floor((low + high) / 2)
     const papers = n - mid
     const value = citations[mid]
     push({ phase: 'probe', activeLine: 7, low, high, mid, papers, value, output: null,
+      why: `The middle of [${low}, ${high}] is index ${mid}. Index ${mid} leaves ${papers} papers at or after it, so it needs at least ${papers} citations to qualify.`,
+      compare: { left: { label: `citations[${mid}]`, value }, right: { label: 'Papers needed', value: papers }, op: value >= papers ? '>=' : '<', verdict: value >= papers ? 'Enough, so this index qualifies.' : 'Too few, so this index fails.' },
       message: `mid = ${mid}: citations[${mid}] = ${value}, and n - ${mid} = ${papers} papers need that many.` })
     if (value >= papers) {
       high = mid - 1
       push({ phase: 'supported', activeLine: 8, low, high, mid, papers, value, output: null,
+        why: `Index ${mid} qualifies, so a smaller index might too. The answer is at or before ${mid}, so high moves to ${high}.`,
+        compare: null,
         message: `${value} ≥ ${papers}: index ${mid} qualifies, so search left with high = ${high}.` })
     } else {
       low = mid + 1
       push({ phase: 'short', activeLine: 9, low, high, mid, papers, value, output: null,
+        why: `Index ${mid} fails. The array is sorted, so every index up to ${mid} has no more citations and needs no fewer papers, so they all fail. low moves to ${low}.`,
+        compare: null,
         message: `${value} < ${papers}: index ${mid} fails, so search right with low = ${low}.` })
     }
   }
   const output = n - low
   push({ phase: 'done', activeLine: 10, low, high, mid: null, papers: null, value: null, output,
+    why: `The loop stops here because low = ${low} is greater than high = ${high}, so no window is left. The first qualifying index is ${low}, so the h-index is ${n} - ${low} = ${output}.`,
+    compare: null,
     message: `low = ${low}, so the h-index is ${n} - ${low} = ${output}.` })
   return { input: citations, result: output, frames }
 }
