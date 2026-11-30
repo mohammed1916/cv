@@ -1,4 +1,5 @@
 import AdaptiveStage from './adaptive/AdaptiveStage';
+import { MODE_OPTIONS } from './tutorialModes';
 import {buildAdaptiveSequence} from './adaptive/planner.js';
 import { buildTutorialSequence, tutorialPosition } from './tutorialSequence.js';
 import { narrationLine } from './tutorialNarration.js';
@@ -198,7 +199,7 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
   return <div className={`algorithm-workspace ${directed ? 'algorithm-workspace--tutorial' : ''}`}>
     <div className="algorithm-workspace__tabs">
       {supportsTutorial && <TabSwitch label="Tutorial mode" className="tutorial-mode-switch" value={tutorialMode === 'off' ? 'off' : 'steps'} onChange={changeMode}
-        options={[{value:'off',label:'Visuals & custom inputs'},{value:'steps',label:'Step-by-step'}]} />}
+        options={MODE_OPTIONS} />}
     </div>
     {tutorial && !adaptive && <div className="algorithm-workspace__dock" style={!directed ? {display:'none'} : undefined}>
       <LuminoDockPanel panels={TUTORIAL_PANELS} initialCollapsed={['input']} onPanelReady={setTutorialDivs} />
