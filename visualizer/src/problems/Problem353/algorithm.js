@@ -37,16 +37,22 @@ export function buildTrace({ width, height, food, moves }) {
   let score = 0
   let foodIndex = 0
   const results = []
-  const frames = [{ phase: 'start', activeLine: 3, body: body.map(c => [...c]), food: food.map(c => [...c]), next: null, score, result: null, message: 'The snake starts at the top-left cell with length 1.' }]
+  const frames = [{ phase: 'start', activeLine: 3, body: body.map(c => [...c]), food: food.map(c => [...c]), next: null, score, result: null, why: 'We apply one move at a time and repeat until the moves run out or the game ends. The snake starts at [0, 0] with length 1 and no food eaten, so the score is 0.', compare: null, message: 'The snake starts at the top-left cell with length 1.' }]
   for (const move of moves) {
     const [dr, dc] = DIRS[move]
     const head = body[0]
     const next = [head[0] + dr, head[1] + dc]
     const eats = foodIndex < food.length && food[foodIndex][0] === next[0] && food[foodIndex][1] === next[1]
-    frames.push({ phase: 'move', activeLine: 8, body: body.map(c => [...c]), food: food.map(c => [...c]), next, score, result: null, move, message: `Move ${move}: the head moves to [${next}].` })
+    frames.push({ phase: 'move', activeLine: 8, body: body.map(c => [...c]), food: food.map(c => [...c]), next, score, result: null, move, compare: null,
+      why: `Move ${move} moves the head from [${head}] to [${next}]. Before anything else, the game checks whether that cell is still on the grid.`, message: `Move ${move}: the head moves to [${next}].` })
     if (next[0] < 0 || next[0] >= height || next[1] < 0 || next[1] >= width) {
       results.push(-1)
-      frames.push({ phase: 'lose', activeLine: 10, body: body.map(c => [...c]), food: food.map(c => [...c]), next, score, result: -1, move, message: 'The head leaves the grid. The game is over, and the move returns -1.' })
+      const outRow = next[0] < 0 || next[0] >= height
+      const compare = outRow
+        ? { left: { label: 'Head row', value: next[0] }, right: { label: 'Grid height', value: height }, op: next[0] < 0 ? '<' : '>=', verdict: 'The row is outside the grid, so the game ends.' }
+        : { left: { label: 'Head column', value: next[1] }, right: { label: 'Grid width', value: width }, op: next[1] < 0 ? '<' : '>=', verdict: 'The column is outside the grid, so the game ends.' }
+      frames.push({ phase: 'lose', activeLine: 10, body: body.map(c => [...c]), food: food.map(c => [...c]), next, score, result: -1, move, compare,
+        why: `The head at [${next}] is outside the grid, so the snake has left the board. The game stops here and this move returns -1.`, message: 'The head leaves the grid. The game is over, and the move returns -1.' })
       break
     }
     // The tail leaves its cell first unless the snake eats, so the head may move into the cell the tail just vacated.
@@ -55,13 +61,16 @@ export function buildTrace({ width, height, food, moves }) {
     const hitsBody = newBody.slice(1).some(([r, c]) => r === next[0] && c === next[1])
     if (hitsBody) {
       results.push(-1)
-      frames.push({ phase: 'lose', activeLine: 12, body: body.map(c => [...c]), food: food.map(c => [...c]), next, score, result: -1, move, message: 'The head runs into the body. The game is over, and the move returns -1.' })
+      frames.push({ phase: 'lose', activeLine: 12, body: body.map(c => [...c]), food: food.map(c => [...c]), next, score, result: -1, move, compare: null,
+        why: `The head moved onto [${next}], which is still part of the body after the tail moved. The game stops here and this move returns -1.`, message: 'The head runs into the body. The game is over, and the move returns -1.' })
       break
     }
     body = newBody
     results.push(score)
-    frames.push({ phase: eats ? 'eat' : 'slide', activeLine: eats ? 13 : 11, body: body.map(c => [...c]), food: food.map(c => [...c]), next, score, result: score, move, message: eats ? `The head reaches food. Score ${score}; the snake grows.` : `The head moves, the tail follows. Score ${score}.` })
+    frames.push({ phase: eats ? 'eat' : 'slide', activeLine: eats ? 13 : 11, body: body.map(c => [...c]), food: food.map(c => [...c]), next, score, result: score, move, compare: null,
+      why: eats ? `The head landed on food at [${next}], so the snake keeps its tail and grows. The score goes up to ${score}.` : `The head moved to [${next}] onto an empty cell, so the tail leaves its cell to keep the length the same. The score stays ${score}.`, message: eats ? `The head reaches food. Score ${score}; the snake grows.` : `The head moves, the tail follows. Score ${score}.` })
   }
-  frames.push({ phase: 'done', activeLine: 15, body: body.map(c => [...c]), food: food.map(c => [...c]), next: null, score, result: null, message: `Results: [${results.join(', ')}].` })
+  frames.push({ phase: 'done', activeLine: 15, body: body.map(c => [...c]), food: food.map(c => [...c]), next: null, score, result: null, compare: null,
+    why: `The loop stops here because every move has been applied or the game ended on a loss. The results list is [${results.join(', ')}].`, message: `Results: [${results.join(', ')}].` })
   return { input: { width, height, food, moves }, result: results, frames }
 }

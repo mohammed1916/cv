@@ -1,7 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import GridBoard from '../../components/shared/GridBoard'
 import { buildTrace, parseInput, code, python } from './algorithm'
-import { snakeTutorial } from './tutorial'
 import { examples } from './presets.js'
 
 const phases = [
@@ -44,12 +43,11 @@ const definition = {
     example: 'On a 2 by 2 grid with no food, the moves R then R return 0 and -1, because the second move leaves the grid.',
   },
   goalDiagram,
-  tutorial: snakeTutorial,
   examples,
 }
 
 export default function SnakeGame() {
-  return <AlgorithmWorkspace definition={definition} tutorial={snakeTutorial} narration="353" renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} narration="353" renderVisual={({ run, step }) => {
     const { width, height } = run.input
     const cellAt = (r, c) => {
       const isHead = step.body[0] && step.body[0][0] === r && step.body[0][1] === c
