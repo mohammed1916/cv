@@ -10,27 +10,27 @@ export function buildTrace({ arr }) {
   const n = arr.length
   const total = arr.reduce((a, b) => a + b, 0)
   const frames = []
-  frames.push({ phase: 'start', activeLine: L('total = sum'), pythonLine: P('total = sum'), message: `The whole array sums to ${total}.`, state: { total, target: null, index: -1, running: 0, closed: 0 } })
+  frames.push({ phase: 'start', activeLine: L('total = sum'), pythonLine: P('total = sum'), message: `The whole array sums to ${total}.`, why: 'Adding everything first gives the sum that the three parts must share.', state: { total, target: null, index: -1, running: 0, closed: 0 } })
   if (total % 3 !== 0) {
-    frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), message: `${total} is not divisible by 3, so three equal parts are impossible.`, state: { total, target: null, index: -1, running: 0, closed: 0 } })
+    frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), message: `${total} is not divisible by 3, so three equal parts are impossible.`, why: 'The total must split into three equal whole parts, so a total with a remainder cannot work.', state: { total, target: null, index: -1, running: 0, closed: 0 } })
     return { input: { arr }, result: false, frames }
   }
   const target = total / 3
   let running = 0
   let closed = 0
-  frames.push({ phase: 'scan', activeLine: L('target = total'), pythonLine: P('target = total'), message: `Each part must sum to ${target}. Close a part as soon as the running sum reaches it.`, state: { total, target, index: -1, running, closed } })
+  frames.push({ phase: 'scan', activeLine: L('target = total'), pythonLine: P('target = total'), message: `Each part must sum to ${target}. Close a part as soon as the running sum reaches it.`, why: 'Each part has the same sum, so one third of the total is the target for every part.', state: { total, target, index: -1, running, closed } })
   for (let k = 0; k < n - 1; k++) {
     running += arr[k]
     if (running === target) {
       closed++
-      frames.push({ phase: 'close', activeLine: L('closed += 1'), pythonLine: P('parts += 1'), message: `Prefix through index ${k} sums to ${target}. Part ${closed} closes here.`, state: { total, target, index: k, running, closed } })
+      frames.push({ phase: 'close', activeLine: L('closed += 1'), pythonLine: P('parts += 1'), message: `Prefix through index ${k} sums to ${target}. Part ${closed} closes here.`, why: 'Cutting as soon as the target is reached leaves the most room for the remaining parts.', compare: { left: { label: 'Running sum', value: running }, right: { label: 'Target', value: target }, op: '=', verdict: 'Equal, so a part closes here.' }, state: { total, target, index: k, running, closed } })
       running = 0
     } else {
-      frames.push({ phase: 'scan', activeLine: L('running += arr[k]'), pythonLine: P('running +='), message: `Index ${k} adds ${arr[k]}; the running sum is ${running}.`, state: { total, target, index: k, running, closed } })
+      frames.push({ phase: 'scan', activeLine: L('running += arr[k]'), pythonLine: P('running +='), message: `Index ${k} adds ${arr[k]}; the running sum is ${running}.`, why: 'The running sum keeps growing until it matches the target.', compare: { left: { label: 'Running sum', value: running }, right: { label: 'Target', value: target }, op: '<', verdict: 'Not yet equal, so the part stays open.' }, state: { total, target, index: k, running, closed } })
     }
   }
   const result = closed >= 2
-  frames.push({ phase: 'done', activeLine: L('return closed >= 2'), pythonLine: P('return parts'), message: result ? `Two parts closed before the last element, so the rest is a nonempty third part of ${target}.` : `Only ${closed} part(s) closed before the last element, so no valid pair of cuts exists.`, state: { total, target, index: n - 1, running, closed } })
+  frames.push({ phase: 'done', activeLine: L('return closed >= 2'), pythonLine: P('return parts'), message: result ? `Two parts closed before the last element, so the rest is a nonempty third part of ${target}.` : `Only ${closed} part(s) closed before the last element, so no valid pair of cuts exists.`, why: 'Two closed parts leave the final stretch as the third part, which must be nonempty.', compare: { left: { label: 'Closed parts', value: closed }, right: { label: 'Needed', value: 2 }, op: closed >= 2 ? '>=' : '<', verdict: closed >= 2 ? 'Enough parts closed.' : 'Too few parts closed.' }, state: { total, target, index: n - 1, running, closed } })
   return { input: { arr }, result, frames }
 }
 
