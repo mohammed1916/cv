@@ -83,7 +83,7 @@ export function buildTrace(levels) {
 
   const root = buildTree(levels)
   snapshot({ phase: 'init', activeLine: 3, current: null, popped: null,
-    why: 'The iterator starts with an empty stack, and the root and its left spine are pushed to reach the smallest value first.', message: 'Create an empty stack, then push the root and its left spine.' })
+    why: 'We pop the next smallest node and repeat until the stack is empty. First, the iterator starts with an empty stack, and the root and its left spine are pushed to reach the smallest value first.', message: 'Create an empty stack, then push the root and its left spine.' })
   pushLeft(root)
 
   while (stack.length > 0) {
@@ -101,7 +101,7 @@ export function buildTrace(levels) {
   }
 
   snapshot({ phase: 'done', activeLine: 15, current: null, popped: null,
-    why: 'An empty stack means no pending node remains, so hasNext() returns false and the sequence is complete.', message: `hasNext() is false: the stack is empty. Sequence: [${visited.join(', ')}].` })
+    why: 'The loop stops here because the stack is empty: no pending node remains, so hasNext() returns false and the sequence is complete.', message: `hasNext() is false: the stack is empty. Sequence: [${visited.join(', ')}].` })
   return { input: levels, result: [...visited], frames }
 }
 
