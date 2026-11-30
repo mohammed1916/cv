@@ -70,25 +70,30 @@ export function buildTrace({ a, b, tail }) {
   let stepsB = 0
   // Frames copy only labels and counters, never node objects, so each frame is a complete snapshot.
   const snap = extra => ({ pa: label(pa), pb: label(pb), stepsA, stepsB, ...extra })
-  const frames = [{ phase: 'start', activeLine: 2, why: 'Each pointer begins at its own list head, so both walks start from the beginning.', compare: null, message: `pa starts at ${label(headA)} and pb starts at ${label(headB)}.`, ...snap() }]
+  const frames = [{ phase: 'start', activeLine: 2, why: `We do this step and repeat it until pa and pb reference the same node, or both are null. pa starts at ${label(headA)} and pb at ${label(headB)}, each at its own list head.`, compare: null, message: `pa starts at ${label(headA)} and pb starts at ${label(headB)}.`, ...snap() }]
   for (;;) {
     const same = pa === pb
     frames.push({
       phase: 'compare', activeLine: 3, ...snap({ same }),
-      why: 'Two pointers match only on the same node object, so identity decides whether the walk ends.',
+      why: same
+        ? `pa and pb both reference ${label(pa)}, so the loop condition is false.`
+        : `pa is ${label(pa)} and pb is ${label(pb)}. They are different node objects, so the loop condition is true and the walk continues.`,
       compare: { left: { label: 'pa', value: label(pa) }, right: { label: 'pb', value: label(pb) }, op: same ? '=' : '≠', verdict: same ? 'Same node object, so stop.' : 'Different node objects, so keep walking.' },
       message: same ? `${label(pa)} and ${label(pb)} are the same node object, so stop.` : `${label(pa)} and ${label(pb)} are different node objects, so keep walking.`,
     })
     if (same) break
+    const jumpA = pa === null
+    const jumpB = pb === null
     if (pa) stepsA++
     if (pb) stepsB++
     pa = pa ? pa.next : headB
     pb = pb ? pb.next : headA
-    frames.push({ phase: 'advance', activeLine: 5, why: 'Each pointer walks one node; at the end it switches lists so both cover the same total distance.', compare: null, ...snap(), message: `pa is now ${label(pa)} and pb is now ${label(pb)}. A pointer that ran off its list jumped to the other head.` })
+    const jumps = [jumpA && `pa ran off list A and jumps to ${label(pa)} at the head of list B`, jumpB && `pb ran off list B and jumps to ${label(pb)} at the head of list A`].filter(Boolean)
+    frames.push({ phase: 'advance', activeLine: 5, why: `Each pointer moves one node. ${jumps.length ? jumps.join('; ') + ', so both walks cover the same total distance.' : `Neither pointer ran off its list, so pa moves to ${label(pa)} and pb to ${label(pb)}.`}`, compare: null, ...snap(), message: `pa is now ${label(pa)} and pb is now ${label(pb)}. A pointer that ran off its list jumped to the other head.` })
   }
   const result = label(pa)
   frames.push({
-    phase: 'done', activeLine: 6, why: 'The pointers now reference the same node, or both are null, so that is the answer.', compare: null, ...snap({ same: true }),
+    phase: 'done', activeLine: 6, why: `The loop stops here because pa and pb now both reference ${label(pa)}, so the loop condition is false. That node is the answer.`, compare: null, ...snap({ same: true }),
     message: `Return ${result === 'null' ? 'null: the lists do not intersect' : `the shared node ${result}`}.`,
   })
   return { input: { a, b, tail }, result, lists, frames }
