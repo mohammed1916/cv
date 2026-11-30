@@ -138,6 +138,14 @@ export function parseWordBreakInput(sInput, dictInput) {
   };
 }
 
+const PHASE_WHY = {
+  init: "dp[0] is true because the empty prefix needs no words, which starts every chain.",
+  loop: "Each prefix length is checked for a split point whose left part is already segmentable.",
+  check: "A split works only when the left prefix is segmentable and the suffix is a dictionary word.",
+  dp: "Finding a valid split marks this prefix as segmentable, so the inner search can stop.",
+  done: "dp[len(s)] answers whether the whole string can be segmented.",
+};
+
 function makeFrame({
   activeLine,
   phase,
@@ -157,12 +165,16 @@ function makeFrame({
   segments = null,
   result = null,
   relatedLines = [activeLine],
+  why = PHASE_WHY[phase],
+  compare = null,
 }) {
   return {
     activeLine,
     phase,
     explanation,
     message,
+    why,
+    compare,
     s,
     n: s.length,
     wordDict: [...wordDict],
@@ -296,6 +308,12 @@ export function buildWordBreakStory(sInput, dictInput) {
           inDict,
           isMatch,
           relatedLines: [7],
+          compare: {
+            left: { label: `dp[${j}]`, value: dpJ },
+            right: { label: `s[${j}:${i}] in words`, value: inDict },
+            op: "AND",
+            verdict: isMatch ? "Both true, so dp[i] becomes true." : "Not both true, so this split is skipped.",
+          },
         })
       );
 

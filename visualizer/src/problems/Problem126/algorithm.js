@@ -55,7 +55,18 @@ export function buildTrace({ beginWord, endWord, wordList }) {
   const dist = new Map([[beginWord, 0]])
   const parents = new Map()
   const snapshotDist = () => Object.fromEntries(dist)
-  const push = fields => frames.push({ layers: layers.map(layer => [...layer]), dist: snapshotDist(), paths: [], path: [], ...fields })
+  const WHY = {
+    start: 'Checking the target first avoids a search that could never end there.',
+    expand: 'Each word tries every one-letter change, so only words one letter away are candidates.',
+    layer: 'Finishing a whole layer keeps every shortest route at the same distance.',
+    trace: 'Walking parent links backward rebuilds each shortest route from the end.',
+    done: 'All shortest routes are collected, so they are returned in sorted order.',
+  }
+  const compareFor = frame => {
+    if (frame.phase === 'start') return { left: { label: 'endWord in word list', value: dict.has(endWord) }, right: { label: 'Required', value: true }, op: '===', verdict: dict.has(endWord) ? 'It is listed, so a sequence may end there.' : 'It is not listed, so no sequence can end there.' }
+    return null
+  }
+  const push = fields => frames.push({ layers: layers.map(layer => [...layer]), dist: snapshotDist(), paths: [], path: [], ...fields, why: WHY[fields.phase], compare: null })
 
   push({
     phase: 'start', activeLine: 2, layer: [beginWord], depth: 0, focus: null, neighbours: [], discovered: [], from: null, to: null,
@@ -63,6 +74,7 @@ export function buildTrace({ beginWord, endWord, wordList }) {
       ? `Begin at ${beginWord} and aim for ${endWord}. Only list words can be intermediate steps.`
       : `${endWord} is not in the list, so no sequence can end there.`,
   })
+  frames[frames.length - 1].compare = compareFor(frames[frames.length - 1])
 
   if (!dict.has(endWord)) {
     push({ phase: 'done', activeLine: 3, layer: [], depth: 0, focus: null, neighbours: [], discovered: [], from: null, to: null,

@@ -44,6 +44,36 @@ export function parseMinCutInput(input) {
   return str.toLowerCase();
 }
 
+// One plain sentence per phase: why the frame exists.
+const WHY_FOR_PHASE = {
+  init: "Start with every prefix as its own partition, so each dp value is an upper bound.",
+  loop: "Move the palindrome centre or widen the wings to find longer palindromes.",
+  check: "Compare the two outer characters to decide whether this span is a palindrome.",
+  dp: "A palindrome span lets the prefix end be cut once before it, which may lower dp.",
+  done: "All centres are processed, so the last dp value is the minimum cut count.",
+}
+
+// Compare the two characters on check frames, and the old and new dp value on dp frames.
+function compareForFrame({ phase, comparing, prevValue, updatedIndex, dp, improved }) {
+  if (phase === "check" && comparing) {
+    return {
+      left: { label: `s[${comparing.l}]`, value: comparing.leftChar },
+      right: { label: `s[${comparing.r}]`, value: comparing.rightChar },
+      op: comparing.match ? "===" : "!==",
+      verdict: comparing.match ? "Equal, so this span is a palindrome." : "Different, so this expansion stops.",
+    };
+  }
+  if (phase === "dp" && updatedIndex !== null) {
+    return {
+      left: { label: `dp[${updatedIndex}] before`, value: prevValue },
+      right: { label: `dp[${updatedIndex}] after`, value: dp[updatedIndex] },
+      op: improved ? ">" : "==",
+      verdict: improved ? "Smaller after the update, so the cut count improved." : "Unchanged, so the earlier cut count stays.",
+    };
+  }
+  return null;
+}
+
 function makeFrame({
   activeLine,
   phase,
@@ -88,6 +118,8 @@ function makeFrame({
       r !== null && r >= 0 && r < s.length ? [...bestPartitions[r]] : null,
     minCuts,
     relatedLines: [...relatedLines],
+    why: WHY_FOR_PHASE[phase] ?? explanation,
+    compare: compareForFrame({ phase, comparing, prevValue, updatedIndex, dp, improved }),
   };
 }
 

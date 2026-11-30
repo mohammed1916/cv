@@ -141,7 +141,7 @@ export function buildMaxPathStory(input) {
 
   // Frame 0: Init
   frames.push({
-    activeLine: 2,
+    why: 'Start with no best sum, then walk the tree from the bottom up so each node knows its branches.', activeLine: 2,
     phase: 'init',
     nodeId: root.id,
     nodeVal: root.val,
@@ -166,7 +166,7 @@ export function buildMaxPathStory(input) {
 
     // Phase: recurse left
     frames.push({
-      activeLine: 6,
+      why: 'A branch below a node only helps when its gain is positive, so the left side is measured first.', activeLine: 6,
       phase: 'recurse',
       nodeId: node.id,
       nodeVal: node.val,
@@ -190,7 +190,7 @@ export function buildMaxPathStory(input) {
 
     // Phase: recurse right
     frames.push({
-      activeLine: 7,
+      why: 'A negative branch is worth nothing, so the raw gain is compared with zero.', compare: { left: { label: 'Left gain', value: rawLeft }, right: { label: 'Zero', value: 0 }, op: rawLeft > 0 ? '>' : '<=', verdict: rawLeft > 0 ? 'Positive, so the branch is kept.' : 'Not positive, so the branch is dropped.' }, activeLine: 7,
       phase: 'recurse',
       nodeId: node.id,
       nodeVal: node.val,
@@ -222,7 +222,7 @@ export function buildMaxPathStory(input) {
 
     // Phase: compute
     frames.push({
-      activeLine: 8,
+      why: 'A path through this node joins its two kept branches with the node value.', activeLine: 8,
       phase: 'compute',
       nodeId: node.id,
       nodeVal: node.val,
@@ -256,7 +256,7 @@ export function buildMaxPathStory(input) {
 
     // Phase: update
     frames.push({
-      activeLine: 9,
+      why: 'The turnaround sum is compared with the best sum found so far.', compare: { left: { label: 'Turnaround sum', value: path }, right: { label: 'Best so far', value: prevMax === -Infinity ? '-∞' : prevMax }, op: isNewMax ? '>' : '<=', verdict: isNewMax ? 'Larger, so it becomes the new best.' : 'Not larger, so the best stays.' }, activeLine: 9,
       phase: 'update',
       nodeId: node.id,
       nodeVal: node.val,
@@ -294,7 +294,7 @@ export function buildMaxPathStory(input) {
 
     // Phase: return
     frames.push({
-      activeLine: 10,
+      why: 'Only one branch can continue to the parent, so the larger kept gain is passed up.', compare: { left: { label: 'Left gain', value: left }, right: { label: 'Right gain', value: right }, op: left >= right ? '>=' : '<', verdict: left >= right ? 'Left branch is at least as large, so it continues.' : 'Right branch is larger, so it continues.' }, activeLine: 10,
       phase: 'return',
       nodeId: node.id,
       nodeVal: node.val,
@@ -321,7 +321,7 @@ export function buildMaxPathStory(input) {
 
   // Phase: done
   frames.push({
-    activeLine: 12,
+    why: 'Every node has been processed, so the best turnaround sum is the answer.', activeLine: 12,
     phase: 'done',
     nodeId: null,
     nodeVal: null,
@@ -357,7 +357,7 @@ export function buildMaxPathStory(input) {
 }
 
 const MAX_SLOTS = 60
-const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "" }))
+const withMessages = frames => frames.map(frame => ({ why: null, compare: null, ...frame, message: frame.message ?? frame.explanation ?? "" }))
 
 // Level-order array with null for missing children, e.g. {"root": [-10,9,20,null,null,15,7]}.
 export function parseInput(text) {

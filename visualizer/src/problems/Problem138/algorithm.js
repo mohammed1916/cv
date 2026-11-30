@@ -143,6 +143,36 @@ export function parseListWithRandom(input) {
   });
 }
 
+// One plain sentence per step kind, used as the frame's why. No frame here compares two values, so compare stays null.
+const WHY_BY_ACTION = {
+  check_empty: "An empty list has no nodes to copy, so the function can return straight away.",
+  return_none: "Returning None is the correct copy of an empty list.",
+  check_head: "The copy needs at least one node, so the head is checked before any work.",
+  init_curr: "The first pass starts at the head so every original node is visited once.",
+  loop_interleave: "Each original node gets a clone placed right after it in the chain.",
+  create_copy: "A new node holds the same value as the original but is not linked yet.",
+  link_copy_next: "The clone takes over the original's old next pointer, so the chain continues.",
+  link_curr_copy: "Splicing the clone after its original lets each clone be found from its original.",
+  advance_curr: "Stepping past the clone returns to the next original node.",
+  complete_phase1: "Every original now sits directly before its clone.",
+  init_random_pass: "The random pass restarts from the head to set each clone's random pointer.",
+  loop_random: "Each original node's random pointer is copied onto its clone.",
+  check_random: "A random pointer only needs copying when the original has one.",
+  wire_clone_random: "The clone's random pointer is the clone of the node the original points to.",
+  advance_random: "Moving two steps skips over the clone just handled.",
+  complete_phase2: "Every clone's random pointer is set.",
+  init_decouple: "The split restarts from the head to separate the interleaved lists.",
+  set_copy_head: "The first clone is kept as the head of the copied list.",
+  loop_decouple: "Each original is restored to its own next node while its clone is pulled out.",
+  get_copy: "The clone is read before its link is changed so it is not lost.",
+  restore_orig_next: "The original's next pointer goes back to its own original neighbour.",
+  check_copy_next: "The clone's next pointer is only rewired when a further clone exists.",
+  wire_clone_next: "The clone's next pointer skips over the original that follows it.",
+  advance_decouple: "Moving along the restored originals reaches the next node to split.",
+  complete_decouple: "Both lists now stand alone, one of originals and one of copies.",
+  return_head: "The head of the copied list is returned, and the original list is unchanged.",
+}
+
 function makeFrame({
   activeLine,
   phase,
@@ -210,6 +240,8 @@ function makeFrame({
       copyHead: copyHead !== null ? `clone-${copyHead}` : null,
     },
     totalNodes: n,
+    why: WHY_BY_ACTION[action],
+    compare: null,
   };
 }
 
@@ -233,6 +265,8 @@ export function buildCopyRandomListStory(input) {
       currRandom: null,
       targetCloneRandom: null,
       action: "check_empty",
+      why: WHY_BY_ACTION.check_empty,
+      compare: null,
       originalNodes: [],
       clonedNodes: [],
       highlightedLinks: [],
@@ -253,6 +287,8 @@ export function buildCopyRandomListStory(input) {
       currRandom: null,
       targetCloneRandom: null,
       action: "return_none",
+      why: WHY_BY_ACTION.return_none,
+      compare: null,
       originalNodes: [],
       clonedNodes: [],
       highlightedLinks: [],

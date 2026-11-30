@@ -42,7 +42,8 @@ export function buildTrace({ beginWord, endWord, wordList }) {
     if (word === endWord) {
       result = depth
       found = true
-      frames.push({ phase: 'reach', activeLine: L('if word == endWord'), pythonLine: P('if word == end_word'), snapshot: snap(word, depth, null, null), message: `"${word}" is the end word at depth ${depth}, the shortest so far.` })
+      frames.push({ phase: 'reach', activeLine: L('if word == endWord'), pythonLine: P('if word == end_word'), snapshot: snap(word, depth, null, null),
+        compare: { left: { label: 'Dequeued word', value: word }, right: { label: 'End word', value: endWord }, op: '=', verdict: 'Equal, so the ladder is complete.' }, message: `"${word}" is the end word at depth ${depth}, the shortest so far.` })
       break
     }
     for (let i = 0; i < word.length && !found; i++) {
@@ -60,6 +61,18 @@ export function buildTrace({ beginWord, endWord, wordList }) {
   }
   if (!found) frames.push({ phase: 'done', activeLine: L('return 0'), pythonLine: P('return 0'), snapshot: snap(null, null, null, null), message: `The queue empties without reaching "${endWord}", so no ladder exists.` })
   else frames.push({ phase: 'done', activeLine: L('return depth'), pythonLine: P('return depth'), snapshot: snap(null, null, null, null), message: `Return ${result}, the number of words on the shortest ladder.` })
+  // Each phase has one reason; only the end-word check compares two values.
+  const WHY = {
+    start: 'Grouping words by wildcard patterns lets us find every one-letter neighbour quickly.',
+    expand: 'Breadth-first order guarantees the first time we reach the end word is the shortest ladder.',
+    bucket: 'Words in one bucket differ by one letter, and clearing a bucket stops it being scanned again.',
+    reach: 'The end word has been dequeued, so its depth is the shortest ladder length.',
+    done: 'The search has finished, so we return the ladder length or 0.',
+  }
+  for (const frame of frames) {
+    frame.why = WHY[frame.phase] ?? null
+    if (!('compare' in frame)) frame.compare = null
+  }
   return { input: { beginWord, endWord, wordList }, result, frames }
 }
 
