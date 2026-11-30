@@ -20,6 +20,8 @@ export default function FloatingPanel({
   // the panel is released over the divider; side is 'left' or 'right' of the central handle.
   railKey = null,
   onRailDrop = null,
+  // The side of the slider this panel docks to from its Dock button ('left' or 'right').
+  railSide = 'left',
 }) {
   const panelRef = useRef(null);
   const [host] = useState(() => document.createElement('div'));
@@ -383,7 +385,8 @@ export default function FloatingPanel({
           </span>
         )}
 
-        {canDock && !railKey && <button type="button" className="floating-panel-pin" onClick={() => docked ? floatPanel() : dockPanel()} title={docked ? 'Float panel over workspace' : 'Dock panel below workspace'}>{docked ? 'Float' : 'Dock'}</button>}
+        {railKey ? (onRailDrop && <button type="button" className="floating-panel-pin" onClick={() => onRailDrop(railSide)} title="Dock this panel onto the divider slider">Dock</button>)
+          : canDock && <button type="button" className="floating-panel-pin" onClick={() => docked ? floatPanel() : dockPanel()} title={docked ? 'Float panel over workspace' : 'Dock panel below workspace'}>{docked ? 'Float' : 'Dock'}</button>}
         <span className="floating-panel-menu">
           <button type="button" className="floating-panel-pin" aria-label="Panel options" aria-expanded={menuOpen} title="Panel options" onClick={() => setMenuOpen(open => !open)}>⋯</button>
           {menuOpen && <span className="floating-panel-menu-list" role="menu">

@@ -9,7 +9,6 @@ const FLYOUT_WIDTH = 620;
 // never resizes the workspace panels.
 export function RailTab({ title, icon, children, onFloat }) {
   const [open, setOpen] = useState(false);
-  const [pinned, setPinned] = useState(false);
   const [place, setPlace] = useState(null);
   const tab = useRef(null);
   const flyout = useRef(null);
@@ -40,10 +39,10 @@ export function RailTab({ title, icon, children, onFloat }) {
     return () => cancelAnimationFrame(frame);
   }, [open]);
 
-  // An unpinned flyout closes when the user clicks outside it and the tab. The divider is part of the rail,
+  // The flyout closes when the user clicks outside it and the tab. The divider is part of the rail,
   // so its arrows and grip keep the flyout open.
   useEffect(() => {
-    if (!open || pinned) return undefined;
+    if (!open) return undefined;
     const onDown = (event) => {
       if (flyout.current?.contains(event.target) || tab.current?.contains(event.target)) return;
       if (event.target.closest?.('[data-dock-rail]')) return;
@@ -51,7 +50,7 @@ export function RailTab({ title, icon, children, onFloat }) {
     };
     document.addEventListener('pointerdown', onDown, true);
     return () => document.removeEventListener('pointerdown', onDown, true);
-  }, [open, pinned]);
+  }, [open]);
 
   return (
     <>
@@ -76,8 +75,6 @@ export function RailTab({ title, icon, children, onFloat }) {
           style={{ position: 'fixed', left: place.left, top: place.top, bottom: place.bottom, width: FLYOUT_WIDTH, maxWidth: 'min(620px, 90vw)' }}>
           <div className="rail-flyout-bar">
             <span className="rail-flyout-title">{title}</span>
-            <button type="button" className={`rail-flyout-button${pinned ? ' is-on' : ''}`} aria-pressed={pinned}
-              onClick={() => setPinned(value => !value)} title="Keep this panel open while you use the page">Pin</button>
             <button type="button" className="rail-flyout-button" onClick={onFloat}
               title="Float this panel over the workspace again">Float</button>
           </div>

@@ -249,7 +249,7 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
         prevDisabled={!playback.canPrev} nextDisabled={!playback.canNext}
         stepIndex={position} total={total} onSeek={seek} />}>{controls}</FloatingPanel>, document.body) : railControls ? null : <div className="algorithm-workspace__tools">{controls}</div>}
     {!railWhy && floatingOn && !narrow ? createPortal(<FloatingPanel title="Why it works" storageKey="algorithm-workspace-why-size"
-      railKey={directed ? null : 'why'} onRailDrop={side => setRail(current => ({ ...current, why: side }))}
+      railKey={directed ? null : 'why'} railSide="right" onRailDrop={side => setRail(current => ({ ...current, why: side }))}
       defaultSize={{ width: Math.min(360, window.innerWidth - 16), height: 150 }}
       defaultPosition={{ x: Math.max(8, window.innerWidth - Math.min(360, window.innerWidth - 16) - 16), y: 96 }}>{whyPanel}</FloatingPanel>, document.body) : railWhy ? null : <div className="algorithm-workspace__tools">{whyPanel}</div>}
   </div>
