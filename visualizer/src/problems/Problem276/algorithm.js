@@ -26,22 +26,30 @@ export function buildTrace({ n, k }) {
   const push = fields => frames.push({ n, k, ...fields })
   if (n === 0) {
     push({ phase: 'done', activeLine: 2, post: 0, same: 0, different: 0, output: 0, previous: null,
+      why: 'The loop stops here before it starts because there are no posts. The check n = 0 is true, so the answer is 0 by this visual convention.',
+      compare: { left: { label: 'Posts', value: 0 }, right: { label: 'Zero check', value: 0 }, op: '=', verdict: 'Equal, so the function returns 0 at once.' },
       message: 'Zero posts: the answer is 0 by this visual convention.' })
     return { input: { n, k }, result: 0, frames }
   }
   let same = 0
   let different = k
   push({ phase: 'init', activeLine: 3, post: 1, same, different, output: null, previous: null,
+    why: `We do this step and repeat it until every post from 2 to ${n} is counted. Post 1 has no neighbour yet, so all ${k} colours are open: different = ${k} and same = 0.`,
+    compare: null,
     message: `Post 1 can take any of ${k} colours: same = 0, different = ${k}.` })
   for (let post = 2; post <= n; post++) {
     const previous = same + different
     same = different
     different = previous * (k - 1)
     push({ phase: 'extend', activeLine: 7, post, same, different, output: null, previous,
+      why: `Post ${post} can match post ${post - 1} (the old different count, ${same}) or take a new colour. A new colour has ${k - 1} choices, so different = ${previous} × ${k - 1} = ${different}.`,
+      compare: { left: { label: 'Ways that change colour', value: different }, right: { label: 'Ways that match', value: same }, op: '>', verdict: different > same ? 'Most arrangements now change colour.' : 'Matching and changing are equal here.' },
       message: `Post ${post}: same = previous different, so same = ${same}; different = ${previous} × ${k - 1} = ${different}.` })
   }
   const output = same + different
   push({ phase: 'done', activeLine: 8, post: n, same, different, output, previous: null,
+    why: `The loop stops here because every post from 2 to ${n} has been counted. Adding the two running totals gives ${output} valid paintings.`,
+    compare: null,
     message: `Total valid paintings = same + different = ${same} + ${different} = ${output}.` })
   return { input: { n, k }, result: output, frames }
 }
