@@ -33,26 +33,26 @@ export function buildTrace(file) {
   const push = fields => frames.push({ col: null, row: null, cells: [...cells], printed: [...printed], ...fields })
 
   if (rows.length === 0) {
-    push({ phase: 'init', activeLine: 1, message: 'The file is empty, so there is nothing to print.' })
-    push({ phase: 'done', activeLine: 5, message: 'Done. 0 output lines.' })
+    push({ phase: 'init', activeLine: 1, why: 'The file has no rows, so there is no first row to count columns from. Zero columns means zero output lines.', message: 'The file is empty, so there is nothing to print.' })
+    push({ phase: 'done', activeLine: 5, why: 'The loop stops here because there are no columns to go through. The output is empty.', message: 'Done. 0 output lines.' })
     return { input: file, result: [], frames }
   }
 
   const cols = rows[0].length
-  push({ phase: 'init', activeLine: 1, message: `${rows.length} row${rows.length === 1 ? '' : 's'} and ${cols} column${cols === 1 ? '' : 's'}. Output will have ${cols} line${cols === 1 ? '' : 's'}.` })
+  push({ phase: 'init', activeLine: 1, why: `The first row has ${cols} field${cols === 1 ? '' : 's'}, so the outer loop runs ${cols} time${cols === 1 ? '' : 's'}. Each run prints one output line.`, message: `${rows.length} row${rows.length === 1 ? '' : 's'} and ${cols} column${cols === 1 ? '' : 's'}. Output will have ${cols} line${cols === 1 ? '' : 's'}.` })
 
   for (let col = 0; col < cols; col++) {
     cells.length = 0
-    push({ phase: 'pick', col, row: null, activeLine: 2, message: `Column ${col + 1}: gather field ${col + 1} from each row.` })
+    push({ phase: 'pick', col, row: null, activeLine: 2, why: `Output line ${col + 1} takes field ${col + 1} from every row. The cells list is cleared so only this column's values are kept.`, message: `Column ${col + 1}: gather field ${col + 1} from each row.` })
     rows.forEach((row, rowIndex) => {
       cells.push(row[col])
-      push({ phase: 'collect', col, row: rowIndex, activeLine: 3, message: `Row ${rowIndex + 1}, field ${col + 1} = "${row[col]}".` })
+      push({ phase: 'collect', col, row: rowIndex, activeLine: 3, why: `Row ${rowIndex + 1} is the next row in the file. Its field ${col + 1} is the value that belongs in output line ${col + 1}, so it joins the cells.`, message: `Row ${rowIndex + 1}, field ${col + 1} = "${row[col]}".` })
     })
     printed.push(cells.join(' '))
-    push({ phase: 'emit', col, row: null, activeLine: 4, message: `Print "${cells.join(' ')}".` })
+    push({ phase: 'emit', col, row: null, activeLine: 4, why: `All ${rows.length} row${rows.length === 1 ? '' : 's'} have given their field ${col + 1}. Joining them with single spaces makes output line ${col + 1}.`, message: `Print "${cells.join(' ')}".` })
   }
 
-  push({ phase: 'done', col: null, row: null, activeLine: 5, message: `Done. ${printed.length} output line${printed.length === 1 ? '' : 's'}.` })
+  push({ phase: 'done', col: null, row: null, activeLine: 5, why: `The loop stops here because all ${cols} column${cols === 1 ? '' : 's'} have been printed. The transpose is complete.`, message: `Done. ${printed.length} output line${printed.length === 1 ? '' : 's'}.` })
   return { input: file, result: [...printed], frames }
 }
 
