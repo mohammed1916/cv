@@ -56,13 +56,19 @@ export function buildTrace(n) {
     ...fields,
   })
 
-  push({ phase: 'start', activeLine: 1, message: `Complete binary tree with ${n} node(s). Count without visiting every node.` })
+  push({ phase: 'start', activeLine: 1,
+    why: `We do this step and repeat it until every subtree is either a full block we can count at once or splits into two smaller subtrees. Here the tree has ${n} node(s), so we begin at the root, position 1.`,
+    compare: null,
+    message: `Complete binary tree with ${n} node(s). Count without visiting every node.` })
 
   // Returns the subtree count for heap position `id`. `line` records which pseudocode line produced the return.
   function countNodes(id, depth) {
     if (id > n) {
       calls.push({ id, depth, kind: 'empty', note: 'no node here → 0' })
-      push({ phase: 'empty', activeLine: 2, focus: id, depth, message: `Position ${id} is past the last node → contributes 0.` })
+      push({ phase: 'empty', activeLine: 2, focus: id, depth,
+        why: `Position ${id} is past the last node ${n}, so no subtree exists here. The recursion stops on this branch and returns 0.`,
+        compare: { left: { label: 'Position', value: id }, right: { label: 'Last node', value: n }, op: '>', verdict: 'Past the last node, so this branch returns 0.' },
+        message: `Position ${id} is past the last node → contributes 0.` })
       return 0
     }
     visited.push(id)
@@ -71,16 +77,22 @@ export function buildTrace(n) {
     const lh = leftSpine.length
     const rh = rightSpine.length
     push({ phase: 'measure', activeLine: 3, focus: id, depth, lh, rh, leftSpine, rightSpine,
+      why: `Walk the left spine down from ${id}: it has ${lh} node(s). Walk the right spine: it has ${rh}. These two heights show whether the bottom level under ${id} is full.`,
+      compare: null,
       message: `At node ${id}: left spine height ${lh}, right spine height ${rh}.` })
     if (lh === rh) {
       const count = (1 << lh) - 1
       calls.push({ id, depth, kind: 'perfect', note: `2^${lh} − 1 = ${count}` })
       push({ phase: 'perfect', activeLine: 4, focus: id, depth, lh, rh, leftSpine, rightSpine, perfectIds: subtreeIds(id, n),
+        why: `Both spines are ${lh} deep, so every level under ${id} is full. A full tree of height ${lh} holds 2^${lh} − 1 = ${count} nodes, so we return that count and stop recursing here.`,
+        compare: { left: { label: 'Left spine', value: lh }, right: { label: 'Right spine', value: rh }, op: '=', verdict: 'Equal, so this subtree is perfect and needs no recursion.' },
         message: `Heights equal (${lh}): subtree at ${id} is perfect with 2^${lh} − 1 = ${count} nodes.` })
       return count
     }
     calls.push({ id, depth, kind: 'split', note: `heights ${lh} ≠ ${rh}: 1 + left + right` })
     push({ phase: 'split', activeLine: 5, focus: id, depth, lh, rh, leftSpine, rightSpine,
+      why: `The spines differ (${lh} and ${rh}), so the bottom level under ${id} is only partly filled. Node ${id} counts as 1, and both children must be counted on their own.`,
+      compare: { left: { label: 'Left spine', value: lh }, right: { label: 'Right spine', value: rh }, op: '≠', verdict: 'Different, so this subtree is not perfect and we recurse into both children.' },
       message: `Heights differ (${lh} vs ${rh}) at node ${id}: count it, then count both children.` })
     const left = countNodes(id * 2, depth + 1)
     const right = countNodes(id * 2 + 1, depth + 1)
@@ -88,11 +100,14 @@ export function buildTrace(n) {
   }
 
   if (n === 0) {
-    push({ phase: 'done', activeLine: 2, message: 'Empty tree: return 0.', result: 0 })
+    push({ phase: 'done', activeLine: 2, why: 'The tree is empty, so there is nothing to recurse into. The loop stops here and returns 0.', compare: null, message: 'Empty tree: return 0.', result: 0 })
     return { input: n, result: 0, frames }
   }
   const result = countNodes(1, 0)
-  push({ phase: 'done', activeLine: 5, focus: null, message: `Total nodes = ${result}. Visited ${visited.length} position(s) on the way.`, result })
+  push({ phase: 'done', activeLine: 5, focus: null,
+    why: `The recursion stops here because every branch has returned. Each subtree was either counted as perfect or split into children, and the total is ${result}.`,
+    compare: null,
+    message: `Total nodes = ${result}. Visited ${visited.length} position(s) on the way.`, result })
   return { input: n, result, frames }
 }
 
