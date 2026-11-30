@@ -47,14 +47,14 @@ export function buildTrace({ grid }) {
   for (let c = 1; c < n; c++) {
     const left = dp[0][c - 1]
     dp[0][c] += left
-    frame({ why: 'The top row has only one way in, from the left, so its costs simply add up.', phase: 'fill-row', activeLine: 5, r: 0, c, cost: grid[0][c], left, value: dp[0][c],
+    frame({ why: `Cell (0, ${c}) can only be entered from the left, so its total is its cost ${grid[0][c]} plus the running total ${left}.`, phase: 'fill-row', activeLine: 5, r: 0, c, cost: grid[0][c], left, value: dp[0][c],
       message: `dp[0][${c}] = ${grid[0][c]} (cost) + ${left} (left) = ${dp[0][c]}.` })
   }
 
   for (let r = 1; r < m; r++) {
     const above = dp[r - 1][0]
     dp[r][0] += above
-    frame({ why: 'The left column has only one way in, from above, so its costs simply add up.', phase: 'fill-col', activeLine: 7, r, c: 0, cost: grid[r][0], above, value: dp[r][0],
+    frame({ why: `Cell (${r}, 0) can only be entered from above, so its total is its cost ${grid[r][0]} plus the running total ${above}.`, phase: 'fill-col', activeLine: 7, r, c: 0, cost: grid[r][0], above, value: dp[r][0],
       message: `dp[${r}][0] = ${grid[r][0]} (cost) + ${above} (above) = ${dp[r][0]}.` })
   }
 
@@ -64,13 +64,13 @@ export function buildTrace({ grid }) {
       const left = dp[r][c - 1]
       const best = Math.min(above, left)
       dp[r][c] += best
-      frame({ why: 'A cell is reached from above or from the left, so the cheaper of those two totals is used.', compare: { left: { label: 'Above', value: above }, right: { label: 'Left', value: left }, op: above <= left ? '<=' : '>', verdict: above <= left ? 'Above is cheaper or equal, so take it.' : 'Left is cheaper, so take it.' }, phase: 'fill', activeLine: 10, r, c, cost: grid[r][c], above, left, best, value: dp[r][c],
+      frame({ why: `Cell (${r}, ${c}) can be entered from above (${above}) or from the left (${left}), so the cheaper of those two totals is used.`, compare: { left: { label: 'Above', value: above }, right: { label: 'Left', value: left }, op: above <= left ? '<=' : '>', verdict: above <= left ? 'Above is cheaper or equal, so take it.' : 'Left is cheaper, so take it.' }, phase: 'fill', activeLine: 10, r, c, cost: grid[r][c], above, left, best, value: dp[r][c],
         message: `dp[${r}][${c}] = ${grid[r][c]} (cost) + min(${above} above, ${left} left) = ${dp[r][c]}.` })
     }
   }
 
   const result = dp[m - 1][n - 1]
-  frame({ why: 'The bottom-right cell has the cheapest total over all right and down routes.', phase: 'done', activeLine: 11, r: m - 1, c: n - 1, value: result, message: `Cheapest total = ${result}.` })
+  frame({ why: `Cell (${m - 1}, ${n - 1}) is the destination, and its total ${result} is the cheapest over all right and down routes.`, phase: 'done', activeLine: 11, r: m - 1, c: n - 1, value: result, message: `Cheapest total = ${result}.` })
   return { input: { grid: grid.map(row => [...row]) }, result, frames }
 }
 

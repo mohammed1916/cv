@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/minimum-path-sum.js';
@@ -23,7 +23,10 @@ const definition = {
 }
 
 function MinimumPathSumVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MinimumPathSumScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <MinimumPathSumScene run={run} step={step} />} renderReasoning={({ step }) => <>
+    <p>{step.message}</p>
+    <p>Each cell only needs the cheapest total of its predecessors, so the table is filled in an order where those totals already exist.</p>
+  </>} />
 }
 
 export default withProblemStory(MinimumPathSumVisualizer, storyGuide);
