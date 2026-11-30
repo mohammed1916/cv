@@ -78,6 +78,7 @@ export function buildPalindromeStory(input) {
       cleaned.length === 0
         ? "Filtered out all non-alphanumeric characters. The resulting string is empty."
         : `Filtered raw input to lowercase alphanumeric characters. Kept ${mapping.length} of ${raw.length} characters.`,
+    why: `Filtering keeps ${mapping.length} of ${raw.length} characters, so the comparison works on the cleaned text.`,
     relatedLines: [2],
   });
 
@@ -106,6 +107,7 @@ export function buildPalindromeStory(input) {
       cleaned.length === 0
         ? "The cleaned string is empty. Left pointer l is 0 and right pointer r is -1."
         : `Set left pointer l to index 0 ('${cleaned[0]}') and right pointer r to index ${r} ('${cleaned[r]}').`,
+    why: `Pointers start at l = 0 and r = ${r}, the two ends of the cleaned text.`,
     relatedLines: [3],
   });
 
@@ -127,6 +129,7 @@ export function buildPalindromeStory(input) {
       message: "Loop condition l < r (0 < -1) is False. Return True.",
       explanation:
         "An empty string reads the same forward and backward. Returns True.",
+      why: "An empty cleaned text has no pair to compare, so the check passes immediately.",
       relatedLines: [7],
     });
     return { raw, cleaned, isValid: true, mapping, rawChars, frames };
@@ -149,6 +152,7 @@ export function buildPalindromeStory(input) {
       compare: { left: { label: "l", value: 0 }, right: { label: "r", value: 0 }, op: "=", verdict: "The pointers meet on one character, so the loop is skipped." },
       message: "Loop condition l < r (0 < 0) is False. Return True.",
       explanation: `A single character ('${cleaned[0]}') is trivially a palindrome. Returns True.`,
+      why: `A single character ('${cleaned[0]}') has no partner, so it is trivially matched.`,
       relatedLines: [7],
     });
     return { raw, cleaned, isValid: true, mapping, rawChars, frames };
@@ -183,7 +187,8 @@ export function buildPalindromeStory(input) {
         result: false,
         message: `Mismatch: s[${l}] = '${leftChar}' ≠ s[${r}] = '${rightChar}'. Return False.`,
         explanation: `Comparing mirror endpoints: s[${l}] ('${leftChar}') does not match s[${r}] ('${rightChar}'). The string is not a palindrome. Return False.`,
-        relatedLines: [4, 5],
+        why: `s[${l}] = '${leftChar}' and s[${r}] = '${rightChar}' differ, so no palindrome is possible.`,
+      relatedLines: [4, 5],
       });
       return { raw, cleaned, isValid: false, mapping, rawChars, frames };
     }
@@ -210,6 +215,7 @@ export function buildPalindromeStory(input) {
       result: null,
       message: `Match: s[${l}] = '${leftChar}' == s[${r}] = '${rightChar}'.`,
       explanation: `Characters at index ${l} and index ${r} are both '${leftChar}'. Advance both pointers inward.`,
+      why: `s[${l}] and s[${r}] both hold '${leftChar}', so this mirror pair is consistent.`,
       relatedLines: [4, 5],
     });
 
@@ -233,7 +239,8 @@ export function buildPalindromeStory(input) {
       result: null,
       message: `Advance pointers: l = ${nextL}, r = ${nextR}.`,
       explanation: `Increment left pointer to ${nextL} and decrement right pointer to ${nextR}.`,
-      relatedLines: [6],
+      why: `Pair (${l}, ${r}) is consumed, so the next inner pair is l = ${nextL}, r = ${nextR}.`,
+    relatedLines: [6],
     });
 
     l = nextL;
@@ -260,6 +267,7 @@ export function buildPalindromeStory(input) {
     compare: { left: { label: "l", value: l }, right: { label: "r", value: r }, op: l >= r ? "≥" : "<", verdict: "The pointers met or crossed, so every pair matched." },
     message: `Pointers crossed (l = ${l}, r = ${r}). All characters matched! Return True.`,
     explanation: `The two pointers met or crossed without finding any mismatched characters. The string "${cleaned}" is a valid palindrome. Return True.`,
+    why: `Pointers ended at l = ${l} and r = ${r}, so every mirror pair matched.`,
     relatedLines: [7],
   });
 
@@ -273,13 +281,7 @@ export function buildPalindromeStory(input) {
   };
 }
 
-const WHY = {
-  init: "Set up the cleaned string and the two pointers before any comparison is made.",
-  compare: "Only the two endpoints must agree, so their characters are compared.",
-  update: "Matching endpoints are removed from consideration, so both pointers move inward.",
-  done: "The pointers met or crossed, so the answer depends only on the comparisons made.",
-}
-const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "", why: frame.why ?? WHY[frame.phase] ?? "", compare: frame.compare ?? null }))
+const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "", why: frame.why ?? "", compare: frame.compare ?? null }))
 
 // Accepts {"s": "..."} JSON or raw text; the cleaning and matching happen in the scene's builder.
 export function parseInput(text) {
