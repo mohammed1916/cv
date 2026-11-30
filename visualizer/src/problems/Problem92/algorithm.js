@@ -45,31 +45,31 @@ export function buildTrace({ list, left, right }) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, why: 'A dummy node in front of the head lets the first window position change like any other.', compare: null, message: `Create a dummy node before the head. The reverse window is positions ${left}..${right}.` })
-  push({ phase: 'init', activeLine: 3, why: 'prev starts at the dummy so it can later stop just before the window.', compare: null, message: 'prev starts at the dummy node.' })
+  push({ phase: 'init', activeLine: 2, why: `We move the nodes from position ${left} to position ${right} by splicing, and repeat until the window is reversed. A dummy node in front of the head lets position 1 change like any other position.`, compare: null, message: `Create a dummy node before the head. The reverse window is positions ${left}..${right}.` })
+  push({ phase: 'init', activeLine: 3, why: `prev starts at the dummy. It must stop just before position ${left}, so it needs ${left - 1} forward steps.`, compare: null, message: 'prev starts at the dummy node.' })
 
   for (let step = 1; step <= left - 1; step++) {
     prev = prev.next
-    push({ phase: 'locate_prev', activeLine: 4, why: 'Walk prev forward until it sits just before position left.', compare: { left: { label: 'Steps taken', value: step }, right: { label: 'Steps needed', value: left - 1 }, op: '<=', verdict: 'Within the required steps, so prev advances.' }, message: `Advance prev to the node with value ${prev.val} (position ${step}).` })
+    push({ phase: 'locate_prev', activeLine: 4, why: `Walk prev forward one node at a time. Position ${left} is ${left - 1} steps away from the dummy, and prev is at step ${step}.`, compare: { left: { label: 'Steps taken', value: step }, right: { label: 'Steps needed', value: left - 1 }, op: '<=', verdict: 'Within the required steps, so prev advances.' }, message: `Advance prev to the node with value ${prev.val} (position ${step}).` })
   }
 
   curr = prev.next
-  push({ phase: 'reverse', activeLine: 5, why: 'curr marks the first window node, which stays fixed while later nodes are moved in front of it.', compare: null, message: `curr is the first node of the window (value ${curr.val}). It stays in place while later nodes move in front of it.` })
+  push({ phase: 'reverse', activeLine: 5, why: `curr is the node after prev, which is the first node of the window. It stays fixed while later nodes are moved in front of it.`, compare: null, message: `curr is the first node of the window (value ${curr.val}). It stays in place while later nodes move in front of it.` })
 
   for (let step = 1; step <= right - left; step++) {
     moved = curr.next
-    push({ phase: 'reverse', activeLine: 7, why: 'Take the next node after curr so it can be spliced to the front of the window.', compare: { left: { label: 'Splices done', value: step }, right: { label: 'Window splices needed', value: right - left }, op: '<=', verdict: 'Still within the window, so the splice continues.' }, message: `moved = curr.next (value ${moved.val}). It will be spliced out and placed right after prev.` })
+    push({ phase: 'reverse', activeLine: 7, why: `Splice ${right - left} times in total. This is splice ${step}: take the node after curr so it can move to the front of the window.`, compare: { left: { label: 'Splices done', value: step }, right: { label: 'Window splices needed', value: right - left }, op: '<=', verdict: 'Still within the window, so the splice continues.' }, message: `moved = curr.next (value ${moved.val}). It will be spliced out and placed right after prev.` })
     curr.next = moved.next
-    push({ phase: 'reverse', activeLine: 8, why: 'Skip over the moved node so the chain stays linked after it is removed.', compare: null, message: `curr.next now skips over ${moved.val}.` })
+    push({ phase: 'reverse', activeLine: 8, why: `Skip over ${moved.val} so the chain stays linked after it is removed. curr now links straight to the node that followed it.`, compare: null, message: `curr.next now skips over ${moved.val}.` })
     moved.next = prev.next
-    push({ phase: 'reverse', activeLine: 9, why: 'Point the moved node at what prev currently leads to.', compare: null, message: `moved.next = prev.next, so ${moved.val} points at the node that prev currently leads to.` })
+    push({ phase: 'reverse', activeLine: 9, why: `Point ${moved.val} at what prev currently leads to, so the nodes that follow prev are not lost when it is inserted.`, compare: null, message: `moved.next = prev.next, so ${moved.val} points at the node that prev currently leads to.` })
     prev.next = moved
-    push({ phase: 'reverse', activeLine: 10, why: 'Link prev to the moved node, placing it at the front of the window.', compare: null, message: `prev.next = moved. Value ${moved.val} now sits right after prev.` })
+    push({ phase: 'reverse', activeLine: 10, why: `Link prev to ${moved.val}, so ${moved.val} is now the first node of the window. The window has ${right - left - step} splices left.`, compare: null, message: `prev.next = moved. Value ${moved.val} now sits right after prev.` })
   }
 
   const result = []
   for (let node = dummy.next; node; node = node.next) result.push(node.val)
-  push({ phase: 'done', activeLine: 11, why: 'All splices are finished, so the dummy next pointer gives the reversed list.', compare: null, message: `Done. Result: [${result.join(', ')}].` })
+  push({ phase: 'done', activeLine: 11, why: `All ${right - left} splices are finished. The dummy next pointer gives the reversed list.`, compare: null, message: `Done. Result: [${result.join(', ')}].` })
   return { input: { list, left, right }, result, frames }
 }
 
