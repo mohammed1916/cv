@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--96.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: String(example.n) })),
   complexity: 'Time is O(n²) for the table of counts. Space is O(n) for the table.',
   question: 'Count how many structurally different binary search trees can store the keys 1 through n.',
+  intuition: 'We try every root for each size and repeat this step until dp[n] holds the count for all n keys.',
   approaches: [
     { name: 'Counting DP by root choice', intuition: 'Each root splits the remaining keys into a left and a right group; their shape counts multiply, and the products add up over all roots.', time: 'O(n²)', space: 'O(n)' },
   ],
 };
 
 function UniqueBSTVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <UniqueBSTScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <UniqueBSTScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(UniqueBSTVisualizer, storyGuide);
