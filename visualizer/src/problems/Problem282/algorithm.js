@@ -67,47 +67,67 @@ export function buildTrace(parsed) {
     ...fields, found: result.length, results: [...result],
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Start with an empty result for "${num}" and target ${target}.` })
+  push({ phase: 'init', activeLine: 2, compare: null,
+    why: `We try an operand and an operator, then repeat until every digit is used. Then we keep only the expressions that reach ${target}. Here we start at position 0 of "${num}" with an empty expression and value 0.`,
+    message: `Start with an empty result for "${num}" and target ${target}.` })
 
   const dfs = (pos, expr, value, last) => {
     if (pos === num.length) {
       if (value === target) {
         result.push(expr)
-        push({ phase: 'record', activeLine: 5, pos, expr, value, last, message: `"${expr}" = ${value} = target, so keep it.` })
+        push({ phase: 'record', activeLine: 5, pos, expr, value, last,
+          why: `All digits are used and the value ${value} equals the target ${target}. Keep "${expr}" and return.`,
+          compare: { left: { label: 'Value', value }, right: { label: 'Target', value: target }, op: '=', verdict: 'Equal, so this expression is kept.' },
+          message: `"${expr}" = ${value} = target, so keep it.` })
       } else {
-        push({ phase: 'check', activeLine: 4, pos, expr, value, last, message: `"${expr}" = ${value}, not ${target}. Discard.` })
+        push({ phase: 'check', activeLine: 4, pos, expr, value, last,
+          why: `All digits are used, so the value ${value} is final. It is not the target ${target}, and the return sends control back to try another split.`,
+          compare: { left: { label: 'Value', value }, right: { label: 'Target', value: target }, op: '≠', verdict: 'Not equal, so this expression is discarded.' },
+          message: `"${expr}" = ${value}, not ${target}. Discard.` })
       }
       return
     }
     for (let end = pos; end < num.length; end++) {
       const token = num.slice(pos, end + 1)
       if (end > pos && num[pos] === '0') {
-        push({ phase: 'skip', activeLine: 8, pos, end, token, expr, value, last, message: `"${token}" would have a leading zero. Stop extending here.` })
+        push({ phase: 'skip', activeLine: 8, pos, end, token, expr, value, last,
+          why: `The loop stops here because the digit at position ${pos} is "0". A longer operand "${token}" would start with 0, which is not allowed, so no longer operand is tried from ${pos}.`,
+          compare: { left: { label: 'Digit at start', value: num[pos] }, right: { label: 'Zero digit', value: '0' }, op: '=', verdict: 'Equal, so the loop breaks.' },
+          message: `"${token}" would have a leading zero. Stop extending here.` })
         break
       }
       const n = Number(token)
-      push({ phase: 'operand', activeLine: 9, pos, end, token, expr, value, last,
+      push({ phase: 'operand', activeLine: 9, pos, end, token, expr, value, last, compare: null,
+        why: pos === 0
+          ? `Take the first operand from position 0 to ${end}: "${token}". It has no operator in front, so it starts the expression.`
+          : `Take the next operand "${token}" from position ${pos} to ${end}. Each choice of end gives a longer or shorter operand to try with +, - and *.`,
         message: pos === 0 ? `First operand "${token}".` : `Next operand "${token}" (${num.slice(pos, end + 1).length} digit${end > pos ? 's' : ''}).` })
       if (pos === 0) {
-        push({ phase: 'extend', activeLine: 10, pos, end, token, op: '', expr: token, value: n, last: n, message: `Start the expression with "${token}".` })
+        push({ phase: 'extend', activeLine: 10, pos, end, token, op: '', expr: token, value: n, last: n, compare: null,
+          why: `Start the expression with "${token}". Its value ${n} is also the last term, so a later * can undo it.`, message: `Start the expression with "${token}".` })
         dfs(end + 1, token, n, n)
         continue
       }
       const plus = `${expr}+${token}`
-      push({ phase: 'extend', activeLine: 12, pos, end, token, op: '+', expr: plus, value: value + n, last: n, message: `Try "+${token}": value ${value} + ${n}.` })
+      push({ phase: 'extend', activeLine: 12, pos, end, token, op: '+', expr: plus, value: value + n, last: n, compare: null,
+        why: `Add "+${token}" to the expression. The value grows from ${value} to ${value + n}, and "${token}" becomes the last term.`, message: `Try "+${token}": value ${value} + ${n}.` })
       dfs(end + 1, plus, value + n, n)
       const minus = `${expr}-${token}`
-      push({ phase: 'extend', activeLine: 13, pos, end, token, op: '-', expr: minus, value: value - n, last: -n, message: `Try "-${token}": value ${value} - ${n}.` })
+      push({ phase: 'extend', activeLine: 13, pos, end, token, op: '-', expr: minus, value: value - n, last: -n, compare: null,
+        why: `Subtract "${token}" instead. The value moves from ${value} to ${value - n}, and the last term becomes -${n}.`, message: `Try "-${token}": value ${value} - ${n}.` })
       dfs(end + 1, minus, value - n, -n)
       const times = `${expr}*${token}`
-      push({ phase: 'extend', activeLine: 14, pos, end, token, op: '*', expr: times, value: value - last + last * n, last: last * n,
+      push({ phase: 'extend', activeLine: 14, pos, end, token, op: '*', expr: times, value: value - last + last * n, last: last * n, compare: null,
+        why: `Multiply "${token}" by the last term ${last}, so * binds first. Remove ${last} from the value, then add ${last} × ${n} = ${last * n}. The value becomes ${value - last + last * n}.`,
         message: `Try "*${token}": undo last term ${last}, then add ${last} * ${n}.` })
       dfs(end + 1, times, value - last + last * n, last * n)
     }
   }
 
   dfs(0, '', 0, 0)
-  push({ phase: 'done', activeLine: 16, pos: num.length, message: `Done. ${result.length} expression${result.length === 1 ? '' : 's'} found.` })
+  push({ phase: 'done', activeLine: 16, pos: num.length, compare: null,
+    why: `The loop stops here because every split of "${num}" has been tried. ${result.length} expression${result.length === 1 ? ' reached' : 's reached'} the target ${target}.`,
+    message: `Done. ${result.length} expression${result.length === 1 ? '' : 's'} found.` })
   return { input: parsed, result: [...result], frames }
 }
 
