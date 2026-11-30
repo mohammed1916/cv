@@ -27,17 +27,6 @@ export function parseInput(text) {
 export function buildTrace(x) {
   const frames = []
   const tried = []
-  const whyFor = {
-    2: 'For x below 2 the square root is x itself, so no search is needed.',
-    3: 'The answer lies between 2 and x divided by 2, so search that range.',
-    4: 'The search continues while the interval still holds candidates.',
-    5: 'The midpoint is taken without overflow, then tested as a candidate root.',
-    6: 'Squaring the midpoint tells us whether it is too small, exact, or too big.',
-    7: 'An exact square means the midpoint is the root.',
-    8: 'A square below x means the root can be the midpoint or larger.',
-    9: 'A square above x means the root must be below the midpoint.',
-    10: 'The interval is empty, so right is the largest integer whose square fits.',
-  }
   const compareFor = fields => {
     const { phase, left: l, right: r, square, mid } = fields
     if (phase === 'while-check') return { left: { label: 'left', value: l }, right: { label: 'right', value: r }, op: '<=', verdict: 'Yes, so the interval is not empty.' }
@@ -47,45 +36,45 @@ export function buildTrace(x) {
     return null
   }
   const push = fields => frames.push({
-    left: null, right: null, mid: null, square: null, tried: [...tried], done: false, result: null, ...fields,
-    why: whyFor[fields.activeLine], compare: compareFor({ left: null, right: null, mid: null, square: null, ...fields }),
+    why: null, left: null, right: null, mid: null, square: null, tried: [...tried], done: false, result: null, ...fields,
+    compare: compareFor({ left: null, right: null, mid: null, square: null, ...fields }),
   })
 
   if (x < 2) {
-    push({ phase: 'early-return', activeLine: 2, done: true, result: x, message: `x = ${x} is below 2, so the root is ${x}.` })
+    push({ phase: 'early-return', activeLine: 2, done: true, result: x, why: `${x} is below 2, and the square root of such a value is the value itself.`, message: `x = ${x} is below 2, so the root is ${x}.` })
     return { input: x, result: x, frames }
   }
 
   let left = 2
   let right = Math.floor(x / 2)
-  push({ phase: 'init', activeLine: 3, left, right, message: `Search [${left}, ${right}] (right = x // 2 = ${right}).` })
+  push({ phase: 'init', activeLine: 3, left, right, why: `The candidates run from 2 up to ${right}, which is x // 2 for x = ${x}.`, message: `Search [${left}, ${right}] (right = x // 2 = ${right}).` })
 
   while (left <= right) {
-    push({ phase: 'while-check', activeLine: 4, left, right, message: `${left} ≤ ${right}, so the interval is not empty.` })
+    push({ phase: 'while-check', activeLine: 4, left, right, why: `${left} ≤ ${right} still leaves candidates, so another midpoint is needed.`, message: `${left} ≤ ${right}, so the interval is not empty.` })
     const mid = left + Math.floor((right - left) / 2)
-    push({ phase: 'calc-mid', activeLine: 5, left, right, mid, message: `mid = ${left} + (${right} − ${left}) // 2 = ${mid}.` })
+    push({ phase: 'calc-mid', activeLine: 5, left, right, mid, why: `The midpoint ${mid} splits [${left}, ${right}] without overflow.`, message: `mid = ${left} + (${right} − ${left}) // 2 = ${mid}.` })
     const square = mid * mid
     tried.push(mid)
-    push({ phase: 'calc-square', activeLine: 6, left, right, mid, square, message: `square = ${mid} × ${mid} = ${square}.` })
+    push({ phase: 'calc-square', activeLine: 6, left, right, mid, square, why: `Squaring ${mid} gives ${square} to compare against ${x}.`, message: `square = ${mid} × ${mid} = ${square}.` })
 
     if (square === x) {
       push({ phase: 'found', activeLine: 7, left, right, mid, square, done: true, result: mid,
-        message: `${mid}² = ${x} exactly, so the root is ${mid}.` })
+        why: `${mid} squared is exactly ${x}, so the search stops with ${mid}.`, message: `${mid}² = ${x} exactly, so the root is ${mid}.` })
       return { input: x, result: mid, frames }
     }
     if (square < x) {
-      push({ phase: 'check-less', activeLine: 8, left, right, mid, square, message: `${square} < ${x}: the answer may be ${mid} or larger.` })
+      push({ phase: 'check-less', activeLine: 8, left, right, mid, square, why: `${square} is below ${x}, so ${mid} fits and larger candidates must be tried.`, message: `${square} < ${x}: the answer may be ${mid} or larger.` })
       left = mid + 1
-      push({ phase: 'update-left', activeLine: 8, left, right, mid, square, message: `Set left = ${mid} + 1 = ${left}.` })
+      push({ phase: 'update-left', activeLine: 8, left, right, mid, square, why: `Moving left to ${left} drops candidates up to ${mid}, which all fit.`, message: `Set left = ${mid} + 1 = ${left}.` })
     } else {
-      push({ phase: 'check-greater', activeLine: 9, left, right, mid, square, message: `${square} > ${x}: the answer is below ${mid}.` })
+      push({ phase: 'check-greater', activeLine: 9, left, right, mid, square, why: `${square} is above ${x}, so ${mid} and anything larger is too big.`, message: `${square} > ${x}: the answer is below ${mid}.` })
       right = mid - 1
-      push({ phase: 'update-right', activeLine: 9, left, right, mid, square, message: `Set right = ${mid} − 1 = ${right}.` })
+      push({ phase: 'update-right', activeLine: 9, left, right, mid, square, why: `Moving right to ${right} drops ${mid} and larger candidates, which are all too big.`, message: `Set right = ${mid} − 1 = ${right}.` })
     }
   }
 
   push({ phase: 'done', activeLine: 10, left, right, done: true, result: right,
-    message: `left = ${left} > right = ${right}, so the floor of √${x} is ${right}.` })
+    why: `left ${left} passed right ${right}, so ${right} is the largest integer whose square fits.`, message: `left = ${left} > right = ${right}, so the floor of √${x} is ${right}.` })
   return { input: x, result: right, frames }
 }
 
