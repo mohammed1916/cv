@@ -81,3 +81,13 @@
 .plan-card .plan-checks .plan-cross{width:16px;height:16px;flex-shrink:0;margin-top:4px;color:#dc2626}
 :root[data-theme="dark"] .plan-card .plan-checks .plan-cross{color:#f87171}
 .plan-card .plan-checks .plan-unavailable{color:var(--text-muted, #71717a)}
+
+/* Phones: keep a clear right margin in the plans dialog, and let the billing toggles and price wrap. */
+@media(max-width:600px){
+  .access-dialog-body{padding:16px 22px 22px 18px;box-sizing:border-box;scrollbar-gutter:stable}
+  .plan-grid > *{min-width:0;box-sizing:border-box}
+  .plan-card{padding:18px 16px;max-width:100%;box-sizing:border-box}
+  .plan-card .plans-toggle{display:flex;flex-wrap:wrap;max-width:100%;box-sizing:border-box}
+  .plan-card .plans-price{flex-wrap:wrap}
+  .plan-card .access-primary{max-width:100%;box-sizing:border-box;white-space:normal}
+}
