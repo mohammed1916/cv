@@ -42,24 +42,24 @@ export function buildTrace(nums) {
   function backtrack() {
     if (path.length === n) {
       result.push([...path])
-      push({ why: 'A path with one value per position is a full permutation, so it is stored.', compare: { left: { label: 'path length', value: path.length }, right: { label: 'n', value: n }, op: '=', verdict: 'Equal, so this permutation is complete.' }, phase: 'record', index: -1, value: null, activeLine: 5,
+      push({ why: `The path has ${path.length} values, one for each of the ${n} positions, so it is a full permutation.`, compare: { left: { label: 'path length', value: path.length }, right: { label: 'n', value: n }, op: '=', verdict: 'Equal, so this permutation is complete.' }, phase: 'record', index: -1, value: null, activeLine: 5,
         message: `Complete permutation #${result.length}: [${path.join(', ')}].` })
       return
     }
     for (let i = 0; i < n; i++) {
       if (used[i]) {
-        push({ why: 'A used position cannot appear twice in one permutation, so it is passed over.', compare: { left: { label: `used[${i}]`, value: true }, right: { label: 'unused', value: false }, op: '≠', verdict: 'Used, so this position is skipped.' }, phase: 'skip', index: i, value: nums[i], activeLine: 7,
+        push({ why: `Position ${i} is already used, so value ${nums[i]} would appear twice in this permutation.`, compare: { left: { label: `used[${i}]`, value: true }, right: { label: 'unused', value: false }, op: '≠', verdict: 'Used, so this position is skipped.' }, phase: 'skip', index: i, value: nums[i], activeLine: 7,
           message: `Position ${i} (value ${nums[i]}) is already in the path: skip it.` })
         continue
       }
       used[i] = true
       path.push(nums[i])
-      push({ why: 'Marking the position used and extending the path builds the next prefix.', compare: null, phase: 'choose', index: i, value: nums[i], activeLine: 8,
+      push({ why: `Position ${i} is free, so ${nums[i]} can extend the path to length ${path.length}.`, compare: null, phase: 'choose', index: i, value: nums[i], activeLine: 8,
         message: `Choose nums[${i}] = ${nums[i]}; path is [${path.join(', ')}].` })
       backtrack()
       path.pop()
       used[i] = false
-      push({ why: 'Undoing the choice restores the state so the next position can be tried.', compare: null, phase: 'unchoose', index: i, value: nums[i], activeLine: 10,
+      push({ why: `The branch that started with ${nums[i]} is finished, so it leaves the path and position ${i} is free again.`, compare: null, phase: 'unchoose', index: i, value: nums[i], activeLine: 10,
         message: `Undo nums[${i}] = ${nums[i]}: remove it and mark position ${i} unused.` })
     }
   }
