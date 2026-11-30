@@ -44,40 +44,39 @@ export function buildTrace(points) {
   const n = points.length
   const frames = []
   let best = Math.min(n, 2)
-  const WHY = {
-    start: 'Any two points define a line, so the answer is at least the smaller of n and 2.',
-    anchor: 'Counting from one fixed point lets every other point be grouped by the line through them.',
-    pair: 'Only later points are paired with the anchor, so each line is counted once.',
-    direction: 'Reducing the offset gives parallel offsets the same key, so they fall into one bucket.',
-    count: 'The anchor plus its bucket is one line, so the bucket size tells how many points that line holds.',
-    done: 'The largest line count over all anchors is the answer.',
-  }
   const snap = (phase, activeLine, message, extra = {}) => frames.push({
-    phase, activeLine, message, anchor: -1, other: -1, key: null, buckets: [], best, why: WHY[phase], compare: null, ...extra,
+    phase, activeLine, message, anchor: -1, other: -1, key: null, buckets: [], best, why: '', compare: null, ...extra,
   })
 
-  snap('start', 2, `Start with best = min(${n}, 2) = ${best}.`)
+  snap('start', 2, `Start with best = min(${n}, 2) = ${best}.`, {
+    why: `We do this step and repeat it until every one of the ${n} points has been used as an anchor. First, any two points make a line, so best starts at ${best}.`,
+  })
   for (let i = 0; i < n; i++) {
     const [x1, y1] = points[i]
     const counts = new Map()
-    snap('anchor', 4, `Anchor ${i} at (${x1}, ${y1}) with an empty direction table.`, { anchor: i })
+    snap('anchor', 4, `Anchor ${i} at (${x1}, ${y1}) with an empty direction table.`, { anchor: i,
+      why: `Point ${i} at (${x1}, ${y1}) becomes the anchor. Its direction table is empty, so every later point starts a fresh bucket.` })
     for (let j = i + 1; j < n; j++) {
       const [x2, y2] = points[j]
       const rawDx = x2 - x1
       const rawDy = y2 - y1
-      snap('pair', 6, `Offset from anchor ${i} to point ${j}: (${rawDx}, ${rawDy}).`, { anchor: i, other: j, rawDx, rawDy, buckets: [...counts].map(([key, count]) => ({ key, count })) })
+      snap('pair', 6, `Offset from anchor ${i} to point ${j}: (${rawDx}, ${rawDy}).`, { anchor: i, other: j, rawDx, rawDy, buckets: [...counts].map(([key, count]) => ({ key, count })),
+        why: `Point ${j} is at offset (${rawDx}, ${rawDy}) from anchor ${i}. Only later points are paired, so this line is counted once.` })
       const { key, gcd: g } = reduceDirection(rawDx, rawDy)
-      snap('direction', 7, `Divide by gcd ${g} and fix the sign: direction ${key}.`, { anchor: i, other: j, key, rawDx, rawDy, buckets: [...counts].map(([k, count]) => ({ key: k, count })) })
+      snap('direction', 7, `Divide by gcd ${g} and fix the sign: direction ${key}.`, { anchor: i, other: j, key, rawDx, rawDy, buckets: [...counts].map(([k, count]) => ({ key: k, count })),
+        why: `The gcd of |${rawDx}| and |${rawDy}| is ${g}, so the reduced direction is ${key}. Parallel offsets share this key.` })
       counts.set(key, (counts.get(key) ?? 0) + 1)
       const line = counts.get(key) + 1
       const bestBefore = best
       if (line > best) best = line
       snap('count', 9, `Bucket ${key} has ${counts.get(key)} later point(s), so this line has ${line} points${line === best ? ', the best so far' : ''}.`,
         { anchor: i, other: j, key, buckets: [...counts].map(([k, count]) => ({ key: k, count })),
+          why: `Bucket ${key} now holds ${counts.get(key)} later point(s). With anchor ${i} that is a line of ${line} points, which is compared with the best so far.`,
           compare: { left: { label: 'Line points', value: line }, right: { label: 'Best so far', value: bestBefore }, op: line > bestBefore ? '>' : '<=', verdict: line > bestBefore ? 'Larger, so it becomes the best.' : 'Not larger, so the best stays.' } })
     }
   }
-  snap('done', 10, `Largest line count over all anchors: ${best}.`, { best })
+  snap('done', 10, `Largest line count over all anchors: ${best}.`, { best,
+    why: `The loop stops here because every anchor has been checked. The largest line count found is ${best}, so that is the answer.` })
   return { input: points, result: best, frames }
 }
 
