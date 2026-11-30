@@ -43,29 +43,29 @@ export function buildTrace({ size, stream }) {
     size, stream, window: [...window], total, results: [...results], ...fields,
   })
 
-  frames.push(snapshot({ phase: 'init', activeLine: 2, callIndex: -1, value: null, removed: null, average: null,
+  frames.push(snapshot({ phase: 'init', activeLine: 2, why: `We start with a window that holds at most ${size} values and a running sum of 0. No value has arrived, so the window is empty.`, compare: null, callIndex: -1, value: null, removed: null, average: null,
     message: `Create an empty window of size ${size}.` }))
 
   stream.forEach((value, callIndex) => {
     window.push(value)
     total += value
-    frames.push(snapshot({ phase: 'enqueue', activeLine: 5, callIndex, value, removed: null, average: null,
+    frames.push(snapshot({ phase: 'enqueue', activeLine: 5, why: `The new value ${value} joins the back of the window, so the running sum is now ${total}. The window does not yet know whether it is too long.`, compare: null, callIndex, value, removed: null, average: null,
       message: `next(${value}): append it, running sum is ${total}.` }))
 
     if (window.length > size) {
       const removed = window.shift()
       total -= removed
-      frames.push(snapshot({ phase: 'evict', activeLine: 7, callIndex, value, removed, average: null,
+      frames.push(snapshot({ phase: 'evict', activeLine: 7, why: `The window now holds ${window.length + 1} values, more than the limit of ${size}. The oldest value ${removed} leaves so the window keeps only the newest values.`, compare: { left: { label: 'Values in window', value: window.length + 1 }, right: { label: 'Size', value: size }, op: '>', verdict: 'Too long, so evict the oldest.' }, callIndex, value, removed, average: null,
         message: `Window holds ${window.length + 1} values, above size ${size}: evict ${removed}, sum is ${total}.` }))
     }
 
     const average = total / window.length
     results.push(average)
-    frames.push(snapshot({ phase: 'average', activeLine: 8, callIndex, value, removed: null, average,
+    frames.push(snapshot({ phase: 'average', activeLine: 8, why: `The window holds ${window.length} values, so the average is the sum ${total} divided by ${window.length}. The size ${size} is not used here, because the window may still be filling up.`, compare: null, callIndex, value, removed: null, average,
       message: `Average = ${total} / ${window.length} = ${Number(average.toFixed(5))}.` }))
   })
 
-  frames.push(snapshot({ phase: 'done', activeLine: 8, callIndex: stream.length - 1, value: null, removed: null, average: null,
+  frames.push(snapshot({ phase: 'done', activeLine: 8, why: `The loop stops here because all ${stream.length} calls have produced an average, so there is nothing left to read.`, compare: null, callIndex: stream.length - 1, value: null, removed: null, average: null,
     message: `All ${stream.length} calls answered.` }))
   return { input: { size, stream }, result: results, frames }
 }
