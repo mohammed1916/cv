@@ -32,19 +32,19 @@ export function buildTrace({ nums, val }) {
   const snap = fields => frames.push({ i: null, k: 0, val, ...fields, arr: [...arr] })
 
   let k = 0
-  snap({ why: 'The write slot starts at the front, so kept values will fill from index 0.', compare: null, phase: 'init', activeLine: 2, k, message: `k = 0. Remove every ${val}.` })
+  snap({ why: `The write slot starts at index 0, so the first kept value will land there. Every ${val} will be left out.`, compare: null, phase: 'init', activeLine: 2, k, message: `k = 0. Remove every ${val}.` })
   for (let i = 0; i < nums.length; i++) {
-    snap({ why: 'Each value is tested once, so the scan reads every index in order.', compare: { left: { label: 'nums[i]', value: arr[i] }, right: { label: 'val', value: val }, op: arr[i] === val ? '=' : '≠', verdict: arr[i] === val ? 'Equal, so this value is removed.' : 'Different, so this value is kept.' }, phase: 'check', activeLine: 3, i, k, message: `i = ${i}: nums[${i}] = ${arr[i]}.` })
+    snap({ why: `Index ${i} is the next value to test, so nums[${i}] = ${arr[i]} is compared with val = ${val}.`, compare: { left: { label: 'nums[i]', value: arr[i] }, right: { label: 'val', value: val }, op: arr[i] === val ? '=' : '≠', verdict: arr[i] === val ? 'Equal, so this value is removed.' : 'Different, so this value is kept.' }, phase: 'check', activeLine: 3, i, k, message: `i = ${i}: nums[${i}] = ${arr[i]}.` })
     if (arr[i] === val) {
-      snap({ why: 'A value equal to val is dropped, and the write slot stays where it is.', compare: null, phase: 'skip', activeLine: 4, i, k, message: `${arr[i]} equals ${val}, so skip it.` })
+      snap({ why: `${arr[i]} equals ${val}, so it must not appear in the result. The write slot stays at nums[${k}].`, compare: null, phase: 'skip', activeLine: 4, i, k, message: `${arr[i]} equals ${val}, so skip it.` })
       continue
     }
     arr[k] = arr[i]
-    snap({ why: 'A kept value is copied to the write slot, which never runs ahead of the scan.', compare: null, phase: 'place', activeLine: 5, i, k, message: `${arr[i]} differs from ${val}: write it to nums[${k}].` })
+    snap({ why: `${arr[i]} differs from ${val}, so it is kept. It is copied to the write slot nums[${k}], which is at or behind index ${i}.`, compare: null, phase: 'place', activeLine: 5, i, k, message: `${arr[i]} differs from ${val}: write it to nums[${k}].` })
     k += 1
-    snap({ why: 'Moving k forward reserves the slot just filled so the next kept value goes after it.', compare: null, phase: 'increment', activeLine: 6, i, k, message: `k = ${k}.` })
+    snap({ why: `The slot nums[${k - 1}] now holds a kept value, so the next free slot is nums[${k}].`, compare: null, phase: 'increment', activeLine: 6, i, k, message: `k = ${k}.` })
   }
-  snap({ why: 'Every kept value is now at the front, so k is the length of the answer.', compare: null, phase: 'done', activeLine: 7, i: null, k, message: `Return k = ${k}. The first ${k} values are kept.` })
+  snap({ why: `All ${nums.length} values have been scanned. The first ${k} slots hold the kept values, so the answer is ${k}.`, compare: null, phase: 'done', activeLine: 7, i: null, k, message: `Return k = ${k}. The first ${k} values are kept.` })
   return { input: { nums: [...nums], val }, result: arr.slice(0, k), frames }
 }
 
