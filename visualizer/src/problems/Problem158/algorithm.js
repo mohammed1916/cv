@@ -73,15 +73,18 @@ export function buildTrace({ file, calls }) {
   const results = []
   const frames = []
   // Every frame carries its own copies, so seeking backward never shows later state.
-  const snap = extra => ({ call: -1, n: 0, out: '', cache, pos, results: results.map(r => r), chunk: null, take: 0, ...extra })
+  const snap = extra => ({ call: -1, n: 0, out: '', cache, pos, results: results.map(r => r), chunk: null, take: 0, why: '', compare: null, ...extra })
 
   calls.forEach((n, call) => {
     let out = ''
-    frames.push({ phase: 'start', activeLine: 2, message: `Call ${call + 1}: read(${n}). Cache holds "${cache}".`, ...snap({ call, n, out }) })
+    frames.push({ phase: 'start', activeLine: 2, message: `Call ${call + 1}: read(${n}). Cache holds "${cache}".`, ...snap({ call, n, out }),
+      why: 'Each read call begins with an empty output and uses any characters left in the cache.' })
     while (out.length < n) {
       frames.push({
         phase: 'check', activeLine: 4, ...snap({ call, n, out }),
         message: cache ? `Cache holds "${cache}", so use it before reading the file.` : 'Cache is empty, so call read4().',
+        why: 'Cached characters are used before the file is read again, so each read4 result is consumed in order.',
+        compare: { left: { label: 'Output length', value: out.length }, right: { label: 'Requested n', value: n }, op: '<', verdict: 'Still short, so keep copying.' },
       })
       if (!cache) {
         const chunk = file.slice(pos, pos + 4)
@@ -89,6 +92,7 @@ export function buildTrace({ file, calls }) {
         frames.push({
           phase: 'pull', activeLine: chunk ? 7 : 6, ...snap({ call, n, out, chunk }),
           message: chunk ? `read4 returns "${chunk}" and the file position moves to ${pos}.` : 'read4 returns nothing: end of file.',
+          why: 'read4 moves the file pointer forward by up to four characters, and an empty result ends the file.',
         })
         if (!chunk) break
         cache = chunk
@@ -99,10 +103,12 @@ export function buildTrace({ file, calls }) {
       frames.push({
         phase: 'take', activeLine: 9, ...snap({ call, n, out, take }),
         message: `Copy ${take} character(s); output is "${out}", cache is "${cache}".`,
+        why: 'Only as many characters as still needed are copied; the rest stay in the cache for the next call.',
       })
     }
     results.push(out)
-    frames.push({ phase: 'done', activeLine: 10, ...snap({ call, n, out }), results: results.map(r => r), message: `Call ${call + 1} returns "${out}" (${out.length} of ${n}).` })
+    frames.push({ phase: 'done', activeLine: 10, ...snap({ call, n, out }), results: results.map(r => r), message: `Call ${call + 1} returns "${out}" (${out.length} of ${n}).`,
+      why: 'The call returns what it collected, which may be fewer than n at end of file.' })
   })
   return { input: { file, calls }, result: results, frames }
 }

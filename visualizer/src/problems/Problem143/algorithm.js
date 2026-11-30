@@ -35,53 +35,53 @@ export function parseInput(input) {
 export function buildTrace(values) {
   const n = values.length
   const frames = []
-  const frame = fields => frames.push({ n, slow: -1, fast: -1, split: null, firstHalf: null, second: null, reversing: null, result: [], ...fields })
+  const frame = fields => frames.push({ n, slow: -1, fast: -1, split: null, firstHalf: null, second: null, reversing: null, result: [], compare: null, ...fields })
 
-  frame({ phase: 'start', activeLine: 2, message: `The list has ${n} value${n === 1 ? '' : 's'}.` })
+  frame({ why: 'The list is reordered from both of its ends, so first its length and middle are needed.', phase: 'start', activeLine: 2, message: `The list has ${n} value${n === 1 ? '' : 's'}.` })
   if (n === 0) {
-    frame({ phase: 'done', activeLine: 3, message: 'The list is empty, so the result is empty.' })
+    frame({ why: 'An empty list has nothing to reorder.', phase: 'done', activeLine: 3, message: 'The list is empty, so the result is empty.' })
     return { input: values, result: [], frames }
   }
 
   let slow = 0
   let fast = 1
-  frame({ phase: 'find_mid', activeLine: 4, slow, fast, message: 'Start slow at index 0 and fast at index 1.' })
+  frame({ why: 'Two pointers find the middle in one pass: the fast one moves twice as far.', phase: 'find_mid', activeLine: 4, slow, fast, message: 'Start slow at index 0 and fast at index 1.' })
   while (fast < n && fast + 1 < n) {
     slow += 1
     fast += 2
-    frame({ phase: 'find_mid', activeLine: 6, slow, fast, message: `Slow moves to index ${slow}; fast moves to index ${fast}.` })
+    frame({ why: 'Each pass keeps the slow pointer at the middle while fast reaches the end.', phase: 'find_mid', activeLine: 6, slow, fast, message: `Slow moves to index ${slow}; fast moves to index ${fast}.` })
   }
 
   const split = slow + 1
   const firstHalf = values.slice(0, split)
-  frame({ phase: 'split', activeLine: 7, slow, fast, split, firstHalf: [...firstHalf], second: [],
+  frame({ why: 'The first half ends at the slow pointer, and the rest forms the second half.', phase: 'split', activeLine: 7, slow, fast, split, firstHalf: [...firstHalf], second: [],
     message: `The first half is ${firstHalf.length} value${firstHalf.length === 1 ? '' : 's'}; the second half has ${n - split}.` })
 
   const rawSecond = values.slice(split)
   const reversed = []
   if (rawSecond.length === 0) {
-    frame({ phase: 'reverse', activeLine: 8, split, firstHalf: [...firstHalf], second: [], reversing: [],
+    frame({ why: 'An empty second half needs no reversal, so the check tests its size.', compare: { left: { label: 'Second half size', value: rawSecond.length }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Empty, so there is nothing to reverse.' }, phase: 'reverse', activeLine: 8, split, firstHalf: [...firstHalf], second: [], reversing: [],
       message: 'The second half is empty, so there is nothing to reverse.' })
   }
   for (let k = rawSecond.length - 1; k >= 0; k--) {
     reversed.push(rawSecond[k])
-    frame({ phase: 'reverse', activeLine: 8, split, firstHalf: [...firstHalf], second: [], reversing: [...reversed],
+    frame({ why: 'Taking values from the end builds the reversed second half one step at a time.', phase: 'reverse', activeLine: 8, split, firstHalf: [...firstHalf], second: [], reversing: [...reversed],
       message: `Reversing: take ${rawSecond[k]} from the end, so the reversed part is [${reversed.join(', ')}].` })
   }
 
   const result = []
   for (let i = 0; i < split; i++) {
     result.push(values[i])
-    frame({ phase: 'weave', activeLine: 11, split, firstHalf: [...firstHalf], second: [...reversed], step: i, result: [...result],
+    frame({ why: 'The front half supplies the next value of the woven result.', phase: 'weave', activeLine: 11, split, firstHalf: [...firstHalf], second: [...reversed], step: i, result: [...result],
       message: `Append ${values[i]} from the front.` })
     if (i < reversed.length) {
       result.push(reversed[i])
-      frame({ phase: 'weave', activeLine: 12, split, firstHalf: [...firstHalf], second: [...reversed], step: i, result: [...result],
+      frame({ why: 'The reversed back half supplies the value that follows, while values remain.', compare: { left: { label: 'Position i', value: i }, right: { label: 'Reversed length', value: reversed.length }, op: '<', verdict: 'A reversed value is left, so append it.' }, phase: 'weave', activeLine: 12, split, firstHalf: [...firstHalf], second: [...reversed], step: i, result: [...result],
         message: `Append ${reversed[i]} from the reversed back.` })
     }
   }
 
-  frame({ phase: 'done', activeLine: 13, split, firstHalf: [...firstHalf], second: [...reversed], result: [...result],
+  frame({ why: 'Both halves are woven together, so the result is the reordered list.', phase: 'done', activeLine: 13, split, firstHalf: [...firstHalf], second: [...reversed], result: [...result],
     message: `Reordered list: ${result.join(', ')}.` })
   return { input: values, result, frames }
 }

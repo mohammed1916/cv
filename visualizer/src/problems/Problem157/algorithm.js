@@ -67,6 +67,7 @@ export function buildTrace({ file, n }) {
     frames.push({
       phase: 'read4', activeLine: 4, ...snap({ chunkFrom, chunk, k }),
       message: k ? `read4 returns ${k} character${k === 1 ? '' : 's'}: "${chunk}". The file pointer moves to ${pointer}.` : 'read4 returns 0: the file is exhausted.',
+      compare: { left: { label: 'Characters from read4', value: k }, right: { label: 'Full chunk size', value: 4 }, op: k < 4 ? '<' : '=', verdict: k < 4 ? 'A short chunk means the file is nearly or fully read.' : 'A full chunk, so more of the file may follow.' },
     })
     if (k === 0) {
       frames.push({ phase: 'end', activeLine: 5, ...snap({ chunkFrom, chunk, k }), message: `Nothing more to read, so we stop with ${answer.length} characters.` })
@@ -77,6 +78,7 @@ export function buildTrace({ file, n }) {
     frames.push({
       phase: 'copy', activeLine: 7, ...snap({ chunkFrom, chunk, k, take }),
       message: `Copy ${take} of the ${k} characters. The answer now has ${answer.length} of ${n}.`,
+      compare: { left: { label: 'Still needed', value: n - (answer.length - take) }, right: { label: 'Characters from read4', value: k }, op: n - (answer.length - take) < k ? '<' : '>=', verdict: take < k ? 'Only the needed count is copied, so the answer stops at n.' : 'Every returned character is copied.' },
     })
     if (k < 4) {
       frames.push({ phase: 'end', activeLine: 8, ...snap({ chunkFrom, chunk, k, take }), message: 'read4 returned fewer than four, so the file ended here. Stop.' })
@@ -84,5 +86,12 @@ export function buildTrace({ file, n }) {
     }
   }
   frames.push({ phase: 'done', activeLine: 9, ...snap(), message: `Return "${answer}" (${answer.length} characters).` })
-  return { input: { file, n }, result: answer, frames }
+  const WHY = {
+    start: 'Nothing has been read yet, so the answer begins empty at the start of the file.',
+    read4: 'read4 is the only way to reach the file, and it moves the pointer past what it returns.',
+    copy: 'Only characters still needed for n are copied, so the answer never runs over.',
+    end: 'Stopping early is correct once the file has no further characters.',
+    done: 'The collected characters are the result, in the order they were read.',
+  }
+  return { input: { file, n }, result: answer, frames: frames.map(frame => ({ why: WHY[frame.phase], compare: null, ...frame })) }
 }

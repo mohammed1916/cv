@@ -114,6 +114,26 @@ function cloneTreeNodes(nodes) {
   return nodes.map((node) => ({ ...node }));
 }
 
+// One plain sentence per frame: why this step happens. Chosen by phase, refined by pseudocode line.
+function whyFor(activeLine, phase) {
+  if (phase === "init") {
+    if (activeLine === 2) return "A set gives constant-time membership checks for every substring.";
+    if (activeLine === 3) return "The memo table stores completions so each suffix is solved only once.";
+    return "The first call starts the search from index 0 over the whole string.";
+  }
+  if (phase === "cache_hit") return "This suffix was already solved, so its stored completions are reused.";
+  if (phase === "solution") return activeLine === 6
+    ? "Reaching the end of the string completes one sentence, so it is recorded."
+    : "Each completed path is joined with spaces to form the final sentences.";
+  if (phase === "check") return "Each prefix is tested against the dictionary to decide whether it can be used.";
+  if (phase === "recursive_search") return "A valid word splits the problem, so the suffix after it must be explored.";
+  if (phase === "merge") return activeLine === 12
+    ? "Each completion of the suffix gets this word added in front."
+    : "The function returns its completions to the caller that asked for them.";
+  if (phase === "memo") return "Storing the results means later calls for this start are answered at once.";
+  return "Every start index has been handled, so the sentence list is final.";
+}
+
 export function buildWordBreak2Story(sInput, dictInput) {
   const { s, wordDict } = parseWordBreak2Input(sInput, dictInput);
   const words = new Set(wordDict);
@@ -143,6 +163,15 @@ export function buildWordBreak2Story(sInput, dictInput) {
       frameIndex: frames.length,
       activeLine,
       phase,
+      why: whyFor(activeLine, phase),
+      compare: phase === "check" && inDict !== null
+        ? {
+            left: { label: "Substring", value: inDict ? "listed" : "not listed" },
+            right: { label: "Dictionary", value: "listed" },
+            op: inDict ? "=" : "≠",
+            verdict: inDict ? "Listed, so this prefix can start a word." : "Not listed, so try a longer prefix.",
+          }
+        : null,
       message,
       explanation,
       relatedLines,
