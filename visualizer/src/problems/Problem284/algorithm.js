@@ -49,23 +49,25 @@ export function buildTrace({ values, ops }) {
   const push = fields => frames.push({ opIndex: -1, op: null, pulled, buffer, output: [...output], ...fields })
   const show = value => (value === null ? 'end' : value)
 
-  push({ phase: 'init', activeLine: 2, message: `Preload the buffer with ${show(buffer)}.` })
+  push({ phase: 'init', activeLine: 2, why: `We keep one value ahead, so peek and hasNext can answer without pulling. The first underlying value is ${show(buffer)}, so it goes into the buffer now.`, compare: null, message: `Preload the buffer with ${show(buffer)}.` })
   ops.forEach((op, opIndex) => {
     if (op === 'peek') {
       output.push(buffer)
-      push({ phase: 'peek', activeLine: 4, opIndex, op, message: `peek returns ${buffer} and leaves the buffer unchanged.` })
+      push({ phase: 'peek', activeLine: 4, opIndex, op, why: `peek only reads the buffer, which holds ${buffer}. Nothing is pulled from the iterator, so the next call still sees ${buffer}.`, compare: null, message: `peek returns ${buffer} and leaves the buffer unchanged.` })
     } else if (op === 'next') {
       const value = buffer
-      push({ phase: 'next', activeLine: 6, opIndex, op, message: `next saves ${value} to return.` })
+      push({ phase: 'next', activeLine: 6, opIndex, op, why: `next must return ${value}, but the underlying iterator has already moved past it. Save ${value} first, then refill the buffer.`, compare: null, message: `next saves ${value} to return.` })
       buffer = pull()
       output.push(value)
-      push({ phase: 'next', activeLine: 8, opIndex, op, message: `Refill the buffer with ${show(buffer)}; next returns ${value}.` })
+      push({ phase: 'next', activeLine: 8, opIndex, op, why: `The refill reads the next underlying value, so the buffer now holds ${show(buffer)}. The saved ${value} is the answer for this call.`, compare: null, message: `Refill the buffer with ${show(buffer)}; next returns ${value}.` })
     } else {
       output.push(buffer !== null)
-      push({ phase: 'hasNext', activeLine: 10, opIndex, op, message: `hasNext returns ${buffer !== null}.` })
+      push({ phase: 'hasNext', activeLine: 10, opIndex, op, why: `hasNext asks whether the buffer holds a value. ${buffer !== null ? `It holds ${buffer}, so a value remains.` : 'It is empty, so no value remains.'}`,
+        compare: { left: { label: 'Buffer', value: buffer === null ? 'NONE' : buffer }, right: { label: 'End marker', value: 'NONE' }, op: buffer !== null ? '≠' : '=', verdict: buffer !== null ? 'So hasNext returns true.' : 'So hasNext returns false.' },
+        message: `hasNext returns ${buffer !== null}.` })
     }
   })
-  push({ phase: 'done', activeLine: 1, opIndex: ops.length, message: 'All requested operations are complete.' })
+  push({ phase: 'done', activeLine: 1, opIndex: ops.length, why: `The loop stops here because all ${ops.length} requested operations have run. The outputs so far are the answer.`, compare: null, message: 'All requested operations are complete.' })
   return { input: { values, ops }, result: [...output], frames }
 }
 
