@@ -44,13 +44,38 @@ export function parseMinCutInput(input) {
   return str.toLowerCase();
 }
 
-// One plain sentence per phase: why the frame exists.
-const WHY_FOR_PHASE = {
-  init: "Start with every prefix as its own partition, so each dp value is an upper bound.",
-  loop: "Move the palindrome centre or widen the wings to find longer palindromes.",
-  check: "Compare the two outer characters to decide whether this span is a palindrome.",
-  dp: "A palindrome span lets the prefix end be cut once before it, which may lower dp.",
-  done: "All centres are processed, so the last dp value is the minimum cut count.",
+// One plain sentence per frame, written from that frame's own values.
+function whyFor({ phase, mid, expansionType, l, r, comparing, prevValue, updatedIndex, dp, improved, minCuts, s, palindromeSpan }) {
+  const n = s.length
+  if (phase === "init") {
+    return `Each prefix starts with its own cut count, so dp = [${dp.join(", ")}] is a safe upper bound to improve.`
+  }
+  if (phase === "loop") {
+    if (l === null) return `Centre ${mid} ('${s[mid]}') is the next candidate to expand outward.`
+    if (palindromeSpan === null) {
+      if (expansionType === "even" && r >= n) return `Nothing sits to the right of index ${mid}, so there are no even palindromes here.`
+      return expansionType === "odd"
+        ? `Odd palindromes from centre ${mid} begin with the single character at index ${mid}.`
+        : `Even palindromes from centre ${mid} begin across the seam between indexes ${mid} and ${mid + 1}.`
+    }
+    return l >= 0 && r < n
+      ? `Wings move to l = ${l} and r = ${r}, so the next outer pair is checked.`
+      : `The pointers have left the string at l = ${l} and r = ${r}, so centre ${mid} is finished.`
+  }
+  if (phase === "check" && comparing) {
+    return comparing.match
+      ? `s[${comparing.l}] and s[${comparing.r}] are both '${comparing.leftChar}', so s[${comparing.l}..${comparing.r}] is a palindrome.`
+      : `s[${comparing.l}] is '${comparing.leftChar}' but s[${comparing.r}] is '${comparing.rightChar}', so this expansion stops.`
+  }
+  if (phase === "dp") {
+    return improved
+      ? `dp[${updatedIndex}] drops from ${prevValue} to ${dp[updatedIndex]} using the palindrome that starts at index ${l}.`
+      : `dp[${updatedIndex}] stays at ${dp[updatedIndex]}, because the palindrome from index ${l} does not beat ${prevValue}.`
+  }
+  if (phase === "done") {
+    return `dp[${n - 1}] holds ${minCuts}, the fewest cuts needed to split all of "${s}" into palindromes.`
+  }
+  return ""
 }
 
 // Compare the two characters on check frames, and the old and new dp value on dp frames.
@@ -118,7 +143,7 @@ function makeFrame({
       r !== null && r >= 0 && r < s.length ? [...bestPartitions[r]] : null,
     minCuts,
     relatedLines: [...relatedLines],
-    why: WHY_FOR_PHASE[phase] ?? explanation,
+    why: whyFor({ phase, mid, expansionType, l, r, comparing, prevValue, updatedIndex, dp, improved, minCuts, s, palindromeSpan }),
     compare: compareForFrame({ phase, comparing, prevValue, updatedIndex, dp, improved }),
   };
 }
