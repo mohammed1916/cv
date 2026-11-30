@@ -87,48 +87,51 @@ export function buildTrace(ops) {
   const minStack = []
   const result = []
   const frames = []
-  const WHY = {
-    init: 'Two stacks stay in step, so the minimum is always available on top.',
-    push_start: 'The value goes on the main stack first.',
-    push_min: 'Keeping the smaller of the new value and the old minimum gives the minimum at this depth.',
-    push_done: 'Storing the minimum here means it is ready for any later query.',
-    pop: 'Removing the top of both stacks keeps the minimum below correct.',
-    top: 'Reading the top does not change either stack.',
-    get_min: 'The minimum stack holds the smallest value at the current depth.',
-    done: 'The recorded results are the answers to the queries.',
-  }
   const snap = fields => frames.push({
     stack: [...stack], minStack: [...minStack], op: null, opIndex: null, arg: null,
-    minVal: null, returned: null, popped: [], compare: null, why: WHY[fields.phase], ...fields,
+    minVal: null, returned: null, popped: [], compare: null, why: null, ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 2, message: 'Start with empty stacks.' })
+  snap({ phase: 'init', activeLine: 2, why: 'Both stacks start empty, so there is no minimum yet. The first push sets the first one.', message: 'Start with empty stacks.' })
   ops.forEach((op, opIndex) => {
     if (op.type === 'push') {
       const { val } = op
-      snap({ phase: 'push_start', activeLine: 4, op: 'push', opIndex, arg: val, message: `push(${val}): append ${val} to the value stack.` })
+      snap({ phase: 'push_start', activeLine: 4, op: 'push', opIndex, arg: val,
+        why: `${val} is the next value, and it goes on the main stack before its minimum is worked out.`,
+        message: `push(${val}): append ${val} to the value stack.` })
       stack.push(val)
       const minVal = minStack.length === 0 ? val : Math.min(val, minStack[minStack.length - 1])
       const below = minStack.length ? minStack[minStack.length - 1] : null
       snap({ phase: 'push_min', activeLine: 5, op: 'push', opIndex, arg: val, minVal,
+        why: below === null
+          ? `The stack was empty, so ${val} is its own minimum.`
+          : `Compare ${val} with the minimum below it, ${below}, and keep the smaller one.`,
         compare: below === null ? null : { left: { label: 'New value', value: val }, right: { label: 'Minimum below', value: below }, op: val < below ? '<' : '>=', verdict: val < below ? 'The new value becomes the minimum.' : 'The old minimum stays.' },
         message: `push(${val}): the minimum at this depth is ${minVal}.` })
       minStack.push(minVal)
-      snap({ phase: 'push_done', activeLine: 6, op: 'push', opIndex, arg: val, minVal, message: `push(${val}): append ${minVal} to the minimum stack.` })
+      snap({ phase: 'push_done', activeLine: 6, op: 'push', opIndex, arg: val, minVal,
+        why: `The minimum at depth ${stack.length} is ${minVal}, so it is stored beside ${val}.`,
+        message: `push(${val}): append ${minVal} to the minimum stack.` })
     } else if (op.type === 'pop') {
       const removed = stack.pop()
       minStack.pop()
-      snap({ phase: 'pop', activeLine: 8, op: 'pop', opIndex, popped: [{ name: 'top', value: removed }], message: `pop(): remove ${removed} from both stacks.` })
+      snap({ phase: 'pop', activeLine: 8, op: 'pop', opIndex, popped: [{ name: 'top', value: removed }],
+        why: `Removing ${removed} from both stacks exposes the minimum stored below it, which was already correct for that depth.`,
+        message: `pop(): remove ${removed} from both stacks.` })
     } else if (op.type === 'top') {
       const value = stack[stack.length - 1]
       result.push(value)
-      snap({ phase: 'top', activeLine: 10, op: 'top', opIndex, returned: value, message: `top() returns ${value}.` })
+      snap({ phase: 'top', activeLine: 10, op: 'top', opIndex, returned: value,
+        why: `The top of the value stack is ${value}, and reading it changes neither stack.`,
+        message: `top() returns ${value}.` })
     } else {
       const value = minStack[minStack.length - 1]
       result.push(value)
-      snap({ phase: 'get_min', activeLine: 12, op: 'getMin', opIndex, returned: value, message: `getMin() returns ${value}.` })
+      snap({ phase: 'get_min', activeLine: 12, op: 'getMin', opIndex, returned: value,
+        why: `The top of the minimum stack is ${value}, the smallest value at the current depth, so no scan is needed.`,
+        message: `getMin() returns ${value}.` })
     }
   })
-  snap({ phase: 'done', activeLine: 1, message: `All ${ops.length} operations are applied. Returned values: [${result.join(', ')}].` })
+  snap({ phase: 'done', activeLine: 1, why: `Every operation has been applied in order, so the answers are [${result.join(', ')}].`, message: `All ${ops.length} operations are applied. Returned values: [${result.join(', ')}].` })
   return { input: ops, result, frames }
 }

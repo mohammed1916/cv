@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/min-stack.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.ops) })),
   complexity: 'Every operation takes O(1) time. Space is O(n) for the two stacks.',
   question: 'Design a stack that supports push, pop, top and retrieving the minimum value in constant time.',
+  intuition: 'We apply each operation in turn and repeat until the last one, and every push also stores the minimum at its depth.',
   approaches: [
     { name: 'Parallel minimum stack', intuition: 'Store with each value the smallest value at or below it, so the top of the companion stack is always the current minimum.', time: 'O(1) per operation', space: 'O(n)' },
   ],
 }
 
 function MinStackVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MinStackScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <MinStackScene run={run} step={step} />} />
 }
 
 export default withProblemStory(MinStackVisualizer, storyGuide);
