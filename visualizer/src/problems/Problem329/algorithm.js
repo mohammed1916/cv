@@ -95,51 +95,73 @@ export function buildTrace(matrix) {
     active: null,
     neighbor: null,
     length: null,
+    why: null,
+    compare: null,
     ...fields,
   })
 
   function dfs(r, c) {
     if (memo[r][c]) {
-      push({ phase: 'enter', activeLine: 5, active: [r, c], length: memo[r][c], message: `(${r},${c}) is already in memo as ${memo[r][c]}: reuse it.` })
+      push({ phase: 'enter', activeLine: 5, active: [r, c], length: memo[r][c],
+        why: `(${r},${c}) already has the answer ${memo[r][c]} in memo, so the search reuses it instead of exploring again.`,
+        message: `(${r},${c}) is already in memo as ${memo[r][c]}: reuse it.` })
       return memo[r][c]
     }
     stack.push([r, c])
     let length = 1
-    push({ phase: 'enter', activeLine: 6, active: [r, c], length, message: `Enter (${r},${c}) = ${matrix[r][c]}: start with length 1.` })
+    push({ phase: 'enter', activeLine: 6, active: [r, c], length,
+      why: `Start (${r},${c}) = ${matrix[r][c]} with length 1, the path that holds only this cell. Its larger neighbours decide whether the path can grow.`,
+      message: `Enter (${r},${c}) = ${matrix[r][c]}: start with length 1.` })
     for (const [dr, dc] of dirs) {
       const nr = r + dr
       const nc = c + dc
       if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue
       if (matrix[nr][nc] > matrix[r][c]) {
         push({ phase: 'neighbor', activeLine: 9, active: [r, c], neighbor: [nr, nc], length,
+          why: `(${nr},${nc}) = ${matrix[nr][nc]} is larger than ${matrix[r][c]}, so the path can step from (${r},${c}) into it. Its best length must be known first.`,
+          compare: { left: { label: `Neighbour (${nr},${nc})`, value: matrix[nr][nc] }, right: { label: 'Current cell', value: matrix[r][c] }, op: '>', verdict: 'Larger, so the step is allowed.' },
           message: `(${nr},${nc}) = ${matrix[nr][nc]} is larger than ${matrix[r][c]}: explore it.` })
         const sub = dfs(nr, nc)
+        const before = length
         length = Math.max(length, 1 + sub)
         push({ phase: 'extend', activeLine: 10, active: [r, c], length,
+          why: `Through (${nr},${nc}) the path reaches ${1 + sub}. The cell keeps the longer of its current length ${before} and ${1 + sub}.`,
+          compare: { left: { label: 'Through neighbour', value: 1 + sub }, right: { label: 'Length so far', value: before }, op: 1 + sub > before ? '>' : '<=', verdict: 1 + sub > before ? 'Longer, so the length grows.' : 'Not longer, so the length stays.' },
           message: `Through (${nr},${nc}) the path reaches ${1 + sub}; length is now ${length}.` })
       } else {
         push({ phase: 'neighbor', activeLine: 9, active: [r, c], neighbor: [nr, nc], length,
+          why: `(${nr},${nc}) = ${matrix[nr][nc]} is not larger than ${matrix[r][c]}, so a path cannot step into it. The step is skipped.`,
+          compare: { left: { label: `Neighbour (${nr},${nc})`, value: matrix[nr][nc] }, right: { label: 'Current cell', value: matrix[r][c] }, op: '<=', verdict: 'Not larger, so the step is skipped.' },
           message: `(${nr},${nc}) = ${matrix[nr][nc]} is not larger than ${matrix[r][c]}: skip it.` })
       }
     }
     memo[r][c] = length
     stack.pop()
-    push({ phase: 'store', activeLine: 11, active: [r, c], length, message: `memo[(${r},${c})] = ${length}.` })
+    push({ phase: 'store', activeLine: 11, active: [r, c], length,
+      why: `The best path starting at (${r},${c}) has length ${length}. Saving it in memo means later visits return this value at once.`,
+      message: `memo[(${r},${c})] = ${length}.` })
     return length
   }
 
-  push({ phase: 'init', activeLine: 2, message: `Empty ${rows} by ${cols} memo grid, global best 0.` })
+  push({ phase: 'init', activeLine: 2,
+    why: `We do this step and repeat it until every cell has been scanned and its longest path is known. First, the memo grid starts empty, because no answer is known yet.`,
+    message: `Empty ${rows} by ${cols} memo grid, global best 0.` })
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const value = dfs(r, c)
+      const prev = best
       if (value > best) {
         best = value
         bestCell = [r, c]
       }
       push({ phase: 'scan', activeLine: 12, active: [r, c], length: value,
+        why: `The longest path from (${r},${c}) is ${value}. A longest path can start at any cell, so this is compared with the best seen so far.`,
+        compare: { left: { label: `Path from (${r},${c})`, value }, right: { label: 'Best before', value: prev }, op: value > prev ? '>' : '<=', verdict: value > prev ? 'Longer, so it becomes the global best.' : 'Not longer, so the global best stays.' },
         message: `Best path starting at (${r},${c}) is ${value}; global best ${best}.` })
     }
   }
-  push({ phase: 'done', activeLine: 13, active: bestCell, length: best, message: `Longest increasing path = ${best}.` })
+  push({ phase: 'done', activeLine: 13, active: bestCell, length: best,
+    why: `The loop stops here because every cell has been scanned. The longest increasing path has length ${best}.`,
+    message: `Longest increasing path = ${best}.` })
   return { input: matrix.map(row => [...row]), result: best, frames }
 }
