@@ -19,7 +19,7 @@ export function buildTrace({ n, lamps, queries }) {
   const answer = []
   const bump = (map, key, delta) => map.set(key, (map.get(key) ?? 0) + delta)
   const snapshot = () => [...lampSet].map(key => key.split(',').map(Number))
-  const frames = [{ phase: 'start', activeLine: L('set rows, cols'), pythonLine: P('rows, cols, diag, anti = Counter()'), on: [], query: null, cells: [], answer: [], message: `Grid ${n} by ${n}. Count the lamps on each row, column, diagonal and anti-diagonal.` }]
+  const frames = [{ phase: 'start', activeLine: L('set rows, cols'), pythonLine: P('rows, cols, diag, anti = Counter()'), on: [], query: null, cells: [], answer: [], why: 'Counting lamps per line lets each query be answered without scanning every lamp.', compare: null, message: `Grid ${n} by ${n}. Count the lamps on each row, column, diagonal and anti-diagonal.` }]
 
   for (const [r, c] of lamps) {
     lampSet.add(`${r},${c}`)
@@ -27,14 +27,15 @@ export function buildTrace({ n, lamps, queries }) {
     bump(cols, c, 1)
     bump(diag, r - c, 1)
     bump(anti, r + c, 1)
-    frames.push({ phase: 'index', activeLine: L('add (r, c) to the lamp set'), pythonLine: P('lamp_set.add((r, c))'), on: snapshot(), query: null, cells: [], answer: [...answer], message: `Lamp (${r},${c}) lights row ${r}, column ${c}, diagonal ${r - c} and anti-diagonal ${r + c}.` })
+    frames.push({ phase: 'index', why: 'Each lamp adds one to its row, column and both diagonal counters so later queries can read them in constant time.', compare: null, activeLine: L('add (r, c) to the lamp set'), pythonLine: P('lamp_set.add((r, c))'), on: snapshot(), query: null, cells: [], answer: [...answer], message: `Lamp (${r},${c}) lights row ${r}, column ${c}, diagonal ${r - c} and anti-diagonal ${r + c}.` })
   }
 
   for (const [r, c] of queries) {
     const reasons = [['row', rows.get(r) ?? 0], ['column', cols.get(c) ?? 0], ['diagonal', diag.get(r - c) ?? 0], ['anti-diagonal', anti.get(r + c) ?? 0]]
     const hit = reasons.find(([, count]) => count > 0)
+    const lineCount = hit ? hit[1] : (rows.get(r) ?? 0)
     answer.push(hit ? 1 : 0)
-    frames.push({ phase: 'query', activeLine: L('append 1 if'), pythonLine: P('ans.append(1 if'), on: snapshot(), query: [r, c], cells: [], answer: [...answer], message: hit ? `Query (${r},${c}) is lit by a lamp in its ${hit[0]}, so it records 1.` : `Query (${r},${c}) has no lamp in its row, column, diagonal or anti-diagonal, so it records 0.` })
+    frames.push({ phase: 'query', why: 'A query is lit if any of its four counters is positive, so the answer is 1 exactly when one of them is above zero.', compare: { left: { label: hit ? `Lamps in the ${hit[0]}` : 'Lamps in the row', value: lineCount }, right: { label: 'Zero', value: 0 }, op: '>', verdict: hit ? 'Positive, so the query records 1.' : 'Zero, so the query records 0.' }, activeLine: L('append 1 if'), pythonLine: P('ans.append(1 if'), on: snapshot(), query: [r, c], cells: [], answer: [...answer], message: hit ? `Query (${r},${c}) is lit by a lamp in its ${hit[0]}, so it records 1.` : `Query (${r},${c}) has no lamp in its row, column, diagonal or anti-diagonal, so it records 0.` })
 
     for (let dr = -1; dr <= 1; dr++) {
       for (let dc = -1; dc <= 1; dc++) {
@@ -47,12 +48,12 @@ export function buildTrace({ n, lamps, queries }) {
         bump(cols, nc, -1)
         bump(diag, nr - nc, -1)
         bump(anti, nr + nc, -1)
-        frames.push({ phase: 'off', activeLine: L('remove (nr, nc) from the lamp set'), pythonLine: P('lamp_set.remove((nr, nc))'), on: snapshot(), query: [r, c], cells: [[nr, nc]], answer: [...answer], message: `Lamp (${nr},${nc}) is in the 3x3 block around (${r},${c}), so it goes off.` })
+        frames.push({ phase: 'off', why: 'The lamps in the 3 by 3 block around the query are switched off, so each one is checked for that block.', compare: { left: { label: 'Row distance', value: Math.max(Math.abs(nr - r), Math.abs(nc - c)) }, right: { label: 'Block limit', value: 1 }, op: '<=', verdict: 'Inside the block, so the lamp goes off.' }, activeLine: L('remove (nr, nc) from the lamp set'), pythonLine: P('lamp_set.remove((nr, nc))'), on: snapshot(), query: [r, c], cells: [[nr, nc]], answer: [...answer], message: `Lamp (${nr},${nc}) is in the 3x3 block around (${r},${c}), so it goes off.` })
       }
     }
   }
 
-  frames.push({ phase: 'done', activeLine: L('return answers'), pythonLine: P('return ans'), on: snapshot(), query: null, cells: [], answer: [...answer], message: `Answers: [${answer.join(', ')}].` })
+  frames.push({ phase: 'done', why: 'Every query has been answered, so the answer list is complete.', compare: null, activeLine: L('return answers'), pythonLine: P('return ans'), on: snapshot(), query: null, cells: [], answer: [...answer], message: `Answers: [${answer.join(', ')}].` })
   return { input: { n, lamps, queries }, result: answer, frames }
 }
 

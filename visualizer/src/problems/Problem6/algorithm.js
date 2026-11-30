@@ -27,11 +27,12 @@ export function buildTrace({ s, numRows }) {
   const n = s.length
 
   if (numRows === 1 || numRows >= n) {
-    const frames = [{ phase: 'early_return', activeLine: 2, row: null, nextRow: null, direction: 0, char: null, charIndex: null,
+    const earlyCompare = { left: { label: 'numRows', value: numRows }, right: { label: 'len(s)', value: n }, op: numRows === 1 ? '==' : '>=', verdict: numRows === 1 ? 'One row, so the output equals s.' : 'At least len(s) rows, so the order is unchanged.' }
+    const frames = [{ phase: 'early_return', why: 'With one row or enough rows, zigzagging cannot reorder the characters.', compare: earlyCompare, activeLine: 2, row: null, nextRow: null, direction: 0, char: null, charIndex: null,
       placed: 0, rows: [s], output: s, message: numRows === 1
         ? 'numRows is 1, so the zigzag is a single row and the output equals s.'
         : 'numRows is at least len(s), so every character stays in one row in order.' }]
-    frames.push({ phase: 'done', activeLine: 2, row: null, nextRow: null, direction: 0, char: null, charIndex: null,
+    frames.push({ phase: 'done', why: 'The output is the original string, so it is returned directly.', compare: null, activeLine: 2, row: null, nextRow: null, direction: 0, char: null, charIndex: null,
       placed: 0, rows: [s], output: s, answer: s, message: `Return "${s}".` })
     return { input, result: s, frames, placements: [] }
   }
@@ -76,9 +77,27 @@ export function buildTrace({ s, numRows }) {
   }
 
   const output = rows.join('')
-  frames.push({ phase: 'done', activeLine: 10, char: null, charIndex: null, row: null, nextRow: null, direction: step,
+  frames.push({ phase: 'done', why: 'Reading the rows top to bottom gives the zigzag order.', compare: null, activeLine: 10, char: null, charIndex: null, row: null, nextRow: null, direction: step,
     placed: placements.length, rows: [...rows], output, answer: output,
     message: `Join the rows from top to bottom: "${output}".` })
+  const WHY = {
+    setup: 'The zigzag needs one bucket per row, starting at the top.',
+    place: 'Each character goes into the bucket of the row the zigzag is on.',
+    turn: 'The row decides the direction: the top row sends it down, the bottom row sends it up.',
+    advance: 'The cursor moves one row in the chosen direction before the next character.',
+  }
+  for (const f of frames) {
+    if (WHY[f.phase] && f.why === undefined) f.why = WHY[f.phase]
+    if (f.compare === undefined) f.compare = null
+    if (f.phase === 'turn') {
+      const atTop = f.row === 0
+      f.compare = atTop
+        ? { left: { label: 'Current row', value: f.row }, right: { label: 'Top row', value: 0 }, op: '==', verdict: 'At the top, so the direction is down.' }
+        : f.row === numRows - 1
+          ? { left: { label: 'Current row', value: f.row }, right: { label: 'Bottom row', value: numRows - 1 }, op: '==', verdict: 'At the bottom, so the direction turns up.' }
+          : { left: { label: 'Current row', value: f.row }, right: { label: 'Bottom row', value: numRows - 1 }, op: '<', verdict: 'Between the edges, so the direction stays.' }
+    }
+  }
   return { input, result: output, frames, placements }
 }
 
