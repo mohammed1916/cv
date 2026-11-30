@@ -72,6 +72,20 @@ function matchesCell(spec, i, j, rows) {
   return PATTERNS[spec.pattern].test(i, j, rows)
 }
 
+// The two values the condition compares for cell (i, j), so the comparison strip can show them.
+function cellComparison(spec, i, j, rows, hit) {
+  const verdict = hit ? 'Holds, so the cell is visited.' : 'Fails, so the cell is skipped.'
+  if (spec.when) {
+    const { a, b, op, c } = spec.when
+    return { left: { label: `${a} * i + ${b} * j`, value: a * i + b * j }, right: { label: 'Target', value: c }, op, verdict }
+  }
+  if (spec.pattern === 'upper') return { left: { label: 'j', value: j }, right: { label: 'i', value: i }, op: '>=', verdict }
+  if (spec.pattern === 'lower') return { left: { label: 'i', value: i }, right: { label: 'j', value: j }, op: '>=', verdict }
+  if (spec.pattern === 'diag') return { left: { label: 'i', value: i }, right: { label: 'j', value: j }, op: '==', verdict }
+  if (spec.pattern === 'anti') return { left: { label: 'i + j', value: i + j }, right: { label: 'rows − 1', value: rows - 1 }, op: '==', verdict }
+  return null
+}
+
 export function buildTrace(spec) {
   const { matrix } = spec
   const rows = matrix.length
@@ -90,28 +104,34 @@ export function buildTrace(spec) {
     path: [...values],
   })
 
-  snap({ phase: 'start', activeLine: 1, i: null, j: null, shouldVisit: null,
+  snap({ phase: 'start', activeLine: 1, i: null, j: null, shouldVisit: null, compare: null,
+    why: 'Before any cell is read, the visit list is empty and the loops are about to run over every position.',
     message: `Start the ${spec.when ? 'custom-condition' : PATTERNS[spec.pattern].label} traversal of a ${rows}×${cols} matrix. The condition is ${conditionLabel(spec)}.` })
 
   for (let i = 0; i < rows; i++) {
-    snap({ phase: 'row', activeLine: 1, i, j: null, shouldVisit: null,
+    snap({ phase: 'row', activeLine: 1, i, j: null, shouldVisit: null, compare: null,
+      why: `The outer loop fixes row ${i}, so every column of this row is tested against the condition next.`,
       message: `Row i = ${i}: check columns j = 0 to ${cols - 1}.` })
     for (let j = 0; j < cols; j++) {
       const key = `${i},${j}`
       const hit = matchesCell(spec, i, j, rows)
       scannedKeys.push(key)
       snap({ phase: 'check', activeLine: 3, i, j, shouldVisit: hit,
+        compare: cellComparison(spec, i, j, rows, hit),
+        why: `The condition decides whether matrix[${i}][${j}] belongs to the pattern, so it is tested at this position.`,
         message: hit ? `Condition ${conditionLabel(spec)} holds at (${i}, ${j}).` : `Skip (${i}, ${j}) because ${conditionLabel(spec)} is false.` })
       if (hit) {
         visitedKeys.push(key)
         values.push(matrix[i][j])
-        snap({ phase: 'visit', activeLine: 5, i, j, shouldVisit: true,
+        snap({ phase: 'visit', activeLine: 5, i, j, shouldVisit: true, compare: null,
+          why: `The condition held, so matrix[${i}][${j}] = ${matrix[i][j]} is processed and added to the visit order.`,
           message: `Visit (${i}, ${j}) and process matrix[${i}][${j}] = ${matrix[i][j]}.` })
       }
     }
   }
 
-  snap({ phase: 'done', activeLine: 1, i: null, j: null, shouldVisit: null,
+  snap({ phase: 'done', activeLine: 1, i: null, j: null, shouldVisit: null, compare: null,
+    why: 'Every row has been scanned, so no further cell can match and the visit order is final.',
     message: `Traversal complete. Visited ${values.length} cells, in visiting order.` })
   return { input: spec, result: [...values], frames }
 }
