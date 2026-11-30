@@ -71,30 +71,27 @@ export function buildTrace(arr) {
   const passed = []
   let failedId = null
 
-  const WHY = {
-    empty: 'An empty subtree has no node to break the rule, so it passes.',
-    check: 'A node is valid only when its value sits strictly between the inherited bounds.',
-    invalid: 'A value on or outside a bound breaks the ordering, so the whole tree fails.',
-    'recurse-left': 'Everything on the left must be smaller than this node, so the upper bound tightens.',
-    'recurse-right': 'Everything on the right must be larger than this node, so the lower bound tightens.',
-    done: 'Every node was checked against its bounds, so the result is final.',
-  }
-  const frame = fields => frames.push({ activeId: null, low: null, high: null, result: null, passed: [...passed], failedId, why: WHY[fields.phase], compare: null, ...fields })
+  const frame = fields => frames.push({ activeId: null, low: null, high: null, result: null, passed: [...passed], failedId, why: null, compare: null, ...fields })
   const bound = value => (value === -Infinity ? '-∞' : value === Infinity ? '+∞' : String(value))
 
   function check(node, low, high) {
     if (!node) {
-      frame({ phase: 'empty', activeLine: 3, low, high, message: `Empty subtree in (${bound(low)}, ${bound(high)}): valid.` })
+      frame({ phase: 'empty', activeLine: 3, low, high, message: `Empty subtree in (${bound(low)}, ${bound(high)}): valid.`,
+        why: `This subtree is empty, so no node here can break the rule. It passes within (${bound(low)}, ${bound(high)}).` })
       return true
     }
     frame({ phase: 'check', activeLine: 4, activeId: node.id, low, high,
       message: `Check ${node.val}: it must be strictly inside (${bound(low)}, ${bound(high)}).`,
+      why: `${node.val} must sit strictly between ${bound(low)} and ${bound(high)}, the bounds passed down from its ancestors.`,
       compare: { left: { label: 'Value', value: node.val }, right: { label: 'Lower bound', value: bound(low) }, op: '>', verdict: node.val > low ? 'Above the lower bound, so the upper bound is checked next.' : 'Not above the lower bound, so this node fails.' } })
     if (node.val <= low || node.val >= high) {
       failedId = node.id
       const beyondLow = node.val <= low
       frame({ phase: 'invalid', activeLine: 4, activeId: node.id, low, high,
         message: `${node.val} is not strictly inside (${bound(low)}, ${bound(high)}), so return false.`,
+        why: beyondLow
+          ? `The loop stops here because ${node.val} is at or below the lower bound ${bound(low)}, so the tree cannot be a BST.`
+          : `The loop stops here because ${node.val} is at or above the upper bound ${bound(high)}, so the tree cannot be a BST.`,
         compare: beyondLow
           ? { left: { label: 'Value', value: node.val }, right: { label: 'Lower bound', value: bound(low) }, op: '<=', verdict: 'Not strictly above the lower bound, so return false.' }
           : { left: { label: 'Value', value: node.val }, right: { label: 'Upper bound', value: bound(high) }, op: '>=', verdict: 'Not strictly below the upper bound, so return false.' } })
@@ -102,16 +99,19 @@ export function buildTrace(arr) {
     }
     passed.push(node.id)
     frame({ phase: 'recurse-left', activeLine: 5, activeId: node.id, low, high,
-      message: `${node.val} passes. Check the left subtree with upper bound ${node.val}.` })
+      message: `${node.val} passes. Check the left subtree with upper bound ${node.val}.`,
+      why: `${node.val} is inside its bounds, so everything on its left must be smaller than ${node.val}. The left subtree gets upper bound ${node.val}.` })
     if (!check(node.left, low, node.val)) return false
     frame({ phase: 'recurse-right', activeLine: 6, activeId: node.id, low, high,
-      message: `Left subtree is fine. Check the right subtree with lower bound ${node.val}.` })
+      message: `Left subtree is fine. Check the right subtree with lower bound ${node.val}.`,
+      why: `The left subtree passed, so now everything on the right must be larger than ${node.val}. The right subtree gets lower bound ${node.val}.` })
     return check(node.right, node.val, high)
   }
 
   const result = check(root, -Infinity, Infinity)
   frame({ phase: 'done', activeLine: 7, low: -Infinity, high: Infinity, result,
-    message: `Result: ${result ? 'valid' : 'not valid'} binary search tree.` })
+    message: `Result: ${result ? 'valid' : 'not valid'} binary search tree.`,
+    why: result ? 'Every node passed its bounds check, so the tree is a valid BST.' : 'A node broke its bounds earlier, so the tree is not a valid BST.' })
   return { input: arr, result, frames, nodes, rootId: root.id }
 }
 
