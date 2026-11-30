@@ -59,25 +59,29 @@ export function buildTrace({ m, n, positions }) {
     }
     return x
   }
-  const snap = (phase, activeLine, message, active = null, neighbor = null) => frames.push({
-    phase, activeLine, message, count, operation, active, neighbor,
+  const snap = (phase, activeLine, message, active = null, neighbor = null, why = '', compare = null) => frames.push({
+    phase, activeLine, message, count, operation, active, neighbor, why, compare,
     land: [...land],
     parent: [...parent],
     answer: [...answer],
   })
 
-  snap('init', 2, 'Every grid cell starts as its own union-find root. No land yet, so the count is 0.')
+  snap('init', 2, 'Every grid cell starts as its own union-find root. No land yet, so the count is 0.', null, null,
+    `We do this step and repeat it until every operation is processed. Each cell starts as its own island root, nothing is land yet, so the count is 0.`)
   positions.forEach(([row, col], index) => {
     operation = index
     const id = cell(row, col)
     if (land.has(id)) {
       answer.push(count)
-      snap('duplicate', 4, `(${row}, ${col}) is already land: the count stays ${count}.`, [row, col])
+      snap('duplicate', 4, `(${row}, ${col}) is already land: the count stays ${count}.`, [row, col], null,
+        `(${row}, ${col}) is already land, so this operation changes nothing. The loop skips the rest of it and records ${count} again.`,
+        { left: { label: 'Cell state', value: 'land' }, right: { label: 'Needed to add', value: 'water' }, op: '!=', verdict: 'Not water, so skip this operation.' })
       return
     }
     land.add(id)
     count += 1
-    snap('add', 5, `(${row}, ${col}) becomes land as a new island; count is ${count}.`, [row, col])
+    snap('add', 5, `(${row}, ${col}) becomes land as a new island; count is ${count}.`, [row, col], null,
+      `(${row}, ${col}) was water, so it becomes land. A new cell starts as its own island, so the count goes from ${count - 1} to ${count}.`)
     for (const [nr, nc] of [[row - 1, col], [row + 1, col], [row, col - 1], [row, col + 1]]) {
       if (nr < 0 || nr >= m || nc < 0 || nc >= n) continue
       const neighborId = cell(nr, nc)
@@ -85,18 +89,24 @@ export function buildTrace({ m, n, positions }) {
       const a = find(id)
       const b = find(neighborId)
       if (a === b) {
-        snap('merge', 7, `Neighbour (${nr}, ${nc}) is already in the same island; nothing changes.`, [row, col], [nr, nc])
+        snap('merge', 7, `Neighbour (${nr}, ${nc}) is already in the same island; nothing changes.`, [row, col], [nr, nc],
+          `Neighbour (${nr}, ${nc}) is land and already in the same island as (${row}, ${col}). Joining them again would count one island twice, so the count stays ${count}.`,
+          { left: { label: 'Island of new cell', value: a }, right: { label: 'Island of neighbour', value: b }, op: '=', verdict: 'Same island, so no merge.' })
         continue
       }
       parent[a] = b
       count -= 1
-      snap('merge', 7, `Join (${nr}, ${nc}) to (${row}, ${col}): two islands become one; count is ${count}.`, [row, col], [nr, nc])
+      snap('merge', 7, `Join (${nr}, ${nc}) to (${row}, ${col}): two islands become one; count is ${count}.`, [row, col], [nr, nc],
+        `Neighbour (${nr}, ${nc}) is land in a different island. Joining the two makes one island from two, so the count drops by one to ${count}.`,
+        { left: { label: 'Island of new cell', value: a }, right: { label: 'Island of neighbour', value: b }, op: '!=', verdict: 'Different islands, so they merge and the count falls by one.' })
     }
     answer.push(count)
-    snap('record', 8, `Operation ${index + 1} records ${count} island${count === 1 ? '' : 's'}.`, [row, col])
+    snap('record', 8, `Operation ${index + 1} records ${count} island${count === 1 ? '' : 's'}.`, [row, col], null,
+      `After operation ${index + 1}, the grid holds ${count} island${count === 1 ? '' : 's'}. Recording it puts this count at position ${index + 1} of the answer.`)
   })
   operation = null
-  snap('done', 9, `All ${positions.length} operations are processed.`)
+  snap('done', 9, `All ${positions.length} operations are processed.`, null, null,
+    `The loop stops here because all ${positions.length} operations have been processed. The answer list is the final result.`)
   return { input: { m, n, positions }, result: [...answer], frames }
 }
 
