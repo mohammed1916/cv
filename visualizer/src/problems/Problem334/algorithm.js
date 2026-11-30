@@ -50,28 +50,37 @@ export function buildTrace(input) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: 'Initialise first = ∞ and second = ∞. Neither candidate is set yet.' })
+  push({ phase: 'init', activeLine: 2, why: 'We scan once and repeat for each value, keeping the two smallest candidates. We stop as soon as a value is above second, or when the array ends.', compare: null, message: 'Initialise first = ∞ and second = ∞. Neither candidate is set yet.' })
   for (let index = 0; index < nums.length; index++) {
     const value = nums[index]
     push({ phase: 'loop', activeLine: 3, index, value, branch: 'compare',
+      why: `At position ${index}, x = ${value}. Only a value above second can finish an increase, so the first check is against second.`,
+      compare: { left: { label: 'x', value }, right: { label: 'second', value: fmt(second) }, op: value > second ? '>' : '<=', verdict: value > second ? 'Above second, so a triplet exists.' : 'Not above second, so it can only lower a candidate.' },
       message: `i = ${index}: examine x = ${value}. Compare with first = ${fmt(first)} and second = ${fmt(second)}.` })
     if (value <= first) {
       first = value
       firstIndex = index
       push({ phase: 'update', activeLine: 4, index, value, branch: 'first',
+        why: `${value} is no larger than first, so it becomes the smallest candidate. A smaller first makes a later second easier to reach.`,
+        compare: { left: { label: 'x', value }, right: { label: 'first', value: first }, op: '=', verdict: 'first now equals x.' },
         message: `${value} ≤ first, so first = ${value} (a new smallest candidate).` })
     } else if (value <= second) {
       second = value
       secondIndex = index
       push({ phase: 'update', activeLine: 5, index, value, branch: 'second',
+        why: `${value} is above first but no larger than second, so it lowers second. A later value above ${value} would complete an increase.`,
+        compare: { left: { label: 'x', value }, right: { label: 'second', value: second }, op: '=', verdict: 'second now equals x, and a smaller value sits before it.' },
         message: `first < ${value} ≤ second, so second = ${value}. A smaller value comes before it.` })
     } else {
       push({ phase: 'done', activeLine: 6, index, value, found: true, branch: 'found',
+        why: `The loop stops here because ${value} is above second (${fmt(second)}), and second already has a smaller value before it. That makes an increasing triplet.`,
+        compare: { left: { label: 'x', value }, right: { label: 'second', value: second }, op: '>', verdict: 'Above second, so return True.' },
         message: `${value} > second (${fmt(second)}), so first < second < ${value} is an increasing triplet. Return True.` })
       return { input, result: true, frames }
     }
   }
   push({ phase: 'done', activeLine: 7, found: false, branch: 'notfound',
+    why: 'The loop stops here because the array ended with no value above second. No increasing triplet exists.', compare: null,
     message: 'The scan ended with no value above second. No increasing triplet exists, so return False.' })
   return { input, result: false, frames }
 }
