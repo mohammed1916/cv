@@ -68,13 +68,19 @@ export function buildTrace({ nums, operations }) {
     total: null,
     result: null,
     results: [...results],
+    why: null,
+    compare: null,
     ...extra,
   })
   // Adds delta to every tree cell that covers the 1-based position p0.
   const add = (p0, delta, label) => {
     for (let p = p0; p <= n; p += p & -p) {
       tree[p] += delta
-      snap('climb', 6, `${label}: tree cell ${p} changes by ${delta}.`, { activeTree: p })
+      const span = p & -p
+      snap('climb', 6, `${label}: tree cell ${p} changes by ${delta}.`, {
+        activeTree: p,
+        why: `Cell ${p} stores the sum of the ${span} value${span === 1 ? '' : 's'} ending at position ${p}. Position ${p0} is inside that range, so the cell changes by ${delta}. Next we jump to ${p + span}.`,
+      })
     }
   }
   // Sums tree cells down from the 1-based position p0.
@@ -82,35 +88,56 @@ export function buildTrace({ nums, operations }) {
     let total = 0
     for (let p = p0; p > 0; p -= p & -p) {
       total += tree[p]
-      snap('prefix', 8, `${label}: add tree cell ${p}; running total ${total}.`, { activeTree: p, total })
+      const span = p & -p
+      snap('prefix', 8, `${label}: add tree cell ${p}; running total ${total}.`, {
+        activeTree: p,
+        total,
+        why: `Cell ${p} covers the ${span} value${span === 1 ? '' : 's'} ending at ${p}, so its stored sum ${tree[p]} joins the running total, now ${total}. Then we drop the lowest set bit and continue to ${p - span}.`,
+      })
     }
     return total
   }
 
-  snap('init', 3, `Copy the ${n} values and start with an all-zero tree.`)
+  snap('init', 3, 'Copy the values and start with an all-zero tree.', {
+    why: `We do this step and repeat it until every value is inserted and every operation is answered. First we copy the ${n} values and start with an all-zero tree, so nothing is counted yet.`,
+  })
   nums.forEach((value, index) => {
-    snap('build', 4, `Insert element ${index} (value ${value}) into the tree.`, { activeIndex: index })
+    snap('build', 4, `Insert element ${index} (value ${value}) into the tree.`, {
+      activeIndex: index,
+      why: `Element ${index} has value ${value}. We add it to every tree cell that covers position ${index + 1}, so later range sums can read it from a few cells.`,
+    })
     add(index + 1, value, `Build element ${index}`)
   })
 
   operations.forEach((op, index) => {
     opIndex = index
     if (op.type === 'update') {
-      const delta = op.value - values[op.index]
+      const oldValue = values[op.index]
+      const delta = op.value - oldValue
       values[op.index] = op.value
-      snap('update', 10, `Set element ${op.index} to ${op.value}; the tree needs a change of ${delta}.`, { activeIndex: op.index })
+      snap('update', 10, `Set element ${op.index} to ${op.value}; the tree needs a change of ${delta}.`, {
+        activeIndex: op.index,
+        why: `Element ${op.index} changes from ${oldValue} to ${op.value}. The tree only needs the difference ${delta}, so it adds that to the cells covering position ${op.index + 1}.`,
+        compare: { left: { label: 'New value', value: op.value }, right: { label: 'Old value', value: oldValue }, op: op.value !== oldValue ? '!=' : '==', verdict: op.value !== oldValue ? `Changed by ${delta}, so the tree is updated.` : 'Same value, so the change is zero.' },
+      })
       add(op.index + 1, delta, `Update element ${op.index}`)
     } else {
       const high = prefix(op.right + 1, `Prefix through ${op.right}`)
       const low = prefix(op.left, `Prefix through ${op.left - 1}`)
       const result = high - low
       results.push(result)
-      snap('query', 12, `sumRange(${op.left}, ${op.right}) = ${high} - ${low} = ${result}.`, { result, total: result })
+      snap('query', 12, `sumRange(${op.left}, ${op.right}) = ${high} - ${low} = ${result}.`, {
+        result,
+        total: result,
+        why: `The prefix through ${op.right} is ${high} and the prefix before ${op.left} is ${low}. Subtracting removes the unwanted left part, leaving ${result} for indexes ${op.left} to ${op.right}.`,
+      })
     }
   })
 
   opIndex = null
-  snap('done', 12, `All ${operations.length} operations are answered.`)
+  snap('done', 12, `All ${operations.length} operations are answered.`, {
+    why: `The loop stops here because every operation has been answered. The answers in order are ${JSON.stringify(results)}.`,
+  })
   return { input: { nums, operations }, result: [...results], frames }
 }
 
