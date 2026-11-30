@@ -34,23 +34,23 @@ export function buildTrace(digits) {
   function backtrack(i) {
     if (i === digits.length) {
       result.push(path.join(''))
-      push({ phase: 'record', i, activeDigit: null, activeChar: null, activeLine: 6, why: 'The path now has one letter per digit, so it is a complete combination to store.', compare: { left: { label: 'Path length', value: i }, right: { label: 'Digit count', value: digits.length }, op: '=', verdict: 'Every digit has contributed one letter.' }, message: `Complete: "${path.join('')}".` })
+      push({ phase: 'record', i, activeDigit: null, activeChar: null, activeLine: 6, why: `Path "${path.join('')}" has ${i} letters for ${digits.length} digits, so it is complete and stored.`, compare: { left: { label: 'Path length', value: i }, right: { label: 'Digit count', value: digits.length }, op: '=', verdict: 'Every digit has contributed one letter.' }, message: `Complete: "${path.join('')}".` })
       return
     }
     const digit = digits[i]
     for (const letter of KEYPAD[digit]) {
       path.push(letter)
-      push({ phase: 'choose', i, activeDigit: digit, activeChar: letter, activeLine: 8, why: 'Each digit maps to several letters, so each letter is tried in turn as a branch.',
+      push({ phase: 'choose', i, activeDigit: digit, activeChar: letter, activeLine: 8, why: `Digit '${digit}' at index ${i} offers '${letter}', so the path extends to ${i + 1} letter(s).`,
         message: `Digit '${digit}' → try '${letter}', path "${path.join('')}".` })
       backtrack(i + 1)
       path.pop()
-      push({ phase: 'unchoose', i, activeDigit: digit, activeChar: letter, activeLine: 10, why: 'After exploring one letter, it is removed so the next letter can be tried from the same prefix.',
+      push({ phase: 'unchoose', i, activeDigit: digit, activeChar: letter, activeLine: 10, why: `Letter '${letter}' is finished for digit ${i}, so the next letter for '${digit}' is tried.`,
         message: `Backtrack: remove '${letter}', path "${path.join('')}".` })
     }
   }
 
   backtrack(0)
-  push({ phase: 'done', i: digits.length, activeDigit: null, activeChar: null, activeLine: 12, why: 'Every branch has been explored, so the recorded combinations are final.', message: `Done. ${result.length} combinations.` })
+  push({ phase: 'done', i: digits.length, activeDigit: null, activeChar: null, activeLine: 12, why: `All ${digits.length} digits were explored, leaving ${result.length} recorded combination(s).`, message: `Done. ${result.length} combinations.` })
   return { input: digits, result: [...result], frames }
 }
 
