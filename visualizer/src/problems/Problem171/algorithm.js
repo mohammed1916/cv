@@ -23,7 +23,16 @@ export function parseInput(text) {
 export function buildTrace(title) {
   const frames = []
   let result = 0
+  // One plain reason per phase; compare is set only on the letter-value frames.
+  const WHY = {
+    start: 'The column number starts at zero, before any letter has been read.',
+    read: 'Each letter is a base-26 digit, so the title is read from left to right.',
+    value: "Each letter's alphabet position is its digit value, counting A as 1.",
+    update: 'Shifting the running result by 26 makes room for the new letter digit.',
+    done: 'All letters are read, so the running result is the column number.',
+  }
   const frame = (phase, activeLine, message, extra = {}) => frames.push({
+    why: WHY[phase], compare: null,
     phase, activeLine, message, title,
     index: null, letter: null, value: null, before: result, result, ...extra,
   })
@@ -33,7 +42,7 @@ export function buildTrace(title) {
     const letter = title[index]
     frame('read', 3, `Read letter ${index + 1} of ${title.length}: '${letter}'.`, { index, letter })
     const value = letter.charCodeAt(0) - 'A'.charCodeAt(0) + 1
-    frame('value', 4, `'${letter}' is position ${value} in the alphabet.`, { index, letter, value })
+    frame('value', 4, `'${letter}' is position ${value} in the alphabet.`, { index, letter, value, compare: { left: { label: 'letter code', value: letter.charCodeAt(0) }, right: { label: 'code of A', value: 'A'.charCodeAt(0) }, op: '>=', verdict: 'At or after A, so the position is at least 1.' } })
     const before = result
     result = result * 26 + value
     frame('update', 5, `${before} × 26 + ${value} = ${result}.`, { index, letter, value, before })

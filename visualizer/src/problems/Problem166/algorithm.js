@@ -41,51 +41,51 @@ export function buildTrace({ numerator, denominator }) {
   const seenList = []
   let text = ''
   let remainder = null
-  const base = () => ({ numerator, denominator, text, remainder, seen: seenList.map(entry => ({ ...entry })), digit: null, cycleStart: null, result: null })
+  const base = () => ({ numerator, denominator, text, remainder, seen: seenList.map(entry => ({ ...entry })), digit: null, cycleStart: null, result: null, why: '', compare: null })
   const push = fields => frames.push({ ...base(), ...fields })
 
-  push({ phase: 'init', activeLine: 1, message: `Divide ${numerator} by ${denominator}.` })
+  push({ phase: 'init', activeLine: 1, message: `Divide ${numerator} by ${denominator}.`, why: 'The answer depends on the sign and the remainder, so both inputs are read first.' })
   if (numerator === 0) {
-    push({ phase: 'done', activeLine: 2, result: '0', message: 'The numerator is 0, so the answer is "0".' })
+    push({ phase: 'done', activeLine: 2, result: '0', message: 'The numerator is 0, so the answer is "0".', why: 'Zero divided by anything is zero, so the answer is returned at once.', compare: { left: { label: 'Numerator', value: numerator }, right: { label: 'Zero', value: 0 }, op: '===', verdict: 'Zero, so the answer is "0".' } })
     return { input: { numerator, denominator }, result: '0', frames }
   }
 
   const negative = (numerator < 0) !== (denominator < 0)
-  push({ phase: 'sign', activeLine: 3, message: negative ? 'Exactly one input is negative: the result is negative.' : 'The result is not negative.' })
+  push({ phase: 'sign', activeLine: 3, message: negative ? 'Exactly one input is negative: the result is negative.' : 'The result is not negative.', why: 'A negative result needs exactly one negative input, so the signs are compared.' })
 
   const num = Math.abs(numerator)
   const den = Math.abs(denominator)
   text = (negative ? '-' : '') + String(Math.floor(num / den))
-  push({ phase: 'integer', activeLine: 5, message: `Integer part ${Math.floor(num / den)}, so far "${text}".` })
+  push({ phase: 'integer', activeLine: 5, message: `Integer part ${Math.floor(num / den)}, so far "${text}".`, why: 'The whole-number part is the quotient of the absolute values.' })
 
   remainder = num % den
   if (remainder === 0) {
-    push({ phase: 'done', activeLine: 7, result: text, message: `Remainder 0: the answer is exact, "${text}".` })
+    push({ phase: 'done', activeLine: 7, result: text, message: `Remainder 0: the answer is exact, "${text}".`, why: 'No remainder is left, so the division is exact and needs no fraction digits.', compare: { left: { label: 'Remainder', value: 0 }, right: { label: 'Zero', value: 0 }, op: '===', verdict: 'Zero, so the answer is exact.' } })
     return { input: { numerator, denominator }, result: text, frames }
   }
 
   text += '.'
-  push({ phase: 'dot', activeLine: 8, message: `Remainder ${remainder}: start the fraction after the dot.` })
+  push({ phase: 'dot', activeLine: 8, message: `Remainder ${remainder}: start the fraction after the dot.`, why: 'A nonzero remainder means the fraction has digits, so a dot is added.', compare: { left: { label: 'Remainder', value: remainder }, right: { label: 'Zero', value: 0 }, op: '!==', verdict: 'Nonzero, so the fraction continues.' } })
 
   while (remainder !== 0) {
     const repeatAt = seenList.find(entry => entry.remainder === remainder)
     if (repeatAt) {
       const cycleStart = repeatAt.position
       text = `${text.slice(0, cycleStart)}(${text.slice(cycleStart)})`
-      push({ phase: 'cycle', activeLine: 12, remainder, cycleStart, message: `Remainder ${remainder} was seen before: wrap the repeating digits in parentheses.` })
-      push({ phase: 'done', activeLine: 12, remainder, cycleStart, result: text, message: `Done: "${text}".` })
+      push({ phase: 'cycle', activeLine: 12, remainder, cycleStart, message: `Remainder ${remainder} was seen before: wrap the repeating digits in parentheses.`, why: 'A repeated remainder means the digits from its first position repeat forever.' })
+      push({ phase: 'done', activeLine: 12, remainder, cycleStart, result: text, message: `Done: "${text}".`, why: 'The repeating part is wrapped, so the decimal string is complete.' })
       return { input: { numerator, denominator }, result: text, frames }
     }
     const position = text.length
     seenList.push({ remainder, position })
-    push({ phase: 'record', activeLine: 13, remainder, message: `Remainder ${remainder} is new: its next digit goes at position ${position}.` })
+    push({ phase: 'record', activeLine: 13, remainder, message: `Remainder ${remainder} is new: its next digit goes at position ${position}.`, why: 'Remembering each new remainder lets us spot a repeat later.' })
     remainder *= 10
     const digit = Math.floor(remainder / den)
     text += String(digit)
     remainder %= den
-    push({ phase: 'digit', activeLine: 15, remainder, digit, message: `Multiply by 10: digit ${digit}, remainder ${remainder}.` })
+    push({ phase: 'digit', activeLine: 15, remainder, digit, message: `Multiply by 10: digit ${digit}, remainder ${remainder}.`, why: 'Multiplying by 10 and dividing gives the next digit and a new remainder.', compare: { left: { label: 'Remainder', value: remainder }, right: { label: 'Divisor', value: den }, op: '<', verdict: 'The remainder is always below the divisor.' } })
   }
-  push({ phase: 'done', activeLine: 17, result: text, message: `Remainder 0: the answer is "${text}".` })
+  push({ phase: 'done', activeLine: 17, result: text, message: `Remainder 0: the answer is "${text}".`, why: 'The remainder reached 0, so the expansion terminates here.' })
   return { input: { numerator, denominator }, result: text, frames }
 }
 
