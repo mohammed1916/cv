@@ -30,35 +30,54 @@ export function buildTrace(s) {
   const n = combined.length
   const fail = new Array(n).fill(0)
   const frames = []
-  const push = fields => frames.push({ s, reversed, combined, sepIndex: s.length, fail: [...fail], ...fields })
+  const push = fields => frames.push({ s, reversed, combined, sepIndex: s.length, fail: [...fail], why: '', compare: null, ...fields })
 
-  push({ phase: 'init', i: -1, k: 0, activeLine: 2, message: `combined = s + "#" + reverse(s) = "${combined}".` })
-  push({ phase: 'init', i: -1, k: 0, activeLine: 3, message: 'The failure table starts as zeros and k = 0.' })
+  push({ phase: 'init', i: -1, k: 0, activeLine: 2,
+    why: 'We do this step and repeat it until i reaches the last index of combined. First we build combined, so the string and its reverse sit in one row for the border search.',
+    message: `combined = s + "#" + reverse(s) = "${combined}".` })
+  push({ phase: 'init', i: -1, k: 0, activeLine: 3,
+    why: `fail has ${n} zeros, one for each position of combined. k = 0 means no border has been found yet.`,
+    message: 'The failure table starts as zeros and k = 0.' })
 
   let k = 0
   for (let i = 1; i < n; i++) {
-    push({ phase: 'scan', i, k, activeLine: 4, message: `Scan i = ${i} ('${combined[i]}') with k = ${k}.` })
+    push({ phase: 'scan', i, k, activeLine: 4,
+      why: `Position i = ${i} holds '${combined[i]}', and the longest border so far has length k = ${k}. We try to extend that border with this character.`,
+      message: `Scan i = ${i} ('${combined[i]}') with k = ${k}.` })
     while (k > 0 && combined[i] !== combined[k]) {
       const previous = k
       k = fail[k - 1]
       push({ phase: 'fallback', i, k, activeLine: 6,
+        why: `'${combined[i]}' does not continue the border of length ${previous}, so that border cannot grow here. The next shorter border is fail[${previous - 1}] = ${k}.`,
+        compare: { left: { label: `combined[${i}]`, value: combined[i] }, right: { label: `combined[${previous}]`, value: combined[previous] }, op: '≠',
+          verdict: k > 0 ? `Still different at k = ${k}, so the loop falls back again.` : 'k is now 0, so the loop has no shorter border to try.' },
         message: `'${combined[i]}' ≠ '${combined[previous]}', so fall back from k = ${previous} to k = ${k}.` })
     }
     if (combined[i] === combined[k]) {
       k += 1
-      push({ phase: 'match', i, k, activeLine: 7, message: `'${combined[i]}' matches combined[${k - 1}], so k = ${k}.` })
+      push({ phase: 'match', i, k, activeLine: 7,
+        why: `The current border continues with '${combined[i]}', so it grows by one. The longest border ending at i is now length ${k}.`,
+        compare: { left: { label: `combined[${i}]`, value: combined[i] }, right: { label: `combined[${k - 1}]`, value: combined[k - 1] }, op: '=', verdict: `Equal, so the border grows to ${k}.` },
+        message: `'${combined[i]}' matches combined[${k - 1}], so k = ${k}.` })
     } else {
-      push({ phase: 'mismatch', i, k, activeLine: 7, message: `'${combined[i]}' does not match combined[${k}] and k is 0, so k stays 0.` })
+      push({ phase: 'mismatch', i, k, activeLine: 7,
+        why: `The loop stops with k = 0 because no border can be extended here. '${combined[i]}' differs from combined[0] = '${combined[0]}', so no border ends at i.`,
+        compare: { left: { label: `combined[${i}]`, value: combined[i] }, right: { label: 'combined[0]', value: combined[0] }, op: '≠', verdict: 'Different, so k stays 0.' },
+        message: `'${combined[i]}' does not match combined[${k}] and k is 0, so k stays 0.` })
     }
     fail[i] = k
-    push({ phase: 'store', i, k, activeLine: 8, message: `fail[${i}] = ${k}.` })
+    push({ phase: 'store', i, k, activeLine: 8,
+      why: `fail[${i}] = ${k} records the longest border that ends at position ${i}. Later positions reuse this value when they fall back.`,
+      message: `fail[${i}] = ${k}.` })
   }
 
   const prefixLen = k
   const result = s.slice(prefixLen).split('').reverse().join('') + s
   push({ phase: 'done', i: n - 1, k, prefixLen, result, activeLine: 9,
+    why: `The loop stops here because i has reached the last index ${n - 1} of combined. k = ${prefixLen} is the longest palindromic prefix of s.`,
     message: `Longest palindromic prefix of s has length ${prefixLen}.` })
   push({ phase: 'done', i: n - 1, k, prefixLen, result, activeLine: 10,
+    why: `The characters after that prefix, "${s.slice(prefixLen)}", are missing from the front. Their reverse goes in front of s, so the whole string becomes a palindrome.`,
     message: `Prepend reverse("${s.slice(prefixLen)}") to get "${result}".` })
   return { input: s, result, frames }
 }
