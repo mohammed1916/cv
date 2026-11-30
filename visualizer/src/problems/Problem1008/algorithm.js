@@ -37,14 +37,17 @@ export function buildTrace(input) {
   let index = 0
   let count = 0
   let root = null
-  frames.push({ phase: 'start', activeLine: L('set index to 0'), pythonLine: P('index = 0'), cursor: 0, consumed: 0, node: null, low: null, high: null, tree: null, message: 'The first preorder value is the root. Each later value goes left or right of its ancestors, inside the bounds they leave.' })
+  frames.push({ phase: 'start', activeLine: L('set index to 0'), pythonLine: P('index = 0'), cursor: 0, consumed: 0, node: null, low: null, high: null, tree: null, why: 'Start with an empty tree and read preorder from its first value.', compare: null, message: 'The first preorder value is the root. Each later value goes left or right of its ancestors, inside the bounds they leave.' })
   const build = (low, high, parent, side) => {
     const cursor = index < preorder.length ? index : -1
     if (cursor === -1 || !(low < preorder[index] && preorder[index] < high)) {
       const message = cursor === -1
         ? 'No values are left, so this subtree is empty.'
         : `${preorder[index]} is outside (${show(low)}, ${show(high)}), so this subtree is empty.`
-      frames.push({ phase: 'skip', activeLine: L('return nothing'), pythonLine: P('return None'), cursor, consumed: index, node: null, low: show(low), high: show(high), tree: snapshot(root), message })
+      const compare = cursor === -1 ? null : preorder[index] <= low
+        ? { left: { label: 'Value', value: preorder[index] }, right: { label: 'Lower bound', value: show(low) }, op: '>', verdict: 'Not above the lower bound, so it cannot start this subtree.' }
+        : { left: { label: 'Value', value: preorder[index] }, right: { label: 'Upper bound', value: show(high) }, op: '<', verdict: 'Not below the upper bound, so it cannot start this subtree.' }
+      frames.push({ phase: 'skip', activeLine: L('return nothing'), pythonLine: P('return None'), cursor, consumed: index, node: null, low: show(low), high: show(high), tree: snapshot(root), why: 'A subtree whose value fails its bounds is empty, so the search returns nothing here.', compare, message })
       return null
     }
     const value = preorder[index]
@@ -53,14 +56,14 @@ export function buildTrace(input) {
     const node = { id: count++, value, left: null, right: null }
     if (parent) parent[side] = node
     else root = node
-    frames.push({ phase: 'place', activeLine: L('create node holding value'), pythonLine: P('node = TreeNode(value)'), cursor: cursorValue, consumed: index, node: node.id, low: show(low), high: show(high), tree: snapshot(root), message: `Place ${value}. Its subtree must stay between ${show(low)} and ${show(high)}.` })
+    frames.push({ phase: 'place', activeLine: L('create node holding value'), pythonLine: P('node = TreeNode(value)'), cursor: cursorValue, consumed: index, node: node.id, low: show(low), high: show(high), tree: snapshot(root), why: 'The value fits between its bounds, so it becomes the next node and its children are built next.', compare: { left: { label: 'Value', value }, right: { label: 'Lower bound', value: show(low) }, op: '>', verdict: 'Above the lower bound, and below the upper bound, so it is placed here.' }, message: `Place ${value}. Its subtree must stay between ${show(low)} and ${show(high)}.` })
     build(low, value, node, 'left')
     build(value, high, node, 'right')
     return node
   }
   build(-Infinity, Infinity, null, null)
   const result = levelOrder(root)
-  frames.push({ phase: 'done', activeLine: L('return the tree in level order'), pythonLine: P('return level_order(root)'), cursor: -1, consumed: preorder.length, node: null, low: null, high: null, tree: snapshot(root), message: `The tree is complete. Level order: [${result.map(v => (v === null ? 'null' : v)).join(', ')}].` })
+  frames.push({ phase: 'done', activeLine: L('return the tree in level order'), pythonLine: P('return level_order(root)'), cursor: -1, consumed: preorder.length, node: null, low: null, high: null, tree: snapshot(root), why: 'Every preorder value has been placed, so the finished tree is serialized in level order.', compare: null, message: `The tree is complete. Level order: [${result.map(v => (v === null ? 'null' : v)).join(', ')}].` })
   return { input, result, frames }
 }
 
