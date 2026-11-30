@@ -36,32 +36,32 @@ export function buildTrace({ a, b }) {
   push({ phase: 'init', activeLine: 2, why: 'Addition starts from the least significant bits, so both pointers begin at the right ends.', message: `Start at the last bits: i = ${i}, j = ${j}, carry = 0.` })
 
   while (i >= 0 || j >= 0 || carry === 1) {
-    push({ phase: 'check_loop', activeLine: 3, why: 'Work continues while either string has bits left or a carry is still pending.',
+    push({ phase: 'check_loop', activeLine: 3, why: `i = ${i} and j = ${j} show whether a string still has bits to read, and carry = ${carry} shows whether a leftover carry must still be written.`,
       compare: { left: { label: 'Pointer i', value: i }, right: { label: 'Start', value: -1 }, op: '>=', verdict: i >= 0 ? 'i is inside a, so keep adding columns.' : 'Past the start of a; other conditions decide.' },
       message:`Loop test: i = ${i} or j = ${j} is inside a string, or carry = ${carry}.` })
     const bitA = i >= 0 ? Number(a[i]) : 0
     const bitB = j >= 0 ? Number(b[j]) : 0
     push({ phase: 'get_vals', activeLine: 4, bitA, bitB,
-      why: 'A missing bit past the start of a string counts as 0, so shorter strings still line up.',
+      why: i >= 0 && j >= 0 ? `Both pointers are inside their strings, so bits ${bitA} and ${bitB} are read directly.` : `At least one pointer is past the start (i = ${i}, j = ${j}), so that missing bit counts as 0 and the shorter string still lines up.`,
       message: `Read a[${i}] = ${bitA} and b[${j}] = ${bitB} (0 when past the start).` })
     const total = bitA + bitB + carry
     push({ phase: 'sum', activeLine: 5, bitA, bitB, total,
-      why: 'Column addition includes the carry from the column to the right.',
+      why: `The carry of ${carry} from the column to the right is added to ${bitA} + ${bitB}, giving ${total}.`,
       message: `${bitA} + ${bitB} + carry ${carry} = ${total}.` })
     bits = [...bits, String(total % 2)]
-    push({ phase: 'append', activeLine: 6, bitA, bitB, total, why: 'The low bit of the column sum is the digit that belongs in this position.', message: `Emit ${total % 2} as the low bit of this column.` })
+    push({ phase: 'append', activeLine: 6, bitA, bitB, total, why: `${total} mod 2 = ${total % 2}, so this position's digit is ${total % 2}.`, message: `Emit ${total % 2} as the low bit of this column.` })
     carry = Math.floor(total / 2)
     push({ phase: 'append', activeLine: 7, bitA, bitB, total,
-      why: 'A column sum of 2 or 3 leaves a carry of 1 for the next column to the left.',
+      why: `${total} div 2 = ${carry}, so ${carry === 1 ? 'a carry of 1 moves to the column on the left' : 'no carry moves to the column on the left'}.`,
       compare: { left: { label: 'Column total', value: total }, right: { label: 'Base', value: 2 }, op: '>=', verdict: total >= 2 ? 'At least 2, so a carry of 1 moves left.' : 'Under 2, so the carry is 0.' },
       message: `The new carry is ${carry}.` })
     i -= 1
     j -= 1
-    push({ phase: 'advance', activeLine: 8, why: 'Each column is done, so both pointers move one position toward the front.', message: `Move left: i = ${i}, j = ${j}.` })
+    push({ phase: 'advance', activeLine: 8, why: `This column is finished, so both pointers step left to i = ${i} and j = ${j} for the next column.`, message: `Move left: i = ${i}, j = ${j}.` })
   }
 
   const result = text()
-  push({ phase: 'done', activeLine: 9, done: true, result, why: 'Bits were emitted least significant first, so reversing them gives the answer.', message: `Done: the sum is "${result}".` })
+  push({ phase: 'done', activeLine: 9, done: true, result, why: `Bits were emitted least significant first, so reading them backwards gives "${result}".`, message: `Done: the sum is "${result}".` })
   return { input: { a, b }, result, frames }
 }
 
