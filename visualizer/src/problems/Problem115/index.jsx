@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/distinct-subsequences.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ s: example.s, t: example.t }) })),
   complexity: 'Time is O(m × n) for source length m and target length n. Space is O(m × n) for the table; a single rolling row reduces it to O(n).',
   question: 'Count the ways to delete some characters of string s, keeping the rest in order, so that the remaining text equals string t.',
+  intuition: 'We fill each cell of the table and repeat it until every prefix pair is counted, then read the bottom-right cell.',
   approaches: [
     { name: 'Two-dimensional DP over prefixes', intuition: 'dp[i][j] counts ways to build t[0..j) from s[0..i). Skipping s[i-1] keeps the row above; when the characters match, using s[i-1] adds dp[i-1][j-1] more ways.', time: 'O(m × n)', space: 'O(m × n)' },
   ],
 }
 
 function DistinctSubsequencesVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SubsequenceTableScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SubsequenceTableScene run={run} step={step} />} />
 }
 
 export default withProblemStory(DistinctSubsequencesVisualizer, storyGuide);

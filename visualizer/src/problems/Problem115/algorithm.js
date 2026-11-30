@@ -31,27 +31,29 @@ export function buildTrace(input) {
   const snap = (phase, activeLine, message, extra = {}) =>
     frames.push({ phase, activeLine, message, table: dp.map(row => [...row]), compare: null, why: null, ...extra })
 
-  snap('init', 2, `Make a table with ${m + 1} rows and ${n + 1} columns, all zero.`, { why: 'Every prefix pair needs a count, so a table holds all of them.' })
+  snap('init', 2, `Make a table with ${m + 1} rows and ${n + 1} columns, all zero.`, { why: `Each of the ${m + 1} prefixes of s needs a count against each of the ${n + 1} prefixes of t, so the ${m + 1} by ${n + 1} table keeps all of them.` })
   for (let i = 0; i <= m; i++) dp[i][0] = 1
-  snap('base', 3, 'The empty target has exactly one way to form, so column 0 is 1 in every row.', { why: 'An empty target is always formed by choosing nothing, which is one way.' })
+  snap('base', 3, 'The empty target has exactly one way to form, so column 0 is 1 in every row.', { why: `The empty target is spelled by choosing nothing from s, which is one way, so dp[i][0] = 1 for all i from 0 to ${m}.` })
   for (let i = 1; i <= m; i++) {
     for (let j = 1; j <= n; j++) {
       const cell = { i, j }
-      snap('visit', 5, `Fill cell (${i}, ${j}): the first ${i} source character(s) against the first ${j} target character(s).`, { cell, why: 'Each cell asks how many ways the first i source characters spell the first j target characters.' })
+      snap('visit', 5, `Fill cell (${i}, ${j}): the first ${i} source character(s) against the first ${j} target character(s).`, { cell, why: `dp[${i}][${j}] asks how many ways the first ${i} characters of s spell the first ${j} characters of t.` })
       dp[i][j] = dp[i - 1][j]
-      snap('skip', 6, `Skip s[${i - 1}] = '${s[i - 1]}': keep ${dp[i][j]} from the row above.`, { cell, why: 'Any way without s[i-1] was already counted in the row above.' })
+      snap('skip', 6, `Skip s[${i - 1}] = '${s[i - 1]}': keep ${dp[i][j]} from the row above.`, { cell, why: `Dropping s[${i - 1}] leaves the first ${i - 1} characters of s, so the ${dp[i][j]} ways already in dp[${i - 1}][${j}] carry over unchanged.` })
       const matches = s[i - 1] === t[j - 1]
       snap('compare', 7, matches
         ? `s[${i - 1}] = '${s[i - 1]}' equals t[${j - 1}], so this source character can finish the target prefix.`
-        : `s[${i - 1}] = '${s[i - 1]}' differs from t[${j - 1}] = '${t[j - 1]}', so nothing is added.`, { cell, matches, why: 'Equal characters let the source character finish a target prefix.', compare: { left: { label: `s[${i - 1}]`, value: s[i - 1] }, right: { label: `t[${j - 1}]`, value: t[j - 1] }, op: matches ? '=' : '≠', verdict: matches ? 'They match, so the diagonal is added.' : 'They differ, so nothing is added.' } })
+        : `s[${i - 1}] = '${s[i - 1]}' differs from t[${j - 1}] = '${t[j - 1]}', so nothing is added.`, { cell, matches, why: matches
+        ? `s[${i - 1}] and t[${j - 1}] are both '${s[i - 1]}', so s[${i - 1}] can be the character that finishes t[0..${j}).`
+        : `s[${i - 1}] = '${s[i - 1]}' cannot finish t[0..${j}) here, because t[${j - 1}] = '${t[j - 1]}' is different.`, compare: { left: { label: `s[${i - 1}]`, value: s[i - 1] }, right: { label: `t[${j - 1}]`, value: t[j - 1] }, op: matches ? '=' : '≠', verdict: matches ? 'They match, so the diagonal is added.' : 'They differ, so nothing is added.' } })
       if (matches) {
         dp[i][j] += dp[i - 1][j - 1]
-        snap('match', 7, `Add dp[${i - 1}][${j - 1}] = ${dp[i - 1][j - 1]}: the cell becomes ${dp[i][j]}.`, { cell, matches, pythonLine: 10, why: 'The ways that used s[i-1] for t[j-1] come from the diagonal cell and are added.' })
+        snap('match', 7, `Add dp[${i - 1}][${j - 1}] = ${dp[i - 1][j - 1]}: the cell becomes ${dp[i][j]}.`, { cell, matches, pythonLine: 10, why: `Using s[${i - 1}] for t[${j - 1}] means the first ${j - 1} characters of t must come from the first ${i - 1} of s, which is dp[${i - 1}][${j - 1}] = ${dp[i - 1][j - 1]} ways.` })
       }
     }
   }
   const result = dp[m][n]
-  snap('done', 8, `${result} distinct choice(s) of positions in s spell t.`, { why: 'The bottom-right cell has counted every choice of positions that spells t.' })
+  snap('done', 8, `${result} distinct choice(s) of positions in s spell t.`, { why: `The loop stops here because i has reached ${m} and j has reached ${n}, so dp[${m}][${n}] = ${result} holds the whole count.` })
   return { input, result, frames }
 }
 
