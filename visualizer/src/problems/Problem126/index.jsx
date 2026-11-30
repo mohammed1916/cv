@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/word-ladder-ii.js';
@@ -18,6 +18,7 @@ const definition = {
     label: example.label,
     input: JSON.stringify({ beginWord: example.beginWord, endWord: example.endWord, wordList: example.wordList }),
   })),
+  intuition: 'We expand one layer of words at a time and repeat until endWord shows up in a layer or no new words are left.',
   complexity: 'Let L be the word length and N the number of words. Building the layers costs O(N × L × 26) in this formulation. The number of returned sequences can grow exponentially, so the output size can dominate.',
   question: 'Given a begin word, an end word and a word list of equal-length lowercase words, return every shortest sequence of words where each step changes exactly one letter and every word after the begin word is in the list.',
   approaches: [
@@ -26,7 +27,7 @@ const definition = {
 }
 
 function WordLadderVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <WordLadderScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <WordLadderScene run={run} step={step} />} />
 }
 
 export default withProblemStory(WordLadderVisualizer, storyGuide);

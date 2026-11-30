@@ -55,29 +55,23 @@ export function buildTrace({ beginWord, endWord, wordList }) {
   const dist = new Map([[beginWord, 0]])
   const parents = new Map()
   const snapshotDist = () => Object.fromEntries(dist)
-  const WHY = {
-    start: 'Checking the target first avoids a search that could never end there.',
-    expand: 'Each word tries every one-letter change, so only words one letter away are candidates.',
-    layer: 'Finishing a whole layer keeps every shortest route at the same distance.',
-    trace: 'Walking parent links backward rebuilds each shortest route from the end.',
-    done: 'All shortest routes are collected, so they are returned in sorted order.',
-  }
-  const compareFor = frame => {
-    if (frame.phase === 'start') return { left: { label: 'endWord in word list', value: dict.has(endWord) }, right: { label: 'Required', value: true }, op: '===', verdict: dict.has(endWord) ? 'It is listed, so a sequence may end there.' : 'It is not listed, so no sequence can end there.' }
-    return null
-  }
-  const push = fields => frames.push({ layers: layers.map(layer => [...layer]), dist: snapshotDist(), paths: [], path: [], ...fields, why: WHY[fields.phase], compare: null })
+  const push = fields => frames.push({ layers: layers.map(layer => [...layer]), dist: snapshotDist(), paths: [], path: [], ...fields, why: fields.why, compare: fields.compare ?? null })
 
+  const endListed = dict.has(endWord)
   push({
     phase: 'start', activeLine: 2, layer: [beginWord], depth: 0, focus: null, neighbours: [], discovered: [], from: null, to: null,
-    message: dict.has(endWord)
+    why: endListed
+      ? `${endWord} is in the list, so a route can end there. Only list words can sit between ${beginWord} and ${endWord}.`
+      : `${endWord} is not in the list, so no step can reach it. The search will end with an empty answer.`,
+    compare: { left: { label: 'endWord in word list', value: endListed }, right: { label: 'Required', value: true }, op: '=', verdict: endListed ? 'It is listed, so a sequence may end there.' : 'It is not listed, so no sequence can end there.' },
+    message: endListed
       ? `Begin at ${beginWord} and aim for ${endWord}. Only list words can be intermediate steps.`
       : `${endWord} is not in the list, so no sequence can end there.`,
   })
-  frames[frames.length - 1].compare = compareFor(frames[frames.length - 1])
 
-  if (!dict.has(endWord)) {
+  if (!endListed) {
     push({ phase: 'done', activeLine: 3, layer: [], depth: 0, focus: null, neighbours: [], discovered: [], from: null, to: null,
+      why: `The loop never starts because ${endWord} is missing from the list. The answer is an empty list.`,
       message: `${endWord} is not in the word list. The answer is an empty list.` })
     return { input: { beginWord, endWord, wordList }, result: [], frames }
   }
@@ -100,15 +94,23 @@ export function buildTrace({ beginWord, endWord, wordList }) {
       }
       push({
         phase: 'expand', activeLine: 8, layer: [...layer], depth, focus: word, neighbours, discovered, from: word, to: null,
+        why: neighbours.length
+          ? `Each one-letter change of ${word} is checked against the list. ${discovered.length ? `Unseen ones (${discovered.join(', ')}) enter distance ${depth + 1}.` : `None are unseen, so nothing new joins distance ${depth + 1}.`} Any neighbour already at distance ${depth + 1} keeps ${word} as a parent.`
+          : `${word} has no list word one letter away, so it adds no links and no new words.`,
         message: `${word} is at distance ${depth}. Dictionary neighbours: ${neighbours.length ? neighbours.join(', ') : 'none'}. ${discovered.length ? `New at distance ${depth + 1}: ${discovered.join(', ')}.` : 'Nothing new.'}`,
       })
     }
     layer = next
     depth++
     layers.push([...layer])
+    const reached = dist.has(endWord)
     push({
       phase: 'layer', activeLine: 11, layer: [...layer], depth, focus: null, neighbours: [], discovered: [], from: null, to: null,
-      message: dist.has(endWord)
+      why: reached
+        ? `The loop stops here because ${endWord} now has a distance, so every longer route is longer than the shortest. All parent links into layer ${depth} are recorded.`
+        : `Layer ${depth} is finished with ${layer.length} new word${layer.length === 1 ? '' : 's'}. ${endWord} is not reached yet, so the loop repeats from this layer.`,
+      compare: { left: { label: 'endWord in dist', value: reached }, right: { label: 'Required to stop', value: true }, op: '=', verdict: reached ? 'It is, so the loop stops.' : 'It is not, so the loop repeats.' },
+      message: reached
         ? `Layer ${depth} contains ${endWord}. Stop expanding; every parent link into it is recorded.`
         : `Layer ${depth} is complete with ${layer.length} new word${layer.length === 1 ? '' : 's'}.`,
     })
@@ -121,12 +123,17 @@ export function buildTrace({ beginWord, endWord, wordList }) {
       if (word === beginWord) {
         paths.push(path)
         push({ phase: 'trace', activeLine: 13, layer: [], depth, focus: null, neighbours: [], discovered: [], path, from: word, to: null,
-          paths: paths.map(p => [...p]), message: `Reached ${beginWord}. Sequence found: ${path.join(' → ')}.` })
+          paths: paths.map(p => [...p]),
+          why: `The walk stops here because ${word} is ${beginWord}, the start. This backtrack completes one shortest sequence.`,
+          compare: { left: { label: 'Current word', value: word }, right: { label: 'beginWord', value: beginWord }, op: '=', verdict: 'They match, so this walk is complete.' },
+          message: `Reached ${beginWord}. Sequence found: ${path.join(' → ')}.` })
         return
       }
       for (const prev of parents.get(word)) {
         push({ phase: 'trace', activeLine: 13, layer: [], depth, focus: null, neighbours: [], discovered: [], path, from: word, to: prev,
-          paths: paths.map(p => [...p]), message: `Step back from ${word} to its parent ${prev}, one step closer to ${beginWord}.` })
+          paths: paths.map(p => [...p]),
+          why: `${word} sits at distance ${dist.get(word)}, and ${prev} is one of its parents at distance ${dist.get(prev)}. Backtracking to ${prev} moves one step closer to ${beginWord}.`,
+          message: `Step back from ${word} to its parent ${prev}, one step closer to ${beginWord}.` })
         walk(prev, path)
       }
     }
@@ -140,6 +147,9 @@ export function buildTrace({ beginWord, endWord, wordList }) {
   push({
     phase: 'done', activeLine: 14, layer: [], depth, focus: null, neighbours: [], discovered: [], from: null, to: null,
     paths: result.map(p => [...p]),
+    why: result.length
+      ? `All backtracks are finished, so every shortest route is collected. They are sorted so the answer has one fixed order.`
+      : `The loop stopped with no new words left, so ${endWord} cannot be reached and the answer is empty.`,
     message: result.length
       ? `${result.length} shortest sequence${result.length === 1 ? '' : 's'} found, each with ${result[0].length} words.`
       : `${endWord} cannot be reached from ${beginWord}, so the answer is empty.`,
