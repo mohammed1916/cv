@@ -221,7 +221,24 @@ export function buildStock2Story(input) {
 }
 
 const MAX_PRICES = 60
-const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "" }))
+// Spoken reason for each phase of the greedy trace.
+const WHY = {
+  init: "Profit starts at zero, so every rise found later adds to a running total.",
+  compare: "A rise from one day to the next can be captured, so each adjacent pair is compared.",
+  update: "Buying the day before and selling the day after captures the rise as profit.",
+  done: "Every adjacent pair has been checked, so the accumulated profit is final.",
+}
+const withMessages = frames => frames.map(frame => {
+  const compare = frame.phase === "compare" && frame.currentPrice !== null && frame.prevPrice !== null
+    ? {
+        left: { label: "Today's price", value: frame.currentPrice },
+        right: { label: "Yesterday's price", value: frame.prevPrice },
+        op: frame.currentPrice > frame.prevPrice ? ">" : "<=",
+        verdict: frame.currentPrice > frame.prevPrice ? "Higher, so the rise is captured." : "Not higher, so nothing is captured.",
+      }
+    : null
+  return { ...frame, message: frame.message ?? frame.explanation ?? "", why: WHY[frame.phase] ?? null, compare }
+})
 
 // Accepts {"prices": [...]} JSON (the registry values shape) and returns validated prices.
 export function parseInput(text) {
