@@ -30,22 +30,27 @@ export function buildTrace(file) {
   const verdicts = []
   const printed = []
   const push = fields => frames.push({ ...fields, verdicts: [...verdicts], printed: [...printed] })
+  const plural = n => `${n} line${n === 1 ? '' : 's'}`
 
   push({ phase: 'init', index: null, current: null, currentOk: null, activeLine: 1,
+    why: lines.length === 0 ? 'We do this step and repeat it until the file has no lines left. The file is empty, so the loop has nothing to visit.'
+      : `We do this step and repeat it until the file has no lines left. The file has ${plural(lines.length)}, so the loop starts at line 1.`,
     message: lines.length === 0 ? 'The file is empty, so nothing can print.' : `Read ${lines.length} line${lines.length === 1 ? '' : 's'} from the top.` })
 
   lines.forEach((text, index) => {
     const ok = isPhoneNumber(text)
     push({ phase: 'check', index, current: text, currentOk: ok, activeLine: 2,
+      why: `Line ${index + 1} is "${text}". ${ok ? 'It has one of the two accepted forms, so the test is true.' : 'It has neither accepted form, so the test is false and the line is skipped.'}`,
       message: `Line ${index + 1} "${text}" ${ok ? 'matches a phone-number shape.' : 'does not match, so it is skipped.'}` })
     verdicts.push({ text, ok })
     if (ok) {
       printed.push(text)
-      push({ phase: 'print', index, current: text, currentOk: true, activeLine: 3, message: `Print "${text}".` })
+      push({ phase: 'print', index, current: text, currentOk: true, activeLine: 3, why: `The test for "${text}" was true, so this line is printed in file order.`, message: `Print "${text}".` })
     }
   })
 
   push({ phase: 'done', index: null, current: null, currentOk: null, activeLine: 4,
+    why: `The loop stops here because all ${plural(lines.length)} have been checked. ${printed.length} of them ${printed.length === 1 ? 'was' : 'were'} printed.`,
     message: `Done. ${printed.length} of ${lines.length} line${lines.length === 1 ? '' : 's'} printed.` })
   return { input: file, result: [...printed], frames }
 }

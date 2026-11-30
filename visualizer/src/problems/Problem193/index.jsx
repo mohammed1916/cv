@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/valid-phone-numbers.js';
@@ -15,6 +15,7 @@ const definition = {
   build: text => assertWorkspaceRun(algorithm, buildTrace(text)),
   inputLabel: 'File contents (one line per row)',
   examples: authoredExamples.map(example => ({ label: example.label, input: example.input.join('\n') })),
+  intuition: 'We check each line and repeat until the file has no lines left.',
   complexity: 'Time is O(total characters) because each line is checked once. Extra space is O(output).',
   question: 'Given a text file with one entry per line, print only the lines that are phone numbers in the two accepted shapes, in file order.',
   approaches: [
@@ -23,7 +24,7 @@ const definition = {
 };
 
 function ValidPhoneNumbersVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ValidPhoneNumbersScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ValidPhoneNumbersScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(ValidPhoneNumbersVisualizer, storyGuide);
