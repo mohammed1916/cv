@@ -63,19 +63,37 @@ export function buildTrace(input) {
 
   input.employees.forEach((outer, i) => {
     statuses[i] = 'checking'
+    const idea = i === 0 ? 'We do this step and repeat it until every employee has been checked. ' : ''
     snapshot({ phase: 'scan', current: i, probe: -1, groupMax: null, activeLine: 6,
+      why: `${idea}Employee ${i + 1} of ${input.employees.length} is ${outer.name}, in department ${outer.departmentId} with salary ${outer.salary}. Its salary will be compared with its own department's maximum.`,
+      compare: null,
       message: `Outer row: ${outer.name} in department ${outer.departmentId} with salary ${outer.salary}.` })
 
     let groupMax = null
     input.employees.forEach((member, j) => {
       if (member.departmentId !== outer.departmentId) return
+      const before = groupMax
       groupMax = groupMax === null ? member.salary : Math.max(groupMax, member.salary)
       snapshot({ phase: 'subquery', current: i, probe: j, groupMax, activeLine: 10,
+        why: before === null
+          ? `The subquery starts the department ${outer.departmentId} scan with ${member.name}, whose salary ${member.salary} becomes the first running max.`
+          : `${member.name} also works in department ${outer.departmentId}, so the subquery reads the salary ${member.salary}. The running max is kept as the larger of the two.`,
+        compare: before === null ? null : {
+          left: { label: `${member.name} salary`, value: member.salary },
+          right: { label: 'Running max before', value: before },
+          op: member.salary > before ? '>' : '<=',
+          verdict: member.salary > before ? `Larger, so the running max becomes ${member.salary}.` : `Not larger, so the running max stays ${before}.`,
+        },
         message: `MAX over department ${outer.departmentId}: scanned ${member.name} (${member.salary}), running max ${groupMax}.` })
     })
 
     const keep = outer.salary === groupMax
     snapshot({ phase: 'where', current: i, probe: -1, groupMax, activeLine: 9,
+      why: keep
+        ? `The subquery finished with department maximum ${groupMax}. ${outer.name} earns ${outer.salary}, which equals it, so this row passes the WHERE filter.`
+        : `The subquery finished with department maximum ${groupMax}. ${outer.name} earns ${outer.salary}, which is not equal, so the WHERE filter rejects this row. The loop stops work on ${outer.name} here and moves to the next employee.`,
+      compare: { left: { label: `${outer.name} salary`, value: outer.salary }, right: { label: 'Department MAX', value: groupMax },
+        op: keep ? '=' : '!=', verdict: keep ? 'Equal, so the row is kept.' : 'Not equal, so the row is dropped.' },
       message: keep
         ? `${outer.salary} equals the department maximum ${groupMax}: keep ${outer.name}.`
         : `${outer.salary} is below the department maximum ${groupMax}: drop ${outer.name}.` })
@@ -87,19 +105,27 @@ export function buildTrace(input) {
     if (!names.has(outer.departmentId)) {
       statuses[i] = 'dropped'
       snapshot({ phase: 'join', current: i, probe: -1, groupMax, activeLine: 7,
+        why: `${outer.name} passed the filter, but no Department row has id ${outer.departmentId}. The inner join needs a match for a row to appear, so the loop stops here for this employee and drops the row.`,
+        compare: null,
         message: `No Department row with id ${outer.departmentId}: the inner join drops ${outer.name}.` })
       return
     }
     const departmentName = names.get(outer.departmentId)
     snapshot({ phase: 'join', current: i, probe: -1, groupMax, activeLine: 7,
+      why: `The join looks up department id ${outer.departmentId} and finds "${departmentName}". That name is attached to ${outer.name}'s row.`,
+      compare: null,
       message: `Join department ${outer.departmentId} to "${departmentName}".` })
     statuses[i] = 'kept'
     result.push({ Department: departmentName, Employee: outer.name, Salary: outer.salary })
     snapshot({ phase: 'emit', current: i, probe: -1, groupMax, activeLine: 2,
+      why: `${outer.name} has the department maximum and a matching department, so the SELECT list emits one row: "${departmentName}", ${outer.name}, ${outer.salary}.`,
+      compare: null,
       message: `Emit ${departmentName} / ${outer.name} / ${outer.salary}.` })
   })
 
   snapshot({ phase: 'done', current: -1, probe: -1, groupMax: null, activeLine: 13,
+    why: `The loop stops here because every employee has been checked. ${result.length} row${result.length === 1 ? '' : 's'} passed every filter and ${result.length === 1 ? 'is' : 'are'} returned.`,
+    compare: null,
     message: `Done. ${result.length} row${result.length === 1 ? '' : 's'} returned.` })
   return { input, result: result.map(row => ({ ...row })), frames }
 }

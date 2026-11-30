@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/department-highest-salary.js';
@@ -27,7 +27,7 @@ const definition = {
 }
 
 function DepartmentHighestSalaryVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <DepartmentHighestSalaryScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <DepartmentHighestSalaryScene run={run} step={step} />} />
 }
 
 export default withProblemStory(DepartmentHighestSalaryVisualizer, storyGuide);
