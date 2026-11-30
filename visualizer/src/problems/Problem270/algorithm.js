@@ -46,19 +46,36 @@ export function buildTrace({ values, target }) {
   const distance = value => Math.abs(value - target)
   const push = fields => frames.push({ path: [...path], best, closest, target, ...fields })
 
-  push({ phase: 'init', current: null, activeLine: 3, message: `Start at the root ${closest}; it is the closest candidate so far.` })
+  push({
+    phase: 'init', current: null, activeLine: 3,
+    why: `We walk down the tree and repeat one step until we reach a missing child. The root ${closest} starts as the closest candidate, because the walk has not compared anything yet.`,
+    compare: null,
+    message: `Start at the root ${closest}; it is the closest candidate so far.`,
+  })
 
   let index = 0
   while (index < values.length && values[index] !== null) {
     const value = values[index]
     path.push(index)
+    const previous = closest
     const improved = distance(value) < distance(closest) || (distance(value) === distance(closest) && value < closest)
     if (improved) {
       best = index
       closest = value
     }
+    const nodeDistance = distance(value)
+    const bestDistance = distance(previous)
     push({
       phase: 'check', current: index, activeLine: 5, improved,
+      why: improved
+        ? `Node ${value} is ${nodeDistance} away from ${target}, and the best ${previous} is ${bestDistance} away. The node is closer, or equally close with a smaller value, so it becomes the closest.`
+        : `Node ${value} is ${nodeDistance} away from ${target}, and the best ${previous} is ${bestDistance} away. The node does not beat it, so the best stays.`,
+      compare: {
+        left: { label: `Distance of ${value}`, value: nodeDistance },
+        right: { label: `Best distance (${previous})`, value: bestDistance },
+        op: nodeDistance < bestDistance ? '<' : nodeDistance === bestDistance ? '=' : '>',
+        verdict: improved ? `${value} is the new closest.` : `${previous} stays the closest.`,
+      },
       message: improved
         ? `${value} is closer to ${target} than the best so far, so it becomes the closest.`
         : `${value} is not closer to ${target} than ${closest}; the best stays.`,
@@ -66,12 +83,24 @@ export function buildTrace({ values, target }) {
     const goLeft = target < value
     push({
       phase: 'move', current: index, activeLine: 6,
+      why: `The search tree says smaller values sit on the left. Target ${target} is ${goLeft ? 'smaller' : 'not smaller'} than node ${value}, so the walk moves ${goLeft ? 'left' : 'right'}.`,
+      compare: {
+        left: { label: 'Target', value: target },
+        right: { label: `Node ${value}`, value },
+        op: goLeft ? '<' : '>=',
+        verdict: goLeft ? 'Go left, toward the smaller values.' : 'Go right, since the target is not smaller.',
+      },
       message: `${target} is ${goLeft ? 'smaller' : 'not smaller'} than ${value}, so go ${goLeft ? 'left' : 'right'}.`,
     })
     index = goLeft ? 2 * index + 1 : 2 * index + 2
   }
 
-  push({ phase: 'done', current: null, activeLine: 7, message: `The walk ends at a missing child. Closest value: ${closest}.` })
+  push({
+    phase: 'done', current: null, activeLine: 7,
+    why: `The loop stops here because the walk reached a missing child, so there is nothing left to compare. The closest value is ${closest}.`,
+    compare: null,
+    message: `The walk ends at a missing child. Closest value: ${closest}.`,
+  })
   return { input: { values, target }, result: closest, frames }
 }
 
