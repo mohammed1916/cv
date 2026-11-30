@@ -33,3 +33,5 @@ dist-ssr
 /local-reference/
 
 solution
+# Local key notes: never commit. Store keys in Firebase secrets instead.
+src/api.txt
