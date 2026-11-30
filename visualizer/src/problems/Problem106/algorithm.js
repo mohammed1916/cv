@@ -1,4 +1,6 @@
 // Recursive reconstruction: the last postorder value is the root, its position in inorder splits the rest.
+export const idea = 'We take the last postorder value as the root, split inorder around it, and repeat on each side until the slices are empty.'
+
 export const phases = [
   { id: 'start', label: 'Full arrays', description: 'Start with the complete inorder and postorder arrays.' },
   { id: 'visit', label: 'Take root', description: 'The last value of the current postorder slice is this subtree root.' },
@@ -41,46 +43,53 @@ export function buildTrace(input) {
     inorderSlice: inorder.slice(iLo, iHi),
     postorderSlice: postorder.slice(pLo, pHi),
   })
-  const WHY = {
-    start: 'The full arrays define the whole tree, so the search begins with the complete slices.',
-    visit: 'In postorder the last value of a slice is always the root of that subtree.',
-    compare: 'The root splits inorder: values before it form the left subtree, values after it the right.',
-    update: 'A node is created first, then its subtrees are built and attached to it.',
-    return: 'This subtree is finished, so the caller receives its node or None.',
-    done: 'Every value is placed exactly once, so both traversals are reproduced.',
-  }
-  const snap = (phase, activeLine, message, extra = {}) =>
-    frames.push({ phase, activeLine, message, tree: cloneTree(top), why: WHY[phase], compare: null, ...extra })
+  const snap = (phase, activeLine, message, why, extra = {}) =>
+    frames.push({ phase, activeLine, message, tree: cloneTree(top), why, compare: null, ...extra })
 
   function build(iLo, iHi, pLo, pHi) {
     const here = slices(iLo, iHi, pLo, pHi)
     if (iLo === iHi) {
-      snap('compare', 2, 'The inorder slice is empty, so this child is None.', { ...here, compare: { left: { label: 'slice size', value: 0 }, right: { label: 'empty size', value: 0 }, op: '=', verdict: 'Empty, so the child is None.' } })
-      snap('return', 3, 'Return None for the empty child.', here)
+      snap('compare', 2, 'The inorder slice is empty, so this child is None.',
+        `Inorder [${iLo}, ${iHi}) has no values, so there is no subtree to build here.`,
+        { ...here, compare: { left: { label: 'slice size', value: 0 }, right: { label: 'empty size', value: 0 }, op: '=', verdict: 'Empty, so the child is None.' } })
+      snap('return', 3, 'Stop here: the slice is empty, so return None for this child.',
+        'An empty slice means no node, so the caller stores None in this child position.', here)
       return null
     }
     const rootVal = postorder[pHi - 1]
-    snap('visit', 4, `Take ${rootVal}, the last postorder value in this slice, as the subtree root.`, { ...here, rootVal })
+    snap('visit', 4, `Take ${rootVal}, the last postorder value in this slice, as the subtree root.`,
+      `Postorder [${pLo}, ${pHi}) ends with ${rootVal}, and postorder always puts a subtree's root last.`, { ...here, rootVal })
     const mid = position.get(rootVal)
     const leftCount = mid - iLo
+    const rightCount = iHi - mid - 1
     const split = { ...here, rootVal, mid, leftCount }
-    snap('compare', 5, `Find ${rootVal} at inorder index ${mid}: ${leftCount} value(s) lie to its left, ${iHi - mid - 1} to its right.`, { ...split, compare: { left: { label: 'left count', value: leftCount }, right: { label: 'right count', value: iHi - mid - 1 }, op: leftCount === iHi - mid - 1 ? '=' : leftCount > iHi - mid - 1 ? '>' : '<', verdict: 'The two counts split the remaining values between the subtrees.' } })
+    snap('compare', 5, `Find ${rootVal} at inorder index ${mid}: ${leftCount} value(s) lie to its left, ${rightCount} to its right.`,
+      `${rootVal} sits at inorder index ${mid}, so the split is ${leftCount} values left and ${rightCount} right.`,
+      { ...split, compare: { left: { label: 'left count', value: leftCount }, right: { label: 'right count', value: rightCount }, op: leftCount === rightCount ? '=' : leftCount > rightCount ? '>' : '<', verdict: 'The two counts split the remaining values between the subtrees.' } })
     const node = { value: rootVal, left: null, right: null }
     if (top === null) top = node
-    snap('update', 6, `Create node ${rootVal}.`, split)
-    snap('update', 7, `Build the right subtree from inorder [${mid + 1}, ${iHi}) and postorder [${pLo + leftCount}, ${pHi - 1}).`, split)
+    snap('update', 6, `Create node ${rootVal}.`,
+      `A node for ${rootVal} is made now, so its subtrees have a parent to attach to.`, split)
+    snap('update', 7, `Build the right subtree from inorder [${mid + 1}, ${iHi}) and postorder [${pLo + leftCount}, ${pHi - 1}).`,
+      `The ${rightCount} values after ${rootVal} in inorder form its right subtree.`, split)
     node.right = build(mid + 1, iHi, pLo + leftCount, pHi - 1)
-    snap('update', 7, `Attach the right subtree under ${rootVal}.`, split)
-    snap('update', 8, `Build the left subtree from inorder [${iLo}, ${mid}) and postorder [${pLo}, ${pLo + leftCount}).`, split)
+    snap('update', 7, `Attach the right subtree under ${rootVal}.`,
+      `The right subtree is returned, so it becomes ${rootVal}.right.`, split)
+    snap('update', 8, `Build the left subtree from inorder [${iLo}, ${mid}) and postorder [${pLo}, ${pLo + leftCount}).`,
+      `The ${leftCount} values before ${rootVal} in inorder form its left subtree.`, split)
     node.left = build(iLo, mid, pLo, pLo + leftCount)
-    snap('update', 8, `Attach the left subtree under ${rootVal}.`, split)
-    snap('return', 9, `Return node ${rootVal}.`, split)
+    snap('update', 8, `Attach the left subtree under ${rootVal}.`,
+      `The left subtree is returned, so it becomes ${rootVal}.left.`, split)
+    snap('return', 9, `Return node ${rootVal}.`,
+      `Both subtrees of ${rootVal} are attached, so this subtree is finished and its node goes back to the caller.`, split)
     return node
   }
 
-  snap('start', 1, `Start with inorder ${JSON.stringify(inorder)} and postorder ${JSON.stringify(postorder)}.`, slices(0, n, 0, n))
+  snap('start', 1, `Start with inorder ${JSON.stringify(inorder)} and postorder ${JSON.stringify(postorder)}.`,
+    `The ${n} values in each array define the whole tree, so the first slices cover all of both arrays.`, slices(0, n, 0, n))
   const root = build(0, n, 0, n)
-  snap('done', 9, 'Done. The tree reproduces both traversals.', slices(0, n, 0, n))
+  snap('done', 9, 'Done. The tree reproduces both traversals.',
+    `All ${n} values were placed once as roots, so the rebuilt tree matches both traversals.`, slices(0, n, 0, n))
   return { input, result: root, frames }
 }
 
