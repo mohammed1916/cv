@@ -38,27 +38,29 @@ export function buildTrace(words) {
   const snapshotGroups = () => [...groups].map(([key, members], color) => ({ key, words: [...members], color }))
   const push = fields => frames.push({ ...fields, groups: snapshotGroups(), keys: [...keys] })
 
-  push({ phase: 'init', activeLine: 2, index: -1, word: null, key: null, why: 'A map from key to group lets anagrams find each other in one lookup.', compare: null, message: 'Start with an empty map from key to group.' })
+  push({ phase: 'init', activeLine: 2, index: -1, word: null, key: null, why: `The map starts with 0 keys, so no word has a group yet. The ${words.length} input word(s) will each look up one key.`, compare: null, message: 'Start with an empty map from key to group.' })
 
   words.forEach((word, index) => {
-    push({ phase: 'pick', activeLine: 3, index, word, key: null, why: 'Each word is handled once, in input order.', compare: null, message: `Take word ${index}, "${word}".` })
+    push({ phase: 'pick', activeLine: 3, index, word, key: null, why: `Word ${index} is "${word}". Earlier words (${index}) are already placed in groups, so this one is next in input order.`, compare: null, message: `Take word ${index}, "${word}".` })
 
     const key = [...word].sort().join('')
     keys[index] = key
-    push({ phase: 'sort', activeLine: 4, index, word, key, why: 'Sorting the letters gives the same key for every anagram of the word.', compare: null, message: `Sort the letters of "${word}" to get the key "${key}".` })
+    push({ phase: 'sort', activeLine: 4, index, word, key, why: `Sorting the letters of "${word}" gives "${key}". Any anagram of "${word}" sorts to this same key.`, compare: null, message: `Sort the letters of "${word}" to get the key "${key}".` })
 
+    const existing = groups.get(key)?.length ?? 0
+    const compare = { left: { label: 'Words already under this key', value: existing }, right: { label: 'Words needed for a group', value: 1 }, op: existing >= 1 ? '>=' : '<', verdict: existing >= 1 ? 'A group exists, so the word joins it.' : 'No group yet, so a new one is created.' }
     if (groups.has(key)) {
-      push({ phase: 'existing', activeLine: 5, index, word, key, why: 'An existing key means an anagram group already exists for this word.', compare: null, message: `Key "${key}" is already in the map, so "${word}" joins that group.` })
+      push({ phase: 'existing', activeLine: 5, index, word, key, why: `The key "${key}" is already in the map with ${existing} word(s), so "${word}" is an anagram of them.`, compare, message: `Key "${key}" is already in the map, so "${word}" joins that group.` })
     } else {
       groups.set(key, [])
-      push({ phase: 'new_group', activeLine: 6, index, word, key, why: 'A key not yet in the map starts a new group for its anagrams.', compare: null, message: `Key "${key}" is not in the map, so create an empty group.` })
+      push({ phase: 'new_group', activeLine: 6, index, word, key, why: `The key "${key}" is not in the map, so no earlier word is an anagram of "${word}". It starts a new group.`, compare, message: `Key "${key}" is not in the map, so create an empty group.` })
     }
 
     groups.get(key).push(word)
-    push({ phase: 'append', activeLine: 7, index, word, key, why: 'Storing the word under its key keeps anagrams together.', compare: null, message: `Append "${word}" to the group for "${key}".` })
+    push({ phase: 'append', activeLine: 7, index, word, key, why: `"${word}" goes under "${key}", where the group now holds ${groups.get(key).length} word(s).`, compare: null, message: `Append "${word}" to the group for "${key}".` })
   })
 
-  push({ phase: 'done', activeLine: 8, index: -1, word: null, key: null, why: 'Every word is placed, so each group is complete.', compare: null, message: `Done. ${groups.size} group(s) found.` })
+  push({ phase: 'done', activeLine: 8, index: -1, word: null, key: null, why: `All ${words.length} word(s) are placed in ${groups.size} group(s), so every anagram set is complete.`, compare: null, message: `Done. ${groups.size} group(s) found.` })
   return { input: words, result: [...groups.values()].map(members => [...members]), frames }
 }
 
