@@ -63,20 +63,22 @@ export function buildTrace(ops) {
     }
     return null
   }
-  const frame = (phase, activeLine, message) => frames.push({
+  const frame = (phase, activeLine, message, why = WHY[phase]) => frames.push({
     ...state, phase, activeLine, message,
     counts: [...counts.entries()],
     answers: [...answers],
-    why: WHY[phase],
+    why,
     compare: compareFor(phase, activeLine),
   })
 
-  frame('start', 1, 'Create an empty counter. Nothing has been added yet.')
+  frame('start', 1, 'Create an empty counter. Nothing has been added yet.',
+    'We add numbers one at a time, then answer each find by scanning the stored numbers until a partner is found or none is left.')
   ops.forEach(([name, value], index) => {
     Object.assign(state, { call: index + 1, op: name, value, candidate: null, complement: null, scanned: 0 })
     if (name === 'add') {
       counts.set(value, (counts.get(value) ?? 0) + 1)
-      frame('add', 3, `add(${value}): the counter now holds ${counts.get(value)} of ${value}.`)
+      frame('add', 3, `add(${value}): the counter now holds ${counts.get(value)} of ${value}.`,
+        `add(${value}) stores one more copy of ${value}, so it can partner a later find call.`)
       return
     }
 
@@ -84,23 +86,29 @@ export function buildTrace(ops) {
     for (const num of [...counts.keys()]) {
       state.scanned += 1
       Object.assign(state, { candidate: num, complement: null })
-      frame('scan', 5, `Candidate ${num}: ${state.scanned} of ${counts.size} distinct stored numbers.`)
+      frame('scan', 5, `Candidate ${num}: ${state.scanned} of ${counts.size} distinct stored numbers.`,
+        `Find(${value}) tries ${num} as the first half of a pair, which is number ${state.scanned} of ${counts.size} distinct stored numbers.`)
       const complement = value - num
       Object.assign(state, { complement })
-      frame('check', 6, `Partner ${complement} = ${value} − ${num}.`)
+      frame('check', 6, `Partner ${complement} = ${value} − ${num}.`,
+        `The partner must be ${value} − ${num} = ${complement}, so that ${num} and ${complement} add to ${value}.`)
       if (complement !== num) {
         if (counts.has(complement)) {
-          frame('hit', 8, `${complement} is stored and is a different number, so ${num} + ${complement} = ${value}.`)
+          frame('hit', 8, `${complement} is stored and is a different number, so ${num} + ${complement} = ${value}.`,
+            `${complement} is stored and differs from ${num}, so the pair is valid. The loop stops here because find can return true.`)
           found = true
           break
         }
-        frame('check', 8, `${complement} is not stored, so ${num} cannot be used.`)
+        frame('check', 8, `${complement} is not stored, so ${num} cannot be used.`,
+          `${complement} is not in the counter, so ${num} has no partner and the scan moves on.`)
       } else if (counts.get(num) > 1) {
-        frame('hit', 9, `${num} is stored ${counts.get(num)} times, so two copies make ${value}.`)
+        frame('hit', 9, `${num} is stored ${counts.get(num)} times, so two copies make ${value}.`,
+          `${num} is its own partner, and ${counts.get(num)} copies are stored. The loop stops here because two copies make ${value}.`)
         found = true
         break
       } else {
-        frame('check', 9, `Only one ${num} is stored, and it cannot pair with itself.`)
+        frame('check', 9, `Only one ${num} is stored, and it cannot pair with itself.`,
+          `${num} would pair with itself, but only one copy is stored, so this candidate is rejected.`)
       }
     }
 
@@ -109,12 +117,14 @@ export function buildTrace(ops) {
       return
     }
     Object.assign(state, { candidate: null, complement: null })
-    frame('miss', 10, `No two stored numbers add to ${value}, so find returns false.`)
+    frame('miss', 10, `No two stored numbers add to ${value}, so find returns false.`,
+      `Every distinct stored number was tried and none has a valid partner, so find(${value}) stops and returns false.`)
     answers.push(false)
   })
 
   Object.assign(state, { call: ops.length, op: null, value: null, candidate: null, complement: null, scanned: 0 })
-  frame('done', 10, `Finished. Answers in call order: ${answers.map(String).join(', ') || 'none'}.`)
+  frame('done', 10, `Finished. Answers in call order: ${answers.map(String).join(', ') || 'none'}.`,
+    `All ${ops.length} calls are handled, so the recorded answers are returned in call order.`)
   return { input: ops, result: answers, frames }
 }
 
