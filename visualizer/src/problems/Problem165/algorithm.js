@@ -46,13 +46,22 @@ export function buildTrace({ version1, version2 }) {
   const parts1 = rev1.map(text => BigInt(text))
   const parts2 = rev2.map(text => BigInt(text))
   const base = { version1, version2, rev1, rev2, parts1: parts1.map(String), parts2: parts2.map(String), i: null, a: null, b: null, result: null }
-  // One reason per phase; frames that hold a pair of revisions also carry their comparison.
-  const WHY = {
-    init: 'Comparing revision by revision from the left finds the first place the versions differ.',
-    split: 'Splitting at the dots turns each version into a list of whole-number revisions.',
-    compare: 'Revisions are compared as numbers, not text, so 10 is greater than 2.',
-    decide: 'The first differing revision decides the order, so later revisions no longer matter.',
-    done: 'The comparison is settled, so we return the result.',
+  // Each frame gets its own reason, built from that frame's values. Frames that hold a pair of
+  // revisions also carry their comparison.
+  const reasonFor = fields => {
+    const { phase, i, a, b } = fields
+    switch (phase) {
+      case 'init': return `We compare revisions in order from the left and stop at the first one that differs. Here the versions are "${version1}" and "${version2}".`
+      case 'split': return `Splitting at the dots gives ${rev1.length} revisions for version1 and ${rev2.length} for version2, read as whole numbers.`
+      case 'compare': return `Index ${i} is the next pair to check. A missing revision counts as 0, so ${a} and ${b} are read as numbers.`
+      case 'decide': return BigInt(a) < BigInt(b)
+        ? `The loop stops here because revision ${i} of version1 (${a}) is below version2's (${b}), so later revisions cannot change the order.`
+        : `The loop stops here because revision ${i} of version1 (${a}) is above version2's (${b}), so later revisions cannot change the order.`
+      case 'done': return fields.result === 0
+        ? 'The loop finished with every revision equal, so the versions are the same.'
+        : `The comparison is settled at revision ${i}, so we return ${fields.result}.`
+      default: return ''
+    }
   }
   const push = fields => {
     const pair = fields.a !== undefined && fields.b !== undefined
@@ -60,7 +69,7 @@ export function buildTrace({ version1, version2 }) {
           op: BigInt(fields.a) < BigInt(fields.b) ? '<' : BigInt(fields.a) > BigInt(fields.b) ? '>' : '=',
           verdict: BigInt(fields.a) < BigInt(fields.b) ? 'version1 is smaller here.' : BigInt(fields.a) > BigInt(fields.b) ? 'version1 is larger here.' : 'Equal here, so keep scanning.' }
       : null
-    frames.push({ ...base, why: WHY[fields.phase], compare: pair, ...fields })
+    frames.push({ ...base, why: reasonFor(fields), compare: pair, ...fields })
   }
 
   push({ phase: 'init', activeLine: 1, message: `Compare "${version1}" with "${version2}".` })
