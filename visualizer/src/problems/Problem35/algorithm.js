@@ -37,23 +37,23 @@ export function buildTrace({ nums, target }) {
   const cmp = (left, right, op, verdict) => ({ left: { label: 'nums[mid]', value: left }, right: { label: 'target', value: right }, op, verdict })
   let lo = 0
   let hi = nums.length - 1
-  push({ phase: 'init', activeLine: 2, why: 'A sorted list lets each comparison discard half of the remaining window.', lo, hi, message: `Search ${nums.length} sorted values for ${target}.` })
+  push({ phase: 'init', activeLine: 2, why: `The list is sorted, so one comparison at mid can discard half of the ${nums.length} values, with ${target} as the target.`, lo, hi, message: `Search ${nums.length} sorted values for ${target}.` })
   while (lo <= hi) {
     const mid = Math.floor((lo + hi) / 2)
-    push({ phase: 'calc_mid', activeLine: 4, lo, hi, mid, why: 'The middle value tells us which half of the window can contain the target.', compare: cmp(nums[mid], target, nums[mid] === target ? '===' : nums[mid] < target ? '<' : '>', nums[mid] === target ? 'Equal, so the search can stop.' : nums[mid] < target ? 'Too small, so search right.' : 'Too large, so search left.'), message: `Midpoint ${mid} holds ${nums[mid]}.` })
+    push({ phase: 'calc_mid', activeLine: 4, lo, hi, mid, why: `Mid is ${mid}, so nums[${mid}] = ${nums[mid]} is compared with ${target}. That tells us which side can still hold the answer.`, compare: cmp(nums[mid], target, nums[mid] === target ? '===' : nums[mid] < target ? '<' : '>', nums[mid] === target ? 'Equal, so the search can stop.' : nums[mid] < target ? 'Too small, so search right.' : 'Too large, so search left.'), message: `Midpoint ${mid} holds ${nums[mid]}.` })
     if (nums[mid] === target) {
-      push({ phase: 'found', activeLine: 5, lo, hi, mid, result: mid, why: 'The target sits at the midpoint, so that index is the answer.', compare: cmp(nums[mid], target, '===', 'Equal values, so return this index.'), message: `${nums[mid]} equals ${target}, so return index ${mid}.` })
+      push({ phase: 'found', activeLine: 5, lo, hi, mid, result: mid, why: `nums[${mid}] = ${nums[mid]} equals the target ${target}, and the list has no repeats, so index ${mid} is the only correct answer.`, compare: cmp(nums[mid], target, '===', 'Equal values, so return this index.'), message: `${nums[mid]} equals ${target}, so return index ${mid}.` })
       return { input: { nums, target }, result: mid, frames }
     }
     if (nums[mid] < target) {
       lo = mid + 1
-      push({ phase: 'update_left', activeLine: 6, lo, hi, mid, why: 'Every index up to mid holds a value below the target, so the left edge moves past mid.', compare: cmp(nums[mid], target, '<', 'Smaller, so lo moves right.'), message: `${nums[mid]} < ${target}: lo moves to ${lo}.` })
+      push({ phase: 'update_left', activeLine: 6, lo, hi, mid, why: `nums[${mid}] = ${nums[mid]} is below ${target}, and the list is sorted, so every index up to ${mid} is too small. lo moves to ${lo}.`, compare: cmp(nums[mid], target, '<', 'Smaller, so lo moves right.'), message: `${nums[mid]} < ${target}: lo moves to ${lo}.` })
     } else {
       hi = mid - 1
-      push({ phase: 'update_right', activeLine: 7, lo, hi, mid, why: 'Mid and every index after it hold values above the target, so the right edge moves before mid.', compare: cmp(nums[mid], target, '>', 'Larger, so hi moves left.'), message: `${nums[mid]} > ${target}: hi moves to ${hi}.` })
+      push({ phase: 'update_right', activeLine: 7, lo, hi, mid, why: `nums[${mid}] = ${nums[mid]} is above ${target}, and the list is sorted, so index ${mid} and everything after it is too large. hi moves to ${hi}.`, compare: cmp(nums[mid], target, '>', 'Larger, so hi moves left.'), message: `${nums[mid]} > ${target}: hi moves to ${hi}.` })
     }
   }
-  push({ phase: 'done', activeLine: 8, lo, hi, mid: null, result: lo, why: 'An empty window means no index holds the target, and lo is its sorted position.', message: `Window is empty. Insert ${target} at index ${lo}.` })
+  push({ phase: 'done', activeLine: 8, lo, hi, mid: null, result: lo, why: `The window is empty, so ${target} is not in the list. lo = ${lo} is the first index whose value is larger than ${target}${lo < nums.length ? ` (nums[${lo}] = ${nums[lo]})` : ', so the target goes after the last value'}.`, message: `Window is empty. Insert ${target} at index ${lo}.` })
   return { input: { nums, target }, result: lo, frames }
 }
 
