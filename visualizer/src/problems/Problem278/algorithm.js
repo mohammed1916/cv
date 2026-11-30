@@ -36,24 +36,34 @@ export function buildTrace({ n, bad }) {
   let lo = 1
   let hi = n
   push({ phase: 'init', activeLine: 2, lo, hi, mid: null, isBad: null, output: null,
+    why: `We search the window of versions from ${lo} to ${hi}, which holds the first bad version. We do this step and repeat it until the window has one version left.`,
+    compare: null,
     message: `Search versions ${lo} to ${hi} for the first bad version.` })
   while (lo < hi) {
     const mid = lo + Math.floor((hi - lo) / 2)
     push({ phase: 'probe', activeLine: 4, lo, hi, mid, isBad: null, output: null,
+      why: `The loop continues because lo = ${lo} is still below hi = ${hi}, so more than one version is in the window. The middle version ${mid} splits the window, and we ask the API about it.`,
+      compare: { left: { label: 'lo', value: lo }, right: { label: 'hi', value: hi }, op: '<', verdict: 'lo is below hi, so keep searching.' },
       message: `mid = ${lo} + (${hi} − ${lo}) ÷ 2 = ${mid}. Ask isBadVersion(${mid}).` })
     const result = isBadVersion(mid)
     probes.push({ version: mid, isBad: result })
     if (result) {
       hi = mid
       push({ phase: 'bad', activeLine: 5, lo, hi, mid, isBad: true, output: null,
+        why: `Version ${mid} is bad, so every later version is bad too. The first bad version is ${mid} or earlier, so hi moves down to ${hi} and ${mid} stays in the window.`,
+        compare: null,
         message: `isBadVersion(${mid}) is true, so the first bad version is ${mid} or earlier. hi = ${hi}.` })
     } else {
       lo = mid + 1
       push({ phase: 'good', activeLine: 6, lo, hi, mid, isBad: false, output: null,
+        why: `Version ${mid} is good, so every earlier version is good too. The first bad version must come after ${mid}, so lo moves up to ${lo} and ${mid} leaves the window.`,
+        compare: null,
         message: `isBadVersion(${mid}) is false, so the first bad version is after ${mid}. lo = ${lo}.` })
     }
   }
   push({ phase: 'done', activeLine: 7, lo, hi, mid: null, isBad: null, output: lo,
+    why: `The loop stops here because lo = ${lo} equals hi = ${hi}, so the window holds one version. That version is the first bad one, and the search used ${apiCalls} API calls.`,
+    compare: { left: { label: 'lo', value: lo }, right: { label: 'hi', value: hi }, op: '=', verdict: 'Equal, so the loop stops and lo is the answer.' },
     message: `lo = hi = ${lo}, so version ${lo} is the first bad version after ${apiCalls} API calls.` })
   return { input: { n, bad }, result: lo, frames }
 }
