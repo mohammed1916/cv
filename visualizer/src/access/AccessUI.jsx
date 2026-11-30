@@ -2,7 +2,7 @@ import { trackEvent } from '../analytics/client';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { accessCall, backendEnabled, checkoutEnabled } from './firebase';
-import { PLANS, PRICES, FREE_MEDIUM, BETA_FREE_ACCESS, planFor, formatPrice, defaultCurrency } from './policy';
+import { PLANS, PRICES, FREE_MEDIUM, BETA_FREE_ACCESS, planFor, formatPrice, defaultCurrency, countPlanProblems } from './policy';
 import './access.css';
 import './PlansToggle.css';
 
@@ -134,12 +134,18 @@ const PLAN_CHECK = <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24
 // Red cross in front of a feature the plan does not include. Colour comes from access.css per theme.
 const PLAN_CROSS = <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="plan-cross" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>;
 
-// Problem counts shown on the plan cards. Taken from the catalogue for this build: the Free set is Basics, all Easy
-// and the curated Medium list (see FREE_MEDIUM). Update these when the catalogue changes.
-const FREE_PROBLEM_COUNTS = { free: 1012, pro: 3077, total: 4089 };
 
 export function Plans({ access, reason }) {
   const [pending, setPending] = useState(false);
+  // Problem counts for the cards, read from the catalogue when the dialog opens. The tail loads on demand.
+  const [counts, setCounts] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([import('../data/problemCatalog.head.generated.js'), import('../data/problemCatalog.tail.generated.js')])
+      .then(([head, tail]) => { if (!cancelled) setCounts(countPlanProblems([...head.PROBLEM_CATALOG_HEAD, ...tail.PROBLEM_CATALOG_TAIL])); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
   const [message, setMessage] = useState('');
   const [cycle, setCycle] = useState('monthly');
   const [currency, setCurrency] = useState(defaultCurrency);
@@ -187,7 +193,7 @@ export function Plans({ access, reason }) {
           <li>{PLAN_CHECK}AI assistant on the hosted model: 3 chats a day</li>
           <li>{PLAN_CHECK}AI assistant with your own Ollama Local, Ollama Cloud or Gemini key</li>
           <li className="plan-unavailable">{PLAN_CROSS}Code playground (Pro only)</li>
-          <li className="plan-unavailable">{PLAN_CROSS}About {FREE_PROBLEM_COUNTS.pro.toLocaleString('en-US')} more visualizers, including the rest of Medium and all Hard problems (Pro only)</li>
+          <li className="plan-unavailable">{PLAN_CROSS}About {counts ? counts.pro.toLocaleString('en-US') : 'many'} more visualizers, including the rest of Medium and all Hard problems (Pro only)</li>
           <li className="plan-unavailable">{PLAN_CROSS}Kimi K3.1 Pro assistant with its monthly chat and token budget (Pro only)</li>
         </ul>
         <small>{BETA_FREE_ACCESS ? "Beta also includes every Pro feature below, for everyone." : "Pro includes full playground access."}</small>
@@ -210,7 +216,7 @@ export function Plans({ access, reason }) {
         <ul className="plan-checks">
           <li>{PLAN_CHECK}Everything in Free</li>
           <li>{PLAN_CHECK}Unlimited code playground time</li>
-          <li>{PLAN_CHECK}All {FREE_PROBLEM_COUNTS.total.toLocaleString('en-US')} visualizers, including {FREE_PROBLEM_COUNTS.pro.toLocaleString('en-US')} Pro-only problems</li>
+          <li>{PLAN_CHECK}All {counts ? counts.total.toLocaleString('en-US') : 'all'} visualizers, including {counts ? counts.pro.toLocaleString('en-US') : 'many'} Pro-only problems</li>
           <li>{PLAN_CHECK}Kimi K3.1 Pro assistant on every problem: 80 chats and 640,000 tokens a month</li>
           <li>{PLAN_CHECK}New visualizers included during beta</li>
         </ul>

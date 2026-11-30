@@ -41,6 +41,16 @@ export function isFreeProblem(problem) {
   if (problem.difficulty === 'Easy') return true;
   return FREE_MEDIUM.has(String(problem.number));
 }
+// Counts free and Pro problems straight from catalogue rows ([folder, number, title, slug, difficulty, tags, accent]),
+// using the same rule as isFreeProblem. Lets the plan cards show live numbers instead of a typed-in constant.
+export function countPlanProblems(rows) {
+  let free = 0;
+  for (const row of rows) {
+    if (isFreeProblem({ number: row[1], difficulty: row[4], tags: row[5] })) free += 1;
+  }
+  return { free, pro: rows.length - free, total: rows.length };
+}
+
 // "Free" problems open after sign-in; "Pro" problems need a Pro account. Labels never imply the other.
 export function accessLabel(problem, pro = false, signedIn = false) {
   if (!problem.implemented) return 'Coming soon';
