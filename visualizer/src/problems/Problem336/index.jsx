@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/palindrome-pairs.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '336',
+  intuition: 'We try one cut at a time and repeat for every cut of every word until no cut is left.',
   parse: parseInput,
   build: words => assertWorkspaceRun(algorithm, buildTrace(words)),
   inputLabel: 'Words (JSON array, at most 8 in this view)',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function PalindromePairsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PalindromePairsScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <PalindromePairsScene run={run} step={step} />} />
 }
 
 export default withProblemStory(PalindromePairsVisualizer, storyGuide);

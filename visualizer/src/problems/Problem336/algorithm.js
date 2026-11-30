@@ -66,20 +66,20 @@ export function buildTrace(words) {
   const push = fields => frames.push({ words, pairs: snapshot(), ...fields })
 
   push({ phase: 'init', i: -1, word: null, k: null, prefix: null, suffix: null, activeLine: 2,
-    message: `Build a lookup from word to index for ${words.length} word(s).` })
+    why: 'Turning the words into a lookup table lets each later check ask whether a reversed piece exists in one step, instead of rescanning the list.', message: `Build a lookup from word to index for ${words.length} word(s).` })
   push({ phase: 'init', i: -1, word: null, k: null, prefix: null, suffix: null, activeLine: 3,
-    message: 'Start with an empty result list.' })
+    why: 'The result starts empty. A pair is added only when one side of a cut is a palindrome and its reverse is in the lookup.', message: 'Start with an empty result list.' })
 
   words.forEach((word, i) => {
     push({ phase: 'word', i, word, k: null, prefix: null, suffix: null, activeLine: 4,
-      message: `Examine word #${i} = "${show(word)}". Try every split point.` })
+      why: `Word #${i} is "${show(word)}" with ${word.length + 1} cut points. Every cut is tried, because any of them might be the palindrome side.`, message: `Examine word #${i} = "${show(word)}". Try every split point.` })
     for (let k = 0; k <= word.length; k++) {
       const prefix = word.slice(0, k)
       const suffix = word.slice(k)
       const prefixIsPal = isPal(prefix)
       const suffixIsPal = isPal(suffix)
       push({ phase: 'split', i, word, k, prefix, suffix, prefixIsPal, suffixIsPal, activeLine: 6,
-        message: `Split "${show(word)}" at ${k}: prefix "${show(prefix)}" | suffix "${show(suffix)}".` })
+        why: `The cut at ${k} gives prefix "${show(prefix)}" and suffix "${show(suffix)}". A pair needs one side to be a palindrome, so that is checked first.`, compare: { left: { label: 'Prefix reversed', value: show(reverse(prefix)) }, right: { label: 'Prefix', value: show(prefix) }, op: prefixIsPal ? '=' : '≠', verdict: prefixIsPal ? 'Equal, so the prefix is a palindrome.' : 'Different, so the prefix is not a palindrome.' }, message: `Split "${show(word)}" at ${k}: prefix "${show(prefix)}" | suffix "${show(suffix)}".` })
 
       if (prefixIsPal) {
         const back = reverse(suffix)
@@ -88,7 +88,7 @@ export function buildTrace(words) {
         if (newPair) pairs.push(newPair)
         push({ phase: 'check-prefix', i, word, k, prefix, suffix, prefixIsPal, suffixIsPal, matchCase: 'prefix', back, found,
           newPair, activeLine: 9,
-          message: `Prefix "${show(prefix)}" is a palindrome, so look for reverse(suffix) = "${show(back)}". ${found ? `Found at index ${lookup.get(back)}: pair (${lookup.get(back)}, ${i}).` : 'Not present.'}` })
+          why: `The prefix "${show(prefix)}" is a palindrome, so its partner must be the reverse of the suffix, "${show(back)}". Looking it up shows whether that word exists.`, message: `Prefix "${show(prefix)}" is a palindrome, so look for reverse(suffix) = "${show(back)}". ${found ? `Found at index ${lookup.get(back)}: pair (${lookup.get(back)}, ${i}).` : 'Not present.'}` })
       }
       if (k !== word.length && suffixIsPal) {
         const back = reverse(prefix)
@@ -97,12 +97,12 @@ export function buildTrace(words) {
         if (newPair) pairs.push(newPair)
         push({ phase: 'check-suffix', i, word, k, prefix, suffix, prefixIsPal, suffixIsPal, matchCase: 'suffix', back, found,
           newPair, activeLine: 12,
-          message: `Suffix "${show(suffix)}" is a palindrome, so look for reverse(prefix) = "${show(back)}". ${found ? `Found at index ${lookup.get(back)}: pair (${i}, ${lookup.get(back)}).` : 'Not present.'}` })
+          why: `The suffix "${show(suffix)}" is a palindrome, so its partner must be the reverse of the prefix, "${show(back)}". Looking it up shows whether that word exists.`, compare: { left: { label: 'Suffix reversed', value: show(reverse(suffix)) }, right: { label: 'Suffix', value: show(suffix) }, op: '=', verdict: 'Equal, so the suffix is a palindrome.' }, message: `Suffix "${show(suffix)}" is a palindrome, so look for reverse(prefix) = "${show(back)}". ${found ? `Found at index ${lookup.get(back)}: pair (${i}, ${lookup.get(back)}).` : 'Not present.'}` })
       }
     }
   })
   push({ phase: 'done', i: -1, word: null, k: null, prefix: null, suffix: null, activeLine: 13,
-    message: `Done. ${pairs.length} pair(s): ${pairs.map(([a, b]) => `(${a}, ${b})`).join(', ') || 'none'}.` })
+    why: `The loop stops here because every word has been tried at every cut. The ${pairs.length} pair(s) found are the answer.`, message: `Done. ${pairs.length} pair(s): ${pairs.map(([a, b]) => `(${a}, ${b})`).join(', ') || 'none'}.` })
   return { input: words, result: snapshot(), frames }
 }
 
