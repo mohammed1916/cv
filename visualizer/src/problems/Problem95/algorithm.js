@@ -41,24 +41,26 @@ export function buildTrace(n) {
     count: trees.length, trees: trees.slice(), ...fields,
   })
 
-  push({ phase: 'choose_root', activeLine: 1, why: 'The answer is every tree on 1..n, built one root at a time so each shape is produced once.',
+  push({ phase: 'choose_root', activeLine: 1, why: `Trying each value as the root covers every shape for n = ${n}, since the root decides how the other values split.`,
     message: `generate(1, ${n}): build every structurally unique binary search tree that stores the values 1..${n}.` })
 
   for (let root = 1; root <= n; root++) {
-    push({ phase: 'choose_root', activeLine: 4, root, why: 'Trying each value as the root covers every shape, since the root fixes how the range splits.',
-    message: `Choose root = ${root}. Values below it form the left range, values above it form the right range.` })
+    push({ phase: 'choose_root', activeLine: 4, root,
+      why: `Root ${root} is at most ${n}, so it is tried. Values 1..${root - 1} go left and ${root + 1}..${n} go right.`,
+      compare: { left: { label: 'Root', value: root }, right: { label: 'Last value n', value: n }, op: '<=', verdict: `${root} is still in range, so root ${root} is tried.` },
+      message: `Choose root = ${root}. Values below it form the left range, values above it form the right range.` })
     if (root === 1) {
-      push({ phase: 'base', activeLine: 2, root, why: 'With the root at the lowest value, the left range has no values, so it has one empty shape.',
+      push({ phase: 'base', activeLine: 2, root, why: 'With root 1 there are no values below it, so the left side has one empty shape.',
       message: 'The left range is empty, so its only shape is the empty tree.' })
     }
     const leftTrees = generate(1, root - 1)
     const rightTrees = generate(root + 1, n)
     if (root === n) {
-      push({ phase: 'base', activeLine: 2, root, why: 'With the root at the highest value, the right range has no values, so it has one empty shape.',
+      push({ phase: 'base', activeLine: 2, root, why: `With root ${n} there are no values above it, so the right side has one empty shape.`,
       message: 'The right range is empty, so its only shape is the empty tree.' })
     }
     push({ phase: 'build_subtrees', activeLine: 5, root, leftCount: leftTrees.length, rightCount: rightTrees.length,
-      why: 'Each left shape pairs with each right shape, so the number of new trees is their product.',
+      why: `The left range 1..${root - 1} has ${leftTrees.length} shape(s) and the right range ${root + 1}..${n} has ${rightTrees.length}. Each pair makes one tree, so the new count is ${leftTrees.length} × ${rightTrees.length}.`,
       message: `Left range has ${leftTrees.length} shape(s) and right range has ${rightTrees.length}. Each pair gives one tree rooted at ${root}.` })
 
     const rootTrees = []
@@ -69,11 +71,11 @@ export function buildTrace(n) {
     }
     trees = trees.concat(rootTrees)
     push({ phase: 'combine', activeLine: 9, root, leftCount: leftTrees.length, rightCount: rightTrees.length, newCount: rootTrees.length,
-      why: 'These new trees all share this root, and they are added to the running list.',
+      why: `These ${rootTrees.length} new trees all have root ${root}. Adding them keeps every shape for this root, and no other root produces them.`,
       message: `Add ${rootTrees.length} tree(s) with root ${root}. Running total: ${trees.length}.` })
   }
 
-  push({ phase: 'done', activeLine: 11, why: 'Every root has been tried, so the collected list holds all unique shapes.',
+  push({ phase: 'done', activeLine: 11, why: `The loop stops here because root has passed ${n}, so every root from 1 to ${n} has been tried.`,
     message: `Done. ${trees.length} structurally unique tree(s) store the values 1..${n}.` })
   return { input: n, result: trees, frames }
 }
