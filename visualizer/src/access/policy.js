@@ -34,16 +34,28 @@ export const PLANS = { monthly: planFor('monthly', 'USD'), annual: planFor('annu
 // A useful sample of the next step after Easy: arrays, windows, lists, trees,
 // graphs, backtracking and dynamic programming. Basics always remain free.
 export const FREE_MEDIUM = new Set(['2', '3', '11', '15', '33', '49', '53', '56', '62', '78', '98', '102', '198', '200', '238', '2333']);
-// Every implemented visualizer is free. Pro unlocks the playground only.
-export function isFreeProblem() {
-  return true;
+// Free tier: Basics, Easy, and the curated Medium list. Everything else needs Pro.
+export function isFreeProblem(problem) {
+  if (!problem) return false;
+  if ((problem.tags || []).includes('Basics')) return true;
+  if (problem.difficulty === 'Easy') return true;
+  return FREE_MEDIUM.has(String(problem.number));
 }
-export function accessLabel(problem, pro = false) {
+// "Free" problems open after sign-in; "Pro" problems need a Pro account. Labels never imply the other.
+export function accessLabel(problem, pro = false, signedIn = false) {
   if (!problem.implemented) return 'Coming soon';
   if (BETA_FREE_ACCESS) return isFreeProblem(problem) ? 'Free' : pro ? 'Beta · Unlocked' : 'Free beta · Sign in';
-  return isFreeProblem(problem) ? 'Free' : pro ? 'Pro · Unlocked' : '🔒 Pro';
+  if (isFreeProblem(problem)) return signedIn || !SIGN_IN_FOR_VISUALIZERS ? 'Free' : 'Free · Sign in';
+  return pro ? 'Pro · Unlocked' : '🔒 Pro';
 }
 
 export function hasProAccess({ user, realPro = false, debugPro = false }, beta = BETA_FREE_ACCESS) {
   return beta ? Boolean(user) : Boolean(realPro || debugPro);
+}
+
+// Production requires a signed-in Google account to open any visualizer. The Vite
+// development server (npm run dev) stays open so every page can be navigated.
+export const SIGN_IN_FOR_VISUALIZERS = !import.meta.env?.DEV;
+export function visualizerAccessBlocked(user, required = SIGN_IN_FOR_VISUALIZERS) {
+  return Boolean(required && !user);
 }

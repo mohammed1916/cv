@@ -23,6 +23,23 @@ export function useAccess() {
   const [ready, setReady] = useState(false);
   const [accountReady, setAccountReady] = useState(false);
   const [now, setNow] = useState(() => Date.now());
+  // Stored with the uid it belongs to, so a previous account's choice is never shown.
+  const [updatesState, setUpdatesState] = useState({ uid: null, known: false, subscribed: false, answered: false });
+  const updates = user && updatesState.uid === user.uid ? updatesState : { uid: null, known: false, subscribed: false, answered: false };
+  useEffect(() => {
+    if (!user || !backendEnabled) return;
+    let live = true;
+    accessCall('updatesSubscription')
+      .then((next) => { if (live && auth.currentUser?.uid === user.uid) setUpdatesState({ uid: user.uid, known: true, ...next }); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [user]);
+  // Throws on failure so the caller can show a message; the stored choice is never guessed locally.
+  const updateSubscription = async (subscribed) => {
+    const next = await accessCall('setUpdatesSubscription', { subscribed });
+    if (auth.currentUser?.uid === user?.uid) setUpdatesState({ uid: user.uid, known: true, ...next });
+    return next;
+  };
   useEffect(
     () =>
       onAuthStateChanged(auth, (next) => {
@@ -125,5 +142,7 @@ export function useAccess() {
     logout,
     refresh,
     startTrial,
+    updates,
+    updateSubscription,
   };
 }

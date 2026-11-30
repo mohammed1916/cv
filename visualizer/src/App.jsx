@@ -40,7 +40,7 @@ import { TRACKS } from "./data/tracks.js";
 import { mergeCatalog } from './data/catalogCoverage';
 import { loadLeetCodeCatalog } from './data/leetcodeCatalogLoader';
 import { useAccess } from "./access/useAccess";
-import { isFreeProblem, accessLabel, PLANS, BETA_FREE_ACCESS } from "./access/policy";
+import { isFreeProblem, accessLabel, PLANS, BETA_FREE_ACCESS, visualizerAccessBlocked } from "./access/policy";
 import {
   AccessDialog,
   BetaSignIn,
@@ -48,6 +48,9 @@ import {
   Plans,
   PlaygroundGate,
   RefundRequest,
+  UpdatesPrompt,
+  UpdatesToggle,
+  VisualizerSignInGate,
 } from "./access/AccessUI";
 
 const RuntimePlayground = React.lazy(
@@ -609,6 +612,7 @@ function ChatAssistant() {
 function HomePage({
   onTutorial,
   pro,
+  signedIn,
   track,
   onTrackChange,
   onSelect,
@@ -887,7 +891,7 @@ function HomePage({
         </div>
       </header>
 
-      <VirtualCardGrid items={filtered} pro={pro} onSelect={onSelect} />
+      <VirtualCardGrid items={filtered} pro={pro} signedIn={signedIn} onSelect={onSelect} />
     </Shell>
   );
 }
@@ -1152,6 +1156,10 @@ export default function App() {
         </Suspense>
       </PlaygroundGate>
     </div>
+  ) : active && visualizerAccessBlocked(access.user) ? (
+    <div key="signin-gate" className="access-gate">
+      <VisualizerSignInGate access={access} title={active.title} onBack={goBack} />
+    </div>
   ) : active && !isFreeProblem(active) && !access.pro ? (
     <div key="locked-problem" className="access-gate">
       {BETA_FREE_ACCESS ? <BetaSignIn access={access} title={active.title} /> : <>
@@ -1179,6 +1187,7 @@ export default function App() {
       key="home"
       onTutorial={() => navigateTour(0)}
       pro={access.pro}
+      signedIn={Boolean(access.user)}
       track={track}
       onTrackChange={handleTrackChange}
       onSelect={selectProblem}
@@ -1266,6 +1275,7 @@ export default function App() {
                               : "Free account"}
                       </p>
                       <button onClick={access.logout}>Sign out</button>
+                      <UpdatesToggle access={access} />
                       <RefundRequest access={access} />
                       {!BETA_FREE_ACCESS && <button onClick={access.refresh}>Refresh access</button>}
                     </>
@@ -1291,6 +1301,7 @@ export default function App() {
               )}
             </AccessDialog>
           )}
+          <UpdatesPrompt access={access} />
           {tourStep !== null && <LiveTutorial step={tourStep} onStep={navigateTour} onClose={() => setTourStep(null)} />}
           {TrailerStudio && new URLSearchParams(window.location.search).has('trailer') && <Suspense fallback={null}>
             <TrailerStudio canRecord={access.pro && Boolean(access.user)} onNavigate={page => {

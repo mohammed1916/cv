@@ -21,6 +21,7 @@ const ESTIMATED_ROW = 300;
 export default function VirtualCardGrid({
   items,
   pro,
+  signedIn,
   onSelect
 }) {
   const gridRef = useRef(null);
@@ -150,7 +151,7 @@ export default function VirtualCardGrid({
                       </span>
 
                       <span className="card-access-label">
-                        {accessLabel(p, pro)}
+                        {accessLabel(p, pro, signedIn)}
                       </span>
 
                       <span className="card-num">

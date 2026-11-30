@@ -15,7 +15,9 @@ test('free problems remain available and beta labels distinguish locked and unlo
   const pro={implemented:true,difficulty:'Hard'};
   assert.equal(isFreeProblem(free),true);
   assert.equal(isFreeProblem(pro),false);
-  assert.equal(accessLabel(free,false),'Free');
-  assert.equal(accessLabel(pro,false),'Free beta · Sign in');
-  assert.equal(accessLabel(pro,true),'Beta · Unlocked');
+  assert.equal(accessLabel(free,false,true),'Free');
+  assert.equal(accessLabel(free,false,false),'Free · Sign in');
+  assert.equal(accessLabel(pro,false,true),'🔒 Pro');
+  assert.equal(accessLabel(pro,false),'🔒 Pro');
+  assert.equal(accessLabel(pro,true),'Pro · Unlocked');
 });

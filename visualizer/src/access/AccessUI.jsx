@@ -51,6 +51,71 @@ export function BetaSignIn({ access, title }) {
   </section>;
 }
 
+// Shown in place of a visualizer until the visitor signs in (production builds only).
+export function VisualizerSignInGate({ access, title, onBack }) {
+  return <section className="beta-signin-card visualizer-signin-gate" aria-label="Sign in to view visualizers">
+    <span className="beta-signin-eyebrow">SIGN IN TO CONTINUE</span>
+    <h2>{title ? `${title}` : 'Sign in to view visualizers'}</h2>
+    {access.ready ? <>
+      <p>Sign in with Google to open visualizers. The problem list stays open to browse.</p>
+      <GoogleSignIn access={access} />
+    </> : <p role="status">Checking sign-in…</p>}
+    {access.error && <p role="alert">{access.error}</p>}
+    {onBack && <button type="button" onClick={onBack}>Back to problems</button>}
+  </section>;
+}
+
+// One-time question after sign-in. Either answer is stored server-side, so it is not asked again on any device.
+export function UpdatesPrompt({ access }) {
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const { updates, user } = access;
+  if (!backendEnabled || !user || !updates.known || updates.answered) return null;
+  async function answer(subscribed) {
+    setBusy(true);
+    setMessage('');
+    try {
+      await access.updateSubscription(subscribed);
+    } catch (err) {
+      setMessage(err?.message || 'Could not save your choice. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+  return <aside className="updates-prompt" role="dialog" aria-labelledby="updates-prompt-title">
+    <h2 id="updates-prompt-title">Get new visualizer updates?</h2>
+    <p>We can email {user.email ? <strong>{user.email}</strong> : 'you'} when new visualizers and features are added. You can change this later in your account.</p>
+    <div className="updates-prompt-actions">
+      <button type="button" className="access-primary" disabled={busy} onClick={() => answer(true)}>Subscribe to updates</button>
+      <button type="button" disabled={busy} onClick={() => answer(false)}>Not now</button>
+    </div>
+    {message && <p role="alert">{message}</p>}
+  </aside>;
+}
+
+// Account-dialog control to change the update-email choice at any time.
+export function UpdatesToggle({ access }) {
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  if (!backendEnabled || !access.updates.known) return null;
+  async function change(subscribed) {
+    setBusy(true);
+    setMessage('');
+    try {
+      await access.updateSubscription(subscribed);
+    } catch (err) {
+      setMessage(err?.message || 'Could not save your choice. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+  return <label className="updates-toggle">
+    <input type="checkbox" checked={access.updates.subscribed} disabled={busy} onChange={(event) => change(event.target.checked)} />
+    <span>Email me when new visualizers are added</span>
+    {message && <span role="alert">{message}</span>}
+  </label>;
+}
+
 let checkoutScript;
 function loadCheckout() {
   if (window.Razorpay) return Promise.resolve();
@@ -105,10 +170,10 @@ export function Plans({ access, reason }) {
     <p>{BETA_FREE_ACCESS ? 'Everything is free during beta. Sign in to unlock Pro problems; no payment required.' : reason || 'Learn the foundations free. Go further with Pro.'}</p>
     <div className="plan-grid">
       <section className="plan-card"><span className="access-eyebrow">FREE</span><h3>$0</h3>
-        <ul><li>All Basics and Easy visualizers</li><li>{FREE_MEDIUM.size} selected Medium problems</li><li>Beginner tutorial</li><li>Free visualizer practice without a daily timer</li></ul>
+        <ul><li>All Basics and Easy visualizers, after Google sign-in</li><li>{FREE_MEDIUM.size} selected Medium problems</li><li>Beginner tutorial</li><li>Free visualizer practice without a daily timer</li></ul>
         <small>{BETA_FREE_ACCESS ? "Beta also includes every Pro feature below, for everyone." : "Pro includes full playground access."}</small>
       </section>
-      <section className="plan-card plan-pro"><span className="access-eyebrow">VISUALIZER PRO</span><h3>Every problem. More practice.</h3>
+      <section className="plan-card plan-pro"><span className="access-eyebrow">VISUALIZER PRO</span><h3>Unlimited playground. More practice.</h3>
         <div className="plans-toggle" role="group" aria-label="Billing period">
           {Object.keys(CYCLES).map((key) => <button type="button" key={key} className="plans-toggle-btn" aria-pressed={cycle === key} onClick={() => setCycle(key)}>
             {key === 'monthly' ? 'Monthly' : key === 'annual' ? 'Yearly' : 'Lifetime'}
@@ -123,7 +188,7 @@ export function Plans({ access, reason }) {
           {BETA_FREE_ACCESS && <span className="plans-price-beta">Free during beta</span>}
         </div>
         {!BETA_FREE_ACCESS && cycle === 'annual' && <p className="plans-saving">Save {formatPrice(12 * PRICES[currency].monthly - PRICES[currency].annual, currency)} a year</p>}
-        <ul><li>All implemented problem visualizers unlocked</li><li>Unlimited code playground time</li><li>New visualizers included during beta</li></ul>
+        <ul><li>Unlimited code playground time</li><li>Pro-only visualizers, when they are added</li><li>New visualizers included during beta</li></ul>
         {BETA_FREE_ACCESS ? <p role="status"><strong>Beta stage: no payment required.</strong> Sign in for free access to every Pro problem during beta. Free problems and the code playground remain open without sign-in.</p> : <p>Try Pro free for 3 days. No card required and no automatic charge.</p>}
         {access.account?.trialActive && access.pro && <p role="status">Free trial active until {new Date(access.account.trialEndsAt).toLocaleString()}.</p>}
         {!BETA_FREE_ACCESS && (!access.user || access.account?.trialAvailable) && <button className="access-primary" disabled={pending || access.busy || !backendEnabled} onClick={access.startTrial}>
