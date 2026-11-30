@@ -36,14 +36,16 @@ export function buildTrace(num) {
   const n = num.length
   const frames = []
   const state = { firstEnd: null, secondEnd: null, first: '', second: '', expected: null, cursor: 0, terms: [] }
-  const snap = (phase, activeLine, message, valid = null) => frames.push({
-    phase, activeLine, message, valid, num,
+  const snap = (phase, activeLine, message, { valid = null, why = '', compare = null } = {}) => frames.push({
+    phase, activeLine, message, valid, why, compare, num,
     firstEnd: state.firstEnd, secondEnd: state.secondEnd,
     first: state.first, second: state.second,
     expected: state.expected, cursor: state.cursor, terms: [...state.terms],
   })
 
-  snap('init', 2, 'Try each split of the first two terms. Each split needs at least one digit left for a third term.')
+  snap('init', 2, 'Try each split of the first two terms. Each split needs at least one digit left for a third term.', {
+    why: `We do this step and repeat it until a split covers the whole string or every split has failed. Here the string has ${n} digits, so the first term can end at position 1 to ${n - 2} and the second term after it.`,
+  })
   let found = false
   search: for (let firstEnd = 1; firstEnd <= n - 2; firstEnd++) {
     for (let secondEnd = firstEnd + 1; secondEnd <= n - 1; secondEnd++) {
@@ -51,10 +53,14 @@ export function buildTrace(num) {
       const second = num.slice(firstEnd, secondEnd)
       Object.assign(state, { firstEnd, secondEnd, first, second, expected: null, cursor: secondEnd, terms: [first, second] })
       if (hasLeadingZero(first) || hasLeadingZero(second)) {
-        snap('skip', 5, `Skip "${first}" and "${second}": a multi-digit term cannot start with 0.`)
+        snap('skip', 5, `Skip "${first}" and "${second}": a multi-digit term cannot start with 0.`, {
+          why: `The terms "${first}" and "${second}" would start with 0 while having more than one digit, and that is not allowed. This split is skipped and the next one is tried.`,
+        })
         continue
       }
-      snap('split', 4, `Try first term "${first}" and second term "${second}".`)
+      snap('split', 4, `Try first term "${first}" and second term "${second}".`, {
+        why: `This split takes "${first}" as the first term and "${second}" as the second. The third term must be their sum, so the check can start at position ${secondEnd}.`,
+      })
       let a = first
       let b = second
       let pos = secondEnd
@@ -63,7 +69,10 @@ export function buildTrace(num) {
         state.expected = expected
         state.cursor = pos
         if (!num.startsWith(expected, pos)) {
-          snap('mismatch', 9, `The digits at position ${pos} do not start with ${expected}; this split fails.`)
+          snap('mismatch', 9, `The digits at position ${pos} do not start with ${expected}; this split fails.`, {
+            why: `The loop stops here because the digits at position ${pos} are not ${expected}, the sum of the two terms before. No later term can fix that, so this split is abandoned.`,
+            compare: { left: { label: 'Digits at position', value: num.slice(pos, pos + expected.length) }, right: { label: 'Expected sum', value: expected }, op: '≠', verdict: 'They differ, so this split fails.' },
+          })
           break
         }
         pos += expected.length
@@ -73,17 +82,30 @@ export function buildTrace(num) {
         state.second = b
         state.cursor = pos
         state.terms = [...state.terms, expected]
-        snap('match', 10, `Found term ${expected}; the next pair is "${a}" and "${b}".`)
+        snap('match', 10, `Found term ${expected}; the next pair is "${a}" and "${b}".`, {
+          why: `The digits at this position are ${expected}, which is the sum of the last two terms. It is accepted, and the window moves to "${a}" and "${b}" to find the next term.`,
+          compare: { left: { label: 'Digits found', value: num.slice(pos - expected.length, pos) }, right: { label: 'Expected sum', value: expected }, op: '=', verdict: 'They match, so the sequence continues.' },
+        })
       }
       if (pos === n) {
         found = true
-        snap('found', 11, `The whole string is additive: ${state.terms.join(', ')}.`, true)
+        snap('found', 11, `The whole string is additive: ${state.terms.join(', ')}.`, {
+          valid: true,
+          why: `The loop stops here because the position ${pos} has reached the end of the string, which is length ${n}. Every digit belongs to the sequence ${state.terms.join(', ')}.`,
+          compare: { left: { label: 'Position', value: pos }, right: { label: 'Length', value: n }, op: '=', verdict: 'The sequence covers every digit.' },
+        })
         break search
       }
     }
   }
-  if (found) snap('done', 11, 'Return true: the string is an additive number.', true)
-  else snap('done', 12, 'No split makes the whole string an additive sequence. Return false.', false)
+  if (found) snap('done', 11, 'Return true: the string is an additive number.', {
+    valid: true,
+    why: 'The loop stops here with a valid split, so the whole string is an additive sequence and the answer is true.',
+  })
+  else snap('done', 12, 'No split makes the whole string an additive sequence. Return false.', {
+    valid: false,
+    why: `The loop stops here because every split of the first two terms has been tried for the ${n}-digit string. None covers the whole string, so the answer is false.`,
+  })
   return { input: num, result: found, frames }
 }
 
