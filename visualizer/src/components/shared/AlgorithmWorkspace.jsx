@@ -241,7 +241,7 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
     </div>}
     {!railControls && floatingOn && !narrow ? createPortal(<FloatingPanel title="Playback Controls" storageKey="algorithm-workspace-playback-size"
       railKey={directed ? null : 'controls'} onRailDrop={side => setRail(current => ({ ...current, controls: side }))}
-      collapseWhen={narrated ? narrating : playback.isPlaying}
+      collapseWhen={!directed && (narrated ? narrating : playback.isPlaying)}
       defaultSize={{ width: Math.min(520, window.innerWidth - 16), height: Math.min(380, window.innerHeight - 32) }}
       collapsedBar={<CompactPlayback isPlaying={narrated ? narrating : playback.isPlaying} isDone={narrated ? position >= total - 1 : playback.isDone}
         onPlayToggle={togglePlay}
