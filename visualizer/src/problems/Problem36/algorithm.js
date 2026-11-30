@@ -51,11 +51,11 @@ export function buildTrace(board) {
       const value = board[r][c]
       const box = 3 * Math.floor(r / 3) + Math.floor(c / 3)
       if (value === '.') {
-        push({ phase: 'continue', activeLine: 6, pos, r, c, box, value, filled, why: 'Empty cells place no digit, so they cannot clash with anything.', message: `Row ${r + 1}, column ${c + 1} is empty: skip.` })
+        push({ phase: 'continue', activeLine: 6, pos, r, c, box, value, filled, why: `Cell ${r + 1},${c + 1} is "." so it places no digit and cannot clash with anything.`, message: `Row ${r + 1}, column ${c + 1} is empty: skip.` })
         continue
       }
       push({ phase: 'check', activeLine: 8, pos, r, c, box, value, filled,
-        why: 'A digit may appear only once in each row, column and box, so each unit must be checked.',
+        why: `The ${value} must be checked against ${rows[r].size} digits in row ${r + 1}, ${cols[c].size} in column ${c + 1} and ${boxes[box].size} in box ${box + 1}.`,
         message: `Is ${value} new in row ${r + 1}, column ${c + 1} and box ${box + 1}?` })
       let conflict = null
       if (rows[r].has(value)) {
@@ -71,7 +71,7 @@ export function buildTrace(board) {
       if (conflict) {
         const [wr, wc] = conflict.with
         push({ phase: 'duplicate', activeLine: 8, pos, r, c, box, value, filled, conflict,
-          why: 'A repeated digit in a shared unit makes the board invalid, so the search stops here.',
+          why: `${value} is already in the ${conflict.unit} at row ${wr + 1}, column ${wc + 1}, so the board is invalid and the scan stops.`,
           compare: { left: { label: 'New digit', value }, right: { label: 'Digit already in unit', value }, op: '=', verdict: `Same digit in the same ${conflict.unit}.` },
           message: `${value} already appears in the same ${conflict.unit} at row ${wr + 1}, column ${wc + 1}.` })
         return { input: board, result: false, frames }
@@ -80,10 +80,10 @@ export function buildTrace(board) {
       cols[c].set(value, r)
       boxes[box].set(value, pos)
       filled++
-      push({ phase: 'mark', activeLine: 9, pos, r, c, box, value, filled, why: 'The digit passed all three checks, so it must be remembered for later cells.', compare: { left: { label: 'Filled cells', value: filled }, right: { label: 'Cells on board', value: 81 }, op: '<=', verdict: 'Still within the 81 cells.' }, message: `Record ${value} in row ${r + 1}, column ${c + 1}, and its unit sets.` })
+      push({ phase: 'mark', activeLine: 9, pos, r, c, box, value, filled, why: `${value} passed the row, column and box checks, so it is recorded for the cells after row ${r + 1}, column ${c + 1}.`, compare: { left: { label: 'Filled cells', value: filled }, right: { label: 'Cells on board', value: 81 }, op: '<=', verdict: 'Still within the 81 cells.' }, message: `Record ${value} in row ${r + 1}, column ${c + 1}, and its unit sets.` })
     }
   }
-  push({ phase: 'done', activeLine: 10, pos: 81, filled, why: 'Every filled cell passed all three unit checks, so the board is valid.', message: `All ${filled} filled cells are unique. The board is valid.` })
+  push({ phase: 'done', activeLine: 10, pos: 81, filled, why: `All ${filled} filled cells passed their row, column and box checks, so the partial board is valid.`, message: `All ${filled} filled cells are unique. The board is valid.` })
   return { input: board, result: true, frames }
 }
 
