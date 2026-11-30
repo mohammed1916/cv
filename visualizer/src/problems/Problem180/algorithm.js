@@ -43,21 +43,40 @@ export function buildTrace(rows) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Ordered ${ordered.length} rows by id.` })
+  push({ phase: 'init', activeLine: 2, why: `We walk the rows in id order and repeat one step: extend the run or restart it, until the last row is checked. Sorting by id puts neighbours side by side, so one pass can see every run. We start with ${ordered.length} rows and no run.`, compare: null, message: `Ordered ${ordered.length} rows by id.` })
 
   for (const row of ordered) {
     const continues = previous !== null && row.id === previous.id + 1 && row.num === previous.num
     run = continues ? run + 1 : 1
-    push({ phase: 'scan', activeLine: continues ? 5 : 6, current: row.id, message: continues
+    const step = previous === null ? null : row.id - previous.id
+    const compare = step === null ? null : {
+      left: { label: 'Id step', value: step }, right: { label: 'Needed step', value: 1 },
+      op: step === 1 ? '=' : '≠',
+      verdict: step !== 1 ? 'Gap in ids, so the run restarts.' : continues ? `Same num ${row.num}, so the run grows.` : `Num ${row.num} differs from ${previous.num}, so the run restarts.`,
+    }
+    push({ phase: 'scan', activeLine: continues ? 5 : 6, current: row.id, compare,
+      why: previous === null
+        ? `Id ${row.id} is the first row, so there is nothing before it to continue. A run of 1 starts with num ${row.num}.`
+        : continues
+          ? `Id ${row.id} follows id ${previous.id} and both hold num ${row.num}, so the run grows to ${run}.`
+          : step !== 1
+            ? `Id ${row.id} jumps ${step} past id ${previous.id}, so rows are not consecutive. The run restarts at 1 for num ${row.num}.`
+            : `Id ${row.id} follows id ${previous.id}, but the num changes from ${previous.num} to ${row.num}. The run restarts at 1.`,
+      message: continues
       ? `Id ${row.id} repeats num ${row.num} right after id ${previous.id}: run is ${run}.`
       : `Id ${row.id} (num ${row.num}) starts a new run.` })
     if (run >= 3 && !answers.includes(row.num)) answers.push(row.num)
-    if (run >= 3) push({ phase: 'hit', activeLine: 7, current: row.id, message: `Run of ${run} for num ${row.num}: record ${row.num}.` })
+    if (run >= 3) push({ phase: 'hit', activeLine: 7, current: row.id,
+      compare: { left: { label: 'Run length', value: run }, right: { label: 'Threshold', value: 3 }, op: '>=', verdict: 'Three in a row, so this num is an answer.' },
+      why: `The run for num ${row.num} has reached ${run} rows in a row, so ${row.num} belongs in the answers. Repeats of the same num do not add it twice.`,
+      message: `Run of ${run} for num ${row.num}: record ${row.num}.` })
     previous = row
   }
 
   const result = [...answers].sort((a, b) => a - b)
-  push({ phase: 'done', activeLine: 9, current: null, answers: result, message: result.length ? `Done: ${result.join(', ')}.` : 'Done: no value appears three times in a row.' })
+  push({ phase: 'done', activeLine: 9, current: null, answers: result, compare: null,
+    why: `The loop stops here because every row in id order has been checked. The answers are the nums that reached a run of three: ${result.length ? result.join(', ') : 'none'}.`,
+    message: result.length ? `Done: ${result.join(', ')}.` : 'Done: no value appears three times in a row.' })
   return { input: rows, result, frames }
 }
 
