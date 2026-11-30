@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/excel-sheet-column-title.js';
@@ -20,13 +20,14 @@ const definition = {
     .map(example => ({ label: example.label, input: String(example.n) })),
   complexity: 'Time is O(log26 n), one step per letter written. Space is O(log26 n) for the letters.',
   question: 'Given a positive column number, return the spreadsheet column title that uses letters A to Z, where 1 is A and 27 is AA.',
+  intuition: 'We do this step and repeat it until the remaining value reaches zero. Each pass writes one letter from the right, then divides by 26.',
   approaches: [
     { name: 'Bijective base-26 with a shift', intuition: 'Subtract one before each remainder so that A counts as zero, write letters from the right, then reverse them.', time: 'O(log n)', space: 'O(log n)' },
   ],
 }
 
 function ExcelSheetColumnTitleVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ExcelSheetColumnTitleScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ExcelSheetColumnTitleScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ExcelSheetColumnTitleVisualizer, storyGuide);

@@ -22,36 +22,29 @@ export function buildTrace(columnNumber) {
   const frames = []
   const letters = [] // rightmost letter first, exactly as it is written
   let work = columnNumber
-  const WHY = {
-    start: 'The title is built one letter at a time, starting from the rightmost position.',
-    check: 'The loop continues while a value is left to convert into letters.',
-    shift: 'Subtracting one makes A stand for 0, so the remainder maps cleanly onto the 26 letters.',
-    letter: 'The remainder after dividing by 26 picks the letter for the current position.',
-    divide: 'Dividing by 26 removes the position just written and moves to the next one to the left.',
-    done: 'The letters were written right to left, so reversing them gives the title.',
-  }
   const frame = (phase, activeLine, message, extra = {}) => frames.push({
-    phase, activeLine, message, work, digit: null, letter: null, why: WHY[phase], compare: null, ...extra,
+    phase, activeLine, message, work, digit: null, letter: null, why: '', compare: null, ...extra,
     letters: [...letters], title: [...letters].reverse().join(''),
   })
 
-  frame('start', 2, `Column ${columnNumber}: start with no letters.`)
+  frame('start', 2, `Column ${columnNumber}: start with no letters.`, { why: `Column ${columnNumber} is the value to convert, and no letters are written yet, so the list starts empty.` })
   for (;;) {
     frame('check', 3, work > 0 ? `${work} is above zero, so another letter is needed.` : 'Nothing is left, so the loop ends.', {
+      why: work > 0 ? `${work} is still above zero, so there is at least one more letter to write.` : `The loop stops here because the remaining value is ${work}, which is not above zero, so every letter is written.`,
       compare: { left: { label: 'Remaining value', value: work }, right: { label: 'Zero', value: 0 }, op: work > 0 ? '>' : '<=', verdict: work > 0 ? 'Above zero, so write another letter.' : 'Not above zero, so the loop ends.' },
     })
     if (work <= 0) break
     work -= 1
-    frame('shift', 4, `Subtract one: the value is now ${work}.`)
+    frame('shift', 4, `Subtract one: the value is now ${work}.`, { why: `Subtracting one makes A stand for 0, so the value is now ${work} and the remainder maps onto the 26 letters.` })
     const digit = work % 26
     const letter = String.fromCharCode(65 + digit)
     letters.push(letter)
-    frame('letter', 5, `${work} mod 26 = ${digit}, so write ${letter} on the left of the letters so far.`, { digit, letter })
+    frame('letter', 5, `${work} mod 26 = ${digit}, so write ${letter} on the left of the letters so far.`, { digit, letter, why: `${work} mod 26 is ${digit}, which picks ${letter} for this position.` })
     work = Math.floor(work / 26)
-    frame('divide', 6, work === 0 ? 'Divide by 26: nothing is left to the left.' : `Divide by 26: ${work} is what remains for the letters to the left.`)
+    frame('divide', 6, work === 0 ? 'Divide by 26: nothing is left to the left.' : `Divide by 26: ${work} is what remains for the letters to the left.`, { why: work === 0 ? 'Dividing by 26 leaves zero, so this was the leftmost letter and no positions remain.' : `Dividing by 26 removes the letter just written, leaving ${work} for the positions to the left.` })
   }
   const title = [...letters].reverse().join('')
-  frame('done', 7, `Reverse the letters to read ${title}.`)
+  frame('done', 7, `Reverse the letters to read ${title}.`, { why: `The letters were written right to left, so reversing them reads the title ${title}.` })
   return { input: columnNumber, result: title, frames }
 }
 
