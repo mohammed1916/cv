@@ -41,19 +41,19 @@ export function buildTrace(nums) {
     const reachable = i <= maxReach
     push({
       phase: 'check', i, activeLine: 4,
-      why: 'An index is reachable only if it does not lie beyond the farthest index reached so far.',
+      why: `Index ${i} is reachable only if it does not lie beyond maxReach (${maxReach}), the farthest index reached so far.`,
       compare: { left: { label: 'Index', value: i }, right: { label: 'maxReach', value: maxReach }, op: reachable ? '<=' : '>', verdict: reachable ? 'Within reach.' : 'Beyond reach, so the scan fails.' },
       message: `i=${i}: is ${i} > maxReach (${maxReach})? ${reachable ? 'No, so index ' + i + ' is reachable.' : 'Yes, so it is stuck.'}`,
     })
     if (!reachable) {
-      push({ phase: 'stuck', i, activeLine: 4, result: false, why: 'No earlier jump covers this index, so the last index cannot be reached.', compare: { left: { label: 'Index', value: i }, right: { label: 'maxReach', value: maxReach }, op: '>', verdict: 'Stuck here.' }, message: `Index ${i} is beyond maxReach (${maxReach}). Return False.` })
+      push({ phase: 'stuck', i, activeLine: 4, result: false, why: `No earlier jump covers index ${i}, and maxReach is only ${maxReach}, so the last index cannot be reached.`, compare: { left: { label: 'Index', value: i }, right: { label: 'maxReach', value: maxReach }, op: '>', verdict: 'Stuck here.' }, message: `Index ${i} is beyond maxReach (${maxReach}). Return False.` })
       return { input: nums, result: false, frames }
     }
     const candidate = i + nums[i]
     const next = Math.max(maxReach, candidate)
     push({
       phase: 'update', i, activeLine: 5, candidate, previousReach: maxReach, maxReach: next,
-      why: 'The farthest reach from this index is the most any later index can rely on.',
+      why: `Index ${i} with jump ${nums[i]} reaches ${candidate}, so the farthest reach is the larger of ${maxReach} and ${candidate}.`,
       compare: { left: { label: 'Candidate reach', value: candidate }, right: { label: 'maxReach', value: maxReach }, op: candidate > maxReach ? '>' : '<=', verdict: candidate > maxReach ? 'It extends the reach.' : 'It does not extend the reach.' },
       message: `Jump ${nums[i]} from index ${i} reaches ${candidate}. maxReach = max(${maxReach}, ${candidate}) = ${next}.`,
     })

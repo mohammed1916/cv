@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/jump-game.js';
@@ -23,7 +23,10 @@ const definition = {
 }
 
 function JumpGameVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <JumpGameScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <JumpGameScene run={run} step={step} />} renderReasoning={({ step }) => <>
+    <p>{step.message}</p>
+    {step.why && <p>{step.why}</p>}
+  </>} />;
 }
 
 export default withProblemStory(JumpGameVisualizer, storyGuide);
