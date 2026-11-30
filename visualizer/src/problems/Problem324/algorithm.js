@@ -31,6 +31,7 @@ export function buildTrace({ nums }) {
   const snapshot = fields => ({ ordered: [...ordered], small: [...small], large: [...large], result: [...result], index: null, slot: null, ...fields })
 
   frames.push(snapshot({ phase: 'init', activeLine: 5,
+    why: 'Sorting puts neighbours in value order. Splitting at the middle gives a low half and a high half, and the reversed halves start from the largest needed value of each.',
     message: `Sorted: [${ordered.join(', ')}]. Small half (reversed): [${small.join(', ')}]. Large half (reversed): [${large.join(', ')}].` }))
 
   const smallWork = [...small]
@@ -41,10 +42,12 @@ export function buildTrace({ nums }) {
     result[i] = value
     frames.push(snapshot({ phase: 'process', activeLine: 7, index: i, slot: even ? 'low' : 'high',
       small: [...smallWork], large: [...largeWork],
+      why: even ? `Even index ${i} is a low slot, so it takes the next smaller-half value ${value}; the low slot must stay below its odd neighbour.` : `Odd index ${i} is a high slot, so it takes the next larger-half value ${value}; it must be above its even neighbours.`,
       message: `Index ${i} is ${even ? 'even (low slot): take the next smaller-half value' : 'odd (high slot): take the next larger-half value'} ${value}.` }))
   }
 
   frames.push(snapshot({ phase: 'done', activeLine: 8, index: null, slot: null, small: [], large: [], result: [...result],
+    why: 'Every position has been filled from the two halves, so the pattern low, high, low, high holds for the whole array.',
     message: `Wiggle order: [${result.join(', ')}].` }))
   return { input: { nums }, result: [...result], frames }
 }
