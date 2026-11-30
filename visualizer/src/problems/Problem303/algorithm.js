@@ -36,17 +36,19 @@ export function buildTrace({ nums, left, right }) {
   const prefix = [0]
   const snap = fields => frames.push({ nums, left, right, prefix: [...prefix], index: null, result: null, ...fields })
 
-  snap({ phase: 'init', activeLine: 3, message: 'prefix[0] = 0: no values are included yet.' })
+  snap({ phase: 'init', activeLine: 3, why: `We do this step and repeat it until every value is in the prefix list. The list starts with prefix[0] = 0, the empty prefix, so no values are counted yet.`, message: 'prefix[0] = 0: no values are included yet.' })
   nums.forEach((value, index) => {
     prefix.push(prefix[index] + value)
     snap({ phase: 'build', activeLine: 5, index,
+      why: `This is value ${index + 1} of ${nums.length}. nums[${index}] = ${value} is added to the running total prefix[${index}] = ${prefix[index]}, so the new total is ${prefix[index + 1]}.`,
       message: `prefix[${index + 1}] = prefix[${index}] + ${value} = ${prefix[index + 1]}.` })
   })
 
   const result = prefix[right + 1] - prefix[left]
   snap({ phase: 'query', activeLine: 7, result,
+    why: `The build loop stops here because all ${nums.length} values are in the prefix list. The query needs the sum from index ${left} to ${right}, so we subtract the total before left from the total through right.`,
     message: `sumRange(${left}, ${right}) = prefix[${right + 1}] - prefix[${left}] = ${prefix[right + 1]} - ${prefix[left]} = ${result}.` })
-  snap({ phase: 'done', activeLine: 7, result, message: `Range sum nums[${left}..${right}] = ${result}.` })
+  snap({ phase: 'done', activeLine: 7, result, why: `The subtraction gave ${result}, which is the sum of nums[${left}..${right}]. Nothing else is read, so this answer is returned directly.`, message: `Range sum nums[${left}..${right}] = ${result}.` })
   return { input: { nums, left, right }, result, frames }
 }
 
