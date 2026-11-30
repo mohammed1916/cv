@@ -32,22 +32,16 @@ export function buildTrace({ employees }) {
   const frames = []
   let first = null
   let second = null
-  const WHY = {
-    init: 'Both slots start empty, so the first salary read will fill the highest slot.',
-    scan: 'Each salary is compared with the two slots to see whether it changes the answer.',
-    first: 'A larger salary is the new highest, and the previous highest becomes the candidate for second.',
-    second: 'A salary under the highest but above the second slot is the new second distinct salary.',
-    skip: 'A salary equal to the highest or not above the second slot cannot change either slot.',
-    done: 'The second slot holds the answer once every salary has been read.',
-  }
-  const snap = (fields) => frames.push({ first, second, why: WHY[fields.phase], compare: null, ...fields })
+  const snap = (fields) => frames.push({ first, second, compare: null, ...fields })
 
   snap({ phase: 'init', activeLine: 3, index: null, salary: null,
+    why: 'We read each salary and repeat that step until every employee is read, keeping two slots as we go. Both slots start empty, so the first salary fills the highest slot.',
     message: 'Both slots are empty: no highest and no second highest salary yet.' })
 
   employees.forEach((row, index) => {
     const s = row.salary
     snap({ phase: 'scan', activeLine: 5, index, salary: s,
+      why: `Salary ${s} is compared with the highest ${first ?? 'none'} to see whether it changes the answer.`,
       message: `Read salary ${s} (employee ${row.id ?? index + 1}).`,
       compare: { left: { label: 'Salary', value: s }, right: { label: 'Highest', value: first ?? 'none' }, op: first === null || s > first ? '>' : '<=', verdict: first === null || s > first ? 'Above the highest, so it takes the top slot.' : 'Not above the highest, so check the second slot.' } })
     if (first === null || s > first) {
@@ -55,21 +49,25 @@ export function buildTrace({ employees }) {
       second = oldFirst
       first = s
       snap({ phase: 'first', activeLine: 8, index, salary: s,
+        why: oldFirst === null ? `${s} is the first salary, so it becomes the highest.` : `${s} is above ${oldFirst}, so ${oldFirst} moves down to the second slot and ${s} takes the top.`,
         message: oldFirst === null ? `First salary: highest is ${s}.`
           : `${s} is a new highest. The old highest ${oldFirst} becomes the second slot.` })
     } else if (s < first && (second === null || s > second)) {
       second = s
       snap({ phase: 'second', activeLine: 10, index, salary: s,
+        why: `${s} is below the highest ${first} and above the second slot ${second ?? 'none'}, so it becomes the new second distinct salary.`,
+        compare: { left: { label: 'Salary', value: s }, right: { label: 'Second', value: second ?? 'none' }, op: second === null || s > second ? '>' : '<=', verdict: 'Above the second slot, so it takes that slot.' },
         message: `${s} is below the highest ${first} and above the second slot, so it becomes the second slot.` })
     } else {
       const reason = s === first ? `${s} equals the highest, so duplicates do not count.`
         : `${s} is not above the second slot ${second}.`
-      snap({ phase: 'skip', activeLine: 9, index, salary: s, message: reason,
+      snap({ phase: 'skip', activeLine: 9, index, salary: s, why: s === first ? `${s} equals the highest, so it is a duplicate and both slots stay put.` : `${s} is not above the second slot ${second ?? 'none'}, so the second slot stays put.`, message: reason,
         compare: { left: { label: 'Salary', value: s }, right: { label: 'Second', value: second ?? 'none' }, op: s === first ? '=' : '<=', verdict: reason } })
     }
   })
 
   snap({ phase: 'done', activeLine: 11, index: null, salary: null,
+    why: `The loop stops here because every salary has been read. The second slot is now final: ${second ?? 'null, since no second distinct salary exists'}.`,
     message: second === null ? 'No second distinct salary exists, so the answer is null.' : `Second highest distinct salary: ${second}.` })
   return { input: { employees }, result: second, frames }
 }
