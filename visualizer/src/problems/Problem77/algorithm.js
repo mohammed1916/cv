@@ -53,22 +53,22 @@ export function buildTrace({ n, k }) {
   function backtrack(start) {
     if (path.length === k) {
       result.push([...path])
-      push({ phase: 'record', activeLine: 4, why: 'A path with exactly k values is a finished group, so a copy is kept.', start, last: null, current: null,
+      push({ phase: 'record', activeLine: 4, compare: { left: { label: 'Path length', value: path.length }, right: { label: 'k', value: k }, op: '=', verdict: 'The lengths match, so the path is a finished group.' }, why: `The path [${path.join(', ')}] already holds ${k} values, so this exact group is kept as one answer.`, start, last: null, current: null,
         message: `Path [${path.join(', ')}] has ${k} values, so record a copy.` })
       return
     }
     const last = n - (k - path.length) + 1
-    push({ phase: 'bound', activeLine: 5, compare: { left: { label: 'Values still needed', value: k - path.length }, right: { label: 'Values available', value: last - start + 1 }, op: '≤', verdict: 'Enough candidates remain, so this branch can continue.' }, why: 'Only values up to the last allowed one can still fill the group, so larger values are skipped.', start, last, current: null,
+    push({ phase: 'bound', activeLine: 5, compare: { left: { label: 'Values still needed', value: k - path.length }, right: { label: 'Values available', value: last - start + 1 }, op: '≤', verdict: 'Enough candidates remain, so this branch can continue.' }, why: `The path needs ${k - path.length} more values, so the last usable candidate is ${last}; anything above it is skipped.`, start, last, current: null,
       message: `Need ${k - path.length} more values from ${start} to ${last}. Larger values are pruned.` })
     for (let i = start; i <= last; i++) {
       path.push(i)
-      push({ phase: 'choose', activeLine: 7, why: 'The candidate is added to the path, then the search goes deeper with it.', compare: { left: { label: 'Candidate', value: i }, right: { label: 'Last allowed', value: last }, op: '≤', verdict: 'Within range, so it can be chosen.' }, start, last, current: i,
+      push({ phase: 'choose', activeLine: 7, why: `Candidate ${i} is at most ${last}, so it is appended and the path becomes [${[...path].join(', ')}].`, compare: { left: { label: 'Candidate', value: i }, right: { label: 'Last allowed', value: last }, op: '≤', verdict: 'Within range, so it can be chosen.' }, start, last, current: i,
         message: `Choose ${i}. Path [${path.join(', ')}].` })
-      push({ phase: 'recurse', activeLine: 8, why: 'The search continues after this value, so no value is picked twice in one group.', start, last, current: i,
+      push({ phase: 'recurse', activeLine: 8, why: `The next call starts at ${i + 1}, so ${i} cannot be picked again inside this group.`, start, last, current: i,
         message: `Recurse with candidates after ${i}.` })
       backtrack(i + 1)
       path.pop()
-      push({ phase: 'unchoose', activeLine: 9, why: 'Removing the last value lets the next candidate be tried in the same position.', start, last, current: i,
+      push({ phase: 'unchoose', activeLine: 9, why: `Removing ${i} leaves [${path.join(', ')}], so the loop can try the next candidate in the same slot.`, start, last, current: i,
         message: `Undo ${i}. Path [${path.join(', ')}].` })
     }
   }
