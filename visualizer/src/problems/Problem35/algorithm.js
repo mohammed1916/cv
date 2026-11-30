@@ -33,26 +33,27 @@ export function parseInput(text) {
 export function buildTrace({ nums, target }) {
   const frames = []
   // Scalars are copied into each frame so a frame never shows a later window.
-  const push = fields => frames.push({ lo: null, hi: null, mid: null, ...fields })
+  const push = fields => frames.push({ lo: null, hi: null, mid: null, why: '', compare: null, ...fields })
+  const cmp = (left, right, op, verdict) => ({ left: { label: 'nums[mid]', value: left }, right: { label: 'target', value: right }, op, verdict })
   let lo = 0
   let hi = nums.length - 1
-  push({ phase: 'init', activeLine: 2, lo, hi, message: `Search ${nums.length} sorted values for ${target}.` })
+  push({ phase: 'init', activeLine: 2, why: 'A sorted list lets each comparison discard half of the remaining window.', lo, hi, message: `Search ${nums.length} sorted values for ${target}.` })
   while (lo <= hi) {
     const mid = Math.floor((lo + hi) / 2)
-    push({ phase: 'calc_mid', activeLine: 4, lo, hi, mid, message: `Midpoint ${mid} holds ${nums[mid]}.` })
+    push({ phase: 'calc_mid', activeLine: 4, lo, hi, mid, why: 'The middle value tells us which half of the window can contain the target.', compare: cmp(nums[mid], target, nums[mid] === target ? '===' : nums[mid] < target ? '<' : '>', nums[mid] === target ? 'Equal, so the search can stop.' : nums[mid] < target ? 'Too small, so search right.' : 'Too large, so search left.'), message: `Midpoint ${mid} holds ${nums[mid]}.` })
     if (nums[mid] === target) {
-      push({ phase: 'found', activeLine: 5, lo, hi, mid, result: mid, message: `${nums[mid]} equals ${target}, so return index ${mid}.` })
+      push({ phase: 'found', activeLine: 5, lo, hi, mid, result: mid, why: 'The target sits at the midpoint, so that index is the answer.', compare: cmp(nums[mid], target, '===', 'Equal values, so return this index.'), message: `${nums[mid]} equals ${target}, so return index ${mid}.` })
       return { input: { nums, target }, result: mid, frames }
     }
     if (nums[mid] < target) {
       lo = mid + 1
-      push({ phase: 'update_left', activeLine: 6, lo, hi, mid, message: `${nums[mid]} < ${target}: lo moves to ${lo}.` })
+      push({ phase: 'update_left', activeLine: 6, lo, hi, mid, why: 'Every index up to mid holds a value below the target, so the left edge moves past mid.', compare: cmp(nums[mid], target, '<', 'Smaller, so lo moves right.'), message: `${nums[mid]} < ${target}: lo moves to ${lo}.` })
     } else {
       hi = mid - 1
-      push({ phase: 'update_right', activeLine: 7, lo, hi, mid, message: `${nums[mid]} > ${target}: hi moves to ${hi}.` })
+      push({ phase: 'update_right', activeLine: 7, lo, hi, mid, why: 'Mid and every index after it hold values above the target, so the right edge moves before mid.', compare: cmp(nums[mid], target, '>', 'Larger, so hi moves left.'), message: `${nums[mid]} > ${target}: hi moves to ${hi}.` })
     }
   }
-  push({ phase: 'done', activeLine: 8, lo, hi, mid: null, result: lo, message: `Window is empty. Insert ${target} at index ${lo}.` })
+  push({ phase: 'done', activeLine: 8, lo, hi, mid: null, result: lo, why: 'An empty window means no index holds the target, and lo is its sorted position.', message: `Window is empty. Insert ${target} at index ${lo}.` })
   return { input: { nums, target }, result: lo, frames }
 }
 

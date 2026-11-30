@@ -41,20 +41,21 @@ export function buildTrace(board) {
     colDigits: cols.map(unit => [...unit.keys()].sort()),
     boxDigits: boxes.map(unit => [...unit.keys()].sort()),
   })
-  const push = fields => frames.push({ pos: null, r: null, c: null, box: null, value: null, conflict: null, filled: 0, ...snapshot(), ...fields })
+  const push = fields => frames.push({ compare: null, why: null, pos: null, r: null, c: null, box: null, value: null, conflict: null, filled: 0, ...snapshot(), ...fields })
   let filled = 0
 
-  push({ phase: 'init', activeLine: 2, message: 'Create empty digit sets for rows, columns and boxes.' })
+  push({ phase: 'init', activeLine: 2, why: 'Each unit needs an empty set so that a repeated digit can be detected the first time it appears.', message: 'Create empty digit sets for rows, columns and boxes.' })
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
       const pos = 9 * r + c
       const value = board[r][c]
       const box = 3 * Math.floor(r / 3) + Math.floor(c / 3)
       if (value === '.') {
-        push({ phase: 'continue', activeLine: 6, pos, r, c, box, value, filled, message: `Row ${r + 1}, column ${c + 1} is empty: skip.` })
+        push({ phase: 'continue', activeLine: 6, pos, r, c, box, value, filled, why: 'Empty cells place no digit, so they cannot clash with anything.', message: `Row ${r + 1}, column ${c + 1} is empty: skip.` })
         continue
       }
       push({ phase: 'check', activeLine: 8, pos, r, c, box, value, filled,
+        why: 'A digit may appear only once in each row, column and box, so each unit must be checked.',
         message: `Is ${value} new in row ${r + 1}, column ${c + 1} and box ${box + 1}?` })
       let conflict = null
       if (rows[r].has(value)) {
@@ -70,6 +71,8 @@ export function buildTrace(board) {
       if (conflict) {
         const [wr, wc] = conflict.with
         push({ phase: 'duplicate', activeLine: 8, pos, r, c, box, value, filled, conflict,
+          why: 'A repeated digit in a shared unit makes the board invalid, so the search stops here.',
+          compare: { left: { label: 'New digit', value }, right: { label: 'Digit already in unit', value }, op: '=', verdict: `Same digit in the same ${conflict.unit}.` },
           message: `${value} already appears in the same ${conflict.unit} at row ${wr + 1}, column ${wc + 1}.` })
         return { input: board, result: false, frames }
       }
@@ -77,10 +80,10 @@ export function buildTrace(board) {
       cols[c].set(value, r)
       boxes[box].set(value, pos)
       filled++
-      push({ phase: 'mark', activeLine: 9, pos, r, c, box, value, filled, message: `Record ${value} in row ${r + 1}, column ${c + 1}, and its unit sets.` })
+      push({ phase: 'mark', activeLine: 9, pos, r, c, box, value, filled, why: 'The digit passed all three checks, so it must be remembered for later cells.', compare: { left: { label: 'Filled cells', value: filled }, right: { label: 'Cells on board', value: 81 }, op: '<=', verdict: 'Still within the 81 cells.' }, message: `Record ${value} in row ${r + 1}, column ${c + 1}, and its unit sets.` })
     }
   }
-  push({ phase: 'done', activeLine: 10, pos: 81, filled, message: `All ${filled} filled cells are unique. The board is valid.` })
+  push({ phase: 'done', activeLine: 10, pos: 81, filled, why: 'Every filled cell passed all three unit checks, so the board is valid.', message: `All ${filled} filled cells are unique. The board is valid.` })
   return { input: board, result: true, frames }
 }
 

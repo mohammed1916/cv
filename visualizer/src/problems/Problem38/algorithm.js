@@ -28,27 +28,27 @@ export function buildTrace(n) {
     frames.push({ step: 1, source: '', next: '', i: null, j: null, digit: null, count: null, ...fields })
   }
   let term = '1'
-  push({ phase: 'init', activeLine: 2, source: term, next: term, message: 'Term 1 is "1".' })
+  push({ phase: 'init', activeLine: 2, why: 'Term 1 is the starting point, and every later term describes the one before it.', source: term, next: term, message: 'Term 1 is "1".' })
   for (let k = 2; k <= n; k++) {
     const previous = term
-    push({ phase: 'iteration', activeLine: 3, step: k, source: previous, next: '', message: `Describe term ${k - 1} to build term ${k}.` })
+    push({ phase: 'iteration', activeLine: 3, why: 'Each new term is built by reading the runs of the previous term from left to right.', step: k, source: previous, next: '', message: `Describe term ${k - 1} to build term ${k}.` })
     const parts = []
     let i = 0
     while (i < previous.length) {
       let j = i
       while (j < previous.length && previous[j] === previous[i]) j++
       const count = j - i
-      push({ phase: 'count_digit', activeLine: 7, step: k, source: previous, next: parts.join(''), i, j, digit: previous[i], count,
+      push({ phase: 'count_digit', activeLine: 7, why: 'Counting equal neighbours tells us how many copies of this digit appear in a row.', compare: { left: { label: 'Run end', value: j }, right: { label: 'Term length', value: previous.length }, op: j < previous.length ? '<' : '=', verdict: j < previous.length ? 'The term continues past this run.' : 'This run reaches the end of the term.' }, step: k, source: previous, next: parts.join(''), i, j, digit: previous[i], count,
         message: `The run of ${previous[i]} from position ${i + 1} has length ${count}.` })
       parts.push(`${count}${previous[i]}`)
-      push({ phase: 'append', activeLine: 8, step: k, source: previous, next: parts.join(''), i, j, digit: previous[i], count,
+      push({ phase: 'append', activeLine: 8, why: 'Writing the count before the digit records the run in the new term.', step: k, source: previous, next: parts.join(''), i, j, digit: previous[i], count,
         message: `Append ${count}${previous[i]} to term ${k}.` })
       i = j
     }
     term = parts.join('')
-    push({ phase: 'iteration', activeLine: 10, step: k, source: previous, next: term, message: `Term ${k} is "${term}".` })
+    push({ phase: 'iteration', activeLine: 10, why: 'The new term is complete, so it becomes the source for the next step.', step: k, source: previous, next: term, message: `Term ${k} is "${term}".` })
   }
-  push({ phase: 'done', activeLine: 11, step: n, source: term, next: term, message: `Term ${n} is "${term}".` })
+  push({ phase: 'done', activeLine: 11, why: 'All steps are finished, so the last term is the answer.', step: n, source: term, next: term, message: `Term ${n} is "${term}".` })
   return { input: n, result: term, frames }
 }
 

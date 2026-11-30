@@ -30,29 +30,29 @@ export function parseInput(text) {
 export function buildTrace(numsIn) {
   const arr = [...numsIn]
   const frames = []
-  const snap = fields => frames.push({ i: null, k: 0, ...fields, arr: [...arr] })
+  const snap = fields => frames.push({ i: null, k: 0, compare: null, ...fields, arr: [...arr] })
 
   if (arr.length === 0) {
-    snap({ phase: 'done', activeLine: 2, k: 0, message: 'Empty array: return 0.' })
+    snap({ why: 'An empty array has no values to keep, so the count is zero.', phase: 'done', activeLine: 2, k: 0, message: 'Empty array: return 0.' })
     return { input: numsIn, result: [], frames }
   }
 
   let k = 1
-  snap({ phase: 'init', activeLine: 3, k, message: 'k = 1: nums[0] is always kept.' })
+  snap({ why: 'The first value always stays, so the write slot starts after it.', phase: 'init', activeLine: 3, k, message: 'k = 1: nums[0] is always kept.' })
   for (let i = 1; i < arr.length; i++) {
-    snap({ phase: 'loop', activeLine: 4, i, k, message: `i = ${i}.` })
-    snap({ phase: 'compare', activeLine: 5, i, k,
+    snap({ why: 'Each later index is checked once, from left to right.', phase: 'loop', activeLine: 4, i, k, message: `i = ${i}.` })
+    snap({ why: 'Sorted values make duplicates adjacent, so one comparison with the last kept value decides it.', compare: { left: { label: `nums[${i}]`, value: arr[i] }, right: { label: `nums[${k - 1}]`, value: arr[k - 1] }, op: arr[i] !== arr[k - 1] ? '≠' : '=', verdict: arr[i] !== arr[k - 1] ? 'Different, so it is a new value.' : 'Equal, so it is a duplicate.' }, phase: 'compare', activeLine: 5, i, k,
       message: `nums[${i}] = ${arr[i]} compared with last kept nums[${k - 1}] = ${arr[k - 1]}.` })
     if (arr[i] !== arr[k - 1]) {
       arr[k] = arr[i]
-      snap({ phase: 'write', activeLine: 6, i, k, message: `New value ${arr[i]}: write it to nums[${k}].` })
+      snap({ why: 'A new value must be copied forward into the next write slot.', phase: 'write', activeLine: 6, i, k, message: `New value ${arr[i]}: write it to nums[${k}].` })
       k += 1
-      snap({ phase: 'increment', activeLine: 7, i, k, message: `k = ${k}.` })
+      snap({ why: 'The write slot now holds a kept value, so it moves forward.', phase: 'increment', activeLine: 7, i, k, message: `k = ${k}.` })
     } else {
-      snap({ phase: 'skip', activeLine: 5, i, k, message: `${arr[i]} repeats the last kept value, so skip it.` })
+      snap({ why: 'A duplicate is not copied, so the write slot stays where it is.', phase: 'skip', activeLine: 5, i, k, message: `${arr[i]} repeats the last kept value, so skip it.` })
     }
   }
-  snap({ phase: 'done', activeLine: 8, i: null, k, message: `Return k = ${k}. The first ${k} values are unique.` })
+  snap({ why: 'Every index has been scanned, so the first k entries are the answer.', phase: 'done', activeLine: 8, i: null, k, message: `Return k = ${k}. The first ${k} values are unique.` })
   return { input: numsIn, result: arr.slice(0, k), frames }
 }
 
