@@ -34,36 +34,48 @@ export function buildTrace({ pattern, words, sentence }) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Split the sentence into ${words.length} word(s).` })
+  push({ phase: 'init', activeLine: 2, why: `We do this step and repeat it until every letter has been checked against its word, or a conflict stops us. First the sentence is split into ${words.length} word(s), and both maps start empty.`, message: `Split the sentence into ${words.length} word(s).` })
   if (pattern.length !== words.length) {
     push({ phase: 'done', activeLine: 3, result: false,
+      why: `The loop stops here before it starts, because the counts differ. Pattern has ${pattern.length} letter(s) and the sentence has ${words.length} word(s), so one letter cannot get exactly one word.`,
+      compare: { left: { label: 'Pattern letters', value: pattern.length }, right: { label: 'Words', value: words.length }, op: '≠', verdict: 'Different counts, so the answer is false.' },
       message: `The pattern has ${pattern.length} letter(s) but there are ${words.length} word(s), so no one-to-one pairing exists.` })
     return { input: { pattern, words, sentence }, result: false, frames }
   }
-  push({ phase: 'length', activeLine: 3, message: `Both lengths are ${pattern.length}, so each letter can take one word.` })
+  push({ phase: 'length', activeLine: 3, why: `The counts match: ${pattern.length} letter(s) and ${words.length} word(s). Each letter can own one word, so the pairing check can start.`,
+    compare: { left: { label: 'Pattern letters', value: pattern.length }, right: { label: 'Words', value: words.length }, op: '=', verdict: 'Equal counts, so keep going.' },
+    message: `Both lengths are ${pattern.length}, so each letter can take one word.` })
 
   for (let index = 0; index < pattern.length; index += 1) {
     const letter = pattern[index]
     const word = words[index]
-    push({ phase: 'pair', index, letter, word, activeLine: 6, message: `Pair ${index + 1}: letter ${letter} with word “${word}”.` })
+    push({ phase: 'pair', index, letter, word, activeLine: 6, why: `Step ${index + 1} reads letter "${letter}" with word "${word}" at the same position. The pairing must hold for this pair before the next one is checked.`, message: `Pair ${index + 1}: letter ${letter} with word “${word}”.` })
     if (forward.has(letter) && forward.get(letter) !== word) {
       push({ phase: 'conflict', index, letter, word, activeLine: 7, result: false,
+        why: `"${letter}" already has a partner, "${forward.get(letter)}". The new word is "${word}", so the letter would need two words. We stop here.`,
+        compare: { left: { label: `${letter} already maps to`, value: forward.get(letter) }, right: { label: 'New word', value: word }, op: '≠', verdict: 'Different, so the pairing breaks.' },
         message: `${letter} already means “${forward.get(letter)}”, not “${word}”.` })
-      push({ phase: 'done', index, letter, word, activeLine: 7, result: false, message: 'Conflict found: the answer is false.' })
+      push({ phase: 'done', index, letter, word, activeLine: 7, result: false,
+        why: `The loop stops here because the letter "${letter}" conflicts with its earlier word. One letter cannot map to two words, so the answer is false.`,
+        message: 'Conflict found: the answer is false.' })
       return { input: { pattern, words, sentence }, result: false, frames }
     }
     if (reverse.has(word) && reverse.get(word) !== letter) {
       push({ phase: 'conflict', index, letter, word, activeLine: 8, result: false,
+        why: `The word "${word}" already belongs to "${reverse.get(word)}". The new letter is "${letter}", so the word would need two letters. We stop here.`,
+        compare: { left: { label: `${word} already belongs to`, value: reverse.get(word) }, right: { label: 'New letter', value: letter }, op: '≠', verdict: 'Different, so the pairing breaks.' },
         message: `“${word}” already belongs to ${reverse.get(word)}, not ${letter}.` })
-      push({ phase: 'done', index, letter, word, activeLine: 8, result: false, message: 'Conflict found: the answer is false.' })
+      push({ phase: 'done', index, letter, word, activeLine: 8, result: false,
+        why: `The loop stops here because the word "${word}" conflicts with its earlier letter. One word cannot map to two letters, so the answer is false.`,
+        message: 'Conflict found: the answer is false.' })
       return { input: { pattern, words, sentence }, result: false, frames }
     }
     forward.set(letter, word)
     reverse.set(word, letter)
-    push({ phase: 'bind', index, letter, word, activeLine: 9, message: `Bind ${letter} ↔ “${word}”.` })
+    push({ phase: 'bind', index, letter, word, activeLine: 9, why: `Neither map disagrees, so "${letter}" and "${word}" are recorded in both directions. Later positions must respect this pair.`, message: `Bind ${letter} ↔ “${word}”.` })
   }
 
-  push({ phase: 'done', activeLine: 10, result: true, message: 'Every letter and word has exactly one partner.' })
+  push({ phase: 'done', activeLine: 10, result: true, why: `The loop stops here because all ${pattern.length} positions have been checked and none conflicted. Every letter and word has exactly one partner, so the answer is true.`, message: 'Every letter and word has exactly one partner.' })
   return { input: { pattern, words, sentence }, result: true, frames }
 }
 
