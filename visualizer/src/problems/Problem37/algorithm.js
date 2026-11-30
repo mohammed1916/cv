@@ -69,35 +69,35 @@ export function buildTrace(clues) {
 
   function backtrack(pos) {
     if (pos === 81) {
-      push({ phase: 'done', activeLine: 3, pos, why: 'Reaching position 81 means every cell has a digit that passed the checks.', message: 'All 81 cells are filled.' })
+      push({ phase: 'done', activeLine: 3, pos, why: 'Position 81 is past the last cell, so every cell holds a digit that passed its row, column and box checks.', message: 'All 81 cells are filled.' })
       return true
     }
     const r = Math.floor(pos / 9)
     const c = pos % 9
     if (board[r][c] !== '.') {
-      push({ phase: 'skip', activeLine: 5, pos, r, c, digit: board[r][c], why: 'A clue is fixed, so the search never changes it and moves on.', compare: { left: { label: 'Cell', value: board[r][c] }, right: { label: 'Empty', value: '.' }, op: '≠', verdict: 'A clue is not empty, so skip it.' }, message: `Row ${r + 1}, column ${c + 1} is a clue ${board[r][c]}: skip.` })
+      push({ phase: 'skip', activeLine: 5, pos, r, c, digit: board[r][c], why: `Row ${r + 1}, column ${c + 1} already holds the clue ${board[r][c]}, which the search must keep, so it moves on.`, compare: { left: { label: 'Cell', value: board[r][c] }, right: { label: 'Empty', value: '.' }, op: '≠', verdict: 'A clue is not empty, so skip it.' }, message: `Row ${r + 1}, column ${c + 1} is a clue ${board[r][c]}: skip.` })
       return backtrack(pos + 1)
     }
     for (let d = 1; d <= 9; d++) {
       const digit = String(d)
       const clash = findClash(board, r, c, digit)
       if (clash) {
-        push({ phase: 'try', activeLine: 7, pos, r, c, digit, reason: clash.unit, conflict: { with: clash.with }, why: 'A digit that already sits in the same row, column or box cannot be placed here.', compare: { left: { label: 'Digit', value: digit }, right: { label: 'Same cell in ' + clash.unit, value: board[clash.with[0]][clash.with[1]] }, op: '=', verdict: 'Equal, so this digit is rejected.' },
+        push({ phase: 'try', activeLine: 7, pos, r, c, digit, reason: clash.unit, conflict: { with: clash.with }, why: `${digit} already sits in the same ${clash.unit} at row ${clash.with[0] + 1}, column ${clash.with[1] + 1}, so ${digit} cannot go at row ${r + 1}, column ${c + 1}.`, compare: { left: { label: 'Digit', value: digit }, right: { label: 'Same cell in ' + clash.unit, value: board[clash.with[0]][clash.with[1]] }, op: '=', verdict: 'Equal, so this digit is rejected.' },
           message: `${digit} is rejected: it already appears in the same ${clash.unit}.` })
         continue
       }
-      push({ phase: 'try', activeLine: 7, pos, r, c, digit, reason: null, conflict: null, why: 'No cell in this row, column or box holds the digit, so it is a candidate.', compare: { left: { label: 'Digit', value: digit }, right: { label: 'Matching cells', value: 0 }, op: '=', verdict: 'No match, so the digit fits.' }, message: `${digit} fits row ${r + 1}, column ${c + 1} and its box.` })
+      push({ phase: 'try', activeLine: 7, pos, r, c, digit, reason: null, conflict: null, why: `No cell in row ${r + 1}, column ${c + 1}, or its box holds ${digit}, so ${digit} is a candidate here.`, compare: { left: { label: 'Digit', value: digit }, right: { label: 'Matching cells', value: 0 }, op: '=', verdict: 'No match, so the digit fits.' }, message: `${digit} fits row ${r + 1}, column ${c + 1} and its box.` })
       board[r][c] = digit
-      push({ phase: 'place', activeLine: 8, pos, r, c, digit, why: 'A fitting digit is written as a guess so the rest of the board can be tested with it.', message: `Place ${digit} at row ${r + 1}, column ${c + 1} as a guess.` })
-      push({ phase: 'recurse', activeLine: 9, pos, r, c, digit, why: 'The next cell is filled with this guess in place, so its consequences are explored.', message: `Fill the remaining cells after ${digit}.` })
+      push({ phase: 'place', activeLine: 8, pos, r, c, digit, why: `${digit} fits, so it is written at row ${r + 1}, column ${c + 1} as a guess that the rest of the board can test.`, message: `Place ${digit} at row ${r + 1}, column ${c + 1} as a guess.` })
+      push({ phase: 'recurse', activeLine: 9, pos, r, c, digit, why: `With ${digit} in row ${r + 1}, column ${c + 1}, the search moves to row ${Math.floor((pos + 1) / 9) + 1}, column ${((pos + 1) % 9) + 1} to see whether the board can still be completed.`, message: `Fill the remaining cells after ${digit}.` })
       if (backtrack(pos + 1)) return true
       board[r][c] = '.'
-      push({ phase: 'backtrack', activeLine: 10, pos, r, c, digit, why: 'Since no digit completes the rest after this guess, it is removed and the next digit is tried.', message: `No completion after ${digit}: clear row ${r + 1}, column ${c + 1}.` })
+      push({ phase: 'backtrack', activeLine: 10, pos, r, c, digit, why: `Every digit after ${digit} at row ${r + 1}, column ${c + 1} failed to complete the board, so this guess is cleared before trying the next digit.`, message: `No completion after ${digit}: clear row ${r + 1}, column ${c + 1}.` })
     }
     return false
   }
 
-  push({ phase: 'init', activeLine: 12, pos: 0, why: 'The search begins at the top-left cell and visits cells in reading order.', message: 'Call backtrack from the first cell.' })
+  push({ phase: 'init', activeLine: 12, pos: 0, why: 'The search begins at row 1, column 1 and visits cells in reading order.', message: 'Call backtrack from the first cell.' })
   if (!backtrack(0)) throw new Error('No digits can complete this board.')
   const result = board.map(row => row.join(''))
   return { input: clues, result, frames }
