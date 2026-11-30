@@ -67,23 +67,23 @@ export function buildTrace(nums) {
   let hi = nums.length - 1
   const push = fields => frames.push({ lo, hi, mid: null, compare: null, result: null, why: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, why: 'The rotation point is somewhere in the array, so the search starts with the whole window.', message: `Start with lo=0 and hi=${hi}. Duplicates may hide the break.` })
+  push({ phase: 'init', activeLine: 2, why: `We do this step and repeat it until the window holds one value, and that value is the minimum. The window starts as all ${hi + 1} values, because the break could be anywhere.`, message: `Start with lo=0 and hi=${hi}. Duplicates may hide the break.` })
   while (lo < hi) {
-    push({ phase: 'loop', activeLine: 3, why: 'A window of one value cannot be narrowed further, so the search continues only while two or more values remain.', message: `lo=${lo} < hi=${hi}, so the window still has more than one value.` })
+    push({ phase: 'loop', activeLine: 3, why: `The window still covers ${hi - lo + 1} values (indices ${lo} to ${hi}), so it can be narrowed again.`, message: `lo=${lo} < hi=${hi}, so the window still has more than one value.` })
     const mid = Math.floor((lo + hi) / 2)
     const compare = { left: { label: 'nums[mid]', value: nums[mid] }, right: { label: 'nums[hi]', value: nums[hi] }, op: nums[mid] > nums[hi] ? '>' : nums[mid] < nums[hi] ? '<' : '=', verdict: nums[mid] > nums[hi] ? 'Larger than the right end, so the drop is to the right.' : nums[mid] < nums[hi] ? 'Smaller than the right end, so keep mid in the window.' : 'Equal to the right end, so the break may be hidden.' }
-    push({ phase: 'calc_mid', activeLine: 4, mid, compare, why: 'The middle value is compared with the right end to tell which side holds the drop.', message: `mid = (${lo} + ${hi}) // 2 = ${mid}. nums[mid] = ${nums[mid]}, nums[hi] = ${nums[hi]}.` })
+    push({ phase: 'calc_mid', activeLine: 4, mid, compare, why: `Probe mid=${mid}: nums[mid]=${nums[mid]} is compared with nums[hi]=${nums[hi]} to tell which side holds the drop.`, message: `mid = (${lo} + ${hi}) // 2 = ${mid}. nums[mid] = ${nums[mid]}, nums[hi] = ${nums[hi]}.` })
     if (nums[mid] > nums[hi]) {
       lo = mid + 1
-      push({ phase: 'go_right', activeLine: 6, mid, compare, why: 'A middle value above the right end means the drop lies strictly to its right, so the left end moves past mid.', message: `${nums[mid]} > ${nums[hi]}: the minimum is to the right of mid. lo = ${lo}.` })
+      push({ phase: 'go_right', activeLine: 6, mid, compare, why: `nums[mid]=${nums[mid]} is above nums[hi]=${nums[hi]}, so the drop lies strictly right of mid. Move lo to ${lo}, which discards indices up to ${mid}.`, message: `${nums[mid]} > ${nums[hi]}: the minimum is to the right of mid. lo = ${lo}.` })
     } else if (nums[mid] < nums[hi]) {
       hi = mid
-      push({ phase: 'go_left', activeLine: 8, mid, compare, why: 'A middle value below the right end means mid cannot be dropped, so the right end moves to mid.', message: `${compare.left.value} < ${compare.right.value}: the minimum is mid or to its left. hi = ${hi}.` })
+      push({ phase: 'go_left', activeLine: 8, mid, compare, why: `nums[mid]=${nums[mid]} is below nums[hi]=${nums[hi]}, so mid is not past the drop and could be the minimum. Move hi to ${hi}, keeping mid.`, message: `${compare.left.value} < ${compare.right.value}: the minimum is mid or to its left. hi = ${hi}.` })
     } else {
       hi -= 1
-      push({ phase: 'shrink', activeLine: 10, mid, compare, why: 'Equal values hide the break, so only the right end is dropped, which is always safe.', message: `${nums[mid]} = ${compare.right.value}: the break may be hidden, so drop the right end. hi = ${hi}.` })
+      push({ phase: 'shrink', activeLine: 10, mid, compare, why: `nums[mid]=${nums[mid]} equals nums[hi]=${nums[hi]}, so the break could hide on either side. The same value still sits at mid, so dropping only the right end keeps the minimum. Move hi to ${hi}.`, message: `${nums[mid]} = ${compare.right.value}: the break may be hidden, so drop the right end. hi = ${hi}.` })
     }
   }
-  push({ phase: 'done', activeLine: 11, result: nums[lo], why: 'With one value left, the window holds the minimum.', message: `lo == hi == ${lo}. The minimum is ${nums[lo]}.` })
+  push({ phase: 'done', activeLine: 11, result: nums[lo], why: `The loop stops here because lo=${lo} equals hi=${hi}, so the window holds one value, nums[${lo}]=${nums[lo]}, which is the minimum.`, message: `lo == hi == ${lo}. The minimum is ${nums[lo]}.` })
   return { input: nums, result: nums[lo], frames }
 }
