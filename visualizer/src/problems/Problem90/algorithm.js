@@ -90,30 +90,30 @@ export function buildTrace(input) {
 
   function backtrack(start, nodeId) {
     res.push([...path])
-    pushFrame({ phase: 'record', activeLine: 5, path: [...path], recorded: true, message: `Record [${path.join(', ')}]: total ${res.length}.` }, nodeId)
+    pushFrame({ phase: 'record', why: `Every path reached is a subset, so [${path.join(', ')}] is recorded now.`, activeLine: 5, path: [...path], recorded: true, message: `Record [${path.join(', ')}]: total ${res.length}.` }, nodeId)
 
     for (let i = start; i < nums.length; i++) {
       if (i > start && nums[i] === nums[i - 1]) {
         const prunedId = addNode({ parentId: nodeId, decision: 'pruned', choice: `skip ${nums[i]}`, subset: path, pruneReason: `same value as nums[${i - 1}] at this level` })
-        pushFrame({ phase: 'skip', activeLine: 8, activeIndex: i, path: [...path], skipping: true, compare: { left: { label: `Value at ${i}`, value: nums[i] }, right: { label: `Value at ${i - 1}`, value: nums[i - 1] }, op: '===', verdict: 'Equal to its left neighbour, so skip it.' }, message: `Skip nums[${i}]=${nums[i]}: it equals nums[${i - 1}] at this level.` }, prunedId)
+        pushFrame({ phase: 'skip', why: `nums[${i}]=${nums[i]} equals nums[${i - 1}]=${nums[i - 1]} at this level, so choosing it would repeat a subset already produced.`, activeLine: 8, activeIndex: i, path: [...path], skipping: true, compare: { left: { label: `Value at ${i}`, value: nums[i] }, right: { label: `Value at ${i - 1}`, value: nums[i - 1] }, op: '===', verdict: 'Equal to its left neighbour, so skip it.' }, message: `Skip nums[${i}]=${nums[i]}: it equals nums[${i - 1}] at this level.` }, prunedId)
         continue
       }
 
       path.push(nums[i])
       const childId = addNode({ parentId: nodeId, decision: 'chosen', choice: `take ${nums[i]}`, subset: path })
-      pushFrame({ phase: 'choose', activeLine: 9, activeIndex: i, path: [...path], chosen: true, message: `Choose nums[${i}]=${nums[i]}: path [${path.join(', ')}].` }, childId)
-      pushFrame({ phase: 'recurse', activeLine: 10, activeIndex: i, path: [...path], message: `Recurse so later choices start at index ${i + 1}.` }, childId)
+      pushFrame({ phase: 'choose', why: `Taking nums[${i}]=${nums[i]} extends [${path.slice(0, -1).join(', ')}] into the new candidate [${path.join(', ')}].`, activeLine: 9, activeIndex: i, path: [...path], chosen: true, message: `Choose nums[${i}]=${nums[i]}: path [${path.join(', ')}].` }, childId)
+      pushFrame({ phase: 'recurse', why: `Later choices must start after index ${i}, so each subset is built in one order only.`, activeLine: 10, activeIndex: i, path: [...path], message: `Recurse so later choices start at index ${i + 1}.` }, childId)
       backtrack(i + 1, childId)
 
       path.pop()
-      pushFrame({ phase: 'unchoose', activeLine: 11, activeIndex: i, path: [...path], message: `Undo nums[${i}]=${nums[i]}: path [${path.join(', ')}].` }, nodeId)
+      pushFrame({ phase: 'unchoose', why: `Removing nums[${i}]=${nums[i]} restores [${path.join(', ')}] so the next sibling can be tried.`, activeLine: 11, activeIndex: i, path: [...path], message: `Undo nums[${i}]=${nums[i]}: path [${path.join(', ')}].` }, nodeId)
     }
   }
 
-  pushFrame({ phase: 'init', activeLine: 2, message: `Sort to [${nums.join(', ')}] so duplicates sit next to each other.` }, null)
+  pushFrame({ phase: 'init', why: `Sorting [${input.join(', ')}] puts equal values next to each other, so duplicates can be spotted by a neighbour check.`, activeLine: 2, message: `Sort to [${nums.join(', ')}] so duplicates sit next to each other.` }, null)
   const rootId = addNode({ subset: [] })
   backtrack(0, rootId)
-  pushFrame({ phase: 'done', activeLine: 13, path: [], done: true, message: `Done. ${res.length} distinct subsets.` }, null)
+  pushFrame({ phase: 'done', why: `The search has covered every choice, leaving ${res.length} distinct subsets.`, activeLine: 13, path: [], done: true, message: `Done. ${res.length} distinct subsets.` }, null)
   return { input: [...input], result: res.map(entry => [...entry]), frames }
 }
 
