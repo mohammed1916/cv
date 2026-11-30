@@ -24,14 +24,22 @@ export function parseInput(text) {
 export function buildTrace(s) {
   const frames = []
   const words = []
-  const WHY = {
-    setup: "Begin with no words and the cursor at the first character.",
-    skip: "A space is never part of a word, so the cursor moves past it.",
-    scan: "The end pointer grows until it reaches a space or the end of the text.",
-    append: "The finished word is copied into the list before the next search starts.",
-    reverse: "Reversing the list puts the last word first.",
-    join: "Single spaces join the words back into one sentence.",
-    done: "The reversed sentence is ready to return.",
+  // The reason for each frame, built from that frame's own pointer and word values.
+  const whyFor = (phase, i, j) => {
+    switch (phase) {
+      case 'setup': return `The text has ${s.length} characters, so the cursor i starts at index 0 and the word list is empty.`
+      case 'skip': return `s[${i}] is a space, and a space is never part of a word, so i moves on to index ${i + 1}.`
+      case 'scan': return j === i
+        ? `A word starts at index ${i} with "${s[i]}", so j begins there and walks right to find where it ends.`
+        : j < s.length && s[j] === ' '
+          ? `j stopped at index ${j} because that is a space, so the word is s[${i}..${j}).`
+          : `s[${j - 1}] is not a space, so the word continues and j moves on to ${j}.`
+      case 'append': return `The word spans indices ${i} to ${j - 1}, so it is saved as one item before i moves to ${j}.`
+      case 'reverse': return `Reversing the ${words.length} saved words puts "${words[0]}" first and "${words.at(-1)}" last.`
+      case 'join': return `Joining the ${words.length} reversed words with one space between each pair gives one sentence.`
+      case 'done': return `Nothing is left to read, so the joined sentence "${words.join(' ')}" is the answer.`
+      default: return ''
+    }
   }
   // Compare the character under the pointer with a space on skip and scan frames.
   const compareAt = (phase, i, j) => {
@@ -41,7 +49,7 @@ export function buildTrace(s) {
   }
   const snap = (phase, activeLine, message, i = -1, j = -1) => frames.push({
     phase, activeLine, message, i, j, words: [...words], current: i >= 0 && j > i ? s.slice(i, j) : null,
-    why: WHY[phase], compare: compareAt(phase, i, j),
+    why: whyFor(phase, i, j), compare: compareAt(phase, i, j),
   })
 
   snap('setup', 2, 'Start with an empty word list. The cursor i begins at the first character.', 0, 0)

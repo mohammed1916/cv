@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/reverse-words-in-a-string.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: example.s })),
   complexity: 'Time is O(n) for n characters: each character is visited a constant number of times, and the join copies the words once. Space is O(n) for the word list and output.',
   question: 'Given a sentence, return the words in reverse order, separated by exactly one space and without leading or trailing spaces.',
+  intuition: 'We skip spaces, copy each word, and repeat this until the text ends. Then we reverse the word list and join it.',
   approaches: [
     { name: 'Split, reverse, join', intuition: 'Collect the words between spaces with two pointers, reverse the list, and join it with single spaces.', time: 'O(n)', space: 'O(n)' },
   ],
 }
 
 function ReverseWordsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ReverseWordsScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ReverseWordsScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ReverseWordsVisualizer, storyGuide);
