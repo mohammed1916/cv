@@ -74,16 +74,6 @@ function getCodeHighlight(step) {
   return { activeLine: 23, relatedLines: [18, 23] }
 }
 
-const WHY = {
-  whitespace: 'Leading spaces are ignored, so parsing starts at the first meaningful character.',
-  sign: 'A plus or minus right before the digits sets the sign of the final number.',
-  digit: 'Each digit shifts the number left one place and adds the new digit.',
-  stop: 'Parsing ends at the first character that is not a digit, so the rest is ignored.',
-  'clamp-min': 'A 32-bit signed integer cannot go below INT_MIN, so the value is limited to it.',
-  'clamp-max': 'A 32-bit signed integer cannot go above INT_MAX, so the value is limited to it.',
-  final: 'The returned number is the signed value, limited to the 32-bit range.',
-}
-
 // Each comparison checks two values the code really uses; null when a frame compares nothing.
 function compareFor(base) {
   const signed = BigInt(base.unsignedValue) * BigInt(base.sign)
@@ -99,9 +89,21 @@ function compareFor(base) {
   return null
 }
 
+// Each reason is built from this frame's own values (index, character, sign, digits, clamp bound).
+function whyFor(base) {
+  const signed = BigInt(base.unsignedValue) * BigInt(base.sign)
+  if (base.phase === 'whitespace') return `Index ${base.index} holds a space, so it is skipped and parsing moves to index ${base.index + 1}.`
+  if (base.phase === 'sign') return `Index ${base.index} holds '${base.currentChar}', so the sign becomes ${base.sign === -1 ? 'negative' : 'positive'} and parsing moves past it.`
+  if (base.phase === 'digit') return `Digit '${base.currentChar}' extends the number to ${base.unsignedValue}, so the next character can be read.`
+  if (base.phase === 'stop') return base.currentChar == null ? `The index reached the end of the string at ${base.index}, so no more characters are read.` : `Index ${base.index} holds '${base.currentChar}', which is not a digit, so parsing stops.`
+  if (base.phase === 'clamp-min') return `The signed value ${signed} is below INT_MIN ${INT_MIN}, so the result is limited to ${INT_MIN}.`
+  if (base.phase === 'clamp-max') return `The signed value ${signed} is above INT_MAX ${INT_MAX}, so the result is limited to ${INT_MAX}.`
+  return `The returned value is ${base.result}, the signed value ${signed} limited to the 32-bit range.`
+}
+
 function makeStep(base) {
   const code = getCodeHighlight(base)
-  return { ...base, activeLine: code.activeLine, relatedLines: code.relatedLines, why: WHY[base.phase], compare: compareFor(base) }
+  return { ...base, activeLine: code.activeLine, relatedLines: code.relatedLines, why: whyFor(base), compare: compareFor(base) }
 }
 
 export function generateAtoiSteps(input) {

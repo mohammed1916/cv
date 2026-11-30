@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { Scanner } from "./AtoiVisualizer";
 import { INT_MIN, INT_MAX, code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -31,7 +31,7 @@ const definition = {
 
 export default function StringToIntegerAtoiVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <>
