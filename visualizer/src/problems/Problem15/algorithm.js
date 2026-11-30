@@ -49,41 +49,41 @@ export function buildTrace(nums) {
     return { input: nums, result: [], frames }
   }
 
-  snapshot({ phase: 'sort', activeLine: 2, why: 'Sorting puts equal values next to each other, so duplicates and two pointers are easy to handle.', compare: null, message: `Sort a copy of the values: [${sorted.join(', ')}].` })
+  snapshot({ phase: 'sort', activeLine: 2, why: `Sorting the ${n} values puts equal ones next to each other, so duplicates and the two pointers are easy to handle.`, compare: null, message: `Sort a copy of the values: [${sorted.join(', ')}].` })
 
   for (let i = 0; i <= n - 3; i++) {
     if (i > 0 && sorted[i] === sorted[i - 1]) {
-      snapshot({ phase: 'skip_i', activeLine: 5, why: 'A repeated first value would only find triples already recorded, so it is skipped.', compare: { left: { label: 'nums[i]', value: sorted[i] }, right: { label: 'nums[i-1]', value: sorted[i - 1] }, op: '===', verdict: 'Equal to the previous first value, so skip it.' }, i, message: `nums[${i}] = ${sorted[i]} equals nums[${i - 1}], so this first value is skipped.` })
+      snapshot({ phase: 'skip_i', activeLine: 5, why: `nums[${i}] = ${sorted[i]} repeats the previous first value, so every triple it could start is already recorded.`, compare: { left: { label: 'nums[i]', value: sorted[i] }, right: { label: 'nums[i-1]', value: sorted[i - 1] }, op: '===', verdict: 'Equal to the previous first value, so skip it.' }, i, message: `nums[${i}] = ${sorted[i]} equals nums[${i - 1}], so this first value is skipped.` })
       continue
     }
     let l = i + 1
     let r = n - 1
-    snapshot({ phase: 'fix_i', activeLine: 6, why: 'Fix the first value, then place l just after it and r at the end of the sorted list.', compare: { left: { label: 'l', value: l }, right: { label: 'r', value: r }, op: '<', verdict: 'The pointers have room to move, so the search runs.' }, i, l, r, message: `Fix i = ${i} (value ${sorted[i]}). Set l = ${l} and r = ${r}.` })
+    snapshot({ phase: 'fix_i', activeLine: 6, why: `Fixing ${sorted[i]} as the first value leaves l at ${l} and r at ${r} to search the rest.`, compare: { left: { label: 'l', value: l }, right: { label: 'r', value: r }, op: '<', verdict: 'The pointers have room to move, so the search runs.' }, i, l, r, message: `Fix i = ${i} (value ${sorted[i]}). Set l = ${l} and r = ${r}.` })
 
     while (l < r) {
       const s = sorted[i] + sorted[l] + sorted[r]
-      snapshot({ phase: 'calc', activeLine: 8, why: 'Add the three chosen values to decide whether the triple sums to zero.', compare: { left: { label: 'Sum', value: s }, right: { label: 'Zero', value: 0 }, op: '===', verdict: s === 0 ? 'Zero, so record the triple.' : s < 0 ? 'Negative, so move l right.' : 'Positive, so move r left.' }, i, l, r, sum: s, message: `${sorted[i]} + ${sorted[l]} + ${sorted[r]} = ${s}.` })
+      snapshot({ phase: 'calc', activeLine: 8, why: `${sorted[i]} + ${sorted[l]} + ${sorted[r]} = ${s}, and that total is compared with zero.`, compare: { left: { label: 'Sum', value: s }, right: { label: 'Zero', value: 0 }, op: '===', verdict: s === 0 ? 'Zero, so record the triple.' : s < 0 ? 'Negative, so move l right.' : 'Positive, so move r left.' }, i, l, r, sum: s, message: `${sorted[i]} + ${sorted[l]} + ${sorted[r]} = ${s}.` })
 
       if (s === 0) {
         result.push([sorted[i], sorted[l], sorted[r]])
-        snapshot({ phase: 'found', activeLine: 10, why: 'The sum is zero, so this triple is a valid answer and is recorded.', compare: { left: { label: 'Sum', value: s }, right: { label: 'Zero', value: 0 }, op: '===', verdict: 'Zero, so the triple is recorded.' }, i, l, r, sum: s, message: `Sum is 0: triple [${sorted[i]}, ${sorted[l]}, ${sorted[r]}] recorded. Total ${result.length}.` })
+        snapshot({ phase: 'found', activeLine: 10, why: `The triple [${sorted[i]}, ${sorted[l]}, ${sorted[r]}] sums to zero, so it is a valid answer and is recorded.`, compare: { left: { label: 'Sum', value: s }, right: { label: 'Zero', value: 0 }, op: '===', verdict: 'Zero, so the triple is recorded.' }, i, l, r, sum: s, message: `Sum is 0: triple [${sorted[i]}, ${sorted[l]}, ${sorted[r]}] recorded. Total ${result.length}.` })
         l++
-        snapshot({ phase: 'move_l', activeLine: 11, why: 'Move l right so the same pair is not used again for this first value.', compare: null, i, l, r, sum: s, message: `Move l right to ${l} so the same pair is not used again.` })
+        snapshot({ phase: 'move_l', activeLine: 11, why: `Moving l to ${l} stops the same pair from being used again with ${sorted[i]}.`, compare: null, i, l, r, sum: s, message: `Move l right to ${l} so the same pair is not used again.` })
         while (l < r && sorted[l] === sorted[l - 1]) {
           l++
-          snapshot({ phase: 'skip_l', activeLine: 12, why: 'A repeated second value would make the same triple again, so l skips past it.', compare: { left: { label: 'nums[l]', value: sorted[l] }, right: { label: 'nums[l-1]', value: sorted[l - 1] }, op: '===', verdict: 'Equal to the value just used, so skip it.' }, i, l, r, sum: s, message: `nums[${l - 1}] equals the value just used, so l moves on to ${l}.` })
+          snapshot({ phase: 'skip_l', activeLine: 12, why: `nums[${l - 1}] = ${sorted[l - 1]} was just used, so the equal value at ${l - 1} is skipped to reach ${l}.`, compare: { left: { label: 'nums[l]', value: sorted[l] }, right: { label: 'nums[l-1]', value: sorted[l - 1] }, op: '===', verdict: 'Equal to the value just used, so skip it.' }, i, l, r, sum: s, message: `nums[${l - 1}] equals the value just used, so l moves on to ${l}.` })
         }
       } else if (s < 0) {
         l++
-        snapshot({ phase: 'move_l', activeLine: 13, why: 'A negative sum needs a larger value, so l moves right.', compare: { left: { label: 'Sum', value: s }, right: { label: 'Zero', value: 0 }, op: '<', verdict: 'Negative, so move l right.' }, i, l, r, sum: s, message: `Sum ${s} is negative: move l right to ${l} for a larger value.` })
+        snapshot({ phase: 'move_l', activeLine: 13, why: `The sum ${s} is below zero, so l moves to ${l} to try a larger value.`, compare: { left: { label: 'Sum', value: s }, right: { label: 'Zero', value: 0 }, op: '<', verdict: 'Negative, so move l right.' }, i, l, r, sum: s, message: `Sum ${s} is negative: move l right to ${l} for a larger value.` })
       } else {
         r--
-        snapshot({ phase: 'move_r', activeLine: 14, why: 'A positive sum needs a smaller value, so r moves left.', compare: { left: { label: 'Sum', value: s }, right: { label: 'Zero', value: 0 }, op: '>', verdict: 'Positive, so move r left.' }, i, l, r, sum: s, message: `Sum ${s} is positive: move r left to ${r} for a smaller value.` })
+        snapshot({ phase: 'move_r', activeLine: 14, why: `The sum ${s} is above zero, so r moves to ${r} to try a smaller value.`, compare: { left: { label: 'Sum', value: s }, right: { label: 'Zero', value: 0 }, op: '>', verdict: 'Positive, so move r left.' }, i, l, r, sum: s, message: `Sum ${s} is positive: move r left to ${r} for a smaller value.` })
       }
     }
   }
 
-  snapshot({ phase: 'done', activeLine: 15, why: 'Every distinct zero-sum triple has been recorded, so the list is returned.', compare: null, message: `Done: ${result.length} distinct triple(s).` })
+  snapshot({ phase: 'done', activeLine: 15, why: `All ${result.length} distinct zero-sum triple(s) are found, so the list is returned.`, compare: null, message: `Done: ${result.length} distinct triple(s).` })
   return { input: nums, result: result.map(triple => [...triple]), frames }
 }
 

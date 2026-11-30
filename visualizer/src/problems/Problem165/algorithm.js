@@ -46,7 +46,22 @@ export function buildTrace({ version1, version2 }) {
   const parts1 = rev1.map(text => BigInt(text))
   const parts2 = rev2.map(text => BigInt(text))
   const base = { version1, version2, rev1, rev2, parts1: parts1.map(String), parts2: parts2.map(String), i: null, a: null, b: null, result: null }
-  const push = fields => frames.push({ ...base, ...fields })
+  // One reason per phase; frames that hold a pair of revisions also carry their comparison.
+  const WHY = {
+    init: 'Comparing revision by revision from the left finds the first place the versions differ.',
+    split: 'Splitting at the dots turns each version into a list of whole-number revisions.',
+    compare: 'Revisions are compared as numbers, not text, so 10 is greater than 2.',
+    decide: 'The first differing revision decides the order, so later revisions no longer matter.',
+    done: 'The comparison is settled, so we return the result.',
+  }
+  const push = fields => {
+    const pair = fields.a !== undefined && fields.b !== undefined
+      ? { left: { label: `Revision ${fields.i} of version1`, value: fields.a }, right: { label: `Revision ${fields.i} of version2`, value: fields.b },
+          op: BigInt(fields.a) < BigInt(fields.b) ? '<' : BigInt(fields.a) > BigInt(fields.b) ? '>' : '=',
+          verdict: BigInt(fields.a) < BigInt(fields.b) ? 'version1 is smaller here.' : BigInt(fields.a) > BigInt(fields.b) ? 'version1 is larger here.' : 'Equal here, so keep scanning.' }
+      : null
+    frames.push({ ...base, why: WHY[fields.phase], compare: pair, ...fields })
+  }
 
   push({ phase: 'init', activeLine: 1, message: `Compare "${version1}" with "${version2}".` })
   push({ phase: 'split', activeLine: 4, message: `version1 has ${rev1.length} revisions, version2 has ${rev2.length}.` })

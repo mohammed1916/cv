@@ -45,10 +45,10 @@ export function buildTrace({ nums, target }) {
 
   let lo = 0
   let hi = n
-  push({ phase: 'init', activeLine: 2, why: 'Start with the whole list as the window, so the left boundary can be narrowed by halving.', compare: null, lo, hi, message: `Search ${n} values for ${target}. Left-boundary window is [0, ${n}).` })
+  push({ phase: 'init', activeLine: 2, why: `The left window starts as all ${n} indices, so halving can locate the first ${target}.`, compare: null, lo, hi, message: `Search ${n} values for ${target}. Left-boundary window is [0, ${n}).` })
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2)
-    push({ phase: 'first_mid', activeLine: 4, why: 'The midpoint value decides which half can still hold the first target position.', compare: { left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: 'Target', value: target }, op: nums[mid] < target ? '<' : '>=', verdict: nums[mid] < target ? 'Below target, so search right.' : 'At or above target, so search left.' }, lo, hi, mid, message: `Midpoint ${mid} holds ${nums[mid]}.` })
+    push({ phase: 'first_mid', activeLine: 4, why: `Index ${mid} holds ${nums[mid]}, which is ${nums[mid] < target ? 'below' : 'at or above'} ${target}.`, compare: { left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: 'Target', value: target }, op: nums[mid] < target ? '<' : '>=', verdict: nums[mid] < target ? 'Below target, so search right.' : 'At or above target, so search left.' }, lo, hi, mid, message: `Midpoint ${mid} holds ${nums[mid]}.` })
     let note
     if (nums[mid] < target) {
       lo = mid + 1
@@ -57,25 +57,25 @@ export function buildTrace({ nums, target }) {
       hi = mid
       note = `${nums[mid]} >= ${target}, so the first ${target} is at or left of index ${mid}.`
     }
-    push({ phase: 'first_move', activeLine: 5, why: 'Keep the half that can still contain the first position of the target.', compare: { left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: 'Target', value: target }, op: nums[mid] < target ? '<' : '>=', verdict: nums[mid] < target ? 'Below target, so the first position is right of the midpoint.' : 'At or above target, so the first position is at or left of the midpoint.' }, lo, hi, mid, message: note })
+    push({ phase: 'first_move', activeLine: 5, why: nums[mid] < target ? `Since ${nums[mid]} < ${target}, indices up to ${mid} are dropped and the window becomes [${lo}, ${hi}).` : `Since ${nums[mid]} >= ${target}, index ${mid} stays as a candidate and the window becomes [${lo}, ${hi}).`, compare: { left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: 'Target', value: target }, op: nums[mid] < target ? '<' : '>=', verdict: nums[mid] < target ? 'Below target, so the first position is right of the midpoint.' : 'At or above target, so the first position is at or left of the midpoint.' }, lo, hi, mid, message: note })
   }
 
   const start = lo
   const absent = start === n || nums[start] !== target
   first = absent ? null : start
-  push({ phase: 'first_found', activeLine: 6, why: 'The window has closed, so check whether the candidate position really holds the target.', compare: { left: { label: 'Candidate value', value: start < n ? nums[start] : 'none' }, right: { label: 'Target', value: target }, op: absent ? '!==' : '===', verdict: absent ? 'Not equal, so the target is absent.' : 'Equal, so this is the first position.' }, lo, hi,
+  push({ phase: 'first_found', activeLine: 6, why: absent ? `The window closed at ${start}, and ${start === n ? 'it is past the end' : `nums[${start}] = ${nums[start]}`}, so ${target} is not present.` : `The window closed at ${start}, and nums[${start}] = ${nums[start]} equals ${target}.`, compare: { left: { label: 'Candidate value', value: start < n ? nums[start] : 'none' }, right: { label: 'Target', value: target }, op: absent ? '!==' : '===', verdict: absent ? 'Not equal, so the target is absent.' : 'Equal, so this is the first position.' }, lo, hi,
     message: absent ? `Candidate ${start} does not hold ${target}.` : `First position is ${start}.` })
   if (absent) {
-    push({ phase: 'done', activeLine: 7, why: 'The target does not occur, so no range exists and the answer is [-1, -1].', compare: null, lo, hi, message: `${target} is absent, so the answer is [-1, -1].` })
+    push({ phase: 'done', activeLine: 7, why: `No index holds ${target}, so the answer is [-1, -1] with no range.`, compare: null, lo, hi, message: `${target} is absent, so the answer is [-1, -1].` })
     return { input: { nums, target }, result: [-1, -1], frames }
   }
 
   lo = start
   hi = n
-  push({ phase: 'last_start', activeLine: 8, why: 'Restart the search from the first position to find where the target run ends.', compare: null, lo, hi, message: `Right-boundary window is [${lo}, ${hi}).` })
+  push({ phase: 'last_start', activeLine: 8, why: `Restart from index ${first} so the right search finds where the run of ${target} ends.`, compare: null, lo, hi, message: `Right-boundary window is [${lo}, ${hi}).` })
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2)
-    push({ phase: 'last_mid', activeLine: 10, why: 'The midpoint value decides whether the last position of the target lies to its right.', compare: { left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: 'Target', value: target }, op: nums[mid] <= target ? '<=' : '>', verdict: nums[mid] <= target ? 'At most target, so search right.' : 'Above target, so search left.' }, lo, hi, mid, message: `Midpoint ${mid} holds ${nums[mid]}.` })
+    push({ phase: 'last_mid', activeLine: 10, why: `Index ${mid} holds ${nums[mid]}, which is ${nums[mid] <= target ? 'at most' : 'above'} ${target}.`, compare: { left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: 'Target', value: target }, op: nums[mid] <= target ? '<=' : '>', verdict: nums[mid] <= target ? 'At most target, so search right.' : 'Above target, so search left.' }, lo, hi, mid, message: `Midpoint ${mid} holds ${nums[mid]}.` })
     let note
     if (nums[mid] <= target) {
       lo = mid + 1
@@ -84,11 +84,11 @@ export function buildTrace({ nums, target }) {
       hi = mid
       note = `${nums[mid]} > ${target}, so the last ${target} is left of index ${mid}.`
     }
-    push({ phase: 'last_move', activeLine: 11, why: 'Keep the half that can still contain the last position of the target.', compare: { left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: 'Target', value: target }, op: nums[mid] <= target ? '<=' : '>', verdict: nums[mid] <= target ? 'At most target, so the last position is right of the midpoint.' : 'Above target, so the last position is left of the midpoint.' }, lo, hi, mid, message: note })
+    push({ phase: 'last_move', activeLine: 11, why: nums[mid] <= target ? `Since ${nums[mid]} <= ${target}, the last ${target} is at index ${mid} or later; the window becomes [${lo}, ${hi}).` : `Since ${nums[mid]} > ${target}, index ${mid} is past the run; the window becomes [${lo}, ${hi}).`, compare: { left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: 'Target', value: target }, op: nums[mid] <= target ? '<=' : '>', verdict: nums[mid] <= target ? 'At most target, so the last position is right of the midpoint.' : 'Above target, so the last position is left of the midpoint.' }, lo, hi, mid, message: note })
   }
 
   last = lo - 1
-  push({ phase: 'done', activeLine: 12, why: 'The right boundary is found, so the first and last positions form the answer.', compare: null, lo, hi, message: `Last position is ${last}. Answer [${first}, ${last}].` })
+  push({ phase: 'done', activeLine: 12, why: `The right search ends at ${last}, so the range is [${first}, ${last}].`, compare: null, lo, hi, message: `Last position is ${last}. Answer [${first}, ${last}].` })
   return { input: { nums, target }, result: [first, last], frames }
 }
 

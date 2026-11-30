@@ -22,14 +22,24 @@ export function buildTrace(columnNumber) {
   const frames = []
   const letters = [] // rightmost letter first, exactly as it is written
   let work = columnNumber
+  const WHY = {
+    start: 'The title is built one letter at a time, starting from the rightmost position.',
+    check: 'The loop continues while a value is left to convert into letters.',
+    shift: 'Subtracting one makes A stand for 0, so the remainder maps cleanly onto the 26 letters.',
+    letter: 'The remainder after dividing by 26 picks the letter for the current position.',
+    divide: 'Dividing by 26 removes the position just written and moves to the next one to the left.',
+    done: 'The letters were written right to left, so reversing them gives the title.',
+  }
   const frame = (phase, activeLine, message, extra = {}) => frames.push({
-    phase, activeLine, message, work, digit: null, letter: null, ...extra,
+    phase, activeLine, message, work, digit: null, letter: null, why: WHY[phase], compare: null, ...extra,
     letters: [...letters], title: [...letters].reverse().join(''),
   })
 
   frame('start', 2, `Column ${columnNumber}: start with no letters.`)
   for (;;) {
-    frame('check', 3, work > 0 ? `${work} is above zero, so another letter is needed.` : 'Nothing is left, so the loop ends.')
+    frame('check', 3, work > 0 ? `${work} is above zero, so another letter is needed.` : 'Nothing is left, so the loop ends.', {
+      compare: { left: { label: 'Remaining value', value: work }, right: { label: 'Zero', value: 0 }, op: work > 0 ? '>' : '<=', verdict: work > 0 ? 'Above zero, so write another letter.' : 'Not above zero, so the loop ends.' },
+    })
     if (work <= 0) break
     work -= 1
     frame('shift', 4, `Subtract one: the value is now ${work}.`)
