@@ -51,13 +51,19 @@ export function buildTrace(nums) {
     dp1: [...dp1],
     dp2: [...dp2],
     result: null,
+    why: null,
+    compare: null,
     ...fields,
   })
 
-  snapshot('start', 1, n === 1 ? `One house: the answer is ${nums[0]}.` : `${n} houses in a circle. Solve two linear passes.`, {})
+  const idea = 'We do this step and repeat it until every house in both straight ranges has been considered.'
+  snapshot('start', 1, n === 1 ? `One house: the answer is ${nums[0]}.` : `${n} houses in a circle. Solve two linear passes.`,
+    { why: n === 1 ? `${idea} With one house there is nothing to compare, so its value is the answer.`
+      : `${idea} The circle cannot rob both ends, so the houses are cut into two straight ranges: 0..${n - 2} and 1..${n - 1}.` })
 
   if (n === 1) {
-    snapshot('done', 8, `One house: return ${nums[0]}.`, { result: nums[0], cur: nums[0] })
+    snapshot('done', 8, `One house: return ${nums[0]}.`, { result: nums[0], cur: nums[0],
+      why: `The loop stops here because there is only one house. The answer is its value, ${nums[0]}.` })
     return { input: [...nums], result: nums[0], frames }
   }
 
@@ -66,19 +72,26 @@ export function buildTrace(nums) {
     let prev2 = 0
     let prev1 = 0
     snapshot('init', 3, `Pass ${passNo}: indices ${lo}..${hi - 1}, start with prev2 = 0, prev1 = 0.`,
-      { pass: passNo, prev2, prev1, dp1: [...dp1], dp2: [...dp2] })
+      { pass: passNo, prev2, prev1, dp1: [...dp1], dp2: [...dp2],
+        why: `This pass starts with empty running values, because no house before index ${lo} is counted in this range.` })
     for (let i = lo; i < hi; i++) {
       const cur = Math.max(prev1, prev2 + nums[i])
+      const rob = prev2 + nums[i]
       snapshot('pick', 5, `Pass ${passNo}, house ${i} (value ${nums[i]}): max(${prev1}, ${prev2} + ${nums[i]}) = ${cur}.`,
-        { pass: passNo, index: i, prev2, prev1, cur, dp1: [...dp1], dp2: [...dp2] })
+        { pass: passNo, index: i, prev2, prev1, cur, dp1: [...dp1], dp2: [...dp2],
+          why: `Robbing house ${i} gives ${prev2} + ${nums[i]} = ${rob}. Skipping it keeps the best so far, ${prev1}. The bigger total is kept.`,
+          compare: { left: { label: 'Rob house', value: rob }, right: { label: 'Skip house', value: prev1 }, op: rob > prev1 ? '>' : '<=',
+            verdict: rob > prev1 ? 'Robbing is better here, so the total grows.' : 'Skipping is at least as good, so the best stays.' } })
       table[i] = cur
       prev2 = prev1
       prev1 = cur
       snapshot('shift', 6, `Store ${cur} at house ${i}; now prev2 = ${prev2}, prev1 = ${prev1}.`,
-        { pass: passNo, index: i, prev2, prev1, cur, dp1: [...dp1], dp2: [...dp2] })
+        { pass: passNo, index: i, prev2, prev1, cur, dp1: [...dp1], dp2: [...dp2],
+          why: `The chosen best ${cur} is stored for house ${i}. It moves into prev1, and the old prev1 ${prev2} moves into prev2 for the next house.` })
     }
     snapshot('pass_done', 7, `Pass ${passNo} result = ${prev1}.`,
-      { pass: passNo, index: -1, prev2, prev1, cur: prev1, dp1: [...dp1], dp2: [...dp2] })
+      { pass: passNo, index: -1, prev2, prev1, cur: prev1, dp1: [...dp1], dp2: [...dp2],
+        why: `The loop stops here because every house from ${lo} to ${hi - 1} has been handled. The last running value, ${prev1}, is the best for this range.` })
     return prev1
   }
 
@@ -86,7 +99,10 @@ export function buildTrace(nums) {
   const second = runPass(2, 1, n, dp2)
   const result = Math.max(first, second)
   snapshot('done', 9, `Result = max(${first}, ${second}) = ${result}.`,
-    { pass: 0, index: -1, prev2: null, prev1: null, cur: result, dp1: [...dp1], dp2: [...dp2], result })
+    { pass: 0, index: -1, prev2: null, prev1: null, cur: result, dp1: [...dp1], dp2: [...dp2], result,
+      why: `The loop stops here because both passes are finished. The answer is the larger pass result, ${result}.`,
+      compare: { left: { label: 'Without last house', value: first }, right: { label: 'Without first house', value: second }, op: first > second ? '>' : '<=',
+        verdict: first > second ? 'The pass without the last house wins.' : 'The pass without the first house wins or ties.' } })
 
   return { input: [...nums], result, frames }
 }
