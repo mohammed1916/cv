@@ -313,9 +313,17 @@ const NEETCODE150_ENTRIES = [
   ["7", "Reverse Integer"],
 ];
 
-const BLIND75_PROBLEMS = BLIND75_NUMBERS.map((num) =>
-  catalogIndex().byNumber.get(num),
-).filter(Boolean);
+// Rebuilt when the background catalogue grows, for the same reason as the NeetCode list.
+let blind75Cache = { length: -1, list: [] };
+function blind75Problems() {
+  if (blind75Cache.length !== ALL_PROBLEMS.length) {
+    blind75Cache = {
+      length: ALL_PROBLEMS.length,
+      list: BLIND75_NUMBERS.map((num) => catalogIndex().byNumber.get(num)).filter(Boolean),
+    };
+  }
+  return blind75Cache.list;
+}
 
 // Built on access, not at import: the background catalogue (tail) merges into ALL_PROBLEMS later,
 // so a list built once at load would keep placeholders for problems that only exist in the tail.
@@ -623,6 +631,7 @@ function HomePage({
   onTutorial,
   pro,
   signedIn,
+  catalogVersion,
   track,
   onTrackChange,
   onSelect,
@@ -678,10 +687,11 @@ function HomePage({
   const allProblems = useMemo(() => {
     if (isLeetCodeTrack) return buildCatalogProblems(catalogProblems);
     if (isCodeforcesTrack) return catalogIndex().codeforces;
-    if (isBlind75Track) return BLIND75_PROBLEMS;
+    if (isBlind75Track) return blind75Problems();
     if (isNeetCode150Track) return neetcode150Problems();
     return catalogIndex().basics;
   }, [
+    catalogVersion,
     catalogProblems,
     isCodeforcesTrack,
     isLeetCodeTrack,
@@ -921,7 +931,7 @@ export default function App() {
   const access = useAccess();
   const [navCatalog, setNavCatalog] = useState([]);
   // Re-render once the background catalog batch has been merged into ALL_PROBLEMS.
-  const [, setCatalogVersion] = useState(0);
+  const [catalogVersion, setCatalogVersion] = useState(0);
   useEffect(() => {
     const onReady = () => setCatalogVersion((v) => v + 1);
     window.addEventListener(PROBLEM_CATALOG_READY_EVENT, onReady);
@@ -949,7 +959,7 @@ export default function App() {
           ALL_PROBLEMS.filter((problem) => problem.implemented),
         )
         : ALL_PROBLEMS,
-    [navCatalog],
+    [navCatalog, catalogVersion],
   );
   const [dialog, setDialog] = useState(null);
   // Pricing opens on each visit; closing it is enough.
@@ -1016,9 +1026,19 @@ export default function App() {
     };
     window.addEventListener("popstate", onPop);
     window.addEventListener("hashchange", onPop);
+    // A deep link such as #add-two-numbers can point at a tail-catalogue problem that
+    // is merged into ALL_PROBLEMS only after the first render, so resolve it again then.
+    const onCatalogReady = () => {
+      setActive((current) => {
+        if (current) return current;
+        return ALL_PROBLEMS.find((p) => `#${p.slug}` === window.location.hash) || null;
+      });
+    };
+    window.addEventListener(PROBLEM_CATALOG_READY_EVENT, onCatalogReady);
     return () => {
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("hashchange", onPop);
+      window.removeEventListener(PROBLEM_CATALOG_READY_EVENT, onCatalogReady);
     };
   }, []);
 
@@ -1051,7 +1071,9 @@ export default function App() {
     window.history.pushState({ slug: problem.slug }, "", `#${problem.slug}`);
     setShowPrerequisites(false);
     setShowPlayground(false);
-    setActive(problem);
+    // A card or nav button may hold a snapshot taken before the tail loaded (a placeholder
+    // with no component). Open the live catalogue entry so the real visualizer appears.
+    setActive(ALL_PROBLEMS.find((p) => p.slug === problem.slug) || problem);
   };
 
   const handleTrackChange = (nextTrack) => {
@@ -1198,6 +1220,7 @@ export default function App() {
       onTutorial={() => navigateTour(0)}
       pro={access.pro}
       signedIn={Boolean(access.user)}
+      catalogVersion={catalogVersion}
       track={track}
       onTrackChange={handleTrackChange}
       onSelect={selectProblem}
