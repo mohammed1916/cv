@@ -368,16 +368,24 @@ export function buildStock3Story(input) {
 }
 
 const MAX_PRICES = 60
-const WHY = {
-  init: 'Starting values say we hold nothing yet, so buy balances are unset and sell profits are zero.',
-  iterate: 'Each day updates four states in order: first buy, first sell, second buy, second sell.',
-  buy1: 'Buying today is better only if its price is lower than the best earlier buy.',
-  sell1: 'Selling today pays off only if the best buy plus today price beats the earlier sale profit.',
-  buy2: 'The second buy reuses profit from the first sale, so it is measured against that money.',
-  sell2: 'Completing the second sale is worth it only if it beats the best total profit so far.',
-  done: 'All days are processed, so the last sell2 holds the best profit with at most two trades.',
+// Each frame's reason is built from its own values: the day, the price, and the candidate against the old value.
+const whyFor = frame => {
+  const { phase, dayIndex: d, currentPrice: p, compare, b1, s1, b2, s2 } = frame
+  const verb = compare && compare.op === '<' ? 'beats' : 'does not beat'
+  const cand = compare ? compare.right.value : null
+  const prev = compare ? compare.left.value : null
+  switch (phase) {
+    case 'init': return `Before any day: b1 = ${fmt(b1)}, s1 = ${s1}, b2 = ${fmt(b2)}, s2 = ${s2}.`
+    case 'iterate': return `Day ${d} at price ${p} is next; its four updates use the states from the day before.`
+    case 'buy1': return `Day ${d}: buying at ${p} gives candidate ${cand}, which ${verb} the old first buy ${prev}.`
+    case 'sell1': return `Day ${d}: selling at ${p} after first buy ${fmt(b1)} gives ${cand}, which ${verb} the old first profit ${prev}.`
+    case 'buy2': return `Day ${d}: the first profit ${s1} less price ${p} gives ${cand}, which ${verb} the old second buy ${prev}.`
+    case 'sell2': return `Day ${d}: selling at ${p} after second buy ${fmt(b2)} gives ${cand}, which ${verb} the old total ${prev}.`
+    case 'done': return `All days are processed; the final profit with at most two trades is ${s2}.`
+    default: return ''
+  }
 }
-const withMessages = frames => frames.map(frame => ({ why: WHY[frame.phase] ?? null, compare: null, ...frame, message: frame.message ?? frame.explanation ?? "" }))
+const withMessages = frames => frames.map(frame => ({ compare: null, ...frame, why: whyFor(frame), message: frame.message ?? frame.explanation ?? "" }))
 
 // Accepts {"prices": [...]} JSON (the registry values shape) and returns validated prices.
 export function parseInput(text) {
