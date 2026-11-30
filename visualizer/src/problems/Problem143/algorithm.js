@@ -37,7 +37,7 @@ export function buildTrace(values) {
   const frames = []
   const frame = fields => frames.push({ n, slow: -1, fast: -1, split: null, firstHalf: null, second: null, reversing: null, result: [], compare: null, ...fields })
 
-  frame({ why: 'The list is reordered from both of its ends, so first its length and middle are needed.', phase: 'start', activeLine: 2, message: `The list has ${n} value${n === 1 ? '' : 's'}.` })
+  frame({ why: `We find the middle, reverse the back half and weave the halves together, and repeat the weave until all ${n} value${n === 1 ? '' : 's'} are placed. The output takes from the front and the back in turn, so the middle of this list is needed first.`, phase: 'start', activeLine: 2, message: `The list has ${n} value${n === 1 ? '' : 's'}.` })
   if (n === 0) {
     frame({ why: 'An empty list has nothing to reorder.', phase: 'done', activeLine: 3, message: 'The list is empty, so the result is empty.' })
     return { input: values, result: [], frames }
@@ -49,12 +49,14 @@ export function buildTrace(values) {
   while (fast < n && fast + 1 < n) {
     slow += 1
     fast += 2
-    frame({ why: 'Each pass keeps the slow pointer at the middle while fast reaches the end.', phase: 'find_mid', activeLine: 6, slow, fast, message: `Slow moves to index ${slow}; fast moves to index ${fast}.` })
+    frame({ why: `Slow steps one place to index ${slow}, while fast jumps two places to index ${fast}, so slow stays at the middle of the values seen so far.`, phase: 'find_mid', activeLine: 6, slow, fast, message: `Slow moves to index ${slow}; fast moves to index ${fast}.` })
   }
+  frame({ why: `The loop stops here because fast + 1 (${fast + 1}) has reached n (${n}), so no full pair remains past slow.`, compare: { left: { label: 'fast + 1', value: fast + 1 }, right: { label: 'n', value: n }, op: '>=', verdict: 'No node is left after fast, so the search for the middle stops.' }, phase: 'find_mid', activeLine: 5, slow, fast,
+    message: `The loop stops here: fast + 1 is ${fast + 1}, which is not less than ${n}.` })
 
   const split = slow + 1
   const firstHalf = values.slice(0, split)
-  frame({ why: 'The first half ends at the slow pointer, and the rest forms the second half.', phase: 'split', activeLine: 7, slow, fast, split, firstHalf: [...firstHalf], second: [],
+  frame({ why: `The first half ends at index ${slow} (value ${values[slow]}), so the second half starts at index ${split}.`, phase: 'split', activeLine: 7, slow, fast, split, firstHalf: [...firstHalf], second: [],
     message: `The first half is ${firstHalf.length} value${firstHalf.length === 1 ? '' : 's'}; the second half has ${n - split}.` })
 
   const rawSecond = values.slice(split)
@@ -65,23 +67,23 @@ export function buildTrace(values) {
   }
   for (let k = rawSecond.length - 1; k >= 0; k--) {
     reversed.push(rawSecond[k])
-    frame({ why: 'Taking values from the end builds the reversed second half one step at a time.', phase: 'reverse', activeLine: 8, split, firstHalf: [...firstHalf], second: [], reversing: [...reversed],
+    frame({ why: `Value ${rawSecond[k]} is the last value still in the back half, so it becomes the next value of the reversed part.`, phase: 'reverse', activeLine: 8, split, firstHalf: [...firstHalf], second: [], reversing: [...reversed],
       message: `Reversing: take ${rawSecond[k]} from the end, so the reversed part is [${reversed.join(', ')}].` })
   }
 
   const result = []
   for (let i = 0; i < split; i++) {
     result.push(values[i])
-    frame({ why: 'The front half supplies the next value of the woven result.', phase: 'weave', activeLine: 11, split, firstHalf: [...firstHalf], second: [...reversed], step: i, result: [...result],
+    frame({ why: `Value ${values[i]} is the next front value at index ${i}, so it goes into the result before its partner from the back.`, phase: 'weave', activeLine: 11, split, firstHalf: [...firstHalf], second: [...reversed], step: i, result: [...result],
       message: `Append ${values[i]} from the front.` })
     if (i < reversed.length) {
       result.push(reversed[i])
-      frame({ why: 'The reversed back half supplies the value that follows, while values remain.', compare: { left: { label: 'Position i', value: i }, right: { label: 'Reversed length', value: reversed.length }, op: '<', verdict: 'A reversed value is left, so append it.' }, phase: 'weave', activeLine: 12, split, firstHalf: [...firstHalf], second: [...reversed], step: i, result: [...result],
+      frame({ why: `Value ${reversed[i]} is the next reversed back value, and it follows the front value at index ${i}.`, compare: { left: { label: 'Position i', value: i }, right: { label: 'Reversed length', value: reversed.length }, op: '<', verdict: 'A reversed value is left, so append it.' }, phase: 'weave', activeLine: 12, split, firstHalf: [...firstHalf], second: [...reversed], step: i, result: [...result],
         message: `Append ${reversed[i]} from the reversed back.` })
     }
   }
 
-  frame({ why: 'Both halves are woven together, so the result is the reordered list.', phase: 'done', activeLine: 13, split, firstHalf: [...firstHalf], second: [...reversed], result: [...result],
+  frame({ why: `Every value is placed once, so the woven result [${result.join(', ')}] is the reordered list. The loop stops here because index ${split - 1} was the last front index.`, phase: 'done', activeLine: 13, split, firstHalf: [...firstHalf], second: [...reversed], result: [...result],
     message: `Reordered list: ${result.join(', ')}.` })
   return { input: values, result, frames }
 }
