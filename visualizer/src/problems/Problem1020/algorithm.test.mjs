@@ -4,58 +4,59 @@ import { buildTrace, parseInput } from './algorithm.js'
 
 const solve = grid => buildTrace({ grid }).result
 
-test('1020 official examples', () => {
-  assert.equal(solve([[0, 0, 0, 0], [1, 0, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]]), 3)
-  assert.equal(solve([[0, 1, 1, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 0, 0]]), 0)
-})
-
-test('1020 edge cases: border land is never an enclave', () => {
-  assert.equal(solve([[1]]), 0)
-  assert.equal(solve([[1, 1], [1, 1]]), 0)
-  assert.equal(solve([[0, 0, 0], [0, 1, 0], [0, 0, 0]]), 1)
-})
-
-test('1020 rejects ragged rows and values other than 0 or 1', () => {
-  assert.throws(() => parseInput('{"grid":[[0,1],[1]]}'))
-  assert.throws(() => parseInput('{"grid":[[2]]}'))
-})
-
-// Independent oracle: from each land cell, search separately for any path to the border.
+// Oracle: for each land cell, search every land cell reachable from it and check whether one sits on the edge.
 function oracle(grid) {
-  const rows = grid.length
-  const cols = grid[0].length
+  const m = grid.length
+  const n = grid[0].length
   let count = 0
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      if (grid[r][c] !== 1) continue
-      const seen = new Set([`${r},${c}`])
-      const stack = [[r, c]]
+  for (let si = 0; si < m; si += 1) {
+    for (let sj = 0; sj < n; sj += 1) {
+      if (grid[si][sj] !== 1) continue
+      const seen = new Set([`${si},${sj}`])
+      const stack = [[si, sj]]
       let escapes = false
       while (stack.length) {
-        const [y, x] = stack.pop()
-        if (y === 0 || x === 0 || y === rows - 1 || x === cols - 1) escapes = true
-        for (const [dy, dx] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
-          const ny = y + dy
-          const nx = x + dx
-          if (ny < 0 || nx < 0 || ny >= rows || nx >= cols || grid[ny][nx] !== 1 || seen.has(`${ny},${nx}`)) continue
-          seen.add(`${ny},${nx}`)
-          stack.push([ny, nx])
+        const [i, j] = stack.pop()
+        if (i === 0 || j === 0 || i === m - 1 || j === n - 1) escapes = true
+        for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const ni = i + di
+          const nj = j + dj
+          if (ni < 0 || nj < 0 || ni >= m || nj >= n || grid[ni][nj] !== 1 || seen.has(`${ni},${nj}`)) continue
+          seen.add(`${ni},${nj}`)
+          stack.push([ni, nj])
         }
       }
-      if (!escapes) count++
+      if (!escapes) count += 1
     }
   }
   return count
 }
 
-test('1020 random grids match a per-cell search oracle', () => {
+test('1020 hand-checked grids', () => {
+  assert.equal(solve([[0, 0, 0], [0, 1, 0], [0, 0, 0]]), 1)
+  assert.equal(solve([[1, 0, 1], [0, 1, 0], [1, 0, 1]]), 1)
+  assert.equal(solve([[0, 0], [0, 0]]), 0)
+  assert.equal(solve([[1, 1], [1, 1]]), 0)
+})
+
+test('1020 parser rejects ragged rows and other values', () => {
+  assert.throws(() => parseInput('{"grid":[[0,1],[1]]}'))
+  assert.throws(() => parseInput('{"grid":[[0,2]]}'))
+})
+
+test('1020 spread matches a per-cell search on random grids', () => {
   let seed = 1020
-  // Use the high bits: the low bits of this generator repeat in short cycles.
   const rnd = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >> 16) % n }
   for (let t = 0; t < 300; t++) {
-    const rows = 1 + rnd(6)
-    const cols = 1 + rnd(6)
-    const grid = Array.from({ length: rows }, () => Array.from({ length: cols }, () => rnd(2)))
+    const m = 1 + rnd(6)
+    const n = 1 + rnd(6)
+    const grid = Array.from({ length: m }, () => Array.from({ length: n }, () => rnd(2)))
     assert.equal(solve(grid), oracle(grid), JSON.stringify(grid))
   }
+})
+
+test('1020 frames end with the count and every frame has a reason', () => {
+  const run = buildTrace({ grid: [[0, 1], [1, 1]] })
+  assert.equal(run.frames.at(-1).count, run.result)
+  assert.ok(run.frames.every(f => typeof f.message === 'string' && f.message.length > 0))
 })
