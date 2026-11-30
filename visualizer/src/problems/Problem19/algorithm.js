@@ -61,7 +61,8 @@ export function buildTrace({ values, n }) {
   push({ phase: 'fast_advance', activeLine: 4, why: `Moving fast ${n + 1} steps first creates a fixed gap, so fast reaches the end when slow reaches the predecessor.`, fast, slow, message: `Advance fast ${n + 1} times, so it runs n+1 = ${n + 1} nodes ahead of slow.` })
   for (let step = 0; step < n + 1; step++) {
     fast += 1
-    push({ phase: 'fast_step', activeLine: 4, why: `Step ${step + 1} of ${n + 1}: fast is now ${fast - slow} node(s) ahead of slow, and needs ${n + 1}.`, fast, slow, message: `fast moves to ${at(fast)}.` })
+    const gap = fast - slow
+    push({ phase: 'fast_step', activeLine: 4, why: `Step ${step + 1} of ${n + 1}: fast moves onto ${at(fast)}, so the gap to slow grows to ${gap}.`, compare: { left: { label: 'Gap', value: gap }, right: { label: 'Required gap n+1', value: n + 1 }, op: gap < n + 1 ? '<' : '=', verdict: gap < n + 1 ? 'The gap is still short, so fast keeps moving alone.' : 'The gap is complete, so the first phase ends.' }, fast, slow, message: `fast moves to ${at(fast)}.` })
   }
   push({
     phase: 'gap_ready', activeLine: 5, why: `fast is at position ${fast}, so ${fast >= length ? 'the walk has nothing left to run' : 'the walk still has nodes to cover'}.`, compare: { left: { label: 'fast position', value: fast }, right: { label: 'Past last node', value: length }, op: fast >= length ? '>=' : '<', verdict: fast >= length ? 'fast is past the end, so the loop is skipped.' : 'fast is still on a node, so the loop runs.' }, fast, slow,
@@ -70,7 +71,7 @@ export function buildTrace({ values, n }) {
   while (fast < length) {
     fast += 1
     slow += 1
-    push({ phase: 'both_advance', activeLine: 6, why: `Gap stays ${fast - slow} while both move: slow now sits on ${at(slow)}, fast on ${at(fast)}.`, fast, slow, message: `Move both: fast to ${at(fast)}, slow to ${at(slow)}.` })
+    push({ phase: 'both_advance', activeLine: 6, why: `Both pointers move one node, so the gap stays ${fast - slow}: slow now sits on ${at(slow)}, fast on ${at(fast)}.`, compare: { left: { label: 'Gap now', value: fast - slow }, right: { label: 'Gap before', value: n + 1 }, op: '=', verdict: 'The gap is unchanged, so slow still ends on the predecessor.' }, fast, slow, message: `Move both: fast to ${at(fast)}, slow to ${at(slow)}.` })
   }
   push({
     phase: 'found_target', activeLine: 5, why: `fast is null, so slow at ${slow < 0 ? 'the dummy' : `position ${slow}`} is exactly one node before target position ${target}.`, compare: { left: { label: 'Node after slow', value: slow + 1 }, right: { label: 'Target', value: target }, op: '=', verdict: 'Equal, so slow is on the predecessor.' }, fast, slow,
