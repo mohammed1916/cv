@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/kth-largest-element.js';
@@ -15,6 +15,7 @@ const definition = {
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON: {"nums": [...], "k": n}',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ nums: example.nums, k: example.k }) })),
+  intuition: 'Keep only the k largest values seen so far in a min-heap. Its root is the smallest of them, which is the kth largest overall.',
   complexity: 'Time is O(n log k) and space is O(k) for the size-k heap.',
   question: 'Given an unsorted array and k, return the kth largest element counting duplicates as separate ranks.',
   approaches: [
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function KthLargestElementVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <KthLargestElementScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <KthLargestElementScene run={run} step={step} />} />
 }
 
 export default withProblemStory(KthLargestElementVisualizer, storyGuide);
