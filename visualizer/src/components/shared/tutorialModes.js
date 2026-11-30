@@ -3,10 +3,11 @@
 export const MODE_OFF = 'off';
 export const MODE_STEPS = 'steps';
 
-// Shown in the mode switch, in order. `value` is stored by the workspace; `label` is what the learner reads.
+// Shown in the learning-mode selector, in order. `value` is stored by the workspace; `label` and
+// `subtitle` are what the learner reads, and `icon` names an inline SVG in LearningModeSwitch.
 export const MODE_OPTIONS = [
-  { value: MODE_OFF, label: 'Visuals & custom inputs' },
-  { value: MODE_STEPS, label: 'Step-by-step' },
+  { value: MODE_OFF, label: 'Interactive Lab', subtitle: 'Explore & experiment', icon: 'lab' },
+  { value: MODE_STEPS, label: 'Guided Walkthrough', subtitle: 'Watch & understand', icon: 'guided' },
 ];
 
 export const DEFAULT_MODE = MODE_OFF;

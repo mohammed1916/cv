@@ -1,0 +1,105 @@
+.learning-mode-switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  max-width: 100%;
+  background: #101022;
+  border: 1px solid #2d2c42;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.learning-mode-switch .mode-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  min-height: 58px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #a5a4bd;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.learning-mode-switch .mode-button svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.learning-mode-switch .mode-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.learning-mode-switch .mode-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e8e7f2;
+}
+
+.learning-mode-switch .mode-description {
+  font-size: 11px;
+  font-weight: 400;
+  color: #9493ab;
+}
+
+.learning-mode-switch .mode-button:hover {
+  background: #1d1b30;
+  border-color: #49405f;
+}
+
+.learning-mode-switch .mode-button.active {
+  background: #29233f;
+  border-color: #a78bfa;
+  color: #b49aff;
+}
+
+.learning-mode-switch .mode-button.active .mode-title {
+  color: #f5f0ff;
+}
+
+.learning-mode-switch .mode-button.active .mode-description {
+  color: #b9a9d9;
+}
+
+.learning-mode-switch .mode-button:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+/* Phones: two equal segments, icon and title only, so the selector fits a narrow column. */
+@media (max-width: 600px) {
+  .learning-mode-switch {
+    display: flex;
+    width: 100%;
+  }
+
+  .learning-mode-switch .mode-button {
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+    padding: 10px 8px;
+  }
+
+  .learning-mode-switch .mode-description {
+    display: none;
+  }
+
+  .learning-mode-switch .mode-button svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .learning-mode-switch .mode-title {
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

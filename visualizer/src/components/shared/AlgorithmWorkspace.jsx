@@ -11,8 +11,8 @@ import PlaybackControls from '../PlaybackControls'
 import AlgorithmCodePanel from './AlgorithmCodePanel'
 import FloatingPanel from './FloatingPanel'
 import CompactPlayback from './CompactPlayback'
-import TabSwitch from './TabSwitch'
 import './TabSwitch.css'
+import LearningModeSwitch from './LearningModeSwitch'
 import { usePlaybackState } from '../../hooks/usePlaybackState'
 import ProblemNotes, { usePublishProblemNotes } from '../ProblemNotes'
 import './AlgorithmWorkspace.css'
@@ -198,7 +198,7 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
   </section>
   return <div className={`algorithm-workspace ${directed ? 'algorithm-workspace--tutorial' : ''}`}>
     <div className="algorithm-workspace__tabs">
-      {supportsTutorial && <TabSwitch label="Tutorial mode" className="tutorial-mode-switch" value={tutorialMode === 'off' ? 'off' : 'steps'} onChange={changeMode}
+      {supportsTutorial && <LearningModeSwitch label="Learning mode" className="tutorial-mode-switch" value={tutorialMode === 'off' ? 'off' : 'steps'} onChange={changeMode}
         options={MODE_OPTIONS} />}
     </div>
     {tutorial && !adaptive && <div className="algorithm-workspace__dock" style={!directed ? {display:'none'} : undefined}>

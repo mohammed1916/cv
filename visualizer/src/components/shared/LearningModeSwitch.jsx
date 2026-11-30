@@ -1,0 +1,72 @@
+import { useRef } from 'react';
+import './LearningModeSwitch.css';
+
+// Inline SVG icons: a multi-panel lab for Interactive Lab, a presentation screen with a play mark for
+// Guided Walkthrough. Drawn with currentColor so the selected state recolours them with the text.
+const ICONS = {
+  lab: (
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+      <rect x="3" y="5" width="34" height="30" rx="5" />
+      <path d="M20 5V35 M3 17H37" />
+      <path d="M7 10H15 M24 9H32 M24 13H29 M24 23H32 M24 27H30" />
+      <circle cx="8" cy="26" r="2.5" />
+      <circle cx="15" cy="26" r="2.5" />
+      <path d="M10.5 26H12.5" />
+    </svg>
+  ),
+  guided: (
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+      <rect x="3" y="5" width="34" height="30" rx="5" />
+      <path d="M16 11L27 18L16 25Z" fill="currentColor" stroke="none" />
+      <path d="M8 30H32" />
+      <circle cx="17" cy="30" r="2.5" fill="currentColor" stroke="none" />
+    </svg>
+  ),
+};
+
+// Segmented selector for the two learning modes. Arrow keys move between modes and select them,
+// Home and End jump to the ends. Each button carries a tooltip with its subtitle.
+export default function LearningModeSwitch({ label = 'Learning mode', options, value, onChange, className = '' }) {
+  const buttons = useRef([]);
+
+  function move(index, next) {
+    const target = (index + next + options.length) % options.length;
+    buttons.current[target]?.focus();
+    onChange(options[target].value);
+  }
+
+  function onKeyDown(event, index) {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); move(index, 1); }
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); move(index, -1); }
+    else if (event.key === 'Home') { event.preventDefault(); buttons.current[0]?.focus(); onChange(options[0].value); }
+    else if (event.key === 'End') { event.preventDefault(); buttons.current[options.length - 1]?.focus(); onChange(options[options.length - 1].value); }
+  }
+
+  return (
+    <div className={`learning-mode-switch ${className}`.trim()} role="group" aria-label={label}>
+      {options.map((option, index) => {
+        const selected = option.value === value;
+        return (
+          <button
+            key={option.value}
+            ref={node => { buttons.current[index] = node; }}
+            type="button"
+            className={`mode-button${selected ? ' active' : ''}`}
+            data-mode={option.value}
+            aria-pressed={selected}
+            title={`${option.label}: ${option.subtitle}`}
+            tabIndex={selected ? 0 : -1}
+            onClick={() => onChange(option.value)}
+            onKeyDown={event => onKeyDown(event, index)}
+          >
+            {ICONS[option.icon] || null}
+            <span className="mode-content">
+              <span className="mode-title">{option.label}</span>
+              <span className="mode-description">{option.subtitle}</span>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
