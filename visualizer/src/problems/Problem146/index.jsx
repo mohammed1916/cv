@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/lrucache.js';
@@ -19,6 +19,7 @@ const definition = {
     input: JSON.stringify({ commands: example.commands, args: example.argsList }),
   })),
   complexity: 'Each get and put is O(1) expected time with a hash map plus a doubly linked list, because every move and eviction is a constant number of pointer changes. Space is O(capacity).',
+  intuition: 'We do this step and repeat it until every operation has run, keeping the most recently used key at the front and evicting from the back when the cache is full.',
   question: 'Design a cache that holds at most a fixed number of keys. Reading or writing a key makes it most recently used, and a new key beyond capacity evicts the least recently used one.',
   approaches: [
     { name: 'Hash map and doubly linked list', intuition: 'The map finds a node by key, and the list keeps recency order so the least recent node is always at the back and can be unlinked in O(1).', time: 'O(1) per operation', space: 'O(capacity)' },
@@ -26,7 +27,7 @@ const definition = {
 }
 
 function LRUCacheVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LRUCacheScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <LRUCacheScene run={run} step={step} />} />
 }
 
 export default withProblemStory(LRUCacheVisualizer, storyGuide);

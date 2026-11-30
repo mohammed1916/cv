@@ -71,18 +71,23 @@ export function buildTrace({ capacity, commands, args }) {
   })
   const label = (command, argList) => (command === 'get' ? `get(${argList[0]})` : `put(${argList[0]}, ${argList[1]})`)
 
-  snap('start', 1, `Create an LRU cache with capacity ${capacity}. The cache starts empty.`)
+  snap('start', 1, `Create an LRU cache with capacity ${capacity}. The cache starts empty.`,
+    { why: `The constructor stores capacity ${capacity}. With no keys yet, the map and the recency list are both empty.` })
   commands.forEach((command, i) => {
     const argList = args[i]
     if (command === 'get') {
       const [key] = argList
       const entry = order.find(e => e.key === key)
       snap('lookup', 3, entry ? `${label(command, argList)}: key ${key} is cached.` : `${label(command, argList)}: key ${key} is not cached, so the answer is -1.`,
-        { command, key, hit: Boolean(entry), value: entry?.value ?? null })
+        { command, key, hit: Boolean(entry), value: entry?.value ?? null,
+          why: entry
+            ? `Key ${key} is in the map, so the node holds the answer ${entry.value} and we can return it right away.`
+            : `Key ${key} is not in the map, so the lookup stops here, returns -1, and the recency order stays as it is.` })
       if (entry) {
         order = [entry, ...order.filter(e => e !== entry)]
         outputs.push(entry.value)
-        snap('refresh', 4, `Key ${key} was read, so it moves to the front. The answer is ${entry.value}.`, { command, key, hit: true, value: entry.value })
+        snap('refresh', 4, `Key ${key} was read, so it moves to the front. The answer is ${entry.value}.`,
+          { command, key, hit: true, value: entry.value, why: `Reading key ${key} makes it the most recent entry, so it moves from its old place to the front.` })
       } else {
         outputs.push(-1)
       }
@@ -91,24 +96,30 @@ export function buildTrace({ capacity, commands, args }) {
     const [key, value] = argList
     const entry = order.find(e => e.key === key)
     if (entry) {
-      snap('lookup', 7, `${label(command, argList)}: key ${key} is already cached, so only its value changes.`, { command, key, value, hit: true })
+      snap('lookup', 7, `${label(command, argList)}: key ${key} is already cached, so only its value changes.`,
+        { command, key, value, hit: true, why: `Key ${key} is already in the map, so this put only overwrites its value with ${value} and needs no free slot.` })
       entry.value = value
       order = [entry, ...order.filter(e => e !== entry)]
-      snap('refresh', 8, `Key ${key} now holds ${value} and moves to the front.`, { command, key, value, hit: true })
+      snap('refresh', 8, `Key ${key} now holds ${value} and moves to the front.`,
+        { command, key, value, hit: true, why: `Key ${key} now holds ${value}, and writing it also makes it the most recent entry, so it moves to the front.` })
     } else {
-      snap('lookup', 7, `${label(command, argList)}: key ${key} is new.`, { command, key, value, hit: false })
+      snap('lookup', 7, `${label(command, argList)}: key ${key} is new.`,
+        { command, key, value, hit: false, why: `Key ${key} is not in the map, so it needs a slot of its own. The cache must check whether it is already full.` })
       if (order.length === capacity) {
         const lru = order[order.length - 1]
         order = order.slice(0, -1)
         snap('evict', 10, `The cache holds ${capacity} entries, so key ${lru.key} at the back is evicted.`, { command, key, value, hit: false, evicted: lru.key,
+          why: `The cache already holds ${capacity} entries and is full. Key ${lru.key} is at the back, so it is the least recently used and must be removed to make room.`,
           compare: { left: { label: 'Entries held', value: order.length + 1 }, right: { label: 'Capacity', value: capacity }, op: '=', verdict: 'Full, so the least recent entry must go.' } })
       }
       order = [{ key, value }, ...order]
-      snap('insert', 11, `Key ${key} with value ${value} is inserted at the front.`, { command, key, value, hit: false })
+      snap('insert', 11, `Key ${key} with value ${value} is inserted at the front.`,
+        { command, key, value, hit: false, why: `Key ${key} is the newest entry, so it goes to the front of the list and is recorded in the map with value ${value}.` })
     }
     outputs.push(null)
   })
-  snap('done', 12, `Return ${outputs.length} outputs, one per operation after the constructor.`, { outputs: [...outputs] })
+  snap('done', 12, `Return ${outputs.length} outputs, one per operation after the constructor.`,
+    { outputs: [...outputs], why: `All ${commands.length} operations have run, so the ${outputs.length} collected outputs are returned in order.` })
   return { input: { capacity, commands, args }, result: outputs, frames }
 }
 
