@@ -18,16 +18,6 @@ export function parseInput(text) {
   return path
 }
 
-const WHY = {
-  split: "Splitting at each slash exposes every piece, including the empty ones from repeated slashes.",
-  init: "The stack starts empty, so the root is the only location before any piece is read.",
-  skip: "An empty piece or a current-directory marker does not move the location, so it is ignored.",
-  pop: "A parent marker moves one level up, so the innermost directory is removed from the stack.",
-  "pop-empty": "A parent marker at the root has nothing to remove, so the stack stays empty.",
-  push: "A regular directory name moves the location one level deeper, so it goes on the stack.",
-  join: "The stack holds the canonical path components, so joining them with slashes gives the answer.",
-}
-
 // Two values each comparison frame checks: a piece against a marker, or the stack size against zero.
 function compareFor(frame) {
   if (frame.action === "skip") {
@@ -50,34 +40,41 @@ export function buildTrace(path) {
   })
 
   push({ phase: 'split', index: -1, action: 'split', activeLine: 2,
+    why: `Splitting at each slash gives ${parts.length} pieces, including the empty ones from doubled or trailing slashes.`,
     message: `Split "${path}" at each "/" into ${parts.length} pieces.` })
   push({ phase: 'init', index: -1, action: 'init', activeLine: 3,
+    why: 'The stack starts empty, so the location is the root before any piece is read.',
     message: 'Start with an empty stack.' })
 
   parts.forEach((part, index) => {
     if (part === '' || part === '.') {
       push({ phase: 'skip', index, action: 'skip', activeLine: 5,
+        why: part === '' ? 'An empty piece does not move the location, so it is ignored.' : 'A current-directory marker leaves the location where it is, so it is ignored.',
         message: part === '' ? 'Empty piece (doubled or trailing slash): skip it.' : 'Piece "." is the current directory: skip it.' })
     } else if (part === '..') {
       if (stack.length > 0) {
         const popped = stack.pop()
         push({ phase: 'pop', index, action: 'pop', popped, activeLine: 7,
+          why: `The stack holds ${stack.length + 1} directories, so ".." removes the innermost one, "${popped}".`,
           message: `Piece ".." goes up one level: pop "${popped}".` })
       } else {
         push({ phase: 'pop', index, action: 'pop-empty', activeLine: 7,
+          why: 'The stack is empty, so ".." has no directory to remove and the location stays at the root.',
           message: 'Piece ".." at the root: nothing to pop, stay at the root.' })
       }
     } else {
       stack.push(part)
       push({ phase: 'push', index, action: 'push', pushed: part, activeLine: 8,
+        why: `"${part}" is a directory name, so it goes on top, making the stack ${stack.length} deep.`,
         message: `Directory "${part}": push it onto the stack.` })
     }
   })
 
   const result = built()
   frames.push({ phase: 'done', index: parts.length, action: 'join', parts: [...parts], stack: [...stack], result,
+    why: `The stack holds ${stack.length} directories from the root down, so joining them with slashes gives the answer.`,
     activeLine: 9, message: `Join the stack with "/": "${result}".` })
-  const annotated = frames.map(frame => ({ ...frame, why: WHY[frame.action], compare: compareFor(frame) }))
+  const annotated = frames.map(frame => ({ ...frame, compare: compareFor(frame) }))
   return { input: path, result, frames: annotated }
 }
 
