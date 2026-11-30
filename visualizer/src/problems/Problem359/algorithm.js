@@ -30,17 +30,31 @@ export function parseInput(text) {
   return { requests: parsed.requests.map(request => ({ timestamp: request.timestamp, message: request.message })), threshold: parsed.threshold }
 }
 
+// Narration: each frame's `why` is built from that frame's own values. The first frame opens with the idea line.
+const WHY = {
+  init: () => 'We do this step and repeat it for each request until the list ends. The log is empty, so every message is new until its first print.',
+  request_arrives: f => `Request ${f.index + 1} asks to print "${f.key}" at time ${f.timestamp}. The log decides whether that message is still cooling down.`,
+  check_exists: f => f.reason === 'new'
+    ? `"${f.key}" is not in the log, so it has never been printed and no cooldown applies.`
+    : `We need the gap since "${f.key}" was last printed. The gap is ${f.gap}, to be compared with the threshold ${f.threshold}.`,
+  new_message: f => `This is the first print of "${f.key}", so it is accepted and time ${f.timestamp} is recorded for it.`,
+  cooldown_expired: f => `The gap ${f.gap} reaches the threshold ${f.threshold}, so the cooldown is over. "${f.key}" prints again and its recorded time moves to ${f.timestamp}.`,
+  cooldown_active: f => `The gap ${f.gap} is below the threshold ${f.threshold}, so this copy is discarded. The recorded time stays put, so the cooldown is still measured from the last real print.`,
+  done: f => `The loop stops here because all ${f.index} requests have been checked. ${f.printed.length} of them were printed.`,
+}
+const explain = frame => ({ ...frame, why: (WHY[frame.phase] ?? (() => frame.message))(frame) })
+
 export function buildTrace({ requests, threshold }) {
   const frames = []
   const lastPrinted = new Map()
   const printed = []
   const logSnapshot = () => [...lastPrinted.entries()].map(([key, time]) => ({ key, lastTime: time, nextAllowed: time + threshold }))
-  const push = fields => frames.push({
+  const push = fields => frames.push(explain({
     threshold,
     log: logSnapshot(),
     printed: printed.map(entry => ({ ...entry })),
     ...fields,
-  })
+  }))
 
   push({ phase: 'init', activeLine: 2, index: -1, timestamp: null, key: null, decision: null, reason: null,
     message: 'Empty log. Every message is new until it is printed.' })
@@ -68,9 +82,11 @@ export function buildTrace({ requests, threshold }) {
       lastPrinted.set(key, timestamp)
       printed.push({ timestamp, key })
       push({ ...base, phase: 'cooldown_expired', activeLine: 8, decision: 'accept', reason: 'expired', gap,
+        compare: { left: { label: 'Gap', value: gap }, right: { label: 'Threshold', value: threshold }, op: '>=', verdict: 'Enough time has passed, so accept.' },
         message: `ACCEPT "${key}": gap ${gap} >= ${threshold}. Record time ${timestamp}.` })
     } else {
       push({ ...base, phase: 'cooldown_active', activeLine: 10, decision: 'reject', reason: 'cooling', gap,
+        compare: { left: { label: 'Gap', value: gap }, right: { label: 'Threshold', value: threshold }, op: '<', verdict: 'Too soon, so reject.' },
         message: `REJECT "${key}": gap ${gap} < ${threshold}. Keep recorded time ${lastPrinted.get(key)}.` })
     }
   })
