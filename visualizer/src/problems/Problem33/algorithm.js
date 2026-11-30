@@ -29,18 +29,31 @@ export function parseInput(text) {
   return { nums: [...nums], target }
 }
 
-// One plain sentence per frame, and the two values each comparison frame checks.
+// One plain sentence per frame, built from that frame's own window, middle index, half and target.
 const whyFor = frame => {
-  switch (frame.phase) {
-    case 'init': return 'The search starts with the whole array as its window.'
-    case 'check_loop': return 'The search continues only while the window holds at least one index.'
-    case 'calc_mid': return 'The middle index splits the window, and its value decides which half is sorted.'
-    case 'found': return 'The middle value equals the target, so its index is the answer.'
-    case 'check_left_range': return frame.activeLine === 6 ? 'Comparing the window ends shows whether the left half is sorted.' : 'The target is tested against the value range of the sorted left half.'
-    case 'move_hi': return 'The target cannot lie past mid in this direction, so hi moves left of mid.'
-    case 'move_lo': return 'The target cannot lie before mid in this direction, so lo moves right of mid.'
-    case 'check_right_range': return 'The right half is sorted, so the target is tested against its value range.'
-    case 'not_found': return 'The window is empty, so the target is not in the array.'
+  const { phase, activeLine, lo, hi, mid, midValue, half, inRange, target, result } = frame
+  switch (phase) {
+    case 'init': return `lo starts at 0 and hi at ${hi}, so the window covers all ${hi + 1} indices.`
+    case 'check_loop': return lo <= hi
+      ? `The window [${lo}, ${hi}] still holds indices, so the search continues.`
+      : `lo = ${lo} is past hi = ${hi}, so the window is empty.`
+    case 'calc_mid': return `mid = ${mid} splits the window [${lo}, ${hi}], and nums[${mid}] = ${midValue} shows which half is sorted.`
+    case 'found': return `nums[${mid}] = ${midValue} equals the target ${target}, so index ${mid} is the answer.`
+    case 'check_left_range': return activeLine === 6
+      ? (half === 'left'
+        ? `nums[${lo}] is not above nums[${mid}], so the left half [${lo}, ${mid}] is sorted.`
+        : `nums[${lo}] is above nums[${mid}], so the right half [${mid}, ${hi}] is sorted.`)
+      : `The target ${target} is tested against the sorted left range, which ${inRange ? 'contains it' : 'does not contain it'}.`
+    case 'move_hi': return half === 'left'
+      ? `Target ${target} lies in the sorted left range, so the search keeps the left side and hi becomes ${hi}.`
+      : `Target ${target} lies outside the sorted right range, so the search keeps the left side and hi becomes ${hi}.`
+    case 'move_lo': return half === 'left'
+      ? `Target ${target} lies outside the sorted left range, so lo moves past mid to ${lo}.`
+      : `Target ${target} lies in the sorted right range, so lo moves past mid to ${lo}.`
+    case 'check_right_range': return activeLine === 9
+      ? `The right half [${mid}, ${hi}] is sorted, so the target ${target} is tested against its range.`
+      : `The target ${target} ${inRange ? 'lies' : 'does not lie'} in the sorted right range, so the search ${inRange ? 'moves lo' : 'moves hi'}.`
+    case 'not_found': return `lo = ${lo} is past hi = ${hi}, so ${target} is absent and the answer is ${result}.`
     default: return ''
   }
 }

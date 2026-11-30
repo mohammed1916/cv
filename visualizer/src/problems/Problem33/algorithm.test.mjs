@@ -75,3 +75,12 @@ test('Python solution agrees with the oracle on rotated cases', () => {
   assert.equal(result.status, 0, result.stderr || result.error?.message)
   assert.deepEqual(JSON.parse(result.stdout), cases.map(({ nums, target }) => oracle(nums, target)))
 })
+
+test('each step explains itself with its own window and values', () => {
+  const run = buildTrace(parseInput(json([4, 5, 6, 7, 0, 1, 2], 0)))
+  const checks = run.frames.filter(frame => frame.phase === 'check_loop').map(frame => frame.why)
+  assert.equal(new Set(checks).size, checks.length)
+  const mids = run.frames.filter(frame => frame.phase === 'calc_mid').map(frame => frame.why)
+  assert.equal(new Set(mids).size, mids.length)
+})
+
