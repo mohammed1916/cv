@@ -54,19 +54,19 @@ export function buildTrace({ candidates, target }) {
     const id = nextId++
     nodes.push({ id, parent, depth, i, total, path: [...path] })
     activeNode = id
-    push({ phase: 'enter', i, total, activeLine: 4, why: 'Each call carries an index, a path and a running total.',  message: `Call dfs(i=${i}, total=${total}) with path [${path.join(', ')}].` })
-    push({ phase: 'enter', i, total, activeLine: 5, why: 'The running total is checked against the target before anything else.', compare: { left: { label: 'Running total', value: total }, right: { label: 'Target', value: target }, op: total === target ? '=' : '≠', verdict: total === target ? 'Equal, so this combination is recorded.' : 'Not equal, so the search continues.' },  message: `Is total ${total} equal to the target ${target}?` })
+    push({ phase: 'enter', i, total, activeLine: 4, why: `This call starts at index ${i}, so only candidates from position ${i} onward may still be added, and the path already sums to ${total}.`,  message: `Call dfs(i=${i}, total=${total}) with path [${path.join(', ')}].` })
+    push({ phase: 'enter', i, total, activeLine: 5, why: `The path sums to ${total}, and that is compared with the target ${target} before anything else.`, compare: { left: { label: 'Running total', value: total }, right: { label: 'Target', value: target }, op: total === target ? '=' : '≠', verdict: total === target ? 'Equal, so this combination is recorded.' : 'Not equal, so the search continues.' },  message: `Is total ${total} equal to the target ${target}?` })
 
     if (total === target) {
       result.push([...path])
-      push({ phase: 'found', i, total, activeLine: 6, compare: { left: { label: 'Running total', value: total }, right: { label: 'Target', value: target }, op: '=', verdict: 'Equal, so the path is recorded.' }, why: 'Reaching the target is a valid combination, so it is copied out.',  message: `Target reached. Record [${path.join(', ')}].` })
-      push({ phase: 'found', i, total, activeLine: 7, why: 'A found combination ends this branch, since nothing more can be added.',  message: 'Return: this branch is complete.' })
+      push({ phase: 'found', i, total, activeLine: 6, compare: { left: { label: 'Running total', value: total }, right: { label: 'Target', value: target }, op: '=', verdict: 'Equal, so the path is recorded.' }, why: `The path sums to exactly ${total}, the target ${target}, so [${path.join(', ')}] is a valid combination to copy out.`,  message: `Target reached. Record [${path.join(', ')}].` })
+      push({ phase: 'found', i, total, activeLine: 7, why: `Adding any candidate to [${path.join(', ')}] would push the total past ${target}, so this branch ends here.`,  message: 'Return: this branch is complete.' })
       return
     }
 
     const outOfRange = i >= sorted.length || total > target
     push({
-      phase: 'bound', i, total, activeLine: 8, why: 'Stopping early saves work when the total is too big or candidates have run out.', compare: { left: { label: 'Running total', value: total }, right: { label: 'Target', value: target }, op: total > target ? '>' : '<=', verdict: outOfRange ? 'Too far, so this branch stops.' : 'Still within bounds, so this candidate can be tried.' }, 
+      phase: 'bound', i, total, activeLine: 8, why: `The total ${total} is checked against ${target}, and the index ${i} against ${sorted.length} candidates, to decide whether this branch can still reach the target.`, compare: { left: { label: 'Running total', value: total }, right: { label: 'Target', value: target }, op: total > target ? '>' : '<=', verdict: outOfRange ? 'Too far, so this branch stops.' : 'Still within bounds, so this candidate can be tried.' }, 
       message: outOfRange
         ? `Stop: i=${i} is past the candidates or total ${total} exceeds ${target}.`
         : `Within bounds: candidates[${i}] = ${sorted[i]} can be tried.`,
@@ -74,14 +74,14 @@ export function buildTrace({ candidates, target }) {
     if (outOfRange) return
 
     path.push(sorted[i])
-    push({ phase: 'include', i, total, activeLine: 9, why: 'Trying this candidate means adding it to the path first.',  message: `Append ${sorted[i]}: path is now [${path.join(', ')}].` })
-    push({ phase: 'include', i, total, activeLine: 10, why: 'Staying at the same index lets the same candidate be used again.',  message: `Recurse at the same index ${i}; the total becomes ${total + sorted[i]}.` })
+    push({ phase: 'include', i, total, activeLine: 9, why: `candidates[${i}] = ${sorted[i]} fits, so it is appended to the path before any deeper search.`,  message: `Append ${sorted[i]}: path is now [${path.join(', ')}].` })
+    push({ phase: 'include', i, total, activeLine: 10, why: `Recursing at the same index ${i} keeps ${sorted[i]} available, so the total ${total + sorted[i]} can use it again.`,  message: `Recurse at the same index ${i}; the total becomes ${total + sorted[i]}.` })
     dfs(i, total + sorted[i], id, depth + 1)
 
     activeNode = id
     const removed = path.pop()
-    push({ phase: 'exclude', i, total, activeLine: 11, why: 'After the deeper search returns, the candidate is taken back off.',  message: `Remove ${removed}: path is back to [${path.join(', ')}].` })
-    push({ phase: 'exclude', i, total, activeLine: 12, why: 'Skipping ahead means no further copies of this candidate are used.',  message: `Recurse at index ${i + 1}, leaving candidates[${i}] out.` })
+    push({ phase: 'exclude', i, total, activeLine: 11, why: `Once the deeper search returns, ${removed} is taken back off so the path is correct for the next candidate.`,  message: `Remove ${removed}: path is back to [${path.join(', ')}].` })
+    push({ phase: 'exclude', i, total, activeLine: 12, why: `Recursing at index ${i + 1} means candidates[${i}] = ${sorted[i]} is not used again on this branch, so the total stays ${total}.`,  message: `Recurse at index ${i + 1}, leaving candidates[${i}] out.` })
     dfs(i + 1, total, id, depth + 1)
   }
 
