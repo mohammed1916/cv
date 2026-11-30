@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { LevelOrderScene } from "./BinaryTreeLevelOrderVisualizer";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -23,6 +23,7 @@ const definition = {
   url: "https://leetcode.com/problems/binary-tree-level-order-traversal/",
   complexity: "O(n) time and O(n) space for n nodes. The visualization accepts up to 15 entries.",
   question: "Return the values of a binary tree grouped by depth, from top to bottom.",
+  intuition: "We do this step and repeat it until the queue is empty: take the nodes of one level, record them, and queue their children for the next level.",
   approaches: [
     { name: "Level-order queue", intuition: "Process the queue one level at a time, recording values and enqueuing children.", time: "O(n)", space: "O(n)" },
   ],
@@ -33,10 +34,13 @@ const definition = {
 
 export default function BinaryTreeLevelOrderWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ step }) => <LevelOrderScene step={step} />}
-      renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}
+      renderReasoning={({ step }) => <>
+        <p>{step.explanation ?? step.message}</p>
+        {step.why && <p>{step.why}</p>}
+      </>}
     />
   );
 }

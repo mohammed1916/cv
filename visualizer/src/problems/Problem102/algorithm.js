@@ -47,7 +47,7 @@ function whyFor(frame) {
     return `Node ${valOf(activeId)} has a ${side} child, so that child is queued for the next level.`;
   }
   if (phase === 'level-done') return `Level ${levels.length - 1} is complete as [${currentLevel.join(', ')}], so it is saved.`;
-  if (phase === 'done') return levels.length ? `All ${levels.length} level${levels.length === 1 ? '' : 's'} are saved, so the grouped result is returned.` : 'The tree is empty, so there are no levels to return.';
+  if (phase === 'done') return levels.length ? `The loop stops here because the queue is empty, so all ${levels.length} level${levels.length === 1 ? '' : 's'} are returned.` : 'The loop never starts because the tree is empty, so no levels are returned.';
   return 'The traversal has finished, so the rows are returned.';
 }
 
