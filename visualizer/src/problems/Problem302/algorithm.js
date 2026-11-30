@@ -67,7 +67,7 @@ export function buildTrace({ image, x, y }) {
   const n = image[0].length
   const bounds = { left: null, right: null, top: null, bottom: null }
   const frames = []
-  const snap = fields => frames.push({ image, x, y, search: null, lo: null, hi: null, mid: null, black: null, ...fields, bounds: { ...bounds } })
+  const snap = fields => frames.push({ image, x, y, search: null, lo: null, hi: null, mid: null, black: null, why: null, compare: null, ...fields, bounds: { ...bounds } })
 
   const hasBlackColumn = c => image.some(row => row[c] === '1')
   const hasBlackRow = r => image[r].includes('1')
@@ -79,7 +79,11 @@ export function buildTrace({ image, x, y }) {
     while (a < b) {
       const mid = Math.floor((a + b) / 2)
       const black = test(mid)
-      snap({ phase: 'probe', activeLine: line, search, lo: a, hi: b, mid, black,
+      const why = black
+        ? `${label}: the range is [${a}, ${b}) and its middle is ${mid}. That ${search === 'left' || search === 'right' ? 'column' : 'row'} has black pixels, so the edge is at ${mid} or earlier and the range moves to [${a}, ${mid}).`
+        : `${label}: the range is [${a}, ${b}) and its middle is ${mid}. That ${search === 'left' || search === 'right' ? 'column' : 'row'} has no black pixels, so the edge is after ${mid} and the range moves to [${mid + 1}, ${b}).`
+      snap({ phase: 'probe', activeLine: line, search, lo: a, hi: b, mid, black, why,
+        compare: { left: { label: 'Range start', value: a }, right: { label: 'Range end', value: b }, op: '<', verdict: `The range [${a}, ${b}) is not empty, so keep probing.` },
         message: `${label}: inspect ${mid}; it ${black ? 'contains' : 'has no'} black pixels.` })
       if (black) b = mid
       else a = mid + 1
@@ -94,7 +98,11 @@ export function buildTrace({ image, x, y }) {
     while (a < b) {
       const mid = Math.floor((a + b) / 2)
       const black = test(mid)
-      snap({ phase: 'probe', activeLine: line, search, lo: a, hi: b, mid, black,
+      const why = black
+        ? `${label}: the range is [${a}, ${b}) and its middle is ${mid}. That ${search === 'right' ? 'column' : 'row'} has black pixels, so the edge is after ${mid} and the range moves to [${mid + 1}, ${b}).`
+        : `${label}: the range is [${a}, ${b}) and its middle is ${mid}. That ${search === 'right' ? 'column' : 'row'} has no black pixels, so the edge is at ${mid} or earlier and the range moves to [${a}, ${mid}).`
+      snap({ phase: 'probe', activeLine: line, search, lo: a, hi: b, mid, black, why,
+        compare: { left: { label: 'Range start', value: a }, right: { label: 'Range end', value: b }, op: '<', verdict: `The range [${a}, ${b}) is not empty, so keep probing.` },
         message: `${label}: inspect ${mid}; it ${black ? 'contains' : 'has no'} black pixels.` })
       if (black) a = mid + 1
       else b = mid
@@ -102,22 +110,24 @@ export function buildTrace({ image, x, y }) {
     return a
   }
 
-  snap({ phase: 'init', activeLine: 2, message: `Start from black pixel (${x}, ${y}). Search the four edges with binary search.` })
+  snap({ phase: 'init', activeLine: 2, why: `We do this probe and halve step for each of the four edges, and repeat it until each search range is empty. Start from the known black pixel (${x}, ${y}); no edge is known yet.`,
+    message: `Start from black pixel (${x}, ${y}). Search the four edges with binary search.` })
 
   bounds.left = lower('left', 0, y, hasBlackColumn, 3, 'Left edge')
-  snap({ phase: 'bound', activeLine: 3, search: 'left', message: `Left edge is column ${bounds.left}.` })
+  snap({ phase: 'bound', activeLine: 3, search: 'left', lo: 0, hi: y, why: `The loop stops here because the left search range is empty. The first black column is ${bounds.left}, so no black pixel lies further left.`, message: `Left edge is column ${bounds.left}.` })
 
   bounds.right = upper('right', y + 1, n, hasBlackColumn, 4, 'Right edge')
-  snap({ phase: 'bound', activeLine: 4, search: 'right', message: `Right edge (exclusive) is column ${bounds.right}.` })
+  snap({ phase: 'bound', activeLine: 4, search: 'right', lo: y + 1, hi: n, why: `The loop stops here because the right search range is empty. The first column past the black region is ${bounds.right}, so the rectangle ends before it.`, message: `Right edge (exclusive) is column ${bounds.right}.` })
 
   bounds.top = lower('top', 0, x, hasBlackRow, 5, 'Top edge')
-  snap({ phase: 'bound', activeLine: 5, search: 'top', message: `Top edge is row ${bounds.top}.` })
+  snap({ phase: 'bound', activeLine: 5, search: 'top', lo: 0, hi: x, why: `The loop stops here because the top search range is empty. The first black row is ${bounds.top}, so no black pixel lies higher.`, message: `Top edge is row ${bounds.top}.` })
 
   bounds.bottom = upper('bottom', x + 1, m, hasBlackRow, 6, 'Bottom edge')
-  snap({ phase: 'bound', activeLine: 6, search: 'bottom', message: `Bottom edge (exclusive) is row ${bounds.bottom}.` })
+  snap({ phase: 'bound', activeLine: 6, search: 'bottom', lo: x + 1, hi: m, why: `The loop stops here because the bottom search range is empty. The first row past the black region is ${bounds.bottom}, so the rectangle ends before it.`, message: `Bottom edge (exclusive) is row ${bounds.bottom}.` })
 
   const area = (bounds.right - bounds.left) * (bounds.bottom - bounds.top)
   snap({ phase: 'done', activeLine: 7, result: area,
+    why: `All four edges are known, so the rectangle is fixed. It spans rows ${bounds.top} to ${bounds.bottom - 1} and columns ${bounds.left} to ${bounds.right - 1}, and its area is the height times the width.`,
     message: `Rectangle rows ${bounds.top}..${bounds.bottom - 1}, columns ${bounds.left}..${bounds.right - 1}: area ${area}.` })
   return { input: { image, x, y }, result: area, frames }
 }
