@@ -43,7 +43,10 @@ export function buildTrace({ x, n }) {
     remaining, result, power,
     trail: [...trail],
     why: fields.why,
-    compare: fields.activeLine === 5
+    compare: fields.compare !== undefined ? fields.compare
+      : fields.activeLine === 2
+        ? { left: { label: 'Exponent n', value: n }, right: { label: 'Zero', value: 0 }, op: '<', verdict: n < 0 ? 'Negative, so flip the base to 1/x.' : 'Not negative, so x is used as given.' }
+      : fields.activeLine === 5
       ? { left: { label: 'Remaining exponent', value: remaining }, right: { label: 'Zero', value: 0 }, op: '>', verdict: remaining > 0 ? 'Above zero, so keep reading bits.' : 'Not above zero, so stop.' }
       : fields.activeLine === 6 && fields.bit !== null
         ? { left: { label: 'Lowest bit', value: fields.bit }, right: { label: 'One', value: 1 }, op: '==', verdict: fields.bit === 1 ? 'Equal, so multiply in the power.' : 'Not equal, so skip the multiply.' }
