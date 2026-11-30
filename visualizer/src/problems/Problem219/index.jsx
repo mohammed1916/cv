@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--217.js';
@@ -19,6 +19,7 @@ const definition = {
     input: `${JSON.stringify(example.nums)} k=${example.k}`,
   })),
   complexity: 'Time is O(n) expected with a hash set. Space is O(min(n, k)) for the window.',
+  intuition: 'Keep a window of the last k indices. A new value that matches one already in the window is a duplicate within distance k.',
   question: 'Given an integer array and k, decide whether two equal values sit at indices at most k apart.',
   approaches: [
     { name: 'Sliding window set', intuition: 'Keep the values of the last k indices in a set. A new value that is already in the set is a duplicate within distance k.', time: 'O(n)', space: 'O(min(n, k))' },
@@ -26,7 +27,7 @@ const definition = {
 };
 
 function ContainsDuplicateIIVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ContainsDuplicateIIScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ContainsDuplicateIIScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ContainsDuplicateIIVisualizer, storyGuide);
