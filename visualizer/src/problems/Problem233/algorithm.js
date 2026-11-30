@@ -34,34 +34,60 @@ export function buildTrace(n) {
   })
 
   if (n <= 0) {
-    push('early', 2, `n = ${n} has no positive numbers below it, so the count is 0.`)
+    push('early', 2, `n = ${n} has no positive numbers below it, so the count is 0.`, {
+      why: `n is ${n}, which is not positive, so there is nothing to count. The function returns 0 right away.`,
+      compare: { left: { label: 'n', value: n }, right: { label: 'Zero', value: 0 }, op: '<=', verdict: 'Not positive, so the count is 0.' },
+    })
     return { input: n, result: 0, frames }
   }
-  push('init', 3, `Start with total = 0 at place p = 1 for n = ${n}.`)
+  push('init', 3, `Start with total = 0 at place p = 1 for n = ${n}.`, {
+    why: `We do this step and repeat it until the place value p passes n = ${n}. Start with total = 0 and the ones place, p = 1.`,
+  })
   while (p <= n) {
     const high = Math.floor(n / (p * 10))
     const cur = Math.floor(n / p) % 10
     const low = n % p
-    push('position', 5, `Place ${p}: high = ${high}, current digit = ${cur}, low = ${low}.`, { p, high, cur, low })
+    push('position', 5, `Place ${p}: high = ${high}, current digit = ${cur}, low = ${low}.`, {
+      p, high, cur, low,
+      why: `At place ${p}, the digits of ${n} split into high = ${high} (digits above), current = ${cur} (this digit) and low = ${low} (digits below). Only the current digit decides how many 1s this place adds.`,
+      compare: { left: { label: 'Current digit', value: cur }, right: { label: 'Compared with', value: 1 }, op: cur === 1 ? '=' : cur > 1 ? '>' : '<', verdict: cur === 1 ? 'Equal to 1, so the low part also counts.' : cur > 1 ? 'Above 1, so the full block is counted.' : 'Below 1, so only complete blocks are counted.' },
+    })
     let contribution
     if (cur === 0) {
       contribution = high * p
       total += contribution
-      push('zero', 6, `Digit 0: add high × p = ${contribution}.`, { p, high, cur, low, contribution })
+      push('zero', 6, `Digit 0: add high × p = ${contribution}.`, {
+        p, high, cur, low, contribution,
+        why: `The digit is 0, so the number ${high} × ${p} = ${contribution} is the count of complete blocks. Each block gives ${p} ones here, and the low part adds none.`,
+      })
     } else if (cur === 1) {
       contribution = high * p + low + 1
       total += contribution
-      push('one', 7, `Digit 1: add high × p + low + 1 = ${contribution}.`, { p, high, cur, low, contribution })
+      push('one', 7, `Digit 1: add high × p + low + 1 = ${contribution}.`, {
+        p, high, cur, low, contribution,
+        why: `The digit is 1, so the complete blocks give ${high * p} and the partial block gives low + 1 = ${low + 1}. Together they add ${contribution}.`,
+      })
     } else {
       contribution = (high + 1) * p
       total += contribution
-      push('above', 8, `Digit ${cur} is above 1: add (high + 1) × p = ${contribution}.`, { p, high, cur, low, contribution })
+      push('above', 8, `Digit ${cur} is above 1: add (high + 1) × p = ${contribution}.`, {
+        p, high, cur, low, contribution,
+        why: `The digit is ${cur}, above 1, so every block of ${p} ones in the high part is complete, plus one more full block. That gives (${high} + 1) × ${p} = ${contribution}.`,
+      })
     }
     contributions.push({ p, contribution })
     p *= 10
-    push('shift', 9, `Move to place ${p}.`, { p: p / 10, high: null, cur: null, low: null, contribution, })
+    const stillInside = p <= n
+    push('shift', 9, `Move to place ${p}.`, {
+      p: p / 10, high: null, cur: null, low: null, contribution,
+      why: `Place ${p / 10} is counted, so the next place is ${p}. The loop repeats only while ${p} is at most ${n}.`,
+      compare: { left: { label: 'Next place p', value: p }, right: { label: 'n', value: n }, op: stillInside ? '<=' : '>', verdict: stillInside ? 'Still at most n, so the loop runs again.' : 'Larger than n, so the loop stops.' },
+    })
   }
-  push('done', 10, `Done: ${total} digit ones appear in 1 through ${n}.`)
+  push('done', 10, `Done: ${total} digit ones appear in 1 through ${n}.`, {
+    why: `The loop stops here because the place value p = ${p} is larger than n = ${n}, so no place is left to count. The total ${total} is the answer.`,
+    compare: { left: { label: 'Place p', value: p }, right: { label: 'n', value: n }, op: '>', verdict: 'Larger than n, so the loop is finished.' },
+  })
   return { input: n, result: total, frames }
 }
 
