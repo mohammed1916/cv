@@ -26,24 +26,30 @@ export function buildTrace(n) {
   const dp = Array(n + 1).fill(0)
   const emit = fields => frames.push({ n, dp: [...dp], i: 0, j: null, candidate: null, factorA: null, factorB: null, ...fields })
 
-  emit({ phase: 'init', activeLine: 4, message: `Initialise dp[0..${n}] with zeros, then set dp[1] = 1.` })
+  emit({ phase: 'init', activeLine: 4, why: `We fill dp from small sizes upward and repeat until dp[${n}] is filled. Each dp[i] is built from smaller entries, so the table starts with zeros.`, message: `Initialise dp[0..${n}] with zeros, then set dp[1] = 1.` })
   dp[1] = 1
-  emit({ phase: 'init', activeLine: 4, message: 'dp[1] = 1 is the base case.' })
+  emit({ phase: 'init', activeLine: 4, why: 'dp[1] = 1 is the base case. A part of size 1 is only useful as a factor, so its best value is 1.', message: 'dp[1] = 1 is the base case.' })
 
   for (let i = 2; i <= n; i++) {
-    emit({ phase: 'outer', activeLine: 5, i, message: `Compute dp[${i}]: the best product for ${i} split into at least two parts.` })
+    emit({ phase: 'outer', activeLine: 5, i, why: `We compute dp[${i}], the best product for ${i}. Every smaller size already has its entry, so we can try each split of ${i}.`, message: `Compute dp[${i}]: the best product for ${i} split into at least two parts.` })
     for (let j = 1; j < i; j++) {
       const factorA = Math.max(j, dp[j])
       const factorB = Math.max(i - j, dp[i - j])
       const candidate = factorA * factorB
       emit({
         phase: 'try', activeLine: 7, i, j, factorA, factorB, candidate,
+        why: `Split ${i} into ${j} and ${i - j}. Each side keeps the larger of its own size and its dp value, so the two sides give ${factorA} and ${factorB}.`,
         message: `Split ${i} = ${j} + ${i - j}. max(${j}, dp[${j}]=${dp[j]}) × max(${i - j}, dp[${i - j}]=${dp[i - j]}) = ${factorA} × ${factorB} = ${candidate}.`,
       })
+      const previous = dp[i]
       const improved = candidate > dp[i]
       if (improved) dp[i] = candidate
       emit({
         phase: 'update', activeLine: 8, i, j, factorA, factorB, candidate,
+        compare: { left: { label: `Candidate for ${i}`, value: candidate }, right: { label: `Best so far for ${i}`, value: previous }, op: improved ? '>' : '<=', verdict: improved ? 'Larger, so the candidate replaces the best.' : 'Not larger, so the best stays.' },
+        why: improved
+          ? `The candidate ${candidate} is larger than the best so far, ${previous}, so dp[${i}] becomes ${candidate}.`
+          : `The candidate ${candidate} is not larger than the best so far, ${previous}, so dp[${i}] keeps ${previous}.`,
         message: improved
           ? `${candidate} beats the previous best, so dp[${i}] = ${dp[i]}.`
           : `${candidate} does not beat dp[${i}] = ${dp[i]}; keep it.`,
@@ -51,7 +57,7 @@ export function buildTrace(n) {
     }
   }
 
-  emit({ phase: 'done', activeLine: 9, i: n, message: `Done. dp[${n}] = ${dp[n]} is the maximum product for n = ${n}.` })
+  emit({ phase: 'done', activeLine: 9, i: n, why: `The loop stops here because every size from 2 to ${n} has its best value. dp[${n}] = ${dp[n]} is the answer.`, message: `Done. dp[${n}] = ${dp[n]} is the maximum product for n = ${n}.` })
   return { input: n, result: dp[n], frames }
 }
 
