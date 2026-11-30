@@ -104,13 +104,13 @@ export function buildTrace(arr) {
       stack.push(node)
       frame({ phase: 'inorder', activeLine: 6, currentId: node.id,
         message: `Go left from ${node.val}: push it onto the stack.`,
-        why: 'Going left first reaches the smallest unvisited value of this subtree.' })
+        why: `${node.val} waits on the stack: its smaller values lie to the left, so the walk goes left first.` })
       node = node.left
     }
     node = stack.pop()
     frame({ phase: 'inorder', activeLine: 7, currentId: node.id,
       message: `Pop ${node.val}: this is the next value in in-order sequence.`,
-      why: 'Popping gives the next node in sorted order, since in-order visits a BST ascending.' })
+      why: `${node.val} is the smallest value not yet visited, so popping it gives the next value in ascending order.` })
 
     if (prev && prev.val > node.val) {
       frame({ phase: 'compare', activeLine: 8, currentId: node.id,
@@ -145,7 +145,7 @@ export function buildTrace(arr) {
   vals[second.id] = swapFirst
   frame({ phase: 'swap', activeLine: 12, currentId: null, prevId: null, firstId: first.id, secondId: second.id, swapped: true,
     message: `Swap the values of ${first.val} and ${second.val}. Shape unchanged.`,
-    why: 'Exchanging the two misplaced values restores ascending in-order without changing the shape.' })
+    why: `${first.val} and ${second.val} sit in each other's sorted places, so swapping them restores ascending order without changing the shape.` })
   frame({ phase: 'done', activeLine: 13, currentId: null, prevId: null, firstId: first.id, secondId: second.id, swapped: true,
     message: 'Done: the in-order values are sorted, so the tree is a valid BST again.',
     why: 'With the two values swapped back, every in-order step increases, so the tree is valid again.' })

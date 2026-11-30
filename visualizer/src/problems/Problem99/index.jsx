@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--99.js';
@@ -17,6 +17,7 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.tree) })),
   complexity: 'Time is O(n) for one in-order walk. Space is O(h) for the stack, where h is the tree height (the walk is iterative).',
   question: 'A binary search tree has exactly two node values swapped by mistake. Restore the tree without changing its shape.',
+  intuition: 'We walk the tree in sorted order and repeat the compare step until every neighbouring pair is checked. The two swapped values show up as out-of-order pairs.',
   approaches: [
     { name: 'Iterative in-order walk', intuition: 'In-order values of a valid BST are increasing. The first and last out-of-order nodes are the two swapped nodes, so swap their values.', time: 'O(n)', space: 'O(h)' },
     { name: 'Morris traversal', intuition: 'The same in-order walk with threaded links, so the extra stack is O(1). It is not shown here.', time: 'O(n)', space: 'O(1)' },
@@ -24,7 +25,7 @@ const definition = {
 };
 
 function RecoverBSTVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RecoverBSTScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RecoverBSTScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(RecoverBSTVisualizer, storyGuide);
