@@ -60,30 +60,34 @@ export function buildTrace(input) {
     ...fields,
   })
 
-  push({ phase: 'sort', activeLine: 3, message: `Sort all ${sorted.length} tickets so each airport's destinations are in lexical order.` })
+  push({ phase: 'sort', activeLine: 3, why: 'We take the smallest unused ticket from the current airport and repeat until that airport has no tickets left. Sorting first lets the walk always see the smallest destination.', compare: null, message: `Sort all ${sorted.length} tickets so each airport's destinations are in lexical order.` })
 
   for (const [from, to] of sorted) {
     if (!graph[from]) graph[from] = []
     graph[from].push(to)
-    push({ phase: 'build', activeLine: 4, edge: { from, to }, message: `Add ticket ${from} -> ${to} to the list of ${from}.` })
+    push({ phase: 'build', activeLine: 4, edge: { from, to }, why: `Filing ${from} -> ${to} under ${from} means ${from} can now offer ${to} as its next stop.`, compare: null, message: `Add ticket ${from} -> ${to} to the list of ${from}.` })
   }
 
   stack = ['JFK']
-  push({ phase: 'init', activeLine: 5, current: 'JFK', message: 'Start the walk at JFK: route = [], stack = [JFK].' })
+  push({ phase: 'init', activeLine: 5, current: 'JFK', why: 'The walk starts at JFK, so JFK goes on the stack first. The route stays empty until the first dead end.', compare: null, message: 'Start the walk at JFK: route = [], stack = [JFK].' })
 
   while (stack.length > 0) {
     const airport = stack[stack.length - 1]
-    push({ phase: 'peek', activeLine: 7, current: airport, message: `Top of the stack is ${airport}. Check whether it still has unused tickets.` })
+    push({ phase: 'peek', activeLine: 7, current: airport, why: `The top of the stack is ${airport}. If it still has an unused ticket the walk continues; otherwise it is a dead end.`, compare: { left: { label: `Tickets left at ${airport}`, value: (graph[airport] ?? []).length }, right: { label: 'Needed to move on', value: 1 }, op: (graph[airport] ?? []).length > 0 ? '>=' : '<', verdict: (graph[airport] ?? []).length > 0 ? 'Unused tickets exist, so take one.' : 'None left, so this is a dead end.' }, message: `Top of the stack is ${airport}. Check whether it still has unused tickets.` })
     const dests = graph[airport]
     if (dests && dests.length > 0) {
       const next = dests.shift()
       stack.push(next)
       push({ phase: 'advance', activeLine: 9, current: next, edge: { from: airport, to: next },
+        why: `${airport} still has tickets, so take the smallest, ${next}. That ticket is used up and the walk moves on to ${next}.`,
+        compare: { left: { label: `Tickets left at ${airport}`, value: (graph[airport] ?? []).length }, right: { label: 'Needed', value: 1 }, op: '>=', verdict: `${next} was the smallest remaining destination.` },
         message: `${airport} has unused tickets. Take the smallest, ${airport} -> ${next}, and push ${next}.` })
     } else {
       const done = stack.pop()
       route.push(done)
       push({ phase: 'backtrack', activeLine: 11, current: stack.length ? stack[stack.length - 1] : null, appended: done,
+        why: `The loop stops going forward at ${done} because it has no tickets left. ${done} is a dead end, so it moves into the route and the walk backs up.`,
+        compare: { left: { label: `Tickets left at ${done}`, value: 0 }, right: { label: 'Needed', value: 1 }, op: '<', verdict: 'Zero, so it is popped into the route.' },
         message: `${done} has no unused tickets, so it is a dead end. Pop it into the route.` })
     }
   }
@@ -100,7 +104,7 @@ export function buildTrace(input) {
     unmatched.set(key, left)
   }
   if (!valid) throw new Error('These tickets do not form one itinerary that uses every ticket once.')
-  push({ phase: 'done', activeLine: 12, current: null, itinerary,
+  push({ phase: 'done', activeLine: 12, current: null, itinerary, why: 'The stack is empty, so the route holds the airports in reverse. Reversing it gives the itinerary, and the loop has stopped.', compare: null,
     message: `Stack empty. Reverse the route: ${itinerary.join(' -> ')}.` })
   return { input, result: itinerary, frames }
 }
