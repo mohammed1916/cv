@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import SortedTreeStory from "../../components/shared/SortedTreeStory.jsx";
 import IndexedSequence from "../../components/shared/IndexedSequence";
@@ -23,6 +23,7 @@ const definition = {
   url: "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/",
   complexity: "O(n) time and O(log n) recursion depth for n values. The visualization accepts up to 15 values.",
   question: "Build a height-balanced binary search tree from a sorted array.",
+  intuition: "Take the middle value as the root. Everything left of it becomes the left subtree and everything right of it becomes the right subtree, and each side repeats the same split.",
   approaches: [
     { name: "Recursive middle split", intuition: "Use the middle value as the root and build the left and right halves recursively.", time: "O(n)", space: "O(log n)" },
   ],
@@ -31,7 +32,7 @@ const definition = {
 
 export default function ConvertSortedArrayToBinarySearchTreeWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <>
         <IndexedSequence label="Sorted values" length={run.input.length} valueAt={i => run.input[i]} active={step.mid ?? -1}
