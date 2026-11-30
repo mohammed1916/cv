@@ -77,33 +77,35 @@ export function buildTrace(values) {
     stackVals: stack.map(node => node.val),
     visitedIds: [...visited],
     result: [...result],
+    compare: null,
+    why: null,
     ...fields,
   })
 
   if (!root) {
-    push({ phase: 'init', activeLine: 2, message: 'The tree is empty, so the result is [].' })
-    push({ phase: 'done', activeLine: 9, message: 'Return [].' })
+    push({ phase: 'init', activeLine: 2, why: 'An empty tree has no nodes, so there is nothing to traverse.', message: 'The tree is empty, so the result is [].' })
+    push({ phase: 'done', activeLine: 9, why: 'Nothing was visited, so the empty result is final.', message: 'Return [].' })
     return { input: values, result: [], tree, frames }
   }
 
-  push({ phase: 'init', activeLine: 2, message: `Start with result = [], stack = [], curr = node ${root.val} (the root).` })
+  push({ phase: 'init', activeLine: 2, why: 'Inorder visits left subtree, node, then right subtree, so an explicit stack records the pending nodes.', message: `Start with result = [], stack = [], curr = node ${root.val} (the root).` })
   while (curr || stack.length) {
     while (curr) {
       stack.push(curr)
       const pushed = curr
       curr = curr.left
-      push({ phase: 'go_left', activeLine: 5, message: `Push ${pushed.val}. Go left to ${curr ? curr.val : 'nothing'}.` })
+      push({ phase: 'go_left', activeLine: 5, why: 'A node can be visited only after its whole left subtree, so every left child is pushed first.', message: `Push ${pushed.val}. Go left to ${curr ? curr.val : 'nothing'}.` })
     }
     const node = stack.pop()
     curr = node
     result.push(node.val)
     visited.push(node.id)
-    push({ phase: 'pop_visit', activeLine: 7, message: `Pop ${node.val} and append it. result = [${result.join(', ')}].` })
+    push({ phase: 'pop_visit', activeLine: 7, why: 'The popped node has no unvisited left side, so its value is next in inorder.', compare: result.length > 1 ? { left: { label: 'Previous value', value: result[result.length - 2] }, right: { label: 'Popped value', value: node.val }, op: result[result.length - 2] < node.val ? '<' : '>', verdict: 'Inorder appends values in traversal order.' } : null, message: `Pop ${node.val} and append it. result = [${result.join(', ')}].` })
     curr = node.right
-    push({ phase: 'go_right', activeLine: 8, message: curr ? `Move to the right child ${curr.val}.` : `${node.val} has no right child. Keep unwinding the stack.` })
+    push({ phase: 'go_right', activeLine: 8, why: 'After a node is visited, its right subtree is traversed the same way.', message: curr ? `Move to the right child ${curr.val}.` : `${node.val} has no right child. Keep unwinding the stack.` })
   }
 
-  push({ phase: 'done', activeLine: 9, message: `Traversal complete. Inorder = [${result.join(', ')}].` })
+  push({ phase: 'done', activeLine: 9, why: 'The stack is empty and no pending node is left, so the traversal is complete.', message: `Traversal complete. Inorder = [${result.join(', ')}].` })
   return { input: values, result: [...result], tree, frames }
 }
 

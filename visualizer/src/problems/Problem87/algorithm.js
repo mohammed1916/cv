@@ -34,7 +34,17 @@ export function buildTrace({ s1, s2 }) {
   const frames = []
   const memo = new Map()
   const memoEntries = () => [...memo].map(([key, value]) => ({ key, value }))
-  const push = fields => frames.push({ branch: null, splitIndex: null, result: null, ...fields, memo: memoEntries(), memoSize: memo.size })
+  // One reason per phase; only the letter-count check compares two values.
+  const WHY = {
+    check: 'Each pair of substrings is a separate question, so we ask it before doing any work.',
+    memo: 'This pair was answered earlier, so the stored result is reused instead of recomputed.',
+    base: 'Identical substrings need no rearranging, so they are trivially scrambles.',
+    char_check: 'Scrambles only rearrange letters, so mismatched letter counts rule the pair out at once.',
+    recurse: 'Each split point gives two halves that must match, either in order or swapped.',
+    not_found: 'No split works, so this pair cannot be a scramble and the answer is stored.',
+    done: 'The full strings have been decided, so we report the answer.',
+  }
+  const push = fields => frames.push({ branch: null, splitIndex: null, result: null, why: WHY[fields.phase] ?? null, compare: null, ...fields, memo: memoEntries(), memoSize: memo.size })
 
   function solve(a, b, depth) {
     const key = `${a}|${b}`
@@ -56,7 +66,9 @@ export function buildTrace({ s1, s2 }) {
     const sortedB = sortLetters(b)
     if (sortedA !== sortedB) {
       memo.set(key, false)
-      push({ phase: 'char_check', activeLine: 4, a, b, depth, result: false, message: `Letters differ: sorted "${a}" is "${sortedA}", sorted "${b}" is "${sortedB}", so false.` })
+      push({ phase: 'char_check', activeLine: 4, a, b, depth, result: false,
+        compare: { left: { label: `Sorted "${a}"`, value: sortedA }, right: { label: `Sorted "${b}"`, value: sortedB }, op: '!=', verdict: 'Different letters, so no split can help.' },
+        message: `Letters differ: sorted "${a}" is "${sortedA}", sorted "${b}" is "${sortedB}", so false.` })
       return false
     }
 

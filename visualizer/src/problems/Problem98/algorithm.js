@@ -71,7 +71,15 @@ export function buildTrace(arr) {
   const passed = []
   let failedId = null
 
-  const frame = fields => frames.push({ activeId: null, low: null, high: null, result: null, passed: [...passed], failedId, ...fields })
+  const WHY = {
+    empty: 'An empty subtree has no node to break the rule, so it passes.',
+    check: 'A node is valid only when its value sits strictly between the inherited bounds.',
+    invalid: 'A value on or outside a bound breaks the ordering, so the whole tree fails.',
+    'recurse-left': 'Everything on the left must be smaller than this node, so the upper bound tightens.',
+    'recurse-right': 'Everything on the right must be larger than this node, so the lower bound tightens.',
+    done: 'Every node was checked against its bounds, so the result is final.',
+  }
+  const frame = fields => frames.push({ activeId: null, low: null, high: null, result: null, passed: [...passed], failedId, why: WHY[fields.phase], compare: null, ...fields })
   const bound = value => (value === -Infinity ? '-∞' : value === Infinity ? '+∞' : String(value))
 
   function check(node, low, high) {
@@ -80,11 +88,16 @@ export function buildTrace(arr) {
       return true
     }
     frame({ phase: 'check', activeLine: 4, activeId: node.id, low, high,
-      message: `Check ${node.val}: it must be strictly inside (${bound(low)}, ${bound(high)}).` })
+      message: `Check ${node.val}: it must be strictly inside (${bound(low)}, ${bound(high)}).`,
+      compare: { left: { label: 'Value', value: node.val }, right: { label: 'Lower bound', value: bound(low) }, op: '>', verdict: node.val > low ? 'Above the lower bound, so the upper bound is checked next.' : 'Not above the lower bound, so this node fails.' } })
     if (node.val <= low || node.val >= high) {
       failedId = node.id
+      const beyondLow = node.val <= low
       frame({ phase: 'invalid', activeLine: 4, activeId: node.id, low, high,
-        message: `${node.val} is not strictly inside (${bound(low)}, ${bound(high)}), so return false.` })
+        message: `${node.val} is not strictly inside (${bound(low)}, ${bound(high)}), so return false.`,
+        compare: beyondLow
+          ? { left: { label: 'Value', value: node.val }, right: { label: 'Lower bound', value: bound(low) }, op: '<=', verdict: 'Not strictly above the lower bound, so return false.' }
+          : { left: { label: 'Value', value: node.val }, right: { label: 'Upper bound', value: bound(high) }, op: '>=', verdict: 'Not strictly below the upper bound, so return false.' } })
       return false
     }
     passed.push(node.id)

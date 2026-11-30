@@ -59,9 +59,21 @@ export function buildTrace(input) {
 
   const snapshotTree = () => treeNodes.map(node => ({ ...node, children: [...node.children], subset: [...node.subset] }))
 
+  const WHY = {
+    init: 'Sorting puts equal values next to each other, so duplicates can be spotted by a neighbour check.',
+    record: 'Every path reached is a subset, including the empty one, so it is recorded.',
+    skip: 'Choosing an equal value here would repeat a subset already produced, so it is skipped.',
+    choose: 'Taking this value extends the current path to form a new candidate subset.',
+    recurse: 'Later choices must come after this index so each subset is built in one order only.',
+    unchoose: 'Removing the last value restores the path so the next sibling choice can be tried.',
+    done: 'Every distinct subset has been recorded, so the search is complete.',
+  }
+
   function pushFrame(fields, nodeId) {
     activeNodeId = nodeId
     frames.push({
+      why: WHY[fields.phase],
+      compare: null,
       nums: [...nums],
       activeIndex: -1,
       path: [],
@@ -83,7 +95,7 @@ export function buildTrace(input) {
     for (let i = start; i < nums.length; i++) {
       if (i > start && nums[i] === nums[i - 1]) {
         const prunedId = addNode({ parentId: nodeId, decision: 'pruned', choice: `skip ${nums[i]}`, subset: path, pruneReason: `same value as nums[${i - 1}] at this level` })
-        pushFrame({ phase: 'skip', activeLine: 8, activeIndex: i, path: [...path], skipping: true, message: `Skip nums[${i}]=${nums[i]}: it equals nums[${i - 1}] at this level.` }, prunedId)
+        pushFrame({ phase: 'skip', activeLine: 8, activeIndex: i, path: [...path], skipping: true, compare: { left: { label: `Value at ${i}`, value: nums[i] }, right: { label: `Value at ${i - 1}`, value: nums[i - 1] }, op: '===', verdict: 'Equal to its left neighbour, so skip it.' }, message: `Skip nums[${i}]=${nums[i]}: it equals nums[${i - 1}] at this level.` }, prunedId)
         continue
       }
 

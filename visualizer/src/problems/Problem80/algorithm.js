@@ -40,6 +40,7 @@ export function buildTrace(input) {
   let write = 0
 
   frames.push({ phase: 'init', activeLine: 2, read: -1, write, nums: [...nums], keptIndex: null, skipIndex: null,
+    why: 'The accepted prefix starts empty, and each value may be kept at most twice.', compare: null,
     message: 'Start with write = 0. Each value may appear at most twice in the accepted prefix.' })
 
   for (let read = 0; read < nums.length; read++) {
@@ -48,21 +49,28 @@ export function buildTrace(input) {
     const comparison = write < 2
       ? `write = ${write} is below 2, so nums[${read}] = ${value} is always kept.`
       : `Compare nums[${read}] = ${value} with nums[write − 2] = nums[${write - 2}] = ${nums[write - 2]}.`
-    frames.push({ phase: 'scan', activeLine: 4, read, write, nums: [...nums], keptIndex: null, skipIndex: null, message: comparison })
+    const compare = write < 2
+      ? null
+      : { left: { label: `nums[${read}]`, value }, right: { label: `nums[write - 2]`, value: nums[write - 2] }, op: keep ? '>' : '<=', verdict: keep ? 'Larger than two slots back, so it is a new kind of value to keep.' : 'Not larger, so it would be a third copy.' }
+    frames.push({ phase: 'scan', activeLine: 4, read, write, nums: [...nums], keptIndex: null, skipIndex: null,
+      why: 'The value is kept only if it differs from the value two slots back in the accepted prefix.', compare, message: comparison })
 
     if (keep) {
       const slot = write
       nums[slot] = value
       write += 1
       frames.push({ phase: 'keep', activeLine: 6, read, write, nums: [...nums], keptIndex: slot, skipIndex: null,
+        why: 'Copying the value into the write slot builds the accepted prefix in place.', compare: null,
         message: `Keep ${value}: copy it to index ${slot}, then write = ${write}.` })
     } else {
       frames.push({ phase: 'skip', activeLine: 7, read, write, nums: [...nums], keptIndex: null, skipIndex: read,
+        why: 'A third copy would break the rule of at most two, so this value is left out.', compare: null,
         message: `Skip nums[${read}] = ${value}: it would be a third copy, so write stays ${write}.` })
     }
   }
 
   frames.push({ phase: 'done', activeLine: 8, read: nums.length, write, nums: [...nums], keptIndex: null, skipIndex: null,
+    why: 'Every value has been read, so write is the length of the accepted prefix.', compare: null,
     message: `Done. k = ${write}; the first ${write} values are the answer.` })
 
   return { input: [...input], result: { k: write, prefix: nums.slice(0, write) }, frames }

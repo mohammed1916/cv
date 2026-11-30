@@ -18,12 +18,34 @@ export function parseInput(text) {
   return s
 }
 
+const WHY = {
+  check: "A leading zero cannot start any letter, so no decoding exists.",
+  init: "The empty prefix has one decoding, and a non-zero first digit gives one more base case.",
+  read: "Each prefix is decided by its last one digit and its last two digits.",
+  add_one: "A non-zero last digit decodes alone, so the ways for the shorter prefix carry over.",
+  add_two: "A valid two-digit pair decodes as one letter, so the ways two positions back carry over.",
+  zero: "A zero digit with no valid pair before it leaves no decoding at this position.",
+  done: "The last dp entry counts every decoding of the whole string.",
+}
+
+// The two values each comparison frame checks; read frames show the digits without comparing them.
+function compareFor(frame) {
+  if (frame.phase === "check") return { left: { label: "First digit", value: "0" }, right: { label: "Zero", value: "0" }, op: "=", verdict: "The string starts with zero, so no decoding exists." }
+  if (frame.phase === "add_one") return { left: { label: "Digit", value: frame.one }, right: { label: "Zero", value: 0 }, op: "≠", verdict: "A non-zero digit decodes alone." }
+  if (frame.phase === "add_two") return { left: { label: "Pair", value: frame.two }, right: { label: "Upper limit", value: 26 }, op: "≤", verdict: "The pair is between 10 and 26, so it decodes as one letter." }
+  if (frame.phase === "zero") return { left: { label: "Digit", value: frame.one }, right: { label: "Zero", value: 0 }, op: "=", verdict: "The digit is zero and no valid pair ends here." }
+  return null
+}
+
 export function buildTrace(s) {
   const n = s.length
   const frames = []
   let dp = []
   let known = 0
-  const push = fields => frames.push({ i: null, one: null, two: null, result: null, ...fields, dp: dp.slice(0, known) })
+  const push = fields => {
+    const frame = { i: null, one: null, two: null, result: null, ...fields, dp: dp.slice(0, known) }
+    frames.push({ ...frame, why: WHY[frame.phase], compare: compareFor(frame) })
+  }
 
   if (s[0] === '0') {
     push({ phase: 'check', activeLine: 2, message: 'The string starts with "0", so no letter can begin it. The answer is 0.' })

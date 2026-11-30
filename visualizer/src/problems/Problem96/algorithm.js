@@ -27,12 +27,12 @@ export function buildTrace(n) {
   filled[0] = true
   dp[1] = 1
   filled[1] = true
-  push({ phase: 'init', activeLine: 3, i: null, j: null, left: null, right: null, term: null,
+  push({ phase: 'init', activeLine: 3, why: 'Empty and single-node trees each have one shape, which seeds the counting.', i: null, j: null, left: null, right: null, term: null,
     expr: 'dp[0] = dp[1] = 1',
     message: `Base cases: dp[0] = 1 (empty tree) and dp[1] = 1 (one node). Building up to dp[${n}].` })
 
   for (let i = 2; i <= n; i++) {
-    push({ phase: 'outer', activeLine: 4, i, j: null, left: null, right: null, term: null,
+    push({ phase: 'outer', activeLine: 4, why: 'Each size is counted from scratch, trying every possible root in turn.', i, j: null, left: null, right: null, term: null,
       expr: `dp[${i}] = 0`,
       message: `Count the shapes for ${i} keys by trying every root value 1..${i}.` })
     for (let j = 1; j <= i; j++) {
@@ -43,17 +43,17 @@ export function buildTrace(n) {
       const term = leftCount * rightCount
       const before = dp[i]
       dp[i] += term
-      push({ phase: 'term', activeLine: 6, i, j, left, right, term,
+      push({ phase: 'term', activeLine: 6, i, j, left, right, term, why: 'Each root splits the keys, and the shape counts on each side multiply.', compare: { left: { label: 'Root', value: j }, right: { label: 'Keys', value: i }, op: '<=', verdict: 'Every root is within the key range, so it is valid.' },
         expr: `dp[${i}] += dp[${left}] * dp[${right}] = ${leftCount} * ${rightCount} = ${term}`,
         message: `Root ${j}: left has ${left} keys (dp[${left}] = ${leftCount}), right has ${right} keys (dp[${right}] = ${rightCount}). dp[${i}] = ${before} + ${term} = ${dp[i]}.` })
     }
     filled[i] = true
-    push({ phase: 'commit', activeLine: 7, i, j: null, left: null, right: null, term: null,
+    push({ phase: 'commit', activeLine: 7, why: 'All root choices have been added, so this size is finished.', i, j: null, left: null, right: null, term: null,
       expr: `dp[${i}] = ${dp[i]}`,
       message: `dp[${i}] = ${dp[i]}: there are ${dp[i]} structurally different BSTs over ${i} keys.` })
   }
 
-  push({ phase: 'done', activeLine: 8, i: n, j: null, left: null, right: null, term: null,
+  push({ phase: 'done', activeLine: 8, why: 'The answer for n keys is the last entry computed.', i: n, j: null, left: null, right: null, term: null,
     expr: `return dp[${n}] = ${dp[n]}`,
     message: `Done: dp[${n}] = ${dp[n]} distinct BST shapes.` })
   return { input: n, result: dp[n], frames }

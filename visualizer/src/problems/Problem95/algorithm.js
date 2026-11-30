@@ -37,23 +37,28 @@ export function buildTrace(n) {
   const frames = []
   let trees = []
   const push = fields => frames.push({
-    n, root: null, leftCount: null, rightCount: null, newCount: 0,
+    n, root: null, leftCount: null, rightCount: null, newCount: 0, why: null, compare: null,
     count: trees.length, trees: trees.slice(), ...fields,
   })
 
-  push({ phase: 'choose_root', activeLine: 1, message: `generate(1, ${n}): build every structurally unique binary search tree that stores the values 1..${n}.` })
+  push({ phase: 'choose_root', activeLine: 1, why: 'The answer is every tree on 1..n, built one root at a time so each shape is produced once.',
+    message: `generate(1, ${n}): build every structurally unique binary search tree that stores the values 1..${n}.` })
 
   for (let root = 1; root <= n; root++) {
-    push({ phase: 'choose_root', activeLine: 4, root, message: `Choose root = ${root}. Values below it form the left range, values above it form the right range.` })
+    push({ phase: 'choose_root', activeLine: 4, root, why: 'Trying each value as the root covers every shape, since the root fixes how the range splits.',
+    message: `Choose root = ${root}. Values below it form the left range, values above it form the right range.` })
     if (root === 1) {
-      push({ phase: 'base', activeLine: 2, root, message: 'The left range is empty, so its only shape is the empty tree.' })
+      push({ phase: 'base', activeLine: 2, root, why: 'With the root at the lowest value, the left range has no values, so it has one empty shape.',
+      message: 'The left range is empty, so its only shape is the empty tree.' })
     }
     const leftTrees = generate(1, root - 1)
     const rightTrees = generate(root + 1, n)
     if (root === n) {
-      push({ phase: 'base', activeLine: 2, root, message: 'The right range is empty, so its only shape is the empty tree.' })
+      push({ phase: 'base', activeLine: 2, root, why: 'With the root at the highest value, the right range has no values, so it has one empty shape.',
+      message: 'The right range is empty, so its only shape is the empty tree.' })
     }
     push({ phase: 'build_subtrees', activeLine: 5, root, leftCount: leftTrees.length, rightCount: rightTrees.length,
+      why: 'Each left shape pairs with each right shape, so the number of new trees is their product.',
       message: `Left range has ${leftTrees.length} shape(s) and right range has ${rightTrees.length}. Each pair gives one tree rooted at ${root}.` })
 
     const rootTrees = []
@@ -64,10 +69,12 @@ export function buildTrace(n) {
     }
     trees = trees.concat(rootTrees)
     push({ phase: 'combine', activeLine: 9, root, leftCount: leftTrees.length, rightCount: rightTrees.length, newCount: rootTrees.length,
+      why: 'These new trees all share this root, and they are added to the running list.',
       message: `Add ${rootTrees.length} tree(s) with root ${root}. Running total: ${trees.length}.` })
   }
 
-  push({ phase: 'done', activeLine: 11, message: `Done. ${trees.length} structurally unique tree(s) store the values 1..${n}.` })
+  push({ phase: 'done', activeLine: 11, why: 'Every root has been tried, so the collected list holds all unique shapes.',
+    message: `Done. ${trees.length} structurally unique tree(s) store the values 1..${n}.` })
   return { input: n, result: trees, frames }
 }
 
