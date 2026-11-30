@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/max-product-subarray.js';
@@ -20,13 +20,14 @@ const definition = {
     .filter(example => { try { parseInput(example.input); return true } catch { return false } }),
   complexity: 'Time is O(n) with one pass. Space is O(1) because only the running maximum, minimum and answer are kept.',
   question: 'Given an array of integers, find the contiguous subarray whose product is largest and return that product.',
+  intuition: 'We do this step and repeat it until every value has been used. Each step keeps the largest and the smallest product that ends at the current value.',
   approaches: [
     { name: 'Track max and min together', intuition: 'A negative value can turn the smallest product so far into the largest, so keep both at every index.', time: 'O(n)', space: 'O(1)' },
   ],
 }
 
 function MaxProductSubarrayVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MaxProductSubarrayScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <MaxProductSubarrayScene run={run} step={step} />} />
 }
 
 export default withProblemStory(MaxProductSubarrayVisualizer, storyGuide);

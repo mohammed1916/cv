@@ -55,29 +55,31 @@ export function buildTrace(nums) {
   let curMin = nums[0]
   let best = nums[0]
   const frames = []
-  // One plain reason per phase; compare is set only on frames that compare two running values.
-  const WHY = {
-    start: 'One value is the only subarray so far, so every running value starts from it.',
-    candidates: 'Extending by a negative value can turn the smallest product into the largest, so both are kept.',
-    update: 'The largest and smallest candidates become the new running values for the next index.',
-    record: 'The answer keeps the best product seen over every subarray that ends so far.',
-    done: 'Every subarray has been considered, so the best recorded product is the answer.',
-  }
-  const push = fields => frames.push({ why: WHY[fields.phase] ?? '', compare: null, curMax, curMin, best, num: null, index: null, candidates: null, ...fields })
+  // Each frame's `why` is built from that frame's own values; compare is set only where two values are compared.
+  const push = fields => frames.push({ why: '', compare: null, curMax, curMin, best, num: null, index: null, candidates: null, ...fields })
 
-  push({ phase: 'start', activeLine: 2, index: 0, num: nums[0], message: `Start with ${nums[0]} as the running maximum, minimum and answer.` })
+  push({ phase: 'start', activeLine: 2, index: 0, num: nums[0], why: `The first value ${nums[0]} is the only subarray so far, so the running max, running min and best all start at ${nums[0]}.`, message: `Start with ${nums[0]} as the running maximum, minimum and answer.` })
   for (let i = 1; i < nums.length; i++) {
     const num = nums[i]
     const candidates = [num, curMax * num, curMin * num]
-    push({ phase: 'candidates', activeLine: 4, index: i, num, candidates, message: `Value ${num}: candidates are ${candidates.join(', ')}.` })
+    const candidateWhy = num < 0
+      ? `${num} is negative, so the old max ${curMax} times ${num} gives ${curMax * num} and the old min ${curMin} times ${num} gives ${curMin * num}. The two roles swap.`
+      : num === 0
+        ? `${num} is zero, so every product through it is 0 and a fresh segment must start after it.`
+        : `${num} is positive, so the old max ${curMax} and old min ${curMin} keep their order when multiplied by ${num}.`
+    push({ phase: 'candidates', activeLine: 4, index: i, num, candidates, why: candidateWhy, message: `Value ${num}: candidates are ${candidates.join(', ')}.` })
     const nextMax = Math.max(...candidates) + 0
     const nextMin = Math.min(...candidates) + 0
     curMax = nextMax
     curMin = nextMin
-    push({ phase: 'update', activeLine: 5, index: i, num, candidates, compare: { left: { label: 'running max', value: curMax }, right: { label: 'running min', value: curMin }, op: '>=', verdict: 'Max keeps the largest candidate and min keeps the smallest.' }, message: num < 0 ? `A negative value swaps the roles: max is now ${curMax}, min is now ${curMin}.` : `Max is now ${curMax} and min is now ${curMin}.` })
+    push({ phase: 'update', activeLine: 5, index: i, num, candidates, why: `The largest candidate ${curMax} becomes the new running max and the smallest ${curMin} becomes the new running min, so the next index starts from them.`, compare: { left: { label: 'running max', value: curMax }, right: { label: 'running min', value: curMin }, op: '>=', verdict: 'Max keeps the largest candidate and min keeps the smallest.' }, message: num < 0 ? `A negative value swaps the roles: max is now ${curMax}, min is now ${curMin}.` : `Max is now ${curMax} and min is now ${curMin}.` })
+    const previousBest = best
     best = Math.max(best, curMax) + 0
-    push({ phase: 'record', activeLine: 7, index: i, num, candidates, compare: { left: { label: 'best', value: best }, right: { label: 'running max', value: curMax }, op: '>=', verdict: 'Best now holds the larger of the old best and the running max.' }, message: `Best product so far: ${best}.` })
+    const bestWhy = curMax > previousBest
+      ? `The running max ${curMax} beats the old best ${previousBest}, so best rises to ${best}.`
+      : `The running max ${curMax} does not beat the old best ${previousBest}, so best stays at ${best}.`
+    push({ phase: 'record', activeLine: 7, index: i, num, candidates, why: bestWhy, compare: { left: { label: 'best', value: best }, right: { label: 'running max', value: curMax }, op: '>=', verdict: 'Best now holds the larger of the old best and the running max.' }, message: `Best product so far: ${best}.` })
   }
-  push({ phase: 'done', activeLine: 8, index: null, num: null, message: `Maximum product: ${best}.` })
+  push({ phase: 'done', activeLine: 8, index: null, num: null, why: `The loop stops here because no values are left after index ${nums.length - 1}. The best recorded product, ${best}, is the answer.`, message: `Maximum product: ${best}.` })
   return { input: nums, result: best + 0, frames }
 }
