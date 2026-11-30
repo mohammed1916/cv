@@ -45,19 +45,23 @@ export function buildTrace(nestedList) {
     ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 2, message: 'Start: maxDepth = 0. Outermost list is depth 1.' })
+  snap({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it for every item, going one level deeper for each nested list, until the whole list is walked twice. First we find the deepest integer depth, then we weigh each integer. The outermost list is depth 1 and maxDepth starts at 0.', message: 'Start: maxDepth = 0. Outermost list is depth 1.' })
 
   function findDepth(items, depth, path) {
     items.forEach((item, index) => {
       const here = [...path, index]
       if (isInt(item)) {
+        const prevMax = maxDepth
         maxDepth = Math.max(maxDepth, depth)
         seen.push(keyOf(here))
         snap({ phase: 'depth', activeLine: 5, current: { path: keyOf(here), depth, value: item },
+          why: `The integer ${item} sits at depth ${depth}. The deepest integer depth so far is compared with ${depth}, and the larger one is kept.`,
+          compare: { left: { label: 'Depth of this integer', value: depth }, right: { label: 'Max depth before', value: prevMax }, op: depth > prevMax ? '>' : '<=', verdict: depth > prevMax ? 'Deeper, so maxDepth moves down to this depth.' : 'Not deeper, so maxDepth stays.' },
           message: `Integer ${item} at depth ${depth}: maxDepth = max(maxDepth, ${depth}) = ${maxDepth}.` })
       } else {
         seen.push(keyOf(here))
         snap({ phase: 'depth', activeLine: 6, current: { path: keyOf(here), depth, value: null },
+          why: `This item is a list inside depth ${depth}, so its items sit one level deeper, at depth ${depth + 1}. We search inside it before moving on.`,
           message: `Nested list at depth ${depth}: descend to depth ${depth + 1}.` })
         findDepth(item, depth + 1, here)
       }
@@ -65,7 +69,7 @@ export function buildTrace(nestedList) {
   }
   findDepth(nestedList, 1, [])
   seen.length = 0
-  snap({ phase: 'depth-done', activeLine: 7, message: `maxDepth = ${maxDepth}. Every integer weight is now fixed.` })
+  snap({ phase: 'depth-done', activeLine: 7, why: `The first pass stops here because every item has been visited. maxDepth is ${maxDepth}, so every integer weight uses this depth.`, message: `maxDepth = ${maxDepth}. Every integer weight is now fixed.` })
 
   function sumWeights(items, depth, path) {
     items.forEach((item, index) => {
@@ -77,17 +81,19 @@ export function buildTrace(nestedList) {
         seen.push(keyOf(here))
         contributions.push({ path: keyOf(here), value: item, depth, weight, subtotal })
         snap({ phase: 'weigh', activeLine: 11, current: { path: keyOf(here), depth, value: item },
+          why: `The integer ${item} is at depth ${depth}, so its weight counts up from the deepest level: ${maxDepth} - ${depth} + 1 = ${weight}. Its contribution is ${item} × ${weight} = ${subtotal}.`,
           message: `${item} at depth ${depth}: weight ${maxDepth} - ${depth} + 1 = ${weight}, contribution ${subtotal}. Total ${total}.` })
       } else {
         seen.push(keyOf(here))
         snap({ phase: 'weigh', activeLine: 12, current: { path: keyOf(here), depth, value: null },
+          why: `This list is at depth ${depth}, so its items are weighted from depth ${depth + 1}. We walk inside it before adding anything here.`,
           message: `Nested list at depth ${depth}: descend to depth ${depth + 1}.` })
         sumWeights(item, depth + 1, here)
       }
     })
   }
   sumWeights(nestedList, 1, [])
-  snap({ phase: 'done', activeLine: 14, current: null, message: `Done. Weighted total ${total}.` })
+  snap({ phase: 'done', activeLine: 14, current: null, why: `The second pass stops here because every item has been weighted. The total of all contributions is ${total}.`, message: `Done. Weighted total ${total}.` })
   return { input: nestedList, result: total, frames }
 }
 
