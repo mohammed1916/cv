@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { minCostToChangeFinalValue, evaluate } from './algorithm.js'
+import { buildTrace, minCostToChangeFinalValue, evaluate, parseInput } from './algorithm.js'
 
-// Breadth-first search over single edits: flip one digit, or flip one operator. Parentheses never change.
+// Breadth-first search over single edits: flip one digit, or swap one operator. Parentheses never change.
 function bruteForce(text) {
   const start = evaluate(text)
   const seen = new Set([text])
@@ -24,18 +24,23 @@ function bruteForce(text) {
   return -1
 }
 
-test('1896 a single operator inside a group', () => {
-  assert.equal(minCostToChangeFinalValue('1&(0&1)'), 1)
-})
-
 test('1896 a lone digit costs one edit', () => {
   assert.equal(minCostToChangeFinalValue('0'), 1)
   assert.equal(minCostToChangeFinalValue('1'), 1)
 })
 
-test('1896 an all-zero group needs several edits to flip', () => {
-  assert.equal(minCostToChangeFinalValue('(0&1)|(0&1&1)'), 1)
-  assert.equal(minCostToChangeFinalValue('(1|0)&(1|1)'), 1)
+test('1896 an AND of two ones needs one edit', () => {
+  assert.equal(minCostToChangeFinalValue('1&1'), 1)
+})
+
+test('1896 two zeros joined by AND need two edits', () => {
+  assert.equal(minCostToChangeFinalValue('0&0'), 2)
+})
+
+test('1896 parentheses group the work before the left-to-right reading', () => {
+  assert.equal(evaluate('1|0&1'), 1)
+  assert.equal(evaluate('1|(0&1)'), 1)
+  assert.equal(evaluate('(1|0)&1'), 1)
 })
 
 test('1896 agrees with a brute-force search on seeded random expressions', () => {
@@ -55,4 +60,23 @@ test('1896 agrees with a brute-force search on seeded random expressions', () =>
     assert.equal(minCostToChangeFinalValue(text), bruteForce(text), text)
   }
   assert.ok(checked >= 30)
+})
+
+test('1896 rejects input outside the allowed characters and length', () => {
+  assert.throws(() => parseInput('{"expression":"1+0"}'))
+  assert.throws(() => parseInput('{"expression":"1&1&1&1&1&1&1&1&1&1&1&1&1&1&1&1"}'))
+  assert.throws(() => buildTrace({ expression: '(1&0' }))
+})
+
+test('1896 every frame explains itself and comparisons carry both sides', () => {
+  const { frames, result } = buildTrace({ expression: '(0|1)&1' })
+  assert.equal(result, minCostToChangeFinalValue('(0|1)&1'))
+  for (const frame of frames) {
+    assert.ok(frame.why && frame.why.split(/\s+/).length < 25, frame.phase)
+    if (frame.compare) {
+      assert.ok(frame.compare.left.label && frame.compare.right.label)
+      assert.ok(['<', '<=', '>', '>=', '=', '≠'].includes(frame.compare.op))
+    }
+  }
+  assert.ok(frames.some(f => f.compare && f.phase === 'combine'))
 })

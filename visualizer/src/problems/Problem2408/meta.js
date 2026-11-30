@@ -1,5 +1,5 @@
 export const meta = {
   number: '2408', title: 'Design SQL', slug: 'design-sql', difficulty: 'Medium',
-  tags: ['Design', 'Hash Table', 'Simulation'], accent: '#a16207',
-  description: 'Keep a few named tables in memory, insert rows with fresh ids, delete rows, and read single cells.',
+  tags: ['Array', 'Hash Table', 'Design', 'Simulation'], accent: '#b45309',
+  description: 'Keep a small table of rows with auto-counting ids, then answer cell lookups after inserts and deletes.',
 }
