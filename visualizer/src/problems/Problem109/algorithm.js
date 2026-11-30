@@ -26,7 +26,7 @@ function buildListStory(values) {
   emit('init', 9, 'Read the linked list in order before choosing subtree roots.', { copied: 0, why: 'A sorted array gives direct access to the middle value of any range.', compare: null })
   values.forEach((value, index) => emit('visit', 12, `Copy list node #${index}: ${value}.`, { copied: index + 1, cursor: index, why: 'Each list node is copied in order, so the array stays sorted.', compare: null }))
   function build(lo, hi, parent = null, side = null, depth = 0) {
-    if (lo === hi) { emit('return', 3, 'Empty interval: attach no child.', { lo, hi, parent, side, why: 'An empty range has no values, so it gets no node.', compare: null }); return null }
+    if (lo === hi) { emit('return', 3, 'Stop: this range is empty, so no child is attached here.', { lo, hi, parent, side, why: 'The recursion stops here because an empty range has no values, so it gets no node.', compare: null }); return null }
     const mid = lo + Math.floor((hi - lo - 1) / 2)
     emit('compare', 4, `Choose index ${mid}. Left has ${mid - lo} values; right has ${hi - mid - 1}.`, { lo, hi, mid, parent, side, why: 'Choosing the lower middle keeps the left and right sides balanced.', compare: { left: { label: 'Left values', value: mid - lo }, right: { label: 'Right values', value: hi - mid - 1 }, op: '<=', verdict: 'Left is no larger than right, so the root is the lower midpoint.' } })
     const node = { id: mid, val: values[mid], depth, parent, left: null, right: null }
