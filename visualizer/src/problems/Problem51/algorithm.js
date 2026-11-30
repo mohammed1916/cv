@@ -34,19 +34,24 @@ export function buildTrace(n) {
   const solutions = []
 
   const snapshotBoard = () => board.map(row => row.join(''))
+  // Each reason is built from that frame's own values, so the explanation matches the board shown.
   const WHY = {
-    init: 'An empty board has no queens, so no column or diagonal is in use yet.',
-    start: 'The first row is filled first, and each column in it is tried in turn.',
-    solution: 'A full set of rows with no conflicts is one valid arrangement.',
-    candidate: 'Each column in the current row is a possible spot for the queen.',
-    check: 'A queen blocks its column and both diagonals, so the square must avoid all three.',
-    place: 'Marking the column and diagonals keeps later checks in O(1) time.',
-    descend: 'The next row is filled with the same rule, using the queens placed so far.',
-    backtrack: 'Undoing the placement restores the sets so the next column is tested fairly.',
-    done: 'Every arrangement that was recorded is the answer.',
+    init: () => `An empty board has no queens, so no column or diagonal is in use yet.`,
+    start: () => `Row 0 is filled first, and each of its ${n} columns is tried in turn.`,
+    solution: ({ row }) => `Row ${row} is past the last row, so all ${n} queens fit with no conflicts. That is one valid arrangement.`,
+    candidate: ({ row, col }) => `Row ${row}, column ${col} is one possible spot for the queen in this row.`,
+    check: ({ row, col, attacked, attackers }) => attacked
+      ? `(${row}, ${col}) shares a column or diagonal with ${attackers.length} queen(s), so it cannot hold a queen.`
+      : `(${row}, ${col}) shares no column or diagonal with any queen, so it is a legal spot.`,
+    place: ({ row, col }) => `Marking column ${col} and diagonals ${row - col} and ${row + col} lets later checks run in O(1) time.`,
+    descend: ({ row }) => `Row ${row + 1} is filled next, using the queens already placed in rows 0 to ${row}.`,
+    backtrack: ({ row, col }) => col + 1 < n
+      ? `Removing (${row}, ${col}) frees column ${col} and its diagonals, so column ${col + 1} in row ${row} can be tested next.`
+      : `Removing (${row}, ${col}) frees column ${col} and its diagonals. Row ${row} has no columns left, so the search returns to the row above.`,
+    done: () => `Every arrangement recorded during the search is the answer.`,
   }
   const push = fields => frames.push({
-    why: WHY[fields.phase],
+    why: WHY[fields.phase](fields),
     compare: null,
     ...fields,
     board: snapshotBoard(),
