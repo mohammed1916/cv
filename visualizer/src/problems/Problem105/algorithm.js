@@ -46,20 +46,23 @@ export function buildTrace(input) {
   const holder = { root: null }
   const placed = []
 
-  const frame = (phase, activeLine, message, extra = {}) => frames.push({
-    phase, activeLine, message,
-    snapshot: { preorder: pre, inorder: ino, tree: snapshotTree(holder.root), placed: placed.map(p => ({ ...p })), root: null, mid: null, preRange: null, inRange: null, ...extra },
-  })
+  const frame = (phase, activeLine, message, extra = {}) => {
+    const { why = null, compare = null, ...rest } = extra
+    frames.push({
+      phase, activeLine, message, why, compare,
+      snapshot: { preorder: pre, inorder: ino, tree: snapshotTree(holder.root), placed: placed.map(p => ({ ...p })), root: null, mid: null, preRange: null, inRange: null, ...rest },
+    })
+  }
 
   // ps..pe is a preorder slice and is..ie an inorder slice holding the same values.
   function build(ps, pe, is, ie, parent, side) {
     if (ps >= pe) {
-      frame('return', LINE.empty, `An empty ${side} slice means this child is None.`, { preRange: [ps, pe], inRange: [is, ie] })
+      frame('return', LINE.empty, `An empty ${side} slice means this child is None.`, { why: 'An empty slice has no values, so this child is None.', preRange: [ps, pe], inRange: [is, ie] })
       return
     }
     const rootVal = pre[ps]
     frame('visit', LINE.visit, `Preorder's first value in this slice is ${rootVal}, so it is the root here.`,
-      { preRange: [ps, pe], inRange: [is, ie], root: rootVal })
+      { why: 'The first preorder value of this slice is the root of this subtree.', preRange: [ps, pe], inRange: [is, ie], root: rootVal })
     const mid = pos.get(rootVal)
     if (mid === undefined || mid < is || mid >= ie) throw new Error(`The traversals disagree at ${rootVal}: no split matches both slices.`)
     const leftSize = mid - is
@@ -70,24 +73,24 @@ export function buildTrace(input) {
       if (!(pos.get(pre[k]) > mid && pos.get(pre[k]) < ie)) throw new Error(`The traversals disagree at ${rootVal}: its right part does not match.`)
     }
     frame('compare', LINE.compare, `${rootVal} sits at inorder position ${mid}. ${leftSize} values before it form the left subtree.`,
-      { preRange: [ps, pe], inRange: [is, ie], root: rootVal, mid })
+      { why: 'Its position in the inorder slice separates the left values from the right values.', compare: { left: { label: 'Root position', value: mid }, right: { label: 'Slice start', value: is }, op: '>=', verdict: 'The root lies inside the slice, so the split is valid.' }, preRange: [ps, pe], inRange: [is, ie], root: rootVal, mid })
     const node = { value: rootVal, left: null, right: null }
     if (parent) parent[side] = node
     else holder.root = node
     placed.push({ value: rootVal, parent: parent ? parent.value : null, side: parent ? side : 'root' })
     frame('update', LINE.create, `Create node ${rootVal}${parent ? ` as the ${side} child of ${parent.value}` : ' as the root'}.`,
-      { preRange: [ps, pe], inRange: [is, ie], root: rootVal, mid })
+      { why: 'Creating the node links it to its parent before its two child slices are built.', preRange: [ps, pe], inRange: [is, ie], root: rootVal, mid })
     build(ps + 1, ps + 1 + leftSize, is, mid, node, 'left')
     build(ps + 1 + leftSize, pe, mid + 1, ie, node, 'right')
     frame('return', LINE.ret, `Subtree rooted at ${rootVal} is complete. Return it to its parent.`,
-      { preRange: [ps, pe], inRange: [is, ie], root: rootVal, mid })
+      { why: 'Both children are built, so this subtree is complete.', preRange: [ps, pe], inRange: [is, ie], root: rootVal, mid })
   }
 
   frame('start', LINE.start, `Start with all ${pre.length} values. Preorder gives roots; inorder shows which values lie on each side.`,
-    { preRange: [0, pre.length], inRange: [0, ino.length] })
+    { why: 'Preorder gives the root of each subtree, and inorder shows which values fall on each side.', preRange: [0, pre.length], inRange: [0, ino.length] })
   build(0, pre.length, 0, ino.length, null, 'root')
   const result = holder.root
-  frame('done', LINE.ret, 'Both traversals of the completed tree match the input.', { preRange: [0, pre.length], inRange: [0, ino.length] })
+  frame('done', LINE.ret, 'Both traversals of the completed tree match the input.', { why: 'The rebuilt tree matches both traversals, so the reconstruction is complete.', preRange: [0, pre.length], inRange: [0, ino.length] })
   return { input, result, frames }
 }
 
