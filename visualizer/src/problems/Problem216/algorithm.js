@@ -31,36 +31,48 @@ export function buildTrace({ k, n }) {
   const result = []
   const path = []
   const frames = []
-  const emit = fields => frames.push({ k, n, path: [...path], result: result.map(combo => [...combo]), digit: null, remaining: null, start: null, ...fields })
+  const emit = fields => frames.push({ k, n, path: [...path], result: result.map(combo => [...combo]), digit: null, remaining: null, start: null, why: '', compare: null, ...fields })
 
-  emit({ phase: 'init', activeLine: 2, message: `Find combinations of ${k} distinct digits from 1–9 that sum to ${n}.` })
+  emit({ phase: 'init', activeLine: 2, why: `We do this step and repeat it until every digit choice has been tried or cut off. Here the path is empty, we need ${k} digits, and the target sum is ${n}.`, message: `Find combinations of ${k} distinct digits from 1–9 that sum to ${n}.` })
 
   function explore(start, remaining) {
-    emit({ phase: 'enter', activeLine: 4, start, remaining, message: `Path has ${path.length} of ${k} digits, remaining sum ${remaining}, next digits start at ${start}.` })
+    const full = path.length === k
+    emit({ phase: 'enter', activeLine: 4, start, remaining,
+      why: `The path has ${path.length} digit${path.length === 1 ? '' : 's'} and needs ${k}. The remaining sum is ${remaining}, so the next digit must be at least ${start}.`,
+      compare: { left: { label: 'Path length', value: path.length }, right: { label: 'Needed k', value: k }, op: full ? '=' : '<', verdict: full ? 'Full, so check the sum.' : 'Not full, so keep choosing digits.' },
+      message: `Path has ${path.length} of ${k} digits, remaining sum ${remaining}, next digits start at ${start}.` })
     if (path.length === k) {
       if (remaining === 0) {
         result.push([...path])
-        emit({ phase: 'record', activeLine: 5, start, remaining, message: `Path [${path.join(', ')}] has ${k} digits and sums to ${n}: record it.` })
+        emit({ phase: 'record', activeLine: 5, start, remaining,
+          why: `The path has ${k} digits and the remaining sum is 0, so its digits add up to ${n}. The loop stops here for this call, and a copy is saved.`,
+          compare: { left: { label: 'Remaining', value: remaining }, right: { label: 'Target reached', value: 0 }, op: '=', verdict: 'Exactly zero, so this path is a match.' }, message: `Path [${path.join(', ')}] has ${k} digits and sums to ${n}: record it.` })
       } else {
-        emit({ phase: 'reject', activeLine: 6, start, remaining, message: `Path [${path.join(', ')}] has ${k} digits but remaining is ${remaining}: reject.` })
+        emit({ phase: 'reject', activeLine: 6, start, remaining,
+          why: `The path has ${k} digits but the remaining sum is ${remaining}, not 0, so the sum is not ${n}. This call stops here and the path is thrown away.`,
+          compare: { left: { label: 'Remaining', value: remaining }, right: { label: 'Target reached', value: 0 }, op: '≠', verdict: 'Not zero, so reject.' }, message: `Path [${path.join(', ')}] has ${k} digits but remaining is ${remaining}: reject.` })
       }
       return
     }
     if (remaining <= 0) {
-      emit({ phase: 'prune', activeLine: 7, start, remaining, message: `Remaining sum ${remaining} is not positive: prune this branch.` })
+      emit({ phase: 'prune', activeLine: 7, start, remaining,
+        why: `The remaining sum is ${remaining}, which is not positive. Every digit adds at least 1 to the path, so more digits cannot bring the sum back down. The loop stops here and this branch is pruned.`,
+        compare: { left: { label: 'Remaining', value: remaining }, right: { label: 'Positive bound', value: 0 }, op: '≤', verdict: 'Not positive, so prune this branch.' }, message: `Remaining sum ${remaining} is not positive: prune this branch.` })
       return
     }
     for (let digit = start; digit <= 9; digit++) {
       path.push(digit)
-      emit({ phase: 'choose', activeLine: 9, start, remaining, digit, message: `Append ${digit}: path [${path.join(', ')}].` })
+      emit({ phase: 'choose', activeLine: 9, start, remaining, digit,
+        why: `Digit ${digit} is the next choice in the loop. Taking it leaves a remaining sum of ${remaining - digit}, and the deeper call may only use digits from ${digit + 1} upward.`, message: `Append ${digit}: path [${path.join(', ')}].` })
       explore(digit + 1, remaining - digit)
       path.pop()
-      emit({ phase: 'unchoose', activeLine: 11, start, remaining, digit, message: `Remove ${digit}: back to path [${path.join(', ')}].` })
+      emit({ phase: 'unchoose', activeLine: 11, start, remaining, digit,
+        why: `Backtrack: the branch that starts with ${digit} is finished, so ${digit} comes off the path. The next digit in the loop is tried from this same path.`, message: `Remove ${digit}: back to path [${path.join(', ')}].` })
     }
   }
 
   explore(1, n)
-  emit({ phase: 'done', activeLine: 13, message: `Done. ${result.length} combination${result.length === 1 ? '' : 's'} found.` })
+  emit({ phase: 'done', activeLine: 13, why: `The loop stops here because every digit choice from 1 to 9 has been explored. ${result.length} combination${result.length === 1 ? '' : 's'} matched the target ${n}.`, message: `Done. ${result.length} combination${result.length === 1 ? '' : 's'} found.` })
   return { input: { k, n }, result: result.map(combo => [...combo]), frames }
 }
 
