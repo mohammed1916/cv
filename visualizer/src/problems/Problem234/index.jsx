@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/palindrome-linked-list.js';
@@ -24,7 +24,7 @@ const definition = {
 };
 
 function PalindromeLinkedListVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PalindromeListScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <PalindromeListScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(PalindromeLinkedListVisualizer, storyGuide);
