@@ -95,11 +95,23 @@ export function buildTrace(num) {
     9: L('return result'),
   }
   const phaseFor = { 4: 'init', 5: 'select', 6: 'test', 7: 'append', 8: 'subtract', 9: 'done' }
+  const whyFor = {
+    4: 'Start with an empty result, so symbols can be added as they are found.',
+    5: 'Take the next value and symbol, largest first, so greedy choices give the shortest numeral.',
+    6: 'Check whether the remaining number still reaches this value.',
+    7: 'Add this pair symbol to the output, since the value fits.',
+    8: 'Subtract the value, because that amount is now written as a symbol.',
+    9: 'Every pair has been tried, so the collected symbols form the answer.',
+  }
   const frames = generateSteps(num).map(step => ({
     ...step,
     phase: phaseFor[step.activeLine],
     activeLine: lineFor[step.activeLine],
     explanation: step.message,
+    why: whyFor[step.activeLine],
+    compare: step.activeLine === 6
+      ? { left: { label: 'Remaining number', value: step.remainingNum }, right: { label: 'Pair value', value: step.currentVal }, op: '>=', verdict: step.remainingNum >= step.currentVal ? 'Yes, so append this symbol.' : 'No, so move to the next pair.' }
+      : null,
   }))
   return { input: num, result: frames[frames.length - 1].result, frames }
 }
