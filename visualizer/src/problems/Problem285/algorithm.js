@@ -48,10 +48,12 @@ export function buildTrace({ tree, target }) {
   let node = 0
   let successor = null
   let successorIndex = null
-  const emit = (phase, activeLine, message) => frames.push({
+  const emit = (phase, activeLine, message, why, compare = null) => frames.push({
     phase,
     activeLine,
     message,
+    why,
+    compare,
     target,
     tree: [...tree],
     current: node < tree.length && tree[node] !== null ? node : null,
@@ -59,24 +61,31 @@ export function buildTrace({ tree, target }) {
     successorIndex,
   })
 
-  emit('init', 3, `Start at the root ${tree[0]} with no candidate yet.`)
+  emit('init', 3, `Start at the root ${tree[0]} with no candidate yet.`,
+    `We do this step and repeat it until the walk reaches a missing node. The walk starts at the root ${tree[0]}, and no candidate is recorded yet.`)
   while (node < tree.length && tree[node] !== null) {
     const value = tree[node]
-    emit('compare', 5, `Compare ${value} with the target ${target}.`)
+    emit('compare', 5, `Compare ${value} with the target ${target}.`,
+      `Node ${value} is the one we test against the target ${target}. We ask whether it is larger than the target.`,
+      { left: { label: 'Node value', value }, right: { label: 'Target', value: target }, op: value > target ? '>' : '<=', verdict: value > target ? 'Larger, so it is a candidate successor.' : 'Not larger, so the successor must be to the right.' })
     if (value > target) {
       successor = value
       successorIndex = node
-      emit('candidate', 6, `${value} is larger than ${target}: record it as the candidate.`)
+      emit('candidate', 6, `${value} is larger than ${target}: record it as the candidate.`,
+        `${value} is larger than ${target}, so it is the best successor seen so far. It replaces the earlier candidate, if any.`)
       node = 2 * node + 1
-      emit('go-left', 7, `A smaller candidate could still be in the left subtree.`)
+      emit('go-left', 7, `A smaller candidate could still be in the left subtree.`,
+        `Keys in the left subtree of ${successor} are smaller than ${successor}. A closer successor could hide there, so the walk moves to index ${node}.`)
     } else {
       node = 2 * node + 2
-      emit('go-right', 9, `${value} is not larger than ${target}: the successor must be to the right.`)
+      emit('go-right', 9, `${value} is not larger than ${target}: the successor must be to the right.`,
+        `${value} is not larger than ${target}, and so is everything in its left subtree. The walk moves right to index ${node}.`)
     }
   }
   emit('done', 10, successor === null
     ? `No node is larger than ${target}, so there is no successor.`
-    : `The successor of ${target} is ${successor}.`)
+    : `The successor of ${target} is ${successor}.`,
+    `The loop stops here because the walk reached a missing node, so no closer candidate can appear. ${successor === null ? `No node was larger than ${target}.` : `The last recorded candidate is ${successor}.`}`)
   return { input: { tree, target }, result: successor, frames }
 }
 
