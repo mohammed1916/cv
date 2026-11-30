@@ -75,49 +75,51 @@ export function buildTrace(values) {
   const stack1 = root ? [root] : []
   const stack2 = []
   const out = []
-  const WHY = {
-    setup: 'Stack 1 drives the walk, and stack 2 gathers nodes so their order can be reversed later.',
-    visit: 'The top of stack 1 is the next node in the walk, so it is taken now.',
-    record: 'Moving the node to stack 2 saves it, so its children can be handled first.',
-    push_left: 'The left child is pushed first, so it is walked after the right child.',
-    push_right: 'The right child is pushed last, so it is popped first and walked earlier.',
-    unwind: 'Popping stack 2 reverses the collected order into left, right, root.',
-    done: 'Stack 2 is empty, so the output is complete in postorder.',
-  }
+  // Each frame's `why` is written from that frame's own values (the node, its children, the output so far).
+  // No frame compares two values: the checks are whether a child exists, so `compare` stays null.
   const snapshot = fields => frames.push({
     stack1: stack1.map(node => ({ id: node.id, val: node.val })),
     stack2: stack2.map(node => ({ id: node.id, val: node.val })),
-    output: [...out], current: null, pushed: [], ...fields,
-    why: WHY[fields.phase],
-    // Frames here test whether a child exists, not two values, so no comparison is shown.
-    compare: null,
+    output: [...out], current: null, pushed: [], compare: null, ...fields,
   })
 
-  snapshot({ phase: 'setup', activeLine: 3, message: root ? `The root ${root.val} goes on stack 1.` : 'The tree is empty, so the traversal returns an empty list.' })
+  snapshot({
+    phase: 'setup', activeLine: 3,
+    message: root ? `The root ${root.val} goes on stack 1.` : 'The tree is empty, so the traversal returns an empty list.',
+    why: root
+      ? `The root ${root.val} starts the walk on stack 1, and stack 2 starts empty to collect nodes.`
+      : 'The tree is empty, so there is nothing to walk. Both stacks start empty.',
+  })
   if (!root) {
-    snapshot({ phase: 'done', activeLine: 12, message: 'Postorder traversal of an empty tree: [].' })
+    snapshot({ phase: 'done', activeLine: 12, message: 'Postorder traversal of an empty tree: [].', why: 'The root is empty, so the function returns [] right away. The loops never run.' })
     return { input: values, result: [], frames, root }
   }
   while (stack1.length) {
     const node = stack1.pop()
-    snapshot({ phase: 'visit', activeLine: 5, current: node.id, message: `Pop ${node.val} from stack 1.` })
+    snapshot({ phase: 'visit', activeLine: 5, current: node.id, message: `Pop ${node.val} from stack 1.`,
+      why: `${node.val} is the top of stack 1, so it is the next node in the walk.` })
     stack2.push(node)
-    snapshot({ phase: 'record', activeLine: 6, current: node.id, message: `Move ${node.val} to stack 2.` })
+    snapshot({ phase: 'record', activeLine: 6, current: node.id, message: `Move ${node.val} to stack 2.`,
+      why: `${node.val} goes to stack 2 now. Its children are handled after it, and stack 2 is reversed at the end, so ${node.val} will come after them.` })
     if (node.left) {
       stack1.push(node.left)
-      snapshot({ phase: 'push_left', activeLine: 7, current: node.id, pushed: [node.left.id], message: `Push left child ${node.left.val} onto stack 1.` })
+      snapshot({ phase: 'push_left', activeLine: 7, current: node.id, pushed: [node.left.id], message: `Push left child ${node.left.val} onto stack 1.`,
+        why: `Left child ${node.left.val} goes on stack 1 first, so it is taken after the right child and ends up earlier in the answer.` })
     }
     if (node.right) {
       stack1.push(node.right)
-      snapshot({ phase: 'push_right', activeLine: 8, current: node.id, pushed: [node.right.id], message: `Push right child ${node.right.val} onto stack 1.` })
+      snapshot({ phase: 'push_right', activeLine: 8, current: node.id, pushed: [node.right.id], message: `Push right child ${node.right.val} onto stack 1.`,
+        why: `Right child ${node.right.val} goes on top of stack 1, so it is popped next and reaches stack 2 before the left child.` })
     }
   }
   while (stack2.length) {
     const node = stack2.pop()
     out.push(node.val)
-    snapshot({ phase: 'unwind', activeLine: 11, current: node.id, message: `Pop ${node.val} from stack 2 and append it. Output is now [${out.join(', ')}].` })
+    snapshot({ phase: 'unwind', activeLine: 11, current: node.id, message: `Pop ${node.val} from stack 2 and append it. Output is now [${out.join(', ')}].`,
+      why: `${node.val} is on top of stack 2, so it is the next value in postorder. The output is now [${out.join(', ')}].` })
   }
-  snapshot({ phase: 'done', activeLine: 12, message: `Postorder traversal: [${out.join(', ')}].` })
+  snapshot({ phase: 'done', activeLine: 12, message: `Postorder traversal: [${out.join(', ')}].`,
+    why: `Stack 2 is empty, so every node has been emitted. The loop stops here, and the answer is [${out.join(', ')}].` })
   return { input: values, result: [...out], frames, root }
 }
 
