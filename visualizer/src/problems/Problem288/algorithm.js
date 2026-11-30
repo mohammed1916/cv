@@ -40,10 +40,12 @@ export function buildTrace({ dictionary, queries }) {
   let abbr = null
   let matches = []
   const snapshot = () => [...buckets].map(([key, values]) => ({ abbr: key, words: [...values] }))
-  const emit = (phase, activeLine, message) => frames.push({
+  const emit = (phase, activeLine, message, { why = '', compare = null } = {}) => frames.push({
     phase,
     activeLine,
     message,
+    why,
+    compare,
     word,
     abbr,
     matches: [...matches],
@@ -51,30 +53,34 @@ export function buildTrace({ dictionary, queries }) {
     answers: [...answers],
   })
 
-  emit('init', 2, 'Start with an empty index.')
+  emit('init', 2, 'Start with an empty index.', { why: 'We do this step and repeat it until every query has an answer. First we file each dictionary word under its abbreviation, then each query checks only one bucket.' })
   for (const item of dictionary) {
     word = item
     abbr = abbreviate(item)
     if (!buckets.has(abbr)) buckets.set(abbr, new Set())
     buckets.get(abbr).add(item)
-    emit('index', 4, `Index "${item}" under ${abbr}.`)
+    emit('index', 4, `Index "${item}" under ${abbr}.`, { why: `"${item}" abbreviates to ${abbr}, so it joins that bucket. The bucket now holds ${buckets.get(abbr).size} word${buckets.get(abbr).size === 1 ? '' : 's'}.` })
   }
   word = null
   abbr = null
-  emit('index', 5, dictionary.length ? `Dictionary indexed: ${buckets.size} abbreviation${buckets.size === 1 ? '' : 's'}.` : 'Empty dictionary: nothing to index.')
+  emit('index', 5, dictionary.length ? `Dictionary indexed: ${buckets.size} abbreviation${buckets.size === 1 ? '' : 's'}.` : 'Empty dictionary: nothing to index.', { why: dictionary.length ? `Every dictionary word is filed, so the index has ${buckets.size} bucket${buckets.size === 1 ? '' : 's'}. Each query now needs only one of them.` : 'There are no dictionary words, so every bucket is empty and every query is unique.' })
   for (const query of queries) {
     word = query
     abbr = abbreviate(query)
     matches = [...(buckets.get(abbr) ?? [])]
-    emit('query', 7, `Look up "${query}" as ${abbr}: ${matches.length ? `${matches.length} word${matches.length === 1 ? '' : 's'} share it.` : 'no word shares it.'}`)
+    emit('query', 7, `Look up "${query}" as ${abbr}: ${matches.length ? `${matches.length} word${matches.length === 1 ? '' : 's'} share it.` : 'no word shares it.'}`, { why: `"${query}" abbreviates to ${abbr}. ${matches.length ? `Its bucket holds ${matches.map(w => `"${w}"`).join(', ')}.` : 'That bucket does not exist, so no dictionary word shares this abbreviation.'}` })
     const unique = matches.length === 0 || (matches.length === 1 && matches[0] === query)
     answers.push(unique)
-    emit('answer', 8, `"${query}" is ${unique ? 'unique' : 'not unique'}.`)
+    const others = matches.filter(w => w !== query).length
+    emit('answer', 8, `"${query}" is ${unique ? 'unique' : 'not unique'}.`, {
+      why: `Only words other than "${query}" can make it non-unique, and ${others} such word${others === 1 ? ' is' : 's are'} in its bucket.`,
+      compare: { left: { label: 'Other words sharing it', value: others }, right: { label: 'Allowed', value: 0 }, op: '=', verdict: unique ? 'Zero others, so the answer is unique.' : 'Some other word shares it, so the answer is not unique.' },
+    })
   }
   word = null
   abbr = null
   matches = []
-  emit('done', 9, `Answered ${answers.length} quer${answers.length === 1 ? 'y' : 'ies'}.`)
+  emit('done', 9, `Answered ${answers.length} quer${answers.length === 1 ? 'y' : 'ies'}.`, { why: `The loop stops here because every query has been answered. The ${answers.length} answer${answers.length === 1 ? ' is' : 's are'} returned in query order.` })
   return { input: { dictionary, queries }, result: answers, frames }
 }
 
