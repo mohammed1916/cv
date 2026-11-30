@@ -35,18 +35,19 @@ export function buildTrace(values) {
 
   const frames = []
   let pairs = 0
-  // Spoken reason for each pseudocode line.
+  // Spoken reason for each pseudocode line, built from the values in that frame.
+  const nameOf = id => (id === 'dummy' ? 'dummy' : `node ${valueOf[id]}`)
   const WHY = {
-    2: 'A dummy node in front of the head gives the first pair a previous node, like every other pair.',
-    3: 'prev starts at the dummy so the loop can walk through the pairs from the beginning.',
-    4: 'A pair can be swapped only when two nodes follow prev.',
-    5: 'Name the first node of the pair so its link can change safely.',
-    6: 'Name the second node, which will move in front.',
-    7: 'Point prev at second first, so the rest of the chain is never lost.',
-    8: 'first skips over second, using the link saved before the change.',
-    9: 'second points back to first, which finishes the swap of this pair.',
-    10: 'first is now the second node of the swapped pair, so it becomes the next prev.',
-    11: 'The dummy holds the new head, so the answer is the node after it.',
+    2: () => 'A dummy node in front of the head gives the first pair a previous node, like every other pair.',
+    3: () => 'prev starts at the dummy so the loop can walk through the pairs from the beginning.',
+    4: f => (f.second ? `${nameOf(f.first)} and ${nameOf(f.second)} both follow prev, so this pair can be swapped.` : `Only ${f.first ? 'one node' : 'no node'} follows prev, so there is no complete pair left.`),
+    5: f => `first takes ${nameOf(f.first)} so its link can change without losing it.`,
+    6: f => `second takes ${nameOf(f.second)}, the node that will move in front.`,
+    7: f => `prev.next = ${nameOf(f.second)} is written first, so the rest of the chain after ${nameOf(f.first)} is not lost.`,
+    8: f => `${nameOf(f.first)} skips over ${nameOf(f.second)} using the link saved before the change.`,
+    9: f => `${nameOf(f.second)} points back to ${nameOf(f.first)}, which finishes this pair.`,
+    10: f => `${nameOf(f.first)} is now the second node of the swapped pair, so it becomes the next prev.`,
+    11: () => 'The dummy holds the new head, so the answer is the node after it.',
   }
   const snapshot = fields => {
     // Walk from dummy along next links; nodes not reached are held only by a pointer.
@@ -54,7 +55,8 @@ export function buildTrace(values) {
     for (let id = 'dummy'; id; id = links[id]) chain.push({ id, val: valueOf[id] })
     const reached = new Set(chain.map(node => node.id))
     const detached = ids.slice(1).filter(id => !reached.has(id)).map(id => ({ id, val: valueOf[id] }))
-    frames.push({ why: WHY[fields.activeLine] ?? null, compare: null, ...fields, pairs, chain, detached })
+    const why = WHY[fields.activeLine]?.(fields) ?? null
+    frames.push({ why, compare: null, ...fields, pairs, chain, detached })
   }
 
   snapshot({ phase: 'init', activeLine: 2, prev: null, first: null, second: null,
@@ -88,7 +90,7 @@ export function buildTrace(values) {
     snapshot({ phase: 'relink', activeLine: 9, prev, first, second,
       message: `second.next = first. Pair ${pairs} is swapped.` })
 
-    frames.push({ ...frames.at(-1), why: WHY[10], compare: null, phase: 'advance', activeLine: 10, prev: first, first: null, second: null,
+    frames.push({ ...frames.at(-1), why: WHY[10]({ first }), compare: null, phase: 'advance', activeLine: 10, prev: first, first: null, second: null,
       message: `prev = first (${valueOf[first]}). The next pair starts after it.` })
   }
 
