@@ -145,6 +145,39 @@ export function parseCycle2Input(values, pos) {
  * until meeting exactly at the cycle entrance:
  * 2(F + a) = F + a + nC => F = nC - a = (n - 1)C + (C - a)
  */
+// Why each pseudocode line runs, and the two value comparisons the scene can show (slow vs fast, ptr1 vs ptr2).
+const CYCLE2_WHY = {
+  1: "Start the function: Floyd's method needs two pointers that race along the list.",
+  2: "Both pointers start at the head, so the race begins from the same place.",
+  3: "The race continues while fast can take two steps, so the loop checks that the list is long enough.",
+  4: "slow moves one node per step.",
+  5: "fast moves two nodes per step, so it closes the gap if a cycle exists.",
+  6: "If the pointers ever occupy the same node, the list must contain a cycle.",
+  7: "Stop racing once the pointers meet inside the cycle.",
+  8: "No meeting before the list ends means there is no cycle.",
+  9: "With no cycle, the answer is None.",
+  10: "ptr1 restarts at the head, so both pointers can walk one step at a time.",
+  11: "ptr2 starts at the meeting point, so the distance to the entrance matches the distance from the head.",
+  12: "Keep walking both pointers until they reach the same node, which is the cycle entrance.",
+  13: "ptr1 advances one node toward the entrance.",
+  14: "ptr2 advances one node inside the cycle.",
+  15: "The shared node is the start of the cycle, so return it.",
+};
+
+function annotateCycle2Frames(frames) {
+  return frames.map(frame => {
+    let compare = null;
+    if (frame.activeLine === 6 && frame.slow != null && frame.fast != null) {
+      const same = frame.slow === frame.fast;
+      compare = { left: { label: "slow", value: String(frame.slow) }, right: { label: "fast", value: String(frame.fast) }, op: same ? "=" : "≠", verdict: same ? "Same node, so a cycle is confirmed." : "Different nodes, so keep racing." };
+    } else if (frame.activeLine === 12 && frame.ptr1 != null && frame.ptr2 != null) {
+      const same = frame.ptr1 === frame.ptr2;
+      compare = { left: { label: "ptr1", value: String(frame.ptr1) }, right: { label: "ptr2", value: String(frame.ptr2) }, op: same ? "=" : "≠", verdict: same ? "Same node, which is the cycle entrance." : "Different nodes, so keep walking." };
+    }
+    return Object.freeze({ ...frame, why: CYCLE2_WHY[frame.activeLine] ?? null, compare });
+  });
+}
+
 export function buildCycle2Story(values, pos) {
   const parsed = parseCycle2Input(values, pos);
   const rawValues = parsed.values;
@@ -278,7 +311,7 @@ export function buildCycle2Story(values, pos) {
       nodes,
       pos: cyclePos,
       cycleNode,
-      frames: Object.freeze(frames),
+      frames: Object.freeze(annotateCycle2Frames(frames)),
     };
   }
 
@@ -506,7 +539,7 @@ export function buildCycle2Story(values, pos) {
       nodes,
       pos: cyclePos,
       cycleNode,
-      frames: Object.freeze(frames),
+      frames: Object.freeze(annotateCycle2Frames(frames)),
     };
   }
 
@@ -686,7 +719,7 @@ export function buildCycle2Story(values, pos) {
     nodes,
     pos: cyclePos,
     cycleNode,
-    frames: Object.freeze(frames),
+    frames: Object.freeze(annotateCycle2Frames(frames)),
   };
 }
 
