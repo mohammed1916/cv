@@ -45,7 +45,7 @@
   touch-action: none;
 }
 
-.vertical > .local-dock-divider {
+.vertical>.local-dock-divider {
   cursor: row-resize;
 }
 
@@ -177,11 +177,9 @@
 .local-dock-collapse-btn:focus-visible {
   border-color: var(--primary);
   background:
-    color-mix(
-      in srgb,
+    color-mix(in srgb,
       var(--surface2) 78%,
-      var(--primary)
-    );
+      var(--primary));
   outline: none;
 }
 
@@ -189,11 +187,9 @@
   border-color: var(--primary);
   color: var(--primary);
   background:
-    color-mix(
-      in srgb,
+    color-mix(in srgb,
       var(--surface2) 86%,
-      var(--primary)
-    );
+      var(--primary));
 }
 
 .local-dock-collapse-btn {
@@ -224,21 +220,16 @@
 
   border-radius: 6px;
   border-color:
-    color-mix(
-      in srgb,
+    color-mix(in srgb,
       var(--border) 65%,
-      var(--primary)
-    );
+      var(--primary));
 
   background: var(--surface);
 
   box-shadow:
-    0 0 0 1px
-      color-mix(
-        in srgb,
-        var(--primary) 18%,
-        transparent
-      ),
+    0 0 0 1px color-mix(in srgb,
+      var(--primary) 18%,
+      transparent),
     0 18px 50px rgb(0 0 0 / 22%);
 }
 
@@ -249,9 +240,7 @@
  * The maximized group itself has z-index 1500, so it
  * remains visible.
  */
-.local-dock-has-maximized
-  .local-dock-layout
-  > .local-dock-split {
+.local-dock-has-maximized .local-dock-layout>.local-dock-split {
   position: relative;
 }
 
@@ -259,27 +248,21 @@
  * Prevent dividers from appearing/capturing the mouse
  * through the maximized layer.
  */
-.local-dock-has-maximized
-  .local-dock-divider {
+.local-dock-has-maximized .local-dock-divider {
   pointer-events: none;
 }
 
 /* Stronger visual distinction on maximized header. */
-.local-dock-group-maximized
-  > .local-dock-header {
+.local-dock-group-maximized>.local-dock-header {
   background:
-    color-mix(
-      in srgb,
+    color-mix(in srgb,
       var(--surface2) 94%,
-      var(--primary)
-    );
+      var(--primary));
 
   border-bottom-color:
-    color-mix(
-      in srgb,
+    color-mix(in srgb,
       var(--border) 72%,
-      var(--primary)
-    );
+      var(--primary));
 }
 
 /* -------------------------------------------------------
@@ -322,7 +305,11 @@
   overflow: hidden;
 }
 
-.local-dock-scroll-region { position: absolute; inset: 0; }
+.local-dock-scroll-region {
+  position: absolute;
+  inset: 0;
+}
+
 .local-dock-scroll-edge {
   position: absolute;
   display: flex;
@@ -332,6 +319,7 @@
   font-size: 11px;
   line-height: 1;
 }
+
 .local-dock-scroll-edge span {
   padding: 3px 6px;
   border: 1px solid var(--border);
@@ -339,6 +327,7 @@
   background: var(--surface2);
   box-shadow: 0 1px 4px #0002;
 }
+
 .local-dock-scroll-edge.is-down {
   inset: auto 0 0;
   height: 28px;
@@ -346,24 +335,27 @@
   padding-bottom: 2px;
   background: linear-gradient(to bottom, transparent, var(--surface));
 }
+
 .local-dock-scroll-edge.is-up {
   inset: 0 0 auto;
   height: 20px;
   align-items: flex-start;
   background: linear-gradient(to top, transparent, var(--surface));
 }
+
 .local-dock-scroll-edge.is-left {
   inset: 0 auto 0 0;
   width: 20px;
   background: linear-gradient(to left, transparent, var(--surface));
 }
+
 .local-dock-scroll-edge.is-right {
   inset: 0 0 0 auto;
   width: 20px;
   background: linear-gradient(to right, transparent, var(--surface));
 }
 
-.local-dock-code > * {
+.local-dock-code>* {
   flex: 1;
   min-height: 0;
 }
@@ -391,6 +383,7 @@
   min-width: 0;
   background: var(--surface);
 }
+
 .local-dock-shelf {
   display: flex;
   align-items: center;
@@ -405,6 +398,7 @@
   box-shadow: 0 4px 16px #0000000d, inset 0 1px 0 #ffffff12;
   scrollbar-width: thin;
 }
+
 .local-dock-shelf-label {
   display: inline-flex;
   align-items: center;
@@ -415,6 +409,7 @@
   color: var(--text-muted);
   border-right: 1px solid var(--border);
 }
+
 .local-dock-shelf button {
   display: inline-flex;
   flex: 0 0 auto;
@@ -428,27 +423,68 @@
   color: var(--text-muted);
   transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
+
 .local-dock-shelf button.is-enabled {
   color: var(--text);
   background: var(--surface);
   border-color: var(--border);
   box-shadow: 0 2px 5px #0000000c;
 }
+
 .local-dock-shelf button:hover {
   color: var(--text);
   background: color-mix(in srgb, var(--primary) 10%, var(--surface));
   transform: translateY(-2px);
 }
-.local-dock-shelf button:active { transform: translateY(0) scale(.97); }
-.local-dock-shelf button:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
-.local-dock-shelf-title { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 550; }
-.local-dock-shelf-open { opacity: .55; transition: transform 180ms ease; }
-.local-dock-shelf .is-enabled .local-dock-shelf-open { transform: rotate(180deg); }
-.local-dock-hint { max-width: 240px; font-size: 10px; line-height: 1.5; color: var(--text-muted); }
+
+.local-dock-shelf button:active {
+  transform: translateY(0) scale(.97);
+}
+
+.local-dock-shelf button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.local-dock-shelf-title {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.local-dock-shelf-open {
+  opacity: .55;
+  transition: transform 180ms ease;
+}
+
+.local-dock-shelf .is-enabled .local-dock-shelf-open {
+  transform: rotate(180deg);
+}
+
+.local-dock-hint {
+  max-width: 240px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
 @media (max-width: 900px) {
-  .local-dock-hint, .local-dock-shelf-label { display: none; }
-  .local-dock-restore { padding: 7px; }
-  .local-dock-shelf-title { max-width: 125px; }
+
+  .local-dock-hint,
+  .local-dock-shelf-label {
+    display: none;
+  }
+
+  .local-dock-restore {
+    padding: 7px;
+  }
+
+  .local-dock-shelf-title {
+    max-width: 125px;
+  }
 }
 
 .local-dock-empty {
@@ -478,12 +514,9 @@
 
   box-shadow:
     0 14px 40px rgb(0 0 0 / 28%),
-    0 0 0 1px
-      color-mix(
-        in srgb,
-        var(--primary) 35%,
-        transparent
-      );
+    0 0 0 1px color-mix(in srgb,
+      var(--primary) 35%,
+      transparent);
 
   transition: none !important;
 
@@ -500,12 +533,9 @@
   opacity: 0.72;
 
   box-shadow:
-    0 0 0 2px
-      color-mix(
-        in srgb,
-        var(--primary) 30%,
-        transparent
-      );
+    0 0 0 2px color-mix(in srgb,
+      var(--primary) 30%,
+      transparent);
 }
 
 /* -------------------------------------------------------
@@ -532,11 +562,9 @@
   place-items: center;
 
   background:
-    color-mix(
-      in srgb,
+    color-mix(in srgb,
       var(--surface) 85%,
-      var(--primary)
-    );
+      var(--primary));
 
   border: 1px dashed var(--primary);
 
@@ -548,10 +576,8 @@
 .local-dock-zone:hover {
   background: var(--primary);
   color:
-    var(
-      --text-on-primary,
-      white
-    );
+    var(--text-on-primary,
+      white);
 }
 
 .local-dock-zone.left {
@@ -609,9 +635,7 @@
   stroke-linejoin: round;
 
   filter:
-    drop-shadow(
-      0 1px 2px var(--surface)
-    );
+    drop-shadow(0 1px 2px var(--surface));
 }
 
 .local-dock-minimize-notice {
@@ -622,10 +646,8 @@
   z-index: 2102;
 
   max-width:
-    min(
-      280px,
-      calc(100% - 16px)
-    );
+    min(280px,
+      calc(100% - 16px));
 
   padding: 10px 14px;
 
@@ -665,10 +687,8 @@
     padding-right: 4px;
   }
 
-  .local-dock-header-actions
-    .local-dock-maximize-btn,
-  .local-dock-header-actions
-    .local-dock-collapse-btn {
+  .local-dock-header-actions .local-dock-maximize-btn,
+  .local-dock-header-actions .local-dock-collapse-btn {
     width: 27px;
     min-width: 27px;
   }
@@ -679,6 +699,7 @@
    ------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
+
   .local-dock-maximize-btn,
   .local-dock-collapse-btn {
     transition: none;
@@ -686,15 +707,31 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .local-dock-shelf button, .local-dock-shelf-open { transition: none; }
-  .local-dock-shelf button:hover, .local-dock-shelf button:active { transform: none; }
+
+  .local-dock-shelf button,
+  .local-dock-shelf-open {
+    transition: none;
+  }
+
+  .local-dock-shelf button:hover,
+  .local-dock-shelf button:active {
+    transform: none;
+  }
 }
 
-.local-dock-restore.is-drop-target { outline:2px dashed var(--primary); outline-offset:-3px; background:color-mix(in srgb,var(--primary) 12%,var(--surface)); }
-.local-dock-drop-label { font-size:12px; color:var(--primary); }
+.local-dock-restore.is-drop-target {
+  outline: 2px dashed var(--primary);
+  outline-offset: -3px;
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+}
+
+.local-dock-drop-label {
+  font-size: 12px;
+  color: var(--primary);
+}
 
 /* Group split: one divider between the upper and lower groups, with up / grip / down controls at its centre. */
-.local-dock-split.is-group > .local-dock-divider {
+.local-dock-split.is-group>.local-dock-divider {
   position: relative;
   cursor: row-resize;
   border-top: 1px solid rgba(167, 139, 250, 0.45);
@@ -715,7 +752,7 @@
   gap: 4px;
   padding: 2px 6px;
   border: 1px solid rgba(167, 139, 250, 0.55);
-  border-radius: 999px;
+  border-radius: 9px;
   background: rgba(29, 27, 48, 0.85);
 }
 
@@ -729,7 +766,7 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #d8ccff;
+  color: var(--text, #d8ccff);
   cursor: pointer;
 }
 
@@ -739,7 +776,8 @@
 }
 
 .local-dock-group-button:hover {
-  background: #29233f;
+  background: color-mix(in srgb, var(--primary, #a78bfa) 16%, transparent);
+  color: var(--primary, #a78bfa);
 }
 
 .local-dock-group-button:focus-visible {
@@ -748,19 +786,19 @@
 }
 
 /* Only the group split animates, and only for preset changes (drags follow the pointer directly). */
-.local-dock-split.is-group.is-animating > .local-dock-branch {
+.local-dock-split.is-group.is-animating>.local-dock-branch {
   transition: flex-grow 300ms ease;
 }
 
 /* Progressive blur on a collapsed group: strongest at the divider, clear at the top, headers stay readable. */
-.local-dock-split.is-upper-collapsed > .local-dock-branch:first-child,
-.local-dock-split.is-lower-collapsed > .local-dock-branch:last-child {
+.local-dock-split.is-upper-collapsed>.local-dock-branch:first-child,
+.local-dock-split.is-lower-collapsed>.local-dock-branch:last-child {
   position: relative;
   overflow: hidden;
 }
 
-.local-dock-split.is-upper-collapsed > .local-dock-branch:first-child::after,
-.local-dock-split.is-lower-collapsed > .local-dock-branch:last-child::after {
+.local-dock-split.is-upper-collapsed>.local-dock-branch:first-child::after,
+.local-dock-split.is-lower-collapsed>.local-dock-branch:last-child::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -768,20 +806,20 @@
   pointer-events: none;
   -webkit-backdrop-filter: blur(7px);
   backdrop-filter: blur(7px);
-  background: linear-gradient(to bottom, transparent, rgba(15, 15, 32, 0.65));
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg, #0f0f20) 70%, transparent));
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 90%);
   mask-image: linear-gradient(to bottom, transparent 0%, black 90%);
 }
 
-.local-dock-split.is-lower-collapsed > .local-dock-branch:last-child::after {
-  background: linear-gradient(to top, transparent, rgba(15, 15, 32, 0.65));
+.local-dock-split.is-lower-collapsed>.local-dock-branch:last-child::after {
+  background: linear-gradient(to top, transparent, color-mix(in srgb, var(--bg, #0f0f20) 70%, transparent));
   -webkit-mask-image: linear-gradient(to top, transparent 0%, black 90%);
   mask-image: linear-gradient(to top, transparent 0%, black 90%);
 }
 
 /* Spacing: the group divider is a real gutter tall enough to hold the handle, so the handle never sits
    over the panel headers above and below it. */
-.local-dock-split.vertical.is-group > .local-dock-divider {
+.local-dock-split.vertical.is-group>.local-dock-divider {
   flex: 0 0 40px;
   height: 40px;
 }
@@ -791,7 +829,6 @@
   height: 36px;
   justify-content: center;
   box-sizing: border-box;
-  border-radius: 18px;
   background: var(--surface, rgba(40, 35, 63, 0.95));
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -805,13 +842,13 @@
   border-radius: 12px;
 }
 
-.local-dock-group-button + .local-dock-group-grip,
-.local-dock-group-grip + .local-dock-group-button {
+.local-dock-group-button+.local-dock-group-grip,
+.local-dock-group-grip+.local-dock-group-button {
   border-left: 1px solid rgba(167, 139, 250, 0.3);
 }
 
 /* Smart dock rail: the group divider has a zone on each side of the central handle for docked panel tabs. */
-.local-dock-split.is-group > .local-dock-divider {
+.local-dock-split.is-group>.local-dock-divider {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -845,16 +882,16 @@
 }
 
 /* Drop feedback while a floating panel is dragged over the divider: dashed lavender outline and a label. */
-.local-dock-split.is-group > .local-dock-divider[data-drop-active="left"] .local-dock-rail-zone--left,
-.local-dock-split.is-group > .local-dock-divider[data-drop-active="right"] .local-dock-rail-zone--right {
+.local-dock-split.is-group>.local-dock-divider[data-drop-active="left"] .local-dock-rail-zone--left,
+.local-dock-split.is-group>.local-dock-divider[data-drop-active="right"] .local-dock-rail-zone--right {
   outline: 1px dashed var(--primary, #a78bfa);
   outline-offset: -3px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--primary, #a78bfa) 18%, transparent);
 }
 
-.local-dock-split.is-group > .local-dock-divider[data-drop-active="left"] .local-dock-rail-zone--left::after,
-.local-dock-split.is-group > .local-dock-divider[data-drop-active="right"] .local-dock-rail-zone--right::after {
+.local-dock-split.is-group>.local-dock-divider[data-drop-active="left"] .local-dock-rail-zone--left::after,
+.local-dock-split.is-group>.local-dock-divider[data-drop-active="right"] .local-dock-rail-zone--right::after {
   content: "Drop to dock";
   padding: 0 10px;
   font-size: 11px;
@@ -864,14 +901,14 @@
 }
 
 /* While any floating panel is being dragged, both sides of the divider show that they accept a drop. */
-.local-dock-split.is-group > .local-dock-divider[data-dragging] .local-dock-rail-zone {
+.local-dock-split.is-group>.local-dock-divider[data-dragging] .local-dock-rail-zone {
   outline: 1px dashed rgba(167, 139, 250, 0.6);
   outline-offset: -3px;
   border-radius: 999px;
   background: rgba(167, 139, 250, 0.07);
 }
 
-.local-dock-split.is-group > .local-dock-divider[data-dragging] .local-dock-rail-zone::after {
+.local-dock-split.is-group>.local-dock-divider[data-dragging] .local-dock-rail-zone::after {
   content: "Drop to dock";
   padding: 0 10px;
   font-size: 11px;

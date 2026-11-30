@@ -48,6 +48,11 @@ export default function WelcomeHero({ onTutorial, onPlayground, onStart }) {
             </g>
           );
         })}
+        {previewPhase === 1 && <g aria-hidden="true" fill="none" strokeWidth="2.5" strokeLinecap="round">
+          {/* lasers from the queen at (row 1, column 2) to the squares it attacks: its column (orange) and its diagonal (red) */}
+          <line x1="134" y1="81" x2="134" y2="207" stroke="#fb923c" />
+          <line x1="134" y1="81" x2="246" y2="165" stroke="#f43f5e" />
+        </g>}
         <text x="290" y="86" fill="currentColor" fontSize="13">{previewPhase === 0 ? 'Row 1: try column 2.' : previewPhase === 1 ? 'Shaded squares are attacked.' : 'Row 4 fits: solution found.'}</text>
         <text x="290" y="120" fill="currentColor" fontSize="13">{previewPhase === 2 ? 'Columns 2, 4, 1, 3 · no two queens attack.' : 'Backtrack when a row has no safe column.'}</text>
         <text x="50" y="256" className="hero-result">{previewPhase === 0 ? 'queen at (1, 2) · 0 conflicts' : previewPhase === 1 ? 'queen at (2, 4) · next row' : '4 queens placed · return [[2,4,1,3]]'}</text>
