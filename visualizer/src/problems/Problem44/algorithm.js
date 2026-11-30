@@ -39,15 +39,17 @@ export function buildTrace({ s, p }) {
   const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(false))
   const frames = []
   // Each frame copies the table, so seeking backwards never shows a later cell.
-  const push = fields => frames.push({ ...fields, dp: dp.map(row => [...row]) })
+  const push = fields => frames.push({ why: null, compare: null, ...fields, dp: dp.map(row => [...row]) })
 
   dp[0][0] = true
-  push({ phase: 'init', i: 0, j: 0, sources: [], activeLine: 4, message: 'dp[0][0] = true: the empty text matches the empty pattern.' })
+  push({ phase: 'init', i: 0, j: 0, sources: [], activeLine: 4, why: 'Empty text and empty pattern match, which seeds the whole table.', message: 'dp[0][0] = true: the empty text matches the empty pattern.' })
 
   for (let j = 1; j <= n; j++) {
     if (p[j - 1] === '*') {
       dp[0][j] = dp[0][j - 1]
       push({ phase: 'base', i: 0, j, sources: [[0, j - 1]], activeLine: 6,
+        why: 'A star at the start of the pattern can match the empty text, so the first row copies the cell to its left.',
+        compare: { left: { label: `p[${j - 1}]`, value: p[j - 1] }, right: { label: 'star', value: '*' }, op: '=', verdict: 'It is a star, so the cell copies its left neighbour.' },
         message: `p[${j - 1}] is '*': dp[0][${j}] = dp[0][${j - 1}] = ${dp[0][j]}.` })
     }
   }
@@ -58,20 +60,26 @@ export function buildTrace({ s, p }) {
       if (pc === '*') {
         dp[i][j] = dp[i - 1][j] || dp[i][j - 1]
         push({ phase: 'star', i, j, sources: [[i - 1, j], [i, j - 1]], activeLine: 9,
+          why: 'A star can match nothing, or absorb one more character of s, so both neighbours are checked.',
+          compare: { left: { label: `p[${j - 1}]`, value: pc }, right: { label: 'star', value: '*' }, op: '=', verdict: 'It is a star, so either neighbour can supply the match.' },
           message: `'*' at p[${j - 1}]: dp[${i}][${j}] = dp[${i - 1}][${j}] OR dp[${i}][${j - 1}] = ${dp[i][j]}.` })
       } else if (pc === '?' || pc === s[i - 1]) {
         dp[i][j] = dp[i - 1][j - 1]
         push({ phase: 'match', i, j, sources: [[i - 1, j - 1]], activeLine: 10,
+          why: 'A letter or ? consumes one matching character from each string, so the diagonal cell decides.',
+          compare: { left: { label: `p[${j - 1}]`, value: pc }, right: { label: `s[${i - 1}]`, value: s[i - 1] }, op: '=', verdict: pc === '?' ? '? matches any single letter.' : 'The letters are equal, so they match.' },
           message: `'${pc}' matches s[${i - 1}] = '${s[i - 1]}': dp[${i}][${j}] = dp[${i - 1}][${j - 1}] = ${dp[i][j]}.` })
       } else {
         push({ phase: 'no-match', i, j, sources: [], activeLine: 11,
+          why: 'Neither a star nor a matching letter applies, so no way to match this cell exists.',
+          compare: { left: { label: `p[${j - 1}]`, value: pc }, right: { label: `s[${i - 1}]`, value: s[i - 1] }, op: '≠', verdict: 'Different letters, so the cell stays false.' },
           message: `p[${j - 1}] = '${pc}' differs from s[${i - 1}] = '${s[i - 1]}': dp[${i}][${j}] stays false.` })
       }
     }
   }
 
   const result = dp[m][n]
-  push({ phase: 'done', i: m, j: n, sources: [], activeLine: 12, message: `Result: dp[${m}][${n}] = ${result}.` })
+  push({ phase: 'done', i: m, j: n, sources: [], activeLine: 12, why: 'The table is complete, and its last cell says whether the whole strings match.', message: `Result: dp[${m}][${n}] = ${result}.` })
   return { input: { s, p }, result, frames }
 }
 

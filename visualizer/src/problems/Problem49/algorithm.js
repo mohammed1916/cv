@@ -38,27 +38,27 @@ export function buildTrace(words) {
   const snapshotGroups = () => [...groups].map(([key, members], color) => ({ key, words: [...members], color }))
   const push = fields => frames.push({ ...fields, groups: snapshotGroups(), keys: [...keys] })
 
-  push({ phase: 'init', activeLine: 2, index: -1, word: null, key: null, message: 'Start with an empty map from key to group.' })
+  push({ phase: 'init', activeLine: 2, index: -1, word: null, key: null, why: 'A map from key to group lets anagrams find each other in one lookup.', compare: null, message: 'Start with an empty map from key to group.' })
 
   words.forEach((word, index) => {
-    push({ phase: 'pick', activeLine: 3, index, word, key: null, message: `Take word ${index}, "${word}".` })
+    push({ phase: 'pick', activeLine: 3, index, word, key: null, why: 'Each word is handled once, in input order.', compare: null, message: `Take word ${index}, "${word}".` })
 
     const key = [...word].sort().join('')
     keys[index] = key
-    push({ phase: 'sort', activeLine: 4, index, word, key, message: `Sort the letters of "${word}" to get the key "${key}".` })
+    push({ phase: 'sort', activeLine: 4, index, word, key, why: 'Sorting the letters gives the same key for every anagram of the word.', compare: null, message: `Sort the letters of "${word}" to get the key "${key}".` })
 
     if (groups.has(key)) {
-      push({ phase: 'existing', activeLine: 5, index, word, key, message: `Key "${key}" is already in the map, so "${word}" joins that group.` })
+      push({ phase: 'existing', activeLine: 5, index, word, key, why: 'An existing key means an anagram group already exists for this word.', compare: null, message: `Key "${key}" is already in the map, so "${word}" joins that group.` })
     } else {
       groups.set(key, [])
-      push({ phase: 'new_group', activeLine: 6, index, word, key, message: `Key "${key}" is not in the map, so create an empty group.` })
+      push({ phase: 'new_group', activeLine: 6, index, word, key, why: 'A key not yet in the map starts a new group for its anagrams.', compare: null, message: `Key "${key}" is not in the map, so create an empty group.` })
     }
 
     groups.get(key).push(word)
-    push({ phase: 'append', activeLine: 7, index, word, key, message: `Append "${word}" to the group for "${key}".` })
+    push({ phase: 'append', activeLine: 7, index, word, key, why: 'Storing the word under its key keeps anagrams together.', compare: null, message: `Append "${word}" to the group for "${key}".` })
   })
 
-  push({ phase: 'done', activeLine: 8, index: -1, word: null, key: null, message: `Done. ${groups.size} group(s) found.` })
+  push({ phase: 'done', activeLine: 8, index: -1, word: null, key: null, why: 'Every word is placed, so each group is complete.', compare: null, message: `Done. ${groups.size} group(s) found.` })
   return { input: words, result: [...groups.values()].map(members => [...members]), frames }
 }
 

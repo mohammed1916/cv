@@ -32,23 +32,39 @@ export function parseInput(text) {
 
 export function buildTrace([num1, num2]) {
   const frames = []
+  // Spoken reason for each pseudocode line.
+  const WHY = {
+    2: 'A zero factor makes the whole product zero, so that case returns at once.',
+    3: 'The lengths set how many result cells are needed, since the product has at most m plus n digits.',
+    4: 'Every result cell starts at zero before any partial product is added.',
+    5: 'Each digit of num1 multiplies every digit of num2, so the outer loop walks num1 from the right.',
+    6: 'Pair this digit of num2 with the current digit of num1.',
+    7: 'Digit products are the building blocks of long multiplication.',
+    8: 'Digits i and j land in cells i + j and i + j + 1, so those cells receive the product.',
+    9: 'The product is added to the value already waiting in the lower cell.',
+    10: 'Only the ones digit stays in the lower cell; the rest moves left.',
+    11: 'The tens part of the total belongs to the cell on the left.',
+    12: 'Leading zeros are not part of the number, so they are removed.',
+    13: 'The cells now hold the product digits in order, so they become the string answer.',
+  }
   const push = fields => {
     if (frames.length >= MAX_FRAMES) {
       throw new Error(`Visual trace limit: more than ${MAX_FRAMES} steps. Try shorter numbers.`)
     }
-    frames.push({ i: -1, j: -1, p1: -1, p2: -1, product: null, total: null, ...fields, result: [...result] })
+    frames.push({ i: -1, j: -1, p1: -1, p2: -1, product: null, total: null, why: WHY[fields.activeLine] ?? null, compare: null, ...fields, result: [...result] })
   }
   const result = []
 
   if (num1 === '0' || num2 === '0') {
-    push({ phase: 'zero', activeLine: 2, message: 'One factor is 0, so the product is "0".' })
+    const zeroFactor = num1 === '0' ? num1 : num2
+    push({ phase: 'zero', activeLine: 2, message: 'One factor is 0, so the product is "0".', compare: { left: { label: 'Factor', value: zeroFactor }, right: { label: 'Zero', value: '0' }, op: '=', verdict: 'Zero, so the product is zero.' } })
     push({ phase: 'done', activeLine: 13, message: 'Return "0".' })
     return { input: [num1, num2], result: '0', frames }
   }
 
   const m = num1.length
   const n = num2.length
-  push({ phase: 'zero', activeLine: 2, message: 'Neither factor is 0; continue.' })
+  push({ phase: 'zero', activeLine: 2, message: 'Neither factor is 0; continue.', compare: { left: { label: 'First factor', value: num1 }, right: { label: 'Zero', value: '0' }, op: '≠', verdict: 'Not zero, so keep going.' } })
   for (let k = 0; k < m + n; k++) result.push(0)
   push({ phase: 'setup', activeLine: 3, message: `m = ${m} digits, n = ${n} digits.` })
   push({ phase: 'setup', activeLine: 4, message: `Create ${m + n} zero cells.` })
@@ -73,7 +89,7 @@ export function buildTrace([num1, num2]) {
 
   let start = 0
   while (start < result.length - 1 && result[start] === 0) start++
-  push({ phase: 'trim', activeLine: 12, message: `Leading zeros removed: the answer starts at cell ${start}.` })
+  push({ phase: 'trim', activeLine: 12, compare: { left: { label: `Cell ${start}`, value: result[start] }, right: { label: 'Zero', value: 0 }, op: result[start] === 0 ? '=' : '≠', verdict: result[start] === 0 ? 'Zero, so keep trimming only if more cells follow.' : 'Not zero, so this is the first digit of the answer.' }, message: `Leading zeros removed: the answer starts at cell ${start}.` })
   const text = result.slice(start).join('')
   push({ phase: 'done', activeLine: 13, message: `Return "${text}".` })
   return { input: [num1, num2], result: text, frames }

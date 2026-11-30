@@ -34,7 +34,20 @@ export function buildTrace(n) {
   const solutions = []
 
   const snapshotBoard = () => board.map(row => row.join(''))
+  const WHY = {
+    init: 'An empty board has no queens, so no column or diagonal is in use yet.',
+    start: 'The first row is filled first, and each column in it is tried in turn.',
+    solution: 'A full set of rows with no conflicts is one valid arrangement.',
+    candidate: 'Each column in the current row is a possible spot for the queen.',
+    check: 'A queen blocks its column and both diagonals, so the square must avoid all three.',
+    place: 'Marking the column and diagonals keeps later checks in O(1) time.',
+    descend: 'The next row is filled with the same rule, using the queens placed so far.',
+    backtrack: 'Undoing the placement restores the sets so the next column is tested fairly.',
+    done: 'Every arrangement that was recorded is the answer.',
+  }
   const push = fields => frames.push({
+    why: WHY[fields.phase],
+    compare: null,
     ...fields,
     board: snapshotBoard(),
     cols: [...cols].sort((a, b) => a - b),
@@ -69,10 +82,10 @@ export function buildTrace(n) {
       const attacked = cols.has(col) || diag1.has(row - col) || diag2.has(row + col)
       const attackers = attackersOf(row, col)
       if (attacked) {
-        push({ phase: 'check', activeLine: 6, row, col, attacked: true, attackers, message: `(${row}, ${col}) is under attack, so skip this column.` })
+        push({ phase: 'check', activeLine: 6, row, col, attacked: true, attackers, compare: { left: { label: 'Attacking queens', value: attackers.length }, right: { label: 'Allowed', value: 0 }, op: '>', verdict: 'Under attack, so skip this column.' }, message: `(${row}, ${col}) is under attack, so skip this column.` })
         continue
       }
-      push({ phase: 'check', activeLine: 6, row, col, attacked: false, attackers, message: `(${row}, ${col}) is safe.` })
+      push({ phase: 'check', activeLine: 6, row, col, attacked: false, attackers, compare: { left: { label: 'Attacking queens', value: attackers.length }, right: { label: 'Allowed', value: 0 }, op: '=', verdict: 'Safe, so place a queen here.' }, message: `(${row}, ${col}) is safe.` })
 
       board[row][col] = 'Q'
       cols.add(col)
