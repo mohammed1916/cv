@@ -118,14 +118,19 @@ export function buildTrace(values) {
   const frames = []
   // Frames copy the path and used flags; results are referenced by count because a
   // recorded permutation is never edited afterwards.
-  const WHY = {
-    init: 'Sorting puts equal values side by side, so repeats can be spotted and skipped.',
-    'skip-used': 'A position already in the path cannot be chosen again for this permutation.',
-    'skip-copy': 'Choosing a later equal copy first would repeat a branch already explored.',
-    choose: 'Choosing this position extends the path, then the search goes one level deeper.',
-    record: 'The path uses every position, so it is one distinct permutation.',
-    unchoose: 'Backtracking frees this position so later branches can use it.',
-    done: 'The search has covered every choice, so all distinct permutations are known.',
+  // Each reason is written from this frame's own values (position, value, path, count).
+  const whyFor = fields => {
+    const i = fields.index, v = fields.value
+    switch (fields.phase) {
+      case 'init': return `Sorting gives [${nums.join(', ')}], so equal values sit side by side and can be compared with their neighbour.`
+      case 'skip-used': return `Position ${i} (value ${v}) is already in the path, so it cannot be placed again in this permutation.`
+      case 'skip-copy': return `Position ${i} holds ${v}, and the equal copy at ${i - 1} is still unused. Taking this copy first would repeat the branch that starts with that copy.`
+      case 'choose': return `Placing value ${v} from position ${i} gives path [${path.join(', ')}] with ${path.length} of ${n} values placed, so the search goes one level deeper.`
+      case 'record': return `The path [${path.join(', ')}] uses all ${n} positions, so it is distinct permutation #${result.length}.`
+      case 'unchoose': return `Removing ${v} frees position ${i} so the next branch at this depth can use it.`
+      case 'done': return `Every choice has been explored, so the ${result.length} recorded permutations are all the distinct orderings.`
+      default: return ''
+    }
   }
   // Each comparison checks two values the code reads; null for frames that compare nothing.
   const compareFor = fields => {
@@ -135,7 +140,7 @@ export function buildTrace(values) {
     if (fields.phase === 'record') return { left: { label: 'Path length', value: path.length }, right: { label: 'Values to place', value: n }, op: '===', verdict: 'The path is complete.' }
     return null
   }
-  const push = fields => frames.push({ ...fields, path: [...path], used: [...used], found: result.length, why: WHY[fields.phase], compare: compareFor(fields) })
+  const push = fields => frames.push({ ...fields, path: [...path], used: [...used], found: result.length, why: whyFor(fields), compare: compareFor(fields) })
 
   push({ phase: 'init', index: -1, value: null, activeLine: 2,
     message: `Sorted: [${nums.join(', ')}]. Equal values are adjacent and every position is unused.` })
