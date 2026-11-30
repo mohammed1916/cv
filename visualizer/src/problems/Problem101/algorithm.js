@@ -13,8 +13,11 @@ export function generateSteps(treeArr) {
     activeRightId,
     message,
     finalResult = null,
+    meta = {},
   ) {
     steps.push({
+      why: meta.why ?? "",
+      compare: meta.compare ?? null,
       activeLine,
       activeLeftId,
       activeRightId,
@@ -27,7 +30,17 @@ export function generateSteps(treeArr) {
     });
   }
 
-  push(12, null, null, "Call isSymmetric(root). Begin mirror check.");
+  const cmp = (leftLabel, leftValue, rightLabel, rightValue, op, verdict) => ({
+    left: { label: leftLabel, value: leftValue },
+    right: { label: rightLabel, value: rightValue },
+    op,
+    verdict,
+  });
+  const nodeLabel = node => (node ? String(node.val) : "null");
+
+  push(12, null, null, "Call isSymmetric(root). Begin mirror check.", null, {
+    why: "Symmetry means the left subtree mirrors the right subtree, so the check starts with those two children.",
+  });
 
   function isMirror(left, right) {
     const leftId = left ? left.id : null;
@@ -39,27 +52,45 @@ export function generateSteps(treeArr) {
       leftId,
       rightId,
       `Check: left=${left ? left.val : "null"}, right=${right ? right.val : "null"} — both null?`,
+      null,
+      {
+        why: "A mirror pair is only worth comparing when both sides are present; this test checks which sides exist.",
+        compare: cmp("left node", nodeLabel(left), "right node", nodeLabel(right), "===", "Both missing only when both are null."),
+      },
     );
     if (!left && !right) {
-      push(5, leftId, rightId, "Both null → return True (base case)");
+      push(5, leftId, rightId, "Both null → return True (base case)", null, {
+        why: "Two missing children mirror each other trivially, so this pair cannot break symmetry.",
+      });
       return true;
     }
 
     // One null
-    push(6, leftId, rightId, `One null, other not? Structural mismatch.`);
+    push(6, leftId, rightId, `One null, other not? Structural mismatch.`, null, {
+      why: "If only one side is missing, the two sides cannot have the same shape, so symmetry fails.",
+      compare: cmp("left node", nodeLabel(left), "right node", nodeLabel(right), "exactly one null", "Mismatch: one side has a node and the other does not."),
+    });
     if (!left || !right) {
       if (leftId) nodeStates[leftId] = "mirror-fail";
       if (rightId) nodeStates[rightId] = "mirror-fail";
-      push(7, leftId, rightId, `One is null → return False`);
+      push(7, leftId, rightId, `One is null → return False`, null, {
+        why: "A shape mismatch is decisive, so this pair and the search stop here.",
+      });
       return false;
     }
 
     // Value check
-    push(8, leftId, rightId, `Values: left=${left.val} vs right=${right.val}`);
+    push(8, leftId, rightId, `Values: left=${left.val} vs right=${right.val}`, null, {
+      why: "Mirror positions must hold equal values, so the two node values are compared next.",
+      compare: cmp("left.val", left.val, "right.val", right.val, "==", "Equal values let the check go deeper."),
+    });
     if (left.val !== right.val) {
       nodeStates[leftId] = "mirror-fail";
       nodeStates[rightId] = "mirror-fail";
-      push(9, leftId, rightId, `Values differ → return False`);
+      push(9, leftId, rightId, `Values differ → return False`, null, {
+        why: "Unequal values at mirror positions prove the tree is not symmetric.",
+        compare: cmp("left.val", left.val, "right.val", right.val, "!=", "Different values, so the pair fails."),
+      });
       return false;
     }
 
@@ -71,12 +102,19 @@ export function generateSteps(treeArr) {
       leftId,
       rightId,
       `Values match (${left.val}) — recurse into (left.left, right.right)`,
+      null,
+      {
+        why: "Matching values pass this level; the outer grandchildren are checked next.",
+        compare: cmp("left.val", left.val, "right.val", right.val, "==", "Values match, so recursion continues."),
+      },
     );
 
     const outerOk = isMirror(left.left, right.right);
     if (!outerOk) {
       nodeStates[leftId] = 'mirror-fail'; nodeStates[rightId] = 'mirror-fail';
-      push(10, leftId, rightId, 'Outer pair failed. Short-circuit: the inner pair is not visited.');
+      push(10, leftId, rightId, 'Outer pair failed. Short-circuit: the inner pair is not visited.', null, {
+        why: "The outer pair already failed, so the inner pair is skipped because the result is decided.",
+      });
       return false;
     }
 
@@ -85,6 +123,8 @@ export function generateSteps(treeArr) {
       leftId,
       rightId,
       `Outer pair ${outerOk ? "ok" : "fail"} — recurse into (left.right, right.left)`,
+      null,
+      { why: "The outer pair held, so the inner pair must also mirror before the answer is known." },
     );
 
     const innerOk = isMirror(left.right, right.left);
@@ -100,12 +140,19 @@ export function generateSteps(treeArr) {
       leftId,
       rightId,
       `Return ${result} for pair at (${left.val}, ${right.val})`,
+      null,
+      {
+        why: "A pair is symmetric only when both its outer and inner checks pass.",
+        compare: cmp("outer check", outerOk, "inner check", innerOk, "and", `Return ${result} for this pair.`),
+      },
     );
     return result;
   }
 
   if (!root) {
-    push(12, null, null, "Root is null → symmetric (empty tree)", true);
+    push(12, null, null, "Root is null → symmetric (empty tree)", true, {
+      why: "An empty tree has no sides to disagree, so it counts as symmetric.",
+    });
   } else {
     const result = isMirror(root.left, root.right);
     push(
@@ -116,6 +163,9 @@ export function generateSteps(treeArr) {
         ? "Tree is symmetric! isSymmetric returns True."
         : "Tree is not symmetric. isSymmetric returns False.",
       result,
+      {
+        why: "The root children mirror each other or they do not, and that answers the whole question.",
+      },
     );
   }
 
