@@ -13,6 +13,8 @@ export function generateSteps(height) {
     bestPair,
     currentArea: null,
     activeLine: 3,
+    why: "Two pointers at the ends give the widest container, so we shrink inward from there.",
+    compare: null,
     message: "Initialize left and right pointers at the ends of the array.",
   });
 
@@ -29,6 +31,8 @@ export function generateSteps(height) {
     bestPair,
       currentArea: area,
       activeLine: 6,
+      why: "The water held between two walls is the width times the shorter wall.",
+      compare: { left: { label: "Area", value: area }, right: { label: "Max area", value: maxArea }, op: ">", verdict: "Greater than the best so far, so it becomes the new maximum." },
       message: `Calculate area: width=${w}, height=min(${height[left]}, ${height[right]})=${h}. Area=${area}.`,
     });
 
@@ -43,6 +47,8 @@ export function generateSteps(height) {
     bestPair,
         currentArea: area,
         activeLine: 7,
+        why: "This container holds more water than any earlier one, so we record it.",
+        compare: null,
         message: `New max area found! Update max_area to ${maxArea}.`,
       });
     } else {
@@ -54,6 +60,8 @@ export function generateSteps(height) {
     bestPair,
         currentArea: area,
         activeLine: 7,
+        why: "A container that is not larger than the best one cannot improve the answer.",
+        compare: { left: { label: "Area", value: area }, right: { label: "Max area", value: maxArea }, op: "<=", verdict: "Not greater, so the best stays the same." },
         message: `Area ${area} is not greater than max_area ${maxArea}.`,
       });
     }
@@ -67,6 +75,8 @@ export function generateSteps(height) {
     bestPair,
         currentArea: null,
         activeLine: 9,
+        why: "The shorter wall limits the water, so it is the one to replace.",
+        compare: { left: { label: "Left wall", value: height[left] }, right: { label: "Right wall", value: height[right] }, op: "<", verdict: "Left is shorter, so move the left pointer inward." },
         message: `height[left] < height[right] (${height[left]} < ${height[right]}). Move left pointer inwards to find a taller line.`,
       });
       left++;
@@ -79,6 +89,8 @@ export function generateSteps(height) {
     bestPair,
         currentArea: null,
         activeLine: 11,
+        why: "The right wall is not taller, so it limits the water and is the one to replace.",
+        compare: { left: { label: "Left wall", value: height[left] }, right: { label: "Right wall", value: height[right] }, op: ">=", verdict: "Left is not shorter, so move the right pointer inward." },
         message: `height[left] >= height[right] (${height[left]} >= ${height[right]}). Move right pointer inwards to find a taller line.`,
       });
       right--;
@@ -93,6 +105,8 @@ export function generateSteps(height) {
     bestPair,
     currentArea: null,
     activeLine: 12,
+    why: "The pointers have met, so every pair has been considered.",
+    compare: null,
     message: `Pointers met. Maximum area is ${maxArea}.`,
   });
 
@@ -116,23 +130,23 @@ export function buildTrace(height) {
   let right = height.length - 1
   let best = 0
   let bestPair = [0, height.length - 1]
-  const frames = [{ phase: 'start', activeLine: L('set left to the first index and right to the last index'), left, right, best, message: 'Start with pointers at both ends.' }]
+  const frames = [{ phase: 'start', activeLine: L('set left to the first index and right to the last index'), left, right, best, why: 'Two pointers at the ends give the widest container, so we shrink inward from there.', compare: null, message: 'Start with pointers at both ends.' }]
   while (left < right) {
     const area = (right - left) * Math.min(height[left], height[right])
     if (area > best) {
       best = area
       bestPair = [left, right]
     }
-    frames.push({ phase: 'compute', activeLine: L('area is the width times the shorter of the two walls'), left, right, best, message: `Width ${right - left}, limit ${Math.min(height[left], height[right])}: area ${area}. Best ${best}.` })
+    frames.push({ phase: 'compute', activeLine: L('area is the width times the shorter of the two walls'), left, right, best, why: 'The water held between two walls is the width times the shorter wall.', compare: null, message: `Width ${right - left}, limit ${Math.min(height[left], height[right])}: area ${area}. Best ${best}.` })
     if (height[left] < height[right]) {
       left++
-      frames.push({ phase: 'move', activeLine: L('move left'), left, right, best, message: 'The left wall is shorter, so it limits the water. Move it inward.' })
+      frames.push({ phase: 'move', activeLine: L('move left'), left, right, best, why: 'The shorter wall limits the water, so it is the one to replace.', compare: { left: { label: 'Left wall', value: height[left - 1] }, right: { label: 'Right wall', value: height[right] }, op: '<', verdict: 'Left is shorter, so move the left pointer inward.' }, message: 'The left wall is shorter, so it limits the water. Move it inward.' })
     } else {
       right--
-      frames.push({ phase: 'move', activeLine: L('move right'), left, right, best, message: 'The right wall is not taller, so move it inward.' })
+      frames.push({ phase: 'move', activeLine: L('move right'), left, right, best, why: 'The right wall is not taller, so it limits the water and is the one to replace.', compare: { left: { label: 'Left wall', value: height[left] }, right: { label: 'Right wall', value: height[right + 1] }, op: '>=', verdict: 'Left is not shorter, so move the right pointer inward.' }, message: 'The right wall is not taller, so move it inward.' })
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return best'), left, right, best, message: `Largest container holds ${best}.` })
+  frames.push({ phase: 'done', activeLine: L('return best'), left, right, best, why: 'No pair is left to check, so the best area found is the answer.', compare: null, message: `Largest container holds ${best}.` })
   return { input: height, result: best, bestPair, frames }
 }
 

@@ -35,38 +35,38 @@ export function buildTrace({ strs }) {
   const frames = []
   const first = strs[0] ?? ''
   const push = (phase, activeLine, fields, message) => frames.push({
-    phase, activeLine, message, col: null, row: null, prefix: '', ch: null, rowChar: null, ...fields,
+    phase, activeLine, message, why: null, compare: null, col: null, row: null, prefix: '', ch: null, rowChar: null, ...fields,
   })
 
   if (strs.length === 0) {
-    push('done', 2, { prefix: '' }, 'No strings: the answer is the empty string.')
+    push('done', 2, { prefix: '', why: 'With no strings there is nothing to share, so the prefix is empty.' }, 'No strings: the answer is the empty string.')
     return { input: { strs }, result: '', frames }
   }
 
-  push('init', 2, { prefix: '' }, `Start with ${strs.length} string(s). The candidate comes from strs[0].`)
+  push('init', 2, { prefix: '', why: 'The first string is the only candidate, so each of its columns is checked against the others.' }, `Start with ${strs.length} string(s). The candidate comes from strs[0].`)
 
   for (let col = 0; col < first.length; col++) {
     const ch = first[col]
-    push('check_col', 4, { col, prefix: first.slice(0, col), ch }, `Column ${col}: the candidate character is '${ch}' from strs[0].`)
+    push('check_col', 4, { col, prefix: first.slice(0, col), ch, why: 'Every shared prefix character must appear at this column, so this one is the candidate.' }, `Column ${col}: the candidate character is '${ch}' from strs[0].`)
     for (let row = 1; row < strs.length; row++) {
-      push('check_row', 5, { col, row, prefix: first.slice(0, col), ch }, `Check strs[${row}] at column ${col}.`)
+      push('check_row', 5, { col, row, prefix: first.slice(0, col), ch, why: 'Each other string must be checked at this column before the candidate is accepted.' }, `Check strs[${row}] at column ${col}.`)
       if (col >= strs[row].length) {
-        push('out_of_bounds', 6, { col, row, prefix: first.slice(0, col), ch }, `strs[${row}] has length ${strs[row].length}, so column ${col} does not exist there.`)
-        push('done', 6, { prefix: first.slice(0, col) }, `Stop: the prefix is "${first.slice(0, col)}".`)
+        push('out_of_bounds', 6, { col, row, prefix: first.slice(0, col), ch, why: 'A string shorter than this column cannot share the character here, so the prefix ends.', compare: { left: { label: 'Column', value: col }, right: { label: `Length of strs[${row}]`, value: strs[row].length }, op: '>=', verdict: 'That string is too short here, so the prefix stops before this column.' } }, `strs[${row}] has length ${strs[row].length}, so column ${col} does not exist there.`)
+        push('done', 6, { prefix: first.slice(0, col), why: 'The shared prefix ends where the first mismatch or short string appears.' }, `Stop: the prefix is "${first.slice(0, col)}".`)
         return { input: { strs }, result: first.slice(0, col), frames }
       }
       const rowChar = strs[row][col]
       if (rowChar !== ch) {
-        push('mismatch', 6, { col, row, prefix: first.slice(0, col), ch, rowChar }, `'${ch}' and '${rowChar}' differ, so the prefix is "${first.slice(0, col)}".`)
+        push('mismatch', 6, { col, row, prefix: first.slice(0, col), ch, rowChar, why: 'A differing character at this column means no longer prefix can be shared.', compare: { left: { label: 'Candidate', value: ch }, right: { label: `strs[${row}][${col}]`, value: rowChar }, op: '≠', verdict: 'The characters differ, so the prefix stops before this column.' } }, `'${ch}' and '${rowChar}' differ, so the prefix is "${first.slice(0, col)}".`)
         push('done', 6, { prefix: first.slice(0, col) }, `Stop: the prefix is "${first.slice(0, col)}".`)
         return { input: { strs }, result: first.slice(0, col), frames }
       }
-      push('compare_char', 6, { col, row, prefix: first.slice(0, col), ch, rowChar }, `'${ch}' matches strs[${row}][${col}].`)
+      push('compare_char', 6, { col, row, prefix: first.slice(0, col), ch, rowChar, why: 'The characters match, so this string keeps the column in the shared prefix.', compare: { left: { label: 'Candidate', value: ch }, right: { label: `strs[${row}][${col}]`, value: rowChar }, op: '=', verdict: 'They match, so the column stays shared.' } }, `'${ch}' matches strs[${row}][${col}].`)
     }
-    push('col_complete', 3, { col, prefix: first.slice(0, col + 1) }, `Every string has '${ch}' at column ${col}. Prefix is now "${first.slice(0, col + 1)}".`)
+    push('col_complete', 3, { col, prefix: first.slice(0, col + 1), why: 'All strings agree here, so the character joins the confirmed prefix.' }, `Every string has '${ch}' at column ${col}. Prefix is now "${first.slice(0, col + 1)}".`)
   }
 
-  push('done', 7, { prefix: first }, `Every character of strs[0] is shared, so the prefix is "${first}".`)
+  push('done', 7, { prefix: first, why: 'Every column matched in every string, so the whole first string is the common prefix.' }, `Every character of strs[0] is shared, so the prefix is "${first}".`)
   return { input: { strs }, result: first, frames }
 }
 

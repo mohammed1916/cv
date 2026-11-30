@@ -41,37 +41,38 @@ export function buildTrace({ nums, target }) {
   const sorted = [...nums].sort((a, b) => a - b)
   let closest = sorted[0] + sorted[1] + sorted[2]
   const snapshot = (fields) => frames.push({
-    i: null, l: null, r: null, sum: null, sorted: [...sorted], closest, diff: Math.abs(closest - target), target, ...fields,
+    i: null, l: null, r: null, sum: null, sorted: [...sorted], closest, diff: Math.abs(closest - target), target, why: '', compare: null, ...fields,
   })
 
-  snapshot({ phase: 'init', activeLine: 3, message: `Sort: [${sorted.join(', ')}]. Initial closest is ${closest}.` })
+  snapshot({ phase: 'init', activeLine: 3, why: 'The first three sorted values give a real starting sum, so the search always has a candidate.', message: `Sort: [${sorted.join(', ')}]. Initial closest is ${closest}.` })
 
   for (let i = 0; i <= n - 3; i++) {
     let l = i + 1
     let r = n - 1
-    snapshot({ phase: 'fix_i', activeLine: 5, i, l, r, message: `Fix i = ${i} (value ${sorted[i]}). Set l = ${l} and r = ${r}.` })
+    snapshot({ phase: 'fix_i', activeLine: 5, why: 'Fixing one value leaves a two-pointer search over the rest of the sorted array.', i, l, r, message: `Fix i = ${i} (value ${sorted[i]}). Set l = ${l} and r = ${r}.` })
 
     while (l < r) {
       const s = sorted[i] + sorted[l] + sorted[r]
       const distance = Math.abs(s - target)
-      snapshot({ phase: 'calc', activeLine: 7, i, l, r, sum: s, message: `${sorted[i]} + ${sorted[l]} + ${sorted[r]} = ${s}, distance ${distance} from ${target}.` })
+      snapshot({ phase: 'calc', activeLine: 7, why: 'The three chosen values form one candidate sum, which is measured against the target.', compare: { left: { label: 'sum', value: s }, right: { label: 'target', value: target }, op: s < target ? '<' : '>=', verdict: 'Below the target moves l up; at or above moves r down.' }, i, l, r, sum: s, message: `${sorted[i]} + ${sorted[l]} + ${sorted[r]} = ${s}, distance ${distance} from ${target}.` })
 
       if (distance < Math.abs(closest - target)) {
+        const previous = Math.abs(closest - target)
         closest = s
-        snapshot({ phase: 'update', activeLine: 8, i, l, r, sum: s, message: `${s} is closer to ${target} (distance ${distance}), so it becomes the closest sum.` })
+        snapshot({ phase: 'update', activeLine: 8, why: 'Only a sum closer to the target can improve the answer, so the closest record moves.', compare: { left: { label: 'distance', value: distance }, right: { label: 'closest distance', value: previous }, op: '<', verdict: 'Closer, so this sum becomes the closest.' }, i, l, r, sum: s, message: `${s} is closer to ${target} (distance ${distance}), so it becomes the closest sum.` })
       }
 
       if (s < target) {
         l++
-        snapshot({ phase: 'move_l', activeLine: 9, i, l, r, sum: s, message: `${s} < ${target}: move l right to ${l} for a larger sum.` })
+        snapshot({ phase: 'move_l', activeLine: 9, why: 'A sum below the target needs a larger value, so the left pointer moves up.', compare: { left: { label: 'sum', value: s }, right: { label: 'target', value: target }, op: '<', verdict: 'Too small, so l moves right.' }, i, l, r, sum: s, message: `${s} < ${target}: move l right to ${l} for a larger sum.` })
       } else {
         r--
-        snapshot({ phase: 'move_r', activeLine: 10, i, l, r, sum: s, message: `${s} >= ${target}: move r left to ${r} for a smaller sum.` })
+        snapshot({ phase: 'move_r', activeLine: 10, why: 'A sum at or above the target needs a smaller value, so the right pointer moves down.', compare: { left: { label: 'sum', value: s }, right: { label: 'target', value: target }, op: '>=', verdict: 'Too large or equal, so r moves left.' }, i, l, r, sum: s, message: `${s} >= ${target}: move r left to ${r} for a smaller sum.` })
       }
     }
   }
 
-  snapshot({ phase: 'done', activeLine: 11, message: `Done: the closest sum to ${target} is ${closest}.` })
+  snapshot({ phase: 'done', activeLine: 11, why: 'Every fixed value and pointer pair has been checked, so the closest sum is final.', message: `Done: the closest sum to ${target} is ${closest}.` })
   return { input: { nums, target }, result: closest, frames }
 }
 

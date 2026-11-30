@@ -52,37 +52,37 @@ export function buildTrace({ values, n }) {
   })
 
   push({
-    phase: 'init', activeLine: 2,
+    phase: 'init', activeLine: 2, why: 'The dummy node lets the head be removed with the same steps as any other node.',
     message: `Target: position ${target} from the front, value ${values[target]}. Its predecessor is ${target === 0 ? 'the dummy node' : `position ${target - 1}`}.`,
   })
   let fast = -1
   let slow = -1
-  push({ phase: 'pointers_init', activeLine: 3, fast, slow, message: 'fast and slow both start on the dummy node.' })
-  push({ phase: 'fast_advance', activeLine: 4, fast, slow, message: `Advance fast ${n + 1} times, so it runs n+1 = ${n + 1} nodes ahead of slow.` })
+  push({ phase: 'pointers_init', activeLine: 3, why: 'Both pointers start together so that the gap between them can be measured.', fast, slow, message: 'fast and slow both start on the dummy node.' })
+  push({ phase: 'fast_advance', activeLine: 4, why: 'Moving fast ahead first creates a fixed gap of n+1 nodes.', fast, slow, message: `Advance fast ${n + 1} times, so it runs n+1 = ${n + 1} nodes ahead of slow.` })
   for (let step = 0; step < n + 1; step++) {
     fast += 1
-    push({ phase: 'fast_step', activeLine: 4, fast, slow, message: `fast moves to ${at(fast)}.` })
+    push({ phase: 'fast_step', activeLine: 4, why: 'Each move extends the gap until fast is n+1 nodes ahead of slow.', fast, slow, message: `fast moves to ${at(fast)}.` })
   }
   push({
-    phase: 'gap_ready', activeLine: 5, fast, slow,
+    phase: 'gap_ready', activeLine: 5, why: 'Checking fast tells us whether the list is long enough for the walk to run.', compare: { left: { label: 'fast position', value: fast }, right: { label: 'Past last node', value: length }, op: fast >= length ? '>=' : '<', verdict: fast >= length ? 'fast is past the end, so the loop is skipped.' : 'fast is still on a node, so the loop runs.' }, fast, slow,
     message: fast >= length ? 'fast is already null, so the loop does not run.' : `fast is on ${at(fast)}, not null, so both pointers move.`,
   })
   while (fast < length) {
     fast += 1
     slow += 1
-    push({ phase: 'both_advance', activeLine: 6, fast, slow, message: `Move both: fast to ${at(fast)}, slow to ${at(slow)}.` })
+    push({ phase: 'both_advance', activeLine: 6, why: 'Moving both pointers keeps the gap fixed while fast reaches the end.', fast, slow, message: `Move both: fast to ${at(fast)}, slow to ${at(slow)}.` })
   }
   push({
-    phase: 'found_target', activeLine: 5, fast, slow,
+    phase: 'found_target', activeLine: 5, why: 'When fast is null, slow sits on the node just before the target.', compare: { left: { label: 'Node after slow', value: slow + 1 }, right: { label: 'Target', value: target }, op: '=', verdict: 'Equal, so slow is on the predecessor.' }, fast, slow,
     message: `fast is null, so slow stays on ${slow < 0 ? 'the dummy node' : `position ${slow}`}. The node after slow is position ${slow + 1}, the target.`,
   })
   const result = values.filter((_, index) => index !== target)
   push({
-    phase: 'removing', activeLine: 7, fast, slow, removed: target, result,
+    phase: 'removing', activeLine: 7, why: 'Relinking slow past the target removes it from the chain.', fast, slow, removed: target, result,
     message: `Set slow.next to slow.next.next. Position ${target} (value ${values[target]}) is unlinked.`,
   })
   push({
-    phase: 'done', activeLine: 8, removed: target, result,
+    phase: 'done', activeLine: 8, why: 'Returning the node after the dummy gives the head even if the head was removed.', removed: target, result,
     message: `Return dummy.next: ${result.length ? `[${result.join(', ')}]` : 'an empty list'}.`,
   })
   return { input: { values, n }, result, frames }
