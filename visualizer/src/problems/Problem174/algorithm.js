@@ -63,7 +63,7 @@ export function buildTrace(dungeon) {
   dp[R][C - 1] = 1
   dp[R - 1][C] = 1
   const table = () => dp.map(row => [...row])
-  frames.push({ phase: 'init', activeLine: 4, why: 'Sentinels around the exit mean the last room needs at least one health.', cell: null, below: null, right: null, need: null,
+  frames.push({ phase: 'init', activeLine: 4, why: 'We do this step and repeat it until every room has its requirement, working back from the exit to the top-left. The sentinels say the exit itself needs at least 1 health.', cell: null, below: null, right: null, need: null,
     dp: table(), message: `Table ${R} by ${C}. Sentinels: the exit needs 1 from its right and below neighbours.` })
 
   for (let r = R - 1; r >= 0; r--) {
@@ -71,15 +71,15 @@ export function buildTrace(dungeon) {
       const below = dp[r + 1][c]
       const right = dp[r][c + 1]
       const need = Math.min(below, right) - dungeon[r][c]
-      frames.push({ phase: 'need', activeLine: 7, why: 'The knight can go down or right, so the cheaper of the two onward needs decides this room.', compare: { left: { label: 'Below need', value: below }, right: { label: 'Right need', value: right }, op: below <= right ? '<=' : '>', verdict: below <= right ? 'Moving down needs less health.' : 'Moving right needs less health.' }, cell: [r, c], below, right, need, value: dungeon[r][c],
+      frames.push({ phase: 'need', activeLine: 7, why: `Room (${r},${c}) holds ${dungeon[r][c]}. The knight can leave it down or right, so the cheaper onward need, ${show(Math.min(below, right))}, decides how much health this room needs.`, compare: { left: { label: 'Below need', value: below }, right: { label: 'Right need', value: right }, op: below <= right ? '<=' : '>', verdict: below <= right ? 'Moving down needs less health.' : 'Moving right needs less health.' }, cell: [r, c], below, right, need, value: dungeon[r][c],
         dp: table(), message: `Room (${r},${c}) = ${dungeon[r][c]}. min(${show(below)}, ${show(right)}) - ${dungeon[r][c]} = ${need}.` })
       dp[r][c] = Math.max(need, 1)
-      frames.push({ phase: 'clamp', activeLine: 8, why: 'A knight always has at least one health, so the requirement never goes below one.', compare: { left: { label: 'Requirement', value: need }, right: { label: 'Minimum health', value: 1 }, op: need < 1 ? '<' : '>=', verdict: need < 1 ? 'The requirement is raised to 1.' : 'The requirement already holds.' }, cell: [r, c], below, right, need, value: dungeon[r][c],
+      frames.push({ phase: 'clamp', activeLine: 8, why: `Entering with ${need} health is ${need < 1 ? 'not allowed, because the knight must always have at least 1 health. The need is raised to 1.' : 'allowed, since it is already at least 1, so the need stays as it is.'}`, compare: { left: { label: 'Requirement', value: need }, right: { label: 'Minimum health', value: 1 }, op: need < 1 ? '<' : '>=', verdict: need < 1 ? 'The requirement is raised to 1.' : 'The requirement already holds.' }, cell: [r, c], below, right, need, value: dungeon[r][c],
         dp: table(), message: `dp[${r}][${c}] = max(${need}, 1) = ${dp[r][c]}.` })
     }
   }
   const answer = dp[0][0]
-  frames.push({ phase: 'done', activeLine: 9, why: 'The top-left entry is the least health needed at the start.', cell: [0, 0], below: null, right: null, need: null, value: null,
+  frames.push({ phase: 'done', activeLine: 9, why: `Every room now has its requirement. dp[0][0] = ${answer} is the least health the knight needs at the start.`, cell: [0, 0], below: null, right: null, need: null, value: null,
     dp: table(), message: `Least starting health = dp[0][0] = ${answer}.` })
   return { input: dungeon, result: answer, frames }
 }
