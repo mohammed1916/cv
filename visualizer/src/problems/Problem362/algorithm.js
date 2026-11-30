@@ -52,16 +52,17 @@ export function buildTrace(parsed) {
     ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 2, message: `Start: empty queue, window ${windowSize} seconds.` })
+  snap({ phase: 'init', activeLine: 2, why: `We do this step and repeat it for every hit, then evict old hits from the front until the oldest one is inside the window. The queue starts empty, and the window is ${windowSize} seconds.`, message: `Start: empty queue, window ${windowSize} seconds.` })
   hits.forEach((t, i) => {
     queue.push(i)
     statuses[i] = 'queued'
-    snap({ phase: 'hit', activeLine: 4, hitIndex: i, message: `hit(${t}): append ${t} to the back of the queue.` })
+    snap({ phase: 'hit', activeLine: 4, hitIndex: i, why: `Request ${i + 1} arrives at time ${t}. It joins the back of the queue, so the queue stays in arrival order and therefore sorted by time.`, message: `hit(${t}): append ${t} to the back of the queue.` })
   })
 
   const cutoff = timestamp - windowSize
   snap({
     phase: 'cutoff', activeLine: 6, cutoff,
+    why: `The query is at time ${timestamp}. A hit only counts if it is newer than ${cutoff}, so ${cutoff} is the boundary of the window.`,
     message: `getHits(${timestamp}): cutoff = ${timestamp} - ${windowSize} = ${cutoff}. Hits at or before ${cutoff} have expired.`,
   })
 
@@ -70,6 +71,8 @@ export function buildTrace(parsed) {
     statuses[index] = 'evicted'
     snap({
       phase: 'evict', activeLine: 8, cutoff, removed: hits[index], hitIndex: index,
+      why: `The oldest hit is at ${hits[index]}. The queue is sorted, so if it has expired, the hits behind it may still be checked one by one.`,
+      compare: { left: { label: 'Oldest hit', value: hits[index] }, right: { label: 'Cutoff', value: cutoff }, op: '<=', verdict: 'Expired, so it leaves the queue.' },
       message: `Remove ${hits[index]}: ${hits[index]} <= ${cutoff}, so it is outside the window.`,
     })
   }
@@ -77,6 +80,7 @@ export function buildTrace(parsed) {
   const result = queue.length
   snap({
     phase: 'count', activeLine: 9, cutoff, result,
+    why: `The loop stops here because ${queue.length === 0 ? 'the queue is empty' : `the oldest remaining hit, ${hits[queue[0]]}, is newer than the cutoff ${cutoff}`}. The ${result} hit(s) left in the queue are the answer.`,
     message: `Return ${result}: ${result} hit(s) lie in the window (${cutoff}, ${timestamp}].`,
   })
   return { input: parsed, result, frames }
