@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/296.js';
@@ -20,13 +20,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(unwrap(example.input)) })),
   complexity: 'Scanning the grid is O(m·n). Sorting the two coordinate lists is O(h log h) for h homes. Space is O(h).',
   question: 'Given a grid of homes (1) and empty cells (0), find the cell whose total Manhattan distance to all homes is smallest, and return that total.',
+  intuition: 'Rows and columns add up separately, and the total of absolute differences is smallest at the middle value. So the middle home row and the middle home column give the best meeting point.',
   approaches: [
     { name: 'Median of rows and columns', intuition: 'Row distances and column distances add independently, and each sum of absolute deviations is smallest at a median. Pick the median row and the median column.', time: 'O(m·n + h log h)', space: 'O(h)' },
   ],
 }
 
 function BestMeetingPointVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BestMeetingPointScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <BestMeetingPointScene run={run} step={step} />} />
 }
 
 export default withProblemStory(BestMeetingPointVisualizer, storyGuide);

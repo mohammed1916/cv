@@ -53,11 +53,19 @@ export function buildTrace(grid) {
     ...fields,
   })
 
-  frames.push(snap({ phase: 'init', activeLine: 2, message: 'Empty row and column lists for the homes.' }))
+  frames.push(snap({ phase: 'init', activeLine: 2, compare: null,
+    why: 'We scan every cell and repeat until the whole grid is read, then use the middle row and middle column of the homes. Here both lists are still empty because no cell has been read.',
+    message: 'Empty row and column lists for the homes.' }))
 
   grid.forEach((line, r) => line.forEach((cell, c) => {
     pointer = [r, c]
-    frames.push(snap({ phase: 'scan', activeLine: 4, message: cell === 1 ? `Home at (${r}, ${c}): record its row ${r} and column ${c}.` : `Cell (${r}, ${c}) is empty.` }))
+    const isHome = cell === 1
+    frames.push(snap({ phase: 'scan', activeLine: 4,
+      why: isHome
+        ? `Cell (${r}, ${c}) holds a 1, so it is a home. Its row ${r} goes into the row list and its column ${c} goes into the column list.`
+        : `Cell (${r}, ${c}) holds a 0, so it is empty and adds nothing to either list.`,
+      compare: { left: { label: 'Cell value', value: cell }, right: { label: 'Home mark', value: 1 }, op: isHome ? '=' : '!=', verdict: isHome ? 'Equal to 1, so this cell is a home.' : 'Not 1, so this cell is skipped.' },
+      message: isHome ? `Home at (${r}, ${c}): record its row ${r} and column ${c}.` : `Cell (${r}, ${c}) is empty.` }))
     if (cell === 1) {
       rows.push(r)
       cols.push(c)
@@ -67,32 +75,46 @@ export function buildTrace(grid) {
   pointer = null
 
   if (rows.length === 0) {
-    frames.push(snap({ phase: 'done', activeLine: 5, message: 'No homes, so the total distance is 0.' }))
+    frames.push(snap({ phase: 'done', activeLine: 5, compare: { left: { label: 'Homes found', value: 0 }, right: { label: 'Needed', value: 1 }, op: '<', verdict: 'No homes, so the algorithm returns 0 here.' },
+      why: 'The method stops here and returns 0 because the grid has no homes, so there is no distance to add.',
+      message: 'No homes, so the total distance is 0.' }))
     return { input: grid, result: 0, frames }
   }
 
   rows.sort((a, b) => a - b)
   cols.sort((a, b) => a - b)
-  frames.push(snap({ phase: 'sort', activeLine: 6, message: `Sorted rows [${rows.join(', ')}] and columns [${cols.join(', ')}].` }))
+  frames.push(snap({ phase: 'sort', activeLine: 6, compare: null,
+    why: `Sorting puts the row values in order, so the middle one is the median. Rows are now [${rows.join(', ')}] and columns [${cols.join(', ')}].`,
+    message: `Sorted rows [${rows.join(', ')}] and columns [${cols.join(', ')}].` }))
 
   const meetRow = rows[Math.floor(rows.length / 2)]
   const meetCol = cols[Math.floor(cols.length / 2)]
   const meet = [meetRow, meetCol]
-  frames.push(snap({ phase: 'median', activeLine: 7, meet, message: `Median row ${meetRow}, median column ${meetCol}: meeting point (${meetRow}, ${meetCol}).` }))
+  frames.push(snap({ phase: 'median', activeLine: 7, meet, compare: null,
+    why: `With ${rows.length} home${rows.length === 1 ? '' : 's'}, the middle index is ${Math.floor(rows.length / 2)}. That gives row ${meetRow} and column ${meetCol} as the meeting point.`,
+    message: `Median row ${meetRow}, median column ${meetCol}: meeting point (${meetRow}, ${meetCol}).` }))
 
   let total = 0
   for (const r of rows) {
-    total += Math.abs(r - meetRow)
-    frames.push(snap({ phase: 'sum_rows', activeLine: 9, meet, total, term: { axis: 'row', value: r, distance: Math.abs(r - meetRow) },
-      message: `Row ${r} is ${Math.abs(r - meetRow)} from row ${meetRow}. Running total ${total}.` }))
+    const distance = Math.abs(r - meetRow)
+    total += distance
+    frames.push(snap({ phase: 'sum_rows', activeLine: 9, meet, total, term: { axis: 'row', value: r, distance },
+      why: `Each home's row adds its distance to the meeting row. Row ${r} is ${distance} away from row ${meetRow}, so the running total becomes ${total}.`,
+      compare: { left: { label: 'Home row', value: r }, right: { label: 'Meeting row', value: meetRow }, op: r === meetRow ? '=' : r > meetRow ? '>' : '<', verdict: `Distance |${r} - ${meetRow}| = ${distance}.` },
+      message: `Row ${r} is ${distance} from row ${meetRow}. Running total ${total}.` }))
   }
   for (const c of cols) {
-    total += Math.abs(c - meetCol)
-    frames.push(snap({ phase: 'sum_cols', activeLine: 10, meet, total, term: { axis: 'col', value: c, distance: Math.abs(c - meetCol) },
-      message: `Column ${c} is ${Math.abs(c - meetCol)} from column ${meetCol}. Running total ${total}.` }))
+    const distance = Math.abs(c - meetCol)
+    total += distance
+    frames.push(snap({ phase: 'sum_cols', activeLine: 10, meet, total, term: { axis: 'col', value: c, distance },
+      why: `Each home's column adds its distance to the meeting column. Column ${c} is ${distance} away from column ${meetCol}, so the running total becomes ${total}.`,
+      compare: { left: { label: 'Home column', value: c }, right: { label: 'Meeting column', value: meetCol }, op: c === meetCol ? '=' : c > meetCol ? '>' : '<', verdict: `Distance |${c} - ${meetCol}| = ${distance}.` },
+      message: `Column ${c} is ${distance} from column ${meetCol}. Running total ${total}.` }))
   }
 
-  frames.push(snap({ phase: 'done', activeLine: 11, meet, total, message: `Done. Minimum total distance ${total}.` }))
+  frames.push(snap({ phase: 'done', activeLine: 11, meet, total, compare: null,
+    why: `The method stops here and returns ${total}, because every row and column distance has been added and no term is left.`,
+    message: `Done. Minimum total distance ${total}.` }))
   return { input: grid, result: total, frames }
 }
 
