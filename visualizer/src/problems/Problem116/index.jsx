@@ -1,6 +1,6 @@
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/next-pointers-perfect.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function NextPointersVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <NextPointersTreeScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <NextPointersTreeScene run={run} step={step} />} />
 }
 
 export default withProblemStory(NextPointersVisualizer, storyGuide);
