@@ -51,40 +51,73 @@ export function buildTrace(parsed) {
     best: Number.isFinite(best) ? best : null,
   })
 
-  emit({ phase: 'init', activeLine: 2, message: 'Start with no latest positions and best = infinity.' })
+  emit({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it until every word has been read, then return the best gap. Nothing has been read yet, so neither role has a latest position and there is no gap to report.', compare: null, message: 'Start with no latest positions and best = infinity.' })
+
+  const gapCompare = (gap, bestBefore) => ({
+    left: { label: 'Gap now', value: gap },
+    right: { label: 'Best before', value: Number.isFinite(bestBefore) ? bestBefore : 'infinity' },
+    op: gap < bestBefore ? '<' : '>=',
+    verdict: gap < bestBefore ? 'Smaller, so it becomes the best.' : 'Not smaller, so the best stays.',
+  })
 
   words.forEach((w, i) => {
     if (word1 === word2 && w === word1) {
       const previous = last1
       last1 = i
       if (previous !== -1) {
+        const bestBefore = best
         best = Math.min(best, i - previous)
-        emit({ phase: 'pair', activeLine: 5, i, w, pair: [previous, i], message: `'${w}' at ${previous} and ${i} are two distinct occurrences: gap ${i - previous}.` })
+        emit({ phase: 'pair', activeLine: 5, i, w, pair: [previous, i],
+          why: `'${w}' at ${i} is another occurrence of the same query word. The latest earlier one is at ${previous}, so the gap is ${i - previous}.`,
+          compare: gapCompare(i - previous, bestBefore),
+          message: `'${w}' at ${previous} and ${i} are two distinct occurrences: gap ${i - previous}.` })
       } else {
-        emit({ phase: 'mark', activeLine: 6, i, w, message: `First occurrence of '${w}' at ${i}. Remember it as the partner for the next one.` })
+        emit({ phase: 'mark', activeLine: 6, i, w,
+          why: `'${w}' at ${i} is the first occurrence seen. There is no earlier one to pair with, so it is only remembered.`,
+          compare: { left: { label: 'Latest partner', value: -1 }, right: { label: 'Empty marker', value: -1 }, op: '=', verdict: 'No partner yet, so there is no gap to measure.' },
+          message: `First occurrence of '${w}' at ${i}. Remember it as the partner for the next one.` })
       }
     } else if (w === word1) {
       last1 = i
       if (last2 !== -1) {
+        const bestBefore = best
         best = Math.min(best, i - last2)
-        emit({ phase: 'pair', activeLine: 8, i, w, pair: [last2, i], message: `'${word1}' at ${i} pairs with '${word2}' at ${last2}: gap ${i - last2}.` })
+        emit({ phase: 'pair', activeLine: 8, i, w, pair: [last2, i],
+          why: `'${word1}' at ${i} is role 1, and the latest role 2 word is at ${last2}. Their gap is ${i - last2}.`,
+          compare: gapCompare(i - last2, bestBefore),
+          message: `'${word1}' at ${i} pairs with '${word2}' at ${last2}: gap ${i - last2}.` })
       } else {
-        emit({ phase: 'mark', activeLine: 8, i, w, message: `'${word1}' at ${i}; no '${word2}' seen yet to pair with.` })
+        emit({ phase: 'mark', activeLine: 8, i, w,
+          why: `'${word1}' at ${i} is role 1, but no '${word2}' has been seen yet. It is remembered for later.`,
+          compare: { left: { label: 'Latest role 2', value: -1 }, right: { label: 'Empty marker', value: -1 }, op: '=', verdict: 'No partner yet, so there is no gap to measure.' },
+          message: `'${word1}' at ${i}; no '${word2}' seen yet to pair with.` })
       }
     } else if (w === word2) {
       last2 = i
       if (last1 !== -1) {
+        const bestBefore = best
         best = Math.min(best, i - last1)
-        emit({ phase: 'pair', activeLine: 10, i, w, pair: [last1, i], message: `'${word2}' at ${i} pairs with '${word1}' at ${last1}: gap ${i - last1}.` })
+        emit({ phase: 'pair', activeLine: 10, i, w, pair: [last1, i],
+          why: `'${word2}' at ${i} is role 2, and the latest role 1 word is at ${last1}. Their gap is ${i - last1}.`,
+          compare: gapCompare(i - last1, bestBefore),
+          message: `'${word2}' at ${i} pairs with '${word1}' at ${last1}: gap ${i - last1}.` })
       } else {
-        emit({ phase: 'mark', activeLine: 10, i, w, message: `'${word2}' at ${i}; no '${word1}' seen yet to pair with.` })
+        emit({ phase: 'mark', activeLine: 10, i, w,
+          why: `'${word2}' at ${i} is role 2, but no '${word1}' has been seen yet. It is remembered for later.`,
+          compare: { left: { label: 'Latest role 1', value: -1 }, right: { label: 'Empty marker', value: -1 }, op: '=', verdict: 'No partner yet, so there is no gap to measure.' },
+          message: `'${word2}' at ${i}; no '${word1}' seen yet to pair with.` })
       }
     } else {
-      emit({ phase: 'skip', activeLine: 3, i, w, message: `'${w}' is not a query word; nothing changes.` })
+      emit({ phase: 'skip', activeLine: 3, i, w,
+        why: `'${w}' at ${i} matches neither query word, so it cannot form a pair. The latest positions stay as they are.`,
+        compare: { left: { label: 'Word', value: w }, right: { label: 'Query words', value: `${word1}, ${word2}` }, op: '≠', verdict: 'Neither matches, so skip it.' },
+        message: `'${w}' is not a query word; nothing changes.` })
     }
   })
 
-  emit({ phase: 'done', activeLine: 11, message: `Return ${best}.` })
+  emit({ phase: 'done', activeLine: 11, compare: null,
+    why: `The loop stops here because every index from 0 to ${words.length - 1} has been scanned. The best gap found is ${Number.isFinite(best) ? best : 'none'}.`,
+    message: `Return ${best}.` })
   return { input: parsed, result: best, frames }
 }
 
