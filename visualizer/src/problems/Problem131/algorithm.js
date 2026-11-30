@@ -293,14 +293,25 @@ export function buildPartitionStory(input) {
 }
 
 const MAX_LEN = 16
-const WHY = {
-  init: "Start with an empty result, then begin backtracking from index 0.",
-  inspect: "Each start index tries every end position, so each substring that can begin a partition is checked.",
-  validate: "A cut is allowed only when the candidate reads the same forwards and backwards.",
-  branch: "A palindrome cut is accepted, so the search continues from its end position.",
-  backtrack: "After exploring a branch, the path is restored so the next candidate can be tried.",
-  complete: "Reaching the end of the string means the current path is a full valid partition.",
-  done: "All cut combinations have been explored, so the collected partitions are the answer.",
+// One sentence per frame, built from that frame's own values (start, candidate, cut, path, count).
+const stepWhy = f => {
+  switch (f.phase) {
+    case "init": return `The search over "${f.s}" starts with no partitions and tries cuts from index 0.`;
+    case "inspect":
+      if (f.activeLine === 4) return `Index ${f.start} is still inside "${f.s}", so cuts starting here are tried.`;
+      return `The cut from ${f.start} to ${f.end} gives the candidate "${f.candidate}", which is checked next.`;
+    case "validate":
+      return f.isPalindrome
+        ? `"${f.candidate}" reads the same both ways, so the cut from ${f.start} to ${f.end} is allowed.`
+        : `"${f.candidate}" differs from its reverse, so the cut from ${f.start} to ${f.end} is rejected.`;
+    case "branch": return `Cutting "${f.candidate}" leaves the suffix from index ${f.end}, so the search continues there.`;
+    case "complete": return `Index ${f.start} is the end of "${f.s}", so [${f.path.join(", ")}] is partition number ${f.partitions.length}.`;
+    case "backtrack":
+      if (f.activeLine === 6) return `The leaf at index ${f.start} has no more work, so the search returns to its caller.`;
+      return `Branch "${f.candidate}" is finished, so the path goes back to [${f.path.join(", ")}] and the loop continues.`;
+    case "done": return `All cut combinations were explored, and ${f.partitions.length} palindrome partition${f.partitions.length === 1 ? "" : "s"} were found.`;
+    default: return "";
+  }
 };
 
 // The two values each comparison frame checks: a candidate against its reverse, or the start against the length.
@@ -314,7 +325,7 @@ const compareFor = frame => {
   return null;
 };
 
-const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "", why: WHY[frame.phase] ?? null, compare: compareFor(frame) }))
+const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "", why: stepWhy(frame), compare: compareFor(frame) }))
 
 // Accepts {"s": "..."} JSON or raw lowercase text.
 export function parseInput(text) {
