@@ -47,7 +47,26 @@ export function buildTrace(matrix) {
   let left = 0
   let right = matrix.length === 0 ? -1 : matrix[0].length - 1
 
+  // One plain reason per phase; compare is set only on frames that check two boundary values.
+  const WHY = {
+    empty: 'With no cells, the spiral has nothing to add to the result.',
+    init: 'Four boundaries mark the unvisited region, starting at the outer edges.',
+    check_while: 'The spiral continues only while the boundaries still enclose at least one cell.',
+    visit_top: 'The top boundary row is the next unvisited edge, read left to right.',
+    shrink_top: 'Removing the top row means its boundary moves one row inward.',
+    visit_right: 'The right boundary column is the next unvisited edge, read top to bottom.',
+    shrink_right: 'Removing the right column means its boundary moves one column inward.',
+    check_bottom: 'A bottom row is visited only when the top boundary has not passed it.',
+    visit_bottom: 'The bottom boundary row is read right to left to keep the spiral order.',
+    shrink_bottom: 'Removing the bottom row means its boundary moves one row inward.',
+    check_left: 'A left column is visited only when the right boundary has not passed it.',
+    visit_left: 'The left boundary column is read bottom to top to finish the ring.',
+    shrink_left: 'Removing the left column means its boundary moves one column inward.',
+    done: 'Every cell has been visited once, so the spiral order is complete.',
+  }
   const push = fields => frames.push({
+    why: WHY[fields.phase] ?? '',
+    compare: null,
     ...fields,
     top, bottom, left, right,
     visited: visited.map(cell => [...cell]),
@@ -64,7 +83,7 @@ export function buildTrace(matrix) {
 
   while (true) {
     const more = top <= bottom && left <= right
-    push({ phase: 'check_while', activeLine: 4, cell: null, skipped: false, message: more ? 'The region still has a row and a column.' : 'The region is empty, so the spiral is finished.' })
+    push({ phase: 'check_while', activeLine: 4, cell: null, skipped: false, compare: { left: { label: 'top', value: top }, right: { label: 'bottom', value: bottom }, op: '<=', verdict: more ? 'Rows remain, so the loop continues.' : 'No rows remain, so the loop stops.' }, message: more ? 'The region still has a row and a column.' : 'The region is empty, so the spiral is finished.' })
     if (!more) break
 
     for (let col = left; col <= right; col++) {
@@ -82,7 +101,7 @@ export function buildTrace(matrix) {
     push({ phase: 'shrink_right', activeLine: 8, cell: null, skipped: false, message: `right moves to ${right}.` })
 
     const bottomRemains = top <= bottom
-    push({ phase: 'check_bottom', activeLine: 9, cell: null, skipped: !bottomRemains, message: bottomRemains ? `top ${top} <= bottom ${bottom}, so visit the bottom row.` : `top ${top} > bottom ${bottom}, so the bottom row was already visited.` })
+    push({ phase: 'check_bottom', activeLine: 9, cell: null, skipped: !bottomRemains, compare: { left: { label: 'top', value: top }, right: { label: 'bottom', value: bottom }, op: '<=', verdict: bottomRemains ? 'A bottom row remains.' : 'The bottom row was already visited.' }, message: bottomRemains ? `top ${top} <= bottom ${bottom}, so visit the bottom row.` : `top ${top} > bottom ${bottom}, so the bottom row was already visited.` })
     if (bottomRemains) {
       for (let col = right; col >= left; col--) {
         visited.push([bottom, col])
@@ -93,7 +112,7 @@ export function buildTrace(matrix) {
     }
 
     const leftRemains = left <= right
-    push({ phase: 'check_left', activeLine: 10, cell: null, skipped: !leftRemains, message: leftRemains ? `left ${left} <= right ${right}, so visit the left column.` : `left ${left} > right ${right}, so the left column was already visited.` })
+    push({ phase: 'check_left', activeLine: 10, cell: null, skipped: !leftRemains, compare: { left: { label: 'left', value: left }, right: { label: 'right', value: right }, op: '<=', verdict: leftRemains ? 'A left column remains.' : 'The left column was already visited.' }, message: leftRemains ? `left ${left} <= right ${right}, so visit the left column.` : `left ${left} > right ${right}, so the left column was already visited.` })
     if (leftRemains) {
       for (let row = bottom; row >= top; row--) {
         visited.push([row, left])

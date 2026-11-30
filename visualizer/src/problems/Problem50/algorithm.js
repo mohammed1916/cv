@@ -37,11 +37,27 @@ export function buildTrace({ x, n }) {
   let power = x
   const trail = [] // base^(2^k) for each bit k already processed
 
+  const whyFor = {
+    2: 'A negative exponent is handled by inverting the base and flipping the sign of n.',
+    3: 'The result starts at 1, so multiplying it by powers builds the answer.',
+    4: 'The power starts as the base, which is x raised to 2^0.',
+    5: 'The loop continues while exponent bits remain to be read.',
+    6: 'The lowest bit of the exponent decides whether the current power is multiplied in.',
+    7: 'Squaring the power moves it to the next power of two.',
+    8: 'Halving the exponent removes the bit just read.',
+    9: 'All bits are processed, so the accumulated result is the answer.',
+  }
   const push = fields => frames.push({
     ...fields,
     x, n, base, flipped,
     remaining, result, power,
     trail: [...trail],
+    why: whyFor[fields.activeLine],
+    compare: fields.activeLine === 5
+      ? { left: { label: 'Remaining exponent', value: remaining }, right: { label: 'Zero', value: 0 }, op: '>', verdict: remaining > 0 ? 'Above zero, so keep reading bits.' : 'Not above zero, so stop.' }
+      : fields.activeLine === 6 && fields.bit !== null
+        ? { left: { label: 'Lowest bit', value: fields.bit }, right: { label: 'One', value: 1 }, op: '==', verdict: fields.bit === 1 ? 'Equal, so multiply in the power.' : 'Not equal, so skip the multiply.' }
+        : null,
   })
 
   if (n < 0) {

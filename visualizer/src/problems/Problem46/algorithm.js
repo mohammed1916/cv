@@ -37,35 +37,35 @@ export function buildTrace(nums) {
     found: result.length,
   })
 
-  push({ phase: 'init', index: -1, value: null, activeLine: 2, message: 'Start with an empty path and every position unused.' })
+  push({ why: 'Nothing is chosen yet, so every position starts unused.', compare: null, phase: 'init', index: -1, value: null, activeLine: 2, message: 'Start with an empty path and every position unused.' })
 
   function backtrack() {
     if (path.length === n) {
       result.push([...path])
-      push({ phase: 'record', index: -1, value: null, activeLine: 5,
+      push({ why: 'A path with one value per position is a full permutation, so it is stored.', compare: { left: { label: 'path length', value: path.length }, right: { label: 'n', value: n }, op: '=', verdict: 'Equal, so this permutation is complete.' }, phase: 'record', index: -1, value: null, activeLine: 5,
         message: `Complete permutation #${result.length}: [${path.join(', ')}].` })
       return
     }
     for (let i = 0; i < n; i++) {
       if (used[i]) {
-        push({ phase: 'skip', index: i, value: nums[i], activeLine: 7,
+        push({ why: 'A used position cannot appear twice in one permutation, so it is passed over.', compare: { left: { label: `used[${i}]`, value: true }, right: { label: 'unused', value: false }, op: '≠', verdict: 'Used, so this position is skipped.' }, phase: 'skip', index: i, value: nums[i], activeLine: 7,
           message: `Position ${i} (value ${nums[i]}) is already in the path: skip it.` })
         continue
       }
       used[i] = true
       path.push(nums[i])
-      push({ phase: 'choose', index: i, value: nums[i], activeLine: 8,
+      push({ why: 'Marking the position used and extending the path builds the next prefix.', compare: null, phase: 'choose', index: i, value: nums[i], activeLine: 8,
         message: `Choose nums[${i}] = ${nums[i]}; path is [${path.join(', ')}].` })
       backtrack()
       path.pop()
       used[i] = false
-      push({ phase: 'unchoose', index: i, value: nums[i], activeLine: 10,
+      push({ why: 'Undoing the choice restores the state so the next position can be tried.', compare: null, phase: 'unchoose', index: i, value: nums[i], activeLine: 10,
         message: `Undo nums[${i}] = ${nums[i]}: remove it and mark position ${i} unused.` })
     }
   }
 
   backtrack()
-  push({ phase: 'done', index: -1, value: null, activeLine: 12, message: `Done: ${result.length} permutations.` })
+  push({ why: 'The search has tried every choice, so the recorded list is complete.', compare: null, phase: 'done', index: -1, value: null, activeLine: 12, message: `Done: ${result.length} permutations.` })
   return { input: nums, result, frames }
 }
 

@@ -35,7 +35,22 @@ export function buildTrace(n) {
   let left = 0
   let right = n - 1
   let num = 1
-  const push = fields => frames.push({ matrix: snapshot(), top, bottom, left, right, num, cell: null, ...fields })
+  const WHY = {
+    init: 'The spiral starts with an empty square and boundaries that cover the whole grid.',
+    check: 'The loop only runs while the unfilled rectangle still has rows and columns.',
+    fill_top: 'Filling the top row first continues the clockwise path from the top-left corner.',
+    shrink_top: 'The top row is done, so it is removed from the unfilled rectangle.',
+    fill_right: 'The right column runs down from the row below the top row, continuing the spiral.',
+    shrink_right: 'The right column is done, so it is removed from the unfilled rectangle.',
+    check_bottom: 'A bottom row is only a new row if it sits below the top row.',
+    fill_bottom: 'The bottom row is written right to left, continuing the clockwise path.',
+    shrink_bottom: 'The bottom row is done, so it is removed from the unfilled rectangle.',
+    check_left: 'A left column is only new if it sits left of the right column.',
+    fill_left: 'The left column is written bottom to top, closing the ring.',
+    shrink_left: 'The left column is done, so the next ring starts one step inside.',
+    done: 'Every cell has a value, so the spiral is complete.',
+  }
+  const push = fields => frames.push({ matrix: snapshot(), top, bottom, left, right, num, cell: null, why: WHY[fields.phase], compare: null, ...fields })
 
   push({ phase: 'init', activeLine: 2, message: `Create a ${n}×${n} grid of zeros.` })
   push({ phase: 'init', activeLine: 3, message: `Boundaries: top=${top}, bottom=${bottom}, left=${left}, right=${right}. Next value is ${num}.` })
@@ -59,7 +74,8 @@ export function buildTrace(n) {
     right--
     push({ phase: 'shrink_right', activeLine: 8, message: `Right boundary moves left to ${right}.` })
 
-    push({ phase: 'check_bottom', activeLine: 9, message: `Is top (${top}) ≤ bottom (${bottom})? ${top <= bottom ? 'Yes, fill the bottom row.' : 'No, skip the bottom row.'}` })
+    push({ phase: 'check_bottom', activeLine: 9, message: `Is top (${top}) ≤ bottom (${bottom})? ${top <= bottom ? 'Yes, fill the bottom row.' : 'No, skip the bottom row.'}`,
+      compare: { left: { label: 'Top', value: top }, right: { label: 'Bottom', value: bottom }, op: top <= bottom ? '<=' : '>', verdict: top <= bottom ? 'Yes, fill the bottom row.' : 'No, skip the bottom row.' } })
     if (top <= bottom) {
       for (let j = right; j >= left; j--) {
         matrix[bottom][j] = num
@@ -70,7 +86,8 @@ export function buildTrace(n) {
       push({ phase: 'shrink_bottom', activeLine: 11, message: `Bottom boundary moves up to ${bottom}.` })
     }
 
-    push({ phase: 'check_left', activeLine: 12, message: `Is left (${left}) ≤ right (${right})? ${left <= right ? 'Yes, fill the left column.' : 'No, skip the left column.'}` })
+    push({ phase: 'check_left', activeLine: 12, message: `Is left (${left}) ≤ right (${right})? ${left <= right ? 'Yes, fill the left column.' : 'No, skip the left column.'}`,
+      compare: { left: { label: 'Left', value: left }, right: { label: 'Right', value: right }, op: left <= right ? '<=' : '>', verdict: left <= right ? 'Yes, fill the left column.' : 'No, skip the left column.' } })
     if (left <= right) {
       for (let i = bottom; i >= top; i--) {
         matrix[i][left] = num

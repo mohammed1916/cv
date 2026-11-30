@@ -138,8 +138,19 @@ const PSEUDO_LINE_FOR_LEGACY = { 3: 2, 7: 7, 9: 9, 10: 9, 11: 10, 13: 12, 15: 4 
 export function buildTrace(input) {
   const n = parseInput(input)
   const steps = generateSteps(n)
+  const WHY = {
+    init: "Start with an empty board and no queens placed, so the count is zero.",
+    check: "A square is usable only if its column and both diagonals are free of queens.",
+    skip: "This square is attacked by an earlier queen, so no queen goes here.",
+    place: "No queen attacks this square, so placing one here is safe to explore.",
+    remove: "Every branch from this queen is explored, so it is taken back to try the next column.",
+    solution: "Every row holds a queen with no attacks, so this placement counts as one solution.",
+    done: "The search has tried every column in every row, so the total solution count is final.",
+  }
   const frames = steps.map(frame => ({
     ...frame,
+    why: WHY[frame.phase],
+    compare: frame.phase === "solution" ? { left: { label: "row", value: frame.row }, right: { label: "n", value: n }, op: "=", verdict: "The row reached the board size, so a full placement was found." } : null,
     legacyLine: frame.activeLine,
     activeLine: PSEUDO_LINE_FOR_LEGACY[frame.activeLine],
     message: frame.message,

@@ -35,33 +35,35 @@ export function buildTrace(intervals) {
   const copy = list => list.map(pair => [...pair])
   const ordered = copy(intervals)
   const merged = []
-  const push = fields => frames.push({ ordered: copy(ordered), index: -1, current: null, merged: copy(merged), lastEnd: null, ...fields })
+  const push = fields => frames.push({ ordered: copy(ordered), index: -1, current: null, merged: copy(merged), lastEnd: null, compare: null, why: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: 'Sort intervals by start so that anything that overlaps is next to each other.' })
+  push({ phase: 'init', activeLine: 2, why: 'Sorting by start puts intervals that can overlap next to each other.', message: 'Sort intervals by start so that anything that overlaps is next to each other.' })
 
   ordered.sort((a, b) => a[0] - b[0])
-  push({ phase: 'sorted', activeLine: 3, message: 'Intervals sorted by start. The merged list is empty.' })
+  push({ phase: 'sorted', activeLine: 3, why: 'With the intervals ordered by start, each one only needs checking against the last merged block.', message: 'Intervals sorted by start. The merged list is empty.' })
 
   ordered.forEach((pair, index) => {
     const [start, end] = pair
-    push({ phase: 'eval', index, current: [start, end], activeLine: 4, message: `Take interval [${start}, ${end}].` })
+    push({ phase: 'eval', index, current: [start, end], activeLine: 4, why: 'The next interval in sorted order is the one to place or merge.', message: `Take interval [${start}, ${end}].` })
     const last = merged[merged.length - 1]
     const lastEnd = last ? last[1] : null
     push({
       phase: 'check', index, current: [start, end], lastEnd, activeLine: 5,
+      why: 'Comparing the last merged end with this start shows whether the two intervals touch or overlap.',
+      compare: last ? { left: { label: 'Last end', value: lastEnd }, right: { label: 'Start', value: start }, op: last[1] < start ? '<' : '>=', verdict: last[1] < start ? 'No overlap, so start a new block.' : 'Touching or overlapping, so merge.' } : null,
       message: last ? `Is last end (${lastEnd}) < start (${start})?` : 'The merged list is empty, so there is nothing to overlap.',
     })
     if (!last || last[1] < start) {
       merged.push([start, end])
-      push({ phase: 'append', index, current: [start, end], activeLine: 6, message: `No overlap. Append [${start}, ${end}].` })
+      push({ phase: 'append', index, current: [start, end], activeLine: 6, why: 'This interval starts after the last block ends, so it becomes a block of its own.', message: `No overlap. Append [${start}, ${end}].` })
     } else {
       const newEnd = Math.max(last[1], end)
       last[1] = newEnd
-      push({ phase: 'merge', index, current: [start, end], lastEnd, activeLine: 8, message: `Overlap or touch. Last end becomes max(${lastEnd}, ${end}) = ${newEnd}.` })
+      push({ phase: 'merge', index, current: [start, end], lastEnd, activeLine: 8, why: 'The blocks overlap, so the merged end is extended to whichever end is larger.', compare: { left: { label: 'Last end', value: lastEnd }, right: { label: 'This end', value: end }, op: lastEnd >= end ? '>=' : '<', verdict: 'Keep the larger end.' }, message: `Overlap or touch. Last end becomes max(${lastEnd}, ${end}) = ${newEnd}.` })
     }
   })
 
-  push({ phase: 'done', activeLine: 9, merged: copy(merged), message: `All ${intervals.length} intervals processed. Return ${merged.length} merged block(s).` })
+  push({ phase: 'done', activeLine: 9, merged: copy(merged), why: 'Every interval has been placed or merged, so the merged list is final.', message: `All ${intervals.length} intervals processed. Return ${merged.length} merged block(s).` })
   return { input: intervals, result: copy(merged), frames }
 }
 

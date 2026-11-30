@@ -39,32 +39,32 @@ export function buildTrace({ intervals, newInterval }) {
   const result = []
   const push = fields => frames.push({ index: -1, current: null, newStart, newEnd, result: copy(result), ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `Insert [${newStart}, ${newEnd}] into ${intervals.length} sorted intervals.` })
+  push({ phase: 'init', activeLine: 2, why: 'The new interval is placed by comparing it with the sorted intervals in turn.', message: `Insert [${newStart}, ${newEnd}] into ${intervals.length} sorted intervals.` })
 
   for (let i = 0; i < intervals.length; i++) {
     const [start, end] = intervals[i]
-    push({ phase: 'check', index: i, current: [start, end], activeLine: 4, message: `Compare new end ${newEnd} with start ${start}, then end ${end} with new start ${newStart}.` })
+    push({ phase: 'check', index: i, current: [start, end], activeLine: 4, why: 'Comparing ends and starts decides whether the intervals are apart or overlapping.', compare: { left: { label: 'New end', value: newEnd }, right: { label: 'Interval start', value: start }, op: newEnd < start ? '<' : '>=', verdict: newEnd < start ? 'The new interval ends first.' : 'The new interval reaches this interval.' }, message: `Compare new end ${newEnd} with start ${start}, then end ${end} with new start ${newStart}.` })
     if (newEnd < start) {
-      push({ phase: 'before', index: i, current: [start, end], activeLine: 5, message: `[${newStart}, ${newEnd}] ends before [${start}, ${end}] starts. Place it now.` })
+      push({ phase: 'before', index: i, current: [start, end], activeLine: 5, why: 'Once the new interval ends before the next one starts, its place is settled.', message: `[${newStart}, ${newEnd}] ends before [${start}, ${end}] starts. Place it now.` })
       result.push([newStart, newEnd])
       const tail = copy(intervals.slice(i))
-      push({ phase: 'done_early', index: i, current: [start, end], activeLine: 6, message: `Append the remaining ${tail.length} interval(s) unchanged and return.`, result: [...copy(result), ...tail] })
+      push({ phase: 'done_early', index: i, current: [start, end], activeLine: 6, why: 'The rest of the list is already sorted and disjoint, so it can be appended unchanged.', message: `Append the remaining ${tail.length} interval(s) unchanged and return.`, result: [...copy(result), ...tail] })
       return { input: { intervals, newInterval }, result: [...copy(result), ...tail], frames }
     }
     if (end < newStart) {
       result.push([start, end])
-      push({ phase: 'after', index: i, current: [start, end], activeLine: 8, message: `[${start}, ${end}] ends before the new interval starts. Keep it.` })
+      push({ phase: 'after', index: i, current: [start, end], activeLine: 8, why: 'This interval lies completely before the new one, so it does not change.', compare: { left: { label: 'Interval end', value: end }, right: { label: 'New start', value: newStart }, op: '<', verdict: 'The interval finishes before the new one starts.' }, message: `[${start}, ${end}] ends before the new interval starts. Keep it.` })
     } else {
       const before = [newStart, newEnd]
       newStart = Math.min(newStart, start)
       newEnd = Math.max(newEnd, end)
-      push({ phase: 'merge', index: i, current: [start, end], activeLine: 10, message: `Overlap: [${before}] with [${start}, ${end}] becomes [${newStart}, ${newEnd}].` })
+      push({ phase: 'merge', index: i, current: [start, end], activeLine: 10, why: 'Overlapping intervals are combined into one that covers both.', message: `Overlap: [${before}] with [${start}, ${end}] becomes [${newStart}, ${newEnd}].` })
     }
   }
 
   result.push([newStart, newEnd])
-  push({ phase: 'done', activeLine: 12, message: `Append the new interval [${newStart}, ${newEnd}].` })
-  push({ phase: 'done', activeLine: 13, message: `Return ${result.length} interval(s).` })
+  push({ phase: 'done', activeLine: 12, why: 'The final interval, possibly widened, is the last one in order.', message: `Append the new interval [${newStart}, ${newEnd}].` })
+  push({ phase: 'done', activeLine: 13, why: 'The result is complete and sorted.', message: `Return ${result.length} interval(s).` })
   return { input: { intervals, newInterval }, result: copy(result), frames }
 }
 
