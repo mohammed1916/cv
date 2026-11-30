@@ -1,5 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
-import { getExamples } from "../../config/examplesRegistry";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import MinimumDepthStory, { MinimumDepthComparison } from "./MinimumDepthStory";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 import "./Visualizer.css";
@@ -19,20 +18,26 @@ const definition = {
   code,
   python,
   pythonLineMap,
-  inputLabel: "Level-order array (e.g. [3,9,20,null,null,15,7])",
+  inputLabel: "Level-order array (e.g. [4,2,8,null,1,6])",
   url: "https://leetcode.com/problems/minimum-depth-of-binary-tree/",
   complexity: "O(n) time and O(h) recursion depth for n nodes. The visualization accepts up to 15 entries.",
-  question: "Return the number of nodes on the shortest root-to-leaf path of a binary tree.",
+  question: "How many nodes are on the shortest path from the root down to a leaf?",
+  intuition: "Walk down every route. A node with no children ends a route, and a missing child is never a route.",
   approaches: [
     { name: "Recursive minimum depth", intuition: "A node's depth is one more than its shallower child, unless it has only one child.", time: "O(n)", space: "O(h)" },
     { name: "Level-order search", intuition: "Stop at the first level that contains a leaf.", time: "O(n)", space: "O(n)" },
   ],
-  examples: getExamples("minimum-depth-of-binary-tree").map(example => ({ label: example.label, input: JSON.stringify(example.arr) })),
+  examples: [
+    { label: "Mixed depths", input: "[4,2,8,null,1,6]" },
+    { label: "Single chain", input: "[2,null,3,null,4]" },
+    { label: "Balanced", input: "[5,3,8,1,4,7,9]" },
+    { label: "Lone root", input: "[7]" },
+  ],
 };
 
 export default function MinimumDepthOfBinaryTreeWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <MinimumDepthStory run={run} stepIndex={step.index} />}
       renderReasoning={({ run, step }) => <MinimumDepthComparison run={run} stepIndex={step.index} />}

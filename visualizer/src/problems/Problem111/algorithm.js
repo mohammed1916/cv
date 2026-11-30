@@ -35,17 +35,10 @@ export function buildMinimumDepth(values) {
   const frames = [];
   let bestLeaf = null;
   let minDepth = Infinity;
-  const WHY = {
-    init: 'Depth counts nodes from the root, and only a leaf can end the shortest route.',
-    visit: 'Each node is checked for children, because a node with none is a leaf.',
-    leaf: 'A leaf ends a route, so its depth is a candidate for the minimum.',
-    missing_child: 'A missing child is not a route, so the depth must come from the existing side.',
-    compare: 'Both children give a route, so the smaller returned depth decides the answer.',
-    return: 'Each node returns one more than the depth of its usable child or children.',
-    done: 'The minimum depth is the shortest root-to-leaf route found.',
-  };
-  const emit = (nodeId, phase, activeLine, message, extra = {}) => frames.push({ nodeId, phase, activeLine, message, bestLeaf, minDepth, why: WHY[phase], compare: null, ...extra });
-  emit(null, 'init', 1, 'Depth counts nodes, including the root. Only a node with no children ends a route.');
+  const emit = (nodeId, phase, activeLine, message, extra = {}) => frames.push({ nodeId, phase, activeLine, message, bestLeaf, minDepth, why: null, compare: null, ...extra });
+  emit(null, 'init', 1, 'Depth counts nodes, including the root. Only a node with no children ends a route.', {
+    why: 'We walk down each route and repeat until every route ends at a leaf. The root counts as depth 1, and only a node with no children can end a route.',
+  });
   const stack = nodes.length ? [{ id: 0, returning: false }] : [];
   while (stack.length) {
     const work = stack.pop();
@@ -58,13 +51,18 @@ export function buildMinimumDepth(values) {
       emit(node.id, 'return', left === null ? 10 : right === null ? 12 : 14,
         left === null || right === null ? `Only one real child: 1 + ${left ?? right} = ${node.returnedDepth}. The missing side is not a route.`
           : `Compare complete child routes: 1 + min(${left}, ${right}) = ${node.returnedDepth}.`, {
+          why: left === null || right === null
+            ? `We backtrack to node ${node.val}. Its only real child returned ${left ?? right}, so it returns ${node.returnedDepth}.`
+            : `We backtrack to node ${node.val}. Both children returned routes (${left} and ${right}), so the shorter one decides: ${node.returnedDepth}.`,
           returnedDepth: node.returnedDepth,
           compare: left === null || right === null ? null : { left: { label: 'Left route', value: left }, right: { label: 'Right route', value: right }, op: left <= right ? '<=' : '>', verdict: left <= right ? 'Left is shorter or equal, so it sets the depth.' : 'Right is shorter, so it sets the depth.' },
         });
       continue;
     }
     node.visitAt = frames.length;
-    emit(node.id, 'visit', 6, `Visit ${node.val} at depth ${node.depth}. Does it have any children?`);
+    emit(node.id, 'visit', 6, `Visit ${node.val} at depth ${node.depth}. Does it have any children?`, {
+      why: `Node ${node.val} sits at depth ${node.depth}. It is a leaf only if both of its children are empty, so we check them next.`,
+    });
     if (node.left === null && node.right === null) {
       node.leafAt = frames.length;
       node.returnAt = frames.length;
@@ -72,6 +70,7 @@ export function buildMinimumDepth(values) {
       const previousMin = minDepth;
       if (node.depth < minDepth) { minDepth = node.depth; bestLeaf = node.id; }
       emit(node.id, 'leaf', 7, `A real leaf: this route contains ${node.depth} nodes. Return subtree depth 1.`, {
+        why: `Node ${node.val} has no children, so this route ends here with ${node.depth} nodes. We compare it with the best route so far.`,
         returnedDepth: 1,
         compare: { left: { label: 'Route length', value: node.depth }, right: { label: 'Best so far', value: previousMin === Infinity ? null : previousMin }, op: node.depth < previousMin ? '<' : '>=', verdict: node.depth < previousMin ? 'Shorter, so it becomes the best.' : 'Not shorter, so the best stays.' },
       });
@@ -81,14 +80,25 @@ export function buildMinimumDepth(values) {
     if (node.left === null || node.right === null) {
       emit(node.id, 'missing_child', node.left === null ? 9 : 11,
         `The ${node.left === null ? 'left' : 'right'} child is missing. Do not choose depth 0: follow the existing child.`,
-        { missingSide: node.left === null ? 'left' : 'right' });
-    } else emit(node.id, 'compare', 14, 'Explore both children, then compare their returned depths.');
+        {
+          why: `Node ${node.val} has no ${node.left === null ? 'left' : 'right'} child, so that side is not a route. Depth 0 would be wrong, so we follow the ${node.left === null ? 'right' : 'left'} child.`,
+          missingSide: node.left === null ? 'left' : 'right',
+        });
+    } else emit(node.id, 'compare', 14, 'Explore both children, then compare their returned depths.', {
+      why: `Node ${node.val} has two children, so neither route is known yet. We explore both, then compare their depths.`,
+    });
     if (node.right !== null) stack.push({ id: node.right, returning: false });
     if (node.left !== null) stack.push({ id: node.left, returning: false });
   }
   const result = nodes.length ? nodes[0].returnedDepth : 0;
   emit(bestLeaf, 'done', nodes.length ? (nodes[0].left === null ? 10 : nodes[0].right === null ? 12 : nodes.length === 1 ? 7 : 14) : 4,
-    nodes.length ? `Shortest root-to-leaf route: ${result} node${result === 1 ? '' : 's'}. Missing children were never counted as leaves.` : 'The entire tree is empty. Return 0.', { minDepth: result, result });
+    nodes.length ? `Shortest root-to-leaf route: ${result} node${result === 1 ? '' : 's'}. Missing children were never counted as leaves.` : 'The entire tree is empty. Return 0.', {
+      minDepth: result,
+      result,
+      why: nodes.length
+        ? `The stack is empty, so the loop stops here: every route has been checked. The shortest one has ${result} node${result === 1 ? '' : 's'}.`
+        : 'The tree is empty, so there are no routes. The loop never starts and the answer is 0.',
+    });
   // A single root is itself a leaf, independent of the one-child cases.
   if (nodes.length === 1) frames.at(-1).activeLine = 7;
   return { nodes, positions, frames, result, width: Math.max(320, nodes.length * 90 + 100), height: Math.max(180, ...nodes.map(node => node.depth * 100 + 20)) };
