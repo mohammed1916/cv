@@ -47,29 +47,37 @@ export function buildTrace(rows) {
   const result = []
   const push = fields => frames.push({ w: null, yesterday: null, prev: null, matched: false, indexed: [...indexed.keys()], result: [...result], activeLine: 1, ...fields })
 
-  push({ phase: 'init', message: `${rows.length} row${rows.length === 1 ? '' : 's'} in Weather.` })
+  push({ phase: 'init', why: `We do this step and repeat it until every row has been checked against the day before it. Here the table holds ${rows.length} row${rows.length === 1 ? '' : 's'} and the date index is still empty.`, compare: null, message: `${rows.length} row${rows.length === 1 ? '' : 's'} in Weather.` })
   for (const row of rows) {
     indexed.set(row.recordDate, row)
-    push({ phase: 'index', w: row.id, activeLine: 1, message: `Index ${row.recordDate} → row ${row.id}.` })
+    push({ phase: 'index', w: row.id, activeLine: 1, why: `Store row ${row.id} under its date ${row.recordDate}, so a later lookup for that exact date finds this row directly.`, compare: null, message: `Index ${row.recordDate} → row ${row.id}.` })
   }
 
   for (const w of rows) {
     const yesterday = previousDay(w.recordDate)
-    push({ phase: 'scan', w: w.id, yesterday, activeLine: 3, message: `Row ${w.id} (${w.recordDate}): the previous calendar day is ${yesterday}.` })
+    push({ phase: 'scan', w: w.id, yesterday, activeLine: 3, why: `Row ${w.id} is dated ${w.recordDate}. The day before it is ${yesterday}, so that is the date to look up.`, compare: null, message: `Row ${w.id} (${w.recordDate}): the previous calendar day is ${yesterday}.` })
     const prev = indexed.get(yesterday) ?? null
     const matched = prev !== null && w.temperature > prev.temperature
     push({ phase: 'check', w: w.id, yesterday, prev: prev ? prev.id : null, matched, activeLine: 4,
+      why: !prev ? `Look up ${yesterday} in the index. No row has that date, so there is nothing to compare row ${w.id} with and it is not counted.`
+        : `Look up ${yesterday} in the index and find row ${prev.id}. Row ${w.id} counts only if its temperature is strictly higher.`,
+      compare: prev ? {
+        left: { label: `Row ${w.id} (${w.recordDate})`, value: w.temperature },
+        right: { label: `Row ${prev.id} (${yesterday})`, value: prev.temperature },
+        op: matched ? '>' : '<=',
+        verdict: matched ? `Warmer than the previous day, so row ${w.id} is counted.` : `Not warmer than the previous day, so row ${w.id} is not counted.`,
+      } : null,
       message: !prev ? `No row for ${yesterday}, so row ${w.id} is not counted.`
         : matched ? `${w.temperature} > ${prev.temperature}: warmer than ${yesterday}.`
           : `${w.temperature} is not higher than ${prev.temperature}.` })
     if (matched) {
       result.push(w.id)
-      push({ phase: 'add', w: w.id, yesterday, prev: prev.id, matched: true, activeLine: 5, message: `Add id ${w.id} to the answer.` })
+      push({ phase: 'add', w: w.id, yesterday, prev: prev.id, matched: true, activeLine: 5, why: `The comparison held, so row ${w.id} joins the answer. The ids collected so far are [${result.join(', ')}].`, compare: null, message: `Add id ${w.id} to the answer.` })
     }
   }
 
   const sorted = [...result].sort((a, b) => a - b)
-  push({ phase: 'done', w: null, yesterday: null, prev: null, matched: false, activeLine: 6, message: `Done. ${sorted.length} id${sorted.length === 1 ? '' : 's'} found.` })
+  push({ phase: 'done', w: null, yesterday: null, prev: null, matched: false, activeLine: 6, why: `The loop stops here because every one of the ${rows.length} rows has been checked. The answer is [${sorted.join(', ')}], sorted by id.`, compare: null, message: `Done. ${sorted.length} id${sorted.length === 1 ? '' : 's'} found.` })
   return { input: rows, result: sorted, frames }
 }
 
