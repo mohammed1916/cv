@@ -128,6 +128,9 @@ function loadCheckout() {
   });
   return checkoutScript;
 }
+// Check mark shown in front of each plan feature, in place of a bullet. Colour comes from access.css per theme.
+const PLAN_CHECK = <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-check mt-0.5 h-4 w-4 shrink-0 text-[#4A6600] dark:text-[#C6FF00]" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>;
+
 export function Plans({ access, reason }) {
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState('');
@@ -170,7 +173,7 @@ export function Plans({ access, reason }) {
     <p>{BETA_FREE_ACCESS ? 'Everything is free during beta. Sign in to unlock Pro problems; no payment required.' : reason || 'Learn the foundations free. Go further with Pro.'}</p>
     <div className="plan-grid">
       <section className="plan-card"><span className="access-eyebrow">FREE</span><h3>$0</h3>
-        <ul><li>All Basics and Easy visualizers, after Google sign-in</li><li>{FREE_MEDIUM.size} selected Medium problems</li><li>Beginner tutorial</li><li>Free visualizer practice without a daily timer</li></ul>
+        <ul className="plan-checks"><li>{PLAN_CHECK}All Basics and Easy visualizers, after Google sign-in</li><li>{PLAN_CHECK}{FREE_MEDIUM.size} selected Medium problems</li><li>{PLAN_CHECK}Beginner tutorial</li><li>{PLAN_CHECK}Free visualizer practice without a daily timer</li></ul>
         <small>{BETA_FREE_ACCESS ? "Beta also includes every Pro feature below, for everyone." : "Pro includes full playground access."}</small>
       </section>
       <section className="plan-card plan-pro"><span className="access-eyebrow">VISUALIZER PRO</span><h3>Unlimited playground. More practice.</h3>
@@ -188,7 +191,7 @@ export function Plans({ access, reason }) {
           {BETA_FREE_ACCESS && <span className="plans-price-beta">Free during beta</span>}
         </div>
         {!BETA_FREE_ACCESS && cycle === 'annual' && <p className="plans-saving">Save {formatPrice(12 * PRICES[currency].monthly - PRICES[currency].annual, currency)} a year</p>}
-        <ul><li>Unlimited code playground time</li><li>Pro-only visualizers, when they are added</li><li>New visualizers included during beta</li></ul>
+        <ul className="plan-checks"><li>{PLAN_CHECK}Unlimited code playground time</li><li>{PLAN_CHECK}Pro-only visualizers, when they are added</li><li>{PLAN_CHECK}New visualizers included during beta</li></ul>
         {BETA_FREE_ACCESS ? <p role="status"><strong>Beta stage: no payment required.</strong> Sign in for free access to every Pro problem during beta. Free problems and the code playground remain open without sign-in.</p> : <p>Try Pro free for 3 days. No card required and no automatic charge.</p>}
         {access.account?.trialActive && access.pro && <p role="status">Free trial active until {new Date(access.account.trialEndsAt).toLocaleString()}.</p>}
         {!BETA_FREE_ACCESS && (!access.user || access.account?.trialAvailable) && <button className="access-primary" disabled={pending || access.busy || !backendEnabled} onClick={access.startTrial}>

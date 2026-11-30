@@ -70,3 +70,9 @@
 .updates-prompt p { margin: 0 0 0.75rem; font-size: 0.9rem; }
 .updates-prompt-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .updates-toggle { display: flex; align-items: center; gap: 0.5rem; margin: 0.75rem 0; }
+
+/* Plan features: a check mark in place of each bullet. Light theme uses olive, dark theme uses lime. */
+.plan-card .plan-checks{list-style:none;padding-left:0;line-height:1.6}
+.plan-card .plan-checks li{display:flex;gap:8px;align-items:flex-start}
+.plan-card .plan-checks svg{width:16px;height:16px;flex-shrink:0;margin-top:4px;color:#4A6600}
+:root[data-theme="dark"] .plan-card .plan-checks svg{color:#C6FF00}
