@@ -60,39 +60,39 @@ export function buildTrace(parsed) {
     wlen, k, total,
   })
 
-  emit('init', 2, `Each word has length ${wlen}; ${k} words make a window of ${total} characters.`, { why: 'All words share one length, so every window is a fixed run of slices.' })
-  emit('init', 3, `Required counts: ${Object.entries(need).map(([word, count]) => `${word}×${count}`).join(', ')}.`, { why: 'The required counts are the target that each window must match exactly.' })
-  emit('init', 4, 'Start with an empty result list.', { why: 'Matching start indices will be collected here.' })
+  emit('init', 2, `Each word has length ${wlen}; ${k} words make a window of ${total} characters.`, { why: `Every word has length ${wlen}, so each window of ${total} characters must be exactly ${k} slices of ${wlen}.` })
+  emit('init', 3, `Required counts: ${Object.entries(need).map(([word, count]) => `${word}×${count}`).join(', ')}.`, { why: `Each window must use these ${k} words with these exact counts, so ${Object.keys(need).length} distinct word(s) form the target.` })
+  emit('init', 4, 'Start with an empty result list.', { why: 'Matching start indices will be appended here in increasing order.' })
 
   for (let i = 0; i <= s.length - total; i++) {
     const window = [i, i + total - 1]
     const seen = Object.create(null)
-    emit('window', 6, `Window at i = ${i}: "${s.slice(i, i + total)}". Reset the seen table.`, { i, window, seen, why: 'Each start index is tested on its own, so the seen table starts empty.' })
+    emit('window', 6, `Window at i = ${i}: "${s.slice(i, i + total)}". Reset the seen table.`, { i, window, seen, why: `Start ${i} covers positions ${i}..${i + total - 1}, and its seen table starts empty so no earlier window leaks in.` })
     let ok = true
     for (let j = 0; j < k; j++) {
       const start = i + j * wlen
       const word = s.slice(start, start + wlen)
       const readState = { i, j, window, wordStart: start, wordEnd: start + wlen - 1, word, seen }
-      emit('read', 8, `Slice ${j + 1} of ${k}: positions ${start}..${start + wlen - 1} give "${word}".`, { ...readState, why: 'Each window is checked as consecutive slices of the word length.' })
+      emit('read', 8, `Slice ${j + 1} of ${k}: positions ${start}..${start + wlen - 1} give "${word}".`, { ...readState, why: `Slice ${j + 1} begins ${j * wlen} characters after i = ${i}, so it covers positions ${start}..${start + wlen - 1}.` })
       if (need[word] === undefined) {
-        emit('missing', 9, `"${word}" is not one of the words, so window ${i} fails.`, { ...readState, why: 'A slice that is not a word can never be part of a valid window.' })
+        emit('missing', 9, `"${word}" is not one of the words, so window ${i} fails.`, { ...readState, why: `"${word}" has no entry in the required counts, so no arrangement of this window can use it.` })
         ok = false
         break
       }
       seen[word] = (seen[word] ?? 0) + 1
-      emit('count', 10, `Seen "${word}" ${seen[word]} of ${need[word]} time(s) needed.`, { ...readState, why: 'The seen count must not exceed the count the words require.', compare: { left: { label: 'Seen', value: seen[word] }, right: { label: 'Needed', value: need[word] }, op: '<=', verdict: 'Within the allowance, so the window keeps going.' } })
+      emit('count', 10, `Seen "${word}" ${seen[word]} of ${need[word]} time(s) needed.`, { ...readState, why: `"${word}" must not be used more often than the words require, so its seen count is compared with its need.`, compare: { left: { label: 'Seen', value: seen[word] }, right: { label: 'Needed', value: need[word] }, op: '<=', verdict: 'Within the allowance, so the window keeps going.' } })
       if (seen[word] > need[word]) {
-        emit('overflow', 11, `"${word}" appears ${seen[word]} times, but the words allow ${need[word]}. Window ${i} fails.`, { ...readState, why: 'Using a word more often than allowed means this window cannot match.', compare: { left: { label: 'Seen', value: seen[word] }, right: { label: 'Needed', value: need[word] }, op: '>', verdict: 'Too many copies, so this window fails.' } })
+        emit('overflow', 11, `"${word}" appears ${seen[word]} times, but the words allow ${need[word]}. Window ${i} fails.`, { ...readState, why: `"${word}" would be used ${seen[word]} times, which is more than the ${need[word]} allowed, so window ${i} cannot match.`, compare: { left: { label: 'Seen', value: seen[word] }, right: { label: 'Needed', value: need[word] }, op: '>', verdict: 'Too many copies, so this window fails.' } })
         ok = false
         break
       }
     }
     if (ok) {
       result.push(i)
-      emit('found', 12, `All ${k} words fit exactly once: record index ${i}.`, { i, window, seen, why: 'Every slice matched a word within its count, so this start index is an answer.' })
+      emit('found', 12, `All ${k} words fit exactly once: record index ${i}.`, { i, window, seen, why: `All ${k} slices stayed within their counts, so start ${i} is an answer.` })
     }
   }
-  emit('done', 13, `Return [${result.join(', ')}].`, { why: 'Every window has been checked, so the recorded indices are the answer.' })
+  emit('done', 13, `Return [${result.join(', ')}].`, { why: `All starts from 0 to ${s.length - total} have been checked, so the ${result.length} recorded index(es) are the answer.` })
   return { input: parsed, result: [...result], frames }
 }
 
