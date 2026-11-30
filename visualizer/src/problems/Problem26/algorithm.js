@@ -38,21 +38,21 @@ export function buildTrace(numsIn) {
   }
 
   let k = 1
-  snap({ why: 'The first value always stays, so the write slot starts after it.', phase: 'init', activeLine: 3, k, message: 'k = 1: nums[0] is always kept.' })
+  snap({ why: `nums[0] = ${arr[0]} has nothing before it to repeat, so it is kept and k starts at 1.`, phase: 'init', activeLine: 3, k, message: 'k = 1: nums[0] is always kept.' })
   for (let i = 1; i < arr.length; i++) {
-    snap({ why: 'Each later index is checked once, from left to right.', phase: 'loop', activeLine: 4, i, k, message: `i = ${i}.` })
-    snap({ why: 'Sorted values make duplicates adjacent, so one comparison with the last kept value decides it.', compare: { left: { label: `nums[${i}]`, value: arr[i] }, right: { label: `nums[${k - 1}]`, value: arr[k - 1] }, op: arr[i] !== arr[k - 1] ? '≠' : '=', verdict: arr[i] !== arr[k - 1] ? 'Different, so it is a new value.' : 'Equal, so it is a duplicate.' }, phase: 'compare', activeLine: 5, i, k,
+    snap({ why: `Index i = ${i} is the next value to check; every index from 1 to ${arr.length - 1} is visited once, left to right.`, phase: 'loop', activeLine: 4, i, k, message: `i = ${i}.` })
+    snap({ why: `Sorted input puts equal values next to each other, so nums[${i}] = ${arr[i]} only needs comparing with the last kept value nums[${k - 1}] = ${arr[k - 1]}.`, compare: { left: { label: `nums[${i}]`, value: arr[i] }, right: { label: `nums[${k - 1}]`, value: arr[k - 1] }, op: arr[i] !== arr[k - 1] ? '≠' : '=', verdict: arr[i] !== arr[k - 1] ? 'Different, so it is a new value.' : 'Equal, so it is a duplicate.' }, phase: 'compare', activeLine: 5, i, k,
       message: `nums[${i}] = ${arr[i]} compared with last kept nums[${k - 1}] = ${arr[k - 1]}.` })
     if (arr[i] !== arr[k - 1]) {
       arr[k] = arr[i]
-      snap({ why: 'A new value must be copied forward into the next write slot.', phase: 'write', activeLine: 6, i, k, message: `New value ${arr[i]}: write it to nums[${k}].` })
+      snap({ why: `${arr[i]} differs from the last kept ${arr[k - 1]}, so it is new and must be copied into slot ${k}.`, phase: 'write', activeLine: 6, i, k, message: `New value ${arr[i]}: write it to nums[${k}].` })
       k += 1
-      snap({ why: 'The write slot now holds a kept value, so it moves forward.', phase: 'increment', activeLine: 7, i, k, message: `k = ${k}.` })
+      snap({ why: `Slot ${k - 1} now holds ${arr[k - 1]}, so the count of kept values grows from ${k - 1} to ${k}.`, phase: 'increment', activeLine: 7, i, k, message: `k = ${k}.` })
     } else {
-      snap({ why: 'A duplicate is not copied, so the write slot stays where it is.', phase: 'skip', activeLine: 5, i, k, message: `${arr[i]} repeats the last kept value, so skip it.` })
+      snap({ why: `${arr[i]} equals the last kept ${arr[k - 1]}, so it is not copied and k stays at ${k}.`, phase: 'skip', activeLine: 5, i, k, message: `${arr[i]} repeats the last kept value, so skip it.` })
     }
   }
-  snap({ why: 'Every index has been scanned, so the first k entries are the answer.', phase: 'done', activeLine: 8, i: null, k, message: `Return k = ${k}. The first ${k} values are unique.` })
+  snap({ why: `Every index has been scanned; the first ${k} entries, [${arr.slice(0, k).join(', ')}], are the unique values.`, phase: 'done', activeLine: 8, i: null, k, message: `Return k = ${k}. The first ${k} values are unique.` })
   return { input: numsIn, result: arr.slice(0, k), frames }
 }
 
