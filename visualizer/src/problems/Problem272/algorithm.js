@@ -53,14 +53,18 @@ export function buildTrace({ values, target, k }) {
   let picked = 0
   const push = fields => frames.push({ collected: sorted.length, lo, hi, picked, ...fields })
 
-  push({ phase: 'init', current: null, activeLine: 1, message: `Find the ${k} stored values closest to ${target}.` })
+  push({ phase: 'init', current: null, activeLine: 1, compare: null,
+    why: `We do this step and repeat it until we have ${k} values closest to ${target}. First read the tree, the target and k.`,
+    message: `Find the ${k} stored values closest to ${target}.` })
 
   const walk = index => {
     if (index >= values.length || values[index] === null) return
     walk(2 * index + 1)
     order.push(index)
     sorted.push(values[index])
-    push({ phase: 'visit', current: index, activeLine: 2, message: `Visit ${values[index]} in order; ${sorted.length} value(s) collected.` })
+    push({ phase: 'visit', current: index, activeLine: 2, compare: null,
+      why: `The in-order walk goes left, then the node, then right. ${values[index]} is next in sorted order, so it is the ${sorted.length}${sorted.length === 1 ? 'st' : sorted.length === 2 ? 'nd' : sorted.length === 3 ? 'rd' : 'th'} value collected.`,
+      message: `Visit ${values[index]} in order; ${sorted.length} value(s) collected.` })
     walk(2 * index + 2)
   }
   walk(0)
@@ -70,28 +74,46 @@ export function buildTrace({ values, target, k }) {
   hi = lo + 1
   push({
     phase: 'locate', current: null, activeLine: 3,
+    why: lo >= 0
+      ? `The sorted values are scanned for the last one not above ${target}. ${sorted[lo]} is that value, so the closer candidates sit on either side of this split.`
+      : `No stored value is at or below ${target}, so the split is before the first value and only the right side can supply picks.`,
+    compare: lo >= 0 ? { left: { label: 'Largest value not above target', value: sorted[lo] }, right: { label: 'Target', value: target }, op: '<=', verdict: 'This value is the left edge of the split.' } : null,
     message: lo >= 0 ? `${sorted[lo]} is the largest value not above ${target}.` : `Every value is above ${target}; only the right side exists.`,
   })
 
   const result = []
   while (result.length < k) {
     const useLeft = lo >= 0 && (hi === n || Math.abs(sorted[lo] - target) <= Math.abs(sorted[hi] - target))
+    const leftDistance = lo >= 0 ? Math.abs(sorted[lo] - target) : null
+    const rightDistance = hi < n ? Math.abs(sorted[hi] - target) : null
     if (useLeft) {
       const value = sorted[lo]
       result.push(value)
       lo -= 1
       picked = result.length
-      push({ phase: 'pick', current: null, activeLine: 8, message: `Take ${value} from the left (distance ${Math.abs(value - target)}). Chosen ${picked} of ${k}.` })
+      push({ phase: 'pick', current: null, activeLine: 8,
+        why: rightDistance === null
+          ? `No value remains on the right, so ${value} is taken from the left. Each pick moves the chosen side one value further out.`
+          : `The left candidate ${value} is at distance ${leftDistance}, and the right candidate is at distance ${rightDistance}. The closer one is taken, and a tie goes to the left (the smaller value).`,
+        compare: rightDistance === null ? null : { left: { label: 'Left distance', value: leftDistance }, right: { label: 'Right distance', value: rightDistance }, op: '<=', verdict: 'Left is at least as close, so take the left value.' },
+        message: `Take ${value} from the left (distance ${Math.abs(value - target)}). Chosen ${picked} of ${k}.` })
     } else {
       const value = sorted[hi]
       result.push(value)
       hi += 1
       picked = result.length
-      push({ phase: 'pick', current: null, activeLine: 10, message: `Take ${value} from the right (distance ${Math.abs(value - target)}). Chosen ${picked} of ${k}.` })
+      push({ phase: 'pick', current: null, activeLine: 10,
+        why: leftDistance === null
+          ? `No value remains on the left, so ${value} is taken from the right. The right side keeps moving outward.`
+          : `The right candidate ${value} is closer, since the left distance ${leftDistance} is larger than the right distance ${rightDistance}. Take it and move the right pointer outward.`,
+        compare: leftDistance === null ? null : { left: { label: 'Left distance', value: leftDistance }, right: { label: 'Right distance', value: rightDistance }, op: '>', verdict: 'The left candidate is farther, so take the right value.' },
+        message: `Take ${value} from the right (distance ${Math.abs(value - target)}). Chosen ${picked} of ${k}.` })
     }
   }
 
-  push({ phase: 'done', current: null, activeLine: 11, message: `Return ${result.join(', ')}.` })
+  push({ phase: 'done', current: null, activeLine: 11, compare: null,
+    why: `The loop stops here because ${result.length} of ${k} values are chosen. The chosen values are the answer.`,
+    message: `Return ${result.join(', ')}.` })
   return { input: { values, target, k }, result, order, sorted, frames }
 }
 
