@@ -46,18 +46,18 @@ export function buildTrace({ nums1, m, nums2, n }) {
     why: '', compare: null, ...extra,
   })
 
-  push('init', 2, `Start with i=${i}, j=${j} and k=${k}: fill from the back of nums1.`, null, { why: 'Filling from the back means no unread nums1 value is overwritten.' })
+  push('init', 2, `Start with i=${i}, j=${j} and k=${k}: fill from the back of nums1.`, null, { why: `Slot ${k} is the last free slot, and every unread value sits at or before index ${i} of nums1 or ${j} of nums2, so writing from the back cannot overwrite one.` })
 
   while (i >= 0 && j >= 0) {
     const cmp = { left: { label: `nums1[${i}]`, value: a[i] }, right: { label: `nums2[${j}]`, value: nums2[j] }, op: '>=' }
-    push('compare', 4, `Compare nums1[${i}]=${a[i]} with nums2[${j}]=${nums2[j]}.`, null, { why: 'The larger of the two unread values belongs in the largest free slot.', compare: { ...cmp, verdict: 'The result decides which list gives the next value.' } })
+    push('compare', 4, `Compare nums1[${i}]=${a[i]} with nums2[${j}]=${nums2[j]}.`, null, { why: `Slot ${k} is the largest free slot, so the larger of nums1[${i}]=${a[i]} and nums2[${j}]=${nums2[j]} must go there.`, compare: { ...cmp, verdict: 'The result decides which list gives the next value.' } })
     if (a[i] >= nums2[j]) {
       a[k] = a[i]
-      push('place_nums1', 5, `${a[k]} from nums1 goes to slot ${k}; then i moves left.`, k, { why: 'The nums1 value is at least as large, so it moves to slot k.', compare: { ...cmp, verdict: 'Not smaller, so the nums1 value goes first.' } })
+      push('place_nums1', 5, `${a[k]} from nums1 goes to slot ${k}; then i moves left.`, k, { why: `nums1[${i}]=${a[k]} is at least nums2[${j}]=${nums2[j]}, so it is the larger unread value and moves to slot ${k}.`, compare: { ...cmp, verdict: 'Not smaller, so the nums1 value goes first.' } })
       i--
     } else {
       a[k] = nums2[j]
-      push('place_nums2', 7, `${a[k]} from nums2 goes to slot ${k}; then j moves left.`, k, { why: 'The nums2 value is larger, so it moves to slot k.', compare: { ...cmp, op: '<', verdict: 'Smaller, so the nums2 value goes first.' } })
+      push('place_nums2', 7, `${a[k]} from nums2 goes to slot ${k}; then j moves left.`, k, { why: `nums2[${j}]=${nums2[j]} is larger than nums1[${i}]=${a[i]}, so it moves to slot ${k}.`, compare: { ...cmp, op: '<', verdict: 'Smaller, so the nums2 value goes first.' } })
       j--
     }
     k--
@@ -65,12 +65,12 @@ export function buildTrace({ nums1, m, nums2, n }) {
 
   while (j >= 0) {
     a[k] = nums2[j]
-    push('drain', 10, `nums1 is used up: copy nums2[${j}]=${a[k]} to slot ${k}.`, k, { why: 'nums1 is used up, so the remaining nums2 values copy straight into the free slots.' })
+    push('drain', 10, `nums1 is used up: copy nums2[${j}]=${a[k]} to slot ${k}.`, k, { why: `nums1 has no unread values left, so the remaining nums2[${j}]=${a[k]} must fill slot ${k}.` })
     j--
     k--
   }
 
-  push('done', 11, `Done. nums1 = [${a.join(', ')}].`, null, { why: 'Every slot is filled, so nums1 holds the merged sorted values.' })
+  push('done', 11, `Done. nums1 = [${a.join(', ')}].`, null, { why: `All ${m + n} slots are written and each one took the largest unread value, so nums1 = [${a.join(', ')}] is sorted.` })
   return { input: { nums1: [...nums1], m, nums2: [...nums2], n }, result: a, frames }
 }
 
