@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamplesOr } from "../../config/examplesRegistry";
 import Cycle2Story from "./Cycle2Story";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -32,7 +32,7 @@ const definition = {
 
 export default function LinkedListCycleIIVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <Cycle2Story story={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}

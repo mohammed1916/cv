@@ -145,26 +145,61 @@ export function parseCycle2Input(values, pos) {
  * until meeting exactly at the cycle entrance:
  * 2(F + a) = F + a + nC => F = nC - a = (n - 1)C + (C - a)
  */
-// Why each pseudocode line runs, and the two value comparisons the scene can show (slow vs fast, ptr1 vs ptr2).
-const CYCLE2_WHY = {
-  1: "Start the function: Floyd's method needs two pointers that race along the list.",
-  2: "Both pointers start at the head, so the race begins from the same place.",
-  3: "The race continues while fast can take two steps, so the loop checks that the list is long enough.",
-  4: "slow moves one node per step.",
-  5: "fast moves two nodes per step, so it closes the gap if a cycle exists.",
-  6: "If the pointers ever occupy the same node, the list must contain a cycle.",
-  7: "Stop racing once the pointers meet inside the cycle.",
-  8: "No meeting before the list ends means there is no cycle.",
-  9: "With no cycle, the answer is None.",
-  10: "ptr1 restarts at the head, so both pointers can walk one step at a time.",
-  11: "ptr2 starts at the meeting point, so the distance to the entrance matches the distance from the head.",
-  12: "Keep walking both pointers until they reach the same node, which is the cycle entrance.",
-  13: "ptr1 advances one node toward the entrance.",
-  14: "ptr2 advances one node inside the cycle.",
-  15: "The shared node is the start of the cycle, so return it.",
-};
+// Why each step runs, built from that frame's own values. Frame 1 opens with the one-line idea.
+function cycle2Why(frame, nodes) {
+  const line = frame.activeLine;
+  const slow = frame.slow;
+  const fast = frame.fast;
+  const idea = "We move two pointers through the list and repeat until they meet or fast runs out of nodes.";
+  switch (line) {
+    case 1:
+      return `${idea} Floyd's method starts both pointers at the head.`;
+    case 2:
+      return `slow and fast both start at Node ${slow}, so the race begins from the same place.`;
+    case 3: {
+      if (fast == null) return "fast is None, so there is no pair of nodes left to race through and the loop stops.";
+      const canAdvance = nodes[fast] && nodes[fast].next !== null;
+      return canAdvance
+        ? `fast is at Node ${fast} and has a next node, so it can safely take two steps this round.`
+        : `fast is at Node ${fast} with no next node after it, so fast cannot take two steps and the loop stops.`;
+    }
+    case 4:
+      return `slow moves one node, now at Node ${slow}.`;
+    case 5:
+      return fast != null
+        ? `fast moves two nodes, now at Node ${fast}, so it closes the gap on slow if a cycle exists.`
+        : "fast moves two nodes and runs past the end of the list, so it is None.";
+    case 6:
+      return slow === fast && slow != null
+        ? `slow and fast both sit on Node ${slow}, so the pointers met and a cycle is confirmed.`
+        : `slow is at Node ${slow} and fast is at ${fast != null ? "Node " + fast : "None"}, so they have not met yet.`;
+    case 7:
+      return `The loop stops here because slow and fast met at Node ${slow}, which proves the list has a cycle.`;
+    case 8:
+      return "The loop stops here without a meeting because fast ran out of nodes, so the list is linear.";
+    case 9:
+      return "With no cycle to enter, the function backtracks and returns None.";
+    case 10:
+      return "ptr1 restarts at Node 0, the head, so it can walk the path from the start.";
+    case 11:
+      return `ptr2 starts at the meeting node ${frame.meetingPoint}, so both pointers begin the final walk.`;
+    case 12:
+      if (frame.ptr1 === frame.ptr2 && frame.ptr1 != null) {
+        return `The loop stops here because ptr1 and ptr2 both sit on Node ${frame.ptr1}, the cycle entrance.`;
+      }
+      return `ptr1 is at Node ${frame.ptr1} and ptr2 is at Node ${frame.ptr2}, which are different, so both must keep walking.`;
+    case 13:
+      return `ptr1 advances one node along the path from the head, now at Node ${frame.ptr1}.`;
+    case 14:
+      return `ptr2 advances one node inside the cycle, now at Node ${frame.ptr2}.`;
+    case 15:
+      return `Return ptr1: Node ${frame.ptr1} is where the cycle begins.`;
+    default:
+      return null;
+  }
+}
 
-function annotateCycle2Frames(frames) {
+function annotateCycle2Frames(frames, nodes) {
   return frames.map(frame => {
     let compare = null;
     if (frame.activeLine === 6 && frame.slow != null && frame.fast != null) {
@@ -174,7 +209,7 @@ function annotateCycle2Frames(frames) {
       const same = frame.ptr1 === frame.ptr2;
       compare = { left: { label: "ptr1", value: String(frame.ptr1) }, right: { label: "ptr2", value: String(frame.ptr2) }, op: same ? "=" : "≠", verdict: same ? "Same node, which is the cycle entrance." : "Different nodes, so keep walking." };
     }
-    return Object.freeze({ ...frame, why: CYCLE2_WHY[frame.activeLine] ?? null, compare });
+    return Object.freeze({ ...frame, why: cycle2Why(frame, nodes), compare });
   });
 }
 
@@ -311,7 +346,7 @@ export function buildCycle2Story(values, pos) {
       nodes,
       pos: cyclePos,
       cycleNode,
-      frames: Object.freeze(annotateCycle2Frames(frames)),
+      frames: Object.freeze(annotateCycle2Frames(frames, nodes)),
     };
   }
 
@@ -539,7 +574,7 @@ export function buildCycle2Story(values, pos) {
       nodes,
       pos: cyclePos,
       cycleNode,
-      frames: Object.freeze(annotateCycle2Frames(frames)),
+      frames: Object.freeze(annotateCycle2Frames(frames, nodes)),
     };
   }
 
@@ -719,7 +754,7 @@ export function buildCycle2Story(values, pos) {
     nodes,
     pos: cyclePos,
     cycleNode,
-    frames: Object.freeze(annotateCycle2Frames(frames)),
+    frames: Object.freeze(annotateCycle2Frames(frames, nodes)),
   };
 }
 
