@@ -37,33 +37,45 @@ export function buildTrace(prices) {
   const hold = Array(n).fill(null)
   const sold = Array(n).fill(null)
   const frames = []
-  const snap = (phase, activeLine, day, message, reads = [], result = null) => frames.push({
-    phase, activeLine, message, day, reads, result,
+  const snap = (phase, activeLine, day, message, reads = [], result = null, why = '', compare = null) => frames.push({
+    phase, activeLine, message, day, reads, result, why, compare,
     prices: [...prices],
     hold: [...hold],
     sold: [...sold],
   })
 
   if (n <= 1) {
-    snap('trivial', 3, 0, 'At most one day: no completed sale is possible, so the profit is 0.', [], 0)
-    snap('done', 8, 0, 'Return 0.', [], 0)
+    snap('trivial', 3, 0, 'At most one day: no completed sale is possible, so the profit is 0.', [], 0,
+      'We do this step for each day and repeat it until the last day is processed. Here there is at most one day, so no sale can finish and the check on the first line decides the answer.')
+    snap('done', 8, 0, 'Return 0.', [], 0,
+      'The function stops here because the length check already settled the answer. There is no profit to earn, so it returns 0.')
     return { input: prices, result: 0, frames }
   }
 
   hold[0] = -prices[0]
   sold[0] = 0
   snap('init', 4, 0, `Day 0: buying at ${prices[0]} gives hold[0] = ${hold[0]}; nothing is sold yet, so sold[0] = 0.`,
-    [{ array: 'hold', index: 0 }, { array: 'sold', index: 0 }])
+    [{ array: 'hold', index: 0 }, { array: 'sold', index: 0 }], null,
+    'We do this step for each day and repeat it until the last day is processed. On day 0, buying at the first price gives a holding value of minus that price, and nothing has been sold yet, so the sold value starts at 0.')
   for (let i = 1; i < n; i++) {
     const beforeYesterday = i >= 2 ? sold[i - 2] : 0
     hold[i] = Math.max(hold[i - 1], beforeYesterday - prices[i])
+    const buyNow = beforeYesterday - prices[i]
     snap('buy', 6, i, `Day ${i} (price ${prices[i]}): hold[${i}] = max(${hold[i - 1]}, ${beforeYesterday} - ${prices[i]}) = ${hold[i]}.`,
-      [{ array: 'hold', index: i - 1 }, ...(i >= 2 ? [{ array: 'sold', index: i - 2 }] : [])])
+      [{ array: 'hold', index: i - 1 }, ...(i >= 2 ? [{ array: 'sold', index: i - 2 }] : [])], null,
+      `On day ${i} we can keep yesterday's holding of ${hold[i - 1]}, or buy at ${prices[i]}. Buying uses the sale from two days back (${beforeYesterday}) because yesterday is the cooldown day, which gives ${buyNow}.`,
+      { left: { label: 'Keep holding', value: hold[i - 1] }, right: { label: 'Buy today', value: buyNow }, op: hold[i - 1] >= buyNow ? '>=' : '<',
+        verdict: hold[i - 1] >= buyNow ? 'Keeping the old holding is at least as good, so hold stays.' : 'Buying today is better, so hold changes to the buy value.' })
     sold[i] = Math.max(sold[i - 1], hold[i - 1] + prices[i])
+    const sellNow = hold[i - 1] + prices[i]
     snap('sell', 7, i, `Day ${i}: sold[${i}] = max(${sold[i - 1]}, ${hold[i - 1]} + ${prices[i]}) = ${sold[i]}.`,
-      [{ array: 'sold', index: i - 1 }, { array: 'hold', index: i - 1 }])
+      [{ array: 'sold', index: i - 1 }, { array: 'hold', index: i - 1 }], null,
+      `Selling today at ${prices[i]} while holding from yesterday gives ${sellNow}. We compare that with the best sale so far, ${sold[i - 1]}, and keep the larger.`,
+      { left: { label: 'Keep last sale', value: sold[i - 1] }, right: { label: 'Sell today', value: sellNow }, op: sold[i - 1] >= sellNow ? '>=' : '<',
+        verdict: sold[i - 1] >= sellNow ? 'The earlier sale is at least as good, so sold stays.' : 'Selling today is better, so sold changes.' })
   }
-  snap('done', 8, n - 1, `Return sold[${n - 1}] = ${sold[n - 1]}.`, [{ array: 'sold', index: n - 1 }], sold[n - 1])
+  snap('done', 8, n - 1, `Return sold[${n - 1}] = ${sold[n - 1]}.`, [{ array: 'sold', index: n - 1 }], sold[n - 1],
+    `The loop stops here because every day from 1 to ${n - 1} has been processed. The last sold value, ${sold[n - 1]}, is the best profit with cooldown.`)
   return { input: prices, result: sold[n - 1], frames }
 }
 
