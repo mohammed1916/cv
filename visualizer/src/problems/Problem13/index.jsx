@@ -1,5 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
-import { getExamples } from "../../config/examplesRegistry";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { RomanToIntegerScene } from "./RomanToIntegerVisualizer";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 import "./RomanToIntegerVisualizer.css";
@@ -23,15 +22,21 @@ const definition = {
   url: "https://leetcode.com/problems/roman-to-integer/",
   complexity: "O(n) time and O(1) extra space for a numeral of n symbols.",
   question: "Convert a Roman numeral to its integer value.",
+  intuition: "Add each symbol's value, but subtract it when the symbol after it is larger.",
   approaches: [
     { name: "Subtract when smaller precedes larger", intuition: "Add each symbol's value, but subtract it if the next symbol is larger.", time: "O(n)", space: "O(1)" },
   ],
-  examples: getExamples("roman-to-integer").map(example => ({ label: example.label, input: example.s })),
+  examples: [
+    { label: "Subtractive pair", input: "IV" },
+    { label: "Mixed", input: "MCMXCIV" },
+    { label: "Plain additions", input: "XVI" },
+    { label: "Repeated symbols", input: "MMM" },
+  ],
 };
 
 export default function RomanToIntegerVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <RomanToIntegerScene s={run.input} step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}
