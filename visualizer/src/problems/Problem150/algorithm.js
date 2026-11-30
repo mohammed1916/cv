@@ -37,48 +37,58 @@ export function buildTrace(tokens) {
     phase, activeLine, message, ti: -1, token: null, stack: [...stack], a: null, b: null, op: null, value: null, ...extra,
   })
 
-  // Annotated after the run: each frame gets a plain reason, and operator reads compare stack size with 2.
-  const WHY = {
-    start: "An empty stack means no values are waiting for an operator yet.",
-    read: "The next token decides the step: a number is pushed, while an operator needs two values first.",
-    "pop-right": "An operator takes the top value first, because it was pushed last.",
-    "pop-left": "The value under the right operand is the left operand, because it was pushed earlier.",
-    apply: "The operator combines the two popped values, so this result replaces them.",
-    push: "The new value goes on the stack, where a later token can use it.",
-    done: "With the tokens used up, the single remaining value is the expression result.",
-  };
+  // Each frame's `why` is built from that frame's own values. Operator reads carry a compare: stack size against 2.
   const compareFor = frame => (frame.phase === "read" && frame.op !== null
     ? { left: { label: "Stack size", value: frame.stack.length }, right: { label: "Needed", value: 2 }, op: "≥", verdict: "The stack holds enough values for this operator." }
     : null);
-  const annotate = () => frames.map(frame => ({ ...frame, why: WHY[frame.phase], compare: compareFor(frame) }));
+  const annotate = () => frames.map(frame => ({ ...frame, compare: compareFor(frame) }));
 
-  snap('start', 2, 'The stack is empty. Read the tokens from left to right.')
+  snap('start', 2, 'The stack is empty. Read the tokens from left to right.', {
+    why: 'We do this step and repeat it until every token has been read. The stack starts empty, so no value is waiting for an operator yet.',
+  })
   tokens.forEach((token, ti) => {
     if (!OPERATORS.includes(token)) {
-      snap('read', 3, `Token ${token} is a number, so the loop reads it.`, { ti, token })
+      snap('read', 3, `Token ${token} is a number, so the loop reads it.`, {
+        ti, token, why: `${token} is not an operator, so it is a value. It waits on the stack, which holds ${stack.length} value(s) now.`,
+      })
       stack.push(Number(token))
-      snap('push', 10, `Push ${token}. Stack: [${stack.join(', ')}].`, { ti, token })
+      snap('push', 10, `Push ${token}. Stack: [${stack.join(', ')}].`, {
+        ti, token, why: `Push ${token}: it is now the newest value, so the next operator will pop it first.`,
+      })
       return
     }
-    snap('read', 3, `Token ${token} is an operator, so it needs two values.`, { ti, token, op: token })
+    snap('read', 3, `Token ${token} is an operator, so it needs two values.`, {
+      ti, token, op: token, why: `${token} needs two values. The stack holds ${stack.length}, so the check decides whether it can run.`,
+    })
     if (stack.length < 2) throw new Error(`Token ${ti + 1}: ${token} needs two values on the stack.`)
     const b = stack.pop()
-    snap('pop-right', 5, `Pop ${b}: it becomes the right operand b.`, { ti, token, op: token, b })
+    snap('pop-right', 5, `Pop ${b}: it becomes the right operand b.`, {
+      ti, token, op: token, b, why: `${b} was pushed last, so it sits on top and is popped first as the right operand.`,
+    })
     const a = stack.pop()
-    snap('pop-left', 6, `Pop ${a}: it becomes the left operand a.`, { ti, token, op: token, a, b })
+    snap('pop-left', 6, `Pop ${a}: it becomes the left operand a.`, {
+      ti, token, op: token, a, b, why: `${a} was pushed before ${b}, so after popping ${b}, it is the left operand.`,
+    })
     if (token === '/' && b === 0) throw new Error(`Token ${ti + 1}: division by zero.`)
     const value = token === '+' ? a + b
       : token === '-' ? a - b
         : token === '*' ? a * b
           : (Math.trunc(a / b) || 0)
     const note = token === '/' ? ' Division truncates toward zero.' : ''
-    snap('apply', 7, `${a} ${token} ${b} = ${value}.${note}`, { ti, token, op: token, a, b, value })
+    const order = token === '-' || token === '/' ? ` The left value ${a} comes first, so the order matters.` : ''
+    snap('apply', 7, `${a} ${token} ${b} = ${value}.${note}`, {
+      ti, token, op: token, a, b, value, why: `Compute ${a} ${token} ${b} = ${value}.${order}`,
+    })
     stack.push(value)
-    snap('push', 8, `Push ${value}. Stack: [${stack.join(', ')}].`, { ti, token, op: token, a, b, value })
+    snap('push', 8, `Push ${value}. Stack: [${stack.join(', ')}].`, {
+      ti, token, op: token, a, b, value, why: `${value} replaces ${a} and ${b}, so the stack has one fewer value and this result waits for the next token.`,
+    })
   })
   if (stack.length !== 1) throw new Error(`The tokens leave ${stack.length} values on the stack; exactly one must remain.`)
   const result = stack[0]
-  snap('done', 11, `Only ${result} is left, so that is the value of the expression.`, { value: result, stack: [result] })
+  snap('done', 11, `Only ${result} is left, so that is the value of the expression.`, {
+    value: result, stack: [result], why: `The loop stops here because all ${tokens.length} token(s) have been read. The one value left, ${result}, is the answer.`,
+  })
   return { input: tokens, result, frames: annotate() }
 }
 
