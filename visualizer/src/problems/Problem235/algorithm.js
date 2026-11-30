@@ -60,7 +60,7 @@ export function buildTrace({ root, p, q }) {
     visited: [...visited], current: null, lca: null, result: null, pVal: p, qVal: q, ...fields,
   })
 
-  snap({ phase: 'start', activeLine: 2, current: 0, message: `Start at the root (${root[0]}), looking for the split point of ${p} and ${q}.` })
+  snap({ phase: 'start', activeLine: 2, current: 0, why: `We walk down from the root and repeat: compare both targets with the current node, then go left or right until they split. This stops at the split point. Here we begin at the root, ${root[0]}, with p = ${p} and q = ${q}.`, compare: null, message: `Start at the root (${root[0]}), looking for the split point of ${p} and ${q}.` })
 
   let current = 0
   let lca = null
@@ -68,20 +68,22 @@ export function buildTrace({ root, p, q }) {
     visited.push(current)
     const value = root[current]
     if (p < value && q < value) {
-      snap({ phase: 'go-left', activeLine: 4, current, message: `Both ${p} and ${q} are smaller than ${value}: go left.` })
+      snap({ phase: 'go-left', activeLine: 4, current, why: `Both targets are smaller than ${value}, so both live in its left subtree. We move to the left child.`, compare: { left: { label: 'p', value: p }, right: { label: `Node ${value}`, value }, op: '<', verdict: `p is below ${value}, and so is q (${q}), so go left.` }, message: `Both ${p} and ${q} are smaller than ${value}: go left.` })
       current = 2 * current + 1
     } else if (p > value && q > value) {
-      snap({ phase: 'go-right', activeLine: 5, current, message: `Both ${p} and ${q} are larger than ${value}: go right.` })
+      snap({ phase: 'go-right', activeLine: 5, current, why: `Both targets are larger than ${value}, so both live in its right subtree. We move to the right child.`, compare: { left: { label: 'p', value: p }, right: { label: `Node ${value}`, value }, op: '>', verdict: `p is above ${value}, and so is q (${q}), so go right.` }, message: `Both ${p} and ${q} are larger than ${value}: go right.` })
       current = 2 * current + 2
     } else {
       lca = current
-      snap({ phase: 'split', activeLine: 6, current, message: `${p} and ${q} split at ${value} (or one of them is ${value}): ${value} is the lowest common ancestor.` })
+      const equal = p === value || q === value
+      const pSide = p === value ? 'p' : q === value ? 'q' : null
+      snap({ phase: 'split', activeLine: 6, current, why: `The loop stops here because the targets no longer fall on the same side of ${value}${equal ? `, since ${pSide} is ${value} itself` : ''}. ${value} is the lowest common ancestor.`, compare: { left: { label: 'p', value: p }, right: { label: `Node ${value}`, value }, op: equal ? '=' : p < value ? '<' : '>', verdict: equal ? `${pSide} is this node, so it is its own ancestor.` : `p and q split around ${value}, so it is the split point.` }, message: `${p} and ${q} split at ${value} (or one of them is ${value}): ${value} is the lowest common ancestor.` })
       break
     }
   }
   if (lca === null) throw new Error('Walked off the tree: p or q is not reachable by BST ordering.')
 
-  snap({ phase: 'done', activeLine: 6, current: lca, lca, result: root[lca], message: `Return ${root[lca]}.` })
+  snap({ phase: 'done', activeLine: 6, current: lca, lca, result: root[lca], why: `Return ${root[lca]}, the split point found above. Every node on the way down was checked against both targets.`, compare: null, message: `Return ${root[lca]}.` })
   return { input: { root: [...root], p, q }, result: root[lca], frames }
 }
 
