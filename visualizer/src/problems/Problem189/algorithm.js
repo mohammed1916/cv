@@ -67,27 +67,30 @@ export function buildTrace({ nums, k }) {
     segment: null, result: null, ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `n = ${n}; k = ${k} mod ${n} = ${eff}.` })
+  push({ phase: 'init', activeLine: 2, why: `We reverse one block of positions and repeat it until all three reversals are done. Here n = ${n}, and k = ${k} wraps to ${eff} because a full lap of ${n} changes nothing.`, compare: null, message: `n = ${n}; k = ${k} mod ${n} = ${eff}.` })
   if (eff === 0) {
-    push({ phase: 'done', activeLine: 3, result: work.slice(), message: 'k mod n is 0, so every item stays where it is.' })
+    push({ phase: 'done', activeLine: 3, why: `The check IF k = 0 is true, so there is nothing to reverse. The loop stops here because no rotation is needed.`, compare: { left: { label: 'Effective k', value: eff }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Equal to zero, so the function returns with the array unchanged.' }, result: work.slice(), message: 'k mod n is 0, so every item stays where it is.' })
     return { input: { nums: [...nums], k }, result: work.slice(), frames }
   }
 
-  const reverse = (lo0, hi0, phase, callLine) => {
+  const reverse = (lo0, hi0, phase, callLine, reason) => {
     let lo = lo0
     let hi = hi0
-    push({ phase, segment: phase, activeLine: callLine, lo, hi, segLo: lo0, segHi: hi0, message: `Reverse positions ${lo0}..${hi0}.` })
+    push({ phase, segment: phase, activeLine: callLine, lo, hi, segLo: lo0, segHi: hi0, why: reason, compare: null, message: `Reverse positions ${lo0}..${hi0}.` })
     while (lo < hi) {
       ;[work[lo], work[hi]] = [work[hi], work[lo]]
-      push({ phase, segment: phase, activeLine: 9, lo, hi, segLo: lo0, segHi: hi0, message: `Swap positions ${lo} and ${hi}.` })
+      push({ phase, segment: phase, activeLine: 9, lo, hi, segLo: lo0, segHi: hi0,
+        why: `The left pointer ${lo} is still before the right pointer ${hi}, so the two values swap. Each swap moves the outer pair toward the middle of positions ${lo0}..${hi0}.`,
+        compare: { left: { label: 'Left index', value: lo }, right: { label: 'Right index', value: hi }, op: '<', verdict: 'Left is before right, so the loop swaps and moves both pointers inward.' },
+        message: `Swap positions ${lo} and ${hi}.` })
       lo++
       hi--
     }
   }
 
-  reverse(0, n - 1, 'reverse-all', 4)
-  reverse(0, eff - 1, 'reverse-head', 5)
-  reverse(eff, n - 1, 'reverse-tail', 6)
-  push({ phase: 'done', activeLine: 6, result: work.slice(), message: `Done. Rotated right by ${eff} position(s).` })
+  reverse(0, n - 1, 'reverse-all', 4, `Reversing the whole array moves the last ${eff} item(s) to the front, in reverse order. Their order is fixed in the next two steps.`)
+  reverse(0, eff - 1, 'reverse-head', 5, `The first ${eff} item(s) are now in reverse order, so reversing positions 0..${eff - 1} puts them back in their original order.`)
+  reverse(eff, n - 1, 'reverse-tail', 6, `The remaining ${n - eff} item(s) are also reversed, so reversing positions ${eff}..${n - 1} restores their original order.`)
+  push({ phase: 'done', activeLine: 6, why: `The loop stops here because the left and right pointers have met in every reversal, so all three reversals are finished. The array is rotated right by ${eff}.`, compare: null, result: work.slice(), message: `Done. Rotated right by ${eff} position(s).` })
   return { input: { nums: [...nums], k }, result: work.slice(), frames }
 }
