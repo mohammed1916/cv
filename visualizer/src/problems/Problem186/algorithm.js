@@ -44,43 +44,63 @@ export function buildTrace(chars) {
   const n = arr.length
 
   const snapshot = fields => frames.push({
-    left: null, right: null, i: null, start: null, wordRange: null, swapped: null,
+    left: null, right: null, i: null, start: null, wordRange: null, swapped: null, why: null, compare: null,
     ...fields,
     arr: [...arr],
   })
 
   // Reverses arr[left..right] in place and records each swap. `scope` names the pass for the phase.
   function reverseRange(left, right, phase, scope) {
+    const whole = phase === 'reverseAll'
     snapshot({ phase, left, right, activeLine: 9, wordRange: scope,
-      message: `${phase === 'reverseAll' ? 'Reverse the whole array' : `Reverse the word at ${scope[0]}..${scope[1]}`}: left ${left}, right ${right}.` })
+      why: whole
+        ? `We reverse the whole array first, so the ${n} characters run from index ${left} to ${right}. Every word ends up backwards, and the words are in reverse order.`
+        : `The word from ${scope[0]} to ${scope[1]} is backwards now. Reversing just this range puts its letters back in order.`,
+      compare: { left: { label: 'Left index', value: left }, right: { label: 'Right index', value: right }, op: left < right ? '<' : '>=',
+        verdict: left < right ? 'Two or more characters are left, so swap them.' : 'The pointers have met, so this range is finished.' },
+      message: `${whole ? 'Reverse the whole array' : `Reverse the word at ${scope[0]}..${scope[1]}`}: left ${left}, right ${right}.` })
     while (left < right) {
       const tmp = arr[left]
       arr[left] = arr[right]
       arr[right] = tmp
       snapshot({ phase, left, right, activeLine: 11, wordRange: scope, swapped: [left, right],
+        why: `The left pointer at ${left} and the right pointer at ${right} hold the two ends of this range. Swapping them moves the outer letters inward, then the pointers step toward the middle.`,
         message: `Swap '${arr[right]}' and '${arr[left]}' at ${left} and ${right}.` })
       left += 1
       right -= 1
     }
   }
 
-  snapshot({ phase: 'init', left: null, right: null, activeLine: 1, message: `Array of ${n} characters. Reverse everything, then fix each word.` })
+  snapshot({ phase: 'init', left: null, right: null, activeLine: 1,
+    why: `We do this step and repeat it until the scan reaches the end of the text, so every word is reversed back once. The array holds ${n} characters, and the first pass reverses all of them.`,
+    message: `Array of ${n} characters. Reverse everything, then fix each word.` })
   reverseRange(0, n - 1, 'reverseAll', null)
 
   let start = 0
   for (let i = 0; i <= n; i++) {
     const boundary = i === n || arr[i] === ' '
-    snapshot({ phase: 'scan', i, start, activeLine: 5, wordRange: null,
+    const compare = i === n
+      ? { left: { label: 'Position i', value: i }, right: { label: 'Length', value: n }, op: '=', verdict: 'Past the last character, so the last word ends here.' }
+      : { left: { label: `Character at ${i}`, value: arr[i] === ' ' ? '␣' : arr[i] }, right: { label: 'Space', value: '␣' }, op: boundary ? '=' : '!=',
+        verdict: boundary ? 'A space ends the word, so reverse it.' : 'Not a space, so the word continues.' }
+    snapshot({ phase: 'scan', i, start, activeLine: 5, wordRange: null, compare,
+      why: boundary
+        ? `Position ${i} ends the word that began at ${start}. That word is now complete, so it can be reversed back.`
+        : `Position ${i} holds "${arr[i]}", which is inside the word that began at ${start}. Keep moving right.`,
       message: boundary ? `Position ${i} ends a word that began at ${start}.` : `Position ${i} is inside a word; keep scanning.` })
     if (boundary) {
       reverseRange(start, i - 1, 'reverseWord', [start, i - 1])
       start = i + 1
-      snapshot({ phase: 'scan', i, start, activeLine: 7, wordRange: null, message: `Next word starts at ${start}.` })
+      snapshot({ phase: 'scan', i, start, activeLine: 7, wordRange: null,
+        why: `The space at ${i} separates two words, so the next word starts at ${start}.`,
+        message: `Next word starts at ${start}.` })
     }
   }
 
   const result = arr.join('')
-  snapshot({ phase: 'done', activeLine: 8, message: `Done: "${result}".` })
+  snapshot({ phase: 'done', activeLine: 8,
+    why: `The loop stops here because every position from 0 to ${n} has been scanned and each word has been reversed back. The text is now "${result}".`,
+    message: `Done: "${result}".` })
   return { input: chars.join(''), result, frames }
 }
 
