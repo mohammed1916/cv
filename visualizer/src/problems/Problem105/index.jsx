@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/construct-binary-tree.js';
@@ -20,13 +20,14 @@ const definition = {
   })),
   complexity: 'Time is O(n²) with the list slices and index lookups used here; O(n) is possible with a value-to-index map and index bounds. Space is O(n) for the tree plus the recursion depth.',
   question: 'Given the preorder and inorder traversals of a binary tree with distinct values, rebuild the tree.',
+  intuition: 'We take the first preorder value as the root, split the inorder list around it, and repeat on each side until every slice is empty.',
   approaches: [
     { name: 'Recursive split on the root', intuition: 'The first preorder value is the root. Its position in the inorder list separates the left subtree from the right subtree; recurse on each part.', time: 'O(n²) here', space: 'O(n)' },
   ],
 };
 
 function ConstructBTVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ConstructBTScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ConstructBTScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(ConstructBTVisualizer, storyGuide);

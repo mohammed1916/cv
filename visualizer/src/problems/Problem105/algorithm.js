@@ -57,7 +57,7 @@ export function buildTrace(input) {
   // ps..pe is a preorder slice and is..ie an inorder slice holding the same values.
   function build(ps, pe, is, ie, parent, side) {
     if (ps >= pe) {
-      frame('return', LINE.empty, `An empty ${side} slice means this child is None.`, { why: 'An empty slice has no values, so this child is None.', preRange: [ps, pe], inRange: [is, ie] })
+      frame('return', LINE.empty, `An empty ${side} slice means this child is None.`, { why: `The ${side} slice has no values left, so the recursion stops here and this child is None.`, compare: { left: { label: 'Slice start', value: ps }, right: { label: 'Slice end', value: pe }, op: '>=', verdict: 'The slice is empty, so this branch stops.' }, preRange: [ps, pe], inRange: [is, ie] })
       return
     }
     const rootVal = pre[ps]
@@ -79,11 +79,11 @@ export function buildTrace(input) {
     else holder.root = node
     placed.push({ value: rootVal, parent: parent ? parent.value : null, side: parent ? side : 'root' })
     frame('update', LINE.create, `Create node ${rootVal}${parent ? ` as the ${side} child of ${parent.value}` : ' as the root'}.`,
-      { why: 'Creating the node links it to its parent before its two child slices are built.', preRange: [ps, pe], inRange: [is, ie], root: rootVal, mid })
+      { why: `Node ${rootVal} is created and linked before its left and right child slices are built, so each child has a parent to attach to.`, preRange: [ps, pe], inRange: [is, ie], root: rootVal, mid })
     build(ps + 1, ps + 1 + leftSize, is, mid, node, 'left')
     build(ps + 1 + leftSize, pe, mid + 1, ie, node, 'right')
     frame('return', LINE.ret, `Subtree rooted at ${rootVal} is complete. Return it to its parent.`,
-      { why: 'Both children are built, so this subtree is complete.', preRange: [ps, pe], inRange: [is, ie], root: rootVal, mid })
+      { why: `Both child slices of ${rootVal} are built, so the recursion backtracks: this subtree is complete and returns to its parent.`, preRange: [ps, pe], inRange: [is, ie], root: rootVal, mid })
   }
 
   frame('start', LINE.start, `Start with all ${pre.length} values. Preorder gives roots; inorder shows which values lie on each side.`,
