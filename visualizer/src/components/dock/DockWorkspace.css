@@ -777,3 +777,34 @@
   -webkit-mask-image: linear-gradient(to top, transparent 0%, black 90%);
   mask-image: linear-gradient(to top, transparent 0%, black 90%);
 }
+
+/* Spacing: the group divider is a real gutter tall enough to hold the handle, so the handle never sits
+   over the panel headers above and below it. */
+.local-dock-split.vertical.is-group > .local-dock-divider {
+  flex: 0 0 40px;
+  height: 40px;
+}
+
+.local-dock-group-controls {
+  width: 132px;
+  height: 36px;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 18px;
+  background: rgba(40, 35, 63, 0.95);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.local-dock-group-button,
+.local-dock-group-grip {
+  width: 40px;
+  height: 30px;
+  border-radius: 12px;
+}
+
+.local-dock-group-button + .local-dock-group-grip,
+.local-dock-group-grip + .local-dock-group-button {
+  border-left: 1px solid rgba(167, 139, 250, 0.3);
+}

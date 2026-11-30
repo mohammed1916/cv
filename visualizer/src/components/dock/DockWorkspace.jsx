@@ -694,11 +694,11 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
     });
   };
 
-  function renderNode(node) {
+  function renderNode(node, isRoot = false) {
     if (!node) return null;
 
     if (node.type === "split") {
-      const isGroup = groupSplit && node === tree;
+      const isGroup = groupSplit && isRoot;
       return (
         <Split
           key={node.key}
@@ -917,7 +917,7 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
     >
       <div className="local-dock-layout">
         {layout ? (
-          renderNode(layout)
+          renderNode(layout, true)
         ) : (
           <p className="local-dock-empty">
             All panels are collapsed. Restore one below.
