@@ -57,38 +57,73 @@ export function buildTrace(ops) {
     ...extra,
   })
 
-  push('init', 2, 'Both stacks start empty, so the queue is empty.')
+  push('init', 2, 'Both stacks start empty, so the queue is empty.', {
+    why: `We do this step and repeat it until every operation has run. Both stacks are empty, so the queue has no values and no front.`,
+  })
   ops.forEach((op, opIndex) => {
     const [name, value] = op
     const tag = { op: name === 'push' ? `push(${value})` : name, opIndex }
     if (name === 'push') {
       inbox.push(value)
       answers.push(null)
-      push('push', 4, `push(${value}): ${value} goes on top of the inbox.`, tag)
+      push('push', 4, `push(${value}): ${value} goes on top of the inbox.`, {
+        ...tag,
+        why: `push(${value}) adds ${value} at the back of the queue. New values wait in the inbox, which now holds ${inbox.length} value${inbox.length === 1 ? '' : 's'}, with ${value} on top.`,
+      })
     } else if (name === 'pop' || name === 'peek') {
       if (outbox.length === 0) {
-        push('transfer', 6, 'The outbox is empty, so move the inbox into it.', tag)
+        push('transfer', 6, 'The outbox is empty, so move the inbox into it.', {
+          ...tag,
+          why: `The outbox holds ${outbox.length} values, so the check "outbox is empty" is true. The front of the queue must be on top of the outbox, so the ${inbox.length} inbox values move across now.`,
+          compare: { left: { label: 'Outbox size', value: outbox.length }, right: { label: 'Empty size', value: 0 }, op: '=', verdict: 'Empty, so the inbox moves into the outbox.' },
+        })
         while (inbox.length > 0) {
           const moved = inbox.pop()
           outbox.push(moved)
-          push('transfer', 7, `Move ${moved} from the inbox top to the outbox top.`, { ...tag, moved })
+          const stops = inbox.length === 0
+          push('transfer', 7, `Move ${moved} from the inbox top to the outbox top.`, {
+            ...tag,
+            moved,
+            why: stops
+              ? `${moved} was the last value in the inbox, the oldest one. Moving it onto the outbox reverses the order, so it is now on top. The loop stops here because the inbox is empty.`
+              : `${moved} is the newest value still in the inbox. Moving it onto the outbox reverses the order, so it lands below the older values that cross later.`,
+            compare: { left: { label: 'Inbox size', value: inbox.length }, right: { label: 'Empty size', value: 0 }, op: stops ? '=' : '>', verdict: stops ? 'Empty, so the transfer loop stops.' : 'Not empty, so the loop moves the next value.' },
+          })
         }
       } else {
-        push('transfer', 6, 'The outbox still holds items, so leave it alone: the front is already on top.', tag)
+        push('transfer', 6, 'The outbox still holds items, so leave it alone: the front is already on top.', {
+          ...tag,
+          why: `The outbox still holds ${outbox.length} value${outbox.length === 1 ? '' : 's'}, and its top, ${outbox[outbox.length - 1]}, is the oldest value. Moving the inbox now would put newer values in front of it, so the transfer is skipped.`,
+          compare: { left: { label: 'Outbox size', value: outbox.length }, right: { label: 'Empty size', value: 0 }, op: '>', verdict: 'Not empty, so the transfer is skipped.' },
+        })
       }
       if (name === 'pop') {
         const answer = outbox.pop()
         answers.push(answer)
-        push('pop', 9, `pop(): removes ${answer}, the oldest value.`, { ...tag, answer })
+        push('pop', 9, `pop(): removes ${answer}, the oldest value.`, {
+          ...tag,
+          answer,
+          why: `pop removes the top of the outbox, which is ${answer}, the value that entered the queue first. ${outbox.length} value${outbox.length === 1 ? '' : 's'} remain in the outbox.`,
+        })
       } else {
         const answer = outbox[outbox.length - 1]
         answers.push(answer)
-        push('peek', 11, `peek(): reads ${answer} without removing it.`, { ...tag, answer })
+        push('peek', 11, `peek(): reads ${answer} without removing it.`, {
+          ...tag,
+          answer,
+          why: `peek reads the top of the outbox, ${answer}, the front of the queue. It does not change either stack, so the outbox still holds ${outbox.length} values.`,
+        })
       }
     } else {
       const answer = inbox.length === 0 && outbox.length === 0
       answers.push(answer)
-      push('empty', 13, `empty(): ${answer ? 'both stacks are empty, so true.' : 'at least one stack holds a value, so false.'}`, { ...tag, answer })
+      const held = inbox.length + outbox.length
+      push('empty', 13, `empty(): ${answer ? 'both stacks are empty, so true.' : 'at least one stack holds a value, so false.'}`, {
+        ...tag,
+        answer,
+        why: `empty checks both stacks. The inbox holds ${inbox.length} and the outbox holds ${outbox.length}, so the queue holds ${held} value${held === 1 ? '' : 's'}.`,
+        compare: { left: { label: 'Values held', value: held }, right: { label: 'Empty size', value: 0 }, op: held === 0 ? '=' : '>', verdict: held === 0 ? 'Nothing is held, so the queue is empty.' : 'Something is held, so the queue is not empty.' },
+      })
     }
   })
   return { input: ops, result: [...answers], frames }
