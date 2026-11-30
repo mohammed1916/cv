@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/missing-ranges.js';
@@ -18,6 +18,7 @@ const definition = {
     label: example.label,
     input: JSON.stringify({ nums: example.nums, lower: example.lower, upper: example.upper }),
   })),
+  intuition: 'We read each number in order and repeat until the list ends or a number passes upper.',
   complexity: 'Time is O(n) for n sorted numbers, plus the output size. Space is O(output) for the ranges.',
   question: 'Given a sorted list of distinct integers and a range [lower, upper], list the integers in the range that are absent from the list, grouped into maximal consecutive ranges.',
   approaches: [
@@ -26,7 +27,7 @@ const definition = {
 }
 
 function MissingRangesVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MissingRangesScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <MissingRangesScene run={run} step={step} />} />
 }
 
 export default withProblemStory(MissingRangesVisualizer, storyGuide);
