@@ -4,6 +4,8 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { onCall, onRequest, HttpsError } from 'firebase-functions/v2/https';
 import { defineSecret } from 'firebase-functions/params';
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { getAuth } from 'firebase-admin/auth';
+import { NVIDIA_CHAT_URL, sanitizeChatRequest, upstreamBody, quotaFor, globalKey, QUOTAS, GLOBAL_DAILY_LIMIT, TOKEN_BUDGET, estimateTokens, tokenPeriod } from './chatProxy.js';
 import { PLANS, priceFor, status, entitlementEnd, trialStart, refundable } from './policy.js';
 initializeApp();
 const db = getFirestore();
@@ -217,4 +219,86 @@ export const submitFeedback = onCall(options, async request => {
     createdAt: Date.now(),
   });
   return { ok: true };
+});
+
+// Streams a chat reply from NVIDIA to a signed-in Pro user. The key is the NVIDIA_API_KEY secret, read only here.
+const nvidiaKey = defineSecret('NVIDIA_API_KEY');
+const CHAT_ORIGINS = new Set(['https://teemtreat-visualizer.web.app', 'https://teemtreat-visualizer.firebaseapp.com', 'http://localhost:5173']);
+export const chatStream = onRequest({ ...options, secrets: [nvidiaKey], cors: false, timeoutSeconds: 120 }, async (req, res) => {
+  const origin = req.headers.origin;
+  if (origin && CHAT_ORIGINS.has(origin)) {
+    res.set('Access-Control-Allow-Origin', origin);
+    res.set('Vary', 'Origin');
+    res.set('Access-Control-Allow-Headers', 'Authorization, Content-Type');
+    res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only.' });
+  const token = String(req.headers.authorization || '').replace(/^Bearer /, '');
+  let user;
+  try {
+    user = await getAuth().verifyIdToken(token);
+  } catch {
+    return res.status(401).json({ error: 'Sign in with Google.' });
+  }
+  if (user.firebase?.sign_in_provider !== 'google.com' || user.email_verified !== true) return res.status(403).json({ error: 'Sign in with a verified Google account.' });
+  // Free accounts: 3 chats a UTC day. AI add-on (aiExpiresAt in the account): a monthly token budget.
+  const now = Date.now();
+  const account = (await db.doc(`accounts/${user.uid}`).get()).data();
+  const tier = complimentary({ auth: { token: user } }) || Number(account?.aiExpiresAt || 0) > now ? 'ai' : 'free';
+  let clean;
+  try {
+    clean = sanitizeChatRequest(req.body);
+  } catch (error) {
+    return res.status(400).json({ error: error.message });
+  }
+  const estimate = estimateTokens(clean);
+  const period = tokenPeriod(tier, user.uid, now);
+  const sharedKey = globalKey(now);
+  // Reserve the usage and check both limits in one transaction, so concurrent requests cannot overshoot.
+  const usage = await db.runTransaction(async tx => {
+    const mineRef = db.doc(`chatUsage/${tier === 'ai' ? period.key : quotaFor(tier, user.uid, now).key}`), sharedRef = db.doc(`chatUsage/${sharedKey}`);
+    const [mine, shared] = await Promise.all([tx.get(mineRef), tx.get(sharedRef)]);
+    const sharedUsed = shared.data()?.count ?? 0;
+    if (sharedUsed >= GLOBAL_DAILY_LIMIT) return { allowed: false, reason: 'busy', sharedUsed };
+    if (tier === 'ai') {
+      const used = mine.data()?.tokens ?? 0;
+      if (used + estimate > TOKEN_BUDGET.ai.tokens) return { allowed: false, reason: 'tokens', used };
+      tx.set(mineRef, { tokens: used + estimate, updatedAt: now }, { merge: true });
+      tx.set(sharedRef, { count: sharedUsed + 1, updatedAt: now }, { merge: true });
+      return { allowed: true, used: used + estimate };
+    }
+    const quota = quotaFor(tier, user.uid, now);
+    const count = mine.data()?.count ?? 0;
+    if (count >= quota.limit) return { allowed: false, reason: 'chats', used: count };
+    tx.set(mineRef, { count: count + 1, updatedAt: now }, { merge: true });
+    tx.set(sharedRef, { count: sharedUsed + 1, updatedAt: now }, { merge: true });
+    return { allowed: true, used: count + 1 };
+  });
+  if (!usage.allowed) {
+    const message = usage.reason === 'busy' ? 'Chat is busy today. Try again tomorrow.'
+      : usage.reason === 'tokens' ? 'You have used this month\'s chat tokens. The budget resets next month.'
+      : `You have used your ${QUOTAS.free.limit} free chats for today. They reset at midnight UTC.`;
+    return res.status(429).json({ error: message, tier });
+  }
+  const upstream = await fetch(NVIDIA_CHAT_URL, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${nvidiaKey.value()}`, 'Content-Type': 'application/json', Accept: clean.stream ? 'text/event-stream' : 'application/json' },
+    body: JSON.stringify(upstreamBody(clean)),
+  });
+  if (!upstream.ok) return res.status(502).json({ error: `Chat provider returned ${upstream.status}.` });
+  res.status(200);
+  res.set('Content-Type', clean.stream ? 'text/event-stream' : 'application/json');
+  res.set('X-Chat-Tier', tier);
+  if (tier === 'ai') {
+    const left = Math.max(0, TOKEN_BUDGET.ai.tokens - usage.used);
+    res.set('X-Chat-Tokens-Used', String(usage.used));
+    res.set('X-Chat-Tokens-Budget', String(TOKEN_BUDGET.ai.tokens));
+    res.set('X-Chat-Percent-Left', String(Math.floor((left / TOKEN_BUDGET.ai.tokens) * 100)));
+  } else {
+    res.set('X-Chat-Remaining', String(Math.max(0, QUOTAS.free.limit - usage.used)));
+  }
+  res.set('Access-Control-Expose-Headers', 'X-Chat-Tier, X-Chat-Remaining, X-Chat-Tokens-Used, X-Chat-Tokens-Budget, X-Chat-Percent-Left');
+  for await (const chunk of upstream.body) res.write(chunk);
+  res.end();
 });
