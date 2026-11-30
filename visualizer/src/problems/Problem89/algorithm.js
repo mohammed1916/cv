@@ -20,11 +20,19 @@ export function buildTrace(n) {
   const result = [0]
   const frames = []
   let bit = -1
+  const whyFor = {
+    2: 'Gray code starts from the single code 0, which is already valid.',
+    3: 'Each new bit doubles the list by reflecting the existing codes.',
+    5: 'Setting the new bit on a mirrored code keeps it one bit away from its source.',
+    6: 'Every round is finished, so the list holds all codes in Gray order.',
+  }
   const push = (phase, activeLine, message, extra = {}) => frames.push({
     phase, activeLine, message, n, bit,
     result: [...result],
     added: null,
     source: null,
+    why: whyFor[activeLine],
+    compare: null,
     ...extra,
   })
 

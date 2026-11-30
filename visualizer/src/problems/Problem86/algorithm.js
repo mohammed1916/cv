@@ -41,10 +41,22 @@ export function buildTrace({ list, x }) {
   let merged = null
   const frames = []
 
+  const WHY = {
+    init: 'Two empty chains collect the nodes, so no link needs to be rewired while scanning.',
+    scan: 'Each node is compared with x once, which decides the chain it joins.',
+    append_less: 'Nodes below x go to the less chain, keeping their original order.',
+    append_ge: 'Nodes at least x go to the ≥ chain, keeping their original order.',
+    join: 'Ending the ≥ chain prevents stale links, then the two chains are joined.',
+    done: 'The joined chain now holds every node in the required order.',
+  }
   const push = (phase, activeLine, message, currId = null) => frames.push({
     phase,
     activeLine,
     message,
+    why: WHY[phase],
+    compare: phase === 'scan' && currId !== null
+      ? { left: { label: 'Node value', value: nodes[currId].val }, right: { label: 'x', value: x }, op: '<', verdict: nodes[currId].val < x ? 'Smaller, so it goes to the less chain.' : 'Not smaller, so it goes to the ≥ chain.' }
+      : null,
     currId,
     x,
     original: nodes.map(node => ({ id: node.id, val: node.val, side: sideOf.get(node.id) ?? 'pending' })),
