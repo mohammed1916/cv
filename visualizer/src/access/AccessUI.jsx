@@ -184,10 +184,11 @@ export function Plans({ access, reason }) {
           <li>{PLAN_CHECK}All Basics and Easy visualizers, after Google sign-in</li>
           <li>{PLAN_CHECK}{FREE_MEDIUM.size} selected Medium problems</li>
           <li>{PLAN_CHECK}Guided tour in Help &amp; tutorial</li>
-          <li>{PLAN_CHECK}AI assistant: 3 chats a day</li>
+          <li>{PLAN_CHECK}AI assistant on the hosted model: 3 chats a day</li>
+          <li>{PLAN_CHECK}AI assistant with your own Ollama Local, Ollama Cloud or Gemini key</li>
           <li className="plan-unavailable">{PLAN_CROSS}Code playground (Pro only)</li>
           <li className="plan-unavailable">{PLAN_CROSS}About {FREE_PROBLEM_COUNTS.pro.toLocaleString('en-US')} more visualizers, including the rest of Medium and all Hard problems (Pro only)</li>
-          <li className="plan-unavailable">{PLAN_CROSS}AI assistant with a monthly chat and token budget (Pro only)</li>
+          <li className="plan-unavailable">{PLAN_CROSS}Kimi K3.1 Pro assistant with its monthly chat and token budget (Pro only)</li>
         </ul>
         <small>{BETA_FREE_ACCESS ? "Beta also includes every Pro feature below, for everyone." : "Pro includes full playground access."}</small>
       </section>
@@ -206,7 +207,13 @@ export function Plans({ access, reason }) {
           {BETA_FREE_ACCESS && <span className="plans-price-beta">Free during beta</span>}
         </div>
         {!BETA_FREE_ACCESS && cycle === 'annual' && <p className="plans-saving">Save {formatPrice(12 * PRICES[currency].monthly - PRICES[currency].annual, currency)} a year</p>}
-        <ul className="plan-checks"><li>{PLAN_CHECK}Unlimited code playground time</li><li>{PLAN_CHECK}Pro-only visualizers, when they are added</li><li>{PLAN_CHECK}New visualizers included during beta</li></ul>
+        <ul className="plan-checks">
+          <li>{PLAN_CHECK}Everything in Free</li>
+          <li>{PLAN_CHECK}Unlimited code playground time</li>
+          <li>{PLAN_CHECK}All {FREE_PROBLEM_COUNTS.total.toLocaleString('en-US')} visualizers, including {FREE_PROBLEM_COUNTS.pro.toLocaleString('en-US')} Pro-only problems</li>
+          <li>{PLAN_CHECK}Kimi K3.1 Pro assistant on every problem: 80 chats and 640,000 tokens a month</li>
+          <li>{PLAN_CHECK}New visualizers included during beta</li>
+        </ul>
         {BETA_FREE_ACCESS ? <p role="status"><strong>Beta stage: no payment required.</strong> Sign in for free access to every Pro problem during beta. Free problems and the code playground remain open without sign-in.</p> : <p>Try Pro free for 3 days. No card required and no automatic charge.</p>}
         {access.account?.trialActive && access.pro && <p role="status">Free trial active until {new Date(access.account.trialEndsAt).toLocaleString()}.</p>}
         {!BETA_FREE_ACCESS && (!access.user || access.account?.trialAvailable) && <button className="access-primary" disabled={pending || access.busy || !backendEnabled} onClick={access.startTrial}>
