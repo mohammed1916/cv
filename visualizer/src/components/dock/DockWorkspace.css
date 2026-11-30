@@ -734,7 +734,8 @@
 }
 
 .local-dock-group-grip {
-  cursor: grab;
+  cursor: row-resize;
+  touch-action: none;
 }
 
 .local-dock-group-button:hover {

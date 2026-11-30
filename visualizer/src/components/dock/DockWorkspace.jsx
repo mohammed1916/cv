@@ -132,9 +132,10 @@ function Split({ node, children, resize, group = false, onPreset, animating = fa
         }}
       >
         {group && (
-          <div className="local-dock-group-controls" onPointerDown={(event) => event.stopPropagation()}>
+          <div className="local-dock-group-controls">
             <button type="button" className="local-dock-group-button" aria-label="Expand the lower group"
-              title="Expand the lower group: Algorithm state and Solution code" onClick={() => onPreset(0.15)}>
+              title="Expand the lower group: Algorithm state and Solution code" onClick={() => onPreset(0.15)}
+              onPointerDown={(event) => event.stopPropagation()}>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 10l4-4 4 4" /></svg>
             </button>
             <span className="local-dock-group-grip" aria-hidden="true" title="Double-click to restore the balanced 35:65 layout"
@@ -142,7 +143,8 @@ function Split({ node, children, resize, group = false, onPreset, animating = fa
               <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.2" /><circle cx="11" cy="5" r="1.2" /><circle cx="5" cy="8" r="1.2" /><circle cx="11" cy="8" r="1.2" /><circle cx="5" cy="11" r="1.2" /><circle cx="11" cy="11" r="1.2" /></svg>
             </span>
             <button type="button" className="local-dock-group-button" aria-label="Expand the upper group"
-              title="Expand the upper group: Problem and Input & examples" onClick={() => onPreset(0.85)}>
+              title="Expand the upper group: Problem and Input & examples" onClick={() => onPreset(0.85)}
+              onPointerDown={(event) => event.stopPropagation()}>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
             </button>
           </div>
