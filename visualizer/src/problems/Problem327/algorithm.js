@@ -91,14 +91,17 @@ export function buildTrace({ nums, lower, upper }) {
   for (const value of nums) s.push(s[s.length - 1] + value)
   let count = 0
   let pairs = 0
-  const push = fields => frames.push({ lo: null, hi: null, mid: null, i: null, k: null, j: null, pairs, count, s: [...s], ...fields })
+  const push = fields => frames.push({ lo: null, hi: null, mid: null, i: null, k: null, j: null, pairs, count, s: [...s], why: null, compare: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `Prefix sums: ${s.join(', ')}.` })
+  push({ phase: 'init', activeLine: 2,
+    why: `We do this step and repeat it until every segment of prefix sums is split down to single values and counted. First we list the prefix sums, because each range sum is a difference of two of them.`,
+    message: `Prefix sums: ${s.join(', ')}.` })
 
   function countSorted(lo, hi) {
     if (hi - lo <= 1) return 0
     const mid = Math.floor((lo + hi) / 2)
     push({ phase: 'split', lo, hi, mid, activeLine: 6,
+      why: `Split S[${lo}:${hi}] at mid ${mid}. Both halves must be counted and sorted before their cross pairs can be counted.`,
       message: `Split S[${lo}:${hi}] at mid ${mid}: sort the left half, then the right half.` })
     let total = countSorted(lo, mid) + countSorted(mid, hi)
     let k = mid
@@ -110,7 +113,10 @@ export function buildTrace({ nums, lower, upper }) {
       total += added
       count += added
       pairs = added
+      const stopped = j < hi
       push({ phase: 'count', lo, hi, mid, i, k, j, activeLine: 12,
+        why: `For left prefix S[${i}] = ${s[i]}, the right prefixes that work have S[b] - ${s[i]} between ${lower} and ${upper}. The pointers move past the values that are too small or too large, leaving S[${k}:${j}].`,
+        compare: stopped ? { left: { label: `S[${j}] - S[${i}]`, value: s[j] - s[i] }, right: { label: 'Upper', value: upper }, op: '>', verdict: 'Above the upper bound, so this and every larger right prefix is out.' } : null,
         message: added > 0
           ? `Left prefix S[${i}] = ${s[i]}: right prefixes S[${k}:${j}] give ${added} range sum(s) in [${lower}, ${upper}].`
           : `Left prefix S[${i}] = ${s[i]}: no right prefix gives a range sum in [${lower}, ${upper}].` })
@@ -124,11 +130,15 @@ export function buildTrace({ nums, lower, upper }) {
       else merged.push(s[b++])
     }
     for (let p = lo; p < hi; p++) s[p] = merged[p - lo]
-    push({ phase: 'merge', lo, hi, mid, activeLine: 13, message: `Merged S[${lo}:${hi}] into sorted order: ${merged.join(', ')}.` })
+    push({ phase: 'merge', lo, hi, mid, activeLine: 13,
+      why: `Both halves of S[${lo}:${hi}] are sorted now. Merging them gives one sorted run, which the parent level needs for its own counting.`,
+      message: `Merged S[${lo}:${hi}] into sorted order: ${merged.join(', ')}.` })
     return total
   }
 
   const result = countSorted(0, s.length)
-  push({ phase: 'done', activeLine: 14, message: `There are ${result} range sums in [${lower}, ${upper}].` })
+  push({ phase: 'done', activeLine: 14,
+    why: `The loop stops here because every split has been counted and merged. The total of ${result} is the number of range sums inside [${lower}, ${upper}].`,
+    message: `There are ${result} range sums in [${lower}, ${upper}].` })
   return { input: { nums: [...nums], lower, upper }, result, frames }
 }
