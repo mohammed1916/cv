@@ -194,14 +194,20 @@ export function buildTrace(s) {
     14: L('return total'),
   }
   const phaseFor = { 6: 'init', 8: 'value', 9: 'next', 10: 'check', 11: 'subtract', 13: 'add', 14: 'done' }
-  const whyFor = {
-    init: 'The total starts at zero before any symbol is read.',
-    value: 'Each symbol is read as its value, left to right.',
-    next: 'Looking one symbol ahead decides whether this symbol is subtracted.',
-    check: 'A symbol smaller than the one after it is a subtractive pair, such as IV.',
-    subtract: 'The smaller symbol before a larger one is subtracted from the total.',
-    add: 'Otherwise the symbol is added to the total.',
-    done: 'After the last symbol, the total is the answer.',
+  // One sentence per step, built from that step's own index, symbols, values and decision.
+  const whyFor = (step, phase) => {
+    const { index, currChar, currVal, nextVal, res } = step
+    if (phase === 'init') return s ? 'The total starts at zero before any symbol is read.' : 'The string is empty, so there is nothing to add and the total stays zero.'
+    if (phase === 'value') return `Position ${index} holds ${currChar}, which is worth ${currVal}.`
+    if (phase === 'next') return nextVal > 0
+      ? `The symbol after position ${index} is ${s[index + 1]}, worth ${nextVal}, so it decides the next step.`
+      : `Position ${index} is the last symbol, so the look-ahead value is 0.`
+    if (phase === 'check') return currVal < nextVal
+      ? `${currChar} (${currVal}) is smaller than the next value ${nextVal}, so it is a subtractive pair.`
+      : `${currChar} (${currVal}) is not smaller than the next value ${nextVal}, so it is added.`
+    if (phase === 'subtract') return `${currChar} (${currVal}) is subtracted, moving the total from ${res + currVal} to ${res}.`
+    if (phase === 'add') return `${currChar} (${currVal}) is added, moving the total from ${res - currVal} to ${res}.`
+    return `Every symbol is read, so the total ${res} is the answer.`
   }
   const terms = []
   const frames = generateSteps(s).map(step => {
@@ -212,7 +218,7 @@ export function buildTrace(s) {
     const compare = step.operation === 'check'
       ? { left: { label: 'Value', value: step.currVal }, right: { label: 'Next value', value: step.nextVal }, op: step.currVal < step.nextVal ? '<' : '>=', verdict: step.currVal < step.nextVal ? 'Smaller, so subtract it.' : 'Not smaller, so add it.' }
       : null
-    return { ...step, phase, why: whyFor[phase], compare, activeLine: lineFor[step.activeLine], explanation: step.message, terms: [...terms] }
+    return { ...step, phase, why: whyFor(step, phase), compare, activeLine: lineFor[step.activeLine], explanation: step.message, terms: [...terms] }
   })
   return { input: s, result: frames[frames.length - 1].res, frames }
 }

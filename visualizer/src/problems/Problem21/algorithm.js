@@ -59,42 +59,42 @@ export function buildTrace({ list1, list2 }) {
   })
   const head = (values, index) => index < values.length ? values[index] : null
 
-  push({ phase: 'init', activeLine: 2, message: 'Create the dummy node and set tail to it. Both heads start at the first node of their list.', why: 'A dummy node gives the merged chain a fixed starting point, so the first attach needs no special case.' })
+  push({ phase: 'init', activeLine: 2, message: 'Create the dummy node and set tail to it. Both heads start at the first node of their list.', why: `The lists have ${list1.length} and ${list2.length} nodes, so the dummy node gives both a shared starting point.` })
   while (l1 < list1.length && l2 < list2.length) {
-    push({ phase: 'while_check', activeLine: 3, message: 'Both heads are real nodes, so the loop body runs.', why: 'The merge needs a head from each list to compare, so the loop runs only while both exist.' })
+    push({ phase: 'while_check', activeLine: 3, message: 'Both heads are real nodes, so the loop body runs.', why: `list1 is at index ${l1} and list2 is at index ${l2}, so both heads exist to compare.` })
     const a = list1[l1]
     const b = list2[l2]
     push({ phase: 'compare', activeLine: 4, message: `Compare list1 head ${a} with list2 head ${b}: ${a < b ? `${a} < ${b}, so take list1.` : `${a} >= ${b}, so take list2.`}`,
-      why: 'The smaller head must come next in the merged order, so the two current values are compared.',
+      why: `Comparing ${a} from list1 with ${b} from list2 decides which node joins the merged chain next.`,
       compare: { left: { label: 'List1 head', value: a }, right: { label: 'List2 head', value: b }, op: a < b ? '<' : '>=', verdict: a < b ? 'Take the list1 node.' : 'Take the list2 node.' } })
     if (a < b) {
       merged.push({ from: 'l1', idx: l1, val: a })
-      push({ phase: 'append_l1', activeLine: 5, message: `tail.next = list1 node ${a}.`, why: 'The smaller head is the next node of the merged list, so it is attached to the tail.' })
+      push({ phase: 'append_l1', activeLine: 5, message: `tail.next = list1 node ${a}.`, why: `${a} is smaller than ${b}, so the list1 node ${a} is the next merged value.` })
       l1 += 1
-      push({ phase: 'advance_l1', activeLine: 5, message: `list1 moves to ${head(list1, l1) ?? 'null'}.`, why: 'The attached node is removed from the front of list1, so the next list1 node becomes its head.' })
+      push({ phase: 'advance_l1', activeLine: 5, message: `list1 moves to ${head(list1, l1) ?? 'null'}.`, why: `list1 index ${l1} now holds ${head(list1, l1) ?? 'no node'}, the next candidate from list1.` })
     } else {
       merged.push({ from: 'l2', idx: l2, val: b })
-      push({ phase: 'append_l2', activeLine: 7, message: `tail.next = list2 node ${b}.`, why: 'list2 holds the smaller or equal head, so that node is attached to the tail.' })
+      push({ phase: 'append_l2', activeLine: 7, message: `tail.next = list2 node ${b}.`, why: `${b} is at most ${a}, so the list2 node ${b} is the next merged value.` })
       l2 += 1
-      push({ phase: 'advance_l2', activeLine: 7, message: `list2 moves to ${head(list2, l2) ?? 'null'}.`, why: 'The attached node is removed from the front of list2, so the next list2 node becomes its head.' })
+      push({ phase: 'advance_l2', activeLine: 7, message: `list2 moves to ${head(list2, l2) ?? 'null'}.`, why: `list2 index ${l2} now holds ${head(list2, l2) ?? 'no node'}, the next candidate from list2.` })
     }
-    push({ phase: 'advance_tail', activeLine: 8, message: `tail moves onto ${merged.at(-1).val}.`, why: 'The tail must point at the last attached node so the next attach extends the chain.' })
+    push({ phase: 'advance_tail', activeLine: 8, message: `tail moves onto ${merged.at(-1).val}.`, why: `The tail moves to ${merged.at(-1).val}, so the next attach extends the chain from there.` })
   }
-  push({ phase: 'while_end', activeLine: 3, message: `${l1 >= list1.length ? 'list1' : 'list2'} is empty, so the loop stops.`, why: 'Once one list is empty, every remaining node comes from the other list in sorted order.' })
+  push({ phase: 'while_end', activeLine: 3, message: `${l1 >= list1.length ? 'list1' : 'list2'} is empty, so the loop stops.`, why: `${l1 >= list1.length ? 'list1' : 'list2'} has no nodes left, so every remaining value comes from the other list.` })
 
   if (l1 < list1.length) {
     const rest = list1.slice(l1).map((val, offset) => ({ from: 'l1', idx: l1 + offset, val }))
     merged.push(...rest)
     l1 = list1.length
-    push({ phase: 'attach_l1', activeLine: 9, attached: rest, message: `list1 still has ${rest.length} sorted node${rest.length === 1 ? '' : 's'}. Attach them as one block.`, why: 'Those nodes are already in order and all at least as large as the merged tail, so they attach without comparisons.' })
+    push({ phase: 'attach_l1', activeLine: 9, attached: rest, message: `list1 still has ${rest.length} sorted node${rest.length === 1 ? '' : 's'}. Attach them as one block.`, why: `The ${rest.length} remaining list1 values start at ${rest[0].val} and are already sorted, so no comparisons are needed.` })
   } else {
     const rest = list2.slice(l2).map((val, offset) => ({ from: 'l2', idx: l2 + offset, val }))
     merged.push(...rest)
     l2 = list2.length
-    push({ phase: 'attach_l2', activeLine: 10, attached: rest, message: rest.length ? `list1 is empty. Attach the ${rest.length} remaining list2 node${rest.length === 1 ? '' : 's'}.` : 'list1 and list2 are both empty. tail.next is null.', why: 'With list1 empty, the leftover list2 nodes are already sorted and simply follow the merged chain.' })
+    push({ phase: 'attach_l2', activeLine: 10, attached: rest, message: rest.length ? `list1 is empty. Attach the ${rest.length} remaining list2 node${rest.length === 1 ? '' : 's'}.` : 'list1 and list2 are both empty. tail.next is null.', why: rest.length ? `list1 is empty, so the ${rest.length} remaining list2 values, starting at ${rest[0].val}, follow in order.` : 'list1 and list2 are both empty, so nothing else needs to be attached.' })
   }
   const result = merged.map(entry => entry.val)
-  push({ phase: 'done', activeLine: 11, message: `Return dummy.next: ${result.length ? `[${result.join(', ')}]` : 'an empty list'}.`, why: 'The dummy node is skipped, so the returned head is the first real node of the merged list.' })
+  push({ phase: 'done', activeLine: 11, message: `Return dummy.next: ${result.length ? `[${result.join(', ')}]` : 'an empty list'}.`, why: `The merged values are ${result.length ? result.join(', ') : 'none'}; the dummy node is skipped in the answer.` })
   return { input: { list1, list2 }, result, frames }
 }
 

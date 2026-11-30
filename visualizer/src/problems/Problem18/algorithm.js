@@ -57,45 +57,45 @@ export function buildTrace({ nums, target }) {
 
   for (let i = 0; i <= n - 4; i++) {
     if (i > 0 && sorted[i] === sorted[i - 1]) {
-      snapshot({ phase: 'skip_i', activeLine: 5, i, why: 'Reusing the same first value would repeat quadruplets already found.', message: `nums[${i}] = ${sorted[i]} equals nums[${i - 1}], so this first value is skipped.` })
+      snapshot({ phase: 'skip_i', activeLine: 5, i, why: `Value ${sorted[i]} repeats the previous first value, so its quadruplets were already found.`, message: `nums[${i}] = ${sorted[i]} equals nums[${i - 1}], so this first value is skipped.` })
       continue
     }
-    snapshot({ phase: 'fix_i', activeLine: 4, i, why: 'Each distinct first value is tried once as the first member of a quadruplet.', message: `Fix i = ${i} (value ${sorted[i]}).` })
+    snapshot({ phase: 'fix_i', activeLine: 4, i, why: `Value ${sorted[i]} at i = ${i} is new, so every quadruplet starting with it is searched.`, message: `Fix i = ${i} (value ${sorted[i]}).` })
 
     for (let j = i + 1; j <= n - 3; j++) {
       if (j > i + 1 && sorted[j] === sorted[j - 1]) {
-        snapshot({ phase: 'skip_j', activeLine: 7, i, j, why: 'Reusing the same second value under this first value would repeat quadruplets.', message: `nums[${j}] = ${sorted[j]} equals nums[${j - 1}], so this second value is skipped.` })
+        snapshot({ phase: 'skip_j', activeLine: 7, i, j, why: `Second value ${sorted[j]} repeats under i = ${i}, so its quadruplets were already covered.`, message: `nums[${j}] = ${sorted[j]} equals nums[${j - 1}], so this second value is skipped.` })
         continue
       }
       let l = j + 1
       let r = n - 1
-      snapshot({ phase: 'fix_j', activeLine: 8, i, j, l, r, why: 'The remaining two values are found with pointers at both ends of the rest of the array.', message: `Fix j = ${j} (value ${sorted[j]}). Set l = ${l} and r = ${r}.` })
+      snapshot({ phase: 'fix_j', activeLine: 8, i, j, l, r, why: `With i = ${i} and j = ${j} fixed, pointers l = ${l} and r = ${r} close the remaining pair.`, message: `Fix j = ${j} (value ${sorted[j]}). Set l = ${l} and r = ${r}.` })
 
       while (l < r) {
         const s = sorted[i] + sorted[j] + sorted[l] + sorted[r]
-        snapshot({ phase: 'calc', activeLine: 10, i, j, l, r, sum: s, why: 'The four chosen values are added and the sum is compared with the target.', compare: { left: { label: 'Sum', value: s }, right: { label: 'Target', value: target }, op: s === target ? '=' : s < target ? '<' : '>', verdict: s === target ? 'Equal, so this is a match.' : s < target ? 'Too small, so l moves right.' : 'Too large, so r moves left.' }, message: `${sorted[i]} + ${sorted[j]} + ${sorted[l]} + ${sorted[r]} = ${s}, target ${target}.` })
+        snapshot({ phase: 'calc', activeLine: 10, i, j, l, r, sum: s, why: `The sum ${s} of these four values is compared with target ${target}.`, compare: { left: { label: 'Sum', value: s }, right: { label: 'Target', value: target }, op: s === target ? '=' : s < target ? '<' : '>', verdict: s === target ? 'Equal, so this is a match.' : s < target ? 'Too small, so l moves right.' : 'Too large, so r moves left.' }, message: `${sorted[i]} + ${sorted[j]} + ${sorted[l]} + ${sorted[r]} = ${s}, target ${target}.` })
 
         if (s === target) {
           result.push([sorted[i], sorted[j], sorted[l], sorted[r]])
-          snapshot({ phase: 'found', activeLine: 12, i, j, l, r, sum: s, why: 'A sum equal to the target is a valid quadruplet, so it is recorded.', compare: { left: { label: 'Sum', value: s }, right: { label: 'Target', value: target }, op: '=', verdict: 'Match, so record it.' }, message: `Sum is ${target}: quadruplet [${sorted[i]}, ${sorted[j]}, ${sorted[l]}, ${sorted[r]}] recorded. Total ${result.length}.` })
+          snapshot({ phase: 'found', activeLine: 12, i, j, l, r, sum: s, why: `Sum ${s} equals ${target}, so [${sorted[i]}, ${sorted[j]}, ${sorted[l]}, ${sorted[r]}] is recorded.`, compare: { left: { label: 'Sum', value: s }, right: { label: 'Target', value: target }, op: '=', verdict: 'Match, so record it.' }, message: `Sum is ${target}: quadruplet [${sorted[i]}, ${sorted[j]}, ${sorted[l]}, ${sorted[r]}] recorded. Total ${result.length}.` })
           l++
-          snapshot({ phase: 'move_l', activeLine: 13, i, j, l, r, sum: s, why: 'Moving l past the match lets the search find other quadruplets without reusing this one.', message: `Move l right to ${l} so the same quadruplet is not used again.` })
+          snapshot({ phase: 'move_l', activeLine: 13, i, j, l, r, sum: s, why: `After the match, l moves from ${l - 1} to ${l} so this quadruplet is not reused.`, message: `Move l right to ${l} so the same quadruplet is not used again.` })
           while (l < r && sorted[l] === sorted[l - 1]) {
             l++
-            snapshot({ phase: 'skip_l', activeLine: 14, i, j, l, r, sum: s, why: 'A value equal to the one just used at l would repeat a quadruplet, so l skips it.', message: `nums[${l - 1}] equals the value just used, so l moves on to ${l}.` })
+            snapshot({ phase: 'skip_l', activeLine: 14, i, j, l, r, sum: s, why: `Value ${sorted[l - 1]} repeats, so l skips to ${l} to avoid a duplicate quadruplet.`, message: `nums[${l - 1}] equals the value just used, so l moves on to ${l}.` })
           }
         } else if (s < target) {
           l++
-          snapshot({ phase: 'move_l', activeLine: 15, i, j, l, r, sum: s, why: 'The sum is too small, so a larger value is needed from the left.', compare: { left: { label: 'Sum', value: s }, right: { label: 'Target', value: target }, op: '<', verdict: 'Too small, so move l right.' }, message: `Sum ${s} is below ${target}: move l right to ${l} for a larger value.` })
+          snapshot({ phase: 'move_l', activeLine: 15, i, j, l, r, sum: s, why: `Sum ${s} is below ${target}, so l moves from ${l - 1} to ${l} for a larger value.`, compare: { left: { label: 'Sum', value: s }, right: { label: 'Target', value: target }, op: '<', verdict: 'Too small, so move l right.' }, message: `Sum ${s} is below ${target}: move l right to ${l} for a larger value.` })
         } else {
           r--
-          snapshot({ phase: 'move_r', activeLine: 16, i, j, l, r, sum: s, why: 'The sum is too large, so a smaller value is needed from the right.', compare: { left: { label: 'Sum', value: s }, right: { label: 'Target', value: target }, op: '>', verdict: 'Too large, so move r left.' }, message: `Sum ${s} is above ${target}: move r left to ${r} for a smaller value.` })
+          snapshot({ phase: 'move_r', activeLine: 16, i, j, l, r, sum: s, why: `Sum ${s} is above ${target}, so r moves from ${r + 1} to ${r} for a smaller value.`, compare: { left: { label: 'Sum', value: s }, right: { label: 'Target', value: target }, op: '>', verdict: 'Too large, so move r left.' }, message: `Sum ${s} is above ${target}: move r left to ${r} for a smaller value.` })
         }
       }
     }
   }
 
-  snapshot({ phase: 'done', activeLine: 17, why: 'All pairs of first and second values have been checked, so the collected list is complete.', message: `Done: ${result.length} distinct quadruplet(s).` })
+  snapshot({ phase: 'done', activeLine: 17, why: `All i and j pairs are checked; ${result.length} distinct quadruplet(s) were found.`, message: `Done: ${result.length} distinct quadruplet(s).` })
   return { input: { nums, target }, result: result.map(quad => [...quad]), frames }
 }
 

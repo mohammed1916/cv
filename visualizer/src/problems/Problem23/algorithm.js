@@ -110,7 +110,7 @@ export function buildTrace(lists) {
   lists.forEach((list, index) => {
     if (list.length === 0) {
       push({
-        phase: 'seed', activeLine: 4, why: 'An empty list has no head to offer, so it is skipped.',
+        phase: 'seed', activeLine: 4, why: `List ${index} has no values, so there is no head to offer and it is skipped.`,
         compare: { left: { label: `Length of list ${index}`, value: 0 }, right: { label: 'Empty', value: 0 }, op: '=', verdict: 'Empty, so it adds nothing.' },
         message: `List ${index} is empty, so it adds nothing to the heap.`,
       })
@@ -119,7 +119,7 @@ export function buildTrace(lists) {
     const entry = { val: list[0], list: index, pos: 0 }
     heapPush(heap, entry)
     push({
-      phase: 'seed', activeLine: 4, pushed: entry, why: 'Each non-empty list offers its first value, so the heap can choose the smallest.',
+      phase: 'seed', activeLine: 4, pushed: entry, why: `List ${index} offers its first value ${list[0]}, so the heap can compare it with the other heads.`,
       compare: { left: { label: `Length of list ${index}`, value: list.length }, right: { label: 'Empty', value: 0 }, op: '>', verdict: 'Has values, so its head joins the heap.' },
       message: `List ${index} contributes its head ${list[0]} to the heap.`,
     })
@@ -129,27 +129,27 @@ export function buildTrace(lists) {
   while (heap.length > 0) {
     const top = heapPop(heap)
     taken[top.list] = top.pos + 1
-    push({ phase: 'pop', activeLine: 7, popped: top, why: 'The smallest head across all lists is the next value in sorted order.', message: `Pop ${top.val} from list ${top.list}, the smallest head.` })
+    push({ phase: 'pop', activeLine: 7, popped: top, why: `${top.val} from list ${top.list} is the smallest head in the heap, so it is the next value in sorted order.`, message: `Pop ${top.val} from list ${top.list}, the smallest head.` })
     merged.push(top.val)
-    push({ phase: 'append', activeLine: 8, popped: top, why: 'The popped node is the next node of the merged output, so it is linked after the tail.', message: `Link ${top.val} after the tail. The output now has ${merged.length} node${merged.length === 1 ? '' : 's'}.` })
+    push({ phase: 'append', activeLine: 8, popped: top, why: `${top.val} is the next value of the merged output, so it is linked after the current tail.`, message: `Link ${top.val} after the tail. The output now has ${merged.length} node${merged.length === 1 ? '' : 's'}.` })
     if (top.pos + 1 < lists[top.list].length) {
       const entry = { val: lists[top.list][top.pos + 1], list: top.list, pos: top.pos + 1 }
       heapPush(heap, entry)
       push({
-        phase: 'push_next', activeLine: 9, popped: top, pushed: entry, why: 'The list it came from still has a value, and that value may be the next smallest.',
+        phase: 'push_next', activeLine: 9, popped: top, pushed: entry, why: `List ${top.list} still has ${lists[top.list].length - top.pos - 1} value${lists[top.list].length - top.pos - 1 === 1 ? '' : 's'} after ${top.val}, so ${entry.val} becomes its new head.`,
         compare: { left: { label: 'Next index', value: top.pos + 1 }, right: { label: `Length of list ${top.list}`, value: lists[top.list].length }, op: '<', verdict: 'Still has values, so push the next one.' },
         message: `List ${top.list} has more values, so push its next value ${entry.val}.`,
       })
     } else {
       push({
-        phase: 'list_end', activeLine: 9, popped: top, why: 'The list is used up, so no value from it can enter the heap.',
+        phase: 'list_end', activeLine: 9, popped: top, why: `${top.val} was the last value of list ${top.list}, so that list has no new head to add.`,
         compare: { left: { label: 'Next index', value: top.pos + 1 }, right: { label: `Length of list ${top.list}`, value: lists[top.list].length }, op: '>=', verdict: 'Finished, so nothing is pushed.' },
         message: `List ${top.list} is finished, so nothing is pushed from it.`,
       })
     }
   }
 
-  push({ phase: 'done', activeLine: 10, why: 'The heap is empty, so every value has been linked in sorted order.', message: `Return the output: [${merged.join(', ')}].` })
+  push({ phase: 'done', activeLine: 10, why: `The heap is empty after ${merged.length} links, so every value is in the output in order.`, message: `Return the output: [${merged.join(', ')}].` })
   return { input: lists, result: [...merged], frames }
 }
 

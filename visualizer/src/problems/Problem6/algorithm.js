@@ -45,49 +45,42 @@ export function buildTrace({ s, numRows }) {
   const emit = fields => frames.push({ char: null, charIndex: null, row, nextRow: null, direction: step, placed: placements.length,
     rows: [...rows], output: rows.join(''), ...fields })
 
-  emit({ phase: 'setup', activeLine: 3, message: `Create ${numRows} empty rows. Start at row 0 and move down.` })
-  emit({ phase: 'setup', activeLine: 4, message: 'row = 0 and step = 1: the cursor starts at the top row, moving down.' })
+  emit({ phase: 'setup', activeLine: 3, why: `Creating ${numRows} buckets gives each zigzag row its own place to collect characters.`, message: `Create ${numRows} empty rows. Start at row 0 and move down.` })
+  emit({ phase: 'setup', activeLine: 4, why: 'The cursor starts on row 0 with step 1, so the first character lands in the top bucket.', message: 'row = 0 and step = 1: the cursor starts at the top row, moving down.' })
 
   for (let index = 0; index < n; index++) {
     const char = s[index]
     rows[row] += char
     placements.push({ char, row, col: index })
     emit({ phase: 'place', activeLine: 6, char, charIndex: index,
-      message: `Append '${char}' to row ${row}.` })
+      why: `Character ${index} is '${char}', and the cursor is on row ${row}, so it joins that bucket.`, message: `Append '${char}' to row ${row}.` })
 
     let nextStep = step
     if (row === 0) {
       nextStep = 1
       emit({ phase: 'turn', activeLine: 7, char, charIndex: index, direction: nextStep,
-        message: `Row ${row} is the top, so the direction is down.` })
+        why: `Row ${row} is the top edge, so the step becomes down (+1) after '${char}'.`, message: `Row ${row} is the top, so the direction is down.` })
     } else if (row === numRows - 1) {
       nextStep = -1
       emit({ phase: 'turn', activeLine: 8, char, charIndex: index, direction: nextStep,
-        message: `Row ${row} is the bottom, so the direction turns up.` })
+        why: `Row ${row} is the bottom edge, so the step flips to up (-1) after '${char}'.`, message: `Row ${row} is the bottom, so the direction turns up.` })
     } else {
       emit({ phase: 'turn', activeLine: 8, char, charIndex: index, direction: nextStep,
-        message: `Row ${row} is between the edges, so the direction stays ${nextStep > 0 ? 'down' : 'up'}.` })
+        why: `Row ${row} is inside the zigzag, so the step keeps its ${nextStep > 0 ? 'down' : 'up'} direction.`, message: `Row ${row} is between the edges, so the direction stays ${nextStep > 0 ? 'down' : 'up'}.` })
     }
     step = nextStep
 
     const nextRow = row + step
     emit({ phase: 'advance', activeLine: 9, char, charIndex: index, nextRow,
-      message: `Move from row ${row} to row ${nextRow}.` })
+      why: `Adding the step ${step} moves the cursor from row ${row} to row ${nextRow}.`, message: `Move from row ${row} to row ${nextRow}.` })
     row = nextRow
   }
 
   const output = rows.join('')
   frames.push({ phase: 'done', why: 'Reading the rows top to bottom gives the zigzag order.', compare: null, activeLine: 10, char: null, charIndex: null, row: null, nextRow: null, direction: step,
     placed: placements.length, rows: [...rows], output, answer: output,
-    message: `Join the rows from top to bottom: "${output}".` })
-  const WHY = {
-    setup: 'The zigzag needs one bucket per row, starting at the top.',
-    place: 'Each character goes into the bucket of the row the zigzag is on.',
-    turn: 'The row decides the direction: the top row sends it down, the bottom row sends it up.',
-    advance: 'The cursor moves one row in the chosen direction before the next character.',
-  }
+    why: `Joining buckets 0 to ${numRows - 1} in order reproduces the zigzag reading.`, message: `Join the rows from top to bottom: "${output}".` })
   for (const f of frames) {
-    if (WHY[f.phase] && f.why === undefined) f.why = WHY[f.phase]
     if (f.compare === undefined) f.compare = null
     if (f.phase === 'turn') {
       const atTop = f.row === 0

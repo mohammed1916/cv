@@ -66,6 +66,8 @@ export function buildTrace(levels) {
   const stack = []
   const visited = []
   const snapshot = (fields) => frames.push({
+    why: null,
+    compare: null,
     ...fields,
     stack: stack.map(node => ({ id: node.id, val: node.val })),
     visited: [...visited],
@@ -75,31 +77,31 @@ export function buildTrace(levels) {
     for (let node = start; node; node = node.left) {
       stack.push(node)
       snapshot({ phase: 'descend', activeLine: 7, current: node.id, popped: null,
-        message: `Push ${node.val}, then move to its left child.` })
+        why: 'Pushing the left spine stacks the nodes that are smaller than their ancestors, so the smallest one ends up on top.', message: `Push ${node.val}, then move to its left child.` })
     }
   }
 
   const root = buildTree(levels)
   snapshot({ phase: 'init', activeLine: 3, current: null, popped: null,
-    message: 'Create an empty stack, then push the root and its left spine.' })
+    why: 'The iterator starts with an empty stack, and the root and its left spine are pushed to reach the smallest value first.', message: 'Create an empty stack, then push the root and its left spine.' })
   pushLeft(root)
 
   while (stack.length > 0) {
     const top = stack.pop()
     snapshot({ phase: 'next', activeLine: 10, current: null, popped: top.id,
-      message: `next() pops ${top.val}, the smallest value not yet returned.` })
+      why: 'The top of the stack is the smallest value not yet returned, so popping it gives the next value in sorted order.', message: `next() pops ${top.val}, the smallest value not yet returned.` })
     if (top.right) {
       snapshot({ phase: 'right', activeLine: 11, current: top.right.id, popped: top.id,
-        message: `${top.val} has right child ${top.right.val}; push that subtree's left spine.` })
+        why: 'The right subtree holds only values larger than the popped node, so its left spine is pushed before the next pop.', message: `${top.val} has right child ${top.right.val}; push that subtree's left spine.` })
       pushLeft(top.right)
     }
     visited.push(top.val)
     snapshot({ phase: 'next', activeLine: 13, current: null, popped: top.id,
-      message: `Return ${top.val}.` })
+      why: 'The popped node is returned, and its value is added to the sequence in sorted order.', message: `Return ${top.val}.` })
   }
 
   snapshot({ phase: 'done', activeLine: 15, current: null, popped: null,
-    message: `hasNext() is false: the stack is empty. Sequence: [${visited.join(', ')}].` })
+    why: 'An empty stack means no pending node remains, so hasNext() returns false and the sequence is complete.', message: `hasNext() is false: the stack is empty. Sequence: [${visited.join(', ')}].` })
   return { input: levels, result: [...visited], frames }
 }
 

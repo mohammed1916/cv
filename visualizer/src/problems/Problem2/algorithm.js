@@ -39,31 +39,31 @@ export function buildTrace({ l1, l2 }) {
   const empty = { v1: null, v2: null, val: null, sum: null, prevCarry: null }
   const snap = (fields) => ({ ptr1, ptr2, carry, res: [...res], ...empty, ...fields })
 
-  frames.push({ phase: 'init', why: 'Digits are added from the least significant end, so both pointers start at the first digit with no carry.', compare: null, activeLine: 2, snapshot: snap({}), message: 'Initialize the result, both pointers at the first digit, and carry = 0.' })
+  frames.push({ phase: 'init', why: `Both numbers are read from their first digit, the least significant one, with carry ${carry} and an empty result.`, compare: null, activeLine: 2, snapshot: snap({}), message: 'Initialize the result, both pointers at the first digit, and carry = 0.' })
 
   while (ptr1 < l1.length || ptr2 < l2.length || carry > 0) {
-    frames.push({ phase: 'check_loop', why: 'The loop continues while either number has digits left or a carry is pending.', compare: null, activeLine: 3, snapshot: snap({}), message: 'Check if l1, l2, or carry still has a digit.' })
+    frames.push({ phase: 'check_loop', why: `Pointers are at ${ptr1} and ${ptr2} with carry ${carry}, so ${ptr1 < l1.length || ptr2 < l2.length || carry > 0 ? 'the column work continues' : 'the loop would stop'}.`, compare: null, activeLine: 3, snapshot: snap({}), message: 'Check if l1, l2, or carry still has a digit.' })
     const v1 = ptr1 < l1.length ? l1[ptr1] : 0
     const v2 = ptr2 < l2.length ? l2[ptr2] : 0
-    frames.push({ phase: 'get_vals', why: 'An exhausted list contributes a zero digit, so the shorter number still lines up.', compare: null, activeLine: 4, snapshot: snap({ v1, v2 }), message: `Read ${v1} from l1 and ${v2} from l2 (0 when a list is exhausted).` })
+    frames.push({ phase: 'get_vals', why: `Position ${ptr1} of l1 gives ${v1} and position ${ptr2} of l2 gives ${v2}${ptr1 >= l1.length || ptr2 >= l2.length ? '; an exhausted list counts as 0' : ''}.`, compare: null, activeLine: 4, snapshot: snap({ v1, v2 }), message: `Read ${v1} from l1 and ${v2} from l2 (0 when a list is exhausted).` })
     const sum = v1 + v2 + carry
-    frames.push({ phase: 'sum', why: 'Column addition needs both digits and the carry from the column before.', compare: null, activeLine: 5, snapshot: snap({ v1, v2, sum }), message: `sum = ${v1} + ${v2} + carry ${carry} = ${sum}.` })
+    frames.push({ phase: 'sum', why: `${v1} + ${v2} + the carry ${carry} from the column before gives ${sum} for this column.`, compare: null, activeLine: 5, snapshot: snap({ v1, v2, sum }), message: `sum = ${v1} + ${v2} + carry ${carry} = ${sum}.` })
     const newCarry = Math.floor(sum / 10)
     const val = sum % 10
     frames.push({
       phase: 'carry', activeLine: 6,
-      why: 'A column sum of ten or more must carry one into the next column, and only the remainder stays here.',
+      why: `The sum ${sum} is ${sum >= 10 ? 'at least ten, so ' + newCarry + ' carries forward' : 'below ten, so nothing carries'}, and ${val} stays in this column.`,
       compare: { left: { label: 'Column sum', value: sum }, right: { label: 'Carry threshold', value: 10 }, op: sum >= 10 ? '>=' : '<', verdict: sum >= 10 ? 'Ten or more, so carry 1 forward.' : 'Under ten, so no carry is made.' }, snapshot: snap({ v1, v2, sum, val, prevCarry: carry, carry: newCarry }), message: `New carry = ${newCarry}, digit = ${val}.` })
     const usedCarry = carry
     carry = newCarry
     res.push(val)
-    frames.push({ phase: 'append', why: 'The remainder is the digit for this column, so it joins the result in order.', compare: null, activeLine: 7, snapshot: snap({ v1, v2, sum, val, prevCarry: usedCarry }), message: `Append digit ${val} to the result.` })
+    frames.push({ phase: 'append', why: `Digit ${val} is stored at result position ${res.length - 1}, keeping the columns in order.`, compare: null, activeLine: 7, snapshot: snap({ v1, v2, sum, val, prevCarry: usedCarry }), message: `Append digit ${val} to the result.` })
     if (ptr1 < l1.length) ptr1++
     if (ptr2 < l2.length) ptr2++
-    frames.push({ phase: 'advance', why: 'Each list moves to its next digit, but only if it still has one.', compare: null, activeLine: 8, snapshot: snap({ v1, v2, sum, val, prevCarry: usedCarry }), message: 'Advance the pointers that still have digits.' })
+    frames.push({ phase: 'advance', why: `Pointers now sit at ${ptr1} and ${ptr2}; a list that has no digit left stays where it is.`, compare: null, activeLine: 8, snapshot: snap({ v1, v2, sum, val, prevCarry: usedCarry }), message: 'Advance the pointers that still have digits.' })
   }
 
-  frames.push({ phase: 'done', why: 'Both numbers and the carry are used up, so the collected digits form the sum.', compare: null, activeLine: 9, snapshot: snap({}), message: `Return the digits ${res.join(', ')} (least significant first).` })
+  frames.push({ phase: 'done', why: `All columns are done, so the ${res.length} collected digits form the sum.`, compare: null, activeLine: 9, snapshot: snap({}), message: `Return the digits ${res.join(', ')} (least significant first).` })
   return { input: { l1, l2 }, result: [...res], frames }
 }
 

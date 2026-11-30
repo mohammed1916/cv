@@ -55,7 +55,7 @@ export function buildTrace({ nums1, nums2 }) {
     low, high, cutA: null, cutB: null, leftA: null, rightA: null, leftB: null, rightB: null,
     conditionA: null, conditionB: null, answer: null, why: null, compare: null, ...fields })
 
-  emit({ phase: 'init', activeLine: 5, why: 'Searching the shorter array keeps the cut search small and makes the other cut easy to derive.',
+  emit({ phase: 'init', activeLine: 5, why: `The search runs over the shorter array A, which has ${m} values, so the cut search stays small.`,
     message: swapped
       ? `nums1 is longer, so the search runs on nums2 (A) and nums1 is B.`
       : `The search runs on nums1 (A), which is not longer than nums2 (B).` })
@@ -68,13 +68,13 @@ export function buildTrace({ nums1, nums2 }) {
     const leftB = cutB === 0 ? Number.NEGATIVE_INFINITY : B[cutB - 1]
     const rightB = cutB === n ? Number.POSITIVE_INFINITY : B[cutB]
     const shared = { cutA, cutB, leftA, rightA, leftB, rightB }
-    emit({ phase: 'partition', activeLine: 8, ...shared, why: 'The cut in the shorter array fixes the cut in the other, because the left side must hold half the values.',
+    emit({ phase: 'partition', activeLine: 8, ...shared, why: `Cut A after ${cutA} values; cut B must then hold ${left} − ${cutA} = ${cutB} values so the left side has ${left}.`,
       message: `Try cutA = ${cutA}, so cutB = ${left} − ${cutA} = ${cutB}.` })
 
     const conditionA = leftA <= rightB
     const conditionB = leftB <= rightA
     emit({ phase: 'evaluate', activeLine: 10, ...shared, conditionA, conditionB,
-      why: 'A valid cut needs every left value at or below every right value across the two arrays.',
+      why: `Compare leftA ${show(leftA)} with rightB ${show(rightB)}, and leftB ${show(leftB)} with rightA ${show(rightA)}.`,
       compare: { left: { label: 'leftA', value: show(leftA) }, right: { label: 'rightB', value: show(rightB) }, op: conditionA ? '<=' : '>', verdict: conditionA ? 'leftA fits before rightB.' : 'leftA is too large for rightB.' },
       message: `Check: leftA (${show(leftA)}) ≤ rightB (${show(rightB)}) is ${conditionA}; leftB (${show(leftB)}) ≤ rightA (${show(rightA)}) is ${conditionB}.` })
 
@@ -84,12 +84,12 @@ export function buildTrace({ nums1, nums2 }) {
       const even = total % 2 === 0
       const median = even ? (leftMax + rightMin) / 2 : leftMax
       emit({ phase: 'found', activeLine: even ? 11 : 12, ...shared, conditionA, conditionB, answer: median,
-        why: 'With a valid cut, the middle value sits at the boundary between the left and right sides.',
+        why: total % 2 === 0 ? `The middle pair is ${show(leftMax)} and ${show(rightMin)}, so the median is their average.` : `Total ${total} is odd, so the median is ${show(leftMax)}, the largest value on the left.`,
         message: even
           ? `Valid cut. Even total: median = (${show(leftMax)} + ${show(rightMin)}) / 2 = ${median}.`
           : `Valid cut. Odd total: median = max of the left side = ${median}.` })
       emit({ phase: 'done', activeLine: even ? 11 : 12, ...shared, conditionA, conditionB, answer: median,
-        why: 'The median has been found, so the function returns it.',
+        why: `The valid cut gives the median ${median}, so the function returns it.`,
         message: `Return ${median}.` })
       return { input: { nums1, nums2 }, result: median, frames }
     }
@@ -97,13 +97,13 @@ export function buildTrace({ nums1, nums2 }) {
     if (leftA > rightB) {
       high = cutA - 1
       emit({ phase: 'move_left', activeLine: 13, ...shared, conditionA, conditionB,
-      why: 'Too many values are on the left of cutA, so the cut must move left.',
+      why: `leftA ${show(leftA)} is larger than rightB ${show(rightB)}, so cut A moves left and high becomes ${high}.`,
       compare: { left: { label: 'leftA', value: show(leftA) }, right: { label: 'rightB', value: show(rightB) }, op: '>', verdict: 'leftA is larger, so cutA moves left.' },
         message: `leftA (${show(leftA)}) is larger than rightB (${show(rightB)}), so cutA moves left: high = ${high}.` })
     } else {
       low = cutA + 1
       emit({ phase: 'move_right', activeLine: 14, ...shared, conditionA, conditionB,
-      why: 'Too few values are on the left of cutA, so the cut must move right.',
+      why: `leftB ${show(leftB)} is larger than rightA ${show(rightA)}, so cut A moves right and low becomes ${low}.`,
       compare: { left: { label: 'leftB', value: show(leftB) }, right: { label: 'rightA', value: show(rightA) }, op: '>', verdict: 'leftB is larger, so cutA moves right.' },
         message: `leftB (${show(leftB)}) is larger than rightA (${show(rightA)}), so cutA moves right: low = ${low}.` })
     }

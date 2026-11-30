@@ -43,28 +43,28 @@ export function buildTrace({ person, address }) {
   const frames = []
   const result = []
   const emitted = () => result.map(row => [...row])
-  frames.push({ phase: 'init', activeLine: 2, personIndex: null, personId: null, matches: [], emitted: [],
+  frames.push({ phase: 'init', activeLine: 2, why: "The result starts empty, and every person row will be carried into it.", compare: null, personIndex: null, personId: null, matches: [], emitted: [],
     message: `Start with an empty result. ${person.length} people and ${address.length} addresses.` })
 
   person.forEach((p, personIndex) => {
     const matches = address.filter(a => a.personId === p.personId).map(a => a.addressId)
-    frames.push({ phase: 'person', activeLine: 4, personIndex, personId: p.personId, matches: [...matches], emitted: emitted(),
+    frames.push({ phase: 'person', activeLine: 4, why: "Each person is matched against the address rows, so the matching ones can be found.", compare: null, personIndex, personId: p.personId, matches: [...matches], emitted: emitted(),
       message: `${p.firstName} ${p.lastName} (personId ${p.personId}): ${matches.length === 0 ? 'no address matches' : `${matches.length} matching address${matches.length === 1 ? '' : 'es'}`}.` })
     if (matches.length === 0) {
       result.push([p.firstName, p.lastName, null, null])
-      frames.push({ phase: 'unmatched', activeLine: 6, personIndex, personId: p.personId, matches: [], emitted: emitted(),
+      frames.push({ phase: 'unmatched', activeLine: 6, why: "A LEFT JOIN keeps people with no address, so this person still gets a row with blanks.", compare: null, personIndex, personId: p.personId, matches: [], emitted: emitted(),
         message: `No match: emit ${p.firstName} with null city and state.` })
       return
     }
     for (const a of address) {
       if (a.personId !== p.personId) continue
       result.push([p.firstName, p.lastName, a.city, a.state])
-      frames.push({ phase: 'match', activeLine: 9, personIndex, personId: p.personId, matches: [...matches], emitted: emitted(), addressId: a.addressId,
+      frames.push({ phase: 'match', activeLine: 9, why: "Each matching address produces its own output row for this person.", compare: null, personIndex, personId: p.personId, matches: [...matches], emitted: emitted(), addressId: a.addressId,
         message: `Join addressId ${a.addressId}: emit ${p.firstName} with ${a.city}, ${a.state}.` })
     }
   })
 
-  frames.push({ phase: 'done', activeLine: 10, personIndex: null, personId: null, matches: [], emitted: emitted(),
+  frames.push({ phase: 'done', activeLine: 10, why: "Every person and every match has been emitted, so the result is complete.", compare: null, personIndex: null, personId: null, matches: [], emitted: emitted(),
     message: `Done: ${result.length} rows, one per person-address pair, plus one row for each person without an address.` })
   return { input: { person, address }, result: emitted(), frames }
 }
