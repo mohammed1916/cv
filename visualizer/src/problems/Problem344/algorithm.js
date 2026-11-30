@@ -42,21 +42,21 @@ export function buildTrace(chars) {
   let r = arr.length - 1
   const emit = fields => frames.push({ arr: [...arr], l, r, swapped: null, done: false, ...fields })
 
-  emit({ phase: 'init', activeLine: 2, message: `Place l = ${l} at the start and r = ${r} at the end.` })
+  emit({ phase: 'init', activeLine: 2, why: `We swap the outer pair, then move inward, and repeat until the pointers meet. Here the ends are index ${l} and index ${r}.`, message: `Place l = ${l} at the start and r = ${r} at the end.` })
 
   while (l < r) {
-    emit({ phase: 'compare', activeLine: 3, message: `l = ${l} < r = ${r}: a pair is left to swap.` })
+    emit({ phase: 'compare', activeLine: 3, compare: { left: { label: 'l', value: l }, right: { label: 'r', value: r }, op: '<', verdict: 'l is still left of r, so a pair is left to swap.' }, why: `The loop checks l < r. ${l} < ${r} is true, so the characters at ${l} and ${r} are still an unswapped pair.`, message: `l = ${l} < r = ${r}: a pair is left to swap.` })
     const left = arr[l]
     const right = arr[r]
     arr[l] = right
     arr[r] = left
-    emit({ phase: 'swap', activeLine: 4, swapped: [l, r], message: `Swap s[${l}] = '${left}' with s[${r}] = '${right}'.` })
+    emit({ phase: 'swap', activeLine: 4, swapped: [l, r], why: `Swap the pair at ${l} and ${r}. The character '${left}' moves to index ${r} and '${right}' moves to index ${l}, so both are now in reversed positions.`, message: `Swap s[${l}] = '${left}' with s[${r}] = '${right}'.` })
     l += 1
     r -= 1
-    emit({ phase: 'advance', activeLine: 6, message: `Move to l = ${l}, r = ${r}.` })
+    emit({ phase: 'advance', activeLine: 6, why: `Both pointers move one step inward, to l = ${l} and r = ${r}, so the next outer pair can be checked.`, message: `Move to l = ${l}, r = ${r}.` })
   }
 
-  emit({ phase: 'done', activeLine: 3, done: true, message: `l = ${l} ≥ r = ${r}: finished. The array is reversed.` })
+  emit({ phase: 'done', activeLine: 3, done: true, compare: { left: { label: 'l', value: l }, right: { label: 'r', value: r }, op: '>=', verdict: 'The pointers have met or crossed, so nothing is left to swap.' }, why: `The loop stops here because l = ${l} is no longer less than r = ${r}. Every pair has been swapped, so the array is reversed.`, message: `l = ${l} ≥ r = ${r}: finished. The array is reversed.` })
   return { input: chars, result: arr, frames }
 }
 
