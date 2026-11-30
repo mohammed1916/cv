@@ -1,5 +1,5 @@
 import PointerRail from "../../components/shared/PointerRail";
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import PartitionStory from "./PartitionStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -37,7 +37,7 @@ const definition = {
 
 export default function PalindromePartitioningVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <>

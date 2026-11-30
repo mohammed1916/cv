@@ -296,7 +296,7 @@ const MAX_LEN = 16
 // One sentence per frame, built from that frame's own values (start, candidate, cut, path, count).
 const stepWhy = f => {
   switch (f.phase) {
-    case "init": return `The search over "${f.s}" starts with no partitions and tries cuts from index 0.`;
+    case "init": return `We try every cut and recurse until the whole string is used up. For "${f.s}" the search starts with no partitions and tries cuts from index 0.`;
     case "inspect":
       if (f.activeLine === 4) return `Index ${f.start} is still inside "${f.s}", so cuts starting here are tried.`;
       return `The cut from ${f.start} to ${f.end} gives the candidate "${f.candidate}", which is checked next.`;
