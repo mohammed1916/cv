@@ -35,7 +35,7 @@ export function buildTrace(parents) {
   const frames = []
   const answers = []
   frames.push({
-    phase: 'setup', chapter: 'Setup', activeLine: L.setup,
+    phase: 'setup', chapter: 'Setup', activeLine: L.setup, why: 'A tree needs a starting vertex before any query can attach a new one to it.', compare: null,
     message: `Vertex 1 is the whole tree. There are ${parents.length} queries. Each query attaches the next vertex, then we score the tree.`,
     scene: { root: { id: 1, children: [] }, roles: { focus: 1 }, panel: null, slots: null, incoming: null, answers: [], query: 0 },
   })
@@ -52,12 +52,14 @@ export function buildTrace(parents) {
 
     const newcomer = size - 1
     frames.push({
-      phase: 'arrive', chapter: `Query ${k} · vertex ${size} arrives`, activeLine: L.arrive,
+      phase: 'arrive', chapter: `Query ${k} · vertex ${size} arrives`, activeLine: L.arrive, compare: null,
+      why: `Query ${k} gives parents[${k}] = ${parent[newcomer] + 1}, so the new edge must hang from vertex ${parent[newcomer] + 1}, which already exists.`,
       message: `Query ${k}: vertex ${size} joins under vertex ${parent[newcomer] + 1}. The tree now has ${size} vertices.`,
       scene: sceneOf({ new: size, target: parent[newcomer] + 1 }, parent[newcomer] + 1, null),
     })
     frames.push({
-      phase: 'reset', chapter: `Query ${k} · reset`, activeLine: L.reset,
+      phase: 'reset', chapter: `Query ${k} · reset`, activeLine: L.reset, compare: null,
+      why: `The branches below each vertex change when a leaf is added, so the ${size} vertices must start from empty slots for this query.`,
       message: 'Every vertex starts with empty slots. A slot holds one branch length below that vertex, and first ≥ second ≥ third.',
       scene: sceneOf({}, null, null),
     })
@@ -66,10 +68,20 @@ export function buildTrace(parents) {
     for (let idx = size - 1; idx >= 1; idx--) {
       const p = parent[idx]
       const d = slots.second[idx] + 1
+      const before = [slots.first[p], slots.second[p], slots.third[p]]
       const rank = slots.insert(p, d)
       const v = idx + 1
+      const cmpAgainst = rank ? before[rank - 1] : before[2]
+      const compare = {
+        left: { label: `Branch from ${v}`, value: d },
+        right: { label: rank === 1 ? `Vertex ${p + 1} first slot` : rank === 2 ? `Vertex ${p + 1} second slot` : `Vertex ${p + 1} third slot`, value: cmpAgainst },
+        op: rank ? '>' : '<=',
+        verdict: rank ? `Longer, so it takes slot ${rank} at vertex ${p + 1}.` : `Not longer than its third slot, so it is pruned.`,
+      }
       frames.push({
         phase: 'pass1', chapter: `Query ${k} · pass 1 · bottom-up`, activeLine: slotLine(rank),
+        why: `Vertex ${v} has no unfinished children, so its second slot ${d - 1} is final and can be reported up to vertex ${p + 1}.`,
+        compare,
         message: `Vertex ${v} reports branch length ${d} (its second slot ${d - 1} plus 1) to vertex ${p + 1}. ${rank
           ? `Vertex ${p + 1} keeps it in slot ${rank}.`
           : `Vertex ${p + 1} already has three branches at least this long, so this one is pruned.`}`,
@@ -83,10 +95,18 @@ export function buildTrace(parents) {
       const useThird = slots.second[p] <= slots.second[idx] + 1
       const from = useThird ? slots.third[p] : slots.second[p]
       const d = from + 1
-      const rank = slots.insert(idx, d)
       const v = idx + 1
+      const compare = {
+        left: { label: `Vertex ${p + 1} second slot`, value: slots.second[p] },
+        right: { label: `Vertex ${v} second slot plus 1`, value: slots.second[idx] + 1 },
+        op: useThird ? '<=' : '>',
+        verdict: useThird ? 'The parent\'s best branch may run back through vertex ' + v + ', so its third slot is offered.' : 'The parent\'s best branch does not run back through vertex ' + v + ', so its second slot is offered.',
+      }
+      const rank = slots.insert(idx, d)
       frames.push({
         phase: 'pass2', chapter: `Query ${k} · pass 2 · top-down`, activeLine: L.from,
+        why: `Vertex ${v} must receive the best branch from above that avoids its own subtree, so the parent's slot choice depends on vertex ${v}'s second branch.`,
+        compare,
         message: `Vertex ${p + 1} offers vertex ${v} a branch of ${d}, from its ${useThird ? 'third' : 'second'} slot (${from} plus 1). ${useThird
           ? `Its second slot is no longer than vertex ${v}'s own second branch plus one, so the third slot is used.`
           : `Its second slot is longer than vertex ${v}'s own second branch plus one, so the second slot is used.`} ${rank
@@ -102,14 +122,16 @@ export function buildTrace(parents) {
     const answer = best + 1
     answers.push(answer)
     frames.push({
-      phase: 'score', chapter: `Query ${k} · score`, activeLine: L.score,
+      phase: 'score', chapter: `Query ${k} · score`, activeLine: L.score, compare: null,
+      why: `The score is defined by the largest second slot, so the largest second slot ${best} gives the score ${best + 1} for this query.`,
       message: `The largest second slot is ${best}, at vertex ${bestVertex}. So the tree after query ${k} scores ${answer}.`,
       scene: sceneOf({ best: bestVertex }, bestVertex, null, { scoreOfQuery: answer }),
     })
   }
 
   frames.push({
-    phase: 'result', chapter: 'Result', activeLine: L.result,
+    phase: 'result', chapter: 'Result', activeLine: L.result, compare: null,
+    why: 'Every query has its own score, so the answers are collected in query order.',
     message: `Scores after each query: ${answers.join(', ')}.`,
     scene: { root: { id: 1, children: [] }, roles: {}, panel: null, slots: null, incoming: null, answers: [...answers], query: parents.length },
   })
