@@ -22,20 +22,20 @@ export function buildTrace(n) {
   let zeros = 0
   let divisor = 5
   const frame = (phase, activeLine, message, extra = {}) => frames.push({
-    phase, activeLine, message, n, divisor, zeros, quotient: null, ...extra,
+    phase, activeLine, message, n, divisor, zeros, quotient: null, why: null, compare: null, ...extra,
   })
 
-  frame('start', 2, `Start with 0 zeros for ${n}!, and divide by 5 first.`)
+  frame('start', 2, `Start with 0 zeros for ${n}!, and divide by 5 first.`, { why: 'Trailing zeros come from factors of 10, and factors of 5 are the scarcer partner, so counting 5s is enough.' })
   for (;;) {
-    frame('check', 4, divisor <= n ? `${divisor} ≤ ${n}, so some number up to ${n} has ${divisor} as a factor.` : `${divisor} is greater than ${n}, so the loop ends.`)
+    frame('check', 4, divisor <= n ? `${divisor} ≤ ${n}, so some number up to ${n} has ${divisor} as a factor.` : `${divisor} is greater than ${n}, so the loop ends.`, { why: 'Only divisors up to n contribute multiples, so the test decides whether to keep counting.', compare: { left: { label: 'Divisor', value: divisor }, right: { label: 'n', value: n }, op: divisor <= n ? '<=' : '>', verdict: divisor <= n ? 'Keep counting.' : 'Stop counting.' } })
     if (divisor > n) break
     const quotient = Math.floor(n / divisor)
     zeros += quotient
-    frame('add', 5, `${n} ÷ ${divisor} gives ${quotient} multiples, so add ${quotient} to the count.`, { quotient })
+    frame('add', 5, `${n} ÷ ${divisor} gives ${quotient} multiples, so add ${quotient} to the count.`, { quotient, why: 'Each multiple of the divisor contributes one more factor of 5 to n!.' })
     divisor *= 5
-    frame('grow', 6, `Next divisor is ${divisor}.`, { quotient })
+    frame('grow', 6, `Next divisor is ${divisor}.`, { quotient, why: 'Multiples of 25, 125 and so on contribute extra factors of 5, so the divisor grows by 5 each time.' })
   }
-  frame('done', 7, `Done. ${n}! ends with ${zeros} zeros.`)
+  frame('done', 7, `Done. ${n}! ends with ${zeros} zeros.`, { why: 'The divisor has passed n, so every power of five has been counted.' })
   return { input: n, result: zeros, frames }
 }
 
