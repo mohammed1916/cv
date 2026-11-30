@@ -1,61 +1,118 @@
+// Reading used here: count the numbers from 1 to n whose digits are all different, then subtract from n.
+// Shorter numbers are counted by place length. For numbers with the same length as n, walk the digits from the left:
+// at each place, a smaller digit that is still free opens a branch whose remaining places can be filled in any
+// distinct order. If n's own digit repeats an earlier one, the walk stops. If it never repeats, n itself is distinct.
 export function parseInput(text) {
-  const n = JSON.parse(text)
-  if (!Number.isInteger(n) || n < 1 || n > 100000) throw new Error('Use an integer from 1 to 100000.')
-  return n
+  const input = JSON.parse(text)
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Use an object with n.')
+  const { n } = input
+  if (!Number.isInteger(n) || n < 1 || n > 1000000000) throw new Error('n is an integer from 1 to 1000000000.')
+  return { n }
 }
 
-const perm = (a, b) => (b < 0 || b > a ? 0 : Array.from({ length: b }, (_, i) => a - i).reduce((x, y) => x * y, 1))
+// Ordered choices of k distinct digits from m available digits.
+export function perm(m, k) {
+  if (k < 0 || k > m || m < 0) return 0
+  let total = 1
+  for (let i = 0; i < k; i += 1) total *= m - i
+  return total
+}
 
-// Each line of JavaScript is paired with the Python line on the same row.
-const LINES = [
-  ['const perm = (a, b) => (b < 0 || b > a ? 0 : Array.from({ length: b }, (_, i) => a - i).reduce((x, y) => x * y, 1))', 'from math import perm'],
-  ['function numDupDigitsAtMostN(n) {', 'def num_dup_digits_at_most_n(n):'],
-  ["  const digits = String(n).split('').map(Number)", '    digits = [int(ch) for ch in str(n)]'],
-  ['  const len = digits.length', '    length = len(digits)'],
-  ['  let unique = 0', '    unique = 0'],
-  ['  for (let k = 1; k < len; k++) unique += 9 * perm(9, k - 1)', '    for k in range(1, length): unique += 9 * perm(9, k - 1)'],
-  ['  const used = []', '    used = []'],
-  ['  let allNew = true', '    all_new = True'],
-  ['  for (let i = 0; i < len; i++) { const d = digits[i]', '    for i, d in enumerate(digits):'],
-  ['    for (let x = i === 0 ? 1 : 0; x < d; x++) {', '        for x in range(1 if i == 0 else 0, d):'],
-  ['      if (!used.includes(x)) unique += perm(9 - used.length, len - i - 1)', '            if x not in used: unique += perm(9 - len(used), length - i - 1)'],
-  ['    }', ''],
-  ['    if (used.includes(d)) { allNew = false; break }', '        if d in used: all_new = False; break'],
-  ['    used.push(d)', '        used.append(d)'],
-  ['  }', ''],
-  ['  if (allNew) unique += 1', '    if all_new: unique += 1'],
-  ['  return n - unique', '    return n - unique'],
-  ['}', ''],
-]
-const codeLines = LINES.map(([js]) => js)
-export const code = codeLines.map((text, index) => ({ line: index + 1, text }))
-const L = s => codeLines.findIndex(c => c.includes(s)) + 1
-export const python = LINES.map(([, py]) => py).join('\n')
-const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
-
-export function buildTrace(n) {
+export function buildTrace({ n }) {
+  const frames = []
   const digits = String(n).split('').map(Number)
-  const len = digits.length
-  let unique = 0
-  for (let k = 1; k < len; k++) unique += 9 * perm(9, k - 1)
-  const frames = [{ phase: 'start', activeLine: L('for (let k = 1'), pythonLine: P('for k in range'), index: -1, used: [], unique, message: `Numbers with fewer than ${len} digits: ${unique} have all digits distinct. Those are counted in one step.` }]
-  const used = []
-  let allNew = true
-  for (let i = 0; i < len; i++) {
-    const d = digits[i]
-    for (let x = i === 0 ? 1 : 0; x < d; x++) {
-      if (!used.includes(x)) unique += perm(10 - used.length - 1, len - i - 1)
-    }
-    frames.push({ phase: 'digit', activeLine: L('for (let x = i'), pythonLine: P('for x in range'), index: i, used: [...used], unique, message: `Position ${i} has digit ${d}. Each smaller choice x here, with the prefix already fixed, opens completions counted in one multiplication.` })
-    if (used.includes(d)) {
-      allNew = false
-      frames.push({ phase: 'digit', activeLine: L('if (used.includes(d))'), pythonLine: P('if d in used'), index: i, used: [...used], unique, message: `Digit ${d} repeats the prefix, so no longer number can have all digits distinct.` })
-      break
-    }
-    used.push(d)
+  const L = digits.length
+  let distinct = 0
+  const snap = extra => ({ distinct, digits, used: [], ...extra })
+  frames.push(snap({ pythonLine: PY('digits = [int'), phase: 'start', activeLine: L0('digits = the places'), index: -1, cur: null, count: null,
+    message: `Look at ${n}, which has ${L} place${L === 1 ? '' : 's'}. First count the numbers with all different digits, then subtract them from ${n}.`,
+    why: 'It is easier to count the numbers with no repeats and subtract, because the repeats are the leftover.' }))
+  for (let len = 1; len < L; len += 1) {
+    const add = 9 * perm(9, len - 1)
+    distinct += add
+    frames.push(snap({ pythonLine: PY('for length in range'), phase: 'length', activeLine: L0('shorter length'), index: -1, cur: null, count: add,
+      message: `Numbers with ${len} place${len === 1 ? '' : 's'} have 9 choices for the first digit, then distinct choices for the rest: ${add} of them.`,
+      why: 'Every shorter length is fully below n, so all of its distinct-digit numbers are counted.' }))
   }
-  if (allNew) unique += 1
-  const result = n - unique
-  frames.push({ phase: 'done', activeLine: L('return n - unique'), pythonLine: P('return n - unique'), index: len, used: [...used], unique, message: `${n} minus ${unique} distinct numbers gives ${result}.` })
-  return { input: n, result, frames }
+  const used = new Set()
+  let repeated = false
+  for (let i = 0; i < L && !repeated; i += 1) {
+    const d = digits[i]
+    const remaining = L - i
+    for (let c = i === 0 ? 1 : 0; c < d; c += 1) {
+      if (used.has(c)) continue
+      const ways = perm(9 - used.size, remaining - 1)
+      distinct += ways
+      frames.push(snap({ pythonLine: PY('distinct += perm'), phase: 'smaller', activeLine: L0('smaller free digit'), index: i, cur: c, count: ways, used: [...used].sort(),
+        compare: { left: { label: 'Free digits here', value: 10 - used.size }, right: { label: 'Places still to fill', value: remaining - 1 }, op: '>=', verdict: 'Enough free digits remain, so the rest can all be different.' },
+        why: `Placing ${c} here, below ${d}, makes the number smaller than ${n} from this point on.`,
+        message: `Place ${i + 1} takes the smaller digit ${c}. The remaining places can be filled in ${ways} distinct ways.` }))
+    }
+    if (used.has(d)) {
+      repeated = true
+      frames.push(snap({ pythonLine: PY('if d in used'), phase: 'repeat', activeLine: L0('if d in used'), index: i, cur: d, count: null, used: [...used].sort(),
+        compare: { left: { label: 'Earlier uses of this digit', value: 1 }, right: { label: 'Allowed repeats', value: 0 }, op: '>', verdict: 'So n and every number that shares this prefix repeat a digit.' },
+        why: 'Once a digit repeats, every number that starts the same way is already counted as repeated.',
+        message: `Place ${i + 1} uses ${d}, which already appeared. Nothing from here on can be all different, so the walk stops.` }))
+    } else {
+      used.add(d)
+      frames.push(snap({ pythonLine: PY('used.add(d)'), phase: 'prefix', activeLine: L0('add d to used'), index: i, cur: d, count: null, used: [...used].sort(),
+        why: 'The prefix so far has no repeats, so the walk can continue to the next place.',
+        message: `Place ${i + 1} uses ${d}, which is new. Keep walking.` }))
+    }
+  }
+  if (!repeated) {
+    distinct += 1
+    frames.push(snap({ pythonLine: PY('distinct += 1'), phase: 'self', activeLine: L0('n itself'), index: -1, cur: null, count: 1, used: [...used].sort(),
+      message: `Every digit of ${n} is different, so ${n} itself is one more distinct number.` }))
+  }
+  const answer = n - distinct
+  frames.push(snap({ pythonLine: PY('return n - distinct'), phase: 'done', activeLine: L0('return n - distinct'), index: -1, cur: null, count: null,
+    compare: { left: { label: 'Numbers up to n', value: n }, right: { label: 'All different digits', value: distinct }, op: '>=', verdict: 'The difference is the count with a repeated digit.' },
+    message: `${answer} of the numbers from 1 to ${n} have at least one repeated digit.` }))
+  return { input: { n }, result: answer, frames }
+}
+
+export const code = `count numbers from 1 to n that repeat a digit
+  digits = the places of n from left to right
+  distinct = 0
+  for each shorter length: add the distinct numbers of that length
+  used = empty set
+  for each place i with digit d
+    for each smaller free digit c (not 0 at the first place)
+      distinct += ways to fill the remaining places
+    if d in used: stop the walk
+    add d to used
+  if the walk finished: distinct += 1 for n itself
+  return n - distinct`.split('\n').map((text, index) => ({ line: index + 1, text }))
+
+const L0 = s => {
+  const index = code.findIndex(c => c.text.includes(s))
+  if (index < 0) throw new Error(`Missing pseudocode line: ${s}`)
+  return index + 1
+}
+
+export const python = `def count_repeated(n):
+    digits = [int(ch) for ch in str(n)]
+    L = len(digits)
+    distinct = 0
+    for length in range(1, L):
+        distinct += 9 * perm(9, length - 1)
+    used = set()
+    for i, d in enumerate(digits):
+        remaining = L - i
+        for c in range(1 if i == 0 else 0, d):
+            if c not in used:
+                distinct += perm(9 - len(used), remaining - 1)
+        if d in used:
+            return n - distinct
+        used.add(d)
+    distinct += 1
+    return n - distinct
+`
+
+const PY = s => {
+  const index = python.split('\n').findIndex(line => line.includes(s))
+  if (index < 0) throw new Error(`Missing python line: ${s}`)
+  return index + 1
 }

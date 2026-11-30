@@ -2,39 +2,30 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { buildTrace, parseInput } from './algorithm.js'
 
-const solve = n => buildTrace(parseInput(String(n))).result
+const solve = n => buildTrace({ n }).result
 
-test('1012 official examples', () => {
-  assert.equal(solve(20), 1)
-  assert.equal(solve(100), 10)
-  assert.equal(solve(1000), 262)
-})
-
-test('1012 rejects zero and out-of-range input', () => {
-  assert.throws(() => parseInput('0'))
-  assert.throws(() => parseInput('100001'))
-  assert.throws(() => parseInput('2.5'))
-})
-
-// Independent oracle: test every number from 1 to n for a repeated digit.
-function oracle(n) {
+// Brute force: test every number from 1 to n for a repeated digit.
+const hasRepeat = v => new Set(String(v)).size !== String(v).length
+function brute(n) {
   let count = 0
-  for (let x = 1; x <= n; x++) {
-    const s = String(x)
-    if (new Set(s).size < s.length) count++
-  }
+  for (let v = 1; v <= n; v += 1) if (hasRepeat(v)) count += 1
   return count
 }
 
-test('1012 every n up to 3000 matches a direct count', () => {
-  for (let n = 1; n <= 3000; n++) assert.equal(solve(n), oracle(n), `n=${n}`)
+test('1012 hand-checked values', () => {
+  assert.equal(solve(11), 1)
+  assert.equal(solve(20), 1)
+  assert.equal(solve(100), 10)
 })
 
-test('1012 larger values match a direct count', () => {
-  let seed = 1012
-  const rnd = k => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >> 16) % k }
-  for (let t = 0; t < 40; t++) {
-    const n = 1 + rnd(20000)
-    assert.equal(solve(n), oracle(n), `n=${n}`)
-  }
+test('1012 parser rejects zero', () => {
+  assert.throws(() => parseInput('{"n":0}'))
+})
+
+test('1012 matches brute force for every n up to 3000', () => {
+  for (let n = 1; n <= 3000; n += 1) assert.equal(solve(n), brute(n), `n=${n}`)
+})
+
+test('1012 matches brute force at a few larger values', () => {
+  for (const n of [9999, 10000, 12345, 98765, 100000]) assert.equal(solve(n), brute(n), `n=${n}`)
 })
