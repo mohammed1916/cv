@@ -24,7 +24,15 @@ export function buildTrace(n) {
   let two = 1
   known[0] = 1
   known[1] = 1
-  const push = fields => frames.push({ ...fields, one, two, known: [...known] })
+  const WHY = {
+    init: 'Both starting steps have exactly one way to be reached, so the rolling pair starts at 1 and 1.',
+    loop: 'Every later step can only be reached from one step below or two steps below.',
+    temp: 'The old value is saved because the next line overwrites it.',
+    add: 'The new step gets the ways from one step below plus the ways from two steps below.',
+    shift: 'The saved value moves into the slot for the previous step, ready for the next round.',
+    done: 'After the loop, the newest value is the number of ways to reach the top step.',
+  }
+  const push = fields => frames.push({ why: WHY[fields.phase], compare: null, ...fields, one, two, known: [...known] })
 
   push({ phase: 'init', k: 1, temp: null, activeLine: 3, message: 'Start with one = 1 (ways to reach step 1) and two = 1 (ways to reach step 0).' })
 
