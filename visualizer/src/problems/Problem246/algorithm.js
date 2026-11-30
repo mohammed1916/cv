@@ -26,7 +26,7 @@ export function buildTrace(num) {
   let right = num.length - 1
   const emit = fields => frames.push({ num, left, right, rotated: null, ok: null, ...fields })
 
-  emit({ phase: 'init', activeLine: 2, message: `Rotation table: 0, 1 and 8 map to themselves; 6 and 9 swap. Start with left = 0 and right = ${right}.` })
+  emit({ phase: 'init', activeLine: 2, why: `The rotation table is the fixed lookup for this check. The outer pointers start at both ends of the ${num.length}-digit string: left = 0 and right = ${right}.`, compare: null, message: `Rotation table: 0, 1 and 8 map to themselves; 6 and 9 swap. Start with left = 0 and right = ${right}.` })
 
   while (left <= right) {
     const a = num[left]
@@ -34,25 +34,41 @@ export function buildTrace(num) {
     const rotated = ROTATION[a] ?? null
     const ok = rotated !== null && rotated === b
     if (!ok) {
-      emit({ phase: 'reject', activeLine: 5, left, right, rotated, ok: false, message: rotated === null
-        ? `'${a}' has no valid rotation, so the number cannot be strobogrammatic.`
-        : `'${a}' rotates to '${rotated}', but the mirror position holds '${b}'.` })
+      emit({ phase: 'reject', activeLine: 5, left, right, rotated, ok: false,
+        why: rotated === null
+          ? `The loop stops here because '${a}' at index ${left} has no valid rotation, so no digit can sit at that spot in a strobogrammatic number.`
+          : `The loop stops here because '${a}' at index ${left} rotates to '${rotated}', but the mirror position ${right} holds '${b}'.`,
+        compare: { left: { label: 'Rotation of left digit', value: rotated ?? 'none' }, right: { label: 'Right digit', value: b }, op: '≠', verdict: 'They differ, so the number is not strobogrammatic.' },
+        message: rotated === null
+          ? `'${a}' has no valid rotation, so the number cannot be strobogrammatic.`
+          : `'${a}' rotates to '${rotated}', but the mirror position holds '${b}'.` })
       return { input: num, result: false, frames: finish(frames, num, false) }
     }
     const centre = left === right
-    emit({ phase: 'compare', activeLine: 5, left, right, rotated, ok: true, message: centre
+    emit({ phase: 'compare', activeLine: 5, left, right, rotated, ok: true,
+      why: centre
+        ? `The pointers meet on index ${left}, so '${a}' is the centre digit. It must rotate to itself.`
+        : `'${a}' at index ${left} must rotate into the digit at the mirror position ${right}. It rotates to '${rotated}', which is the value needed.`,
+      compare: { left: { label: 'Rotation of left digit', value: rotated }, right: { label: 'Right digit', value: b }, op: '=', verdict: centre ? 'The centre digit rotates to itself.' : 'The pair matches.' },
+      message: centre
       ? `Centre '${a}' rotates to itself.`
       : `'${a}' at ${left} rotates to '${rotated}', matching '${b}' at ${right}.` })
     left += 1
     right -= 1
-    emit({ phase: 'advance', activeLine: 6, left, right, rotated, ok: true, message: `Move both pointers inward: left = ${left}, right = ${right}.` })
+    emit({ phase: 'advance', activeLine: 6, left, right, rotated, ok: true,
+      why: `The pair at the outside matched, so both pointers step one place toward the centre. The next pair is left = ${left} and right = ${right}.`,
+      compare: null, message: `Move both pointers inward: left = ${left}, right = ${right}.` })
   }
 
   return { input: num, result: true, frames: finish(frames, num, true) }
 }
 
 function finish(frames, num, verdict) {
-  frames.push({ phase: 'done', activeLine: 7, num, left: null, right: null, rotated: null, ok: verdict, message: `Return ${verdict}.` })
+  frames.push({ phase: 'done', activeLine: 7, num, left: null, right: null, rotated: null, ok: verdict,
+    why: verdict
+      ? `The loop stops here because the pointers have crossed after every pair of the ${num.length} digits matched. The number is strobogrammatic.`
+      : `The check returned early before this point, so this return reports the failure.`,
+    compare: null, message: `Return ${verdict}.` })
   return frames
 }
 
