@@ -55,26 +55,26 @@ export function buildTrace(numRows) {
     ...extra,
   })
 
-  push('init', `Build ${numRows} row${numRows === 1 ? '' : 's'}. The list of finished rows starts empty.`, { why: 'Each row can be built from the one above, so the finished rows are kept in a list.', compare: null })
+  push('init', `Build ${numRows} row${numRows === 1 ? '' : 's'}. The list of finished rows starts empty.`, { why: `We need ${numRows} row${numRows === 1 ? '' : 's'}, and each row is built from the one above it, so finished rows go into a list as we go.`, compare: null })
   for (let r = 0; r < numRows; r++) {
     const row = Array(r + 1).fill(1)
     current = row
     currentRow = r
     cell = null
-    push('row', `Start row ${r + 1}. Its first and last entries are 1.`, { why: 'Every row begins and ends with 1, so those entries need no sum.', compare: null })
+    push('row', `Start row ${r + 1}. Its first and last entries are 1.`, { why: `Row ${r + 1} has ${r + 1} entr${r + 1 === 1 ? 'y' : 'ies'}. The first and last are always 1, so we set them before filling the middle.`, compare: null })
     for (let c = 1; c < r; c++) {
       const above = rows[r - 1]
       row[c] = above[c - 1] + above[c]
       cell = c
-      push('cell', `Entry ${c} is ${above[c - 1]} + ${above[c]} = ${row[c]}, the two entries above it.`, { why: 'Each interior entry is the sum of the two entries directly above it.', compare: null })
+      push('cell', `Entry ${c} is ${above[c - 1]} + ${above[c]} = ${row[c]}, the two entries above it.`, { why: `Entry ${c} sits between entries ${c - 1} and ${c} of row ${r}, so it adds those two values from the row above.`, compare: null })
     }
     rows.push(row)
     current = null
     currentRow = null
     cell = null
-    push('add', `Row ${r + 1} is complete: [${row.join(', ')}].`, { why: 'The row is finished, so it joins the list of rows above.', compare: null })
+    push('add', `Row ${r + 1} is complete: [${row.join(', ')}].`, { why: `Row ${r + 1} now has all ${r + 1} entries, so we add it to the finished rows.`, compare: null })
   }
 
-  push('ret', `The triangle has ${numRows} row${numRows === 1 ? '' : 's'}.`, { why: 'Every requested row is built, so the list of rows is the answer.', compare: null })
+  push('ret', `The triangle has ${numRows} row${numRows === 1 ? '' : 's'}.`, { why: `The loop stops here because all ${numRows} requested row${numRows === 1 ? ' is' : 's are'} built, so the finished list is the answer.`, compare: null })
   return { input: numRows, result: rows, frames }
 }

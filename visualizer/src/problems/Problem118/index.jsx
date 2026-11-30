@@ -1,6 +1,6 @@
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/pascal-triangle.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
@@ -16,6 +16,7 @@ const definition = {
   inputLabel: 'Number of rows (1 to 30)',
   examples: authoredExamples.map(example => ({ label: example.label, input: example.input })),
   complexity: 'Time is O(n^2) for n rows, because the output itself has n(n+1)/2 entries. Space is O(n^2) for the returned rows.',
+  intuition: 'We build one row at a time, and repeat until we have the number of rows asked for.',
   question: 'Given a number of rows, return the first rows of Pascal\'s triangle, where each interior entry is the sum of the two entries above it.',
   approaches: [
     { name: 'Row-by-row recurrence', intuition: 'Each row starts and ends with 1. Every interior entry is the sum of the two entries directly above it in the previous row.', time: 'O(n^2)', space: 'O(n^2)' },
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function PascalVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PascalTriangleScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <PascalTriangleScene run={run} step={step} />} />
 }
 
 export default withProblemStory(PascalVisualizer, storyGuide);
