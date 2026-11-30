@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import CandyStory from "./CandyStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -31,7 +31,7 @@ const definition = {
 
 export default function CandyVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <CandyStory story={run} step={step} />
