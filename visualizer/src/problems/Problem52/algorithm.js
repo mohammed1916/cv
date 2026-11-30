@@ -139,18 +139,18 @@ export function buildTrace(input) {
   const n = parseInput(input)
   const steps = generateSteps(n)
   const WHY = {
-    init: "Start with an empty board and no queens placed, so the count is zero.",
-    check: "A square is usable only if its column and both diagonals are free of queens.",
-    skip: "This square is attacked by an earlier queen, so no queen goes here.",
-    place: "No queen attacks this square, so placing one here is safe to explore.",
-    remove: "Every branch from this queen is explored, so it is taken back to try the next column.",
-    solution: "Every row holds a queen with no attacks, so this placement counts as one solution.",
-    done: "The search has tried every column in every row, so the total solution count is final.",
+    init: () => `Start with an empty board and no queens placed for n=${n}, so the count is 0.`,
+    check: frame => `Row ${frame.row} is tested at column ${frame.col}: the column and both diagonals must be free of queens before a queen can go here.`,
+    skip: frame => `(${frame.row},${frame.col}) shares a column or diagonal with an earlier queen, so no queen goes here.`,
+    place: frame => `(${frame.row},${frame.col}) is free of attacks, so a queen is placed and row ${frame.row + 1} is searched next.`,
+    remove: frame => `Every placement below (${frame.row},${frame.col}) has been explored, so this queen is taken back and the search moves on from column ${frame.col}.`,
+    solution: frame => `All ${n} rows hold a queen with no attacks, so solution #${frame.solutions} is counted.`,
+    done: frame => `Every column in every row has been tried, so the final count is ${frame.solutions} for n=${n}.`,
   }
   const frames = steps.map(frame => ({
     ...frame,
-    why: WHY[frame.phase],
-    compare: frame.phase === "solution" ? { left: { label: "row", value: frame.row }, right: { label: "n", value: n }, op: "=", verdict: "The row reached the board size, so a full placement was found." } : null,
+    why: WHY[frame.phase](frame),
+    compare: frame.phase === "solution" ? { left: { label: "row", value: frame.row }, right: { label: "n", value: n }, op: "=", verdict: `Row ${frame.row} equals n=${n}, so a full placement was found.` } : null,
     legacyLine: frame.activeLine,
     activeLine: PSEUDO_LINE_FOR_LEGACY[frame.activeLine],
     message: frame.message,
