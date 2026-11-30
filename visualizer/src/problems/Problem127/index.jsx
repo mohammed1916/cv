@@ -1,5 +1,5 @@
 import LinkedListLane from '../../components/shared/LinkedListLane'
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function WordLadder() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { word, depth, pattern, bucket, queue, visited, result } = step.snapshot
     const seen = new Set(visited)
     const chip = (text, style = {}) => <span key={text} style={{ display: 'inline-block', margin: 3, padding: '3px 8px', borderRadius: 999, border: '1px solid var(--border)', fontFamily: 'monospace', ...style }}>{text}</span>
@@ -39,7 +39,8 @@ export default function WordLadder() {
       </div>}
       {result > 0 && <p>Result so far: {result}</p>}
     </>
-  }} renderReasoning={() => <>
+  }} renderReasoning={({ step }) => <>
+    <p>{step.message}</p>
     <p><strong>Breadth-first order:</strong> the first time the end word is dequeued, its depth is the shortest ladder length.</p>
     <p><strong>Wildcard buckets:</strong> words that differ in one letter share a pattern, so neighbours are found without comparing every pair. A bucket is cleared after use.</p>
   </>} />
