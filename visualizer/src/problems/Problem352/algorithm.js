@@ -24,9 +24,11 @@ export function buildTrace(values) {
   const ranges = []
   const frames = []
   const snapshot = () => ranges.map(([a, b]) => [a, b])
-  const push = fields => frames.push({ ...fields, ranges: snapshot() })
+  const push = fields => frames.push({ why: null, compare: null, ...fields, ranges: snapshot() })
 
-  push({ phase: 'start', value: null, index: -1, activeLine: 1, message: 'Start with no ranges.' })
+  push({ phase: 'start', value: null, index: -1, activeLine: 1,
+    why: 'We add one value at a time and repeat until every value is in. Each addition either joins, bridges, or starts a range, and the ranges stay sorted. There are no values yet, so there are no ranges.',
+    message: 'Start with no ranges.' })
 
   values.forEach((value, index) => {
     // Insertion point: the first range that starts after value. Its left neighbour is the only
@@ -34,6 +36,8 @@ export function buildTrace(values) {
     let position = ranges.findIndex(([start]) => start > value)
     if (position === -1) position = ranges.length
     push({ phase: 'locate', value, index, position, activeLine: 2,
+      why: `Walk the sorted ranges to find the first range that starts after ${value}. The new value goes just before it, at position ${position}.`,
+      compare: position < ranges.length ? { left: { label: 'Range start', value: ranges[position][0] }, right: { label: 'New value', value }, op: '>', verdict: `${ranges[position][0]} is after ${value}, so the insertion point is ${position}.` } : null,
       message: `Add ${value}: it belongs at position ${position} among the ranges.` })
 
     const left = position > 0 ? ranges[position - 1] : null
@@ -41,27 +45,37 @@ export function buildTrace(values) {
     const touchesLeft = left !== null && left[1] + 1 >= value
     const touchesRight = right !== null && value + 1 >= right[0]
 
+    const leftEnd = left !== null ? left[1] : null
+    const rightStart = right !== null ? right[0] : null
     if (touchesLeft && touchesRight) {
       left[1] = Math.max(left[1], right[1], value)
       ranges.splice(position, 1)
       push({ phase: 'merge', value, index, position, activeLine: 5,
+        why: `${value} touches both neighbours: the left range ends at ${leftEnd} and the right range starts at ${rightStart}. Joining the two leaves no gap.`,
+        compare: { left: { label: 'Left end + 1', value: leftEnd + 1 }, right: { label: 'New value', value }, op: '>=', verdict: 'The left range touches the value, so the two ranges merge.' },
         message: `${value} bridges [${left[0]}, ${left[1] - 0}] and the next range: they merge.` })
     } else if (touchesLeft) {
       left[1] = Math.max(left[1], value)
       push({ phase: 'merge', value, index, position: position - 1, activeLine: 6,
+        why: `The range ending at ${leftEnd} sits right before ${value}, so ${value} extends it to end at ${value}.`,
+        compare: { left: { label: 'Left end + 1', value: leftEnd + 1 }, right: { label: 'New value', value }, op: '>=', verdict: 'The left range touches the value, so it extends.' },
         message: `${value} extends the range ending before it.` })
     } else if (touchesRight) {
       right[0] = Math.min(right[0], value)
       push({ phase: 'merge', value, index, position, activeLine: 6,
+        why: `The range starting at ${rightStart} sits right after ${value}, so ${value} extends it backwards to start at ${value}.`,
+        compare: { left: { label: 'Value + 1', value: value + 1 }, right: { label: 'Range start', value: rightStart }, op: '>=', verdict: 'The right range touches the value, so it extends.' },
         message: `${value} extends the range starting after it.` })
     } else {
       ranges.splice(position, 0, [value, value])
       push({ phase: 'insert', value, index, position, activeLine: 7,
+        why: `Neither neighbour is adjacent to ${value}, so it cannot join either range. It starts its own range [${value}, ${value}] at position ${position}.`,
         message: `${value} is not adjacent to any range, so it starts a new one.` })
     }
   })
 
   push({ phase: 'done', value: null, index: values.length, activeLine: 9,
+    why: `The loop stops here because all ${values.length} value${values.length === 1 ? '' : 's'} have been added. The sorted ranges are the answer.`,
     message: `Done. ${ranges.length} range(s): ${ranges.map(([a, b]) => a === b ? `[${a}]` : `[${a}, ${b}]`).join(' ')}` })
   return { input: values, result: ranges.map(([a, b]) => [a, b]), frames }
 }
