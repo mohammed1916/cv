@@ -64,11 +64,11 @@ export function buildTrace(original) {
 
   for (let r = 0; r < rowsCount; r++) {
     for (let c = 0; c < colsCount; c++) {
-      snap({ phase: 'scan', r, c, activeLine: 3, compare: { left: { label: `original[${r}][${c}]`, value: original[r][c] }, right: { label: '0', value: 0 }, op: '===', verdict: original[r][c] === 0 ? 'Zero, so this cell marks its row and column.' : 'Not zero, so nothing is marked.' }, message: `Check original cell (${r}, ${c}) = ${original[r][c]}.` })
+      snap({ phase: 'scan', r, c, activeLine: 3, why: `Cell (${r}, ${c}) holds ${original[r][c]}; only a value of exactly 0 can mark its row and column.`, compare: { left: { label: `original[${r}][${c}]`, value: original[r][c] }, right: { label: '0', value: 0 }, op: '===', verdict: original[r][c] === 0 ? 'Zero, so this cell marks its row and column.' : 'Not zero, so nothing is marked.' }, message: `Check original cell (${r}, ${c}) = ${original[r][c]}.` })
       if (original[r][c] === 0) {
         zeroRows.add(r)
         zeroCols.add(c)
-        snap({ phase: 'mark', r, c, activeLine: 4, compare: { left: { label: `original[${r}][${c}]`, value: original[r][c] }, right: { label: '0', value: 0 }, op: '===', verdict: 'Equal, so row and column are marked.' }, message: `Zero at (${r}, ${c}): mark row ${r} and column ${c}.` })
+        snap({ phase: 'mark', r, c, activeLine: 4, why: `The zero at (${r}, ${c}) forces row ${r} and column ${c} to be cleared, so both are recorded.`, compare: { left: { label: `original[${r}][${c}]`, value: original[r][c] }, right: { label: '0', value: 0 }, op: '===', verdict: 'Equal, so row and column are marked.' }, message: `Zero at (${r}, ${c}): mark row ${r} and column ${c}.` })
       }
     }
   }
@@ -78,6 +78,9 @@ export function buildTrace(original) {
       const marked = zeroRows.has(r) || zeroCols.has(c)
       if (marked) grid[r][c] = 0
       snap({ phase: 'zero', r, c, activeLine: 6,
+        why: marked
+          ? `Row ${r} or column ${c} is in the marked sets, so cell (${r}, ${c}) must become 0.`
+          : `Neither row ${r} nor column ${c} is marked, so cell (${r}, ${c}) keeps its value ${grid[r][c]}.`,
         message: marked
           ? `Cell (${r}, ${c}) is in a marked ${zeroRows.has(r) ? 'row' : 'column'}: set it to 0.`
           : `Cell (${r}, ${c}) is in no marked row or column: keep ${grid[r][c]}.` })
