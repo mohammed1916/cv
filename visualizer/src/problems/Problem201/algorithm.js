@@ -30,21 +30,34 @@ export function buildTrace([left0, right0]) {
   let right = right0
   let shift = 0
   const base = () => ({ left, right, shift, width })
-  frames.push({ ...base(), phase: 'init', activeLine: 2, message: 'Start with shift = 0 and the two ends of the range.' })
+  frames.push({ ...base(), phase: 'init', activeLine: 2,
+    why: `We shift both ends right and repeat until left and right are equal. Here shift = 0, left = ${left0} and right = ${right0}.`,
+    compare: null,
+    message: 'Start with shift = 0 and the two ends of the range.' })
 
   while (true) {
+    const equal = left === right
     frames.push({ ...base(), phase: 'compare', activeLine: 3,
-      message: left === right ? `left = right = ${left}: every bit above the shift is shared.` : `left = ${left} and right = ${right} differ, so their lowest bit is not shared.` })
+      why: equal
+        ? `The loop stops here because left = right = ${left}. Every bit above the shift is shared by the whole range, so there is nothing left to drop.`
+        : `left = ${left} and right = ${right} differ, so the range crosses a point where some bit changes. That bit is cleared by the AND, so we keep going.`,
+      compare: { left: { label: 'left', value: left }, right: { label: 'right', value: right }, op: equal ? '==' : '!=',
+        verdict: equal ? 'Equal, so the loop stops.' : 'Different, so shift both ends right.' },
+      message: equal ? `left = right = ${left}: every bit above the shift is shared.` : `left = ${left} and right = ${right} differ, so their lowest bit is not shared.` })
     if (left === right) break
     left >>= 1
     right >>= 1
     shift += 1
     frames.push({ ...base(), phase: 'shift', activeLine: 5,
+      why: `Shifting both ends right drops their lowest bit. Now left = ${left} and right = ${right}, and shift = ${shift} counts the dropped bits.`,
+      compare: null,
       message: `Shift both ends right: left = ${left}, right = ${right}, shift = ${shift}.` })
   }
 
   const result = left * 2 ** shift
   frames.push({ ...base(), phase: 'done', activeLine: 6,
+    why: `Only the shared prefix ${left} is left. Shifting it back left by ${shift} puts its bits in their original places, so AND = ${result}.`,
+    compare: null,
     message: `Shift the prefix ${left} back left by ${shift}: AND = ${result}.` })
   return { input: [left0, right0], result, frames }
 }
