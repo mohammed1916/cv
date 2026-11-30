@@ -15,7 +15,7 @@ export function traceBalance(root) {
       ? `Node ${val}'s left subtree already failed, so its right subtree is skipped and -1 goes up.`
       : `Node ${val}'s right subtree already failed, so -1 goes up without a new height check.`;
     if (phase === 'compare') return `Node ${val}'s child heights are ${left} and ${right}, a difference of ${difference}.`;
-    if (phase === 'unbalanced') return `Node ${val} is the first break: heights ${left} and ${right} differ by ${difference}, above 1.`;
+    if (phase === 'unbalanced') return `Node ${val} is the first break: heights ${left} and ${right} differ by ${difference}, above 1. The check stops here, and -1 travels upward.`;
     if (phase === 'balanced') return `Node ${val} is balanced, so its height ${Math.max(left, right) + 1} is passed to its parent.`;
     return extra.result
       ? 'No node broke the rule, so every subtree is balanced.'
@@ -96,6 +96,7 @@ export function buildTrace(input) {
   const frames = legacy.map((frame, index) => ({
     ...frame,
     index,
+    why: index === 0 ? `We measure each subtree and repeat until every node has a height or one imbalance is found. ${frame.why}` : frame.why,
     positions,
     edges,
     allNodes,

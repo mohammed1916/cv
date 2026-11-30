@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { TreeVisualizationPanel, StatePanel } from "./BalancedBinaryTreeVisualizer";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -23,6 +23,7 @@ const definition = {
   url: "https://leetcode.com/problems/balanced-binary-tree/",
   complexity: "O(n) time and O(h) recursion depth for n nodes. The visualization accepts up to 15 entries.",
   question: "Decide whether a binary tree is height-balanced, so that subtree heights differ by at most one everywhere.",
+  intuition: "Measure each subtree from the bottom up. The first child pair that differs by more than one settles the answer.",
   approaches: [
     { name: "Post-order height check", intuition: "Return each subtree height and a failure marker; stop as soon as one subtree is unbalanced.", time: "O(n)", space: "O(h)" },
   ],
@@ -31,7 +32,7 @@ const definition = {
 
 export default function BalancedBinaryTreeWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ step }) => <TreeVisualizationPanel step={step} positions={step.positions} edges={step.edges} allNodes={step.allNodes} />}
       renderReasoning={({ step }) => <StatePanel step={step} allNodes={step.allNodes} />}
