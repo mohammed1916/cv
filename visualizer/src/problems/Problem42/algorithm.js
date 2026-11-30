@@ -44,43 +44,52 @@ export function buildTrace(height) {
       throw new Error(`Visual trace limit: more than ${MAX_FRAMES} steps. Try fewer bars.`)
     }
     frames.push({
-      side: null, activeIndex: null, ...fields,
+      side: null, activeIndex: null, why: '', compare: null, ...fields,
       left, right, leftMax, rightMax, water,
       filled: [...filled], height: [...height],
     })
   }
 
-  push({ phase: 'init', activeLine: 2, message: `Left pointer at 0, right pointer at ${right}.` })
-  push({ phase: 'init', activeLine: 3, message: `Running maxima start at leftMax = ${leftMax}, rightMax = ${rightMax}.` })
-  push({ phase: 'init', activeLine: 4, message: 'No water counted yet.' })
+  push({ phase: 'init', activeLine: 2, why: 'Two pointers start at the ends, since water is limited by the walls on both sides.', message: `Left pointer at 0, right pointer at ${right}.` })
+  push({ phase: 'init', activeLine: 3, why: 'The highest bar seen so far on each side is the wall that can hold water.', message: `Running maxima start at leftMax = ${leftMax}, rightMax = ${rightMax}.` })
+  push({ phase: 'init', activeLine: 4, why: 'Nothing has been measured yet, so the total starts at zero.', message: 'No water counted yet.' })
 
   while (left < right) {
-    push({ phase: 'check', activeLine: 5, message: `Pointers at ${left} and ${right} have not met.` })
-    push({ phase: 'compare', activeLine: 6, message: `leftMax ${leftMax} ${leftMax < rightMax ? '<' : '≥'} rightMax ${rightMax}.` })
+    push({
+      phase: 'check', activeLine: 5, why: 'The loop continues only while the two pointers have not crossed.',
+      compare: { left: { label: 'Left pointer', value: left }, right: { label: 'Right pointer', value: right }, op: '<', verdict: 'Not crossed, so keep measuring.' },
+      message: `Pointers at ${left} and ${right} have not met.` })
+    push({
+      phase: 'compare', activeLine: 6, why: 'The lower running maximum is the wall that limits the water, so that side is the one to move.',
+      compare: { left: { label: 'leftMax', value: leftMax }, right: { label: 'rightMax', value: rightMax }, op: leftMax < rightMax ? '<' : '>=', verdict: leftMax < rightMax ? 'Left is lower, so move left.' : 'Right is not higher, so move right.' },
+      message: `leftMax ${leftMax} ${leftMax < rightMax ? '<' : '≥'} rightMax ${rightMax}.` })
 
     if (leftMax < rightMax) {
       left++
-      push({ phase: 'move', side: 'left', activeIndex: left, activeLine: 7, message: `Move the left pointer to ${left}.` })
+      push({ phase: 'move', side: 'left', activeIndex: left, activeLine: 7, why: 'The left wall is the lower one, so the pointer steps inward to look for a taller bar.', message: `Move the left pointer to ${left}.` })
       leftMax = Math.max(leftMax, height[left])
-      push({ phase: 'update', side: 'left', activeIndex: left, activeLine: 8, message: `leftMax becomes ${leftMax} (height ${height[left]}).` })
+      push({ phase: 'update', side: 'left', activeIndex: left, activeLine: 8, why: 'The running left maximum must include the bar just reached before measuring water.', message: `leftMax becomes ${leftMax} (height ${height[left]}).` })
       const added = leftMax - height[left]
       water += added
       filled[left] = added
-      push({ phase: 'fill', side: 'left', activeIndex: left, activeLine: 9, message: `Water above index ${left}: ${added}. Total ${water}.` })
+      push({ phase: 'fill', side: 'left', activeIndex: left, activeLine: 9, why: 'Water above this bar is the wall height minus the bar, and it is never negative.', message: `Water above index ${left}: ${added}. Total ${water}.` })
     } else {
       right--
-      push({ phase: 'move', side: 'right', activeIndex: right, activeLine: 11, message: `Move the right pointer to ${right}.` })
+      push({ phase: 'move', side: 'right', activeIndex: right, activeLine: 11, why: 'The right wall is the limiting one, so the pointer steps inward.', message: `Move the right pointer to ${right}.` })
       rightMax = Math.max(rightMax, height[right])
-      push({ phase: 'update', side: 'right', activeIndex: right, activeLine: 12, message: `rightMax becomes ${rightMax} (height ${height[right]}).` })
+      push({ phase: 'update', side: 'right', activeIndex: right, activeLine: 12, why: 'The running right maximum must include the bar just reached before measuring water.', message: `rightMax becomes ${rightMax} (height ${height[right]}).` })
       const added = rightMax - height[right]
       water += added
       filled[right] = added
-      push({ phase: 'fill', side: 'right', activeIndex: right, activeLine: 13, message: `Water above index ${right}: ${added}. Total ${water}.` })
+      push({ phase: 'fill', side: 'right', activeIndex: right, activeLine: 13, why: 'Water above this bar is the wall height minus the bar, and it is never negative.', message: `Water above index ${right}: ${added}. Total ${water}.` })
     }
   }
 
-  push({ phase: 'check', activeLine: 5, message: `Pointers met at ${left}. The loop ends.` })
-  push({ phase: 'done', activeLine: 14, message: `Total trapped water: ${water}.` })
+  push({
+    phase: 'check', activeLine: 5, why: 'The pointers have met, so every bar has been measured and the loop stops.',
+    compare: { left: { label: 'Left pointer', value: left }, right: { label: 'Right pointer', value: right }, op: '>=', verdict: 'Met, so the loop ends.' },
+    message: `Pointers met at ${left}. The loop ends.` })
+  push({ phase: 'done', activeLine: 14, why: 'The accumulated water is the total trapped between the bars.', message: `Total trapped water: ${water}.` })
   return { input: [...height], result: water, frames }
 }
 
