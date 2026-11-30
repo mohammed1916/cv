@@ -38,29 +38,43 @@ export function buildTrace(nums) {
   let i = 0
   let start = null
   let end = null
-  const snap = (phase, activeLine, message, index) => frames.push({
-    phase, activeLine, message, i: index, start, end, ranges: [...ranges],
+  const snap = (phase, activeLine, message, index, why, compare = null) => frames.push({
+    phase, activeLine, message, i: index, start, end, ranges: [...ranges], why, compare,
   })
 
-  snap('init', 2, nums.length === 0 ? 'No values: the answer is an empty list.' : 'Start with no ranges and the first index.', 0)
+  snap('init', 2, nums.length === 0 ? 'No values: the answer is an empty list.' : 'Start with no ranges and the first index.', 0,
+    'We do this step and repeat it until every value sits in a range. Each step starts a run at a value, extends it while the next value is exactly one larger, then writes it out. The scan starts with no ranges and index 0.')
   while (i < nums.length) {
     start = nums[i]
     end = start
-    snap('start', 5, `${start} starts a new run.`, i)
+    snap('start', 5, `${start} starts a new run.`, i,
+      i === 0
+        ? `Index 0 holds ${start}, so the first run starts here.`
+        : `Index ${i} holds ${start}. The previous run closed, so this value starts a new run.`)
     while (i + 1 < nums.length && nums[i + 1] === nums[i] + 1) {
       i++
       end = nums[i]
-      snap('extend', 7, `${end} is ${end - 1} + 1, so the run now reaches ${end}.`, i)
+      snap('extend', 7, `${end} is ${end - 1} + 1, so the run now reaches ${end}.`, i,
+        `${end} sits right after ${end - 1} in the list, so the run keeps going from ${start} to ${end}.`,
+        { left: { label: 'Value', value: end }, right: { label: 'Previous value + 1', value: nums[i - 1] + 1 }, op: '=', verdict: 'Equal, so the run extends.' })
     }
     end = nums[i]
     const text = format(start, end)
     ranges.push(text)
-    snap('close', 9, `The next value is not consecutive: write the range "${text}".`, i)
+    const hasNext = i + 1 < nums.length
+    snap('close', 9, `The next value is not consecutive: write the range "${text}".`, i,
+      hasNext
+        ? `The loop stops here because ${nums[i + 1]} is not ${end + 1}, so the run ends at ${end}. The range "${text}" is written out.`
+        : `The loop stops here because ${end} is the last value, so the run ends and "${text}" is written out.`,
+      hasNext
+        ? { left: { label: 'Next value', value: nums[i + 1] }, right: { label: 'Last value + 1', value: end + 1 }, op: '!=', verdict: 'Not equal, so the run stops here.' }
+        : null)
     i++
   }
   start = null
   end = null
-  snap('done', 11, `Done: ${ranges.length} range${ranges.length === 1 ? '' : 's'}.`, nums.length)
+  snap('done', 11, `Done: ${ranges.length} range${ranges.length === 1 ? '' : 's'}.`, nums.length,
+    `The outer loop stops here because every index has been used. The ${ranges.length} range${ranges.length === 1 ? '' : 's'} are returned in list order.`)
   return { input: nums, result: [...ranges], frames }
 }
 
