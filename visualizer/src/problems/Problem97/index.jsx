@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/interleaving-string.js';
@@ -18,6 +18,7 @@ const definition = {
     label: example.label,
     input: JSON.stringify({ s1: example.s1, s2: example.s2, s3: example.s3 }),
   })),
+  intuition: 'We fill one table cell at a time, reusing earlier cells, and repeat until the bottom-right cell gives the answer.',
   complexity: 'Time is O(m × n) for the two lengths m and n. Space is O(m × n) for the table; it can be reduced to one row.',
   question: 'Decide whether s3 can be built by splitting s1 and s2 into pieces and merging them while keeping the order inside each string.',
   approaches: [
@@ -26,7 +27,7 @@ const definition = {
 };
 
 function InterleavingStringVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <InterleavingStringScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <InterleavingStringScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(InterleavingStringVisualizer, storyGuide);

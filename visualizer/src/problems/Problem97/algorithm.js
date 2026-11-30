@@ -36,8 +36,8 @@ export function buildTrace({ s1, s2, s3 }) {
 
   if (m + n !== s3.length) {
     const message = `len(s1) + len(s2) = ${m + n} is not len(s3) = ${s3.length}, so return false.`
-    frames.push({ phase: 'check', activeLine: 3, why: 'The two pieces must together use exactly the letters of s3, so their lengths are compared first.', compare: { left: { label: 'len(s1) + len(s2)', value: m + n }, right: { label: 'len(s3)', value: s3.length }, op: '≠', verdict: 'Different, so no interleaving exists.' }, i: null, j: null, fromTop: null, fromLeft: null, s3Index: null, dp: [], known: [], result: null, message })
-    frames.push({ phase: 'done', activeLine: 3, why: 'A length mismatch settles the answer immediately.', compare: null, i: null, j: null, fromTop: null, fromLeft: null, s3Index: null, dp: [], known: [], result: false, message: `${message} Result: false.` })
+    frames.push({ phase: 'check', activeLine: 3, why: `The two pieces must together use exactly the letters of s3. Here ${m} + ${n} = ${m + n}, but s3 has ${s3.length} letters, so the lengths are compared first.`, compare: { left: { label: 'len(s1) + len(s2)', value: m + n }, right: { label: 'len(s3)', value: s3.length }, op: '≠', verdict: 'Different, so no interleaving exists.' }, i: null, j: null, fromTop: null, fromLeft: null, s3Index: null, dp: [], known: [], result: null, message })
+    frames.push({ phase: 'done', activeLine: 3, why: `The loop never starts here: the lengths differ, so the function stops with false before any table is built.`, compare: null, i: null, j: null, fromTop: null, fromLeft: null, s3Index: null, dp: [], known: [], result: false, message: `${message} Result: false.` })
     return { input: { s1, s2, s3 }, result: false, frames }
   }
 
@@ -52,13 +52,13 @@ export function buildTrace({ s1, s2, s3 }) {
 
   dp[0][0] = true
   known[0][0] = true
-  snap({ phase: 'base', activeLine: 4, why: 'The empty prefixes form the starting point every other cell builds on.', i: 0, j: 0, message: 'dp[0][0] = true: two empty strings interleave into the empty string.' })
+  snap({ phase: 'base', activeLine: 4, why: 'dp[0][0] is the starting point: taking nothing from s1 and nothing from s2 gives the empty prefix of s3, so every other cell builds on it.', i: 0, j: 0, message: 'dp[0][0] = true: two empty strings interleave into the empty string.' })
 
   for (let i = 1; i <= m; i++) {
     const fromTop = dp[i - 1][0]
     dp[i][0] = fromTop && s1[i - 1] === s3[i - 1]
     known[i][0] = true
-    snap({ phase: 'column', activeLine: 5, why: 'With no letters from s2 yet, each column cell depends only on the cell above and the matching letter of s1.', compare: { left: { label: `s1[${i - 1}]`, value: s1[i - 1] }, right: { label: `s3[${i - 1}]`, value: s3[i - 1] }, op: s1[i - 1] === s3[i - 1] ? '=' : '≠', verdict: s1[i - 1] === s3[i - 1] ? 'Match, so the path can continue.' : 'No match, so this path is broken.' }, i, j: 0, fromTop, fromLeft: null, s3Index: i - 1,
+    snap({ phase: 'column', activeLine: 5, why: `With no letters from s2 yet, dp[${i}][0] depends only on dp[${i - 1}][0] (${fromTop}) and whether s1[${i - 1}] = "${s1[i - 1]}" equals s3[${i - 1}] = "${s3[i - 1]}".`, compare: { left: { label: `s1[${i - 1}]`, value: s1[i - 1] }, right: { label: `s3[${i - 1}]`, value: s3[i - 1] }, op: s1[i - 1] === s3[i - 1] ? '=' : '≠', verdict: s1[i - 1] === s3[i - 1] ? 'Match, so the path can continue.' : 'No match, so this path is broken.' }, i, j: 0, fromTop, fromLeft: null, s3Index: i - 1,
       message: `dp[${i}][0]: dp[${i - 1}][0] is ${fromTop}, and s1[${i - 1}] = "${s1[i - 1]}" ${s1[i - 1] === s3[i - 1] ? 'matches' : 'does not match'} s3[${i - 1}] = "${s3[i - 1]}", so ${dp[i][0]}.` })
   }
 
@@ -66,7 +66,7 @@ export function buildTrace({ s1, s2, s3 }) {
     const fromLeft = dp[0][j - 1]
     dp[0][j] = fromLeft && s2[j - 1] === s3[j - 1]
     known[0][j] = true
-    snap({ phase: 'row', activeLine: 6, why: 'With no letters from s1 yet, each row cell depends only on the cell to the left and the matching letter of s2.', compare: { left: { label: `s2[${j - 1}]`, value: s2[j - 1] }, right: { label: `s3[${j - 1}]`, value: s3[j - 1] }, op: s2[j - 1] === s3[j - 1] ? '=' : '≠', verdict: s2[j - 1] === s3[j - 1] ? 'Match, so the path can continue.' : 'No match, so this path is broken.' }, i: 0, j, fromTop: null, fromLeft, s3Index: j - 1,
+    snap({ phase: 'row', activeLine: 6, why: `With no letters from s1 yet, dp[0][${j}] depends only on dp[0][${j - 1}] (${fromLeft}) and whether s2[${j - 1}] = "${s2[j - 1]}" equals s3[${j - 1}] = "${s3[j - 1]}".`, compare: { left: { label: `s2[${j - 1}]`, value: s2[j - 1] }, right: { label: `s3[${j - 1}]`, value: s3[j - 1] }, op: s2[j - 1] === s3[j - 1] ? '=' : '≠', verdict: s2[j - 1] === s3[j - 1] ? 'Match, so the path can continue.' : 'No match, so this path is broken.' }, i: 0, j, fromTop: null, fromLeft, s3Index: j - 1,
       message: `dp[0][${j}]: dp[0][${j - 1}] is ${fromLeft}, and s2[${j - 1}] = "${s2[j - 1]}" ${s2[j - 1] === s3[j - 1] ? 'matches' : 'does not match'} s3[${j - 1}] = "${s3[j - 1]}", so ${dp[0][j]}.` })
   }
 
@@ -77,13 +77,13 @@ export function buildTrace({ s1, s2, s3 }) {
       const fromLeft = dp[i][j - 1] && s2[j - 1] === s3[s3Index]
       dp[i][j] = fromTop || fromLeft
       known[i][j] = true
-      snap({ phase: 'cell', activeLine: 9, why: 'A cell can be reached by taking the next letter from s1 (above) or from s2 (left), so both routes are checked.', compare: { left: { label: 'From above', value: fromTop }, right: { label: 'From left', value: fromLeft }, op: fromTop === fromLeft ? '=' : '≠', verdict: fromTop || fromLeft ? 'At least one route works, so this cell is true.' : 'Neither route works, so this cell is false.' }, i, j, fromTop, fromLeft, s3Index,
+      snap({ phase: 'cell', activeLine: 9, why: `dp[${i}][${j}] is reached either by taking s1[${i - 1}] (from dp[${i - 1}][${j}] = ${dp[i - 1][j]}) or by taking s2[${j - 1}] (from dp[${i}][${j - 1}] = ${dp[i][j - 1]}). Both routes must place the same letter s3[${s3Index}] = "${s3[s3Index]}".`, compare: { left: { label: 'From above', value: fromTop }, right: { label: 'From left', value: fromLeft }, op: fromTop === fromLeft ? '=' : '≠', verdict: fromTop || fromLeft ? 'At least one route works, so this cell is true.' : 'Neither route works, so this cell is false.' }, i, j, fromTop, fromLeft, s3Index,
         message: `dp[${i}][${j}] uses s3[${s3Index}] = "${s3[s3Index]}". From above: ${fromTop}. From left: ${fromLeft}. Result: ${dp[i][j]}.` })
     }
   }
 
   const result = dp[m][n]
-  snap({ phase: 'done', activeLine: 10, why: 'The bottom-right cell has used every letter of both strings, so it gives the answer.', compare: null, i: m, j: n, fromTop: null, fromLeft: null, s3Index: null, result,
+  snap({ phase: 'done', activeLine: 10, why: `The loop stops here because every row and column has been filled. dp[${m}][${n}] has used all of s1 and all of s2, so it is the answer.`, compare: null, i: m, j: n, fromTop: null, fromLeft: null, s3Index: null, result,
     message: `Result: dp[${m}][${n}] = ${result}, so s3 ${result ? 'is' : 'is not'} an interleaving.` })
   return { input: { s1, s2, s3 }, result, frames }
 }
