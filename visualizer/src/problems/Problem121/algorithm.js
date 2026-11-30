@@ -146,7 +146,7 @@ export function buildStock1Story(input) {
     // Frame: Line 4 - for price in prices:
     frames.push(
       Object.freeze({
-        why: "Each day is examined in order, so every price is considered once.", compare: null,
+        why: `Day ${i} is next in order, so its price ${price} is examined once.`, compare: null,
         activeLine: 4,
         phase: "scan",
         i,
@@ -166,7 +166,9 @@ export function buildStock1Story(input) {
     const isLower = price < minPrice;
     frames.push(
       Object.freeze({
-        why: "A lower price is a better day to buy, so it must be compared with the lowest price so far.",
+        why: isLower
+          ? `${price} is below the lowest price so far, ${minPrice === Infinity ? "the first day" : minPrice}, so day ${i} is a better buy.`
+          : `${price} is not below the lowest price so far, ${minPrice}, so the buy day stays day ${minDay}.`,
         compare: { left: { label: "Price", value: price }, right: { label: "minPrice", value: minPrice === Infinity ? "infinity" : minPrice }, op: isLower ? "<" : ">=", verdict: isLower ? "Lower, so it becomes the buy candidate." : "Not lower, so the buy price stays." },
         activeLine: 5,
         phase: "compare",
@@ -194,7 +196,7 @@ export function buildStock1Story(input) {
       // Frame: Line 6 - minPrice = price
       frames.push(
         Object.freeze({
-          why: "The new lowest price replaces the buy candidate, so later sales are measured from it.", compare: null,
+          why: `Day ${i} at ${price} becomes the buy day, so later sales are measured from ${price}.`, compare: null,
           activeLine: 6,
           phase: "update",
           i,
@@ -216,7 +218,7 @@ export function buildStock1Story(input) {
       // Frame: Line 7 - elif price - minPrice > maxProfit:
       frames.push(
         Object.freeze({
-          why: "Selling today after the best buy gives a profit, which must beat the best profit so far.",
+          why: `Selling on day ${i} at ${price} would earn ${prospectiveProfit}, which is compared with the best ${maxProfit} so far.`,
           compare: { left: { label: "Profit if sold today", value: prospectiveProfit }, right: { label: "maxProfit", value: maxProfit }, op: isNewMax ? ">" : "<=", verdict: isNewMax ? "Higher, so it is the new best trade." : "Not higher, so the best trade stays." },
           activeLine: 7,
           phase: "compare",
@@ -245,7 +247,7 @@ export function buildStock1Story(input) {
         // Frame: Line 8 - maxProfit = price - minPrice
         frames.push(
           Object.freeze({
-            why: "The new best profit is recorded together with the days that produce it.", compare: null,
+            why: `The profit of ${maxProfit} is recorded with buy day ${minDay} and sell day ${i}.`, compare: null,
             activeLine: 8,
             phase: "update",
             i,
@@ -267,7 +269,7 @@ export function buildStock1Story(input) {
   // Frame: Line 9 - return maxProfit
   frames.push(
     Object.freeze({
-      why: "Every day has been checked, so the best profit found is the answer.", compare: null,
+      why: `All ${prices.length} day(s) are checked, so the best profit of ${maxProfit} is the answer.`, compare: null,
       activeLine: 9,
       phase: "done",
       i: -1,
