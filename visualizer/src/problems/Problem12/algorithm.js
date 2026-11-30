@@ -95,20 +95,24 @@ export function buildTrace(num) {
     9: L('return result'),
   }
   const phaseFor = { 4: 'init', 5: 'select', 6: 'test', 7: 'append', 8: 'subtract', 9: 'done' }
-  const whyFor = {
-    4: 'Start with an empty result, so symbols can be added as they are found.',
-    5: 'Take the next value and symbol, largest first, so greedy choices give the shortest numeral.',
-    6: 'Check whether the remaining number still reaches this value.',
-    7: 'Add this pair symbol to the output, since the value fits.',
-    8: 'Subtract the value, because that amount is now written as a symbol.',
-    9: 'Every pair has been tried, so the collected symbols form the answer.',
+  // One sentence per step, built from that step's own remaining number, pair and result.
+  const whyFor = step => {
+    const { activeLine: line, remainingNum: rest, currentVal: value, currentSymbol: symbol, result: out } = step
+    if (line === 4) return 'Start with an empty result, so symbols can be added as they are found.'
+    if (line === 5) return `Pair ${value} to ${symbol} comes next, since larger pairs are tried before smaller ones.`
+    if (line === 6) return rest >= value
+      ? `${rest} still reaches ${value}, so ${symbol} is written again.`
+      : `${rest} is below ${value}, so the next pair is tried.`
+    if (line === 7) return `${symbol} is added because ${rest} still reaches ${value}.`
+    if (line === 8) return `Subtracting ${value} leaves ${rest} still to write.`
+    return `Nothing is left to write, so the symbols ${out} form the answer.`
   }
   const frames = generateSteps(num).map(step => ({
     ...step,
     phase: phaseFor[step.activeLine],
     activeLine: lineFor[step.activeLine],
     explanation: step.message,
-    why: whyFor[step.activeLine],
+    why: whyFor(step),
     compare: step.activeLine === 6
       ? { left: { label: 'Remaining number', value: step.remainingNum }, right: { label: 'Pair value', value: step.currentVal }, op: '>=', verdict: step.remainingNum >= step.currentVal ? 'Yes, so append this symbol.' : 'No, so move to the next pair.' }
       : null,
