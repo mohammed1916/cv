@@ -35,13 +35,26 @@ export function buildTrace(values) {
 
   const frames = []
   let pairs = 0
+  // Spoken reason for each pseudocode line.
+  const WHY = {
+    2: 'A dummy node in front of the head gives the first pair a previous node, like every other pair.',
+    3: 'prev starts at the dummy so the loop can walk through the pairs from the beginning.',
+    4: 'A pair can be swapped only when two nodes follow prev.',
+    5: 'Name the first node of the pair so its link can change safely.',
+    6: 'Name the second node, which will move in front.',
+    7: 'Point prev at second first, so the rest of the chain is never lost.',
+    8: 'first skips over second, using the link saved before the change.',
+    9: 'second points back to first, which finishes the swap of this pair.',
+    10: 'first is now the second node of the swapped pair, so it becomes the next prev.',
+    11: 'The dummy holds the new head, so the answer is the node after it.',
+  }
   const snapshot = fields => {
     // Walk from dummy along next links; nodes not reached are held only by a pointer.
     const chain = []
     for (let id = 'dummy'; id; id = links[id]) chain.push({ id, val: valueOf[id] })
     const reached = new Set(chain.map(node => node.id))
     const detached = ids.slice(1).filter(id => !reached.has(id)).map(id => ({ id, val: valueOf[id] }))
-    frames.push({ ...fields, pairs, chain, detached })
+    frames.push({ why: WHY[fields.activeLine] ?? null, compare: null, ...fields, pairs, chain, detached })
   }
 
   snapshot({ phase: 'init', activeLine: 2, prev: null, first: null, second: null,
@@ -54,10 +67,12 @@ export function buildTrace(values) {
     const second = first ? links[first] : null
     if (!first || !second) {
       snapshot({ phase: 'check', activeLine: 4, prev, first: first ?? null, second: null,
+        compare: { left: { label: 'Nodes after prev', value: first ? 1 : 0 }, right: { label: 'Needed', value: 2 }, op: '<', verdict: 'Fewer than two, so the loop stops.' },
         message: 'Fewer than two nodes after prev, so the loop stops.' })
       break
     }
     snapshot({ phase: 'check', activeLine: 4, prev, first, second,
+      compare: { left: { label: 'Nodes after prev', value: 2 }, right: { label: 'Needed', value: 2 }, op: '=', verdict: 'Two nodes follow, so the pair is swapped.' },
       message: `Pair found: ${valueOf[first]} and ${valueOf[second]} follow prev.` })
     snapshot({ phase: 'identify', activeLine: 5, prev, first, second, message: `first = node ${valueOf[first]}.` })
     snapshot({ phase: 'identify', activeLine: 6, prev, first, second, message: `second = node ${valueOf[second]}.` })
@@ -73,7 +88,7 @@ export function buildTrace(values) {
     snapshot({ phase: 'relink', activeLine: 9, prev, first, second,
       message: `second.next = first. Pair ${pairs} is swapped.` })
 
-    frames.push({ ...frames.at(-1), phase: 'advance', activeLine: 10, prev: first, first: null, second: null,
+    frames.push({ ...frames.at(-1), why: WHY[10], compare: null, phase: 'advance', activeLine: 10, prev: first, first: null, second: null,
       message: `prev = first (${valueOf[first]}). The next pair starts after it.` })
   }
 

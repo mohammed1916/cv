@@ -21,10 +21,33 @@ export function buildTrace(input) {
   const nums = [...input]
   const n = nums.length
   const frames = []
-  const snap = (phase, activeLine, extra, message) => frames.push({
-    phase, activeLine, message, nums: [...nums], pythonLine: pythonLineMap[activeLine],
-    i: -1, j: -1, swapJ: -1, reverseStart: -1, ...extra,
-  })
+  const whyFor = {
+    2: 'Begin at the second-to-last index, because the pivot must have a value to its right.',
+    3: 'A non-increasing tail cannot be the pivot, so keep moving left.',
+    4: 'This is the first place where the value rises, so it becomes the pivot.',
+    5: 'Start scanning from the right end to find the smallest value larger than the pivot.',
+    6: 'Look for the rightmost value above the pivot, which is the smallest such value.',
+    7: 'Swapping raises the pivot to the smallest larger value, the smallest step up.',
+    8: 'The suffix after the pivot is now non-increasing, so reversing it gives the smallest order.',
+    9: 'The reversed array is the next permutation in dictionary order.',
+  }
+  // Two-value comparison each condition checks, read from the same values the code compares.
+  const compareFor = (activeLine, nums, i, j) => {
+    if (activeLine === 3) return { left: { label: `nums[${i}]`, value: nums[i] }, right: { label: `nums[${i + 1}]`, value: nums[i + 1] }, op: '>=', verdict: 'Not smaller, so move i left.' }
+    if (activeLine === 4) return { left: { label: `nums[${i}]`, value: nums[i] }, right: { label: `nums[${i + 1}]`, value: nums[i + 1] }, op: '<', verdict: 'Smaller, so this i is the pivot.' }
+    if (activeLine === 6) {
+      const larger = nums[j] > nums[i]
+      return { left: { label: `nums[${j}]`, value: nums[j] }, right: { label: 'Pivot', value: nums[i] }, op: larger ? '>' : '<=', verdict: larger ? 'Larger than the pivot, so this is the successor.' : 'Not larger, so move j left.' }
+    }
+    return null
+  }
+  const snap = (phase, activeLine, extra, message) => {
+    const merged = { i: -1, j: -1, swapJ: -1, reverseStart: -1, ...extra }
+    frames.push({
+      phase, activeLine, message, nums: [...nums], pythonLine: pythonLineMap[activeLine],
+      ...merged, why: whyFor[activeLine], compare: compareFor(activeLine, nums, merged.i, merged.j),
+    })
+  }
 
   let i = n - 2
   snap('find-pivot', 2, { i }, `Start with i = ${i}. Look for the rightmost index where nums[i] < nums[i+1].`)

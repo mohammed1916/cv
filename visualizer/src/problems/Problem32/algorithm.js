@@ -30,8 +30,20 @@ export function buildTrace(s) {
   const stack = [-1]
   let maxLen = 0
   // Each frame is a snapshot: the stack and best length are copied at the moment of the step.
+  const why = {
+    init: 'The stack starts with -1 so the first valid span can be measured from the string start.',
+    check: 'An opening bracket always waits on the stack for a later match.',
+    push_open: 'Its index is saved so a matching closing bracket can measure the span back to it.',
+    check_close: 'A closing bracket must pair with the most recent unmatched opening bracket.',
+    pop: 'Popping removes the index of the opening bracket that this closing bracket matches.',
+    stack_empty: 'With nothing to match, the closing bracket cannot start or extend a valid span.',
+    push_current: 'This index becomes the base, so later valid spans are measured from it.',
+    calculate_len: 'The span from the remaining top to this closing bracket is valid, so compare it with the best.',
+    done: 'The best valid length seen across the whole string is the answer.',
+  }
   const emit = (phase, activeLine, message, extra = {}) => frames.push({
     phase, activeLine, message, s,
+    why: why[phase], compare: null,
     charIdx: -1, poppedVal: null, currentLen: null,
     ...extra,
     stack: [...stack], maxLen,
@@ -55,8 +67,12 @@ export function buildTrace(s) {
         emit('push_current', 10, `Push ${i} as the new base. Stack is [${stack.join(', ')}].`, { charIdx: i, poppedVal: popped })
       } else {
         const currentLen = i - stack[stack.length - 1]
+        const bestBefore = maxLen
         maxLen = Math.max(maxLen, currentLen)
-        emit('calculate_len', 12, `Span = ${i} - ${stack[stack.length - 1]} = ${currentLen}. Best is ${maxLen}.`, { charIdx: i, poppedVal: popped, currentLen })
+        emit('calculate_len', 12, `Span = ${i} - ${stack[stack.length - 1]} = ${currentLen}. Best is ${maxLen}.`, {
+          charIdx: i, poppedVal: popped, currentLen,
+          compare: { left: { label: 'Span', value: currentLen }, right: { label: 'Best so far', value: bestBefore }, op: currentLen > bestBefore ? '>' : '<=', verdict: currentLen > bestBefore ? 'Longer, so it becomes the best.' : 'Not longer, so the best stays.' },
+        })
       }
     }
   }

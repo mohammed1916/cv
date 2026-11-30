@@ -43,10 +43,20 @@ export function buildTrace({ candidates, target }) {
       throw new Error(`Visual trace limit: more than ${MAX_FRAMES} steps. Try fewer or smaller candidates.`)
     }
     frames.push({
-      i: null, total: 0, ...fields,
+      i: null, total: 0, why: WHY[fields.phase], compare: null, ...fields,
       sorted: [...sorted], path: [...path], res: [...result], nodes: [...nodes], activeNode,
       target,
     })
+  }
+  const WHY = {
+    init: 'Sorting puts equal candidates next to each other, which makes skipping repeats possible.',
+    enter: 'Each call extends the path by one choice, so the search walks every option in order.',
+    found: 'A total equal to the target is a valid combination, so it is recorded.',
+    bound: 'Once the candidates run out or the total passes the target, no extension can succeed.',
+    include: 'Using the candidate adds it to the total, and the search moves on to later indices only.',
+    exclude: 'Removing the candidate restores the path so the skip branch starts from the same state.',
+    skip: 'Equal values would start the same combinations again, so they are passed over.',
+    done: 'Every branch has been explored, so the collected combinations are the answer.',
   }
 
   function dfs(i, total, parent, depth) {
@@ -54,7 +64,8 @@ export function buildTrace({ candidates, target }) {
     nodes.push({ id, parent, depth, i, total, path: [...path] })
     activeNode = id
     push({ phase: 'enter', i, total, activeLine: 4, message: `Call dfs(i=${i}, total=${total}) with path [${path.join(', ')}].` })
-    push({ phase: 'enter', i, total, activeLine: 5, message: `Is total ${total} equal to the target ${target}?` })
+    push({ phase: 'enter', i, total, activeLine: 5, message: `Is total ${total} equal to the target ${target}?`,
+      compare: { left: { label: 'Running total', value: total }, right: { label: 'Target', value: target }, op: total === target ? '=' : '≠', verdict: total === target ? 'Equal, so the path is a combination.' : 'Not equal, so the search continues.' } })
 
     if (total === target) {
       result.push([...path])
@@ -69,6 +80,7 @@ export function buildTrace({ candidates, target }) {
       message: outOfRange
         ? `Stop: i=${i} is past the candidates or total ${total} exceeds ${target}.`
         : `Within bounds: candidates[${i}] = ${sorted[i]} can be used.`,
+      compare: { left: { label: 'Running total', value: total }, right: { label: 'Target', value: target }, op: total > target ? '>' : '<=', verdict: outOfRange ? 'Out of bounds, so this call stops.' : 'Still within bounds, so the candidate may be used.' },
     })
     if (outOfRange) return
 
@@ -87,6 +99,9 @@ export function buildTrace({ candidates, target }) {
       message: skip + 1 < sorted.length && sorted[skip + 1] === sorted[skip]
         ? `candidates[${skip + 1}] equals candidates[${skip}] = ${sorted[skip]}; check the next index.`
         : `No equal value follows candidates[${skip}]; nothing to skip.`,
+      compare: skip + 1 < sorted.length
+        ? { left: { label: `Next candidate`, value: sorted[skip + 1] }, right: { label: 'Current candidate', value: sorted[skip] }, op: sorted[skip + 1] === sorted[skip] ? '=' : '≠', verdict: sorted[skip + 1] === sorted[skip] ? 'Equal, so it is a duplicate to skip.' : 'Different, so there is nothing to skip.' }
+        : null,
     })
     while (skip + 1 < sorted.length && sorted[skip + 1] === sorted[skip]) {
       skip++

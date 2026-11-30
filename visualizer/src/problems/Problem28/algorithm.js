@@ -26,11 +26,35 @@ export function parseInput(text) {
   return { haystack, needle }
 }
 
+const WHY = {
+  init: 'The lengths set the range of window starts, so the search knows where to stop.',
+  scan: 'Each window is tested in order, so the first match found is the leftmost one.',
+  compare: 'The characters line up at this offset, so the window stays a candidate.',
+  mismatch: 'One differing character rules out this window, so the search moves on.',
+  match: 'Every needle character matched, so this start index is the answer.',
+  done: 'The search has finished, so the result is returned.',
+}
+
+// Each comparison checks two values the code really uses; null when a frame compares nothing.
+function compareFor(frame, haystack, needle, n, m) {
+  const { phase, i, j, matched } = frame
+  if (phase === 'scan') return { left: { label: 'Window start', value: i }, right: { label: 'Last start', value: n - m }, op: '<=', verdict: 'It is a valid start, so test this window.' }
+  if (phase === 'compare' || phase === 'mismatch') {
+    const same = haystack[i + j] === needle[j]
+    return { left: { label: `haystack[${i + j}]`, value: haystack[i + j] }, right: { label: `needle[${j}]`, value: needle[j] }, op: same ? '===' : '!==', verdict: same ? 'The characters match.' : 'The characters differ.' }
+  }
+  if (phase === 'match') return { left: { label: 'Matched characters', value: matched }, right: { label: 'Needle length', value: m }, op: '===', verdict: 'Every character matched.' }
+  return null
+}
+
 export function buildTrace({ haystack, needle }) {
   const n = haystack.length
   const m = needle.length
   const frames = []
-  const snap = fields => frames.push({ i: null, j: null, matched: 0, result: null, ...fields })
+  const snap = fields => {
+    const frame = { i: null, j: null, matched: 0, result: null, ...fields }
+    frames.push({ ...frame, why: WHY[frame.phase], compare: compareFor(frame, haystack, needle, n, m) })
+  }
 
   if (m === 0) {
     snap({ phase: 'done', activeLine: 2, result: 0, message: 'Empty needle: return 0.' })
