@@ -101,28 +101,29 @@ export function buildTrace(values) {
   let prevRight = null
   let nxt = null
   const idOf = node => (node ? node.id : null)
+  const label = node => (node ? String(node.val) : 'none')
   const frames = []
   const snap = fields => frames.push({
     links: nodes.map(n => ({ id: n.id, val: n.val, left: idOf(n.left), right: idOf(n.right) })),
     cur: idOf(cur), prev: idOf(prev), prevRight: idOf(prevRight), nxt: idOf(nxt), ...fields,
   })
 
-  snap({ phase: 'start', activeLine: 2, why: "The walk starts at the root, with nothing turned yet.", compare: null, message: `Start at the root ${root.val}. Its left spine becomes the new right-hand spine.` })
+  snap({ phase: 'start', activeLine: 2, why: `We turn one node at a time and repeat until no nodes are left on the left spine. The walk starts at the root ${root.val}, with nothing turned yet.`, compare: null, message: `Start at the root ${root.val}. Its left spine becomes the new right-hand spine.` })
   while (cur) {
     nxt = cur.left
-    snap({ phase: 'save_next', activeLine: 4, why: "The left child is saved first, because overwriting the link would lose the rest of the spine.", compare: null, message: `Save the left child ${nxt ? nxt.val : 'none'} as the next node.` })
+    snap({ phase: 'save_next', activeLine: 4, why: `Save the left child ${label(nxt)} of ${cur.val} first. Overwriting the link would lose the rest of the spine below it.`, compare: null, message: `Save the left child ${label(nxt)} as the next node.` })
     cur.left = prevRight
-    snap({ phase: 'relink_left', activeLine: 5, why: "The saved right child moves onto the left, since it belongs there in the flipped tree.", compare: null, message: `${cur.val}.left = ${prevRight ? prevRight.val : 'none'} (the saved right child).` })
+    snap({ phase: 'relink_left', activeLine: 5, why: `${cur.val}.left takes the saved right child ${label(prevRight)}, which belongs on the left in the flipped tree.`, compare: null, message: `${cur.val}.left = ${label(prevRight)} (the saved right child).` })
     prevRight = cur.right
-    snap({ phase: 'save_right', activeLine: 6, why: "The current right child is saved before it is overwritten.", compare: null, message: `Save ${cur.val}'s right child ${prevRight ? prevRight.val : 'none'} for the next node's left.` })
+    snap({ phase: 'save_right', activeLine: 6, why: `Save ${cur.val}'s right child ${label(prevRight)} before the next line overwrites it. It will become the left child of the next node.`, compare: null, message: `Save ${cur.val}'s right child ${label(prevRight)} for the next node's left.` })
     cur.right = prev
-    snap({ phase: 'relink_right', activeLine: 7, why: "The previous node becomes this node's right child, which turns the link around.", compare: null, message: `${cur.val}.right = ${prev ? prev.val : 'none'} (the previous node).` })
+    snap({ phase: 'relink_right', activeLine: 7, why: `${cur.val}.right takes the previous node ${label(prev)}, which turns this link around.`, compare: null, message: `${cur.val}.right = ${label(prev)} (the previous node).` })
     prev = cur
     cur = nxt
     nxt = null
-    snap({ phase: 'advance', activeLine: 8, why: "The current node is done, so it becomes the previous node and the walk moves down.", compare: null, message: `Previous node is now ${prev.val}. ${cur ? `Next node to turn is ${cur.val}.` : 'No nodes are left to turn.'}` })
+    snap({ phase: 'advance', activeLine: 8, why: `${prev.val} is now done, so it becomes the previous node. The loop checks the next node ${label(cur)} against none before it repeats.`, compare: { left: { label: 'Next node', value: label(cur) }, right: { label: 'Stop value', value: 'none' }, op: cur ? '≠' : '=', verdict: cur ? 'Not none, so the loop runs again.' : 'It is none, so the loop stops.' }, message: `Previous node is now ${prev.val}. ${cur ? `Next node to turn is ${cur.val}.` : 'No nodes are left to turn.'}` })
   }
   const result = serialize(prev)
-  snap({ phase: 'done', activeLine: 10, why: "No nodes are left to turn, so the last node turned is the new root.", compare: null, message: `New root ${prev ? prev.val : 'none'}. Level order: [${result.map(v => (v === null ? 'null' : v)).join(', ')}].` })
+  snap({ phase: 'done', activeLine: 10, why: `The loop stops here because the next node is none, so no nodes are left to turn. The last node turned, ${label(prev)}, is the new root.`, compare: null, message: `New root ${prev ? prev.val : 'none'}. Level order: [${result.map(v => (v === null ? 'null' : v)).join(', ')}].` })
   return { input: values, result, frames }
 }
