@@ -177,19 +177,22 @@ export function parseInput(text) {
 // generateSteps owns the route frames, the working path and the saved matches. Each frame is mapped to the pseudocode line in `code`.
 const PSEUDO_LINE_FOR_LEGACY = { 2: 2, 4: 7, 5: 8, 6: 10, 7: 11, 8: 11, 9: 13, 10: 13, 11: 14, 12: 15, 13: 4 }
 
-// One plain sentence per phase: why the frame exists.
+// One reason per frame, built from that frame's own values (path, running sum, target, node value).
+const pathText = frame => `[${frame.pathStack.join(', ')}]`
 const WHY_FOR_PHASE = {
-  init: 'Start the depth-first search with an empty path and the full target sum.',
-  null: 'An empty child ends this branch, so the search returns without a path.',
-  visit: 'Add this node to the path, so its value counts toward the running sum.',
-  leaf: 'A leaf finishes a root-to-leaf path, so its sum must be checked.',
-  match: 'The leaf sum equals the target, so this path is a valid answer.',
-  'no-match': 'The leaf sum differs from the target, so this path is rejected.',
-  branch: 'An internal node passes the remaining sum down to its children.',
-  'no-left': 'With no left child there is nothing to explore on that side.',
-  'no-right': 'With no right child there is nothing to explore on that side.',
-  backtrack: 'Remove this node from the path so the search can try other branches.',
-  done: 'The search is finished, so the saved paths are the answer.',
+  init: frame => `Start with an empty path and target ${frame.targetSum}. The search walks down from the root and tries each route.`,
+  null: frame => `The child is empty, so this route ends at path ${pathText(frame)} with sum ${frame.currentSum}. Return without a saved path.`,
+  visit: frame => `Add ${frame.pathStack.at(-1)} to the path, which is now ${pathText(frame)}. The running sum becomes ${frame.currentSum}.`,
+  leaf: frame => `Node ${frame.pathStack.at(-1)} is a leaf, so the route ${pathText(frame)} is complete with sum ${frame.currentSum}. Check it against ${frame.targetSum}.`,
+  match: frame => `The leaf sum ${frame.currentSum} equals the target ${frame.targetSum}, so save the path ${pathText(frame)}.`,
+  'no-match': frame => `The leaf sum ${frame.currentSum} is not ${frame.targetSum}, so the path ${pathText(frame)} is not saved.`,
+  branch: frame => `Node ${frame.pathStack.at(-1)} is internal with sum ${frame.currentSum}, so ${frame.targetSum - frame.currentSum} remains for its children.`,
+  'no-left': frame => `Node ${frame.pathStack.at(-1)} has no left child, so the search skips that side and goes right.`,
+  'no-right': frame => `Node ${frame.pathStack.at(-1)} has no right child, so the search skips that side and goes left.`,
+  backtrack: frame => `Node ${frame.nodeValue} has no more children to try, so this route stops here. Remove it, leaving the path ${pathText(frame)}.`,
+  done: frame => frame.completedPaths.length
+    ? `The search is finished and found ${frame.completedPaths.length} route(s) that reach ${frame.targetSum}. Those saved paths are the answer.`
+    : `The search is finished and no route reaches ${frame.targetSum}, so the answer is empty.`,
 }
 
 // Compare the leaf sum with the target only on leaf frames.
@@ -212,7 +215,8 @@ export function buildTrace(input) {
     legacyLine: frame.activeLine,
     activeLine: PSEUDO_LINE_FOR_LEGACY[frame.activeLine],
     explanation: frame.message,
-    why: WHY_FOR_PHASE[frame.phase] ?? frame.message,
+    nodeValue: frame.activeId === -1 ? null : frame.allNodes.find(node => node.id === frame.activeId)?.val,
+    why: WHY_FOR_PHASE[frame.phase]?.(frame) ?? frame.message,
     compare: compareForFrame(frame),
   }))
   return { input: { root, target_sum: target }, result: legacy.at(-1).completedPaths, frames }

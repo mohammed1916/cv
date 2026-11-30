@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { TreeVisualizationPanel, StatePanel } from "./PathSumIIVisualizer";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -27,6 +27,7 @@ const definition = {
   url: "https://leetcode.com/problems/path-sum-ii/",
   complexity: "O(n^2) time in the worst case for copying saved routes, and O(h) recursion depth for n nodes. The visualization accepts up to 15 entries.",
   question: "List every root-to-leaf path in a binary tree whose node values add up to a target sum.",
+  intuition: "We walk down one route at a time and repeat until every leaf is checked. Keep the running sum as you go, save a copy at each leaf that hits the target, and remove each value on the way back up.",
   approaches: [
     { name: "DFS with path backtracking", intuition: "Push values as you go down, record a copy when a leaf hits the target, and pop on the way back up.", time: "O(n^2)", space: "O(h)" },
   ],
@@ -35,7 +36,7 @@ const definition = {
 
 export default function PathSumIIWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ step }) => <TreeVisualizationPanel step={step} positions={step.positions} edges={step.edges} allNodes={step.allNodes} />}
       renderReasoning={({ step }) => <StatePanel step={step} />}
