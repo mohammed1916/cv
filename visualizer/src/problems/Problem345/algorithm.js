@@ -34,35 +34,35 @@ export function buildTrace(s) {
   let left = 0
   let right = chars.length - 1
 
-  const snapshot = (phase, activeLine, message, pair = null) => ({
-    phase, activeLine, message, chars: [...chars], left, right, pair, swapped: [...swapped],
+  const snapshot = (phase, activeLine, message, pair = null, extra = {}) => ({
+    phase, activeLine, message, chars: [...chars], left, right, pair, swapped: [...swapped], ...extra,
   })
 
-  frames.push(snapshot('init', 3, `Start with left=${left} and right=${right}.`))
+  frames.push(snapshot('init', 3, `Start with left=${left} and right=${right}.`, null, { why: `We move two pointers inward and repeat until they meet. The pointers start at index ${left} and index ${right}, the two ends.` }))
   while (left < right) {
     while (left < right && !VOWELS.has(chars[left])) {
-      frames.push(snapshot('move_left', 5, `left=${left}: '${chars[left]}' is not a vowel, advance left.`))
+      frames.push(snapshot('move_left', 5, `left=${left}: '${chars[left]}' is not a vowel, advance left.`, null, { why: `The character at left (${left}) is '${chars[left]}', which is not a vowel. Only vowels move, so left steps right.` }))
       left += 1
     }
     while (left < right && !VOWELS.has(chars[right])) {
-      frames.push(snapshot('move_right', 6, `right=${right}: '${chars[right]}' is not a vowel, move right back.`))
+      frames.push(snapshot('move_right', 6, `right=${right}: '${chars[right]}' is not a vowel, move right back.`, null, { why: `The character at right (${right}) is '${chars[right]}', which is not a vowel. It stays put, so right steps left.` }))
       right -= 1
     }
     if (left < right) {
-      frames.push(snapshot('found', 7, `Vowels found at ${left} and ${right}: '${chars[left]}' and '${chars[right]}'.`, [left, right]))
+      frames.push(snapshot('found', 7, `Vowels found at ${left} and ${right}: '${chars[left]}' and '${chars[right]}'.`, [left, right], { compare: { left: { label: 'left', value: left }, right: { label: 'right', value: right }, op: '<', verdict: 'Both pointers sit on vowels and left is still before right, so the pair is swapped.' }, why: `Both ends are vowels: '${chars[left]}' at ${left} and '${chars[right]}' at ${right}. Left is still before right, so this pair is valid.` }))
       const tmp = chars[left]
       chars[left] = chars[right]
       chars[right] = tmp
       swapped.push(left, right)
-      frames.push(snapshot('swap', 8, `Swap positions ${left} and ${right}: now '${chars[left]}' and '${chars[right]}'.`, [left, right]))
+      frames.push(snapshot('swap', 8, `Swap positions ${left} and ${right}: now '${chars[left]}' and '${chars[right]}'.`, [left, right], { why: `Swapping the two vowels reverses their order. The consonants between them do not move.` }))
       left += 1
       right -= 1
-      frames.push(snapshot('advance', 8, `Advance both pointers: left=${left}, right=${right}.`))
+      frames.push(snapshot('advance', 8, `Advance both pointers: left=${left}, right=${right}.`, null, { why: `Both pointers move one step inward to left=${left} and right=${right}, so the next vowel pair can be searched.` }))
     }
   }
 
   const result = chars.join('')
-  frames.push({ ...snapshot('done', 9, `Done: "${result}".`), left: null, right: null })
+  frames.push({ ...snapshot('done', 9, `Done: "${result}".`, null, { why: `The loop stops here because left and right have met or crossed, so no vowel pair is left. The vowels are reversed and the string is rebuilt.` }), left: null, right: null })
   return { input: s, result, frames }
 }
 
