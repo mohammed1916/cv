@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 // Unique scene for Problem 4: the two sorted tapes, the binary-search window on the searched tape,
 // the cut lines on both tapes, and the four boundary values that decide the cut.
 // It reads only the run and the frame, so stepping backward needs no history.
@@ -9,12 +10,13 @@ function Tape({ title, subtitle, values, cut, low, high, tone }) {
     <div className="med-tape-cells">
       {values.length === 0 && <span className="med-empty">empty</span>}
       {values.map((value, index) => {
+        const divider = cut !== null && index === cut ? <span key={`cut-${index}`} className="med-cut-mark" aria-hidden="true" /> : null
         const isLeft = cut !== null && index < cut
         const inWindow = low !== null && index >= low && index <= high
         const cls = ['med-cell', isLeft ? 'med-cell--left' : cut !== null ? 'med-cell--right' : '', inWindow ? 'med-cell--window' : ''].join(' ')
-        return <span key={index} className={cls}><i>{index}</i><b>{value}</b></span>
+        return <Fragment key={index}>{divider}<span className={cls}><i>{index}</i><b>{value}</b></span></Fragment>
       })}
-      {cut !== null && <span className="med-cut-mark" style={{ left: `calc(${(cut / Math.max(values.length, 1)) * 100}% - 1px)` }} />}
+      {cut !== null && cut >= values.length && <span className="med-cut-mark" aria-hidden="true" />}
     </div>
     {cut !== null && <div className="med-cut-label">cut = {cut} (left side holds {cut} value{cut === 1 ? '' : 's'})</div>}
   </div>
@@ -62,18 +64,18 @@ export default function MedianScene({ run, step }) {
       .med-tape--b{border-color:#94a3b8}
       .med-tape-head{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
       .med-tape-sub{font-weight:400;font-size:12px;color:var(--text-muted)}
-      .med-tape-cells{position:relative;display:flex;flex-wrap:wrap;gap:4px;padding:6px 0 10px}
-      .med-cell{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:3px 5px;border-radius:5px;background:#f8fafc;border:1px solid #e2e8f0;font-family:monospace;color:#0f172a;}
+      .med-tape-cells{display:flex;gap:4px;align-items:stretch;overflow-x:auto;padding:6px 2px 10px;-webkit-overflow-scrolling:touch}
+      .med-cell{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;min-width:34px;padding:3px 5px;border-radius:5px;background:#f8fafc;border:1px solid #e2e8f0;font-family:monospace;color:#0f172a;}
       .med-cell i{font-style:normal;font-size:10px;color:#0f172a}
       .med-cell b{font-size:14px}
       .med-cell--left{background:#e0f2fe;color:#0f172a;}
       .med-cell--right{background:#fef9c3;color:#0f172a;}
       .med-cell--window{outline:2px solid #6366f1}
-      .med-cut-mark{position:absolute;top:0;bottom:0;width:2px;background:#dc2626}
+      .med-cut-mark{flex:0 0 3px;align-self:stretch;border-radius:2px;background:#dc2626}
       .med-cut-label{font-size:12px;font-family:monospace;color:var(--text-muted)}
       .med-empty{font-size:12px;color:var(--text-muted)}
       .med-board{display:flex;flex-direction:column;gap:6px}
-      .med-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);font-size:13px;font-family:monospace}
+      .med-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;overflow-wrap:anywhere;gap:8px;padding:6px 8px;border-radius:6px;border:1px solid var(--border);font-size:13px;font-family:monospace}
       .med-row.pass{background:#f0fdf4;color:#0f172a;}
       .med-row.fail{background:#fef2f2;color:#0f172a;}
       .med-state{font-weight:700}
