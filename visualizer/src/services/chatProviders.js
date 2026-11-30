@@ -6,6 +6,7 @@ export const DEFAULT_LOCAL_OLLAMA_URL = 'http://127.0.0.1:11434'
 export function defaultChatModel(provider = 'ollama-local') {
   if (provider === 'gemini') return 'gemini-2.5-flash'
   if (provider === 'ollama-cloud') return 'gpt-oss:120b'
+  if (provider === 'nvidia-kimi') return 'moonshotai/kimi-k3.1-pro'
   return 'gemma2:2b'
 }
 
@@ -20,6 +21,7 @@ export function getChatProvider() {
         model: stored.model || defaultChatModel(provider),
         localBaseUrl: stored.localBaseUrl || DEFAULT_LOCAL_OLLAMA_URL,
         contextTokens: stored.contextTokens || 8192,
+        reasoningEffort: stored.reasoningEffort || 'low',
       }
     }
   } catch {
@@ -75,6 +77,10 @@ export async function* streamProviderChat(messages, config = getChatProvider()) 
   }
   if (config.provider === 'gemini') {
     yield* streamGemini(messages, config)
+    return
+  }
+  if (config.provider === 'nvidia-kimi') {
+    yield* streamNvidiaKimi(messages, config)
     return
   }
   throw new Error(`Unknown AI provider: ${config.provider}`)
@@ -322,6 +328,52 @@ async function* streamOllamaCloud(messages, config) {
   }
   assertNotHtmlResponse(response)
   yield* readEventStream(response, (json) => json?.message?.content || json?.response || '')
+}
+
+// Kimi through our own chat function. The NVIDIA key stays on the server; the browser sends the signed-in
+// user's ID token. Usage comes back in response headers and is reported through config.onUsage.
+export const NVIDIA_CHAT_FUNCTION_URL = 'https://asia-south1-teemtreat-visualizer.cloudfunctions.net/chatStream'
+
+export function usageFromHeaders(headers) {
+  const used = Number(headers.get('X-Chat-Tokens-Used'))
+  const budget = Number(headers.get('X-Chat-Tokens-Budget'))
+  if (Number.isFinite(used) && budget > 0) {
+    return { tier: 'ai', used, budget, percentLeft: Number(headers.get('X-Chat-Percent-Left') ?? 0) }
+  }
+  const remaining = Number(headers.get('X-Chat-Remaining'))
+  if (Number.isFinite(remaining)) return { tier: 'free', remaining }
+  return null
+}
+
+async function* streamNvidiaKimi(messages, config) {
+  const token = typeof config.getToken === 'function' ? await config.getToken() : null
+  if (!token) throw new Error('Sign in with Google to use Kimi chat.')
+  const body = JSON.stringify({
+    model: config.model || defaultChatModel('nvidia-kimi'),
+    messages: messages.map(({ role, content }) => ({ role, content: String(content ?? '') })),
+    max_tokens: 2048,
+    stream: true,
+    reasoning_effort: config.reasoningEffort || 'low',
+  })
+  let response
+  try {
+    response = await fetch(NVIDIA_CHAT_FUNCTION_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body,
+      signal: config.signal,
+    })
+  } catch (error) {
+    if (error?.name === 'AbortError') throw error
+    throw networkError('Kimi chat', error)
+  }
+  if (typeof config.onUsage === 'function') config.onUsage(usageFromHeaders(response.headers))
+  if (!response.ok) {
+    const fallback = response.status === 429 ? 'Chat limit reached for now.' : `Kimi chat returned ${response.status}.`
+    throw new Error(await readErrorDetail(response, fallback))
+  }
+  assertNotHtmlResponse(response)
+  yield* readEventStream(response, (json) => json?.choices?.[0]?.delta?.content || '')
 }
 
 async function* streamGemini(messages, config) {

@@ -10,6 +10,7 @@ import {
   streamProviderChat,
   subscribeChatProvider,
 } from "../../services/chatProviders";
+import { auth } from "../../access/firebase";
 import ChatMessage from "./ChatMessage";
 import ChatInput from "./ChatInput";
 import ResizablePanel from "../ResizablePanel";
@@ -41,6 +42,7 @@ const CHAT_PROVIDER_OPTIONS = [
   { value: "ollama-local", label: "Ollama Local" },
   { value: "ollama-cloud", label: "Ollama Cloud" },
   { value: "gemini", label: "Gemini" },
+  { value: "nvidia-kimi", label: "Kimi K3.1 Pro (Pro add-on)" },
 ];
 
 const LAYOUT_ZONES = {
@@ -223,6 +225,7 @@ export default function ChatDrawer() {
   const [historyOpen, setHistoryOpen] = useState(false);
   const [hoveredZone, setHoveredZone] = useState(null);
   const [providerConfig, setProviderConfig] = useState(getChatProvider);
+  const [chatUsage, setChatUsage] = useState(null);
   const [ollamaApiKey, setOllamaApiKey] = useState(() => {
     try {
       return window.sessionStorage.getItem("chat.ollama-api-key") || "";
@@ -615,6 +618,9 @@ When asked about code or data structures, be precise and educational.`,
           ...providerConfig,
           ollamaApiKey,
           geminiApiKey,
+          getToken: () => auth.currentUser?.getIdToken() ?? null,
+          reasoningEffort: providerConfig.reasoningEffort || "low",
+          onUsage: (next) => { if (next) setChatUsage(next); },
 
           // IMPORTANT:
           // streamProviderChat must forward this
@@ -953,6 +959,28 @@ When asked about code or data structures, be precise and educational.`,
                     placeholder="Model name"
                   />
                 </label>
+                {providerConfig.provider === "nvidia-kimi" && (
+                  <>
+                    <label>
+                      Reasoning
+                      <select
+                        value={providerConfig.reasoningEffort || "low"}
+                        onChange={(e) => setProviderConfig(setChatProvider({ ...providerConfig, reasoningEffort: e.target.value }))}
+                      >
+                        <option value="low">Low (faster)</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High (deeper)</option>
+                      </select>
+                    </label>
+                    <p className="chat-usage" role="status">
+                      {chatUsage?.tier === "ai"
+                        ? `${Math.round(chatUsage.used / 1000)}k of ${Math.round(chatUsage.budget / 1000)}k tokens used this month · ${chatUsage.percentLeft}% left`
+                        : chatUsage?.tier === "free"
+                          ? `${chatUsage.remaining} free chat${chatUsage.remaining === 1 ? "" : "s"} left today`
+                          : "Pro add-on: a monthly token budget. Usage appears after your first message."}
+                    </p>
+                  </>
+                )}
                 {providerConfig.provider === "ollama-cloud" && (
                   <div className="chat-key-steps" data-chat-ignore>
                     <strong>Get an Ollama Cloud key</strong>
