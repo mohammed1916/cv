@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-common-prefix.js';
@@ -26,7 +26,10 @@ const definition = {
 };
 
 function LongestCommonPrefixVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LongestCommonPrefixScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <LongestCommonPrefixScene run={run} step={step} />} renderReasoning={({ step }) => <>
+    <p>{step.message}</p>
+    <p>The prefix can never be longer than the first string, so the scan walks down it and stops at the first column that fails.</p>
+  </>} />;
 }
 
 export default withProblemStory(LongestCommonPrefixVisualizer, storyGuide);
