@@ -37,17 +37,21 @@ export function buildTrace(words) {
   const snapshot = () => [...groups.entries()].map(([signature, members]) => ({ signature, members: [...members] }))
   const push = fields => frames.push({ word: null, index: null, signature: null, ...fields, groups: snapshot() })
 
-  push({ phase: 'init', activeLine: 2, message: `Start with an empty map and ${words.length} word(s).` })
+  push({ phase: 'init', activeLine: 2, why: `We do this step and repeat it until every one of the ${words.length} word(s) has been placed in a group. Each word gets a signature, and words with the same signature share a group. The map starts empty, so no groups exist yet.`, message: `Start with an empty map and ${words.length} word(s).` })
   words.forEach((word, index) => {
     const signature = signatureOf(word)
     const label = signature || 'single letter'
-    push({ phase: 'scan', index, word, signature, activeLine: 4, message: `"${word}" has shift signature [${label}].` })
-    if (!groups.has(signature)) groups.set(signature, [])
+    const gapText = signature ? `its gaps are ${signature}` : 'a single letter has no gaps, so its signature is empty'
+    push({ phase: 'scan', index, word, signature, activeLine: 4, why: `Word ${index + 1} of ${words.length} is "${word}". Reading its letters in pairs, ${gapText}. Equal gaps mean one word is a shift of the other.`, message: `"${word}" has shift signature [${label}].` })
+    const exists = groups.has(signature)
+    if (!exists) groups.set(signature, [])
     groups.get(signature).push(word)
-    push({ phase: 'place', index, word, signature, activeLine: 5, message: `Add "${word}" to group [${label}].` })
+    push({ phase: 'place', index, word, signature, activeLine: 5, why: exists
+      ? `A group with signature [${label}] already exists, so "${word}" joins it.`
+      : `No group has signature [${label}] yet, so a new group is created and "${word}" starts it.`, message: `Add "${word}" to group [${label}].` })
   })
   const result = [...groups.values()]
-  push({ phase: 'done', activeLine: 6, message: `Done: ${result.length} group(s).` })
+  push({ phase: 'done', activeLine: 6, why: `The loop stops here because all ${words.length} word(s) have been read. The map now holds ${result.length} group(s), and each one is returned.`, message: `Done: ${result.length} group(s).` })
   return { input: words, result, frames }
 }
 
