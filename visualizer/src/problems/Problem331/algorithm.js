@@ -31,23 +31,23 @@ export function buildTrace(input) {
   let slots = 1
   const push = fields => frames.push({ slots, tokenIndex: -1, valid: null, ...fields })
 
-  push({ phase: 'init', activeLine: 3, message: `Split into ${tokens.length} token${tokens.length === 1 ? '' : 's'}. Start with slots = 1 for the root.` })
+  push({ phase: 'init', activeLine: 3, why: 'We fill one open slot per token and repeat until the tokens run out or a slot is missing. The root starts with one open slot.', compare: null, message: `Split into ${tokens.length} token${tokens.length === 1 ? '' : 's'}. Start with slots = 1 for the root.` })
 
   let failIndex = -1
   for (let i = 0; i < tokens.length; i++) {
     const token = tokens[i]
     slots -= 1
-    push({ phase: 'consume', activeLine: 5, tokenIndex: i, message: `Token "${token}" fills one open slot: slots = ${slots}.` })
+    push({ phase: 'consume', activeLine: 5, tokenIndex: i, why: `"${token}" needs one open slot. Taking it leaves ${slots} slot(s) for the rest of the listing.`, compare: { left: { label: 'Open slots after filling', value: slots }, right: { label: 'Minimum', value: 0 }, op: slots >= 0 ? '>=' : '<', verdict: slots >= 0 ? 'Enough slots, so keep reading.' : 'Not enough slots.' }, message: `Token "${token}" fills one open slot: slots = ${slots}.` })
     if (slots < 0) {
       failIndex = i
-      push({ phase: 'invalid', activeLine: 6, tokenIndex: i, valid: false, message: `slots < 0 at "${token}": no open slot is left for it. Return False.` })
+      push({ phase: 'invalid', activeLine: 6, tokenIndex: i, valid: false, why: `The loop stops here because slots is ${slots}: "${token}" needed a slot that was not there, so the listing cannot be one tree.`, compare: { left: { label: 'Open slots', value: slots }, right: { label: 'Minimum', value: 0 }, op: '<', verdict: 'Below zero, so return False.' }, message: `slots < 0 at "${token}": no open slot is left for it. Return False.` })
       break
     }
     if (token === '#') {
-      push({ phase: 'null', activeLine: 7, tokenIndex: i, message: `"#" is a null child: it opens no slots. slots stays at ${slots}.` })
+      push({ phase: 'null', activeLine: 7, tokenIndex: i, why: `"#" is a missing child, so it opens no slots. The count stays at ${slots}.`, compare: null, message: `"#" is a null child: it opens no slots. slots stays at ${slots}.` })
     } else {
       slots += 2
-      push({ phase: 'node', activeLine: 8, tokenIndex: i, message: `Value "${token}" opens two child slots: slots = ${slots}.` })
+      push({ phase: 'node', activeLine: 8, tokenIndex: i, why: `"${token}" is a value with two child positions, so it opens two slots. The count rises to ${slots}.`, compare: null, message: `Value "${token}" opens two child slots: slots = ${slots}.` })
     }
   }
 
@@ -56,7 +56,7 @@ export function buildTrace(input) {
   if (failIndex !== -1) message = 'INVALID: the tree ran out of open slots before every token was placed.'
   else if (valid) message = 'VALID: every token was placed and slots = 0, so this is a well-formed preorder.'
   else message = `INVALID: all tokens were read, but slots = ${slots} is not 0, so some child slots are unfilled.`
-  push({ phase: 'done', activeLine: 9, tokenIndex: failIndex === -1 ? tokens.length - 1 : failIndex, valid, message })
+  push({ phase: 'done', activeLine: 9, tokenIndex: failIndex === -1 ? tokens.length - 1 : failIndex, valid, why: failIndex === -1 ? 'Every token found a slot. The last check is whether any slot is still open.' : 'The loop already stopped at a missing slot, so the answer is False.', compare: { left: { label: 'Open slots at end', value: slots }, right: { label: 'Required', value: 0 }, op: '=', verdict: valid ? 'Equal, so VALID.' : 'Not equal, so INVALID.' }, message })
   return { input, result: valid, frames }
 }
 
