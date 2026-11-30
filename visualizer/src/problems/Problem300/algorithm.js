@@ -38,27 +38,34 @@ export function buildTrace(nums) {
   const snap = fields => frames.push({ nums: [...nums], dp: [...dp], i: -1, j: -1, candidate: null, result: null, ...fields })
 
   if (n === 0) {
-    snap({ phase: 'init', activeLine: 2, message: 'Empty array: there is no subsequence, so return 0.' })
-    snap({ phase: 'done', activeLine: 8, result: 0, message: 'Done. Longest increasing subsequence length = 0.' })
+    snap({ phase: 'init', activeLine: 2, why: 'There is nothing to scan, so the answer is the empty length.', compare: null, message: 'Empty array: there is no subsequence, so return 0.' })
+    snap({ phase: 'done', activeLine: 8, result: 0, why: 'The loop stops here because there are no elements to scan. The answer is 0.', compare: null, message: 'Done. Longest increasing subsequence length = 0.' })
     return { input: nums, result: 0, frames }
   }
 
-  snap({ phase: 'init', activeLine: 3, message: 'Initialize dp[i] = 1 for all i. Every element is a subsequence of length 1.' })
+  snap({ phase: 'init', activeLine: 3, why: `We do this step and repeat it until every one of the ${n} elements has been treated as an ending element. First, each element alone is a subsequence of length 1, so dp is ${JSON.stringify(dp)}.`, compare: null, message: 'Initialize dp[i] = 1 for all i. Every element is a subsequence of length 1.' })
 
   for (let i = 0; i < n; i += 1) {
-    snap({ phase: 'outer', i, activeLine: 4, message: `Outer loop i=${i}: consider nums[${i}]=${nums[i]} as the ending element.` })
+    snap({ phase: 'outer', i, activeLine: 4, why: `Pick nums[${i}]=${nums[i]} as the element that ends the subsequence. Earlier elements j < ${i} are checked against it.`, compare: null, message: `Outer loop i=${i}: consider nums[${i}]=${nums[i]} as the ending element.` })
     for (let j = 0; j < i; j += 1) {
       const extends_ = nums[j] < nums[i]
       snap({
         phase: 'check', i, j, activeLine: 6,
+        why: `Can nums[${i}] continue the subsequence that ends at nums[${j}]? That needs nums[${j}] to be strictly smaller, so the values must rise.`,
+        compare: { left: { label: `nums[${j}]`, value: nums[j] }, right: { label: `nums[${i}]`, value: nums[i] }, op: extends_ ? '<' : '>=', verdict: extends_ ? 'Smaller, so nums[i] can extend it.' : 'Not smaller, so skip this j.' },
         message: `Compare nums[${j}]=${nums[j]} < nums[${i}]=${nums[i]}? ${extends_ ? 'Yes, it can extend.' : 'No, skip.'}`,
       })
       if (extends_) {
         const candidate = dp[j] + 1
+        const before = dp[i]
         const improved = candidate > dp[i]
         if (improved) dp[i] = candidate
         snap({
           phase: improved ? 'update' : 'no_update', i, j, candidate, activeLine: 7,
+          why: improved
+            ? `Extending the best subsequence ending at nums[${j}] gives length dp[${j}]+1 = ${candidate}, which is longer than the ${before} we had for nums[${i}].`
+            : `Extending nums[${j}] gives only length ${candidate}, which is not longer than the ${before} already known for nums[${i}].`,
+          compare: { left: { label: `dp[${j}]+1`, value: candidate }, right: { label: `dp[${i}] before`, value: before }, op: improved ? '>' : '<=', verdict: improved ? 'Longer, so dp[i] takes this value.' : 'Not longer, so dp[i] keeps its value.' },
           message: improved
             ? `dp[${i}] = max(dp[${i}], dp[${j}]+1) → dp[${i}] = ${dp[i]}.`
             : `dp[${j}]+1 = ${candidate} does not beat dp[${i}] = ${dp[i]}. No update.`,
@@ -68,7 +75,7 @@ export function buildTrace(nums) {
   }
 
   const result = Math.max(...dp)
-  snap({ phase: 'done', result, activeLine: 8, message: `Done. max(dp) = ${result}, the longest increasing subsequence length.` })
+  snap({ phase: 'done', result, activeLine: 8, why: `The loop stops here because every index from 0 to ${n - 1} has been treated as an ending element. The longest subsequence is the largest dp value, ${result}.`, compare: null, message: `Done. max(dp) = ${result}, the longest increasing subsequence length.` })
   return { input: nums, result, frames }
 }
 
