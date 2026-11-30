@@ -41,23 +41,34 @@ export function buildTrace({ n, primes }) {
   const frames = []
   const snap = fields => frames.push({
     ugly: [...ugly], pointers: [...pointers], next: [...next], primes: [...primes],
-    index: ugly.length - 1, value: ugly[ugly.length - 1], activePrime: null, ...fields,
+    index: ugly.length - 1, value: ugly[ugly.length - 1], activePrime: null, why: '', compare: null, ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 2, index: 0, value: 1, message: `The sequence starts at 1. Candidates are ${primes.join(', ')}.` })
+  snap({ phase: 'init', activeLine: 2, index: 0, value: 1,
+    why: `We do this step and repeat it until we have ${n} terms. The sequence starts with 1, and each prime's first candidate is the prime itself, times 1: ${primes.join(', ')}.`,
+    message: `The sequence starts at 1. Candidates are ${primes.join(', ')}.` })
   for (let i = 1; i < n; i++) {
     const value = Math.min(...next)
     ugly.push(value)
-    snap({ phase: 'candidate', activeLine: 7, index: i, value, message: `${value} is the smallest candidate, so it is term ${i + 1}.` })
+    snap({ phase: 'candidate', activeLine: 7, index: i, value,
+      why: `Each prime offers a candidate: the prime times the sequence value its pointer reads. The candidates are ${next.join(', ')}, and the smallest is ${value}, so it is term ${i + 1}.`,
+      message: `${value} is the smallest candidate, so it is term ${i + 1}.` })
     primes.forEach((prime, p) => {
       if (next[p] !== value) return
+      const candidate = next[p]
       pointers[p] += 1
       next[p] = prime * ugly[pointers[p]]
       snap({ phase: 'advance', activeLine: 11, index: i, value, activePrime: p,
+        why: `Prime ${prime} had candidate ${candidate}, which equals the new term ${value}. Its pointer moves past ${ugly[pointers[p] - 1]} to ${ugly[pointers[p]]}, so its next candidate is ${prime} × ${ugly[pointers[p]]} = ${next[p]}.`,
+        compare: { left: { label: `Prime ${prime}'s candidate`, value: candidate }, right: { label: 'New term', value }, op: '=', verdict: 'They match, so this prime moves its pointer on.' },
         message: `Prime ${prime} moves its pointer to ${ugly[pointers[p]]}; its next candidate is ${next[p]}.` })
     })
   }
-  snap({ phase: 'done', activeLine: 12, index: n - 1, value: ugly[n - 1], message: `The ${n}th super ugly number is ${ugly[n - 1]}.` })
+  snap({ phase: 'done', activeLine: 12, index: n - 1, value: ugly[n - 1],
+    why: n === 1
+      ? `The loop stops here before it starts, because n is 1. The answer is the first term, ${ugly[0]}.`
+      : `The loop stops here because we have produced ${n} terms. The last term, ${ugly[n - 1]}, is the answer.`,
+    message: `The ${n}th super ugly number is ${ugly[n - 1]}.` })
   return { input: { n, primes: [...primes] }, result: ugly[n - 1], frames }
 }
 
