@@ -39,9 +39,13 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
   const [panelDivs, setPanelDivs] = useState(null)
   const [tutorialDivs, setTutorialDivs] = useState(null)
   const [tutorialMode, setTutorialMode] = useState('off')
-  const [floating, setFloating] = useState(true)
+  // Floating or docked is remembered per learning mode: Lab floats by default, Guided docks by default,
+  // and each mode's own toggle changes only that mode.
+  const [floatingByMode, setFloatingByMode] = useState({ off: true, steps: false })
+  const modeKey = tutorialMode === 'off' ? 'off' : 'steps'
+  const floatingOn = !!floatingByMode[modeKey]
+  const setFloating = value => setFloatingByMode(current => ({ ...current, [modeKey]: value }))
   // Phones stack the panels in one column instead of the dock layout.
-  const floatingOn = floating
   // Phones: playback controls and the Why panel sit inline, shown as part of the page.
   const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches)
   useEffect(() => {
@@ -81,7 +85,7 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
     const nextMode = mode === 'steps' ? 'why' : mode
     const next = adaptive ? buildAdaptiveSequence(run, tutorial, nextMode) : buildTutorialSequence(run, tutorial, nextMode)
     playback.setStepIndex(mode === 'off' ? frameIndex : tutorialPosition(next, frameIndex))
-    if (mode !== 'off' && !directed) { playback.setSpeed(2400); setFloating(false) }
+    if (mode !== 'off' && !directed) playback.setSpeed(2400)
     if (mode === 'off') playback.setSpeed(500)
     setTutorialMode(mode)
   }
@@ -200,6 +204,9 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
     <div className="algorithm-workspace__tabs">
       {supportsTutorial && <LearningModeSwitch label="Learning mode" className="tutorial-mode-switch" value={tutorialMode === 'off' ? 'off' : 'steps'} onChange={changeMode}
         options={MODE_OPTIONS} />}
+      {supportsTutorial && !narrow && <button type="button" className="panel-layout-toggle" aria-pressed={floatingOn}
+        title={floatingOn ? 'Dock the playback and explanation panels into the page' : 'Float the playback and explanation panels over the page'}
+        onClick={() => setFloating(!floatingOn)}>{floatingOn ? 'Dock panels' : 'Float panels'}</button>}
     </div>
     {tutorial && !adaptive && <div className="algorithm-workspace__dock" style={!directed ? {display:'none'} : undefined}>
       <LuminoDockPanel panels={TUTORIAL_PANELS} initialCollapsed={['input']} onPanelReady={setTutorialDivs} />

@@ -103,3 +103,34 @@
     white-space: nowrap;
   }
 }
+
+/* Dock/float toggle sitting beside the learning-mode selector; it only changes the current mode's layout. */
+.panel-layout-toggle {
+  align-self: center;
+  margin-left: auto;
+  padding: 8px 12px;
+  border: 1px solid #2d2c42;
+  border-radius: 8px;
+  background: transparent;
+  color: #b9a9d9;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.panel-layout-toggle:hover {
+  background: #1d1b30;
+  border-color: #49405f;
+}
+
+.panel-layout-toggle[aria-pressed="true"] {
+  background: #29233f;
+  border-color: #a78bfa;
+  color: #f5f0ff;
+}
+
+.panel-layout-toggle:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
