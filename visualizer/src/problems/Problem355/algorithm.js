@@ -55,6 +55,8 @@ export function buildTrace(ops) {
     following: Object.fromEntries([...following].map(([user, set]) => [user, [...set].sort((a, b) => a - b)])),
   })
   const push = fields => frames.push({
+    why: null,
+    compare: null,
     ops: ops.map(op => `${op.name} ${op.args.join(' ')}`),
     opIndex: -1,
     clock,
@@ -64,7 +66,9 @@ export function buildTrace(ops) {
     ...fields,
   })
 
-  push({ phase: 'start', activeLine: 4, message: 'Start with empty tweet lists, empty follow sets and clock 0.' })
+  push({ phase: 'start', activeLine: 4,
+    why: `We run the operations one at a time and repeat until the list is used up. Each tweet gets a clock time, and a feed is the ten newest tweets from the user and their followees. There are ${ops.length} operation${ops.length === 1 ? '' : 's'} to run, and nothing has been posted yet.`,
+    message: 'Start with empty tweet lists, empty follow sets and clock 0.' })
 
   ops.forEach((op, opIndex) => {
     const [a, b] = op.args
@@ -72,18 +76,28 @@ export function buildTrace(ops) {
       clock += 1
       if (!tweets.has(a)) tweets.set(a, [])
       tweets.get(a).push({ time: clock, id: b })
-      push({ phase: 'post', activeLine: 7, opIndex, message: `User ${a} posts tweet ${b} at time ${clock}.` })
+      push({ phase: 'post', activeLine: 7, opIndex,
+        why: `Posting advances the clock to ${clock}. The tweet is stored with that time, so a later tweet always has a larger time.`,
+        message: `User ${a} posts tweet ${b} at time ${clock}.` })
     } else if (op.name === 'follow') {
       if (a !== b) {
         if (!following.has(a)) following.set(a, new Set())
         following.get(a).add(b)
-        push({ phase: 'follow', activeLine: 9, opIndex, message: `User ${a} follows ${b}.` })
+        push({ phase: 'follow', activeLine: 9, opIndex,
+          why: `The follower and followee differ, so ${a} may follow ${b}. ${b} is added to ${a}'s follow set.`,
+          compare: { left: { label: 'Follower', value: a }, right: { label: 'Followee', value: b }, op: '!=', verdict: 'The ids differ, so the follow is stored.' },
+          message: `User ${a} follows ${b}.` })
       } else {
-        push({ phase: 'follow', activeLine: 9, opIndex, message: `User ${a} cannot follow self: ignored.` })
+        push({ phase: 'follow', activeLine: 9, opIndex,
+          why: `The follower and followee are both ${a}, so the follow is ignored. A user cannot follow themselves.`,
+          compare: { left: { label: 'Follower', value: a }, right: { label: 'Followee', value: b }, op: '==', verdict: 'The ids match, so nothing is stored.' },
+          message: `User ${a} cannot follow self: ignored.` })
       }
     } else if (op.name === 'unfollow') {
       following.get(a)?.delete(b)
-      push({ phase: 'unfollow', activeLine: 11, opIndex, message: `User ${a} unfollows ${b}.` })
+      push({ phase: 'unfollow', activeLine: 11, opIndex,
+        why: `${a} unfollows ${b}. If ${b} is in ${a}'s follow set it is removed; otherwise nothing changes.`,
+        message: `User ${a} unfollows ${b}.` })
     } else {
       const sources = new Set([a, ...(following.get(a) ?? [])])
       const candidates = []
@@ -91,16 +105,21 @@ export function buildTrace(ops) {
         for (const entry of tweets.get(source) ?? []) candidates.push({ time: entry.time, id: entry.id, author: source })
       }
       push({ phase: 'gather', activeLine: 13, opIndex, candidates: candidates.map(c => ({ ...c })),
+        why: `The feed for ${a} reads ${a} and everyone ${a} follows. Their ${candidates.length} tweet${candidates.length === 1 ? '' : 's'} become candidates, and only the newest ten will be kept.`,
         message: `Feed for ${a}: sources [${[...sources].sort((x, y) => x - y)}], ${candidates.length} candidate tweets.` })
       candidates.sort((x, y) => y.time - x.time)
       const feed = candidates.slice(0, FEED_SIZE).map(c => c.id)
       feeds.push(feed)
       push({ phase: 'feed', activeLine: 15, opIndex, candidates: candidates.map(c => ({ ...c })), feed,
+        why: `Candidates are sorted by time, newest first. The first ${Math.min(FEED_SIZE, candidates.length)} become the feed for ${a}: [${feed.join(', ')}].`,
+        compare: { left: { label: 'Candidates', value: candidates.length }, right: { label: 'Feed size', value: FEED_SIZE }, op: candidates.length > FEED_SIZE ? '>' : '<=', verdict: candidates.length > FEED_SIZE ? 'More than ten, so only the newest ten are kept.' : 'Ten or fewer, so every candidate is kept.' },
         message: `Feed for ${a}: [${feed.join(', ')}].` })
     }
   })
 
-  push({ phase: 'done', activeLine: 15, opIndex: ops.length - 1, feed: feeds.at(-1) ?? null, message: `Done. ${feeds.length} feed${feeds.length === 1 ? '' : 's'} returned.` })
+  push({ phase: 'done', activeLine: 15, opIndex: ops.length - 1, feed: feeds.at(-1) ?? null,
+    why: `The loop stops here because every operation has run. ${feeds.length} feed${feeds.length === 1 ? ' was' : 's were'} returned, and the last one is the answer.`,
+    message: `Done. ${feeds.length} feed${feeds.length === 1 ? '' : 's'} returned.` })
   return { input: ops.map(op => ({ name: op.name, args: [...op.args] })), result: feeds, frames }
 }
 
