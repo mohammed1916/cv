@@ -55,40 +55,40 @@ export function buildTrace({ n, moves }) {
     results: [...results], active: null, player: null, winner: null, ...fields,
   })
 
-  frames.push(snapshot({ phase: 'init', activeLine: 3, message: `Track ${n} rows, ${n} columns, and both diagonals with signed counts.` }))
+  frames.push(snapshot({ phase: 'init', activeLine: 3, why: `We keep one counter for each of the ${n} rows, ${n} columns, and the two diagonals, all starting at zero. A full line reaches +${n} or -${n}.`, compare: null, message: `Track ${n} rows, ${n} columns, and both diagonals with signed counts.` }))
 
   for (const [row, col, player] of moves) {
     const delta = player === 1 ? 1 : -1
     board[row][col] = player
     rows[row] += delta
     cols[col] += delta
-    frames.push(snapshot({ phase: 'mark', activeLine: 6, active: [row, col], player,
+    frames.push(snapshot({ phase: 'mark', activeLine: 6, why: `Player ${player} marks (${row}, ${col}). The row and column counters move by ${delta > 0 ? '+1' : '-1'}, so the counts keep a signed total for each player.`, compare: null, active: [row, col], player,
       message: `Player ${player} marks (${row}, ${col}): row ${row} count ${rows[row]}, column ${col} count ${cols[col]}.` }))
     if (row === col) {
       diag += delta
-      frames.push(snapshot({ phase: 'diagonal', activeLine: 7, active: [row, col], player,
+      frames.push(snapshot({ phase: 'diagonal', activeLine: 7, why: `(${row}, ${col}) lies on the main diagonal, where row equals column. The diagonal counter moves by ${delta > 0 ? '+1' : '-1'}.`, compare: null, active: [row, col], player,
         message: `(${row}, ${col}) is on the main diagonal: count ${diag}.` }))
     }
     if (row + col === n - 1) {
       anti += delta
-      frames.push(snapshot({ phase: 'diagonal', activeLine: 8, active: [row, col], player,
+      frames.push(snapshot({ phase: 'diagonal', activeLine: 8, why: `(${row}, ${col}) lies on the anti-diagonal, where row + column equals ${n - 1}. The anti-diagonal counter moves by ${delta > 0 ? '+1' : '-1'}.`, compare: null, active: [row, col], player,
         message: `(${row}, ${col}) is on the anti-diagonal: count ${anti}.` }))
     }
     const complete = Math.abs(rows[row]) === n || Math.abs(cols[col]) === n
       || (row === col && Math.abs(diag) === n) || (row + col === n - 1 && Math.abs(anti) === n)
     const winner = complete ? player : 0
     results.push(winner)
-    frames.push(snapshot({ phase: 'check', activeLine: 9, active: [row, col], player, winner,
+    frames.push(snapshot({ phase: 'check', activeLine: 9, why: `We check the lines through (${row}, ${col}). A line wins when its count reaches ${n} or -${n}. The largest row or column count here is ${Math.max(Math.abs(rows[row]), Math.abs(cols[col]))}.`, compare: { left: { label: 'Largest row or column count', value: Math.max(Math.abs(rows[row]), Math.abs(cols[col])) }, right: { label: 'Board size', value: n }, op: Math.max(Math.abs(rows[row]), Math.abs(cols[col])) === n ? '=' : '<', verdict: complete ? 'A line through this cell is complete, so the mover wins.' : 'No row or column is complete here.' }, active: [row, col], player, winner,
       message: winner ? `A line through (${row}, ${col}) reached ${n}: player ${player} wins.` : 'No line through this cell is complete.' }))
     if (!complete) {
-      frames.push(snapshot({ phase: 'return', activeLine: 10, active: [row, col], player, winner: 0,
+      frames.push(snapshot({ phase: 'return', activeLine: 10, active: [row, col], why: `The function returns here because no line through (${row}, ${col}) is complete. The game goes on, so this move answers 0.`, compare: null, player, winner: 0,
         message: 'Return 0: no winner after this move.' }))
     } else {
       frames[frames.length - 1].message += ` Return ${player}.`
     }
   }
 
-  if (moves.length === 0) frames.push(snapshot({ phase: 'return', activeLine: 10, message: 'No moves yet.' }))
+  if (moves.length === 0) frames.push(snapshot({ phase: 'return', activeLine: 10, why: 'The function returns with no winner, because no move has been made yet.', compare: null, message: 'No moves yet.' }))
   return { input: { n, moves }, result: results, frames }
 }
 
