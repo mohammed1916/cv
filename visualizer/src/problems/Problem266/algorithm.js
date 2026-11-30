@@ -27,23 +27,31 @@ export function buildTrace(s) {
     counts: { ...counts },
   })
 
-  frames.push(snap({ phase: 'init', activeLine: 2, message: 'Start with an empty odd set.' }))
+  frames.push(snap({ phase: 'init', activeLine: 2, message: 'Start with an empty odd set.',
+    why: 'We toggle each letter in and out of a set, and we repeat this until every letter has been read. At the end, at most one letter may be left in the set. The set starts empty, so no letter has an odd count yet.' }))
   for (let index = 0; index < s.length; index += 1) {
     const char = s[index]
     counts[char] = (counts[char] || 0) + 1
     if (odd.has(char)) {
       odd.delete(char)
       frames.push(snap({ phase: 'remove', activeLine: 4, index, char, toggledOn: false,
+        why: `'${char}' has now been read ${counts[char]} time(s), an even number, so it leaves the set. The set now holds ${odd.size} letter(s).`,
         message: `'${char}' has an even count now (${counts[char]}), so it leaves the odd set.` }))
     } else {
       odd.add(char)
       frames.push(snap({ phase: 'add', activeLine: 5, index, char, toggledOn: true,
+        why: `'${char}' has been read ${counts[char]} time(s), an odd number, so it joins the set. The set now holds ${odd.size} letter(s).`,
         message: `'${char}' has an odd count now (${counts[char]}), so it joins the odd set.` }))
     }
   }
 
   const result = odd.size <= 1
   frames.push(snap({ phase: 'done', activeLine: 6, index: s.length - 1, result,
+    why: s.length === 0
+      ? `The loop stops here because the string is empty, so there are no letters to read. The set holds ${odd.size} letter(s), and the check is ${odd.size} <= 1.`
+      : `The loop stops here because all ${s.length} letter(s) have been read. The set holds ${odd.size} letter(s), and the check is ${odd.size} <= 1.`,
+    compare: { left: { label: 'Odd letters left', value: odd.size }, right: { label: 'Allowed', value: 1 }, op: result ? '<=' : '>',
+      verdict: result ? 'At most one, so a palindrome arrangement exists.' : 'More than one, so no palindrome arrangement exists.' },
     message: result ? `${odd.size} odd letter(s): a palindrome arrangement exists.` : `${odd.size} odd letters: no palindrome arrangement exists.` }))
   return { input: s, result, frames }
 }
