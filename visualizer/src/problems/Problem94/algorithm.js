@@ -88,24 +88,30 @@ export function buildTrace(values) {
     return { input: values, result: [], tree, frames }
   }
 
-  push({ phase: 'init', activeLine: 2, why: 'Inorder visits left subtree, node, then right subtree, so an explicit stack records the pending nodes.', message: `Start with result = [], stack = [], curr = node ${root.val} (the root).` })
+  push({ phase: 'init', activeLine: 2, why: `We do this step and repeat it until curr is empty and the stack is empty. Inorder visits the left subtree, then the node, then the right subtree, so the stack keeps pending nodes; the root ${root.val} starts as curr.`, message: `Start with result = [], stack = [], curr = node ${root.val} (the root).` })
   while (curr || stack.length) {
+    const dove = []
     while (curr) {
       stack.push(curr)
+      dove.push(curr)
       const pushed = curr
       curr = curr.left
-      push({ phase: 'go_left', activeLine: 5, why: 'A node can be visited only after its whole left subtree, so every left child is pushed first.', message: `Push ${pushed.val}. Go left to ${curr ? curr.val : 'nothing'}.` })
+      push({ phase: 'go_left', activeLine: 5, why: `Node ${pushed.val} must wait until its left side is finished, so it is pushed and we move to its left child${curr ? ` ${curr.val}` : ', which is missing'}.`, message: `Push ${pushed.val}. Go left to ${curr ? curr.val : 'nothing'}.` })
+    }
+    if (dove.length) {
+      const last = dove[dove.length - 1]
+      push({ phase: 'go_left', activeLine: 4, why: `The left-dive loop stops here because curr is null: ${last.val} has no left child, so the next pop returns ${last.val}.`, message: `The left dive ends at ${last.val}. Pop ${last.val} next.` })
     }
     const node = stack.pop()
     curr = node
     result.push(node.val)
     visited.push(node.id)
-    push({ phase: 'pop_visit', activeLine: 7, why: 'The popped node has no unvisited left side, so its value is next in inorder.', compare: result.length > 1 ? { left: { label: 'Previous value', value: result[result.length - 2] }, right: { label: 'Popped value', value: node.val }, op: result[result.length - 2] < node.val ? '<' : '>', verdict: 'Inorder appends values in traversal order.' } : null, message: `Pop ${node.val} and append it. result = [${result.join(', ')}].` })
+    push({ phase: 'pop_visit', activeLine: 7, why: `Pop ${node.val}: its left side is already finished, so ${node.val} is the next value in inorder.`, compare: result.length > 1 ? { left: { label: 'Previous value', value: result[result.length - 2] }, right: { label: 'Popped value', value: node.val }, op: result[result.length - 2] < node.val ? '<' : '>', verdict: 'Inorder appends values in traversal order.' } : null, message: `Pop ${node.val} and append it. result = [${result.join(', ')}].` })
     curr = node.right
-    push({ phase: 'go_right', activeLine: 8, why: 'After a node is visited, its right subtree is traversed the same way.', message: curr ? `Move to the right child ${curr.val}.` : `${node.val} has no right child. Keep unwinding the stack.` })
+    push({ phase: 'go_right', activeLine: 8, why: `${node.val} is recorded, so its right subtree is next: ${curr ? `curr becomes ${curr.val}` : `${node.val} has no right child, so curr stays null`}.`, message: curr ? `Move to the right child ${curr.val}.` : `${node.val} has no right child. Keep unwinding the stack.` })
   }
 
-  push({ phase: 'done', activeLine: 9, why: 'The stack is empty and no pending node is left, so the traversal is complete.', message: `Traversal complete. Inorder = [${result.join(', ')}].` })
+  push({ phase: 'done', activeLine: 9, why: 'The outer loop stops here because curr is null and the stack is empty, so every node has been recorded in inorder.', message: `Traversal complete. Inorder = [${result.join(', ')}].` })
   return { input: values, result: [...result], tree, frames }
 }
 
