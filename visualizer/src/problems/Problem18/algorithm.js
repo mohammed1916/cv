@@ -53,7 +53,7 @@ export function buildTrace({ nums, target }) {
     return { input: { nums, target }, result: [], frames }
   }
 
-  snapshot({ phase: 'sort', activeLine: 2, why: 'Sorting makes equal values adjacent and lets the pointers move in one direction.', message: `Sort a copy of the values: [${sorted.join(', ')}].` })
+  snapshot({ phase: 'sort', activeLine: 2, why: `Sorting [${nums.join(', ')}] makes equal values adjacent, so repeats can be skipped and the pointers move in one direction.`, message: `Sort a copy of the values: [${sorted.join(', ')}].` })
 
   for (let i = 0; i <= n - 4; i++) {
     if (i > 0 && sorted[i] === sorted[i - 1]) {
