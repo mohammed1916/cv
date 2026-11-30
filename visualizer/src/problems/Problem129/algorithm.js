@@ -163,6 +163,7 @@ export function buildSumNumbersStory(input) {
     activeLine: 8,
     relatedLines: [1, 8],
     phase: 'init',
+    why: `Start at root #${root.id} (value ${root.val}) with an empty running number of 0.`,
     nodeId: root.id,
     nodeVal: root.val,
     currentSum: 0,
@@ -183,6 +184,7 @@ export function buildSumNumbersStory(input) {
         activeLine: 3,
         relatedLines: [3],
         phase: 'null',
+        why: `Reached an empty child with running number ${currentSum}, so this branch adds nothing and returns 0.`,
         nodeId: null,
         nodeVal: null,
         currentSum,
@@ -211,6 +213,7 @@ export function buildSumNumbersStory(input) {
       activeLine: 4,
       relatedLines: [4],
       phase: 'compute',
+      why: `Node #${node.id} (${node.val}) turns ${prevSum} into ${newSum}: shift one place left, then append ${node.val}.`,
       nodeId: node.id,
       nodeVal: node.val,
       prevSum,
@@ -242,6 +245,7 @@ export function buildSumNumbersStory(input) {
         activeLine: 6,
         relatedLines: [5, 6],
         phase: 'leaf',
+        why: `Node #${node.id} is a leaf, so the number ${newSum} from path ${newPathVals.join(' → ')} joins the total, now ${accumulatedSum}.`,
         nodeId: node.id,
         nodeVal: node.val,
         prevSum,
@@ -268,6 +272,7 @@ export function buildSumNumbersStory(input) {
       activeLine: 7,
       relatedLines: [7],
       phase: 'recurse-left',
+      why: `Node #${node.id} passes ${newSum} down into its left child.`,
       nodeId: node.id,
       nodeVal: node.val,
       prevSum,
@@ -290,6 +295,7 @@ export function buildSumNumbersStory(input) {
       activeLine: 7,
       relatedLines: [7],
       phase: 'recurse-right',
+      why: `The left branch returned ${leftResult}, so node #${node.id} now passes ${newSum} into its right child.`,
       nodeId: node.id,
       nodeVal: node.val,
       prevSum,
@@ -315,6 +321,7 @@ export function buildSumNumbersStory(input) {
       activeLine: 7,
       relatedLines: [7],
       phase: 'combine',
+      why: `Node #${node.id} returns ${leftResult} + ${rightResult} = ${branchSum}, the sum of its two subtrees.`,
       nodeId: node.id,
       nodeVal: node.val,
       prevSum,
@@ -344,6 +351,7 @@ export function buildSumNumbersStory(input) {
     activeLine: 8,
     relatedLines: [1, 8],
     phase: 'done',
+    why: `All ${completedPaths.length} root-to-leaf numbers are summed to ${totalSum}, so the total is final.`,
     nodeId: null,
     nodeVal: null,
     currentSum: totalSum,
@@ -380,23 +388,13 @@ export function buildSumNumbersStory(input) {
 const MAX_NODES = 15
 const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.message ?? frame.explanation ?? "" }))
 
-const WHY_BY_PHASE = {
-  init: 'The walk starts at the root with an empty running number of 0.',
-  null: 'An empty child adds nothing, so the function returns 0 for it.',
-  compute: 'Each step shifts the number one place left and appends the node digit.',
-  leaf: 'A leaf ends a root-to-leaf path, so its number is added to the total.',
-  'recurse-left': 'The number so far is carried down into the left subtree.',
-  'recurse-right': 'The number so far is carried down into the right subtree.',
-  combine: 'The two subtree results are added, because each adds its own paths.',
-  done: 'Every root-to-leaf path has been summed, so the total is final.',
-}
 // Frames that test a condition get a compare object; the leaf test checks the child count against zero.
 const compareFor = frame => {
   if (frame.phase === 'null') return { left: { label: 'Node', value: 'None' }, right: { label: 'Empty', value: 'None' }, op: '==', verdict: 'Yes, so return 0.' }
   if (frame.phase === 'leaf') return { left: { label: 'Children', value: 0 }, right: { label: 'Count', value: 0 }, op: '==', verdict: 'No children, so this is a leaf.' }
   return null
 }
-const withWhy = frames => frames.map(frame => ({ ...frame, why: WHY_BY_PHASE[frame.phase] ?? '', compare: compareFor(frame) }))
+const withWhy = frames => frames.map(frame => ({ ...frame, compare: compareFor(frame) }))
 
 // Level-order array of digits with null for missing children, e.g. {"root": [4,9,0,5,1]}.
 export function parseInput(text) {
