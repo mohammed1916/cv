@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-substring-k-distinct.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '340',
+  intuition: 'We extend the window one character at a time and repeat until the right edge reaches the end.',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON with s (string) and k (non-negative integer)',
@@ -23,7 +24,7 @@ const definition = {
 };
 
 function LongestSubstringVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LongestSubstringScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <LongestSubstringScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(LongestSubstringVisualizer, storyGuide);

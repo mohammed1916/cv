@@ -48,39 +48,40 @@ export function buildTrace({ s, k }) {
   }))
 
   if (k === 0) {
-    emit({ phase: 'init', activeLine: 2, message: 'k = 0: no character is allowed, so the answer is 0.' })
-    emit({ phase: 'done', activeLine: 3, message: 'Done. Result is 0.' })
+    emit({ phase: 'init', activeLine: 2, why: 'With k = 0 no character can be kept, so the answer is zero and the main loop is skipped.', message: 'k = 0: no character is allowed, so the answer is 0.' })
+    emit({ phase: 'done', activeLine: 3, why: 'The loop stops here before it starts, because k = 0 leaves no valid window. The answer is 0.', message: 'Done. Result is 0.' })
     return { input: { s, k }, result: 0, frames }
   }
 
-  emit({ phase: 'init', activeLine: 4, message: `Start with k = ${k}, an empty count map, left = 0 and best = 0.` })
+  emit({ phase: 'init', activeLine: 4, why: 'The window starts empty at the left edge. Then we repeat: extend right, shrink left while too many letters remain, and record the best window.', message: `Start with k = ${k}, an empty count map, left = 0 and best = 0.` })
 
   for (let right = 0; right < s.length; right++) {
     const ch = s[right]
     counts[ch] = (counts[ch] || 0) + 1
-    emit({ phase: 'expand', activeLine: 8, right, message: `Expand: add s[${right}] = '${ch}'. The window has ${Object.keys(counts).length} distinct character(s).` })
+    emit({ phase: 'expand', activeLine: 8, right, why: `The window grows to include s[${right}] = '${ch}'. Now it has ${Object.keys(counts).length} distinct character(s), compared with the limit k = ${k}.`, compare: { left: { label: 'Distinct characters', value: Object.keys(counts).length }, right: { label: 'Limit k', value: k }, op: Object.keys(counts).length > k ? '>' : '<=', verdict: Object.keys(counts).length > k ? 'Over the limit, so the left edge must move.' : 'Within the limit, so no shrinking is needed.' }, message: `Expand: add s[${right}] = '${ch}'. The window has ${Object.keys(counts).length} distinct character(s).` })
 
     while (Object.keys(counts).length > k) {
       const drop = s[left]
-      emit({ phase: 'shrink', activeLine: 10, right, shrinkChar: drop, message: `${Object.keys(counts).length} distinct > k = ${k}. Drop s[${left}] = '${drop}' from the left.` })
+      emit({ phase: 'shrink', activeLine: 10, right, shrinkChar: drop, why: `The window has ${Object.keys(counts).length} distinct characters, more than k = ${k}. The leftmost character '${drop}' must leave the window.`, compare: { left: { label: 'Distinct characters', value: Object.keys(counts).length }, right: { label: 'Limit k', value: k }, op: '>', verdict: 'Over the limit, so keep shrinking.' }, message: `${Object.keys(counts).length} distinct > k = ${k}. Drop s[${left}] = '${drop}' from the left.` })
       counts[drop] -= 1
       if (counts[drop] === 0) delete counts[drop]
-      emit({ phase: 'shrink', activeLine: 13, right, message: `Move left to ${left + 1}. Distinct count is now ${Object.keys(counts).length}.`, shrinkChar: drop })
+      emit({ phase: 'shrink', activeLine: 13, right, why: `The character '${drop}' has left, so the left edge moves to ${left + 1}. The window is checked again against the limit.`, compare: { left: { label: 'Distinct characters', value: Object.keys(counts).length }, right: { label: 'Limit k', value: k }, op: Object.keys(counts).length > k ? '>' : '<=', verdict: Object.keys(counts).length > k ? 'Still over, so the loop continues.' : 'Within the limit, so the loop stops.' }, message: `Move left to ${left + 1}. Distinct count is now ${Object.keys(counts).length}.`, shrinkChar: drop })
       left += 1
     }
 
     const width = right - left + 1
+    const before = best
     if (width > best) {
       best = width
       bestL = left
       bestR = right
-      emit({ phase: 'best', activeLine: 14, right, message: `New best length ${best}: "${s.slice(bestL, bestR + 1)}" at [${bestL}, ${bestR}].` })
+      emit({ phase: 'best', activeLine: 14, right, why: `The window is valid and its length ${width} beats the previous best ${before}, so it is recorded.`, compare: { left: { label: 'Window length', value: width }, right: { label: 'Best before', value: before }, op: '>', verdict: 'Longer, so it becomes the best.' }, message: `New best length ${best}: "${s.slice(bestL, bestR + 1)}" at [${bestL}, ${bestR}].` })
     } else {
-      emit({ phase: 'best', activeLine: 14, right, message: `Window length ${width} does not beat best ${best}.` })
+      emit({ phase: 'best', activeLine: 14, right, why: `The window length ${width} does not beat the best ${best}, so the best is unchanged.`, compare: { left: { label: 'Window length', value: width }, right: { label: 'Best so far', value: best }, op: '<=', verdict: 'Not longer, so the best stays.' }, message: `Window length ${width} does not beat best ${best}.` })
     }
   }
 
-  emit({ phase: 'done', activeLine: 15, right: s.length - 1, message: best > 0 ? `Done. Longest length is ${best}: "${s.slice(bestL, bestR + 1)}".` : 'Done. Result is 0.' })
+  emit({ phase: 'done', activeLine: 15, right: s.length - 1, why: `The loop stops here because the right edge has reached the last character. The longest valid window has length ${best}.`, message: best > 0 ? `Done. Longest length is ${best}: "${s.slice(bestL, bestR + 1)}".` : 'Done. Result is 0.' })
   return { input: { s, k }, result: best, frames }
 }
 
