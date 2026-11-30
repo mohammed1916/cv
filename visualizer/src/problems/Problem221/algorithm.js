@@ -34,48 +34,67 @@ export function buildTrace(matrix) {
   const frames = []
   const push = fields => frames.push({ matrix, ...fields })
   if (matrix.length === 0) {
-    push({ phase: 'start', i: null, j: null, dp: [], best: 0, bestAt: null, activeLine: 2, message: 'Empty matrix: the largest square has area 0.' })
-    push({ phase: 'done', i: null, j: null, dp: [], best: 0, bestAt: null, result: 0, activeLine: 10, message: 'Return 0.' })
+    push({ phase: 'start', i: null, j: null, dp: [], best: 0, bestAt: null, activeLine: 2, compare: null, why: 'We check every cell and repeat until the last cell is visited. This matrix has no cells, so there is no square and the best is 0.', message: 'Empty matrix: the largest square has area 0.' })
+    push({ phase: 'done', i: null, j: null, dp: [], best: 0, bestAt: null, result: 0, activeLine: 10, compare: null, why: 'The loop stops here because there are no cells to visit. The largest square has area 0.', message: 'Return 0.' })
     return { input: matrix, result: 0, frames }
   }
 
   const m = matrix.length
   const n = matrix[0].length
-  push({ phase: 'start', i: null, j: null, dp: null, best: 0, bestAt: null, activeLine: 2, message: `Matrix ${m} × ${n}, not empty.` })
+  push({ phase: 'start', i: null, j: null, dp: null, best: 0, bestAt: null, activeLine: 2, compare: null,
+    why: `We visit every cell and repeat the square check until cell (${m - 1}, ${n - 1}) is done. The matrix is ${m} × ${n}, so there is work to do.`,
+    message: `Matrix ${m} × ${n}, not empty.` })
 
   const dp = Array.from({ length: m }, () => Array(n).fill(0))
   let best = 0
   let bestAt = null
   const snapshot = () => dp.map(row => [...row])
-  push({ phase: 'init', i: null, j: null, dp: snapshot(), best, bestAt, activeLine: 3, message: `dp is ${m} × ${n} zeros; best side = 0.` })
+  push({ phase: 'init', i: null, j: null, dp: snapshot(), best, bestAt, activeLine: 3, compare: null,
+    why: `dp needs one slot for each of the ${m * n} cells, all starting at 0, so a cell that never ends a square stays 0. The best side starts at 0 too.`,
+    message: `dp is ${m} × ${n} zeros; best side = 0.` })
 
   for (let i = 0; i < m; i++) {
     for (let j = 0; j < n; j++) {
-      push({ phase: 'scan', i, j, dp: snapshot(), best, bestAt, activeLine: 5, message: `Visit cell (${i}, ${j}) = "${matrix[i][j]}".` })
+      push({ phase: 'scan', i, j, dp: snapshot(), best, bestAt, activeLine: 5, compare: null,
+        why: `Look at cell (${i}, ${j}). Only a "1" can end a square, so the value of this cell decides the next step.`,
+        message: `Visit cell (${i}, ${j}) = "${matrix[i][j]}".` })
       if (matrix[i][j] !== '1') {
-        push({ phase: 'skip', i, j, dp: snapshot(), best, bestAt, activeLine: 6, message: `Cell (${i}, ${j}) is "0", so dp[${i}][${j}] stays 0.` })
+        push({ phase: 'skip', i, j, dp: snapshot(), best, bestAt, activeLine: 6, compare: null,
+          why: `Cell (${i}, ${j}) holds "0", so no square can end here. dp stays 0 and the scan moves on.`,
+          message: `Cell (${i}, ${j}) is "0", so dp[${i}][${j}] stays 0.` })
         continue
       }
       if (i === 0 || j === 0) {
         dp[i][j] = 1
-        push({ phase: 'edge', i, j, dp: snapshot(), best, bestAt, activeLine: 7, message: `Edge cell (${i}, ${j}): dp = 1.` })
+        push({ phase: 'edge', i, j, dp: snapshot(), best, bestAt, activeLine: 7, compare: null,
+          why: `Cell (${i}, ${j}) is on the top row or left column, so the only square that can end here is the cell itself. dp = 1.`,
+          message: `Edge cell (${i}, ${j}): dp = 1.` })
       } else {
         const top = dp[i - 1][j]
         const left = dp[i][j - 1]
         const diag = dp[i - 1][j - 1]
-        dp[i][j] = Math.min(top, left, diag) + 1
+        const smallest = Math.min(top, left, diag)
+        dp[i][j] = smallest + 1
+        const limit = smallest === diag ? 'The diagonal is the limit' : 'The top or left square is the limit'
         push({ phase: 'extend', i, j, top, left, diag, dp: snapshot(), best, bestAt, activeLine: 8,
+          why: `A square ending at (${i}, ${j}) can grow only as far as its three neighbours allow. The smallest is ${smallest}, so this cell can end a square of side ${dp[i][j]}.`,
+          compare: { left: { label: 'Smallest neighbour', value: smallest }, right: { label: 'Diagonal', value: diag }, op: smallest === diag ? '=' : '<',
+            verdict: `${limit}, so the side is ${smallest} + 1 = ${dp[i][j]}.` },
           message: `(${i}, ${j}): min(top ${top}, left ${left}, diagonal ${diag}) + 1 = ${dp[i][j]}.` })
       }
+      const previousBest = best
       if (dp[i][j] > best) {
         best = dp[i][j]
         bestAt = { i, j, side: best }
       }
-      push({ phase: 'best', i, j, dp: snapshot(), best, bestAt, activeLine: 9, message: `Best side is now ${best}.` })
+      push({ phase: 'best', i, j, dp: snapshot(), best, bestAt, activeLine: 9, compare: { left: { label: 'Side here', value: dp[i][j] }, right: { label: 'Best before', value: previousBest }, op: dp[i][j] > previousBest ? '>' : '<=', verdict: dp[i][j] > previousBest ? 'Larger, so it becomes the best.' : 'Not larger, so the best stays.' },
+        why: `The square ending at (${i}, ${j}) has side ${dp[i][j]}. It replaces the best only if it is larger than ${previousBest}.`,
+        message: `Best side is now ${best}.` })
     }
   }
 
-  push({ phase: 'done', i: null, j: null, dp: snapshot(), best, bestAt, result: best * best, activeLine: 10,
+  push({ phase: 'done', i: null, j: null, dp: snapshot(), best, bestAt, result: best * best, activeLine: 10, compare: null,
+    why: `The loop stops here because every cell has been visited. The largest square has side ${best}, so its area is ${best * best}.`,
     message: `Largest square side ${best}, area ${best * best}.` })
   return { input: matrix, result: best * best, frames }
 }

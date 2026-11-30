@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--221.js';
@@ -20,13 +20,14 @@ const definition = {
   })),
   complexity: 'Time is O(m × n) for an m × n matrix. Space is O(m × n) for the dp table (it can be reduced to one row).',
   question: 'Given a grid of "0" and "1" cells, find the largest square made only of "1" cells and return its area.',
+  intuition: 'We do this step and repeat it until every cell has been visited. Each "1" cell asks its top, left and diagonal neighbours how large a square they support, then adds itself.',
   approaches: [
     { name: 'Square dynamic programming', intuition: 'The largest square ending at a cell is one more than the smallest of the squares ending at its top, left and diagonal neighbours.', time: 'O(m × n)', space: 'O(m × n)' },
   ],
 };
 
 function MaximalSquareVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MaximalSquareScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <MaximalSquareScene run={run} step={step} />} />
 }
 
 export default withProblemStory(MaximalSquareVisualizer, storyGuide);
