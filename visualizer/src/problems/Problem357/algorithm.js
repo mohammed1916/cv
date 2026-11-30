@@ -22,16 +22,32 @@ function positionChoices(length) {
   return Array.from({ length }, (_, index) => (index === 0 ? 9 : 11 - (index + 1)))
 }
 
+// Narration: each frame's `why` is built from that frame's own values. The first frame opens with the idea line.
+const WHY = {
+  init: f => f.length === 0
+    ? 'We do this step and repeat it until every length up to n has been counted. With n = 0 only the number 0 exists, so no loop is needed.'
+    : 'We do this step and repeat it until every length up to n has been counted. The 1-digit numbers 0 to 9 all have unique digits, so the count starts at 10.',
+  choose: f => `Length ${f.length} adds one more place. The first place has 9 nonzero digits and each later place has one fewer, so this place has ${f.multiplier} choices.`,
+  multiply: f => `Each unique-digit number of length ${f.length - 1} extends by one of the ${f.multiplier} choices, giving ${f.uniqueDigits} numbers of length ${f.length}.`,
+  add: f => `Those ${f.uniqueDigits} new numbers join the running count, which is now ${f.count}.`,
+  shrink: f => `One digit is now used up, so the next place has ${f.available} choices left.`,
+  done: f => f.length <= 1
+    ? `The loop stops here at once because only the 1-digit count is needed. The total is ${f.count}.`
+    : `The loop stops here because every length from 2 to ${f.length} has been added. The total is ${f.count}.`,
+}
+const explain = frame => ({ ...frame, why: (WHY[frame.phase] ?? (() => frame.message))(frame) })
+
 export function buildTrace(n) {
   const frames = []
   const groups = []
   let count = n === 0 ? 1 : 10
   let uniqueDigits = 9
   let available = 9
-  const push = fields => frames.push({ count, uniqueDigits, available, groups: groups.map(group => ({ ...group })), ...fields })
+  const push = fields => frames.push(explain({ count, uniqueDigits, available, groups: groups.map(group => ({ ...group })), ...fields }))
 
   if (n === 0) {
-    push({ phase: 'init', length: 0, activeLine: 2, positions: [], multiplier: null, message: 'n = 0: only the number 0, so the answer is 1.' })
+    push({ phase: 'init', length: 0, activeLine: 2, positions: [], multiplier: null, message: 'n = 0: only the number 0, so the answer is 1.',
+      compare: { left: { label: 'n', value: 0 }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Equal, so the answer is 1 straight away.' } })
     push({ phase: 'done', length: 0, activeLine: 10, positions: [], multiplier: null, message: 'Done. Count = 1.' })
     return { input: n, result: 1, frames }
   }
