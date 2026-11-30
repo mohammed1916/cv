@@ -1,7 +1,7 @@
 import ProblemNavigation from "./components/ProblemNavigation";
 import { ProblemNotesProvider } from "./components/ProblemNotes";
 import ViewMenu from './components/ViewMenu';
-import { ALL_PROBLEMS } from './data/problemRoutes.js';
+import { ALL_PROBLEMS, PROBLEM_CATALOG_READY_EVENT } from './data/problemRoutes.js';
 import { createPortal } from 'react-dom';
 import { resolveVisualSelection } from './components/shared/visualSelection.js';
 import WelcomeHero from "./components/marketing/WelcomeHero";
@@ -36,7 +36,7 @@ import VirtualCardGrid from "./components/VirtualCardGrid";
 
 const ChatDrawer = React.lazy(() => import("./components/Chatbot/ChatDrawer"));
 import "./App.css";
-import { TRACKS } from "./data/implementedProblems";
+import { TRACKS } from "./data/tracks.js";
 import { mergeCatalog } from './data/catalogCoverage';
 import { loadLeetCodeCatalog } from './data/leetcodeCatalogLoader';
 import { useAccess } from "./access/useAccess";
@@ -60,15 +60,21 @@ const TrailerStudio = import.meta.env.DEV ? React.lazy(() => import('./promo/Tra
 
 // Metadata lives in a lightweight meta.js (eagerly bundled), while the heavy
 // visualizer is dynamically imported via index.jsx so each one code-splits.
-const IMPLEMENTED_BY_NUMBER = new Map(ALL_PROBLEMS.map((p) => [p.number, p]));
-
-const BASICS_PROBLEMS = ALL_PROBLEMS.filter((p) =>
-  (p.tags || []).includes("Basics"),
-).sort((a, b) => a.number.localeCompare(b.number, undefined, { numeric: true }));
-
-const CODEFORCES_PROBLEMS = ALL_PROBLEMS.filter((p) =>
-  (p.tags || []).includes("Codeforces"),
-);
+// Lookups derived from ALL_PROBLEMS. The catalog grows in the background, so these
+// rebuild whenever its length changes.
+let catalogIndexCache = null;
+function catalogIndex() {
+  if (!catalogIndexCache || catalogIndexCache.length !== ALL_PROBLEMS.length) {
+    catalogIndexCache = {
+      length: ALL_PROBLEMS.length,
+      byNumber: new Map(ALL_PROBLEMS.map((p) => [p.number, p])),
+      basics: ALL_PROBLEMS.filter((p) => (p.tags || []).includes("Basics"))
+        .sort((a, b) => a.number.localeCompare(b.number, undefined, { numeric: true })),
+      codeforces: ALL_PROBLEMS.filter((p) => (p.tags || []).includes("Codeforces")),
+    };
+  }
+  return catalogIndexCache;
+}
 
 // Curated by LeetCode problem number rather than a meta.js tag, since these
 // are fixed external lists (Blind 75 / NeetCode 150), not something to
@@ -305,11 +311,11 @@ const NEETCODE150_ENTRIES = [
 ];
 
 const BLIND75_PROBLEMS = BLIND75_NUMBERS.map((num) =>
-  IMPLEMENTED_BY_NUMBER.get(num),
+  catalogIndex().byNumber.get(num),
 ).filter(Boolean);
 
 const NEETCODE150_PROBLEMS = NEETCODE150_ENTRIES.map(([number, title]) => {
-  const implemented = IMPLEMENTED_BY_NUMBER.get(number);
+  const implemented = catalogIndex().byNumber.get(number);
   if (implemented) return implemented;
   return {
     id: `neetcode150-${number}`,
@@ -529,9 +535,7 @@ function ProblemPage({
           {Component ? (
             <Suspense
               fallback={
-                <div style={{ padding: 20, color: "#94a3b8" }}>
-                  Loading visualizer…
-                </div>
+                <BootSplashInline />
               }
             >
               <Component problem={problem} />
@@ -659,10 +663,10 @@ function HomePage({
 
   const allProblems = useMemo(() => {
     if (isLeetCodeTrack) return buildCatalogProblems(catalogProblems);
-    if (isCodeforcesTrack) return CODEFORCES_PROBLEMS;
+    if (isCodeforcesTrack) return catalogIndex().codeforces;
     if (isBlind75Track) return BLIND75_PROBLEMS;
     if (isNeetCode150Track) return NEETCODE150_PROBLEMS;
-    return BASICS_PROBLEMS;
+    return catalogIndex().basics;
   }, [
     catalogProblems,
     isCodeforcesTrack,
@@ -714,7 +718,7 @@ function HomePage({
         onStart={() =>
           onSelect(
             ALL_PROBLEMS.find(
-              (p) => String(p.number) === "1" && !p.tags.includes("Codeforces"),
+              (p) => String(p.number) === "51" && !p.tags.includes("Codeforces"),
             ),
           )
         }
@@ -889,9 +893,26 @@ function HomePage({
 }
 
 /* ── Root App ────────────────────────────────────────────────────────── */
+// Splash shown only while lazy content is pending (same CSS as index.html's boot splash).
+function BootSplashInline() {
+  return (
+    <div className="boot-splash boot-splash--inline" role="status" aria-label="Loading">
+      <span className="boot-title">VISUALIZER</span>
+      <span className="boot-subtitle">PRO</span>
+    </div>
+  );
+}
+
 export default function App() {
   const access = useAccess();
   const [navCatalog, setNavCatalog] = useState([]);
+  // Re-render once the background catalog batch has been merged into ALL_PROBLEMS.
+  const [, setCatalogVersion] = useState(0);
+  useEffect(() => {
+    const onReady = () => setCatalogVersion((v) => v + 1);
+    window.addEventListener(PROBLEM_CATALOG_READY_EVENT, onReady);
+    return () => window.removeEventListener(PROBLEM_CATALOG_READY_EVENT, onReady);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -1117,9 +1138,7 @@ export default function App() {
         <Suspense
           key="runtime-playground-boundary"
           fallback={
-            <div className="playground-loading">
-              Loading Visualizer Playground…
-            </div>
+            <BootSplashInline />
           }
         >
           <RuntimePlayground

@@ -1,31 +1,191 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Visualizer Pro: Interactive LeetCode and Algorithm Visualizations</title>
-    <meta name="description" content="Learn algorithms visually: step-by-step visualizations, live code tracing and a Python playground for LeetCode-style problems." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://visualizer.pro/" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Visualizer Pro","url":"https://visualizer.pro/","description":"Interactive algorithm visualizations with step-by-step execution and live code tracing."}</script>
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Visualizer Pro — See Algorithms Come Alive" />
-    <meta property="og:description" content="Explore algorithms with interactive visualizations, step-by-step execution, and live code tracing." />
-    <meta property="og:url" content="https://visualizer.pro/" />
-    <meta property="og:image" content="https://visualizer.pro/og-image-v2.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="600" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:alt" content="Visualizer Pro — See the algorithm. Understand the logic." />
-    <meta name="twitter:image:alt" content="Visualizer Pro — See the algorithm. Understand the logic." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Visualizer Pro — See Algorithms Come Alive" />
-    <meta name="twitter:description" content="Stop memorizing algorithms. Start understanding them visually." />
-    <meta name="twitter:image" content="https://visualizer.pro/og-image-v2.jpg" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualizer Pro: Interactive LeetCode and Algorithm Visualizations</title>
+  <meta name="description"
+    content="Learn algorithms visually: step-by-step visualizations, live code tracing and a Python playground for LeetCode-style problems." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://visualizer.pro/" />
+  <script
+    type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Visualizer Pro","url":"https://visualizer.pro/","description":"Interactive algorithm visualizations with step-by-step execution and live code tracing."}</script>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Visualizer Pro — See Algorithms Come Alive" />
+  <meta property="og:description"
+    content="Explore algorithms with interactive visualizations, step-by-step execution, and live code tracing." />
+  <meta property="og:url" content="https://visualizer.pro/" />
+  <meta property="og:image" content="https://visualizer.pro/og-image-v2.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="600" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Visualizer Pro — See the algorithm. Understand the logic." />
+  <meta name="twitter:image:alt" content="Visualizer Pro — See the algorithm. Understand the logic." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visualizer Pro — See Algorithms Come Alive" />
+  <meta name="twitter:description" content="Stop memorizing algorithms. Start understanding them visually." />
+  <meta name="twitter:image" content="https://visualizer.pro/og-image-v2.jpg" />
+  <style>
+    /* Instant boot splash: pure CSS, painted before the JS bundle loads.
+         React replaces #root contents on mount, which removes it. */
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #04070d;
+    }
+
+    .boot-splash {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 0 3vw;
+      box-sizing: border-box;
+      overflow: hidden;
+      background: radial-gradient(ellipse at center, #0a1a33 0%, #04070d 70%);
+      /* Hidden for the first second; only shows if loading is still going. */
+      opacity: 0;
+      animation: boot-reveal .3s 1s forwards;
+    }
+
+    @keyframes boot-reveal {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Title that fills the available width. No outline. The letter fill is built
+         from separate flame layers: yellow and red swirls, and blue flame variants,
+         each with a whitish hot highlight. The layers drift in opposite directions. */
+    .boot-title {
+      position: relative;
+      display: block;
+      white-space: nowrap;
+      text-align: center;
+      font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 400;
+      font-size: min(5.5vw, 15vh);
+      line-height: 1.1;
+      letter-spacing: .01em;
+      color: transparent;
+      background-image:
+        radial-gradient(ellipse 30% 60% at 30% 40%, rgba(224, 242, 254, .9), transparent 70%),
+        radial-gradient(ellipse 40% 70% at 60% 60%, rgba(56, 189, 248, .95), transparent 75%),
+        radial-gradient(ellipse 50% 80% at 40% 50%, rgba(14, 165, 233, .9), transparent 75%),
+        radial-gradient(ellipse 60% 90% at 70% 40%, rgba(29, 78, 216, .9), transparent 80%),
+        radial-gradient(ellipse 50% 80% at 20% 70%, rgba(37, 99, 235, .95), transparent 80%),
+        radial-gradient(ellipse 40% 60% at 80% 60%, rgba(186, 230, 253, .9), transparent 75%),
+        linear-gradient(180deg, #1e3a8a, #1d4ed8);
+      background-size: 160% 160%, 150% 150%, 140% 140%, 170% 170%, 150% 150%, 160% 160%, 100% 100%;
+      background-repeat: repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, .75)) drop-shadow(0 0 12px rgba(37, 99, 235, .3));
+      animation: boot-swirl-a 3.4s ease-in-out infinite;
+    }
+
+    /* Swirl: yellow/red layers drift one way, blue layers the other. */
+    @keyframes boot-swirl-a {
+      0% {
+        background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 0% 50%, 100% 50%, 0 0;
+      }
+
+      50% {
+        background-position: 100% 100%, 0% 50%, 100% 0%, 0% 100%, 100% 0%, 0% 100%, 0 0;
+      }
+
+      100% {
+        background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 0% 50%, 100% 50%, 0 0;
+      }
+    }
+
+    .boot-subtitle {
+      display: block;
+      text-align: center;
+      margin-top: .35em;
+      font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-size: min(2.1vw, 6vh);
+      letter-spacing: .6em;
+      padding-left: .6em;
+      box-sizing: border-box;
+      color: #7dd3fc;
+      text-shadow: 0 0 6px rgba(56, 189, 248, .8), 0 0 16px rgba(37, 99, 235, .6);
+    }
+
+    /* Sparks fly outward from the title. */
+    .boot-spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 4px;
+      height: 4px;
+      margin: -2px;
+      border-radius: 50%;
+      background: #bae6fd;
+      box-shadow: 0 0 6px #2563eb;
+      animation: boot-spark 1.6s ease-out infinite;
+      animation-delay: var(--d);
+      opacity: 0;
+    }
+
+    @keyframes boot-spark {
+      0% {
+        opacity: 0;
+        transform: rotate(var(--a)) translateX(40vw) scale(1);
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: rotate(var(--a)) translateX(calc(40vw + var(--r))) scale(.3);
+      }
+    }
+
+    .boot-splash--inline {
+      position: relative;
+      inset: auto;
+      height: 60vh;
+      min-height: 260px;
+      background: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .boot-title,
+      .boot-spark {
+        animation: none;
+      }
+
+      .boot-splash {
+        opacity: 1;
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root">
+    <div class="boot-splash" role="status" aria-label="Loading Visualizer Pro">
+      <span class="boot-title">VISUALIZER</span>
+      <span class="boot-subtitle">PRO</span>
+      <span class="boot-spark" style="--a:0deg;--r:60px;--d:0s"></span>
+      <span class="boot-spark" style="--a:45deg;--r:80px;--d:.2s"></span>
+      <span class="boot-spark" style="--a:90deg;--r:60px;--d:.4s"></span>
+      <span class="boot-spark" style="--a:135deg;--r:90px;--d:.6s"></span>
+      <span class="boot-spark" style="--a:180deg;--r:60px;--d:.8s"></span>
+      <span class="boot-spark" style="--a:225deg;--r:80px;--d:1s"></span>
+      <span class="boot-spark" style="--a:270deg;--r:60px;--d:1.2s"></span>
+      <span class="boot-spark" style="--a:315deg;--r:90px;--d:1.4s"></span>
+    </div>
+  </div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>

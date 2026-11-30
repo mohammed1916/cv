@@ -5,6 +5,7 @@ import './components/shared/VisualizerChrome.css'
 import App from './App.jsx'
 import { ChatProvider } from './context/ChatContext'
 import { VisualizationProvider } from './context/VisualizationContext'
+import { loadFullCatalog } from './data/problemRoutes.js'
 
 // A tab opened before a deploy still references the old hashed chunks, which no
 // longer exist. Reload once to pick up the new build; the time guard stops a loop
@@ -31,3 +32,8 @@ createRoot(document.getElementById('root')).render(
     </VisualizationProvider>
   </StrictMode>,
 )
+
+// Load the rest of the problem catalog after the first screen has been drawn.
+const startFullCatalog = () => { loadFullCatalog().catch(() => {}) }
+if ('requestIdleCallback' in window) window.requestIdleCallback(startFullCatalog, { timeout: 2000 })
+else window.setTimeout(startFullCatalog, 300)

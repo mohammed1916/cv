@@ -21,7 +21,7 @@
 }
 
 .problem-info-toggle { padding: 8px 14px; }
-.problem-nav-button { min-width: 38px; font-size: 24px; }
+.problem-nav-button { min-width: 38px; font-size: 24px; line-height: 1; padding: 0; }
 .problem-nav-arrows { display: flex; gap: 4px; margin-left: 4px; }
 .problem-nav-button:hover:not(:disabled) { background: var(--surface3); border-color: var(--primary); }
 .problem-nav-button:disabled { opacity: .35; cursor: default; box-shadow: none; }

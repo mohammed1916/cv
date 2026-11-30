@@ -2,13 +2,7 @@
    Each entry includes `folder` which the app will use to lazily load
    the visualizer from `src/problems/<folder>/index.jsx` via React.lazy. */
 
-export const TRACKS = {
-  LEETCODE: "leetcode",
-  BASICS: "basics",
-  CODEFORCES: "codeforces",
-  BLIND75: "blind75",
-  NEETCODE150: "neetcode150",
-};
+export { TRACKS } from "./tracks.js";
 
 // Build IMPLEMENTED_PROBLEMS from each problem's lightweight meta.js automatically.
 // Each meta.js exports `meta` (preferred). If absent, infer values from folder name.

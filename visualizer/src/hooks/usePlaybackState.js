@@ -2,6 +2,10 @@ import { trackEvent } from '../analytics/client';
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { useNarrativePlayback } from '../components/shared/NarrativeTraceContext'
 
+// Slow motion multiplies the per-step interval, so the speed slider still
+// sets the base tempo.
+export const SLOW_MOTION_FACTOR = 3
+
 /**
  * Custom hook for managing playback state across visualizers.
  * Consolidates: stepIndex, isPlaying, speed management + interval loop + handlers
@@ -23,6 +27,7 @@ export function usePlaybackState(stepsLength, initialSpeed = 500, legacySetCurre
   const [internalStepIndex, setInternalStepIndex] = useState(-1)
   const [isPlaying, setIsPlaying] = useState(false)
   const [speed, setSpeed] = useState(resolvedInitialSpeed)
+  const [slowMotion, setSlowMotion] = useState(false)
   const intervalRef = useRef(null)
 
   const stepIndex = isLegacyExternalIndex ? externalStepIndex : internalStepIndex
@@ -96,10 +101,10 @@ export function usePlaybackState(stepsLength, initialSpeed = 500, legacySetCurre
           }
           return prev + 1
         })
-      }, speed)
+      }, slowMotion ? speed * SLOW_MOTION_FACTOR : speed)
     }
     return () => clearInterval(intervalRef.current)
-  }, [isPlaying, speed, resolvedStepsLength, setStepIndex])
+  }, [isPlaying, speed, slowMotion, resolvedStepsLength, setStepIndex])
 
   return {
     stepIndex,
@@ -108,6 +113,8 @@ export function usePlaybackState(stepsLength, initialSpeed = 500, legacySetCurre
     setIsPlaying,
     speed,
     setSpeed,
+    slowMotion,
+    setSlowMotion,
     stepForward,
     stepBack,
     togglePlay,

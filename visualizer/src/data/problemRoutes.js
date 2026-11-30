@@ -1,46 +1,41 @@
 import React from 'react';
+import { PROBLEM_CATALOG_HEAD } from './problemCatalog.head.generated.js';
 
-// Keep route discovery cacheable separately from the application shell.
-const metaModules = import.meta.glob("../problems/*/meta.js", { eager: true });
+// Problem code stays lazy: only a folder's index.jsx is fetched when that problem opens.
+// The catalog comes from scripts/build-problem-catalog.mjs (run before dev and build).
+// Only the first batch is needed for the first screen. The rest is merged in the
+// background by loadFullCatalog(), which then fires PROBLEM_CATALOG_READY_EVENT.
 const lazyModules = import.meta.glob("../problems/*/index.jsx");
 
-// Some historical Problem<number> folders still carry the meta of another problem
-// (for example Problem505 repeats "Distribute Candies to People", whose real folder is
-// Problem1103). Their corrected implementations live in Problem<number>Canonical, and a
-// few other stale folders are listed here. Their ids are suffixed when they collide so
-// React keys and selection stay unique; the folders themselves are left untouched.
-const STALE_FOLDERS = new Set();
-const folderName = path => path.replace(/^.*\/(Problem[^/]+)\/meta\.js$/, "$1");
-const hasCanonicalTwin = path =>
-  Object.prototype.hasOwnProperty.call(lazyModules, path.replace(/\/meta\.js$/, "Canonical/index.jsx"));
-const isStaleFolder = path => STALE_FOLDERS.has(folderName(path)) || hasCanonicalTwin(path);
+export const PROBLEM_CATALOG_READY_EVENT = "problem-catalog-ready";
 
-const baseIdCounts = new Map();
-for (const [path, mod] of Object.entries(metaModules)) {
-  const meta = mod?.meta;
-  if (!meta?.number || !meta?.title) continue;
-  const id = `prob-${meta.slug || meta.number}`;
-  baseIdCounts.set(id, (baseIdCounts.get(id) || 0) + 1);
+function toProblem([folder, number, title, slug, difficulty, tags, accent, idOverride]) {
+  const loader = lazyModules[`../problems/${folder}/index.jsx`];
+  return {
+    id: idOverride || `prob-${slug || number}`,
+    number,
+    title,
+    slug,
+    // Descriptions are not in the catalog to keep the first load small.
+    description: "",
+    difficulty,
+    tags,
+    accent,
+    component: loader ? React.lazy(() => loader()) : null,
+    implemented: !!loader,
+  };
 }
 
-export const ALL_PROBLEMS = Object.entries(metaModules)
-  .map(([path, mod]) => {
-    const meta = mod?.meta;
-    if (!meta?.number || !meta?.title) return null;
-    const loader = lazyModules[path.replace(/\/meta\.js$/, "/index.jsx")];
-    const baseId = `prob-${meta.slug || meta.number}`;
-    const collides = baseIdCounts.get(baseId) > 1;
-    return {
-      id: collides && isStaleFolder(path) ? `${baseId}-${folderName(path)}` : baseId,
-      number: meta.number,
-      title: meta.title,
-      slug: meta.slug || meta.title.toLowerCase().replace(/\s+/g, "-"),
-      description: meta.description || "",
-      difficulty: meta.difficulty || "Medium",
-      tags: meta.tags || [],
-      accent: meta.accent || "#64748b",
-      component: loader ? React.lazy(() => loader()) : null,
-      implemented: !!loader,
-    };
-  })
-  .filter(Boolean);
+// Same array object for the life of the page; the background load appends to it.
+export const ALL_PROBLEMS = PROBLEM_CATALOG_HEAD.map(toProblem);
+
+let fullCatalogPromise = null;
+export function loadFullCatalog() {
+  if (!fullCatalogPromise) {
+    fullCatalogPromise = import("./problemCatalog.tail.generated.js").then(({ PROBLEM_CATALOG_TAIL }) => {
+      for (const row of PROBLEM_CATALOG_TAIL) ALL_PROBLEMS.push(toProblem(row));
+      window.dispatchEvent(new Event(PROBLEM_CATALOG_READY_EVENT));
+    });
+  }
+  return fullCatalogPromise;
+}

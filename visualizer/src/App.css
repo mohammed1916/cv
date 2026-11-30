@@ -1217,6 +1217,7 @@ img.brand-icon {
   height: 28px;
   min-width: 28px;
   padding: 0;
+  line-height: 1;
 }
 
 /* Phone layout (max-width: 720px). One block, normal page flow: no sticky or sliding bars, no fixed heights. */

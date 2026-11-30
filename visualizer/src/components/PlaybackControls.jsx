@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import './PlaybackControls.css'
+import ChromeButton from './ui/chrome-button'
 
 export default function PlaybackControls({
   className,
@@ -48,6 +49,8 @@ export default function PlaybackControls({
   speedStep = 60,
   speedRangeValue,
   speedAriaLabel = 'Playback speed',
+  slowMotion = false,
+  onSlowMotionChange,
   speedIndicator = null,
   showSpeed = true,
   autoScroll = true,
@@ -125,11 +128,23 @@ export default function PlaybackControls({
           {renderResetContent ? renderResetContent() : resetLabel}
         </button>
         <button type="button" className={ghostClasses} onClick={resolvedPrev} disabled={resolvedPrevDisabled}>{prevLabel}</button>
-        <button type="button" className={playClasses} onClick={resolvedPlayToggle}>{resolvedPlayLabel}</button>
+        <ChromeButton className="pc-play-chrome" onClick={resolvedPlayToggle} aria-label={resolvedPlayLabel}>{resolvedPlayLabel}</ChromeButton>
         <button type="button" className={ghostClasses} onClick={resolvedNext} disabled={resolvedNextDisabled}>{nextLabel}</button>
       </ButtonGroup>
 
       {middleSlot}
+
+      {onSlowMotionChange && (
+        <button
+          type="button"
+          className={`pc-slowmo ${slowMotion ? 'pc-slowmo-on' : ''}`.trim()}
+          aria-pressed={slowMotion}
+          onClick={() => onSlowMotionChange(!slowMotion)}
+          title={`Slow motion: ${slowMotion ? 'on' : 'off'} (playback runs 3x slower)`}
+        >
+          Slow motion
+        </button>
+      )}
 
       {showSpeed && (
         <div className={resolvedSpeedOuterClass}>

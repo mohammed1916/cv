@@ -445,6 +445,8 @@ export default function Visualizer({ problem }) {
     isPlaying,
     speed,
     setSpeed,
+    slowMotion,
+    setSlowMotion,
     isDone,
   } = usePlaybackState(steps.length);
 
@@ -572,6 +574,8 @@ export default function Visualizer({ problem }) {
           nextDisabled={isDone}
           resetDisabled={stepIndex < 0}
           onSpeedChange={(e) => setSpeed(Number(e.target.value))}
+          slowMotion={slowMotion}
+          onSlowMotionChange={setSlowMotion}
           showPatternOverlay={showPatternOverlay}
           onShowPatternOverlayChange={setShowPatternOverlay}
           patternOverlayLabel="Show pattern overlay"
