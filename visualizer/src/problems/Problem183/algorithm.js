@@ -62,7 +62,8 @@ export function buildTrace(input) {
   })
 
   snapshot({
-    phase: 'load', current: -1, matchedOrderIds: [], activeLine: 3,
+    phase: 'load', current: -1, matchedOrderIds: [], activeLine: 3, compare: null,
+    why: `We check each customer and repeat until every customer has been checked. The FROM Customers table gives the left side of the join: all ${input.customers.length} customers.`,
     message: `FROM Customers: ${input.customers.length} customers on the left side of the join.`,
   })
 
@@ -71,6 +72,10 @@ export function buildTrace(input) {
     statuses[i] = 'checking'
     snapshot({
       phase: 'join', current: i, matchedOrderIds: matched, activeLine: 5,
+      why: matched.length
+        ? `${customer.name} (id ${customer.id}) has ${matched.length} order${matched.length === 1 ? '' : 's'} with customerId ${customer.id}, so the join attaches them and this customer stays out of the result.`
+        : `No order has customerId ${customer.id}, so the LEFT JOIN keeps ${customer.name} with an empty order side (NULL).`,
+      compare: { left: { label: 'Matching orders', value: matched.length }, right: { label: 'Needed to match', value: 1 }, op: '<', verdict: matched.length === 0 ? 'No match, so the order side is NULL.' : 'At least one match, so the join keeps an order.' },
       message: matched.length
         ? `${customer.name} (id ${customer.id}) matches order ${matched.join(', ')}.`
         : `${customer.name} (id ${customer.id}) has no matching order, so the order side is NULL.`,
@@ -82,7 +87,10 @@ export function buildTrace(input) {
       statuses[i] = 'excluded'
     }
     snapshot({
-      phase: 'filter', current: i, matchedOrderIds: matched, activeLine: 6,
+      phase: 'filter', current: i, matchedOrderIds: matched, activeLine: 6, compare: null,
+      why: matched.length === 0
+        ? `The WHERE clause keeps rows whose order id is NULL. ${customer.name} has no order id, so ${customer.name} is kept.`
+        : `The WHERE clause keeps rows whose order id is NULL. ${customer.name} has an order id, so ${customer.name} is dropped.`,
       message: matched.length === 0
         ? `WHERE o.id IS NULL is true: keep ${customer.name}.`
         : `WHERE o.id IS NULL is false: ${customer.name} is excluded.`,
@@ -90,7 +98,8 @@ export function buildTrace(input) {
   })
 
   snapshot({
-    phase: 'done', current: -1, matchedOrderIds: [], activeLine: 2,
+    phase: 'done', current: -1, matchedOrderIds: [], activeLine: 2, compare: null,
+    why: `The loop stops here because all ${input.customers.length} customers have been checked. The SELECT keeps the ${kept.length} name${kept.length === 1 ? '' : 's'} that never had an order.`,
     message: `Done. ${kept.length} customer${kept.length === 1 ? '' : 's'} never order.`,
   })
   return { input, result: [...kept], frames }
