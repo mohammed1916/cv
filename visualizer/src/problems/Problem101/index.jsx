@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import MirrorTreeStory from "./MirrorTreeStory";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -23,6 +23,7 @@ const definition = {
   url: "https://leetcode.com/problems/symmetric-tree/",
   complexity: "O(n) time and O(h) recursion depth for n nodes. The visualization accepts up to 15 entries.",
   question: "Decide whether a binary tree is a mirror image of itself across its centre.",
+  intuition: "We compare the two sides as mirror pairs and repeat this step on smaller pairs until a mismatch appears or every pair matches.",
   approaches: [
     { name: "Paired recursion", intuition: "Compare the left subtree's outer side with the right subtree's outer side, and the inner sides with each other.", time: "O(n)", space: "O(h)" },
     { name: "Queue of node pairs", intuition: "Walk pairs of nodes level by level with a queue, checking that they match in mirrored positions.", time: "O(n)", space: "O(n)" },
@@ -32,7 +33,7 @@ const definition = {
 
 export default function SymmetricTreeWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ step }) => (
         <MirrorTreeStory positions={step.positions} edges={step.edges} nodes={step.nodes}
