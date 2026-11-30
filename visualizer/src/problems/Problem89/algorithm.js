@@ -20,32 +20,30 @@ export function buildTrace(n) {
   const result = [0]
   const frames = []
   let bit = -1
-  const whyFor = {
-    2: 'Gray code starts from the single code 0, which is already valid.',
-    3: 'Each new bit doubles the list by reflecting the existing codes.',
-    5: 'Setting the new bit on a mirrored code keeps it one bit away from its source.',
-    6: 'Every round is finished, so the list holds all codes in Gray order.',
-  }
   const push = (phase, activeLine, message, extra = {}) => frames.push({
     phase, activeLine, message, n, bit,
     result: [...result],
     added: null,
     source: null,
-    why: whyFor[activeLine],
+    why: null,
     compare: null,
     ...extra,
   })
 
-  push('init', 2, 'Start with the single code 0.')
+  push('init', 2, 'Start with the single code 0.', { why: `For n = ${n}, the list starts with 0, which is already a valid code.` })
   for (bit = 0; bit < n; bit++) {
-    push('mirror', 3, `Round ${bit + 1}: mirror the ${result.length} codes and set bit ${bit} on the copies.`)
+    const before = result.length
+    push('mirror', 3, `Round ${bit + 1}: mirror the ${result.length} codes and set bit ${bit} on the copies.`,
+      { why: `Round ${bit + 1} doubles the list from ${before} to ${before * 2} codes, one copy per existing code.` })
     for (const value of [...result].reverse()) {
       const added = value | (1 << bit)
       result.push(added)
-      push('add', 5, `Mirror ${value} and set bit ${bit}: add ${added}.`, { added, source: value })
+      push('add', 5, `Mirror ${value} and set bit ${bit}: add ${added}.`,
+        { added, source: value, why: `${added} differs from ${value} only in bit ${bit}, so it is one step from its source.` })
     }
   }
-  push('done', 6, `Done. ${result.length} codes: [${result.join(', ')}].`)
+  push('done', 6, `Done. ${result.length} codes: [${result.join(', ')}].`,
+    { why: `All ${result.length} codes for n = ${n} are present, and each neighbour differs by one bit.` })
   return { input: n, result: [...result], frames }
 }
 
