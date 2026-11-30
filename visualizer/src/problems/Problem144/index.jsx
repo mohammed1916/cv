@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/binary-tree-preorder-traversal.js';
@@ -16,6 +16,7 @@ const definition = {
   inputLabel: 'Tree in level order (JSON array, null for missing children)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.arr) })),
   complexity: 'Time is O(n), since each node is pushed and popped once. Space is O(h) for the stack, where h is the tree height.',
+  intuition: 'We pop a node, record it, and repeat until the stack is empty.',
   question: 'Given the root of a binary tree, return the values of its nodes in preorder: the node, then its left subtree, then its right subtree. Use iteration instead of recursion.',
   approaches: [
     { name: 'Explicit stack', intuition: 'Pop a node, record it, then push its right child before its left child. The left child is popped next, so the order is node, left, right.', time: 'O(n)', space: 'O(h)' },
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function BinaryTreePreorderVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <TreePreorderScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <TreePreorderScene run={run} step={step} />} />
 }
 
 export default withProblemStory(BinaryTreePreorderVisualizer, storyGuide);

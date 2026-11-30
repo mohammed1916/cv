@@ -53,42 +53,43 @@ export function buildTrace(values) {
   const out = []
   const outIds = []
   const stack = root ? [root] : []
-  const WHY = {
-    setup: 'A preorder walk starts from the root, which goes on the stack first.',
-    visit: 'Popping the top node records it, since preorder reports a node before its children.',
-    push_right: 'The right child goes under the left child, so the left subtree is handled first.',
-    push_left: 'The left child is pushed last, so it is the next node popped.',
-    done: 'The stack is empty, so every node has been recorded in preorder.',
-  }
   const frame = fields => frames.push({
     stack: stack.map(node => ({ id: node.id, val: node.val })),
     output: [...out], outputIds: [...outIds], current: null, pushed: [],
-    why: WHY[fields.phase], compare: null, ...fields,
+    compare: null, ...fields,
   })
-  const sizeCompare = () => ({ left: { label: 'stack size after push', value: stack.length }, right: { label: 'stack size before push', value: stack.length - 1 }, op: '>', verdict: 'One larger, so the new child waits on top of the stack.' })
 
-  frame({ phase: 'setup', activeLine: 4, message: root ? `The root ${root.val} goes on the stack.` : 'The tree is empty, so the traversal returns an empty list.' })
+  frame({ phase: 'setup', activeLine: 4,
+    why: root ? `Preorder starts at the root, so ${root.val} is the first node put on the stack.` : 'The tree is empty, so there is nothing to put on the stack.',
+    message: root ? `The root ${root.val} goes on the stack.` : 'The tree is empty, so the traversal returns an empty list.' })
   if (!root) {
-    frame({ phase: 'done', activeLine: 10, message: 'Preorder traversal of an empty tree: [].' })
+    frame({ phase: 'done', activeLine: 10, why: 'The loop never starts because the stack is empty from the beginning, so the answer is [].',
+      message: 'Preorder traversal of an empty tree: [].' })
     return { input: values, result: [], frames, root }
   }
   while (stack.length) {
     const node = stack.pop()
     out.push(node.val)
     outIds.push(node.id)
-    frame({ phase: 'visit', activeLine: 7, current: node.id, message: `Pop ${node.val} and record it. Output is now [${out.join(', ')}].` })
+    frame({ phase: 'visit', activeLine: 7, current: node.id,
+      why: `Pop ${node.val} and record it now, because preorder lists a node before anything below it.`,
+      message: `Pop ${node.val} and record it. Output is now [${out.join(', ')}].` })
     if (node.right) {
       stack.push(node.right)
-      frame({ phase: 'push_right', activeLine: 8, current: node.id, pushed: [node.right.id], compare: sizeCompare(),
+      frame({ phase: 'push_right', activeLine: 8, current: node.id, pushed: [node.right.id],
+        why: `Right child ${node.right.val} goes on first, so the left child pushed next sits above it and is handled first.`,
         message: `Push right child ${node.right.val}.` })
     }
     if (node.left) {
       stack.push(node.left)
-      frame({ phase: 'push_left', activeLine: 9, current: node.id, pushed: [node.left.id], compare: sizeCompare(),
+      frame({ phase: 'push_left', activeLine: 9, current: node.id, pushed: [node.left.id],
+        why: `Left child ${node.left.val} goes on last, so it is the next node popped.`,
         message: `Push left child ${node.left.val}, so it is popped next.` })
     }
   }
-  frame({ phase: 'done', activeLine: 10, message: `Preorder traversal: [${out.join(', ')}].` })
+  frame({ phase: 'done', activeLine: 10,
+    why: `The loop stops here because the stack is empty, so all ${out.length} nodes have been recorded in preorder.`,
+    message: `Preorder traversal: [${out.join(', ')}].` })
   return { input: values, result: [...out], frames, root }
 }
 
