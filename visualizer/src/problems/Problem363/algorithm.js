@@ -70,46 +70,56 @@ export function buildTrace(parsed) {
     prefixes: fields.prefixes ? fields.prefixes.map(item => ({ ...item })) : null,
   })
 
-  snap({ phase: 'init', activeLine: 2, message: `Matrix ${m}×${n}, K = ${K}. Best rectangle: none yet.` })
+  snap({ phase: 'init', activeLine: 2, why: `We do this step and repeat it for every pair of columns and every row, until every rectangle has been considered. The matrix is ${m}×${n} and K is ${K}, so no rectangle is recorded yet.`, message: `Matrix ${m}×${n}, K = ${K}. Best rectangle: none yet.` })
   for (let left = 0; left < n; left++) {
     const colSums = new Array(m).fill(0)
-    snap({ phase: 'left', activeLine: 5, left, right: left - 1, colSums, message: `Fix left column ${left}. Row sums start at zero.` })
+    snap({ phase: 'left', activeLine: 5, left, right: left - 1, colSums, why: `The left edge of the rectangles is column ${left}. Every row sum for this edge starts at 0, because no column has been added yet.`, message: `Fix left column ${left}. Row sums start at zero.` })
     for (let right = left; right < n; right++) {
       for (let row = 0; row < m; row++) colSums[row] += matrix[row][right]
-      snap({ phase: 'extend', activeLine: 7, left, right, colSums, message: `Columns ${left}..${right}: row sums [${colSums.join(', ')}].` })
+      snap({ phase: 'extend', activeLine: 7, left, right, colSums, why: `Column ${right} joins the strip from column ${left}. Each row sum now covers columns ${left} to ${right}, so the strip collapses to one number per row.`, message: `Columns ${left}..${right}: row sums [${colSums.join(', ')}].` })
       const prefixes = [{ value: 0, row: -1 }]
       let running = 0
-      snap({ phase: 'extend', activeLine: 8, left, right, colSums, prefixes, running, message: `Prefix list starts as [0], running total 0.` })
+      snap({ phase: 'extend', activeLine: 8, left, right, colSums, prefixes, running, why: `The prefix list holds 0 for the empty top part of the strip. The running total is 0, ready to add the row sums from the top down.`, message: `Prefix list starts as [0], running total 0.` })
       for (let i = 0; i < m; i++) {
         running += colSums[i]
         const target = running - K
         snap({ phase: 'row', activeLine: 10, left, right, row: i, colSums, prefixes, running, target,
+          why: `Row ${i} adds ${colSums[i]} to the running total, so running is ${running}. A rectangle that ends at row ${i} has sum at most K only if an earlier prefix is at least ${target}.`,
           message: `Row ${i}: running = ${running}. Need an earlier prefix ≥ ${running} - ${K} = ${target}.` })
         const index = lowerBound(prefixes, target)
         const found = index < prefixes.length ? prefixes[index] : null
         snap({ phase: 'search', activeLine: 12, left, right, row: i, colSums, prefixes, running, target,
           found: found ? found.value : null,
+          why: found
+            ? `Binary search finds the smallest earlier prefix that is at least ${target}, which is ${found.value}. The gap ${running} - ${found.value} is the rectangle sum.`
+            : `Binary search finds no earlier prefix at least ${target}. Every earlier prefix is too small, so no rectangle ends at row ${i} here.`,
+          compare: found ? { left: { label: 'Smallest prefix found', value: found.value }, right: { label: 'Target running - K', value: target }, op: '>=', verdict: 'Large enough, so the rectangle sum is at most K.' } : null,
           message: found ? `Smallest prefix ≥ ${target} is ${found.value}.` : `No prefix ≥ ${target}. No rectangle ends at row ${i} here.` })
         if (found) {
           const candidate = running - found.value
+          const prevBest = best
           if (best === null || candidate > best) {
             best = candidate
             bestRect = { top: found.row + 1, bottom: i, left, right, sum: candidate }
           }
           snap({ phase: 'update', activeLine: 13, left, right, row: i, colSums, prefixes, running, target,
             found: found.value, candidate,
+            why: `The rectangle from row ${found.row + 1} to row ${i}, in columns ${left} to ${right}, has sum ${candidate}. It replaces the best only if it is larger than ${prevBest === null ? 'nothing (no best yet)' : prevBest}.`,
+            compare: { left: { label: 'New rectangle sum', value: candidate }, right: { label: 'Best before', value: prevBest ?? 'none' }, op: prevBest === null || candidate > prevBest ? '>' : '<=', verdict: prevBest === null || candidate > prevBest ? 'Larger, so it becomes the best.' : 'Not larger, so the best stays.' },
             message: `Rectangle sum ${running} - ${found.value} = ${candidate} ≤ ${K}. Best is now ${best}.` })
         }
         const at = lowerBound(prefixes, running)
         prefixes.splice(at, 0, { value: running, row: i })
         snap({ phase: 'insert', activeLine: 14, left, right, row: i, colSums, prefixes, running, target,
           found: found ? found.value : null, candidate: found ? running - found.value : null,
+          why: `Insert the running total ${running} into the sorted prefix list. Later rows in this column range can then search it as an earlier top edge.`,
           message: `Insert prefix ${running} (row ${i}) into the sorted list.` })
       }
     }
   }
 
   snap({ phase: 'done', activeLine: 15, best, bestRect,
+    why: `The loop stops here because every left column and every right column has been tried. ${best === null ? 'No rectangle has sum at most K, so the answer is none.' : `The largest rectangle sum at most K is ${best}.`}`,
     message: best === null ? 'Done. Every rectangle sum is greater than K, so the answer is none.' : `Done. Largest rectangle sum ≤ ${K} is ${best}.` })
   return { input: parsed, result: best, frames }
 }
