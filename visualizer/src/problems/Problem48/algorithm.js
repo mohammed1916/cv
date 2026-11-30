@@ -34,16 +34,23 @@ export function buildTrace(parsed) {
   const matrix = parsed.map(row => [...row])
   const frames = []
   // Each frame copies the grid so that stepping back shows the grid as it was then.
-  // Each phase has one reason; no frame compares two values, so compare stays null.
+  // Each frame's reason names the values it acts on. No frame compares two values, so compare stays null.
   const WHY = {
-    start: 'Rotating clockwise is a transpose followed by reversing each row, so the transpose comes first.',
-    'swap-pre': 'Mirror cells across the main diagonal trade places during the transpose.',
-    'swap-post': 'The mirror pair has traded, so this cell pair is finished.',
-    'reverse-pre': 'Reversing each row after the transpose completes the clockwise rotation.',
-    'reverse-post': 'This row now has its final rotated order.',
-    done: 'Every row is reversed, so no further steps are needed.',
+    start: `A clockwise turn is a transpose followed by reversing each row, so the transpose must come first. With n = ${n}, there are ${n * (n - 1) / 2} mirror pairs above the diagonal.`,
+    'swap-pre': (i, j) => `Cell (${i}, ${j}) and its mirror (${j}, ${i}) hold ${matrix[i][j]} and ${matrix[j][i]}. The clockwise destination of each value is one of these two cells, so they must trade.`,
+    'swap-post': (i, j) => `The pair now holds ${matrix[i][j]} and ${matrix[j][i]} after trading, so cell (${i}, ${j}) and its mirror are final for the transpose.`,
+    'reverse-pre': r => `Row ${r} is still in transposed order, so reversing it turns that order into the clockwise order.`,
+    'reverse-post': r => `Row ${r} now reads [${matrix[r].join(', ')}], which is its final rotated order.`,
+    done: n => `All ${n} rows are reversed, so the matrix holds the clockwise rotation and no further steps are needed.`,
   }
-  const push = fields => frames.push({ ...fields, why: WHY[fields.phase], compare: null, matrix: matrix.map(row => [...row]) })
+  const reasonFor = fields => {
+    const entry = WHY[fields.phase]
+    if (typeof entry !== 'function') return entry
+    if (fields.phase === 'swap-pre' || fields.phase === 'swap-post') return entry(fields.hi, fields.hj)
+    if (fields.phase === 'done') return entry(n)
+    return entry(fields.row)
+  }
+  const push = fields => frames.push({ ...fields, why: reasonFor(fields), compare: null, matrix: matrix.map(row => [...row]) })
 
   push({ phase: 'start', stage: 'transpose', hi: null, hj: null, row: null, activeLine: 2,
     message: `Size n = ${n}. First pass: transpose, swapping each cell above the diagonal with its mirror.` })
