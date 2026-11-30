@@ -30,19 +30,22 @@ export function buildTrace(s) {
   const snap = (fields) => ({ left, maxLen, charMap: [...charMap], right: null, currChar: null, collision: false, windowLen: null, ...fields })
 
   if (s.length === 0) {
-    frames.push({ phase: 'done', activeLine: L.done, snapshot: snap({}), message: 'Empty string. Return 0.' })
+    frames.push({ phase: 'done', activeLine: L.done, why: 'An empty string has no characters, so no window can exist.', compare: null, snapshot: snap({}), message: 'Empty string. Return 0.' })
     return { input: s, result: 0, frames }
   }
 
-  frames.push({ phase: 'init', activeLine: L.init, snapshot: snap({}), message: 'Initialize char_map, left = 0, and max_len = 0.' })
+  frames.push({ phase: 'init', activeLine: L.init, why: 'The window starts empty, so the map, left pointer and best length need known starting values.', compare: null, snapshot: snap({}), message: 'Initialize char_map, left = 0, and max_len = 0.' })
 
   for (let right = 0; right < s.length; right++) {
     const ch = s[right]
-    frames.push({ phase: 'check_right', activeLine: L.check, snapshot: snap({ right, currChar: ch }), message: `right = ${right}, character is '${ch}'.` })
+    frames.push({ phase: 'check_right', activeLine: L.check, why: 'The right pointer extends the window by reading the next character.', compare: null, snapshot: snap({ right, currChar: ch }), message: `right = ${right}, character is '${ch}'.` })
 
     const collision = charMap.has(ch) && charMap.get(ch) >= left
     frames.push({
-      phase: 'check_collision', activeLine: L.collision, snapshot: snap({ right, currChar: ch, collision }),
+      phase: 'check_collision', activeLine: L.collision,
+      why: 'A repeat matters only if its last position is still inside the window, that is at or after left.',
+      compare: charMap.has(ch) ? { left: { label: `Last index of '${ch}'`, value: charMap.get(ch) }, right: { label: 'Left pointer', value: left }, op: charMap.get(ch) >= left ? '>=' : '<', verdict: charMap.get(ch) >= left ? 'At or after left, so it collides.' : 'Before left, so it is outside the window.' } : null,
+      snapshot: snap({ right, currChar: ch, collision }),
       message: collision
         ? `Collision! '${ch}' was last seen at index ${charMap.get(ch)}, which is at or after left (${left}).`
         : `No collision for '${ch}' inside the current window (left = ${left}).`,
@@ -50,22 +53,23 @@ export function buildTrace(s) {
 
     if (collision) {
       left = charMap.get(ch) + 1
-      frames.push({ phase: 'move_left', activeLine: L.move, snapshot: snap({ right, currChar: ch, collision }), message: `Move left to index ${left}, just past the earlier '${ch}'.` })
+      frames.push({ phase: 'move_left', activeLine: L.move, why: 'Moving left past the earlier copy removes the repeat from the window.', compare: null, snapshot: snap({ right, currChar: ch, collision }), message: `Move left to index ${left}, just past the earlier '${ch}'.` })
     }
 
     charMap.set(ch, right)
-    frames.push({ phase: 'update_map', activeLine: L.record, snapshot: snap({ right, currChar: ch, collision }), message: `Record '${ch}' at index ${right}.` })
+    frames.push({ phase: 'update_map', activeLine: L.record, why: 'Storing the newest position keeps the last-seen index current for later repeats.', compare: null, snapshot: snap({ right, currChar: ch, collision }), message: `Record '${ch}' at index ${right}.` })
 
     const windowLen = right - left + 1
     if (windowLen > maxLen) {
+      const prevMax = maxLen
       maxLen = windowLen
-      frames.push({ phase: 'update_max', activeLine: L.best, snapshot: snap({ right, currChar: ch, collision, windowLen }), message: `New max_len: ${right} − ${left} + 1 = ${windowLen}.` })
+      frames.push({ phase: 'update_max', activeLine: L.best, why: 'A longer valid window replaces the best length found so far.', compare: { left: { label: 'Window length', value: windowLen }, right: { label: 'Previous max_len', value: prevMax }, op: '>', verdict: 'Longer, so max_len grows.' }, snapshot: snap({ right, currChar: ch, collision, windowLen }), message: `New max_len: ${right} − ${left} + 1 = ${windowLen}.` })
     } else {
-      frames.push({ phase: 'skip_max', activeLine: L.best, snapshot: snap({ right, currChar: ch, collision, windowLen }), message: `Window length ${windowLen} is not longer than max_len (${maxLen}).` })
+      frames.push({ phase: 'skip_max', activeLine: L.best, why: 'A window that is not longer leaves the best length unchanged.', compare: { left: { label: 'Window length', value: windowLen }, right: { label: 'max_len', value: maxLen }, op: '<=', verdict: 'Not longer, so max_len stays.' }, snapshot: snap({ right, currChar: ch, collision, windowLen }), message: `Window length ${windowLen} is not longer than max_len (${maxLen}).` })
     }
   }
 
-  frames.push({ phase: 'done', activeLine: L.done, snapshot: snap({}), message: `End of string. The longest window without a repeat has length ${maxLen}.` })
+  frames.push({ phase: 'done', activeLine: L.done, why: 'Every character has been read, so the best window length is final.', compare: null, snapshot: snap({}), message: `End of string. The longest window without a repeat has length ${maxLen}.` })
   return { input: s, result: maxLen, frames }
 }
 

@@ -25,15 +25,15 @@ export function buildTrace(s) {
   let start = 0
   let bestLen = 1
   const emit = fields => frames.push({ i: null, j: null, len: null, known: cells.length, isPalin: null, charsMatch: null,
-    innerOk: null, best: { start, len: bestLen }, ...fields })
+    innerOk: null, compare: null, best: { start, len: bestLen }, ...fields })
 
-  emit({ phase: 'setup', activeLine: 3, message: `n = ${n}. Start with the first character as the best palindrome.` })
-  emit({ phase: 'setup', activeLine: 4, message: `The table is ${n} × ${n} and starts with every cell false.` })
+  emit({ why: 'The first character is a valid palindrome of length one, so it is the starting best.', phase: 'setup', activeLine: 3, message: `n = ${n}. Start with the first character as the best palindrome.` })
+  emit({ why: 'A table records every window, so each one can be checked against its inside later.', phase: 'setup', activeLine: 4, message: `The table is ${n} × ${n} and starts with every cell false.` })
 
   for (let i = 0; i < n; i++) {
     table[i][i] = true
     cells.push({ i, j: i, value: true })
-    emit({ phase: 'init', activeLine: 5, i, j: i, len: 1, isPalin: true,
+    emit({ why: 'Any single character reads the same both ways, so each diagonal cell is true.', phase: 'init', activeLine: 5, i, j: i, len: 1, isPalin: true,
       message: `'${s[i]}' at index ${i} is a single-character palindrome.` })
   }
 
@@ -43,7 +43,7 @@ export function buildTrace(s) {
       const charsMatch = s[i] === s[j]
       const innerOk = len <= 2 ? true : table[i + 1][j - 1]
       const isPalin = charsMatch && innerOk
-      emit({ phase: 'check', activeLine: 9, i, j, len, charsMatch, innerOk, isPalin,
+      emit({ why: 'A window is a palindrome only when its outer characters match and the inside is a palindrome.', compare: { left: { label: `s[${i}]`, value: s[i] }, right: { label: `s[${j}]`, value: s[j] }, op: charsMatch ? '=' : '≠', verdict: charsMatch ? 'Same character, so the ends can match.' : 'Different characters, so this window is not a palindrome.' }, phase: 'check', activeLine: 9, i, j, len, charsMatch, innerOk, isPalin,
         message: charsMatch
           ? (len <= 2 ? `s[${i}] = s[${j}] = '${s[i]}' and the window has no inside, so it is a palindrome.`
             : `s[${i}] = s[${j}] = '${s[i]}', and the inside s[${i + 1}..${j - 1}] is ${innerOk ? 'a palindrome' : 'not a palindrome'}.`)
@@ -51,19 +51,20 @@ export function buildTrace(s) {
       cells.push({ i, j, value: isPalin })
       if (!isPalin) continue
       table[i][j] = true
-      emit({ phase: 'mark', activeLine: 10, i, j, len, isPalin: true, charsMatch, innerOk,
+      emit({ why: 'The window passed both checks, so its table cell is recorded as true for later windows.', phase: 'mark', activeLine: 10, i, j, len, isPalin: true, charsMatch, innerOk,
         message: `Store true for s[${i}..${j}] = "${s.slice(i, j + 1)}".` })
+      const prevBest = bestLen
       if (len > bestLen) {
         start = i
         bestLen = len
-        emit({ phase: 'best', activeLine: 11, i, j, len, isPalin: true, charsMatch, innerOk,
+        emit({ why: 'Only a longer palindrome replaces the best, so the answer keeps the longest one found.', compare: { left: { label: 'New length', value: len }, right: { label: 'Best so far', value: prevBest }, op: '>', verdict: 'Longer, so it becomes the best.' }, phase: 'best', activeLine: 11, i, j, len, isPalin: true, charsMatch, innerOk,
           message: `"${s.slice(i, j + 1)}" is the longest palindrome so far (length ${len}).` })
       }
     }
   }
 
   const result = s.slice(start, start + bestLen)
-  emit({ phase: 'done', activeLine: 12, answer: result, known: cells.length,
+  emit({ why: 'Every window has been checked, so the best palindrome is the answer.', phase: 'done', activeLine: 12, answer: result, known: cells.length,
     message: `Return "${result}".` })
   return { input: s, result, frames, cells }
 }

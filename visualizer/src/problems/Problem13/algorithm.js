@@ -194,12 +194,25 @@ export function buildTrace(s) {
     14: L('return total'),
   }
   const phaseFor = { 6: 'init', 8: 'value', 9: 'next', 10: 'check', 11: 'subtract', 13: 'add', 14: 'done' }
+  const whyFor = {
+    init: 'The total starts at zero before any symbol is read.',
+    value: 'Each symbol is read as its value, left to right.',
+    next: 'Looking one symbol ahead decides whether this symbol is subtracted.',
+    check: 'A symbol smaller than the one after it is a subtractive pair, such as IV.',
+    subtract: 'The smaller symbol before a larger one is subtracted from the total.',
+    add: 'Otherwise the symbol is added to the total.',
+    done: 'After the last symbol, the total is the answer.',
+  }
   const terms = []
   const frames = generateSteps(s).map(step => {
     if (step.operation === 'add' || step.operation === 'subtract') {
       terms.push({ label: `${step.currChar} [${step.index}]`, value: step.operation === 'subtract' ? -step.currVal : step.currVal })
     }
-    return { ...step, phase: phaseFor[step.activeLine], activeLine: lineFor[step.activeLine], explanation: step.message, terms: [...terms] }
+    const phase = phaseFor[step.activeLine]
+    const compare = step.operation === 'check'
+      ? { left: { label: 'Value', value: step.currVal }, right: { label: 'Next value', value: step.nextVal }, op: step.currVal < step.nextVal ? '<' : '>=', verdict: step.currVal < step.nextVal ? 'Smaller, so subtract it.' : 'Not smaller, so add it.' }
+      : null
+    return { ...step, phase, why: whyFor[phase], compare, activeLine: lineFor[step.activeLine], explanation: step.message, terms: [...terms] }
   })
   return { input: s, result: frames[frames.length - 1].res, frames }
 }

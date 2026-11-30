@@ -33,34 +33,35 @@ export function buildTrace(s) {
   const stack = []
   const push = fields => frames.push({ i: -1, char: null, stack: [...stack], popped: [], expected: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: 'Start with an empty stack.' })
-  push({ phase: 'init', activeLine: 3, message: 'Each closer maps to the opener it must match: ) with (, ] with [, } with {.' })
+  push({ phase: 'init', activeLine: 2, why: 'Matching needs memory of unmatched openers, so a stack starts empty.', message: 'Start with an empty stack.' })
+  push({ phase: 'init', activeLine: 3, why: 'A lookup table tells each closer which opener it must pair with.', message: 'Each closer maps to the opener it must match: ) with (, ] with [, } with {.' })
   for (let i = 0; i < s.length; i++) {
     const char = s[i]
-    push({ phase: 'check', i, char, activeLine: 4, message: `Read position ${i}: '${char}'.` })
+    push({ phase: 'check', i, char, activeLine: 4, why: 'Brackets must be checked in order, so the next character is read.', message: `Read position ${i}: '${char}'.` })
     if (char in CLOSER_TO_OPENER) {
       const expected = CLOSER_TO_OPENER[char]
-      push({ phase: 'is_closing', i, char, expected, activeLine: 5, message: `'${char}' is a closer, so it needs '${expected}' on top of the stack.` })
+      push({ phase: 'is_closing', i, char, expected, activeLine: 5, why: 'A closer can only be valid if the newest unmatched opener is its partner.', compare: { left: { label: 'Stack top', value: stack.at(-1) ?? 'empty' }, right: { label: 'Needed opener', value: expected }, op: stack.at(-1) === expected ? '=' : '≠', verdict: stack.at(-1) === expected ? 'They match, so the pair closes.' : 'They differ, so the string is invalid.' }, message: `'${char}' is a closer, so it needs '${expected}' on top of the stack.` })
       const top = stack.at(-1)
       if (top === undefined || top !== expected) {
         push({
-          phase: 'invalid', i, char, expected, activeLine: 6,
+          phase: 'invalid', i, char, expected, activeLine: 6, why: 'A closer with no matching opener on top means the brackets cannot be paired.', compare: { left: { label: 'Stack top', value: top ?? 'empty' }, right: { label: 'Needed opener', value: expected }, op: '≠', verdict: 'No match, so the answer is false.' },
           message: top === undefined ? `The stack is empty, so '${char}' has nothing to match. Return false.` : `The stack top is '${top}', not '${expected}'. Return false.`,
         })
         return { input: s, result: false, frames }
       }
-      push({ phase: 'match', i, char, expected, activeLine: 6, message: `The stack top '${top}' matches '${char}'.` })
+      push({ phase: 'match', i, char, expected, activeLine: 6, why: 'The stack top equals the needed opener, so this closer can be matched.', compare: { left: { label: 'Stack top', value: top }, right: { label: 'Needed opener', value: expected }, op: '=', verdict: 'Equal, so the pair is valid.' }, message: `The stack top '${top}' matches '${char}'.` })
       stack.pop()
-      push({ phase: 'pop', i, char, expected, popped: [{ name: 'top', value: top }], activeLine: 7, message: `Pop '${top}'. The pair is closed.` })
+      push({ phase: 'pop', i, char, expected, popped: [{ name: 'top', value: top }], activeLine: 7, why: 'The matched opener has done its job, so it leaves the stack.', message: `Pop '${top}'. The pair is closed.` })
     } else {
-      push({ phase: 'is_opening', i, char, activeLine: 8, message: `'${char}' is an opener, so it waits for its closer.` })
+      push({ phase: 'is_opening', i, char, activeLine: 8, why: 'A character that is not a closer must be an opener, so it has to wait for its closer.', message: `'${char}' is an opener, so it waits for its closer.` })
       stack.push(char)
-      push({ phase: 'push', i, char, activeLine: 9, message: `Push '${char}' onto the stack.` })
+      push({ phase: 'push', i, char, activeLine: 9, why: 'The opener goes on top, so it is the first one the next closer will meet.', message: `Push '${char}' onto the stack.` })
     }
   }
   const valid = stack.length === 0
   push({
     phase: valid ? 'valid' : 'invalid', i: s.length, activeLine: 10,
+    why: 'All characters are read, so the stack must be empty for every opener to be matched.',
     message: valid ? 'Every opener was matched and the stack is empty. Return true.' : `${stack.length} opener${stack.length === 1 ? '' : 's'} still open on the stack. Return false.`,
   })
   return { input: s, result: valid, frames }

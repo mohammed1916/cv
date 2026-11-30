@@ -26,42 +26,59 @@ export function buildTrace(n) {
   const frames = []
   const results = []
   const shown = prefix => prefix === '' ? '(empty)' : `"${prefix}"`
-  const push = fields => frames.push({ n, current: '', open: 0, close: 0, found: results.length, latest: null, ...fields })
+  const push = fields => frames.push({ n, current: '', open: 0, close: 0, found: results.length, latest: null, why: '', compare: null, ...fields })
+  const cmp = (leftLabel, leftValue, op, rightLabel, rightValue, verdict) => ({
+    left: { label: leftLabel, value: leftValue }, right: { label: rightLabel, value: rightValue }, op, verdict,
+  })
 
-  push({ phase: 'init', activeLine: 10, message: `Call backtrack on the empty prefix for n = ${n}.` })
+  push({ phase: 'init', activeLine: 10, message: `Call backtrack on the empty prefix for n = ${n}.`,
+    why: 'Backtracking starts from the empty prefix, with no openers or closers used yet.' })
 
   function backtrack(current, open, close) {
     if (current.length === 2 * n) {
       results.push(current)
       push({ phase: 'record', activeLine: 5, current, open, close, found: results.length, latest: current,
-        message: `${shown(current)} has ${2 * n} characters and is balanced. Record it.` })
+        message: `${shown(current)} has ${2 * n} characters and is balanced. Record it.`,
+        why: 'A prefix of full length 2n that the rules allowed is a valid answer.',
+        compare: cmp('Length', current.length, '=', '2n', 2 * n, 'Full length, so record it.') })
       return
     }
     push({ phase: 'enter', activeLine: 4, current, open, close,
-      message: `${shown(current)} has ${current.length} of ${2 * n} characters, so keep building.` })
+      message: `${shown(current)} has ${current.length} of ${2 * n} characters, so keep building.`,
+      why: 'The prefix is not full yet, so the search must keep extending it.',
+      compare: cmp('Length', current.length, '<', '2n', 2 * n, 'Not full yet, so keep building.') })
 
     if (open < n) {
       push({ phase: 'add_open', activeLine: 7, current, open, close,
-        message: `open ${open} < n ${n}, so an opener may be added.` })
+        message: `open ${open} < n ${n}, so an opener may be added.`,
+        why: 'Fewer than n openers are used, so one more opener stays within the limit.',
+        compare: cmp('Openers used', open, '<', 'n', n, 'Room for another opener.') })
       backtrack(current + '(', open + 1, close)
     } else {
       push({ phase: 'blocked_open', activeLine: 6, current, open, close,
-        message: `open ${open} = n ${n}, so no more '(' can be added.` })
+        message: `open ${open} = n ${n}, so no more '(' can be added.`,
+        why: 'All n openers are already used, so an opener would exceed the limit.',
+        compare: cmp('Openers used', open, '=', 'n', n, 'No room for another opener.') })
     }
 
     if (close < open) {
       push({ phase: 'add_close', activeLine: 9, current, open, close,
-        message: `close ${close} < open ${open}, so a closer may be added.` })
+        message: `close ${close} < open ${open}, so a closer may be added.`,
+        why: 'More openers than closers are open, so a closer keeps the prefix balanced.',
+        compare: cmp('Closers used', close, '<', 'Openers used', open, 'A closer matches an open bracket.') })
       backtrack(current + ')', open, close + 1)
     } else {
       push({ phase: 'blocked_close', activeLine: 8, current, open, close,
-        message: `close ${close} = open ${open}, so a ')' would be unmatched.` })
+        message: `close ${close} = open ${open}, so a ')' would be unmatched.`,
+        why: 'Closers equal openers, so a closer would have nothing to match.',
+        compare: cmp('Closers used', close, '=', 'Openers used', open, 'A closer would be unmatched.') })
     }
   }
 
   backtrack('', 0, 0)
   push({ phase: 'done', activeLine: 11, current: '', open: n, close: n, found: results.length,
-    message: `Return all ${results.length} combinations.` })
+    message: `Return all ${results.length} combinations.`,
+    why: 'Every valid prefix of full length was recorded, so the collected list is the answer.' })
   return { input: n, result: [...results], frames }
 }
 

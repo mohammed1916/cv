@@ -33,39 +33,39 @@ export function buildTrace(x) {
   const lowerLimit = Math.trunc(INT_MIN / 10)
   const emit = fields => frames.push({ x: cur, res, digit: null, prevRes: null, overflow: false, answer: null, limit: null, ...fields })
 
-  emit({ phase: 'init', activeLine: 3, message: `Start with res = 0. Bounds are ${INT_MIN} to ${INT_MAX}.` })
+  emit({ why: 'The bounds are fixed first, so every later push can be checked against them.', compare: null, phase: 'init', activeLine: 3, message: `Start with res = 0. Bounds are ${INT_MIN} to ${INT_MAX}.` })
 
   while (cur !== 0) {
-    emit({ phase: 'loop', activeLine: 4, message: `x = ${cur} is not 0, so keep popping digits.` })
+    emit({ why: 'The loop stops only when x reaches zero, so x is compared with 0 each time.', compare: { left: { label: 'x', value: cur }, right: { label: 'zero', value: 0 }, op: '≠', verdict: cur !== 0 ? 'Not zero, so another digit is popped.' : 'Zero, so the loop ends.' }, phase: 'loop', activeLine: 4, message: `x = ${cur} is not 0, so keep popping digits.` })
 
     const digit = (cur % 10) || 0 // JavaScript % keeps the sign of x, like Python's x % -10 for negatives
     cur = Math.trunc(cur / 10)
-    emit({ phase: 'pop', activeLine: 6, digit, message: `Pop digit ${digit}. x is now ${cur}.` })
+    emit({ why: 'The last digit comes from the remainder, and x shrinks by one digit.', compare: null, phase: 'pop', activeLine: 6, digit, message: `Pop digit ${digit}. x is now ${cur}.` })
 
     const overHigh = res > upperLimit || (res === upperLimit && digit > 7)
-    emit({ phase: 'check_max', activeLine: 7, digit, limit: upperLimit,
+    emit({ why: 'Before pushing, res must be small enough that res × 10 plus the digit stays within the upper bound.', compare: { left: { label: 'res', value: res }, right: { label: 'upper limit', value: upperLimit }, op: (res > upperLimit ? '>' : res === upperLimit ? '=' : '<'), verdict: overHigh ? 'Would overflow, so return 0.' : 'Safe, so continue.' }, phase: 'check_max', activeLine: 7, digit, limit: upperLimit,
       message: `Upper check: res (${res}) against ${upperLimit} and digit ${digit}. ${overHigh ? 'Would overflow.' : 'Safe.'}` })
     if (overHigh) {
-      emit({ phase: 'done', activeLine: 7, digit, overflow: true, answer: 0, limit: upperLimit,
+      emit({ why: 'The upper bound would be passed, so the answer is 0.', compare: null, phase: 'done', activeLine: 7, digit, overflow: true, answer: 0, limit: upperLimit,
         message: `Upper bound would be exceeded, so return 0.` })
       return { input: x, result: 0, frames }
     }
 
     const overLow = res < lowerLimit || (res === lowerLimit && digit < -8)
-    emit({ phase: 'check_min', activeLine: 8, digit, limit: lowerLimit,
+    emit({ why: 'Before pushing, res must be large enough in magnitude that res × 10 plus the digit stays within the lower bound.', compare: { left: { label: 'res', value: res }, right: { label: 'lower limit', value: lowerLimit }, op: (res > lowerLimit ? '>' : res === lowerLimit ? '=' : '<'), verdict: overLow ? 'Would overflow, so return 0.' : 'Safe, so continue.' }, phase: 'check_min', activeLine: 8, digit, limit: lowerLimit,
       message: `Lower check: res (${res}) against ${lowerLimit} and digit ${digit}. ${overLow ? 'Would overflow.' : 'Safe.'}` })
     if (overLow) {
-      emit({ phase: 'done', activeLine: 8, digit, overflow: true, answer: 0, limit: lowerLimit,
+      emit({ why: 'The lower bound would be passed, so the answer is 0.', compare: null, phase: 'done', activeLine: 8, digit, overflow: true, answer: 0, limit: lowerLimit,
         message: `Lower bound would be exceeded, so return 0.` })
       return { input: x, result: 0, frames }
     }
 
     const prevRes = res
     res = res * 10 + digit
-    emit({ phase: 'push', activeLine: 9, digit, prevRes, message: `Push: res = ${prevRes} × 10 + ${digit} = ${res}.` })
+    emit({ why: 'Both bound checks passed, so appending the digit cannot overflow.', compare: null, phase: 'push', activeLine: 9, digit, prevRes, message: `Push: res = ${prevRes} × 10 + ${digit} = ${res}.` })
   }
 
-  emit({ phase: 'done', activeLine: 10, answer: res, message: `Loop finished. Return ${res}.` })
+  emit({ why: 'All digits are popped, so res is the reversed number.', compare: null, phase: 'done', activeLine: 10, answer: res, message: `Loop finished. Return ${res}.` })
   return { input: x, result: res, frames }
 }
 

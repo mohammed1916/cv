@@ -21,36 +21,36 @@ export function buildTrace(digits) {
   const frames = []
   const result = []
   const path = []
-  const push = fields => frames.push({ ...fields, path: [...path], res: [...result] })
+  const push = fields => frames.push({ compare: null, ...fields, path: [...path], res: [...result] })
 
   if (digits.length === 0) {
-    push({ phase: 'init', i: 0, activeDigit: null, activeChar: null, activeLine: 2, message: 'No digits: the answer is the empty list.' })
-    push({ phase: 'done', i: 0, activeDigit: null, activeChar: null, activeLine: 12, message: 'Done. 0 combinations.' })
+    push({ phase: 'init', i: 0, activeDigit: null, activeChar: null, activeLine: 2, why: 'An empty digit string has no letters to choose, so the answer is empty.', message: 'No digits: the answer is the empty list.' })
+    push({ phase: 'done', i: 0, activeDigit: null, activeChar: null, activeLine: 12, why: 'Nothing was recorded, so the result stays empty.', message: 'Done. 0 combinations.' })
     return { input: digits, result: [], frames }
   }
 
-  push({ phase: 'init', i: 0, activeDigit: null, activeChar: null, activeLine: 3, message: `Start for digits "${digits}" with an empty result list.` })
+  push({ phase: 'init', i: 0, activeDigit: null, activeChar: null, activeLine: 3, why: 'Backtracking needs an empty result list and an empty path before any letter is chosen.', message: `Start for digits "${digits}" with an empty result list.` })
 
   function backtrack(i) {
     if (i === digits.length) {
       result.push(path.join(''))
-      push({ phase: 'record', i, activeDigit: null, activeChar: null, activeLine: 6, message: `Complete: "${path.join('')}".` })
+      push({ phase: 'record', i, activeDigit: null, activeChar: null, activeLine: 6, why: 'The path now has one letter per digit, so it is a complete combination to store.', compare: { left: { label: 'Path length', value: i }, right: { label: 'Digit count', value: digits.length }, op: '=', verdict: 'Every digit has contributed one letter.' }, message: `Complete: "${path.join('')}".` })
       return
     }
     const digit = digits[i]
     for (const letter of KEYPAD[digit]) {
       path.push(letter)
-      push({ phase: 'choose', i, activeDigit: digit, activeChar: letter, activeLine: 8,
+      push({ phase: 'choose', i, activeDigit: digit, activeChar: letter, activeLine: 8, why: 'Each digit maps to several letters, so each letter is tried in turn as a branch.',
         message: `Digit '${digit}' → try '${letter}', path "${path.join('')}".` })
       backtrack(i + 1)
       path.pop()
-      push({ phase: 'unchoose', i, activeDigit: digit, activeChar: letter, activeLine: 10,
+      push({ phase: 'unchoose', i, activeDigit: digit, activeChar: letter, activeLine: 10, why: 'After exploring one letter, it is removed so the next letter can be tried from the same prefix.',
         message: `Backtrack: remove '${letter}', path "${path.join('')}".` })
     }
   }
 
   backtrack(0)
-  push({ phase: 'done', i: digits.length, activeDigit: null, activeChar: null, activeLine: 12, message: `Done. ${result.length} combinations.` })
+  push({ phase: 'done', i: digits.length, activeDigit: null, activeChar: null, activeLine: 12, why: 'Every branch has been explored, so the recorded combinations are final.', message: `Done. ${result.length} combinations.` })
   return { input: digits, result: [...result], frames }
 }
 
