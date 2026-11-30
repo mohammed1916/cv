@@ -29,67 +29,108 @@ export function buildTrace(s) {
   const frames = []
   const result = []
   const parts = []
-  // One plain reason per phase; compare is set only on frames that check two values.
-  const WHY = {
-    init: 'The search begins with no octets chosen and the full string still unused.',
-    enter: 'Each call decides the octet that starts at its index, or checks whether the string is finished.',
-    check_parts: 'With four octets chosen, only an index at the end of the string can form an address.',
-    valid_ip: 'Four octets that use every digit form one valid address, so it is recorded.',
-    extra_chars: 'Leftover digits mean the four octets do not cover the string, so this path fails.',
-    try_part: 'Each segment length from one to three is a candidate octet from this index.',
-    check_valid: 'An octet must not exceed 255 and must not have a leading zero unless it is 0.',
-    reject: 'A segment that breaks the octet rule cannot be part of any valid address.',
-    recurse: 'A valid segment is kept, and the remaining octets are chosen from the next index.',
-    undo: 'Removing the segment restores the state so the next length can be tried.',
-    dead_end: 'Every length from this index has been tried, so this call adds nothing.',
-    done: 'Every valid split of the digits has been explored and recorded.',
-  }
+  // Every frame gets its own `why` from its values; compare is set only where two values are checked.
   const push = fields => frames.push({
-    why: WHY[fields.phase] ?? '',
+    why: '',
     compare: null,
     start: null, end: null, segment: null, valid: null, depth: parts.length,
     parts: [...parts], result: [...result], ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Start with an empty result list for "${s}".` })
+  push({
+    phase: 'init', activeLine: 2,
+    why: `We try every way to cut the digits into four octets, and repeat until the string is used up or no cut fits. Start with an empty result for "${s}" (${s.length} digits).`,
+    message: `Start with an empty result list for "${s}".`,
+  })
 
   function backtrack(start) {
-    push({ phase: 'enter', activeLine: 3, start, message: `backtrack(${start}): ${parts.length} octet(s) chosen so far.` })
+    push({
+      phase: 'enter', activeLine: 3, start,
+      why: `This call picks the octet that starts at index ${start}. ${parts.length} octet(s) are chosen so far.`,
+      message: `backtrack(${start}): ${parts.length} octet(s) chosen so far.`,
+    })
     if (parts.length === 4) {
-      push({ phase: 'check_parts', activeLine: 4, start, compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '===', verdict: start === s.length ? 'Index is at the end, so this may be an address.' : 'Index is not at the end, so it is not an address.' }, message: `Four octets chosen. Is index ${start} the end of "${s}"?` })
+      push({
+        phase: 'check_parts', activeLine: 4, start,
+        why: `Four octets are chosen. The next index is ${start}, and the string has ${s.length} digits, so we check whether they match.`,
+        compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '===', verdict: start === s.length ? 'Index is at the end, so this may be an address.' : 'Index is not at the end, so it is not an address.' },
+        message: `Four octets chosen. Is index ${start} the end of "${s}"?`,
+      })
       if (start === s.length) {
         const address = parts.join('.')
         result.push(address)
-        push({ phase: 'valid_ip', activeLine: 5, start, compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '===', verdict: 'Equal, so every digit is used.' }, message: `Every digit is used. Record "${address}".` })
+        push({
+          phase: 'valid_ip', activeLine: 5, start,
+          why: `Index ${start} equals the length ${s.length}, so the four octets use every digit. Record "${address}".`,
+          compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '===', verdict: 'Equal, so every digit is used.' },
+          message: `Every digit is used. Record "${address}".`,
+        })
       } else {
-        push({ phase: 'extra_chars', activeLine: 5, start, compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '!==', verdict: 'Not equal, so digits remain.' }, message: `Digits remain after four octets, so this path is not an address.` })
+        push({
+          phase: 'extra_chars', activeLine: 5, start,
+          why: `Index ${start} is not ${s.length}, so ${s.length - start} digit(s) are left over. This path cannot be an address.`,
+          compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '!==', verdict: 'Not equal, so digits remain.' },
+          message: `Digits remain after four octets, so this path is not an address.`,
+        })
       }
-      push({ phase: 'enter', activeLine: 6, start, message: 'Return from this call.' })
+      push({
+        phase: 'enter', activeLine: 6, start,
+        why: `The call returns here because four octets are already chosen, so it does not look for a fifth.`,
+        message: 'Return from this call.',
+      })
       return
     }
 
     const last = Math.min(start + 2, s.length - 1)
     for (let end = start; end <= last; end++) {
       const segment = s.slice(start, end + 1)
-      push({ phase: 'try_part', activeLine: 8, start, end, segment, message: `Try segment "${segment}" (indices ${start} to ${end}).` })
+      push({
+        phase: 'try_part', activeLine: 8, start, end, segment,
+        why: `From index ${start}, this segment runs to index ${end} and reads "${segment}". The loop tries lengths 1 to 3 in turn.`,
+        message: `Try segment "${segment}" (indices ${start} to ${end}).`,
+      })
       const valid = isOctet(segment)
-      push({ phase: 'check_valid', activeLine: 9, start, end, segment, valid, compare: { left: { label: 'segment value', value: Number(segment) }, right: { label: 'limit', value: 255 }, op: '<=', verdict: valid ? 'Within the octet limit.' : 'Over the limit or has a leading zero.' },
-        message: `"${segment}": ${Number(segment)} ${Number(segment) <= 255 ? 'is at most 255' : 'is above 255'}, ${segment.length > 1 && segment[0] === '0' ? 'has a leading zero' : 'no leading zero'} → ${valid ? 'valid' : 'invalid'}.` })
+      push({
+        phase: 'check_valid', activeLine: 9, start, end, segment, valid,
+        why: `"${segment}" has the value ${Number(segment)}. ${Number(segment) <= 255 ? 'That is within the limit of 255' : 'That is above the limit of 255'}${segment.length > 1 && segment[0] === '0' ? ', and it has a leading zero' : ''}, so it is ${valid ? 'a valid octet' : 'not a valid octet'}.`,
+        compare: { left: { label: 'segment value', value: Number(segment) }, right: { label: 'limit', value: 255 }, op: '<=', verdict: valid ? 'Within the octet limit.' : 'Over the limit or has a leading zero.' },
+        message: `"${segment}": ${Number(segment)} ${Number(segment) <= 255 ? 'is at most 255' : 'is above 255'}, ${segment.length > 1 && segment[0] === '0' ? 'has a leading zero' : 'no leading zero'} → ${valid ? 'valid' : 'invalid'}.`,
+      })
       if (!valid) {
-        push({ phase: 'reject', activeLine: 9, start, end, segment, valid, message: `"${segment}" is not an octet. Skip it.` })
+        push({
+          phase: 'reject', activeLine: 9, start, end, segment, valid,
+          why: `"${segment}" breaks the octet rule, so no address can use it. The loop skips it and tries the next length.`,
+          message: `"${segment}" is not an octet. Skip it.`,
+        })
         continue
       }
       parts.push(segment)
-      push({ phase: 'recurse', activeLine: 10, start, end, segment, valid, message: `Keep "${segment}" and recurse from index ${end + 1}.` })
+      push({
+        phase: 'recurse', activeLine: 10, start, end, segment, valid,
+        why: `"${segment}" is a valid octet, so it joins the ${parts.length} octet(s) chosen. The search continues from index ${end + 1}.`,
+        message: `Keep "${segment}" and recurse from index ${end + 1}.`,
+      })
       backtrack(end + 1)
       parts.pop()
-      push({ phase: 'undo', activeLine: 10, start, end, segment, valid, message: `Undo "${segment}" to try the next length.` })
+      push({
+        phase: 'undo', activeLine: 10, start, end, segment, valid,
+        why: `The call from index ${end + 1} has returned, so "${segment}" is removed. Backtracking restores the state for the next length.`,
+        message: `Undo "${segment}" to try the next length.`,
+      })
     }
-    push({ phase: 'dead_end', activeLine: 7, start, message: `No more segments to try from index ${start}.` })
+    push({
+      phase: 'dead_end', activeLine: 7, start,
+      why: `The loop stops here because every length from index ${start} has been tried, so this call adds nothing.`,
+      message: `No more segments to try from index ${start}.`,
+    })
   }
 
   backtrack(0)
-  push({ phase: 'done', activeLine: 12, message: `Done. ${result.length} valid address(es).` })
+  push({
+    phase: 'done', activeLine: 12,
+    why: `The first call has returned, so every split has been tried. ${result.length} valid address(es) remain in the result.`,
+    message: `Done. ${result.length} valid address(es).`,
+  })
   return { input: s, result: [...result], frames }
 }
 
