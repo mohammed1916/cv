@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import StockStory from "./StockStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -21,6 +21,7 @@ const definition = {
   url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
   complexity: "O(n) time and O(1) space for n prices. The visualization caps the trace at 60 prices.",
   question: "Find the largest profit from one buy and one later sell of a stock.",
+  intuition: "Walk through the prices once, remembering the lowest price so far. Each day, the best sale is that day's price minus the lowest price before it.",
   approaches: [
     { name: "Track the minimum so far", intuition: "Keep the lowest price seen and the best profit against it.", time: "O(n)", space: "O(1)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 
 export default function BestTimeBuySellStockVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <StockStory story={run} step={step} />

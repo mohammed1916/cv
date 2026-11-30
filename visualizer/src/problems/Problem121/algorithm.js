@@ -103,7 +103,7 @@ export function buildStock1Story(input) {
   // Frame 1: Line 2 - minPrice = float('inf')
   frames.push(
     Object.freeze({
-      why: "A minimum must exist before any price can be compared, and infinity makes the first price win.", compare: null,
+      why: "We do this step and repeat it until every day has been checked. Infinity is the starting minimum, so the first price always becomes the first buy candidate.", compare: null,
       activeLine: 2,
       phase: "init",
       i: -1,
@@ -269,7 +269,7 @@ export function buildStock1Story(input) {
   // Frame: Line 9 - return maxProfit
   frames.push(
     Object.freeze({
-      why: `All ${prices.length} day(s) are checked, so the best profit of ${maxProfit} is the answer.`, compare: null,
+      why: `The loop stops here because all ${prices.length} day(s) have been checked, so the best profit of ${maxProfit} is the answer.`, compare: null,
       activeLine: 9,
       phase: "done",
       i: -1,
