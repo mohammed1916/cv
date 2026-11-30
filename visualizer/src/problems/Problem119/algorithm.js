@@ -14,16 +14,16 @@ export function parseInput(text) {
 export function buildTrace(rowIndex) {
   const frames = []
   const row = [1]
-  frames.push({ phase: 'start', activeLine: 2, message: 'Row 0 is [1]. The running row starts here.', snapshot: { row: [...row], level: 0, cell: 0 } })
+  frames.push({ phase: 'start', activeLine: 2, message: 'Row 0 is [1]. The running row starts here.', why: 'Every Pascal row is built from the single 1 at the top, so the running row begins there.', compare: null, snapshot: { row: [...row], level: 0, cell: 0 } })
   for (let level = 1; level <= rowIndex; level++) {
     row.push(0)
-    frames.push({ phase: 'level', activeLine: 4, message: `Build row ${level}. Append a new slot at the right end, initially 0.`, snapshot: { row: [...row], level, cell: level } })
+    frames.push({ phase: 'level', activeLine: 4, message: `Build row ${level}. Append a new slot at the right end, initially 0.`, why: 'Each new row is one longer than the last, so a slot is added to hold the new end value.', compare: null, snapshot: { row: [...row], level, cell: level } })
     for (let j = level; j >= 1; j--) {
       row[j] += row[j - 1]
-      frames.push({ phase: 'update', activeLine: 6, message: `Cell ${j} becomes ${row[j] - row[j - 1]} + ${row[j - 1]} = ${row[j]}. The left neighbour still holds the old row, so going right to left is safe.`, snapshot: { row: [...row], level, cell: j } })
+      frames.push({ phase: 'update', activeLine: 6, message: `Cell ${j} becomes ${row[j] - row[j - 1]} + ${row[j - 1]} = ${row[j]}. The left neighbour still holds the old row, so going right to left is safe.`, why: 'Each cell is the sum of itself and its left neighbour, and right to left keeps that neighbour from the old row.', compare: null, snapshot: { row: [...row], level, cell: j } })
     }
   }
-  frames.push({ phase: 'done', activeLine: 7, message: `Row ${rowIndex} is complete: ${row.join(', ')}.`, snapshot: { row: [...row], level: rowIndex, cell: -1 } })
+  frames.push({ phase: 'done', activeLine: 7, message: `Row ${rowIndex} is complete: ${row.join(', ')}.`, why: 'All levels have been built, so the row holds the requested Pascal values.', compare: null, snapshot: { row: [...row], level: rowIndex, cell: -1 } })
   return { input: rowIndex, result: row, frames }
 }
 

@@ -35,7 +35,16 @@ export function buildMinimumDepth(values) {
   const frames = [];
   let bestLeaf = null;
   let minDepth = Infinity;
-  const emit = (nodeId, phase, activeLine, message, extra = {}) => frames.push({ nodeId, phase, activeLine, message, bestLeaf, minDepth, ...extra });
+  const WHY = {
+    init: 'Depth counts nodes from the root, and only a leaf can end the shortest route.',
+    visit: 'Each node is checked for children, because a node with none is a leaf.',
+    leaf: 'A leaf ends a route, so its depth is a candidate for the minimum.',
+    missing_child: 'A missing child is not a route, so the depth must come from the existing side.',
+    compare: 'Both children give a route, so the smaller returned depth decides the answer.',
+    return: 'Each node returns one more than the depth of its usable child or children.',
+    done: 'The minimum depth is the shortest root-to-leaf route found.',
+  };
+  const emit = (nodeId, phase, activeLine, message, extra = {}) => frames.push({ nodeId, phase, activeLine, message, bestLeaf, minDepth, why: WHY[phase], compare: null, ...extra });
   emit(null, 'init', 1, 'Depth counts nodes, including the root. Only a node with no children ends a route.');
   const stack = nodes.length ? [{ id: 0, returning: false }] : [];
   while (stack.length) {
@@ -48,7 +57,10 @@ export function buildMinimumDepth(values) {
       node.returnAt = frames.length;
       emit(node.id, 'return', left === null ? 10 : right === null ? 12 : 14,
         left === null || right === null ? `Only one real child: 1 + ${left ?? right} = ${node.returnedDepth}. The missing side is not a route.`
-          : `Compare complete child routes: 1 + min(${left}, ${right}) = ${node.returnedDepth}.`, { returnedDepth: node.returnedDepth });
+          : `Compare complete child routes: 1 + min(${left}, ${right}) = ${node.returnedDepth}.`, {
+          returnedDepth: node.returnedDepth,
+          compare: left === null || right === null ? null : { left: { label: 'Left route', value: left }, right: { label: 'Right route', value: right }, op: left <= right ? '<=' : '>', verdict: left <= right ? 'Left is shorter or equal, so it sets the depth.' : 'Right is shorter, so it sets the depth.' },
+        });
       continue;
     }
     node.visitAt = frames.length;
@@ -57,8 +69,12 @@ export function buildMinimumDepth(values) {
       node.leafAt = frames.length;
       node.returnAt = frames.length;
       node.returnedDepth = 1;
+      const previousMin = minDepth;
       if (node.depth < minDepth) { minDepth = node.depth; bestLeaf = node.id; }
-      emit(node.id, 'leaf', 7, `A real leaf: this route contains ${node.depth} nodes. Return subtree depth 1.`, { returnedDepth: 1 });
+      emit(node.id, 'leaf', 7, `A real leaf: this route contains ${node.depth} nodes. Return subtree depth 1.`, {
+        returnedDepth: 1,
+        compare: { left: { label: 'Route length', value: node.depth }, right: { label: 'Best so far', value: previousMin === Infinity ? null : previousMin }, op: node.depth < previousMin ? '<' : '>=', verdict: node.depth < previousMin ? 'Shorter, so it becomes the best.' : 'Not shorter, so the best stays.' },
+      });
       continue;
     }
     stack.push({ id: node.id, returning: true });

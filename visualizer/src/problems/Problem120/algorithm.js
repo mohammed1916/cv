@@ -64,6 +64,8 @@ export function buildTrace(triangle) {
     phase: 'init', activeLine: 3, currentRow: n - 1, currentCol: -1, dp: [...dp], comparing: null, highlightRoute: [],
     message: `Copy the bottom row into dp: [${dp.join(', ')}].`,
     explanation: `At the bottom row (row ${n - 1}) each cell's cheapest path is just its own value.`,
+    why: 'The bottom row has no children below it, so each cell starts with its own value.',
+    compare: null,
   })
 
   for (let i = n - 2; i >= 0; i--) {
@@ -81,12 +83,16 @@ export function buildTrace(triangle) {
         phase: 'compare', activeLine: 6, currentRow: i, currentCol: j, dp: [...dp], comparing, highlightRoute: [],
         message: `Cell (${i}, ${j}) compares dp[${j}] = ${left} with dp[${j + 1}] = ${right}.`,
         explanation: `The two children of (${i}, ${j}) are (${i + 1}, ${j}) and (${i + 1}, ${j + 1}). The smaller one is ${Math.min(left, right)}.`,
+        why: 'The cell can only continue to one of its two children, so the cheaper child is the one to keep.',
+        compare: { left: { label: `dp[${j}]`, value: left }, right: { label: `dp[${j + 1}]`, value: right }, op: '<=', verdict: left <= right ? 'Left child is cheaper.' : 'Right child is cheaper.' },
       })
       dp[j] = triangle[i][j] + Math.min(left, right)
       frames.push({
         phase: 'update', activeLine: 6, currentRow: i, currentCol: j, dp: [...dp], comparing, highlightRoute: [],
         message: `dp[${j}] = ${triangle[i][j]} + min(${left}, ${right}) = ${dp[j]}.`,
         explanation: `The cheapest path from (${i}, ${j}) to the bottom costs ${dp[j]}.`,
+        why: 'Adding the cell value to the cheaper child gives the cheapest path sum from this cell.',
+        compare: null,
       })
     }
   }
@@ -95,6 +101,8 @@ export function buildTrace(triangle) {
     phase: 'done', activeLine: 7, currentRow: 0, currentCol: 0, dp: [...dp], comparing: null, highlightRoute: route,
     message: `Minimum path sum is ${dp[0]}.`,
     explanation: `The highlighted route is one path that achieves this minimum.`,
+    why: 'The top cell now holds the smallest total over all top-to-bottom paths.',
+    compare: null,
   })
 
   return { input: triangle, result: dp[0], frames, bestPath: route, minTotal }

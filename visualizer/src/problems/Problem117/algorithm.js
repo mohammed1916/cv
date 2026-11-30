@@ -100,8 +100,15 @@ export function buildTrace(text) {
 
   const frames = []
   const nextOf = {}
-  const snap = (phase, activeLine, message, { depth = 0, queue = [], current = -1, extra = {} } = {}) => frames.push({
-    phase, activeLine, message,
+  const WHY = {
+    setup: 'A queue lets us visit the tree one level at a time.',
+    level: 'All nodes waiting in the queue belong to the same level.',
+    link: 'Each node needs the next node on its level, which is the next one in the queue.',
+    enqueue: 'The children form the next level, so they join the back of the queue.',
+    done: 'A node with no next node on its level keeps null.',
+  }
+  const snap = (phase, activeLine, message, { depth = 0, queue = [], current = -1, extra = {}, compare = null } = {}) => frames.push({
+    phase, activeLine, message, why: WHY[phase], compare,
     snapshot: { depth, queue: queue.map(node => node.id), current, next: { ...nextOf }, ...extra },
   })
 
@@ -115,7 +122,8 @@ export function buildTrace(text) {
       const node = queue.shift()
       nextOf[node.id] = k < size - 1 ? queue[0].id : null
       const target = k < size - 1 ? `${queue[0].value}` : 'null, because it is the last node on this level'
-      snap('link', 6, `Node ${node.value} points to ${target}.`, { depth, queue, current: node.id })
+      snap('link', 6, `Node ${node.value} points to ${target}.`, { depth, queue, current: node.id,
+        compare: { left: { label: 'Position on level', value: k + 1 }, right: { label: 'Level size', value: size }, op: k + 1 < size ? '<' : '=', verdict: k + 1 < size ? 'Another node follows on this level.' : 'This is the last node on the level.' } })
       if (node.left) queue.push(node.left)
       if (node.right) queue.push(node.right)
       snap('enqueue', 7, `Queue the children of ${node.value} for the next level.`, { depth, queue, current: node.id })

@@ -51,8 +51,17 @@ export function buildTrace(input) {
     for (let id = top; id !== null && !seen.has(id); id = right[id]) { seen.add(id); ids.push(id) }
     return ids
   }
-  const snap = (phase, activeLine, message) => {
+  // One plain reason per phase; compare is set only on the loop and left-child checks.
+  const WHY = {
+    init: 'Node identities stay fixed, so only pointers change while the tree is flattened.',
+    check: 'A node with a left child must have that subtree moved to its right side.',
+    visit: 'The left subtree must be attached before the walk can continue along the right chain.',
+    update: 'Rewiring keeps every node reachable by moving the old right subtree after the rightmost left node.',
+    done: 'With every left pointer cleared, the right chain is the preorder flattening.',
+  }
+  const snap = (phase, activeLine, message, compare = null) => {
     frames.push({
+      why: WHY[phase], compare,
       phase, activeLine, message, cur, pre, changed,
       settled: [...settled],
       values: [...root],
@@ -64,8 +73,8 @@ export function buildTrace(input) {
 
   snap('init', 2, root.length ? `Start at the root ${root[0]}; node identities stay fixed.` : 'Empty tree: nothing to flatten.')
   while (cur !== null) {
-    snap('check', 3, `cur is node ${root[cur]}, so the loop continues.`)
-    snap('check', 4, left[cur] === null ? `Node ${root[cur]} has no left child, so nothing moves.` : `Node ${root[cur]} has a left child to splice in.`)
+    snap('check', 3, `cur is node ${root[cur]}, so the loop continues.`, { left: { label: 'cur', value: root[cur] }, right: { label: 'null', value: null }, op: '!==', verdict: 'cur is a real node, so the loop continues.' })
+    snap('check', 4, left[cur] === null ? `Node ${root[cur]} has no left child, so nothing moves.` : `Node ${root[cur]} has a left child to splice in.`, { left: { label: 'left child', value: left[cur] === null ? null : root[left[cur]] }, right: { label: 'null', value: null }, op: '!==', verdict: left[cur] === null ? 'No left child, so nothing moves.' : 'A left child exists, so it is spliced in.' })
     if (left[cur] !== null) {
       pre = left[cur]
       snap('visit', 5, `Start the search at the left child ${root[pre]}.`)

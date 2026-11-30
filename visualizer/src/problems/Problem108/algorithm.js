@@ -23,15 +23,26 @@ export function parseInput(text) {
 function buildIntervalStory(values) {
   const nodes = []
   const frames = []
+  // One reason per phase; the midpoint frame also carries the size comparison it makes.
+  const WHY = {
+    init: 'A sorted array maps to a balanced tree by always choosing a midpoint as the root.',
+    compare: 'Choosing the lower midpoint splits the remaining values into two sides of nearly equal size.',
+    update: 'The midpoint value becomes a node, and the interval on each side becomes its subtree.',
+    visit: 'Values smaller than the root belong in its left subtree, and larger ones in its right subtree.',
+    return: 'An interval with no values has no node, and a finished subtree goes back to its parent.',
+    done: 'The tree is complete once every interval has been built.',
+  }
   const emit = (phase, activeLine, message, extra = {}) => {
-    frames.push({ phase, activeLine, message, copied: values.length, lo: 0, hi: values.length, ...extra })
+    frames.push({ phase, activeLine, message, copied: values.length, lo: 0, hi: values.length, why: WHY[phase] ?? null, compare: null, ...extra })
     return frames.length - 1
   }
   emit('init', 9, 'Use the sorted array directly. Choose a midpoint for each interval.')
   function build(lo, hi, parent = null, side = null, depth = 0) {
     if (lo === hi) { emit('return', 3, 'Empty interval: attach no child.', { lo, hi, parent, side }); return null }
     const mid = lo + Math.floor((hi - lo - 1) / 2)
-    emit('compare', 4, `Choose index ${mid}. Left has ${mid - lo} values; right has ${hi - mid - 1}.`, { lo, hi, mid, parent, side })
+    const leftCount = mid - lo, rightCount = hi - mid - 1
+    emit('compare', 4, `Choose index ${mid}. Left has ${leftCount} values; right has ${rightCount}.`, { lo, hi, mid, parent, side,
+      compare: { left: { label: 'Size difference', value: Math.abs(leftCount - rightCount) }, right: { label: 'Limit', value: 1 }, op: '<=', verdict: 'The sides differ by at most one, so the tree stays balanced.' } })
     const node = { id: mid, val: values[mid], depth, parent, left: null, right: null }
     node.createdAt = emit('update', 5, `Create node #${mid}${parent === null ? ' as the root' : ` as the ${side} child of #${parent}`}.`, { lo, hi, mid, parent, side })
     nodes.push(node)

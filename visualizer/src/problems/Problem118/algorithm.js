@@ -43,7 +43,7 @@ export function buildTrace(numRows) {
   const frames = []
   const rows = []
   let currentRow = null, current = null, cell = null
-  const push = (key, message) => frames.push({
+  const push = (key, message, extra = {}) => frames.push({
     phase: key === 'ret' ? 'done' : 'build',
     activeLine: L[key],
     pythonLine: L[key],
@@ -52,28 +52,29 @@ export function buildTrace(numRows) {
     currentRow,
     current: current ? [...current] : null,
     cell,
+    ...extra,
   })
 
-  push('init', `Build ${numRows} row${numRows === 1 ? '' : 's'}. The list of finished rows starts empty.`)
+  push('init', `Build ${numRows} row${numRows === 1 ? '' : 's'}. The list of finished rows starts empty.`, { why: 'Each row can be built from the one above, so the finished rows are kept in a list.', compare: null })
   for (let r = 0; r < numRows; r++) {
     const row = Array(r + 1).fill(1)
     current = row
     currentRow = r
     cell = null
-    push('row', `Start row ${r + 1}. Its first and last entries are 1.`)
+    push('row', `Start row ${r + 1}. Its first and last entries are 1.`, { why: 'Every row begins and ends with 1, so those entries need no sum.', compare: null })
     for (let c = 1; c < r; c++) {
       const above = rows[r - 1]
       row[c] = above[c - 1] + above[c]
       cell = c
-      push('cell', `Entry ${c} is ${above[c - 1]} + ${above[c]} = ${row[c]}, the two entries above it.`)
+      push('cell', `Entry ${c} is ${above[c - 1]} + ${above[c]} = ${row[c]}, the two entries above it.`, { why: 'Each interior entry is the sum of the two entries directly above it.', compare: null })
     }
     rows.push(row)
     current = null
     currentRow = null
     cell = null
-    push('add', `Row ${r + 1} is complete: [${row.join(', ')}].`)
+    push('add', `Row ${r + 1} is complete: [${row.join(', ')}].`, { why: 'The row is finished, so it joins the list of rows above.', compare: null })
   }
 
-  push('ret', `The triangle has ${numRows} row${numRows === 1 ? '' : 's'}.`)
+  push('ret', `The triangle has ${numRows} row${numRows === 1 ? '' : 's'}.`, { why: 'Every requested row is built, so the list of rows is the answer.', compare: null })
   return { input: numRows, result: rows, frames }
 }

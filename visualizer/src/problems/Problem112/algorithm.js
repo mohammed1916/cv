@@ -103,8 +103,26 @@ const PSEUDO_LINE_FOR_LEGACY = { 1: 1, 3: 7, 4: 8, 5: 9, 7: 9 }
 export function buildTrace(input) {
   const { root, target_sum: target } = parseInput(input)
   const run = buildPathSum(root, target)
+  const WHY = {
+    init: "The search starts at the root, carrying the whole target as the goal.",
+    visit: "Each visited node adds its value to the route total, so the running sum grows along the path.",
+    found: "A leaf whose route total equals the target completes a valid root-to-leaf path.",
+    reject: "A leaf whose route total differs from the target is not a solution, so the search backtracks.",
+    descend: "An internal node is not a leaf, so the path must continue into its children before deciding.",
+    backtrack: "Both children of this node have been explored, so the search returns to the parent.",
+    done: "The search has finished, and its result states whether some root-to-leaf route reaches the target.",
+  };
+  // Two values per comparison frame: the route total against the target sum.
+  const compareFor = frame => {
+    if (frame.phase === "found" || frame.phase === "reject" || frame.phase === "descend") {
+      return { left: { label: "Route total", value: frame.sum }, right: { label: "Target", value: run.target }, op: frame.sum === run.target ? "=" : "≠", verdict: frame.sum === run.target ? "The totals match." : "The totals differ." };
+    }
+    return null;
+  };
   const frames = run.frames.map((frame, index) => ({
     ...frame,
+    why: WHY[frame.phase],
+    compare: compareFor(frame),
     index,
     legacyLine: frame.activeLine,
     activeLine: frame.phase === 'done' ? (run.nodes.length ? 3 : 2) : PSEUDO_LINE_FOR_LEGACY[frame.activeLine],

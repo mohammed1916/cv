@@ -41,13 +41,21 @@ export function buildTrace(input) {
     inorderSlice: inorder.slice(iLo, iHi),
     postorderSlice: postorder.slice(pLo, pHi),
   })
+  const WHY = {
+    start: 'The full arrays define the whole tree, so the search begins with the complete slices.',
+    visit: 'In postorder the last value of a slice is always the root of that subtree.',
+    compare: 'The root splits inorder: values before it form the left subtree, values after it the right.',
+    update: 'A node is created first, then its subtrees are built and attached to it.',
+    return: 'This subtree is finished, so the caller receives its node or None.',
+    done: 'Every value is placed exactly once, so both traversals are reproduced.',
+  }
   const snap = (phase, activeLine, message, extra = {}) =>
-    frames.push({ phase, activeLine, message, tree: cloneTree(top), ...extra })
+    frames.push({ phase, activeLine, message, tree: cloneTree(top), why: WHY[phase], compare: null, ...extra })
 
   function build(iLo, iHi, pLo, pHi) {
     const here = slices(iLo, iHi, pLo, pHi)
     if (iLo === iHi) {
-      snap('compare', 2, 'The inorder slice is empty, so this child is None.', here)
+      snap('compare', 2, 'The inorder slice is empty, so this child is None.', { ...here, compare: { left: { label: 'slice size', value: 0 }, right: { label: 'empty size', value: 0 }, op: '=', verdict: 'Empty, so the child is None.' } })
       snap('return', 3, 'Return None for the empty child.', here)
       return null
     }
@@ -56,7 +64,7 @@ export function buildTrace(input) {
     const mid = position.get(rootVal)
     const leftCount = mid - iLo
     const split = { ...here, rootVal, mid, leftCount }
-    snap('compare', 5, `Find ${rootVal} at inorder index ${mid}: ${leftCount} value(s) lie to its left, ${iHi - mid - 1} to its right.`, split)
+    snap('compare', 5, `Find ${rootVal} at inorder index ${mid}: ${leftCount} value(s) lie to its left, ${iHi - mid - 1} to its right.`, { ...split, compare: { left: { label: 'left count', value: leftCount }, right: { label: 'right count', value: iHi - mid - 1 }, op: leftCount === iHi - mid - 1 ? '=' : leftCount > iHi - mid - 1 ? '>' : '<', verdict: 'The two counts split the remaining values between the subtrees.' } })
     const node = { value: rootVal, left: null, right: null }
     if (top === null) top = node
     snap('update', 6, `Create node ${rootVal}.`, split)

@@ -5,9 +5,20 @@ export { parseBalancedTree };
 export function traceBalance(root) {
   const frames = [], heights = new Map(), unbalancedIds = new Set();
   let firstFailure = null;
+  const whyFor = {
+    'recurse-left': 'Heights are found bottom-up, so the left subtree is measured first.',
+    'recurse-right': 'The right subtree is measured next, since both heights are needed to compare.',
+    'propagate': 'A failed child makes this node fail too, so the answer is passed upward at once.',
+    'compare': 'A tree is balanced only when the two child heights differ by at most 1.',
+    'unbalanced': 'This is the first node where the rule breaks, so the whole tree is unbalanced.',
+    'balanced': 'This subtree is balanced, so its height is passed to the parent.',
+    'done': 'The walk is finished, and the result depends on whether any subtree failed.',
+  };
   const emit = (node, phase, activeLine, message, extra = {}) => frames.push({
     activeId: node?.id ?? -1, phase, activeLine, message,
     heights: new Map(heights), unbalancedIds: new Set(unbalancedIds), firstFailure, result: null, ...extra,
+    why: whyFor[phase],
+    compare: extra.difference === undefined ? null : { left: { label: 'Height difference', value: extra.difference }, right: { label: 'Allowed', value: 1 }, op: '>', verdict: extra.difference > 1 ? 'Too large, so this subtree is unbalanced.' : 'At most 1, so it is balanced.' },
   });
   const stack = root ? [{ node: root, stage: 0 }] : [];
   const returned = new Map();
