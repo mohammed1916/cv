@@ -74,7 +74,7 @@ function merge(a, b, frames, out) {
     frames.push({
       phase: 'merge', activeLine: takeA ? L('attach a, advance a') : L('attach b, advance b'), pythonLine: P(takeA ? 'tail.next = a' : 'tail.next = b'),
       message: `Compare ${a.val} from the left run with ${b.val} from the right run. ${taken} is smaller, so it goes next in the merged list.`,
-      why: 'Merging always takes the smaller front value, which keeps the merged run in order.',
+      why: `${a.val} and ${b.val} are the two front values. Taking ${taken} keeps the merged run in order, because nothing smaller is waiting in either run.`,
       compare: { left: { label: 'Left front', value: a.val }, right: { label: 'Right front', value: b.val }, op: takeA ? '<=' : '>', verdict: takeA ? 'Left is not larger, so take it.' : 'Left is larger, so take the right.' },
       scene: { segment: null, left: toArray(a), right: toArray(b), merged: [...out], slow: null, fast: null },
     })
@@ -90,7 +90,7 @@ function merge(a, b, frames, out) {
   frames.push({
     phase: 'merge', activeLine: L('attach the remaining list'), pythonLine: P('tail.next = a or b'),
     message: rest ? 'One run is used up, so the rest of the other run is already in order and is attached as one piece.' : 'Both runs are used up, so the merged list is complete.',
-    why: 'Once one run is empty, the other run is already sorted, so it can be attached whole.',
+    why: rest ? 'The loop stops here because one run is empty. The other run is already sorted, so it is attached whole.' : 'The loop stops here because both runs are empty, so there is nothing left to attach.',
     compare: null,
     scene: { segment: null, left: [], right: [], merged: [...out], slow: null, fast: null },
   })
@@ -106,7 +106,7 @@ function sortList(head, frames) {
   frames.push({
     phase: 'split', activeLine: L('right = slow.next'), pythonLine: P('right = slow.next'),
     message: `Slow stops at index ${slowIndex} and fast reaches the end, so the list is cut after index ${slowIndex} into two halves.`,
-    why: 'Cutting at the midpoint gives two shorter lists, each of which can be sorted on its own.',
+    why: `The loop stops here because fast has reached the end, so slow is at index ${slowIndex}. Cutting after that node gives two shorter lists of ${slowIndex + 1} and ${segment.length - slowIndex - 1} values.`,
     compare: null,
     scene: { segment, left: null, right: null, merged: null, slow: slowIndex, fast: segment.length - 1 },
   })
@@ -120,8 +120,8 @@ export function buildTrace(values) {
   const frames = []
   frames.push({
     phase: 'start', activeLine: L('sort list (head)'), pythonLine: P('def sort_list'),
-    message: values.length ? `Start with the list ${values.join(' → ')}. Split it at its midpoint until every piece has one node, then merge pieces back in order.` : 'The list is empty, so there is nothing to sort.',
-    why: 'Merge sort splits the list until each piece is trivially sorted, then combines them.',
+    message: values.length ? `We split the list at its middle and repeat that on each half until every piece has one node. Then we merge the pieces back in order. Start with ${values.join(' → ')}.` : 'We split and merge until every piece has one node. The list is empty, so there is nothing to split.',
+    why: values.length ? `This list has ${values.length} ${values.length === 1 ? 'value' : 'values'}, so the first question is whether it can be split at all.` : 'An empty list has no node to compare, so it is already sorted.',
     compare: null,
     scene: { segment: values, left: null, right: null, merged: null, slow: null, fast: null },
   })
@@ -129,7 +129,7 @@ export function buildTrace(values) {
   frames.push({
     phase: 'done', activeLine: L('return merge (left'), pythonLine: P('return merge(sort_list(head)'),
     message: `The list is sorted: ${sorted.length ? sorted.join(', ') : 'empty'}.`,
-    why: 'Every merge preserved order, so the final list is sorted.',
+    why: `Every merge kept its values in order, so the ${sorted.length} ${sorted.length === 1 ? 'value' : 'values'} left in the list are sorted from head to tail.`,
     compare: null,
     scene: { segment: sorted, left: null, right: null, merged: null, slow: null, fast: null },
   })
