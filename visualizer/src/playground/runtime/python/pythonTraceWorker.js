@@ -1,4 +1,7 @@
-import { loadPyodide, version as pyodideVersion } from 'pyodide'
+// Pyodide is loaded at run time from the CDN, pinned to the same version as before. Importing the npm package here
+// would bundle its Node-only modules (node:vm, node:fs, ...) into the browser build.
+const PYODIDE_VERSION = '314.0.6'
+const PYODIDE_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`
 import { PYTHON_TRACER_SOURCE } from './pythonTracerSource.js'
 
 const sendMessage = globalThis.postMessage.bind(globalThis)
@@ -7,11 +10,11 @@ let pyodidePromise
 
 function getPyodide() {
   if (!pyodidePromise) {
-    pyodidePromise = loadPyodide({
-      indexURL: `https://cdn.jsdelivr.net/pyodide/v${pyodideVersion}/full/`,
+    pyodidePromise = import(/* @vite-ignore */ `${PYODIDE_BASE}pyodide.mjs`).then(({ loadPyodide }) => loadPyodide({
+      indexURL: PYODIDE_BASE,
       jsglobals: restrictedJsGlobals,
       packages: [],
-    })
+    }))
   }
   return pyodidePromise
 }
