@@ -42,40 +42,53 @@ export function buildTrace(expression) {
   let result = 0
   let num = 0
   let sign = 1
-  const snap = (phase, activeLine, message, index, ch) =>
-    frames.push({ phase, activeLine, message, index, ch, result, num, sign, stack: stack.map(entry => ({ ...entry })) })
+  const snap = (phase, activeLine, message, index, ch, why, compare = null) =>
+    frames.push({ phase, activeLine, message, index, ch, why, compare, result, num, sign, stack: stack.map(entry => ({ ...entry })) })
 
-  snap('init', 2, 'Start: result = 0, number = 0, sign = +1, stack empty.', -1, null)
+  snap('init', 2, 'Start: result = 0, number = 0, sign = +1, stack empty.', -1, null,
+    'We read the expression one character at a time and repeat until the last character is read. Each step updates the running result, the pending number, or the stack. Before reading anything, result is 0, the number is 0, the sign is +1 and the stack is empty.')
   for (let i = 0; i < expression.length; i++) {
     const ch = expression[i]
     if (ch === ' ') continue
     if (ch >= '0' && ch <= '9') {
+      const before = num
       num = num * 10 + Number(ch)
-      snap('digit', 5, `Digit ${ch}: the pending number becomes ${num}.`, i, ch)
+      snap('digit', 5, `Digit ${ch}: the pending number becomes ${num}.`, i, ch,
+        `${ch} is a digit, so it extends the pending number: ${before} × 10 + ${ch} = ${num}. The number is not added yet, because more digits may follow.`)
     } else if (ch === '+' || ch === '-') {
-      result += sign * num
+      const finished = num
+      const contribution = sign * num
+      result += contribution
       num = 0
       sign = ch === '+' ? 1 : -1
-      snap('op', 7, `'${ch}': commit the pending value into result = ${result}; the next number has sign ${sign > 0 ? '+1' : '-1'}.`, i, ch)
+      snap('op', 7, `'${ch}': commit the pending value into result = ${result}; the next number has sign ${sign > 0 ? '+1' : '-1'}.`, i, ch,
+        `'${ch}' ends the number ${finished}. It is added to result with its sign: ${contribution >= 0 ? '+' : ''}${contribution}, so result is now ${result}. The next number will use sign ${sign > 0 ? '+1' : '-1'}.`)
     } else if (ch === '(') {
       stack.push({ result, sign })
+      const savedResult = result
+      const savedSign = sign
       result = 0
       sign = 1
-      snap('open', 9, `'(': save result and sign on the stack, then start a sub-result.`, i, ch)
+      snap('open', 9, `'(': save result and sign on the stack, then start a sub-result.`, i, ch,
+        `'(' starts a sub-expression. The outer result ${savedResult} and sign ${savedSign > 0 ? '+1' : '-1'} are saved on the stack, so they can return at the matching ')'. The inside starts from 0 with sign +1.`)
     } else if (ch === ')') {
       result += sign * num
       num = 0
+      const inner = result
       const saved = stack.pop()
       result = saved.result + saved.sign * result
       sign = saved.sign
-      snap('close', 12, `')': the inner value is combined with the saved outer result: result = ${result}.`, i, ch)
+      snap('close', 12, `')': the inner value is combined with the saved outer result: result = ${result}.`, i, ch,
+        `')' closes the sub-expression with inner value ${inner}. The saved outer result ${saved.result} is combined with it using the saved sign ${saved.sign > 0 ? '+1' : '-1'}: ${saved.result} + (${saved.sign}) × ${inner} = ${result}.`)
     }
   }
 
   const total = (result + sign * num) || 0
+  const lastNumber = num
   result = total
   num = 0
-  snap('done', 14, `Final: result + sign × number = ${total}.`, expression.length - 1, null)
+  snap('done', 14, `Final: result + sign × number = ${total}.`, expression.length - 1, null,
+    `The loop stops here because every character has been read. The last pending number ${lastNumber} still needs its sign, so the answer is result + sign × number = ${total}.`)
   return { input: expression, result: total, frames }
 }
 
