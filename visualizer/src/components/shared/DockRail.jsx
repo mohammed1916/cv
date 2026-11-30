@@ -62,8 +62,17 @@ export function RailTab({ title, icon, children, onFloat }) {
           </span>
           <span className="rail-tab-icon" aria-hidden="true">{icon}</span>
           <span className="rail-tab-title">{title}</span>
-          <svg className="rail-tab-chevron" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: open ? 'rotate(180deg)' : 'none' }}>
-            <path d="M4 6l4 4 4-4" />
+          <span className="rail-tab-open" aria-hidden="true" style={{ transform: open ? 'rotate(180deg)' : 'none' }}>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </span>
+        </button>
+        {/* The chevron floats the panel back out directly, without opening the flyout. */}
+        <button type="button" className="rail-tab-float" aria-label={`Float ${title} over the workspace`}
+          title={`Float ${title} over the workspace`} onClick={onFloat}>
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 10l4-4 4 4" />
           </svg>
         </button>
       </span>

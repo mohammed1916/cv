@@ -20,8 +20,10 @@ export default function FloatingPanel({
   // the panel is released over the divider; side is 'left' or 'right' of the central handle.
   railKey = null,
   onRailDrop = null,
-  // The side of the slider this panel docks to from its Dock button ('left' or 'right').
+  // The side of the slider this panel docks to from its Minimize button ('left' or 'right').
   railSide = 'left',
+  // When true, the panel collapses to its one-line collapsedBar (for example, as soon as playback starts).
+  collapseWhen = false,
 }) {
   const panelRef = useRef(null);
   const [host] = useState(() => document.createElement('div'));
@@ -29,6 +31,9 @@ export default function FloatingPanel({
   const [menuOpen, setMenuOpen] = useState(false);
   const [barHidden, setBarHidden] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => {
+    if (collapseWhen) setCollapsed(true);
+  }, [collapseWhen]);
   const [canDock, setCanDock] = useState(false);
   const undockRef = useRef(null);
   useLayoutEffect(() => {
@@ -385,8 +390,8 @@ export default function FloatingPanel({
           </span>
         )}
 
-        {railKey ? (onRailDrop && <button type="button" className="floating-panel-pin" onClick={() => onRailDrop(railSide)} title="Dock this panel onto the divider slider">Dock</button>)
-          : canDock && <button type="button" className="floating-panel-pin" onClick={() => docked ? floatPanel() : dockPanel()} title={docked ? 'Float panel over workspace' : 'Dock panel below workspace'}>{docked ? 'Float' : 'Dock'}</button>}
+        {railKey && onRailDrop && <button type="button" className="floating-panel-pin" onClick={() => onRailDrop(railSide)} title="Minimize: move this panel onto the divider slider as a tab">Minimize</button>}
+        {canDock && <button type="button" className="floating-panel-pin" onClick={() => docked ? floatPanel() : dockPanel()} title={docked ? 'Float panel over workspace' : 'Dock panel into the workspace panels'}>{docked ? 'Float' : 'Dock'}</button>}
         <span className="floating-panel-menu">
           <button type="button" className="floating-panel-pin" aria-label="Panel options" aria-expanded={menuOpen} title="Panel options" onClick={() => setMenuOpen(open => !open)}>⋯</button>
           {menuOpen && <span className="floating-panel-menu-list" role="menu">

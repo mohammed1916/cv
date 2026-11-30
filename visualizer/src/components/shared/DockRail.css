@@ -97,3 +97,38 @@
   overflow: auto;
   padding: 8px;
 }
+
+/* The tab's chevron: floats the panel out directly. The label beside it opens the flyout. */
+.rail-docked-tab-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rail-tab-open {
+  display: inline-flex;
+  transition: transform 160ms ease;
+}
+
+.rail-tab-float {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border, #2d2c42);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted, #9493ab);
+  cursor: pointer;
+}
+
+.rail-tab-float:hover {
+  border-color: var(--primary, #a78bfa);
+  color: var(--primary, #a78bfa);
+}
+
+.rail-tab-float:focus-visible {
+  outline: 2px solid var(--primary, #a78bfa);
+  outline-offset: 2px;
+}
