@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/sparse-matrix-multiplication.js';
@@ -20,6 +20,7 @@ const definition = {
   })),
   complexity: 'Time is O(m × k × n) in the worst case, but a zero in mat1 skips a whole inner loop, so the work follows the non-zero entries. Space is O(m × n) for the result.',
   question: 'Given two integer matrices whose inner sizes agree, return their product. Most entries are expected to be zero.',
+  intuition: 'Walk the entries of the first matrix. A zero entry adds nothing, so skip it; a non-zero entry multiplies one row of the second matrix and adds into the result.',
   approaches: [
     { name: 'Skip zeros while accumulating', intuition: 'Walk each non-zero entry of mat1 once and add its contribution to the row of the result, using only non-zero entries of mat2.', time: 'O(m × k × n) worst case, fewer with zeros', space: 'O(m × n)' },
     { name: 'Plain triple loop', intuition: 'Compute every result cell as a dot product. Simple, but it does work on every zero.', time: 'O(m × k × n)', space: 'O(m × n)' },
@@ -27,7 +28,7 @@ const definition = {
 }
 
 function SparseMatrixMultiplicationVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SparseMatrixMultiplicationScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SparseMatrixMultiplicationScene run={run} step={step} />} />
 }
 
 export default withProblemStory(SparseMatrixMultiplicationVisualizer, storyGuide);

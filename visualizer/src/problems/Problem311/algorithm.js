@@ -37,12 +37,16 @@ export function buildTrace({ mat1, mat2 }) {
     result: result.map(row => [...row]), r: null, k: null, c: null, value: null, b: null, ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 3, message: `Start with a ${rows}×${cols} result of zeros.` })
+  snap({ phase: 'init', activeLine: 3, why: `We do this step and repeat it until every entry of mat1 has been read. Here the result is a ${rows}×${cols} grid of zeros, so nothing is added yet.`, compare: null,
+    message: `Start with a ${rows}×${cols} result of zeros.` })
   for (let r = 0; r < rows; r++) {
     for (let k = 0; k < inner; k++) {
       const value = mat1[r][k]
       if (value === 0) {
-        snap({ phase: 'skip', activeLine: 7, r, k, value, message: `mat1[${r}][${k}] = 0, so row ${k} of mat2 contributes nothing.` })
+        snap({ phase: 'skip', activeLine: 7, r, k, value,
+          why: `mat1[${r}][${k}] is ${value}. Multiplying by zero gives zero, so row ${k} of mat2 never needs to be read for this entry.`,
+          compare: { left: { label: `mat1[${r}][${k}]`, value }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'It is zero, so skip this entry.' },
+          message: `mat1[${r}][${k}] = 0, so row ${k} of mat2 contributes nothing.` })
         continue
       }
       for (let c = 0; c < cols; c++) {
@@ -50,11 +54,14 @@ export function buildTrace({ mat1, mat2 }) {
         if (b === 0) continue
         result[r][c] += value * b
         snap({ phase: 'multiply', activeLine: 10, r, k, c, value, b,
+          why: `mat1[${r}][${k}] = ${value} is not zero, and mat2[${k}][${c}] = ${b} is not zero either. Their product ${value * b} belongs to result[${r}][${c}], so it is added there.`,
+          compare: { left: { label: `mat2[${k}][${c}]`, value: b }, right: { label: 'Zero', value: 0 }, op: '≠', verdict: 'Non-zero, so the product is added.' },
           message: `mat1[${r}][${k}] × mat2[${k}][${c}] = ${value} × ${b} = ${value * b}, added to result[${r}][${c}].` })
       }
     }
   }
-  snap({ phase: 'done', activeLine: 11, message: 'Every non-zero product has been accumulated.' })
+  snap({ phase: 'done', activeLine: 11, why: `The loop stops here because every row of mat1 and every inner index has been visited. The result holds the sum of all non-zero products.`, compare: null,
+    message: 'Every non-zero product has been accumulated.' })
   return { input: { mat1, mat2 }, result: result.map(row => [...row]), frames }
 }
 
