@@ -47,48 +47,56 @@ export function buildTrace(grid) {
   const snap = (fields) => frames.push({ rows, cols, labels: labels.slice(), scan, cur, nb, queue: queue.map(cell => [...cell]), count, ...fields })
   const key = (r, c) => r * cols + c
 
-  snap({ phase: 'init', activeLine: 3, message: `Start: no visited cells and an island count of 0.` })
+  snap({ phase: 'init', activeLine: 3, why: 'We do this step and repeat it until every cell has been scanned. Before the first cell, no cell is visited and the island count is 0.', message: `Start: no visited cells and an island count of 0.` })
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       scan = [r, c]; cur = null; nb = null; queue = []
-      snap({ phase: 'scan', activeLine: 5, message: `Check (${r}, ${c}): '${grid[r][c]}' ${isLand(r, c) && !visited.has(key(r, c)) ? 'is unvisited land, so a new island starts.' : 'does not start a new island.'}` })
+      const startsIsland = isLand(r, c) && !visited.has(key(r, c))
+      snap({ phase: 'scan', activeLine: 5, why: `We do this step and repeat it until every cell has been scanned. Cell (${r}, ${c}) is next. Only unvisited land can start an island, so we test its value first.`,
+        compare: { left: { label: 'Cell value', value: grid[r][c] }, right: { label: 'Land value', value: '1' }, op: isLand(r, c) ? '=' : '!=',
+          verdict: startsIsland ? 'Land and unvisited, so a new island starts.' : isLand(r, c) ? 'Land already visited, so an earlier island covers it.' : 'Water, so it does not start an island.' },
+        message: `Check (${r}, ${c}): '${grid[r][c]}' ${startsIsland ? 'is unvisited land, so a new island starts.' : 'does not start a new island.'}` })
       if (!isLand(r, c) || visited.has(key(r, c))) continue
 
       const islandId = count
       visited.add(key(r, c))
       labels[key(r, c)] = islandId
       queue = [[r, c]]
-      snap({ phase: 'start', activeLine: 6, message: `New island ${islandId + 1} starts at (${r}, ${c}): mark it visited and queue it.` })
+      snap({ phase: 'start', activeLine: 6, why: `Cell (${r}, ${c}) is land that no earlier flood reached, so it begins island ${islandId + 1}. Marking it visited stops any later flood from counting it again.`, message: `New island ${islandId + 1} starts at (${r}, ${c}): mark it visited and queue it.` })
 
       while (queue.length > 0) {
         const [x, y] = queue.shift()
         cur = [x, y]; nb = null
-        snap({ phase: 'pop', activeLine: 8, message: `Dequeue (${x}, ${y}) and look at its neighbours.` })
+        snap({ phase: 'pop', activeLine: 8, why: `We take (${x}, ${y}) from the front of the queue. Its four neighbours may still belong to island ${islandId + 1}, so we check each one.`, message: `Dequeue (${x}, ${y}) and look at its neighbours.` })
         for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
           const nx = x + dx
           const ny = y + dy
           nb = [nx, ny]
           const inside = nx >= 0 && nx < rows && ny >= 0 && ny < cols
           const fresh = inside && isLand(nx, ny) && !visited.has(key(nx, ny))
-          snap({ phase: 'neighbour', activeLine: 9, message: `Check neighbour (${nx}, ${ny}): ${!inside ? 'outside the grid.' : fresh ? 'unvisited land.' : 'water or already visited.'}` })
+          snap({ phase: 'neighbour', activeLine: 9,
+            why: `Neighbour (${nx}, ${ny}) of (${x}, ${y}) is tested. The island only grows through land that has not been visited yet.`,
+            compare: { left: { label: 'Neighbour value', value: inside ? grid[nx][ny] : 'outside' }, right: { label: 'Land value', value: '1' }, op: inside && isLand(nx, ny) ? '=' : '!=',
+              verdict: !inside ? 'Outside the grid, so skip it.' : fresh ? 'Unvisited land, so it joins the island.' : isLand(nx, ny) ? 'Land already visited, so skip it.' : 'Water, so skip it.' },
+            message: `Check neighbour (${nx}, ${ny}): ${!inside ? 'outside the grid.' : fresh ? 'unvisited land.' : 'water or already visited.'}` })
           if (fresh) {
             visited.add(key(nx, ny))
             labels[key(nx, ny)] = islandId
             queue.push([nx, ny])
-            snap({ phase: 'add', activeLine: 10, message: `(${nx}, ${ny}) joins island ${islandId + 1}: mark visited and queue it.` })
+            snap({ phase: 'add', activeLine: 10, why: `(${nx}, ${ny}) is unvisited land next to (${x}, ${y}), so it belongs to island ${islandId + 1}. Queuing it lets its own neighbours be checked later.`, message: `(${nx}, ${ny}) joins island ${islandId + 1}: mark visited and queue it.` })
           }
         }
         nb = null
       }
       queue = []; cur = null; scan = [r, c]
       count++
-      snap({ phase: 'count', activeLine: 11, message: `The queue is empty: island ${islandId + 1} is complete. Count = ${count}.` })
+      snap({ phase: 'count', activeLine: 11, why: `The while loop stops here because the queue is empty: no unvisited land touches island ${islandId + 1}. The whole island is marked, so it counts as one.`, message: `The queue is empty: island ${islandId + 1} is complete. Count = ${count}.` })
     }
   }
 
   scan = null
-  snap({ phase: 'done', activeLine: 12, message: `Scan complete: ${count} island${count === 1 ? '' : 's'}.` })
+  snap({ phase: 'done', activeLine: 12, why: `The loop stops here because every cell from (0, 0) to (${rows - 1}, ${cols - 1}) has been scanned. The island count ${count} is the answer.`, message: `Scan complete: ${count} island${count === 1 ? '' : 's'}.` })
   return { input: grid, result: count, frames }
 }
 
