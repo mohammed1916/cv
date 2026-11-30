@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import PointerRail from "../../components/shared/PointerRail";
 import { getExamples } from "../../config/examplesRegistry";
 import WaterContainerStory from "./WaterContainerStory";
@@ -21,6 +21,7 @@ const definition = {
   url: "https://leetcode.com/problems/container-with-most-water/",
   complexity: "O(n) time and O(1) extra space for n heights. The visualization accepts 2 to 50 heights.",
   question: "Choose two vertical lines that, with the x-axis, hold the most water.",
+  intuition: "Start with the widest pair. The shorter wall limits the water, so only moving that wall inward can find a taller limit.",
   approaches: [
     { name: "Two pointers from both ends", intuition: "Move the pointer on the shorter side inward, since only a taller side can raise the limit.", time: "O(n)", space: "O(1)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 
 export default function ContainerWithMostWaterVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <>
