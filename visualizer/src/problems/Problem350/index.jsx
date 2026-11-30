@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/intersection-of-two-arrays-ii.js';
@@ -26,7 +26,7 @@ const definition = {
 }
 
 function IntersectionOfTwoArraysIIVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <IntersectionOfTwoArraysIIScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <IntersectionOfTwoArraysIIScene run={run} step={step} />} />
 }
 
 export default withProblemStory(IntersectionOfTwoArraysIIVisualizer, storyGuide);

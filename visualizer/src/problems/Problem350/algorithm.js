@@ -53,30 +53,30 @@ export function buildTrace({ nums1, nums2 }) {
     ...fields,
   })
 
-  push({ phase: 'start', activeLine: 2, message: `Start: nums1=[${nums1}], nums2=[${nums2}], empty frequency map.` })
+  push({ phase: 'start', activeLine: 2, why: 'We begin with both arrays and an empty frequency map. We count nums1 first, then use those counts while scanning nums2.', compare: null, message: `Start: nums1=[${nums1}], nums2=[${nums2}], empty frequency map.` })
 
   for (const num of nums1) {
     freq.set(num, (freq.get(num) ?? 0) + 1)
-    push({ phase: 'counting', activeLine: 4, message: `nums1 has ${num}: its count is now ${freq.get(num)}.` })
+    push({ phase: 'counting', activeLine: 4, why: `nums1 contains ${num}, so its count rises to ${freq.get(num)}. Counting every copy lets a value appear as often as nums1 supplies it.`, compare: null, message: `nums1 has ${num}: its count is now ${freq.get(num)}.` })
   }
 
-  push({ phase: 'ready', activeLine: 6, message: 'Map built from nums1. Now scan nums2.' })
+  push({ phase: 'ready', activeLine: 6, why: 'The loop stops here because every value of nums1 has been counted. The map holds each value with its count, so nums2 can be scanned.', compare: null, message: 'Map built from nums1. Now scan nums2.' })
 
   nums2.forEach((num, i) => {
     const available = freq.get(num) ?? 0
-    push({ phase: 'checking', activeLine: 7, currentIdx: i,
+    push({ phase: 'checking', activeLine: 7, currentIdx: i, why: `We look at nums2[${i}] = ${num}. Its remaining count is ${available}. The value is kept only when that count is above zero.`, compare: { left: { label: 'Remaining count', value: available }, right: { label: 'Needed', value: 1 }, op: available > 0 ? '>=' : '<', verdict: available > 0 ? 'At least one copy is left, so it matches.' : 'No copy is left, so it is skipped.' },
       message: `nums2[${i}]=${num}: remaining count ${available}.` })
     if (available > 0) {
       result.push(num)
       freq.set(num, available - 1)
-      push({ phase: 'match', activeLine: 8, currentIdx: i,
+      push({ phase: 'match', activeLine: 8, why: `${num} still has a count, so it joins the result. The count drops from ${available} to ${available - 1}, so a later copy cannot reuse the same nums1 entry.`, compare: null, currentIdx: i,
         message: `Keep ${num}. Count goes from ${available} to ${available - 1}.` })
     } else {
-      push({ phase: 'no_match', activeLine: 7, currentIdx: i, message: `Skip ${num}: no count left.` })
+      push({ phase: 'no_match', activeLine: 7, why: `${num} has no count left, so nums1 cannot supply another copy. We skip it.`, compare: null, currentIdx: i, message: `Skip ${num}: no count left.` })
     }
   })
 
-  push({ phase: 'done', activeLine: 10, currentIdx: -1, message: `Done. Intersection = [${result}].` })
+  push({ phase: 'done', activeLine: 10, why: `The loop stops here because every value of nums2 has been scanned. The function returns the matches ${result.length ? '[' + result + ']' : 'found, which is none'}.`, compare: null, currentIdx: -1, message: `Done. Intersection = [${result}].` })
   return { input: { nums1: [...nums1], nums2: [...nums2] }, result: [...result], frames }
 }
 
