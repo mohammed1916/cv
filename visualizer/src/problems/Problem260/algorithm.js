@@ -42,31 +42,55 @@ export function buildTrace(nums) {
   let second = 0
   let lowBit = null
   const push = fields => frames.push({
-    index: null, value: null, group: null, output: null,
+    index: null, value: null, group: null, output: null, why: null, compare: null,
     xorAll, lowBit, first, second, ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: 'Start with XOR accumulator 0.' })
+  push({
+    phase: 'init', activeLine: 2,
+    why: `We do this step and repeat it until every value has been XOR-ed into one accumulator. Pairs cancel, so only a XOR b is left. The accumulator starts at 0 and the array has ${nums.length} values.`,
+    message: 'Start with XOR accumulator 0.',
+  })
   nums.forEach((value, index) => {
     xorAll ^= value
-    push({ phase: 'xor', activeLine: 3, index, value, message: `XOR ${value} into the accumulator, giving ${xorAll}.` })
+    push({
+      phase: 'xor', activeLine: 3, index, value,
+      why: `Value ${value} at index ${index} is XOR-ed into the accumulator. The accumulator is now ${xorAll}. A value that appears twice cancels itself, so only the two unique values are left.`,
+      message: `XOR ${value} into the accumulator, giving ${xorAll}.`,
+    })
   })
 
   lowBit = xorAll & -xorAll
-  push({ phase: 'isolate', activeLine: 4, message: `${xorAll} AND -${xorAll} = ${lowBit}: the lowest bit where the two unique values differ.` })
+  push({
+    phase: 'isolate', activeLine: 4,
+    why: `The accumulator is ${xorAll}. Its lowest set bit is ${lowBit}, found by ${xorAll} AND -${xorAll}. The unique values a and b differ at this bit, so one has it set and the other does not.`,
+    message: `${xorAll} AND -${xorAll} = ${lowBit}: the lowest bit where the two unique values differ.`,
+  })
 
   nums.forEach((value, index) => {
     const inFirst = (value & lowBit) !== 0
     if (inFirst) first ^= value
     else second ^= value
+    const masked = value & lowBit
     push({
       phase: 'partition', activeLine: inFirst ? 7 : 8, index, value,
       group: inFirst ? 'first' : 'second',
+      why: `${value} is checked against bit ${lowBit}. ${value} AND ${lowBit} is ${masked}, so ${value} ${inFirst ? 'has' : 'lacks'} that bit and joins the ${inFirst ? 'first' : 'second'} group. That group's XOR now includes ${value}.`,
+      compare: {
+        left: { label: 'Value AND low bit', value: masked },
+        right: { label: 'Zero', value: 0 },
+        op: inFirst ? '!=' : '==',
+        verdict: inFirst ? 'Not zero, so it goes to the first group.' : 'Zero, so it goes to the second group.',
+      },
       message: `${value} ${inFirst ? 'has' : 'lacks'} bit ${lowBit}, so it joins the ${inFirst ? 'first' : 'second'} group.`,
     })
   })
 
-  push({ phase: 'done', activeLine: 9, output: [first, second], message: `Unique values: ${first} and ${second}.` })
+  push({
+    phase: 'done', activeLine: 9, output: [first, second],
+    why: `The loop stops here because every value has been placed in a group. Each group XOR cancels its pairs, leaving ${first} and ${second} as the two unique values.`,
+    message: `Unique values: ${first} and ${second}.`,
+  })
   return { input: nums, result: [first, second], frames }
 }
 
