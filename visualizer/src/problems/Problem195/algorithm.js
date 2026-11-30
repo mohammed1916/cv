@@ -20,27 +20,39 @@ export function parseInput(text) {
 export function buildTrace(file) {
   const lines = file === '' ? [] : file.replace(/\n$/, '').split('\n')
   const frames = []
-  const push = fields => frames.push({ count: 0, index: null, current: null, found: null, ...fields })
+  const push = fields => frames.push({ count: 0, index: null, current: null, found: null, why: null, compare: null, ...fields })
 
-  push({ phase: 'init', activeLine: 1, message: 'Set the counter to 0.' })
+  push({ phase: 'init', activeLine: 1, why: 'We do this step and repeat it until line 10 is printed or the file ends. First the counter is set to 0, because no line has been read yet.', message: 'Set the counter to 0.' })
   let found = null
   for (let index = 0; index < lines.length; index++) {
     const count = index + 1
+    const atTen = count === 10
     push({ phase: 'read', count, index, current: lines[index], activeLine: 3,
+      why: `Line ${count} is read, so the counter moves from ${count - 1} to ${count}. The next check compares this count with 10.`,
+      compare: { left: { label: 'Line number', value: count }, right: { label: 'Target line', value: 10 }, op: atTen ? '=' : '≠',
+        verdict: atTen ? 'It is line 10, so it is the one to print.' : 'Not line 10 yet, so keep reading.' },
       message: `Line ${count} is "${lines[index]}".` })
-    if (count === 10) {
+    if (atTen) {
       found = lines[index]
       push({ phase: 'match', count, index, current: lines[index], found, activeLine: 4,
+        why: `The loop stops here because the counter reached 10. Line 10 is "${found}", so it is printed and no later line is read.`,
+        compare: { left: { label: 'Line number', value: count }, right: { label: 'Target line', value: 10 }, op: '=', verdict: 'Matched, so print this line and stop.' },
         message: `Line 10 reached: print "${found}" and stop.` })
       break
     }
   }
   if (found === null) {
     push({ phase: 'done', count: lines.length, index: null, current: null, found: null, activeLine: 5,
+      why: lines.length === 0
+        ? 'The loop stops here because the file has no lines at all. Nothing is printed.'
+        : `The loop stops here because the file ended after ${lines.length} line${lines.length === 1 ? '' : 's'}, before the counter reached 10. Nothing is printed.`,
+      compare: lines.length === 0 ? null : { left: { label: 'Lines in file', value: lines.length }, right: { label: 'Target line', value: 10 }, op: '<', verdict: 'Fewer than ten lines, so there is no tenth line to print.' },
       message: lines.length === 0 ? 'The file is empty, so nothing is printed.' : `The file has only ${lines.length} line${lines.length === 1 ? '' : 's'}, so nothing is printed.` })
     return { input: file, result: [], frames }
   }
-  push({ phase: 'done', count: 10, index: 9, current: found, found, activeLine: 5, message: 'Done. Printed line 10.' })
+  push({ phase: 'done', count: 10, index: 9, current: found, found, activeLine: 5,
+    why: `The loop has already stopped on line 10, so the printed result is "${found}". The function returns after the match.`,
+    message: 'Done. Printed line 10.' })
   return { input: file, result: [found], frames }
 }
 
