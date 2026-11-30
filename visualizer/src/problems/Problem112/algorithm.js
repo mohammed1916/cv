@@ -103,25 +103,37 @@ const PSEUDO_LINE_FOR_LEGACY = { 1: 1, 3: 7, 4: 8, 5: 9, 7: 9 }
 export function buildTrace(input) {
   const { root, target_sum: target } = parseInput(input)
   const run = buildPathSum(root, target)
+  const valueOf = id => (id === null || id === undefined ? null : run.nodes[id].value);
+  // Each reason is built from this frame's own values (node value, route total, remaining target).
   const WHY = {
-    init: "The search starts at the root, carrying the whole target as the goal.",
-    visit: "Each visited node adds its value to the route total, so the running sum grows along the path.",
-    found: "A leaf whose route total equals the target completes a valid root-to-leaf path.",
-    reject: "A leaf whose route total differs from the target is not a solution, so the search backtracks.",
-    descend: "An internal node is not a leaf, so the path must continue into its children before deciding.",
-    backtrack: "Both children of this node have been explored, so the search returns to the parent.",
-    done: "The search has finished, and its result states whether some root-to-leaf route reaches the target.",
+    init: `We do this step and repeat it for each child until a leaf matches the target or every branch is tried. Start at the root ${run.nodes.length ? valueOf(0) : "(empty)"} with target ${target}.`,
+    visit: frame => `Node ${valueOf(frame.nodeId)} joins the route, so the route total becomes ${frame.sum}. The remaining target is ${target - frame.sum}.`,
+    found: frame => `Leaf ${valueOf(frame.nodeId)} closes a route with total ${frame.sum}, which equals ${target}. The loop stops here because the answer is known, so the unexplored siblings are never visited.`,
+    reject: frame => `Leaf ${valueOf(frame.nodeId)} closes a route with total ${frame.sum}, which is not ${target}. This leaf fails, so the search backtracks.`,
+    descend: frame => frame.sum === target
+      ? `Node ${valueOf(frame.nodeId)} brings the total to ${frame.sum}, which equals ${target}, but it is not a leaf. The route must continue to a leaf before it counts.`
+      : `Node ${valueOf(frame.nodeId)} is not a leaf, so the route total ${frame.sum} is carried into its children with ${target - frame.sum} still to reach. Negative values can change the total later, so nothing is pruned.`,
+    backtrack: frame => frame.nodeId === null
+      ? `Every branch from the root ${valueOf(frame.fromId)} has been tried without a match. The search backtracks out of the root.`
+      : `Every branch under ${valueOf(frame.fromId)} has been tried without a match. The search backtracks to parent ${valueOf(frame.nodeId)} to try its other child.`,
+    done: frame => frame.result
+      ? `A route totals ${target}, so the search returns True and stops.`
+      : `Every branch from the root has been tried and no leaf total equals ${target}, so the search returns False.`,
+  };
+  const whyFor = frame => {
+    const reason = WHY[frame.phase];
+    return typeof reason === "function" ? reason(frame) : reason;
   };
   // Two values per comparison frame: the route total against the target sum.
   const compareFor = frame => {
-    if (frame.phase === "found" || frame.phase === "reject" || frame.phase === "descend") {
+    if (frame.phase === "found" || frame.phase === "reject") {
       return { left: { label: "Route total", value: frame.sum }, right: { label: "Target", value: run.target }, op: frame.sum === run.target ? "=" : "≠", verdict: frame.sum === run.target ? "The totals match." : "The totals differ." };
     }
     return null;
   };
   const frames = run.frames.map((frame, index) => ({
     ...frame,
-    why: WHY[frame.phase],
+    why: whyFor(frame),
     compare: compareFor(frame),
     index,
     legacyLine: frame.activeLine,

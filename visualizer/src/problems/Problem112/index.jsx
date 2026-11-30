@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import authoredExamples from "../../config/examples/path-sum.js";
 import PathSumStory from "./PathSumStory";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -23,6 +23,7 @@ const definition = {
   url: "https://leetcode.com/problems/path-sum/",
   complexity: "O(n) time and O(h) recursion depth for n nodes. The visualization accepts up to 15 entries.",
   question: "Decide whether a root-to-leaf path in a binary tree has a given sum.",
+  intuition: "We do this step and repeat it for each child until a leaf matches the target or every branch is tried.",
   approaches: [
     { name: "DFS subtracting along the path", intuition: "Subtract each node's value from the target as you go down; a leaf with zero remaining succeeds.", time: "O(n)", space: "O(h)" },
   ],
@@ -31,7 +32,7 @@ const definition = {
 
 export default function PathSumWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <PathSumStory run={run} stepIndex={step.index} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}
