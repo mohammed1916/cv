@@ -375,13 +375,13 @@ const whyFor = frame => {
   const cand = compare ? compare.right.value : null
   const prev = compare ? compare.left.value : null
   switch (phase) {
-    case 'init': return `Before any day: b1 = ${fmt(b1)}, s1 = ${s1}, b2 = ${fmt(b2)}, s2 = ${s2}.`
+    case 'init': return `We do this step and repeat it until every price has been checked. Before any day: b1 = ${fmt(b1)}, s1 = ${s1}, b2 = ${fmt(b2)}, s2 = ${s2}.`
     case 'iterate': return `Day ${d} at price ${p} is next; its four updates use the states from the day before.`
     case 'buy1': return `Day ${d}: buying at ${p} gives candidate ${cand}, which ${verb} the old first buy ${prev}.`
     case 'sell1': return `Day ${d}: selling at ${p} after first buy ${fmt(b1)} gives ${cand}, which ${verb} the old first profit ${prev}.`
     case 'buy2': return `Day ${d}: the first profit ${s1} less price ${p} gives ${cand}, which ${verb} the old second buy ${prev}.`
     case 'sell2': return `Day ${d}: selling at ${p} after second buy ${fmt(b2)} gives ${cand}, which ${verb} the old total ${prev}.`
-    case 'done': return `All days are processed; the final profit with at most two trades is ${s2}.`
+    case 'done': return `The loop stops here because no prices are left to read; the best profit with at most two trades is ${s2}.`
     default: return ''
   }
 }

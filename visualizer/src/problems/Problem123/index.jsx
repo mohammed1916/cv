@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import StockStory3 from "./StockStory3";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -31,7 +31,7 @@ const definition = {
 
 export default function BestTimeBuySellStockIIIVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <StockStory3 story={run} step={step} />
