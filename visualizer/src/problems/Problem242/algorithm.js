@@ -32,31 +32,66 @@ export function buildTrace({ s, t }) {
   })
 
   if (s.length !== t.length) {
-    snap('check_len', 2, `len(s)=${s.length}, len(t)=${t.length}. Different lengths, so return false.`, { result: false })
-    snap('done', 2, 'Lengths differ. Return false.', { result: false })
+    const lengthCompare = { left: { label: 'len(s)', value: s.length }, right: { label: 'len(t)', value: t.length }, op: '≠', verdict: 'Different, so the answer is false.' }
+    snap('check_len', 2, `len(s)=${s.length}, len(t)=${t.length}. Different lengths, so return false.`, {
+      result: false,
+      why: `Anagrams use each letter the same number of times, so the lengths must match. Here len(s)=${s.length} and len(t)=${t.length}, so no rearrangement can work.`,
+      compare: lengthCompare,
+    })
+    snap('done', 2, 'Lengths differ. Return false.', {
+      result: false,
+      why: 'The function stops here because the lengths differ. Counting the letters is not needed.',
+      compare: null,
+    })
     return { input: { s, t }, result: false, frames }
   }
-  snap('check_len', 2, `len(s)=len(t)=${s.length}. Continue to count letters.`)
-  snap('init', 3, 'Start with an empty count map.')
+  snap('check_len', 2, `len(s)=len(t)=${s.length}. Continue to count letters.`, {
+    why: `Lengths match at ${s.length}, so the letters could still be the same. Counting is needed.`,
+    compare: { left: { label: 'len(s)', value: s.length }, right: { label: 'len(t)', value: t.length }, op: '=', verdict: 'Equal, so keep checking the letters.' },
+  })
+  snap('init', 3, 'Start with an empty count map.', {
+    why: 'Counts start empty. A letter not yet in the map counts as zero.',
+    compare: null,
+  })
 
   for (let i = 0; i < s.length; i++) {
     const c = s[i]
     count[c] = (count[c] ?? 0) + 1
-    snap('incr', 4, `s[${i}]='${c}': count['${c}'] becomes ${count[c]}.`, { idx: i, which: 's', letter: c })
+    snap('incr', 4, `s[${i}]='${c}': count['${c}'] becomes ${count[c]}.`, {
+      idx: i, which: 's', letter: c,
+      why: `Each letter of s adds one. '${c}' at index ${i} moves its count from ${count[c] - 1} to ${count[c]}.`,
+      compare: null,
+    })
   }
 
   for (let i = 0; i < t.length; i++) {
     const c = t[i]
     count[c] = (count[c] ?? 0) - 1
     if (count[c] < 0) {
-      snap('mismatch', 7, `t[${i}]='${c}': count['${c}'] becomes ${count[c]}, which is below 0. Return false.`, { idx: i, which: 't', letter: c, result: false })
-      snap('done', 7, 'Return false.', { idx: i, which: 't', letter: c, result: false })
+      snap('mismatch', 7, `t[${i}]='${c}': count['${c}'] becomes ${count[c]}, which is below 0. Return false.`, {
+        idx: i, which: 't', letter: c, result: false,
+        why: `The loop stops here because count['${c}'] went below zero: t has more '${c}' than s, so no rearrangement can match.`,
+        compare: { left: { label: `count['${c}']`, value: count[c] }, right: { label: 'Zero', value: 0 }, op: '<', verdict: 'Negative, so the strings are not anagrams.' },
+      })
+      snap('done', 7, 'Return false.', {
+        idx: i, which: 't', letter: c, result: false,
+        why: 'The function returns false now. The loop stops early, so the rest of t is not read.',
+        compare: null,
+      })
       return { input: { s, t }, result: false, frames }
     }
-    snap('decr', 6, `t[${i}]='${c}': count['${c}'] becomes ${count[c]}.`, { idx: i, which: 't', letter: c })
+    snap('decr', 6, `t[${i}]='${c}': count['${c}'] becomes ${count[c]}.`, {
+      idx: i, which: 't', letter: c,
+      why: `Each letter of t takes one away. '${c}' at index ${i} moves its count to ${count[c]}, which is still zero or more.`,
+      compare: { left: { label: `count['${c}']`, value: count[c] }, right: { label: 'Zero', value: 0 }, op: '>=', verdict: 'Not negative, so keep going.' },
+    })
   }
 
-  snap('done', 8, 'Every count is zero, so s and t are anagrams. Return true.', { result: true })
+  snap('done', 8, 'Every count is zero, so s and t are anagrams. Return true.', {
+    result: true,
+    why: 'The loop stops here because every letter of t has been matched. Every count is zero, so s and t are anagrams.',
+    compare: null,
+  })
   return { input: { s, t }, result: true, frames }
 }
 
