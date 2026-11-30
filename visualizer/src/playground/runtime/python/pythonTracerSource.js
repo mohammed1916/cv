@@ -473,7 +473,19 @@ from collections import Counter, defaultdict, deque
 from heapq import heapify, heappop, heappush, heapreplace, nlargest, nsmallest
 from bisect import bisect_left, bisect_right, insort
 from math import inf
-from itertools import accumulate, chain, combinations, groupby, islice, pairwise, permutations, product, zip_longest
+from itertools import accumulate, chain, combinations, groupby, islice, permutations, product, zip_longest
+try:
+    from itertools import pairwise
+except ImportError:
+    def pairwise(iterable):
+        iterator = iter(iterable)
+        try:
+            previous = next(iterator)
+        except StopIteration:
+            return
+        for current in iterator:
+            yield previous, current
+            previous = current
 from functools import cache, lru_cache, reduce
 """
     exec(conveniences, namespace, namespace)
