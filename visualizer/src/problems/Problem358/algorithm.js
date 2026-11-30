@@ -25,6 +25,23 @@ export function parseInput(text) {
 
 const byPriority = (a, b) => b.count - a.count || (a.ch < b.ch ? -1 : a.ch > b.ch ? 1 : 0)
 
+// Narration: each frame's `why` is built from that frame's own values. The first frame opens with the idea line.
+const WHY = {
+  init: f => `We do this step and repeat it until every position is filled or we get stuck. ${f.k <= 1
+    ? `With k = ${f.k} any order already keeps equal letters far enough apart, so the check passes at once.`
+    : 'First we count each letter, because the most frequent letter decides whether the spacing can work at all.'}`,
+  impossible: f => `The most frequent letter appears ${f.freq[0].count} times, so it needs (${f.freq[0].count} − 1) × ${f.k} + 1 slots. That is more than the ${f.freq.reduce((t, e) => t + e.count, 0)} letters, so the loop stops and returns "".`,
+  ready: f => `Every letter starts in the pool. The largest count is ${f.freq[0].count}, and the pool is kept sorted so the most frequent letter is placed first.`,
+  cooldown_ready: f => `A letter's spacing wait ends at position ${f.result.length}, so it rejoins the pool. The pool is re-sorted by count, so the most frequent letter is picked next.`,
+  placement: f => `Place '${f.placed}' because it has the most copies among the available letters. It goes at position ${f.result.length - 1}.`,
+  cooldown_set: f => `'${f.placed}' still has copies, so it cannot return until position ${f.result.length + f.k - 1}. The spacing k = ${f.k} requires that gap.`,
+  fill_gap: f => `The loop stops here because nothing is available at position ${f.result.length}, yet copies still wait. Spacing cannot be kept, so the answer is "".`,
+  done: f => f.k <= 1
+    ? `Nothing needs reordering when k = ${f.k}, so the answer is "${f.result}".`
+    : `The loop stops here because nothing is left in the pool or the wait queue. The rearranged string is "${f.result}".`,
+}
+const explain = frame => ({ ...frame, why: (WHY[frame.phase] ?? (() => frame.message))(frame) })
+
 export function buildTrace({ s, k }) {
   const frames = []
   const freq = new Map()
@@ -33,16 +50,18 @@ export function buildTrace({ s, k }) {
   let result = ''
   let available = []
   let waiting = []
-  const push = fields => frames.push({
+  const push = fields => frames.push(explain({
     result,
+    k,
     freq: frequencies.map(entry => ({ ...entry })),
     available: available.map(item => ({ ...item })),
     waiting: waiting.map(item => ({ ...item })),
     ...fields,
-  })
+  }))
 
   if (k <= 1) {
-    push({ phase: 'init', activeLine: 2, message: `k = ${k}: any order satisfies the spacing, so return s.` })
+    push({ phase: 'init', activeLine: 2, message: `k = ${k}: any order satisfies the spacing, so return s.`,
+      compare: { left: { label: 'k', value: k }, right: { label: 'Limit', value: 1 }, op: '<=', verdict: 'Spacing is trivially met, so s is returned.' } })
     result = s
     push({ phase: 'done', activeLine: 12, message: `Done: "${result}".` })
     return { input: { s, k }, result, frames }
@@ -53,6 +72,7 @@ export function buildTrace({ s, k }) {
   const needed = (maxFreq - 1) * k + 1
   if (needed > s.length) {
     push({ phase: 'impossible', activeLine: 4,
+      compare: { left: { label: 'Needed length', value: needed }, right: { label: 'Length of s', value: s.length }, op: '>', verdict: 'Too long for the spacing, so no arrangement exists.' },
       message: `(${maxFreq} − 1) × ${k} + 1 = ${needed} > ${s.length}: no arrangement, return "".` })
     return { input: { s, k }, result: '', frames }
   }
@@ -65,6 +85,7 @@ export function buildTrace({ s, k }) {
       available.push({ ch: item.ch, count: item.count })
       available.sort(byPriority)
       push({ phase: 'cooldown_ready', activeLine: 8,
+        compare: { left: { label: 'Ready at', value: item.readyAt }, right: { label: 'Position', value: result.length }, op: '<=', verdict: 'The wait is over, so the letter is available again.' },
         message: `'${item.ch}' finished its wait at position ${result.length}; it is available again.` })
     }
     if (available.length === 0) {
