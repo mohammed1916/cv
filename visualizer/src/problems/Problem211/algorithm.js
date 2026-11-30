@@ -70,21 +70,21 @@ export function buildTrace(ops) {
 
   function addWord(word) {
     let node = 0
-    snapshot('start', 4, `addWord("${word}"): begin at the root.`, { nodeId: 0, path: [0] })
+    snapshot('start', 4, `addWord("${word}"): begin at the root.`, { nodeId: 0, path: [0], why: `Begin "${word}" at the root, the empty node that every stored word shares.` })
     for (let i = 0; i < word.length; i++) {
       const char = word[i]
-      snapshot('walk', 5, `Letter ${i + 1} of ${word.length} is "${char}". Look for its child.`, { idx: i, nodeId: node, path: pathTo(node) })
+      snapshot('walk', 5, `Letter ${i + 1} of ${word.length} is "${char}". Look for its child.`, { idx: i, nodeId: node, path: pathTo(node), why: `Letter ${i + 1} of "${word}" is "${char}". Before moving on, we need the child of node ${node} for this letter.` })
       if (!Object.hasOwn(nodes[node].children, char)) {
         const id = nodes.length
         nodes.push({ id, char, parent: node, depth: nodes[node].depth + 1, isWord: false, children: {} })
         nodes[node].children[char] = id
-        snapshot('create', 6, `No child "${char}" yet, so create node ${id}.`, { idx: i, nodeId: node, created: id, path: pathTo(node) })
+        snapshot('create', 6, `No child "${char}" yet, so create node ${id}.`, { idx: i, nodeId: node, created: id, path: pathTo(node), why: `Node ${node} has no "${char}" child, so this letter is new to the trie. Creating node ${id} lets later words reuse it.` })
       }
       node = nodes[node].children[char]
-      snapshot('step', 7, `Move to the "${char}" child.`, { idx: i, nodeId: node, path: pathTo(node) })
+      snapshot('step', 7, `Move to the "${char}" child.`, { idx: i, nodeId: node, path: pathTo(node), why: `The "${char}" child is node ${node}. The next letter continues from it.` })
     }
     nodes[node].isWord = true
-    snapshot('mark', 8, `Mark node ${node} as the end of "${word}".`, { idx: word.length - 1, nodeId: node, path: pathTo(node) })
+    snapshot('mark', 8, `Mark node ${node} as the end of "${word}".`, { idx: word.length - 1, nodeId: node, path: pathTo(node), why: `All ${word.length} letters of "${word}" are on the path, so node ${node} is where the word ends. The mark lets a search stop here.` })
   }
 
   function search(word) {
@@ -94,42 +94,42 @@ export function buildTrace(ops) {
       const at = { idx, nodeId, path: [...stack] }
       snapshot('enter', 11, idx === word.length
         ? `dfs(${idx}, node ${nodeId}): every pattern letter is consumed.`
-        : `dfs(${idx}, node ${nodeId}): next pattern character is "${word[idx]}".`, at)
+        : `dfs(${idx}, node ${nodeId}): next pattern character is "${word[idx]}".`, { ...at, why: `dfs(${idx}, node ${nodeId}) checks whether all ${word.length} pattern letters are used. ${idx === word.length ? 'They are, so the trie path decides the answer.' : `Not yet, so the letter at index ${idx} is next.`}`, compare: { left: { label: 'Pattern index', value: idx }, right: { label: 'Pattern length', value: word.length }, op: idx === word.length ? '=' : '<', verdict: idx === word.length ? 'All letters are used, so check for a word end.' : 'Letters remain, so read the next one.' } })
 
       let answer = false
       if (idx === word.length) {
         answer = nodes[nodeId].isWord
         snapshot('leaf', 12, answer
           ? `Node ${nodeId} ends a stored word, so return true.`
-          : `Node ${nodeId} is not a word end, so return false.`, { ...at, result: answer })
+          : `Node ${nodeId} is not a word end, so return false.`, { ...at, result: answer, why: answer ? `Node ${nodeId} is a word end, so the pattern matches a stored word.` : `Node ${nodeId} is not a word end, so the pattern matches only a prefix and this branch is false.` })
       } else if (word[idx] === '.') {
-        snapshot('wildcard', 14, `"." at index ${idx} can match any child of node ${nodeId}.`, at)
+        snapshot('wildcard', 14, `"." at index ${idx} can match any child of node ${nodeId}.`, { ...at, why: `The pattern letter at index ${idx} is "." which can stand for any letter, so every child of node ${nodeId} is a candidate.`, compare: { left: { label: 'Pattern letter', value: '.' }, right: { label: 'Wildcard', value: '.' }, op: '=', verdict: 'It is a wildcard, so try each child.' } })
         for (const char of Object.keys(nodes[nodeId].children).sort()) {
           const childId = nodes[nodeId].children[char]
-          snapshot('try', 16, `Try child "${char}" (node ${childId}) for the rest of the pattern.`, { ...at, nodeNext: childId, nodeChar: char })
+          snapshot('try', 16, `Try child "${char}" (node ${childId}) for the rest of the pattern.`, { ...at, nodeNext: childId, nodeChar: char, why: `Child "${char}" is one candidate for the "." at index ${idx}. Its subtree must match the rest of the pattern.` })
           if (dfs(idx + 1, childId)) {
             answer = true
-            snapshot('found', 16, `Child "${char}" matched the rest, so return true.`, { ...at, result: true })
+            snapshot('found', 16, `Child "${char}" matched the rest, so return true.`, { ...at, result: true, why: `The loop stops here because child "${char}" already gives true for the rest of the pattern, and one match is enough.` })
             break
           }
         }
-        if (!answer) snapshot('miss', 17, `No child of node ${nodeId} works at index ${idx}, so return false.`, at)
+        if (!answer) snapshot('miss', 17, `No child of node ${nodeId} works at index ${idx}, so return false.`, { ...at, why: `The loop stops here because no child of node ${nodeId} led to a match at index ${idx}, so this call returns false.` })
       } else if (Object.hasOwn(nodes[nodeId].children, word[idx])) {
         const char = word[idx]
-        snapshot('match', 18, `Child "${char}" exists, so follow only that branch.`, { ...at, nodeNext: nodes[nodeId].children[char], nodeChar: char })
+        snapshot('match', 18, `Child "${char}" exists, so follow only that branch.`, { ...at, nodeNext: nodes[nodeId].children[char], nodeChar: char, why: `"${char}" is a fixed letter, so only the "${char}" child of node ${nodeId} can match. Other children are ignored.` })
         answer = dfs(idx + 1, nodes[nodeId].children[char])
       } else {
-        snapshot('miss', 19, `No child "${word[idx]}" at node ${nodeId}, so return false.`, at)
+        snapshot('miss', 19, `No child "${word[idx]}" at node ${nodeId}, so return false.`, { ...at, why: `Node ${nodeId} has no "${word[idx]}" child, so no stored word can match this pattern here. The branch stops and returns false.` })
       }
 
       stack.pop()
       return answer
     }
 
-    snapshot('search', 10, `search("${word}"): call dfs(0, root).`, { idx: 0, nodeId: 0, path: [0] })
+    snapshot('search', 10, `search("${word}"): call dfs(0, root).`, { idx: 0, nodeId: 0, path: [0], why: `Search "${word}" starts the recursive dfs at pattern index 0 and the root. Each call reads one more pattern letter.` })
     const answer = dfs(0, 0)
     answers.push(answer)
-    snapshot('done', 10, answer ? `search("${word}") returns true.` : `search("${word}") returns false.`, { idx: null, nodeId: 0, path: [0], result: answer })
+    snapshot('done', 10, answer ? `search("${word}") returns true.` : `search("${word}") returns false.`, { idx: null, nodeId: 0, path: [0], result: answer, why: `The search stops here: the answer for "${word}" is ${answer}.` })
     return answer
   }
 
@@ -140,6 +140,7 @@ export function buildTrace(ops) {
     else search(operation.word)
   })
 
+  if (frames[0]) frames[0].why = `We do this step and repeat it until every letter of the current word or pattern has been read. ${frames[0].why}`
   return { input: ops.map(operation => ({ ...operation })), result: [...answers], frames }
 }
 
