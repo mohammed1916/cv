@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import SingleNumberStory from "./SingleNumberStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -20,6 +20,7 @@ const definition = {
   url: "https://leetcode.com/problems/single-number/",
   complexity: "O(n) time and O(1) space for n numbers. The visualization caps the input at 3001 values.",
   question: "Find the one number that appears once while every other number appears twice.",
+  intuition: "XOR a value with itself gives 0, and XOR with 0 changes nothing. Folding every number into one running XOR cancels each pair and leaves the lone value.",
   approaches: [
     { name: "XOR all values", intuition: "Equal values cancel in pairs, so XOR leaves the single value.", time: "O(n)", space: "O(1)" },
     { name: "Hash count", intuition: "Count each value and return the one with count one.", time: "O(n)", space: "O(n)" },
@@ -29,7 +30,7 @@ const definition = {
 
 export default function SingleNumberVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <SingleNumberStory story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />

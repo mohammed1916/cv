@@ -247,7 +247,7 @@ export function buildSingleNumberStory(input) {
   // Frame 0: Init result = 0 (Line 2)
   frames.push({
     activeLine: 2,
-    phase: "init", why: "Starting at zero gives XOR an identity value to combine with the first number.",
+    phase: "init", why: "We start the result at 0 because x ^ 0 = x, so the first number passes through unchanged.",
     currentIndex: -1,
     currentNum: null,
     prevResult: 0,
@@ -275,7 +275,10 @@ export function buildSingleNumberStory(input) {
     // Frame: Loop iteration header (Line 3)
     frames.push({
       activeLine: 3,
-      phase: "loop", why: "Each number is checked against the running result to see whether it pairs with an earlier one.", compare: { left: { label: "Earlier copies", value: isAlreadySeen ? 1 : 0 }, right: { label: "Copies allowed", value: 0 }, op: isAlreadySeen ? ">" : "=", verdict: isAlreadySeen ? "This value has a partner, so the pair cancels." : "No partner yet, so the value waits." },
+      phase: "loop", why: isAlreadySeen
+        ? `nums[${i}] = ${num} has already been seen at index ${seenIndices.get(num)}, so this copy is the partner that cancels it.`
+        : `nums[${i}] = ${num} has no earlier copy still waiting, so it is stored in the result until its partner arrives.`,
+      compare: { left: { label: `Earlier copies of ${num}`, value: isAlreadySeen ? 1 : 0 }, right: { label: "Unpaired copies allowed", value: 0 }, op: isAlreadySeen ? ">" : "=", verdict: isAlreadySeen ? "This value has a partner, so the pair cancels." : "No partner yet, so the value waits." },
       currentIndex: i,
       currentNum: num,
       prevResult: oldResult,
@@ -342,7 +345,9 @@ export function buildSingleNumberStory(input) {
 
     frames.push({
       activeLine: 4,
-      phase: "xor", why: "XOR of equal bits gives zero, so matching pairs cancel out of the result.",
+      phase: "xor", why: activePair
+        ? `${oldResult} ^ ${num} clears every bit the two copies of ${num} share, so the result becomes ${newResult}.`
+        : `${oldResult} ^ ${num} keeps the bits of ${oldResult} and sets the bits of ${num} that were not set, giving ${newResult}.`,
       currentIndex: i,
       currentNum: num,
       prevResult: oldResult,
@@ -369,7 +374,7 @@ export function buildSingleNumberStory(input) {
   // Frame: Done (Line 5)
   frames.push({
     activeLine: 5,
-    phase: "done", why: "After every pair cancels, only the value without a partner remains.",
+    phase: "done", why: `Every pair has cancelled to 0, so the only value left in the result is ${currentResult}, the one number with no partner.`,
     currentIndex: -1,
     currentNum: null,
     prevResult: currentResult,
