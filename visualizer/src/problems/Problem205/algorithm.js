@@ -38,6 +38,8 @@ export function buildTrace({ s, t }) {
     phase,
     activeLine,
     message,
+    why: extra.why ?? null,
+    compare: extra.compare ?? null,
     s,
     t,
     k: extra.k ?? null,
@@ -53,48 +55,55 @@ export function buildTrace({ s, t }) {
     return { input: { s, t }, result, frames }
   }
 
-  snap('init', 1, `Check whether "${s}" and "${t}" are isomorphic.`)
+  const LOOP_WHY = 'We do this step and repeat it for every position, until either a position contradicts an earlier pair or every position has been checked in both directions.'
+  snap('init', 1, `Check whether "${s}" and "${t}" are isomorphic.`, { why: LOOP_WHY })
   if (s.length !== t.length) {
-    snap('length', 2, `Lengths ${s.length} and ${t.length} differ, so the answer is false.`)
-    return finish(false, 2, 'Not isomorphic: the lengths differ.')
+    const compare = { left: { label: 'Length of s', value: s.length }, right: { label: 'Length of t', value: t.length }, op: '!=', verdict: 'Different lengths, so the answer is false.' }
+    snap('length', 2, `Lengths ${s.length} and ${t.length} differ, so the answer is false.`, { compare, why: 'Replacing one letter with one letter never changes the length, so unequal lengths cannot be isomorphic.' })
+    return finish(false, 2, 'Not isomorphic: the lengths differ.', { why: 'The check stops here because the lengths differ. No one-to-one replacement can turn a string into one of a different length.' })
   }
-  snap('length', 2, `Lengths match (${s.length}), so compare every position.`)
-  snap('setup', 3, 'Start with an empty map from s to t.')
-  snap('setup', 4, 'Start with an empty map from t to s.')
+  snap('length', 2, `Lengths match (${s.length}), so compare every position.`, {
+    compare: { left: { label: 'Length of s', value: s.length }, right: { label: 'Length of t', value: t.length }, op: '=', verdict: 'Equal, so the position-by-position check can start.' },
+    why: `Both strings have ${s.length} characters, so every position in s has a partner position in t.`,
+  })
+  snap('setup', 3, 'Start with an empty map from s to t.', { why: 'The s-to-t map records which letter of t each letter of s must become. It starts empty, so nothing is fixed yet.' })
+  snap('setup', 4, 'Start with an empty map from t to s.', { why: 'The t-to-s map records the reverse direction. Checking both maps catches a letter of s that would need two different targets, and a letter of t that would need two different sources.' })
 
   for (let k = 0; k < s.length; k++) {
     const a = s[k]
     const b = t[k]
-    snap('pair', 6, `Position ${k}: "${a}" in s pairs with "${b}" in t.`, { k, a, b })
+    snap('pair', 6, `Position ${k}: "${a}" in s pairs with "${b}" in t.`, { k, a, b, why: `Position ${k} pairs "${a}" from s with "${b}" from t. Both directions must agree for this pair.` })
 
     if (sToT.has(a)) {
       const expected = sToT.get(a)
-      snap('check', 7, `"${a}" is already mapped to "${expected}".`, { k, a, b, expected })
+      const compare = { left: { label: `Earlier target of "${a}"`, value: expected }, right: { label: `Target here`, value: b }, op: expected === b ? '=' : '!=', verdict: expected === b ? 'Same target, so this position agrees.' : 'Different target, so the answer is false.' }
+      snap('check', 7, `"${a}" is already mapped to "${expected}".`, { k, a, b, expected, compare, why: `"${a}" was mapped earlier, so this position must reuse that same target. The earlier target is "${expected}".` })
       if (expected !== b) {
-        snap('conflict', 8, `"${a}" must map to "${expected}", but this position has "${b}".`, { k, a, b, expected })
-        return finish(false, 8, `Not isomorphic at position ${k}.`, { k, a, b, expected })
+        snap('conflict', 8, `"${a}" must map to "${expected}", but this position has "${b}".`, { k, a, b, expected, compare, why: `The loop stops here because "${a}" must map to "${expected}", but position ${k} has "${b}". One letter cannot have two targets.` })
+        return finish(false, 8, `Not isomorphic at position ${k}.`, { k, a, b, expected, why: `The loop stops here at position ${k} because "${a}" would need two different targets.` })
       }
-      snap('check', 8, `Consistent: "${a}" still maps to "${b}".`, { k, a, b, expected })
+      snap('check', 8, `Consistent: "${a}" still maps to "${b}".`, { k, a, b, expected, compare, why: `The earlier mapping still agrees with position ${k}, so nothing changes in the s-to-t map.` })
     } else {
       sToT.set(a, b)
-      snap('bind', 9, `Map "${a}" to "${b}".`, { k, a, b })
+      snap('bind', 9, `Map "${a}" to "${b}".`, { k, a, b, why: `"${a}" has no target yet, so the new pair "${a}" to "${b}" is recorded in the s-to-t map.` })
     }
 
     if (tToS.has(b)) {
       const expected = tToS.get(b)
-      snap('reverse', 10, `"${b}" is already mapped back to "${expected}".`, { k, a, b, expected })
+      const compare = { left: { label: `Earlier source of "${b}"`, value: expected }, right: { label: `Source here`, value: a }, op: expected === a ? '=' : '!=', verdict: expected === a ? 'Same source, so this position agrees.' : 'Different source, so the answer is false.' }
+      snap('reverse', 10, `"${b}" is already mapped back to "${expected}".`, { k, a, b, expected, compare, why: `"${b}" was already reached from "${expected}", so this position must come from that same letter.` })
       if (expected !== a) {
-        snap('conflict', 11, `"${b}" must come from "${expected}", but this position has "${a}".`, { k, a, b, expected })
-        return finish(false, 11, `Not isomorphic at position ${k}.`, { k, a, b, expected })
+        snap('conflict', 11, `"${b}" must come from "${expected}", but this position has "${a}".`, { k, a, b, expected, compare, why: `The loop stops here because "${b}" must come from "${expected}", but position ${k} has "${a}". Two source letters would break one-to-one.` })
+        return finish(false, 11, `Not isomorphic at position ${k}.`, { k, a, b, expected, why: `The loop stops here at position ${k} because "${b}" would need two different sources.` })
       }
-      snap('reverse', 11, `Consistent: "${b}" still comes from "${a}".`, { k, a, b, expected })
+      snap('reverse', 11, `Consistent: "${b}" still comes from "${a}".`, { k, a, b, expected, compare, why: `The earlier source still agrees with position ${k}, so the t-to-s map is unchanged.` })
     } else {
       tToS.set(b, a)
-      snap('bind', 12, `Map "${b}" back to "${a}".`, { k, a, b })
+      snap('bind', 12, `Map "${b}" back to "${a}".`, { k, a, b, why: `"${b}" has no source yet, so the new pair "${b}" back to "${a}" is recorded in the t-to-s map.` })
     }
   }
 
-  return finish(true, 13, 'Every position is consistent in both directions. Isomorphic.')
+  return finish(true, 13, 'Every position is consistent in both directions. Isomorphic.', { why: `The loop stops here because every position from 0 to ${s.length - 1} has been checked and no pair conflicted in either direction.` })
 }
 
 export const code = [
