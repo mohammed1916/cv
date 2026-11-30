@@ -30,12 +30,14 @@ function lineOf(lines, key) {
   if (index < 0) throw new Error(`Missing line: ${key}`)
   return index + 1
 }
-const frame = (phase, pseudoKey, pyKey, message, snapshot) => ({
+const frame = (phase, pseudoKey, pyKey, message, snapshot, why, compare = null) => ({
   phase,
   activeLine: lineOf(PSEUDO, pseudoKey),
   pythonLine: lineOf(PY_LINES, pyKey),
   message,
   snapshot,
+  why,
+  compare,
 })
 
 export const phases = [
@@ -69,22 +71,22 @@ export function buildTrace({ k }) {
   const frames = []
   const seen = []
   let remainder = 0
-  frames.push(frame('start', 'remainder = 0', 'remainder = 0', `Start with remainder 0 for k = ${k}.`, { k, remainder, length: 0, seen: [] }))
+  frames.push(frame('start', 'remainder = 0', 'remainder = 0', `Start with remainder 0 for k = ${k}.`, { k, remainder, length: 0, seen: [] }, 'Every search begins with an empty remainder before any digit is added.'))
   for (let length = 1; ; length++) {
     remainder = (remainder * 10 + 1) % k
     frames.push(frame('inspect', 'remainder = (remainder', 'remainder = (remainder',
-      `Append a one: length ${length} leaves remainder ${remainder}.`, { k, remainder, length, seen: [...seen] }))
+      `Append a one: length ${length} leaves remainder ${remainder}.`, { k, remainder, length, seen: [...seen] }, 'Each new one digit multiplies the old remainder by ten and adds one, then keeps only the remainder.'))
     if (remainder === 0) {
-      frames.push(frame('done', 'return length', 'return length', `Remainder 0 at length ${length}, so the answer is ${length}.`, { k, remainder, length, seen: [...seen], result: length }))
+      frames.push(frame('done', 'return length', 'return length', `Remainder 0 at length ${length}, so the answer is ${length}.`, { k, remainder, length, seen: [...seen], result: length }, 'A zero remainder means this all-ones number is a multiple of k.', { left: { label: 'Remainder', value: remainder }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Divisible, so this length is the answer.' }))
       return { input: { k }, result: length, frames }
     }
     if (seen.includes(remainder)) {
-      frames.push(frame('update', 'is in seen', 'in seen', `Remainder ${remainder} repeated, so the cycle never reaches 0.`, { k, remainder, length, seen: [...seen] }))
-      frames.push(frame('done', 'return -1', 'return -1', 'No all-ones number is divisible by k.', { k, remainder, length, seen: [...seen], result: -1 }))
+      frames.push(frame('update', 'is in seen', 'in seen', `Remainder ${remainder} repeated, so the cycle never reaches 0.`, { k, remainder, length, seen: [...seen] }, 'A remainder seen before means the digits will cycle without ever reaching zero.', { left: { label: 'Times this remainder was seen', value: 1 }, right: { label: 'Allowed repeats', value: 0 }, op: '>', verdict: 'Repeat found, so the search stops with -1.' }))
+      frames.push(frame('done', 'return -1', 'return -1', 'No all-ones number is divisible by k.', { k, remainder, length, seen: [...seen], result: -1 }, 'With no zero before a repeat, no all-ones number can be divisible by k.'))
       return { input: { k }, result: -1, frames }
     }
     seen.push(remainder)
     frames.push(frame('update', 'add remainder to seen', 'seen.add(remainder)',
-      `Remember remainder ${remainder} and continue.`, { k, remainder, length, seen: [...seen] }))
+      `Remember remainder ${remainder} and continue.`, { k, remainder, length, seen: [...seen] }, 'A fresh remainder is stored so a later repeat can be detected.', { left: { label: 'Times this remainder was seen', value: 0 }, right: { label: 'Allowed repeats', value: 0 }, op: '=', verdict: 'New remainder, so it is remembered.' }))
   }
 }

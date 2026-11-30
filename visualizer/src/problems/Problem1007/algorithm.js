@@ -14,31 +14,31 @@ export function buildTrace({ tops, bottoms }) {
   const frames = []
   let best = Infinity
   const shown = () => (best === Infinity ? null : best)
-  frames.push({ phase: 'start', activeLine: L('const candidates = [...new Set'), pythonLine: P('candidates = {'), message: `Domino 0 offers ${candidates.join(' and ')} as the only possible shared value.`, state: { target: null, index: -1, topMoves: 0, bottomMoves: 0, best: null, blocked: false, candidates } })
+  frames.push({ phase: 'start', why: 'Only the first domino can supply the shared value, so only its two faces are candidates.', compare: null, activeLine: L('const candidates = [...new Set'),pythonLine: P('candidates = {'), message: `Domino 0 offers ${candidates.join(' and ')} as the only possible shared value.`, state: { target: null, index: -1, topMoves: 0, bottomMoves: 0, best: null, blocked: false, candidates } })
 
   for (const target of candidates) {
     let topMoves = 0
     let bottomMoves = 0
     let blocked = false
-    frames.push({ phase: 'candidate', activeLine: L('for (const target of candidates)'), pythonLine: P('for target in'), message: `Try ${target} as the shared value for the whole row.`, state: { target, index: -1, topMoves, bottomMoves, best: shown(), blocked, candidates } })
+    frames.push({ phase: 'candidate', why: 'Each candidate is tested on every domino, from the top, with its own rotation counts.', compare: null, activeLine: L('for (const target of candidates)'),pythonLine: P('for target in'), message: `Try ${target} as the shared value for the whole row.`, state: { target, index: -1, topMoves, bottomMoves, best: shown(), blocked, candidates } })
     for (let i = 0; i < n; i++) {
       if (tops[i] !== target && bottoms[i] !== target) {
         blocked = true
-        frames.push({ phase: 'scan', activeLine: L('blocked = true'), pythonLine: P('blocked = True'), message: `Domino ${i} shows ${tops[i]} and ${bottoms[i]}, so ${target} cannot appear on it. This target is impossible.`, state: { target, index: i, topMoves, bottomMoves, best: shown(), blocked, candidates } })
+        frames.push({ phase: 'scan', why: 'If neither face of a domino shows the target, no rotation can make the row uniform with it.', compare: { left: { label: `Top at ${i}`, value: tops[i] }, right: { label: 'Target', value: target }, op: '!=', verdict: 'Top misses too, so this target fails.' }, activeLine: L('blocked = true'),pythonLine: P('blocked = True'), message: `Domino ${i} shows ${tops[i]} and ${bottoms[i]}, so ${target} cannot appear on it. This target is impossible.`, state: { target, index: i, topMoves, bottomMoves, best: shown(), blocked, candidates } })
         break
       }
       if (tops[i] !== target) topMoves++
       if (bottoms[i] !== target) bottomMoves++
-      frames.push({ phase: 'scan', activeLine: L('if (tops[i] !== target) topMoves++'), pythonLine: P('top_moves +='), message: `Domino ${i} contains ${target}. Top row needs ${topMoves} rotations so far; bottom row needs ${bottomMoves}.`, state: { target, index: i, topMoves, bottomMoves, best: shown(), blocked, candidates } })
+      frames.push({ phase: 'scan', why: 'Each domino that shows the target costs a rotation only on a face that does not show it.', compare: { left: { label: `Top at ${i}`, value: tops[i] }, right: { label: 'Target', value: target }, op: tops[i] === target ? '===' : '!=', verdict: tops[i] === target ? 'Top already shows it, so no top rotation.' : 'Top differs, so it needs a rotation.' }, activeLine: L('if (tops[i] !== target) topMoves++'),pythonLine: P('top_moves +='), message: `Domino ${i} contains ${target}. Top row needs ${topMoves} rotations so far; bottom row needs ${bottomMoves}.`, state: { target, index: i, topMoves, bottomMoves, best: shown(), blocked, candidates } })
     }
     if (!blocked) {
       best = Math.min(best, topMoves, bottomMoves)
-      frames.push({ phase: 'record', activeLine: L('if (!blocked) best = Math.min'), pythonLine: P('best = min'), message: `${target} works. Its cheapest side costs ${Math.min(topMoves, bottomMoves)} rotation(s); best so far is ${best}.`, state: { target, index: n - 1, topMoves, bottomMoves, best: shown(), blocked, candidates } })
+      frames.push({ phase: 'record', why: 'A valid candidate is scored by its cheaper side, since the row can be made uniform on either side.', compare: { left: { label: 'Top rotations', value: topMoves }, right: { label: 'Bottom rotations', value: bottomMoves }, op: topMoves <= bottomMoves ? '<=' : '>', verdict: topMoves <= bottomMoves ? 'Rotating the top is cheaper or equal.' : 'Rotating the bottom is cheaper.' }, activeLine: L('if (!blocked) best = Math.min'),pythonLine: P('best = min'), message: `${target} works. Its cheapest side costs ${Math.min(topMoves, bottomMoves)} rotation(s); best so far is ${best}.`, state: { target, index: n - 1, topMoves, bottomMoves, best: shown(), blocked, candidates } })
     }
   }
 
   const result = best === Infinity ? -1 : best
-  frames.push({ phase: 'done', activeLine: L('return best === Infinity'), pythonLine: P('return best'), message: `Answer: ${result}.`, state: { target: null, index: -1, topMoves: 0, bottomMoves: 0, best: result, blocked: false, candidates } })
+  frames.push({ phase: 'done', why: 'The smallest cost over all valid candidates is the answer, or -1 if none is valid.', compare: null, activeLine: L('return best === Infinity'),pythonLine: P('return best'), message: `Answer: ${result}.`, state: { target: null, index: -1, topMoves: 0, bottomMoves: 0, best: result, blocked: false, candidates } })
   return { input: { tops, bottoms }, result, frames }
 }
 
