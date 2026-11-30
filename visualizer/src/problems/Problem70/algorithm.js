@@ -24,31 +24,23 @@ export function buildTrace(n) {
   let two = 1
   known[0] = 1
   known[1] = 1
-  const WHY = {
-    init: 'Both starting steps have exactly one way to be reached, so the rolling pair starts at 1 and 1.',
-    loop: 'Every later step can only be reached from one step below or two steps below.',
-    temp: 'The old value is saved because the next line overwrites it.',
-    add: 'The new step gets the ways from one step below plus the ways from two steps below.',
-    shift: 'The saved value moves into the slot for the previous step, ready for the next round.',
-    done: 'After the loop, the newest value is the number of ways to reach the top step.',
-  }
-  const push = fields => frames.push({ why: WHY[fields.phase], compare: null, ...fields, one, two, known: [...known] })
+  const push = fields => frames.push({ why: null, compare: null, ...fields, one, two, known: [...known] })
 
-  push({ phase: 'init', k: 1, temp: null, activeLine: 3, message: 'Start with one = 1 (ways to reach step 1) and two = 1 (ways to reach step 0).' })
+  push({ phase: 'init', k: 1, temp: null, activeLine: 3, why: 'Step 0 and step 1 can each be reached in exactly one way, so the rolling pair starts at one = 1 (step 1) and two = 1 (step 0).', message: 'Start with one = 1 (ways to reach step 1) and two = 1 (ways to reach step 0).' })
 
   for (let i = 0; i < n - 1; i++) {
     const k = i + 2
-    push({ phase: 'loop', k, temp: null, activeLine: 4, message: `Compute the ways to reach step ${k}.` })
+    push({ phase: 'loop', k, temp: null, activeLine: 4, why: `Step ${k} is reached from step ${k - 1} (one step) or step ${k - 2} (two steps), so the loop must run for it.`, compare: { left: { label: 'Loop counter i', value: i }, right: { label: 'n − 1', value: n - 1 }, op: '<', verdict: 'Still below n − 1, so another step is computed.' }, message: `Compute the ways to reach step ${k}.` })
     const temp = one
-    push({ phase: 'temp', k, temp, activeLine: 5, message: `Save temp = one = ${temp}.` })
+    push({ phase: 'temp', k, temp, activeLine: 5, why: `The next line overwrites one = ${temp}, which is the ways to reach step ${k - 1}, so it is saved in temp first.`, message: `Save temp = one = ${temp}.` })
     one = temp + two
     known[k] = one
-    push({ phase: 'add', k, temp, activeLine: 6, message: `one = temp + two = ${temp} + ${two} = ${one}, the ways to reach step ${k}.` })
+    push({ phase: 'add', k, temp, activeLine: 6, why: `Step ${k} can end in a 1-step climb from step ${k - 1} (${temp} ways) or a 2-step climb from step ${k - 2} (${two} ways).`, message: `one = temp + two = ${temp} + ${two} = ${one}, the ways to reach step ${k}.` })
     two = temp
-    push({ phase: 'shift', k, temp, activeLine: 7, message: `two = temp = ${temp}, the ways to reach step ${k - 1}.` })
+    push({ phase: 'shift', k, temp, activeLine: 7, why: `Step ${k} is now done, so step ${k - 1} (${temp} ways) becomes the "two" value for the next round.`, message: `two = temp = ${temp}, the ways to reach step ${k - 1}.` })
   }
 
-  push({ phase: 'done', k: n, temp: null, activeLine: 8, message: `Loop finished. Return one = ${one}, the ways to reach step ${n}.` })
+  push({ phase: 'done', k: n, temp: null, activeLine: 8, why: `The loop has filled step ${n}, and one = ${one} is the number of ways to reach the top.`, compare: { left: { label: 'Loop counter i', value: n - 1 }, right: { label: 'n − 1', value: n - 1 }, op: '=', verdict: 'The loop has finished, so one is the answer.' }, message: `Loop finished. Return one = ${one}, the ways to reach step ${n}.` })
   return { input: n, result: one, frames }
 }
 
