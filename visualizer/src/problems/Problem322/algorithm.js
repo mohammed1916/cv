@@ -37,26 +37,31 @@ export function buildTrace({ coins, amount }) {
   const base = { coins: [...coins], amount, a: null, coinIndex: null, coin: null, before: null, candidate: null, improved: false, result: null }
   const snapshot = fields => ({ ...base, dp: [...dp], ...fields })
 
-  frames.push(snapshot({ phase: 'init', activeLine: 3, message: 'Initialize dp[0] = 0 (zero coins for amount 0). Every other entry is ∞.' }))
+  frames.push(snapshot({ phase: 'init', activeLine: 3, why: 'Amount 0 needs no coins, so dp[0] is 0. Every other amount starts as unreachable until a coin reaches it.', message: 'Initialize dp[0] = 0 (zero coins for amount 0). Every other entry is ∞.' }))
 
   for (let a = 1; a <= amount; a += 1) {
-    frames.push(snapshot({ phase: 'outer', activeLine: 4, a, message: `Compute dp[${a}], the fewest coins that make amount ${a}.` }))
+    frames.push(snapshot({ phase: 'outer', activeLine: 4, a, why: `Amount ${a} depends only on smaller amounts, which are already final, so it can be computed now.`, message: `Compute dp[${a}], the fewest coins that make amount ${a}.` }))
     for (let ci = 0; ci < coins.length; ci += 1) {
       const c = coins[ci]
       const fits = c <= a
       frames.push(snapshot({ phase: 'check_coin', activeLine: 6, a, coinIndex: ci, coin: c,
+        compare: { left: { label: 'coin', value: c }, right: { label: 'amount', value: a }, op: '≤', verdict: fits ? 'coin fits' : 'coin too big' },
+        why: fits ? `Coin ${c} can be used for amount ${a} because it does not overshoot.` : `Coin ${c} is larger than amount ${a}, so it cannot be the last coin used here.`,
         message: `Try coin ${c}: is ${c} ≤ ${a}? ${fits ? 'Yes.' : 'No, skip it.'}` }))
       if (!fits) continue
       const before = dp[a]
       const candidate = dp[a - c] + 1
       if (candidate < before) dp[a] = candidate
       frames.push(snapshot({ phase: 'update', activeLine: 7, a, coinIndex: ci, coin: c, before, candidate, improved: candidate < before,
+        compare: { left: { label: `dp[${a - c}] + 1`, value: shown(candidate) }, right: { label: `dp[${a}]`, value: shown(before) }, op: '<', verdict: candidate < before ? 'new count is fewer' : 'keep current' },
+        why: candidate < before ? `Using coin ${c} gives ${shown(candidate)} coins, fewer than the ${shown(before)} known so far, so dp[${a}] improves.` : `Using coin ${c} gives ${shown(candidate)} coins, which is not fewer than ${shown(before)}, so dp[${a}] stays.`,
         message: `dp[${a}] = min(${shown(before)}, dp[${a - c}] + 1) = min(${shown(before)}, ${shown(dp[a - c])} + 1) = ${shown(dp[a])}.` }))
     }
   }
 
   const result = dp[amount] === Infinity ? -1 : dp[amount]
   frames.push(snapshot({ phase: 'done', activeLine: result === -1 ? 8 : 9, a: amount, result,
+    why: result === -1 ? `dp[${amount}] never left infinity, so no coin combination reaches the amount.` : `dp[${amount}] holds the smallest count found over all coins, so it is the answer.`,
     message: result === -1 ? `dp[${amount}] is still ∞, so the amount cannot be made. Return -1.` : `dp[${amount}] = ${result}. Return ${result}.` }))
   return { input: { coins, amount }, result, frames }
 }
