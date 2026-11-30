@@ -100,38 +100,38 @@ export function buildTrace(text) {
 
   const frames = []
   const nextOf = {}
-  const WHY = {
-    setup: 'A queue lets us visit the tree one level at a time.',
-    level: 'All nodes waiting in the queue belong to the same level.',
-    link: 'Each node needs the next node on its level, which is the next one in the queue.',
-    enqueue: 'The children form the next level, so they join the back of the queue.',
-    done: 'A node with no next node on its level keeps null.',
-  }
-  const snap = (phase, activeLine, message, { depth = 0, queue = [], current = -1, extra = {}, compare = null } = {}) => frames.push({
-    phase, activeLine, message, why: WHY[phase], compare,
+  const snap = (phase, activeLine, message, { why, depth = 0, queue = [], current = -1, extra = {}, compare = null } = {}) => frames.push({
+    phase, activeLine, message, why, compare,
     snapshot: { depth, queue: queue.map(node => node.id), current, next: { ...nextOf }, ...extra },
   })
 
   const queue = [nodes[0]]
-  snap('setup', 2, `The root ${nodes[0].value} is queued. Each level will be linked from left to right.`, { queue })
+  snap('setup', 2, `The root ${nodes[0].value} is queued. Each level will be linked from left to right.`, { queue,
+    why: 'We do this step and repeat it until the queue is empty. The queue starts with only the root, because the root is the one node on level 0.' })
   let depth = 0
   while (queue.length > 0) {
     const size = queue.length
-    snap('level', 4, `Level ${depth} has ${size} node(s) waiting in the queue.`, { depth, queue })
+    snap('level', 4, `Level ${depth} has ${size} node(s) waiting in the queue.`, { depth, queue,
+      why: `The queue holds ${size} node(s), and all of them sit on level ${depth}, so this batch is one whole level.` })
     for (let k = 0; k < size; k++) {
       const node = queue.shift()
       nextOf[node.id] = k < size - 1 ? queue[0].id : null
       const target = k < size - 1 ? `${queue[0].value}` : 'null, because it is the last node on this level'
       snap('link', 6, `Node ${node.value} points to ${target}.`, { depth, queue, current: node.id,
+        why: k + 1 < size
+          ? `Node ${node.value} is position ${k + 1} of ${size} on level ${depth}, so its next pointer aims at the node now at the queue front, ${queue[0].value}.`
+          : `Node ${node.value} is position ${k + 1} of ${size} on level ${depth}, the last one. Nothing on this level is to its right, so its next pointer stays null.`,
         compare: { left: { label: 'Position on level', value: k + 1 }, right: { label: 'Level size', value: size }, op: k + 1 < size ? '<' : '=', verdict: k + 1 < size ? 'Another node follows on this level.' : 'This is the last node on the level.' } })
       if (node.left) queue.push(node.left)
       if (node.right) queue.push(node.right)
-      snap('enqueue', 7, `Queue the children of ${node.value} for the next level.`, { depth, queue, current: node.id })
+      snap('enqueue', 7, `Queue the children of ${node.value} for the next level.`, { depth, queue, current: node.id,
+        why: `${node.value} has ${(node.left ? 1 : 0) + (node.right ? 1 : 0)} child(ren). They join the back of the queue, so they will be linked after the rest of level ${depth}.` })
     }
     depth += 1
   }
 
   const result = nodes.map(node => (nextOf[node.id] === null || nextOf[node.id] === undefined ? null : nodes[nextOf[node.id]].value))
-  snap('done', 8, `Every node is linked. ${result.filter(v => v !== null).length} node(s) have a right neighbour.`, { depth, extra: { result } })
+  snap('done', 8, `Every node is linked. ${result.filter(v => v !== null).length} node(s) have a right neighbour.`, { depth, extra: { result },
+    why: 'The queue is empty, so the loop stops here: no node is left to link, and every level has been walked.' })
   return { input, result, frames }
 }
