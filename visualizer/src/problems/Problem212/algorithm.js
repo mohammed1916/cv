@@ -89,56 +89,56 @@ export function buildTrace({ board: initialBoard, words }) {
     })
   }
 
-  snapshot('start', 1, `Board is ${rows}×${cols}; search for ${words.length} word${words.length === 1 ? '' : 's'}.`)
-  snapshot('build', 2, `Trie built from ${words.length} word${words.length === 1 ? '' : 's'}; each word end stores its word.`)
+  snapshot('start', 1, `Board is ${rows}×${cols}; search for ${words.length} word${words.length === 1 ? '' : 's'}.`, { why: 'We do this step and repeat it until every cell has been tried as the start of a path. Here we only read the board size and the word list before any search begins.' })
+  snapshot('build', 2, `Trie built from ${words.length} word${words.length === 1 ? '' : 's'}; each word end stores its word.`, { why: `Each of the ${words.length} word${words.length === 1 ? '' : 's'} is stored as one path from the root, so words that start the same way share their first trie nodes.` })
 
   const dfs = (i, j, node) => {
     path.push({ cell: [i, j], char: board[i][j] })
     const char = board[i][j]
-    snapshot('enter', 8, `Read "${char}" at (${i},${j}).`, { at: [i, j] })
+    snapshot('enter', 8, `Read "${char}" at (${i},${j}).`, { at: [i, j], why: `We read "${char}" at (${i},${j}) because the trie can only continue a word if this letter is one of its children.` })
 
     if (!Object.hasOwn(node, char)) {
-      snapshot('miss', 9, `"${char}" is not a trie child here, so return.`, { at: [i, j] })
+      snapshot('miss', 9, `"${char}" is not a trie child here, so return.`, { at: [i, j], why: `The branch stops here: "${char}" is not a child of the current trie node, so no word continues along this path. Return without changing the board.` })
       path.pop()
       return
     }
 
     const child = node[char]
-    snapshot('descend', 10, `Follow "${char}" in the trie; prefix is now "${path.map(step => step.char).join('')}".`, { at: [i, j] })
+    snapshot('descend', 10, `Follow "${char}" in the trie; prefix is now "${path.map(step => step.char).join('')}".`, { at: [i, j], why: `"${char}" is a child, so "${path.map(step => step.char).join('')}" is still a prefix of some word and the search can go on.` })
 
     if (Object.hasOwn(child, '$')) {
       const word = child.$
       result.push(word)
       delete child.$
-      snapshot('found', 11, `"${word}" is complete: add it, then clear it so it is not reported again.`, { at: [i, j], found: word })
+      snapshot('found', 11, `"${word}" is complete: add it, then clear it so it is not reported again.`, { at: [i, j], found: word, why: `The trie node stores "${word}", so this path spells a whole word. It is added once, and clearing the stored word stops another path from adding it again.` })
     }
 
     board[i][j] = '#'
-    snapshot('mark', 12, `Mark (${i},${j}) as visited for this path.`, { at: [i, j] })
+    snapshot('mark', 12, `Mark (${i},${j}) as visited for this path.`, { at: [i, j], why: `We mark (${i},${j}) as "#" so this path cannot reuse the same cell. The mark is undone on the way back.` })
 
     for (const [di, dj] of DIRECTIONS) {
       const ni = i + di
       const nj = j + dj
       if (ni >= 0 && ni < rows && nj >= 0 && nj < cols && board[ni][nj] !== '#') {
-        snapshot('neighbour', 14, `Recurse into neighbour (${ni},${nj}) "${board[ni][nj]}".`, { at: [ni, nj] })
+        snapshot('neighbour', 14, `Recurse into neighbour (${ni},${nj}) "${board[ni][nj]}".`, { at: [ni, nj], why: `Neighbour (${ni},${nj}) is inside the board and not marked, so the path can step there while it spells "${path.map(step => step.char).join('')}" plus its letter.`, compare: { left: { label: 'Neighbour letter', value: board[ni][nj] }, right: { label: 'Visited marker', value: '#' }, op: '≠', verdict: 'It is in bounds and not visited, so the DFS goes into it.' } })
         dfs(ni, nj, child)
       }
     }
 
     board[i][j] = char
-    snapshot('restore', 15, `Restore (${i},${j}) to "${char}" on the way back.`, { at: [i, j] })
+    snapshot('restore', 15, `Restore (${i},${j}) to "${char}" on the way back.`, { at: [i, j], why: `Backtrack: every neighbour of (${i},${j}) has been tried, so the mark is removed and "${char}" can be used by other paths again.` })
     path.pop()
   }
 
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < cols; j++) {
       startCell = [i, j]
-      snapshot('cell', 5, `Start a DFS from (${i},${j}).`, { at: [i, j] })
+      snapshot('cell', 5, `Start a DFS from (${i},${j}).`, { at: [i, j], why: `Every cell is a possible start, so we begin a DFS at (${i},${j}) with the whole trie as the current node. The loop moves on only after this DFS returns.` })
       dfs(i, j, trie)
     }
   }
   startCell = null
-  snapshot('done', 6, `Done: ${result.length} word${result.length === 1 ? '' : 's'} found${result.length ? `: [${result.join(', ')}]` : '.'}`)
+  snapshot('done', 6, `Done: ${result.length} word${result.length === 1 ? '' : 's'} found${result.length ? `: [${result.join(', ')}]` : '.'}`, { why: `The loop stops here because every cell has been tried as a start. The result holds ${result.length} word${result.length === 1 ? '' : 's'}.` })
 
   return { input: { board: initialBoard.map(row => [...row]), words: [...words] }, result: [...result], frames }
 }
