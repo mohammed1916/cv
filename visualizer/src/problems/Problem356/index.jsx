@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--356.js';
@@ -26,7 +26,7 @@ const definition = {
 }
 
 function LineReflectionVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LineReflectionScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <LineReflectionScene run={run} step={step} />} />
 }
 
 export default withProblemStory(LineReflectionVisualizer, storyGuide);

@@ -32,9 +32,26 @@ export function parseInput(text) {
   return points
 }
 
+// Narration: each frame's `why` is built from that frame's own values. The first frame opens with the idea line.
+const WHY = {
+  start: f => f.points.length === 0
+    ? 'We do this step and repeat it until every point has a partner or one point has none. With no points nothing can fail, so the answer is true.'
+    : `We do this step and repeat it until every point has a partner or one point has none. With ${f.points.length} points we first need the mirror line.`,
+  bounds: f => `The outermost points must pair with each other, so the mirror sum is min x + max x = ${f.minX} + ${f.maxX} = ${f.sum}.`,
+  index: f => `Storing the ${f.keys.length} distinct points lets each partner check be one set lookup instead of a scan.`,
+  check: f => {
+    const [x, y] = f.points[f.currentIdx]
+    return `Point (${x}, ${y}) reflects across the line to x' = ${f.sum} - ${x} = ${f.partner[0]}, so its partner must be at (${f.partner[0]}, ${y}).`
+  },
+  found: f => `Partner (${f.partner[0]}, ${f.partner[1]}) is in the set, so this point is matched and the next point is checked.`,
+  missing: f => `No point sits at (${f.partner[0]}, ${f.partner[1]}), so this point has no mirror image. The loop stops here and no vertical line works.`,
+  done: f => `The loop stops here because every point has been matched, so the reflection line x = ${f.sum / 2} exists.`,
+}
+const explain = frame => ({ ...frame, why: (WHY[frame.phase] ?? (() => frame.message))(frame) })
+
 export function buildTrace(points) {
   const frames = []
-  const push = fields => frames.push({
+  const push = fields => frames.push(explain({
     points: points.map(p => [...p]),
     minX: null,
     maxX: null,
@@ -44,7 +61,7 @@ export function buildTrace(points) {
     partner: null,
     valid: null,
     ...fields,
-  })
+  }))
 
   if (points.length === 0) {
     push({ phase: 'start', activeLine: 2, valid: true, message: 'Empty points: valid reflection.' })
