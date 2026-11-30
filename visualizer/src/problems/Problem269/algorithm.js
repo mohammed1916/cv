@@ -55,7 +55,9 @@ export function buildTrace(words) {
     order: order.join(''),
   })
 
-  frames.push(snap({ phase: 'init', activeLine: 2, message: `Collect ${letters.length} letter${letters.length === 1 ? '' : 's'} from the words.` }))
+  frames.push(snap({ phase: 'init', activeLine: 2, compare: null,
+    why: `We compare each neighbouring pair of words and repeat until every pair has been read, then we place letters until the queue is empty. First we only collect the ${letters.length} letter${letters.length === 1 ? '' : 's'} from the words, each with no known predecessor yet.`,
+    message: `Collect ${letters.length} letter${letters.length === 1 ? '' : 's'} from the words.` }))
 
   for (let index = 1; index < words.length; index += 1) {
     const first = words[index - 1]
@@ -63,8 +65,13 @@ export function buildTrace(words) {
     pair = [first, second]
     pairAt = index - 1
     if (first.startsWith(second) && first.length > second.length) {
-      frames.push(snap({ phase: 'invalid', activeLine: 4, message: `"${first}" cannot come before its own prefix "${second}".` }))
-      frames.push(snap({ phase: 'done', activeLine: 4, result: '', message: 'No valid order exists. Return an empty string.' }))
+      frames.push(snap({ phase: 'invalid', activeLine: 4,
+        why: `"${first}" starts with "${second}" and is longer, so "${first}" would have to sort before its own prefix. No letter order can do that.`,
+        compare: { left: { label: 'Length of first word', value: first.length }, right: { label: 'Length of second word', value: second.length }, op: '>', verdict: 'The longer word cannot come first, so the order is impossible.' },
+        message: `"${first}" cannot come before its own prefix "${second}".` }))
+      frames.push(snap({ phase: 'done', activeLine: 4, result: '', compare: null,
+        why: `The loop stops here because the prefix conflict between "${first}" and "${second}" already rules out any order. Return an empty string.`,
+        message: 'No valid order exists. Return an empty string.' }))
       return { input: words, result: '', frames }
     }
     for (let position = 0; position < Math.min(first.length, second.length); position += 1) {
@@ -75,7 +82,10 @@ export function buildTrace(words) {
         graph.get(left).add(right)
         indegree.set(right, indegree.get(right) + 1)
         edges.push([left, right])
-        frames.push(snap({ phase: 'edge', activeLine: 5, current: left, message: `"${first}" vs "${second}": ${left} must come before ${right}.` }))
+        frames.push(snap({ phase: 'edge', activeLine: 5, current: left,
+          why: `"${first}" and "${second}" first differ at position ${position}, where ${left} meets ${right}. That fixes ${left} before ${right}, so we add the edge ${left} → ${right}.`,
+          compare: { left: { label: 'Letter in first word', value: left }, right: { label: 'Letter in second word', value: right }, op: '!=', verdict: 'They differ, so this position decides the order and the scan of this pair stops.' },
+          message: `"${first}" vs "${second}": ${left} must come before ${right}.` }))
       }
       break
     }
@@ -84,22 +94,33 @@ export function buildTrace(words) {
   pairAt = null
 
   queue = letters.filter(letter => indegree.get(letter) === 0)
-  frames.push(snap({ phase: 'queue', activeLine: 6, message: `Start queue with letters that have no predecessor: [${queue.join(', ')}].` }))
+  frames.push(snap({ phase: 'queue', activeLine: 6, compare: null,
+    why: `Letters with no unmet predecessor can go next. Right now ${queue.length === 0 ? 'none qualifies' : `[${queue.join(', ')}] qualify`}, so these start the queue.`,
+    message: `Start queue with letters that have no predecessor: [${queue.join(', ')}].` }))
 
   while (queue.length > 0) {
     const letter = queue.shift()
     order.push(letter)
-    frames.push(snap({ phase: 'emit', activeLine: 8, current: letter, message: `Emit ${letter}; order so far "${order.join('')}".` }))
+    frames.push(snap({ phase: 'emit', activeLine: 8, current: letter, compare: null,
+      why: `${letter} is first in the queue, and no unplaced letter still has to come before it, so it goes at the end of the order.`,
+      message: `Emit ${letter}; order so far "${order.join('')}".` }))
     for (const next of [...graph.get(letter)].sort()) {
       indegree.set(next, indegree.get(next) - 1)
       if (indegree.get(next) === 0) queue.push(next)
-      frames.push(snap({ phase: 'relax', activeLine: 9, current: next, message: `${letter} → ${next}: ${next} has ${indegree.get(next)} predecessor(s) left.` }))
+      frames.push(snap({ phase: 'relax', activeLine: 9, current: next,
+        why: `${letter} comes before ${next}, so ${letter} no longer blocks ${next}. ${next} now has ${indegree.get(next)} predecessor(s) left.`,
+        compare: { left: { label: `Predecessors of ${next} left`, value: indegree.get(next) }, right: { label: 'Zero means ready', value: 0 }, op: indegree.get(next) === 0 ? '=' : '>', verdict: indegree.get(next) === 0 ? `${next} joins the queue.` : `${next} still waits.` },
+        message: `${letter} → ${next}: ${next} has ${indegree.get(next)} predecessor(s) left.` }))
     }
   }
 
   const complete = order.length === letters.length
   const result = complete ? order.join('') : ''
   frames.push(snap({ phase: 'done', activeLine: complete ? 11 : 10, current: null, result,
+    why: complete
+      ? `The loop stops here because the queue is empty and all ${letters.length} letters are placed. That order is valid.`
+      : `The loop stops here because the queue is empty while only ${order.length} of ${letters.length} letters are placed. The rest wait on each other in a cycle, so no order exists.`,
+    compare: { left: { label: 'Letters placed', value: order.length }, right: { label: 'Letters total', value: letters.length }, op: complete ? '=' : '<', verdict: complete ? 'Every letter is placed.' : 'Some letters are stuck, so return an empty string.' },
     message: complete ? `Alien order: ${result}.` : 'A cycle blocks some letters. Return an empty string.' }))
   return { input: words, result, frames }
 }
