@@ -64,34 +64,34 @@ export function buildTrace(values) {
   } else {
     prev = nodes[0]
     cur = nodes[0].next
-    frame('start', 4, `The sorted part is ${prev.value}. The next node to place is ${cur.value}.`, { why: 'A single node is always sorted, so sorting can start from the second node.' })
+    frame('start', 4, `The sorted part is ${prev.value}. The next node to place is ${cur.value}.`, { why: `We take each node and place it into the sorted part, and repeat until no unsorted node is left. A single node is always sorted, so we start from the second node, which is ${cur.value}.` })
     while (cur) {
-      frame('compare', 6, `Compare ${cur.value} with the last sorted value ${prev.value}.`, { why: 'The last sorted value tells us whether the next node is already in place.', compare: { left: { label: 'Cur', value: cur.value }, right: { label: 'Prev', value: prev.value }, op: '>=', verdict: 'Not smaller means it is already in place; smaller means it must move.' } })
+      frame('compare', 6, `Compare ${cur.value} with the last sorted value ${prev.value}.`, { why: `Cur ${cur.value} is compared with prev ${prev.value}, the last sorted value, to see whether it is already in place.`, compare: { left: { label: 'Cur', value: cur.value }, right: { label: 'Prev', value: prev.value }, op: '>=', verdict: 'Not smaller means it is already in place; smaller means it must move.' } })
       if (cur.value >= prev.value) {
         prev = cur
-        frame('extend', 7, `${cur.value} is not smaller, so it extends the sorted part.`, { why: 'The node is already in the right place at the end of the sorted part.', compare: { left: { label: 'Cur', value: cur.value }, right: { label: 'Prev', value: prev.value }, op: '>=', verdict: 'Not smaller, so it extends the sorted part.' } })
+        frame('extend', 7, `${cur.value} is not smaller, so it extends the sorted part.`, { why: `${cur.value} is not smaller than ${prev.value}, so it can stay where it is at the end of the sorted part.`, compare: { left: { label: 'Cur', value: cur.value }, right: { label: 'Prev', value: prev.value }, op: '>=', verdict: 'Not smaller, so it extends the sorted part.' } })
       } else {
         pos = dummy
-        frame('search', 9, `${cur.value} is smaller, so search from the dummy head.`, { why: 'A smaller node must go earlier, so the search restarts from the front.', compare: { left: { label: 'Cur', value: cur.value }, right: { label: 'Prev', value: prev.value }, op: '<', verdict: 'Smaller, so cur must be placed earlier in the list.' } })
+        frame('search', 9, `${cur.value} is smaller, so search from the dummy head.`, { why: `${cur.value} is smaller than ${prev.value}, so it must move earlier. The search starts at the dummy head.`, compare: { left: { label: 'Cur', value: cur.value }, right: { label: 'Prev', value: prev.value }, op: '<', verdict: 'Smaller, so cur must be placed earlier in the list.' } })
         while (pos.next.value < cur.value) {
-          frame('search', 10, `${pos.next.value} is smaller than ${cur.value}, so move past it.`, { why: 'Walking past smaller nodes finds the spot where cur fits.', compare: { left: { label: 'Next node', value: pos.next.value }, right: { label: 'Cur', value: cur.value }, op: '<', verdict: 'Smaller, so keep walking.' } })
+          frame('search', 10, `${pos.next.value} is smaller than ${cur.value}, so move past it.`, { why: `${pos.next.value} is smaller than ${cur.value}, so the insertion point is further along.`, compare: { left: { label: 'Next node', value: pos.next.value }, right: { label: 'Cur', value: cur.value }, op: '<', verdict: 'Smaller, so keep walking.' } })
           pos = pos.next
         }
-        frame('search', 10, `${pos.next.value} is not smaller than ${cur.value}, so insert after ${label(pos)}.`, { why: 'The first node not smaller than cur marks where cur belongs.', compare: { left: { label: 'Next node', value: pos.next.value }, right: { label: 'Cur', value: cur.value }, op: '>=', verdict: 'Not smaller, so insert cur before this node.' } })
+        frame('search', 10, `${pos.next.value} is not smaller than ${cur.value}, so insert after ${label(pos)}.`, { why: `${pos.next.value} is the first node not smaller than ${cur.value}, so ${cur.value} goes before it.`, compare: { left: { label: 'Next node', value: pos.next.value }, right: { label: 'Cur', value: cur.value }, op: '>=', verdict: 'Not smaller, so insert cur before this node.' } })
         prev.next = cur.next
         cur.next = pos.next
         pos.next = cur
-        frame('insert', 12, `${cur.value} is spliced in after ${label(pos)}.`, { why: 'Relinking pointers puts cur into the sorted part without losing the rest of the list.' })
+        frame('insert', 12, `${cur.value} is spliced in after ${label(pos)}.`, { why: `Pointers are rewired so ${cur.value} sits after ${label(pos)}, and the rest of the list stays linked.` })
         pos = null
       }
       cur = prev.next
-      if (cur) frame('advance', 13, `The next unsorted node is ${cur.value}.`, { why: 'The next unsorted node is the one that still needs placing.' })
+      if (cur) frame('advance', 13, `The next unsorted node is ${cur.value}.`, { why: `prev.next is ${cur.value}, the next node that still needs placing.` })
     }
   }
   cur = null
   prev = null
   const result = walk().map(node => node.value)
-  frames.push({ phase: 'done', activeLine: 14, message: `Return [${result.join(', ')}].`, why: 'Every node has been placed, so the sorted list is ready.', compare: null, list: walk(), sortedCount: result.length, prevId: null, curId: null, posId: null })
+  frames.push({ phase: 'done', activeLine: 14, message: `Return [${result.join(', ')}].`, why: 'The loop stops here because cur is empty, so every node has been placed and the sorted list is ready.', compare: null, list: walk(), sortedCount: result.length, prevId: null, curId: null, posId: null })
   return { input: values, result, frames }
 }
 
