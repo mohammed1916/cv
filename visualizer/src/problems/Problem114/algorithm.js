@@ -51,17 +51,11 @@ export function buildTrace(input) {
     for (let id = top; id !== null && !seen.has(id); id = right[id]) { seen.add(id); ids.push(id) }
     return ids
   }
-  // One plain reason per phase; compare is set only on the loop and left-child checks.
-  const WHY = {
-    init: 'Node identities stay fixed, so only pointers change while the tree is flattened.',
-    check: 'A node with a left child must have that subtree moved to its right side.',
-    visit: 'The left subtree must be attached before the walk can continue along the right chain.',
-    update: 'Rewiring keeps every node reachable by moving the old right subtree after the rightmost left node.',
-    done: 'With every left pointer cleared, the right chain is the preorder flattening.',
-  }
-  const snap = (phase, activeLine, message, compare = null) => {
+  // Each frame states its own reason from its own values; compare is set only on the loop and left-child checks.
+  const val = id => (id === null || id === undefined ? 'nothing' : root[id])
+  const snap = (phase, activeLine, message, compare = null, why = '') => {
     frames.push({
-      why: WHY[phase], compare,
+      why: why || message, compare,
       phase, activeLine, message, cur, pre, changed,
       settled: [...settled],
       values: [...root],
@@ -71,35 +65,40 @@ export function buildTrace(input) {
     changed = null
   }
 
-  snap('init', 2, root.length ? `Start at the root ${root[0]}; node identities stay fixed.` : 'Empty tree: nothing to flatten.')
+  snap('init', 2, root.length ? `Start at the root ${root[0]}; node identities stay fixed.` : 'Empty tree: nothing to flatten.', null,
+    root.length ? `We splice one left subtree at a time and repeat until the cursor runs off the end of the chain. Here the cursor starts at ${root[0]}.` : 'An empty tree has no nodes, so there is nothing to splice.')
   while (cur !== null) {
-    snap('check', 3, `cur is node ${root[cur]}, so the loop continues.`, { left: { label: 'cur', value: root[cur] }, right: { label: 'null', value: null }, op: '!==', verdict: 'cur is a real node, so the loop continues.' })
-    snap('check', 4, left[cur] === null ? `Node ${root[cur]} has no left child, so nothing moves.` : `Node ${root[cur]} has a left child to splice in.`, { left: { label: 'left child', value: left[cur] === null ? null : root[left[cur]] }, right: { label: 'null', value: null }, op: '!==', verdict: left[cur] === null ? 'No left child, so nothing moves.' : 'A left child exists, so it is spliced in.' })
+    snap('check', 3, `cur is node ${root[cur]}, so the loop continues.`, { left: { label: 'cur', value: root[cur] }, right: { label: 'null', value: null }, op: '!==', verdict: 'cur is a real node, so the loop continues.' }, `cur is ${root[cur]}, which is not null, so this round of the loop runs.`)
+    snap('check', 4, left[cur] === null ? `Node ${root[cur]} has no left child, so nothing moves.` : `Node ${root[cur]} has a left child to splice in.`, { left: { label: 'left child', value: left[cur] === null ? null : root[left[cur]] }, right: { label: 'null', value: null }, op: '!==', verdict: left[cur] === null ? 'No left child, so nothing moves.' : 'A left child exists, so it is spliced in.' }, left[cur] === null ? `${root[cur]} has no left child, so there is nothing to move and cur simply advances.` : `${root[cur]} has left child ${root[left[cur]]}, so that subtree must move to the right side.`)
     if (left[cur] !== null) {
       pre = left[cur]
-      snap('visit', 5, `Start the search at the left child ${root[pre]}.`)
+      snap('visit', 5, `Start the search at the left child ${root[pre]}.`, null, `The rightmost node of ${root[cur]}'s left subtree is where the old right subtree must hang, so the search starts at ${root[pre]}.`)
       while (right[pre] !== null) {
         pre = right[pre]
-        snap('visit', 5, `Follow the right pointer to ${root[pre]}.`)
+        snap('visit', 5, `Follow the right pointer to ${root[pre]}.`, null, `${root[pre]} still has a right child, so the search must keep going right to find the rightmost node.`)
       }
       right[pre] = right[cur]
       changed = { from: pre, side: 'right', to: right[pre] }
-      snap('update', 6, `Attach the old right subtree after ${root[pre]}.`)
+      snap('update', 6, `Attach the old right subtree after ${root[pre]}.`, null, `${root[pre]} is the rightmost node on the left side, so the old right subtree ${val(right[pre])} is attached after it.`)
       right[cur] = left[cur]
       changed = { from: cur, side: 'right', to: right[cur] }
-      snap('update', 7, `Move the left subtree to the right of ${root[cur]}.`)
+      snap('update', 7, `Move the left subtree to the right of ${root[cur]}.`, null, `The left subtree now sits on ${root[cur]}'s right, so the walk continues into it instead of the old right subtree.`)
       left[cur] = null
       changed = { from: cur, side: 'left', to: null }
-      snap('update', 8, `Clear the left pointer of ${root[cur]}.`)
+      snap('update', 8, `Clear the left pointer of ${root[cur]}.`, null, `${root[cur]}'s left pointer is cleared, because the flattened chain may only use right pointers.`)
     }
     settled.push(cur)
     pre = null
     cur = right[cur]
-    snap('visit', 9, cur === null ? 'Reached the end of the chain.' : `Advance to ${root[cur]} along the right pointer.`)
+    if (cur === null) {
+      snap('visit', 9, 'Reached the end of the chain.', null, 'The loop stops here because cur is null: there is no next node on the right chain to visit.')
+    } else {
+      snap('visit', 9, `Advance to ${root[cur]} along the right pointer.`, null, `Move cur to ${root[cur]}, the next node on the right chain, and check it again.`)
+    }
   }
   const ids = chain()
   const result = ids.map(id => root[id])
-  snap('done', 10, 'Every left pointer is null. The right chain lists the values in preorder.')
+  snap('done', 10, 'Every left pointer is null. The right chain lists the values in preorder.', null, `Every left pointer is cleared, so the right chain ${result.join(', ')} is the preorder of the original tree.`)
   return { input, result, frames }
 }
 

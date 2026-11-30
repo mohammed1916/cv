@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/flatten-binary-tree-to-linked-list.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.arr) })),
   complexity: 'Time is O(n): each node is visited once by the outer walk, and each pre search only visits left-subtree nodes that are rewired once. Space is O(n) for the level-order links; the in-place version uses O(1) extra space.',
   question: 'Rewrite a binary tree in place into a single chain that follows the preorder traversal, using the right pointers and clearing every left pointer.',
+  intuition: 'We splice one left subtree at a time and repeat it until the cursor runs off the end of the chain.',
   approaches: [
     { name: 'Morris-style splice', intuition: 'For each node with a left child, find the rightmost node of its left subtree, hang the old right subtree there, then move the left subtree to the right side.', time: 'O(n)', space: 'O(1) extra' },
   ],
 }
 
 function FlattenVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <FlattenTreeScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <FlattenTreeScene run={run} step={step} />} />
 }
 
 export default withProblemStory(FlattenVisualizer, storyGuide);
