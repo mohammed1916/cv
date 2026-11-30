@@ -65,9 +65,9 @@ export function buildTrace(matrix) {
     done: 'Every cell has been visited once, so the spiral order is complete.',
   }
   const push = fields => frames.push({
-    why: WHY[fields.phase] ?? '',
     compare: null,
     ...fields,
+    why: fields.why ?? WHY[fields.phase] ?? '',
     top, bottom, left, right,
     visited: visited.map(cell => [...cell]),
     result: values(),
@@ -79,7 +79,7 @@ export function buildTrace(matrix) {
     return { input: matrix, result: [], frames }
   }
 
-  push({ phase: 'init', activeLine: 3, cell: null, skipped: false, message: `Boundaries: top ${top}, bottom ${bottom}, left ${left}, right ${right}.` })
+  push({ phase: 'init', activeLine: 3, cell: null, skipped: false, why: `The matrix is ${matrix.length} rows by ${matrix[0].length} columns, so the outer boundaries are rows 0 to ${bottom} and columns 0 to ${right}.`, message: `Boundaries: top ${top}, bottom ${bottom}, left ${left}, right ${right}.` })
 
   while (true) {
     const more = top <= bottom && left <= right
@@ -88,27 +88,27 @@ export function buildTrace(matrix) {
 
     for (let col = left; col <= right; col++) {
       visited.push([top, col])
-      push({ phase: 'visit_top', activeLine: 5, cell: [top, col], skipped: false, message: `Visit (${top}, ${col}) on the top row.` })
+      push({ phase: 'visit_top', activeLine: 5, cell: [top, col], skipped: false, why: `Row ${top} is still unvisited, so its cell at column ${col} is the next value in spiral order.`, message: `Visit (${top}, ${col}) on the top row.` })
     }
     top += 1
-    push({ phase: 'shrink_top', activeLine: 6, cell: null, skipped: false, message: `top moves to ${top}.` })
+    push({ phase: 'shrink_top', activeLine: 6, cell: null, skipped: false, why: `Row ${top - 1} is finished, so the top boundary moves down to row ${top}.`, message: `top moves to ${top}.` })
 
     for (let row = top; row <= bottom; row++) {
       visited.push([row, right])
-      push({ phase: 'visit_right', activeLine: 7, cell: [row, right], skipped: false, message: `Visit (${row}, ${right}) on the right column.` })
+      push({ phase: 'visit_right', activeLine: 7, cell: [row, right], skipped: false, why: `Column ${right} still has unvisited rows, so row ${row} of that column is next.`, message: `Visit (${row}, ${right}) on the right column.` })
     }
     right -= 1
-    push({ phase: 'shrink_right', activeLine: 8, cell: null, skipped: false, message: `right moves to ${right}.` })
+    push({ phase: 'shrink_right', activeLine: 8, cell: null, skipped: false, why: `Column ${right + 1} is finished, so the right boundary moves to column ${right}.`, message: `right moves to ${right}.` })
 
     const bottomRemains = top <= bottom
     push({ phase: 'check_bottom', activeLine: 9, cell: null, skipped: !bottomRemains, compare: { left: { label: 'top', value: top }, right: { label: 'bottom', value: bottom }, op: '<=', verdict: bottomRemains ? 'A bottom row remains.' : 'The bottom row was already visited.' }, message: bottomRemains ? `top ${top} <= bottom ${bottom}, so visit the bottom row.` : `top ${top} > bottom ${bottom}, so the bottom row was already visited.` })
     if (bottomRemains) {
       for (let col = right; col >= left; col--) {
         visited.push([bottom, col])
-        push({ phase: 'visit_bottom', activeLine: 9, cell: [bottom, col], skipped: false, message: `Visit (${bottom}, ${col}) on the bottom row.` })
+        push({ phase: 'visit_bottom', activeLine: 9, cell: [bottom, col], skipped: false, why: `Row ${bottom} is unvisited, so its cell at column ${col} is read from right to left.`, message: `Visit (${bottom}, ${col}) on the bottom row.` })
       }
       bottom -= 1
-      push({ phase: 'shrink_bottom', activeLine: 9, cell: null, skipped: false, message: `bottom moves to ${bottom}.` })
+      push({ phase: 'shrink_bottom', activeLine: 9, cell: null, skipped: false, why: `Row ${bottom + 1} is finished, so the bottom boundary moves up to row ${bottom}.`, message: `bottom moves to ${bottom}.` })
     }
 
     const leftRemains = left <= right
@@ -116,14 +116,14 @@ export function buildTrace(matrix) {
     if (leftRemains) {
       for (let row = bottom; row >= top; row--) {
         visited.push([row, left])
-        push({ phase: 'visit_left', activeLine: 10, cell: [row, left], skipped: false, message: `Visit (${row}, ${left}) on the left column.` })
+        push({ phase: 'visit_left', activeLine: 10, cell: [row, left], skipped: false, why: `Column ${left} is unvisited between rows ${top} and ${bottom}, so row ${row} is next, read bottom to top.`, message: `Visit (${row}, ${left}) on the left column.` })
       }
       left += 1
-      push({ phase: 'shrink_left', activeLine: 10, cell: null, skipped: false, message: `left moves to ${left}.` })
+      push({ phase: 'shrink_left', activeLine: 10, cell: null, skipped: false, why: `Column ${left - 1} is finished, so the left boundary moves to column ${left}.`, message: `left moves to ${left}.` })
     }
   }
 
-  push({ phase: 'done', activeLine: 11, cell: null, skipped: false, message: `Done. ${visited.length} values in spiral order.` })
+  push({ phase: 'done', activeLine: 11, cell: null, skipped: false, why: `All ${matrix.length * matrix[0].length} cells were visited once, so the ${visited.length} collected values are the full spiral.`, message: `Done. ${visited.length} values in spiral order.` })
   return { input: matrix, result: values(), frames }
 }
 

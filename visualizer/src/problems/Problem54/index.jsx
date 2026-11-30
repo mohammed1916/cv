@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/spiral-matrix.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function SpiralMatrixVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SpiralMatrixScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SpiralMatrixScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.message}</p>} />
 }
 
 export default withProblemStory(SpiralMatrixVisualizer, storyGuide);
