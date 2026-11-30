@@ -44,26 +44,26 @@ export function buildTrace(intervals) {
 
   ordered.forEach((pair, index) => {
     const [start, end] = pair
-    push({ phase: 'eval', index, current: [start, end], activeLine: 4, why: 'The next interval in sorted order is the one to place or merge.', message: `Take interval [${start}, ${end}].` })
+    push({ phase: 'eval', index, current: [start, end], activeLine: 4, why: `Interval ${index + 1} of ${intervals.length} in sorted order is the next one to place or merge.`, message: `Take interval [${start}, ${end}].` })
     const last = merged[merged.length - 1]
     const lastEnd = last ? last[1] : null
     push({
       phase: 'check', index, current: [start, end], lastEnd, activeLine: 5,
-      why: 'Comparing the last merged end with this start shows whether the two intervals touch or overlap.',
+      why: last ? `The last merged block ends at ${lastEnd}, so comparing it with start ${start} shows whether they touch or overlap.` : 'No block exists yet, so this interval starts the merged list.',
       compare: last ? { left: { label: 'Last end', value: lastEnd }, right: { label: 'Start', value: start }, op: last[1] < start ? '<' : '>=', verdict: last[1] < start ? 'No overlap, so start a new block.' : 'Touching or overlapping, so merge.' } : null,
       message: last ? `Is last end (${lastEnd}) < start (${start})?` : 'The merged list is empty, so there is nothing to overlap.',
     })
     if (!last || last[1] < start) {
       merged.push([start, end])
-      push({ phase: 'append', index, current: [start, end], activeLine: 6, why: 'This interval starts after the last block ends, so it becomes a block of its own.', message: `No overlap. Append [${start}, ${end}].` })
+      push({ phase: 'append', index, current: [start, end], activeLine: 6, why: `Start ${start} is past the last block end, so [${start}, ${end}] cannot join it and becomes a new block.`, message: `No overlap. Append [${start}, ${end}].` })
     } else {
       const newEnd = Math.max(last[1], end)
       last[1] = newEnd
-      push({ phase: 'merge', index, current: [start, end], lastEnd, activeLine: 8, why: 'The blocks overlap, so the merged end is extended to whichever end is larger.', compare: { left: { label: 'Last end', value: lastEnd }, right: { label: 'This end', value: end }, op: lastEnd >= end ? '>=' : '<', verdict: 'Keep the larger end.' }, message: `Overlap or touch. Last end becomes max(${lastEnd}, ${end}) = ${newEnd}.` })
+      push({ phase: 'merge', index, current: [start, end], lastEnd, activeLine: 8, why: `Start ${start} does not pass the last end ${lastEnd}, so the blocks touch or overlap and the end must grow to ${Math.max(lastEnd, end)}.`, compare: { left: { label: 'Last end', value: lastEnd }, right: { label: 'This end', value: end }, op: lastEnd >= end ? '>=' : '<', verdict: 'Keep the larger end.' }, message: `Overlap or touch. Last end becomes max(${lastEnd}, ${end}) = ${newEnd}.` })
     }
   })
 
-  push({ phase: 'done', activeLine: 9, merged: copy(merged), why: 'Every interval has been placed or merged, so the merged list is final.', message: `All ${intervals.length} intervals processed. Return ${merged.length} merged block(s).` })
+  push({ phase: 'done', activeLine: 9, merged: copy(merged), why: `All ${intervals.length} intervals were placed or merged, so the ${merged.length} block(s) are final.`, message: `All ${intervals.length} intervals processed. Return ${merged.length} merged block(s).` })
   return { input: intervals, result: copy(merged), frames }
 }
 
