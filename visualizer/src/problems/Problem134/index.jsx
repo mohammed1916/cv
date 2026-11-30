@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import GasStationStory from "./GasStationStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -23,6 +23,7 @@ const definition = {
   url: "https://leetcode.com/problems/gas-station/",
   complexity: "O(n) time and O(1) space for n stations. The visualization caps the trip at 40 stations.",
   question: "Find the starting gas station from which a full circuit is possible.",
+  intuition: "We drive one lap around the circle and repeat until the last station is checked. A running tank shows which start can survive each leg.",
   approaches: [
     { name: "Greedy running balance", intuition: "If a station cannot be reached, every station before it cannot be the start either.", time: "O(n)", space: "O(1)" },
     { name: "Try each start", intuition: "Simulate the circuit from every station.", time: "O(n^2)", space: "O(1)" },
@@ -32,7 +33,7 @@ const definition = {
 
 export default function GasStationVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <GasStationStory story={run} step={step} />
