@@ -4,18 +4,18 @@ import { binaryTreeLayout } from '../../components/shared/binaryTreeLayout.js';
 export function generateSteps(text) {
   const root=parseLevelOrderTree(text),layout=binaryTreeLayout(root),steps=[],returnValues=new Map(),paths=new Map();
   const stack=root?[{node:root,stage:0}]:[];
-  const emit=(phase,activeLine,node,message,extra={})=>steps.push({phase,activeLine,activeId:node?.id??-1,callStack:stack.map(w=>w.node.val),returnValues:new Map(returnValues),message,...extra});
+  const emit=(phase,activeLine,node,message,extra={})=>steps.push({phase,activeLine,activeId:node?.id??-1,callStack:stack.map(w=>w.node.val),returnValues:new Map(returnValues),message,why:null,compare:null,...extra});
   while(stack.length){
     const work=stack.at(-1),node=work.node;
-    if(work.stage===0){emit('call',4,node,`Explore the left subtree of ${node.val}. A missing child contributes zero.`);work.stage=1;if(node.left)stack.push({node:node.left,stage:0});continue;}
+    if(work.stage===0){emit('call',4,node,`Explore the left subtree of ${node.val}. A missing child contributes zero.`,{why:'Depth needs the deepest path, so the left subtree is explored first.'});work.stage=1;if(node.left)stack.push({node:node.left,stage:0});continue;}
     const left=node.left?returnValues.get(node.left.id):0;
-    if(work.stage===1){emit('right',5,node,`Left depth is ${left}. Explore the right subtree.`,{left});work.stage=2;if(node.right)stack.push({node:node.right,stage:0});continue;}
+    if(work.stage===1){emit('right',5,node,`Left depth is ${left}. Explore the right subtree.`,{left,why:'The left depth is now known, so the right subtree is explored next.'});work.stage=2;if(node.right)stack.push({node:node.right,stage:0});continue;}
     const right=node.right?returnValues.get(node.right.id):0,depth=1+Math.max(left,right),chosen=left>=right?node.left:node.right;
     returnValues.set(node.id,depth);paths.set(node.id,[node.id,...(chosen?paths.get(chosen.id):[])]);
-    emit('return',6,node,`Return ${depth}: this node plus the deeper child (${left} versus ${right}).`,{left,right,path:paths.get(node.id)});
+    emit('return',6,node,`Return ${depth}: this node plus the deeper child (${left} versus ${right}).`,{left,right,path:paths.get(node.id),why:'The deeper child determines this node\'s depth, so one level is added to it.',compare:{left:{label:'Left depth',value:left},right:{label:'Right depth',value:right},op:left>=right?'>=':'<',verdict:left>=right?'Left is at least as deep, so the left path is kept.':'Right is deeper, so the right path is kept.'}});
     stack.pop();
   }
-  emit('done',root?6:3,null,`Maximum depth = ${root?returnValues.get(root.id):0}`,{path:root?paths.get(root.id):[],total:root?returnValues.get(root.id):0});
+  emit('done',root?6:3,null,`Maximum depth = ${root?returnValues.get(root.id):0}`,{path:root?paths.get(root.id):[],total:root?returnValues.get(root.id):0,why:'Every node has returned its depth, so the root value is the maximum depth.'});
   return {...layout,steps};
 }
 

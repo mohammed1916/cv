@@ -23,25 +23,25 @@ function buildListStory(values) {
     frames.push({ phase, activeLine, message, copied: values.length, lo: 0, hi: values.length, ...extra })
     return frames.length - 1
   }
-  emit('init', 9, 'Read the linked list in order before choosing subtree roots.', { copied: 0 })
-  values.forEach((value, index) => emit('visit', 12, `Copy list node #${index}: ${value}.`, { copied: index + 1, cursor: index }))
+  emit('init', 9, 'Read the linked list in order before choosing subtree roots.', { copied: 0, why: 'A sorted array gives direct access to the middle value of any range.', compare: null })
+  values.forEach((value, index) => emit('visit', 12, `Copy list node #${index}: ${value}.`, { copied: index + 1, cursor: index, why: 'Each list node is copied in order, so the array stays sorted.', compare: null }))
   function build(lo, hi, parent = null, side = null, depth = 0) {
-    if (lo === hi) { emit('return', 3, 'Empty interval: attach no child.', { lo, hi, parent, side }); return null }
+    if (lo === hi) { emit('return', 3, 'Empty interval: attach no child.', { lo, hi, parent, side, why: 'An empty range has no values, so it gets no node.', compare: null }); return null }
     const mid = lo + Math.floor((hi - lo - 1) / 2)
-    emit('compare', 4, `Choose index ${mid}. Left has ${mid - lo} values; right has ${hi - mid - 1}.`, { lo, hi, mid, parent, side })
+    emit('compare', 4, `Choose index ${mid}. Left has ${mid - lo} values; right has ${hi - mid - 1}.`, { lo, hi, mid, parent, side, why: 'Choosing the lower middle keeps the left and right sides balanced.', compare: { left: { label: 'Left values', value: mid - lo }, right: { label: 'Right values', value: hi - mid - 1 }, op: '<=', verdict: 'Left is no larger than right, so the root is the lower midpoint.' } })
     const node = { id: mid, val: values[mid], depth, parent, left: null, right: null }
-    node.createdAt = emit('update', 5, `Create node #${mid}${parent === null ? ' as the root' : ` as the ${side} child of #${parent}`}.`, { lo, hi, mid, parent, side })
+    node.createdAt = emit('update', 5, `Create node #${mid}${parent === null ? ' as the root' : ` as the ${side} child of #${parent}`}.`, { lo, hi, mid, parent, side, why: 'The chosen middle value becomes a node in the tree.', compare: null })
     nodes.push(node)
-    emit('visit', 6, 'Build the left interval; these values precede the root in sorted order.', { lo, hi: mid, mid, parent: mid, side: 'left' })
+    emit('visit', 6, 'Build the left interval; these values precede the root in sorted order.', { lo, hi: mid, mid, parent: mid, side: 'left', why: 'Smaller values belong in the left subtree of the root.', compare: null })
     node.left = build(lo, mid, mid, 'left', depth + 1)
-    emit('visit', 7, 'Build the right interval; these values follow the root in sorted order.', { lo: mid + 1, hi, mid, parent: mid, side: 'right' })
+    emit('visit', 7, 'Build the right interval; these values follow the root in sorted order.', { lo: mid + 1, hi, mid, parent: mid, side: 'right', why: 'Larger values belong in the right subtree of the root.', compare: null })
     node.right = build(mid + 1, hi, mid, 'right', depth + 1)
     node.height = 1 + Math.max(node.left?.height ?? 0, node.right?.height ?? 0)
-    node.returnedAt = emit('return', 8, `Subtree #${mid} is complete: child heights ${node.left?.height ?? 0} and ${node.right?.height ?? 0}. Return it to the parent.`, { lo, hi, mid })
+    node.returnedAt = emit('return', 8, `Subtree #${mid} is complete: child heights ${node.left?.height ?? 0} and ${node.right?.height ?? 0}. Return it to the parent.`, { lo, hi, mid, why: 'Both children are built, so this subtree is finished and its parent can attach it.', compare: null })
     return node
   }
   const root = build(0, values.length)
-  emit('done', 14, values.length ? 'Complete: inorder traversal reproduces the input, and every subtree has balanced heights.' : 'Empty list produces an empty tree.')
+  emit('done', 14, values.length ? 'Complete: inorder traversal reproduces the input, and every subtree has balanced heights.' : 'Empty list produces an empty tree.', { why: 'Every range has been built, so the tree is complete.', compare: null })
   return { root, nodes, frames, values }
 }
 

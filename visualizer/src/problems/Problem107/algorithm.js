@@ -25,11 +25,23 @@ const PSEUDO_LINE_FOR_LEGACY = { 3: 3, 4: 4, 7: 6, 8: 7, 9: 8, 10: 9, 11: 9, 12:
 export function buildTrace(input) {
   const arr = parseInput(input)
   const legacy = generateSteps(JSON.stringify(arr))
+  const WHY = {
+    init: 'The queue starts with the root, so the walk begins at the top level.',
+    'level-start': 'Freezing the size keeps this level separate from the children that join later.',
+    dequeue: 'Taking from the front keeps nodes in left-to-right order within each level.',
+    visit: 'Each dequeued value joins the current level, in the order the nodes were taken.',
+    enqueue: 'Children go to the back of the queue, so they are handled on the next level.',
+    'level-done': 'A finished level is saved, which later gets reversed.',
+    done: 'Reversing the saved levels puts the deepest level first.',
+  }
   const frames = legacy.map(frame => ({
     ...frame,
     legacyLine: frame.activeLine,
     activeLine: PSEUDO_LINE_FOR_LEGACY[frame.activeLine],
     explanation: frame.message,
+    why: WHY[frame.phase],
+    // traceLevelOrder frames carry no two values to compare, so no comparison is shown.
+    compare: null,
   }))
   return { input: arr, result: legacy.at(-1).reversedLevels, frames }
 }

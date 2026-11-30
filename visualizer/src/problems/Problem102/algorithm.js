@@ -26,8 +26,35 @@ export function buildTrace(input) {
     activeLine: PSEUDO_LINE_FOR_LEGACY[frame.activeLine],
     explanation: frame.message,
     pythonLine: pythonLineFor(frame),
+    why: whyFor(frame),
+    compare: compareFor(frame),
   }))
   return { input: arr, result: legacy.at(-1).levels, frames }
+}
+
+// One plain sentence per frame: why this step happens.
+function whyFor({ phase }) {
+  const why = {
+    init: 'The root starts the walk, because every level comes from the nodes before it.',
+    'level-start': 'A new empty row collects the values of the nodes on this level.',
+    dequeue: 'Each node waiting in the queue belongs to the current level, so it is visited in turn.',
+    visit: 'The node value joins the row for its level, in left to right order.',
+    enqueue: 'Children are queued for the next level only if they exist.',
+    'level-done': 'The row is complete, so it is added to the result.',
+  };
+  return why[phase] ?? 'The traversal has finished, so the rows are returned.';
+}
+
+// Child presence is the only decision here, so it is compared as present or missing.
+function compareFor({ phase, message = '' }) {
+  if (phase !== 'enqueue') return null;
+  const missing = /^No (left|right)/.test(message);
+  return {
+    left: { label: 'Child', value: missing ? 'missing' : 'present' },
+    right: { label: 'Needed to queue', value: 'present' },
+    op: '=',
+    verdict: missing ? 'Missing, so nothing is queued.' : 'Present, so it joins the next level.',
+  };
 }
 
 // Python line (1-based index into `python` above) that each frame executes.

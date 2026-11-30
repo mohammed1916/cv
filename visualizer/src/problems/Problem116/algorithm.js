@@ -24,31 +24,31 @@ export function buildTrace(values) {
   const frames = []
   const label = i => (i === -1 ? 'null' : values[i])
   const snap = (phase, activeLine, message, extra = {}) =>
-    frames.push({ phase, activeLine, message, values: [...values], nxt: [...nxt], ...extra })
+    frames.push({ phase, activeLine, message, values: [...values], nxt: [...nxt], why: null, compare: null, ...extra })
 
   let leftmost = 0
-  snap('start', 2, n ? `Start with the root ${values[0]} as the leftmost node of level 0.` : 'Empty tree: nothing to link.', { leftmost, node: null, changed: null })
+  snap('start', 2, n ? `Start with the root ${values[0]} as the leftmost node of level 0.` : 'Empty tree: nothing to link.', { why: 'The root is the first node, so the walk starts at the leftmost node of the top level.', leftmost, node: null, changed: null })
   while (2 * leftmost + 1 < n) {
-    snap('level', 3, `Node ${values[leftmost]} has a left child, so the next level exists.`, { leftmost, node: null, changed: null })
+    snap('level', 3, `Node ${values[leftmost]} has a left child, so the next level exists.`, { why: 'Checking for a left child confirms that another level exists below.', compare: { left: { label: 'Left child index', value: 2 * leftmost + 1 }, right: { label: 'Node count', value: n }, op: '<', verdict: 'In range, so the next level exists.' }, leftmost, node: null, changed: null })
     let node = leftmost
-    snap('level', 4, `Start linking the level at its leftmost node ${values[node]}.`, { leftmost, node, changed: null })
+    snap('level', 4, `Start linking the level at its leftmost node ${values[node]}.`, { why: 'Each level is linked by walking from its leftmost node across next pointers.', leftmost, node, changed: null })
     while (node !== -1) {
       const left = 2 * node + 1, right = 2 * node + 2
       nxt[left] = right
-      snap('link', 6, `Set ${values[left]}.next to ${values[right]}, its sibling under the same parent.`, { leftmost, node, changed: left })
+      snap('link', 6, `Set ${values[left]}.next to ${values[right]}, its sibling under the same parent.`, { why: 'Siblings share a parent, so the left child points to the right child directly.', leftmost, node, changed: left })
       if (nxt[node] !== -1) {
         nxt[right] = 2 * nxt[node] + 1
-        snap('link', 7, `${values[node]}.next is ${values[nxt[node]]}, so ${values[right]}.next is its left child ${values[nxt[right]]}.`, { leftmost, node, changed: right, pythonLine: 12 })
+        snap('link', 7, `${values[node]}.next is ${values[nxt[node]]}, so ${values[right]}.next is its left child ${values[nxt[right]]}.`, { why: 'The right child must point to the child of the next parent, which the existing next pointer locates.', leftmost, node, changed: right, pythonLine: 12 })
       } else {
-        snap('link', 7, `${values[node]} has no next node on this level, so ${values[right]}.next stays null.`, { leftmost, node, changed: null })
+        snap('link', 7, `${values[node]} has no next node on this level, so ${values[right]}.next stays null.`, { why: 'With no next node on this level, the right child is the rightmost node and stays null.', leftmost, node, changed: null })
       }
       node = nxt[node]
-      snap('advance', 8, node === -1 ? `End of level: ${label(node)} ends the walk.` : `Move along next to ${values[node]}.`, { leftmost, node: node === -1 ? null : node, changed: null })
+      snap('advance', 8, node === -1 ? `End of level: ${label(node)} ends the walk.` : `Move along next to ${values[node]}.`, { why: 'Moving along next pointers visits every node on the level exactly once.', leftmost, node: node === -1 ? null : node, changed: null })
     }
     leftmost = 2 * leftmost + 1
-    snap('level', 9, `Move down: the next level starts at ${values[leftmost]}.`, { leftmost, node: null, changed: null })
+    snap('level', 9, `Move down: the next level starts at ${values[leftmost]}.`, { why: 'The level is fully linked, so the walk moves down to the leftmost node of the next level.', leftmost, node: null, changed: null })
   }
-  snap('done', 10, 'Every node points to its right neighbour on the same level.', { leftmost: null, node: null, changed: null })
+  snap('done', 10, 'Every node points to its right neighbour on the same level.', { why: 'Every level is linked, so the traversal is complete.', leftmost: null, node: null, changed: null })
   return { input: values, result: nxt, frames }
 }
 
