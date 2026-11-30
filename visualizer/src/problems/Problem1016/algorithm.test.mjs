@@ -1,41 +1,34 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildTrace, parseInput } from './algorithm.js'
+import { buildTrace, bruteForce, parseInput } from './algorithm.js'
 
-const solve = (s, n) => buildTrace(parseInput(JSON.stringify({ s, n }))).result
+const solve = (s, n) => buildTrace({ s, n }).result
 
-test('1016 examples', () => {
+test('1016 hand-checked examples', () => {
   assert.equal(solve('0110', 3), true)
-  assert.equal(solve('0110', 4), false)
-})
-
-test('1016 a single digit covers only one', () => {
+  assert.equal(solve('0110111', 4), false)
   assert.equal(solve('1', 1), true)
   assert.equal(solve('1', 2), false)
 })
 
-test('1016 rejects characters other than 0 and 1', () => {
-  assert.throws(() => parseInput('{"s":"012","n":1}'))
-  assert.throws(() => parseInput('{"s":"01","n":0}'))
+test('1016 the first missing number stops the trace early', () => {
+  const { frames } = buildTrace({ s: '0110111', n: 4 })
+  assert.equal(frames[frames.length - 1].phase, 'missing')
+  assert.equal(frames[frames.length - 1].current, 4)
 })
 
-// Independent oracle: collect every substring of s into a set, then test each binary form for membership.
-function oracle(s, n) {
-  const subs = new Set()
-  for (let i = 0; i < s.length; i++) for (let j = i + 1; j <= s.length; j++) subs.add(s.slice(i, j))
-  for (let x = 1; x <= n; x++) if (!subs.has(x.toString(2))) return false
-  return true
-}
-
-test('1016 random binary strings match a substring-set oracle', () => {
+test('1016 matches the brute force on random inputs', () => {
   let seed = 1016
-  // Use the high bits: the low bits of this generator repeat in short cycles.
-  const rnd = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >> 16) % n }
-  for (let t = 0; t < 300; t++) {
-    const len = 1 + rnd(20)
-    let s = ''
-    for (let i = 0; i < len; i++) s += '01'[rnd(2)]
-    const n = 1 + rnd(40)
-    assert.equal(solve(s, n), oracle(s, n), `${s} ${n}`)
+  const rnd = m => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >> 16) % m }
+  for (let t = 0; t < 400; t++) {
+    const len = 1 + rnd(40)
+    const s = Array.from({ length: len }, () => (rnd(2) ? '1' : '0')).join('')
+    const n = 1 + rnd(64)
+    assert.equal(solve(s, n), bruteForce(s, n), JSON.stringify({ s, n }))
   }
+})
+
+test('1016 parser rejects non-binary text and out-of-range n', () => {
+  assert.throws(() => parseInput('{"s":"012","n":2}'))
+  assert.throws(() => parseInput('{"s":"01","n":0}'))
 })
