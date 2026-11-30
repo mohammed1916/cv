@@ -26,13 +26,19 @@ export function parseInput(text) {
   return { haystack, needle }
 }
 
-const WHY = {
-  init: 'The lengths set the range of window starts, so the search knows where to stop.',
-  scan: 'Each window is tested in order, so the first match found is the leftmost one.',
-  compare: 'The characters line up at this offset, so the window stays a candidate.',
-  mismatch: 'One differing character rules out this window, so the search moves on.',
-  match: 'Every needle character matched, so this start index is the answer.',
-  done: 'The search has finished, so the result is returned.',
+// The reason for each frame, written from that frame's own values (i, j, matched, result).
+function whyFor(frame, haystack, needle, n, m) {
+  const { phase, i, j, matched, result } = frame
+  if (phase === 'init') return `n = ${n} and m = ${m}, so the last window start is ${n - m}.`
+  if (phase === 'scan') return `Window ${i} is within 0 to ${n - m}, and windows are tested left to right, so the first match found is the leftmost.`
+  if (phase === 'compare') return `haystack[${i + j}] = '${haystack[i + j]}' equals needle[${j}], so window ${i} is still a candidate with ${matched} earlier character${matched === 1 ? '' : 's'} matched.`
+  if (phase === 'mismatch') return `haystack[${i + j}] = '${haystack[i + j]}' differs from needle[${j}] = '${needle[j]}', so window ${i} cannot be the answer.`
+  if (phase === 'match') return `All ${m} needle characters matched inside window ${i}, so ${i} is the answer.`
+  if (phase === 'done') {
+    if (m === 0) return 'The needle is empty, so it is found at index 0 by definition.'
+    return result === -1 ? `No window from 0 to ${n - m} matched, so the answer is -1.` : `Window ${result} was the first full match, so return ${result}.`
+  }
+  return ''
 }
 
 // Each comparison checks two values the code really uses; null when a frame compares nothing.
@@ -53,7 +59,7 @@ export function buildTrace({ haystack, needle }) {
   const frames = []
   const snap = fields => {
     const frame = { i: null, j: null, matched: 0, result: null, ...fields }
-    frames.push({ ...frame, why: WHY[frame.phase], compare: compareFor(frame, haystack, needle, n, m) })
+    frames.push({ ...frame, why: whyFor(frame, haystack, needle, n, m), compare: compareFor(frame, haystack, needle, n, m) })
   }
 
   if (m === 0) {
