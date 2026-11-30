@@ -38,18 +38,10 @@ export function buildTrace(input) {
   const path = []
   const nodes = []
   let activeNode = null
-  const WHY = {
-    init: 'The search starts from the empty subset, which is always valid.',
-    record: 'Each node of the search is a distinct subset, so its path is recorded.',
-    choose: 'Including this value builds a new subset that contains it.',
-    recurse: 'Starting later prevents the same subset from being built in a different order.',
-    unchoose: 'Removing the value restores the path so the next choice starts clean.',
-    done: 'Every node has been recorded, so the collected subsets are the answer.',
-  }
   const push = fields => {
     if (frames.length >= MAX_FRAMES) throw new Error('Visual limit: this trace has too many steps to show.')
     frames.push({
-      why: WHY[fields.phase], compare: null,
+      why: null, compare: null,
       ...fields,
       path: [...path],
       res: result.map(subset => [...subset]),
@@ -59,6 +51,9 @@ export function buildTrace(input) {
   }
 
   push({ phase: 'init', activeLine: 9, start: 0, current: null,
+    why: nums.length === 0
+      ? 'With no values there is nothing to include, so the empty subset is the whole answer.'
+      : `The empty path is the root. The loop will try the ${nums.length} values from index 0 to ${nums.length - 1}.`,
     message: nums.length === 0 ? 'No values: the only subset is the empty set.' : 'Start at the root with the empty path and index 0.' })
 
   function backtrack(start, parent) {
@@ -67,18 +62,25 @@ export function buildTrace(input) {
     activeNode = id
     result.push([...path])
     push({ phase: 'record', activeLine: 4, start, current: null,
+      why: path.length === 0
+        ? 'The empty path is a valid subset on its own, so it is recorded before any value is added.'
+        : `The path [${path.join(', ')}] is already a valid subset, so it is recorded before extending it.`,
       message: `Record subset [${path.join(', ')}].` })
     for (let i = start; i < nums.length; i++) {
       path.push(nums[i])
       activeNode = id
       push({ phase: 'choose', activeLine: 6, start, current: i,
+        why: `Index ${i} is still inside the array, so nums[${i}] = ${nums[i]} can join the path.`,
+        compare: { left: { label: 'Index i', value: i }, right: { label: 'Length', value: nums.length }, op: '<', verdict: 'Still inside the array, so this value is included.' },
         message: `Include nums[${i}] = ${nums[i]}. Path [${path.join(', ')}].` })
       push({ phase: 'recurse', activeLine: 7, start, current: i,
+        why: `Starting the next call at ${i + 1} means only values after ${nums[i]} can join [${path.join(', ')}], so each subset is built in one order.`,
         message: `Recurse with index ${i + 1}, so later calls add only later values.` })
       backtrack(i + 1, id)
       activeNode = id
       path.pop()
       push({ phase: 'unchoose', activeLine: 8, start, current: i,
+        why: `Removing ${nums[i]} restores the path to [${path.join(', ')}], so the loop can try the next value from the same prefix.`,
         message: `Undo nums[${i}] = ${nums[i]}. Path [${path.join(', ')}].` })
     }
   }
@@ -86,6 +88,7 @@ export function buildTrace(input) {
   backtrack(0, null)
   activeNode = null
   push({ phase: 'done', activeLine: 10, start: null, current: null,
+    why: `The search recorded ${result.length} nodes, one per subset, so the collected list is every subset.`,
     message: `Done. ${result.length} subsets found.` })
   return { input: [...input], result: result.map(subset => [...subset]), frames }
 }
