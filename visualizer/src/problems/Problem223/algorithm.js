@@ -38,20 +38,29 @@ export function buildTrace(vals) {
   const push = fields => frames.push({ rects: { ...vals }, areaA: null, areaB: null, ow: null, oh: null, overlap: null, overlapRect: null, result: null, ...fields })
 
   push({ phase: 'init', activeLine: 1,
+    why: `We do this once, with no loop: find both areas, subtract the shared part, and stop. Here A is from (${ax1},${ay1}) to (${ax2},${ay2}) and B is from (${bx1},${by1}) to (${bx2},${by2}).`,
     message: `A = (${ax1},${ay1})–(${ax2},${ay2}), B = (${bx1},${by1})–(${bx2},${by2}). Total = A + B − overlap.` })
 
   const areaA = (ax2 - ax1) * (ay2 - ay1)
-  push({ phase: 'area_a', activeLine: 2, areaA, message: `area A = (${ax2} − ${ax1}) × (${ay2} − ${ay1}) = ${areaA}.` })
+  push({ phase: 'area_a', activeLine: 2, areaA,
+    why: `Rectangle A is ${ax2 - ax1} wide and ${ay2 - ay1} tall, so its area is ${areaA}. This is the first of the two areas we add.`,
+    message: `area A = (${ax2} − ${ax1}) × (${ay2} − ${ay1}) = ${areaA}.` })
 
   const areaB = (bx2 - bx1) * (by2 - by1)
-  push({ phase: 'area_b', activeLine: 3, areaA, areaB, message: `area B = (${bx2} − ${bx1}) × (${by2} − ${by1}) = ${areaB}.` })
+  push({ phase: 'area_b', activeLine: 3, areaA, areaB,
+    why: `Rectangle B is ${bx2 - bx1} wide and ${by2 - by1} tall, so its area is ${areaB}. Both areas count, even where they overlap.`,
+    message: `area B = (${bx2} − ${bx1}) × (${by2} − ${by1}) = ${areaB}.` })
 
   const ow = Math.min(ax2, bx2) - Math.max(ax1, bx1)
   push({ phase: 'overlap_w', activeLine: 4, areaA, areaB, ow,
+    why: `The shared horizontal span runs from the later left edge ${Math.max(ax1, bx1)} to the earlier right edge ${Math.min(ax2, bx2)}. Its width is ${ow}.`,
+    compare: { left: { label: 'Right edge min', value: Math.min(ax2, bx2) }, right: { label: 'Left edge max', value: Math.max(ax1, bx1) }, op: ow > 0 ? '>' : '<=', verdict: ow > 0 ? 'The right edge is past the left edge, so the rectangles share some width.' : 'The edges do not overlap horizontally, so the overlap width is clamped to 0 later.' },
     message: `overlap width = min(${ax2}, ${bx2}) − max(${ax1}, ${bx1}) = ${ow}${ow <= 0 ? ' (no horizontal overlap)' : ''}.` })
 
   const oh = Math.min(ay2, by2) - Math.max(ay1, by1)
   push({ phase: 'overlap_h', activeLine: 5, areaA, areaB, ow, oh,
+    why: `The shared vertical span runs from the later bottom edge ${Math.max(ay1, by1)} to the earlier top edge ${Math.min(ay2, by2)}. Its height is ${oh}.`,
+    compare: { left: { label: 'Top edge min', value: Math.min(ay2, by2) }, right: { label: 'Bottom edge max', value: Math.max(ay1, by1) }, op: oh > 0 ? '>' : '<=', verdict: oh > 0 ? 'The top edge is above the bottom edge, so the rectangles share some height.' : 'The edges do not overlap vertically, so the overlap height is clamped to 0 later.' },
     message: `overlap height = min(${ay2}, ${by2}) − max(${ay1}, ${by1}) = ${oh}${oh <= 0 ? ' (no vertical overlap)' : ''}.` })
 
   const overlap = Math.max(ow, 0) * Math.max(oh, 0)
@@ -59,12 +68,17 @@ export function buildTrace(vals) {
     ? { x1: Math.max(ax1, bx1), y1: Math.max(ay1, by1), x2: Math.min(ax2, bx2), y2: Math.min(ay2, by2) }
     : null
   push({ phase: 'overlap', activeLine: 6, areaA, areaB, ow, oh, overlap, overlapRect,
+    why: overlap > 0
+      ? `Both extents are positive, so the shared box is ${Math.max(ow, 0)} × ${Math.max(oh, 0)} = ${overlap}.`
+      : `At least one extent is ${Math.min(ow, oh) < 0 ? 'negative' : 'zero'}, so the clamp turns it into 0. The shared area is ${overlap}, and the rectangles add without double counting.`,
     message: `overlap = max(${ow}, 0) × max(${oh}, 0) = ${overlap}.` })
 
   const result = areaA + areaB - overlap
   push({ phase: 'combine', activeLine: 7, areaA, areaB, ow, oh, overlap, overlapRect, result,
+    why: `The shared area was counted in both A and B, so it is subtracted once: ${areaA} + ${areaB} − ${overlap} gives ${result}.`,
     message: `total = ${areaA} + ${areaB} − ${overlap} = ${result}.` })
   push({ phase: 'done', activeLine: 7, areaA, areaB, ow, oh, overlap, overlapRect, result,
+    why: `The algorithm returns here because both areas and the overlap are known. The covered total is ${result}.`,
     message: `Total area covered by both rectangles is ${result}.` })
   return { input: { ...vals }, result, frames }
 }

@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/rectangle-area.js';
@@ -21,6 +21,7 @@ const definition = {
     input: ORDER.map(field => example.vals[field]).join(' '),
   })),
   complexity: 'Time is O(1): a fixed set of arithmetic steps. Space is O(1).',
+  intuition: 'Add the two areas, then subtract the overlap once so the shared part is not counted twice.',
   question: 'Given two axis-aligned rectangles by their corners, return the total area that they cover together.',
   approaches: [
     { name: 'Inclusion-exclusion', intuition: 'Add the two areas, then subtract the overlap once. The overlap width and height are clamped at 0.', time: 'O(1)', space: 'O(1)' },
@@ -28,7 +29,7 @@ const definition = {
 };
 
 function RectangleAreaVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RectangleAreaScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RectangleAreaScene run={run} step={step} />} />
 }
 
 export default withProblemStory(RectangleAreaVisualizer, storyGuide);
