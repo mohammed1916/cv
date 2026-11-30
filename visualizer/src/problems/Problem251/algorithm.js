@@ -35,19 +35,28 @@ export function buildTrace(vector) {
   let col = 0
   const output = []
   const consumed = []
-  const push = fields => frames.push({ lastCall: null, lastRead: null, ...fields, row, col, output: [...output], consumed: consumed.map(cell => [...cell]) })
+  const push = fields => frames.push({ lastCall: null, lastRead: null, why: null, compare: null, ...fields, row, col, output: [...output], consumed: consumed.map(cell => [...cell]) })
 
   const advance = () => {
     while (row < vector.length && col === vector[row].length) {
+      const finished = row
+      const unread = vector[finished].length - col
       row += 1
       col = 0
-      push({ phase: 'skip', activeLine: 4, message: row < vector.length ? `Row ${row - 1} has no unread values, so move to row ${row}.` : 'Past the last row.' })
+      push({ phase: 'skip', activeLine: 4,
+        why: `Row ${finished} has ${unread} unread value${unread === 1 ? '' : 's'}, so this row is used up and the cursor moves to the next row.`,
+        compare: { left: { label: `Unread in row ${finished}`, value: unread }, right: { label: 'Values needed', value: 1 }, op: unread < 1 ? '<' : '>=', verdict: unread < 1 ? 'Nothing left to read, so skip this row.' : 'A value is still waiting, so stay on this row.' },
+        message: row < vector.length ? `Row ${finished} has no unread values, so move to row ${row}.` : 'Past the last row.' })
     }
   }
-  const hasNext = () => {
+  const hasNext = isRepeat => {
     advance()
     const result = row < vector.length
     push({ phase: 'check', activeLine: 6, lastCall: `hasNext() → ${result}`,
+      why: isRepeat
+        ? `This hasNext() repeats the check. The position is still [${row}][${col}], so it gives the same answer and consumes nothing.`
+        : `hasNext() looks for a waiting value. It skips finished rows first, then checks whether the row cursor is still inside the vector.`,
+      compare: { left: { label: 'Row cursor', value: row }, right: { label: 'Row count', value: vector.length }, op: result ? '<' : '>=', verdict: result ? 'The cursor is inside the vector, so a value is waiting.' : 'The cursor is past the last row, so nothing is left.' },
       message: result ? `hasNext() is true: the next unread value is at [${row}][${col}]. Nothing is consumed.` : 'hasNext() is false: every row is used up.' })
     return result
   }
@@ -57,16 +66,23 @@ export function buildTrace(vector) {
     consumed.push([row, col])
     col += 1
     output.push(value)
-    push({ phase: 'take', activeLine: 8, lastCall: `next() → ${value}`, lastRead: [row, col - 1], message: `next() returns ${value} from [${row}][${col - 1}].` })
+    push({ phase: 'take', activeLine: 8, lastCall: `next() → ${value}`, lastRead: [row, col - 1],
+      why: `next() reads the value at [${row}][${col - 1}], which is ${value}. The column then moves forward so this value is not returned again.`,
+      message: `next() returns ${value} from [${row}][${col - 1}].` })
     return value
   }
 
-  push({ phase: 'init', activeLine: 2, message: 'Start at row 0, column 0.' })
-  while (hasNext()) {
-    hasNext()
+  push({ phase: 'init', activeLine: 2,
+    why: 'We do this step and repeat it until hasNext() reports that no unread value is left. Start at row 0, column 0, so the first unread value is the top-left cell.',
+    message: 'Start at row 0, column 0.' })
+  while (hasNext(false)) {
+    hasNext(true)
     next()
   }
-  push({ phase: 'done', activeLine: 6, lastCall: 'hasNext() → false', message: `Done: the iterator returned [${output.join(', ')}].` })
+  push({ phase: 'done', activeLine: 6, lastCall: 'hasNext() → false',
+    why: `The loop stops here because hasNext() returned false: the row cursor reached ${row}, and there are ${vector.length} rows. Every value was returned in order.`,
+    compare: { left: { label: 'Row cursor', value: row }, right: { label: 'Row count', value: vector.length }, op: '>=', verdict: 'The cursor is past the last row, so the iterator is exhausted.' },
+    message: `Done: the iterator returned [${output.join(', ')}].` })
   return { input: vector, result: output, frames }
 }
 
