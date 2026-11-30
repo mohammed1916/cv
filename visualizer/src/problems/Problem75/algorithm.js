@@ -38,13 +38,13 @@ export function buildTrace(input) {
   const push = fields => frames.push({ compare: null, why: null, ...fields, nums: [...nums], lo, mid, hi })
 
   push({ phase: 'init', activeLine: 2, inspectIndex: null, swapA: null, swapB: null,
-    why: 'Every value starts unknown, so the three boundaries begin at the ends of the array.',
+    why: `All ${nums.length} values start unknown, so lo and mid begin at 0 and hi begins at ${hi}.`,
     message: `Set lo = 0, mid = 0, hi = ${hi}. Everything is unknown.` })
 
   while (mid <= hi) {
     const current = nums[mid]
     push({ phase: 'check', activeLine: 4, inspectIndex: mid, swapA: null, swapB: null,
-      why: 'The value at mid decides which region it joins, so it is compared with 1, the middle value.',
+      why: `nums[${mid}] = ${current} decides its region, so it is compared with the middle value 1.`,
       compare: { left: { label: 'nums[mid]', value: current }, right: { label: 'Middle value', value: 1 }, op: current < 1 ? '<' : current === 1 ? '=' : '>', verdict: current === 0 ? 'Less than 1, so it is red.' : current === 1 ? 'Equal to 1, so it is white.' : 'Greater than 1, so it is blue.' },
       message: `Inspect nums[${mid}] = ${current}, which is ${NAMES[current]}.` })
 
@@ -52,38 +52,38 @@ export function buildTrace(input) {
       const a = lo
       const b = mid
       push({ phase: 'place_lo', activeLine: 5, inspectIndex: mid, swapA: a, swapB: b,
-        why: 'A red value belongs at the front, so it is swapped with the boundary at lo.',
+        why: `The 0 at nums[${mid}] belongs before every 1, so it is swapped with the red boundary at index ${lo}.`,
         message: `A 0 joins the red region. Swap nums[${a}] and nums[${b}].` })
       ;[nums[lo], nums[mid]] = [nums[mid], nums[lo]]
       lo += 1
       mid += 1
       push({ phase: 'place_lo', activeLine: 5, inspectIndex: null, swapA: a, swapB: b,
-        why: 'After the swap, both lo and mid advance past the settled red value.',
+        why: `The red boundary moves from ${lo - 1} to ${lo}, and mid moves from ${mid - 1} to ${mid}, because the value now at lo is settled.`,
         message: `Swap done. lo = ${lo}, mid = ${mid}.` })
     } else if (current === 1) {
       push({ phase: 'skip', activeLine: 6, inspectIndex: mid, swapA: null, swapB: null,
-        why: 'White values are already in the middle region, so mid can move on without a swap.',
+        why: `nums[${mid}] = 1 is already between the red and unknown regions, so it needs no swap.`,
         message: `A 1 already sits in the white region, so no swap is needed.` })
       mid += 1
       push({ phase: 'skip', activeLine: 7, inspectIndex: null, swapA: null, swapB: null,
-        why: 'Advancing mid moves the scan to the next unchecked value.',
+        why: `mid moves from ${mid - 1} to ${mid}, so the next unchecked value at index ${mid} is inspected.`,
         message: `mid advances to ${mid}.` })
     } else {
       const a = mid
       const b = hi
       push({ phase: 'place_hi', activeLine: 9, inspectIndex: mid, swapA: a, swapB: b,
-        why: 'A blue value belongs at the back, so it is swapped with the boundary at hi.',
+        why: `The 2 at nums[${mid}] belongs after every unknown value, so it is swapped with the blue boundary at index ${hi}.`,
         message: `A 2 joins the blue region. Swap nums[${a}] and nums[${b}].` })
       ;[nums[mid], nums[hi]] = [nums[hi], nums[mid]]
       hi -= 1
       push({ phase: 'place_hi', activeLine: 9, inspectIndex: mid, swapA: a, swapB: b,
-        why: 'hi shrinks, and mid stays because the value swapped in has not been inspected yet.',
+        why: `hi moves from ${hi + 1} to ${hi}, but mid stays at ${mid} because the value just swapped in at nums[${mid}] is not inspected yet.`,
         message: `Swap done. hi = ${hi}. mid stays at ${mid} because the new value at nums[${mid}] is unchecked.` })
     }
   }
 
   push({ phase: 'done', activeLine: 10, inspectIndex: null, swapA: null, swapB: null,
-    why: 'Once mid passes hi, every value is in its region, so the array is sorted.',
+    why: `mid = ${mid} is past hi = ${hi}, so the unknown region is empty and every value is in its region.`,
     message: `mid (${mid}) is past hi (${hi}). Sorted: [${nums.join(', ')}].` })
   return { input: [...input], result: nums, frames }
 }
