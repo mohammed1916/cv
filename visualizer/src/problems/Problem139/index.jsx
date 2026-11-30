@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import WordBreakStory from "./WordBreakStory";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -21,6 +21,7 @@ const definition = {
   url: "https://leetcode.com/problems/word-break/",
   complexity: "O(n * m) time and O(n) space for string length n and dictionary size m. The visualization caps string and dictionary size at 50.",
   question: "Decide whether a string can be split into words from a dictionary.",
+  intuition: "We check every prefix of s and repeat the split test until the whole string has been covered.",
   approaches: [
     { name: "Prefix dynamic programming", intuition: "A prefix is breakable if some shorter breakable prefix is followed by a dictionary word.", time: "O(n^2)", space: "O(n)" },
     { name: "Breadth-first over positions", intuition: "Explore reachable positions and jump by dictionary words.", time: "O(n^2)", space: "O(n)" },
@@ -30,7 +31,7 @@ const definition = {
 
 export default function WordBreakVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <WordBreakStory story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />

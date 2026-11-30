@@ -213,6 +213,7 @@ export function buildWordBreakStory(sInput, dictInput) {
     makeFrame({
       activeLine: 4,
       phase: "init",
+      why: "dp[0] is True because the empty prefix needs no words, so every longer prefix can start from it.",
       explanation: `Base case: dp[0] = True. An empty string (length 0) is trivially segmentable using 0 words from the dictionary.`,
       message: `Base case: dp[0] = True (empty prefix s[0:0] is segmentable).`,
       s,
@@ -234,6 +235,7 @@ export function buildWordBreakStory(sInput, dictInput) {
       makeFrame({
         activeLine: 5,
         phase: "loop",
+        why: `We are deciding dp[${i}] for the prefix "${currentPrefix}". Its answer can only come from earlier entries dp[0] to dp[${i - 1}].`,
         explanation: `Outer loop: evaluating prefix s[0:${i}] ("${currentPrefix}") of length ${i}. We need to find a split point j (0 <= j < ${i}) where dp[j] is True and s[j:${i}] is in wordDict.`,
         message: `i = ${i}: examine prefix s[0:${i}] = "${currentPrefix}".`,
         s,
@@ -259,6 +261,7 @@ export function buildWordBreakStory(sInput, dictInput) {
         makeFrame({
           activeLine: 6,
           phase: "loop",
+          why: `Try j = ${j}: the left part s[0:${j}] must already be breakable, and the right part "${slice}" must be a dictionary word.`,
           explanation: `Inner loop: testing split at boundary j = ${j}. Prefix is s[0:${j}] ("${s.slice(0, j) || "ε"}") and candidate suffix is s[${j}:${i}] ("${slice}").`,
           message: `j = ${j}: split prefix into s[0:${j}] ("${s.slice(0, j) || "ε"}") + suffix s[${j}:${i}] ("${slice}").`,
           s,
@@ -295,6 +298,7 @@ export function buildWordBreakStory(sInput, dictInput) {
       frames.push(
         makeFrame({
           activeLine: 7,
+          why: `dp[${j}] is ${dpJ ? "True" : "False"} and "${slice}" ${inDict ? "is" : "is not"} a word, so this split ${isMatch ? "works" : "does not work"}.`,
           phase: "check",
           explanation,
           message,
@@ -327,7 +331,8 @@ export function buildWordBreakStory(sInput, dictInput) {
           makeFrame({
             activeLine: 8,
             phase: "dp",
-            explanation: `dp[${i}] is set to True! Prefix s[0:${i}] ("${currentPrefix}") can be segmented as: ${segmentWords[i].map((w) => `"${w}"`).join(" + ")}.`,
+            why: `The split at j = ${j} works, so dp[${i}] becomes True: "${s.slice(0, j) || "empty"}" is breakable and "${slice}" is a word.`,
+          explanation: `dp[${i}] is set to True! Prefix s[0:${i}] ("${currentPrefix}") can be segmented as: ${segmentWords[i].map((w) => `"${w}"`).join(" + ")}.`,
             message: `dp[${i}] = True: prefix s[0:${i}] ("${currentPrefix}") is segmentable!`,
             s,
             wordDict,
@@ -350,6 +355,7 @@ export function buildWordBreakStory(sInput, dictInput) {
           makeFrame({
             activeLine: 9,
             phase: "dp",
+            why: `The loop stops here because dp[${i}] is already True. Another split point cannot change that answer, so the inner search ends.`,
             explanation: `Since dp[${i}] is already proven True, we break the inner loop early and advance to the next prefix.`,
             message: `Break inner loop early: dp[${i}] = True already confirmed.`,
             s,
@@ -377,6 +383,7 @@ export function buildWordBreakStory(sInput, dictInput) {
         makeFrame({
           activeLine: 5,
           phase: "loop",
+          why: `Every split j from 0 to ${i - 1} failed for "${currentPrefix}", so no breakable left part reaches a word ending at ${i}. dp[${i}] stays False.`,
           explanation: `Exhausted all split points j < ${i} for prefix s[0:${i}] ("${currentPrefix}"). No valid segmentation exists, so dp[${i}] remains False.`,
           message: `No valid split found for prefix s[0:${i}] ("${currentPrefix}"). dp[${i}] = False.`,
           s,
@@ -398,6 +405,7 @@ export function buildWordBreakStory(sInput, dictInput) {
     makeFrame({
       activeLine: 10,
       phase: "done",
+      why: `dp[${n}] is ${result ? "True" : "False"}, which answers the whole string "${s}".`,
       explanation: result
         ? `Algorithm complete! dp[${n}] = True. The entire string "${s}" can be segmented using wordDict: ${segmentWords[n].map((w) => `"${w}"`).join(" + ")}.`
         : `Algorithm complete! dp[${n}] = False. The string "${s}" cannot be segmented using words from wordDict.`,
