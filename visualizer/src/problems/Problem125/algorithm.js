@@ -78,7 +78,7 @@ export function buildPalindromeStory(input) {
       cleaned.length === 0
         ? "Filtered out all non-alphanumeric characters. The resulting string is empty."
         : `Filtered raw input to lowercase alphanumeric characters. Kept ${mapping.length} of ${raw.length} characters.`,
-    why: `Filtering keeps ${mapping.length} of ${raw.length} characters, so the comparison works on the cleaned text.`,
+    why: `We move two pointers inward and repeat until they meet or a mismatch stops us. First, filtering keeps ${mapping.length} of ${raw.length} characters, so the comparison works on the cleaned text.`,
     relatedLines: [2],
   });
 
@@ -129,7 +129,7 @@ export function buildPalindromeStory(input) {
       message: "Loop condition l < r (0 < -1) is False. Return True.",
       explanation:
         "An empty string reads the same forward and backward. Returns True.",
-      why: "An empty cleaned text has no pair to compare, so the check passes immediately.",
+      why: "The loop stops here because l < r is already false: an empty cleaned text has no pair to compare, so it returns True.",
       relatedLines: [7],
     });
     return { raw, cleaned, isValid: true, mapping, rawChars, frames };
@@ -152,7 +152,7 @@ export function buildPalindromeStory(input) {
       compare: { left: { label: "l", value: 0 }, right: { label: "r", value: 0 }, op: "=", verdict: "The pointers meet on one character, so the loop is skipped." },
       message: "Loop condition l < r (0 < 0) is False. Return True.",
       explanation: `A single character ('${cleaned[0]}') is trivially a palindrome. Returns True.`,
-      why: `A single character ('${cleaned[0]}') has no partner, so it is trivially matched.`,
+      why: `The loop stops here because l and r both point at the single character ('${cleaned[0]}'), so there is no pair to compare and it returns True.`,
       relatedLines: [7],
     });
     return { raw, cleaned, isValid: true, mapping, rawChars, frames };
@@ -187,7 +187,7 @@ export function buildPalindromeStory(input) {
         result: false,
         message: `Mismatch: s[${l}] = '${leftChar}' ≠ s[${r}] = '${rightChar}'. Return False.`,
         explanation: `Comparing mirror endpoints: s[${l}] ('${leftChar}') does not match s[${r}] ('${rightChar}'). The string is not a palindrome. Return False.`,
-        why: `s[${l}] = '${leftChar}' and s[${r}] = '${rightChar}' differ, so no palindrome is possible.`,
+        why: `The loop stops here because s[${l}] = '${leftChar}' and s[${r}] = '${rightChar}' differ, so the function returns False.`,
       relatedLines: [4, 5],
       });
       return { raw, cleaned, isValid: false, mapping, rawChars, frames };
@@ -267,7 +267,7 @@ export function buildPalindromeStory(input) {
     compare: { left: { label: "l", value: l }, right: { label: "r", value: r }, op: l >= r ? "≥" : "<", verdict: "The pointers met or crossed, so every pair matched." },
     message: `Pointers crossed (l = ${l}, r = ${r}). All characters matched! Return True.`,
     explanation: `The two pointers met or crossed without finding any mismatched characters. The string "${cleaned}" is a valid palindrome. Return True.`,
-    why: `Pointers ended at l = ${l} and r = ${r}, so every mirror pair matched.`,
+    why: `The loop stops here because the pointers met or crossed (l = ${l}, r = ${r}), so every mirror pair matched and it returns True.`,
     relatedLines: [7],
   });
 
