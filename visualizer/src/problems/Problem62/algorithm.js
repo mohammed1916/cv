@@ -39,7 +39,7 @@ export function buildTrace({ m, n }) {
       const above = dp[r - 1][c]
       const left = dp[r][c - 1]
       dp[r][c] = above + left
-      frames.push({ phase: 'fill', activeLine: 5, why: 'A cell can be reached from above or from the left, so its routes are the sum of those two.', compare: null, dp: snapshot(), r, c, above, left, value: dp[r][c],
+      frames.push({ phase: 'fill', activeLine: 5, why: `Cell [${r}][${c}] is reached from above (${above} routes) or from the left (${left} routes), so both counts are added.`, compare: null, dp: snapshot(), r, c, above, left, value: dp[r][c],
         message: `dp[${r}][${c}] = ${above} (above) + ${left} (left) = ${dp[r][c]}.` })
     }
   }
