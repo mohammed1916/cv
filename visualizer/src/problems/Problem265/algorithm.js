@@ -33,20 +33,20 @@ export function parseInput(text) {
 export function buildTrace(costs) {
   const frames = []
   const snap = (fields) => ({
-    first: null, second: null, next: null, result: null, house: -1,
+    first: null, second: null, next: null, result: null, house: -1, why: null, compare: null,
     ...fields,
     dp: fields.dp ? [...fields.dp] : [],
     next: fields.next ? [...fields.next] : null,
   })
 
   if (costs.length === 0) {
-    frames.push(snap({ phase: 'init', activeLine: 2, message: 'No houses: there is nothing to paint, so the cost is 0.' }))
-    frames.push(snap({ phase: 'done', activeLine: 2, result: 0, message: 'Return 0.' }))
+    frames.push(snap({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it until every house is painted. There are no houses, so there is nothing to paint and the cost is zero.', message: 'No houses: there is nothing to paint, so the cost is 0.' }))
+    frames.push(snap({ phase: 'done', activeLine: 2, result: 0, why: 'The check for an empty list stops the method at once, so the answer is 0.', message: 'Return 0.' }))
     return { input: costs, result: 0, frames }
   }
 
   let dp = [...costs[0]]
-  frames.push(snap({ phase: 'init', activeLine: 3, house: 0, dp, message: `Start with house 0 costs [${dp.join(', ')}].` }))
+  frames.push(snap({ phase: 'init', activeLine: 3, house: 0, dp, why: `We do this step and repeat it until every house is painted. The first house has no neighbour before it, so its costs [${dp.join(', ')}] are the starting best costs.`, message: `Start with house 0 costs [${dp.join(', ')}].` }))
 
   for (let house = 1; house < costs.length; house += 1) {
     const order = dp.map((value, color) => ({ value, color })).sort((a, b) => a.value - b.value || a.color - b.color)
@@ -55,17 +55,22 @@ export function buildTrace(costs) {
     const min1 = order[0].value
     const min2 = order[1]?.value ?? min1
     frames.push(snap({ phase: 'pick', activeLine: 5, house, dp, first, second,
+      why: `House ${house} must avoid the colour it shares with its neighbour, so we need the cheapest previous colour (${first}, cost ${min1}) and the runner-up (${second}, cost ${min2}). If a house takes the cheapest colour, it falls back to the runner-up.`,
+      compare: { left: { label: 'Cheapest cost', value: min1 }, right: { label: 'Runner-up cost', value: min2 }, op: '<=', verdict: 'The runner-up is never cheaper, so the cheapest colour is found first.' },
       message: `House ${house}: cheapest previous color is ${first} (${min1}), runner-up ${second} (${min2}).` }))
     const next = costs[house].map((cost, color) => cost + (color === first ? min2 : min1))
     frames.push(snap({ phase: 'combine', activeLine: 7, house, dp, first, second, next,
+      why: `Each colour of house ${house} adds its own cost to the best previous value it may follow. Colour ${first} is the cheapest previous colour, so it must use the runner-up ${min2}. Every other colour uses ${min1}.`,
       message: `House ${house}: color ${first} uses ${min2}, every other color uses ${min1}.` }))
     dp = next
     frames.push(snap({ phase: 'advance', activeLine: 8, house, dp,
+      why: `The new row [${dp.join(', ')}] is the best cost ending each colour at house ${house}. It replaces the old row, so the next house can use it.`,
       message: `dp now holds the best cost ending each color at house ${house}.` }))
   }
 
   const result = Math.min(...dp)
   frames.push(snap({ phase: 'done', activeLine: 9, house: costs.length - 1, dp, result,
+    why: `The loop stops here because every house after the first has been processed. The answer is the smallest value in the last row, which is ${result}.`,
     message: `Minimum total painting cost is ${result}.` }))
   return { input: costs, result, frames }
 }
