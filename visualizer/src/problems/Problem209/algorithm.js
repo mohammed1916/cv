@@ -38,10 +38,12 @@ export function buildTrace({ target, nums }) {
   let bestWindow = null
 
   // Every frame copies the state it needs, so seeking backwards never depends on later frames.
-  const frame = (phase, activeLine, message, right) => frames.push({
+  const frame = (phase, activeLine, message, right, why, compare = null) => frames.push({
     phase,
     activeLine,
     message,
+    why,
+    compare,
     nums: [...nums],
     target,
     left,
@@ -51,14 +53,19 @@ export function buildTrace({ target, nums }) {
     bestWindow: bestWindow ? { ...bestWindow } : null,
   })
 
-  frame('init', 2, `Empty window, target = ${target}. left = 0, total = 0, best = ∞.`, -1)
+  frame('init', 2, `Empty window, target = ${target}. left = 0, total = 0, best = ∞.`, -1,
+    `We grow a window across the numbers and repeat until the right end reaches the last number. The window starts empty, so the sum is 0 and no best length exists yet.`)
 
   for (let right = 0; right < nums.length; right++) {
     total += nums[right]
-    frame('expand', 4, `Expand right to index ${right}: total += ${nums[right]} → ${total}.`, right)
+    frame('expand', 4, `Expand right to index ${right}: total += ${nums[right]} → ${total}.`, right,
+      `Adding nums[${right}] = ${nums[right]} makes the window sum ${total}. Next we check that sum against the target.`,
+      { left: { label: 'Window sum', value: total }, right: { label: 'Target', value: target }, op: total >= target ? '>=' : '<', verdict: total >= target ? 'Reached, so this window is a candidate. Shrink it from the left.' : 'Not reached yet, so grow the window further to the right.' })
 
+    let shrunk = false
     while (total >= target) {
       const length = right - left + 1
+      const prevBest = best === Infinity ? '∞' : best
       const improved = length < best
       if (improved) {
         best = length
@@ -66,19 +73,32 @@ export function buildTrace({ target, nums }) {
       }
       frame('record', 6, improved
         ? `total ${total} ≥ ${target}. New best length ${length} for window [${left}..${right}].`
-        : `total ${total} ≥ ${target}, but length ${length} is not shorter than best ${best}.`, right)
+        : `total ${total} ≥ ${target}, but length ${length} is not shorter than best ${best}.`, right,
+        `The window [${left}..${right}] has sum ${total} and length ${length}. It replaces the best only if it is shorter than ${prevBest}.`,
+        { left: { label: 'Window length', value: length }, right: { label: 'Best before', value: prevBest }, op: improved ? '<' : '>=', verdict: improved ? 'Shorter, so it becomes the new best.' : 'Not shorter, so the best stays.' })
 
       const removed = nums[left]
       total -= removed
       left += 1
-      frame('shrink', 7, `Remove ${removed} from the left → total ${total}, left = ${left}.`, right)
+      shrunk = true
+      frame('shrink', 7, `Remove ${removed} from the left → total ${total}, left = ${left}.`, right,
+        `Removing nums[${left - 1}] = ${removed} moves the left edge to ${left}, so the sum falls to ${total}. The loop checks this sum against the target again.`,
+        { left: { label: 'Window sum', value: total }, right: { label: 'Target', value: target }, op: total >= target ? '>=' : '<', verdict: total >= target ? 'Still reached, so keep shrinking.' : 'Below the target, so the window stops shrinking.' })
+    }
+
+    if (shrunk) {
+      frame('shrink', 5, `total ${total} < ${target}, so the shrink loop stops.`, right,
+        `The loop stops here because the sum ${total} is below ${target}. Removing more from the left only lowers the sum, so no shorter valid window ends at index ${right}.${right < nums.length - 1 ? ' Next we move right.' : ''}`)
     }
   }
 
   const result = best === Infinity ? 0 : best
   frame('done', 9, result === 0
     ? `No window reaches ${target}, so the answer is 0.`
-    : `Shortest window with sum ≥ ${target} has length ${result}.`, nums.length - 1)
+    : `Shortest window with sum ≥ ${target} has length ${result}.`, nums.length - 1,
+    result === 0
+      ? `The loop stops here because every right end has been scanned. No window reaches ${target}, so the answer is 0.`
+      : `The loop stops here because every right end has been scanned. The shortest window that reaches ${target} has length ${result}.`)
 
   return { input: { target, nums: [...nums] }, result, frames }
 }
