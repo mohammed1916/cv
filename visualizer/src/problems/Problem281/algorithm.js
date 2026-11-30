@@ -41,34 +41,48 @@ export function buildTrace(input) {
 
   vectors.forEach((vector, id) => { if (vector.length > 0) queue.push({ id, index: 0 }) })
   snap({ phase: 'init', activeLine: 3, current: null, value: null,
+    why: `We do this step and repeat it until the queue is empty. First, each of the ${queue.length} non-empty vector(s) joins the queue once, at cursor 0.`,
+    compare: null,
     message: `Queue ${queue.length} non-empty vector(s) with cursor 0.` })
 
   for (;;) {
     if (queue.length === 0) {
       snap({ phase: 'done', activeLine: 5, current: null, value: null,
+        why: `The loop stops here because the queue is empty, so hasNext is false. Every value of both vectors has been returned, and the output is complete.`,
+        compare: null,
         message: `hasNext is false. Zigzag output: [${output.join(', ')}].` })
       break
     }
     snap({ phase: 'check', activeLine: 5, current: null, value: null,
+      why: `hasNext looks at the queue. It holds ${queue.length} entr${queue.length === 1 ? 'y' : 'ies'}, so another value is still waiting and the loop continues.`,
+      compare: { left: { label: 'Queue entries', value: queue.length }, right: { label: 'Empty means', value: 0 }, op: '>', verdict: 'Not empty, so hasNext is true.' },
       message: `hasNext is true: the queue holds ${queue.length} entr${queue.length === 1 ? 'y' : 'ies'}.` })
 
     const { id, index } = queue.shift()
     const current = { id, index }
     snap({ phase: 'take', activeLine: 7, current, value: null,
+      why: `next() takes the front entry, which is vector ${id + 1} at cursor ${index}. Taking from the front keeps the vectors in turn.`,
+      compare: null,
       message: `Take the front entry: vector ${id + 1} at cursor ${index}.` })
 
     if (index + 1 < vectors[id].length) {
       queue.push({ id, index: index + 1 })
       snap({ phase: 'requeue', activeLine: 8, current, value: null,
+        why: `The next cursor ${index + 1} is still inside vector ${id + 1}, which has ${vectors[id].length} values. Pushing it to the back lets it wait for its next turn.`,
+        compare: { left: { label: 'Next cursor', value: index + 1 }, right: { label: 'Vector length', value: vectors[id].length }, op: '<', verdict: 'Inside the vector, so the entry goes back in the queue.' },
         message: `Vector ${id + 1} has more values, so push it back with cursor ${index + 1}.` })
     } else {
       snap({ phase: 'requeue', activeLine: 8, current, value: null,
+        why: `The next cursor ${index + 1} is past the end of vector ${id + 1}, which has ${vectors[id].length} values. The vector is dropped, so it is not pushed back.`,
+        compare: { left: { label: 'Next cursor', value: index + 1 }, right: { label: 'Vector length', value: vectors[id].length }, op: '>=', verdict: 'Past the end, so the vector is not requeued.' },
         message: `Vector ${id + 1} is exhausted, so it is not pushed back.` })
     }
 
     const value = vectors[id][index]
     output.push(value)
     snap({ phase: 'emit', activeLine: 9, current, value,
+      why: `The value at cursor ${index} in vector ${id + 1} is ${value}, so next() returns it now. The output now holds ${output.length} value(s).`,
+      compare: null,
       message: `Return ${value} from vector ${id + 1}.` })
   }
 
