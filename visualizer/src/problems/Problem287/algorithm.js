@@ -36,10 +36,12 @@ export function buildTrace(nums) {
   let slow = nums[0]
   let fast = nums[0]
   let cycleFound = false
-  const emit = (phase, activeLine, message) => frames.push({
+  const emit = (phase, activeLine, message, why, compare = null) => frames.push({
     phase,
     activeLine,
     message,
+    why,
+    compare,
     nums: [...nums],
     slow,
     fast,
@@ -47,27 +49,37 @@ export function buildTrace(nums) {
     result: null,
   })
 
-  emit('init', 3, `Both pointers start at nums[0] = ${nums[0]}.`)
+  emit('init', 3, `Both pointers start at nums[0] = ${nums[0]}.`,
+    `We do this step and repeat it until the slow and fast pointers meet. Both pointers start at nums[0] = ${nums[0]}, because that is where the chain of jumps begins.`)
   for (;;) {
     slow = nums[slow]
-    emit('advance', 5, `Slow moves one step to ${slow}.`)
+    emit('advance', 5, `Slow moves one step to ${slow}.`, `Slow takes one jump: it moves to nums[${frames.at(-1).slow}] = ${slow}.`)
     fast = nums[nums[fast]]
-    emit('advance', 6, `Fast moves two steps to ${fast}.`)
+    emit('advance', 6, `Fast moves two steps to ${fast}.`, `Fast takes two jumps in one turn, so it ends at ${fast}. It is faster than slow, so inside a cycle it catches up.`)
     cycleFound = slow === fast
-    emit('meet', 7, cycleFound ? `Both pointers are at ${slow}: they meet inside the cycle.` : `Slow ${slow} and fast ${fast} differ: keep going.`)
+    emit('meet', 7, cycleFound ? `Both pointers are at ${slow}: they meet inside the cycle.` : `Slow ${slow} and fast ${fast} differ: keep going.`,
+      cycleFound
+        ? `The loop stops here because slow and fast are both at ${slow}. Two pointers that meet in a cycle must be on the same spot, so the cycle has been found.`
+        : `Slow and fast are not on the same index yet, so the loop must keep moving them.`,
+      { left: { label: 'Slow', value: slow }, right: { label: 'Fast', value: fast }, op: cycleFound ? '=' : '≠', verdict: cycleFound ? 'They meet, so the loop stops.' : 'They differ, so keep moving.' })
     if (cycleFound) break
   }
 
   slow = nums[0]
-  emit('reset', 8, `Move slow back to nums[0] = ${slow}; fast stays at ${fast}.`)
+  emit('reset', 8, `Move slow back to nums[0] = ${slow}; fast stays at ${fast}.`,
+    `Now we find the entrance of the cycle. Slow goes back to nums[0] = ${slow}, and fast stays at ${fast}, the meeting point. Both now move one step at a time, so they meet again at the entrance.`)
   while (slow !== fast) {
     slow = nums[slow]
-    emit('walk', 10, `Slow moves one step to ${slow}.`)
+    emit('walk', 10, `Slow moves one step to ${slow}.`, `Slow moves one step to nums[${frames.at(-1).slow}] = ${slow}. Both pointers now move one step each turn.`)
     fast = nums[fast]
-    emit('walk', 11, `Fast moves one step to ${fast}.`)
+    emit('walk', 11, `Fast moves one step to ${fast}.`, `Fast also moves one step, to ${fast}. The loop keeps going while the two pointers are on different indexes.`,
+      { left: { label: 'Slow', value: slow }, right: { label: 'Fast', value: fast }, op: slow === fast ? '=' : '≠', verdict: slow === fast ? 'They meet at the entrance, so the loop stops.' : 'They differ, so keep walking.' })
   }
   cycleFound = true
-  frames.push({ ...frames.at(-1), phase: 'done', activeLine: 12, message: `Both pointers meet at ${slow}: the duplicate is ${slow}.`, slow, fast, result: slow })
+  frames.push({ ...frames.at(-1), phase: 'done', activeLine: 12, message: `Both pointers meet at ${slow}: the duplicate is ${slow}.`,
+    why: `The loop stops here because slow and fast are both at ${slow}. That index is where the cycle begins, and it is the value that appears twice: ${slow}.`,
+    compare: { left: { label: 'Slow', value: slow }, right: { label: 'Fast', value: fast }, op: '=', verdict: 'Both pointers agree, so this value is the duplicate.' },
+    slow, fast, result: slow })
   return { input: nums, result: slow, frames }
 }
 
