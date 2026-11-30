@@ -37,22 +37,28 @@ export function buildTrace(n) {
   const frames = []
   const push = fields => frames.push({ n, dp: [...dp], ...fields })
   push({ phase: 'init', activeLine: 2, i: null, sq: null, sqVal: null, candidate: null, improved: null, output: null,
+    why: `We do this step and repeat it until dp[${n}] is filled. Here dp[0] = 0 is the empty sum, and every other entry is still unknown, so no square has been tried yet.`, compare: null,
     message: `dp[0] = 0; dp[1] to dp[${n}] start as ∞.` })
   for (let i = 1; i <= n; i++) {
     push({ phase: 'outer', activeLine: 3, i, sq: null, sqVal: null, candidate: null, improved: null, output: null,
+      why: `Target ${i} comes next. Its answer depends only on smaller targets, which are already in dp, so dp[${i}] can be built from them.`, compare: null,
       message: `Target i = ${i}: find the fewest perfect squares that sum to ${i}.` })
     for (let sq = 1; sq * sq <= i; sq++) {
       const sqVal = sq * sq
       push({ phase: 'try', activeLine: 4, i, sq, sqVal, candidate: null, improved: null, output: null,
+        why: `The square ${sqVal} is the last term in a sum of ${i}. Removing it leaves ${i} − ${sqVal} = ${i - sqVal}, and dp[${i - sqVal}] is already known.`, compare: null,
         message: `Try ${sqVal} = ${sq}² as the last square; the rest is ${i} − ${sqVal} = ${i - sqVal}.` })
       const before = dp[i]
       const candidate = dp[i - sqVal] + 1
       if (candidate < before) dp[i] = candidate
       push({ phase: 'update', activeLine: 5, i, sq, sqVal, candidate, before, improved: candidate < before, output: null,
+        why: `Using ${sqVal} as the last square gives dp[${i - sqVal}] + 1 = ${shown(candidate)} squares for ${i}. dp[${i}] keeps the smaller of this and its current value.`,
+        compare: { left: { label: `dp[${i - sqVal}] + 1`, value: shown(candidate) }, right: { label: `Current dp[${i}]`, value: shown(before) }, op: candidate < before ? '<' : '≥', verdict: candidate < before ? 'The candidate is smaller, so dp[' + i + '] improves.' : 'The candidate is not smaller, so dp[' + i + '] stays.' },
         message: `dp[${i}] = min(${shown(before)}, dp[${i - sqVal}] + 1) = min(${shown(before)}, ${shown(dp[i - sqVal])} + 1) = ${shown(dp[i])}.` })
     }
   }
   push({ phase: 'done', activeLine: 6, i: n, sq: null, sqVal: null, candidate: null, improved: null, output: dp[n],
+    why: `The loop stops here because every target from 1 to ${n} has been filled. dp[${n}] = ${dp[n]} is the fewest squares that sum to ${n}.`, compare: null,
     message: `dp[${n}] = ${dp[n]}, so ${dp[n]} perfect square(s) sum to ${n}.` })
   return { input: n, result: dp[n], frames }
 }
