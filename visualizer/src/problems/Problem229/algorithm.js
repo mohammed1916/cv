@@ -29,6 +29,8 @@ export function parseInput(text) {
   return values
 }
 
+const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`
+
 export function buildTrace(nums) {
   const n = nums.length
   const frames = []
@@ -40,49 +42,85 @@ export function buildTrace(nums) {
     phase, activeLine, message,
     cand1, votes1, cand2, votes2,
     index: -1, value: null, processed: 0, checks: [], result: [],
+    why: '', compare: null,
     ...extra,
   })
 
-  push('init', 2, `Start with two empty candidate slots for ${n} elements.`)
+  push('init', 2, `Start with two empty candidate slots for ${n} elements.`, {
+    why: `We do this step and repeat it until all ${n} elements have been read. Both slots start empty with zero votes, so no value has any votes yet.`,
+  })
   nums.forEach((x, i) => {
     const processed = i + 1
     if (x === cand1) {
       votes1 += 1
-      push('match', 4, `${x} matches candidate 1, so its votes rise to ${votes1}.`, { index: i, value: x, processed })
+      push('match', 4, `${x} matches candidate 1, so its votes rise to ${votes1}.`, {
+        index: i, value: x, processed,
+        why: `Element ${i + 1} is ${x}. It equals candidate 1 (${cand1}), so slot 1 gains a vote and now holds ${votes1}.`,
+        compare: { left: { label: 'Element', value: x }, right: { label: 'Candidate 1', value: cand1 }, op: '=', verdict: 'Same value, so slot 1 gains a vote.' },
+      })
     } else if (x === cand2) {
       votes2 += 1
-      push('match', 5, `${x} matches candidate 2, so its votes rise to ${votes2}.`, { index: i, value: x, processed })
+      push('match', 5, `${x} matches candidate 2, so its votes rise to ${votes2}.`, {
+        index: i, value: x, processed,
+        why: `Element ${i + 1} is ${x}. It is not candidate 1, so the check moves on. It equals candidate 2 (${cand2}), so slot 2 gains a vote and now holds ${votes2}.`,
+        compare: { left: { label: 'Element', value: x }, right: { label: 'Candidate 2', value: cand2 }, op: '=', verdict: 'Same value, so slot 2 gains a vote.' },
+      })
     } else if (votes1 === 0) {
       cand1 = x
       votes1 = 1
-      push('adopt', 6, `Slot 1 is empty, so ${x} becomes candidate 1 with one vote.`, { index: i, value: x, processed })
+      push('adopt', 6, `Slot 1 is empty, so ${x} becomes candidate 1 with one vote.`, {
+        index: i, value: x, processed,
+        why: `Element ${i + 1} is ${x}, which matches neither candidate. Slot 1 has no votes, so ${x} takes it with one vote.`,
+        compare: { left: { label: 'Votes in slot 1', value: 0 }, right: { label: 'Votes that mean empty', value: 0 }, op: '=', verdict: 'Slot 1 is empty, so the element takes it.' },
+      })
     } else if (votes2 === 0) {
       cand2 = x
       votes2 = 1
-      push('adopt', 7, `Slot 2 is empty, so ${x} becomes candidate 2 with one vote.`, { index: i, value: x, processed })
+      push('adopt', 7, `Slot 2 is empty, so ${x} becomes candidate 2 with one vote.`, {
+        index: i, value: x, processed,
+        why: `Element ${i + 1} is ${x}, which matches neither candidate. Slot 1 still holds ${plural(votes1, 'vote')}, so the check moves to slot 2. Slot 2 is empty, so ${x} takes it with one vote.`,
+        compare: { left: { label: 'Votes in slot 2', value: 0 }, right: { label: 'Votes that mean empty', value: 0 }, op: '=', verdict: 'Slot 2 is empty, so the element takes it.' },
+      })
     } else {
+      const before1 = votes1
+      const before2 = votes2
       votes1 -= 1
       votes2 -= 1
-      push('cancel', 8, `${x} matches neither candidate and both slots hold votes, so each candidate loses one vote.`, { index: i, value: x, processed })
+      push('cancel', 8, `${x} matches neither candidate and both slots hold votes, so each candidate loses one vote.`, {
+        index: i, value: x, processed,
+        why: `Element ${i + 1} is ${x}, which matches neither candidate. Both slots hold votes (${before1} and ${before2}), so each loses one: slot 1 falls to ${votes1} and slot 2 to ${votes2}.`,
+        compare: { left: { label: 'Votes in slot 1', value: before1 }, right: { label: 'Votes that mean empty', value: 0 }, op: '>', verdict: 'Slot 1 is not empty, so both slots lose one vote.' },
+      })
     }
   })
 
   const candidates = [cand1, cand2].filter(c => c !== null).sort((a, b) => a - b)
   const checks = []
   const result = []
-  push('verify', 9, 'Scan is finished. The result list starts empty.', { processed: n })
-  push('verify', 10, `Check the ${candidates.length} surviving candidate${candidates.length === 1 ? '' : 's'} against the whole array.`, { processed: n })
+  push('verify', 9, 'Scan is finished. The result list starts empty.', {
+    processed: n,
+    why: `The loop stops here because all ${n} elements have been read. The slots name ${plural(candidates.length, 'possible majority value')}, but votes alone do not prove a count.`,
+  })
+  push('verify', 10, `Check the ${candidates.length} surviving candidate${candidates.length === 1 ? '' : 's'} against the whole array.`, {
+    processed: n,
+    why: `Each candidate still in a slot needs an exact count across all ${n} elements. Here there ${candidates.length === 1 ? 'is' : 'are'} ${plural(candidates.length, 'candidate')} to count.`,
+  })
   for (const candidate of candidates) {
     const count = nums.filter(v => v === candidate).length
     const keep = 3 * count > n
     checks.push({ value: candidate, count, keep })
     if (keep) result.push(candidate)
-    push('verify', 11, `${candidate} occurs ${count} times, ${keep ? 'more than' : 'not more than'} n/3, so it ${keep ? 'stays' : 'is discarded'}.`,
-      { processed: n, checks: checks.map(c => ({ ...c })), result: [...result] })
+    push('verify', 11, `${candidate} occurs ${count} times, ${keep ? 'more than' : 'not more than'} n/3, so it ${keep ? 'stays' : 'is discarded'}.`, {
+      processed: n, checks: checks.map(c => ({ ...c })), result: [...result],
+      why: `${candidate} appears ${plural(count, 'time')} in the array. Three times that count is ${3 * count}, which is compared with n = ${n}.`,
+      compare: { left: { label: `Three times ${candidate}'s count`, value: 3 * count }, right: { label: 'n', value: n }, op: keep ? '>' : '<=', verdict: keep ? 'More than a third, so it stays.' : 'Not more than a third, so it is discarded.' },
+    })
   }
 
-  push('done', 12, result.length === 0 ? 'Done: no value occurs more than n/3 times.' : `Done: ${result.join(' and ')} occur more than n/3 times.`,
-    { processed: n, checks: checks.map(c => ({ ...c })), result: [...result] })
+  push('done', 12, result.length === 0 ? 'Done: no value occurs more than n/3 times.' : `Done: ${result.join(' and ')} occur more than n/3 times.`, {
+    processed: n, checks: checks.map(c => ({ ...c })), result: [...result],
+    why: `The loop stops here because both candidates have been checked. The function returns ${result.length === 0 ? 'an empty list, since no value passed' : `${result.join(' and ')} in ascending order`}.`,
+  })
   return { input: nums, result: [...result], frames }
 }
 
