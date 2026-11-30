@@ -32,66 +32,51 @@ export function parseInput(text) {
 
 export function buildTrace([num1, num2]) {
   const frames = []
-  // Spoken reason for each pseudocode line.
-  const WHY = {
-    2: 'A zero factor makes the whole product zero, so that case returns at once.',
-    3: 'The lengths set how many result cells are needed, since the product has at most m plus n digits.',
-    4: 'Every result cell starts at zero before any partial product is added.',
-    5: 'Each digit of num1 multiplies every digit of num2, so the outer loop walks num1 from the right.',
-    6: 'Pair this digit of num2 with the current digit of num1.',
-    7: 'Digit products are the building blocks of long multiplication.',
-    8: 'Digits i and j land in cells i + j and i + j + 1, so those cells receive the product.',
-    9: 'The product is added to the value already waiting in the lower cell.',
-    10: 'Only the ones digit stays in the lower cell; the rest moves left.',
-    11: 'The tens part of the total belongs to the cell on the left.',
-    12: 'Leading zeros are not part of the number, so they are removed.',
-    13: 'The cells now hold the product digits in order, so they become the string answer.',
-  }
+  const result = []
   const push = fields => {
     if (frames.length >= MAX_FRAMES) {
       throw new Error(`Visual trace limit: more than ${MAX_FRAMES} steps. Try shorter numbers.`)
     }
-    frames.push({ i: -1, j: -1, p1: -1, p2: -1, product: null, total: null, why: WHY[fields.activeLine] ?? null, compare: null, ...fields, result: [...result] })
+    frames.push({ i: -1, j: -1, p1: -1, p2: -1, product: null, total: null, why: null, compare: null, ...fields, result: [...result] })
   }
-  const result = []
 
   if (num1 === '0' || num2 === '0') {
     const zeroFactor = num1 === '0' ? num1 : num2
-    push({ phase: 'zero', activeLine: 2, message: 'One factor is 0, so the product is "0".', compare: { left: { label: 'Factor', value: zeroFactor }, right: { label: 'Zero', value: '0' }, op: '=', verdict: 'Zero, so the product is zero.' } })
-    push({ phase: 'done', activeLine: 13, message: 'Return "0".' })
+    push({ phase: 'zero', activeLine: 2, message: 'One factor is 0, so the product is "0".', why: `${zeroFactor} is the zero factor. Any number times zero is zero, so the digit work can be skipped.`, compare: { left: { label: 'Factor', value: zeroFactor }, right: { label: 'Zero', value: '0' }, op: '=', verdict: 'Zero, so the product is zero.' } })
+    push({ phase: 'done', activeLine: 13, message: 'Return "0".', why: 'The early return hands back "0" directly, with no cells to join.' })
     return { input: [num1, num2], result: '0', frames }
   }
 
   const m = num1.length
   const n = num2.length
-  push({ phase: 'zero', activeLine: 2, message: 'Neither factor is 0; continue.', compare: { left: { label: 'First factor', value: num1 }, right: { label: 'Zero', value: '0' }, op: '≠', verdict: 'Not zero, so keep going.' } })
+  push({ phase: 'zero', activeLine: 2, message: 'Neither factor is 0; continue.', why: `num1 = ${num1} and num2 = ${num2} are both nonzero, so the zero shortcut does not apply.`, compare: { left: { label: 'First factor', value: num1 }, right: { label: 'Zero', value: '0' }, op: '≠', verdict: 'Not zero, so keep going.' } })
   for (let k = 0; k < m + n; k++) result.push(0)
-  push({ phase: 'setup', activeLine: 3, message: `m = ${m} digits, n = ${n} digits.` })
-  push({ phase: 'setup', activeLine: 4, message: `Create ${m + n} zero cells.` })
+  push({ phase: 'setup', activeLine: 3, message: `m = ${m} digits, n = ${n} digits.`, why: `${m} digits times ${n} digits gives at most ${m + n} digits, so the product needs ${m + n} cells.` })
+  push({ phase: 'setup', activeLine: 4, message: `Create ${m + n} zero cells.`, why: `Cells 0 to ${m + n - 1} all start at zero, so partial products can be added into them safely.` })
 
   for (let i = m - 1; i >= 0; i--) {
-    push({ phase: 'outer', i, activeLine: 5, message: `Digit num1[${i}] = ${num1[i]}.` })
+    push({ phase: 'outer', i, activeLine: 5, message: `Digit num1[${i}] = ${num1[i]}.`, why: `num1[${i}] = ${num1[i]} is worth ${num1[i]} × 10^${m - 1 - i}, so it is the next digit to multiply from the right.` })
     for (let j = n - 1; j >= 0; j--) {
-      push({ phase: 'inner', i, j, activeLine: 6, message: `Digit num2[${j}] = ${num2[j]}.` })
+      push({ phase: 'inner', i, j, activeLine: 6, message: `Digit num2[${j}] = ${num2[j]}.`, why: `Pair num1[${i}] = ${num1[i]} with num2[${j}] = ${num2[j]}; every digit of num2 meets this digit of num1 once.` })
       const product = Number(num1[i]) * Number(num2[j])
-      push({ phase: 'multiply', i, j, product, activeLine: 7, message: `${num1[i]} × ${num2[j]} = ${product}.` })
+      push({ phase: 'multiply', i, j, product, activeLine: 7, message: `${num1[i]} × ${num2[j]} = ${product}.`, why: `${num1[i]} × ${num2[j]} = ${product} is the raw partial product, before its place value is applied.` })
       const p1 = i + j
       const p2 = i + j + 1
-      push({ phase: 'positions', i, j, p1, p2, product, activeLine: 8, message: `Target cells: result[${p1}] (tens) and result[${p2}] (ones).` })
+      push({ phase: 'positions', i, j, p1, p2, product, activeLine: 8, message: `Target cells: result[${p1}] (tens) and result[${p2}] (ones).`, why: `Indexes ${i} + ${j} = ${p1} and ${p1} + 1 = ${p2} give the cells where this product's tens and ones belong.` })
       const total = product + result[p2]
-      push({ phase: 'add', i, j, p1, p2, product, total, activeLine: 9, message: `total = ${product} + result[${p2}] = ${total}.` })
+      push({ phase: 'add', i, j, p1, p2, product, total, activeLine: 9, message: `total = ${product} + result[${p2}] = ${total}.`, why: `Cell ${p2} already holds ${result[p2]} from earlier pairs, so the sum is ${product} + ${result[p2]} = ${total}.` })
       result[p2] = total % 10
-      push({ phase: 'write', i, j, p1, p2, product, total, activeLine: 10, message: `result[${p2}] = ${total % 10}.` })
+      push({ phase: 'write', i, j, p1, p2, product, total, activeLine: 10, message: `result[${p2}] = ${total % 10}.`, why: `${total} mod 10 = ${total % 10}; that ones digit stays in cell ${p2}.` })
       result[p1] += Math.floor(total / 10)
-      push({ phase: 'carry', i, j, p1, p2, product, total, activeLine: 11, message: `result[${p1}] gains the carry ${Math.floor(total / 10)}.` })
+      push({ phase: 'carry', i, j, p1, p2, product, total, activeLine: 11, message: `result[${p1}] gains the carry ${Math.floor(total / 10)}.`, why: `${total} div 10 = ${Math.floor(total / 10)}; that tens part moves to cell ${p1}, which has ten times the value.` })
     }
   }
 
   let start = 0
   while (start < result.length - 1 && result[start] === 0) start++
-  push({ phase: 'trim', activeLine: 12, compare: { left: { label: `Cell ${start}`, value: result[start] }, right: { label: 'Zero', value: 0 }, op: result[start] === 0 ? '=' : '≠', verdict: result[start] === 0 ? 'Zero, so keep trimming only if more cells follow.' : 'Not zero, so this is the first digit of the answer.' }, message: `Leading zeros removed: the answer starts at cell ${start}.` })
+  push({ phase: 'trim', activeLine: 12, message: `Leading zeros removed: the answer starts at cell ${start}.`, why: start === 0 ? 'The first cell is already nonzero, so there are no leading zeros to remove.' : `Cells 0 to ${start - 1} hold zeros at the left, which are not digits of the answer, so the scan stops at cell ${start}.`, compare: { left: { label: `Cell ${start}`, value: result[start] }, right: { label: 'Zero', value: 0 }, op: result[start] === 0 ? '=' : '≠', verdict: result[start] === 0 ? 'Zero, but it is the last cell, so it is kept as the answer.' : 'Not zero, so this is the first digit of the answer.' } })
   const text = result.slice(start).join('')
-  push({ phase: 'done', activeLine: 13, message: `Return "${text}".` })
+  push({ phase: 'done', activeLine: 13, message: `Return "${text}".`, why: `Joining cells ${start} to ${result.length - 1} gives "${text}", the product of ${num1} and ${num2}.` })
   return { input: [num1, num2], result: text, frames }
 }
 

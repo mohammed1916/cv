@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/multiply-strings.js';
@@ -23,7 +23,10 @@ const definition = {
 }
 
 function MultiplyStringsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MultiplyStringsScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <MultiplyStringsScene run={run} step={step} />} renderReasoning={({ step }) => <>
+    <p>{step.message}</p>
+    <p>Each digit pair lands in two fixed cells, so the carry always moves one cell left and never changes earlier digits.</p>
+  </>} />
 }
 
 export default withProblemStory(MultiplyStringsVisualizer, storyGuide);
