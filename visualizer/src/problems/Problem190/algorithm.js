@@ -41,16 +41,18 @@ export function buildTrace(n) {
   const frames = []
   let remaining = n >>> 0
   let result = 0
-  const snap = fields => frames.push({ n: remaining, result, i: -1, bit: null, ...fields })
+  const snap = fields => frames.push({ n: remaining, result, i: -1, bit: null, compare: null, ...fields })
 
-  snap({ phase: 'init', activeLine: 2, message: `Start: n = ${bits32(remaining)}, result = 0.` })
+  snap({ phase: 'init', activeLine: 2, why: `We do this step and repeat it until all 32 bits of n have been moved. Start with result = 0 and n = ${bits32(remaining)}. The loop has not run yet, so no bit has moved.`, message: `Start: n = ${bits32(remaining)}, result = 0.` })
   for (let i = 0; i < 32; i++) {
     const bit = remaining & 1
     result = ((result << 1) | bit) >>> 0
-    snap({ phase: 'take-bit', activeLine: 4, i, bit, message: `i=${i}: lowest bit of n is ${bit}; append it, result is now ${bits32(result)}.` })
+    snap({ phase: 'take-bit', activeLine: 4, i, bit, why: `Shifting result left makes room on its right end. The lowest bit of n is ${bit}, so OR-ing it in puts that bit at the end of result. Result is now ${bits32(result)}.`, message: `i=${i}: lowest bit of n is ${bit}; append it, result is now ${bits32(result)}.` })
     remaining = remaining >>> 1
-    snap({ phase: 'shift', activeLine: 5, i, bit, message: `Shift n right: n = ${bits32(remaining)}.` })
+    snap({ phase: 'shift', activeLine: 5, i, bit, why: i < 31
+      ? `Bit ${i} has been copied, so n shifts right to bring the next bit down to the lowest position. Its new value is ${bits32(remaining)}.`
+      : `Bit 31 was the last bit of n, so shifting right leaves n = ${bits32(remaining)}. No bits are left to copy.`, message: `Shift n right: n = ${bits32(remaining)}.` })
   }
-  snap({ phase: 'done', activeLine: 6, i: 31, result, message: `Done. Result ${result}.` })
+  snap({ phase: 'done', activeLine: 6, i: 31, result, why: `The loop stops here because i reached 31, the last of the 32 steps. Every bit of n has been appended, so the result ${result} is returned.`, message: `Done. Result ${result}.` })
   return { input: n, result, frames }
 }
