@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/293.js';
@@ -16,6 +16,7 @@ const definition = {
   inputLabel: 'State of + and - characters',
   examples: authoredExamples.map(example => ({ label: example.label, input: example.input[0] })),
   complexity: 'Time is O(n × n) because each recorded state is a copy of length n. Space is O(n × k) for the k states returned.',
+  intuition: 'We do this step and repeat it until every adjacent pair has been checked. Each pair of plus signs gives exactly one next state.',
   question: 'Given a row of + and - characters, a move turns two adjacent plus signs into two minus signs. List every state reachable by one move.',
   approaches: [
     { name: 'Single left-to-right scan', intuition: 'Check each adjacent pair once. Every "++" pair gives exactly one next state, so the scan can record the state as it goes.', time: 'O(n²) for copying states', space: 'O(n²) for the output' },
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function FlipGameVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <FlipGameScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <FlipGameScene run={run} step={step} />} />
 }
 
 export default withProblemStory(FlipGameVisualizer, storyGuide);
