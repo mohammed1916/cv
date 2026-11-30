@@ -73,30 +73,30 @@ export function buildTrace(values) {
     activeId: -1, message: '', pathStack: [...pathStack], completed: [...paths], onPath: [...onPath], ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 2, message: 'Initialize the paths list. Start the search at the root.' })
+  snap({ phase: 'init', activeLine: 2, why: 'We walk down from the root and repeat the same step for each node until every branch is searched and every root-to-leaf path is saved. Right now the paths list is empty and the path is empty.', message: 'Initialize the paths list. Start the search at the root.' })
 
   const dfs = node => {
     pathStack.push(node.val)
     onPath.add(node.id)
-    snap({ phase: 'visit', activeLine: 5, activeId: node.id, message: `Visit ${node.val}. Current path: [${pathStack.join(', ')}].` })
+    snap({ phase: 'visit', activeLine: 5, activeId: node.id, why: `Entering ${node.val} adds it to the path. The path now holds ${pathStack.length} value${pathStack.length === 1 ? '' : 's'}, the chain from the root down to this node.`, message: `Visit ${node.val}. Current path: [${pathStack.join(', ')}].` })
     if (!node.left && !node.right) {
       const text = pathStack.join('->')
       paths.push(text)
-      snap({ phase: 'leaf', activeLine: 7, activeId: node.id, message: `Leaf reached. Save "${text}".` })
+      snap({ phase: 'leaf', activeLine: 7, activeId: node.id, why: `${node.val} has no children, so the path from the root to here is complete. It is saved as "${text}".`, message: `Leaf reached. Save "${text}".` })
     } else {
-      snap({ phase: 'branch', activeLine: 8, activeId: node.id, message: 'Internal node. Explore its children.' })
+      snap({ phase: 'branch', activeLine: 8, activeId: node.id, why: `${node.val} has at least one child, so its path is not finished. Each existing child is searched in turn, left first, with ${node.val} still on the path.`, message: 'Internal node. Explore its children.' })
       if (node.left) dfs(node.left)
-      else snap({ phase: 'no-left', activeLine: 9, activeId: node.id, message: 'No left child. Skip it.' })
+      else snap({ phase: 'no-left', activeLine: 9, activeId: node.id, why: `${node.val} has no left child, so there is no left branch to search and the code moves on.`, message: 'No left child. Skip it.' })
       if (node.right) dfs(node.right)
-      else snap({ phase: 'no-right', activeLine: 10, activeId: node.id, message: 'No right child. Skip it.' })
+      else snap({ phase: 'no-right', activeLine: 10, activeId: node.id, why: `${node.val} has no right child, so there is no right branch to search and the code moves on.`, message: 'No right child. Skip it.' })
     }
     onPath.delete(node.id)
     pathStack.pop()
-    snap({ phase: 'backtrack', activeLine: 11, activeId: node.id, message: `Backtrack from ${node.val}. Current path: [${pathStack.join(', ')}].` })
+    snap({ phase: 'backtrack', activeLine: 11, activeId: node.id, why: `Every branch under ${node.val} has been searched, so the search stops here and ${node.val} leaves the path. The caller continues with the path it had before this node was entered.`, message: `Backtrack from ${node.val}. Current path: [${pathStack.join(', ')}].` })
   }
 
   if (root) dfs(root)
-  snap({ phase: 'done', activeLine: 13, message: `Done. ${paths.length} path(s) found.` })
+  snap({ phase: 'done', activeLine: 13, why: `The loop stops here because every node has been visited and every leaf path saved. ${paths.length} path${paths.length === 1 ? '' : 's'} is returned.`, message: `Done. ${paths.length} path(s) found.` })
   return { input: values, result: [...paths], tree: { root }, frames }
 }
 
