@@ -77,7 +77,7 @@ export function buildTrace({ s, numRows }) {
   }
 
   const output = rows.join('')
-  frames.push({ phase: 'done', why: 'Reading the rows top to bottom gives the zigzag order.', compare: null, activeLine: 10, char: null, charIndex: null, row: null, nextRow: null, direction: step,
+  frames.push({ phase: 'done', compare: null, activeLine: 10, char: null, charIndex: null, row: null, nextRow: null, direction: step,
     placed: placements.length, rows: [...rows], output, answer: output,
     why: `Joining buckets 0 to ${numRows - 1} in order reproduces the zigzag reading.`, message: `Join the rows from top to bottom: "${output}".` })
   for (const f of frames) {
