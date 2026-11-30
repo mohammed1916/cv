@@ -75,38 +75,60 @@ export function buildTrace(nums) {
   })
 
   frames.push(snap({ phase: 'init', activeLine: 2, num: null, side: null, moved: null, median: null,
+    why: 'We push each number into the two heaps and repeat until the stream ends, reporting the median after every add. Both heaps are empty, so there is no median yet.',
+    compare: null,
     message: 'Two empty heaps: small (max-heap) and large (min-heap).' }))
 
-  for (const num of nums) {
+  for (const [index, num] of nums.entries()) {
     heapPush(small, -num)
     frames.push(snap({ phase: 'push_small', activeLine: 4, num, side: 'small', moved: null, median: null,
+      why: `${num} is new, so it goes into small, the lower half. The order and size checks come next.`,
+      compare: null,
       message: `Push ${num} onto small.` }))
 
     if (small.length > 0 && large.length > 0 && -small[0] > large[0]) {
+      const lowTop = -small[0]
+      const highTop = large[0]
       const moved = -heapPop(small)
       heapPush(large, moved)
       frames.push(snap({ phase: 'balance_order', activeLine: 6, num, side: 'large', moved, median: null,
+        why: `The largest lower value ${lowTop} is above the smallest upper value ${highTop}, so the halves are out of order. ${moved} moves to large to fix it.`,
+        compare: { left: { label: 'Largest lower value', value: lowTop }, right: { label: 'Smallest upper value', value: highTop }, op: '>', verdict: 'Out of order, so the top of small moves to large.' },
         message: `${moved} is above the smallest upper value, so it moves to large.` }))
     }
 
     if (small.length > large.length + 1) {
+      const smallSize = small.length
+      const largeSize = large.length
       const moved = -heapPop(small)
       heapPush(large, moved)
       frames.push(snap({ phase: 'balance_size_sl', activeLine: 8, num, side: 'large', moved, median: null,
+        why: `Small has ${smallSize} values and large has ${largeSize}. Small may hold at most one extra, so ${moved} moves across to large.`,
+        compare: { left: { label: 'Lower half size', value: smallSize }, right: { label: 'Upper half size + 1', value: largeSize + 1 }, op: '>', verdict: 'Too many in small, so one value moves to large.' },
         message: `Small has two extra values, so ${moved} moves to large.` }))
     }
 
     if (large.length > small.length) {
+      const largeSize = large.length
+      const smallSize = small.length
       const moved = heapPop(large)
       heapPush(small, -moved)
       frames.push(snap({ phase: 'balance_size_ls', activeLine: 10, num, side: 'small', moved, median: null,
+        why: `Large has ${largeSize} values and small has ${smallSize}. The lower half must be at least as big, so ${moved} moves back to small.`,
+        compare: { left: { label: 'Upper half size', value: largeSize }, right: { label: 'Lower half size', value: smallSize }, op: '>', verdict: 'Large is ahead, so its smallest value moves to small.' },
         message: `Large has more values, so ${moved} moves back to small.` }))
     }
 
     const balanced = small.length === large.length
     const median = balanced ? (-small[0] + large[0]) / 2 : -small[0]
     medians.push(median)
+    const isLast = index === nums.length - 1
+    const stopNote = isLast ? ' This was the last number, so the loop stops here and the answers are complete.' : ''
     frames.push(snap({ phase: 'median', activeLine: balanced ? 13 : 14, num, side: null, moved: null, median,
+      why: balanced
+        ? `The heaps hold equal counts, so the median is the mean of the two tops: (${-small[0]} + ${large[0]}) / 2 = ${median}.${stopNote}`
+        : `Small holds one extra value, so its top ${-small[0]} is the median.${stopNote}`,
+      compare: { left: { label: 'Lower half size', value: small.length }, right: { label: 'Upper half size', value: large.length }, op: balanced ? '=' : '!=', verdict: balanced ? 'Equal, so average the two tops.' : 'Small is one larger, so its top is the median.' },
       message: `Median after ${num}: ${median}.` }))
   }
 
