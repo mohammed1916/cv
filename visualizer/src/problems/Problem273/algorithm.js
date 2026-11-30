@@ -56,24 +56,25 @@ export function buildTrace(num) {
   const push = fields => frames.push({ words: [...words], ...fields })
 
   if (num === 0) {
-    push({ phase: 'init', groupIndex: null, activeLine: 2, message: 'Zero is returned directly.' })
-    push({ phase: 'done', groupIndex: null, activeLine: 2, message: 'Result: Zero.', output: 'Zero' })
+    push({ phase: 'init', groupIndex: null, activeLine: 2, why: 'The number is 0, so there are no groups to read. The rule returns the single word "Zero" straight away.', compare: { left: { label: 'Number', value: num }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Equal to zero, so the answer is "Zero".' }, message: 'Zero is returned directly.' })
+    push({ phase: 'done', groupIndex: null, activeLine: 2, why: 'The loop stops here before it starts, because zero has no groups to speak. The answer is "Zero".', compare: null, message: 'Result: Zero.', output: 'Zero' })
     return { input: num, result: 'Zero', groups, frames }
   }
 
-  push({ phase: 'init', groupIndex: null, activeLine: 3, message: `Split ${num} into groups of three digits, from billions down to ones.` })
+  push({ phase: 'init', groupIndex: null, activeLine: 3, why: `We do this step and repeat it until every group from billions down to ones has been read. The number ${num} is split into those groups first, and the word list starts empty.`, compare: null, message: `Split ${num} into groups of three digits, from billions down to ones.` })
   groups.forEach((group, groupIndex) => {
-    push({ phase: 'group', groupIndex, activeLine: 5, message: `The ${group.name || 'ones'} group is ${group.value}.` })
+    const scaleText = group.name ? `${group.scale.toLocaleString('en-US')}` : '1'
+    push({ phase: 'group', groupIndex, activeLine: 5, why: `Dividing ${num} by ${scaleText} and keeping the last three digits gives ${group.value} for the ${group.name || 'ones'} group.`, compare: null, message: `The ${group.name || 'ones'} group is ${group.value}.` })
     if (group.value === 0) {
-      push({ phase: 'skip', groupIndex, activeLine: 6, message: `The group is 0, so nothing is spoken and no name is added.` })
+      push({ phase: 'skip', groupIndex, activeLine: 6, why: `The ${group.name || 'ones'} group compares equal to zero, so the loop skips it. Speaking "Zero ${group.name}" would add a word that is not there.`, compare: { left: { label: `${group.name || 'Ones'} group`, value: group.value }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Equal to zero, so this group is skipped.' }, message: 'The group is 0, so nothing is spoken and no name is added.' })
       return
     }
     words.push(group.text)
-    push({ phase: 'append', groupIndex, activeLine: 7, message: `Append "${group.text}".` })
+    push({ phase: 'append', groupIndex, activeLine: 7, why: `The ${group.name || 'ones'} group is ${group.value}, which is not zero, so it is spelled as "${group.text}" and added to the words.`, compare: { left: { label: `${group.name || 'Ones'} group`, value: group.value }, right: { label: 'Zero', value: 0 }, op: '!=', verdict: 'Not zero, so this group is spoken.' }, message: `Append "${group.text}".` })
   })
 
   const result = words.join(' ')
-  push({ phase: 'done', groupIndex: null, activeLine: 8, message: `Result: ${result}.`, output: result })
+  push({ phase: 'done', groupIndex: null, activeLine: 8, why: `The loop stops here because every group from billions to ones has been read. The spoken groups join with single spaces into "${result}".`, compare: null, message: `Result: ${result}.`, output: result })
   return { input: num, result, groups, frames }
 }
 

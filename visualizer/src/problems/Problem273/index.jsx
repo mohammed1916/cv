@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/273.js';
@@ -16,6 +16,7 @@ const definition = {
   inputLabel: 'Whole number from 0 to 2147483647',
   examples: authoredExamples.map(example => ({ label: example.label, input: String(example.input[0]) })),
   complexity: 'Time is O(1): there are at most four thousands groups and each group has three digits. Space is O(1) besides the output string.',
+  intuition: 'We read one thousands group at a time and repeat that step until every group from billions down to ones has been read.',
   question: 'Write a non-negative whole number in English words, with each thousands group named and zero groups left out.',
   approaches: [
     { name: 'Thousands groups', intuition: 'Read the number three digits at a time from the largest scale. Spell each non-zero group, then add its scale name.', time: 'O(1)', space: 'O(1)' },
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function IntegerWordsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <IntegerWordsScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <IntegerWordsScene run={run} step={step} />} />
 }
 
 export default withProblemStory(IntegerWordsVisualizer, storyGuide);
