@@ -57,6 +57,8 @@ export function buildTrace(ops) {
     path: extra.path ?? [],
     outputs: [...outputs],
     result: extra.result ?? null,
+    why: extra.why ?? message,
+    compare: extra.compare ?? null,
     nodes: nodes.map(node => ({
       id: node.id,
       letter: node.letter,
@@ -66,7 +68,7 @@ export function buildTrace(ops) {
     })),
   })
 
-  snap('init', 1, 'Create an empty trie: the root has no children and no word ends there.', { cursor: root.id, path: [root.id] })
+  snap('init', 1, 'Create an empty trie: the root has no children and no word ends there.', { cursor: root.id, path: [root.id], why: 'We walk one letter at a time and repeat until a word ends or a letter is missing. The trie starts empty: the root has no children and no word ends there yet.' })
   let lastLine = 1
 
   ops.forEach((op, index) => {
@@ -77,21 +79,21 @@ export function buildTrace(ops) {
     if (op.kind === 'insert') {
       let node = root
       const path = [root.id]
-      snap('start', 2, `insert "${word}": start at the root.`, { cursor: node.id, path: [...path] })
+      snap('start', 2, `insert "${word}": start at the root.`, { cursor: node.id, path: [...path], why: `Insert "${word}" starts at the root, the empty prefix that every word shares.` })
       for (const ch of word) {
-        snap('walk', 4, `Next letter "${ch}".`, { ch, cursor: node.id, path: [...path] })
+        snap('walk', 4, `Next letter "${ch}".`, { ch, cursor: node.id, path: [...path], why: `The next letter of "${word}" is "${ch}". Insert needs a node for this letter under the current node.` })
         if (!node.children.has(ch)) {
           const child = makeNode(ch, node)
           node.children.set(ch, child)
           nodes.push(child)
-          snap('create', 5, `No "${ch}" child here, so create one.`, { ch, cursor: node.id, path: [...path] })
+          snap('create', 5, `No "${ch}" child here, so create one.`, { ch, cursor: node.id, path: [...path], why: `The current node has no "${ch}" child, so insert adds one. Without it the path for "${word}" cannot continue.` })
         }
         node = node.children.get(ch)
         path.push(node.id)
-        snap('walk', 6, `Move to the "${ch}" node.`, { ch, cursor: node.id, path: [...path] })
+        snap('walk', 6, `Move to the "${ch}" node.`, { ch, cursor: node.id, path: [...path], why: `The "${ch}" node becomes the current node, so the next letter of "${word}" is checked from here.` })
       }
       node.isEnd = true
-      snap('mark', 7, `"${word}" ends here, so mark this node as a stored word.`, { cursor: node.id, path: [...path] })
+      snap('mark', 7, `"${word}" ends here, so mark this node as a stored word.`, { cursor: node.id, path: [...path], why: `Every letter of "${word}" is walked, so this node is where the word ends. Setting isEnd records it as stored, even if it was already a prefix of another word.` })
       outputs.push(null)
       lastLine = 7
       return
@@ -101,25 +103,25 @@ export function buildTrace(ops) {
     const answerLine = isSearch ? 15 : 17
     let node = root
     const path = [root.id]
-    snap('start', isSearch ? 14 : 16, `${isSearch ? 'search' : 'startsWith'} "${word}": walk from the root.`, { cursor: node.id, path: [...path] })
-    snap('find', 9, 'Start the walk at the root.', { cursor: node.id, path: [...path] })
+    snap('start', isSearch ? 14 : 16, `${isSearch ? 'search' : 'startsWith'} "${word}": walk from the root.`, { cursor: node.id, path: [...path], why: `${isSearch ? 'Search' : 'startsWith'} "${word}" follows its letters from the root one at a time, and this walk never creates nodes.` })
+    snap('find', 9, 'Start the walk at the root.', { cursor: node.id, path: [...path], why: 'The walk starts at the root, the node for the empty prefix.' })
     let missing = false
     for (const ch of word) {
-      snap('find', 10, `Next letter "${ch}".`, { ch, cursor: node.id, path: [...path] })
+      snap('find', 10, `Next letter "${ch}".`, { ch, cursor: node.id, path: [...path], why: `The next letter of "${word}" is "${ch}". The walk only follows children that already exist.` })
       if (!node.children.has(ch)) {
-        snap('missing', 11, `No "${ch}" child, so the path does not exist.`, { ch, cursor: node.id, path: [...path] })
+        snap('missing', 11, `No "${ch}" child, so the path does not exist.`, { ch, cursor: node.id, path: [...path], why: `The loop stops here because this node has no "${ch}" child, so no stored word follows this path.` })
         missing = true
         break
       }
       node = node.children.get(ch)
       path.push(node.id)
-      snap('find', 12, `Move to the "${ch}" node.`, { ch, cursor: node.id, path: [...path] })
+      snap('find', 12, `Move to the "${ch}" node.`, { ch, cursor: node.id, path: [...path], why: `The "${ch}" child exists, so the walk moves onto it and keeps checking "${word}".` })
     }
     let answer
     if (missing) {
       answer = false
     } else {
-      snap('find', 13, `The path for "${word}" exists.`, { cursor: node.id, path: [...path] })
+      snap('find', 13, `The path for "${word}" exists.`, { cursor: node.id, path: [...path], why: `Every letter of "${word}" was found in order, so the path exists. ${isSearch ? 'Search also needs isEnd to be true at this node.' : 'startsWith only needs the path, so it answers yes.'}` })
       answer = isSearch ? node.isEnd : true
     }
     outputs.push(answer)
@@ -127,10 +129,18 @@ export function buildTrace(ops) {
     const message = isSearch
       ? (answer ? `"${word}" is a stored word.` : `"${word}" is not a stored word.`)
       : (answer ? `Some stored word starts with "${word}".` : `No stored word starts with "${word}".`)
-    snap('result', answerLine, message, { cursor: missing ? null : node.id, path: [...path], result: answer })
+    const why = missing
+      ? `The walk stopped at a missing letter, so no node exists for "${word}" and ${isSearch ? 'it is not a stored word' : 'no stored word starts with it'}.`
+      : isSearch
+        ? `The node for "${word}" exists and its isEnd is ${node.isEnd}, so the answer is ${answer}.`
+        : `The node for "${word}" exists, so some stored word starts with it. The answer is ${answer}.`
+    const compare = missing ? null
+      : isSearch ? { left: { label: 'isEnd at this node', value: node.isEnd }, right: { label: 'Required', value: true }, op: '=', verdict: node.isEnd ? 'A stored word, so search returns true.' : 'The path exists but the word is not stored, so search returns false.' }
+      : { left: { label: 'Path found', value: !missing }, right: { label: 'Required', value: true }, op: '=', verdict: missing ? 'No path, so startsWith returns false.' : 'The path exists, so startsWith returns true.' }
+    snap('result', answerLine, message, { cursor: missing ? null : node.id, path: [...path], result: answer, why, compare })
   })
 
-  snap('done', lastLine, `Done. ${ops.length} operation${ops.length === 1 ? '' : 's'} applied.`, { result: [...outputs] })
+  snap('done', lastLine, `Done. ${ops.length} operation${ops.length === 1 ? '' : 's'} applied.`, { result: [...outputs], why: `The loop over operations stops here because every line has been applied. Answers in order: ${outputs.filter(v => v !== null).map(String).join(', ') || 'none'}.` })
   return { input: ops, result: [...outputs], frames }
 }
 

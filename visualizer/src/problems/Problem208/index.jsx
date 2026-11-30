@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--208.js';
@@ -22,6 +22,7 @@ const definition = {
     input: [...SEED, `${example.operation} ${example.word}`].join('\n'),
   })),
   complexity: 'Each insert, search or startsWith costs O(L) for a word of length L. Space is O(total letters inserted) for the trie nodes.',
+  intuition: 'Store words letter by letter in a tree. Each path from the root spells a prefix, so searching and prefix checks just follow letters.',
   question: 'Build a prefix tree that supports inserting words, checking whether a full word was inserted, and checking whether any inserted word starts with a given prefix.',
   approaches: [
     { name: 'Trie with a child map per node', intuition: 'Each node holds a child for each letter used so far and a flag for word ends. Insert creates missing nodes; search and startsWith follow existing nodes.', time: 'O(L) per operation', space: 'O(total letters)' },
@@ -30,7 +31,10 @@ const definition = {
 }
 
 function ImplementTrieVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ImplementTrieScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ImplementTrieScene run={run} step={step} />} renderReasoning={({ step }) => <>
+    <p>{step.message}</p>
+    <p>{step.why}</p>
+  </>} />
 }
 
 export default withProblemStory(ImplementTrieVisualizer, storyGuide);
