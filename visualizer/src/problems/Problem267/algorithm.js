@@ -42,39 +42,50 @@ export function buildTrace(s) {
     result: [...result],
   })
 
-  frames.push(snap({ phase: 'init', activeLine: 2, message: `Count letters in "${s}".` }))
-  frames.push(snap({ phase: 'check', activeLine: 3, message: `${odd.length} letter${odd.length === 1 ? '' : 's'} have an odd count.` }))
+  frames.push(snap({ phase: 'init', activeLine: 2, message: `Count letters in "${s}".`,
+    why: `We build palindromes one left half at a time and repeat that until every half is placed. First we count the letters of "${s}" to know what is available.` }))
+  frames.push(snap({ phase: 'check', activeLine: 3, message: `${odd.length} letter${odd.length === 1 ? '' : 's'} have an odd count.`,
+    why: `A palindrome mirrors its left half, so at most one letter can be left over for the middle. Here ${odd.length} letter${odd.length === 1 ? ' has' : 's have'} an odd count.`,
+    compare: { left: { label: 'Odd-count letters', value: odd.length }, right: { label: 'Allowed', value: 1 }, op: odd.length > 1 ? '>' : '<=', verdict: odd.length > 1 ? 'Too many, so no palindrome exists.' : 'Within the limit, so a palindrome is possible.' } }))
 
   if (odd.length > 1) {
-    frames.push(snap({ phase: 'done', activeLine: 4, message: 'More than one odd count: no palindrome can be formed. Return an empty list.' }))
+    frames.push(snap({ phase: 'done', activeLine: 4, message: 'More than one odd count: no palindrome can be formed. Return an empty list.',
+      why: 'The loop stops here before any building starts, because two or more letters cannot be mirrored into a palindrome. The answer is an empty list.' }))
     return { input: s, result: [], frames }
   }
 
   frames.push(snap({ phase: 'prepare', activeLine: 6,
-    message: `Middle is ${middle ? `'${middle}'` : 'empty'}; the left half needs ${total} letter${total === 1 ? '' : 's'}.` }))
+    message: `Middle is ${middle ? `'${middle}'` : 'empty'}; the left half needs ${total} letter${total === 1 ? '' : 's'}.`,
+    why: `${middle ? `'${middle}' is the only odd letter, so it sits alone in the middle.` : 'Every count is even, so the middle is empty.'} Each other letter contributes half its count to the left side, which needs ${total} letter${total === 1 ? '' : 's'} in total.` }))
 
   function backtrack() {
     if (path.length === total) {
       const left = path.join('')
       const palindrome = left + middle + [...left].reverse().join('')
       result.push(palindrome)
-      frames.push(snap({ phase: 'found', activeLine: 9, current: palindrome, message: `Mirror "${left}" to get ${palindrome}.` }))
+      frames.push(snap({ phase: 'found', activeLine: 9, current: palindrome, message: `Mirror "${left}" to get ${palindrome}.`,
+        why: `The left half "${left}" is complete, so the mirror image completes the palindrome. This branch ends here and returns.`,
+        compare: { left: { label: 'Letters placed', value: path.length }, right: { label: 'Letters needed', value: total }, op: '=', verdict: 'Complete, so record it and stop this branch.' } }))
       return
     }
     for (const char of letters) {
       if (half[char] === 0) continue
       half[char] -= 1
       path.push(char)
-      frames.push(snap({ phase: 'choose', activeLine: 11, current: char, message: `Place '${char}' in the left half: "${path.join('')}".` }))
+      frames.push(snap({ phase: 'choose', activeLine: 11, current: char, message: `Place '${char}' in the left half: "${path.join('')}".`,
+        why: `We try '${char}' at position ${path.length} of the left half, which still has room for ${total - path.length} more letter${total - path.length === 1 ? '' : 's'}.`,
+        compare: { left: { label: 'Letters placed', value: path.length }, right: { label: 'Letters needed', value: total }, op: path.length < total ? '<' : '=', verdict: path.length < total ? 'Not full yet, so keep choosing from the remaining half-counts.' : 'Full, so the left half is ready to mirror.' } }))
       backtrack()
       path.pop()
       half[char] += 1
-      frames.push(snap({ phase: 'undo', activeLine: 11, current: char, message: `Backtrack: take '${char}' back out of the left half.` }))
+      frames.push(snap({ phase: 'undo', activeLine: 11, current: char, message: `Backtrack: take '${char}' back out of the left half.`,
+        why: `Every palindrome starting with this choice has been listed, so we backtrack: '${char}' goes back in the pool and the next letter is tried.` }))
     }
   }
 
   backtrack()
-  frames.push(snap({ phase: 'done', activeLine: 13, message: `Finished with ${result.length} distinct palindrome${result.length === 1 ? '' : 's'}.` }))
+  frames.push(snap({ phase: 'done', activeLine: 13, message: `Finished with ${result.length} distinct palindrome${result.length === 1 ? '' : 's'}.`,
+    why: `The loop stops here because every letter has been tried at every position. The search found ${result.length} distinct palindrome${result.length === 1 ? '' : 's'}.` }))
   return { input: s, result: [...result], frames }
 }
 
