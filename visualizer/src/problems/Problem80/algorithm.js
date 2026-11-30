@@ -52,8 +52,13 @@ export function buildTrace(input) {
     const compare = write < 2
       ? null
       : { left: { label: `nums[${read}]`, value }, right: { label: `nums[write - 2]`, value: nums[write - 2] }, op: keep ? '>' : '<=', verdict: keep ? 'Larger than two slots back, so it is a new kind of value to keep.' : 'Not larger, so it would be a third copy.' }
+    const why = write < 2
+      ? `Only ${write} value${write === 1 ? ' is' : 's are'} accepted so far, which is below the limit of 2, so ${value} must be kept.`
+      : keep
+        ? `${value} is larger than nums[${write - 2}] = ${nums[write - 2]}, so it is not a third copy and can be kept.`
+        : `${value} is not larger than nums[${write - 2}] = ${nums[write - 2]}, so keeping it would give a third copy.`
     frames.push({ phase: 'scan', activeLine: 4, read, write, nums: [...nums], keptIndex: null, skipIndex: null,
-      why: 'The value is kept only if it differs from the value two slots back in the accepted prefix.', compare, message: comparison })
+      why, compare, message: comparison })
 
     if (keep) {
       const slot = write
