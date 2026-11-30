@@ -45,29 +45,29 @@ export function buildTrace(rows) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 1, message: `Start with ${rows.length} rows and no counts.` })
+  push({ phase: 'init', activeLine: 1, why: `We do this step for each row and repeat it until every row is counted. Here there are ${rows.length} rows and no counts yet, so every email starts at zero.`, compare: null, message: `Start with ${rows.length} rows and no counts.` })
 
   for (const row of rows) {
     current = row.email
     counts.set(row.email, (counts.get(row.email) ?? 0) + 1)
-    push({ phase: 'count', activeLine: 3, message: `Row ${row.id}: '${row.email}' now has ${counts.get(row.email)}.` })
+    push({ phase: 'count', activeLine: 3, why: `Row ${row.id} has email '${row.email}', so its count goes up by one to ${counts.get(row.email)}. Counting first means each email's total is complete before we decide anything.`, compare: null, message: `Row ${row.id}: '${row.email}' now has ${counts.get(row.email)}.` })
   }
 
   const emails = [...counts.keys()].sort()
   for (const email of emails) {
     current = email
     const count = counts.get(email)
-    push({ phase: 'scan', activeLine: 5, message: `Check '${email}' with count ${count}.` })
+    push({ phase: 'scan', activeLine: 5, why: `Next distinct email is '${email}'. Its full count is ${count}, and we compare it with 1 to see whether it repeats.`, compare: { left: { label: `Count of '${email}'`, value: count }, right: { label: 'Repeat threshold', value: 1 }, op: count > 1 ? '>' : '<=', verdict: count > 1 ? 'Above one, so it repeats.' : 'Not above one, so it does not repeat.' }, message: `Check '${email}' with count ${count}.` })
     if (count > 1) {
       output.push(email)
-      push({ phase: 'match', activeLine: 6, message: `'${email}' appears ${count} times: report it once.` })
+      push({ phase: 'match', activeLine: 6, why: `'${email}' appears ${count} times, so it is a duplicate. It goes into the result once, no matter how many rows it has.`, compare: null, message: `'${email}' appears ${count} times: report it once.` })
     } else {
-      push({ phase: 'skip', activeLine: 6, message: `'${email}' appears once: skip.` })
+      push({ phase: 'skip', activeLine: 6, why: `'${email}' appears only once, so it is not a duplicate and nothing is added to the result.`, compare: null, message: `'${email}' appears once: skip.` })
     }
   }
 
   current = null
-  push({ phase: 'done', activeLine: 7, message: output.length ? `Done: ${output.length} duplicated email(s).` : 'Done: no email is duplicated.' })
+  push({ phase: 'done', activeLine: 7, why: `The loop stops here because every distinct email has been checked. The result holds ${output.length} duplicated email(s).`, compare: null, message: output.length ? `Done: ${output.length} duplicated email(s).` : 'Done: no email is duplicated.' })
   return { input: rows, result: [...output], frames }
 }
 
