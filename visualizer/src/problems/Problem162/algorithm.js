@@ -34,23 +34,23 @@ export function buildTrace(nums) {
   let hi = nums.length - 1
   const push = fields => frames.push({ lo, hi, mid: null, result: null, values, compare: null, ...fields })
 
-  push({ why: 'The peak can be anywhere, so the search starts with the whole array as its window.', phase: 'init', activeLine: 2, message: `Search window is indices 0 to ${hi}.` })
+  push({ why: 'We halve the window and repeat until one index is left. The peak can be anywhere, so the window starts as the whole array.', phase: 'init', activeLine: 2, message: `Search window is indices 0 to ${hi}.` })
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2)
-    push({ why: 'The midpoint of the window is the cheapest place to test which way the peak lies.', phase: 'probe', activeLine: 4, mid, message: `mid = ${mid}, value ${nums[mid]}.` })
+    push({ why: `The window runs from ${lo} to ${hi}, so its midpoint is ${mid}. Testing there shows which way the peak lies.`, phase: 'probe', activeLine: 4, mid, message: `mid = ${mid}, value ${nums[mid]}.` })
     push({
-      why: 'Only the slope from mid to its right neighbour says which side has a peak.', compare: { left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: `nums[${mid + 1}]`, value: nums[mid + 1] }, op: nums[mid] < nums[mid + 1] ? '<' : '>=', verdict: nums[mid] < nums[mid + 1] ? 'Rising, so a peak lies to the right.' : 'Not rising, so a peak is at mid or to its left.' }, phase: 'probe', activeLine: 5, mid,
+      why: `The slope from nums[${mid}] to nums[${mid + 1}] decides the side. Here ${nums[mid]} ${nums[mid] < nums[mid + 1] ? 'rises to' : 'does not rise to'} ${nums[mid + 1]}.`, compare: { left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: `nums[${mid + 1}]`, value: nums[mid + 1] }, op: nums[mid] < nums[mid + 1] ? '<' : '>=', verdict: nums[mid] < nums[mid + 1] ? 'Rising, so a peak lies to the right.' : 'Not rising, so a peak is at mid or to its left.' }, phase: 'probe', activeLine: 5, mid,
       message: `Compare nums[${mid}] = ${nums[mid]} with nums[${mid + 1}] = ${nums[mid + 1]}.`,
     })
     if (nums[mid] < nums[mid + 1]) {
       lo = mid + 1
-      push({ why: 'A rising slope must eventually turn down, so a peak lies strictly to the right.', phase: 'climb', activeLine: 6, mid, message: `${nums[mid]} < ${nums[mid + 1]}: a peak lies to the right, so lo = ${lo}.` })
+      push({ why: `The values rise from ${nums[mid]} to ${nums[mid + 1]}, so the array must turn down somewhere to the right. Move lo past mid to ${lo}.`, phase: 'climb', activeLine: 6, mid, message: `${nums[mid]} < ${nums[mid + 1]}: a peak lies to the right, so lo = ${lo}.` })
     } else {
       hi = mid
-      push({ why: 'A falling or flat slope means mid can be a peak, so the window keeps mid as its right end.', phase: 'descend', activeLine: 8, mid, message: `${nums[mid]} >= ${nums[mid + 1]}: a peak is at mid or left, so hi = ${hi}.` })
+      push({ why: `The value at mid is not lower than its right neighbour, so mid can be a peak. Keep mid as the right end, hi = ${hi}.`, phase: 'descend', activeLine: 8, mid, message: `${nums[mid]} >= ${nums[mid + 1]}: a peak is at mid or left, so hi = ${hi}.` })
     }
   }
-  push({ why: 'The window has shrunk to one index, which the search proved is a peak.', phase: 'done', activeLine: 9, mid: null, result: lo, message: `lo = hi = ${lo}: index ${lo} (value ${nums[lo]}) is a peak.` })
+  push({ why: `The loop stops here because lo and hi are both ${lo}, so the window holds one index. That index is a peak.`, phase: 'done', activeLine: 9, mid: null, result: lo, message: `lo = hi = ${lo}: index ${lo} (value ${nums[lo]}) is a peak.` })
   return { input: values, result: lo, frames }
 }
 
