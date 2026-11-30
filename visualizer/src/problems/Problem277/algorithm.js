@@ -46,6 +46,8 @@ export function buildTrace(matrix) {
 
   let candidate = 0
   push({ phase: 'init', activeLine: 2, candidate, person: null, output: null, candidateKnows: null, personKnowsCandidate: null,
+    why: `We do this step and repeat it until every person has been compared, then one check decides. Person 0 starts as the candidate because nobody has been compared yet.`,
+    compare: null,
     message: `Start with person 0 as the candidate among ${n} people.` })
 
   for (let person = 1; person < n; person++) {
@@ -54,9 +56,13 @@ export function buildTrace(matrix) {
     if (candidateKnows) {
       candidate = person
       push({ phase: 'replace', activeLine: 4, candidate, person, output: null, candidateKnows, personKnowsCandidate: null,
+        why: `Ask knows(${before}, ${person}). It is true, so ${before} knows someone and cannot be the celebrity. ${person} becomes the candidate.`,
+        compare: null,
         message: `knows(${before}, ${person}) is true, so ${before} cannot be the celebrity. Candidate = ${person}.` })
     } else {
       push({ phase: 'compare', activeLine: 4, candidate, person, output: null, candidateKnows, personKnowsCandidate: null,
+        why: `Ask knows(${before}, ${person}). It is false, so ${before} does not know ${person}, and ${before} keeps the candidate role for now.`,
+        compare: null,
         message: `knows(${before}, ${person}) is false, so candidate ${before} stays.` })
     }
   }
@@ -64,26 +70,36 @@ export function buildTrace(matrix) {
   for (let person = 0; person < n; person++) {
     if (person === candidate) {
       push({ phase: 'verify', activeLine: 6, candidate, person, output: null, candidateKnows: null, personKnowsCandidate: null,
+        why: `Check person ${person} against the candidate ${candidate}. They are the same person, so the two checks are skipped.`,
+        compare: { left: { label: 'Person', value: person }, right: { label: 'Candidate', value: candidate }, op: '=', verdict: 'Same person, so skip this one.' },
         message: `Person ${person} is the candidate, so there is nothing to check.` })
       continue
     }
     const candidateKnows = knows(candidate, person)
     if (candidateKnows) {
       push({ phase: 'done', activeLine: 6, candidate, person, output: -1, candidateKnows, personKnowsCandidate: null,
+        why: `The loop stops here because knows(${candidate}, ${person}) is true. A celebrity knows nobody, so ${candidate} is not the celebrity and the answer is -1.`,
+        compare: { left: { label: 'Person', value: person }, right: { label: 'Candidate', value: candidate }, op: '≠', verdict: 'Different people, and the candidate knows this one, so return -1.' },
         message: `knows(${candidate}, ${person}) is true, so ${candidate} knows someone and is not the celebrity. Return -1.` })
       return { input: matrix, result: -1, frames }
     }
     const personKnowsCandidate = knows(person, candidate)
     if (!personKnowsCandidate) {
       push({ phase: 'done', activeLine: 6, candidate, person, output: -1, candidateKnows, personKnowsCandidate,
+        why: `The loop stops here because knows(${person}, ${candidate}) is false. Everyone must know the celebrity, so ${person} rules out ${candidate} and the answer is -1.`,
+        compare: { left: { label: 'Person', value: person }, right: { label: 'Candidate', value: candidate }, op: '≠', verdict: 'Different people, and this one does not know the candidate, so return -1.' },
         message: `knows(${person}, ${candidate}) is false, so ${person} does not know the candidate. Return -1.` })
       return { input: matrix, result: -1, frames }
     }
     push({ phase: 'verify', activeLine: 6, candidate, person, output: null, candidateKnows, personKnowsCandidate,
+      why: `The candidate ${candidate} knows nobody checked so far, and ${person} knows ${candidate}. Both checks pass, so keep verifying.`,
+      compare: { left: { label: 'Person', value: person }, right: { label: 'Candidate', value: candidate }, op: '≠', verdict: 'Different people, and both checks pass.' },
       message: `${candidate} knows nobody checked so far, and ${person} knows ${candidate}.` })
   }
 
   push({ phase: 'done', activeLine: 7, candidate, person: null, output: candidate, candidateKnows: null, personKnowsCandidate: null,
+    why: `The loop stops here because every person has been verified. ${candidate} knows nobody and everyone knows ${candidate}, so ${candidate} is the celebrity.`,
+    compare: null,
     message: `Everyone knows ${candidate}, and ${candidate} knows nobody. Celebrity = ${candidate}.` })
   return { input: matrix, result: candidate, frames }
 }
