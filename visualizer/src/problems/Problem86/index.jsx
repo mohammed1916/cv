@@ -1,18 +1,18 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
-import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--86.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PartitionListScene from './PartitionListScene';
 
-const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
-
 const definition = {
-  ...algorithm,
+  phases,
+  code,
+  python,
+  pythonLineMap,
   number: '86',
   parse: parseInput,
-  build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
+  build: buildTrace,
   inputLabel: 'JSON object with list (node values) and x, e.g. {"list":[1,4,3,2,5,2],"x":3}',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ list: example.list, x: example.x }) })),
   complexity: 'Time is O(n) for n nodes: each node is visited once and relinked in place. Space is O(1) extra, because only two dummy heads and a few pointers are added.',
@@ -20,10 +20,10 @@ const definition = {
   approaches: [
     { name: 'Two dummy-headed chains', intuition: 'Walk the list once, appending each node to the less or greater-or-equal chain. Joining the two chains at the end gives the answer.', time: 'O(n)', space: 'O(1)' },
   ],
-}
+};
 
 function PartitionListVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PartitionListScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <PartitionListScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(PartitionListVisualizer, storyGuide);

@@ -41,19 +41,11 @@ export function buildTrace({ list, x }) {
   let merged = null
   const frames = []
 
-  const WHY = {
-    init: 'Two empty chains collect the nodes, so no link needs to be rewired while scanning.',
-    scan: 'Each node is compared with x once, which decides the chain it joins.',
-    append_less: 'Nodes below x go to the less chain, keeping their original order.',
-    append_ge: 'Nodes at least x go to the ≥ chain, keeping their original order.',
-    join: 'Ending the ≥ chain prevents stale links, then the two chains are joined.',
-    done: 'The joined chain now holds every node in the required order.',
-  }
-  const push = (phase, activeLine, message, currId = null) => frames.push({
+  const push = (phase, activeLine, message, currId = null, why = null) => frames.push({
     phase,
     activeLine,
     message,
-    why: WHY[phase],
+    why,
     compare: phase === 'scan' && currId !== null
       ? { left: { label: 'Node value', value: nodes[currId].val }, right: { label: 'x', value: x }, op: '<', verdict: nodes[currId].val < x ? 'Smaller, so it goes to the less chain.' : 'Not smaller, so it goes to the ≥ chain.' }
       : null,
@@ -71,37 +63,37 @@ export function buildTrace({ list, x }) {
     return out
   }
 
-  push('init', 3, `Start with two empty chains: values below ${x}, and values at least ${x}.`)
+  push('init', 3, `Start with two empty chains: values below ${x}, and values at least ${x}.`, null, `Nodes will be split by x=${x} as they are read, so both chains start empty and no link is rewired yet.`)
 
   let curr = nodes[0] ?? null
   while (curr) {
     const node = curr
     const nxt = curr.next
     const isLess = node.val < x
-    push('scan', 6, `Node ${node.val}: is ${node.val} < ${x}? ${isLess ? 'yes' : 'no'}.`, node.id)
+    push('scan', 6, `Node ${node.val}: is ${node.val} < ${x}? ${isLess ? 'yes' : 'no'}.`, node.id, `Node ${node.val} is compared with x=${x} once, and that result picks its chain.`)
     if (isLess) {
       less.next = node
       less = node
       sideOf.set(node.id, 'less')
       lessList.push({ id: node.id, val: node.val })
-      push('append_less', 7, `${node.val} < ${x}: append it to the less chain.`, node.id)
+      push('append_less', 7, `${node.val} < ${x}: append it to the less chain.`, node.id, `${node.val} is below ${x}, so it joins the less chain after the previous less node, keeping its place in the list.`)
     } else {
       ge.next = node
       ge = node
       sideOf.set(node.id, 'ge')
       geList.push({ id: node.id, val: node.val })
-      push('append_ge', 9, `${node.val} ≥ ${x}: append it to the ≥ ${x} chain.`, node.id)
+      push('append_ge', 9, `${node.val} ≥ ${x}: append it to the ≥ ${x} chain.`, node.id, `${node.val} is at least ${x}, so it joins the ≥ ${x} chain after the previous such node, keeping its place in the list.`)
     }
     curr = nxt
   }
 
   ge.next = null
-  push('join', 11, 'Every node is placed. End the ≥ chain so no stale link remains.')
+  push('join', 11, 'Every node is placed. End the ≥ chain so no stale link remains.', null, `The ≥ chain's last node may still point at an old node, so its next is set to null before joining.`)
   less.next = geDummy.next
   merged = walk(lessDummy)
-  push('join', 12, 'Link the tail of the less chain to the head of the ≥ chain.')
+  push('join', 12, 'Link the tail of the less chain to the head of the ≥ chain.', null, `The less chain's tail (${lessList.length ? lessList[lessList.length - 1].val : 'the dummy'}) now points at the first ≥ node, joining the two halves.`)
   const result = merged.map(entry => entry.val)
-  push('done', 13, `Done. Result: [${result.join(', ')}]`)
+  push('done', 13, `Done. Result: [${result.join(', ')}]`, null, `All ${list.length} nodes are in the joined chain: ${lessList.length} below x, ${geList.length} at least x.`)
   return { input: { list: [...list], x }, result, frames }
 }
 
