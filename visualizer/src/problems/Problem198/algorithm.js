@@ -32,27 +32,35 @@ export function buildTrace(nums) {
   let prev2 = 0
   let prev1 = 0
   const base = () => ({ nums, prev2, prev1 })
-  frames.push({ ...base(), phase: 'init', i: -1, money: null, take: 0, skip: 0, curr: 0, activeLine: 2,
+  frames.push({ ...base(), phase: 'init', i: -1, money: null, take: 0, skip: 0, curr: 0, activeLine: 2, compare: null,
+    why: `We do this step and repeat it until every house has been considered. Before any house, prev2 = 0 and prev1 = 0, because nothing has been robbed yet.`,
     message: 'Start with prev2 = 0 and prev1 = 0: nothing robbed yet.' })
 
   nums.forEach((money, i) => {
     const take = prev2 + money
-    frames.push({ ...base(), phase: 'take', i, money, take, skip: 0, curr: 0, activeLine: 4,
+    frames.push({ ...base(), phase: 'take', i, money, take, skip: 0, curr: 0, activeLine: 4, compare: null,
+      why: `House ${i} is worth ${money}. Robbing it is only allowed with the best total from two houses back, prev2 = ${prev2}, so the take total is ${prev2} + ${money} = ${take}.`,
       message: `House ${i} (value ${money}): taking it earns prev2 + ${money} = ${take}.` })
     const skip = prev1
-    frames.push({ ...base(), phase: 'skip', i, money, take, skip, curr: 0, activeLine: 5,
+    frames.push({ ...base(), phase: 'skip', i, money, take, skip, curr: 0, activeLine: 5, compare: null,
+      why: `Skipping house ${i} means the best total is whatever we already had for the previous house, prev1 = ${skip}.`,
       message: `Skipping house ${i} keeps prev1 = ${skip}.` })
     const curr = Math.max(take, skip)
     frames.push({ ...base(), phase: 'best', i, money, take, skip, curr, activeLine: 6,
+      why: `Compare taking house ${i} (${take}) with skipping it (${skip}). The larger one is the best total up to this house.`,
+      compare: { left: { label: 'Take', value: take }, right: { label: 'Skip', value: skip }, op: take > skip ? '>' : '<=',
+        verdict: take > skip ? 'Taking wins, so the best becomes the take total.' : 'Skipping wins or ties, so the best stays at the skip total.' },
       message: `Best up to house ${i} = max(${take}, ${skip}) = ${curr}.` })
     prev2 = prev1
     prev1 = curr
-    frames.push({ ...base(), phase: 'shift', i, money, take, skip, curr, activeLine: 8,
+    frames.push({ ...base(), phase: 'shift', i, money, take, skip, curr, activeLine: 8, compare: null,
+      why: `Move the window forward: the old prev1 becomes prev2, and the new best ${curr} becomes prev1 for the next house.`,
       message: `Shift: prev2 = ${prev2}, prev1 = ${prev1}.` })
   })
 
   const result = prev1
-  frames.push({ ...base(), phase: 'done', i: nums.length - 1, money: null, take: 0, skip: 0, curr: result, activeLine: 9,
+  frames.push({ ...base(), phase: 'done', i: nums.length - 1, money: null, take: 0, skip: 0, curr: result, activeLine: 9, compare: null,
+    why: `The loop stops here because every house from 0 to ${nums.length - 1} has been processed. prev1 holds the best total, ${result}.`,
     message: `Maximum robbed amount = ${result}.` })
   return { input: nums, result, frames }
 }
