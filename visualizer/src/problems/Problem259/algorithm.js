@@ -36,33 +36,44 @@ export function buildTrace({ nums: original, target }) {
   const nums = [...original].sort((a, b) => a - b)
   const frames = []
   let count = 0
-  const snap = fields => frames.push({ first: null, left: null, right: null, sum: null, count, nums: [...nums], target, ...fields })
+  const snap = fields => frames.push({ first: null, left: null, right: null, sum: null, count, nums: [...nums], target, why: null, compare: null, ...fields })
 
-  snap({ phase: 'init', activeLine: 2, message: `Sort ascending: [${nums.join(', ')}]. Count starts at 0.` })
+  snap({ phase: 'init', activeLine: 2,
+    why: `We sort the values and repeat: fix one value, then walk two pointers inward until they meet. This stops once every possible first index has been tried. The sorted list is [${nums.join(', ')}], and the count is still 0.`,
+    message: `Sort ascending: [${nums.join(', ')}]. Count starts at 0.` })
 
   for (let first = 0; first < nums.length - 2; first += 1) {
     let left = first + 1
     let right = nums.length - 1
     snap({ phase: 'fix', activeLine: 4, first, left, right,
+      why: `Index ${first} is the smallest index of the triple. Its value ${nums[first]} is fixed, so left starts at ${left} and right starts at the largest index ${right}.`,
       message: `Fix first at index ${first} (value ${nums[first]}). Left starts at ${left}, right at ${right}.` })
     while (left < right) {
       const sum = nums[first] + nums[left] + nums[right]
       snap({ phase: 'test', activeLine: 6, first, left, right, sum,
+        why: `The three values at first, left and right add to ${sum}. We need to know whether that is strictly below ${target}.`,
+        compare: { left: { label: 'Triple sum', value: sum }, right: { label: 'Target', value: target }, op: sum < target ? '<' : '>=', verdict: sum < target ? 'Below the target, so the whole block counts.' : 'Not below the target, so right must come down.' },
         message: `${nums[first]} + ${nums[left]} + ${nums[right]} = ${sum}, compared with target ${target}.` })
       if (sum < target) {
         count += right - left
         snap({ phase: 'count', activeLine: 7, first, left, right, sum,
+          why: `Values are sorted, so every index from ${left + 1} to ${right} gives a sum no larger than ${sum}, which is also below ${target}. That adds ${right - left} triple(s) at once, and left moves on.`,
+          compare: null,
           message: `${sum} < ${target}: every index from ${left + 1} to ${right} works, adding ${right - left} triple(s).` })
         left += 1
       } else {
         snap({ phase: 'move', activeLine: 8, first, left, right, sum,
+          why: `The sum ${sum} is too large, and right is the largest value still in play. Moving right down to ${right - 1} is the only way to lower the sum.`,
+          compare: null,
           message: `${sum} is not below ${target}: move right down.` })
         right -= 1
       }
     }
   }
 
-  snap({ phase: 'done', activeLine: 9, message: `Done. ${count} triple(s) have a sum below ${target}.` })
+  snap({ phase: 'done', activeLine: 9,
+    why: `The loop stops here because every possible first index has been tried, so no triple is left to check. The count is ${count}.`,
+    message: `Done. ${count} triple(s) have a sum below ${target}.` })
   return { input: { nums: [...original], target }, result: count, frames }
 }
 
