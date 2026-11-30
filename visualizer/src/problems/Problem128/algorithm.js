@@ -118,7 +118,7 @@ export function buildConsecutiveStory(input) {
     bestSequence: [],
     visitedStarts: [],
     skippedNums: [],
-    why: `The ${numSet.size} unique value(s) sit in a hash set, so each neighbour check is a single lookup.`,
+    why: `We check each of the ${numSet.size} unique value(s) once and repeat until none are left. The hash set makes each neighbour check a single lookup.`,
     compare: null,
     message:
       nums.length === 0
@@ -200,7 +200,7 @@ export function buildConsecutiveStory(input) {
         bestSequence: [...bestSequence],
         visitedStarts: [...visitedStarts],
         skippedNums: [...skippedNums],
-        why: `${leftNeighbor} is in the set, so ${num} continues a run that began earlier and is skipped.`,
+        why: `${leftNeighbor} is in the set, so ${num} continues a run that began earlier. Skipping it means the run is counted only once, from its start.`,
         compare: null,
         message: `${leftNeighbor} is in set → ${num} is not a sequence start, skipping.`,
         explanation: `Inspecting ${num}: Left neighbor num - 1 = ${leftNeighbor} exists in the set. That means ${num} is part of a consecutive run that began earlier. Skipping ${num} ensures each sequence is traversed only once from its true head, keeping total time O(n).`,
@@ -243,7 +243,7 @@ export function buildConsecutiveStory(input) {
         bestSequence: [...bestSequence],
         visitedStarts: [...visitedStarts],
         skippedNums: [...skippedNums],
-        why: `The run from ${num} starts at streak 1, and it is measured by checking ${num + 1}, ${num + 2}, and so on.`,
+        why: `The run from ${num} starts at streak 1. We now look at ${num + 1}, ${num + 2}, and so on, one value at a time.`,
         compare: null,
         message: `Start chain: [${curr}], streak = 1.`,
         explanation: `Initialized sequence run at curr = ${curr} with streak = 1. We now scan forward while curr + 1 is in the set.`,
@@ -274,6 +274,25 @@ export function buildConsecutiveStory(input) {
         });
       }
 
+      frames.push({
+        activeLine: 7,
+        phase: "chain",
+        num,
+        curr,
+        streak,
+        longest,
+        hasLeftNeighbor: false,
+        leftNeighbor,
+        currentSequence: [...currentSequence],
+        bestSequence: [...bestSequence],
+        visitedStarts: [...visitedStarts],
+        skippedNums: [...skippedNums],
+        why: `The loop stops here because ${curr + 1} is not in the set, so the run from ${num} ends at ${curr}.`,
+        compare: null,
+        message: `${curr + 1} is not in the set. The run stops at ${curr}.`,
+        explanation: `The while loop stops at curr = ${curr} because ${curr + 1} is not in the set. The run from ${num} has streak ${streak}.`,
+      });
+
       const prevLongest = longest;
       const isNewLongest = streak > longest;
       if (isNewLongest) {
@@ -296,7 +315,7 @@ export function buildConsecutiveStory(input) {
         bestSequence: [...bestSequence],
         visitedStarts: [...visitedStarts],
         skippedNums: [...skippedNums],
-        why: `The run from ${num} has length ${streak}, compared with the record ${prevLongest}.`,
+        why: `The run from ${num} has length ${streak}. We compare it with the record ${prevLongest} and keep the larger one.`,
         compare: { left: { label: "Streak", value: streak }, right: { label: "Longest before", value: prevLongest }, op: ">", verdict: isNewLongest ? "Longer, so it becomes the new record." : "Not longer, so the record stays." },
         message: isNewLongest
           ? `New longest streak: ${longest}! (${currentSequence[0]} to ${curr})`

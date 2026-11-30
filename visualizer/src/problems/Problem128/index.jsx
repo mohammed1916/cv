@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import ConsecutiveStory from "./ConsecutiveStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -24,6 +24,7 @@ const definition = {
   url: "https://leetcode.com/problems/longest-consecutive-sequence/",
   complexity: "O(n) time and O(n) space for n numbers. The visualization caps the input at 40 numbers.",
   question: "Find the length of the longest run of consecutive integers in an unsorted array.",
+  intuition: "We start a count only at a value whose predecessor is missing, walk upward once, and repeat until every value has been checked.",
   approaches: [
     { name: "Hash set from run starts", intuition: "Only start counting at a number whose predecessor is missing, so each run is walked once.", time: "O(n)", space: "O(n)" },
   ],
@@ -32,7 +33,7 @@ const definition = {
 
 export default function LongestConsecutiveVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <ConsecutiveStory story={run} step={step} />
