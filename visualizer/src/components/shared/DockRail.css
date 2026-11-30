@@ -1,0 +1,99 @@
+/* Compact docked tabs on the group divider. They sit beside the central handle, never over the panels. */
+.rail-docked-tab-wrap {
+  display: inline-flex;
+  min-width: 0;
+}
+
+.rail-docked-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px 0 6px;
+  border: 1px solid var(--border, #2d2c42);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface2, #1d1b30) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--text, #e8e7f2);
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rail-docked-tab[aria-expanded="true"] {
+  border-color: var(--primary, #a78bfa);
+  color: var(--primary, #a78bfa);
+}
+
+.rail-docked-tab:focus-visible {
+  outline: 2px solid var(--primary, #a78bfa);
+  outline-offset: 2px;
+}
+
+.rail-tab-grip {
+  display: inline-flex;
+  color: var(--text-muted, #9493ab);
+}
+
+.rail-tab-icon {
+  display: inline-flex;
+}
+
+.rail-tab-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.rail-tab-chevron {
+  transition: transform 160ms ease;
+}
+
+.rail-flyout {
+  z-index: 200;
+  box-sizing: border-box;
+  background: var(--surface, #151428);
+  border: 1px solid var(--primary, #a78bfa);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px #0003;
+  overflow: hidden;
+}
+
+.rail-flyout-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border, #2d2c42);
+}
+
+.rail-flyout-title {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text, #e8e7f2);
+}
+
+.rail-flyout-button {
+  padding: 3px 9px;
+  border: 1px solid var(--border, #2d2c42);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted, #9493ab);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.rail-flyout-button.is-on,
+.rail-flyout-button:hover {
+  border-color: var(--primary, #a78bfa);
+  color: var(--primary, #a78bfa);
+}
+
+.rail-flyout-body {
+  max-height: min(60vh, 520px);
+  overflow: auto;
+  padding: 8px;
+}

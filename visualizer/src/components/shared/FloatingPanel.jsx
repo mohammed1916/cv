@@ -16,6 +16,10 @@ export default function FloatingPanel({
   defaultPosition = null,
   defaultSize = { width: 460, height: 180 },
   storageKey = "floating-playback-size.v2",
+  // Panels with a railKey dock onto the group divider instead of the lumino dock. onRailDrop(side) runs when
+  // the panel is released over the divider; side is 'left' or 'right' of the central handle.
+  railKey = null,
+  onRailDrop = null,
 }) {
   const panelRef = useRef(null);
   const [host] = useState(() => document.createElement('div'));
@@ -157,10 +161,24 @@ export default function FloatingPanel({
     );
   };
 
+  // Which side of the group divider the pointer is over, or null. Highlights the divider while dragging.
+  const railSideAt = (event) => {
+    const rail = document.querySelector('[data-dock-rail]');
+    if (!rail || !railKey) return null;
+    const r = rail.getBoundingClientRect();
+    const inside = event.clientX >= r.left && event.clientX <= r.right
+      && event.clientY >= r.top - 10 && event.clientY <= r.bottom + 10;
+    return inside ? (event.clientX < (r.left + r.right) / 2 ? 'left' : 'right') : null;
+  };
+
   const handlePointerMove = (event) => {
     if (!dragState.current) {
       return;
     }
+    const side = railSideAt(event);
+    dragState.current.drop = side;
+    const rail = document.querySelector('[data-dock-rail]');
+    if (rail && railKey) rail.dataset.dropActive = side || '';
 
     setPosition(
       clampToViewport({
@@ -179,7 +197,14 @@ export default function FloatingPanel({
       return;
     }
 
+    const drop = dragState.current.drop;
     dragState.current = null;
+    const rail = document.querySelector('[data-dock-rail]');
+    if (rail) rail.dataset.dropActive = '';
+    if (drop && onRailDrop) {
+      onRailDrop(drop);
+      return;
+    }
 
     if (
       event.currentTarget.hasPointerCapture(
@@ -350,7 +375,7 @@ export default function FloatingPanel({
           </span>
         )}
 
-        {canDock && <button type="button" className="floating-panel-pin" onClick={() => docked ? floatPanel() : dockPanel()} title={docked ? 'Float panel over workspace' : 'Dock panel below workspace'}>{docked ? 'Float' : 'Dock'}</button>}
+        {canDock && !railKey && <button type="button" className="floating-panel-pin" onClick={() => docked ? floatPanel() : dockPanel()} title={docked ? 'Float panel over workspace' : 'Dock panel below workspace'}>{docked ? 'Float' : 'Dock'}</button>}
         <span className="floating-panel-menu">
           <button type="button" className="floating-panel-pin" aria-label="Panel options" aria-expanded={menuOpen} title="Panel options" onClick={() => setMenuOpen(open => !open)}>⋯</button>
           {menuOpen && <span className="floating-panel-menu-list" role="menu">

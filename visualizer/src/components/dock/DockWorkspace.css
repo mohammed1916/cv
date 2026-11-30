@@ -809,3 +809,56 @@
 .local-dock-group-grip + .local-dock-group-button {
   border-left: 1px solid rgba(167, 139, 250, 0.3);
 }
+
+/* Smart dock rail: the group divider has a zone on each side of the central handle for docked panel tabs. */
+.local-dock-split.is-group > .local-dock-divider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  padding: 0 12px;
+}
+
+.local-dock-split.is-group .local-dock-group-controls {
+  position: static;
+  transform: none;
+  grid-column: 2;
+}
+
+.local-dock-rail-zone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 100%;
+}
+
+.local-dock-rail-zone--left {
+  grid-column: 1;
+  justify-content: flex-start;
+}
+
+.local-dock-rail-zone--right {
+  grid-column: 3;
+  justify-content: flex-end;
+}
+
+/* Drop feedback while a floating panel is dragged over the divider: dashed lavender outline and a label. */
+.local-dock-split.is-group > .local-dock-divider[data-drop-active="left"] .local-dock-rail-zone--left,
+.local-dock-split.is-group > .local-dock-divider[data-drop-active="right"] .local-dock-rail-zone--right {
+  outline: 1px dashed var(--primary, #a78bfa);
+  outline-offset: -3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary, #a78bfa) 18%, transparent);
+}
+
+.local-dock-split.is-group > .local-dock-divider[data-drop-active="left"] .local-dock-rail-zone--left::after,
+.local-dock-split.is-group > .local-dock-divider[data-drop-active="right"] .local-dock-rail-zone--right::after {
+  content: "Drop to dock";
+  padding: 0 10px;
+  font-size: 11px;
+  color: var(--primary, #a78bfa);
+  white-space: nowrap;
+  pointer-events: none;
+}

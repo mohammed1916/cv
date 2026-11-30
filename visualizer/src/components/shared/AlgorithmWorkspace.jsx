@@ -13,6 +13,11 @@ import FloatingPanel from './FloatingPanel'
 import CompactPlayback from './CompactPlayback'
 import './TabSwitch.css'
 import LearningModeSwitch from './LearningModeSwitch'
+import { RailTab } from './DockRail'
+
+// Icons for the docked tabs on the divider.
+const PLAY_ICON = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M10 9l5 3-5 3z" fill="currentColor" /></svg>
+const BULB_ICON = <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0l-1 2H9l-1-2" /></svg>
 import { usePlaybackState } from '../../hooks/usePlaybackState'
 import ProblemNotes, { usePublishProblemNotes } from '../ProblemNotes'
 import './AlgorithmWorkspace.css'
@@ -45,6 +50,8 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
   const modeKey = tutorialMode === 'off' ? 'off' : 'steps'
   const floatingOn = !!floatingByMode[modeKey]
   const setFloating = value => setFloatingByMode(current => ({ ...current, [modeKey]: value }))
+  // Docked onto the group divider in Interactive Lab: null while floating or inline, otherwise 'left' or 'right'.
+  const [rail, setRail] = useState({ controls: null, why: null })
   // Phones stack the panels in one column instead of the dock layout.
   // Phones: playback controls and the Why panel sit inline, shown as part of the page.
   const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches)
@@ -200,6 +207,14 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
       <p className="algorithm-workspace__current-state">{definition.phases.find(phase => phase.id === step.phase)?.label} · Pseudocode line {step.activeLine}</p>
     </div>
   </section>
+  const railControls = !narrow && !!rail.controls
+  const railWhy = !narrow && !!rail.why
+  const railTabs = side => [
+    rail.controls === side && !narrow && <RailTab key="controls" title="Playback" icon={PLAY_ICON}
+      onFloat={() => setRail(current => ({ ...current, controls: null }))}>{controls}</RailTab>,
+    rail.why === side && !narrow && <RailTab key="why" title="Why it works" icon={BULB_ICON}
+      onFloat={() => setRail(current => ({ ...current, why: null }))}>{whyPanel}</RailTab>,
+  ]
   return <div className={`algorithm-workspace ${directed ? 'algorithm-workspace--tutorial' : ''}`}>
     <div className="algorithm-workspace__tabs">
       {supportsTutorial && <LearningModeSwitch label="Learning mode" className="tutorial-mode-switch" value={tutorialMode === 'off' ? 'off' : 'steps'} onChange={changeMode}
@@ -219,20 +234,23 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
         return content ? <section key={id} className={`algorithm-workspace__stack-panel${id === 'visual' ? ' is-visual' : ''}`} aria-label={PANELS.find(panel => panel.id === id)?.title || id}>{content}</section> : null
       })}
     </div> : <div className="algorithm-workspace__dock" style={directed && !adaptive ? {display:'none'} : undefined}>
-      <LuminoDockPanel panels={PANELS} initialCollapsed={SECONDARY_PANELS} focusPanel={adaptive && directed ? "visual" : null} onPanelReady={setPanelDivs} groupSplit={!directed} />
+      <LuminoDockPanel panels={PANELS} initialCollapsed={SECONDARY_PANELS} focusPanel={adaptive && directed ? "visual" : null} onPanelReady={setPanelDivs} groupSplit={!directed}
+        railLeft={directed ? null : railTabs('left')} railRight={directed ? null : railTabs('right')} />
       {Object.entries({...views, input: inputPanel}).map(([id, content]) => panelDivs?.[id]
         ? createPortal(<div className={`algorithm-workspace__panel${id === "visual" ? " is-visual" : ""}`}>{content}</div>, panelDivs[id], id) : null)}
     </div>}
-    {floatingOn && !narrow ? createPortal(<FloatingPanel title="Playback Controls" storageKey="algorithm-workspace-playback-size"
+    {!railControls && floatingOn && !narrow ? createPortal(<FloatingPanel title="Playback Controls" storageKey="algorithm-workspace-playback-size"
+      railKey={directed ? null : 'controls'} onRailDrop={side => setRail(current => ({ ...current, controls: side }))}
       defaultSize={{ width: Math.min(520, window.innerWidth - 16), height: Math.min(380, window.innerHeight - 32) }}
       collapsedBar={<CompactPlayback isPlaying={narrated ? narrating : playback.isPlaying} isDone={narrated ? position >= total - 1 : playback.isDone}
         onPlayToggle={togglePlay}
         onPrev={() => seek(Math.max(0, playback.stepIndex - 1))}
         onNext={() => seek(Math.min(total - 1, position + 1))}
         prevDisabled={!playback.canPrev} nextDisabled={!playback.canNext}
-        stepIndex={position} total={total} onSeek={seek} />}>{controls}</FloatingPanel>, document.body) : <div className="algorithm-workspace__tools">{controls}</div>}
-    {floatingOn && !narrow ? createPortal(<FloatingPanel title="Why it works" storageKey="algorithm-workspace-why-size"
+        stepIndex={position} total={total} onSeek={seek} />}>{controls}</FloatingPanel>, document.body) : railControls ? null : <div className="algorithm-workspace__tools">{controls}</div>}
+    {!railWhy && floatingOn && !narrow ? createPortal(<FloatingPanel title="Why it works" storageKey="algorithm-workspace-why-size"
+      railKey={directed ? null : 'why'} onRailDrop={side => setRail(current => ({ ...current, why: side }))}
       defaultSize={{ width: Math.min(360, window.innerWidth - 16), height: 150 }}
-      defaultPosition={{ x: Math.max(8, window.innerWidth - Math.min(360, window.innerWidth - 16) - 16), y: 96 }}>{whyPanel}</FloatingPanel>, document.body) : <div className="algorithm-workspace__tools">{whyPanel}</div>}
+      defaultPosition={{ x: Math.max(8, window.innerWidth - Math.min(360, window.innerWidth - 16) - 16), y: 96 }}>{whyPanel}</FloatingPanel>, document.body) : railWhy ? null : <div className="algorithm-workspace__tools">{whyPanel}</div>}
   </div>
 }

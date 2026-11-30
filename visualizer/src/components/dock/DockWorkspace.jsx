@@ -48,7 +48,7 @@ function HostSlot({ host, parking, active }) {
   </div>;
 }
 
-function Split({ node, children, resize, group = false, onPreset, animating = false }) {
+function Split({ node, children, resize, group = false, onPreset, animating = false, railLeft = null, railRight = null }) {
   const root = useRef(null);
   const drag = useRef(null);
 
@@ -69,6 +69,7 @@ function Split({ node, children, resize, group = false, onPreset, animating = fa
 
       <div
         className="local-dock-divider"
+        data-dock-rail={group ? "" : undefined}
         role="separator"
         tabIndex={0}
         aria-label="Resize panels"
@@ -131,6 +132,7 @@ function Split({ node, children, resize, group = false, onPreset, animating = fa
           drag.current = null;
         }}
       >
+        {group && <div className="local-dock-rail-zone local-dock-rail-zone--left" data-rail-zone="left">{railLeft}</div>}
         {group && (
           <div className="local-dock-group-controls">
             <button type="button" className="local-dock-group-button" aria-label="Expand the lower group"
@@ -149,6 +151,7 @@ function Split({ node, children, resize, group = false, onPreset, animating = fa
             </button>
           </div>
         )}
+        {group && <div className="local-dock-rail-zone local-dock-rail-zone--right" data-rail-zone="right">{railRight}</div>}
       </div>
 
       <div
@@ -225,7 +228,7 @@ function readGroupRatio() {
   }
 }
 
-export default function DockWorkspace({ panels, onPanelReady, initialCollapsed = [], focusPanel = null, groupSplit = false }) {
+export default function DockWorkspace({ panels, onPanelReady, initialCollapsed = [], focusPanel = null, groupSplit = false, railLeft = null, railRight = null }) {
   const container = useRef(null);
   const parking = useRef(null);
 
@@ -706,6 +709,8 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
           key={node.key}
           node={node}
           group={isGroup}
+          railLeft={isGroup ? railLeft : null}
+          railRight={isGroup ? railRight : null}
           animating={isGroup && groupAnimating}
           onPreset={(ratio) => {
             setGroupAnimating(true);

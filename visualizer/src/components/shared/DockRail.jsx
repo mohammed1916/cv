@@ -1,0 +1,72 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import './DockRail.css';
+
+const FLYOUT_WIDTH = 620;
+
+// A panel docked onto the group divider. The tab is compact; clicking it opens the panel's own content in a
+// flyout anchored to the tab. The flyout is portalled to the body so no workspace overflow can clip it, and it
+// never resizes the workspace panels.
+export function RailTab({ title, icon, children, onFloat }) {
+  const [open, setOpen] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const [place, setPlace] = useState(null);
+  const tab = useRef(null);
+  const flyout = useRef(null);
+
+  // Place the flyout above the rail when the tab sits in the lower half of the viewport, otherwise below it.
+  useLayoutEffect(() => {
+    if (!open || !tab.current) return;
+    const rect = tab.current.getBoundingClientRect();
+    const above = rect.top > window.innerHeight / 2;
+    const left = Math.min(Math.max(8, rect.left), Math.max(8, window.innerWidth - FLYOUT_WIDTH - 8));
+    setPlace(above
+      ? { left, bottom: window.innerHeight - rect.top + 8, top: undefined, placement: 'above' }
+      : { left, top: rect.bottom + 8, bottom: undefined, placement: 'below' });
+  }, [open]);
+
+  // An unpinned flyout closes when the user clicks anywhere outside it and the tab.
+  useEffect(() => {
+    if (!open || pinned) return undefined;
+    const onDown = (event) => {
+      if (flyout.current?.contains(event.target) || tab.current?.contains(event.target)) return;
+      setOpen(false);
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    return () => document.removeEventListener('pointerdown', onDown, true);
+  }, [open, pinned]);
+
+  return (
+    <>
+      <span className="rail-docked-tab-wrap" onPointerDown={(event) => event.stopPropagation()}>
+        <button ref={tab} type="button" className="rail-docked-tab" aria-expanded={open}
+          title={`${open ? 'Collapse' : 'Expand'} ${title}`} onClick={() => setOpen(value => !value)}>
+          <span className="rail-tab-grip" aria-hidden="true">
+            <svg width="8" height="12" viewBox="0 0 8 12" fill="currentColor"><circle cx="2" cy="2" r="1" /><circle cx="6" cy="2" r="1" /><circle cx="2" cy="6" r="1" /><circle cx="6" cy="6" r="1" /><circle cx="2" cy="10" r="1" /><circle cx="6" cy="10" r="1" /></svg>
+          </span>
+          <span className="rail-tab-icon" aria-hidden="true">{icon}</span>
+          <span className="rail-tab-title">{title}</span>
+          <svg className="rail-tab-chevron" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: open ? 'rotate(180deg)' : 'none' }}>
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </button>
+      </span>
+      {open && place && createPortal(
+        <div ref={flyout} className="rail-flyout" data-placement={place.placement} role="dialog" aria-label={title}
+          style={{ position: 'fixed', left: place.left, top: place.top, bottom: place.bottom, width: FLYOUT_WIDTH, maxWidth: 'min(620px, 90vw)' }}>
+          <div className="rail-flyout-bar">
+            <span className="rail-flyout-title">{title}</span>
+            <button type="button" className={`rail-flyout-button${pinned ? ' is-on' : ''}`} aria-pressed={pinned}
+              onClick={() => setPinned(value => !value)} title="Keep this panel open while you use the page">Pin</button>
+            <button type="button" className="rail-flyout-button" onClick={onFloat}
+              title="Float this panel over the workspace again">Float</button>
+          </div>
+          <div className="rail-flyout-body">{children}</div>
+        </div>,
+        document.body,
+      )}
+    </>
+  );
+}
+
+export default RailTab;
