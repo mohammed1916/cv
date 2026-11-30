@@ -68,6 +68,14 @@ export function buildTrace(parsed) {
   const frames = []
   let total = 0
   const counted = []
+  // The bound comparison for one candidate: the lower bound applies to the first length, the upper bound to the last.
+  const boundCompare = (s, length) => {
+    if (length === low.length && s < low) return { left: { label: 'Candidate', value: s }, right: { label: 'Low bound', value: low }, op: '<', verdict: 'Too small for the lower bound, so it is not counted.' }
+    if (length === high.length && s > high) return { left: { label: 'Candidate', value: s }, right: { label: 'High bound', value: high }, op: '>', verdict: 'Too large for the upper bound, so it is not counted.' }
+    if (length === low.length) return { left: { label: 'Candidate', value: s }, right: { label: 'Low bound', value: low }, op: '>=', verdict: 'At least the lower bound.' }
+    if (length === high.length) return { left: { label: 'Candidate', value: s }, right: { label: 'High bound', value: high }, op: '<=', verdict: 'At most the upper bound.' }
+    return null
+  }
   // Each frame is a complete snapshot: the count and the numbers counted so far are copied.
   const emit = fields => frames.push({
     low,
@@ -77,12 +85,14 @@ export function buildTrace(parsed) {
     candidate: null,
     inRange: null,
     result: null,
+    why: null,
+    compare: null,
     ...fields,
     total,
     counted: [...counted],
   })
 
-  emit({ phase: 'init', activeLine: 2, message: `Count strobogrammatic numbers from ${low} to ${high} inclusive.` })
+  emit({ phase: 'init', activeLine: 2, why: `We start with total ${total}. Every length from ${low.length} to ${high.length} will be checked, and each candidate is tested against ${low} and ${high}.`, message: `Count strobogrammatic numbers from ${low} to ${high} inclusive.` })
 
   for (let length = low.length; length <= high.length; length++) {
     const candidates = strobogrammaticOfLength(length)
@@ -91,6 +101,7 @@ export function buildTrace(parsed) {
       activeLine: 3,
       length,
       candidateCount: candidates.length,
+      why: `Length ${length} is between the bound lengths, so it can hold answers. There are ${candidates.length} candidates built outside-in, with no leading zero.`,
       message: `Length ${length}: ${candidates.length} strobogrammatic candidates. ${length === low.length ? `Lower bound ${low} applies. ` : ''}${length === high.length ? `Upper bound ${high} applies.` : ''}`.trim(),
     })
     for (const s of candidates) {
@@ -98,14 +109,14 @@ export function buildTrace(parsed) {
       if (inRange) {
         total += 1
         counted.push(s)
-        emit({ phase: 'count', activeLine: 5, length, candidate: s, inRange: true, message: `'${s}' is inside the range: count ${total}.` })
+        emit({ phase: 'count', activeLine: 5, length, candidate: s, inRange: true, why: `'${s}' passes the bound check for length ${length}, so it joins the count. The count goes from ${total - 1} to ${total}.`, compare: boundCompare(s, length), message: `'${s}' is inside the range: count ${total}.` })
       } else {
-        emit({ phase: 'check', activeLine: 5, length, candidate: s, inRange: false, message: `'${s}' is outside the bounds for length ${length}.` })
+        emit({ phase: 'check', activeLine: 5, length, candidate: s, inRange: false, why: `'${s}' fails a bound check for length ${length}, so the count stays at ${total}.`, compare: boundCompare(s, length), message: `'${s}' is outside the bounds for length ${length}.` })
       }
     }
   }
 
-  emit({ phase: 'done', activeLine: 6, result: total, message: `Return ${total}.` })
+  emit({ phase: 'done', activeLine: 6, result: total, why: `The loop stops here because every length from ${low.length} to ${high.length} has been checked. The count is ${total}.`, message: `Return ${total}.` })
   return { input: parsed, result: total, frames }
 }
 
