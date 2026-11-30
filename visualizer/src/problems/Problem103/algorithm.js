@@ -38,19 +38,37 @@ const PSEUDO_LINE_FOR_LEGACY = { 2: 3, 4: 4, 7: 6, 10: 7, 11: 8, 12: 9, 13: 9, 1
 export function buildTrace(input) {
   const arr = parseInput(input)
   const legacy = generateSteps(JSON.stringify(arr))
-  // Spoken reason for each phase of the level-order trace.
-  const WHY = {
-    init: 'The root is the first node in the queue, so every level starts from it.',
-    done: 'Every queued node has been processed, so the grouped levels are complete.',
-    'level-start': 'The number of waiting nodes is the size of the current level; children added now belong to the next level.',
-    dequeue: 'The front node is taken first, so nodes are visited in level order.',
-    visit: 'Each taken node joins the current level before its children are considered.',
-    enqueue: 'Children wait at the back of the queue so they are processed on the next level.',
-    'level-done': 'The level is complete, so its values are saved as one row.',
-    reverse: 'Odd levels run right to left in the output, so this completed row is reversed only for the output.',
-    direction: 'The output direction flips after each saved level.',
+  // Reason for each step, built from that frame's own values.
+  const whyFor = (frame, index) => {
+    const row = frame.currentLevel ?? []
+    switch (frame.phase) {
+      case 'init':
+        return `We do this step and repeat it until the queue is empty. The root ${frame.queue[0]?.val} is the only waiting node, so the first level starts from it.`
+      case 'done':
+        return frame.result.length
+          ? `The loop stops here because the queue is empty. All ${frame.result.length} level row(s) are final.`
+          : 'The loop stops here because there is no root, so there are no rows to return.'
+      case 'level-start':
+        return `This level has ${frame.remaining} waiting node(s), so exactly ${frame.remaining} dequeues belong to it. Children added during the level wait for the next one.`
+      case 'dequeue':
+        return `Take the front node from the queue. ${frame.remaining} node(s) of this level are still to be taken, including this one.`
+      case 'visit':
+        return `Add this value to the working row, which now holds [${row.join(', ')}].`
+      case 'enqueue':
+        return `The queue now holds ${frame.queue.length} node(s): this level's leftovers first, then the children for the next level.`
+      case 'level-done':
+        return `The level is complete, so its ${row.length} value(s) are saved as one row.`
+      case 'reverse':
+        return frame.leftToRight
+          ? `Level ${frame.levelNum} is even, so the row [${row.join(', ')}] keeps its left-to-right order.`
+          : `Level ${frame.levelNum} is odd, so the row [${row.join(', ')}] is reversed for the output only; the queue is unchanged.`
+      case 'direction':
+        return `The next row runs ${frame.leftToRight ? 'left to right' : 'right to left'}, because the output direction flips after each saved row.`
+      default:
+        return null
+    }
   }
-  const frames = legacy.map(frame => {
+  const frames = legacy.map((frame, index) => {
     const parity = frame.levelNum % 2
     const compare = (frame.phase === 'reverse' || frame.phase === 'direction')
       ? { left: { label: 'Level number mod 2', value: parity }, right: { label: 'Even level', value: 0 }, op: parity === 0 ? '=' : '≠', verdict: parity === 0 ? 'Even, so keep the order left to right.' : 'Odd, so reverse the row.' }
@@ -60,7 +78,7 @@ export function buildTrace(input) {
       legacyLine: frame.activeLine,
       activeLine: PSEUDO_LINE_FOR_LEGACY[frame.activeLine],
       explanation: frame.message,
-      why: WHY[frame.phase] ?? null,
+      why: whyFor(frame, index),
       compare,
     }
   })

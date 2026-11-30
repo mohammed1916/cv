@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import ZigzagStory from "./ZigzagStory";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -25,6 +25,7 @@ const definition = {
   url: "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
   complexity: "O(n) time and O(n) space for n nodes. The visualization accepts up to 15 entries.",
   question: "Return the values of a binary tree by level, alternating left-to-right and right-to-left order.",
+  intuition: "Walk the tree breadth-first with one queue, so each level is collected as a group. Then reverse every odd-numbered row for the output.",
   approaches: [
     { name: "BFS with direction flag", intuition: "Run a level-order traversal and reverse every other level before recording it.", time: "O(n)", space: "O(n)" },
   ],
@@ -33,7 +34,7 @@ const definition = {
 
 export default function BinaryTreeZigzagWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ step }) => <ZigzagStory step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}
