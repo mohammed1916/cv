@@ -39,26 +39,30 @@ export function buildTrace(word) {
 
   function backtrack(i, prefix, count) {
     push({ phase: 'enter', activeLine: 4, index: i, partial: prefix, count, chars: charsAt(i, null), highlightResult: -1,
-      recorded: null, message: `Visit index ${i}: prefix "${prefix || '·'}", pending count ${count}.` })
+      recorded: null, why: i === 0 ? 'Start with an empty prefix and no pending count; every letter still needs a decision.' : `Letters 0 to ${i - 1} are decided, so this path now continues from letter ${i}.`, message: `Visit index ${i}: prefix "${prefix || '·'}", pending count ${count}.` })
 
     if (i === n) {
       const abbr = prefix + digitsOf(count)
       results.push(abbr)
       push({ phase: 'record-result', activeLine: 5, index: i, partial: prefix, count, chars: charsAt(i, null),
         highlightResult: results.length - 1, recorded: abbr,
+        why: `All ${n} letters are decided, so the pending count ${count} must be flushed before this string is complete.`,
         message: `End of word: flush count ${count || 'none'} and record "${abbr || 'empty'}".` })
       return
     }
 
     decided[i] = 'abbr'
     push({ phase: 'choose-abbreviate', activeLine: 7, index: i, partial: prefix, count: count + 1, chars: charsAt(i, 'abbr'),
-      highlightResult: -1, recorded: null, message: `Abbreviate '${word[i]}': pending count ${count} becomes ${count + 1}.` })
+      highlightResult: -1, recorded: null,
+      why: `Letter '${word[i]}' can join the run instead of being written, so the run grows from ${count} to ${count + 1}.`,
+      message: `Abbreviate '${word[i]}': pending count ${count} becomes ${count + 1}.` })
     backtrack(i + 1, prefix, count + 1)
 
     const kept = prefix + digitsOf(count) + word[i]
     decided[i] = 'keep'
     push({ phase: 'choose-keep', activeLine: 8, index: i, partial: kept, count: 0, chars: charsAt(i, 'keep'),
       highlightResult: -1, recorded: null,
+      why: `Keeping '${word[i]}' ends the run${count > 0 ? ` of ${count}, which is written as digits first` : ' with nothing to write'}, so the letter goes into the prefix.`,
       message: `Keep '${word[i]}': ${count > 0 ? `flush count ${count}, ` : ''}prefix becomes "${kept}".` })
     backtrack(i + 1, kept, 0)
   }
@@ -66,7 +70,7 @@ export function buildTrace(word) {
   backtrack(0, '', 0)
   push({ phase: 'done', activeLine: 11, index: n, partial: '', count: 0,
     chars: word.split('').map((ch, idx) => ({ ch, idx, isCurrent: false, state: 'pending' })),
-    highlightResult: -1, recorded: null,
+    highlightResult: -1, recorded: null, why: `Every one of the ${results.length} paths reached the end, so the list of abbreviations is complete.`,
     message: `Done: ${results.length} generalized abbreviation${results.length === 1 ? '' : 's'}.` })
   return { input: word, result: [...results], frames }
 }
