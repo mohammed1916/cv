@@ -43,26 +43,39 @@ export function buildTrace(n) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: 'Seed with 1; the pointers for 2, 3 and 5 start at index 0.' })
+  push({ phase: 'init', activeLine: 2, compare: null,
+    why: `We do this step and repeat it until the sequence holds ${n} ugly numbers. The first ugly number is 1, so the sequence starts as [1]. Each pointer starts at index 0, pointing at that 1.`,
+    message: 'Seed with 1; the pointers for 2, 3 and 5 start at index 0.' })
   while (ugly.length < n) {
     const candidates = factors.map((factor, k) => factor * ugly[pointers[k]])
     const next = Math.min(...candidates)
-    push({ phase: 'pick', activeLine: 4, candidates, chosen: next, message: `Candidates ${candidates.join(', ')}; the smallest is ${next}.` })
+    const offers = factors.map((factor, k) => `${factor} × ${ugly[pointers[k]]} = ${candidates[k]}`).join(', ')
+    push({ phase: 'pick', activeLine: 4, candidates, chosen: next,
+      why: `Each factor offers its own next multiple: ${offers}. Taking the smallest means no smaller ugly number can be skipped, so ${next} is the next one.`,
+      compare: { left: { label: 'Smallest candidate', value: next }, right: { label: 'Largest candidate', value: Math.max(...candidates) }, op: '<=', verdict: 'The smallest candidate is the next ugly number.' },
+      message: `Candidates ${candidates.join(', ')}; the smallest is ${next}.` })
 
     ugly.push(next)
-    push({ phase: 'append', activeLine: 5, candidates, chosen: next, message: `Append ${next} as ugly number #${ugly.length}.` })
+    push({ phase: 'append', activeLine: 5, candidates, chosen: next,
+      why: `${next} is appended, so the sequence now has ${ugly.length} numbers. The loop compares that length with n = ${n} before it decides whether to run again.`,
+      compare: { left: { label: 'Sequence length', value: ugly.length }, right: { label: 'Target n', value: n }, op: ugly.length < n ? '<' : '>=', verdict: ugly.length < n ? 'Not enough yet, so the loop repeats.' : 'Enough terms, so the loop stops.' },
+      message: `Append ${next} as ugly number #${ugly.length}.` })
 
     factors.forEach((factor, k) => {
       if (candidates[k] !== next) return
       pointers[k] += 1
       push({
         phase: 'advance', activeLine: 6 + k, candidates, chosen: next, matched: [factor],
+        why: `The ${factor} candidate was ${candidates[k]}, which equals ${next}. That multiple is now used up, so the ${factor} pointer moves on to index ${pointers[k]} and will offer ${factor} × ${ugly[pointers[k]]} next.`,
+        compare: { left: { label: `Candidate ${factor} ×`, value: candidates[k] }, right: { label: 'Chosen value', value: next }, op: '=', verdict: 'Equal, so this pointer advances and the product is not taken again.' },
         message: `Candidate ${factor} × ${ugly[pointers[k] - 1]} = ${next} matches, so the ${factor} pointer moves to index ${pointers[k]}.`,
       })
     })
   }
 
-  push({ phase: 'done', activeLine: 9, output: ugly.at(-1), message: `The ${n}th ugly number is ${ugly.at(-1)}.` })
+  push({ phase: 'done', activeLine: 9, output: ugly.at(-1), compare: null,
+    why: `The loop stops here because the sequence holds ${ugly.length} numbers, which is n = ${n}. The last element, ${ugly.at(-1)}, is the answer.`,
+    message: `The ${n}th ugly number is ${ugly.at(-1)}.` })
   return { input: n, result: ugly.at(-1), frames }
 }
 
