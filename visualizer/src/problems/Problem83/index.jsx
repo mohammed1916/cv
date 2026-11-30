@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--83.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function RemoveDuplicatesSortedListVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveDuplicatesSortedListScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveDuplicatesSortedListScene run={run} step={step} />} />
 }
 
 export default withProblemStory(RemoveDuplicatesSortedListVisualizer, storyGuide);

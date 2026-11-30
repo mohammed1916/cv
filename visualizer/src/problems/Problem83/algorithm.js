@@ -41,32 +41,32 @@ export function buildTrace(input) {
   const emit = fields => frames.push({ current: -1, removed: null, why: null, compare: null, ...fields, nodes: [...nodes] })
 
   let current = nodes.length ? 0 : -1
-  emit({ phase: 'init', activeLine: 2, current, why: 'The head is the first node, so the scan starts there.',
+  emit({ phase: 'init', activeLine: 2, current, why: `The head holds ${nodes.length ? nodes[0] : 'nothing'}, so the scan begins at the first node.`,
     message: nodes.length ? 'Start at the head of the sorted list.' : 'The list is empty, so there is nothing to remove.' })
 
   while (current >= 0 && current < nodes.length - 1) {
     const next = current + 1
     emit({ phase: 'compare', activeLine: 5, current, next,
-      why: 'Duplicates in a sorted list sit next to each other, so each node is checked against its successor.',
+      why: `Node ${current} holds ${nodes[current]} and node ${next} holds ${nodes[next]}. In a sorted list a repeat must sit right beside its match, so this pair is the one to test.`,
       compare: { left: { label: `node ${current}`, value: nodes[current] }, right: { label: `node ${next}`, value: nodes[next] }, op: nodes[current] === nodes[next] ? '=' : '≠', verdict: nodes[current] === nodes[next] ? 'Equal, so the next node is a duplicate.' : 'Different, so move on.' },
       message: `Compare node ${current} (${nodes[current]}) with its next node (${nodes[next]}).` })
     if (nodes[current] === nodes[next]) {
       const removed = nodes[next]
       nodes.splice(next, 1)
       emit({ phase: 'remove', activeLine: 6, current, removed,
-        why: 'A repeated value adds nothing new, so the next node is skipped.',
+        why: `Node ${next} repeats ${removed}, which node ${current} already holds. Keeping it would add nothing, so it is bypassed.`,
         compare: { left: { label: `node ${current}`, value: removed }, right: { label: 'removed node', value: removed }, op: '=', verdict: 'Equal values, so the duplicate is bypassed.' },
         message: `${removed} repeats the current value, so bypass that node. current stays at ${current} to compare the new next node.` })
     } else {
       current += 1
       emit({ phase: 'advance', activeLine: 7, current,
-        why: 'The values differ, so the next node is new and becomes the current node.',
+        why: `Node ${current} holds ${nodes[current]}, which is new after ${nodes[current - 1]}. It becomes the current node so later repeats of it are found.`,
         compare: { left: { label: `node ${current - 1}`, value: nodes[current - 1] }, right: { label: `node ${current}`, value: nodes[current] }, op: '≠', verdict: 'Different values, so current advances.' },
         message: `The values differ, so move current to node ${current}.` })
     }
   }
 
-  emit({ phase: 'done', activeLine: 8, current: -1, why: 'No adjacent equal pair is left, so the list is complete.',
+  emit({ phase: 'done', activeLine: 8, current: -1, why: `The list now reads [${nodes.join(', ')}] with no adjacent equal pair, so nothing else needs removing.`,
     message: `Done. The de-duplicated list is [${nodes.join(', ')}].` })
   return { input: [...input], result: [...nodes], frames }
 }
