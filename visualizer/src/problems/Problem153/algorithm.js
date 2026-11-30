@@ -63,20 +63,27 @@ export function buildTrace(nums) {
   let hi = nums.length - 1
   const push = fields => frames.push({ lo, hi, mid: null, compare: null, result: null, why: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, why: 'A rotated sorted array keeps the minimum inside the whole window, so the search starts there.', message: `Start with lo=0 and hi=${hi}. The array may be rotated.` })
+  push({ phase: 'init', activeLine: 2, why: `The minimum can be anywhere in the array, so the window starts as all ${nums.length} values, from index 0 to index ${hi}.`, message: `Start with lo=0 and hi=${hi}. The array may be rotated.` })
   while (lo < hi) {
-    push({ phase: 'loop', activeLine: 3, why: 'A window of one value cannot be narrowed further, so the loop runs only while two or more remain.', message: `lo=${lo} < hi=${hi}, so the window still has more than one value.` })
+    push({ phase: 'loop', activeLine: 3, why: `${hi - lo + 1} values remain in the window (indices ${lo} to ${hi}). Two or more are needed to compare, so the loop continues.`, message: `lo=${lo} < hi=${hi}, so the window still has more than one value.` })
     const mid = Math.floor((lo + hi) / 2)
-    const compare = { left: nums[mid], right: nums[hi] }
-    push({ phase: 'calc_mid', activeLine: 4, mid, compare, why: 'Comparing the middle with the right end reveals which half contains the rotation drop.', message: `mid = (${lo} + ${hi}) // 2 = ${mid}. nums[mid] = ${nums[mid]}, nums[hi] = ${nums[hi]}.` })
-    if (nums[mid] > nums[hi]) {
+    const midValue = nums[mid]
+    const endValue = nums[hi]
+    const compareFor = verdict => ({
+      left: { label: `nums[${mid}]`, value: midValue },
+      right: { label: `nums[${hi}]`, value: endValue },
+      op: midValue > endValue ? '>' : '<=',
+      verdict,
+    })
+    push({ phase: 'calc_mid', activeLine: 4, mid, compare: compareFor('Next, decide which side keeps the drop.'), why: `The middle is index ${mid}. Comparing it with the right end, index ${hi}, shows which side of mid holds the rotation drop.`, message: `mid = (${lo} + ${hi}) // 2 = ${mid}. nums[mid] = ${midValue}, nums[hi] = ${endValue}.` })
+    if (midValue > endValue) {
       lo = mid + 1
-      push({ phase: 'go_right', activeLine: 6, mid, compare, why: 'A larger middle than the right end means the drop lies to the right of mid.', message: `${nums[mid]} > ${nums[hi]}: the minimum is to the right of mid. lo = ${lo}.` })
+      push({ phase: 'go_right', activeLine: 6, mid, compare: compareFor('The minimum lies to the right of mid.'), why: `${midValue} is larger than ${endValue}, so the array drops somewhere after index ${mid}. The minimum must be to its right, so lo moves to ${lo}.`, message: `${midValue} > ${endValue}: the minimum is to the right of mid. lo = ${lo}.` })
     } else {
       hi = mid
-      push({ phase: 'go_left', activeLine: 8, mid, compare, why: 'A middle not above the right end means the minimum is at mid or to its left.', message: `${compare.left} is not greater than ${compare.right}: the minimum is mid or to its left. hi = ${hi}.` })
+      push({ phase: 'go_left', activeLine: 8, mid, compare: compareFor('The minimum is at mid or to its left.'), why: `${midValue} is not larger than ${endValue}, so indices ${mid} to the old end are sorted. The minimum is at index ${mid} or left of it, so hi moves to ${hi}.`, message: `${midValue} is not greater than ${endValue}: the minimum is mid or to its left. hi = ${hi}.` })
     }
   }
-  push({ phase: 'done', activeLine: 9, result: nums[lo], why: 'The window holds a single index, which must be the minimum.', message: `lo == hi == ${lo}. The minimum is ${nums[lo]}.` })
+  push({ phase: 'done', activeLine: 9, result: nums[lo], why: `The loop stops here because lo equals hi (both ${lo}), so the window holds one index. Its value ${nums[lo]} is the minimum.`, message: `lo == hi == ${lo}. The minimum is ${nums[lo]}.` })
   return { input: nums, result: nums[lo], frames }
 }
