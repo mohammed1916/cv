@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { MaxDepthScene } from "./MaxDepthBinaryTreeVisualizer";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -20,6 +20,7 @@ const definition = {
   url: "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
   complexity: "O(n) time and O(h) recursion depth for n nodes. The visualization accepts up to 15 entries.",
   question: "Return the number of nodes on the longest root-to-leaf path of a binary tree.",
+  intuition: "Each node's depth is one plus the deeper of its two children's depths, so the answer comes from the bottom up.",
   approaches: [
     { name: "Recursive height", intuition: "A node's depth is one more than the larger of its children's depths.", time: "O(n)", space: "O(h)" },
     { name: "Level-order count", intuition: "Walk the tree one level at a time and count the levels.", time: "O(n)", space: "O(n)" },
@@ -31,7 +32,7 @@ const definition = {
 
 export default function MaxDepthBinaryTreeWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ step }) => <MaxDepthScene step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}
