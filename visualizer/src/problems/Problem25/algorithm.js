@@ -59,45 +59,47 @@ export function buildTrace({ list, k }) {
     const found = walk.length === k && kth !== null
     const walkIds = walk.filter(id => id !== null)
     snapshot({ phase: 'find', activeLine: 5,
-      why: 'Walk k nodes ahead to see whether a full group is left to reverse.',
+      why: `Walking ${k} step${k === 1 ? '' : 's'} from groupPrev reached ${walkIds.length} node${walkIds.length === 1 ? '' : 's'}, which ${found ? 'is enough for a full group' : `is short of ${k}`}.`,
       compare: { left: { label: 'Nodes after groupPrev', value: walkIds.length }, right: { label: 'k', value: k }, op: found ? '>=' : '<', verdict: found ? 'Enough nodes, so this group is reversed.' : 'Too few nodes, so the rest stays put.' }, walk: walkIds, kth: found ? kth : null,
       message: found ? `The ${k}-th node after groupPrev is node ${valueOf[kth]}.` : `Only ${walkIds.length} node(s) left after groupPrev, fewer than ${k}.` })
     if (!found) {
-      snapshot({ phase: 'done', activeLine: 6, why: 'Fewer than k nodes remain, so no further group can be reversed.', message: 'Fewer than k nodes remain, so the rest stays in order. Return dummy.next.' })
+      snapshot({ phase: 'done', activeLine: 6, why: `Only ${walkIds.length} node${walkIds.length === 1 ? '' : 's'} remain after the last group, fewer than ${k}, so no further group is reversed.`, message: 'Fewer than k nodes remain, so the rest stays in order. Return dummy.next.' })
       break
     }
-    snapshot({ phase: 'find', activeLine: 6, why: 'The k-th node exists, so this group is complete and gets reversed.', walk: walkIds, kth, message: 'kth exists, so this group is reversed.' })
+    snapshot({ phase: 'find', activeLine: 6, why: `The ${k}-th node is node ${valueOf[kth]}, so this group of ${k} is complete and gets reversed.`, walk: walkIds, kth, message: 'kth exists, so this group is reversed.' })
 
     const groupNext = links[kth]
-    snapshot({ phase: 'setup', activeLine: 7, why: 'groupNext is saved first, because the splice needs the node after the group.', walk: walkIds, kth, groupNext, message: `groupNext = ${groupNext ? valueOf[groupNext] : 'null'}, after the group.` })
+    snapshot({ phase: 'setup', activeLine: 7, why: `groupNext is node ${groupNext ? valueOf[groupNext] : 'null'}, saved because the splice later needs the node after this group.`, walk: walkIds, kth, groupNext, message: `groupNext = ${groupNext ? valueOf[groupNext] : 'null'}, after the group.` })
     const first = links[groupPrev]
-    snapshot({ phase: 'setup', activeLine: 8, why: 'first is the current head of the group, which becomes its tail after reversing.', walk: walkIds, kth, groupNext, first, message: `first = node ${valueOf[first]}, the group head.` })
+    snapshot({ phase: 'setup', activeLine: 8, why: `first is node ${valueOf[first]}, the head of this group, which becomes its tail after reversing.`, walk: walkIds, kth, groupNext, first, message: `first = node ${valueOf[first]}, the group head.` })
     let prev = groupNext
     let curr = first
-    snapshot({ phase: 'setup', activeLine: 9, why: 'prev starts at groupNext and curr at first, so each node is reattached backward.', walk: walkIds, kth, groupNext, first, prev, curr, message: 'prev = groupNext, curr = first.' })
+    snapshot({ phase: 'setup', activeLine: 9, why: `prev starts at node ${groupNext ? valueOf[groupNext] : 'null'} and curr at node ${valueOf[first]}, so reattachment begins at the group head.`, walk: walkIds, kth, groupNext, first, prev, curr, message: 'prev = groupNext, curr = first.' })
 
     for (;;) {
       snapshot({ phase: 'reverse', activeLine: 10,
-        why: 'The loop stops when curr reaches groupNext, the node just after the group.',
+        why: curr === groupNext
+          ? `curr has reached node ${groupNext ? valueOf[groupNext] : 'null'}, the node after the group, so reversal stops.`
+          : `curr is node ${valueOf[curr]}, still inside the group, so it keeps reversing.`,
         compare: { left: { label: 'curr', value: String(curr ?? 'null') }, right: { label: 'groupNext', value: String(groupNext ?? 'null') }, op: curr === groupNext ? '=' : '≠', verdict: curr === groupNext ? 'Reached the end of the group.' : 'Not at the end, so keep reversing.' }, walk: walkIds, kth, groupNext, first, prev, curr,
         message: curr === groupNext ? 'curr reached groupNext, so the group is reversed.' : 'Group not finished: keep reversing.' })
       if (curr === groupNext) break
       const tmp = links[curr]
-      snapshot({ phase: 'reverse', activeLine: 11, why: 'The saved next pointer is kept first, because the next step overwrites it.', walk: walkIds, kth, groupNext, first, prev, curr, tmp, message: `tmp = curr.next (node ${valueOf[tmp] ?? 'null'}).` })
+      snapshot({ phase: 'reverse', activeLine: 11, why: `tmp saves node ${valueOf[tmp] ?? 'null'} before node ${valueOf[curr]}'s next pointer is overwritten.`, walk: walkIds, kth, groupNext, first, prev, curr, tmp, message: `tmp = curr.next (node ${valueOf[tmp] ?? 'null'}).` })
       links[curr] = prev
-      snapshot({ phase: 'reverse', activeLine: 12, why: 'curr now points backward at prev, which reverses that link.', walk: walkIds, kth, groupNext, first, prev, curr, tmp, message: `curr.next = prev: node ${valueOf[curr]} now points backward.` })
+      snapshot({ phase: 'reverse', activeLine: 12, why: `Node ${valueOf[curr]} now points back to node ${prev ? valueOf[prev] ?? 'null' : 'null'}, reversing that single link.`, walk: walkIds, kth, groupNext, first, prev, curr, tmp, message: `curr.next = prev: node ${valueOf[curr]} now points backward.` })
       prev = curr
-      snapshot({ phase: 'reverse', activeLine: 13, why: 'prev moves onto curr, so the next node can attach behind it.', walk: walkIds, kth, groupNext, first, prev, curr, tmp, message: `prev = node ${valueOf[curr]}.` })
+      snapshot({ phase: 'reverse', activeLine: 13, why: `prev moves onto node ${valueOf[curr]}, so the next node can attach behind it.`, walk: walkIds, kth, groupNext, first, prev, curr, tmp, message: `prev = node ${valueOf[curr]}.` })
       curr = tmp
-      snapshot({ phase: 'reverse', activeLine: 14, why: 'curr moves to the saved node, so the walk continues through the group.', walk: walkIds, kth, groupNext, first, prev, curr, message: `curr = the saved node.` })
+      snapshot({ phase: 'reverse', activeLine: 14, why: `curr moves to node ${valueOf[tmp] ?? 'null'}, the node saved earlier, so the walk continues through the group.`, walk: walkIds, kth, groupNext, first, prev, curr, message: `curr = the saved node.` })
     }
 
     links[groupPrev] = kth
-    snapshot({ phase: 'splice', activeLine: 15, why: 'The reversed group is attached after groupPrev, so the list stays linked.', walk: walkIds, kth, groupNext, first, prev, curr: null,
+    snapshot({ phase: 'splice', activeLine: 15, why: `groupPrev now links to node ${valueOf[kth]}, the old k-th node, so the reversed group attaches in place.`, walk: walkIds, kth, groupNext, first, prev, curr: null,
       message: `groupPrev.next = kth: the reversed group starts at ${valueOf[kth]}.` })
     groupPrev = first
     groups += 1
-    snapshot({ phase: 'splice', activeLine: 16, why: 'The old group head is now the tail, so it becomes the next groupPrev.', walk: [], kth: null, groupNext: null, first: null, prev: null, curr: null,
+    snapshot({ phase: 'splice', activeLine: 16, why: `Node ${valueOf[first]} is now the group's tail, so it becomes groupPrev for the next group.`, walk: [], kth: null, groupNext: null, first: null, prev: null, curr: null,
       message: `groupPrev = node ${valueOf[first]}, the old group head, now the group tail. Groups reversed: ${groups}.` })
   }
 
