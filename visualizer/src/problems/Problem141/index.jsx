@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamplesOr } from "../../config/examplesRegistry";
 import CycleStory from "./CycleStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -22,6 +22,7 @@ const definition = {
   url: "https://leetcode.com/problems/linked-list-cycle/",
   complexity: "O(n) time and O(1) extra space for n nodes. The visualization caps the list at 500 nodes; the official limit is 10,000.",
   question: "Decide whether a linked list contains a cycle.",
+  intuition: "Move one pointer by one and another by two. On a loop the faster pointer must eventually catch the slower one; on a straight list it runs off the end.",
   approaches: [
     { name: "Fast and slow pointers", intuition: "Move one pointer by one and another by two; they meet only when there is a cycle.", time: "O(n)", space: "O(1)" },
     { name: "Visited set", intuition: "Remember visited nodes and stop when one repeats.", time: "O(n)", space: "O(n)" },
@@ -34,7 +35,7 @@ const definition = {
 
 export default function LinkedListCycleVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <CycleStory story={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}

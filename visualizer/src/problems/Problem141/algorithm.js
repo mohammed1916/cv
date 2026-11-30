@@ -497,14 +497,40 @@ export const parseInput = (input) => {
   return parseLinkedListCycleInput(input.values ?? input.nodes, input.pos);
 };
 // Spoken reason for each phase of the tortoise and hare trace.
-const WHY_BY_PHASE = {
-  init: "Both pointers start at the head, so they begin at the same place.",
-  check: "The hare needs two nodes ahead; if it cannot move twice, the list ends and has no cycle.",
-  move_slow: "The tortoise moves one node, so it advances more slowly than the hare.",
-  move_fast: "The hare moves two nodes, so it closes any gap in a cycle by one each round.",
-  compare: "If the two pointers ever stand on the same node, the list must loop back on itself.",
-  done: "The search has finished, so the answer is known.",
+const IDEA_LINE = "We move the two pointers and repeat until they meet or the fast pointer runs out of nodes.";
+
+// Each frame's reason is built from that frame's own node indexes and values.
+const nodeLabel = (index, nodes) => (index === null || index === undefined ? "null" : `node ${index} (value ${nodes[index].val})`);
+
+const whyForFrame = (frame, nodes, story) => {
+  const intro = frame.stepCount === 0 && frame.phase === "init" ? `${IDEA_LINE} ` : "";
+  switch (frame.phase) {
+    case "init":
+      return `${intro}Both pointers start on ${nodeLabel(frame.slow, nodes)}, so the hare begins level with the tortoise.`;
+    case "check": {
+      if (frame.fast !== null && frame.fastNext !== null) {
+        return `The hare is on ${nodeLabel(frame.fast, nodes)} and its next node ${frame.fastNext} exists, so it has room for two steps.`;
+      }
+      const where = frame.fast === null ? "the hare is already null" : `the hare is on the tail, ${nodeLabel(frame.fast, nodes)}, with no next node`;
+      return `The loop stops here because ${where}, so the list ends and cannot loop back.`;
+    }
+    case "move_slow":
+      return `The tortoise steps from ${nodeLabel(frame.slowPrev ?? null, nodes)} to ${nodeLabel(frame.slow, nodes)}, one node forward.`;
+    case "move_fast":
+      return `The hare jumps two nodes, from ${nodeLabel(frame.fastPrev ?? null, nodes)} through ${frame.fastNext} to ${nodeLabel(frame.fast, nodes)}.`;
+    case "compare":
+      return frame.meetingNode !== null && frame.meetingNode !== undefined
+        ? `Both pointers now stand on ${nodeLabel(frame.meetingNode, nodes)}, so the hare has caught the tortoise and the list must loop back.`
+        : `The tortoise is on ${nodeLabel(frame.slow, nodes)} and the hare is on ${nodeLabel(frame.fast, nodes)}; they differ, so the loop goes on.`;
+    case "done":
+      return frame.result
+        ? `The loop stops here because the pointers met after ${frame.stepCount} rounds, so a cycle exists.`
+        : `The loop stops here because the hare reached the end after ${frame.stepCount} rounds, so there is no cycle.`;
+    default:
+      return null;
+  }
 };
+
 export const buildTrace = (input) => {
   const story = buildCycleStory(input.values, input.pos);
   const frames = story.frames.map(frame => {
@@ -516,7 +542,7 @@ export const buildTrace = (input) => {
       const ok = frame.fast !== null && frame.fastNext !== null;
       compare = { left: { label: "Hare's next node", value: frame.fastNext }, right: { label: "Empty", value: null }, op: ok ? "≠" : "=", verdict: ok ? "There is a next node, so continue." : "No next node, so stop." };
     }
-    return { ...frame, why: WHY_BY_PHASE[frame.phase] ?? null, compare };
+    return { ...frame, why: whyForFrame(frame, story.nodes, story), compare };
   });
   return { ...story, frames };
 };
