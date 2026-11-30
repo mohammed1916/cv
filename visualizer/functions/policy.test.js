@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { status, entitlementEnd, PLANS, PRICES, priceFor, trialStart, TRIAL_MS, refundable, REFUND_WINDOW_MS } from './policy.js';
-import { isFreeProblem, PRICES as UI_PRICES, PLANS as UI_PLANS } from '../src/access/policy.js';
+import { isFreeProblem, accessLabel, PRICES as UI_PRICES, PLANS as UI_PLANS } from '../src/access/policy.js';
 const UI_PLAN_DAYS = Object.fromEntries(Object.keys(UI_PLANS).map(key => [key, UI_PLANS[key].days]));
 const now = Date.parse('2026-09-10T10:00:00Z');
 test('entitlements expire and renewal extends only the remaining period', () => {
@@ -21,12 +21,14 @@ test('UI prices match trusted backend amounts in every currency', () => {
   assert.equal(priceFor('monthly', 'EUR'), null);
 });
 
-test('Basics and Easy plus curated Medium are free, unavailable entries are not sold', () => {
-  const p = { implemented: true, difficulty: 'Hard', number: '42', tags: [] };
-  assert.equal(isFreeProblem(p), true);
-  assert.equal(isFreeProblem({ ...p, difficulty: 'Hard' }), true);
-  assert.equal(isFreeProblem({ ...p, tags: ['Codeforces'] }), true);
-  assert.equal(isFreeProblem({ ...p, implemented: false }), true);
+test('free: Basics, Easy and the curated Medium list; other Medium and Hard need Pro; unavailable entries show Coming soon', () => {
+  const hard = { implemented: true, difficulty: 'Hard', number: '42', tags: [] };
+  assert.equal(isFreeProblem(hard), false);
+  assert.equal(isFreeProblem({ ...hard, tags: ['Basics'] }), true);
+  assert.equal(isFreeProblem({ ...hard, difficulty: 'Easy' }), true);
+  assert.equal(isFreeProblem({ ...hard, difficulty: 'Medium', number: '2' }), true);
+  assert.equal(isFreeProblem({ ...hard, difficulty: 'Medium', number: '4' }), false);
+  assert.equal(accessLabel({ ...hard, implemented: false }, false, true), 'Coming soon');
 });
 
 test('trial lasts exactly 72 hours and cannot be restarted or granted after paid access', () => {

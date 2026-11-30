@@ -51,12 +51,16 @@ export function countPlanProblems(rows) {
   return { free, pro: rows.length - free, total: rows.length };
 }
 
+// Exact catalogue counts (4,089 visualizers). scripts/count check in functions/catalogCounts.test.js keeps these in step with the catalogue.
+export const CATALOG_COUNTS = { total: 4089, free: 1012, pro: 3077 };
+
 // "Free" problems open after sign-in; "Pro" problems need a Pro account. Labels never imply the other.
 export function accessLabel(problem, pro = false, signedIn = false) {
   if (!problem.implemented) return 'Coming soon';
   if (BETA_FREE_ACCESS) return isFreeProblem(problem) ? 'Free' : pro ? 'Beta · Unlocked' : 'Free beta · Sign in';
   if (isFreeProblem(problem)) return signedIn || !SIGN_IN_FOR_VISUALIZERS ? 'Free' : 'Free · Sign in';
-  return pro ? 'Pro · Unlocked' : '🔒 Pro';
+  if (pro) return 'Pro · Unlocked';
+  return !signedIn && SIGN_IN_FOR_VISUALIZERS ? 'Pro · Sign in' : '🔒 Pro';
 }
 
 export function hasProAccess({ user, realPro = false, debugPro = false }, beta = BETA_FREE_ACCESS) {

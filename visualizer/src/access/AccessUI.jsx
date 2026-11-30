@@ -2,7 +2,7 @@ import { trackEvent } from '../analytics/client';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { accessCall, backendEnabled, checkoutEnabled } from './firebase';
-import { PLANS, PRICES, FREE_MEDIUM, BETA_FREE_ACCESS, planFor, formatPrice, defaultCurrency, countPlanProblems } from './policy';
+import { PLANS, PRICES, FREE_MEDIUM, BETA_FREE_ACCESS, CATALOG_COUNTS, planFor, formatPrice, defaultCurrency } from './policy';
 import { VenomButton } from '../components/ui/venom-button';
 import './access.css';
 import './PlansToggle.css';
@@ -254,33 +254,8 @@ function AnimatedBillingPeriod({ children }) {
 export function Plans({ access, reason }) {
   const [pending, setPending] = useState(false);
 
-  // Problem counts for the cards, read from the catalogue when the dialog opens.
-  // The tail loads on demand.
-  const [counts, setCounts] = useState(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    Promise.all([
-      import('../data/problemCatalog.head.generated.js'),
-      import('../data/problemCatalog.tail.generated.js'),
-    ])
-      .then(([head, tail]) => {
-        if (!cancelled) {
-          setCounts(
-            countPlanProblems([
-              ...head.PROBLEM_CATALOG_HEAD,
-              ...tail.PROBLEM_CATALOG_TAIL,
-            ])
-          );
-        }
-      })
-      .catch(() => { });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  // Exact catalogue counts (see CATALOG_COUNTS in policy.js).
+  const counts = CATALOG_COUNTS;
 
   const [message, setMessage] = useState('');
   const [cycle, setCycle] = useState('monthly');
@@ -394,7 +369,7 @@ export function Plans({ access, reason }) {
 
           <ul className="plan-checks">
             <li>
-              {PLAN_CHECK}All Basics and Easy visualizers, after Google sign-in
+              {PLAN_CHECK}All {counts.free.toLocaleString('en-US')} free visualizers (Basics, Easy and the selected Medium), after Google sign-in
             </li>
             <li>
               {PLAN_CHECK}{FREE_MEDIUM.size} selected Medium problems
@@ -412,9 +387,7 @@ export function Plans({ access, reason }) {
               {PLAN_CROSS}Code playground (Pro only)
             </li>
             <li className="plan-unavailable">
-              {PLAN_CROSS}About {counts
-                ? counts.pro.toLocaleString('en-US')
-                : 'many'} more visualizers, including the rest of Medium and all Hard problems (Pro only)
+              {PLAN_CROSS}{counts.pro.toLocaleString('en-US')} more visualizers, including the rest of Medium and all Hard problems (Pro only)
             </li>
             <li className="plan-unavailable">
               {PLAN_CROSS}Kimi K3.1 Pro assistant with its monthly chat and token budget (Pro only)
@@ -564,11 +537,7 @@ export function Plans({ access, reason }) {
             <li>{PLAN_CHECK}Everything in Free</li>
             <li>{PLAN_CHECK}Unlimited code playground time</li>
             <li>
-              {PLAN_CHECK}All {counts
-                ? counts.total.toLocaleString('en-US')
-                : 'all'} visualizers, including {counts
-                  ? counts.pro.toLocaleString('en-US')
-                  : 'many'} Pro-only problems
+              {PLAN_CHECK}All {counts.total.toLocaleString('en-US')} visualizers, including {counts.pro.toLocaleString('en-US')} Pro-only problems
             </li>
             <li>
               {PLAN_CHECK}Kimi K3.1 Pro assistant on every problem: 80 chats and 640,000 tokens a month
