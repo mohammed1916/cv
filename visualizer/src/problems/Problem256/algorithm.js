@@ -36,12 +36,13 @@ export function buildTrace(costs) {
   const snap = fields => frames.push({ prev: [], next: [], pick: [], dp: [], row: -1, cost: null, activeColor: -1, result: null, ...fields })
 
   if (costs.length === 0) {
-    snap({ phase: 'done', activeLine: 2, result: 0, message: 'No houses: the cost is 0.' })
+    snap({ phase: 'done', activeLine: 2, result: 0, why: 'The loop stops here before it starts, because there are no houses to paint. The cost is 0.', message: 'No houses: the cost is 0.' })
     return { input: costs, result: 0, frames }
   }
 
   let dp = [...costs[0]]
   snap({ phase: 'init', activeLine: 3, row: 0, cost: [...costs[0]], dp: [...dp],
+    why: `We do this step and repeat it until the last house is painted. House 1 has no neighbour yet, so its totals are just its costs: [${dp.join(', ')}].`,
     message: `House 1 starts the row with totals [${dp.join(', ')}].` })
 
   for (let row = 1; row < costs.length; row += 1) {
@@ -54,17 +55,22 @@ export function buildTrace(costs) {
       const chosen = prev[a] <= prev[b] ? a : b
       next[color] = cost[color] + prev[chosen]
       pick[color] = chosen
+      const other = OTHERS[color]
       snap({ phase: 'choose', activeLine: 5 + color, row, cost: [...cost], prev, next: [...next], pick: [...pick], dp: prev,
         activeColor: color,
+        why: `House ${row + 1} cannot repeat the colour of house ${row}, so ${COLOR_NAMES[color]} must take the cheaper of the other two totals from house ${row}.`,
+        compare: { left: { label: `${COLOR_NAMES[other[0]]} total`, value: prev[other[0]] }, right: { label: `${COLOR_NAMES[other[1]]} total`, value: prev[other[1]] }, op: prev[a] <= prev[b] ? '<=' : '>', verdict: `${COLOR_NAMES[chosen]} is the cheaper one, so ${COLOR_NAMES[color]} adds ${prev[chosen]}.` },
         message: `House ${row + 1}, ${COLOR_NAMES[color]}: ${cost[color]} + cheapest other colour ${prev[chosen]} (${COLOR_NAMES[chosen]}) = ${next[color]}.` })
     }
     dp = next
     snap({ phase: 'commit', activeLine: 8, row, cost: [...cost], prev, next: [...next], pick: [...pick], dp: [...dp],
+      why: `All three colours for house ${row + 1} are known, so they become the previous row for the next house: [${dp.join(', ')}].`,
       message: `House ${row + 1} totals: [${dp.join(', ')}].` })
   }
 
   const result = Math.min(...dp)
   snap({ phase: 'done', activeLine: 9, row: costs.length - 1, dp: [...dp], result,
+    why: `The loop stops here because every house from 1 to ${costs.length} has been processed. The cheapest colour for the last house is the answer, ${result}.`,
     message: `Minimum total for all houses: ${result}.` })
   return { input: costs, result, frames }
 }
