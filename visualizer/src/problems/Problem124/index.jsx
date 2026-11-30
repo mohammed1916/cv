@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import MaxPathStory from "./MaxPathStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -24,6 +24,7 @@ const definition = {
   url: "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
   complexity: "O(n) time and O(n) space for n nodes. The visualization caps the array at 60 slots.",
   question: "Find the largest path sum in a binary tree, where a path may start and end at any node.",
+  intuition: "Each node can close a path that bends through it, but only one straight branch can climb to its parent.",
   approaches: [
     { name: "Post-order gain", intuition: "Return the best one-side gain from each node and combine both sides at the node.", time: "O(n)", space: "O(h)" },
   ],
@@ -32,7 +33,7 @@ const definition = {
 
 export default function BTMaxPathVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <MaxPathStory story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />

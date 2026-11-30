@@ -141,7 +141,7 @@ export function buildMaxPathStory(input) {
 
   // Frame 0: Init
   frames.push({
-    why: `Start at root ${root.val} with no best sum, then walk the tree bottom-up.`, activeLine: 2,
+    why: `We do this step and repeat it until every node has returned its gain. Start at root ${root.val} with no best sum, then walk the tree bottom-up.`, activeLine: 2,
     phase: 'init',
     nodeId: root.id,
     nodeVal: root.val,
