@@ -36,23 +36,16 @@ export function parseInput(text) {
 export function buildTrace(nums) {
   const frames = []
   const n = nums.length
-  const WHY = {
-    init: 'Equal-width buckets spread the values out, and the largest gap must lie between buckets.',
-    fill: 'Each value lands in one bucket, and only that bucket’s min and max are kept.',
-    empty: 'An empty bucket has no minimum to compare, so it cannot end a gap.',
-    scan: 'Buckets are visited in order, so this minimum minus the previous maximum is a gap.',
-    done: 'The best gap seen across all buckets is the answer.',
-  }
   const push = fields => frames.push({
     n, lo: null, hi: null, size: null, buckets: [], bucket: null, x: null, best: 0, prevMax: null, values: nums, result: null, ...fields,
-    why: WHY[fields.phase] ?? null,
+    why: fields.why ?? null,
     compare: fields.phase === 'scan'
       ? { left: { label: 'Bucket minimum', value: fields.gap + fields.prevMax }, right: { label: 'Previous maximum', value: fields.prevMax }, op: '>=', verdict: `The gap is ${fields.gap}, so the best is ${fields.best}.` }
       : null,
   })
 
   if (n < 2) {
-    push({ phase: 'done', activeLine: 2, result: 0, message: 'Fewer than two values, so the answer is 0.' })
+    push({ phase: 'done', activeLine: 2, result: 0, why: `The function stops here because there are only ${n} value(s), so no two neighbours exist and the answer is 0.`, message: 'Fewer than two values, so the answer is 0.' })
     return { input: nums, result: 0, frames }
   }
 
@@ -61,28 +54,28 @@ export function buildTrace(nums) {
   const size = Math.max(1, Math.ceil((hi - lo) / (n - 1)))
   const buckets = Array.from({ length: n }, () => null)
   const snapshot = () => buckets.map(bucket => (bucket ? [...bucket] : null))
-  push({ phase: 'init', activeLine: 5, lo, hi, size, buckets: snapshot(), message: `lo = ${lo}, hi = ${hi}, bucket width ${size}, ${n} buckets.` })
+  push({ phase: 'init', activeLine: 5, lo, hi, size, buckets: snapshot(), why: `We do this step and repeat it until every value is placed in a bucket, then compare neighbouring buckets. Here lo = ${lo} and hi = ${hi}, so ${n} buckets of width ${size} cover the range; the largest gap cannot fit inside one bucket of that width.`, message: `lo = ${lo}, hi = ${hi}, bucket width ${size}, ${n} buckets.` })
 
   for (const x of nums) {
     const index = Math.floor((x - lo) / size)
     buckets[index] = buckets[index] ? [Math.min(buckets[index][0], x), Math.max(buckets[index][1], x)] : [x, x]
-    push({ phase: 'fill', activeLine: 8, lo, hi, size, bucket: index, x, buckets: snapshot(), message: `${x} goes to bucket ${index}: min ${buckets[index][0]}, max ${buckets[index][1]}.` })
+    push({ phase: 'fill', activeLine: 8, lo, hi, size, bucket: index, x, buckets: snapshot(), why: `${x} has offset ${x - lo} from lo, and ${x - lo} / ${size} puts it in bucket ${index}. That bucket keeps only its own min and max, which is all the later gap check needs.`, message: `${x} goes to bucket ${index}: min ${buckets[index][0]}, max ${buckets[index][1]}.` })
   }
 
   let best = 0
   let prevMax = lo
   for (let index = 0; index < n; index++) {
     if (buckets[index] === null) {
-      push({ phase: 'empty', activeLine: 11, lo, hi, size, bucket: index, best, prevMax, buckets: snapshot(), message: `Bucket ${index} is empty: skip.` })
+      push({ phase: 'empty', activeLine: 11, lo, hi, size, bucket: index, best, prevMax, buckets: snapshot(), why: `Bucket ${index} is empty, so it has no minimum and cannot end a gap. The loop skips it and keeps prev max at ${prevMax}.`, message: `Bucket ${index} is empty: skip.` })
       continue
     }
     const [bucketMin, bucketMax] = buckets[index]
     const gap = bucketMin - prevMax
     best = Math.max(best, gap)
-    push({ phase: 'scan', activeLine: 12, lo, hi, size, bucket: index, best, prevMax, gap, buckets: snapshot(), message: `Bucket ${index}: gap ${bucketMin} − ${prevMax} = ${gap}, best = ${best}.` })
+    push({ phase: 'scan', activeLine: 12, lo, hi, size, bucket: index, best, prevMax, gap, buckets: snapshot(), why: `Bucket ${index} starts at ${bucketMin}, and the largest value before it is ${prevMax}. The gap ${bucketMin} − ${prevMax} = ${gap} is a candidate, so best becomes ${best}.`, message: `Bucket ${index}: gap ${bucketMin} − ${prevMax} = ${gap}, best = ${best}.` })
     prevMax = bucketMax
   }
-  push({ phase: 'done', activeLine: 14, lo, hi, size, bucket: null, best, prevMax, buckets: snapshot(), result: best, message: `Largest gap = ${best}.` })
+  push({ phase: 'done', activeLine: 14, lo, hi, size, bucket: null, best, prevMax, buckets: snapshot(), result: best, why: `The loop stops here because every bucket has been visited. The best gap across all neighbouring non-empty buckets is ${best}.`, message: `Largest gap = ${best}.` })
   return { input: nums, result: best, frames }
 }
 
