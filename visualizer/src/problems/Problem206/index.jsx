@@ -1,6 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
-import { reverseListTutorial } from './tutorial'
 import ReverseTutorialVisual from './ReverseTutorial'
 import './ReverseTutorial.css'
 
@@ -15,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/reverse-linked-list/',
   complexity: 'O(n) time and O(1) extra space: three pointers, one pass.',
   question: "Reverse a singly linked list.",
+  intuition: "We do this step and repeat it until the current node is None. Each step turns one pointer around and moves the two pointers forward.",
   approaches: [
     { name: "Iterative pointer reversal", intuition: "Walk the list and point each node back to the previous one.", time: "O(n)", space: "O(1)" },
     { name: "Recursive reversal", intuition: "Reverse the rest of the list first, then attach the current node to its end.", time: "O(n)", space: "O(n)" },
@@ -28,9 +28,8 @@ const definition = {
 }
 
 export default function Problem206Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
-    tutorial={reverseListTutorial}
     renderVisual={({ run, step }) => <ReverseTutorialVisual run={run} step={step} />}
     renderReasoning={({ step }) => <p>{step.message}</p>}
   />

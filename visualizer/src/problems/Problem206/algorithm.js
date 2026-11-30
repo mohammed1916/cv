@@ -45,26 +45,46 @@ export function buildTrace({ values }) {
     prev, curr, nxt, links: [...links], values, result: null, ...extra,
   })
 
-  push('init', 3, 'prev = None: nothing is reversed yet.')
+  const label = i => (i >= 0 ? `node ${values[i]}` : 'None')
+
+  push('init', 3, 'prev = None: nothing is reversed yet.', {
+    why: 'We reverse the list and repeat one step per node: point the current node backwards, then move on. Nothing is reversed yet, so prev starts as None.',
+  })
   curr = n > 0 ? 0 : -1
-  push('init', 4, n > 0 ? `curr = head, node ${values[0]}.` : 'The list is empty, so curr = None.')
+  push('init', 4, n > 0 ? `curr = head, node ${values[0]}.` : 'The list is empty, so curr = None.', {
+    why: n > 0 ? `curr starts at the head, ${label(curr)}. Its links are still in their original order.` : 'The list is empty, so curr starts as None and the loop will not run.',
+  })
 
   while (true) {
-    push('check', 5, curr >= 0 ? `curr is node ${values[curr]}, so the loop continues.` : 'curr is None, so the loop ends.')
+    const more = curr >= 0
+    push('check', 5, more ? `curr is node ${values[curr]}, so the loop continues.` : 'curr is None, so the loop ends.', {
+      why: more ? `curr is ${label(curr)}, a real node, so it still needs its pointer reversed.` : 'The loop stops here because curr is None: every node has been rewired.',
+      compare: { left: { label: 'curr', value: more ? values[curr] : 'None' }, right: { label: 'None', value: 'None' }, op: more ? '≠' : '=', verdict: more ? 'Not the end, so keep going.' : 'The end, so the loop stops.' },
+    })
     if (curr < 0) break
     nxt = links[curr]
-    push('save', 6, nxt >= 0 ? `Save nxt = node ${values[nxt]} before overwriting curr.next.` : 'Save nxt = None: curr is the last node.')
+    push('save', 6, nxt >= 0 ? `Save nxt = node ${values[nxt]} before overwriting curr.next.` : 'Save nxt = None: curr is the last node.', {
+      why: nxt >= 0 ? `Rewiring curr would lose the rest of the list, so we save ${label(nxt)} first.` : `curr is the last node, so nxt = None. Saving it keeps the loop's exit clear.`,
+    })
     links[curr] = prev
-    push('rewire', 7, `curr.next = prev: node ${values[curr]} now points to ${prev >= 0 ? `node ${values[prev]}` : 'None'}.`)
+    push('rewire', 7, `curr.next = prev: node ${values[curr]} now points to ${prev >= 0 ? `node ${values[prev]}` : 'None'}.`, {
+      why: `Point node ${values[curr]} backwards to ${label(prev)}. This is the only pointer that changes in this step.`,
+    })
     prev = curr
-    push('move_prev', 8, `prev = curr = node ${values[prev]}.`)
+    push('move_prev', 8, `prev = curr = node ${values[prev]}.`, {
+      why: `Node ${values[prev]} is now the head of the reversed part, so prev moves onto it.`,
+    })
     curr = nxt
-    push('move_curr', 9, curr >= 0 ? `curr = nxt = node ${values[curr]}.` : 'curr = nxt = None.')
+    push('move_curr', 9, curr >= 0 ? `curr = nxt = node ${values[curr]}.` : 'curr = nxt = None.', {
+      why: `The saved ${label(nxt)} is the next node to rewire, so curr moves there.`,
+    })
   }
 
   const head = prev >= 0 ? prev : -1
   frames.push({
     phase: 'result', kind: 'result', activeLine: 10, pythonLine: 10,
+    why: head >= 0 ? `The loop has stopped, so prev is the reversed list's first node, ${label(head)}. We return it as the new head.` : 'The list was empty, so prev stays None and we return None.',
+    compare: null,
     message: head >= 0 ? `Return prev: node ${values[head]} is the new head.` : 'Return prev = None: the empty list stays empty.',
     prev, curr, nxt, links: [...links], values, result: head >= 0 ? values.slice().reverse() : [],
   })
