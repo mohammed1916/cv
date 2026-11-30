@@ -317,7 +317,16 @@ const BLIND75_PROBLEMS = BLIND75_NUMBERS.map((num) =>
   catalogIndex().byNumber.get(num),
 ).filter(Boolean);
 
-const NEETCODE150_PROBLEMS = NEETCODE150_ENTRIES.map(([number, title]) => {
+// Built on access, not at import: the background catalogue (tail) merges into ALL_PROBLEMS later,
+// so a list built once at load would keep placeholders for problems that only exist in the tail.
+let neetcodeCache = { length: -1, list: [] };
+function neetcode150Problems() {
+  if (neetcodeCache.length === ALL_PROBLEMS.length) return neetcodeCache.list;
+  neetcodeCache = { length: ALL_PROBLEMS.length, list: buildNeetcode150() };
+  return neetcodeCache.list;
+}
+function buildNeetcode150() {
+  return NEETCODE150_ENTRIES.map(([number, title]) => {
   const implemented = catalogIndex().byNumber.get(number);
   if (implemented) return implemented;
   return {
@@ -336,7 +345,8 @@ const NEETCODE150_PROBLEMS = NEETCODE150_ENTRIES.map(([number, title]) => {
     component: null,
     implemented: false,
   };
-});
+  });
+}
 
 function buildCatalogProblems(catalogProblems) {
   return mergeCatalog(catalogProblems, ALL_PROBLEMS.filter(problem => problem.implemented));
@@ -669,7 +679,7 @@ function HomePage({
     if (isLeetCodeTrack) return buildCatalogProblems(catalogProblems);
     if (isCodeforcesTrack) return catalogIndex().codeforces;
     if (isBlind75Track) return BLIND75_PROBLEMS;
-    if (isNeetCode150Track) return NEETCODE150_PROBLEMS;
+    if (isNeetCode150Track) return neetcode150Problems();
     return catalogIndex().basics;
   }, [
     catalogProblems,
