@@ -14,16 +14,16 @@ export function parseInput(text) {
 export function buildTrace(rowIndex) {
   const frames = []
   const row = [1]
-  frames.push({ phase: 'start', activeLine: 2, message: 'Row 0 is [1]. The running row starts here.', why: 'Every Pascal row is built from the single 1 at the top, so the running row begins there.', compare: null, snapshot: { row: [...row], level: 0, cell: 0 } })
+  frames.push({ phase: 'start', activeLine: 2, message: 'Row 0 is [1]. The running row starts here.', why: 'We start with row 0, the single 1 at the top. Every later row grows from this value, so the running row begins as [1].', compare: null, snapshot: { row: [...row], level: 0, cell: 0 } })
   for (let level = 1; level <= rowIndex; level++) {
     row.push(0)
-    frames.push({ phase: 'level', activeLine: 4, message: `Build row ${level}. Append a new slot at the right end, initially 0.`, why: 'Each new row is one longer than the last, so a slot is added to hold the new end value.', compare: null, snapshot: { row: [...row], level, cell: level } })
+    frames.push({ phase: 'level', activeLine: 4, message: `Build row ${level}. Append a new slot at the right end, initially 0.`, why: `Row ${level} has ${level + 1} entries, one more than row ${level - 1}, so we append a 0 and let the update pass fill it in.`, compare: null, snapshot: { row: [...row], level, cell: level } })
     for (let j = level; j >= 1; j--) {
       row[j] += row[j - 1]
-      frames.push({ phase: 'update', activeLine: 6, message: `Cell ${j} becomes ${row[j] - row[j - 1]} + ${row[j - 1]} = ${row[j]}. The left neighbour still holds the old row, so going right to left is safe.`, why: 'Each cell is the sum of itself and its left neighbour, and right to left keeps that neighbour from the old row.', compare: null, snapshot: { row: [...row], level, cell: j } })
+      frames.push({ phase: 'update', activeLine: 6, message: `Cell ${j} becomes ${row[j] - row[j - 1]} + ${row[j - 1]} = ${row[j]}. The left neighbour still holds the old row, so going right to left is safe.`, why: `Cell ${j} needs row ${level - 1}[${j}] + row ${level - 1}[${j - 1}]. Its left neighbour at index ${j - 1} is still the old value, because we have not reached it yet going right to left.`, compare: null, snapshot: { row: [...row], level, cell: j } })
     }
   }
-  frames.push({ phase: 'done', activeLine: 7, message: `Row ${rowIndex} is complete: ${row.join(', ')}.`, why: 'All levels have been built, so the row holds the requested Pascal values.', compare: null, snapshot: { row: [...row], level: rowIndex, cell: -1 } })
+  frames.push({ phase: 'done', activeLine: 7, message: `Row ${rowIndex} is complete: ${row.join(', ')}.`, why: `The loop stops here because level has reached ${rowIndex}, the requested row. The row now holds the values of row ${rowIndex}.`, compare: null, snapshot: { row: [...row], level: rowIndex, cell: -1 } })
   return { input: rowIndex, result: row, frames }
 }
 

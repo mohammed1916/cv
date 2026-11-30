@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence';
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm';
 
@@ -15,6 +15,7 @@ function triangleRows(level) {
 const definition = {
   parse: parseInput, build: buildTrace, code, python, pythonLineMap, phases,
   inputLabel: 'Row index (integer from 0 to 33)',
+  intuition: 'We add one slot and update it from right to left, and repeat this for each level until the level reaches the row index.',
   complexity: 'O(k²) time and O(k) extra space for row k, updating a single row in place.',
   question: "Return row k of Pascal's triangle.",
   approaches: [
@@ -32,7 +33,7 @@ const definition = {
 };
 
 export default function PascalsTriangleIIVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot;
     const updating = step.phase === 'update'
     return <>
@@ -47,7 +48,8 @@ export default function PascalsTriangleIIVisualizer() {
       </table>
       <p style={{ color: 'var(--text)' }}>{step.phase === 'done' ? `Final row ${run.input}` : `Building row ${s.level}`}</p>
     </>;
-  }} renderReasoning={() => <>
+  }} renderReasoning={({ step }) => <>
+    <p>{step.message}</p>
     <p>Each entry in row k is the sum of two entries in row k − 1. Overwriting one row in place works because updates go from right to left, so each left neighbour still holds the previous row.</p>
     <p>Each new row starts with a 1 and ends with a 1; the update pass fills in the middle values.</p>
   </>} />;
