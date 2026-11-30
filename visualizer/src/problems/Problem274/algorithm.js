@@ -31,23 +31,35 @@ export function buildTrace(citations) {
   let h = 0
   const push = fields => frames.push({ h, ...fields })
 
-  push({ phase: 'init', index: null, activeLine: 2, message: `Sort descending: [${sorted.join(', ')}].` })
-  push({ phase: 'init', index: null, activeLine: 3, message: 'Start with h = 0.' })
+  push({ phase: 'init', index: null, activeLine: 2, compare: null,
+    why: `We do this step and repeat it until the rank passes the count, or the papers run out. Sorting from highest to lowest gives [${sorted.join(', ')}].`,
+    message: `Sort descending: [${sorted.join(', ')}].` })
+  push({ phase: 'init', index: null, activeLine: 3, compare: null,
+    why: 'h starts at 0, the safe answer when no rank has been confirmed yet.',
+    message: 'Start with h = 0.' })
   for (let i = 0; i < sorted.length; i++) {
     const rank = i + 1
     const count = sorted[i]
     push({
       phase: 'check', index: i, activeLine: 5,
+      why: `Rank ${rank} is the ${rank}${rank === 1 ? 'st' : rank === 2 ? 'nd' : rank === 3 ? 'rd' : 'th'} paper in the sorted list, with ${count} citation${count === 1 ? '' : 's'}. The test asks whether the paper has at least as many citations as its rank.`,
+      compare: { left: { label: 'Citations', value: count }, right: { label: 'Rank', value: rank }, op: count < rank ? '<' : '>=', verdict: count < rank ? 'Below the rank, so the scan stops.' : 'Meets the rank, so h can rise.' },
       message: `Rank ${rank}: ${count} citation(s) against a rank of ${rank}.`,
     })
     if (count < rank) {
-      push({ phase: 'stop', index: i, activeLine: 5, message: `${count} is below ${rank}, so no later paper can qualify. Stop.` })
+      push({ phase: 'stop', index: i, activeLine: 5, compare: null,
+        why: `The loop stops here because ${count} citation${count === 1 ? '' : 's'} is below rank ${rank}. Later papers have no more citations, and their ranks only grow, so none of them can qualify.`,
+        message: `${count} is below ${rank}, so no later paper can qualify. Stop.` })
       break
     }
     h = rank
-    push({ phase: 'raise', index: i, activeLine: 6, message: `${count} >= ${rank}, so h becomes ${h}.` })
+    push({ phase: 'raise', index: i, activeLine: 6, compare: null,
+      why: `The paper at rank ${rank} has ${count} citations, which is enough. So ${rank} papers each have at least ${rank} citations, and h becomes ${h}.`,
+      message: `${count} >= ${rank}, so h becomes ${h}.` })
   }
-  push({ phase: 'done', index: null, activeLine: 7, message: `H-index is ${h}.` })
+  push({ phase: 'done', index: null, activeLine: 7, compare: null,
+    why: `The loop stops here because every rank has been checked or the scan was cut short. The largest rank that passed is ${h}, so that is the h-index.`,
+    message: `H-index is ${h}.` })
   return { input: citations, result: h, sorted, frames }
 }
 
