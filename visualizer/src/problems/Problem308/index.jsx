@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/range-sum-query-2d-mutable.js';
@@ -20,13 +20,14 @@ const definition = {
   })),
   complexity: 'Each update and each rectangle sum touches O(log m × log n) tree cells, with four prefix walks for a rectangle. Building takes O(mn log m log n); space is O(mn). Visual trace limit: at most 8 x 8 cells and 30 operations.',
   question: 'Given a two-dimensional matrix of integers, answer many rectangle-sum queries while single cells are changed between queries.',
+  intuition: 'Keep the matrix sums in a grid of Fenwick trees. Changing one cell adds its difference to the covering tree cells, and a rectangle is four corner prefix sums combined by inclusion-exclusion.',
   approaches: [
     { name: 'Two-dimensional Fenwick tree', intuition: 'Store block sums in a 2D binary indexed tree. An update adds its delta through covering rows and columns; a rectangle sum uses four corner prefix sums with inclusion-exclusion.', time: 'O(log m × log n) per operation', space: 'O(mn)' },
   ],
 }
 
 function RangeSumQuery2DMutableVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RangeSumQuery2DMutableScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RangeSumQuery2DMutableScene run={run} step={step} />} />
 }
 
 export default withProblemStory(RangeSumQuery2DMutableVisualizer, storyGuide);

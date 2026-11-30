@@ -76,6 +76,8 @@ export function buildTrace({ matrix, operations }) {
     total: null,
     result: null,
     results: [...results],
+    why: null,
+    compare: null,
     ...extra,
   })
   // Adds delta to every tree cell covering the 1-based position (r0, c0).
@@ -83,7 +85,11 @@ export function buildTrace({ matrix, operations }) {
     for (let i = r0; i <= m; i += i & -i) {
       for (let j = c0; j <= n; j += j & -j) {
         tree[i][j] += delta
-        snap('climb', 7, `${label}: tree cell (${i}, ${j}) changes by ${delta}.`, { activeTree: [i, j] })
+        snap('climb', 7, `${label}: tree cell (${i}, ${j}) changes by ${delta}.`, {
+          activeTree: [i, j],
+          why: `Tree cell (${i}, ${j}) covers the position (${r0}, ${c0}), so its stored sum takes the change ${delta}. The next cell is found by adding the lowest set bit of the row index.`,
+          compare: { left: { label: 'Row index', value: i }, right: { label: 'Rows in tree', value: m }, op: i <= m ? '<=' : '>', verdict: i <= m ? 'Still inside the tree, so the climb continues.' : 'Past the last row, so the climb stops.' },
+        })
       }
     }
   }
@@ -93,16 +99,26 @@ export function buildTrace({ matrix, operations }) {
     for (let i = r0; i > 0; i -= i & -i) {
       for (let j = c0; j > 0; j -= j & -j) {
         total += tree[i][j]
-        snap('prefix', 11, `${label}: read tree cell (${i}, ${j}); running total ${total}.`, { activeTree: [i, j], total })
+        snap('prefix', 11, `${label}: read tree cell (${i}, ${j}); running total ${total}.`, {
+          activeTree: [i, j],
+          total,
+          why: `Tree cell (${i}, ${j}) holds the sum of its block, ${tree[i][j]}. Adding it to the running total covers that block of the prefix rectangle.`,
+          compare: { left: { label: 'Row index', value: i }, right: { label: 'Stop value', value: 0 }, op: i > 0 ? '>' : '<=', verdict: i > 0 ? 'Still above zero, so this cell is read and the walk moves down.' : 'Reached zero, so the walk stops.' },
+        })
       }
     }
     return total
   }
 
-  snap('init', 3, `Copy the ${m} x ${n} matrix and start with an all-zero tree.`)
+  snap('init', 3, `Copy the ${m} x ${n} matrix and start with an all-zero tree.`, {
+    why: `We do this step and repeat it until every matrix cell is inserted and all ${operations.length} operations are answered. The tree is still empty, so every sum starts at zero.`,
+  })
   for (let r = 0; r < m; r++) {
     for (let c = 0; c < n; c++) {
-      snap('build', 4, `Insert cell (${r}, ${c}) with value ${values[r][c]}.`, { activeCell: { row: r, column: c } })
+      snap('build', 4, `Insert cell (${r}, ${c}) with value ${values[r][c]}.`, {
+        activeCell: { row: r, column: c },
+        why: `Cell (${r}, ${c}) holds ${values[r][c]}. It is added at tree position (${r + 1}, ${c + 1}) so the tree can answer sums that include it.`,
+      })
       add(r + 1, c + 1, values[r][c], `Build (${r}, ${c})`)
     }
   }
@@ -113,7 +129,10 @@ export function buildTrace({ matrix, operations }) {
       const delta = op.value - values[op.row][op.col]
       values[op.row][op.col] = op.value
       snap('update', 14, `Set cell (${op.row}, ${op.col}) to ${op.value}; the tree needs a change of ${delta}.`,
-        { activeCell: { row: op.row, column: op.col } })
+        {
+          activeCell: { row: op.row, column: op.col },
+          why: `Cell (${op.row}, ${op.col}) changes from ${op.value - delta} to ${op.value}. The tree stores sums, so only the difference ${delta} has to be added.`,
+        })
       add(op.row + 1, op.col + 1, delta, `Update (${op.row}, ${op.col})`)
     } else {
       const bottomRight = prefix(op.row2 + 1, op.col2 + 1, `Corner (${op.row2}, ${op.col2})`)
@@ -127,12 +146,19 @@ export function buildTrace({ matrix, operations }) {
       }
       results.push(result)
       snap('query', 16, `sumRegion(${op.row1}, ${op.col1}, ${op.row2}, ${op.col2}) = ${bottomRight} - ${topRight} - ${bottomLeft} + ${topLeft} = ${result}.`,
-        { result, total: result, relatedCells })
+        {
+          result,
+          total: result,
+          relatedCells,
+          why: `The rectangle from (${op.row1}, ${op.col1}) to (${op.row2}, ${op.col2}) is the big corner ${bottomRight} minus the strip above ${topRight} minus the strip left ${bottomLeft}, plus the overlap ${topLeft} that was removed twice. The answer is ${result}.`,
+        })
     }
   })
 
   opIndex = null
-  snap('done', 16, `All ${operations.length} operations are answered.`)
+  snap('done', 16, `All ${operations.length} operations are answered.`, {
+    why: `The loop stops here because every one of the ${operations.length} operations has been handled, so there is nothing left to answer. The answers are ${results.join(', ') || 'none'}.`,
+  })
   return { input: { matrix, operations }, result: [...results], frames }
 }
 
