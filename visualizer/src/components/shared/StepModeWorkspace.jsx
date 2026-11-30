@@ -1,5 +1,6 @@
 import { useMemo, useRef } from 'react';
 import AlgorithmWorkspace from './AlgorithmWorkspace';
+import { narrateWithGlossary } from './glossary';
 import CompareStrip, { compareSentence } from './CompareStrip';
 import './sceneTints.css';
 
@@ -51,7 +52,7 @@ export default function StepModeWorkspace({ definition, renderVisual, ...rest })
         const reason = step.why || phaseReasons.get(step.phase) || '';
         const message = step.compare ? compareSentence(step.compare) : (step.message || step.phase || '');
         return { reason, reasonKey: step.why ? `why:${step.why}` : step.phase, title: step.phase ?? '', action: message,
-          spoken: { reason, impact: message } };
+          spoken: { reason: narrateWithGlossary(reason), impact: narrateWithGlossary(message) } };
       },
     };
   }, [definition]);
