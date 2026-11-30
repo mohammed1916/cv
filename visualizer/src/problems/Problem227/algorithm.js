@@ -43,46 +43,60 @@ export function buildTrace(expression) {
   const stack = []
   let num = 0
   let op = '+'
-  const snap = (phase, activeLine, message, index, touched = null) =>
-    frames.push({ phase, activeLine, message, index, num, op, stack: [...stack], touched })
+  const last = expression.length - 1
+  const snap = (phase, activeLine, message, index, touched = null, why = '', compare = null) =>
+    frames.push({ phase, activeLine, message, index, num, op, stack: [...stack], touched, why, compare })
 
-  snap('init', 2, "Start: stack empty, number 0, pending operator '+'.", -1)
+  snap('init', 2, "Start: stack empty, number 0, pending operator '+'.", -1, null,
+    'We set up an empty stack, a number of 0, and a pending + so that the first number is added as a term.')
   for (let i = 0; i < expression.length; i++) {
     const ch = expression[i]
     if (ch >= '0' && ch <= '9') {
+      const before = num
       num = num * 10 + Number(ch)
-      snap('read_digit', 5, `Digit ${ch}: the number becomes ${num}.`, i)
+      snap('read_digit', 5, `Digit ${ch}: the number becomes ${num}.`, i, null,
+        `Digit ${ch} extends the number from ${before} to ${num}, because the digits of one number arrive one at a time.`)
     }
     const isOperator = ch === '+' || ch === '-' || ch === '*' || ch === '/'
-    if (isOperator || i === expression.length - 1) {
+    const endCompare = i === last && !isOperator
+      ? { left: { label: 'Index', value: i }, right: { label: 'Last index', value: last }, op: '=', verdict: 'Yes, so this is the final number and its term is settled now.' }
+      : null
+    if (isOperator || i === last) {
       if (op === '+') {
         stack.push(num)
-        snap('push', 7, `Pending '+': push ${num} as a deferred term.`, i, stack.length - 1)
+        snap('push', 7, `Pending '+': push ${num} as a deferred term.`, i, stack.length - 1,
+          `The pending operator is +, so ${num} is a term of its own. It waits on the stack until the final sum.`, endCompare)
       } else if (op === '-') {
         stack.push(-num)
-        snap('push', 8, `Pending '-': push ${-num} (the negated number) as a deferred term.`, i, stack.length - 1)
+        snap('push', 8, `Pending '-': push ${-num} (the negated number) as a deferred term.`, i, stack.length - 1,
+          `The pending operator is -, so ${num} is stored as ${-num}. Subtracting ${num} is the same as adding ${-num} later.`, endCompare)
       } else if (op === '*') {
         const top = stack.pop()
         stack.push(top * num)
-        snap('apply_high', 9, `Pending '*': pop ${top}, push ${top} × ${num} = ${top * num}.`, i, stack.length - 1)
+        snap('apply_high', 9, `Pending '*': pop ${top}, push ${top} × ${num} = ${top * num}.`, i, stack.length - 1,
+          `The pending operator is ×, which binds tighter than + and -. It multiplies the term on the stack top (${top}) by ${num} now, instead of waiting.`, endCompare)
       } else {
         if (num === 0) throw new Error('Division by zero')
         const top = stack.pop()
         const quotient = truncDiv(top, num)
         stack.push(quotient)
-        snap('apply_high', 10, `Pending '/': pop ${top}, push trunc(${top} / ${num}) = ${quotient}.`, i, stack.length - 1)
+        snap('apply_high', 10, `Pending '/': pop ${top}, push trunc(${top} / ${num}) = ${quotient}.`, i, stack.length - 1,
+          `The pending operator is ÷, which also binds tighter. It divides the stack top (${top}) by ${num} and truncates toward zero, giving ${quotient}.`, endCompare)
       }
       if (isOperator) {
         op = ch
-        snap('operator', 11, `Remember '${ch}' for the next number.`, i)
+        snap('operator', 11, `Remember '${ch}' for the next number.`, i, null,
+          `The operator '${ch}' applies to the number after it, so it becomes the pending operator for that number.`)
       }
       num = 0
     }
   }
 
   const total = stack.reduce((sum, value) => sum + value, 0)
-  snap('sum', 13, `Sum the stack: ${stack.length ? stack.join(' + ').replace(/\+ -/g, '− ') : '0'} = ${total}.`, expression.length - 1)
-  snap('done', 13, `"${expression}" = ${total}.`, expression.length - 1)
+  snap('sum', 13, `Sum the stack: ${stack.length ? stack.join(' + ').replace(/\+ -/g, '− ') : '0'} = ${total}.`, last, null,
+    `The loop stops here because every character from index 0 to ${last} has been read. The stack holds ${stack.length} deferred term${stack.length === 1 ? '' : 's'}, and their sum is the answer.`)
+  snap('done', 13, `"${expression}" = ${total}.`, last, null,
+    `The sum of the stack is ${total}, so the expression evaluates to ${total}.`)
   return { input: expression, result: total, frames }
 }
 
