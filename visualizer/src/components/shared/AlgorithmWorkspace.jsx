@@ -13,6 +13,7 @@ import FloatingPanel from './FloatingPanel'
 import CompactPlayback from './CompactPlayback'
 import './TabSwitch.css'
 import LearningModeSwitch from './LearningModeSwitch'
+import { ScrollSections, LayoutSwitch } from './ScrollSections'
 import { usePlaybackState } from '../../hooks/usePlaybackState'
 import ProblemNotes, { usePublishProblemNotes } from '../ProblemNotes'
 import './AlgorithmWorkspace.css'
@@ -41,10 +42,12 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
   const [tutorialMode, setTutorialMode] = useState('off')
   // Floating or docked is remembered per learning mode: Lab floats by default, Guided docks by default,
   // and each mode's own toggle changes only that mode.
-  const [floatingByMode, setFloatingByMode] = useState({ off: true, steps: false })
+  // Lab offers float, dock or scroll; Guided offers float or dock. Each mode remembers its own choice.
+  const [layoutByMode, setLayoutByMode] = useState({ off: 'float', steps: 'dock' })
   const modeKey = tutorialMode === 'off' ? 'off' : 'steps'
-  const floatingOn = !!floatingByMode[modeKey]
-  const setFloating = value => setFloatingByMode(current => ({ ...current, [modeKey]: value }))
+  const layout = layoutByMode[modeKey]
+  const floatingOn = layout === 'float'
+  const setLayout = value => setLayoutByMode(current => ({ ...current, [modeKey]: value }))
   // Phones stack the panels in one column instead of the dock layout.
   // Phones: playback controls and the Why panel sit inline, shown as part of the page.
   const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 720px)').matches)
@@ -200,13 +203,17 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
       <p className="algorithm-workspace__current-state">{definition.phases.find(phase => phase.id === step.phase)?.label} · Pseudocode line {step.activeLine}</p>
     </div>
   </section>
+  // The scroll layout is only offered in Interactive Lab, and phones keep their own stacked layout.
+  const scrollOn = layout === 'scroll' && !directed && !narrow
   return <div className={`algorithm-workspace ${directed ? 'algorithm-workspace--tutorial' : ''}`}>
     <div className="algorithm-workspace__tabs">
       {supportsTutorial && <LearningModeSwitch label="Learning mode" className="tutorial-mode-switch" value={tutorialMode === 'off' ? 'off' : 'steps'} onChange={changeMode}
         options={MODE_OPTIONS} />}
-      {supportsTutorial && !narrow && <button type="button" className="panel-layout-toggle" aria-pressed={floatingOn}
-        title={floatingOn ? 'Dock the playback and explanation panels into the page' : 'Float the playback and explanation panels over the page'}
-        onClick={() => setFloating(!floatingOn)}>{floatingOn ? 'Dock panels' : 'Float panels'}</button>}
+      {supportsTutorial && !narrow && <LayoutSwitch value={layout} onChange={setLayout} options={[
+        { value: 'float', label: 'Float', title: 'Float the playback and explanation panels over the page' },
+        { value: 'dock', label: 'Dock', title: 'Dock the panels into the page' },
+        ...(directed ? [] : [{ value: 'scroll', label: 'Scroll', title: 'Stack the sections vertically; collapse any section to a blurred preview' }]),
+      ]} />}
     </div>
     {tutorial && !adaptive && <div className="algorithm-workspace__dock" style={!directed ? {display:'none'} : undefined}>
       <LuminoDockPanel panels={TUTORIAL_PANELS} initialCollapsed={['input']} onPanelReady={setTutorialDivs} />
@@ -218,11 +225,17 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
         const content = id === 'input' ? inputPanel : views[id]
         return content ? <section key={id} className={`algorithm-workspace__stack-panel${id === 'visual' ? ' is-visual' : ''}`} aria-label={PANELS.find(panel => panel.id === id)?.title || id}>{content}</section> : null
       })}
-    </div> : <div className="algorithm-workspace__dock" style={directed && !adaptive ? {display:'none'} : undefined}>
+    </div> : <>
+      {scrollOn && <ScrollSections rows={[
+        [{ id: 'notes', title: 'Problem', content: views.notes }, { id: 'input', title: 'Input & examples', content: inputPanel }],
+        [{ id: 'visual', title: 'Algorithm state', content: views.visual }, { id: 'code', title: 'Solution code', content: views.code }],
+      ]} />}
+    <div className="algorithm-workspace__dock" style={(directed && !adaptive) || scrollOn ? {display:'none'} : undefined}>
       <LuminoDockPanel panels={PANELS} initialCollapsed={SECONDARY_PANELS} focusPanel={adaptive && directed ? "visual" : null} onPanelReady={setPanelDivs} />
-      {Object.entries({...views, input: inputPanel}).map(([id, content]) => panelDivs?.[id]
+      {!scrollOn && Object.entries({...views, input: inputPanel}).map(([id, content]) => panelDivs?.[id]
         ? createPortal(<div className={`algorithm-workspace__panel${id === "visual" ? " is-visual" : ""}`}>{content}</div>, panelDivs[id], id) : null)}
-    </div>}
+    </div>
+    </>}
     {floatingOn && !narrow ? createPortal(<FloatingPanel title="Playback Controls" storageKey="algorithm-workspace-playback-size"
       defaultSize={{ width: Math.min(520, window.innerWidth - 16), height: Math.min(380, window.innerHeight - 32) }}
       collapsedBar={<CompactPlayback isPlaying={narrated ? narrating : playback.isPlaying} isDone={narrated ? position >= total - 1 : playback.isDone}
