@@ -50,39 +50,55 @@ export function buildTrace(ops) {
   let q1 = []
   let q2 = []
   const outputs = []
-  const snap = (phase, activeLine, message, call, name, value) =>
-    frames.push({ phase, activeLine, message, call, name, value, q1: [...q1], q2: [...q2], outputs: [...outputs] })
+  const snap = (phase, activeLine, message, call, name, value, why, compare = null) =>
+    frames.push({ phase, activeLine, message, why, compare, call, name, value, q1: [...q1], q2: [...q2], outputs: [...outputs] })
 
-  snap('init', 2, 'Both queues are empty.', -1, null, null)
+  snap('init', 2, 'Both queues are empty.', -1, null, null,
+    'We do this step and repeat it for every call until the calls run out. Right now both queues are empty, so the stack is empty too.')
   ops.forEach((op, call) => {
     const [name, x] = op
     if (name === 'push') {
       q2.push(x)
-      snap('enqueue', 5, `push ${x}: enqueue ${x} at the back of q2.`, call, name, x)
+      snap('enqueue', 5, `push ${x}: enqueue ${x} at the back of q2.`, call, name, x,
+        `push(${x}) puts ${x} at the back of the scratch queue q2 first. It is the newest value, so it has to end up at the front of q1.`)
+      let moves = 0
       while (q1.length > 0) {
         const moved = q1.shift()
         q2.push(moved)
-        snap('transfer', 7, `Re-queue ${moved} from q1 to q2 behind ${x}.`, call, name, x)
+        moves++
+        snap('transfer', 7, `Re-queue ${moved} from q1 to q2 behind ${x}.`, call, name, x,
+          `${moved} is the oldest value still waiting in q1. Moving it behind ${x} keeps ${x} in front of it.`,
+          { left: { label: 'Values left in q1', value: q1.length }, right: { label: 'Stop when', value: 0 }, op: q1.length > 0 ? '>' : '=',
+            verdict: q1.length > 0 ? 'Not empty, so the loop keeps re-queuing.' : 'Empty, so the loop stops.' })
       }
       // q1 is empty after the transfer, so swapping leaves an empty scratch queue in q2.
       ;[q1, q2] = [q2, q1]
       outputs.push(null)
-      snap('swap', 8, `Swap: q1 now holds the stack with ${x} at the front.`, call, name, x)
+      snap('swap', 8, `Swap: q1 now holds the stack with ${x} at the front.`, call, name, x,
+        moves > 0
+          ? `The while loop stops here because q1 is empty, so all ${moves} older value${moves === 1 ? '' : 's'} now sit behind ${x} in q2. Swapping the names makes q2 the new q1, and its front is ${x}.`
+          : `q1 was already empty, so the while loop never ran. Swapping the names makes q2 the new q1, and its front is ${x}.`)
     } else if (name === 'pop') {
       const value = q1.shift()
       outputs.push(value)
-      snap('query', 10, `pop removes ${value} from the front of q1.`, call, name, value)
+      snap('query', 10, `pop removes ${value} from the front of q1.`, call, name, value,
+        `pop removes the front of q1, which is ${value}, the newest value on the stack. q1 keeps ${q1.length} value${q1.length === 1 ? '' : 's'}.`)
     } else if (name === 'top') {
       const value = q1[0]
       outputs.push(value)
-      snap('query', 12, `top reads ${value} at the front of q1 without removing it.`, call, name, value)
+      snap('query', 12, `top reads ${value} at the front of q1 without removing it.`, call, name, value,
+        `top only reads the front of q1, which is ${value}. The queue is not changed, so the next call still sees ${value} on top.`)
     } else {
       const value = q1.length === 0
       outputs.push(value)
-      snap('query', 14, `empty: q1 has ${q1.length} value(s), so the answer is ${value}.`, call, name, value)
+      snap('query', 14, `empty: q1 has ${q1.length} value(s), so the answer is ${value}.`, call, name, value,
+        `empty checks whether q1 holds anything. q1 has ${q1.length} value${q1.length === 1 ? '' : 's'}, so the answer is ${value}.`,
+        { left: { label: 'Values in q1', value: q1.length }, right: { label: 'Zero', value: 0 }, op: q1.length === 0 ? '=' : '≠',
+          verdict: q1.length === 0 ? 'Nothing is left, so the stack is empty.' : 'Something is left, so the stack is not empty.' })
     }
   })
-  snap('done', 14, `All ${ops.length} calls done.`, ops.length, null, null)
+  snap('done', 14, `All ${ops.length} calls done.`, ops.length, null, null,
+    `The loop over the ${ops.length} call${ops.length === 1 ? '' : 's'} stops here because the last call has run. The outputs list holds each answer in order.`)
   return { input: ops, result: outputs, frames }
 }
 
