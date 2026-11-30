@@ -33,6 +33,8 @@ export function buildTrace(n) {
     phase,
     activeLine,
     message,
+    why: extra.why ?? null,
+    compare: extra.compare ?? null,
     n,
     i: extra.i ?? null,
     j: extra.j ?? null,
@@ -40,33 +42,71 @@ export function buildTrace(n) {
     count: extra.count ?? null,
   })
 
-  push('init', 1, `Count the primes below ${n}.`)
+  push('init', 1, `Count the primes below ${n}.`, {
+    why: `We do this step and repeat it until i × i is no longer below ${n}. Each round crosses out the multiples of one prime, and the survivors are the primes.`,
+  })
   if (n <= 2) {
-    push('done', 2, `n is ${n}, so there are no primes below it. Result 0.`, { count: 0 })
+    push('done', 2, `n is ${n}, so there are no primes below it. Result 0.`, {
+      count: 0,
+      why: `The loop stops here before it starts because n is ${n}, which is at most 2. No number below ${n} can be prime, so the answer is 0.`,
+    })
     return { input: n, result: 0, frames }
   }
 
   const isPrime = Array(n).fill(true)
-  push('setup', 3, `Mark every number from 0 to ${n - 1} as possibly prime.`, { isPrime })
+  push('setup', 3, `Mark every number from 0 to ${n - 1} as possibly prime.`, {
+    isPrime,
+    why: `Every number from 0 to ${n - 1} starts as a candidate. Nothing has been crossed out yet, so all ${n} cells are open.`,
+  })
   isPrime[0] = false
   isPrime[1] = false
-  push('setup', 4, '0 and 1 are not prime.', { isPrime })
+  push('setup', 4, '0 and 1 are not prime.', {
+    isPrime,
+    why: '0 and 1 are not prime by definition, so they are crossed out before the sieve starts.',
+  })
 
   for (let i = 2; i * i < n; i++) {
-    push('outer', 5, `i = ${i}: its square ${i * i} is below ${n}, so sieve from it.`, { isPrime, i })
+    push('outer', 5, `i = ${i}: its square ${i * i} is below ${n}, so sieve from it.`, {
+      isPrime,
+      i,
+      why: `Check whether i = ${i} still needs a sieve pass. Its square is ${i * i}, and that is compared with n = ${n}.`,
+      compare: { left: { label: 'i × i', value: i * i }, right: { label: 'n', value: n }, op: '<', verdict: 'Still below n, so i may start a pass.' },
+    })
     if (!isPrime[i]) {
-      push('skip', 6, `${i} is already marked, so skip it.`, { isPrime, i })
+      push('skip', 6, `${i} is already marked, so skip it.`, {
+        isPrime,
+        i,
+        why: `${i} was crossed out by a smaller prime's pass, so it has a smaller prime factor. It cannot start a new pass, so it is skipped.`,
+        compare: { left: { label: `isPrime[${i}]`, value: 'not prime' }, right: { label: 'Needed to sieve', value: 'prime' }, op: '≠', verdict: 'Not prime, so skip it.' },
+      })
       continue
     }
-    push('outer', 6, `${i} is still marked, so it is prime. Mark its multiples.`, { isPrime, i })
+    push('outer', 6, `${i} is still marked, so it is prime. Mark its multiples.`, {
+      isPrime,
+      i,
+      why: `${i} is still open, so no smaller prime divides it. That makes ${i} prime, and its multiples start at ${i * i}.`,
+      compare: { left: { label: `isPrime[${i}]`, value: 'prime' }, right: { label: 'Needed to sieve', value: 'prime' }, op: '=', verdict: 'Prime, so mark its multiples.' },
+    })
     for (let j = i * i; j < n; j += i) {
       isPrime[j] = false
-      push('mark', 8, `Mark ${j}, a multiple of ${i}, as not prime.`, { isPrime, i, j })
+      push('mark', 8, `Mark ${j}, a multiple of ${i}, as not prime.`, {
+        isPrime,
+        i,
+        j,
+        why: `${j} is ${j / i} times ${i}, so it has the factor ${i} and is not prime. Multiples below ${i * i} were crossed out by smaller primes.`,
+        compare: { left: { label: 'j', value: j }, right: { label: 'n', value: n }, op: '<', verdict: 'Still below n, so cross it out.' },
+      })
     }
   }
 
   const result = isPrime.filter(Boolean).length
-  push('done', 9, `Done. ${result} primes below ${n}.`, { isPrime, i: null, final: true, count: result })
+  push('done', 9, `Done. ${result} primes below ${n}.`, {
+    isPrime,
+    i: null,
+    final: true,
+    count: result,
+    why: `The loop stops here because i × i is no longer below ${n}. Every composite below ${n} has been crossed out, so the ${result} open cells are the answer.`,
+  })
   return { input: n, result, frames }
 }
 
