@@ -43,36 +43,36 @@ export function buildTrace({ s, t }) {
   })
 
   if (!s || !t) {
-    push({ phase: 'done', activeLine: 2, message: 'An empty string cannot give a window, so return "".' })
+    push({ phase: 'done', activeLine: 2, why: 'An empty input cannot contain a covering window, so the answer is empty.', message: 'An empty string cannot give a window, so return "".' })
     return { input: { s, t }, result: '', frames }
   }
 
-  push({ phase: 'init', activeLine: 4, message: `t needs ${required} distinct character${required === 1 ? '' : 's'}. Start with an empty window.` })
+  push({ phase: 'init', activeLine: 4, why: 'Counting what t requires gives the target that every window must meet.', message: `t needs ${required} distinct character${required === 1 ? '' : 's'}. Start with an empty window.` })
 
   for (let right = 0; right < s.length; right++) {
     const ch = s[right]
     have[ch] = (have[ch] || 0) + 1
     if (need[ch] && have[ch] === need[ch]) formed += 1
-    push({ phase: 'expand', activeLine: 6, right, message: `Add '${ch}' at index ${right}. Requirements met: ${formed} of ${required}.` })
+    push({ phase: 'expand', activeLine: 6, right, why: 'Adding one character can complete a requirement, so the window may now cover t.', compare: { left: { label: 'Requirements met', value: formed }, right: { label: 'Required', value: required }, op: formed === required ? '=' : '<', verdict: formed === required ? 'Every requirement is met.' : 'Some requirement is still missing.' }, message: `Add '${ch}' at index ${right}. Requirements met: ${formed} of ${required}.` })
 
     while (left <= right && formed === required) {
       const length = right - left + 1
       if (!best || length < best.length) {
         best = { start: left, end: right, length, value: s.slice(left, right + 1) }
-        push({ phase: 'best', activeLine: 8, right, message: `Window [${left}, ${right}] covers t and is the shortest so far: "${best.value}".` })
+        push({ phase: 'best', activeLine: 8, right, message: `Window [${left}, ${right}] covers t and is why: 'A shorter covering window replaces the best one seen so far.', the shortest so far: "${best.value}".` })
       } else {
-        push({ phase: 'best', activeLine: 8, right, message: `Window [${left}, ${right}] covers t, but it is not shorter than "${best.value}".` })
+        push({ phase: 'best', activeLine: 8, right, message: `Window [${left}, ${right}] covers t, but it is not shorter why: 'This covering window is not shorter, so the best one stays.', compare: { left: { label: 'Window length', value: length }, right: { label: 'Best length', value: best.length }, op: '>=', verdict: 'The current best window stays.' }, than "${best.value}".` })
       }
       const drop = s[left]
       have[drop] -= 1
       if (need[drop] && have[drop] < need[drop]) formed -= 1
       left += 1
-      push({ phase: 'shrink', activeLine: 9, right, message: `Remove '${drop}' from the left. Requirements met: ${formed} of ${required}.` })
+      push({ phase: 'shrink', activeLine: 9, right, why: 'Dropping the left character may break a requirement, so the window may stop covering t.', message: `Remove '${drop}' from the left. Requirements met: ${formed} of ${required}.` })
     }
   }
 
   const result = best ? best.value : ''
-  push({ phase: 'done', activeLine: 10, right: s.length - 1,
+  push({ phase: 'done', activeLine: 10, right: s.length - 1, why: 'The answer is the shortest covering window found, or empty when none exists.',
     message: best ? `Return "${result}".` : 'No window covers t, so return "".' })
   return { input: { s, t }, result, frames }
 }

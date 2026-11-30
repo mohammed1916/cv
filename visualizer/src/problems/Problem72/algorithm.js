@@ -28,15 +28,15 @@ export function buildTrace({ word1, word2 }) {
   const snapshot = () => dp.map(row => [...row])
   const push = fields => frames.push({ ...fields, table: snapshot() })
 
-  push({ phase: 'init', i: -1, j: -1, activeLine: 3, neighbors: null, message: `Create a ${m + 1} by ${n + 1} table for the prefixes.` })
+  push({ phase: 'init', i: -1, j: -1, activeLine: 3, neighbors: null, why: 'Allocate the table so each prefix pair has a cell, including the empty prefixes.', compare: null, message: `Create a ${m + 1} by ${n + 1} table for the prefixes.` })
 
   for (let i = 0; i <= m; i++) {
     dp[i][0] = i
-    push({ phase: 'base', i, j: 0, activeLine: 4, neighbors: null, message: `Prefix of word1 length ${i} becomes "" with ${i} deletion${i === 1 ? '' : 's'}.` })
+    push({ phase: 'base', i, j: 0, activeLine: 4, neighbors: null, why: 'An empty word2 prefix needs one deletion for each character of word1.', compare: null, message: `Prefix of word1 length ${i} becomes "" with ${i} deletion${i === 1 ? '' : 's'}.` })
   }
   for (let j = 0; j <= n; j++) {
     dp[0][j] = j
-    push({ phase: 'base', i: 0, j, activeLine: 5, neighbors: null, message: `"" becomes prefix of word2 length ${j} with ${j} insertion${j === 1 ? '' : 's'}.` })
+    push({ phase: 'base', i: 0, j, activeLine: 5, neighbors: null, why: 'An empty word1 prefix needs one insertion for each character of word2.', compare: null, message: `"" becomes prefix of word2 length ${j} with ${j} insertion${j === 1 ? '' : 's'}.` })
   }
 
   for (let i = 1; i <= m; i++) {
@@ -45,19 +45,19 @@ export function buildTrace({ word1, word2 }) {
       const b = word2[j - 1]
       if (a === b) {
         dp[i][j] = dp[i - 1][j - 1]
-        push({ phase: 'match', i, j, activeLine: 8, neighbors: { diagonal: dp[i - 1][j - 1] },
+        push({ phase: 'match', i, j, activeLine: 8, neighbors: { diagonal: dp[i - 1][j - 1] }, why: 'Equal last characters need no edit, so the diagonal cost carries over.', compare: { left: { label: `word1[${i - 1}]`, value: a }, right: { label: `word2[${j - 1}]`, value: b }, op: '===', verdict: 'Equal, so no operation is needed.' },
           message: `word1[${i - 1}] = '${a}' equals word2[${j - 1}] = '${b}': dp = diagonal ${dp[i - 1][j - 1]}.` })
       } else {
         const neighbors = { delete: dp[i - 1][j], insert: dp[i][j - 1], replace: dp[i - 1][j - 1] }
         dp[i][j] = 1 + Math.min(neighbors.delete, neighbors.insert, neighbors.replace)
-        push({ phase: 'mismatch', i, j, activeLine: 9, neighbors,
+        push({ phase: 'mismatch', i, j, activeLine: 9, neighbors, why: 'Different last characters cost one operation, plus the cheapest of the three neighbours.', compare: { left: { label: `word1[${i - 1}]`, value: a }, right: { label: `word2[${j - 1}]`, value: b }, op: '!==', verdict: 'Different, so pay one operation and take the cheapest neighbour.' },
           message: `'${a}' ≠ '${b}': 1 + min(delete ${neighbors.delete}, insert ${neighbors.insert}, replace ${neighbors.replace}) = ${dp[i][j]}.` })
       }
     }
   }
 
   const result = dp[m][n]
-  push({ phase: 'done', i: m, j: n, activeLine: 10, neighbors: null, message: `Answer dp[${m}][${n}] = ${result} operations.` })
+  push({ phase: 'done', i: m, j: n, activeLine: 10, neighbors: null, why: 'The bottom-right cell covers both whole words, so its value is the answer.', compare: null, message: `Answer dp[${m}][${n}] = ${result} operations.` })
   return { input: { word1, word2 }, result, frames }
 }
 

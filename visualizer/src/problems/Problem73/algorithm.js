@@ -43,7 +43,17 @@ export function buildTrace(original) {
   const frames = []
   const zeroRows = new Set()
   const zeroCols = new Set()
+  // One plain reason per phase; compare is set only on frames that test a cell against zero.
+  const WHY = {
+    init: 'Nothing is marked yet, so the first pass starts from empty row and column sets.',
+    scan: 'Only the original grid decides marks, so each cell is tested against zero as read.',
+    mark: 'A zero in the original grid marks its whole row and column for clearing.',
+    zero: 'A cell is cleared exactly when its row or its column was marked in the first pass.',
+    done: 'Every marked row and column has been cleared, so the grid is final.',
+  }
   const snap = fields => frames.push({
+    why: WHY[fields.phase] ?? '',
+    compare: null,
     ...fields,
     matrix: grid.map(row => [...row]),
     rows: [...zeroRows].sort((a, b) => a - b),
@@ -54,11 +64,11 @@ export function buildTrace(original) {
 
   for (let r = 0; r < rowsCount; r++) {
     for (let c = 0; c < colsCount; c++) {
-      snap({ phase: 'scan', r, c, activeLine: 3, message: `Check original cell (${r}, ${c}) = ${original[r][c]}.` })
+      snap({ phase: 'scan', r, c, activeLine: 3, compare: { left: { label: `original[${r}][${c}]`, value: original[r][c] }, right: { label: '0', value: 0 }, op: '===', verdict: original[r][c] === 0 ? 'Zero, so this cell marks its row and column.' : 'Not zero, so nothing is marked.' }, message: `Check original cell (${r}, ${c}) = ${original[r][c]}.` })
       if (original[r][c] === 0) {
         zeroRows.add(r)
         zeroCols.add(c)
-        snap({ phase: 'mark', r, c, activeLine: 4, message: `Zero at (${r}, ${c}): mark row ${r} and column ${c}.` })
+        snap({ phase: 'mark', r, c, activeLine: 4, compare: { left: { label: `original[${r}][${c}]`, value: original[r][c] }, right: { label: '0', value: 0 }, op: '===', verdict: 'Equal, so row and column are marked.' }, message: `Zero at (${r}, ${c}): mark row ${r} and column ${c}.` })
       }
     }
   }

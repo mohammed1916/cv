@@ -31,7 +31,7 @@ export function buildTrace({ m, n }) {
   const dp = Array.from({ length: m }, () => Array(n).fill(1))
   const snapshot = () => dp.map(row => [...row])
 
-  frames.push({ phase: 'init', activeLine: 2, dp: snapshot(), r: -1, c: -1, above: null, left: null, value: null,
+  frames.push({ phase: 'init', activeLine: 2, why: 'Each top-row or left-column cell is reached in only one way, so those cells start at 1.', compare: null, dp: snapshot(), r: -1, c: -1, above: null, left: null, value: null,
     message: `Start a ${m} × ${n} table. The top row and left column each have one route.` })
 
   for (let r = 1; r < m; r++) {
@@ -39,13 +39,13 @@ export function buildTrace({ m, n }) {
       const above = dp[r - 1][c]
       const left = dp[r][c - 1]
       dp[r][c] = above + left
-      frames.push({ phase: 'fill', activeLine: 5, dp: snapshot(), r, c, above, left, value: dp[r][c],
+      frames.push({ phase: 'fill', activeLine: 5, why: 'A cell can be reached from above or from the left, so its routes are the sum of those two.', compare: null, dp: snapshot(), r, c, above, left, value: dp[r][c],
         message: `dp[${r}][${c}] = ${above} (above) + ${left} (left) = ${dp[r][c]}.` })
     }
   }
 
   const result = dp[m - 1][n - 1]
-  frames.push({ phase: 'done', activeLine: 6, dp: snapshot(), r: m - 1, c: n - 1, above: null, left: null, value: result,
+  frames.push({ phase: 'done', activeLine: 6, why: 'The bottom-right cell collects every route, so its value is the answer.', compare: null, dp: snapshot(), r: m - 1, c: n - 1, above: null, left: null, value: result,
     message: `Bottom-right cell = ${result}. There are ${result} routes.` })
   return { input: { m, n }, result, frames }
 }

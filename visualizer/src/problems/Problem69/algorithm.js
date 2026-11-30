@@ -27,8 +27,28 @@ export function parseInput(text) {
 export function buildTrace(x) {
   const frames = []
   const tried = []
+  const whyFor = {
+    2: 'For x below 2 the square root is x itself, so no search is needed.',
+    3: 'The answer lies between 2 and x divided by 2, so search that range.',
+    4: 'The search continues while the interval still holds candidates.',
+    5: 'The midpoint is taken without overflow, then tested as a candidate root.',
+    6: 'Squaring the midpoint tells us whether it is too small, exact, or too big.',
+    7: 'An exact square means the midpoint is the root.',
+    8: 'A square below x means the root can be the midpoint or larger.',
+    9: 'A square above x means the root must be below the midpoint.',
+    10: 'The interval is empty, so right is the largest integer whose square fits.',
+  }
+  const compareFor = fields => {
+    const { phase, left: l, right: r, square, mid } = fields
+    if (phase === 'while-check') return { left: { label: 'left', value: l }, right: { label: 'right', value: r }, op: '<=', verdict: 'Yes, so the interval is not empty.' }
+    if (phase === 'found') return { left: { label: `${mid} squared`, value: square }, right: { label: 'x', value: x }, op: '=', verdict: 'Equal, so this midpoint is the root.' }
+    if (phase === 'check-less') return { left: { label: `${mid} squared`, value: square }, right: { label: 'x', value: x }, op: '<', verdict: 'Smaller, so move left up.' }
+    if (phase === 'check-greater') return { left: { label: `${mid} squared`, value: square }, right: { label: 'x', value: x }, op: '>', verdict: 'Larger, so move right down.' }
+    return null
+  }
   const push = fields => frames.push({
     left: null, right: null, mid: null, square: null, tried: [...tried], done: false, result: null, ...fields,
+    why: whyFor[fields.activeLine], compare: compareFor({ left: null, right: null, mid: null, square: null, ...fields }),
   })
 
   if (x < 2) {

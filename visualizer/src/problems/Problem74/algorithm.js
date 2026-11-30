@@ -45,9 +45,10 @@ export function buildTrace({ matrix, target }) {
   const frames = []
   let lo = 0
   let hi = rows * cols - 1
-  const push = fields => frames.push({ lo, hi, ...fields })
+  const push = fields => frames.push({ lo, hi, compare: null, why: null, ...fields })
 
   push({ phase: 'init', mid: -1, r: -1, c: -1, value: null, activeLine: 3,
+    why: 'The sorted flat order lets one search window cover the whole matrix.',
     message: `Flat indices run from ${lo} to ${hi} (${rows} rows × ${cols} columns).` })
 
   let found = false
@@ -57,24 +58,28 @@ export function buildTrace({ matrix, target }) {
     const c = mid % cols
     const value = matrix[r][c]
     push({ phase: 'calc', mid, r, c, value, activeLine: 5,
+      why: 'The middle flat index maps to one cell, so the search can test a single value.',
       message: `mid = ${mid} maps to row ${r}, column ${c}, where the value is ${value}.` })
     if (value === target) {
-      push({ phase: 'found', mid, r, c, value, activeLine: 6, message: `${value} equals the target ${target}: return true.` })
+      push({ phase: 'found', mid, r, c, value, activeLine: 6, why: 'A matching value means the target is present, so the search can stop.', compare: { left: { label: 'Middle value', value }, right: { label: 'Target', value: target }, op: '=', verdict: 'Found, so return true.' }, message: `${value} equals the target ${target}: return true.` })
       found = true
       break
     }
     push({ phase: 'compare', mid, r, c, value, activeLine: 6,
+      why: 'Sorted order tells us which side of the middle the target can lie on.',
+      compare: { left: { label: 'Middle value', value }, right: { label: 'Target', value: target }, op: value < target ? '<' : '>', verdict: value < target ? 'Search the right half.' : 'Search the left half.' },
       message: `${value} ${value < target ? 'is less than' : 'is greater than'} ${target}.` })
     if (value < target) {
       lo = mid + 1
-      push({ phase: 'lo', mid, r, c, value, activeLine: 7, message: `Move lo to ${lo}: nothing up to index ${mid} can match.` })
+      push({ phase: 'lo', mid, r, c, value, activeLine: 7, why: 'Everything up to the middle is too small, so the left bound moves past it.', message: `Move lo to ${lo}: nothing up to index ${mid} can match.` })
     } else {
       hi = mid - 1
-      push({ phase: 'hi', mid, r, c, value, activeLine: 8, message: `Move hi to ${hi}: nothing from index ${mid} onward can match.` })
+      push({ phase: 'hi', mid, r, c, value, activeLine: 8, why: 'Everything from the middle onward is too large, so the right bound moves before it.', message: `Move hi to ${hi}: nothing from index ${mid} onward can match.` })
     }
   }
 
   if (!found) push({ phase: 'not_found', mid: -1, r: -1, c: -1, value: null, activeLine: 9,
+    why: 'The window closed without a match, so the target is absent from the matrix.',
     message: `The window is empty, so ${target} is not in the matrix: return false.` })
   return { input: { matrix, target }, result: found, frames }
 }

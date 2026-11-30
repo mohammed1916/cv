@@ -38,9 +38,18 @@ export function buildTrace(input) {
   const path = []
   const nodes = []
   let activeNode = null
+  const WHY = {
+    init: 'The search starts from the empty subset, which is always valid.',
+    record: 'Each node of the search is a distinct subset, so its path is recorded.',
+    choose: 'Including this value builds a new subset that contains it.',
+    recurse: 'Starting later prevents the same subset from being built in a different order.',
+    unchoose: 'Removing the value restores the path so the next choice starts clean.',
+    done: 'Every node has been recorded, so the collected subsets are the answer.',
+  }
   const push = fields => {
     if (frames.length >= MAX_FRAMES) throw new Error('Visual limit: this trace has too many steps to show.')
     frames.push({
+      why: WHY[fields.phase], compare: null,
       ...fields,
       path: [...path],
       res: result.map(subset => [...subset]),
