@@ -29,6 +29,31 @@ export function parseInput(text) {
   return { nums: [...nums], target }
 }
 
+// One plain sentence per frame, and the two values each comparison frame checks.
+const whyFor = frame => {
+  switch (frame.phase) {
+    case 'init': return 'The search starts with the whole array as its window.'
+    case 'check_loop': return 'The search continues only while the window holds at least one index.'
+    case 'calc_mid': return 'The middle index splits the window, and its value decides which half is sorted.'
+    case 'found': return 'The middle value equals the target, so its index is the answer.'
+    case 'check_left_range': return frame.activeLine === 6 ? 'Comparing the window ends shows whether the left half is sorted.' : 'The target is tested against the value range of the sorted left half.'
+    case 'move_hi': return 'The target cannot lie past mid in this direction, so hi moves left of mid.'
+    case 'move_lo': return 'The target cannot lie before mid in this direction, so lo moves right of mid.'
+    case 'check_right_range': return 'The right half is sorted, so the target is tested against its value range.'
+    case 'not_found': return 'The window is empty, so the target is not in the array.'
+    default: return ''
+  }
+}
+const compareFor = (frame, nums) => {
+  const { phase, activeLine, lo, hi, mid, target } = frame
+  if (phase === 'check_loop') return { left: { label: 'lo', value: lo }, right: { label: 'hi', value: hi }, op: '≤', verdict: lo <= hi ? 'The window still holds indices.' : 'The window is empty.' }
+  if (phase === 'found') return { left: { label: 'nums[mid]', value: nums[mid] }, right: { label: 'target', value: target }, op: '=', verdict: 'The values match.' }
+  if (phase === 'check_left_range' && activeLine === 6) return { left: { label: 'nums[lo]', value: nums[lo] }, right: { label: 'nums[mid]', value: nums[mid] }, op: '≤', verdict: nums[lo] <= nums[mid] ? 'The left half is sorted.' : 'The right half is sorted.' }
+  if (phase === 'check_left_range' && activeLine === 7) return { left: { label: 'target', value: target }, right: { label: 'nums[mid]', value: nums[mid] }, op: '<', verdict: frame.inRange ? 'The target lies in the left range.' : 'The target lies outside the left range.' }
+  if (phase === 'check_right_range' && activeLine === 10) return { left: { label: 'target', value: target }, right: { label: 'nums[hi]', value: nums[hi] }, op: '≤', verdict: frame.inRange ? 'The target lies in the right range.' : 'The target lies outside the right range.' }
+  return null
+}
+
 export function buildTrace(parsed) {
   const { nums, target } = parsed
   const frames = []
@@ -38,6 +63,7 @@ export function buildTrace(parsed) {
   // Every frame copies the window at the moment of the step, so seeking never needs a later step.
   const emit = (phase, activeLine, message, extra = {}) => frames.push({
     phase, activeLine, message,
+    why: null, compare: null,
     lo, hi, mid: -1, midValue: null, half: null, inRange: null, found: false,
     result, target,
     ...extra,
@@ -87,7 +113,8 @@ export function buildTrace(parsed) {
     result = -1
     emit('not_found', 12, `The window is empty (lo > hi), so ${target} is absent. Return -1.`, { lo, hi, result })
   }
-  return { input: parsed, result, frames }
+  const annotated = frames.map(frame => ({ ...frame, why: whyFor(frame), compare: compareFor(frame, nums) }))
+  return { input: parsed, result, frames: annotated }
 }
 
 export const code = [

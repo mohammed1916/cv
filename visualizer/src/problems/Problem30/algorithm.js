@@ -46,6 +46,8 @@ export function buildTrace(parsed) {
 
   const emit = (phase, activeLine, message, state = {}) => frames.push({
     phase, activeLine, message,
+    why: state.why ?? '',
+    compare: state.compare ?? null,
     i: state.i ?? -1,
     j: state.j ?? -1,
     window: state.window ?? null,      // [start, end] of the whole candidate window
@@ -58,39 +60,39 @@ export function buildTrace(parsed) {
     wlen, k, total,
   })
 
-  emit('init', 2, `Each word has length ${wlen}; ${k} words make a window of ${total} characters.`)
-  emit('init', 3, `Required counts: ${Object.entries(need).map(([word, count]) => `${word}×${count}`).join(', ')}.`)
-  emit('init', 4, 'Start with an empty result list.')
+  emit('init', 2, `Each word has length ${wlen}; ${k} words make a window of ${total} characters.`, { why: 'All words share one length, so every window is a fixed run of slices.' })
+  emit('init', 3, `Required counts: ${Object.entries(need).map(([word, count]) => `${word}×${count}`).join(', ')}.`, { why: 'The required counts are the target that each window must match exactly.' })
+  emit('init', 4, 'Start with an empty result list.', { why: 'Matching start indices will be collected here.' })
 
   for (let i = 0; i <= s.length - total; i++) {
     const window = [i, i + total - 1]
     const seen = Object.create(null)
-    emit('window', 6, `Window at i = ${i}: "${s.slice(i, i + total)}". Reset the seen table.`, { i, window, seen })
+    emit('window', 6, `Window at i = ${i}: "${s.slice(i, i + total)}". Reset the seen table.`, { i, window, seen, why: 'Each start index is tested on its own, so the seen table starts empty.' })
     let ok = true
     for (let j = 0; j < k; j++) {
       const start = i + j * wlen
       const word = s.slice(start, start + wlen)
       const readState = { i, j, window, wordStart: start, wordEnd: start + wlen - 1, word, seen }
-      emit('read', 8, `Slice ${j + 1} of ${k}: positions ${start}..${start + wlen - 1} give "${word}".`, readState)
+      emit('read', 8, `Slice ${j + 1} of ${k}: positions ${start}..${start + wlen - 1} give "${word}".`, { ...readState, why: 'Each window is checked as consecutive slices of the word length.' })
       if (need[word] === undefined) {
-        emit('missing', 9, `"${word}" is not one of the words, so window ${i} fails.`, readState)
+        emit('missing', 9, `"${word}" is not one of the words, so window ${i} fails.`, { ...readState, why: 'A slice that is not a word can never be part of a valid window.' })
         ok = false
         break
       }
       seen[word] = (seen[word] ?? 0) + 1
-      emit('count', 10, `Seen "${word}" ${seen[word]} of ${need[word]} time(s) needed.`, readState)
+      emit('count', 10, `Seen "${word}" ${seen[word]} of ${need[word]} time(s) needed.`, { ...readState, why: 'The seen count must not exceed the count the words require.', compare: { left: { label: 'Seen', value: seen[word] }, right: { label: 'Needed', value: need[word] }, op: '<=', verdict: 'Within the allowance, so the window keeps going.' } })
       if (seen[word] > need[word]) {
-        emit('overflow', 11, `"${word}" appears ${seen[word]} times, but the words allow ${need[word]}. Window ${i} fails.`, readState)
+        emit('overflow', 11, `"${word}" appears ${seen[word]} times, but the words allow ${need[word]}. Window ${i} fails.`, { ...readState, why: 'Using a word more often than allowed means this window cannot match.', compare: { left: { label: 'Seen', value: seen[word] }, right: { label: 'Needed', value: need[word] }, op: '>', verdict: 'Too many copies, so this window fails.' } })
         ok = false
         break
       }
     }
     if (ok) {
       result.push(i)
-      emit('found', 12, `All ${k} words fit exactly once: record index ${i}.`, { i, window, seen })
+      emit('found', 12, `All ${k} words fit exactly once: record index ${i}.`, { i, window, seen, why: 'Every slice matched a word within its count, so this start index is an answer.' })
     }
   }
-  emit('done', 13, `Return [${result.join(', ')}].`)
+  emit('done', 13, `Return [${result.join(', ')}].`, { why: 'Every window has been checked, so the recorded indices are the answer.' })
   return { input: parsed, result: [...result], frames }
 }
 

@@ -42,13 +42,15 @@ export function buildTrace(values) {
     if (frames.length >= MAX_FRAMES) {
       throw new Error(`Visual trace limit: more than ${MAX_FRAMES} steps. Try a shorter array.`)
     }
-    frames.push({ i: -1, j: -1, phase: 'init', ...fields, arr: [...nums], answer })
+    frames.push({ i: -1, j: -1, phase: 'init', why: '', compare: null, ...fields, arr: [...nums], answer })
   }
 
-  push({ activeLine: 2, message: `n = ${n}. Place each value 1..n at index value - 1 where possible.` })
+  push({ activeLine: 2, message: `n = ${n}. Place each value 1..n at index value - 1 where possible.`,
+    why: 'Each value 1 to n has a home index value - 1, so the array can be placed in its home slots.' })
 
   for (let i = 0; i < n; i++) {
-    push({ phase: 'place', i, activeLine: 3, message: `Visit index ${i}: value ${nums[i]}.` })
+    push({ phase: 'place', i, activeLine: 3, message: `Visit index ${i}: value ${nums[i]}.`,
+      why: 'Visit each index in turn and try to move its value to its home slot.' })
     for (;;) {
       const holds = nums[i] >= 1 && nums[i] <= n
       const homeTaken = holds && nums[nums[i] - 1] === nums[i]
@@ -58,31 +60,43 @@ export function buildTrace(values) {
         message: movable
           ? `${nums[i]} is in 1..${n} and its home slot ${nums[i] - 1} holds ${nums[nums[i] - 1]}, so move it.`
           : `Stop at index ${i}: value ${nums[i]} is outside 1..${n} or already matches its home slot.`,
+        why: 'A value is moved only if it is in range and its home slot does not already hold it.',
+        compare: holds
+          ? { left: { label: 'Home slot value', value: nums[nums[i] - 1] }, right: { label: 'Value', value: nums[i] }, op: homeTaken ? '=' : '≠', verdict: movable ? 'Different, so move it.' : 'Already home, so stop.' }
+          : { left: { label: 'Value', value: nums[i] }, right: { label: 'Range', value: `1..${n}` }, op: 'not in', verdict: 'Out of range, so stop.' },
       })
       if (!movable) break
       const j = nums[i] - 1
-      push({ phase: 'swap', i, j, activeLine: 5, message: `Swap nums[${i}] = ${nums[i]} with nums[${j}] = ${nums[j]}.` })
+      push({ phase: 'swap', i, j, activeLine: 5, message: `Swap nums[${i}] = ${nums[i]} with nums[${j}] = ${nums[j]}.`,
+        why: 'Swapping sends the current value to its home index, where it belongs.' })
       ;[nums[i], nums[j]] = [nums[j], nums[i]]
-      push({ phase: 'swapped', i, j, activeLine: 5, message: `After the swap, index ${j} holds ${nums[j]}.` })
+      push({ phase: 'swapped', i, j, activeLine: 5, message: `After the swap, index ${j} holds ${nums[j]}.`,
+        why: 'The exchanged value now sits at its home index; the loop checks the new value at index i.' })
     }
   }
 
-  push({ phase: 'scan', activeLine: 6, message: 'Scan from index 0 for the first value that is not i + 1.' })
+  push({ phase: 'scan', activeLine: 6, message: 'Scan from index 0 for the first value that is not i + 1.',
+    why: 'Every value is placed, so the first slot that breaks the pattern gives the answer.' })
   for (let i = 0; i < n; i++) {
     const matches = nums[i] === i + 1
     push({
       phase: 'scan', i, activeLine: 7,
       message: matches ? `nums[${i}] = ${nums[i]} matches ${i + 1}; continue.` : `nums[${i}] = ${nums[i]} does not match ${i + 1}.`,
+      why: 'Each slot should hold its own index plus one; the first mismatch is the missing value.',
+      compare: { left: { label: 'Value', value: nums[i] }, right: { label: 'Index + 1', value: i + 1 }, op: matches ? '=' : '≠', verdict: matches ? 'Matches, so continue.' : 'Mismatch, so this is the answer.' },
     })
     if (!matches) {
       answer = i + 1
-      push({ phase: 'found', i, activeLine: 7, message: `The first mismatch is at index ${i}, so the answer is ${answer}.` })
+      push({ phase: 'found', i, activeLine: 7, message: `The first mismatch is at index ${i}, so the answer is ${answer}.`,
+        why: 'This index is the first mismatch, so its position plus one is the smallest missing positive.',
+        compare: { left: { label: 'Value', value: nums[i] }, right: { label: 'Index + 1', value: i + 1 }, op: '≠', verdict: 'Mismatch, so this is the answer.' } })
       return { input: [...values], result: answer, frames }
     }
   }
 
   answer = n + 1
-  push({ phase: 'done', activeLine: 8, message: `Every slot 1..${n} is filled, so the answer is ${answer}.` })
+  push({ phase: 'done', activeLine: 8, message: `Every slot 1..${n} is filled, so the answer is ${answer}.`,
+    why: 'Every slot 1 to n holds its own value, so the smallest missing positive is n + 1.' })
   return { input: [...values], result: answer, frames }
 }
 
