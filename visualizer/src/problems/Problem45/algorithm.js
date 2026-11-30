@@ -41,27 +41,27 @@ export function buildTrace(nums) {
   // Each frame stores plain numbers, so it never refers to later state.
   const push = fields => frames.push({ compare: null, ...fields, jumps, curEnd, farthest })
 
-  push({ why: 'Nothing has been jumped yet, so the range and reach both start at index 0.', phase: 'init', i: -1, activeLine: 2, message: 'Start: jumps = 0, curEnd = 0, farthest = 0.' })
+  push({ why: `Nothing has been jumped yet, so the range ends at index ${curEnd} and the farthest reach is ${farthest}.`, phase: 'init', i: -1, activeLine: 2, message: 'Start: jumps = 0, curEnd = 0, farthest = 0.' })
   for (let i = 0; i < n - 1; i++) {
     const prevFar = farthest
     farthest = Math.max(farthest, i + nums[i])
-    push({ why: 'From this index one jump reaches further, so the farthest reach may grow.', compare: { left: { label: `i + nums[${i}]`, value: i + nums[i] }, right: { label: 'Farthest so far', value: prevFar }, op: i + nums[i] > prevFar ? '>' : '<=', verdict: i + nums[i] > prevFar ? 'Reaches further, so farthest grows.' : 'Does not reach further, so farthest stays.' }, phase: 'reach', i, activeLine: 4,
+    push({ why: `From index ${i}, one jump of ${nums[i]} reaches index ${i + nums[i]}, which is compared with the farthest reach ${prevFar}.`, compare: { left: { label: `i + nums[${i}]`, value: i + nums[i] }, right: { label: 'Farthest so far', value: prevFar }, op: i + nums[i] > prevFar ? '>' : '<=', verdict: i + nums[i] > prevFar ? 'Reaches further, so farthest grows.' : 'Does not reach further, so farthest stays.' }, phase: 'reach', i, activeLine: 4,
       message: `i = ${i}: nums[${i}] = ${nums[i]} reaches index ${i + nums[i]}, so farthest = ${farthest}.` })
     const atEnd = i === curEnd
-    push({ why: 'A jump is committed only when the scan reaches the end of the current range.', compare: { left: { label: 'Index', value: i }, right: { label: 'Range end', value: curEnd }, op: atEnd ? '=' : '≠', verdict: atEnd ? 'At the range end, so a jump is due.' : 'Still inside the range.' }, phase: 'check', i, activeLine: 5,
+    push({ why: `The scan is at index ${i} and the current range ends at ${curEnd}, so a jump is committed only on an exact match.`, compare: { left: { label: 'Index', value: i }, right: { label: 'Range end', value: curEnd }, op: atEnd ? '=' : '≠', verdict: atEnd ? 'At the range end, so a jump is due.' : 'Still inside the range.' }, phase: 'check', i, activeLine: 5,
       message: atEnd ? `i = ${i} is the end of the current range (curEnd = ${curEnd}), so a jump is due.`
         : `i = ${i} is inside the current range, which ends at ${curEnd}.` })
     if (atEnd) {
       jumps += 1
       curEnd = farthest
-      push({ why: 'Spending one jump moves the range end out to the farthest reach seen.', phase: 'jump', i, activeLine: 7, message: `jumps = ${jumps}; the next range ends at index ${curEnd}.` })
+      push({ why: `Index ${i} is the range end, so one jump is spent; the next range ends at the farthest reach ${farthest}.`, phase: 'jump', i, activeLine: 7, message: `jumps = ${jumps}; the next range ends at index ${curEnd}.` })
       if (curEnd >= n - 1) {
-        push({ why: 'The new range already covers the last index, so no further jump is needed.', compare: { left: { label: 'Range end', value: curEnd }, right: { label: 'Last index', value: n - 1 }, op: '>=', verdict: 'Covers the last index, so stop.' }, phase: 'break', i, activeLine: 8, message: `curEnd = ${curEnd} reaches the last index ${n - 1}, so stop.` })
+        push({ why: `The new range ends at ${curEnd}, which already covers the last index ${n - 1}, so no further jump is needed.`, compare: { left: { label: 'Range end', value: curEnd }, right: { label: 'Last index', value: n - 1 }, op: '>=', verdict: 'Covers the last index, so stop.' }, phase: 'break', i, activeLine: 8, message: `curEnd = ${curEnd} reaches the last index ${n - 1}, so stop.` })
         break
       }
     }
   }
-  push({ why: 'The scan is finished, so the jump count is the minimum.', phase: 'done', i: n - 1, activeLine: 9, message: `Done: minimum jumps = ${jumps}.` })
+  push({ why: `The scan is finished and the range covers the last index, so the ${jumps} jumps counted are the minimum.`, phase: 'done', i: n - 1, activeLine: 9, message: `Done: minimum jumps = ${jumps}.` })
   return { input: nums, result: jumps, frames }
 }
 
