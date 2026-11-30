@@ -66,12 +66,12 @@ export function buildTrace(grid) {
   })
 
   if (m === 0 || n === 0) {
-    push({ phase: 'init', activeLine: 2, message: 'Empty grid: no bomb cell exists, return 0.' })
-    push({ phase: 'done', activeLine: 11, message: 'Done. Best total 0.' })
+    push({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it until every cell has been checked. The grid has no cells at all, so there is no bomb spot and the answer is 0.', message: 'Empty grid: no bomb cell exists, return 0.' })
+    push({ phase: 'done', activeLine: 11, why: 'The function stops here because there is no cell to scan. The best total stays at 0.', message: 'Done. Best total 0.' })
     return { input: grid, result: 0, frames }
   }
 
-  push({ phase: 'init', activeLine: 3, message: `${m}×${n} grid. Column counters start at 0.` })
+  push({ phase: 'init', activeLine: 3, why: `We do this step and repeat it until every cell of the ${m}×${n} grid has been checked. Each column needs one counter, so there are ${n} counters, all set to 0, and the best total starts at 0.`, message: `${m}×${n} grid. Column counters start at 0.` })
 
   for (let r = 0; r < m; r++) {
     for (let c = 0; c < n; c++) {
@@ -79,29 +79,34 @@ export function buildTrace(grid) {
         const cells = segment(grid, r, c, 0, 1)
         rowHits = countEnemies(grid, cells)
         push({ phase: 'row-scan', activeLine: 7, segment: { kind: 'row', cells, count: rowHits }, cursor: [r, c],
+          why: `Cell (${r},${c}) is at the left edge or just past a wall, so a new row segment starts here. Counting enemies up to the next wall gives ${rowHits}, which is reused for the empty cells in this segment.`,
           message: `Row segment from (${r},${c}) has ${rowHits} enemies before the wall.` })
       }
       if (r === 0 || grid[r - 1][c] === 'W') {
         const cells = segment(grid, r, c, 1, 0)
         colHits[c] = countEnemies(grid, cells)
         push({ phase: 'col-scan', activeLine: 9, segment: { kind: 'col', cells, count: colHits[c] }, cursor: [r, c],
+          why: `Cell (${r},${c}) is at the top edge or just below a wall, so a new column segment starts here. Counting enemies down to the next wall gives ${colHits[c]}, stored for column ${c}.`,
           message: `Column segment from (${r},${c}) has ${colHits[c]} enemies before the wall.` })
       }
       processed += 1
       if (grid[r][c] === '0') {
         const total = rowHits + colHits[c]
+        const prevBest = best
         const improves = total > best
         if (improves) {
           best = total
           bestCell = [r, c]
         }
         push({ phase: 'cell', activeLine: 10, cursor: [r, c], candidate: { r, c, total, improves },
+          why: `Cell (${r},${c}) is empty, so a bomb here hits its row segment (${rowHits}) and its column segment (${colHits[c]}). That total is compared with the best found so far.`,
+          compare: { left: { label: 'Row + column hits', value: total }, right: { label: 'Best so far', value: prevBest }, op: improves ? '>' : '<=', verdict: improves ? 'Larger, so this cell becomes the best.' : 'Not larger, so the best stays.' },
           message: `Bomb at (${r},${c}): ${rowHits} + ${colHits[c]} = ${total}${improves ? ', new best.' : '.'}` })
       }
     }
   }
 
-  push({ phase: 'done', activeLine: 11, message: `Done. Best total ${best}${bestCell ? ` at (${bestCell[0]},${bestCell[1]})` : ' (no empty cell)'}.` })
+  push({ phase: 'done', activeLine: 11, why: `The loop stops here because every row and column has been scanned and every empty cell has been tested. The best bomb total is ${best}.`, message: `Done. Best total ${best}${bestCell ? ` at (${bestCell[0]},${bestCell[1]})` : ' (no empty cell)'}.` })
   return { input: grid, result: best, frames }
 }
 
