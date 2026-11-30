@@ -32,17 +32,23 @@ export function buildTrace(input) {
   return { input: arr, result: legacy.at(-1).levels, frames }
 }
 
-// One plain sentence per frame: why this step happens.
-function whyFor({ phase }) {
-  const why = {
-    init: 'The root starts the walk, because every level comes from the nodes before it.',
-    'level-start': 'A new empty row collects the values of the nodes on this level.',
-    dequeue: 'Each node waiting in the queue belongs to the current level, so it is visited in turn.',
-    visit: 'The node value joins the row for its level, in left to right order.',
-    enqueue: 'Children are queued for the next level only if they exist.',
-    'level-done': 'The row is complete, so it is added to the result.',
-  };
-  return why[phase] ?? 'The traversal has finished, so the rows are returned.';
+// One plain sentence per frame, built from that frame's own values: why this step happens.
+function whyFor(frame) {
+  const { phase, message = '', queue = [], remaining = 0, currentLevel = [], levels = [], activeIds, allNodes = [] } = frame;
+  const activeId = activeIds ? [...activeIds][0] : undefined;
+  const valOf = id => allNodes.find(n => n.id === id)?.val ?? id;
+  const side = (message.match(/(left|right)/) || [])[1];
+  if (phase === 'init') return `The root ${queue[0]?.val} is queued first, since every level comes from nodes before it.`;
+  if (phase === 'level-start') return `The queue holds ${remaining} node${remaining === 1 ? '' : 's'}, so this level has exactly ${remaining} value${remaining === 1 ? '' : 's'}.`;
+  if (phase === 'dequeue') return `Node ${valOf(activeId)} is at the front, so it is the next node on this level from left to right.`;
+  if (phase === 'visit') return `Value ${valOf(activeId)} joins the row, which now holds [${currentLevel.join(', ')}].`;
+  if (phase === 'enqueue') {
+    if (/^No /.test(message)) return `Node ${valOf(activeId)} has no ${side} child, so nothing is queued for the next level.`;
+    return `Node ${valOf(activeId)} has a ${side} child, so that child is queued for the next level.`;
+  }
+  if (phase === 'level-done') return `Level ${levels.length - 1} is complete as [${currentLevel.join(', ')}], so it is saved.`;
+  if (phase === 'done') return levels.length ? `All ${levels.length} level${levels.length === 1 ? '' : 's'} are saved, so the grouped result is returned.` : 'The tree is empty, so there are no levels to return.';
+  return 'The traversal has finished, so the rows are returned.';
 }
 
 // Child presence is the only decision here, so it is compared as present or missing.
