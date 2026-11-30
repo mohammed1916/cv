@@ -40,7 +40,7 @@ export function generateSteps(pArr, qArr) {
     });
   }
 
-  push(2, null, null, "Call isSameTree(p, q). Begin recursive DFS.", null, { kind: 'start', why: 'We walk both trees together, starting from their roots.' });
+  push(2, null, null, "Call isSameTree(p, q). Begin recursive DFS.", null, { kind: 'start', why: 'We walk both trees together and repeat the same pair check until a mismatch appears or every pair has been checked. Here we start from the two roots.' });
 
   // Returns boolean
   function dfs(p, q) {

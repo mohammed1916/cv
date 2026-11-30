@@ -1,5 +1,5 @@
 import {sameTreeTutorial} from './tutorial';
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { SameTreeScene } from "./SameTreeVisualizer";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -53,7 +53,7 @@ const definition = {
 
 export default function SameTreeWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       tutorial={sameTreeTutorial}
       narration="100"
