@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python, phases, MAX_DAY } from './algorithm'
 
 const definition = {
@@ -8,6 +8,7 @@ const definition = {
   inputLabel: `Object with days (increasing whole days from 1 to ${MAX_DAY}) and costs: one-day, seven-day and thirty-day prices`,
   url: 'https://leetcode.com/problems/minimum-cost-for-tickets/',
   complexity: 'O(D) time for D days in the calendar, with O(D) space for the running costs.',
+  intuition: 'We walk the calendar one day at a time. On each travel day we pick the cheapest pass that covers it, using the best cost already found for earlier days.',
   question: "Given travel days, find the minimum cost of 1-day, 7-day and 30-day passes that covers every travel day.",
   approaches: [
     { name: "DP over days", intuition: "The cost up to a travel day is the cheapest of the three pass types that end on that day, using earlier best costs.", time: "O(D)", space: "O(D)" },
@@ -26,7 +27,7 @@ const definition = {
 const OPTION_NAMES = ['one-day pass', 'seven-day pass', 'thirty-day pass']
 
 export default function Problem983() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const travel = new Set(run.input.days)
     const last = run.input.days[run.input.days.length - 1]
     return <section aria-label="Calendar with the cheapest cost so far" style={{ display: 'grid', gap: 8 }}>

@@ -67,7 +67,7 @@ export function buildTrace({ days, costs }) {
   for (let d = 1; d <= last; d++) {
     if (!travel.has(d)) {
       best[d] = best[d - 1]
-      frames.push({ phase: 'timeline', activeLine: L('nothing to cover today'), pythonLine: PY('nothing to cover today'), day: d, travel: false, options: null, choice: null, best: best.slice(0, d + 1), message: `Day ${d} is not a travel day, so the cost stays at ${best[d]}.` })
+      frames.push({ phase: 'timeline', activeLine: L('nothing to cover today'), pythonLine: PY('nothing to cover today'), day: d, travel: false, options: null, choice: null, best: best.slice(0, d + 1), why: `Day ${d} has no travel, so no new pass has to be bought here. The cheapest cost so far carries over from day ${d - 1}.`, message: `Day ${d} is not a travel day, so the cost stays at ${best[d]}.` })
       continue
     }
     const options = [best[d - 1] + costs[0], best[Math.max(0, d - 7)] + costs[1], best[Math.max(0, d - 30)] + costs[2]]
@@ -75,8 +75,8 @@ export function buildTrace({ days, costs }) {
     best[d] = options[choice]
     const names = ['a one-day pass', 'a seven-day pass', 'a thirty-day pass']
     frames.push({ phase: 'timeline', activeLine: L('best[d] = Math.min('), pythonLine: PY('best[d] = min('), day: d, travel: true, options, choice, best: best.slice(0, d + 1),
-      message: `Day ${d} is a travel day. The options are ${options.join(', ')}; ${names[choice]} is cheapest, so the cost is ${best[d]}.` })
+      why: `Day ${d} is a travel day, so the last pass bought must cover it. The three choices are checked: a one-day pass from day ${d - 1}, a seven-day pass reaching back to day ${Math.max(0, d - 7)}, and a thirty-day pass reaching back to day ${Math.max(0, d - 30)}. The cheapest one sets the cost for day ${d}.`, compare: { left: { label: 'Cheapest option', value: options[choice] }, right: { label: 'Next cheapest', value: [...options].sort((a, b) => a - b)[1] }, op: options[choice] < [...options].sort((a, b) => a - b)[1] ? '<' : '=', verdict: 'The cheapest option sets the cost for this day.' }, message: `Day ${d} is a travel day. The options are ${options.join(', ')}; ${names[choice]} is cheapest, so the cost is ${best[d]}.` })
   }
-  frames.push({ phase: 'done', activeLine: L('return best[last]'), pythonLine: PY('return best[last]'), day: last, travel: true, options: null, choice: null, best: best.slice(0, last + 1), message: `The cheapest cover of all travel days costs ${best[last]}.` })
+  frames.push({ phase: 'done', activeLine: L('return best[last]'), pythonLine: PY('return best[last]'), day: last, travel: true, options: null, choice: null, best: best.slice(0, last + 1), why: `The loop stops here because day ${last}, the last travel day, has been reached. Its cost of ${best[last]} covers every travel day.`, message: `The cheapest cover of all travel days costs ${best[last]}.` })
   return { input: { days, costs }, result: best[last], frames }
 }
