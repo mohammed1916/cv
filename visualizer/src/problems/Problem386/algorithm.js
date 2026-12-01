@@ -25,34 +25,52 @@ export function parseInput(text) {
 export function buildTrace(n) {
   const frames = []
   const result = []
-  const push = fields => frames.push({ n, num: null, child: null, depth: 0, result: [...result], ...fields })
+  const push = fields => frames.push({ n, num: null, child: null, depth: 0, result: [...result], why: '', compare: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `Empty result; every number must be at most ${n}.` })
+  push({ phase: 'init', activeLine: 2,
+    why: `We do this step and repeat it, walking each decimal prefix down its branch, until every number up to ${n} is recorded. Starting from a root, each number is written before its children, so the order is lexicographical. The result is empty for now.`,
+    message: `Empty result; every number must be at most ${n}.` })
 
   function visit(num, depth) {
     result.push(num)
-    push({ phase: 'visit', activeLine: 8, num, depth, message: `Record ${num}.` })
+    push({ phase: 'visit', activeLine: 8, num, depth,
+      why: `${num} is a valid number because it is at most ${n}. We record it before trying its children, so ${num} comes before every number that starts with ${num}.`,
+      message: `Record ${num}.` })
     for (let digit = 0; digit <= 9; digit++) {
       const child = num * 10 + digit
       if (child > n) {
-        push({ phase: 'break', activeLine: 10, num, child, depth, message: `${child} is greater than ${n}, so stop trying larger digits after ${num}.` })
+        push({ phase: 'break', activeLine: 10, num, child, depth,
+          why: `The loop stops here because digit ${digit} gives ${child}, which is greater than ${n}. Every larger digit would give an even larger number, so the loop stops for ${num} and we backtrack to the previous level.`,
+          compare: { left: { label: 'Child', value: child }, right: { label: 'Bound n', value: n }, op: '>', verdict: 'Too large, so stop this loop.' },
+          message: `${child} is greater than ${n}, so stop trying larger digits after ${num}.` })
         break
       }
-      push({ phase: 'descend', activeLine: 11, num, child, depth, message: `Try ${child} as the next digit after ${num}.` })
+      push({ phase: 'descend', activeLine: 11, num, child, depth,
+        why: `Child ${child} is ${num} followed by the digit ${digit}. It is at most ${n}, so we visit it next.`,
+        compare: { left: { label: 'Child', value: child }, right: { label: 'Bound n', value: n }, op: '<=', verdict: 'Within the bound, so visit it.' },
+        message: `Try ${child} as the next digit after ${num}.` })
       visit(child, depth + 1)
     }
   }
 
   for (let start = 1; start <= 9; start++) {
     if (start > n) {
-      push({ phase: 'start', activeLine: 4, num: start, message: `${start} is greater than ${n}: no more roots.` })
+      push({ phase: 'start', activeLine: 4, num: start,
+        why: `The loop stops here because root ${start} is greater than ${n}. Every later root is larger too, so there are no more walks to start.`,
+        compare: { left: { label: 'Root', value: start }, right: { label: 'Bound n', value: n }, op: '>', verdict: 'Too large, so no more roots.' },
+        message: `${start} is greater than ${n}: no more roots.` })
       break
     }
-    push({ phase: 'start', activeLine: 5, num: start, child: start, depth: 1, message: `Start a walk at root ${start}.` })
+    push({ phase: 'start', activeLine: 5, num: start, child: start, depth: 1,
+      why: `Root ${start} is at most ${n}, so it starts a new depth-first walk. Its subtree is every number that begins with ${start}.`,
+      compare: { left: { label: 'Root', value: start }, right: { label: 'Bound n', value: n }, op: '<=', verdict: 'Within the bound, so start a walk.' },
+      message: `Start a walk at root ${start}.` })
     visit(start, 1)
   }
 
-  push({ phase: 'complete', activeLine: 6, result: [...result], message: `Done: ${result.length} numbers in lexicographical order.` })
+  push({ phase: 'complete', activeLine: 6, result: [...result],
+    why: `The loop stops here because every root up to ${n} has been walked. The result holds ${result.length} numbers in lexicographical order.`,
+    message: `Done: ${result.length} numbers in lexicographical order.` })
   return { input: n, result: [...result], frames }
 }
 
