@@ -24,12 +24,14 @@ function lineOf(lines, key) {
   if (index < 0) throw new Error(`Missing line: ${key}`)
   return index + 1
 }
-const frame = (phase, pseudoKey, pyKey, message, snapshot) => ({
+const frame = (phase, pseudoKey, pyKey, message, snapshot, why, compare = null) => ({
   phase,
   activeLine: lineOf(PSEUDO, pseudoKey),
   pythonLine: lineOf(PY_LINES, pyKey),
   message,
   snapshot,
+  why,
+  compare,
 })
 
 export const phases = [
@@ -59,20 +61,35 @@ export function parseInput(text) {
   return { nums: [...input.nums] }
 }
 
+const divisibleCompare = remainder => ({
+  left: { label: 'Remainder', value: remainder },
+  right: { label: 'Zero', value: 0 },
+  op: '==',
+  verdict: remainder === 0 ? 'Equal, so this prefix is divisible by 5.' : 'Not equal, so this prefix is not divisible by 5.',
+})
+
 export function buildTrace({ nums }) {
   const frames = []
   const answer = []
   let remainder = 0
-  frames.push(frame('start', 'remainder = 0', 'remainder = 0', 'Start with the empty prefix, remainder 0.', { nums, remainder, answer: [] }))
+  frames.push(frame('start', 'remainder = 0', 'remainder = 0', 'Start with the empty prefix, remainder 0.', { nums, remainder, answer: [] },
+    'The empty prefix has value 0, so its remainder modulo 5 is 0 before any bit is read.', null))
   nums.forEach((bit, index) => {
-    frames.push(frame('inspect', 'for bit in nums', 'for bit in nums', `Read bit ${bit} at position ${index}.`, { nums, index, bit, remainder, answer: [...answer] }))
+    frames.push(frame('inspect', 'for bit in nums', 'for bit in nums', `Read bit ${bit} at position ${index}.`, { nums, index, bit, remainder, answer: [...answer] },
+      `Bit ${bit} is the next digit. Appending it doubles the prefix value and then adds ${bit}, so only the old remainder ${remainder} is needed.`, null))
+    const previous = remainder
     remainder = (remainder * 2 + bit) % 5
     frames.push(frame('inspect', 'remainder = (remainder', 'remainder = (remainder',
-      `The prefix now has remainder ${remainder} modulo 5.`, { nums, index, bit, remainder, answer: [...answer] }))
+      `The prefix now has remainder ${remainder} modulo 5.`, { nums, index, bit, remainder, answer: [...answer] },
+      `(${previous} * 2 + ${bit}) mod 5 = ${remainder}. Reducing early keeps the number small without changing the remainder.`, null))
     answer.push(remainder === 0)
     frames.push(frame('update', 'answer.push', 'answer.append',
-      `Prefix ${index + 1} is ${remainder === 0 ? '' : 'not '}divisible by 5.`, { nums, index, bit, remainder, answer: [...answer] }))
+      `Prefix ${index + 1} is ${remainder === 0 ? '' : 'not '}divisible by 5.`, { nums, index, bit, remainder, answer: [...answer] },
+      `The answer for prefix ${index + 1} is the test remainder == 0, and it is recorded in position ${index}.`, divisibleCompare(remainder)))
   })
-  frames.push(frame('done', 'return answer', 'return answer', 'Every prefix has been checked.', { nums, remainder, answer: [...answer], result: [...answer] }))
+  frames.push(frame('done', 'for bit in nums', 'for bit in nums', 'The loop stops here because every bit has been read.', { nums, remainder, answer: [...answer] },
+    `All ${nums.length} prefixes have an answer, so there is no bit left to add.`, null))
+  frames.push(frame('done', 'return answer', 'return answer', 'Every prefix has been checked.', { nums, remainder, answer: [...answer], result: [...answer] },
+    `The answer list has one boolean per prefix, in the same order as the bits.`, null))
   return { input: { nums }, result: answer, frames }
 }
