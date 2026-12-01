@@ -52,24 +52,28 @@ export function buildTrace(nums) {
   let reachable = []
   const push = fields => frames.push({ index: null, num: null, newSums: [], result: null, ...fields, target, reachable: [...reachable], total })
 
-  push({ phase: 'init', activeLine: 2, message: `Total is ${total}.` })
+  push({ phase: 'init', activeLine: 2, why: `We try each number once and repeat until every number is used, asking whether some subset reaches half the total. The loop stops early once the target is reachable. Here the two halves must have equal sums, so together they add to the total ${total}.`, message: `Total is ${total}.` })
 
   if (total % 2 !== 0) {
-    push({ phase: 'parity', activeLine: 3, message: `Total ${total} is odd, so no two halves are equal.`, result: false })
-    push({ phase: 'done', activeLine: 3, message: 'Return false.', result: false })
+    push({ phase: 'parity', activeLine: 3, why: `Compare the remainder ${total % 2} of ${total} divided by 2 with 0. Equal halves need an even total, so an odd remainder ends the search.`,
+      compare: { left: { label: 'Total mod 2', value: total % 2 }, right: { label: 'Even needs', value: 0 }, op: '≠', verdict: 'Odd, so no split exists.' },
+      message: `Total ${total} is odd, so no two halves are equal.`, result: false })
+    push({ phase: 'done', activeLine: 3, why: 'The check stops the search early, because an odd total cannot be split into two equal sums.', message: 'Return false.', result: false })
     return { input: nums, result: false, frames }
   }
-  push({ phase: 'parity', activeLine: 3, message: `Total ${total} is even, so the target is ${total / 2}.` })
+  push({ phase: 'parity', activeLine: 3, why: `Compare the remainder ${total % 2} with 0. It matches, so the total is even and each half must sum to ${total / 2}.`,
+    compare: { left: { label: 'Total mod 2', value: total % 2 }, right: { label: 'Even needs', value: 0 }, op: '=', verdict: 'Even, so a split may exist.' },
+    message: `Total ${total} is even, so the target is ${total / 2}.` })
 
   target = total / 2
   reachable = new Array(target + 1).fill(false)
   reachable[0] = true
-  push({ phase: 'init', activeLine: 4, message: `Target = ${total} / 2 = ${target}.` })
-  push({ phase: 'init', activeLine: 5, message: 'Only sum 0 is reachable with no numbers chosen.' })
+  push({ phase: 'init', activeLine: 4, why: `One half must sum to ${target}, so the table tracks sums from 0 to ${target}.`, message: `Target = ${total} / 2 = ${target}.` })
+  push({ phase: 'init', activeLine: 5, why: 'Before any number is chosen, only the empty sum 0 can be formed.', message: 'Only sum 0 is reachable with no numbers chosen.' })
 
   for (let index = 0; index < nums.length; index++) {
     const num = nums[index]
-    push({ phase: 'item', index, num, activeLine: 6, message: `Take nums[${index}] = ${num}.` })
+    push({ phase: 'item', index, num, activeLine: 6, why: `Take nums[${index}] = ${num}. Every sum already reachable can now also gain ${num}.`, message: `Take nums[${index}] = ${num}.` })
     const newSums = []
     for (let s = target; s >= num; s--) {
       if (reachable[s - num] && !reachable[s]) {
@@ -79,17 +83,22 @@ export function buildTrace(nums) {
     }
     newSums.reverse()
     push({ phase: 'sweep', index, num, newSums, activeLine: 8,
+      why: newSums.length
+        ? `Sweeping down from ${target} to ${num} keeps each number to one use. ${newSums.join(', ')} were unreachable and are now reached by adding ${num}.`
+        : `Sweeping down from ${target} to ${num} finds no sum that becomes reachable with ${num}.`,
       message: newSums.length
         ? `Sums ${newSums.join(', ')} become reachable by adding ${num}.`
         : `Adding ${num} reaches no new sum.` })
     if (reachable[target]) {
       push({ phase: 'done', index, num, activeLine: 9, result: true,
+        why: `The target ${target} is now reachable, so the loop stops early. One subset sums to ${target}, and the other half must sum to ${target} too.`,
         message: `Target ${target} is reachable, so return true.` })
       return { input: nums, result: true, frames }
     }
   }
 
   push({ phase: 'done', activeLine: 10, result: reachable[target],
+    why: `The loop stops after the last number. Target ${target} is ${reachable[target] ? 'reachable' : 'not reachable'}, which is the answer.`,
     message: `After all numbers, target ${target} is ${reachable[target] ? 'reachable' : 'not reachable'}.` })
   return { input: nums, result: reachable[target], frames }
 }
