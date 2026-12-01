@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   url: 'https://leetcode.com/problems/maximum-average-subarray-i/',
   complexity: 'O(n) time and O(1) extra space.',
   question: "Find the maximum average of any contiguous run of exactly k values.",
+  intuition: "We do this step and repeat it, sliding the window one place to the right, until the window reaches the last value.",
   approaches: [
     { name: "Fixed sliding window", intuition: "Slide a window of length k, adding the entering value and removing the leaving one.", time: "O(n)", space: "O(1)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function MaxAverageSubarray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Values (window of ${run.input.k})`} length={run.input.nums.length} active={-1}
       valueAt={i => run.input.nums[i]}
       roleAt={i => (i === step.l && i === step.r ? 'l = r' : i === step.l ? 'l' : i === step.r ? 'r' : i >= step.l && i <= step.r ? 'in window' : '')} />
