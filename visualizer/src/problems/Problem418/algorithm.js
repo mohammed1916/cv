@@ -68,18 +68,20 @@ export function buildTrace(input) {
   let rowWords = []
   const push = fields => frames.push({ word: null, fits: null, ...fields, row, idx, count, remaining, rowWords: [...rowWords], recent: recent.slice() })
 
-  push({ phase: 'init', activeLine: 2, message: `Fit the sentence on ${rows} rows of width ${cols}.` })
+  push({ phase: 'init', activeLine: 2, why: `We fill the screen one row at a time and repeat until all ${rows} rows are full, placing words from the sentence in order. Here the next word is "${sentence[0]}", word 1 of ${sentence.length}, and no sentence is counted yet.`, compare: null, message: `Fit the sentence on ${rows} rows of width ${cols}.` })
 
   for (let r = 0; r < rows; r++) {
     row = r
     remaining = cols
     rowWords = []
-    push({ phase: 'row', activeLine: 4, message: `Row ${r + 1}: full width ${cols} available.` })
+    push({ phase: 'row', activeLine: 4, why: `Row ${r + 1} starts empty, so all ${cols} columns are free. The word pointer is still at word ${idx + 1} of ${sentence.length}, so the row continues the sentence from where the last row stopped.`, compare: null, message: `Row ${r + 1}: full width ${cols} available.` })
 
     while (true) {
       const word = sentence[idx]
       if (word.length > remaining) {
         push({ phase: 'stop', word, fits: false, activeLine: 6,
+          why: `The loop stops here because "${word}" needs ${word.length} columns and only ${remaining} remain. A word is never split, so row ${r + 1} ends and the next row starts with the same word.`,
+          compare: { left: { label: 'Word length', value: word.length }, right: { label: 'Remaining width', value: remaining }, op: '>', verdict: 'Does not fit, so the row ends.' },
           message: `"${word}" needs ${word.length} columns but only ${remaining} remain, so row ${r + 1} ends.` })
         break
       }
@@ -89,10 +91,13 @@ export function buildTrace(input) {
       const wrapped = idx === sentence.length
       if (wrapped) idx = 0
       push({ phase: 'place', word, fits: true, activeLine: 7,
+        why: `"${word}" needs ${word.length} columns and the row had ${remaining + word.length + 1} free before it. It fits, so it is placed and one space follows. ${remaining} columns remain for the next word.`,
+        compare: { left: { label: 'Word length', value: word.length }, right: { label: 'Remaining width', value: remaining + word.length + 1 }, op: '<=', verdict: 'Fits, so place it.' },
         message: `Place "${word}". ${remaining} columns remain in this row.` })
       if (wrapped) {
         count += 1
-        push({ phase: 'wrap', word, fits: true, activeLine: 8, message: `Sentence complete. Count is ${count}.` })
+        push({ phase: 'wrap', word, fits: true, activeLine: 8,
+          why: `The word "${word}" was the last word of the sentence, so the pointer wraps back to word 1 and one full sentence is counted. The count is now ${count}.`, compare: null, message: `Sentence complete. Count is ${count}.` })
       }
     }
 
@@ -100,7 +105,8 @@ export function buildTrace(input) {
     if (recent.length > 6) recent.shift()
   }
 
-  push({ phase: 'done', activeLine: 9, message: `Done. The sentence fits ${count} times.` })
+  push({ phase: 'done', activeLine: 9,
+    why: `The loop stops here because all ${rows} rows have been filled. The screen holds ${count} complete sentence${count === 1 ? '' : 's'}.`, compare: null, message: `Done. The sentence fits ${count} times.` })
   return { input, result: count, frames }
 }
 
