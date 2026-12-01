@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   url: 'https://leetcode.com/problems/2-keys-keyboard/',
   complexity: 'O(n) time for this simple divisor scan, with O(1) extra space. Trial division up to √n would be faster for large n.',
   question: "Reach exactly n letters using the fewest copy-all and paste operations.",
+  intuition: 'We do this step and repeat it until the length reaches n.',
   approaches: [
     { name: "Prime factor sum", intuition: "The answer is the sum of the prime factors of n, since each factor is one multiplication step.", time: "O(sqrt n)", space: "O(1)" },
     { name: "Dynamic programming", intuition: "Try every divisor as the last paste block.", time: "O(n^2)", space: "O(n)" },
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function TwoKeysKeyboard() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const rows = run.frames.slice(0, run.frames.indexOf(step) + 1).filter(f => f.phase === 'factor')
       .map(f => ({ factor: f.factor, 'operations added': f.factor, 'copies left to find': f.rest, total: f.steps }))
     return <>
