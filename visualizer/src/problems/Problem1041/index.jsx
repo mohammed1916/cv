@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -11,6 +11,7 @@ const definition = {
   url: 'https://leetcode.com/problems/robot-bounded-in-circle/',
   complexity: 'O(n) time and O(1) extra space for an instruction string of length n. Four passes are simulated.',
   question: "Decide whether a robot repeating a string of moves and turns stays inside some circle forever.",
+  intuition: "We run the instructions, pass after pass, and repeat until four passes are done; the robot is bounded exactly when it is back at the origin.",
   approaches: [
     { name: "Simulate four passes", intuition: "After four repetitions the robot is bounded exactly when it returns to the origin; simulate four passes and check.", time: "O(n)", space: "O(1)" },
   ],
@@ -48,7 +49,7 @@ function Path({ run, step }) {
 }
 
 export default function RobotCircleWorkspace() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
     renderVisual={({ run, step }) => <>
       <Path run={run} step={step} />

@@ -56,7 +56,7 @@ export function buildTrace(instructions) {
   let y = 0
   let d = 0
   const path = [[0, 0]]
-  const frames = [{ phase: 'start', activeLine: 2, pythonLine: 3, message: 'Start at the origin facing north.', snapshot: { x, y, heading: NAMES[d], pass: 0, index: -1, path: [...path] } }]
+  const frames = [{ phase: 'start', activeLine: 2, pythonLine: 3, why: 'We run the program again and again and track where the robot is. It starts at the origin facing north, and the question is whether it stays in a circle.', compare: null, message: 'Start at the origin facing north.', snapshot: { x, y, heading: NAMES[d], pass: 0, index: -1, path: [...path] } }]
   for (let pass = 1; pass <= 4; pass++) {
     for (let i = 0; i < input.length; i++) {
       const c = input[i]
@@ -72,11 +72,20 @@ export function buildTrace(instructions) {
       const activeLine = c === 'G' ? 9 : c === 'L' ? 12 : 14
       const pythonLine = c === 'G' ? 9 : c === 'L' ? 11 : 13
       const effect = c === 'G' ? `move to (${x}, ${y})` : `now facing ${NAMES[d]}`
-      frames.push({ phase: 'step', activeLine, pythonLine, message: `Pass ${pass}, instruction ${i + 1} (${c}): ${effect}.`, snapshot: { x, y, heading: NAMES[d], pass, index: i, path: [...path] } })
+      const why = c === 'G'
+        ? `Instruction ${i + 1} is G, so the robot moves one cell in the direction it faces, ${NAMES[d]}.`
+        : `Instruction ${i + 1} is ${c}, so the robot only turns. It does not move and now faces ${NAMES[d]}.`
+      frames.push({ phase: 'step', activeLine, pythonLine, why, compare: null, message: `Pass ${pass}, instruction ${i + 1} (${c}): ${effect}.`, snapshot: { x, y, heading: NAMES[d], pass, index: i, path: [...path] } })
     }
-    frames.push({ phase: 'pass', activeLine: 6, pythonLine: 5, message: `End of pass ${pass}: at (${x}, ${y}) facing ${NAMES[d]}.`, snapshot: { x, y, heading: NAMES[d], pass, index: input.length - 1, path: [...path] } })
+    const passWhy = pass < 4
+      ? `The inner loop stops here because the program has no instructions left. The outer loop backtracks to the start of the program for pass ${pass + 1}, from (${x}, ${y}) facing ${NAMES[d]}.`
+      : `The outer loop stops here because four passes are complete. The robot is at (${x}, ${y}) facing ${NAMES[d]}.`
+    frames.push({ phase: 'pass', activeLine: 6, pythonLine: 5, why: passWhy, compare: null, message: `End of pass ${pass}: at (${x}, ${y}) facing ${NAMES[d]}.`, snapshot: { x, y, heading: NAMES[d], pass, index: input.length - 1, path: [...path] } })
   }
   const result = x === 0 && y === 0
-  frames.push({ phase: 'done', activeLine: 18, pythonLine: 14, message: result ? 'Back at the origin after four passes, so the robot stays in a circle.' : 'Not at the origin after four passes, so the robot drifts away forever.', snapshot: { x, y, heading: NAMES[d], pass: 4, index: input.length - 1, path: [...path] } })
+  frames.push({ phase: 'done', activeLine: 18, pythonLine: 14, why: result
+    ? `The loop has finished, and the robot is back at the origin after four passes. Each pass repeats the same moves, so it stays inside a circle.`
+    : `The loop has finished, and the robot is at (${x}, ${y}), away from the origin. After four passes the heading is north again, so every later cycle shifts it by the same offset and it drifts away.`,
+    compare: { left: { label: 'Distance from origin', value: Math.abs(x) + Math.abs(y) }, right: { label: 'Origin distance', value: 0 }, op: result ? '=' : '≠', verdict: result ? 'Back at the origin, so bounded.' : 'Not at the origin, so it drifts.' }, message: result ? 'Back at the origin after four passes, so the robot stays in a circle.' : 'Not at the origin after four passes, so the robot drifts away forever.', snapshot: { x, y, heading: NAMES[d], pass: 4, index: input.length - 1, path: [...path] } })
   return { input, result, frames }
 }
