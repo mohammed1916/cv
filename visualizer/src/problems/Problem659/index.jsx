@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Sorted array nums (JSON)',
   url: 'https://leetcode.com/problems/split-array-into-consecutive-subsequences/',
   complexity: 'O(n) expected time with hash maps for counts and run tails.',
+  intuition: 'We extend or start a run for each value and repeat until a value cannot be placed or every value is placed.',
   question: "Decide whether a sorted array can be split into subsequences of at least three consecutive values.",
   approaches: [
     { name: "Greedy run extension", intuition: "Extend an existing run when possible; otherwise start a new run of three consecutive values.", time: "O(n)", space: "O(n)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function ConsecutiveSubsequences() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Sorted values" length={run.input.length} active={run.input.indexOf(step.value)} valueAt={i => run.input[i]} />
     <output aria-label="Runs">Run tails: {Object.entries(step.tails).filter(([, c]) => c > 0).map(([end, c]) => `…${end} ×${c}`).join(', ') || 'none'}</output>
   </>} renderReasoning={({ step }) => <>
