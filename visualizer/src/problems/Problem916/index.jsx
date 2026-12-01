@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HashMapView from '../../components/shared/HashMapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -15,6 +15,7 @@ const definition = {
   inputLabel: 'Object {words1, words2} (JSON)',
   url: 'https://leetcode.com/problems/word-subsets/',
   complexity: 'O(total letters in words1 and words2) with a 26-letter count table. Inputs are capped at 30 words of 10 letters.',
+  intuition: "We merge the words of the second list into one requirement table, then repeat a letter-count check for each word of the first list until every word has been tested.",
   question: "Find the words in list A that contain every letter needed by all words of list B with at least their multiplicity.",
   approaches: [
     { name: "Maximum letter counts", intuition: "Combine the words of B into one maximum count per letter, then test each word of A against it.", time: "O(total length)", space: "O(26)" },
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function WordSubsets() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="words2 (merged into requirements)" length={run.input.words2.length} active={step.b} valueAt={i => run.input.words2[i]} roleAt={i => i < step.b ? 'merged' : ''} />
     <IndexedSequence label="Required letter counts (max over words2)" length={step.need.length} valueAt={i => `${step.need[i].ch} x${step.need[i].n}`} />
     <HashMapView maps={[{ name: 'need', isSet: false, keyLabel: 'letter', valueLabel: 'required count', entries: step.need.map(x => [x.ch, x.n]) }]} />
