@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { treeFromLevelOrder } from '../../components/shared/treeLayout'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -16,6 +16,7 @@ const definition = {
   url: 'https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/',
   complexity: 'O(n) time and O(h) space for the stack. The visualization caps input at 15 values.',
   question: "Rebuild a binary tree from a preorder string where each value is preceded by dashes giving its depth.",
+  intuition: "We read each value with its depth and repeat until the string is used up. A stack of ancestors gives the parent: pop anything too deep, then attach the value under the entry one level above it.",
   approaches: [
     { name: "Stack by depth", intuition: "Parse each value with its depth; the stack holds the current path, and the depth decides the parent by popping deeper entries.", time: "O(n)", space: "O(h)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function RecoverPreorder() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const roles = step.current === null ? {} : { [step.current]: 'active' }
     return <>
       <BinaryTreeLane title="Rebuilt tree" root={treeFromLevelOrder(step.shape)} roles={roles} />
