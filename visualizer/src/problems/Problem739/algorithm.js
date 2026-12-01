@@ -38,25 +38,25 @@ export function buildTrace(temps) {
     i, temps: [...temps], res: [...res], stack: [...stack], popped: [...popped], j: null, t: null, ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 2, message: `Start with ${n} zeros and an empty stack.` })
+  snap({ phase: 'init', activeLine: 2, why: 'We do this step and repeat for each day: pop every colder day waiting on the stack and record its wait, then push today. This stops after the last day, and days still on the stack keep 0. Here the answer starts as zeros and the stack is empty.', message: `Start with ${n} zeros and an empty stack.` })
   for (i = 0; i < n; i++) {
     const t = temps[i]
-    snap({ phase: 'iterate', activeLine: 3, t, popped: [], message: `Day ${i}, temperature ${t}.` })
+    snap({ phase: 'iterate', activeLine: 3, t, popped: [], why: `Day ${i} has temperature ${t}. Any colder day still waiting on the stack may get its answer from this day, so we check the top of the stack first.`, message: `Day ${i}, temperature ${t}.` })
     while (stack.length && temps[stack[stack.length - 1]] < t) {
       const top = stack[stack.length - 1]
-      snap({ phase: 'compare', activeLine: 4, t, popped: [], message: `Is temperature ${t} warmer than day ${top} (${temps[top]})? Yes.` })
+      snap({ phase: 'compare', activeLine: 4, t, popped: [], why: `Day ${top} waits on the stack with temperature ${temps[top]}. If today (${t}) is warmer, day ${i} is the first warmer day for ${top}, so ${top} is resolved.`, compare: { left: { label: `Day ${top} temperature`, value: temps[top] }, right: { label: `Day ${i} temperature`, value: t }, op: '<', verdict: `Colder, so day ${i} resolves day ${top}.` }, message: `Is temperature ${t} warmer than day ${top} (${temps[top]})? Yes.` })
       const j = stack.pop()
       popped = [{ name: 'j', value: j }]
-      snap({ phase: 'pop', activeLine: 5, t, j, popped, message: `Pop day ${j} off the stack into j.` })
+      snap({ phase: 'pop', activeLine: 5, t, j, popped, why: `Day ${j} is removed from the stack because day ${i} is its first warmer day. Holding it in j lets the next line use its index.`, message: `Pop day ${j} off the stack into j.` })
       res[j] = i - j
-      snap({ phase: 'resolve', activeLine: 6, t, j, popped, message: `res[${j}] = ${i} - ${j} = ${res[j]}.` })
+      snap({ phase: 'resolve', activeLine: 6, t, j, popped, why: `Day ${j} waited ${i} - ${j} = ${res[j]} days for a warmer day, which is the gap between its index and day ${i}.`, message: `res[${j}] = ${i} - ${j} = ${res[j]}.` })
     }
     popped = []
     stack.push(i)
-    snap({ phase: 'push', activeLine: 7, t, popped: [], message: `Push day ${i} onto the stack.` })
+    snap({ phase: 'push', activeLine: 7, t, popped: [], why: stack.length ? `The while loop stops here because the top day ${stack[stack.length - 1]} (${temps[stack[stack.length - 1]]}) is not colder than ${t}. Day ${i} still needs a warmer day, so it is pushed.` : `The while loop stops here because the stack is empty. Day ${i} has no colder day waiting, so it is pushed and waits for a warmer day.`, compare: stack.length ? { left: { label: `Top day ${stack[stack.length - 1]}`, value: temps[stack[stack.length - 1]] }, right: { label: `Day ${i}`, value: t }, op: '>=', verdict: 'Not colder, so the loop stops here.' } : null, message: `Push day ${i} onto the stack.` })
   }
   i = n - 1
-  snap({ phase: 'done', activeLine: 8, t: null, popped: [], message: `Return [${res.join(', ')}].` })
+  snap({ phase: 'done', activeLine: 8, t: null, popped: [], why: 'Every day has been pushed, so the outer loop stops. Days still on the stack never saw a warmer day and keep their 0.', message: `Return [${res.join(', ')}].` })
   return { input: temps, result: [...res], frames }
 }
 
