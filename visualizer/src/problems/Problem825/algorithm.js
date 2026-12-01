@@ -9,7 +9,8 @@ export function buildTrace(ages) {
   const present = []
   cnt.forEach((c, a) => { if (c) present.push(a) })
   const entries = present.map(a => ({ age: a, count: cnt[a] }))
-  const frames = [{ phase: 'start', sender: 0, lo: 0, add: 0, total: 0, activeLine: L('set cnt[a]'), message: `Bucket ${ages.length} people into age counts: ${entries.length} distinct age(s). Requests depend only on ages.`, pythonLine: 2 }]
+  const frames = [{ phase: 'start', sender: 0, lo: 0, add: 0, total: 0, activeLine: L('set cnt[a]'), compare: null,
+    why: 'We do this step and repeat it until every age has been handled. First we count people by age, because the request rule depends only on age, so people with the same age behave identically.', message: `Bucket ${ages.length} people into age counts: ${entries.length} distinct age(s). Requests depend only on ages.`, pythonLine: 2 }]
   let total = 0
   for (const a of present) {
     const lo = Math.floor(0.5 * a + 7) + 1
@@ -18,10 +19,13 @@ export function buildTrace(ages) {
     const add = lo <= a ? cnt[a] * (receivers - 1) : 0
     total += add
     frames.push({ phase: 'age', sender: a, lo, add, total, activeLine: L('set receivers to'),
+      why: `Age ${a} has ${cnt[a]} people, and each may message receivers aged ${lo} to ${a}. Receivers must be more than ${0.5 * a + 7}, so the lowest age is ${lo}. Counting them gives ${receivers} people.`,
+      compare: { left: { label: 'Lowest allowed receiver age', value: lo }, right: { label: 'Sender age', value: a }, op: lo <= a ? '<=' : '>', verdict: lo <= a ? 'A valid range exists, so these people can receive requests.' : 'No valid range, so this sender adds nothing.' },
       message: lo > a ? `Age ${a}: receivers must be older than ${0.5 * a + 7} yet not older than ${a}; no valid range, so 0 requests.`
         : `Age ${a} (x${cnt[a]}) may message ages ${lo}..${a}: ${receivers} people, minus themselves. Adds ${cnt[a]} * ${receivers - 1} = ${add}. Total ${total}.`, pythonLine: lo <= a ? 12 : 10 })
   }
-  frames.push({ phase: 'done', sender: 0, lo: 0, add: 0, total, activeLine: L('return total'), message: `Total friend requests: ${total}.`, pythonLine: 13 })
+  frames.push({ phase: 'done', sender: 0, lo: 0, add: 0, total, activeLine: L('return total'), compare: null,
+    why: 'The loop stops here because every age present in the input has been handled. The total now counts every allowed request.', message: `Total friend requests: ${total}.`, pythonLine: 13 })
   return { input: [...ages], entries, result: total, frames }
 }
 export const code = `set cnt[a] to the number of people aged a, for each age a from 1 to 120
