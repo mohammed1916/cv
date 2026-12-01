@@ -95,6 +95,8 @@ export function buildTrace(input) {
   let answer = -1;
   frames.push({
     pythonLine: P('margin = max(abs(x)'), phase: 'setup', activeLine: L('const margin = Math.max'),
+    why: `The board is infinite, so we cannot search all of it. The window reaches two cells past the farther coordinate of (${x}, ${y}), which is enough room for the knight to go around the target.`,
+    compare: null,
     current: null, discovered: 1, popped: 0, candidate: null, isNew: null, margin, target: { r: x, c: y },
     message: `Search a window from -${margin} to ${margin} for (${x}, ${y}).`,
   });
@@ -106,6 +108,8 @@ export function buildTrace(input) {
     popped = head;
     frames.push({
       pythonLine: P('r, c = queue.popleft()'), phase: 'expand', activeLine: L('const [r, c] = queue[head]'),
+      why: `Breadth-first search takes the oldest queued cell first. So (${current.r}, ${current.c}) is reached by its fewest moves, ${current.dist}, and every cell still in the queue is at least as far.`,
+      compare: { left: { label: 'Popped cell', value: `(${current.r}, ${current.c})` }, right: { label: 'Target', value: `(${x}, ${y})` }, op: '≠', verdict: 'Not the target, so try its knight moves.' },
       current: { r: current.r, c: current.c, dist: current.dist }, discovered: order.length, popped, candidate: null, isNew: null,
       margin, target: { r: x, c: y }, message: `Pop (${current.r}, ${current.c}), which is ${current.dist} move${current.dist === 1 ? '' : 's'} away.`,
     });
@@ -113,6 +117,8 @@ export function buildTrace(input) {
       answer = current.dist;
       frames.push({
         pythonLine: P('return dist[(r, c)]'), phase: 'done', activeLine: L('if (r === x && c === y)'),
+        why: `The loop stops here because the target was popped. Breadth-first order pops cells by distance, so no shorter route can exist and ${answer} is the answer.`,
+        compare: { left: { label: 'Popped cell', value: `(${current.r}, ${current.c})` }, right: { label: 'Target', value: `(${x}, ${y})` }, op: '=', verdict: 'They match, so the search stops.' },
         current: { r: current.r, c: current.c, dist: current.dist }, discovered: order.length, popped, candidate: null, isNew: null,
         margin, target: { r: x, c: y }, message: `The target is reached in ${answer} move${answer === 1 ? '' : 's'}.`,
       });
@@ -131,6 +137,10 @@ export function buildTrace(input) {
       }
       frames.push({
         pythonLine: P(isNew ? 'dist[(nr, nc)] = dist[(r, c)] + 1' : 'if -margin <= nr'), phase: 'relax', activeLine: L('if (nr >= -margin'),
+        why: isNew
+          ? `(${nr}, ${nc}) has no distance yet. This first arrival comes from the shortest queued cell, so ${current.dist + 1} is its fewest moves.`
+          : `(${nr}, ${nc}) already has a distance from an earlier, no-longer path. Overwriting it would make the answer wrong, so it is kept.`,
+        compare: { left: { label: 'Known distance', value: isNew ? 'none' : `${current.dist + 1} or less` }, right: { label: 'New candidate', value: current.dist + 1 }, op: isNew ? '≠' : '≤', verdict: isNew ? 'Unseen, so it joins the queue.' : 'Already known, so skip.' },
         current: { r: current.r, c: current.c, dist: current.dist }, discovered: order.length, popped, candidate: { r: nr, c: nc },
         isNew, margin, target: { r: x, c: y },
         message: isNew

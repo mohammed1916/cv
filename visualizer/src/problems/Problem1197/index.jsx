@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import KnightWaveView from './KnightWaveView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/minimum-knight-moves/',
   complexity: 'O(W²) time and space for a search window of side W = 2·max(|x|,|y|) + 5. The visualization caps |x| and |y| at 12; the official bounds were not verified.',
   question: "Find the fewest knight moves needed to reach a target square on an infinite board.",
+  intuition: "We expand one ring of knight moves at a time and repeat until the target square is popped from the queue.",
   approaches: [
     { name: "Breadth-first on a window", intuition: "Search outward from the origin on a bounded window that reaches past the target.", time: "O(W^2)", space: "O(W^2)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 
 export default function MinimumKnightMoves() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <KnightWaveView run={run} step={step} />}
       renderReasoning={({ run, step }) => (
