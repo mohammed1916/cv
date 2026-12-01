@@ -49,6 +49,8 @@ export function buildTrace(input) {
   const counts = new Map()
   const frames = [{
     phase: 'start', activeLine: 1, pythonLine: P('def largest_unique'),
+    why: 'Nothing has been read yet, so no value has any appearances and no unique value is known.',
+    compare: null,
     message: 'Start with empty counts. Every value gets one count per appearance.',
     snapshot: { counts: {}, current: null, answer: null },
   }]
@@ -56,6 +58,8 @@ export function buildTrace(input) {
     counts.set(v, (counts.get(v) ?? 0) + 1)
     frames.push({
       phase: 'count', activeLine: 3, pythonLine: P('counts = Counter'),
+      why: `Read ${v}. Each appearance adds one, so its count becomes ${counts.get(v)}. The loop repeats for the remaining values.`,
+      compare: null,
       message: `Read ${v}; its count is now ${counts.get(v)}.`,
       snapshot: { counts: Object.fromEntries(counts), current: v, answer: null },
     })
@@ -64,15 +68,24 @@ export function buildTrace(input) {
   let answer = -1
   for (const v of order) {
     const c = counts.get(v)
+    const unique = c === 1
     frames.push({
       phase: 'check', activeLine: 6, pythonLine: P('if counts[v] == 1'),
-      message: c === 1 ? `${v} appears once, so it is the answer.` : `${v} appears ${c} times, so keep looking downward.`,
-      snapshot: { counts: Object.fromEntries(counts), current: v, answer: c === 1 ? v : null },
+      why: unique
+        ? `The loop stops here because ${v} appears exactly once. Every larger value was repeated, so ${v} is the largest unique value.`
+        : `${v} appears ${c} times, so it is not unique. The values are checked from largest to smallest, so the search moves downward.`,
+      compare: { left: { label: `Count of ${v}`, value: c }, right: { label: 'Count needed', value: 1 }, op: unique ? '==' : '!=', verdict: unique ? 'Exactly one, so this is the answer.' : 'Not one, so keep looking downward.' },
+      message: unique ? `${v} appears once, so it is the answer.` : `${v} appears ${c} times, so keep looking downward.`,
+      snapshot: { counts: Object.fromEntries(counts), current: v, answer: unique ? v : null },
     })
-    if (c === 1) { answer = v; break }
+    if (unique) { answer = v; break }
   }
   frames.push({
     phase: 'done', activeLine: answer === -1 ? 8 : 6, pythonLine: P('return -1'),
+    why: answer === -1
+      ? 'The loop stops here because every value was checked and none appears exactly once. The answer is -1.'
+      : `The loop has stopped at ${answer}, so ${answer} is returned and the smaller values are not checked.`,
+    compare: null,
     message: answer === -1 ? 'No value appears exactly once, so the answer is -1.' : `The largest unique value is ${answer}.`,
     snapshot: { counts: Object.fromEntries(counts), current: null, answer },
   })

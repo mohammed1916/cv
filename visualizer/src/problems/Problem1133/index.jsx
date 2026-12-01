@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -8,6 +8,7 @@ const definition = {
   url: 'https://leetcode.com/problems/largest-unique-number/',
   complexity: 'O(n) time to count and O(k log k) to order the k distinct values, with O(k) extra space. The visualization caps the list at 20 entries.',
   question: "Return the largest number that appears exactly once, or -1 when none does.",
+  intuition: "We do this step and repeat it for each value, counting it, until we reach the largest value whose count is exactly one or run out of values.",
   approaches: [
     { name: "Count then scan", intuition: "Count frequencies, then scan the values that appear once for the largest.", time: "O(n)", space: "O(n)" },
   ],
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function LargestUniqueNumber() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const s = step.snapshot
     const rows = Object.entries(s.counts).map(([value, count]) => ({ value: Number(value), count })).sort((a, b) => b.value - a.value)
     const activeRow = rows.findIndex(row => row.value === s.current)
