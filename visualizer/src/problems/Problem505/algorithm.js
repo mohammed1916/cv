@@ -55,29 +55,33 @@ export function buildTrace({ maze, start, destination }) {
   const done = new Set()
   const frames = []
   const snap = (extra) => ({ dist: dist.map(row => [...row]), done: [...done].map(key => key.split(',').map(Number)), start, destination, ...extra })
-  frames.push(snap({ phase: 'start', activeLine: 4, current: null, next: null, message: `Start at [${start}] with distance 0.` }))
+  frames.push(snap({ phase: 'start', activeLine: 4, current: null, next: null, why: `The ball starts at [${start}] with distance 0. Every other cell is unknown, shown as infinity. We repeat: finish the closest unfinished stop, then roll from it. The loop stops when the destination is finished or no stop is left.`, message: `Start at [${start}] with distance 0.` }))
   for (;;) {
     let current = null
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       if (!done.has(`${r},${c}`) && dist[r][c] < INF && (!current || dist[r][c] < dist[current[0]][current[1]])) current = [r, c]
     }
     if (!current) {
-      frames.push(snap({ phase: 'lose', activeLine: 7, current: null, next: null, result: -1, message: 'No unfinished cell can be reached. The answer is -1.' }))
+      frames.push(snap({ phase: 'lose', activeLine: 7, current: null, next: null, result: -1, why: `The loop stops here because every reachable stop is finished and no unfinished cell has a finite distance. The destination cannot be reached as a stopping cell, so the answer is -1.`, message: 'No unfinished cell can be reached. The answer is -1.' }))
       return { input: { maze, start, destination }, result: -1, frames }
     }
     const [r, c] = current
     done.add(`${r},${c}`)
-    frames.push(snap({ phase: 'pick', activeLine: 9, current, next: null, message: `Finish the closest cell [${r}, ${c}] at distance ${dist[r][c]}.` }))
+    frames.push(snap({ phase: 'pick', activeLine: 9, current, next: null, why: `Cell [${r}, ${c}] has the smallest distance ${dist[r][c]} among unfinished cells. Any other route to it would be longer, so this distance is final.`, message: `Finish the closest cell [${r}, ${c}] at distance ${dist[r][c]}.` }))
     if (r === destination[0] && c === destination[1]) {
-      frames.push(snap({ phase: 'done', activeLine: 11, current, next: null, result: dist[r][c], message: `The ball stops at the destination after ${dist[r][c]} steps.` }))
+      frames.push(snap({ phase: 'done', activeLine: 11, current, next: null, result: dist[r][c], why: `The loop stops here because the destination [${destination}] is finished with distance ${dist[r][c]}. Its distance is final, so this is the shortest answer.`, message: `The ball stops at the destination after ${dist[r][c]} steps.` }))
       return { input: { maze, start, destination }, result: dist[r][c], frames }
     }
     for (const [dr, dc] of DIRECTIONS) {
       const { steps, nr, nc } = roll(maze, r, c, dr, dc)
-      frames.push(snap({ phase: 'roll', activeLine: 13, current, next: [nr, nc], steps, message: `Roll ${dr === -1 ? 'up' : dr === 1 ? 'down' : dc === -1 ? 'left' : 'right'}: ${steps} steps to stop at [${nr}, ${nc}].` }))
+      const candidate = dist[r][c] + steps
+      frames.push(snap({ phase: 'roll', activeLine: 13, current, next: [nr, nc], steps,
+        why: `Rolling from [${r}, ${c}] covers ${steps} empty cell(s) before a wall or the edge, so the ball can stop at [${nr}, ${nc}] with distance ${candidate}. We check whether that beats the best distance recorded there.`,
+        compare: { left: { label: 'New route', value: candidate }, right: { label: 'Best so far', value: dist[nr][nc] }, op: candidate < dist[nr][nc] ? '<' : '>=', verdict: candidate < dist[nr][nc] ? 'Shorter, so record it.' : 'Not shorter, so keep the old distance.' },
+        message: `Roll ${dr === -1 ? 'up' : dr === 1 ? 'down' : dc === -1 ? 'left' : 'right'}: ${steps} steps to stop at [${nr}, ${nc}].` }))
       if (dist[r][c] + steps < dist[nr][nc]) {
         dist[nr][nc] = dist[r][c] + steps
-        frames.push(snap({ phase: 'relax', activeLine: 15, current, next: [nr, nc], steps, message: `Shorter route to [${nr}, ${nc}]: distance ${dist[nr][nc]}.` }))
+        frames.push(snap({ phase: 'relax', activeLine: 15, current, next: [nr, nc], steps, why: `The route through [${r}, ${c}] reaches [${nr}, ${nc}] with distance ${dist[nr][nc]}, which is shorter than any recorded before. The stop keeps this new distance.`, message: `Shorter route to [${nr}, ${nc}]: distance ${dist[nr][nc]}.` }))
       }
     }
   }

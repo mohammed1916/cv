@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import GridBoard from '../../components/shared/GridBoard'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import { mazeTutorial } from './tutorial'
@@ -30,6 +30,7 @@ const definition = {
   inputLabel: 'Object with maze (0 empty, 1 wall), start [row, col] and destination [row, col]',
   url: 'https://leetcode.com/problems/the-maze-ii/',
   complexity: 'Dijkstra over stopping cells. With the simple selection used here it is O(V squared) for V stopping cells. The visualization caps the maze at 5 by 5.',
+  intuition: 'We repeatedly finish the closest stopping cell and roll from it, recording shorter distances, until the destination is finished or no stop is left.',
   question: "Find the shortest distance a rolling ball travels to stop exactly at the destination.",
   approaches: [
     { name: "Dijkstra over stopping cells, simple selection", intuition: "Repeatedly finish the closest unfinished stop, roll from it in each direction, and record shorter distances.", time: "O(V^2) for V stops", space: "O(V)" },
@@ -51,7 +52,7 @@ const definition = {
 }
 
 export default function TheMazeII() {
-  return <AlgorithmWorkspace definition={definition} tutorial={mazeTutorial} narration="505" renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} narration="505" renderVisual={({ run, step }) => {
     const rows = run.input.maze.length
     const cols = run.input.maze[0].length
     const cellAt = (r, c) => {
