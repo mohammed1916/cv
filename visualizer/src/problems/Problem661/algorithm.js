@@ -10,7 +10,7 @@ export function parseInput(text) {
 export function buildTrace(img) {
   const rows = img.length, cols = img[0].length
   const out = img.map(r => r.map(() => 0))
-  const frames = [{ phase: 'start', row: null, col: null, cells: [], out: out.map(r => [...r]), activeLine: L('const out = '), pythonLine: P('out = ['), message: 'Each cell averages its neighbourhood, clipped at the image edges.' }]
+  const frames = [{ phase: 'start', row: null, col: null, cells: [], out: out.map(r => [...r]), activeLine: L('const out = '), pythonLine: P('out = ['), why: 'Idea: we visit each cell and replace it with the floor of the average of its neighbourhood. The loop repeats until the last cell, so every pixel is smoothed. Before any cell is visited, the output is all zeros.', message: 'Each cell averages its neighbourhood, clipped at the image edges.' }]
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const cells = []
@@ -22,10 +22,10 @@ export function buildTrace(img) {
         }
       }
       out[r][c] = Math.floor(sum / cells.length)
-      frames.push({ phase: 'cell', row: r, col: c, cells, out: out.map(row => [...row]), activeLine: L('out[r][c] = '), pythonLine: P('out[r][c] ='), message: `Cell (${r}, ${c}): ${cells.length} neighbours, sum ${sum}, floor average ${out[r][c]}.` })
+      frames.push({ phase: 'cell', row: r, col: c, cells, out: out.map(row => [...row]), activeLine: L('out[r][c] = '), pythonLine: P('out[r][c] ='), why: `Cell (${r}, ${c}) is averaged over the ${cells.length} positions that exist inside the image, not 9. Their sum is ${sum}, and the floor of ${sum} / ${cells.length} is ${out[r][c]}.`, message: `Cell (${r}, ${c}): ${cells.length} neighbours, sum ${sum}, floor average ${out[r][c]}.` })
     }
   }
-  frames.push({ phase: 'done', row: null, col: null, cells: [], out: out.map(r => [...r]), result: out, activeLine: L('return out'), pythonLine: P('return out'), message: 'The whole image is smoothed.' })
+  frames.push({ phase: 'done', row: null, col: null, cells: [], out: out.map(r => [...r]), result: out, activeLine: L('return out'), pythonLine: P('return out'), why: 'The loop stops here because every row and column has been visited. Each pixel now holds its own floor average, so the smoothed image is returned.', message: 'The whole image is smoothed.' })
   return { input: img, result: out, frames }
 }
 

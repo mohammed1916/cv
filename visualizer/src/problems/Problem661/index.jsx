@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function ImageSmoother() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid label="Input image" matrix={run.input} activeCell={step.row === null ? null : { row: step.row, col: step.col }}
       highlightedCells={step.cells} />
     <MatrixGrid label="Smoothed output" matrix={step.out} activeCell={step.row === null ? null : { row: step.row, col: step.col }} />
