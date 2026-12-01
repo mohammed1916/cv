@@ -38,23 +38,29 @@ export const python = `def num_equiv_domino_pairs(dominoes):
 
 export function buildTrace(input) {
   const frames = []
-  const frame = (phase, line, pyLine, message, snapshot) => frames.push({ phase, activeLine: line, pythonLine: pyLine, message, snapshot })
+  const frame = (phase, line, pyLine, message, snapshot, why = '') => frames.push({ phase, activeLine: line, pythonLine: pyLine, message, snapshot, why, compare: null })
   const count = new Map()
   const countList = () => [...count.entries()].map(([key, n]) => ({ key, n }))
   let pairs = 0
 
-  frame('start', 3, 3, 'No dominoes have been read yet. The pair total starts at 0.', { index: -1, domino: null, key: null, matches: 0, pairs, counts: countList() })
+  frame('start', 3, 3, 'No dominoes have been read yet. The pair total starts at 0.', { index: -1, domino: null, key: null, matches: 0, pairs, counts: countList() },
+    'We read the dominoes one at a time, count the earlier ones that match each key, and repeat until the list ends. Nothing has been read yet, so the pair total is 0.')
   input.forEach(([a, b], index) => {
     const key = `${Math.min(a, b)}-${Math.max(a, b)}`
-    frame('inspect', 5, 5, `Domino ${index + 1} is [${a}, ${b}]. Its key is ${key}, so turning it over gives the same key.`, { index, domino: [a, b], key, matches: null, pairs, counts: countList() })
+    frame('inspect', 5, 5, `Domino ${index + 1} is [${a}, ${b}]. Its key is ${key}, so turning it over gives the same key.`, { index, domino: [a, b], key, matches: null, pairs, counts: countList() },
+      `Sorting the two ends of domino ${index + 1} gives key ${key}. A turned copy sorts to the same key, so matches can be found by key alone.`)
     const matches = count.get(key) || 0
     pairs += matches
     count.set(key, matches + 1)
     frame('update', 6, 6, matches
       ? `${matches} earlier domino${matches === 1 ? '' : 's'} share key ${key}, so ${matches} new pair${matches === 1 ? '' : 's'} form. The total is ${pairs}.`
       : `No earlier domino has key ${key}, so no pair forms here. The total stays ${pairs}.`,
-    { index, domino: [a, b], key, matches, pairs, counts: countList() })
+    { index, domino: [a, b], key, matches, pairs, counts: countList() },
+    matches
+      ? `Key ${key} was seen ${matches} time${matches === 1 ? '' : 's'} before. Each earlier domino pairs with this one, so ${matches} is added to the total, and then this domino is counted.`
+      : `Key ${key} has not been seen before, so this domino pairs with nothing. It is counted so that later dominoes can pair with it.`)
   })
-  frame('done', 9, 8, `There are ${pairs} equivalent pairs.`, { index: input.length, domino: null, key: null, matches: null, pairs, counts: countList() })
+  frame('done', 9, 8, `There are ${pairs} equivalent pairs.`, { index: input.length, domino: null, key: null, matches: null, pairs, counts: countList() },
+    `The loop stops here because all ${input.length} dominoes have been read. The pair total of ${pairs} is the answer.`)
   return { input, result: pairs, frames }
 }

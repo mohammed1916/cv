@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
@@ -9,6 +9,7 @@ const definition = {
   url: 'https://leetcode.com/problems/number-of-equivalent-domino-pairs/',
   complexity: 'O(n) expected time and O(n) space for n dominoes. The visualization caps n at 40.',
   question: "Count pairs of dominoes that are equal when rotations are allowed.",
+  intuition: "We read each domino, turn it into a key that ignores rotation, and repeat: each domino pairs with every earlier domino that has the same key.",
   approaches: [
     { name: "Normalise and count", intuition: "Sort each domino's two values, count each normalised key, and add the earlier count before each new one.", time: "O(n)", space: "O(n)" },
   ],
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function EquivalentDominoPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const dominoes = run.input.map(([a, b]) => `${a}-${b}`)
     const pointers = s.index >= 0 && s.index < dominoes.length ? { domino: s.index } : {}
