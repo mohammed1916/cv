@@ -82,7 +82,8 @@ const WINDOW_END = '2019-06-30'
 export function buildTrace(input) {
   const { Traffic } = input
   const frames = []
-  frames.push(frame('load', 'FROM Traffic', 'def ', 'Read the traffic rows.', ['user_id', 'activity', 'activity_date'], Traffic))
+  frames.push(frame('load', 'FROM Traffic', 'def ', 'Read the traffic rows.', ['user_id', 'activity', 'activity_date'], Traffic,
+    { why: `The query starts from the Traffic table with ${Traffic.length} rows. Only the login rows matter for a first login, so the other rows are skipped when the first dates are found.` }))
 
   const users = []
   const firstLogin = new Map()
@@ -99,7 +100,10 @@ export function buildTrace(input) {
     const ok = day >= WINDOW_START && day <= WINDOW_END
     firstRows.push({ user_id: user, first_login: day, in_window: ok ? 'yes' : 'no' })
     if (ok) inWindow.push(day)
-    frames.push(frame('first', 'MIN(activity_date)', 'first =', `User ${user} first logged in on ${day}.`, ['user_id', 'first_login', 'in_window'], firstRows))
+    frames.push(frame('first', 'MIN(activity_date)', 'first =', `User ${user} first logged in on ${day}.`, ['user_id', 'first_login', 'in_window'], firstRows, {
+      why: `The loop is on user ${user}. Its earliest login is ${day}, which is the smallest date among its login rows, so this is the only date that counts for the user. The loop repeats for each user and stops after the last one.`,
+      compare: { left: { label: 'first login', value: day }, right: { label: 'window end', value: WINDOW_END }, op: '<=', verdict: ok ? `It is on or after ${WINDOW_START} too, so it is inside the window.` : `It is outside the window from ${WINDOW_START} to ${WINDOW_END}.` },
+    }))
   }
 
   const counts = new Map()
@@ -109,8 +113,12 @@ export function buildTrace(input) {
   for (const day of [...counts.keys()].sort()) {
     summary.push({ login_date: day, user_count: counts.get(day) })
     result.push({ login_date: day, user_count: counts.get(day) })
-    frames.push(frame('group', 'GROUP BY first_login', 'counts =', `${counts.get(day)} new user${counts.get(day) === 1 ? '' : 's'} on ${day}.`, ['login_date', 'user_count'], summary))
+    frames.push(frame('group', 'GROUP BY first_login', 'counts =', `${counts.get(day)} new user${counts.get(day) === 1 ? '' : 's'} on ${day}.`, ['login_date', 'user_count'], summary, {
+      why: `Days are visited in date order, and this day has ${counts.get(day)} first login${counts.get(day) === 1 ? '' : 's'} inside the window. The loop moves on to the next day after recording this one.`,
+    }))
   }
-  frames.push(frame('done', 'ORDER BY first_login', 'return', `Return ${result.length} day rows.`, ['login_date', 'user_count'], result))
+  frames.push(frame('done', 'ORDER BY first_login', 'return', `Return ${result.length} day rows.`, ['login_date', 'user_count'], result, {
+    why: `The loop stops here because every day in the window has been visited, so no more rows are added. The ${result.length} day rows are returned in date order.`,
+  }))
   return { input, result, frames }
 }
