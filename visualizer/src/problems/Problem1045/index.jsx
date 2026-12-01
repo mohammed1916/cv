@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases, examples, complexity, inputLabel } from './algorithm'
 
 const definition = {
   question: "Find customers who bought every product in the product list.",
+  intuition: "Count the distinct listed products each customer bought, and keep customers whose count equals the number of products.",
   approaches: [
     { name: "Join and group in SQL", intuition: "Count distinct products per customer and keep customers whose count equals the total number of products.", time: "O(n + m)", space: "O(c)" },
   ],
@@ -23,7 +24,7 @@ function Rows({ columns = [], rows = [] }) {
 }
 
 export default function KnowledgeDerivedSqlVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <ol aria-label="Query stages" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', listStyle: 'none', padding: 0, margin: '0 0 8px' }}>
       {[['FROM Customer', 'load'], ['FROM Product', 'products'], ['GROUP BY and HAVING', 'group'], ['ORDER BY', 'done']].map(([label, id]) => <li key={id} style={{
         padding: '4px 8px', border: '1px solid var(--border)', color: 'var(--text)', fontFamily: 'monospace', fontSize: 12,

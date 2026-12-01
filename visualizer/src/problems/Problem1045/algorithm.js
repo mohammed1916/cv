@@ -72,8 +72,14 @@ export function buildTrace(input) {
   const listed = new Set(Product.map(row => row.product_key))
   const total = listed.size
   const frames = []
-  frames.push(frame('load', 'FROM Customer', 'def ', 'Load the purchase records.', ['customer_id', 'product_key'], Customer))
-  frames.push(frame('products', 'FROM Product', 'total =', `There are ${total} listed products.`, ['product_key'], Product))
+  frames.push(frame('load', 'FROM Customer', 'def ', 'Load the purchase records.', ['customer_id', 'product_key'], Customer, {
+    why: 'We group the purchases by customer and repeat one check for each customer until every customer has been checked. First, the purchase rows are loaded: each row says one customer bought one product.',
+    compare: null,
+  }))
+  frames.push(frame('products', 'FROM Product', 'total =', `There are ${total} listed products.`, ['product_key'], Product, {
+    why: `Counting the listed products gives the target: a customer must have bought all ${total} of them. The product list is read once and its distinct keys are counted.`,
+    compare: null,
+  }))
 
   const bought = new Map()
   for (const row of Customer) {
@@ -88,8 +94,14 @@ export function buildTrace(input) {
     const ok = distinct === total
     summary.push({ customer_id: customer, distinct_products: distinct, kept: ok ? 'yes' : 'no' })
     if (ok) result.push({ customer_id: customer })
-    frames.push(frame('group', 'HAVING', 'kept =', `Customer ${customer} bought ${distinct} of ${total} products, so it ${ok ? 'stays' : 'is dropped'}.`, ['customer_id', 'distinct_products', 'kept'], summary))
+    frames.push(frame('group', 'HAVING', 'kept =', `Customer ${customer} bought ${distinct} of ${total} products, so it ${ok ? 'stays' : 'is dropped'}.`, ['customer_id', 'distinct_products', 'kept'], summary, {
+      why: `Customer ${customer} has ${distinct} distinct listed product${distinct === 1 ? '' : 's'} in the purchase rows. HAVING keeps the customer only when that count equals the ${total} listed products, so the two counts are compared.`,
+      compare: { left: { label: `Customer ${customer} distinct products`, value: distinct }, right: { label: 'Listed products', value: total }, op: ok ? '==' : '!=', verdict: ok ? 'Equal, so the customer stays.' : 'Not equal, so the customer is dropped.' },
+    }))
   }
-  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} customer${result.length === 1 ? '' : 's'}.`, ['customer_id'], result))
+  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} customer${result.length === 1 ? '' : 's'}.`, ['customer_id'], result, {
+    why: `The loop stops here because every customer in the purchase rows has been checked. ${result.length} customer${result.length === 1 ? '' : 's'} matched every product, and the output is sorted by customer id.`,
+    compare: null,
+  }))
   return { input, result, frames }
 }
