@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--377.js';
@@ -21,6 +21,7 @@ const definition = {
   inputLabel: 'Input JSON: {"nums": [...], "target": n}',
   examples,
   complexity: 'Time is O(target × n) for n numbers. Space is O(target) for the dp table.',
+  intuition: 'We do this step and repeat it until the target: for each sum, add up the ways that end with each number, reusing the counts of smaller sums.',
   question: 'Given distinct positive numbers, count the ordered sequences of them whose sum is target.',
   approaches: [
     { name: 'Bottom-up dp over sums', intuition: 'dp[i] counts ordered sequences summing to i. Each sequence ends with some num, so dp[i] = sum of dp[i - num] over every num ≤ i.', time: 'O(target × n)', space: 'O(target)' },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 function CombinationSumIVVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <CombinationSumIVScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <CombinationSumIVScene run={run} step={step} />} />
 }
 
 export default withProblemStory(CombinationSumIVVisualizer, storyGuide);

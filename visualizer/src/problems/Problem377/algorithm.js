@@ -35,23 +35,31 @@ export function buildTrace({ nums, target }) {
   const push = fields => frames.push({ ...fields, dp: [...dp], nums: [...nums], target })
 
   dp[0] = 1
-  push({ phase: 'init', i: 0, num: null, prev: null, activeLine: 2, message: `Create dp[0..${target}] and set dp[0] = 1.` })
+  push({ phase: 'init', i: 0, num: null, prev: null, activeLine: 2, message: `Create dp[0..${target}] and set dp[0] = 1.`,
+    why: `dp[0] counts the empty sequence, which is the one way to reach sum 0. Every other entry starts at 0 and is filled in as the sums grow.` })
 
   for (let i = 1; i <= target; i++) {
-    push({ phase: 'sum', i, num: null, prev: null, activeLine: 4, message: `Count ordered ways to reach sum ${i}.` })
+    push({ phase: 'sum', i, num: null, prev: null, activeLine: 4, message: `Count ordered ways to reach sum ${i}.`,
+      why: `We do this step and repeat it until the target: for sum ${i}, try every number as the last number of a sequence that reaches ${i}.` })
     for (const num of nums) {
       if (num > i) {
-        push({ phase: 'skip', i, num, prev: null, activeLine: 6, message: `num=${num} is larger than ${i}: no sequence ends with it here.` })
+        push({ phase: 'skip', i, num, prev: null, activeLine: 6, message: `num=${num} is larger than ${i}: no sequence ends with it here.`,
+          compare: { left: { label: 'num', value: num }, right: { label: 'i', value: i }, op: '>', verdict: 'Too large to be the last number, so skip it.' },
+          why: `${num} is bigger than the sum ${i}, so a sequence that ends with ${num} would overshoot ${i}. Nothing is added for this number.` })
         continue
       }
       const prev = i - num
       dp[i] += dp[prev]
       push({ phase: 'add', i, num, prev, activeLine: 7,
-        message: `num=${num}: dp[${i}] += dp[${prev}] (${dp[prev]}), so dp[${i}] = ${dp[i]}.` })
+        message: `num=${num}: dp[${i}] += dp[${prev}] (${dp[prev]}), so dp[${i}] = ${dp[i]}.`,
+        compare: { left: { label: 'num', value: num }, right: { label: 'i', value: i }, op: '<=', verdict: 'It fits, so the ways to reach i - num extend to i.' },
+        why: `${num} fits inside ${i}. Each of the ${dp[prev]} ways to reach ${prev} can be extended by ${num}, so dp[${i}] grows by dp[${prev}].` })
     }
   }
 
-  push({ phase: 'done', i: target, num: null, prev: null, activeLine: 8, message: `Answer: dp[${target}] = ${dp[target]} ordered sequences.` })
+  // The outer loop has passed the target, so it stops and the table holds every answer.
+  push({ phase: 'done', i: target, num: null, prev: null, activeLine: 8, message: `Answer: dp[${target}] = ${dp[target]} ordered sequences.`,
+    why: `The loop stops because the sum has reached the target ${target}. dp[${target}] now counts every ordered sequence that adds to ${target}.` })
   return { input: { nums, target }, result: dp[target], frames }
 }
 
