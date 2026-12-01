@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'String s (JSON)',
   url: 'https://leetcode.com/problems/letter-case-permutation/',
   complexity: 'O(2^L * n) time for L letters and length n; O(n) recursion depth plus output.',
+  intuition: 'We do this step and repeat it until every character has been fixed, branching on letters and recording each full prefix.',
   question: "Given a string, list every string obtained by changing the case of each letter while leaving digits unchanged.",
   approaches: [
     { name: "Backtracking on letters", intuition: "At each letter branch into lower and upper case; digits have only one branch.", time: "O(2^L * n) for L letters", space: "O(n) recursion depth plus output" },
@@ -25,7 +26,7 @@ const definition = {
   ],
 }
 export default function LetterCasePermutation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Input characters" length={run.input.length} active={step.phase === 'done' ? -1 : step.index} valueAt={i => run.input[i]} roleAt={i => i < step.index ? 'fixed' : ''} />
     <IndexedSequence label="Current prefix" length={Math.max(step.path.length, 1)} valueAt={i => step.path[i] ?? ' '} />
     <IndexedSequence label="Results so far (latest 16)" length={Math.min(step.count, 16)} valueAt={i => run.result[Math.max(0, step.count - 16) + i]} indexOffset={Math.max(0, step.count - 16)} />
