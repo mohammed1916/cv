@@ -42,15 +42,18 @@ export function buildTrace(stones) {
   })
 
   snap({ phase: 'init', pos: 0, k: 0, candidate: null, next: null, activeLine: 5,
+    why: `We pop a state (stone, last jump), try the jumps k-1, k and k+1 from it, and repeat until the last stone is popped or the stack is empty. The start is stone 0 with last jump 0, so the only positive candidate for the first jump is 1.`,
     message: 'Start on stone 0 with last jump 0, so the only candidate first jump is 1.' })
 
   while (stack.length > 0) {
     const { pos, k } = stack.pop()
     snap({ phase: 'explore', pos, k, candidate: null, next: null, activeLine: 7,
+      why: `Pop the newest unexplored state. It is stone ${pos} reached with last jump ${k}, so every jump from here must be between ${k - 1} and ${k + 1}.`,
       message: `Pop state: stone ${pos}, last jump ${k}.` })
 
     if (pos === last) {
       snap({ phase: 'found', pos, k, candidate: null, next: null, activeLine: 8,
+        why: `The popped stone ${pos} equals the last stone ${last}. The loop stops here because the frog has reached the end, so the answer is true.`,
         message: `Stone ${pos} is the last stone, so the frog can finish.` })
       return { input: stones, result: true, frames }
     }
@@ -58,18 +61,24 @@ export function buildTrace(stones) {
     for (const candidate of [k - 1, k, k + 1]) {
       if (candidate <= 0) {
         snap({ phase: 'skip', pos, k, candidate, next: null, activeLine: 10,
+          why: `A jump must move the frog forward, so its length must be positive. Candidate ${candidate} is not greater than 0, so this jump is skipped.`,
+          compare: { left: { label: 'Jump length', value: candidate }, right: { label: 'Minimum', value: 1 }, op: '<', verdict: 'Not a forward move, so skip it.' },
           message: `Jump ${candidate} is not a forward move: skip it.` })
         continue
       }
       const next = pos + candidate
       if (!stoneSet.has(next)) {
         snap({ phase: 'skip', pos, k, candidate, next, activeLine: 12,
+          why: `The jump of ${candidate} from stone ${pos} lands at position ${next}. The frog can only land on a listed stone, and ${next} is not one, so this jump misses.`,
+          compare: null,
           message: `No stone at ${next}: the jump of ${candidate} misses.` })
         continue
       }
       const key = `${next}:${candidate}`
       if (seenKeys.has(key)) {
         snap({ phase: 'skip', pos, k, candidate, next, activeLine: 12,
+          why: `Stone ${next} is a real stone, but the state (stone ${next}, last jump ${candidate}) is already recorded. Revisiting it cannot give a new result, so it is skipped.`,
+          compare: null,
           message: `State (stone ${next}, jump ${candidate}) was already seen.` })
         continue
       }
@@ -77,11 +86,14 @@ export function buildTrace(stones) {
       seen.push({ pos: next, k: candidate })
       stack.push({ pos: next, k: candidate })
       snap({ phase: 'reach', pos, k, candidate, next, activeLine: 13,
+        why: `Jump ${candidate} from stone ${pos} lands on stone ${next}, and the state (${next}, ${candidate}) is new. Record it and push it so it is explored later.`,
+        compare: null,
         message: `Jump ${candidate} from ${pos} lands on stone ${next}: record state (${next}, ${candidate}).` })
     }
   }
 
   snap({ phase: 'not_found', pos: null, k: null, candidate: null, next: null, activeLine: 14,
+    why: 'The loop stops here because the stack is empty: every reachable state has been explored and none sits on the last stone. The answer is false.',
     message: 'The stack is empty and the last stone was never reached.' })
   return { input: stones, result: false, frames }
 }
