@@ -27,32 +27,32 @@ export function buildTrace(s) {
   const perm = Array.from({ length: n + 1 }, (_, index) => index + 1)
   const push = fields => frames.push({ i: null, j: null, from: null, to: null, perm: [...perm], result: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `The pattern has ${n} letters, so the permutation has ${n + 1} values.` })
-  push({ phase: 'init', activeLine: 3, message: 'Start with the identity order 1 2 … n+1.' })
+  push({ phase: 'init', activeLine: 2, why: `Each letter of the pattern sits between two values, so ${n} letters need ${n + 1} values. The permutation must use every value from 1 to ${n + 1} once.`, message: `The pattern has ${n} letters, so the permutation has ${n + 1} values.` })
+  push({ phase: 'init', activeLine: 3, why: 'Starting from the identity order gives the smallest values first. The pattern is then enforced by reversing only the runs that need a descent.', message: 'Start with the identity order 1 2 … n+1.' })
   let i = 0
-  push({ phase: 'init', activeLine: 4, i, message: 'Scanning starts at position 0.' })
+  push({ phase: 'init', activeLine: 4, i, why: 'Scanning starts at position 0. Each pattern letter is checked once, in order, so every run is found exactly once.', message: 'Scanning starts at position 0.' })
 
   while (i < n) {
-    push({ phase: 'scan', activeLine: 5, i, message: `Position ${i}: the pattern letter is ${s[i]}.` })
+    push({ phase: 'scan', activeLine: 5, i, why: `The loop repeats while positions remain. Position ${i} is still unread, and its pattern letter decides whether a run starts here.`, compare: { left: { label: 'Position i', value: i }, right: { label: 'n', value: n }, op: '<', verdict: 'Still letters left, so keep scanning.' }, message: `Position ${i}: the pattern letter is ${s[i]}.` })
     if (s[i] === 'I') {
       i += 1
-      push({ phase: 'increase', activeLine: 7, i: i - 1, message: `I keeps the order here; move to position ${i}.` })
+      push({ phase: 'increase', activeLine: 7, i: i - 1, why: `The letter at ${i - 1} is I, so the next value must be larger. The identity order already has that, so nothing is reversed and scanning moves on.`, message: `I keeps the order here; move to position ${i}.` })
     } else {
       let j = i
-      push({ phase: 'extend', activeLine: 9, i, j, message: `A run of D starts at ${i}.` })
+      push({ phase: 'extend', activeLine: 9, i, j, why: `The letter at ${i} is D, so the value here must be larger than the next one. A descent run starts at ${i}, and it must be reversed as a block.`, message: `A run of D starts at ${i}.` })
       while (j < n && s[j] === 'D') {
         j += 1
-        push({ phase: 'extend', activeLine: 10, i, j, message: `Extend the run through position ${j}.` })
+        push({ phase: 'extend', activeLine: 10, i, j, why: `The letter at ${j - 1} is also D, so the run continues. It now reaches position ${j}, and the run is not finished until a letter I appears.`, message: `Extend the run through position ${j}.` })
       }
       const reversed = perm.slice(i, j + 1).reverse()
       for (let k = 0; k < reversed.length; k++) perm[i + k] = reversed[k]
-      push({ phase: 'reverse', activeLine: 11, i, j, from: i, to: j, message: `Reverse positions ${i} to ${j}: the run is now ${perm.slice(i, j + 1).join(' ')}.` })
+      push({ phase: 'reverse', activeLine: 11, i, j, from: i, to: j, why: `Reversing positions ${i} to ${j} puts the smallest available values first, which gives the lexicographically smallest order for this descent.`, message: `Reverse positions ${i} to ${j}: the run is now ${perm.slice(i, j + 1).join(' ')}.` })
       i = j
-      push({ phase: 'advance', activeLine: 12, i, message: `Continue scanning at position ${i}.` })
+      push({ phase: 'advance', activeLine: 12, i, why: `The run ended at position ${i}, which is an I or the end. Scanning resumes there, so the next run is checked from this boundary.`, message: `Continue scanning at position ${i}.` })
     }
   }
 
-  push({ phase: 'done', activeLine: 13, result: [...perm], message: `Return the permutation ${perm.join(' ')}.` })
+  push({ phase: 'done', activeLine: 13, result: [...perm], why: `The loop stops here because position ${i} has reached n = ${n}. Every pattern letter has been handled, so the permutation is final.`, message: `Return the permutation ${perm.join(' ')}.` })
   return { input: s, result: [...perm], frames }
 }
 
