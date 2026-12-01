@@ -29,33 +29,51 @@ export function buildTrace(start) {
     phase, activeLine, n, steps, path: [...path], bits: n.toString(2),
     mod4: n % 4, choice: extra.choice ?? null, next: extra.next ?? null,
     minusOption: extra.minusOption ?? null, plusOption: extra.plusOption ?? null,
+    why: extra.why ?? null, compare: extra.compare ?? null,
     message,
   })
 
-  emit('init', 1, {}, `Start with n = ${n} and steps = 0.`)
+  emit('init', 1, { why: `We do this step and repeat it until n reaches 1. Here n = ${n} and no steps have been spent yet.` }, `Start with n = ${n} and steps = 0.`)
   while (n !== 1) {
-    emit('check', 3, {}, `n = ${n} is not 1, so apply one replacement.`)
+    emit('check', 3, {
+      why: `Loop test: n = ${n} is not 1, so at least one more replacement is needed.`,
+      compare: { left: { label: 'Current n', value: n }, right: { label: 'Target', value: 1 }, op: '≠', verdict: 'Different from 1, so keep going.' },
+    }, `n = ${n} is not 1, so apply one replacement.`)
     if (n % 2 === 0) {
       const next = n / 2
-      emit('halve', 4, { choice: 'halve', next }, `${n} is even: halve it to ${next}.`)
+      emit('halve', 4, {
+        choice: 'halve', next,
+        why: `${n} is even, so halving is the replacement that shrinks it fastest: ${n} / 2 = ${next}.`,
+        compare: { left: { label: 'n mod 2', value: 0 }, right: { label: 'Even test', value: 0 }, op: '=', verdict: 'Even, so halve.' },
+      }, `${n} is even: halve it to ${next}.`)
       n = next
     } else if (n === 3 || n % 4 === 1) {
       const next = n - 1
-      emit('subtract', 5, { choice: 'subtract', next, minusOption: next, plusOption: n + 1 },
+      emit('subtract', 5, {
+        choice: 'subtract', next, minusOption: next, plusOption: n + 1,
+        why: n === 3
+          ? `n = 3 is the one special odd case: subtracting 1 leads to 2 and then 1 in two steps, while adding 1 gives 4 and needs one more halving.`
+          : `${n} is odd with n mod 4 = 1, so ${next} = ${n} − 1 has more trailing zeros than ${n + 1}. Subtracting 1 gives ${next}.`,
+        compare: { left: { label: 'n mod 4', value: n % 4 }, right: { label: 'Subtract when', value: 1 }, op: '=', verdict: n === 3 ? 'n = 3 is the special case, so subtract.' : 'Matches, so subtract 1.' },
+      },
         n === 3 ? `n = 3 is a special case: subtract 1 to ${next}.` : `${n} mod 4 = 1: subtract 1 to ${next}, which has more trailing zeros than ${n + 1}.`)
       n = next
     } else {
       const next = n + 1
-      emit('add', 6, { choice: 'add', next, minusOption: n - 1, plusOption: next },
+      emit('add', 6, {
+        choice: 'add', next, minusOption: n - 1, plusOption: next,
+        why: `${n} is odd with n mod 4 = 3, so ${next} = ${n} + 1 has more trailing zeros than ${n - 1}. Adding 1 gives ${next}.`,
+        compare: { left: { label: 'n mod 4', value: n % 4 }, right: { label: 'Subtract when', value: 1 }, op: '≠', verdict: 'Not 1, so add 1 instead.' },
+      },
         `${n} mod 4 = 3: add 1 to ${next}, which has more trailing zeros than ${n - 1}.`)
       n = next
     }
     steps += 1
     path.push(n)
-    emit('count', 7, {}, `Steps is now ${steps}. n = ${n}.`)
+    emit('count', 7, { why: `One replacement is finished, so steps grows to ${steps}. The loop test runs again with n = ${n}.` }, `Steps is now ${steps}. n = ${n}.`)
   }
 
-  emit('done', 8, {}, `n reached 1 after ${steps} steps.`)
+  emit('done', 8, { why: `The loop stops here because n is 1, so no more replacements are needed. The minimum is ${steps} steps.` }, `n reached 1 after ${steps} steps.`)
   return { input: start, result: steps, frames }
 }
 
