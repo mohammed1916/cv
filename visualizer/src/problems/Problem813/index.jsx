@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/largest-sum-of-averages/',
   complexity: 'O(k * n^2) time and O(k * n) space.',
   question: "Split an array into at most k contiguous groups to maximise the sum of the group averages.",
+  intuition: "We add one group at a time and repeat until exactly k groups cover the array.",
   approaches: [
     { name: "Layered DP over groups", intuition: "dp after g groups gives the best total for each prefix; the last group runs from some earlier index to the current one.", time: "O(k n^2)", space: "O(n)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function LargestSumOfAverages() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums (the last group ends at the active position)" length={run.input.nums.length} valueAt={k => run.input.nums[k]} active={step.i !== null && step.i > 0 ? step.i - 1 : -1} roleAt={k => (step.cut !== undefined && k === step.cut ? 'cut' : '')} />
     <MatrixGrid label="Best totals: row = number of groups, column = prefix length" matrix={step.table}
       activeCell={step.i !== null ? { row: step.g - 1, col: step.i } : null} />
