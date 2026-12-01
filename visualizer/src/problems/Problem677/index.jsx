@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/map-sum-pairs/',
   complexity: 'O(k) per insert and O(n · k) per sum for n stored words of length up to k, using the scan shown here.',
   question: "Store key-value pairs and return the sum of values whose keys start with a prefix.",
+  intuition: 'We store each word with its value, then for each sum scan the stored keys until every operation is handled.',
   approaches: [
     { name: "Trie with running sums", intuition: "Add each value to the sum at every prefix node, so a query is one walk down the trie.", time: "O(L)", space: "O(total chars)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function MapSumPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label="Stored words" columns={['word', 'value', 'matches prefix']}
       rows={step.entries.map(([word, value]) => ({
         word, value,

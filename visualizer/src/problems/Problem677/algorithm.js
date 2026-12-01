@@ -15,19 +15,19 @@ export function parseInput(text) {
 export function buildTrace(ops) {
   const map = new Map()
   const out = []
-  const frames = [{ phase: 'start', op: null, entries: [], matches: [], total: null, outputs: [], activeLine: L('const map = new Map()'), pythonLine: P('table = {}'), message: 'Start with an empty map of word values.' }]
+  const frames = [{ phase: 'start', op: null, entries: [], matches: [], total: null, outputs: [], activeLine: L('const map = new Map()'), pythonLine: P('table = {}'), why: 'We do this step for each operation and repeat until every operation is handled. The map starts empty, so an early sum sees no words.', message: 'Start with an empty map of word values.' }]
   for (const op of ops) {
     if (op[0] === 'insert') {
       map.set(op[1], op[2])
-      frames.push({ phase: 'insert', op, entries: [...map], matches: [], total: null, outputs: [...out], activeLine: L('map.set(op[1], op[2])'), pythonLine: P('table[op[1]] = op[2]'), message: `insert ${op[1]} = ${op[2]}: a repeated word replaces its old value.` })
+      frames.push({ phase: 'insert', op, entries: [...map], matches: [], total: null, outputs: [...out], activeLine: L('map.set(op[1], op[2])'), pythonLine: P('table[op[1]] = op[2]'), why: `"${op[1]}" is stored with value ${op[2]}. The map keeps one value per word, so an existing word is replaced rather than counted twice.`, message: `insert ${op[1]} = ${op[2]}: a repeated word replaces its old value.` })
     } else {
       const matches = [...map].filter(([key]) => key.startsWith(op[1]))
       const total = matches.reduce((sum, [, value]) => sum + value, 0)
       out.push(total)
-      frames.push({ phase: 'sum', op, entries: [...map], matches, total, outputs: [...out], activeLine: L('key.startsWith(op[1])'), pythonLine: P('if key.startswith'), message: `sum ${op[1]}: ${matches.length ? matches.map(([k, v]) => `${k}=${v}`).join(' + ') : 'no words'} = ${total}.` })
+      frames.push({ phase: 'sum', op, entries: [...map], matches, total, outputs: [...out], activeLine: L('key.startsWith(op[1])'), pythonLine: P('if key.startswith'), why: `Each stored key is tested with startsWith("${op[1]}"). ${matches.length} key(s) pass, and their values add to ${total}.`, compare: { left: { label: 'Matching keys', value: matches.length }, right: { label: 'Minimum to count', value: 1 }, op: matches.length ? '>=' : '<', verdict: matches.length ? 'At least one key matches, so its value is added.' : 'No key matches, so the sum stays zero.' }, message: `sum ${op[1]}: ${matches.length ? matches.map(([k, v]) => `${k}=${v}`).join(' + ') : 'no words'} = ${total}.` })
     }
   }
-  frames.push({ phase: 'done', op: null, entries: [...map], matches: [], total: null, outputs: [...out], result: out, activeLine: L('return out'), pythonLine: P('return results'), message: `Sums in order: [${out.join(', ')}].` })
+  frames.push({ phase: 'done', op: null, entries: [...map], matches: [], total: null, outputs: [...out], result: out, activeLine: L('return out'), pythonLine: P('return results'), why: `The loop stops here because every operation has been handled. The sums were collected in order: [${out.join(', ')}].`, message: `Sums in order: [${out.join(', ')}].` })
   return { input: ops, result: out, frames }
 }
 
