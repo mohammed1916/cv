@@ -49,35 +49,38 @@ export function buildTrace(nums) {
     longest, ...fields,
   })
 
-  push({ phase: 'init', activeLine: 3, message: `Start: n = ${n}, all ${n} visited flags are false, longest = 0.` })
+  push({ phase: 'init', activeLine: 3, why: `We need one visited flag per index, all false at the start, and a longest cycle of 0. There are ${n} indices.`, message: `Start: n = ${n}, all ${n} visited flags are false, longest = 0.` })
   for (let i = 0; i < n; i++) {
     if (visited[i]) {
-      push({ phase: 'skip', activeLine: 6, i, message: `Index ${i} is already visited, so it belongs to an earlier cycle. Skip.` })
+      push({ phase: 'skip', activeLine: 6, i, why: `Index ${i} was already visited while walking an earlier cycle, so it is part of that cycle. Counting it again would be wrong, so we skip it.`, message: `Index ${i} is already visited, so it belongs to an earlier cycle. Skip.` })
       continue
     }
-    push({ phase: 'scan', activeLine: 5, i, message: `Index ${i} is unvisited: walk its cycle.` })
+    push({ phase: 'scan', activeLine: 5, i, why: `Index ${i} is unvisited, so it starts a new cycle. We will walk from it until we return to an index we have already seen.`, message: `Index ${i} is unvisited: walk its cycle.` })
     let size = 0
     let curr = i
     const path = []
-    push({ phase: 'start', activeLine: 7, i, curr, size, path: [], message: `Start the walk at ${i} with size = 0.` })
+    push({ phase: 'start', activeLine: 7, i, curr, size, path: [], why: `The walk starts at ${i} and the cycle size is 0 before any step is counted.`, message: `Start the walk at ${i} with size = 0.` })
     while (!visited[curr]) {
-      push({ phase: 'check', activeLine: 9, i, curr, size, path: [...path], message: `visited[${curr}] is false, so the walk continues.` })
+      push({ phase: 'check', activeLine: 9, i, curr, size, path: [...path], why: `Index ${curr} is not visited yet, so it belongs to this cycle and the walk continues.`, message: `visited[${curr}] is false, so the walk continues.` })
       visited[curr] = true
       path.push(curr)
-      push({ phase: 'mark', activeLine: 10, i, curr, size, path: [...path], message: `Mark visited[${curr}] = true.` })
+      push({ phase: 'mark', activeLine: 10, i, curr, size, path: [...path], why: `We mark ${curr} visited now, so no later walk will count it again.`, message: `Mark visited[${curr}] = true.` })
       const next = nums[curr]
-      push({ phase: 'jump', activeLine: 11, i, curr: next, size, path: [...path], message: `Jump: curr = nums[${curr}] = ${next}.` })
+      push({ phase: 'jump', activeLine: 11, i, curr: next, size, path: [...path], why: `The rule nums[${curr}] = ${next} tells us which index comes next in the cycle.`, message: `Jump: curr = nums[${curr}] = ${next}.` })
       curr = next
       size++
-      push({ phase: 'count', activeLine: 12, i, curr, size, path: [...path], message: `size = ${size}.` })
+      push({ phase: 'count', activeLine: 12, i, curr, size, path: [...path], why: `We have counted one more index in this cycle, so the size is now ${size}.`, message: `size = ${size}.` })
     }
-    push({ phase: 'check', activeLine: 9, i, curr, size, path: [...path], message: `visited[${curr}] is true, so the cycle is closed with size ${size}.` })
+    push({ phase: 'check', activeLine: 9, i, curr, size, path: [...path], why: `The loop stops here because index ${curr} is already visited. The walk has returned to a known index, so the cycle is closed with ${size} indices.`, message: `visited[${curr}] is true, so the cycle is closed with size ${size}.` })
     cycles.push({ start: i, size })
     const before = longest
     longest = Math.max(longest, size)
-    push({ phase: 'record', activeLine: 13, i, curr, size, path: [...path], message: `Record: longest = max(${before}, ${size}) = ${longest}.` })
+    push({ phase: 'record', activeLine: 13, i, curr, size, path: [...path],
+      why: `We keep the larger of the best cycle so far and this cycle of ${size}.`,
+      compare: { left: { label: 'This cycle', value: size }, right: { label: 'Longest before', value: before }, op: size > before ? '>' : '<=', verdict: size > before ? 'Longer, so it becomes the longest.' : 'Not longer, so the longest stays.' },
+      message: `Record: longest = max(${before}, ${size}) = ${longest}.` })
   }
-  push({ phase: 'done', activeLine: 14, message: `Done: the longest cycle has ${longest} indices.` })
+  push({ phase: 'done', activeLine: 14, why: `The loop stops here because every index has been visited. The longest cycle has ${longest} indices.`, message: `Done: the longest cycle has ${longest} indices.` })
   return { input: nums, result: longest, frames }
 }
 
