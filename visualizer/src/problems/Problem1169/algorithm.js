@@ -75,18 +75,18 @@ export function buildTrace(input) {
   const n = parsed.length;
   const flagged = new Set();
   const frames = [];
-  const snap = (phase, activeLine, message, { pythonLine, ...extra } = {}) => frames.push({
-    phase, activeLine, message, pythonLine,
+  const snap = (phase, activeLine, message, { pythonLine, why = "", compare = null, ...extra } = {}) => frames.push({
+    phase, activeLine, message, pythonLine, why, compare,
     snapshot: { i: -1, j: -1, matched: false, flagged: [...flagged].sort((a, b) => a - b), ...extra },
   });
 
-  snap("setup", 2, "Start with no flagged transactions.", { pythonLine: 6 });
+  snap("setup", 2, "Start with no flagged transactions.", { pythonLine: 6, why: "We do this step and repeat it until every transaction has been checked. Nothing is flagged yet, so the set starts empty." });
   for (let i = 0; i < n; i++) {
     const a = parsed[i];
-    snap("scan", 3, `Check transaction ${i}: ${transactions[i]}.`, { i, pythonLine: 7 });
+    snap("scan", 3, `Check transaction ${i}: ${transactions[i]}.`, { i, pythonLine: 7, why: `The outer loop moves to transaction ${i}: ${a.name} in ${a.city} at time ${a.time} for ${a.amount}. Its amount is checked first.` });
     if (a.amount > 1000) {
       flagged.add(i);
-      snap("check", 4, `Amount ${a.amount} is over 1000, so transaction ${i} is flagged.`, { i, pythonLine: 9 });
+      snap("check", 4, `Amount ${a.amount} is over 1000, so transaction ${i} is flagged.`, { i, pythonLine: 9, why: `The amount ${a.amount} is over 1000, so transaction ${i} is invalid on its own. The continue skips the pair search for it.`, compare: { left: { label: "Amount", value: a.amount }, right: { label: "Limit", value: 1000 }, op: ">", verdict: "Over the limit, so it is flagged." } });
       continue;
     }
     for (let j = 0; j < n; j++) {
@@ -94,16 +94,24 @@ export function buildTrace(input) {
       const b = parsed[j];
       const gap = Math.abs(a.time - b.time);
       const matched = a.name === b.name && a.city !== b.city && gap <= 60;
+      const sameNameOtherCity = a.name === b.name && a.city !== b.city;
+      let why;
+      if (matched) why = `${a.name} also appears in ${b.city} while transaction ${i} is in ${a.city}, ${gap} minutes apart. That is within 60, so transaction ${i} is flagged.`;
+      else if (sameNameOtherCity) why = `Transaction ${j} is ${a.name} in another city, but ${gap} minutes apart is over 60, so it does not flag ${i}.`;
+      else if (a.name !== b.name) why = `Transaction ${j} is ${b.name}, not ${a.name}, so it cannot conflict with ${i}.`;
+      else why = `Transaction ${j} is in the same city, ${a.city}, so it cannot conflict with ${i}.`;
+      const compare = sameNameOtherCity ? { left: { label: "Time gap (minutes)", value: gap }, right: { label: "Limit (minutes)", value: 60 }, op: gap <= 60 ? "<=" : ">", verdict: gap <= 60 ? "Within the window, so it is a conflict." : "Too far apart, so no conflict." } : null;
       snap("compare", 6, matched
         ? `Transaction ${j} is ${a.name} in ${b.city} ${gap} minutes away: flag ${i}.`
-        : `Transaction ${j} does not conflict with ${i}.`, { i, j, matched, pythonLine: matched ? 12 : 11 });
+        : `Transaction ${j} does not conflict with ${i}.`, { i, j, matched, pythonLine: matched ? 12 : 11, why, compare });
       if (matched) {
         flagged.add(i);
+        snap("compare", 6, `Transaction ${i} is flagged, so the inner loop breaks and checks no more partners.`, { i, j, matched, pythonLine: 13, why: `The inner loop stops here because transaction ${i} is already flagged. Checking more partners cannot change the answer, so the loop moves on.` });
         break;
       }
     }
   }
   const result = transactions.filter((_, index) => flagged.has(index));
-  snap("done", 7, `Return ${result.length} possibly invalid transaction(s).`, { result, pythonLine: 14 });
+  snap("done", 7, `Return ${result.length} possibly invalid transaction(s).`, { result, pythonLine: 14, why: `The outer loop stops here because all ${n} transactions have been checked. ${result.length} transaction(s) are flagged and returned in input order.` });
   return { input: transactions, result, frames };
 }
