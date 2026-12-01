@@ -9,26 +9,27 @@ export function parseInput(text) {
 export function buildTrace(s) {
   const n = s.length
   const dp = Array.from({ length: n + 1 }, () => Array(n + 1).fill(0))
-  const frames = [{ phase: 'start', i: null, j: null, k: null, dp: snapshot(dp, n), activeLine: L('const dp = Array'), pythonLine: P('dp = [['), message: 'dp[i][j] is the fewest turns for the substring from i to j.' }]
+  const frames = [{ phase: 'start', i: null, j: null, k: null, dp: snapshot(dp, n), activeLine: L('const dp = Array'), pythonLine: P('dp = [['), why: 'Idea: we fill a table of the fewest turns for every substring, from short to long, and repeat until the table covers the whole string. dp[i][j] is the answer for s[i..j]. Nothing is filled yet.', message: 'dp[i][j] is the fewest turns for the substring from i to j.' }]
   for (let i = n - 1; i >= 0; i--) {
     dp[i][i] = 1
     for (let j = i + 1; j < n; j++) {
       let best = dp[i + 1][j] + 1
       let chosen = null
-      frames.push({ phase: 'cell', i, j, k: null, dp: snapshot(dp, n), activeLine: L('let best = dp[i + 1][j] + 1'), pythonLine: P('best = dp[i + 1][j] + 1'), message: `Substring ${s.slice(i, j + 1)}: printing ${s[i]} alone costs ${best}.` })
+      frames.push({ phase: 'cell', i, j, k: null, dp: snapshot(dp, n), activeLine: L('let best = dp[i + 1][j] + 1'), pythonLine: P('best = dp[i + 1][j] + 1'), why: `For the substring "${s.slice(i, j + 1)}", the baseline is to print ${s[i]} alone in its own turn. That costs dp[${i + 1}][${j}] + 1 = ${best}, and we try to beat it with a merge.`, message: `Substring ${s.slice(i, j + 1)}: printing ${s[i]} alone costs ${best}.` })
       for (let k = i + 1; k <= j; k++) {
         if (s[k] === s[i]) {
           const candidate = dp[i + 1][k - 1] + dp[k][j]
+          const before = best
           if (candidate < best) { best = candidate; chosen = k }
-          frames.push({ phase: 'merge', i, j, k, dp: snapshot(dp, n), activeLine: L('if (s[k] === s[i])'), pythonLine: P('if s[k] == s[i]'), message: `${s[k]} at ${k} matches ${s[i]} at ${i}: merge to cost ${candidate} (best ${best}).` })
+          frames.push({ phase: 'merge', i, j, k, dp: snapshot(dp, n), activeLine: L('if (s[k] === s[i])'), pythonLine: P('if s[k] == s[i]'), compare: { left: { label: 'Merged cost', value: candidate }, right: { label: 'Best so far', value: before }, op: candidate < before ? '<' : '>=', verdict: candidate < before ? 'Cheaper, so the merge replaces the best.' : 'Not cheaper, so the best stays.' }, why: `${s[k]} at ${k} matches ${s[i]} at ${i}, so the two can share one turn. The merged cost is dp[${i + 1}][${k - 1}] + dp[${k}][${j}] = ${candidate}.`, message: `${s[k]} at ${k} matches ${s[i]} at ${i}: merge to cost ${candidate} (best ${best}).` })
         }
       }
       dp[i][j] = best
-      frames.push({ phase: 'store', i, j, k: chosen, dp: snapshot(dp, n), activeLine: L('dp[i][j] = best'), pythonLine: P('dp[i][j] = best'), message: `dp[${i}][${j}] = ${best}.` })
+      frames.push({ phase: 'store', i, j, k: chosen, dp: snapshot(dp, n), activeLine: L('dp[i][j] = best'), pythonLine: P('dp[i][j] = best'), why: `The best choice for s[${i}..${j}] is stored: ${best} turns${chosen === null ? `, from printing ${s[i]} alone` : `, from merging at position ${chosen}`}. Later substrings reuse this value.`, message: `dp[${i}][${j}] = ${best}.` })
     }
   }
   const result = n === 0 ? 0 : dp[0][n - 1]
-  frames.push({ phase: 'done', i: 0, j: n - 1, k: null, dp: snapshot(dp, n), result, activeLine: L('dp[0][n - 1]'), pythonLine: P('return dp[0][n - 1]'), message: `Fewest turns for ${s}: ${result}.` })
+  frames.push({ phase: 'done', i: 0, j: n - 1, k: null, dp: snapshot(dp, n), result, activeLine: L('dp[0][n - 1]'), pythonLine: P('return dp[0][n - 1]'), why: `The loop stops here because every start index has been filled, so dp[0][${n - 1}] covers the whole string. The fewest turns for "${s}" is ${result}.`, message: `Fewest turns for ${s}: ${result}.` })
   return { input: s, result, frames }
 }
 
