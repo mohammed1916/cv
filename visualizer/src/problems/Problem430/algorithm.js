@@ -117,42 +117,42 @@ export function buildTrace(chain) {
 
   function flatten(headId) {
     if (headId === null) {
-      push({ phase: 'start', activeLine: 2, message: 'Empty list: return it unchanged.' })
+      push({ phase: 'start', activeLine: 2, why: 'The loop never starts because the child list is empty, so there is nothing to flatten here.', message: 'Empty list: return it unchanged.' })
       return null
     }
     let cur = headId
     while (cur !== null) {
-      push({ phase: 'visit', activeLine: 4, cur, message: `Visit ${byId.get(cur).val}.` })
+      push({ phase: 'visit', activeLine: 4, cur, why: (cur === head ? 'We walk the list and repeat: when a node has a child list, flatten that child first and splice it in after the node, then reattach the saved next chain. This stops when a line runs out of nodes. ' : '') + 'Visit this node and check its child pointer. A child list means the node must be flattened before the walk continues.', compare: { left: { label: 'Child list', value: byId.get(cur).child === null ? 'empty' : 'present' }, right: { label: 'Needed', value: 'present' }, op: '=', verdict: byId.get(cur).child === null ? 'No child list, so this node is kept as it is.' : 'A child list exists, so it must be flattened first.' }, message: `Visit ${byId.get(cur).val}.` })
       const node = byId.get(cur)
       if (node.child !== null) {
         const saved = node.next
-        push({ phase: 'save', activeLine: 6, cur, saved, message: `${node.val} has a child list: save its next pointer${saved === null ? ' (none)' : ` (${byId.get(saved).val})`}.` })
+        push({ phase: 'save', activeLine: 6, cur, saved, why: 'The splice will overwrite next, so the old next node is saved first. It is the chain that must be reattached after the child list.', message: `${node.val} has a child list: save its next pointer${saved === null ? ' (none)' : ` (${byId.get(saved).val})`}.` })
         depth++
         const flat = flatten(node.child)
         depth--
         node.next = flat
         byId.get(flat).prev = cur
         node.child = null
-        push({ phase: 'splice', activeLine: 8, cur, saved, flat, message: `Splice the flattened child list after ${node.val}; clear its child pointer.` })
+        push({ phase: 'splice', activeLine: 8, cur, saved, flat, why: 'The flattened child now follows this node, and its child pointer is cleared so only next and prev links remain.', message: `Splice the flattened child list after ${node.val}; clear its child pointer.` })
         let tail = flat
         while (byId.get(tail).next !== null) {
           tail = byId.get(tail).next
-          push({ phase: 'tail', activeLine: 9, cur, saved, flat, message: `Walk to the tail: now at ${byId.get(tail).val}.` })
+          push({ phase: 'tail', activeLine: 9, cur, saved, flat, why: 'We must walk to the last node of the flattened child before the saved chain can be attached. This walk stops when next is empty.', message: `Walk to the tail: now at ${byId.get(tail).val}.` })
         }
         if (saved !== null) {
           byId.get(tail).next = saved
           byId.get(saved).prev = tail
-          push({ phase: 'link', activeLine: 10, cur, saved, flat, message: `Reattach the saved chain after ${byId.get(tail).val}.` })
+          push({ phase: 'link', activeLine: 10, cur, saved, flat, why: 'The tail now points to the saved next node in both directions, so the rest of the line is restored after the flattened child.', message: `Reattach the saved chain after ${byId.get(tail).val}.` })
         }
       }
       cur = byId.get(cur).next
-      push({ phase: 'advance', activeLine: 11, cur, message: cur === null ? 'End of this line.' : `Advance to ${byId.get(cur).val}.` })
+      push({ phase: 'advance', activeLine: 11, cur, why: cur === null ? 'The loop stops here because this line has no more nodes. Control returns to the level above.' : 'Advance to the next node on this line and repeat the loop body.', message: cur === null ? 'End of this line.' : `Advance to ${byId.get(cur).val}.` })
     }
     return headId
   }
 
   const result = flatten(head)
-  push({ phase: 'done', activeLine: 12, cur: null, message: 'Done. The list is flat: no child pointers remain.' })
+  push({ phase: 'done', activeLine: 12, cur: null, why: 'The loop stops here because every line is finished and no child pointers remain. The flattened head is returned.', message: 'Done. The list is flat: no child pointers remain.' })
   return { input: chain, result: orderFrom(result).map(id => byId.get(id).val), frames }
 }
 
