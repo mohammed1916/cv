@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/pancake-sorting/',
   complexity: 'O(n^2) time to find and flip. At most 2n flips are used. The visualization caps input at 12 values.',
   question: "Sort an array using only prefix reversals, and return the sequence of reversal sizes.",
+  intuition: "We bring the largest unsorted value to the front and repeat, flipping it into place, until the array is sorted.",
   approaches: [
     { name: "Place the largest value at the end", intuition: "Bring each largest remaining value to the front with one flip, then flip it into its final position.", time: "O(n^2)", space: "O(n) output" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function PancakeSorting() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Array (values already in final place are marked)" length={step.array.length} active={step.flip === null ? -1 : step.flip - 1} valueAt={i => step.array[i]} roleAt={i => (step.array[i] === i + 1 ? 'in place' : '')} />
     <output aria-label="Flips">{step.flip === null ? step.message : `Flip the first ${step.flip}`}</output>
   </>} renderReasoning={() => <>

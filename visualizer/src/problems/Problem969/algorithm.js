@@ -9,21 +9,21 @@ export function parseInput(text) {
 export function buildTrace(arr) {
   const a = [...arr]
   const flips = []
-  const frames = [{ phase: 'start', activeLine: L('set a to a copy'), pythonLine: 2, array: [...a], flip: null, message: 'Place the largest unsorted value at the end using at most two prefix reversals.' }]
-  const flip = (k, line, py) => {
+  const frames = [{ phase: 'start', why: 'We repeat for each size from n down to 2. Each round brings the largest unsorted value to the front, then flips it into place. The repeat stops when size reaches 1.', activeLine: L('set a to a copy'), pythonLine: 2, array: [...a], flip: null, message: 'Place the largest unsorted value at the end using at most two prefix reversals.' }]
+  const flip = (k, line, py, why) => {
     for (let i = 0, j = k - 1; i < j; i++, j--) [a[i], a[j]] = [a[j], a[i]]
     flips.push(k)
-    frames.push({ phase: 'flip', activeLine: line, pythonLine: py, array: [...a], flip: k, message: `Reverse the first ${k} value(s).` })
+    frames.push({ phase: 'flip', why, activeLine: line, pythonLine: py, array: [...a], flip: k, message: `Reverse the first ${k} value(s).` })
   }
   for (let size = a.length; size > 1; size--) {
     // The values above `size` are already in place, so the largest remaining value is `size`.
     const at = a.indexOf(size)
-    frames.push({ phase: 'find', activeLine: L('set index to the position'), pythonLine: 8, array: [...a], flip: null, message: `${size} is the largest unsorted value and sits at position ${at + 1}.` })
+    frames.push({ phase: 'find', why: at === size - 1 ? `${size} is already at position ${size}, the last unsorted slot, so this round is skipped.` : `${size} is the largest unsorted value and sits at position ${at + 1}, not at its final position ${size}.`, compare: { left: { label: 'Position of largest', value: at + 1 }, right: { label: 'Final position', value: size }, op: at === size - 1 ? '=' : '≠', verdict: at === size - 1 ? 'Already in place, so the round is skipped.' : 'Not in place, so it must move.' }, activeLine: L('set index to the position'), pythonLine: 8, array: [...a], flip: null, message: `${size} is the largest unsorted value and sits at position ${at + 1}.` })
     if (at === size - 1) continue
-    if (at !== 0) flip(at + 1, L('if index is not 0'), 12)
-    flip(size, L('reverse(size)'), 13)
+    if (at !== 0) flip(at + 1, L('if index is not 0'), 12, `${size} is at position ${at + 1}, so reversing the first ${at + 1} value(s) moves it to the front.`)
+    flip(size, L('reverse(size)'), 13, `${size} is now at the front, so reversing the first ${size} value(s) moves it to position ${size}, where it stays.`)
   }
-  frames.push({ phase: 'done', activeLine: L('return flips'), pythonLine: 14, array: [...a], flip: null, message: `Sorted with ${flips.length} flip(s).` })
+  frames.push({ phase: 'done', why: 'The loop stops here because size has reached 1. Every value is now in place, and the recorded flips sort the array.', activeLine: L('return flips'), pythonLine: 14, array: [...a], flip: null, message: `Sorted with ${flips.length} flip(s).` })
   return { input: arr, result: flips, sorted: a, frames }
 }
 
