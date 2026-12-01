@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/replace-words/',
   complexity: 'O(total characters) time with a hash set; each word scans at most its own length of prefixes.',
   question: "Replace each word in a sentence with the shortest dictionary root that it starts with.",
+  intuition: 'We do this step and repeat it until every word has been replaced.',
   approaches: [
     { name: "Trie prefix lookup", intuition: "Insert roots into a trie and walk each word, stopping at the first root end.", time: "O(total chars)", space: "O(total chars)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function ReplaceWords() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <RecordStateTable label={step.word ? `Prefixes of ${step.word}` : 'Prefixes of the current word'} columns={['prefix', 'is a root']}
       rows={step.prefixes.map(p => ({ prefix: p.prefix, 'is a root': p.isRoot ? 'yes' : 'no' }))} activeRow={step.prefixes.length - 1} />
     <RecordStateTable label="Roots in the dictionary" columns={['root']} rows={[...new Set(run.input.dictionary)].map(root => ({ root }))} />
