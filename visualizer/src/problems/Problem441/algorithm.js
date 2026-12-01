@@ -21,20 +21,31 @@ export function buildTrace(n) {
   const frames = []
   let stairs = 0
   let remaining = n
-  const push = (phase, activeLine, message) =>
-    frames.push({ phase, activeLine, message, n, stairs, remaining, used: n - remaining })
+  const push = (phase, activeLine, message, why, compare = null) =>
+    frames.push({ phase, activeLine, message, why, compare, n, stairs, remaining, used: n - remaining })
 
-  push('init', 2, `Start with ${n} coins and 0 complete rows.`)
-  push('init', 3, `Remaining coins: ${remaining}.`)
+  push('init', 2, `Start with ${n} coins and 0 complete rows.`,
+    `We do this step and repeat it until the next row no longer fits in the coins left. Here we start with 0 rows and all ${n} coins.`)
+  push('init', 3, `Remaining coins: ${remaining}.`, `Remaining starts as the full ${n} coins, because no coin has been placed yet.`)
   while (true) {
-    push('check', 4, `Next row needs ${stairs + 1} coins; ${remaining} remain.`)
-    if (!(remaining >= stairs + 1)) break
+    const needed = stairs + 1
+    const enough = remaining >= needed
+    push('check', 4, `Next row needs ${needed} coins; ${remaining} remain.`,
+      enough
+        ? `Row ${needed} needs ${needed} coins, and ${remaining} are left, so the row fits and we build it.`
+        : `Row ${needed} needs ${needed} coins, but only ${remaining} are left. The row is incomplete, so we stop.`,
+      { left: { label: 'Coins left', value: remaining }, right: { label: 'Coins for next row', value: needed }, op: '>=', verdict: enough ? 'Enough coins: build the row.' : 'Not enough: stop.' })
+    if (!(remaining >= stairs + 1)) {
+      push('done', 7, `Done: ${stairs} complete rows.`,
+        `The loop stops here because the next row needs ${needed} coins and only ${remaining} remain. The ${stairs} rows already built are complete, and the leftover ${remaining} coins do not make another full row.`)
+      break
+    }
     stairs += 1
-    push('add_stair', 5, `Count row ${stairs} as complete.`)
+    push('add_stair', 5, `Count row ${stairs} as complete.`, `Row ${stairs} is full, so it counts as one complete row. The count moves from ${stairs - 1} to ${stairs}.`)
     remaining -= stairs
-    push('use_coins', 6, `Row ${stairs} uses ${stairs} coins; ${remaining} left over.`)
+    push('use_coins', 6, `Row ${stairs} uses ${stairs} coins; ${remaining} left over.`,
+      `Row ${stairs} takes ${stairs} coins out of the pile, leaving ${remaining}. Those are the coins available for the next row.`)
   }
-  push('done', 7, `Done: ${stairs} complete rows.`)
   return { input: n, result: stairs, frames }
 }
 
