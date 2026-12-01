@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/ambiguous-coordinates/',
   complexity: 'O(n^3) for the splits, decimal positions and string building; the output itself is the dominant cost.',
   question: "Given a digit string with one comma inserted and parentheses around it, list every coordinate pair that the string could have come from.",
+  intuition: "We try each place for the comma, then list the canonical number forms each half can take. Every legal left-right pair is one original coordinate.",
   approaches: [
     { name: "Split and enumerate", intuition: "Try every split point, list the valid number forms for each half (with optional decimal point), then combine them.", time: "O(n^3) for n digits", space: "O(output)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
   ],
 }
 export default function AmbiguousCoordinates() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Digits (comma goes before the highlighted split)" length={step.digits.length} active={step.split} valueAt={i => step.digits[i]} roleAt={i => step.split > 0 ? (i < step.split ? 'left' : 'right') : ''} />
     <IndexedSequence label="Left options" length={step.leftOpts.length} active={-1} valueAt={i => step.leftOpts[i]} />
     <IndexedSequence label="Right options" length={step.rightOpts.length} active={-1} valueAt={i => step.rightOpts[i]} />

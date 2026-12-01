@@ -16,17 +16,22 @@ export function buildTrace(input) {
   const s = input.slice(1, -1)
   const frames = []
   const res = []
-  const push = (phase, activeLine, message, extra = {}) => frames.push({ phase, activeLine, message, digits: s, res: [...res], split: -1, leftOpts: [], rightOpts: [], ...extra })
-  push('start', L('drop the outer'), `Drop the parentheses: digits "${s}". Choose where the comma goes, then optionally a decimal point inside each number.`, { pythonLine: 2 })
+  const push = (phase, activeLine, message, extra = {}) => frames.push({ phase, activeLine, message, digits: s, res: [...res], split: -1, leftOpts: [], rightOpts: [], why: '', compare: null, ...extra })
+  push('start', L('drop the outer'), `Drop the parentheses: digits "${s}". Choose where the comma goes, then optionally a decimal point inside each number.`, { pythonLine: 2,
+    why: `We do this step and repeat it until every comma position has been tried. The digits are "${s}" with the parentheses removed, so the comma can go between any two of them.` })
   for (let i = 1; i < s.length; i++) {
     const a = s.slice(0, i), b = s.slice(i)
-    push('split', L('for each comma position'), `Comma after ${i} digit${i > 1 ? 's' : ''}: left digits "${a}", right digits "${b}".`, { split: i, pythonLine: 11 })
+    push('split', L('for each comma position'), `Comma after ${i} digit${i > 1 ? 's' : ''}: left digits "${a}", right digits "${b}".`, { split: i, pythonLine: 11,
+      why: `The comma goes after ${i} digit${i > 1 ? 's' : ''}. The left number is built from "${a}" and the right number from "${b}".` })
     const lo = makeNumbers(a), ro = makeNumbers(b)
-    push('make', L('set L to make'), `Legal numbers for "${a}": ${lo.length ? lo.join(', ') : 'none'}. For "${b}": ${ro.length ? ro.join(', ') : 'none'}. (No leading zeros like 01; no trailing zeros after the point like 1.0; a lone 0 is fine.)`, { split: i, leftOpts: lo, rightOpts: ro, pythonLine: 12 })
+    push('make', L('set L to make'), `Legal numbers for "${a}": ${lo.length ? lo.join(', ') : 'none'}. For "${b}": ${ro.length ? ro.join(', ') : 'none'}. (No leading zeros like 01; no trailing zeros after the point like 1.0; a lone 0 is fine.)`, { split: i, leftOpts: lo, rightOpts: ro, pythonLine: 12,
+      why: `Each half can take a decimal point in several places, but only canonical spellings count. "${a}" yields ${lo.length ? lo.join(', ') : 'nothing'}, and "${b}" yields ${ro.length ? ro.join(', ') : 'nothing'}.` })
     for (const x of lo) for (const y of ro) res.push(`(${x}, ${y})`)
-    push('combine', L('for each x in L'), lo.length && ro.length ? `Pair every left with every right: ${lo.length} x ${ro.length} = ${lo.length * ro.length} coordinates. Total so far: ${res.length}.` : `One side has no legal number, so this split yields nothing. Total so far: ${res.length}.`, { split: i, leftOpts: lo, rightOpts: ro, pythonLine: lo.length && ro.length ? 14 : 12 })
+    push('combine', L('for each x in L'), lo.length && ro.length ? `Pair every left with every right: ${lo.length} x ${ro.length} = ${lo.length * ro.length} coordinates. Total so far: ${res.length}.` : `One side has no legal number, so this split yields nothing. Total so far: ${res.length}.`, { split: i, leftOpts: lo, rightOpts: ro, pythonLine: lo.length && ro.length ? 14 : 12,
+      why: lo.length && ro.length ? `Every left option can pair with every right option, because the two halves are independent. That gives ${lo.length * ro.length} coordinates for this split.` : 'This split is a dead end: with one half empty of legal numbers, no coordinate can be formed, so nothing is added and the loop moves on.' })
   }
-  push('done', L('return res'), `${res.length} possible original coordinates.`, { pythonLine: 15 })
+  push('done', L('return res'), `${res.length} possible original coordinates.`, { pythonLine: 15,
+    why: `The loop stops here because every comma position has been tried. The ${res.length} coordinates collected so far are all the possible originals.` })
   return { input, result: res, frames }
 }
 export const code = `drop the outer parentheses from s to get the digits
