@@ -96,7 +96,7 @@ export function buildTrace(input) {
   frames.push({
     pythonLine: P('n = len(nums)'), phase: 'setup', activeLine: L('const n = nums.length'),
     counts: null, f: null, lanes: null, dealt: -1, lane: null, verdict: null, n, k,
-    message: `${n} value${n === 1 ? '' : 's'} and k = ${k}.`,
+    why: `The array has ${n} value${n === 1 ? '' : 's'}, and each sequence must hold at least k = ${k} values. Both numbers are needed before any dealing.`, message: `${n} value${n === 1 ? '' : 's'} and k = ${k}.`,
   });
   const counts = tally(nums);
   let f = 0;
@@ -107,32 +107,32 @@ export function buildTrace(input) {
   frames.push({
     pythonLine: P('f = max(Counter'), phase: 'count', activeLine: L('const f = Math.max'),
     counts: Object.fromEntries(counts), f, lanes: null, dealt: -1, lane: null, verdict: null, n, k,
-    message: `The largest group of equal values has ${f} member${f === 1 ? '' : 's'}.`,
+    why: `Equal values cannot share a strictly increasing sequence, so the largest equal group of ${f} sets the minimum number of sequences.`, message: `The largest group of equal values has ${f} member${f === 1 ? '' : 's'}.`,
   });
   if (n < k * f) {
     mode = 'reject';
     frames.push({
       pythonLine: P('if n < k * f:'), phase: 'check', activeLine: L('if (n < k * f) return false'),
       counts: Object.fromEntries(counts), f, lanes: null, dealt: -1, lane: null, verdict: false, n, k,
-      message: `${n} < ${k} × ${f} = ${k * f}, so there are too few values for ${f} sequences of length ${k}.`,
+      why: `Each of the ${f} sequences needs ${k} values, which is ${k * f} in total. The array has only ${n}, so the size check fails and the dealing loop never runs.`, compare: { left: { label: 'n', value: n }, right: { label: 'k × f', value: k * f }, op: '≥', verdict: false }, message: `${n} < ${k} × ${f} = ${k * f}, so there are too few values for ${f} sequences of length ${k}.`,
     });
     frames.push({
       pythonLine: P('return False'), phase: 'done', activeLine: L('if (n < k * f) return false'),
       counts: Object.fromEntries(counts), f, lanes: null, dealt: -1, lane: null, verdict: false, n, k,
-      message: 'Answer: false.',
+      why: `The size check failed, so the answer is false. No dealing is needed when ${n} values cannot fill ${f} sequences of length ${k}.`, message: 'Answer: false.',
     });
     return { input: { nums, k }, answer: false, mode, frames };
   }
   frames.push({
     pythonLine: P('if n < k * f:'), phase: 'check', activeLine: L('if (n < k * f) return false'),
     counts: Object.fromEntries(counts), f, lanes: null, dealt: -1, lane: null, verdict: null, n, k,
-    message: `${n} ≥ ${k} × ${f} = ${k * f}, so ${f} sequences can each reach length ${k}.`,
+    why: `Each of the ${f} sequences needs ${k} values, which is ${k * f}. The array has ${n}, so the size check passes and dealing can start.`, compare: { left: { label: 'n', value: n }, right: { label: 'k × f', value: k * f }, op: '≥', verdict: true }, message: `${n} ≥ ${k} × ${f} = ${k * f}, so ${f} sequences can each reach length ${k}.`,
   });
   const lanes = Array.from({ length: f }, () => []);
   frames.push({
     pythonLine: P('lanes = [[] for'), phase: 'deal', activeLine: L('const lanes = Array.from'),
     counts: null, f, lanes: lanes.map((lane) => [...lane]), dealt: -1, lane: null, verdict: null, n, k,
-    message: `Open ${f} empty sequence${f === 1 ? '' : 's'}.`,
+    why: `Opening ${f} empty sequence${f === 1 ? '' : 's'} gives one lane for each member of the largest equal group, so equal values can be separated.`, message: `Open ${f} empty sequence${f === 1 ? '' : 's'}.`,
   });
   nums.forEach((value, i) => {
     const lane = i % f;
@@ -140,7 +140,7 @@ export function buildTrace(input) {
     frames.push({
       pythonLine: P('lanes[i % f].append'), phase: 'deal', activeLine: L('lanes[i % f].push'),
       counts: null, f, lanes: lanes.map((entry) => [...entry]), dealt: i, lane, verdict: null, n, k,
-      message: `Index ${i} (value ${value}) goes to sequence ${lane + 1}.`,
+      why: `Index ${i} is value ${value}, and i mod f = ${lane} sends it to lane ${lane + 1}. Equal values are at least f positions apart, so this lane stays increasing.`, message: `Index ${i} (value ${value}) goes to sequence ${lane + 1}.`,
     });
   });
   let ok = true;
@@ -151,14 +151,14 @@ export function buildTrace(input) {
     frames.push({
       pythonLine: P('for lane in lanes:'), phase: 'verify', activeLine: L('for (const lane of lanes)'),
       counts: null, f, lanes: lanes.map((entry) => [...entry]), dealt: -1, lane, verdict: strict && longEnough, n, k,
-      message: `Sequence ${lane + 1} has ${items.length} value${items.length === 1 ? '' : 's'}: ${strict ? 'strictly increasing' : 'not strictly increasing'}, ${longEnough ? `length at least ${k}` : `shorter than ${k}`}.`,
+      why: `Lane ${lane + 1} is checked for strict increase and for length at least k = ${k}. A failure here stops the verify loop.`, compare: { left: { label: 'length', value: items.length }, right: { label: 'k', value: k }, op: '≥', verdict: longEnough }, message: `Sequence ${lane + 1} has ${items.length} value${items.length === 1 ? '' : 's'}: ${strict ? 'strictly increasing' : 'not strictly increasing'}, ${longEnough ? `length at least ${k}` : `shorter than ${k}`}.`,
     });
     if (!strict || !longEnough) ok = false;
   }
   frames.push({
     pythonLine: P(ok ? 'return True' : 'return False'), phase: 'done', activeLine: ok ? L('return true') : L('if (lane.length < k'),
     counts: null, f, lanes: lanes.map((entry) => [...entry]), dealt: -1, lane: null, verdict: ok, n, k,
-    message: `Answer: ${ok}.`,
+    why: ok ? `Every lane is strictly increasing and has at least ${k} values, so the answer is true.` : `The verify loop stops at the failing lane because it breaks the rule. The answer is false.`, message: `Answer: ${ok}.`,
   });
   return { input: { nums, k }, answer: ok, mode: ok ? 'deal' : 'fail', frames };
 }
