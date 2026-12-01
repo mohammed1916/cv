@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
 const definition = {
   question: "Find the largest string that divides both given strings evenly.",
+  intuition: "We do this step and repeat it until the two lengths reach 0. Check that both joined orders match, then let Euclid find the block length.",
   approaches: [
     { name: "Concatenation equality with Euclid", intuition: "Two strings share a base exactly when a+b equals b+a; the base length is the gcd of the two lengths.", time: "O(n + m)", space: "O(n + m)" },
   ],
@@ -13,7 +14,7 @@ const definition = {
 }
 
 export default function RepeatedBaseVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { first, second, a, b, joinedFirst, joinedSecond } = step.state
     const matches = joinedFirst === joinedSecond
     const marks = {}
