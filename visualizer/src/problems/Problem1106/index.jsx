@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'Object with expression (JSON)',
   url: 'https://leetcode.com/problems/parsing-a-boolean-expression/',
   complexity: 'O(n) time and O(n) stack depth for n characters. The visualization caps input at 60 characters.',
+  intuition: "We read one character at a time, combine each operator once its operands are ready, and repeat until the expression closes.",
   question: "Evaluate a boolean expression using and, or, not and nested parentheses.",
   approaches: [
     { name: "Stack evaluation", intuition: "Push operands and operators; at each closing parenthesis, reduce the group using its operator.", time: "O(n)", space: "O(n)" },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function ParseBooleanExpression() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Expression characters" length={run.input.expression.length} valueAt={i => run.input.expression[i]}
       active={step.at} roleAt={i => (i === step.at ? 'reading' : '')} />
     <output aria-label="Current value">{step.value === null ? 'No value yet' : `Value so far: ${step.value ? 'true' : 'false'}`}</output>
