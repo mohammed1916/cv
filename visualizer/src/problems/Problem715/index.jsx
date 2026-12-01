@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IntervalView from '../../components/shared/IntervalView'
 import { intervalView } from '../../components/shared/intervalModel.js'
 import SegtreeView from '../../components/shared/SegtreeView'
@@ -16,6 +16,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Operations (JSON array of [name, left, right))',
   url: 'https://leetcode.com/problems/range-module/',
   complexity: 'O(n) per operation for this list version; a balanced ordered set gives O(log n) plus interval work.',
+  intuition: 'We do this step and repeat it for each operation, keeping the tracked ranges merged and split, until the list ends.',
   question: "Maintain a set of ranges that supports adding, removing and querying half-open intervals.",
   approaches: [
     { name: "Disjoint interval list", intuition: "Keep disjoint half-open intervals; adding merges neighbours, removing splits them, and queries check one interval.", time: "O(n) per operation", space: "O(n)" },
@@ -41,7 +42,7 @@ function IntervalViewFor({ run, step }) {
 }
 
 export default function RangeModule() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IntervalViewFor run={run} step={step} />
     {step.seg && <SegtreeView {...step.seg} />}
     <table aria-label="Tracked intervals">

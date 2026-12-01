@@ -17,7 +17,7 @@ export function buildTrace(ops) {
   const xs = [...new Set(ops.flatMap(([, l, r]) => [l, r]))].sort((a, b) => a - b)
   const seg = new SegTree(Math.max(1, xs.length - 1), 'cover-assign')
   const segView = () => ({ seg: { ...seg.snapshot(), coords: xs, title: 'Segment tree of covered pieces (lazy cover / clear)' } })
-  const frames = [{ phase: 'start', pythonLine: 2, intervals: [], ...segView(), op: null, activeLine: L('intervals = empty sorted list'), message: 'No tracked ranges yet.' }]
+  const frames = [{ phase: 'start', pythonLine: 2, intervals: [], ...segView(), op: null, activeLine: L('intervals = empty sorted list'), why: 'We do this step and repeat it for each operation in order, until the list of operations ends. The tracked set starts empty, so every query returns false.', compare: null, message: 'No tracked ranges yet.' }]
   ops.forEach(([name, l, r], i) => {
     let returned = null
     if (name === 'addRange') {
@@ -48,9 +48,13 @@ export function buildTrace(ops) {
     if (segReturned !== null && segReturned !== returned) throw new Error('segment tree disagrees with interval list')
     log.push({ name, args: [l, r], returned })
     frames.push({ phase: name, pythonLine: name === 'addRange' ? 13 : name === 'removeRange' ? 24 : 26, op: i, intervals: intervals.map(x => [...x]), log: log.map(x => ({ ...x })), returned, ...segView(), activeLine: name === 'addRange' ? L('if it does not touch merged') : name === 'removeRange' ? L('keep only its parts outside') : L('append whether one interval covers'),
+      why: name === 'addRange' ? `Adding [${l}, ${r}) absorbs every tracked interval that overlaps or touches it. The list now has ${intervals.length} interval${intervals.length === 1 ? '' : 's'}, with the new range merged in.`
+        : name === 'removeRange' ? `Removing [${l}, ${r}) cuts out only the part of each interval that falls inside it. Pieces on either side are kept, so the list has ${intervals.length} interval${intervals.length === 1 ? '' : 's'}.`
+          : `The query asks whether one tracked interval covers all of [${l}, ${r}). The answer is ${returned}, so the query returns ${returned}.`,
+      compare: name === 'queryRange' ? { left: { label: 'Covering interval end', value: (intervals.find(([a, b]) => a <= l && l < b) ?? [0, 'none'])[1] }, right: { label: 'Query end r', value: r }, op: returned ? '>=' : '<', verdict: returned ? 'The covering interval reaches r, so it is covered.' : 'No interval reaches r, so it is not fully covered.' } : null,
       message: `${name}[${l}, ${r})${returned === null ? '' : ` → ${returned}`}: ${intervals.length} interval${intervals.length === 1 ? '' : 's'} tracked.` })
   })
-  frames.push({ phase: 'done', pythonLine: 27, op: ops.length - 1, intervals: intervals.map(x => [...x]), log, ...segView(), activeLine: L('return results'), message: 'All operations complete.' })
+  frames.push({ phase: 'done', pythonLine: 27, op: ops.length - 1, intervals: intervals.map(x => [...x]), log, ...segView(), activeLine: L('return results'), why: `The loop stops here because every operation has been applied in order. The ${log.filter(x => x.name === 'queryRange').length} query result(s) are returned.`, compare: null, message: 'All operations complete.' })
   return { input: ops, result: log.filter(x => x.name === 'queryRange').map(x => x.returned), log, frames }
 }
 
