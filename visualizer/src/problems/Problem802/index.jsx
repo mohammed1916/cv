@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -18,6 +18,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Adjacency list graph (JSON)',
   url: 'https://leetcode.com/problems/find-eventual-safe-states/',
   complexity: 'O(V + E) time and space with the reversed-graph topological peel.',
+  intuition: 'We do this step and repeat it until the queue is empty, peeling off nodes whose out-degree reaches zero.'
   question: "Return the nodes from which every walk leads to a terminal node, sorted in increasing order.",
   approaches: [
     { name: "Reverse graph and peel", intuition: "Nodes with no outgoing edges are safe; removing safe nodes from the reverse graph frees their predecessors whose remaining out-degree hits zero.", time: "O(V + E)", space: "O(V + E)" },
@@ -30,7 +31,7 @@ const definition = {
   ],
 }
 export default function EventualSafeStates() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const prev = run.frames[run.frames.indexOf(step) - 1], p = step.parent
     return <>
     <GraphTraversalView title="Graph with unresolved out-degree (Kahn on reversed edges)" n={run.input.length} directed edges={edgesFromAdjacency(run.input, true)}
