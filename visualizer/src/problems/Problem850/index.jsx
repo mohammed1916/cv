@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Rectangles [x1,y1,x2,y2] (JSON)',
   url: 'https://leetcode.com/problems/rectangle-area-ii/',
   complexity: 'O(n^2 log n) time (n slabs, each sorting up to n intervals) and O(n) space. Exact BigInt arithmetic avoids overflow before the final modulo.',
+  intuition: 'We measure one slab at a time, add its covered area to the total, and repeat until no slab between neighbouring x edges is left.',
   question: "Find the total area covered by a union of axis-aligned rectangles, modulo 1000000007.",
   approaches: [
     { name: "Compressed coordinate sweep", intuition: "Compress the x and y coordinates and mark each covered cell of the compressed grid once.", time: "O(n^3)", space: "O(n^2)" },
@@ -28,7 +29,7 @@ const definition = {
 }
 const W = 420, H = 300, PAD = 14
 export default function RectangleAreaII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const maxX = Math.max(...run.input.map(r => r[2])), maxY = Math.max(...run.input.map(r => r[3]))
     const sx = v => PAD + (v / maxX) * (W - 2 * PAD)
     const sy = v => H - PAD - (v / maxY) * (H - 2 * PAD)
