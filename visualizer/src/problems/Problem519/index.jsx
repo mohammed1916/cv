@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/random-flip-matrix.js';
@@ -18,6 +18,7 @@ const definition = {
     label: example.label,
     input: JSON.stringify({ m: example.m, n: example.n, draws: drawsForCells(example.m, example.n, example.flips) }),
   })),
+  intuition: 'Keep the unflipped cells packed into slots 0 to total-1. A draw takes a slot, and the last unflipped slot fills the gap, so every draw is one step.',
   complexity: 'Time is O(1) expected per flip and per reset for the mapping (O(k) for a reset that clears k entries). Space is O(number of flips since the last reset), never the full m × n matrix.',
   question: 'Design a structure over an m × n matrix that returns a random cell with value 0 and sets it to 1, with no cell returned twice, and that can reset every cell back to 0.',
   approaches: [
@@ -27,7 +28,7 @@ const definition = {
 }
 
 function RandomFlipMatrixVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RandomFlipMatrixScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RandomFlipMatrixScene run={run} step={step} />} />
 }
 
 export default withProblemStory(RandomFlipMatrixVisualizer, storyGuide);

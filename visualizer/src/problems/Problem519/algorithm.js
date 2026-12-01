@@ -66,35 +66,50 @@ export function buildTrace({ m, n, draws }) {
     r: null,
     cell: null,
     op: -1,
+    why: '',
+    compare: null,
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 1, message: `Start with ${m * n} unflipped cell${m * n === 1 ? '' : 's'} and an empty mapping.` })
+  push({ phase: 'init', activeLine: 1, why: `We repeat one flip for each request. The structure keeps only a count of unflipped cells and a small mapping, so it starts with ${m * n} unflipped cell${m * n === 1 ? '' : 's'} and no redirections.`,
+    message: `Start with ${m * n} unflipped cell${m * n === 1 ? '' : 's'} and an empty mapping.` })
 
   draws.forEach((draw, op) => {
     if (draw === 'reset') {
       state = { total: m * n, mapping: new Map() }
       flipped = []
-      push({ phase: 'reset', activeLine: 9, op, message: `Reset: all ${m * n} cells are available again.` })
+      push({ phase: 'reset', activeLine: 9, op, why: `Reset makes all ${m * n} cells available again. The mapping is cleared, because no slot is redirected any more.`,
+        message: `Reset: all ${m * n} cells are available again.` })
       return
     }
     const r = draw
-    push({ phase: 'draw', activeLine: 3, op, r, message: `Draw r = ${r} from [0, ${state.total}).` })
+    push({ phase: 'draw', activeLine: 3, op, r, why: `The draw picks slot ${r} from the ${state.total} slots that are still unflipped. Every slot in that range is equally likely in the real method, so each draw is a fair choice.`,
+      compare: { left: { label: 'Draw r', value: r }, right: { label: 'Unflipped', value: state.total }, op: '<', verdict: `${r} is below ${state.total}, so it is a valid slot.` },
+      message: `Draw r = ${r} from [0, ${state.total}).` })
     const next = flipStep(state, r)
-    push({ phase: 'swap', activeLine: 4, op, r, message: `total ← ${next.total}, so the last unflipped slot is ${next.total}.` })
+    push({ phase: 'swap', activeLine: 4, op, r, why: `One cell is about to be taken, so the unflipped count drops from ${state.total} to ${next.total}. The last unflipped slot is now ${next.total}.`,
+      message: `total ← ${next.total}, so the last unflipped slot is ${next.total}.` })
     const row = Math.floor(next.cell / n)
     const col = next.cell % n
-    const source = state.mapping.has(r) ? `mapping[${r}] = ${state.mapping.get(r)}` : `slot ${r} is unmapped, so cell = ${r}`
-    push({ phase: 'swap', activeLine: 5, op, r, cell: next.cell, message: `cell ← ${source}, giving cell ${next.cell}.` })
+    const hasMap = state.mapping.has(r)
+    const source = hasMap ? `mapping[${r}] = ${state.mapping.get(r)}` : `slot ${r} is unmapped, so cell = ${r}`
+    push({ phase: 'swap', activeLine: 5, op, r, cell: next.cell,
+      why: hasMap ? `Slot ${r} was redirected earlier, so the cell it stands for is ${state.mapping.get(r)}, not ${r}.` : `Slot ${r} has never been redirected, so it still stands for cell ${r} itself.`,
+      compare: { left: { label: 'Slot r', value: r }, right: { label: 'Mapped', value: hasMap ? 1 : 0 }, op: hasMap ? '==' : '!=', verdict: hasMap ? 'The mapping has an entry, so it wins.' : 'No entry, so the slot is the cell.' },
+      message: `cell ← ${source}, giving cell ${next.cell}.` })
     const last = state.mapping.has(next.total) ? state.mapping.get(next.total) : next.total
     state = next
-    push({ phase: 'swap', activeLine: 6, op, r, cell: next.cell, message: `mapping[${r}] ← ${last}, the entry from the last slot.` })
+    push({ phase: 'swap', activeLine: 6, op, r, cell: next.cell,
+      why: `Slot ${r} is now taken by the last unflipped entry, ${last}. Next time slot ${r} is drawn, it will point there, so no cell is skipped or repeated.`,
+      message: `mapping[${r}] ← ${last}, the entry from the last slot.` })
     flipped = [...flipped, next.cell]
     returned.push([row, col])
-    push({ phase: 'return', activeLine: 7, op, r, cell: next.cell, message: `Return [${row}, ${col}] (cell ${next.cell}).` })
+    push({ phase: 'return', activeLine: 7, op, r, cell: next.cell, why: `Cell ${next.cell} is converted to row ${row} and column ${col} and returned. It is never returned again until a reset.`,
+      message: `Return [${row}, ${col}] (cell ${next.cell}).` })
   })
 
-  push({ phase: 'done', activeLine: 7, message: `Done. ${returned.length} flip${returned.length === 1 ? '' : 's'} returned.` })
+  push({ phase: 'done', activeLine: 7, why: `The loop stops here because every requested draw has been replayed. The ${returned.length} returned cell${returned.length === 1 ? '' : 's'} are all distinct.`,
+    message: `Done. ${returned.length} flip${returned.length === 1 ? '' : 's'} returned.` })
   return { input: { m, n, draws }, result: returned, frames }
 }
 
