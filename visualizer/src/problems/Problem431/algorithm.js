@@ -49,10 +49,12 @@ export function buildTrace(parsed) {
   const binaryNodes = []
   const binaryLinks = []
   const path = []
-  const snap = (phase, activeLine, message, current) => frames.push({
+  const snap = (phase, activeLine, message, current, why = '', compare = null) => frames.push({
     phase,
     activeLine,
     message,
+    why,
+    compare,
     current,
     path: [...path],
     binaryNodes: [...binaryNodes],
@@ -62,35 +64,49 @@ export function buildTrace(parsed) {
   // Returns the binary node value for this N-ary node (the value is unique, so it is also the id).
   function encode(node) {
     path.push(node.val)
-    snap('descend', 2, `encode(${node.val}): the node is not empty, so continue.`, node.val)
+    snap('descend', 2, `encode(${node.val}): the node is not empty, so continue.`, node.val,
+      `We encode each N-ary node and repeat for its children. The recursion stops at leaves, then each call returns its binary node. Node ${node.val} is not empty, so it is encoded.`)
     binaryNodes.push(node.val)
-    snap('descend', 3, `Create binary node ${node.val} for N-ary node ${node.val}.`, node.val)
+    snap('descend', 3, `Create binary node ${node.val} for N-ary node ${node.val}.`, node.val,
+      `The binary node keeps the same value. Its links are filled in next, from the children.`)
     if (node.children.length === 0) {
-      snap('descend', 4, `${node.val} has no children, so there are no links to make.`, node.val)
+      snap('descend', 4, `${node.val} has no children, so there are no links to make.`, node.val,
+        `With no children, the left link stays empty, and this call moves to its return.`,
+        { left: { label: 'Children', value: 0 }, right: { label: 'Needed', value: 1 }, op: '<', verdict: 'No children, so no links are made.' })
     } else {
-      snap('descend', 4, `${node.val} has ${node.children.length} children.`, node.val)
+      snap('descend', 4, `${node.val} has ${node.children.length} children.`, node.val,
+        `Node ${node.val} has children, so its first child becomes the binary left child and the rest chain as right links.`,
+        { left: { label: 'Children', value: node.children.length }, right: { label: 'Needed', value: 1 }, op: '>=', verdict: 'At least one child, so links follow.' })
       const first = encode(node.children[0])
       binaryLinks.push({ from: node.val, to: first, side: 'left' })
-      snap('link-left', 5, `Left link: ${node.val} → ${first}, the first child's binary node.`, node.val)
+      snap('link-left', 5, `Left link: ${node.val} → ${first}, the first child's binary node.`, node.val,
+        `The first child is the only child that hangs directly under the node in the binary tree, so the left link points to it.`)
       let sibling = first
-      snap('link-left', 6, `sibling ← ${sibling}, the binary left child.`, node.val)
+      snap('link-left', 6, `sibling ← ${sibling}, the binary left child.`, node.val,
+        `The sibling pointer starts at the first child, so the next child can be attached to its right.`)
       for (const child of node.children.slice(1)) {
-        snap('link-right', 7, `Next child ${child.val} of ${node.val}.`, node.val)
+        snap('link-right', 7, `Next child ${child.val} of ${node.val}.`, node.val,
+          `Child ${child.val} is a later sibling, so it hangs off the right link of the previous sibling ${sibling}.`)
         const encoded = encode(child)
         binaryLinks.push({ from: sibling, to: encoded, side: 'right' })
-        snap('link-right', 8, `Right link: ${sibling} → ${encoded}, chaining the next sibling.`, node.val)
+        snap('link-right', 8, `Right link: ${sibling} → ${encoded}, chaining the next sibling.`, node.val,
+          `Sibling ${encoded} becomes the right link of ${sibling}, which keeps the children in their original order.`)
         sibling = encoded
-        snap('link-right', 9, `sibling ← ${sibling}.`, node.val)
+        snap('link-right', 9, `sibling ← ${sibling}.`, node.val,
+          `The loop moves on: the newest sibling becomes the anchor for the next child.`)
       }
     }
     path.pop()
-    snap('return', 10, `encode(${node.val}) returns binary node ${node.val}.`, node.val)
+    snap('return', 10, `encode(${node.val}) returns binary node ${node.val}.`, node.val,
+      `Backtrack: all children of ${node.val} are linked, so this call returns to its parent. The parent's right link or left link now points here.`)
     return node.val
   }
 
-  snap('start', 1, root ? `Start encode with root ${root.val}.` : 'Start encode with an empty tree.', null)
+  snap('start', 1, root ? `Start encode with root ${root.val}.` : 'Start encode with an empty tree.', null,
+    'We encode the tree one node at a time: a node keeps its value, its first child goes on the left, and its later siblings chain on the right. Each call returns after its children are done.')
   if (!root) {
-    snap('return', 2, 'Empty tree: return None.', null)
+    snap('return', 2, 'Empty tree: return None.', null,
+      'The loop stops here because there is no node to encode. The empty tree returns None.')
     return { input: parsed, result: { root: null, links: [] }, frames }
   }
   const rootVal = encode(root)
