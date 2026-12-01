@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
@@ -8,6 +8,7 @@ const definition = {
   url: 'https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/',
   complexity: 'O(n) time and O(n) space for n leaves. The visualization caps n at 30.',
   question: "Build a binary tree from leaf values in order so that the sum of non-leaf products is as small as possible.",
+  intuition: "We scan the leaves and repeat the same check: a smaller middle leaf is joined with its cheaper neighbour, until no such leaf is left.",
   approaches: [
     { name: "Monotonic stack greedy", intuition: "Repeatedly join the smaller leaf with its smaller neighbour, using a stack of decreasing values.", time: "O(n)", space: "O(n)" },
   ],
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function MinimumCostTreeFromLeaves() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const s = step.snapshot
       return <div style={{ display: 'grid', gap: 12 }}>
