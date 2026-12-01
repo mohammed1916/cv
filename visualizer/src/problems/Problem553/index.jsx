@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/optimal-division.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: example.array })),
   complexity: 'Time is O(n) to build the string. Space is O(n) for the output.',
   question: 'Given positive integers, insert division and parentheses between them to make the largest quotient, and return one expression that achieves it.',
+  intuition: 'We keep the first number on top and repeat the chain of later numbers in the denominator until the list runs out.',
   approaches: [
     { name: 'Fixed bracketing a / (b / c / ... / z)', intuition: 'Dividing by a quotient is largest when that quotient is as small as possible. Putting every later number after the first division in one denominator chain does that.', time: 'O(n)', space: 'O(n)' },
   ],
 }
 
 function OptimalDivisionVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <OptimalDivisionScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <OptimalDivisionScene run={run} step={step} />} />
 }
 
 export default withProblemStory(OptimalDivisionVisualizer, storyGuide);
