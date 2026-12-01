@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, runsOf, code, python } from './algorithm'
@@ -10,6 +10,7 @@ const definition = {
     { id: 'compare', label: 'Compare runs', description: 'Check one pair of runs.' },
     { id: 'accept', label: 'Stretchy', description: 'Every run pair is compatible.' },
     { id: 'reject', label: 'Not stretchy', description: 'A mismatch rules the word out.' },
+    { id: 'stop', label: 'Stop early', description: 'A mismatched run ends the check for this word.' },
     { id: 'done', label: 'Complete', description: 'Return the stretchy count.' },
   ],
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Object {s, words} (JSON)',
@@ -30,7 +31,7 @@ const definition = {
   ],
 }
 export default function ExpressiveWords() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const S = runsOf(run.input.s)
     return <>
       <IndexedSequence label="Target runs" length={S.length} active={step.run} valueAt={i => `${S[i][0]}x${S[i][1]}`} />
