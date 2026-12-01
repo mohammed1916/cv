@@ -40,23 +40,35 @@ export function buildTrace({ root, to_delete }) {
   }
   mark(display)
   const forest = []
-  const frames = [{ phase: 'start', activeLine: L('set the forest to empty'), pythonLine: P('forest = []'), active: null, roots: [], deleted, message: `Delete the values ${to_delete.join(', ') || 'none'}. Each node that survives below a deleted parent starts a new tree.` }]
+  const frames = [{ phase: 'start', activeLine: L('set the forest to empty'), pythonLine: P('forest = []'), active: null, roots: [], deleted, compare: null,
+    why: `We walk the tree and repeat one step for each node until every node is visited. A node that survives below a deleted parent starts a new tree. The forest is empty and nothing has been checked yet; the deleted values are ${to_delete.join(', ') || 'none'}.`,
+    message: `Delete the values ${to_delete.join(', ') || 'none'}. Each node that survives below a deleted parent starts a new tree.` }]
   const walk = (node, parentDeleted) => {
     if (!node) return null
     const gone = doomed.has(node.value)
     if (!gone && parentDeleted) {
       forest.push(node)
-      frames.push({ phase: 'root', activeLine: L('add the node to the forest as a new tree'), pythonLine: P('forest.append(current)'), active: node.id, roots: forest.map(n => n.id), deleted, message: `Node ${node.value} starts a new tree.` })
+      frames.push({ phase: 'root', activeLine: L('add the node to the forest as a new tree'), pythonLine: P('forest.append(current)'), active: node.id, roots: forest.map(n => n.id), deleted, compare: null,
+        why: `Node ${node.value} is not deleted, and its parent was deleted. Its parent can no longer hold it, so it becomes the root of a new tree in the forest.`,
+        message: `Node ${node.value} starts a new tree.` })
     } else {
-      frames.push({ phase: 'visit', activeLine: L('set gone to whether'), pythonLine: P('gone = current.val in doomed'), active: node.id, roots: forest.map(n => n.id), deleted, message: gone ? `Node ${node.value} is deleted.` : `Node ${node.value} stays in its tree.` })
+      frames.push({ phase: 'visit', activeLine: L('set gone to whether'), pythonLine: P('gone = current.val in doomed'), active: node.id, roots: forest.map(n => n.id), deleted,
+        compare: { left: { label: 'Node value', value: node.value }, right: { label: 'Matching deleted value', value: gone ? node.value : 'none' }, op: gone ? '=' : '≠', verdict: gone ? 'It matches a deleted value, so this node is removed.' : 'No deleted value matches, so this node stays in its tree.' },
+        why: gone ? `Node ${node.value} is in the delete list, so it is removed. Its children are then walked as new roots if they survive.` : `Node ${node.value} is not in the delete list, so it stays in whatever tree it belongs to.`,
+        message: gone ? `Node ${node.value} is deleted.` : `Node ${node.value} stays in its tree.` })
     }
     node.left = walk(node.left, gone)
     node.right = walk(node.right, gone)
+    if (gone) frames.push({ phase: 'backtrack', activeLine: L('if gone then return nothing'), pythonLine: P('return None if gone else current'), active: node.id, roots: forest.map(n => n.id), deleted, compare: null,
+      why: `The subtree under deleted node ${node.value} is finished. The walk returns nothing for this node, so its parent drops the link and the walk climbs back up.`,
+      message: `Node ${node.value} returns nothing to its parent.` })
     return gone ? null : node
   }
   walk(work, true)
   const result = forest.map(serialize)
-  frames.push({ phase: 'done', activeLine: L('return the forest'), pythonLine: P('return [serialize(tree) for tree in forest]'), active: null, roots: forest.map(n => n.id), deleted, message: `${result.length} trees remain.` })
+  frames.push({ phase: 'done', activeLine: L('return the forest'), pythonLine: P('return [serialize(tree) for tree in forest]'), active: null, roots: forest.map(n => n.id), deleted, compare: null,
+    why: `The loop stops here because every node has been visited. The ${result.length} saved root${result.length === 1 ? '' : 's'} are the trees that remain.`,
+    message: `${result.length} trees remain.` })
   return { input: { root, to_delete }, display, result, frames }
 }
 

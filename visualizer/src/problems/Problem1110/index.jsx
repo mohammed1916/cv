@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -6,6 +6,7 @@ const definition = {
   phases: [
     { id: 'start', label: 'Start', description: 'Begin with an empty forest and the root.' },
     { id: 'visit', label: 'Walk node', description: 'Decide whether this node is deleted and pass that on to its children.' },
+    { id: 'backtrack', label: 'Backtrack', description: 'A deleted node returns nothing, so its parent drops the link and the walk climbs back up.' },
     { id: 'root', label: 'New tree', description: 'A kept node whose parent was deleted becomes the root of a new tree.' },
     { id: 'done', label: 'Forest', description: 'Report the roots of the remaining trees.' },
   ],
@@ -13,6 +14,7 @@ const definition = {
   inputLabel: 'Object with root (level-order array of distinct values 1 to 15) and to_delete (up to 6 distinct values) (JSON)',
   url: 'https://leetcode.com/problems/delete-nodes-and-return-forest/',
   complexity: 'O(n) time for n nodes, plus O(d) for the delete set. The visualization caps the tree at 15 entries.',
+  intuition: 'We walk the tree and repeat one step for each node until every node is visited; each surviving node below a deleted parent starts a new tree.',
   question: "Delete the nodes with the given values from a tree and return the remaining trees as a forest.",
   approaches: [
     { name: "DFS with new roots", intuition: "Walk down; when a node is deleted, each of its surviving children becomes a new root.", time: "O(n)", space: "O(h + n)" },
@@ -28,7 +30,7 @@ const definition = {
 }
 
 export default function DeleteNodesReturnForest() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     step.deleted.forEach(id => { roles[id] = 'pruned' })
     step.roots.forEach(id => { roles[id] = 'match' })
