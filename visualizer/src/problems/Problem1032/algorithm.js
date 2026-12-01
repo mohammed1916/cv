@@ -39,12 +39,12 @@ export function buildTrace({ words, letters }) {
     }
     node.end = true
     stored.push(reversed)
-    frames.push({ phase: 'build', activeLine: CL('node[ch] ??= {}'), pythonLine: PY('node = node.setdefault'), message: `Store "${word}" as "${reversed}" in the reversed trie. Reading the stored form from its start follows the word's last letter first.`, snapshot: snap() })
+    frames.push({ phase: 'build', activeLine: CL('node[ch] ??= {}'), pythonLine: PY('node = node.setdefault'), why: (word === words[0] ? 'We do this step and repeat it for each stored word, then for each streamed letter, until the stream ends. ' : '') + `"${word}" is stored reversed as "${reversed}". Walking from the newest letter then reads its last letter first, and the final node is marked as the end of a word. No comparison is needed here, only a check for each child.`, compare: null, message: `Store "${word}" as "${reversed}" in the reversed trie. Reading the stored form from its start follows the word's last letter first.`, snapshot: snap() })
   }
 
   for (const letter of letters) {
     history += letter
-    frames.push({ phase: 'read', activeLine: CL('history.push(letter)'), pythonLine: PY('history.append(letter)'), message: `Stream letter "${letter}". The history is now "${history}".`, snapshot: snap({ letter }) })
+    frames.push({ phase: 'read', activeLine: CL('history.push(letter)'), pythonLine: PY('history.append(letter)'), why: `Letter "${letter}" joins the history, which is now "${history}". The walk will start from this newest letter and read backwards.`, compare: null, message: `Stream letter "${letter}". The history is now "${history}".`, snapshot: snap({ letter }) })
     let node = root
     let walk = ''
     let hit = false
@@ -52,22 +52,22 @@ export function buildTrace({ words, letters }) {
       const ch = history[k]
       const child = node[ch]
       if (!child) {
-        frames.push({ phase: 'walk', activeLine: CL('if (!node) break'), pythonLine: PY('if node is None'), message: `No edge for "${ch}" from "${walk}". Stop walking.`, snapshot: snap({ letter, walk, hit: null }) })
+        frames.push({ phase: 'walk', activeLine: CL('if (!node) break'), pythonLine: PY('if node is None'), why: `The loop stops here because there is no child for "${ch}" after "${walk}". No stored word continues this way, so the walk breaks out and no word ends at this letter.`, compare: null, message: `No edge for "${ch}" from "${walk}". Stop walking.`, snapshot: snap({ letter, walk, hit: null }) })
         break
       }
       node = child
       walk += ch
       if (node.end) {
         hit = true
-        frames.push({ phase: 'walk', activeLine: CL('if (node.end) {'), pythonLine: PY('if "#" in node'), message: `"${walk}" reaches the end of a stored word, so the stream ends with a dictionary word.`, snapshot: snap({ letter, walk, hit: true }) })
+        frames.push({ phase: 'walk', activeLine: CL('if (node.end) {'), pythonLine: PY('if "#" in node'), why: `The loop stops here because "${walk}" is the end of a stored word. A word ends at the newest letter, so the answer is true and the walk breaks out.`, compare: null, message: `"${walk}" reaches the end of a stored word, so the stream ends with a dictionary word.`, snapshot: snap({ letter, walk, hit: true }) })
         break
       }
-      frames.push({ phase: 'walk', activeLine: CL('if (node.end) {'), pythonLine: PY('if "#" in node'), message: `Follow "${ch}" to reach "${walk}". No word ends here yet, so keep walking.`, snapshot: snap({ letter, walk, hit: null }) })
+      frames.push({ phase: 'walk', activeLine: CL('if (node.end) {'), pythonLine: PY('if "#" in node'), why: `Follow "${ch}" to reach "${walk}". No stored word ends here, so the loop continues and reads the next older letter of the history.`, compare: null, message: `Follow "${ch}" to reach "${walk}". No word ends here yet, so keep walking.`, snapshot: snap({ letter, walk, hit: null }) })
     }
     answers.push(hit)
-    frames.push({ phase: 'answer', activeLine: CL('answers.push(hit)'), pythonLine: PY('answers.append(hit)'), message: hit ? 'Answer true for this letter.' : 'Answer false for this letter.', snapshot: snap({ letter, walk, hit }) })
+    frames.push({ phase: 'answer', activeLine: CL('answers.push(hit)'), pythonLine: PY('answers.append(hit)'), why: `The answer for "${letter}" is ${hit}. ${hit ? 'The walk stopped on a stored word.' : 'The walk ended without finding a stored word.'}`, compare: null, message: hit ? 'Answer true for this letter.' : 'Answer false for this letter.', snapshot: snap({ letter, walk, hit }) })
   }
-  frames.push({ phase: 'answer', activeLine: CL('return answers'), pythonLine: PY('return answers'), message: `All ${letters.length} answers are ready.`, snapshot: snap() })
+  frames.push({ phase: 'answer', activeLine: CL('return answers'), pythonLine: PY('return answers'), why: `The loop stops here because every streamed letter has an answer. There are ${letters.length} answers, in stream order.`, compare: null, message: `All ${letters.length} answers are ready.`, snapshot: snap() })
   return { input: { words, letters }, result: answers, frames }
 }
 
