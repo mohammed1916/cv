@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import TableView from './TableView'
 import { buildTrace, parseInput, code, sql, python, phases, inputLabel, complexity, examples } from './algorithm'
 import { meta } from './meta'
 
 const definition = {
   question: "Compute the average number of sessions per user over a 30-day window.",
+  intuition: "We check each activity row and repeat until every row is read, then divide distinct sessions by distinct users.",
   approaches: [
     { name: "Join and group in SQL", intuition: "Count distinct sessions per user in the window, then divide by the number of active users.", time: "O(n)", space: "O(n)" },
   ],
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function KnowledgeDerivedTableProblem() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <TableView run={run} step={step} />}
     renderReasoning={() => <>
       <p>{meta.description}</p>
