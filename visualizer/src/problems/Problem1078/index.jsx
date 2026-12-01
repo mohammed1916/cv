@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
 const definition = {
   question: "Given a text and a two-word phrase, return every word that follows the phrase in the text.",
+  intuition: "We check each window of three words and repeat until the last full window, collecting the word after each match of the phrase.",
   approaches: [
     { name: "Scan consecutive triples", intuition: "Look at each triple of consecutive words and collect the third word when the first two match the phrase.", time: "O(n)", space: "O(n)" },
   ],
@@ -13,7 +14,7 @@ const definition = {
 }
 
 export default function FollowingWords() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { words, index, window: current, collected, first, second } = step.state
     const pointers = index === null ? {} : { l: index, r: index + 2 }
     const marks = {}

@@ -39,25 +39,26 @@ export function parseInput(text) {
 export function buildTrace({ words, first, second }) {
   const frames = []
   const collected = []
-  const push = (phase, key, message, extra = {}, pyKey = key) => frames.push({
+  const push = (phase, key, message, extra = {}, pyKey = key, narration = {}) => frames.push({
     phase,
     activeLine: codeLine(key),
     pythonLine: pythonLine(pyKey),
     message,
+    ...narration,
     state: { words, first, second, index: null, window: [], collected: [...collected], ...extra },
   })
 
-  push('start', 'const collected = []', 'Start with an empty result and the full word list.', {}, 'collected = []')
+  push('start', 'const collected = []', 'Start with an empty result and the full word list.', {}, 'collected = []', { why: 'Nothing has been checked yet, so the result starts empty and the full word list is ready. Each window of three words is checked in turn.' })
   for (let i = 0; i + 2 < words.length; i++) {
     const window = words.slice(i, i + 3)
     const matched = window[0] === first && window[1] === second
-    push('scan', 'if (words[i] === first', `Window ${i}: "${window.join(' ')}". ${matched ? 'The phrase matches.' : 'The phrase does not match.'}`, { index: i, window }, 'if words[i] == first')
+    push('scan', 'if (words[i] === first', `Window ${i}: "${window.join(' ')}". ${matched ? 'The phrase matches.' : 'The phrase does not match.'}`, { index: i, window }, 'if words[i] == first', { why: `We repeat this check for each window of three words. Window ${i} starts with "${window[0]}" and "${window[1]}", and ${matched ? `both match the phrase, so "${window[2]}" is recorded next.` : 'the phrase does not match, so nothing is recorded and the window slides on.'}`, compare: { left: { label: 'Word at window start', value: window[0] }, right: { label: 'First word of phrase', value: first }, op: window[0] === first ? '==' : '!=', verdict: matched ? 'Both words match, so the phrase is found.' : (window[0] === first ? 'The first word matches, but the second does not.' : 'The first word differs, so this window is skipped.') } })
     if (matched) {
       collected.push(window[2])
-      push('collect', 'collected.push', `Record "${window[2]}", the word after the matched phrase.`, { index: i, window }, 'collected.append')
+      push('collect', 'collected.push', `Record "${window[2]}", the word after the matched phrase.`, { index: i, window }, 'collected.append', { why: `The phrase matched, so the word after it, "${window[2]}", joins the result. Results keep text order, so it is appended at the end.` })
     }
   }
-  push('done', 'return collected', collected.length ? `Result: ${collected.join(', ')}.` : 'No phrase match, so the result is empty.')
+  push('done', 'return collected', collected.length ? `Result: ${collected.join(', ')}.` : 'No phrase match, so the result is empty.', {}, 'return collected', { why: `The loop stops here because the last full window of three words has been checked. The result holds ${collected.length} word${collected.length === 1 ? '' : 's'}, in the order they appeared.` })
   return { input: { words, first, second }, result: [...collected], frames }
 }
 
