@@ -37,36 +37,44 @@ export function buildTrace(input) {
   let ch = null
   let count = 0
   let runStart = 0
-  const push = (phase, activeLine, message) => frames.push({
-    phase, activeLine, message, chars: [...chars], read, write, ch, count, runStart,
+  const push = (phase, activeLine, message, why, compare = null) => frames.push({
+    phase, activeLine, message, why, compare, chars: [...chars], read, write, ch, count, runStart,
   })
 
-  push('init', 2, `Start: write = 0, read = 0 over ${n} entries.`)
+  push('init', 2, `Start: write = 0, read = 0 over ${n} entries.`,
+    `We do this step and repeat it run by run until read reaches the end of the array. Each run is squashed into one character plus its count, written at the write pointer, which never passes the read pointer. Here both pointers start at 0.`)
   while (read < n) {
     runStart = read
     ch = chars[read]
     count = 0
-    push('start_group', 4, `Run starts at index ${read} with '${ch}'.`)
+    push('start_group', 4, `Run starts at index ${read} with '${ch}'.`,
+      `Read is at index ${read} and holds '${ch}'. This starts a new run, so the count restarts at 0.`)
     while (read < n && chars[read] === ch) {
       read += 1
       count += 1
-      push('count_chars', 7, `Run of '${ch}' has length ${count} so far.`)
+      push('count_chars', 7, `Run of '${ch}' has length ${count} so far.`,
+        `The character at read is '${ch}', the same as the run, so the run grows to ${count}. Read moves on to index ${read}.`)
     }
     chars[write] = ch
     write += 1
-    push('write_char', 8, `Write '${ch}' at index ${write - 1}.`)
+    push('write_char', 8, `Write '${ch}' at index ${write - 1}.`,
+      `The run ended because it hit ${read >= n ? 'the end of the array' : 'a different character'}. Write the run character '${ch}' at index ${write - 1}, then move write forward.`)
     if (count > 1) {
       for (const digit of String(count)) {
         chars[write] = digit
         write += 1
-        push('write_count', 10, `Write digit '${digit}' of the count ${count}.`)
+        push('write_count', 10, `Write digit '${digit}' of the count ${count}.`,
+          `The run is longer than one, so its count must be stored. Write digit '${digit}' of ${count} at index ${write - 1}.`)
       }
     } else {
-      push('write_count', 9, `Run of length 1: no count is written.`)
+      push('write_count', 9, `Run of length 1: no count is written.`,
+        `The run has length 1, so the single character is enough. No count digits are written, and write stays where it is.`,
+        { left: { label: 'Run length', value: count }, right: { label: 'One', value: 1 }, op: '=', verdict: 'Length one: skip the count.' })
     }
     ch = null
   }
-  push('done', 11, `Done: compressed length ${write}.`)
+  push('done', 11, `Done: compressed length ${write}.`,
+    `The loop stops here because read has reached the end of the array at ${n}. Every run has been written, so the compressed length is ${write}.`)
   return { input, result: write, output: chars.slice(0, write), frames }
 }
 
