@@ -24,24 +24,31 @@ export function buildTrace({ words, secret, allowed }) {
   let cand = [...words]
   const frames = []
   const push = (phase, activeLine, pythonLine, message, extra = {}) => frames.push({ phase, activeLine, pythonLine, message, cand: [...cand], guesses: extra.guesses ?? 0, guess: null, ...extra })
-  push('start', 2, 5, `${words.length} candidate words; the hidden secret is one of them. We may ask the master at most ${allowed} times.`)
+  push('start', 2, 5, `${words.length} candidate words; the hidden secret is one of them. We may ask the master at most ${allowed} times.`, { why: 'We repeat one round while candidates remain and guesses are left: pick a good guess, ask the master, and keep only the words that agree with the answer. Every word starts as a candidate.', compare: null })
   let guesses = 0, solved = false
   while (cand.length && guesses < allowed) {
     let guess = cand[0], best = Infinity, worst = []
     for (const w of cand) { const wb = worstBucket(w, cand); if (wb < best) { best = wb; guess = w } worst.push(wb) }
     guesses++
-    push('choose', 7, 16, `Minimax choice: for each candidate, count how many candidates share each match score with it; "${guess}" has the smallest largest-bucket (${best}), so it splits the list most evenly.`, { guesses, guess, worst })
+    push('choose', 7, 16, `Minimax choice: for each candidate, count how many candidates share each match score with it; "${guess}" has the smallest largest-bucket (${best}), so it splits the list most evenly.`, { guesses, guess, worst,
+      why: `Round ${guesses}: "${guess}" has the smallest worst bucket (${best}). Its biggest group of remaining words is the smallest possible, so the master's reply shrinks the list the most in the worst case.`, compare: null })
     const m = matchCount(guess, secret)
     if (m === guess.length) {
       solved = true
-      push('ask', 10, 20, `Master says ${m} of ${guess.length} letters match: "${guess}" is the secret. Solved in ${guesses} guess${guesses === 1 ? '' : 'es'}.`, { guesses, guess, m })
+      push('ask', 10, 20, `Master says ${m} of ${guess.length} letters match: "${guess}" is the secret. Solved in ${guesses} guess${guesses === 1 ? '' : 'es'}.`, { guesses, guess, m,
+        why: `The loop stops here because the reply ${m} equals the word length ${guess.length}: every letter matches, so "${guess}" is the secret.`,
+        compare: { left: { label: 'Matches', value: m }, right: { label: 'Word length', value: guess.length }, op: '=', verdict: 'Solved: stop the loop.' } })
       break
     }
     const before = cand.length
     cand = cand.filter(w => matchCount(w, guess) === m)
-    push('ask', 11, 21, `Master says ${m} of ${guess.length} match. Keep only words with exactly ${m} matches against "${guess}": ${before} candidates become ${cand.length}.`, { guesses, guess, m, removed: before - cand.length, kept: [...cand] })
+    push('ask', 11, 21, `Master says ${m} of ${guess.length} match. Keep only words with exactly ${m} matches against "${guess}": ${before} candidates become ${cand.length}.`, { guesses, guess, m, removed: before - cand.length, kept: [...cand],
+      why: `The reply ${m} means the secret shares exactly ${m} letters with "${guess}". Any word with a different match count cannot be the secret, so ${before - cand.length} word${before - cand.length === 1 ? '' : 's'} are removed.`,
+      compare: { left: { label: 'Candidates before', value: before }, right: { label: 'Candidates kept', value: cand.length }, op: '>', verdict: 'Filtered by the reply.' } })
   }
-  push('done', 12, solved ? 20 : 22, solved ? `Secret "${secret}" found with ${guesses} of ${allowed} allowed guesses.` : `Out of guesses or candidates after ${guesses} guesses: the secret was not identified.`, { guesses })
+  push('done', 12, solved ? 20 : 22, solved ? `Secret "${secret}" found with ${guesses} of ${allowed} allowed guesses.` : `Out of guesses or candidates after ${guesses} guesses: the secret was not identified.`, { guesses,
+    why: solved ? 'The loop stopped at the solved round, so we report the secret found within the budget.' : 'The loop stops here because either no candidates remain or the guess budget is used up. The secret was not identified within the limit.',
+    compare: { left: { label: 'Guesses used', value: guesses }, right: { label: 'Allowed', value: allowed }, op: solved ? '<=' : '=', verdict: solved ? 'Found in time.' : 'Out of guesses or candidates.' } })
   return { input: { words, secret, allowed }, result: solved, frames }
 }
 export const code = `function findSecretWord(words, secret, allowedGuesses)

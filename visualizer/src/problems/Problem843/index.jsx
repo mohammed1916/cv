@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace"
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, matchCount } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/guess-the-word/',
   complexity: 'Each round costs O(W^2 * L) to score all candidates and the candidate list shrinks every round. Reduced version: the hidden master is simulated by supplying the secret in the input.',
   question: "Find a secret word from a list using a guess oracle that reports how many letters match, within a limited number of guesses.",
+  intuition: "We pick the guess that splits the candidates most evenly, ask the master, and repeat with the matching words until the secret is found or guesses run out.",
   approaches: [
     { name: "Minimise the worst bucket", intuition: "Guess the candidate whose worst-case group of remaining words is smallest, then keep only words that match the reply.", time: "O(w^2 * L) for w words", space: "O(w)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
   ],
 }
 export default function GuessTheWord() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Candidate words" length={step.cand.length} active={step.guess ? step.cand.indexOf(step.guess) : -1} valueAt={i => step.cand[i]}
       roleAt={i => (step.guess && step.m !== undefined && step.cand[i] !== step.guess ? `${matchCount(step.cand[i], step.guess)} match` : '')} />
     {step.worst && <IndexedSequence label="Largest bucket per candidate (smaller is better)" length={step.worst.length} active={step.cand.indexOf(step.guess)} valueAt={i => step.worst[i]} />}
