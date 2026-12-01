@@ -44,36 +44,48 @@ export function buildTrace({ nums, k }) {
   const snapshot = () => [...seen.entries()]
   let total = 0
   frames.push({ phase: 'init', activeLine: 2, i: -1, total: 0, key: null, first: null, length: null, seen: snapshot(),
-    result: null, message: `Start with remainder 0 at index -1 (k = ${k}).` })
+    result: null, message: `Start with remainder 0 at index -1 (k = ${k}).`,
+    why: 'We do this step and repeat it for each number until a remainder repeats with a gap of at least 2 or the numbers run out. The empty prefix, sum 0 at index -1, is recorded first so a subarray starting at index 0 can also be found.' })
   frames.push({ phase: 'init', activeLine: 3, i: -1, total: 0, key: null, first: null, length: null, seen: snapshot(),
-    result: null, message: 'Running total starts at 0.' })
+    result: null, message: 'Running total starts at 0.',
+    why: 'The running total is the sum of every number read so far. Nothing has been read yet, so it starts at 0.' })
 
   for (let i = 0; i < nums.length; i++) {
     total += nums[i]
     frames.push({ phase: 'scan', activeLine: 5, i, total, key: null, first: null, length: null, seen: snapshot(),
-      result: null, message: `Index ${i}: add ${nums[i]}, running total ${total}.` })
+      result: null, message: `Index ${i}: add ${nums[i]}, running total ${total}.`,
+      why: `Index ${i} adds ${nums[i]} to the running total, giving ${total}. This total is the prefix sum for everything up to index ${i}.` })
     const key = k === 0 ? total : total % k
     frames.push({ phase: 'remainder', activeLine: 6, i, total, key, first: null, length: null, seen: snapshot(),
-      result: null, message: `Key ${key}${k === 0 ? ' (k = 0, so the raw total)' : ` = ${total} mod ${k}`}.` })
+      result: null, message: `Key ${key}${k === 0 ? ' (k = 0, so the raw total)' : ` = ${total} mod ${k}`}.`,
+      why: k === 0
+        ? `k is 0, so the raw total ${total} is the key. A repeated total means the numbers between the two positions add up to 0.`
+        : `The key is ${total} mod ${k} = ${key}. Two prefix sums with the same key differ by a multiple of ${k}.` })
     if (seen.has(key)) {
       const first = seen.get(key)
       const length = i - first
       if (length >= 2) {
         frames.push({ phase: 'found', activeLine: 8, i, total, key, first, length, seen: snapshot(),
-          result: true, message: `Found: key ${key} was seen at index ${first}, so indices ${first + 1} to ${i} form a subarray of length ${length}.` })
+          result: true, message: `Found: key ${key} was seen at index ${first}, so indices ${first + 1} to ${i} form a subarray of length ${length}.`,
+          why: `The loop stops here because key ${key} was seen at index ${first} and the subarray from index ${first + 1} to ${i} has length ${length}, which is at least 2. Its sum is a multiple of ${k === 0 ? 'zero, so it is 0' : k}.`,
+          compare: { left: { label: 'Subarray length', value: length }, right: { label: 'Minimum length', value: 2 }, op: '>=', verdict: 'Long enough, so the answer is true.' } })
         return { input: { nums, k }, result: true, frames }
       }
       frames.push({ phase: 'short', activeLine: 8, i, total, key, first, length, seen: snapshot(),
-        result: null, message: `Key ${key} was seen at index ${first}, but the gap is only ${length}. Keep the earlier index.` })
+        result: null, message: `Key ${key} was seen at index ${first}, but the gap is only ${length}. Keep the earlier index.`,
+        why: `Key ${key} repeats, but the subarray from index ${first + 1} to ${i} has length ${length}. A single number does not count, so the earlier index ${first} stays.`,
+        compare: { left: { label: 'Subarray length', value: length }, right: { label: 'Minimum length', value: 2 }, op: '<', verdict: 'Too short, so keep the earlier index.' } })
     } else {
       seen.set(key, i)
       frames.push({ phase: 'record', activeLine: 9, i, total, key, first: null, length: null, seen: snapshot(),
-        result: null, message: `First time key ${key} appears: record index ${i}.` })
+        result: null, message: `First time key ${key} appears: record index ${i}.`,
+        why: `Key ${key} is new, so index ${i} is stored as its first index. Keeping the first index gives the longest possible subarray for later matches.` })
     }
   }
 
   frames.push({ phase: 'none', activeLine: 10, i: nums.length, total, key: null, first: null, length: null, seen: snapshot(),
-    result: false, message: 'No remainder repeats with a gap of at least 2: no valid subarray.' })
+    result: false, message: 'No remainder repeats with a gap of at least 2: no valid subarray.',
+    why: 'The loop stops here because every number has been read and no remainder repeated with a gap of at least 2, so no valid subarray exists.' })
   return { input: { nums, k }, result: false, frames }
 }
 
