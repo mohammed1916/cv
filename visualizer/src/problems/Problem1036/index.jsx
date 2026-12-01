@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import EscapeALargeMazeScene from './EscapeALargeMazeScene';
@@ -21,6 +21,7 @@ const examples = [
 const definition = {
   ...algorithm,
   number: '1036',
+  intuition: 'We search outward from the start and, if needed, from the goal, and repeat until one search reaches the other or proves its side is walled in.',
   parse: parseInput,
   build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
   inputLabel: 'JSON with blocked, source and target',
@@ -33,7 +34,7 @@ const definition = {
 };
 
 function EscapeALargeMazeVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <EscapeALargeMazeScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <EscapeALargeMazeScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(EscapeALargeMazeVisualizer, storyGuide);

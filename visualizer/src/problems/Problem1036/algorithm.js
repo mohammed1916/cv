@@ -46,11 +46,16 @@ function explore(start, goal, walls, limit, size, role, record) {
   const snap = (cur, status) => ({ role, origin: start, current: cur, seen: seen.size, limit, status, goal, view: viewOf(cur || start) })
   while (head < queue.length) {
     const [r, c] = queue[head++]
-    record?.({ phase: role, activeLine: CL('const [r, c] = queue[head]'), pythonLine: PY('r, c = queue.popleft()'), message: `Expand (${r}, ${c}). ${seen.size} cell${seen.size === 1 ? '' : 's'} seen so far; the limit is ${limit}.`, snapshot: snap([r, c], 'walking') })
+    record?.({ phase: role, activeLine: CL('const [r, c] = queue[head]'), pythonLine: PY('r, c = queue.popleft()'),
+      why: `Take (${r}, ${c}) from the queue and check its four neighbours. ${seen.size} cell${seen.size === 1 ? ' is' : 's are'} known, which is still within the limit of ${limit}, so the search continues.`,
+      compare: { left: { label: 'Cells seen', value: seen.size }, right: { label: 'Limit', value: limit }, op: seen.size > limit ? '>' : '<=', verdict: 'Within the limit, so this search is not decided yet.' },
+      message: `Expand (${r}, ${c}). ${seen.size} cell${seen.size === 1 ? '' : 's'} seen so far; the limit is ${limit}.`, snapshot: snap([r, c], 'walking') })
     for (const [nr, nc] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) {
       if (nr < 0 || nc < 0 || nr >= size || nc >= size || walls.has(key(nr, nc))) continue
       if (nr === goal[0] && nc === goal[1]) {
-        record?.({ phase: role, activeLine: CL('if (nr === goal[0]'), pythonLine: PY('return \'found\''), message: `Reached the goal from (${r}, ${c}). These two cells are connected.`, snapshot: snap([nr, nc], 'found') })
+        record?.({ phase: role, activeLine: CL('if (nr === goal[0]'), pythonLine: PY('return \'found\''),
+          why: `The loop stops here because the search reached the goal from (${r}, ${c}). The start and goal are connected, so the answer is yes.`, compare: null,
+          message: `Reached the goal from (${r}, ${c}). These two cells are connected.`, snapshot: snap([nr, nc], 'found') })
         return 'found'
       }
       const k = key(nr, nc)
@@ -58,12 +63,18 @@ function explore(start, goal, walls, limit, size, role, record) {
       seen.add(k)
       queue.push([nr, nc])
       if (seen.size > limit) {
-        record?.({ phase: role, activeLine: CL('if (seen.size > limit)'), pythonLine: PY('return \'open\''), message: `More than ${limit} cells are reachable, so this start cannot be enclosed by the walls.`, snapshot: snap([nr, nc], 'open') })
+        record?.({ phase: role, activeLine: CL('if (seen.size > limit)'), pythonLine: PY('return \'open\''),
+          why: `The loop stops here because ${seen.size} cells are now reachable, more than the limit of ${limit}. The walls cannot enclose a region that large, so this side escapes.`,
+          compare: { left: { label: 'Cells reached', value: seen.size }, right: { label: 'Limit', value: limit }, op: '>', verdict: 'Too large to be enclosed.' },
+          message: `More than ${limit} cells are reachable, so this start cannot be enclosed by the walls.`, snapshot: snap([nr, nc], 'open') })
         return 'open'
       }
     }
   }
-  record?.({ phase: role, activeLine: CL("return 'closed'"), pythonLine: PY('return \'closed\''), message: `The region has only ${seen.size} cells and no way out. It is enclosed.`, snapshot: snap(null, 'closed') })
+  record?.({ phase: role, activeLine: CL("return 'closed'"), pythonLine: PY('return \'closed\''),
+    why: `The loop stops here because the queue is empty. The region has only ${seen.size} cells and no exit, so it is enclosed by the walls.`,
+    compare: { left: { label: 'Enclosed cells', value: seen.size }, right: { label: 'Limit', value: limit }, op: '<=', verdict: 'Within the limit and closed, so this side is trapped.' },
+    message: `The region has only ${seen.size} cells and no way out. It is enclosed.`, snapshot: snap(null, 'closed') })
   return 'closed'
 }
 
@@ -76,16 +87,23 @@ function solve(input, size, record) {
   const k = blocked.length
   const limit = k * (k - 1) / 2
   if (source[0] === target[0] && source[1] === target[1]) {
-    record?.({ phase: 'decide', activeLine: CL('if (source[0] === target[0]'), pythonLine: PY('if source == target'), message: 'The start and goal are the same cell, so the answer is yes.', snapshot: { role: 'decide', origin: source, goal: target, current: null, seen: 0, limit, status: 'same', result: true } })
+    record?.({ phase: 'decide', activeLine: CL('if (source[0] === target[0]'), pythonLine: PY('if source == target'),
+      why: 'The loop never starts here because the start and goal are the same cell. No walls need to be checked, so the answer is yes at once.', compare: null,
+      message: 'The start and goal are the same cell, so the answer is yes.', snapshot: { role: 'decide', origin: source, goal: target, current: null, seen: 0, limit, status: 'same', result: true } })
     return true
   }
-  record?.({ phase: 'setup', activeLine: CL('const limit'), pythonLine: PY('limit = k'), message: `${k} blocked cell${k === 1 ? '' : 's'} gives a limit of ${limit}: an enclosed region cannot hold more cells than that.`, snapshot: { role: 'setup', origin: source, goal: target, current: null, seen: 0, limit, status: 'setup' } })
+  record?.({ phase: 'setup', activeLine: CL('const limit'), pythonLine: PY('limit = k'),
+    why: `With ${k} wall${k === 1 ? '' : 's'}, an enclosed region can hold at most ${limit} cells. A search that passes that size proves the start is free.`, compare: null,
+    message: `${k} blocked cell${k === 1 ? '' : 's'} gives a limit of ${limit}: an enclosed region cannot hold more cells than that.`, snapshot: { role: 'setup', origin: source, goal: target, current: null, seen: 0, limit, status: 'setup' } })
   const s = explore(source, target, walls, limit, size, 'source', record)
   if (s === 'found') return true
   if (s === 'closed') return false
   const t = explore(target, source, walls, limit, size, 'target', record)
   const result = t !== 'closed'
-  record?.({ phase: 'decide', activeLine: CL('return explore(target'), pythonLine: PY('return t != '), message: result ? 'The goal side escapes the limit too, so both sides reach the open part of the grid.' : 'The goal side is enclosed, so no path exists.', snapshot: { role: 'decide', origin: source, goal: target, current: null, seen: 0, limit, status: result ? 'open' : 'closed', result } })
+  record?.({ phase: 'decide', activeLine: CL('return explore(target'), pythonLine: PY('return t != '),
+    why: result ? 'The loop stops here because the goal side also escaped the limit. Both cells sit in the open part of the grid, so a route exists.' : 'The loop stops here because the goal side is enclosed. The start cannot leave its region, so no route exists.',
+    compare: null,
+    message: result ? 'The goal side escapes the limit too, so both sides reach the open part of the grid.' : 'The goal side is enclosed, so no path exists.', snapshot: { role: 'decide', origin: source, goal: target, current: null, seen: 0, limit, status: result ? 'open' : 'closed', result } })
   return result
 }
 
