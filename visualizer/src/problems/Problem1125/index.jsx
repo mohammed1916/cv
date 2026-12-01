@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { Sequence } from './SeqKit'
@@ -16,6 +16,7 @@ const definition = {
   url: 'https://leetcode.com/problems/smallest-sufficient-team/',
   complexity: 'O(people * 2^skills) time. The visualization caps input at 6 skills and 8 people.',
   question: "Pick the smallest group of people whose skills together cover every required skill.",
+  intuition: "We combine people one at a time and repeat that step until everyone is used, keeping the smallest team for each set of skills covered so far.",
   approaches: [
     { name: "Bitmask DP over skills", intuition: "Represent each person's skills as a mask and track the smallest group for each covered mask.", time: "O(people * 2^skills)", space: "O(2^skills)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function SmallestTeamVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const skills = run.input.req_skills
     const people = run.input.people
     const names = mask => skills.filter((_, i) => mask & (1 << i)).join(', ') || '(none)'
