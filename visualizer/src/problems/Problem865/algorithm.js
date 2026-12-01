@@ -24,10 +24,10 @@ export function buildTrace(tree) {
   const heights = {}
   const done = []
   const f = (phase, activeLine, message, extra = {}) => frames.push({ phase, activeLine, message, current: null, candidate: null, heights: { ...heights }, done: done.slice(), subtree: [], ...extra })
-  f('start', L('walk(node) returns'), 'Each call returns (depth of its subtree, lowest node containing all of that subtree\'s deepest nodes).', { pythonLine: 31 })
+  f('start', L('walk(node) returns'), 'Each call returns (depth of its subtree, lowest node containing all of that subtree\'s deepest nodes).', { pythonLine: 31, why: 'We repeat one recursive walk: each node asks its children for (depth, answer), then combines them. Nothing is combined at the start.' })
   const dfs = node => {
     if (!node) return [0, null]
-    f('enter', L('walk the left child'), `Enter ${node.value}; solve the left child first, then the right.`, { current: node.id, pythonLine: 34 })
+    f('enter', L('walk the left child'), `Enter ${node.value}; solve the left child first, then the right.`, { current: node.id, pythonLine: 34, why: `Enter ${node.value}. Both sides must be solved before comparing depths, so the left child goes first.` })
     const [dl, l] = dfs(node.left)
     const [dr, r] = dfs(node.right)
     let out
@@ -38,12 +38,12 @@ export function buildTrace(tree) {
     heights[node.id] = `h${out[0]}`
     done.push(node.id)
     const line = dl > dr ? L('if left depth is greater') : dr > dl ? L('if right depth is greater') : L('return (left depth + 1, node)')
-    f('combine', line, `Node ${node.value}: ${msg} Return depth ${out[0]}.`, { current: node.id, candidate: out[1].id, pythonLine: dl > dr ? 37 : dr > dl ? 39 : 40 })
+    f('combine', line, `Node ${node.value}: ${msg} Return depth ${out[0]}.`, { current: node.id, candidate: out[1].id, pythonLine: dl > dr ? 37 : dr > dl ? 39 : 40, why: `Compare the two sides: left depth ${dl} with right depth ${dr}. The deeper side holds the deepest nodes, so the answer lies there, or here if they tie.`, compare: { left: { label: 'Left depth', value: dl }, right: { label: 'Right depth', value: dr }, op: dl > dr ? '>' : dr > dl ? '<' : '=', verdict: dl > dr ? 'Left is deeper, so keep the left answer.' : dr > dl ? 'Right is deeper, so keep the right answer.' : 'Tie, so this node is the answer.' } })
     return out
   }
   const [, ans] = dfs(root)
   const sub = nodesOf(ans).map(n => n.id)
-  f('done', L('return the answer node'), `The smallest subtree containing every deepest node is rooted at ${ans.value}.`, { candidate: ans.id, subtree: sub, pythonLine: 42 })
+  f('done', L('return the answer node'), `The smallest subtree containing every deepest node is rooted at ${ans.value}.`, { candidate: ans.id, subtree: sub, pythonLine: 42, why: `The loop stops here because the walk is back at the root. ${ans.value} is the lowest node whose subtree holds every deepest node.` })
   return { input: tree, root, result: ans.value, resultSubtree: levelOrderFromTree(ans), frames }
 }
 
