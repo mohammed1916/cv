@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -33,7 +33,7 @@ const definition = {
 }
 
 export default function ThreeEqualParts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const [a, b, c] = step.starts ?? []
     const role = i => {
       if (step.t < 0 || a === undefined) return run.input[i] ? 'one' : ''
