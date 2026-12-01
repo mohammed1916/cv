@@ -68,12 +68,16 @@ export function buildTrace(input) {
   const { Sales } = input
   const ordered = [...Sales].sort((a, b) => a.sale_id - b.sale_id)
   const frames = []
-  frames.push(frame('load', 'FROM Sales s', 'def ', `Load ${Sales.length} sales records.`, ['sale_id', 'product_id', 'year', 'quantity', 'price'], Sales))
+  frames.push(frame('load', 'FROM Sales s', 'def ', `Load ${Sales.length} sales records.`, ['sale_id', 'product_id', 'year', 'quantity', 'price'], Sales, {
+    why: `We do this step and repeat it until every sale row is checked. The table has ${Sales.length} sales rows, and the query needs all of them before it can compare years.`,
+  }))
 
   const first = new Map()
   for (const sale of ordered) first.set(sale.product_id, Math.min(first.get(sale.product_id) ?? Infinity, sale.year))
   const firstRows = [...first].map(([product_id, first_year]) => ({ product_id, first_year }))
-  frames.push(frame('earliest', 'MIN(year)', 'first =', 'Find the earliest sale year of each product.', ['product_id', 'first_year'], firstRows))
+  frames.push(frame('earliest', 'MIN(year)', 'first =', 'Find the earliest sale year of each product.', ['product_id', 'first_year'], firstRows, {
+    why: `Each product's first year is the smallest year among its sales. Scanning the sales in sale order gives ${firstRows.length} product${firstRows.length === 1 ? '' : 's'} with a first year, and a sale is kept only when its year equals that value.`,
+  }))
 
   const checked = []
   const result = []
@@ -81,8 +85,14 @@ export function buildTrace(input) {
     const keep = sale.year === first.get(sale.product_id)
     checked.push({ sale_id: sale.sale_id, product_id: sale.product_id, year: sale.year, first_year: first.get(sale.product_id), kept: keep ? 'yes' : 'no' })
     if (keep) result.push({ product_id: sale.product_id, first_year: sale.year, quantity: sale.quantity, price: sale.price })
-    frames.push(frame('filter', 'WHERE s.year', 'kept =', `Sale ${sale.sale_id} is ${keep ? 'in' : 'after'} its product's first year.`, ['sale_id', 'product_id', 'year', 'first_year', 'kept'], checked))
+    const firstYear = first.get(sale.product_id)
+    frames.push(frame('filter', 'WHERE s.year', 'kept =', `Sale ${sale.sale_id} is ${keep ? 'in' : 'after'} its product's first year.`, ['sale_id', 'product_id', 'year', 'first_year', 'kept'], checked, {
+      why: `The loop checks sale ${sale.sale_id} for product ${sale.product_id}. Its year ${sale.year} ${keep ? 'equals' : 'is later than'} the product's first year ${firstYear}, so the row is ${keep ? 'kept' : 'dropped'}.`,
+      compare: { left: { label: 'Sale year', value: sale.year }, right: { label: 'First year', value: firstYear }, op: keep ? '===' : '!==', verdict: keep ? 'Equal, so the sale is kept.' : 'Later, so the sale is dropped.' },
+    }))
   }
-  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} sale rows.`, ['product_id', 'first_year', 'quantity', 'price'], result))
+  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} sale rows.`, ['product_id', 'first_year', 'quantity', 'price'], result, {
+    why: `The loop stops here because all ${ordered.length} sales have been checked. The ${result.length} kept rows are returned in sale order.`,
+  }))
   return { input, result, frames }
 }
