@@ -21,7 +21,7 @@ export function buildTrace({ length, ops }) {
   const log = []
   const results = []
   let snaps = 0
-  const frames = [{ phase: 'start', pythonLine: 2, activeLine: L('start with every index'), op: -1, current: [...current], message: `Array of ${length} zeros with no snapshots yet.` }]
+  const frames = [{ phase: 'start', pythonLine: 2, activeLine: L('start with every index'), op: -1, current: [...current], why: `We repeat one operation at a time and keep, for each index, a list of (snapshot id, value) pairs. Here every index holds a single pair, the initial zero, and no snapshot exists yet.`, message: `Array of ${length} zeros with no snapshots yet.` }]
   ops.forEach((op, index) => {
     if (op[0] === 'set') {
       const [, at, value] = op
@@ -31,13 +31,19 @@ export function buildTrace({ length, ops }) {
       if (sameSnap) entries[entries.length - 1].value = value
       else entries.push({ snap: snaps, value })
       log.push({ name: 'set', args: [at, value], returned: undefined })
-      frames.push({ phase: 'set', pythonLine: sameSnap ? 10 : 12, activeLine: L('record the value'), op: index, current: [...current], message: `Set index ${at} to ${value}; it belongs to snapshot ${snaps}.` })
+      frames.push({ phase: 'set', pythonLine: sameSnap ? 10 : 12, activeLine: L('record the value'), op: index, current: [...current],
+        why: sameSnap
+          ? `Index ${at} was already written under snapshot ${snaps}, and no snapshot was taken since. The newer value replaces the old one in that same entry.`
+          : `Index ${at} has no entry for snapshot ${snaps} yet, so a new (${snaps}, ${value}) pair is appended to its history.`,
+        message: `Set index ${at} to ${value}; it belongs to snapshot ${snaps}.` })
     } else if (op[0] === 'snap') {
       const id = snaps
       snaps += 1
       results.push(id)
       log.push({ name: 'snap', args: [], returned: id })
-      frames.push({ phase: 'snap', pythonLine: 14, activeLine: L('return the id'), op: index, current: [...current], message: `Snapshot ${id} is saved.` })
+      frames.push({ phase: 'snap', pythonLine: 14, activeLine: L('return the id'), op: index, current: [...current],
+        why: `Snapshot ${id} freezes everything written so far. Later writes are tagged ${snaps} and so are not seen by it. The id ${id} is returned and the counter moves to ${snaps}.`,
+        message: `Snapshot ${id} is saved.` })
     } else {
       const [, at, id] = op
       const entries = history[at]
@@ -51,10 +57,13 @@ export function buildTrace({ length, ops }) {
       const value = entries[lo].value
       results.push(value)
       log.push({ name: 'get', args: [at, id], returned: value })
-      frames.push({ phase: 'get', pythonLine: 26, activeLine: L('find the last entry'), op: index, current: [...current], message: `Index ${at} in snapshot ${id} holds ${value}.` })
+      frames.push({ phase: 'get', pythonLine: 26, activeLine: L('find the last entry'), op: index, current: [...current],
+        why: `The binary search narrows ${entries.length} entries for index ${at} and stops when the window is one entry. That entry has snapshot tag ${entries[lo].snap}, the newest tag that is at most the requested ${id}, so its value ${value} is the answer.`,
+        compare: { left: { label: 'Entry tag', value: entries[lo].snap }, right: { label: 'Requested snapshot', value: id }, op: '<=', verdict: 'The tag is no later than the request, so this value is the one that snapshot saw.' },
+        message: `Index ${at} in snapshot ${id} holds ${value}.` })
     }
   })
-  frames.push({ phase: 'done', pythonLine: 27, activeLine: L('return every returned value'), op: null, current: [...current], message: `Returned values: ${JSON.stringify(results)}.` })
+  frames.push({ phase: 'done', pythonLine: 27, activeLine: L('return every returned value'), op: null, current: [...current], why: `The loop stops here because every operation has been handled. The returned values are the snapshot ids from snap and the looked-up values from get, in order.`, message: `Returned values: ${JSON.stringify(results)}.` })
   return { input: { length, ops }, log, result: results, frames }
 }
 

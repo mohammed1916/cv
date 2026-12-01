@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -16,6 +16,7 @@ const definition = {
   url: 'https://leetcode.com/problems/snapshot-array/',
   complexity: 'Each set or snapshot is constant time; each get is a binary search over that index history. The visualization caps input at 6 indices and 16 operations.',
   question: "Support set, snapshot and get operations on an array, where get reads the value at an earlier snapshot.",
+  intuition: "Give each index its own timeline of (snapshot, value) pairs. To read an old snapshot, find the newest pair that is not later than it.",
   approaches: [
     { name: "Per-index history with binary search", intuition: "Store each index's (snapshot, value) history; read the latest entry at or before the requested snapshot.", time: "O(log s) per get", space: "O(total writes)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function SnapshotArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Current array" length={run.input.length} valueAt={i => step.current[i]} />
     <OperationLog title="Operations" ops={run.log} current={step.op ?? -1} />
   </>} renderReasoning={() => <>
