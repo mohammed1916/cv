@@ -1,6 +1,8 @@
 // Original teaching model. The example words are invented for this visualization.
 // dp[i][j] is the longest common subsequence length of the first i letters of one word and the first j letters of the other.
 
+export const idea = 'We fill each cell of the table and repeat for every pair of letters until the bottom-right cell holds the answer.'
+
 export const phases = [
   { id: 'init', label: 'Set up', description: 'Empty prefixes share no letters, so the first row and column are zero.' },
   { id: 'match', label: 'Match', description: 'Equal letters extend the diagonal from the cell above and to the left.' },
@@ -67,6 +69,8 @@ export function buildTrace([first, second]) {
   const frames = [{
     phase: 'init', activeLine: at('const a = first.length'), pythonLine: pyAt('a, b = len'),
     message: `Start with the empty prefixes. Each cell will hold the best common length for one prefix of ${first} against one prefix of ${second}.`,
+    why: `${idea} Empty prefixes share no letters, so the first row and column start at zero.`,
+    compare: null,
     snapshot: snap(),
   }]
 
@@ -75,6 +79,9 @@ export function buildTrace([first, second]) {
       const same = first[i - 1] === second[j - 1]
       if (same) dp[i][j] = dp[i - 1][j - 1] + 1
       else dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1])
+      const left = dp[i - 1][j - 1]
+      const up = dp[i - 1][j]
+      const sideways = dp[i][j - 1]
       frames.push({
         phase: same ? 'match' : 'no-match',
         activeLine: at(same ? 'dp[i][j] = dp[i - 1][j - 1] + 1' : 'dp[i][j] = Math.max('),
@@ -82,6 +89,12 @@ export function buildTrace([first, second]) {
         message: same
           ? `${first[i - 1]} matches ${second[j - 1]}, so the diagonal cell extends to ${dp[i][j]}.`
           : `${first[i - 1]} and ${second[j - 1]} differ, so keep the longer neighbour: ${dp[i][j]}.`,
+        why: same
+          ? `Cell (${i}, ${j}) compares the letter ${first[i - 1]} with ${second[j - 1]}, which match. The diagonal cell holds ${left}, so this cell takes ${left} + 1 = ${dp[i][j]}.`
+          : `Cell (${i}, ${j}) compares ${first[i - 1]} with ${second[j - 1]}, which differ. We keep the larger of the cell above (${up}) and the cell to the left (${sideways}), which is ${dp[i][j]}.`,
+        compare: same
+          ? { left: { label: `${first[i - 1]} from first`, value: first[i - 1] }, right: { label: `${second[j - 1]} from second`, value: second[j - 1] }, op: '=', verdict: 'Equal letters extend the diagonal.' }
+          : { left: { label: 'Cell above', value: up }, right: { label: 'Cell to the left', value: sideways }, op: up >= sideways ? '>=' : '<', verdict: `The larger value, ${dp[i][j]}, is kept.` },
         snapshot: snap({ cell: [i, j], same }),
       })
     }
@@ -91,6 +104,8 @@ export function buildTrace([first, second]) {
   frames.push({
     phase: 'done', activeLine: at('return dp[a][b]'), pythonLine: pyAt('return dp[a][b]'),
     message: `The bottom-right cell holds ${result}, the length of the longest common subsequence.`,
+    why: `The loop stops here because every cell from (1, 1) to (${a}, ${b}) has been filled. The bottom-right cell covers both full words, so its value ${result} is the answer.`,
+    compare: null,
     snapshot: snap({ cell: [a, b] }),
   })
   return { input: [first, second], result, frames }
