@@ -48,24 +48,39 @@ export function sampleWithDraws(values, draw) {
   let count = 0
   const snap = fields => frames.push({ ...fields, values: [...values], count, resultIndex, result, nodeIndex: fields.nodeIndex ?? null })
 
-  snap({ phase: 'init', activeLine: 2, nodeIndex: null, draw: null, chosen: false, message: 'Set the result to nothing and start at the head.' })
-  snap({ phase: 'start', activeLine: 4, nodeIndex: null, draw: null, chosen: false, message: 'Start the traversal from the head.' })
+  snap({ phase: 'init', activeLine: 2, nodeIndex: null, draw: null, chosen: false,
+    why: `We walk the whole list once and keep one value, and we repeat this for each node until the list ends. Each node takes over the kept value with chance 1 / count. Here nothing is kept yet, so the result starts empty.`,
+    compare: null, message: 'Set the result to nothing and start at the head.' })
+  snap({ phase: 'start', activeLine: 4, nodeIndex: null, draw: null, chosen: false,
+    why: `The walk starts at the head. We do not know the list length in advance, so the count will grow as we go.`,
+    compare: null, message: 'Start the traversal from the head.' })
 
   values.forEach((value, index) => {
     count += 1
-    snap({ phase: 'visit', activeLine: 6, nodeIndex: index, draw: null, chosen: false, message: `Visit node ${index} (value ${value}): count = ${count}.` })
+    snap({ phase: 'visit', activeLine: 6, nodeIndex: index, draw: null, chosen: false,
+      why: `Node ${index} (value ${value}) is the ${count}${count === 1 ? 'st' : count === 2 ? 'nd' : count === 3 ? 'rd' : 'th'} node seen, so count becomes ${count}. The chance that this node is the one kept is 1 / ${count}.`,
+      compare: null, message: `Visit node ${index} (value ${value}): count = ${count}.` })
     const roll = draw(count)
     const chosen = roll === 1
-    snap({ phase: 'draw', activeLine: 7, nodeIndex: index, draw: roll, chosen, message: `Draw ${roll} from 1..${count}: ${chosen ? 'keep this node' : 'keep the current result'}.` })
+    snap({ phase: 'draw', activeLine: 7, nodeIndex: index, draw: roll, chosen,
+      why: `Roll a number from 1 to ${count}. Only a roll of 1 keeps this node, so we compare the roll with 1. The roll is ${roll}, ${chosen ? 'so this node is kept' : 'so the current result stays'}.`,
+      compare: { left: { label: 'Draw', value: roll }, right: { label: 'Keep if equal to', value: 1 }, op: '=', verdict: chosen ? 'Equal, so keep this node.' : 'Not equal, so keep the current result.' },
+      message: `Draw ${roll} from 1..${count}: ${chosen ? 'keep this node' : 'keep the current result'}.` })
     if (chosen) {
       result = value
       resultIndex = index
-      snap({ phase: 'replace', activeLine: 7, nodeIndex: index, draw: roll, chosen, message: `Result becomes ${value}.` })
+      snap({ phase: 'replace', activeLine: 7, nodeIndex: index, draw: roll, chosen,
+        why: `The draw was 1, so this node replaces the kept value. The old result is dropped, and the new result is ${value}.`,
+        compare: null, message: `Result becomes ${value}.` })
     }
-    snap({ phase: 'advance', activeLine: 8, nodeIndex: index, draw: roll, chosen, message: `Move past node ${index}.` })
+    snap({ phase: 'advance', activeLine: 8, nodeIndex: index, draw: roll, chosen,
+      why: `Node ${index} has been decided, so we move to the next node. ${index + 1 < values.length ? 'More nodes remain, so the loop continues.' : 'No nodes remain after this one.'}`,
+      compare: null, message: `Move past node ${index}.` })
   })
 
-  snap({ phase: 'done', activeLine: 9, nodeIndex: null, draw: null, chosen: false, message: `Return ${result}.` })
+  snap({ phase: 'done', activeLine: 9, nodeIndex: null, draw: null, chosen: false,
+    why: `The loop stops here because the list has no nodes left. The kept value after the last draw is ${result}, and every node had the same chance of being that value.`,
+    compare: null, message: `Return ${result}.` })
   return { result, resultIndex, frames }
 }
 
