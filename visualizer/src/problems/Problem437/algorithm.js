@@ -70,39 +70,59 @@ export function buildTrace({ tree, target }) {
     ...fields,
   })
 
-  snapshot({ phase: 'init', activeLine: 2, message: `Seed prefix counts with {0: 1}; target is ${target}.` })
-  snapshot({ phase: 'init', activeLine: 3, message: 'answer = 0.' })
+  snapshot({ phase: 'init', activeLine: 2,
+    why: `We walk the tree depth first and repeat one check at every node until the walk ends. Each prefix sum on the current branch is stored with its count. The empty prefix 0 is stored once, with target ${target}.`,
+    message: `Seed prefix counts with {0: 1}; target is ${target}.` })
+  snapshot({ phase: 'init', activeLine: 3,
+    why: 'No path has been counted yet, so the answer starts at 0.',
+    message: 'answer = 0.' })
 
   function dfs(node, parentSum) {
     if (node === null) {
-      snapshot({ phase: 'empty', activeLine: 5, node: null, running: parentSum, message: 'Empty child: return with nothing counted.' })
+      snapshot({ phase: 'empty', activeLine: 5, node: null, running: parentSum,
+        why: `This child is empty, so the walk stops on this branch and returns. Nothing new can start or end here.`,
+        message: 'Empty child: return with nothing counted.' })
       return
     }
     const sum = parentSum + node.val
     running = sum
     path.push(node.id)
-    snapshot({ phase: 'visit', activeLine: 6, node: node.id, message: `Enter node ${node.id} (value ${node.val}): running sum becomes ${sum}.` })
+    snapshot({ phase: 'visit', activeLine: 6, node: node.id,
+      why: `Entering node ${node.id} adds its value ${node.val} to the sum from above, so the running sum of this branch is now ${sum}.`,
+      message: `Enter node ${node.id} (value ${node.val}): running sum becomes ${sum}.` })
     const matches = counts.get(sum - target) ?? 0
     answer += matches
     snapshot({ phase: 'count', activeLine: 7, node: node.id, matches,
+      compare: { left: { label: 'Earlier prefixes equal to running minus target', value: matches }, right: { label: 'Paths needed', value: 1 }, op: matches > 0 ? '>=' : '<', verdict: matches > 0 ? 'Each one is a path that ends at this node.' : 'No path ends at this node.' },
+      why: `We need an earlier prefix equal to ${sum} minus ${target}, which is ${sum - target}. If it was seen on this branch, the stretch between it and here sums to ${target}.`,
       message: matches > 0 ? `${matches} earlier prefix(es) equal ${sum - target}: ${matches} path(s) end here.` : `No earlier prefix equals ${sum - target}.` })
     counts.set(sum, (counts.get(sum) ?? 0) + 1)
-    snapshot({ phase: 'add', activeLine: 8, node: node.id, matches, message: `Record prefix ${sum}.` })
-    snapshot({ phase: 'descend', activeLine: 9, node: node.id, matches, message: `Descend into the left child of ${node.id}.` })
+    snapshot({ phase: 'add', activeLine: 8, node: node.id, matches,
+      why: `Storing prefix ${sum} lets nodes below this one match against it. Its count goes up by one.`,
+      message: `Record prefix ${sum}.` })
+    snapshot({ phase: 'descend', activeLine: 9, node: node.id, matches,
+      why: `Node ${node.id} has its own prefix recorded, so the walk goes into its left child first.`,
+      message: `Descend into the left child of ${node.id}.` })
     dfs(node.left, sum)
     running = sum
-    snapshot({ phase: 'descend', activeLine: 10, node: node.id, matches, message: `Descend into the right child of ${node.id}.` })
+    snapshot({ phase: 'descend', activeLine: 10, node: node.id, matches,
+      why: `The left branch is finished, so the walk comes back to node ${node.id} and goes into its right child with the same sum ${sum}.`,
+      message: `Descend into the right child of ${node.id}.` })
     dfs(node.right, sum)
     running = sum
     counts.set(sum, counts.get(sum) - 1)
     if (counts.get(sum) === 0) counts.delete(sum)
     path.pop()
-    snapshot({ phase: 'undo', activeLine: 11, node: node.id, matches, message: `Leave node ${node.id}: remove prefix ${sum}.` })
+    snapshot({ phase: 'undo', activeLine: 11, node: node.id, matches,
+      why: `Backtrack: both children of node ${node.id} are done, so prefix ${sum} is removed. Sibling branches must not see sums from this branch.`,
+      message: `Leave node ${node.id}: remove prefix ${sum}.` })
   }
 
   dfs(root, 0)
   running = 0
-  snapshot({ phase: 'complete', activeLine: 13, message: `Done: ${answer} downward path(s) sum to ${target}.` })
+  snapshot({ phase: 'complete', activeLine: 13,
+    why: `The walk has returned to the root and every branch is done, so the stop point is reached. The answer is ${answer}.`,
+    message: `Done: ${answer} downward path(s) sum to ${target}.` })
   return { input: { tree, target }, result: answer, frames }
 }
 
