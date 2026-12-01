@@ -37,35 +37,49 @@ export function buildTrace(board) {
   const push = fields => frames.push({ ...fields, count, starts: starts.map(start => [...start]) })
 
   push({ phase: 'init', activeLine: 2, row: null, col: null, verdict: null,
+    why: `We scan every cell and repeat until the last cell of the ${rows} by ${cols} board is checked. A ship is counted only at its top-left cell, so each ship is counted once. The count starts at 0.`,
+    compare: null,
     message: `Start with 0 ships on a ${rows} by ${cols} board.` })
 
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < cols; j++) {
       if (board[i][j] !== 'X') {
         push({ phase: 'scan', activeLine: 4, row: i, col: j, verdict: 'water',
+          why: `Cell (${i}, ${j}) holds "." (water), so it cannot be part of a ship. The loop moves on at once.`,
+          compare: { left: { label: `Cell (${i}, ${j})`, value: '.' }, right: { label: 'Ship mark', value: 'X' }, op: '!=', verdict: 'Water, so skip it.' },
           message: `Cell (${i}, ${j}) is water. Skip it.` })
         continue
       }
       push({ phase: 'scan', activeLine: 4, row: i, col: j, verdict: 'ship',
+        why: `Cell (${i}, ${j}) holds "X", so it is a ship cell. Before counting it, we must see whether a ship already covers it from above or from the left.`,
+        compare: { left: { label: `Cell (${i}, ${j})`, value: 'X' }, right: { label: 'Ship mark', value: 'X' }, op: '==', verdict: 'It is a ship cell, so check its neighbours.' },
         message: `Cell (${i}, ${j}) is a ship cell. Check the cell above and the cell to the left.` })
       if (i > 0 && board[i - 1][j] === 'X') {
         push({ phase: 'skip_part', activeLine: 5, row: i, col: j, verdict: 'up',
+          why: `The cell above, (${i - 1}, ${j}), holds "X". That ship already covers this cell, so this cell is not a new ship and the loop continues.`,
+          compare: { left: { label: `Cell (${i - 1}, ${j}) above`, value: 'X' }, right: { label: 'Ship mark', value: 'X' }, op: '==', verdict: 'A ship above, so skip.' },
           message: `Cell (${i - 1}, ${j}) above is a ship cell, so this cell continues that ship. Skip it.` })
         continue
       }
       if (j > 0 && board[i][j - 1] === 'X') {
         push({ phase: 'skip_part', activeLine: 6, row: i, col: j, verdict: 'left',
+          why: `The cell to the left, (${i}, ${j - 1}), holds "X". A ship on that side already covers this cell, so it is not counted and the loop continues.`,
+          compare: { left: { label: `Cell (${i}, ${j - 1}) left`, value: 'X' }, right: { label: 'Ship mark', value: 'X' }, op: '==', verdict: 'A ship to the left, so skip.' },
           message: `Cell (${i}, ${j - 1}) to the left is a ship cell, so this cell continues that ship. Skip it.` })
         continue
       }
       count++
       starts.push([i, j])
       push({ phase: 'found_ship', activeLine: 7, row: i, col: j, verdict: 'start',
+        why: `Neither the cell above nor the cell to the left is a ship cell, so (${i}, ${j}) is the top-left cell of a new ship. Counting it gives ship #${count}.`,
+        compare: { left: { label: 'Ship cells above and left', value: 0 }, right: { label: 'Allowed', value: 0 }, op: '==', verdict: 'None found, so this starts a new ship.' },
         message: `No ship cell above or to the left. Cell (${i}, ${j}) starts ship #${count}.` })
     }
   }
 
-  push({ phase: 'done', activeLine: 8, row: null, col: null, verdict: null, message: `Done. ${count} ship${count === 1 ? '' : 's'}.` })
+  push({ phase: 'done', activeLine: 8, row: null, col: null, verdict: null,
+    why: `The loop stops here because every cell of the board has been scanned. The ships counted at their top-left cells total ${count}.`,
+    compare: null, message: `Done. ${count} ship${count === 1 ? '' : 's'}.` })
   return { input: board, result: count, frames }
 }
 
