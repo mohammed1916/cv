@@ -12,7 +12,7 @@ export function buildTrace(rows) {
   const R = grid.length, C = grid[0].length
   const seen = Array.from({ length: R }, () => Array(C).fill(false))
   const shapes = new Map()
-  const frames = [{ phase: 'start', cell: null, island: [], key: null, shapes: [], activeLine: L('const shapes = new Set()'), pythonLine: P('shapes = set()'), message: 'Scan for unvisited land and flood-fill each island.' }]
+  const frames = [{ phase: 'start', cell: null, island: [], key: null, shapes: [], activeLine: L('const shapes = new Set()'), pythonLine: P('shapes = set()'), why: 'We scan the grid cell by cell. Each unvisited land cell starts a new island, and we record that island as a shape to compare with the others.', message: 'Scan for unvisited land and flood-fill each island.' }]
   for (let r = 0; r < R; r++) {
     for (let c = 0; c < C; c++) {
       if (grid[r][c] !== '1' || seen[r][c]) continue
@@ -33,11 +33,11 @@ export function buildTrace(rows) {
       const minY = Math.min(...island.map(p => p[0])), minX = Math.min(...island.map(p => p[1]))
       const key = island.map(([y, x]) => `${y - minY},${x - minX}`).sort().join(' ')
       shapes.set(key, (shapes.get(key) ?? 0) + 1)
-      frames.push({ phase: 'island', cell: [r, c], island: island.map(p => [...p]), key, shapes: [...shapes].map(([k, n]) => ({ key: k, count: n })), activeLine: L('shapes.add(key)'), pythonLine: P('shapes.add(key)'), message: `Island of ${island.length} cell(s) starting at (${r}, ${c}): shape ${shapes.get(key) > 1 ? 'seen before' : 'new'}.` })
+      frames.push({ phase: 'island', cell: [r, c], island: island.map(p => [...p]), key, shapes: [...shapes].map(([k, n]) => ({ key: k, count: n })), activeLine: L('shapes.add(key)'), pythonLine: P('shapes.add(key)'), why: `The flood fill collected ${island.length} cell(s) from (${r}, ${c}). Its shape is the offsets from its top-left corner, so a copy elsewhere in the grid gives the same key and is not counted again.`, compare: { left: { label: 'copies of this shape', value: shapes.get(key) }, right: { label: 'first copy', value: 1 }, op: shapes.get(key) > 1 ? '>' : '<=', verdict: shapes.get(key) > 1 ? 'More than one copy, so this shape was seen before and the count does not grow.' : 'The first copy, so it is a new distinct shape.' }, message: `Island of ${island.length} cell(s) starting at (${r}, ${c}): shape ${shapes.get(key) > 1 ? 'seen before' : 'new'}.` })
     }
   }
   const result = shapes.size
-  frames.push({ phase: 'done', cell: null, island: [], key: null, shapes: [...shapes].map(([k, n]) => ({ key: k, count: n })), result, activeLine: L('return shapes.size'), pythonLine: P('return len(shapes)'), message: `${result} distinct shape(s).` })
+  frames.push({ phase: 'done', cell: null, island: [], key: null, shapes: [...shapes].map(([k, n]) => ({ key: k, count: n })), result, activeLine: L('return shapes.size'), pythonLine: P('return len(shapes)'), why: `The loop stops here because every land cell has been visited. Each stored key is one distinct shape, so the answer is ${result}.`, message: `${result} distinct shape(s).` })
   return { input: rows, result, frames }
 }
 

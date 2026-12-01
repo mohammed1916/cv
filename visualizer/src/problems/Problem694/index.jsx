@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/number-of-distinct-islands/',
   complexity: 'O(R · C · log) time for the sorted island keys and O(R · C) space.',
   question: "Count the distinct shapes among the islands of a grid.",
+  intuition: "We flood-fill each island, store its shape, and repeat for every unvisited land cell until the grid is scanned.",
   approaches: [
     { name: "Shape signature set", intuition: "Record each island as a depth-first walk from its first cell, and count the distinct walks.", time: "O(mn)", space: "O(mn)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function DistinctIslands() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const matrix = run.input.map(row => row.split(''))
     const cell = step.cell
     return <>
