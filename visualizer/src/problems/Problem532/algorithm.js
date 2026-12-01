@@ -38,38 +38,41 @@ export function buildTrace({ nums, k }) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, value: null, target: null, message: k < 0
+  push({ phase: 'init', activeLine: 2, value: null, target: null, why: k < 0
+    ? `k is ${k}, which is negative. A difference is never negative in a pair of values, so no pair can match and the answer is 0.`
+    : `k is ${k}. We need unique pairs of values exactly ${k} apart, so each distinct value will look for a partner ${k} away.`,
+  message: k < 0
     ? `k = ${k} is negative, so no pair can have a difference of ${k}.`
     : `Find unique pairs whose values differ by exactly ${k}.` })
 
   if (k < 0) {
-    push({ phase: 'done', activeLine: 2, value: null, target: null, message: 'Done. 0 pairs.' })
+    push({ phase: 'done', activeLine: 2, value: null, target: null, why: 'The answer stops here at once because k is negative. No pair of values can differ by a negative amount, so the count is zero.', message: 'Done. 0 pairs.' })
     return { input: { nums, k }, result: 0, frames }
   }
 
   for (const value of nums) counts.set(value, (counts.get(value) ?? 0) + 1)
-  push({ phase: 'count', activeLine: 3, value: null, target: null, message: `Counted ${counts.size} distinct values.` })
+  push({ phase: 'count', activeLine: 3, value: null, target: null, why: `Counting first means each distinct value is handled once, however many times it repeats in nums. There are ${counts.size} distinct values.`, message: `Counted ${counts.size} distinct values.` })
 
   for (const [value, count] of [...counts.entries()]) {
     if (k === 0) {
-      push({ phase: 'check', activeLine: 6, value, target: value, message: `Check ${value}: it appears ${count} time${count === 1 ? '' : 's'}.` })
+      push({ phase: 'check', activeLine: 6, value, target: value, compare: { left: { label: `Copies of ${value}`, value: count }, right: { label: 'Needed', value: 2 }, op: count >= 2 ? '>=' : '<', verdict: count >= 2 ? 'Two copies make one pair with itself.' : 'One copy cannot form a pair.' }, why: `With k = 0 a pair needs two equal values. ${value} appears ${count} time${count === 1 ? '' : 's'}, which is what we check.`, message: `Check ${value}: it appears ${count} time${count === 1 ? '' : 's'}.` })
       if (count >= 2) {
         pairs.push([value, value])
-        push({ phase: 'found', activeLine: 7, value, target: value, message: `${value} appears more than once, so (${value}, ${value}) is a pair.` })
+        push({ phase: 'found', activeLine: 7, value, target: value, why: `${value} has at least two copies, so the pair (${value}, ${value}) is counted once. Repeats of the same pair are not counted again.`, message: `${value} appears more than once, so (${value}, ${value}) is a pair.` })
       }
     } else {
       const target = value + k
-      push({ phase: 'check', activeLine: 8, value, target, message: `Check ${value}: look for ${target}.` })
+      push({ phase: 'check', activeLine: 8, value, target, why: `Look for the partner ${target}, which is ${value} + ${k}. If the table holds ${target}, then (${value}, ${target}) is a pair.`, message: `Check ${value}: look for ${target}.` })
       if (counts.has(target)) {
         pairs.push([value, target])
-        push({ phase: 'found', activeLine: 8, value, target, message: `${target} exists, so (${value}, ${target}) is a pair.` })
+        push({ phase: 'found', activeLine: 8, value, target, why: `${target} is in the table, so (${value}, ${target}) is one unique pair. Each value is used only as the smaller partner, so no pair is counted twice.`, message: `${target} exists, so (${value}, ${target}) is a pair.` })
       }
     }
     checked.push(value)
   }
 
   const result = pairs.length
-  push({ phase: 'done', activeLine: 9, value: null, target: null, message: `Done. ${result} unique pair${result === 1 ? '' : 's'}.` })
+  push({ phase: 'done', activeLine: 9, value: null, target: null, why: `The loop stops here because every distinct value has been checked. The number of unique pairs found is ${result}.`, message: `Done. ${result} unique pair${result === 1 ? '' : 's'}.` })
   return { input: { nums, k }, result, frames }
 }
 
