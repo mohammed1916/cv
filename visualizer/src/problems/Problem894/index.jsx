@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, toNode, code, python } from './algorithm'
@@ -17,6 +17,7 @@ const definition = {
   url: 'https://leetcode.com/problems/all-possible-full-binary-trees/',
   complexity: 'Output-sensitive: O(2^(n/2)/sqrt(n)) trees (Catalan numbers); memoisation shares subtrees between results.',
   question: "Generate every full binary tree with n nodes, where each node has either zero or two children.",
+  intuition: 'We build each size from odd left and right parts, reuse memoised lists, and repeat until size n is complete.',
   approaches: [
     { name: "Recursive split with memo", intuition: "A tree with n nodes splits into left and right subtrees with odd sizes adding to n - 1; build all combinations.", time: "O(output)", space: "O(output)" },
   ],
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function AllPossibleFullBinaryTrees() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="memo: number of trees for each size" length={step.memo.length} valueAt={i => `${step.memo[i][0]} → ${step.memo[i][1]}`}
         active={step.memo.findIndex(([size]) => size === step.size)} />
