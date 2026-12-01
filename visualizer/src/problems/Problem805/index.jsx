@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -9,6 +9,7 @@ const definition = {
     { id: 'init', label: 'Init sets', description: 'dp[0] = {0}.' },
     { id: 'absorb', label: 'Absorb element', description: 'Extend reachable sums per subset size.' },
     { id: 'check', label: 'Check target', description: 'Is total*k/n reachable with exactly k items?' },
+    { id: 'stop', label: 'Stop early', description: 'A size works, so the search stops.' },
     { id: 'done', label: 'Complete', description: 'Return the boolean.' },
   ],
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Array nums (JSON)',
@@ -25,7 +26,7 @@ const definition = {
   ],
 }
 export default function SplitArraySameAverage() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums (shaded = already absorbed into the sets)" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => i <= step.index ? 'used' : ''} />
     <IndexedSequence label="Reachable sum count per subset size j" length={step.sizes.length} active={step.k} valueAt={j => step.sizes[j]} roleAt={j => step.ks.includes(j) ? 'candidate' : ''} />
     {step.sums && step.sums.length > 0 && <IndexedSequence label={`Reachable sums with exactly ${step.k} items (sorted)`} length={step.sums.length} active={step.sums.indexOf(step.target)} valueAt={i => step.sums[i]} roleAt={i => step.sums[i] === step.target ? 'target' : ''} />}
