@@ -64,19 +64,23 @@ export function buildTrace({ weight }) {
   let total = 0
   let count = 0
   const snap = (extra = {}) => ({ sorted: [...sorted], taken: [...taken], total, count, ...extra })
-  frames.push({ phase: 'start', activeLine: 2, message: `Sort ${sorted.length} weights: ${sorted.join(', ')}. Start with total 0 and count 0.`, snapshot: snap() })
+  frames.push({ phase: 'start', activeLine: 2, why: `Idea: take the lightest apples first, one at a time, and stop at the first apple that would push the basket over ${CAPACITY}. Sorting puts the lightest first. Here the sorted order is ${sorted.join(', ')}, and the basket starts empty at total 0.`, compare: null, message: `Sort ${sorted.length} weights: ${sorted.join(', ')}. Start with total 0 and count 0.`, snapshot: snap() })
   let stop = -1
   for (let index = 0; index < sorted.length; index++) {
     const w = sorted[index]
     const fits = total + w <= CAPACITY
-    frames.push({ phase: 'inspect', activeLine: 6, message: `Next weight ${w}: ${total} + ${w} = ${total + w}, which ${fits ? 'fits' : `is more than ${CAPACITY}`}.`, snapshot: snap({ index, w, fits }) })
+    frames.push({ phase: 'inspect', activeLine: 6, why: fits
+      ? `The next lightest apple is ${w}. Adding it to the basket gives ${total + w}, which is still within ${CAPACITY}, so we can take it.`
+      : `The next lightest apple is ${w}. Adding it would give ${total + w}, which is over ${CAPACITY}. The loop stops here because every later apple is at least as heavy, so none of them can fit.`,
+      compare: { left: { label: 'Total plus this apple', value: total + w }, right: { label: 'Capacity', value: CAPACITY }, op: fits ? '<=' : '>', verdict: fits ? 'Fits, so take it.' : 'Too heavy, so stop the loop.' },
+      message: `Next weight ${w}: ${total} + ${w} = ${total + w}, which ${fits ? 'fits' : `is more than ${CAPACITY}`}.`, snapshot: snap({ index, w, fits }) })
     if (!fits) { stop = index; break }
     total += w
     count += 1
     taken.push(w)
-    frames.push({ phase: 'update', activeLine: 7, message: `Take ${w}. Total ${total}, count ${count}.`, snapshot: snap({ index, w, fits: true }) })
+    frames.push({ phase: 'update', activeLine: 7, why: `Taking ${w} keeps the basket within the limit. The total is now ${total} and the count is ${count}. The next apple is checked against this new total.`, compare: null, message: `Take ${w}. Total ${total}, count ${count}.`, snapshot: snap({ index, w, fits: true }) })
   }
   const result = count
-  frames.push({ phase: 'done', activeLine: 10, message: `Return ${count}. The basket holds ${total} of ${CAPACITY} weight units${stop >= 0 ? '; every heavier apple is left out' : ''}.`, snapshot: snap({ index: stop }) })
+  frames.push({ phase: 'done', activeLine: 10, why: stop >= 0 ? `The loop has already stopped on the apple that did not fit, so the count ${count} is final.` : `Every apple was taken, so the count ${count} is the whole list.`, compare: null, message: `Return ${count}. The basket holds ${total} of ${CAPACITY} weight units${stop >= 0 ? '; every heavier apple is left out' : ''}.`, snapshot: snap({ index: stop }) })
   return { input: { weight }, result, frames }
 }
