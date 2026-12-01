@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'Matrix (JSON array of rows)',
   url: 'https://leetcode.com/problems/toeplitz-matrix/',
   complexity: 'O(m * n) time and O(1) extra space.',
+  intuition: "We compare each cell with its upper-left neighbour and stop at the first mismatch, repeating until every cell is checked.",
   question: "Decide whether a matrix is Toeplitz, meaning every diagonal has one value.",
   approaches: [
     { name: "Compare with neighbour", intuition: "Check each cell against its upper-left neighbour.", time: "O(mn)", space: "O(1)" },
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function ToeplitzMatrix() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid label="Matrix (compared pair highlighted)" matrix={run.input}
       activeCell={step.cell ? { row: step.cell[0], col: step.cell[1] } : null}
       highlightedCells={step.pair ? step.pair.map(([row, col]) => ({ row, col })) : []} />
