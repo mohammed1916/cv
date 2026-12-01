@@ -87,7 +87,9 @@ export function buildTrace(input) {
   let count = 0;
   frames.push({
     pythonLine: P('rotate = {0: 0'), phase: 'setup', activeLine: L('const rotate = {'),
-    x: null, rot: null, confusing: null, visitedCount: 0, count, message: `Count confusing numbers from 1 to ${n}.`,
+    x: null, rot: null, confusing: null, visitedCount: 0, count,
+    why: `We do this step and repeat it for each digit we can append, growing numbers from 1 to ${n}, and count the ones whose rotation is a different number. Here the search starts from the empty number, with the rotation table ready.`,
+    message: `Count confusing numbers from 1 to ${n}.`,
   });
   const explore = (x, rot, scale) => {
     for (const d of DIGITS) {
@@ -97,6 +99,8 @@ export function buildTrace(input) {
         frames.push({
           pythonLine: P('if y > n:'), phase: 'prune', activeLine: L('if (y > n) continue'),
           x: y, rot: null, confusing: null, visitedCount: nodes.length, count,
+          why: `The loop stops here for digit ${d} because ${y} is above ${n}. Any number that extends ${y} is larger still, so this branch is cut and the search moves to the next digit.`,
+          compare: { left: { label: 'Candidate', value: y }, right: { label: 'Limit n', value: n }, op: '>', verdict: 'Too large, so the branch is pruned.' },
           message: `${y} is above ${n}, so this branch stops here.`,
         });
         continue;
@@ -108,6 +112,8 @@ export function buildTrace(input) {
       frames.push({
         pythonLine: P('r = rotate[d]'), phase: 'check', activeLine: L('const r = rotate[d]'),
         x: y, rot: r, confusing, visitedCount: nodes.length, count,
+        why: `Append digit ${d} to make ${y}. Its rotation is built alongside it as ${r}. The check compares the number with its rotation: ${confusing ? 'they differ, so it is confusing' : 'they match, so it is not confusing'}.`,
+        compare: { left: { label: 'Number', value: y }, right: { label: 'Rotation', value: r }, op: confusing ? '≠' : '=', verdict: confusing ? 'Different, so it counts.' : 'Same, so it does not count.' },
         message: confusing
           ? `${y} rotates to ${r}, a different number, so it counts (${count} so far).`
           : `${y} rotates to ${r}, the same number, so it does not count.`,
@@ -119,6 +125,7 @@ export function buildTrace(input) {
   frames.push({
     pythonLine: P('return count'), phase: 'done', activeLine: L('return count'),
     x: null, rot: null, confusing: null, visitedCount: nodes.length, count,
+    why: `The search stops here because every valid number up to ${n} has been visited or pruned. The running count is ${count}, which is the answer.`,
     message: `${count} confusing number${count === 1 ? '' : 's'} from 1 to ${n}.`,
   });
   return { input: n, answer: count, count, nodes, frames };
