@@ -30,29 +30,37 @@ export function buildTrace(area) {
   const tested = []
   const push = fields => frames.push({
     phase: 'init', activeLine: 2, width: null, remainder: null, length: null, found: false, done: false,
-    message: '',
+    message: '', why: '', compare: null,
     ...fields,
     tested: tested.map(entry => ({ ...entry })),
   })
 
   let w = isqrt(area)
-  push({ phase: 'init', activeLine: 2, width: w, message: `Start with width = floor(sqrt(${area})) = ${w}.` })
+  push({ phase: 'init', activeLine: 2, width: w,
+    why: `We do this step and repeat it until a width divides ${area} evenly. The search starts at the largest width that can be the short side, floor(sqrt(${area})) = ${w}, because the short side can never be larger than the square root.`,
+    message: `Start with width = floor(sqrt(${area})) = ${w}.` })
 
   while (area % w !== 0) {
     const remainder = area % w
     tested.push({ width: w, remainder })
     push({ phase: 'test', activeLine: 3, width: w, remainder,
+      why: `The loop condition checks whether ${w} divides ${area}. ${area} mod ${w} leaves ${remainder}, so the loop keeps going.`,
+      compare: { left: { label: 'Remainder', value: remainder }, right: { label: 'Required remainder', value: 0 }, op: '≠', verdict: 'Not equal, so this width does not divide the area. Keep searching.' },
       message: `${area} mod ${w} = ${remainder}, not 0: this width does not fit.` })
     w -= 1
     push({ phase: 'shrink', activeLine: 4, width: w,
+      why: `Width ${w + 1} is not a divisor, so the search moves one step down to ${w}. The short side is still at most the square root, so no width is skipped.`,
       message: `Try the next smaller width, ${w}.` })
   }
 
   tested.push({ width: w, remainder: 0 })
   const length = area / w
   push({ phase: 'test', activeLine: 3, width: w, remainder: 0, found: true,
+    why: `The loop stops here because ${area} mod ${w} = 0, so ${w} divides ${area} exactly. This is the first divisor found from the top, so the pair is the closest one.`,
+    compare: { left: { label: 'Remainder', value: 0 }, right: { label: 'Required remainder', value: 0 }, op: '=', verdict: 'Equal, so the loop exits with this width.' },
     message: `${area} mod ${w} = 0: ${w} divides ${area}.` })
   push({ phase: 'done', activeLine: 5, width: w, length, found: true, done: true,
+    why: `Return the pair: the other side is ${area} / ${w} = ${length}. Since ${length} >= ${w}, the length is the longer side and the difference ${length - w} cannot be made smaller.`,
     message: `Return [${length}, ${w}]: length ${length} >= width ${w}, and the difference ${length - w} is the smallest possible.` })
 
   return { input: area, result: [length, w], frames }
