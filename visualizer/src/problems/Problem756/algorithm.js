@@ -60,31 +60,31 @@ export function buildTrace({ bottom, allowed }) {
   const frames = []
   let overflow = false
   const push = f => { if (frames.length <= MAX_FRAMES) frames.push({ rows: [...rows], failed: failed.size, ...f }); else overflow = true }
-  push({ phase: 'start', activeLine: L('options ='), pythonLine: 4, cur: '', i: -1, message: `Group allowed triples by their two base letters: ${Object.entries(options).map(([k, v]) => `${k}->{${v.join('')}}`).join(' ') || '(none)'}.` })
+  push({ phase: 'start', activeLine: L('options ='), pythonLine: 4, cur: '', i: -1, message: `Group allowed triples by their two base letters: ${Object.entries(options).map(([k, v]) => `${k}->{${v.join('')}}`).join(' ') || '(none)'}.`, why: `We search row by row and repeat until one block remains. Each allowed triple gives one top letter for a base pair, so we group them by base pair first.` })
   function build(row) {
     rows.push(row)
     try {
-      if (row.length === 1) { push({ phase: 'top', activeLine: L('has one block'), pythonLine: 10, cur: '', i: -1, message: `Row "${row}" has one block: the pyramid is complete.` }); return true }
-      if (failed.has(row)) { push({ phase: 'memo', activeLine: L('row is in failed'), pythonLine: 12, cur: '', i: -1, message: `Row "${row}" already failed earlier; skip repeating that search.` }); return false }
-      push({ phase: 'row', activeLine: L('define build'), pythonLine: 20, cur: '', i: -1, message: `Build a row above "${row}": each adjacent pair needs an allowed top block.` })
+      if (row.length === 1) { push({ phase: 'top', activeLine: L('has one block'), pythonLine: 10, cur: '', i: -1, message: `Row "${row}" has one block: the pyramid is complete.`, why: `The loop stops here because the row "${row}" has length ${row.length}, so the pyramid is complete. We return true up the recursion.`, compare: { left: { label: 'Row length', value: row.length }, right: { label: 'Target length', value: 1 }, op: '=', verdict: 'Only one block is left, so the search succeeds.' } }); return true }
+      if (failed.has(row)) { push({ phase: 'memo', activeLine: L('row is in failed'), pythonLine: 12, cur: '', i: -1, message: `Row "${row}" already failed earlier; skip repeating that search.`, why: `The loop stops here because "${row}" is in the failed set, so this row was already proven impossible. We backtrack without repeating the search.` }); return false }
+      push({ phase: 'row', activeLine: L('define build'), pythonLine: 20, cur: '', i: -1, message: `Build a row above "${row}": each adjacent pair needs an allowed top block.`, why: `The row "${row}" has ${row.length} blocks, so the row above has ${row.length - 1} blocks. Each adjacent pair must have an allowed top letter, and we try them left to right.` })
       const place = (i, cur) => {
         if (i === row.length - 1) return build(cur)
         const opts = options[row.slice(i, i + 2)] || []
-        if (!opts.length) push({ phase: 'dead', activeLine: L('for each top letter c'), pythonLine: 16, cur, i, message: `No allowed block above "${row.slice(i, i + 2)}": this partial row is a dead end.` })
+        if (!opts.length) push({ phase: 'dead', activeLine: L('for each top letter c'), pythonLine: 16, cur, i, message: `No allowed block above "${row.slice(i, i + 2)}": this partial row is a dead end.`, why: `The loop stops here because the pair "${row.slice(i, i + 2)}" has no allowed top letter, so this partial row "${cur}" cannot be finished. We backtrack.` })
         for (const c of opts) {
-          push({ phase: 'place', activeLine: L('place(i + 1'), pythonLine: 17, cur: cur + c, i, message: `Above "${row.slice(i, i + 2)}" choose ${c}; partial row "${cur + c}".` })
+          push({ phase: 'place', activeLine: L('place(i + 1'), pythonLine: 17, cur: cur + c, i, message: `Above "${row.slice(i, i + 2)}" choose ${c}; partial row "${cur + c}".`, why: `The pair "${row.slice(i, i + 2)}" allows ${c} on top, so the partial row becomes "${cur + c}". We recurse to the next pair.` })
           if (place(i + 1, cur + c)) return true
         }
         return false
       }
       if (place(0, '')) return true
       failed.add(row)
-      push({ phase: 'fail', activeLine: L('add row to failed'), pythonLine: 22, cur: '', i: -1, message: `Every choice for the row above "${row}" failed: remember it as failed.` })
+      push({ phase: 'fail', activeLine: L('add row to failed'), pythonLine: 22, cur: '', i: -1, message: `Every choice for the row above "${row}" failed: remember it as failed.`, why: `Every choice for the row above "${row}" led to a dead end, so the loop over choices stops here. We record "${row}" as failed and backtrack.` })
       return false
     } finally { rows.pop() }
   }
   const result = build(bottom)
-  frames.push({ phase: 'done', activeLine: L('return build'), pythonLine: 24, rows: [], failed: failed.size, cur: '', i: -1, message: result ? 'A full pyramid can be built: true.' : 'No choice of blocks completes a pyramid: false.' })
+  frames.push({ phase: 'done', activeLine: L('return build'), pythonLine: 24, rows: [], failed: failed.size, cur: '', i: -1, message: result ? 'A full pyramid can be built: true.' : 'No choice of blocks completes a pyramid: false.', why: result ? 'The search returned true, so one full pyramid exists from the bottom row.' : 'The search backtracked out of every choice for the bottom row, so no pyramid exists and the answer is false.' })
   if (overflow) frames.length = MAX_FRAMES + 2
   return { input: { bottom, allowed }, result, frames }
 }

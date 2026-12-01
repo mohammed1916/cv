@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -18,6 +18,7 @@ const definition = {
   inputLabel: 'Bottom row and allowed triples (JSON)',
   url: 'https://leetcode.com/problems/pyramid-transition-matrix/',
   complexity: 'Exponential in the worst case, reduced by memoising failed rows. The visualization caps the bottom row at 6 letters and 40 triples.',
+  intuition: "We build each row above the last one, choosing allowed blocks, and repeat until one block remains or every choice fails.",
   question: "Decide whether a pyramid can be built from bottom rows using allowed three-block patterns.",
   approaches: [
     { name: "Backtracking with memoised rows", intuition: "Choose allowed top blocks row by row and memoise rows that cannot be completed.", time: "exponential, pruned", space: "O(states)" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function PyramidTransitionMatrix() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const base = step.rows[step.rows.length - 1] || ''
     return <>
       <IndexedSequence label="Row being covered" length={base.length} active={step.i} valueAt={i => base[i]} roleAt={i => i === step.i + 1 ? 'right' : ''} />
