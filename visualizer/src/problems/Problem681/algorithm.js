@@ -9,18 +9,23 @@ const minutesOf = time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3))
 export function buildTrace(time) {
   const digits = [...new Set(time.replace(':', ''))].sort()
   const start = minutesOf(time)
-  const frames = [{ phase: 'start', pythonLine: 5, activeLine: L('const allowed = '), candidate: null, gap: null, best: null, digits, message: `The clock may only use the digits ${digits.join(', ')}. Try every arrangement of them.` }]
+  const frames = [{ phase: 'start', pythonLine: 5, activeLine: L('const allowed = '), candidate: null, gap: null, best: null, digits, why: `The clock ${time} shows the digits ${digits.join(', ')}. Only these can be rearranged, so the search tries every arrangement of them and keeps the one that comes soonest after ${time}.`, message: `The clock may only use the digits ${digits.join(', ')}. Try every arrangement of them.` }]
   let best = time, bestGap = 1440
   for (const a of digits) for (const b of digits) for (const c of digits) for (const d of digits) {
     const candidate = `${a}${b}:${c}${d}`
     if (Number(candidate.slice(0, 2)) > 23 || Number(candidate.slice(3)) > 59) continue
     // Forward distance in minutes; the same time again counts as a full day.
     const gap = (minutesOf(candidate) - start + 1440) % 1440 || 1440
+    const prevGap = bestGap
     const improved = gap < bestGap
     if (improved) { best = candidate; bestGap = gap }
-    frames.push({ phase: 'candidate', pythonLine: 14, activeLine: L('if (gap < bestGap)'), candidate, gap, best, digits, improved, message: improved ? `${candidate} is ${gap} minutes ahead and the closest so far.` : `${candidate} is ${gap} minutes ahead, not closer than ${best}.` })
+    frames.push({ phase: 'candidate', pythonLine: 14, activeLine: L('if (gap < bestGap)'), candidate, gap, best, digits, improved,
+      why: `${candidate} is ${gap} minutes after ${time}, counting past midnight. The check compares it with the best gap so far, ${prevGap} minutes.`,
+      compare: { left: { label: `Gap for ${candidate}`, value: gap }, right: { label: 'Best gap so far', value: prevGap }, op: improved ? '<' : '>=', verdict: improved ? 'Smaller, so this arrangement becomes the best.' : 'Not smaller, so the best stays the same.' },
+      message: improved ? `${candidate} is ${gap} minutes ahead and the closest so far.` : `${candidate} is ${gap} minutes ahead, not closer than ${best}.` })
   }
-  frames.push({ phase: 'done', pythonLine: 16, activeLine: L('return best'), candidate: best, gap: bestGap, best, digits, improved: false, message: `The closest valid arrangement is ${best}.` })
+  frames.push({ phase: 'done', pythonLine: 16, activeLine: L('return best'), candidate: best, gap: bestGap, best, digits, improved: false,
+    why: `The loop stops here because every arrangement of the digits has been tried. The closest valid time is ${best}, ${bestGap} minutes after ${time}.`, message: `The closest valid arrangement is ${best}.` })
   return { input: time, result: best, frames }
 }
 
