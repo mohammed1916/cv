@@ -73,21 +73,21 @@ export function buildTrace({ arr }) {
   const snap = (extra = {}) => ({
     sorted: [...sorted], best: Number.isFinite(best) ? best : null, pairs: pairs.map(p => [...p]), ...extra,
   })
-  frames.push({ phase: 'start', activeLine: 1, message: `Sorted values: ${sorted.join(', ')}. Only neighbours need to be compared.`, snapshot: snap() })
+  frames.push({ phase: 'start', activeLine: 1, why: 'We repeat one check on each neighbouring pair, so the sort comes first. In sorted order the closest two values always sit next to each other, so we never need to compare far-apart values.', compare: null, message: `Sorted values: ${sorted.join(', ')}. Only neighbours need to be compared.`, snapshot: snap() })
   for (let i = 0; i + 1 < sorted.length; i++) {
     const a = sorted[i]
     const b = sorted[i + 1]
     const gap = b - a
-    frames.push({ phase: 'inspect', activeLine: 8, message: `Neighbours ${a} and ${b} have gap ${gap}. The best so far is ${Number.isFinite(best) ? best : 'unset'}.`, snapshot: snap({ index: i, gap }) })
+    frames.push({ phase: 'inspect', activeLine: 8, why: `This step checks the neighbours ${a} and ${b}. Their gap of ${gap} is compared with the best gap found so far, which decides whether they win, tie or lose.`, compare: { left: { label: 'Gap', value: gap }, right: { label: 'Best so far', value: Number.isFinite(best) ? best : 'unset' }, op: gap < best ? '<' : gap === best ? '=' : '>', verdict: gap < best ? 'Smaller, so these become the winners.' : gap === best ? 'Tied, so they join the winners.' : 'Larger, so they are ignored.' }, message: `Neighbours ${a} and ${b} have gap ${gap}. The best so far is ${Number.isFinite(best) ? best : 'unset'}.`, snapshot: snap({ index: i, gap }) })
     if (gap < best) {
       best = gap
       pairs = [[a, b]]
-      frames.push({ phase: 'update', activeLine: 11, message: `Gap ${gap} is smaller, so the answer restarts with [${a}, ${b}].`, snapshot: snap({ index: i, gap }) })
+      frames.push({ phase: 'update', activeLine: 11, why: `Gap ${gap} beats every earlier gap, so no earlier pair can be the answer. The winners restart with just [${a}, ${b}].`, compare: null, message: `Gap ${gap} is smaller, so the answer restarts with [${a}, ${b}].`, snapshot: snap({ index: i, gap }) })
     } else if (gap === best) {
       pairs.push([a, b])
-      frames.push({ phase: 'update', activeLine: 13, message: `Gap ${gap} ties the best, so [${a}, ${b}] is appended.`, snapshot: snap({ index: i, gap }) })
+      frames.push({ phase: 'update', activeLine: 13, why: `Gap ${gap} equals the best, so [${a}, ${b}] is another pair with the smallest difference. It is kept alongside the earlier winners.`, compare: null, message: `Gap ${gap} ties the best, so [${a}, ${b}] is appended.`, snapshot: snap({ index: i, gap }) })
     }
   }
-  frames.push({ phase: 'done', activeLine: 16, message: `Return ${pairs.length} pair(s) with gap ${best}.`, snapshot: snap() })
+  frames.push({ phase: 'done', activeLine: 16, why: `The loop stops here because every neighbouring pair has been checked. The winners all share the smallest gap, ${best}, so they are returned.`, compare: null, message: `Return ${pairs.length} pair(s) with gap ${best}.`, snapshot: snap() })
   return { input: { arr }, result: pairs.map(p => [...p]), frames }
 }

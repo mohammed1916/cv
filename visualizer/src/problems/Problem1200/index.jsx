@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, inputLabel, complexity, examples } from './algorithm'
 
 const definition = {
   number: meta.number, phases, parse: parseInput, build: buildTrace, code, python, pythonLineMap, inputLabel,
   question: "Find all pairs of values with the smallest absolute difference in a list of distinct integers.",
+  intuition: "We compare each neighbouring pair in sorted order and repeat until the whole list has been checked.",
   approaches: [
     { name: "Sort then compare neighbours", intuition: "After sorting, the smallest difference always appears between adjacent values.", time: "O(n log n)", space: "O(n)" },
   ],
@@ -12,7 +13,7 @@ const definition = {
 }
 
 export default function MinimumAbsoluteDifferenceVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { sorted, index, pairs, best } = step.snapshot
     const left = index ?? -1
     const right = left + 1
