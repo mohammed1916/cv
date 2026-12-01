@@ -39,13 +39,19 @@ export function buildTrace(words) {
   const found = []
   const push = fields => frames.push({ word: null, index: null, start: null, end: null, piece: null, dp: [], found: [...found], verdict: null, activeLine: 2, ...fields })
 
-  push({ phase: 'setup', message: `Put ${words.length} words in a set.` })
+  push({ phase: 'setup', compare: null,
+    why: `We check each word and repeat that until all ${words.length} words are checked. The idea: a word is concatenated when some split of it uses two or more other listed words.`,
+    message: `Put ${words.length} words in a set.` })
   words.forEach((word, index) => {
-    push({ phase: 'pick', word, index, activeLine: 4, message: `Check "${word}" (word ${index + 1} of ${words.length}).` })
+    push({ phase: 'pick', word, index, activeLine: 4, compare: null,
+      why: `Word ${index + 1} is "${word}". Its pieces must come from the other listed words, so we build a table for it next.`,
+      message: `Check "${word}" (word ${index + 1} of ${words.length}).` })
     const n = word.length
     const dp = Array(n + 1).fill(false)
     dp[0] = true
-    push({ phase: 'dp-init', word, index, dp: [...dp], activeLine: 8, message: `dp[0] = true for the empty prefix of "${word}".` })
+    push({ phase: 'dp-init', word, index, dp: [...dp], activeLine: 8, compare: null,
+      why: `The empty prefix counts as built, so dp[0] is true. Every other entry for "${word}" starts false until a listed piece reaches it.`,
+      message: `dp[0] = true for the empty prefix of "${word}".` })
     for (let end = 1; end <= n; end++) {
       for (let start = 0; start < end; start++) {
         if (!dp[start]) continue
@@ -53,21 +59,33 @@ export function buildTrace(words) {
         const whole = start === 0 && end === n
         const listed = wordSet.has(piece) && !whole
         push({ phase: 'try', word, index, start, end, piece, dp: [...dp], activeLine: 11,
+          why: whole
+            ? `The piece "${piece}" spans the entire word. It is excluded, so a word is never counted as a piece of itself.`
+            : `dp[${start}] is true, so the prefix up to ${start} is built. We test whether "${piece}" is a listed word to extend it to ${end}.`,
+          compare: null,
           message: whole
             ? `"${piece}" is the whole word, so it cannot be its own piece.`
             : listed ? `"${piece}" is listed, so dp[${end}] can be true.` : `"${piece}" is not listed.` })
         if (listed) {
           dp[end] = true
-          push({ phase: 'mark', word, index, start, end, piece, dp: [...dp], activeLine: 11, message: `dp[${end}] = true.` })
+          push({ phase: 'mark', word, index, start, end, piece, dp: [...dp], activeLine: 11, compare: null,
+            why: `"${piece}" is listed and dp[${start}] is true, so dp[${end}] becomes true: the prefix "${word.slice(0, end)}" can be built.`,
+            message: `dp[${end}] = true.` })
         }
       }
     }
     const ok = dp[n]
     if (ok) found.push(word)
     push({ phase: 'verdict', word, index, dp: [...dp], verdict: ok, activeLine: 12,
+      why: ok
+        ? `The loop over the prefixes stops at ${n} because the whole word is reached. dp[${n}] is true, so "${word}" is made of listed pieces and is kept.`
+        : `The loop over the prefixes stops at ${n}, and dp[${n}] is still false. No split of "${word}" uses listed pieces, so it is dropped.`,
+      compare: { left: { label: 'dp[length]', value: ok ? 'true' : 'false' }, right: { label: 'Required', value: 'true' }, op: ok ? '=' : '≠', verdict: ok ? 'Matches, so the word is kept.' : 'Does not match, so the word is dropped.' },
       message: ok ? `dp[${n}] is true: "${word}" is concatenated.` : `dp[${n}] is false: "${word}" is not concatenated.` })
   })
-  push({ phase: 'done', word: null, index: words.length, dp: [], verdict: null, activeLine: 6, message: `Done. ${found.length} concatenated word${found.length === 1 ? '' : 's'}.` })
+  push({ phase: 'done', word: null, index: words.length, dp: [], verdict: null, activeLine: 6, compare: null,
+    why: `The loop stops here because every word from 1 to ${words.length} has been checked. ${found.length} word${found.length === 1 ? ' is' : 's are'} concatenated, and the result is returned.`,
+    message: `Done. ${found.length} concatenated word${found.length === 1 ? '' : 's'}.` })
   return { input: words, result: [...found], frames }
 }
 
