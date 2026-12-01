@@ -77,6 +77,8 @@ export function buildTrace(piles) {
 
   frames.push({
     phase: 'setup', activeLine: at('const n = piles.length'), pythonLine: pyAt('suffix[i] = suffix[i + 1]'),
+    why: `We fill the table from the last pile back to the first, and repeat for every limit. First, the suffix totals are built so the stones left from any pile are a single lookup. The total from pile 0 is ${suffix[0]}.`,
+    compare: null,
     message: `${n} piles. The suffix totals show how many stones remain from each pile to the end. Past the last pile nothing is left, so those cells are zero.`,
     snapshot: snap(),
   })
@@ -94,6 +96,8 @@ export function buildTrace(piles) {
       const opponentLeft = best[i + chosenX][Math.max(M, chosenX)]
       frames.push({
         phase: 'fill', activeLine: at('best[i][m] = choice'), pythonLine: pyAt('best[i][m] = choice'),
+        why: `Pile ${i} with limit ${M} can take up to ${Math.min(2 * M, n - i)} piles. Taking ${chosenX} leaves the opponent the rest with limit ${Math.max(M, chosenX)}, and the opponent collects ${opponentLeft}. The stones from pile ${i} on are ${suffix[i]}, so this player keeps ${choice}.`,
+        compare: { left: { label: 'Kept by this player', value: choice }, right: { label: 'Opponent collects', value: opponentLeft }, op: choice >= opponentLeft ? '>=' : '<', verdict: choice >= opponentLeft ? 'This player keeps at least as much as the opponent gets from the rest.' : 'The opponent gets more from the rest, so this player keeps less.' },
         message: `Pile ${i}, limit ${M}: taking ${chosenX} pile(s) is best. The opponent then collects ${opponentLeft} from the rest, so this player keeps ${choice}.`,
         snapshot: snap({ cell: [i, M], choice: chosenX }),
       })
@@ -103,6 +107,8 @@ export function buildTrace(piles) {
   const result = best[0][1]
   frames.push({
     phase: 'done', activeLine: at('return best[0][1]'), pythonLine: pyAt('return best[0][1]'),
+    why: `The loop stops here because every pile and every limit has its cell filled. The answer is the cell for pile 0 with limit 1, which is ${result}.`,
+    compare: null,
     message: `Starting at pile 0 with limit 1, the first player can guarantee ${result} stones.`,
     snapshot: snap({ cell: [0, 1], choice: null }),
   })
