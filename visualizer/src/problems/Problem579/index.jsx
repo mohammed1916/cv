@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/cumulative-salary.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '579',
+  intuition: 'We do this step for each employee-month and repeat it until every eligible month has a rolling sum, then order and stop.',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Employee rows (JSON array of {id, month, salary})',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function CumulativeSalaryVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <CumulativeSalaryScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <CumulativeSalaryScene run={run} step={step} />} />
 }
 
 export default withProblemStory(CumulativeSalaryVisualizer, storyGuide);

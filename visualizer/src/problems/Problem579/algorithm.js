@@ -47,24 +47,35 @@ export function buildTrace(rows) {
 
   const frames = []
   const stored = []
-  const base = { results: null, result: null, done: false, windowRows: [], sum: null, currentRow: null, excluded: false }
+  const base = { results: null, result: null, done: false, windowRows: [], sum: null, currentRow: null, excluded: false, why: '', compare: null }
 
-  frames.push({ ...base, phase: 'start', activeLine: 1, results: [], message: 'Start the query. No row has been stored yet.' })
+  frames.push({ ...base, phase: 'start', activeLine: 1, results: [],
+    why: `We do this step for each employee row and repeat it until every row has been checked, then order and stop. No row has been stored yet, and the query starts with ${sorted.length} row${sorted.length === 1 ? '' : 's'} to check.`,
+    message: 'Start the query. No row has been stored yet.' })
 
   sorted.forEach((row, index) => {
     const windowRows = sorted
       .filter(other => other.id === row.id && other.month >= row.month - 2 && other.month <= row.month)
       .map(other => ({ month: other.month, salary: other.salary }))
     const sum = windowRows.reduce((total, other) => total + other.salary, 0)
+    const isLatest = row.month === latest.get(row.id)
     frames.push({
       ...base, phase: 'window', activeLine: 3, currentRow: { ...row }, windowRows, sum, results: stored.map(r => ({ ...r })),
       rowIndex: index,
+      compare: {
+        left: { label: `Month of ${row.id}`, value: row.month },
+        right: { label: 'Latest month', value: latest.get(row.id) },
+        op: isLatest ? '=' : '<',
+        verdict: isLatest ? 'This is the latest month, so it will be skipped.' : 'Not the latest month, so this window will be stored.',
+      },
+      why: `For employee ${row.id} and month ${row.month}, the window covers months ${row.month - 2} to ${row.month}. It adds the rows that exist in that range, giving a sum of ${sum} from ${windowRows.length} row${windowRows.length === 1 ? '' : 's'}.`,
       message: `Employee ${row.id}, month ${row.month}: the window holds ${windowRows.length} row${windowRows.length === 1 ? '' : 's'} totalling ${sum}.`,
     })
-    if (row.month === latest.get(row.id)) {
+    if (isLatest) {
       frames.push({
         ...base, phase: 'skip_latest', activeLine: 4, currentRow: { ...row }, windowRows, sum, excluded: true,
         results: stored.map(r => ({ ...r })), rowIndex: index,
+        why: `Month ${row.month} is the latest month for employee ${row.id}. The filter drops it, so the loop moves on without storing anything for this row.`,
         message: `Month ${row.month} is employee ${row.id}'s latest month, so it is not output.`,
       })
       return
@@ -73,14 +84,18 @@ export function buildTrace(rows) {
     frames.push({
       ...base, phase: 'store', activeLine: 5, currentRow: { ...row }, windowRows, sum, results: stored.map(r => ({ ...r })),
       rowIndex: index,
+      why: `Store the window sum ${sum} for employee ${row.id} in month ${row.month}. The next row is checked the same way.`,
       message: `Store employee ${row.id}, month ${row.month} with salary ${sum}.`,
     })
   })
 
   const result = [...stored].sort((a, b) => a.id - b.id || b.month - a.month)
-  frames.push({ ...base, phase: 'sort', activeLine: 6, results: result.map(r => ({ ...r })), message: 'Order by id ascending, then month descending.' })
+  frames.push({ ...base, phase: 'sort', activeLine: 6, results: result.map(r => ({ ...r })),
+    why: 'Every row has been checked, so the loop stops here. The stored rows are now put in output order: id ascending, and months descending within each id.',
+    message: 'Order by id ascending, then month descending.' })
   frames.push({
     ...base, phase: 'done', activeLine: 6, results: result.map(r => ({ ...r })), done: true, result: result.map(r => ({ ...r })),
+    why: `The sort is complete, so the query returns these ${result.length} stored row${result.length === 1 ? '' : 's'}.`,
     message: `Complete. ${result.length} output row${result.length === 1 ? '' : 's'}.`,
   })
 
