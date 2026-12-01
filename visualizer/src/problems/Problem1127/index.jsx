@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import TableView from './TableView'
 import { buildTrace, parseInput, code, sql, python, phases, inputLabel, complexity, examples } from './algorithm'
 import { meta } from './meta'
 
 const definition = {
   question: "Count users by the platform used for their purchases on each day.",
+  intuition: "We label each user-day as mobile, desktop or both, then repeat the count for every date and category pair, with zero where nothing matches.",
   approaches: [
     { name: "Join and group in SQL", intuition: "Classify each purchase by platform and group the counts by day.", time: "O(n)", space: "O(n)" },
   ],
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function KnowledgeDerivedTableProblem() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <TableView run={run} step={step} />}
     renderReasoning={() => <>
       <p>{meta.description}</p>
