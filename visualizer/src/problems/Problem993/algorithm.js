@@ -28,10 +28,12 @@ export function parseInput(text) {
   return { arr, x, y }
 }
 
+const IDEA = 'We walk the tree level by level and repeat, taking one node at a time, until both values are found or the queue is empty.'
+
 export function buildTrace(input) {
   const { arr, x, y } = input
   const root = treeFromLevelOrder(arr)
-  const frames = [{ phase: 'start', activeLine: L('set queue to hold'), pythonLine: P('queue = deque('), node: null, depths: {}, found: new Map(), result: null, message: `Search for ${x} and ${y} with a breadth-first walk. Each node records its depth and parent.` }]
+  const frames = [{ phase: 'start', activeLine: L('set queue to hold'), pythonLine: P('queue = deque('), node: null, depths: {}, found: new Map(), result: null, compare: null, why: `The walk starts at the root with depth 0, and no value is recorded yet. Depth and parent are known for every node as it is dequeued, so the cousin test can read them later.`, message: `Search for ${x} and ${y} with a breadth-first walk. Each node records its depth and parent.` }]
   const queue = [{ node: root, parent: null, depth: 0 }]
   const seen = new Map()
   const depths = {}
@@ -39,10 +41,10 @@ export function buildTrace(input) {
   for (let head = 0; head < queue.length && result === null; head++) {
     const { node, parent, depth } = queue[head]
     depths[node.id] = depth
-    frames.push({ phase: 'visit', activeLine: L('take the front entry'), pythonLine: P('node, parent, depth = queue.popleft()'), node: node.id, depths: { ...depths }, found: new Map(seen), result: null, message: `Dequeue ${node.value} at depth ${depth}${parent === null ? ' (the root has no parent)' : `, child of ${parent}`}.` })
+    frames.push({ phase: 'visit', activeLine: L('take the front entry'), pythonLine: P('node, parent, depth = queue.popleft()'), node: node.id, depths: { ...depths }, found: new Map(seen), result: null, compare: null, why: `The queue is first-in first-out, so this node is the next one in level order. It is at depth ${depth}, which is what decides whether it can be a cousin.`, message: `Dequeue ${node.value} at depth ${depth}${parent === null ? ' (the root has no parent)' : `, child of ${parent}`}.` })
     if (node.value === x || node.value === y) {
       seen.set(node.value, { depth, parent, id: node.id })
-      frames.push({ phase: 'found', activeLine: L('record the depth and parent of node'), pythonLine: P('seen[node.val] = (depth, parent)'), node: node.id, depths: { ...depths }, found: new Map(seen), result: null, message: `Record ${node.value}: depth ${depth}, parent ${parent ?? 'none'}.` })
+      frames.push({ phase: 'found', activeLine: L('record the depth and parent of node'), pythonLine: P('seen[node.val] = (depth, parent)'), node: node.id, depths: { ...depths }, found: new Map(seen), result: null, compare: null, why: `${node.value} is one of the two targets, so its depth ${depth} and parent ${parent ?? 'none'} are stored for the comparison.`, message: `Record ${node.value}: depth ${depth}, parent ${parent ?? 'none'}.` })
     }
     if (seen.has(x) && seen.has(y)) {
       const a = seen.get(x), b = seen.get(y)
@@ -50,7 +52,9 @@ export function buildTrace(input) {
       const why = result
         ? `${x} and ${y} are cousins: both at depth ${a.depth} with different parents.`
         : a.depth !== b.depth ? `${x} and ${y} are not cousins: depths ${a.depth} and ${b.depth} differ.` : `${x} and ${y} are not cousins: they share parent ${a.parent}.`
-      frames.push({ phase: 'done', activeLine: L('return true when'), pythonLine: P('return dx == dy and px != py'), node: null, depths: { ...depths }, found: new Map(seen), result, message: why })
+      frames.push({ phase: 'done', activeLine: L('return true when'), pythonLine: P('return dx == dy and px != py'), node: null, depths: { ...depths }, found: new Map(seen), result,
+      compare: { left: { label: `Depth of ${x}`, value: a.depth }, right: { label: `Depth of ${y}`, value: b.depth }, op: a.depth === b.depth ? '==' : '!=', verdict: a.depth === b.depth ? 'Same depth, so the parents decide.' : 'Different depths, so they are not cousins.' },
+      why: `The loop stops here because both ${x} and ${y} are recorded, so the cousin test can run. ${why}`, message: why })
       break
     }
     if (node.left) queue.push({ node: node.left, parent: node.value, depth: depth + 1 })
@@ -58,8 +62,9 @@ export function buildTrace(input) {
   }
   if (result === null) {
     result = false
-    frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), node: null, depths: { ...depths }, found: new Map(seen), result, message: 'The walk finished without finding both values.' })
+    frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), node: null, depths: { ...depths }, found: new Map(seen), result, compare: null, why: 'The loop stops here because the queue ran out before both values were recorded, so there is no cousin pair to report. Return false.', message: 'The walk finished without finding both values.' })
   }
+  if (frames.length) frames[0].why = `${IDEA} ${frames[0].why}`
   return { input, root, result, frames }
 }
 
