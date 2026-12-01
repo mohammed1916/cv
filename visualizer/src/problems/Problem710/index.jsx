@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -9,6 +9,7 @@ const definition = {
     { id: 'done', label: 'Complete', description: 'All picks are allowed values.' },
   ],
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Setup and draws (JSON object with n, blacklist and draws)',
+  intuition: 'We map each blacklisted value below the new range to a free value inside it, then repeat the lookup for every draw.',
   url: 'https://leetcode.com/problems/random-pick-with-blacklist/',
   complexity: 'O(b) setup for b blacklisted values and O(1) per pick. The draws are supplied in the input so the run is reproducible.',
   question: "Pick a random integer in a range that is not on a blacklist, with uniform probability.",
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function RandomPickBlacklist() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Values 0–${run.input.n - 1} (blacklist marked)`} length={run.input.n} active={step.draw ?? -1}
       valueAt={i => i} roleAt={i => (run.input.blacklist.includes(i) ? 'removed' : '')} />
     <output aria-label="Picks">{step.phase === 'done' ? `Picks: [${step.result.join(', ')}]` : `Remap: ${step.mapping.map(([a, b]) => `${a}→${b}`).join(', ') || 'none'}${step.pick !== null && step.pick !== undefined ? ` · draw ${step.draw} → ${step.pick}` : ''}`}</output>

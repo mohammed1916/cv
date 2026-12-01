@@ -19,14 +19,16 @@ export function buildTrace({ n, blacklist, draws }) {
   for (let v = m; v < n; v++) if (!black.has(v)) tail.push(v)
   let t = 0
   for (const b of blacklist) if (b < m) mapping.set(b, tail[t++])
-  const frames = [{ phase: 'start', pythonLine: 2, draw: null, pick: null, mapping: [...mapping.entries()], activeLine: L('m = n minus'), message: `Map ${blacklist.length} blacklisted value(s) below ${m} to whitelisted values in [${m}, ${n}).` }]
+  const frames = [{ phase: 'start', pythonLine: 2, draw: null, pick: null, mapping: [...mapping.entries()], activeLine: L('m = n minus'), why: `We repeat one lookup per draw and stop after the last draw. Draws range over [0, ${m}), and any blacklisted value in that range is remapped to a free value in [${m}, ${n}).`, compare: null, message: `Map ${blacklist.length} blacklisted value(s) below ${m} to whitelisted values in [${m}, ${n}).` }]
   const results = []
   draws.forEach((r, i) => {
     const pick = mapping.has(r) ? mapping.get(r) : r
     results.push(pick)
-    frames.push({ phase: 'draw', pythonLine: 13, index: i, draw: r, pick, mapping: [...mapping.entries()], result: results.slice(), activeLine: mapping.has(r) ? L('if r is a key in mapping') : L('otherwise, pick = r'), message: mapping.has(r) ? `Draw ${r} is blacklisted; use ${pick}.` : `Draw ${r} is allowed.` })
+    frames.push({ phase: 'draw', pythonLine: 13, index: i, draw: r, pick, mapping: [...mapping.entries()], result: results.slice(), activeLine: mapping.has(r) ? L('if r is a key in mapping') : L('otherwise, pick = r'),
+      compare: { left: { label: 'Draw', value: r }, right: { label: 'Boundary m', value: m }, op: r < m ? '<' : '>=', verdict: mapping.has(r) ? 'Below m and blacklisted, so the mapping supplies the pick.' : (r < m ? 'Below m and not blacklisted, so it is picked as is.' : 'At or above m, so it is already allowed.') },
+      why: mapping.has(r) ? `Draw ${r} is in the mapping, so ${r} is blacklisted. The loop picks ${pick} instead, which is a free value at or above ${m}.` : `Draw ${r} is not in the mapping, so it is already allowed and is picked as is. The loop moves to the next draw.`, message: mapping.has(r) ? `Draw ${r} is blacklisted; use ${pick}.` : `Draw ${r} is allowed.` })
   })
-  frames.push({ phase: 'done', pythonLine: 14, draw: null, pick: null, mapping: [...mapping.entries()], result: results, activeLine: L('return results'), message: `Picks: [${results.join(', ')}].` })
+  frames.push({ phase: 'done', pythonLine: 14, draw: null, pick: null, mapping: [...mapping.entries()], result: results, activeLine: L('return results'), compare: null, why: `The loop stops here because every draw has been mapped. The picks, in order, are [${results.join(', ')}].`, message: `Picks: [${results.join(', ')}].` })
   return { input: { n, blacklist, draws }, result: results, mapping, frames }
 }
 
