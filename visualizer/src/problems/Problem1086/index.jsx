@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import HighFiveView from './HighFiveView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 
 export default function HighFiveProblem() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <HighFiveView run={run} step={step} />}
       renderReasoning={({ run, step }) => (

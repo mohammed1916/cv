@@ -103,12 +103,14 @@ export function buildTrace(input) {
   frames.push({
     pythonLine: P('top = defaultdict(list)'), phase: 'setup', activeLine: L('const top = new Map()'),
     tops: {}, current: null, decision: null, evicted: null, averages: {}, answer: null,
+    why: `We do this step and repeat it for each record until none are left: keep each student's five highest scores, then average them. This frame reads ${items.length} records for ${ids.length} student${ids.length === 1 ? '' : 's'}, and every student starts with no kept scores.`,
     message: `Read ${items.length} records for ${ids.length} student${ids.length === 1 ? '' : 's'}.`,
   });
   items.forEach(([id, score], index) => {
     frames.push({
       pythonLine: P('for student_id, score in items:'), phase: 'record', activeLine: L('for (const [id, score] of items)'),
       tops: snapshot(top), current: { index, id, score }, decision: null, evicted: null, averages: {}, answer: null,
+      why: `Take record ${index + 1}: student ${id} scored ${score}. Which slot it may use depends on how many scores this student already keeps.`,
       message: `Record ${index + 1}: student ${id} scored ${score}.`,
     });
     if (!top.has(id)) top.set(id, []);
@@ -118,6 +120,8 @@ export function buildTrace(input) {
       frames.push({
         pythonLine: P('heapq.heappush(heap, score)'), phase: 'decide', activeLine: L('if (kept.length < 5)'),
         tops: snapshot(top), current: { index, id, score }, decision: 'fill', evicted: null, averages: {}, answer: null,
+        why: `Student ${id} keeps fewer than five scores, so there is an open slot. Nothing is compared against a kept score, and ${score} joins the kept scores.`,
+        compare: { left: { label: 'Kept before', value: heap.length - 1 }, right: { label: 'Slots', value: 5 }, op: '<', verdict: 'Open slot, so the score is kept.' },
         message: `Student ${id} has ${heap.length} of 5 slots filled, so ${score} takes an open slot.`,
       });
     } else {
@@ -127,12 +131,16 @@ export function buildTrace(input) {
         frames.push({
           pythonLine: P('heapq.heapreplace(heap, score)'), phase: 'decide', activeLine: L('else if (score > Math.min'),
           tops: snapshot(top), current: { index, id, score }, decision: 'replace', evicted: smallest, averages: {}, answer: null,
+          why: `Student ${id} already has five scores, and the smallest of them is ${smallest}. ${score} is higher, so it replaces ${smallest}; the kept five stay the five highest.`,
+          compare: { left: { label: 'New score', value: score }, right: { label: 'Smallest kept', value: smallest }, op: '>', verdict: 'Higher, so the smallest kept score is replaced.' },
           message: `${score} beats the smallest kept score ${smallest}, so ${smallest} is replaced.`,
         });
       } else {
         frames.push({
           pythonLine: P('elif score > heap[0]:'), phase: 'decide', activeLine: L('else if (score > Math.min'),
           tops: snapshot(top), current: { index, id, score }, decision: 'skip', evicted: null, averages: {}, answer: null,
+          why: `Student ${id} already has five scores, and the smallest is ${smallest}. ${score} is not higher, so it is skipped and the kept five do not change.`,
+          compare: { left: { label: 'New score', value: score }, right: { label: 'Smallest kept', value: smallest }, op: '<=', verdict: 'Not higher, so the score is skipped.' },
           message: `${score} does not beat the smallest kept score ${smallest}, so it is skipped.`,
         });
       }
@@ -143,6 +151,7 @@ export function buildTrace(input) {
   frames.push({
     pythonLine: P('result = []'), phase: 'average', activeLine: L('const result = []'),
     tops: snapshot(top), current: null, decision: null, evicted: null, averages: {}, answer: null,
+    why: 'The record loop stops here because every record has been read. Each student now holds their five highest scores, and the next frames average them.',
     message: 'All records are read. Average each student’s five kept scores.',
   });
   for (const id of ids) {
@@ -154,12 +163,14 @@ export function buildTrace(input) {
     frames.push({
       pythonLine: P('result.append('), phase: 'average', activeLine: L('const average = Math.floor'),
       tops: snapshot(top), current: null, decision: null, evicted: null, averages: { ...averages }, answer: result.map((pair) => [...pair]),
+      why: `Student ${id}: add the five kept scores to get ${sum}, then divide by five and round down to ${average}. Rounding down is the integer floor.`,
       message: `Student ${id}: sum ${sum} over five scores, integer average ${average}.`,
     });
   }
   frames.push({
     pythonLine: P('return result'), phase: 'done', activeLine: L('return result'),
     tops: snapshot(top), current: null, decision: null, evicted: null, averages, answer: result,
+    why: 'The student loop stops here because every student has an average. Return the [student, average] pairs in increasing student order.',
     message: `Answer: ${result.map(([id, avg]) => `[${id}, ${avg}]`).join(', ')}.`,
   });
   return { input: items, answer: result, frames };
