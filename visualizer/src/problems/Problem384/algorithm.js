@@ -43,24 +43,38 @@ export function buildTrace(nums, seed = DEFAULT_SEED) {
   const original = [...nums]
   const array = [...nums]
   const frames = []
-  const push = fields => frames.push({ array: [...array], original, i: -1, j: -1, lockedFrom: n, ...fields })
+  const push = fields => frames.push({ array: [...array], original, i: -1, j: -1, lockedFrom: n, why: '', compare: null, ...fields })
 
-  push({ phase: 'init', activeLine: 1, message: `Copy the ${n} values: the original order is kept for reset.` })
+  push({ phase: 'init', activeLine: 1,
+    why: 'We do this step and repeat it until every position from the end to the start has been filled by a random pick. Before any swap, we save the original order so reset can restore it, and we shuffle a copy.',
+    message: `Copy the ${n} values: the original order is kept for reset.` })
   if (n < 2) {
-    push({ phase: 'complete', activeLine: 6, result: [...array], message: 'Nothing to swap: return the array as it is.' })
+    push({ phase: 'complete', activeLine: 6, result: [...array],
+      why: 'The loop stops before it starts because there are fewer than two values, so there is nothing to swap. The answer is the array as it is.',
+      message: 'Nothing to swap: return the array as it is.' })
     return { input: original, result: [...array], frames }
   }
 
   for (let i = n - 1; i >= 1; i--) {
-    push({ phase: 'loop', activeLine: 3, i, lockedFrom: i + 1, message: `Position ${i} is next. Positions ${i + 1} to ${n - 1} are final.` })
+    push({ phase: 'loop', activeLine: 3, i, lockedFrom: i + 1,
+      why: `The next position to fill is ${i}. Positions ${i + 1} to ${n - 1} are already final, so the loop only looks at positions 0 to ${i}.`,
+      message: `Position ${i} is next. Positions ${i + 1} to ${n - 1} are final.` })
     const j = Math.floor(random() * (i + 1))
-    push({ phase: 'select', activeLine: 4, i, j, lockedFrom: i + 1, message: `Pick j = ${j} from 0 to ${i}.` })
-    push({ phase: 'swap', activeLine: 5, i, j, lockedFrom: i + 1, message: `Swap array[${i}] = ${array[i]} with array[${j}] = ${array[j]}.` })
+    push({ phase: 'select', activeLine: 4, i, j, lockedFrom: i + 1,
+      why: `A random index j is drawn from 0 to ${i}, which includes ${i} itself. Every choice has the same chance, so each arrangement is equally likely in the end. The draw is ${j}.`,
+      message: `Pick j = ${j} from 0 to ${i}.` })
+    push({ phase: 'swap', activeLine: 5, i, j, lockedFrom: i + 1,
+      why: `Swap position ${i} (value ${array[i]}) with position ${j} (value ${array[j]}). If j is ${i}, nothing changes but the position still becomes final.`,
+      message: `Swap array[${i}] = ${array[i]} with array[${j}] = ${array[j]}.` })
     ;[array[i], array[j]] = [array[j], array[i]]
-    push({ phase: 'swap', activeLine: 5, i, j, lockedFrom: i, message: `After the swap, position ${i} holds ${array[i]} and is final.` })
+    push({ phase: 'swap', activeLine: 5, i, j, lockedFrom: i,
+      why: `After the swap, position ${i} holds ${array[i]}. It is now final, and the loop moves to the next lower position.`,
+      message: `After the swap, position ${i} holds ${array[i]} and is final.` })
   }
 
-  push({ phase: 'complete', activeLine: 6, result: [...array], lockedFrom: 0, message: `Shuffle complete: [${array.join(', ')}].` })
+  push({ phase: 'complete', activeLine: 6, result: [...array], lockedFrom: 0,
+    why: 'The loop stops here because position 1 was the last one to fill. Position 0 is now the only value left, so every position is final and the shuffle is complete.',
+    message: `Shuffle complete: [${array.join(', ')}].` })
   return { input: original, result: [...array], frames }
 }
 
