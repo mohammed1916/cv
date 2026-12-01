@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,7 +27,7 @@ const definition = {
   ],
 }
 export default function ShiftingLetters() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Original letters" length={run.input.s.length} active={step.index} valueAt={i => run.input.s[i]} />
     <IndexedSequence label="Shifts" length={run.input.s.length} active={step.index} valueAt={i => run.input.shifts[i]} />
     <IndexedSequence label="Result so far" length={run.input.s.length} active={step.index} valueAt={i => step.res[i]} roleAt={i => (step.index >= 0 && i > step.index ? 'done' : '')} />
