@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { cellName } from '../../components/shared/graphTraversalModel'
@@ -33,7 +33,7 @@ const definition = {
 const show = v => v === 0 ? '.' : v === 1 ? 'B' : v === 2 ? 'A' : `~${-v}`
 
 export default function ShortestBridge() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const rows = step.grid.length, cols = step.grid[0].length, cells = (test) => step.grid.flatMap((row, r) => row.map((v, c) => (test(v) ? [r, c] : null)).filter(Boolean))
     const layer = step.phase === 'expand' || step.phase === 'found' ? cells(v => v === -(step.flips + 1)) : step.phase === 'flood' ? cells(v => v === 2) : []
     const prev = run.frames[run.frames.indexOf(step) - 1]

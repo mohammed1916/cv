@@ -33,13 +33,13 @@ export function buildTrace(input) {
   const rows = input.length, cols = input[0].length
   const grid = input.map(r => [...r])
   const snap = () => grid.map(r => [...r])
-  const frames = [{ phase: 'start', activeLine: L('Scan the grid for the first land cell'), pythonLine: 12, grid: snap(), flips: 0, cell: null, message: 'Two islands exist. Mark the first one, then grow it outward one ring of water at a time.' }]
+  const frames = [{ phase: 'start', activeLine: L('Scan the grid for the first land cell'), pythonLine: 12, grid: snap(), flips: 0, cell: null, why: 'We do this layer-by-layer search and repeat it until the second island is touched. First we need the whole first island as the starting frontier, found by flood fill.', compare: null, message: 'Two islands exist. Mark the first one, then grow it outward one ring of water at a time.' }]
   const frontier = []
   const dfs = (r, c) => {
     if (r < 0 || r >= rows || c < 0 || c >= cols || grid[r][c] !== 1) return
     grid[r][c] = 2
     frontier.push([r, c])
-    frames.push({ phase: 'flood', activeLine: L('mark (r, c) as part of the first island'), pythonLine: 8, grid: snap(), flips: 0, cell: [r, c], message: `DFS marks (${r}, ${c}) as part of the first island and adds it to the BFS frontier.` })
+    frames.push({ phase: 'flood', activeLine: L('mark (r, c) as part of the first island'), pythonLine: 8, grid: snap(), flips: 0, cell: [r, c], why: `The cell (${r}, ${c}) is land of the first island, so DFS marks it and every connected land cell. Each marked cell joins the frontier, which will grow outward from here.`, compare: { left: { label: 'Cell value', value: 1 }, right: { label: 'Unvisited land', value: 1 }, op: '==', verdict: 'Unvisited land, so claim it for the first island.' }, message: `DFS marks (${r}, ${c}) as part of the first island and adds it to the BFS frontier.` })
     for (const [dr, dc] of DIRS) dfs(r + dr, c + dc)
   }
   let start = null
@@ -56,20 +56,20 @@ export function buildTrace(input) {
         if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue
         if (grid[nr][nc] === 1) {
           result = flips
-          frames.push({ phase: 'found', activeLine: L('if (nr, nc) is land of the second island'), pythonLine: 22, grid: snap(), flips, cell: [nr, nc], message: `(${nr}, ${nc}) belongs to the second island and touches the frontier at layer ${flips}: ${flips} water cells must be flipped.` })
+          frames.push({ phase: 'found', activeLine: L('if (nr, nc) is land of the second island'), pythonLine: 22, grid: snap(), flips, cell: [nr, nc], why: `The loop stops here because the neighbour (${nr}, ${nc}) is land of the second island. The frontier touches it after ${flips} expansion layer(s), so ${flips} water cell(s) are needed.`, compare: { left: { label: 'Cell value', value: 1 }, right: { label: 'Land', value: 1 }, op: '==', verdict: 'Second island reached, so stop the search.' }, message: `(${nr}, ${nc}) belongs to the second island and touches the frontier at layer ${flips}: ${flips} water cells must be flipped.` })
           break outer
         }
         if (grid[nr][nc] === 0) {
           grid[nr][nc] = -(flips + 1)
           nxt.push([nr, nc])
-          frames.push({ phase: 'expand', activeLine: L('if (nr, nc) is unvisited water'), pythonLine: 24, grid: snap(), flips, cell: [nr, nc], message: `Water (${nr}, ${nc}) is adjacent to the island: it would be flipped as bridge cell number ${flips + 1}.` })
+          frames.push({ phase: 'expand', activeLine: L('if (nr, nc) is unvisited water'), pythonLine: 24, grid: snap(), flips, cell: [nr, nc], why: `The water cell (${nr}, ${nc}) is next to the frontier at layer ${flips}, so it is reached after ${flips + 1} flip(s). It is marked as layer ${flips + 1} and joins the next frontier.`, compare: { left: { label: 'Cell value', value: 0 }, right: { label: 'Water', value: 0 }, op: '==', verdict: 'Unvisited water, so it joins the next layer.' }, message: `Water (${nr}, ${nc}) is adjacent to the island: it would be flipped as bridge cell number ${flips + 1}.` })
         }
       }
     }
     current = nxt
     flips++
   }
-  frames.push({ phase: 'done', activeLine: L('return flips'), pythonLine: 22, grid: snap(), flips: result, cell: null, message: `Shortest bridge needs ${result} flipped cell(s). BFS layers give the minimum because every layer extends all frontier cells simultaneously.` })
+  frames.push({ phase: 'done', activeLine: L('return flips'), pythonLine: 22, grid: snap(), flips: result, cell: null, why: `The search stops here because the second island was reached at layer ${result}. BFS layers are visited in order, so this is the fewest flips needed.`, compare: null, message: `Shortest bridge needs ${result} flipped cell(s). BFS layers give the minimum because every layer extends all frontier cells simultaneously.` })
   return { input: input.map(r => [...r]), result, frames }
 }
 
