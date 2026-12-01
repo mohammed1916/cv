@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import PagedGrid from '../../components/shared/PagedGrid'
 import { BitmaskLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -32,7 +32,7 @@ const definition = {
 }
 
 export default function ShortestPathAllKeys() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const grid = run.input
     const visited = new Set()
     for (let i = 0; i <= (step.popped ?? -1); i++) visited.add(`${run.pops[i][0]},${run.pops[i][1]}`)
