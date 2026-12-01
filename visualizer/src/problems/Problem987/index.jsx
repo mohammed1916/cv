@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/',
   complexity: 'O(n log n) time for the sort. The visualization caps input at 15 nodes.',
   question: "Group the nodes of a binary tree by column from left to right, sorting each column by depth and then value.",
+  intuition: "We record each node's column and row and repeat until the queue is empty, then sort and read the columns.",
   approaches: [
     { name: "Coordinates then sort", intuition: "Record each node's column and depth, then sort by column, depth and value.", time: "O(n log n)", space: "O(n)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function VerticalOrder() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     if (step.node !== null) roles[step.node] = 'active'
     return <>
