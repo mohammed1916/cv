@@ -24,7 +24,7 @@ export function buildTrace(spec) {
     if (!lower.has(w.toLowerCase())) lower.set(w.toLowerCase(), w)
     if (!vowel.has(devowel(w))) vowel.set(devowel(w), w)
   }
-  const frames = [{ phase: 'start', activeLine: L('set exact to'), pythonLine: 5, query: null, stage: null, match: null, result: null, message: 'Build three lookups from the word list. The first word in the list wins ties.' }]
+  const frames = [{ phase: 'start', why: 'Each lookup map keeps the first word that produces its key, so earlier words in the list win every tie. Then each query is tried against the rules in order.', activeLine: L('set exact to'), pythonLine: 5, query: null, stage: null, match: null, result: null, message: 'Build three lookups from the word list. The first word in the list wins ties.' }]
   const result = []
   for (const q of queries) {
     let out, stage, activeLine
@@ -33,9 +33,9 @@ export function buildTrace(spec) {
     else if (vowel.has(devowel(q))) { out = vowel.get(devowel(q)); stage = 3; activeLine = L('if devowel(q) is in vowel') }
     else { out = ''; stage = 4; activeLine = L('append the empty string') }
     result.push(out)
-    frames.push({ phase: 'query', activeLine, query: q, pythonLine: stage === 1 ? 13 : stage === 2 ? 15 : stage === 3 ? 17 : 19, stage, match: out, result: out, message: stage === 4 ? `${q} matches nothing: answer "".` : `${q} matches ${out} at rule ${stage}.` })
+    frames.push({ phase: 'query', why: stage === 1 ? `${q} is in the exact set, so the first rule answers it and the later rules are skipped.` : stage === 2 ? `${q} is not an exact match, but its lowercase form is a key in lower, so the second rule answers with ${out}.` : stage === 3 ? `No exact or case-insensitive match exists, but masking vowels in ${q} finds a key in vowel, so the third rule answers with ${out}.` : `No rule matches ${q}. The rules run out here and the empty string is appended.`, activeLine, query: q, pythonLine: stage === 1 ? 13 : stage === 2 ? 15 : stage === 3 ? 17 : 19, stage, match: out, result: out, message: stage === 4 ? `${q} matches nothing: answer "".` : `${q} matches ${out} at rule ${stage}.` })
   }
-  frames.push({ phase: 'done', activeLine: L('return result'), pythonLine: 20, query: null, stage: null, match: null, result: null, message: `Corrected ${queries.length} queries.` })
+  frames.push({ phase: 'done', why: `The loop stops here because every query has been processed, so the result has one answer for each of the ${queries.length} queries.`, activeLine: L('return result'), pythonLine: 20, query: null, stage: null, match: null, result: null, message: `Corrected ${queries.length} queries.` })
   return { input: spec, result, frames }
 }
 

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HashMapView from '../../components/shared/HashMapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/vowel-spellchecker/',
   complexity: 'O(total length) time with hash lookups. The visualization caps input at 10 words and 10 queries.',
   question: "Given a word list and queries, correct each query to a word from the list by matching case-insensitively and by ignoring vowels.",
+  intuition: "For each query we try three matching rules in order and repeat until one matches or none does.",
   approaches: [
     { name: "Three-tier lookup", intuition: "Check exact matches first, then case-insensitive matches, then matches with vowels masked.", time: "O(total length)", space: "O(total length)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function VowelSpellchecker() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Queries" length={run.input.queries.length} active={step.query === null ? -1 : run.input.queries.indexOf(step.query)}
       valueAt={i => run.input.queries[i]} />
     <HashMapView maps={(() => {
