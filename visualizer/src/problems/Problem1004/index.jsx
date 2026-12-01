@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function MaxConsecutiveOnes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Binary array (l = left edge, current = right edge r)" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.right}
       roleAt={i => (step.right < 0 ? '' : i === step.left ? 'l' : i >= step.left && i <= step.right ? 'window' : '')} />
     <output aria-label="Window">{`Window ${step.left}-${step.right}, zeros ${step.zeros} of at most ${run.input.k}, best ${step.best}`}</output>
