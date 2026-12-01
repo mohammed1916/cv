@@ -33,17 +33,20 @@ export function buildTrace({ s, k }) {
   const frames = []
   const callStack = []
   let answer = 0
-  const emit = (phase, activeLine, depth, text, extra, message) => frames.push({
+  const emit = (phase, activeLine, depth, text, extra, message, why, compare = null) => frames.push({
     phase, activeLine, depth, text, k,
     counts: extra.counts ?? null, bad: extra.bad ?? null, best: extra.best ?? 0,
-    callStack: callStack.map(entry => ({ ...entry })), message,
+    callStack: callStack.map(entry => ({ ...entry })), message, why, compare,
   })
 
   function solve(piece, depth) {
     callStack.push({ depth, text: piece })
-    emit('check', 2, depth, piece, {}, `Piece "${piece}" (length ${piece.length}) against k = ${k}.`)
+    emit('check', 2, depth, piece, {}, `Piece "${piece}" (length ${piece.length}) against k = ${k}.`,
+      `The piece "${piece}" has length ${piece.length}. A valid substring needs every letter at least k = ${k} times, so the length is compared with k first.`,
+      { left: { label: 'Length', value: piece.length }, right: { label: 'k', value: k }, op: piece.length < k ? '<' : '≥', verdict: piece.length < k ? 'Too short for any valid substring.' : 'Long enough, so count the letters.' })
     if (piece.length < k) {
-      emit('short', 2, depth, piece, {}, `Length ${piece.length} < k = ${k}. This piece returns 0.`)
+      emit('short', 2, depth, piece, {}, `Length ${piece.length} < k = ${k}. This piece returns 0.`,
+        `The loop stops here for this piece: length ${piece.length} is below k = ${k}, so no substring can contain k copies of each letter. It returns 0.`)
       callStack.pop()
       return 0
     }
@@ -51,33 +54,46 @@ export function buildTrace({ s, k }) {
     const counts = new Map()
     for (const ch of piece) counts.set(ch, (counts.get(ch) ?? 0) + 1)
     const countList = [...counts.entries()].map(([ch, n]) => ({ ch, n }))
-    emit('count', 3, depth, piece, { counts: countList }, `Counts in "${piece}": ${countList.map(e => `${e.ch}:${e.n}`).join(', ')}.`)
+    emit('count', 3, depth, piece, { counts: countList }, `Counts in "${piece}": ${countList.map(e => `${e.ch}:${e.n}`).join(', ')}.`,
+      `Counting the letters of "${piece}" shows how often each one appears. The whole piece is valid only if every letter reaches k = ${k}.`)
 
     const rare = countList.find(entry => entry.n < k)?.ch ?? null
     if (rare === null) {
-      emit('valid', 5, depth, piece, { counts: countList }, `Every character appears at least ${k} times. Return length ${piece.length}.`)
+      const smallest = Math.min(...countList.map(entry => entry.n))
+      emit('valid', 5, depth, piece, { counts: countList }, `Every character appears at least ${k} times. Return length ${piece.length}.`,
+        `The smallest count is ${smallest}, which is at least k = ${k}. Every letter qualifies, so the whole piece is valid. The recursion stops here and returns length ${piece.length}.`,
+        { left: { label: 'Smallest count', value: smallest }, right: { label: 'k', value: k }, op: '≥', verdict: 'Every letter qualifies, so return the whole length.' })
       callStack.pop()
       return piece.length
     }
 
+    const rareCount = countList.find(entry => entry.n < k).n
     emit('split', 4, depth, piece, { counts: countList, bad: rare },
-      `'${rare}' appears fewer than ${k} times, so split "${piece}" at every '${rare}'.`)
+      `'${rare}' appears fewer than ${k} times, so split "${piece}" at every '${rare}'.`,
+      `'${rare}' appears ${rareCount} time(s), fewer than k = ${k}. No valid substring can include it, so it acts as a wall that splits "${piece}" into pieces.`,
+      { left: { label: `Count of '${rare}'`, value: rareCount }, right: { label: 'k', value: k }, op: '<', verdict: 'Too rare, so it splits the piece.' })
     const pieces = piece.split(rare)
     let best = 0
     for (const sub of pieces) {
-      emit('recurse', 7, depth, piece, { counts: countList, bad: rare, best }, `Recurse on piece "${sub}".`)
+      emit('recurse', 7, depth, piece, { counts: countList, bad: rare, best }, `Recurse on piece "${sub}".`,
+        `Piece "${sub}" lies between two '${rare}' walls, so it is solved on its own. Any valid substring inside it is also valid in the full string.`)
       const childAnswer = solve(sub, depth + 1)
+      const bestBefore = best
       best = Math.max(best, childAnswer)
       emit('merge', 8, depth, piece, { counts: countList, bad: rare, best },
-        `Piece "${sub}" returned ${childAnswer}. Best so far: ${best}.`)
+        `Piece "${sub}" returned ${childAnswer}. Best so far: ${best}.`,
+        `Piece "${sub}" returned ${childAnswer}. The longer of the best so far (${bestBefore}) and this answer is kept, so the best is ${best}.`,
+        { left: { label: 'Best so far', value: bestBefore }, right: { label: 'Piece answer', value: childAnswer }, op: childAnswer > bestBefore ? '>' : '≤', verdict: childAnswer > bestBefore ? 'The piece is longer, so it becomes the best.' : 'The best stays the same.' })
     }
-    emit('returned', 9, depth, piece, { counts: countList, bad: rare, best }, `Return the best of this split: ${best}.`)
+    emit('returned', 9, depth, piece, { counts: countList, bad: rare, best }, `Return the best of this split: ${best}.`,
+      `Every piece of "${piece}" has been solved, so the best length found here is ${best}. The recursion stops here and returns it to the caller.`)
     callStack.pop()
     return best
   }
 
   answer = solve(s, 0)
-  emit('done', 9, 0, s, { best: answer }, `Done. The longest valid substring has length ${answer}.`)
+  emit('done', 9, 0, s, { best: answer }, `Done. The longest valid substring has length ${answer}.`,
+    `The top-level call has returned, so the recursion has stopped. The longest valid substring of "${s}" has length ${answer}.`)
   return { input: { s, k }, result: answer, frames }
 }
 

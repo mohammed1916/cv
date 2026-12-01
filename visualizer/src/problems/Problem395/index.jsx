@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-substring-k-repeating.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '395',
+  intuition: 'We split the string at rare letters and repeat the same method on each piece, until every piece is too short or fully valid.',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'String and k, as s,k (for example aaab,3)',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function Problem395Visualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <Problem395Scene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <Problem395Scene run={run} step={step} />} />
 }
 
 export default withProblemStory(Problem395Visualizer, storyGuide);
