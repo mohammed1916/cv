@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import IntervalView from '../../components/shared/IntervalView'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -13,6 +13,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Squares (JSON array of [left, side] pairs)',
   url: 'https://leetcode.com/problems/falling-squares/',
   complexity: 'O(n²) time for n squares with this direct overlap scan, and O(n) space.',
+  intuition: "We do this step and repeat it, dropping each square onto the tallest surface it overlaps, until every square has landed.",
   question: "Drop squares on a number line and report the height of the tallest stack after each drop.",
   approaches: [
     { name: "Coordinate brute force", intuition: "Each square rests on the highest surface beneath its span, and its top becomes that span's new height.", time: "O(n^2)", space: "O(n)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function FallingSquares() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const intervals = step.placed.map(s => ({
       start: s.left, end: s.right, group: 'street', label: `h${s.height}`,
       role: step.index !== null && s.index === step.index ? 'current' : 'kept',
