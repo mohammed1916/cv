@@ -11,24 +11,24 @@ export function buildTrace(nums) {
   const length = Array(n).fill(1)
   const count = Array(n).fill(1)
   const snapshot = () => [[...length], [...count]]
-  const frames = [{ phase: 'start', i: null, j: null, table: snapshot(), activeLine: L('const length = Array'), pythonLine: P('length = [1] * n'), message: 'Every single value is an increasing run of length 1, counted once.' }]
+  const frames = [{ phase: 'start', i: null, j: null, table: snapshot(), activeLine: L('const length = Array'), pythonLine: P('length = [1] * n'), why: 'We compare each value with the earlier values and repeat: if an earlier smaller value can extend a run, we take its length and count. Stop after the last value, then add the counts of the longest runs. Here every value is a run of length 1 with count 1.', compare: null, message: 'Every single value is an increasing run of length 1, counted once.' }]
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < i; j++) {
       if (nums[j] < nums[i]) {
         if (length[j] + 1 > length[i]) {
           length[i] = length[j] + 1
           count[i] = count[j]
-          frames.push({ phase: 'extend', i, j, table: snapshot(), activeLine: L('length[i] = length[j] + 1'), pythonLine: P('length[i] = length[j] + 1'), message: `${nums[j]} < ${nums[i]}: extend the run ending at ${nums[j]}, length ${length[i]}, count ${count[i]}.` })
+          frames.push({ phase: 'extend', i, j, table: snapshot(), activeLine: L('length[i] = length[j] + 1'), pythonLine: P('length[i] = length[j] + 1'), why: `${nums[j]} < ${nums[i]}, so the run ending at ${nums[j]} can grow by one into position ${i}. That run is longer than the current length at ${i}, so the length and count at ${i} are replaced.`, compare: { left: { label: 'Run through j', value: length[j] + 1 }, right: { label: 'Length at i', value: length[i] }, op: '=', verdict: 'The longer run is now the best for i, so its count replaces the old one.' }, message: `${nums[j]} < ${nums[i]}: extend the run ending at ${nums[j]}, length ${length[i]}, count ${count[i]}.` })
         } else if (length[j] + 1 === length[i]) {
           count[i] += count[j]
-          frames.push({ phase: 'tie', i, j, table: snapshot(), activeLine: L('count[i] += count[j]'), pythonLine: P('count[i] += count[j]'), message: `${nums[j]} < ${nums[i]} gives another run of length ${length[i]}: add its count, now ${count[i]}.` })
+          frames.push({ phase: 'tie', i, j, table: snapshot(), activeLine: L('count[i] += count[j]'), pythonLine: P('count[i] += count[j]'), why: `${nums[j]} < ${nums[i]} also gives a run of length ${length[i]} that ends at ${i}. Two different runs of the same length are both longest-so-far, so their counts add.`, compare: { left: { label: 'Run through j', value: length[j] + 1 }, right: { label: 'Length at i', value: length[i] }, op: '=', verdict: 'Equal lengths, so the counts add.' }, message: `${nums[j]} < ${nums[i]} gives another run of length ${length[i]}: add its count, now ${count[i]}.` })
         }
       }
     }
   }
   const longest = Math.max(...length)
   const result = length.reduce((sum, l, i) => (l === longest ? sum + count[i] : sum), 0)
-  frames.push({ phase: 'done', i: null, j: null, table: snapshot(), result, activeLine: L('return'), pythonLine: P('return sum('), message: `Longest length ${longest}; ${result} such subsequence(s).` })
+  frames.push({ phase: 'done', i: null, j: null, table: snapshot(), result, activeLine: L('return'), pythonLine: P('return sum('), why: `The loop stops here because every index has been processed. The longest length is ${longest}; the answer adds the counts of every index that reaches that length.`, compare: null, message: `Longest length ${longest}; ${result} such subsequence(s).` })
   return { input: nums, result, frames }
 }
 
