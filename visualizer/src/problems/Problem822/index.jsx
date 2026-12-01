@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/card-flipping-game/',
   complexity: 'O(n) time and O(n) space for the bad set.',
   question: "Cards have a front and back number; flipping chosen cards, find the smallest positive number that is not on the face-up side of any card.",
+  intuition: "We mark every number that shows on both faces of a card, then scan the faces and repeat until each one has been checked.",
   approaches: [
     { name: "Mark numbers that appear on both faces", intuition: "A number that is the same on both faces of a card can never be hidden, so collect those numbers and return the smallest other positive value.", time: "O(n)", space: "O(n)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 export default function CardFlippingGame() {
   const inPoison = step => step.phase === 'poison'
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Fronts" length={run.input.fronts.length} active={inPoison(step) ? step.index : -1} valueAt={i => run.input.fronts[i]}
       roleAt={i => run.input.fronts[i] === run.input.backs[i] ? 'same' : ''} />
     <IndexedSequence label="Backs" length={run.input.backs.length} active={inPoison(step) ? step.index : -1} valueAt={i => run.input.backs[i]} />
