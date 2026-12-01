@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/shortest-distance-to-a-character/',
   complexity: 'O(n) time and O(n) space for the answer.',
   question: "For each position in a string, find the distance to the nearest occurrence of a given character.",
+  intuition: "We sweep left and then right, and repeat each sweep one index at a time until every position holds its nearest distance.",
   approaches: [
     { name: "Two sweeps", intuition: "Sweep left to right to record the distance to the last occurrence, then right to left to keep the smaller distance.", time: "O(n)", space: "O(n)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function ShortestToCharacter() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Characters of s (target '${run.input.c}' marked)`} length={run.input.s.length} active={step.i}
       valueAt={i => run.input.s[i]}
       roleAt={i => (run.input.s[i] === run.input.c ? 'target' : '')} />

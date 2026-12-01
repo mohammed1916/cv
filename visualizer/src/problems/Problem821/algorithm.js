@@ -49,18 +49,41 @@ export function buildTrace({ s, c }) {
   const n = s.length
   const answer = new Array(n).fill(Infinity)
   let prev = -Infinity
-  const frames = [{ phase: 'start', i: -1, sweep: 'left', answer: [], activeLine: L('const n = s.length'), pythonLine: P('n = len(s)'), message: `Find the distance from each position to the nearest '${c}'.` }]
+  const frames = [{ phase: 'start', i: -1, sweep: 'left', answer: [], activeLine: L('const n = s.length'), pythonLine: P('n = len(s)'),
+    why: `We sweep the string from left to right and repeat for each index, remembering the last '${c}' we passed. Nothing has been passed yet, so no distance is known.`,
+    message: `Find the distance from each position to the nearest '${c}'.` }]
   for (let i = 0; i < n; i++) {
-    if (s[i] === c) prev = i
+    const hit = s[i] === c
+    if (hit) prev = i
     answer[i] = i - prev
-    frames.push({ phase: 'left', i, sweep: 'left', answer: answer.map(v => (Number.isFinite(v) ? v : null)), activeLine: L('answer[i] = i - prev'), pythonLine: P('answer[i] = i - prev'), message: `From the left, position ${i} is ${answer[i]} from the last '${c}'.` })
+    const why = hit
+      ? `Index ${i} holds '${c}' itself, so it becomes the last target and its left distance is 0.`
+      : prev === -Infinity
+        ? `Index ${i} is not '${c}', and no '${c}' has appeared yet, so the left distance is still unbounded.`
+        : `Index ${i} is not '${c}', so the last '${c}' is still at index ${prev}; the left distance is ${i} - ${prev} = ${answer[i]}.`
+    frames.push({ phase: 'left', i, sweep: 'left', answer: answer.map(v => (Number.isFinite(v) ? v : null)), activeLine: L('answer[i] = i - prev'), pythonLine: P('answer[i] = i - prev'),
+      why,
+      compare: { left: { label: `s[${i}]`, value: s[i] }, right: { label: 'target', value: c }, op: hit ? '=' : '≠', verdict: hit ? 'It matches, so this index is the new last target.' : 'No match, so the last target does not move.' },
+      message: `From the left, position ${i} is ${answer[i]} from the last '${c}'.` })
   }
   let next = Infinity
   for (let i = n - 1; i >= 0; i--) {
-    if (s[i] === c) next = i
+    const hit = s[i] === c
+    if (hit) next = i
+    const leftDist = answer[i]
+    const rightDist = next - i
     answer[i] = Math.min(answer[i], next - i)
-    frames.push({ phase: 'right', i, sweep: 'right', answer: answer.map(v => (Number.isFinite(v) ? v : null)), activeLine: L('answer[i] = Math.min'), pythonLine: P('answer[i] = min'), message: `From the right, position ${i} keeps the smaller distance: ${answer[i]}.` })
+    const nearer = rightDist < leftDist
+    const why = Number.isFinite(rightDist)
+      ? `Sweeping from the right, the next '${c}' to the right of index ${i} is ${rightDist} away, and the left distance already recorded is ${leftDist}. The smaller one is kept.`
+      : `Sweeping from the right, no '${c}' lies to the right of index ${i}, so the left distance ${leftDist} stands.`
+    frames.push({ phase: 'right', i, sweep: 'right', answer: answer.map(v => (Number.isFinite(v) ? v : null)), activeLine: L('answer[i] = Math.min'), pythonLine: P('answer[i] = min'),
+      why,
+      compare: { left: { label: 'Left distance', value: leftDist }, right: { label: 'Right distance', value: rightDist }, op: nearer ? '<' : '>=', verdict: nearer ? 'The right target is nearer, so it replaces the left distance.' : 'The left distance is no larger, so it stays.' },
+      message: `From the right, position ${i} keeps the smaller distance: ${answer[i]}.` })
   }
-  frames.push({ phase: 'done', i: n - 1, sweep: 'done', answer: answer.slice(), result: answer, activeLine: L('return answer'), pythonLine: P('return answer'), message: 'Every position now has its nearest distance.' })
+  frames.push({ phase: 'done', i: n - 1, sweep: 'done', answer: answer.slice(), result: answer, activeLine: L('return answer'), pythonLine: P('return answer'),
+    why: 'The right sweep stops here because it has reached index 0, the start of the string. Every position now holds the smaller of its left and right distances.',
+    message: 'Every position now has its nearest distance.' })
   return { input: { s, c }, result: answer, frames }
 }
