@@ -17,28 +17,51 @@ export function buildTrace({ k, ops }) {
   const slots = Array(k).fill(null)
   let head = 0, size = 0
   const results = []
-  const frames = [{ phase: 'start', op: -1, slots: [...slots], head, size, k, returned: undefined, activeLine: L('const slots = Array(k)'), pythonLine: 2, message: `Create a ring buffer with ${k} slots.` }]
+  const frames = [{ phase: 'start', op: -1, slots: [...slots], head, size, k, returned: undefined, activeLine: L('const slots = Array(k)'), pythonLine: 2, message: `Create a ring buffer with ${k} slots.`,
+    why: `The ring has ${k} empty slots, so head stays at 0 and size at 0.` }]
   ops.forEach(([name, value], op) => {
     let returned
     let phase = 'query'
+    let why
+    let compare
     if (name === 'enQueue') {
       phase = 'write'
-      if (size === k) returned = false
-      else { slots[(head + size) % k] = value; size++; returned = true }
+      const full = size === k
+      const tail = (head + size) % k
+      compare = { left: { label: 'size', value: size }, right: { label: 'k', value: k }, op: '=', verdict: full ? 'The ring is full, so the value is refused.' : `A slot is free, so ${value} goes into slot ${tail}.` }
+      why = full ? `All ${k} slots are taken, so there is no tail for ${value}.` : `The tail is (head + size) mod k = (${head} + ${size}) mod ${k} = ${tail}; writing ${value} there and growing size.`
+      if (full) returned = false
+      else { slots[tail] = value; size++; returned = true }
     } else if (name === 'deQueue') {
       phase = 'read'
-      if (size === 0) returned = false
+      const empty = size === 0
+      compare = { left: { label: 'size', value: size }, right: { label: 'zero', value: 0 }, op: '=', verdict: empty ? 'Nothing is stored, so there is nothing to remove.' : 'A value is stored, so the front is removed.' }
+      why = empty ? 'The ring is empty, so there is no front value to remove.' : `Clear slot ${head} and move head to (${head} + 1) mod ${k} = ${(head + 1) % k}; the other values do not move.`
+      if (empty) returned = false
       else { slots[head] = null; head = (head + 1) % k; size--; returned = true }
-    } else if (name === 'Front') returned = size ? slots[head] : -1
-    else if (name === 'Rear') returned = size ? slots[(head + size - 1) % k] : -1
-    else if (name === 'isEmpty') returned = size === 0
-    else returned = size === k
+    } else if (name === 'Front') {
+      returned = size ? slots[head] : -1
+      why = size ? `The front is the value at head ${head}.` : 'The ring is empty, so Front returns -1.'
+    } else if (name === 'Rear') {
+      const tail = (head + size - 1) % k
+      returned = size ? slots[tail] : -1
+      why = size ? `The rear is the last stored slot, (head + size − 1) mod k = ${tail}.` : 'The ring is empty, so Rear returns -1.'
+    } else if (name === 'isEmpty') {
+      returned = size === 0
+      compare = { left: { label: 'size', value: size }, right: { label: 'zero', value: 0 }, op: '=', verdict: returned ? 'The ring is empty.' : 'The ring holds at least one value.' }
+      why = `Empty means size equals 0; size is ${size}.`
+    } else {
+      returned = size === k
+      compare = { left: { label: 'size', value: size }, right: { label: 'k', value: k }, op: '=', verdict: returned ? 'Every slot is used.' : 'At least one slot is free.' }
+      why = `Full means size equals k; size is ${size} out of ${k}.`
+    }
     results.push(returned === undefined ? null : returned)
     frames.push({ phase, op, name, value, slots: [...slots], head, size, k, returned, activeLine: phase === 'write' ? L('slots[(head + size) % k] = value') : phase === 'read' ? L('head = (head + 1) % k') : L('answer Front'),
       pythonLine: pythonLineFor(name, returned),
-      message: `${name}${name === 'enQueue' ? `(${value})` : '()'} → ${String(returned)}.` })
+      message: `${name}${name === 'enQueue' ? `(${value})` : '()'} → ${String(returned)}.`, why, compare })
   })
-  frames.push({ phase: 'done', op: ops.length - 1, slots: [...slots], head, size, k, returned: undefined, activeLine: L('return results'), pythonLine: 31, message: `${ops.length} operations complete.` })
+  frames.push({ phase: 'done', op: ops.length - 1, slots: [...slots], head, size, k, returned: undefined, activeLine: L('return results'), pythonLine: 31, message: `${ops.length} operations complete.`,
+    why: `The loop has run out of operations, so it stops here and returns the ${results.length} recorded answers.` })
   return { input: { k, ops }, result: results, frames }
 }
 

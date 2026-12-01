@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -10,6 +10,7 @@ const definition = {
     { id: 'query', label: 'Query', description: 'Read front, rear, or the empty/full state.' },
     { id: 'done', label: 'Complete', description: 'All operations have run.' },
   ],
+  intuition: 'Keep the first stored value at a head index and the count of stored values; the tail is then computed, so nothing shifts when the front leaves.',
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Queue and operations (JSON object with k and ops)',
   url: 'https://leetcode.com/problems/design-circular-queue/',
   complexity: 'O(1) time per operation and O(k) space for the fixed ring.',
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function CircularQueue() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Ring of ${step.k} slots (head at ${step.head})`} length={step.k} active={step.size ? step.head : -1}
       valueAt={i => (step.slots[i] === null ? '·' : step.slots[i])}
       roleAt={i => (i === step.head && step.size ? 'front' : step.size && i === (step.head + step.size - 1) % step.k ? 'rear' : '')} />
