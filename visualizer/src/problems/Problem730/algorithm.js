@@ -13,13 +13,14 @@ export function buildTrace(s) {
   const dp = Array.from({ length: n }, () => Array(n).fill(0))
   const frames = []
   for (let i = 0; i < n; i++) dp[i][i] = 1
-  frames.push({ phase: 'base', row: 0, column: 0, table: dp.map(r => [...r]), activeLine: 2, pythonLine: 6, message: 'Single letters: one palindrome each.' })
+  frames.push({ phase: 'base', row: 0, column: 0, table: dp.map(r => [...r]), activeLine: 2, pythonLine: 6, compare: null, why: `We fill the table for substrings of growing length and repeat until the whole string s[0..${n - 1}] is counted. This starts with single letters, each of which is one palindrome on its own.`, message: 'Single letters: one palindrome each.' })
   for (let len = 2; len <= n; len++) for (let i = 0; i + len - 1 < n; i++) {
     const j = i + len - 1
     const inner = i + 1 <= j - 1 ? dp[i + 1][j - 1] : 0
     if (s[i] !== s[j]) {
       dp[i][j] = ((dp[i + 1][j] + dp[i][j - 1] - inner) % MOD + MOD) % MOD
-      frames.push({ phase: 'mismatch', row: i, column: j, table: dp.map(r => [...r]), activeLine: 6, pythonLine: 12, message: `s[${i}] ≠ s[${j}]: add both sides, remove the overlap.` })
+      frames.push({ phase: 'mismatch', row: i, column: j, table: dp.map(r => [...r]), activeLine: 6, pythonLine: 12, compare: { left: { label: 's[i]', value: s[i] }, right: { label: 's[j]', value: s[j] }, op: '≠', verdict: 'The ends differ, so palindromes that use only one end are counted on each side, and the overlap is removed.' },
+        why: `s[${i}] = '${s[i]}' and s[${j}] = '${s[j]}' differ. Palindromes inside s[${i + 1}..${j}] and s[${i}..${j - 1}] are each counted once, and the palindromes inside both are counted twice, so the inner count ${inner} is subtracted.`, message: `s[${i}] ≠ s[${j}]: add both sides, remove the overlap.` })
       continue
     }
     let l = i + 1, r = j - 1
@@ -28,10 +29,18 @@ export function buildTrace(s) {
     if (l > r) dp[i][j] = (2 * inner + 2) % MOD
     else if (l === r) dp[i][j] = (2 * inner + 1) % MOD
     else dp[i][j] = ((2 * inner - dp[l + 1][r - 1]) % MOD + MOD) % MOD
-    frames.push({ phase: 'match', row: i, column: j, l: l <= j ? l : null, r: r >= i ? r : null, table: dp.map(r2 => [...r2]), activeLine: l > r ? 8 : l === r ? 9 : 10, pythonLine: l > r ? 20 : l === r ? 22 : 24, message: `s[${i}] = s[${j}] = ${s[i]}: ${l > r ? 'no inner match' : l === r ? 'one inner match' : 'two inner matches'}; count ${dp[i][j]}.` })
+    const lShown = l <= j ? l : 'none'
+    const rShown = r >= i ? r : 'none'
+    const matchWhy = l > r
+      ? `s[${i}] = s[${j}] = '${s[i]}' and no matching letter lies inside, so the new palindromes are the inner ones with each end added, plus the two single-end ones and the pair itself.`
+      : l === r
+        ? `s[${i}] = s[${j}] = '${s[i]}' and exactly one matching letter, at ${l}, lies inside, so that single-letter palindrome is counted once more.`
+        : `s[${i}] = s[${j}] = '${s[i]}' and two or more matching letters lie inside, from l = ${l} to r = ${r}. The palindromes wrapped by that pair are counted twice, so dp[${l + 1}][${r - 1}] is subtracted.`
+    frames.push({ phase: 'match', row: i, column: j, l: l <= j ? l : null, r: r >= i ? r : null, table: dp.map(r2 => [...r2]), activeLine: l > r ? 8 : l === r ? 9 : 10, pythonLine: l > r ? 20 : l === r ? 22 : 24, why: matchWhy,
+      compare: { left: { label: 'Left match l', value: lShown }, right: { label: 'Right match r', value: rShown }, op: l > r ? '>' : l === r ? '=' : '<', verdict: l > r ? 'No inner match, so l is past r.' : l === r ? 'One inner match.' : 'Two or more inner matches.' }, message: `s[${i}] = s[${j}] = ${s[i]}: ${l > r ? 'no inner match' : l === r ? 'one inner match' : 'two inner matches'}; count ${dp[i][j]}.` })
   }
   const result = dp[0][n - 1]
-  frames.push({ phase: 'done', row: 0, column: n - 1, table: dp.map(r => [...r]), result, activeLine: 12, pythonLine: 26, message: `Distinct palindromic subsequences: ${result}.` })
+  frames.push({ phase: 'done', row: 0, column: n - 1, table: dp.map(r => [...r]), result, activeLine: 12, pythonLine: 26, compare: null, why: `The loop stops here because every length has been filled, so dp[0][${n - 1}] holds the count for the whole string: ${result}.`, message: `Distinct palindromic subsequences: ${result}.` })
   return { input: s, result, frames }
 }
 
