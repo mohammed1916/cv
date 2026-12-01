@@ -41,33 +41,39 @@ export function buildTrace(text) {
   let best = 0
   const push = fields => frames.push({ changedDepth: null, candidate: null, lineIndex: -1, depth: null, name: null, isFile: null, ...fields, pathLen: [...pathLen], best })
 
-  push({ phase: 'init', activeLine: 2, message: `Split into ${lines.length} line(s).` })
-  push({ phase: 'init', activeLine: 3, message: 'Root path length is 0. Best is 0.' })
-  push({ phase: 'init', activeLine: 4, message: 'No file seen yet.' })
+  push({ phase: 'init', activeLine: 2, why: `We do this step and repeat it for each line until the whole structure is read, keeping the longest file path. The text splits into ${lines.length} line(s), one entry each.`, message: `Split into ${lines.length} line(s).` })
+  push({ phase: 'init', activeLine: 3, why: 'The root has no name, so its path length is 0. Every top-level entry starts from this length.', message: 'Root path length is 0. Best is 0.' })
+  push({ phase: 'init', activeLine: 4, why: 'No file has been seen yet, so the best length is still 0.', message: 'No file seen yet.' })
 
   lines.forEach((line, index) => {
     const depth = line.length - line.replace(/^\t+/, '').length
     const name = line.slice(depth)
     const isFile = name.includes('.')
-    push({ phase: 'parse', activeLine: 6, lineIndex: index, depth, name, message: `Line ${index + 1}: depth ${depth}, name "${name}".` })
+    push({ phase: 'parse', activeLine: 6, lineIndex: index, depth, name, why: `Line ${index + 1} has ${depth} leading tab(s), so it sits at depth ${depth}. Its name is "${name}". The depth picks which parent length to start from.`, message: `Line ${index + 1}: depth ${depth}, name "${name}".` })
     push({ phase: 'parse', activeLine: 8, lineIndex: index, depth, name, isFile,
+      why: isFile ? `"${name}" contains a dot, so it is a file. A file ends the path, so we measure it.` : `"${name}" has no dot, so it is a directory. It cannot end a path, so we record its length for its children.`,
       message: isFile ? `"${name}" has a dot, so it is a file.` : `"${name}" has no dot, so it is a directory.` })
     if (isFile) {
       const candidate = pathLen[depth] + name.length
       push({ phase: 'file', activeLine: 9, lineIndex: index, depth, name, isFile, candidate,
+        why: `The parent path at depth ${depth} has length ${pathLen[depth]}. Adding the file name length ${name.length} gives this file's full path length ${candidate}.`,
         message: `File path length = ${pathLen[depth]} + ${name.length} = ${candidate}.` })
+      const prevBest = best
       const improved = candidate > best
       if (improved) best = candidate
       push({ phase: 'update', activeLine: 10, lineIndex: index, depth, name, isFile, candidate,
+        compare: { left: { label: 'This file', value: candidate }, right: { label: 'Best before', value: prevBest }, op: improved ? '>' : '<=', verdict: improved ? 'Longer, so this file becomes the best.' : 'Not longer, so the best stays.' },
+        why: improved ? `This file's path ${candidate} is longer than the best ${prevBest} so far, so the best is replaced.` : `This file's path ${candidate} does not beat the best ${prevBest}, so the best stays unchanged.`,
         message: improved ? `New best: ${best}.` : `${candidate} does not beat best ${best}.` })
     } else {
       pathLen[depth + 1] = pathLen[depth] + name.length + 1
       push({ phase: 'directory', activeLine: 12, lineIndex: index, depth, name, isFile, changedDepth: depth + 1,
+        why: `Directory "${name}" adds ${name.length} characters plus one slash, so depth ${depth + 1} now starts at ${pathLen[depth + 1]} for its children.`,
         message: `Directory "${name}": children at depth ${depth + 1} start at ${pathLen[depth + 1]}.` })
     }
   })
 
-  push({ phase: 'complete', activeLine: 13, message: `Done. Longest file path: ${best}.` })
+  push({ phase: 'complete', activeLine: 13, why: `The loop stops here because every line has been read. The longest file path found is ${best}.`, message: `Done. Longest file path: ${best}.` })
   return { input: text, result: best, frames }
 }
 

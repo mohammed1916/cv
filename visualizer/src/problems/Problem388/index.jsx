@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--388.js';
@@ -16,6 +16,7 @@ const definition = {
   inputLabel: 'File tree (one name per line, tabs for depth)',
   examples: authoredExamples.map(example => ({ label: example.label, input: example.input })),
   complexity: 'Time is O(n) in the number of characters: each line is read once and each path length is an O(1) update. Space is O(depth) for the path-length table.',
+  intuition: 'We do this step and repeat it for each line until the whole tree is read, keeping the path length of each depth so the longest file path is known.',
   question: 'Given a text description of a file system where tabs show nesting, find the length of the longest absolute path to a file. A path counts the slashes between names; directories alone never count.',
   approaches: [
     { name: 'Depth-indexed path lengths', intuition: 'Store the total path length of the current directory at each depth. A file at depth d uses the entry for d, then the entry for d + 1 is set for any directory.', time: 'O(n)', space: 'O(depth)' },
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function FilePathTreeVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <FilePathTreeScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <FilePathTreeScene run={run} step={step} />} />
 }
 
 export default withProblemStory(FilePathTreeVisualizer, storyGuide);
