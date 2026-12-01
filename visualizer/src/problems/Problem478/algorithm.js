@@ -67,22 +67,22 @@ export function buildTrace(circle) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Store radius ${circle.radius} and center (${circle.xCenter}, ${circle.yCenter}).` })
+  push({ phase: 'init', activeLine: 2, why: 'Every draw uses the same circle, so we store its radius and center once. Each sample then repeats the same steps: pick an angle, pick a radius, convert to x and y.', message: `Store radius ${circle.radius} and center (${circle.xCenter}, ${circle.yCenter}).` })
   for (let sample = 1; sample <= SAMPLES; sample++) {
     const angleUnit = random()
     const angle = angleUnit * 2 * Math.PI
-    push({ phase: 'angle', activeLine: 4, sample, angleUnit, angle, message: `Sample ${sample}: angle = ${angleUnit.toFixed(4)} × 2π.` })
+    push({ phase: 'angle', activeLine: 4, sample, angleUnit, angle, why: `Sample ${sample} starts with a random angle. Multiplying a uniform value in [0, 1) by 2π spreads the direction evenly around the circle.`, message: `Sample ${sample}: angle = ${angleUnit.toFixed(4)} × 2π.` })
 
     const radiusUnit = random()
     const { r } = pointFromUnits(circle, angleUnit, radiusUnit)
-    push({ phase: 'radius', activeLine: 5, sample, angleUnit, angle, radiusUnit, r, message: `r = sqrt(${radiusUnit.toFixed(4)}) × ${circle.radius} = ${r.toFixed(4)}.` })
+    push({ phase: 'radius', activeLine: 5, sample, angleUnit, angle, radiusUnit, r, why: `The radius is sqrt(${radiusUnit.toFixed(4)}) times R. Taking the square root keeps the points evenly spread by area, not bunched near the center.`, message: `r = sqrt(${radiusUnit.toFixed(4)}) × ${circle.radius} = ${r.toFixed(4)}.` })
 
     const point = pointFromUnits(circle, angleUnit, radiusUnit)
-    push({ phase: 'project', activeLine: 7, sample, angleUnit, angle, radiusUnit, r, x: point.x, y: point.y,
+    push({ phase: 'project', activeLine: 7, why: `With angle and radius known, x and y are the center plus r times cos and sin. This places sample ${sample} on the circle.`, sample, angleUnit, angle, radiusUnit, r, x: point.x, y: point.y,
       message: `x = ${point.x.toFixed(4)}, y = ${point.y.toFixed(4)}.` })
 
     points.push({ x: point.x, y: point.y })
-    push({ phase: 'emit', activeLine: 8, sample, angleUnit, angle, radiusUnit, r, x: point.x, y: point.y,
+    push({ phase: 'emit', activeLine: 8, why: sample === SAMPLES ? `The loop stops here because sample ${sample} is the last demo draw. The point is returned and no more samples are taken.` : `Sample ${sample} is complete. Its point is returned, and the next draw starts again from a new angle.`, sample, angleUnit, angle, radiusUnit, r, x: point.x, y: point.y,
       message: `Return point ${sample}: (${point.x.toFixed(3)}, ${point.y.toFixed(3)}).` })
   }
 
