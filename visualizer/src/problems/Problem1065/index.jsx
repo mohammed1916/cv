@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import SpanTextView from './SpanTextView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -21,6 +21,7 @@ const definition = {
   inputLabel: 'Object with text and words (non-empty strings)',
   url: 'https://leetcode.com/problems/index-pairs-of-a-string/description/',
   complexity: 'O(n * W * L) time for text length n, W words and longest word length L, plus a sort of the pairs; O(p) space for p pairs. The visualization caps text at 30 characters, 8 words and 10 characters per word; the official bounds are not verified.',
+  intuition: 'Try each word at each start position, and repeat until every start has been tried. Then sort the pairs.',
   question: "Find every substring of a text that matches a word in a list, and return the index pairs sorted.",
   approaches: [
     { name: "Check each start and word", intuition: "For each start position and each word, compare the text; collect the pairs and sort them.", time: "O(n * W * L + p log p)", space: "O(p)" },
@@ -38,7 +39,7 @@ const definition = {
 
 export default function IndexPairsOfAString() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <SpanTextView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Every start position is tried against every word, so overlapping occurrences are all found; the final sort puts the spans in order.</p>}
