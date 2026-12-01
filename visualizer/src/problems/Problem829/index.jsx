@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -13,6 +13,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'n (JSON integer)',
   url: 'https://leetcode.com/problems/consecutive-numbers-sum/',
   complexity: 'O(sqrt(n)) time since k(k+1)/2 <= n; O(1) extra space (this view stores the valid runs).',
+  intuition: "We do this step and repeat it for each run length k until the smallest run of length k is larger than n. For each k, check whether n minus the offset divides evenly.",
   question: "Count the ways to write n as a sum of one or more consecutive positive integers.",
   approaches: [
     { name: "Try each run length", intuition: "A run of k integers starting at a has sum k*a + k(k-1)/2, so test each k while that sum fits in n and check divisibility.", time: "O(sqrt n)", space: "O(1)" },
@@ -20,7 +21,7 @@ const definition = {
   examples: [{ label: 'n = 5', input: '5' }, { label: 'n = 9', input: '9' }, { label: 'n = 15', input: '15' }, { label: 'Smallest n', input: '1' }, { label: 'Power of two', input: '8' }, { label: 'Largest allowed n', input: '10000000' }, { label: 'Long run: n = 9999991', input: '9999991' }],
 }
 export default function ConsecutiveNumbersSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const shown = run.hits.filter(h => h.k <= step.k)
     return <>
       <output aria-label="Current length">{step.k ? `Trying k = ${step.k}: (${run.input} - ${step.k * (step.k - 1) / 2}) / ${step.k}${step.rest !== undefined ? ` = ${step.rest / step.k}` : ''}` : 'No k tried yet'}</output>
