@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/design-circular-deque/',
   complexity: 'O(1) time per operation and O(k) space for the fixed ring.',
   question: "Implement a fixed-size circular deque with insertion and removal at both ends.",
+  intuition: "We do this step and repeat it until every operation has run, moving the front or the back of a fixed ring one slot at a time.",
   approaches: [
     { name: "Ring buffer with moving head", intuition: "Move the head backward or forward around a fixed ring so both ends are O(1).", time: "O(1) per operation", space: "O(k)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function CircularDeque() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Ring of ${step.k} slots (head at ${step.head})`} length={step.k} active={step.size ? step.head : -1}
       valueAt={i => (step.slots[i] === null ? '·' : step.slots[i])}
       roleAt={i => (step.size && i === step.head ? 'front' : step.size && i === (step.head + step.size - 1) % step.k ? 'rear' : '')} />
