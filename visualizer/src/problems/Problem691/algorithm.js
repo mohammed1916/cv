@@ -16,7 +16,7 @@ export function buildTrace({ stickers, target }) {
   const start = need
   const dist = new Map([[key(start), { count: 0, used: [] }]])
   const queue = [start]
-  const frames = [{ phase: 'start', letters, remaining: [...need], used: [], result: null, activeLine: L('const queue = [need]'), pythonLine: 9, message: `Need ${letters.map((ch, i) => `${ch}×${need[i]}`).join(', ')}.` }]
+  const frames = [{ phase: 'start', letters, remaining: [...need], used: [], result: null, activeLine: L('const queue = [need]'), pythonLine: 9, why: `Every letter in the target must be covered, so we start with the full count of each letter (${letters.map((ch, i) => `${ch}×${need[i]}`).join(', ')}) as the state to clear.`, message: `Need ${letters.map((ch, i) => `${ch}×${need[i]}`).join(', ')}.` }]
   let answer = null
   for (let q = 0; q < queue.length && answer === null; q++) {
     const state = queue[q]
@@ -26,16 +26,16 @@ export function buildTrace({ stickers, target }) {
       if (next.every((n, j) => n === state[j]) || dist.has(key(next))) continue
       const nextUsed = [...used, stickers[i]]
       dist.set(key(next), { count: count + 1, used: nextUsed })
-      frames.push({ phase: 'apply', letters, remaining: [...next], used: nextUsed, sticker: stickers[i], result: null, activeLine: L('dist.set(key(next)'), pythonLine: 15, message: `Apply "${stickers[i]}": remaining ${letters.map((ch, j) => `${ch}×${next[j]}`).join(', ')}.` })
+      frames.push({ phase: 'apply', letters, remaining: [...next], used: nextUsed, sticker: stickers[i], result: null, activeLine: L('dist.set(key(next)'), pythonLine: 15, why: `"${stickers[i]}" covers as many needed letters as it can. This remaining-count state has not been reached before, so we record it with one more sticker.`, message: `Apply "${stickers[i]}": remaining ${letters.map((ch, j) => `${ch}×${next[j]}`).join(', ')}.` })
       if (next.every(n => n === 0)) {
         answer = count + 1
-        frames.push({ phase: 'done', letters, remaining: [...next], used: nextUsed, result: answer, activeLine: L('if (next.every(n => n === 0))'), pythonLine: 17, message: `Spelled with ${answer} stickers: ${nextUsed.join(', ')}.` })
+        frames.push({ phase: 'done', letters, remaining: [...next], used: nextUsed, result: answer, activeLine: L('if (next.every(n => n === 0))'), pythonLine: 17, why: `Every remaining count is now zero, so the target is spelled. The search stops here: states are visited by sticker count, so no earlier state could finish with fewer than ${answer}.`, message: `Spelled with ${answer} stickers: ${nextUsed.join(', ')}.` })
         break
       }
       queue.push(next)
     }
   }
-  if (answer === null) frames.push({ phase: 'done', letters, remaining: [...need], used: [], result: -1, activeLine: L('return -1'), pythonLine: 19, message: 'The stickers cannot spell the target.' })
+  if (answer === null) frames.push({ phase: 'done', letters, remaining: [...need], used: [], result: -1, activeLine: L('return -1'), pythonLine: 19, why: 'The queue ran out before any state reached all zeros. Every reachable combination of stickers was tried, so the target cannot be spelled and the answer is -1.', message: 'The stickers cannot spell the target.' })
   return { input: { stickers, target }, result: answer ?? -1, letters, frames }
 }
 

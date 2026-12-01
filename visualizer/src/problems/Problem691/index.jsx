@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   url: 'https://leetcode.com/problems/stickers-to-spell-word/',
   complexity: 'O(S · ∏(cᵢ + 1)) time for S stickers and letter counts cᵢ of the target, since each state is a vector of remaining counts.',
   question: "Find the fewest stickers needed to spell a target word, where each sticker supplies many letters.",
+  intuition: "We apply one sticker at a time to the letters still needed, repeating until every letter is covered or no sticker helps.",
   approaches: [
     { name: "Memoised subset search", intuition: "Search over subsets of the target letters already covered, applying one sticker per step.", time: "O(2^t * stickers)", space: "O(2^t)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function StickersToSpell() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Remaining letters (count to supply)" length={run.letters.length} active={-1}
       valueAt={i => `${run.letters[i]}×${step.remaining[i]}`} roleAt={i => (step.remaining[i] === 0 ? 'written' : '')} />
     <output aria-label="Result">{step.phase === 'done' ? `Result: ${step.result}` : `Stickers used: ${step.used.join(', ') || 'none'}`}</output>
