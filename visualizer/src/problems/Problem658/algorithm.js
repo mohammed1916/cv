@@ -13,16 +13,16 @@ export function parseInput(text) {
 export function buildTrace({ arr, k, x }) {
   let lo = 0
   let hi = arr.length - k
-  const frames = [{ phase: 'start', lo, hi, mid: null, arr, k, x, activeLine: L('let lo = 0'), pythonLine: P('lo, hi = 0, len(arr) - k'), message: `The window's left end lies between ${lo} and ${hi}.` }]
+  const frames = [{ phase: 'start', lo, hi, mid: null, arr, k, x, activeLine: L('let lo = 0'), pythonLine: P('lo, hi = 0, len(arr) - k'), why: 'The left end of the window can be any start from lo to hi, so the search only needs that range.', message: `The window's left end lies between ${lo} and ${hi}.` }]
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2)
     const moveRight = x - arr[mid] > arr[mid + k] - x
-    frames.push({ phase: 'probe', lo, hi, mid, moveRight, arr, k, x, activeLine: L('const mid = '), pythonLine: P('mid = (lo + hi)'), message: `Test left end ${mid}: ${x - arr[mid]} from x on the left, ${arr[mid + k] - x} on the right. ${moveRight ? 'Move the left end right.' : 'Keep the left end here or further left.'}` })
+    frames.push({ phase: 'probe', lo, hi, mid, moveRight, arr, k, x, activeLine: L('const mid = '), pythonLine: P('mid = (lo + hi)'), compare: { left: { label: `x - arr[${mid}]`, value: x - arr[mid] }, right: { label: `arr[${mid + k}] - x`, value: arr[mid + k] - x }, op: '>', verdict: moveRight ? 'The left edge is farther, so the window moves right' : 'The right edge is not farther, so the window stays here or further left' }, why: `Compare the two edges of the k-window starting at ${mid}; the farther edge shows which way the answer lies.`, message: `Test left end ${mid}: ${x - arr[mid]} from x on the left, ${arr[mid + k] - x} on the right. ${moveRight ? 'Move the left end right.' : 'Keep the left end here or further left.'}` })
     if (moveRight) lo = mid + 1
     else hi = mid
   }
   const result = arr.slice(lo, lo + k)
-  frames.push({ phase: 'done', lo, hi: lo + k - 1, mid: null, arr, k, x, result, activeLine: L('return arr.slice'), pythonLine: P('return arr[lo:lo + k]'), message: `Window ${lo} to ${lo + k - 1}: [${result.join(', ')}].` })
+  frames.push({ phase: 'done', lo, hi: lo + k - 1, mid: null, arr, k, x, result, activeLine: L('return arr.slice'), pythonLine: P('return arr[lo:lo + k]'), why: 'The loop stops here because lo has met hi, so the left end is fixed and the k values starting there are the answer.', message: `Window ${lo} to ${lo + k - 1}: [${result.join(', ')}].` })
   return { input: { arr, k, x }, result, frames }
 }
 

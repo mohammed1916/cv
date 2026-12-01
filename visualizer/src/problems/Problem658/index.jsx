@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -11,6 +11,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Sorted array, k and x (JSON object)',
   url: 'https://leetcode.com/problems/find-k-closest-elements/',
   complexity: 'O(log(n − k) + k) time: a binary search for the left end, then copying the window.',
+  intuition: 'We binary search for the window start and repeat the edge comparison until the left end is fixed.',
   question: "Pick the k numbers from a sorted list closest to a target value.",
   approaches: [
     { name: "Binary search on window start", intuition: "Binary search for the start of the best window of length k.", time: "O(log(n-k) + k)", space: "O(1)" },
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function FindKClosest() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { arr, k, x } = run.input
     const lo = step.lo
     const hi = step.hi
