@@ -55,7 +55,7 @@ export function buildTrace({ s1, s2 }) {
   const m = s2.length
   const start = new Array(m).fill(-1)
   let bestLength = Infinity, bestStart = -1
-  const frames = [{ phase: 'start', i: -1, start: [...start], best: null, activeLine: L('const start = new Array'), pythonLine: P('start = [-1]'), message: 'No target character is matched yet.' }]
+  const frames = [{ phase: 'start', i: -1, start: [...start], best: null, activeLine: L('const start = new Array'), pythonLine: P('start = [-1]'), compare: null, why: `We read s1 one character at a time and repeat until the last character. Each step tracks where the latest match of each prefix of s2 began, and records the shortest complete window. Here every target is still -1, so nothing is matched yet.`, message: 'No target character is matched yet.' }]
   for (let i = 0; i < s1.length; i++) {
     const matched = []
     for (let j = m - 1; j >= 0; j--) {
@@ -66,17 +66,30 @@ export function buildTrace({ s1, s2 }) {
     }
     const complete = start[m - 1] !== -1
     let improved = false
+    const previousBest = bestLength
     if (complete && i - start[m - 1] + 1 < bestLength) {
       bestLength = i - start[m - 1] + 1
       bestStart = start[m - 1]
       improved = true
     }
     const best = bestStart === -1 ? null : [bestStart, bestStart + bestLength - 1]
-    frames.push({ phase: improved ? 'improve' : matched.length ? 'match' : 'scan', i, matched, start: [...start], best, activeLine: L(improved ? 'bestLength = i' : 'for (let j = m - 1'), pythonLine: P(improved ? 'best_length = i' : 'for j in range'),
+    const lastTarget = start[m - 1]
+    const candidate = complete ? i - lastTarget + 1 : null
+    const why = improved
+      ? (previousBest === Infinity
+        ? `s2[${m - 1}] is now matched, so this is the first complete window: it runs from ${bestStart} to ${i}, length ${bestLength}.`
+        : `s2[${m - 1}] is matched, and the window from ${bestStart} to ${i} has length ${bestLength}. That is shorter than the best so far, so it replaces it.`)
+      : complete
+        ? `s2[${m - 1}] is matched again, but the window from ${lastTarget} to ${i} has length ${candidate}. That is not shorter than ${previousBest}, so the leftmost window is kept.`
+        : matched.length
+          ? `s1[${i}] advances ${matched.map(j => `s2[${j}]`).join(', ')}. Each advanced target copies the start of the target before it, but the last target s2[${m - 1}] is still unmatched, so no window can end here.`
+          : `s1[${i}] is '${s1[i]}', which matches no target position. The table does not change, so no window starts or ends at this character.`
+    const compare = complete ? { left: { label: 'Window length', value: candidate }, right: { label: 'Best so far', value: previousBest === Infinity ? 'none' : previousBest }, op: improved ? '<' : '>=', verdict: improved ? 'Shorter, so it becomes the best.' : 'Not shorter, so the best stays.' } : null
+    frames.push({ phase: improved ? 'improve' : matched.length ? 'match' : 'scan', i, matched, start: [...start], best, why, compare, activeLine: L(improved ? 'bestLength = i' : 'for (let j = m - 1'), pythonLine: P(improved ? 'best_length = i' : 'for j in range'),
       message: matched.length === 0 ? `s1[${i}] = '${s1[i]}' matches no target position.`
         : `s1[${i}] = '${s1[i]}' matches target${matched.length > 1 ? 's' : ''} ${matched.map(j => `s2[${j}]`).join(', ')}.${improved ? ` A window of length ${bestLength} now ends at ${i}.` : complete ? ' The full target is matched, but a shorter window was already seen.' : ''}` })
   }
   const result = bestStart === -1 ? '' : s1.slice(bestStart, bestStart + bestLength)
-  frames.push({ phase: 'done', i: s1.length - 1, start: [...start], best: bestStart === -1 ? null : [bestStart, bestStart + bestLength - 1], result, activeLine: L('return bestStart'), pythonLine: P('return s1['), message: result ? `Shortest window: "${result}".` : 'No window contains s2 as a subsequence, so the answer is the empty string.' })
+  frames.push({ phase: 'done', i: s1.length - 1, start: [...start], best: bestStart === -1 ? null : [bestStart, bestStart + bestLength - 1], result, compare: null, why: `The loop stops here because every character of s1 has been read. ${result ? `The shortest complete window is "${result}".` : 'No window ever completed, so the answer is the empty string.'}`, activeLine: L('return bestStart'), pythonLine: P('return s1['),message: result ? `Shortest window: "${result}".` : 'No window contains s2 as a subsequence, so the answer is the empty string.' })
   return { input: { s1, s2 }, result, frames }
 }

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function MinimumWindowSubsequence() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="s1 (best window marked)" length={run.input.s1.length} active={step.i}
       valueAt={i => run.input.s1[i]}
       roleAt={i => (step.best && i === step.best[0] ? 'l' : step.best && i === step.best[1] ? 'r' : step.best && i > step.best[0] && i < step.best[1] ? 'window' : i === step.i ? 'now' : '')} />
