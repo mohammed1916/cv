@@ -639,6 +639,16 @@ export function Plans({ access, reason }) {
           )}
 
           {!BETA_FREE_ACCESS && (
+            <p className="plan-access-length" role="status">
+              {access.pro && access.account?.paid && access.account?.paidExpiresAt
+                ? <>Pro access until <strong>{new Date(access.account.paidExpiresAt).toLocaleString()}</strong>.</>
+                : <>{selected.label.startsWith('month') || selected.label.startsWith('year')
+                    ? <>This plan lasts {selected.label.includes('365') ? '365' : '30'} days from the moment payment is confirmed. The exact end date and time appear here once Pro is active.</>
+                    : <>Lifetime access has no end date.</>}</>}
+            </p>
+          )}
+
+          {!BETA_FREE_ACCESS && (
             <small>
               Yearly plan: {planFor('annual', currency).display} for 365 days,
               instead of {planFor('monthly', currency).display} a month.

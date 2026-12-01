@@ -468,6 +468,10 @@ function SettingsMenu({
           </p>
           <div className="about-links">
             <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+            <a href="/pricing.html">Pricing and billing</a>
+            <a href="/refunds.html">Refunds</a>
+            <a href="/contact.html">Contact</a>
             <button type="button" className="about-link-button" onClick={openPrivacyPreferences}>Analytics preferences</button>
           </div>
           <p
