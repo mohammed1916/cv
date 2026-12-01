@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -18,6 +18,7 @@ const definition = {
   url: 'https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/',
   complexity: 'O(n + m + d) time for d dependencies, using two topological sorts. The visualization caps n at 8.',
   question: "Order items so that each item comes after its dependencies, while keeping items of the same group together.",
+  intuition: "We sort the groups by their dependencies, then sort the items inside them, and repeat that placement until every item is out, or a cycle stops it.",
   approaches: [
     { name: "Two-level topological sort", intuition: "Sort groups by their dependencies, then sort items inside each group by their dependencies.", time: "O(n + m + d)", space: "O(n + m + d)" },
   ],
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function SortItemsByGroups() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Item groups" length={run.input.n} valueAt={i => run.groups[i]}
       active={step.item ?? -1} roleAt={i => (run.input.group[i] === -1 ? 'no group' : '')} />
     <IndexedSequence label="Answer so far" length={step.list.length} valueAt={i => step.list[i]} />

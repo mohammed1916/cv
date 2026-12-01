@@ -66,7 +66,7 @@ export function buildTrace(input) {
   const groups = group.map((g, i) => (g === -1 ? m + i : g))
   const frames = []
   let list = []
-  const snap = (phase, activeLine, pythonLine, message, item = null) => frames.push({ phase, activeLine, pythonLine, item, groups, list: [...list], message })
+  const snap = (phase, activeLine, pythonLine, message, item = null, why = '', compare = null) => frames.push({ phase, activeLine, pythonLine, item, groups, list: [...list], message, why, compare })
   const topo = (phase, count, edges, activeLine, pythonLine, label) => {
     const adj = Array.from({ length: count }, () => [])
     const indeg = Array(count).fill(0)
@@ -78,15 +78,25 @@ export function buildTrace(input) {
       ready.sort((x, y) => x - y)
       const v = ready.shift()
       sorted.push(v)
-      frames.push({ phase, activeLine, pythonLine, item: null, groups, list: [...sorted], message: `${label} ${v} has no unmet dependencies, so it comes next.` })
+      frames.push({ phase, activeLine, pythonLine, item: null, groups, list: [...sorted], message: `${label} ${v} has no unmet dependencies, so it comes next.`,
+        why: `${label} ${v} has no unmet dependencies (its count of waiting prerequisites is 0), so it is safe to place next. Removing it lowers the count for every ${label.toLowerCase()} that depends on it.`, compare: null })
       for (const w of adj[v]) { indeg[w]--; if (indeg[w] === 0) ready.push(w) }
     }
-    return sorted.length === count ? sorted : null
+    const complete = sorted.length === count
+    frames.push({ phase, activeLine, pythonLine, item: null, groups, list: [...sorted],
+      message: complete ? `All ${count} ${label.toLowerCase()}s are sorted.` : `Only ${sorted.length} of ${count} ${label.toLowerCase()}s could be sorted.`,
+      why: complete
+        ? `The loop stops here because no ${label.toLowerCase()} is left with unmet prerequisites, and every one has been placed. This order respects every dependency.`
+        : `The loop stops here because no ${label.toLowerCase()} is left with unmet prerequisites, yet some are still waiting. Those waiting ones depend on each other in a cycle.`,
+      compare: { left: { label: 'Sorted', value: sorted.length }, right: { label: 'Total', value: count }, op: complete ? '=' : '≠', verdict: complete ? 'All placed, so this order is valid.' : 'Some are stuck, so no valid order exists.' } })
+    return complete ? sorted : null
   }
-  const fail = (activeLine, pythonLine, message) => { snap('fail', activeLine, pythonLine, message); return { input, groups, result: [], frames } }
+  const fail = (activeLine, pythonLine, message, why) => { snap('fail', activeLine, pythonLine, message, null, why); return { input, groups, result: [], frames } }
 
-  snap('start', L('function sortItems'), P('def sort_items'), 'Start with an empty answer.')
-  snap('assign', L('const groups = group.map'), P('groups = [g if'), `Items with no group get private group ids ${m} to ${m + n - 1}, after the real groups.`)
+  snap('start', L('function sortItems'), P('def sort_items'), 'Start with an empty answer.', null,
+    `We sort the groups first, then the items inside each group, and repeat the placement of each group until every item is out. Nothing has been placed yet, so the answer starts empty.`)
+  snap('assign', L('const groups = group.map'), P('groups = [g if'), `Items with no group get private group ids ${m} to ${m + n - 1}, after the real groups.`, null,
+    `Each item with group -1 gets its own private group id, so two loose items never share a group. Real group ids stay exactly as given, which keeps every group's items together.`)
   const itemEdges = []
   const groupEdges = []
   for (let i = 0; i < n; i++) {
@@ -95,18 +105,24 @@ export function buildTrace(input) {
       if (groups[j] !== groups[i]) groupEdges.push([groups[j], groups[i]])
     }
   }
-  snap('graph', L('itemEdges.push'), P('item_edges.append'), `${itemEdges.length} item dependencies and ${groupEdges.length} cross-group dependencies found.`)
+  snap('graph', L('itemEdges.push'), P('item_edges.append'), `${itemEdges.length} item dependencies and ${groupEdges.length} cross-group dependencies found.`, null,
+    `Each item's prerequisites become item edges, and a prerequisite in another group also becomes a group edge. This turns the rules into two graphs: ${itemEdges.length} item edges and ${groupEdges.length} group edges.`)
   const groupOrder = topo('groups', m + n, groupEdges, L('const v = ready.shift()'), P('v = ready.pop(0)'), 'Group')
-  if (!groupOrder) return fail(L('if (!groupOrder)'), P('if group_order is None'), 'The groups depend on each other in a cycle, so no order exists. Return empty.')
+  if (!groupOrder) return fail(L('if (!groupOrder)'), P('if group_order is None'), 'The groups depend on each other in a cycle, so no order exists. Return empty.',
+    'The group loop stopped with groups still waiting, so the groups form a cycle. No group order can satisfy every dependency, and the answer is empty.')
   const itemOrder = topo('items', n, itemEdges, L('const v = ready.shift()'), P('v = ready.pop(0)'), 'Item')
-  if (!itemOrder) return fail(L('if (!itemOrder)'), P('if item_order is None'), 'The items depend on each other in a cycle, so no order exists. Return empty.')
+  if (!itemOrder) return fail(L('if (!itemOrder)'), P('if item_order is None'), 'The items depend on each other in a cycle, so no order exists. Return empty.',
+    'The item loop stopped with items still waiting, so the items form a cycle. No item order can satisfy every dependency, and the answer is empty.')
   for (const g of groupOrder) {
     for (const item of itemOrder) {
       if (groups[item] !== g) continue
       list.push(item)
-      snap('emit', L('if (groups[item] === g)'), P('if groups[item] == g'), `Group ${g} contributes item ${item}.`, item)
+      snap('emit', L('if (groups[item] === g)'), P('if groups[item] == g'), `Group ${g} contributes item ${item}.`, item,
+        `We walk the sorted groups in order. Item ${item} belongs to group ${groups[item]}, which matches the group ${g} being emitted, so it is appended now. Items keep their sorted order inside the group.`,
+        { left: { label: 'Item group', value: groups[item] }, right: { label: 'Current group', value: g }, op: '=', verdict: 'Same group, so this item is appended.' })
     }
   }
-  snap('done', L('return result'), P('return result'), list.length ? `Answer: [${list.join(', ')}].` : 'Answer: empty.')
+  snap('done', L('return result'), P('return result'), list.length ? `Answer: [${list.join(', ')}].` : 'Answer: empty.', null,
+    `The loops stop here because every group in order and every item in order has been visited. ${list.length ? `The answer lists each group's items together, giving [${list.join(', ')}].` : 'No valid order exists, so the answer is empty.'}`)
   return { input, groups, result: list, frames }
 }
