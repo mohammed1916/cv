@@ -14,15 +14,15 @@ export function parseInput(text) {
 export function buildTrace({ root, val }) {
   let node = treeFromLevelOrder(root)
   const tree = node
-  const frames = [{ phase: 'start', node: null, val, found: null, activeLine: L('let node = root'), pythonLine: P('node = root'), message: `Search for ${val} from the root.` }]
+  const frames = [{ phase: 'start', node: null, val, found: null, activeLine: L('let node = root'), pythonLine: P('node = root'), why: `Start at the root and compare ${val} with its value. Each comparison picks the one side that can still hold ${val}.`, message: `Search for ${val} from the root.` }]
   let found = null
   while (node) {
-    frames.push({ phase: 'visit', node: node.id, val, found: null, activeLine: L('while (node)'), pythonLine: P('while node'), message: `${node.value} ${val === node.value ? '=' : val < node.value ? '>' : '<'} ${val}: ${val === node.value ? 'found it.' : val < node.value ? 'go left.' : 'go right.'}` })
+    frames.push({ phase: 'visit', node: node.id, val, found: null, activeLine: L('while (node)'), pythonLine: P('while node'), why: val === node.value ? `This node holds ${node.value}, the target. The loop stops here because the match ends the search and this subtree is the answer.` : val < node.value ? `${val} is smaller than ${node.value}, so every node on the right is too large too. Move to the left child.` : `${val} is larger than ${node.value}, so the left side is ruled out. Move to the right child.`, compare: { left: { label: 'Target', value: val }, right: { label: 'Node value', value: node.value }, op: val === node.value ? '=' : val < node.value ? '<' : '>', verdict: val === node.value ? 'Equal, so the search stops.' : val < node.value ? 'Smaller, so go left.' : 'Larger, so go right.' }, message: `${node.value} ${val === node.value ? '=' : val < node.value ? '>' : '<'} ${val}: ${val === node.value ? 'found it.' : val < node.value ? 'go left.' : 'go right.'}` })
     if (node.value === val) { found = node; break }
     node = val < node.value ? node.left : node.right
   }
   const result = found ? levelOrder(found) : null
-  frames.push({ phase: 'done', node: found ? found.id : null, val, found: found ? found.id : null, result, activeLine: L('return node'), pythonLine: P('return node'), message: found ? 'The subtree rooted here is the answer.' : 'The search fell off the tree: no match.' })
+  frames.push({ phase: 'done', node: found ? found.id : null, val, found: found ? found.id : null, result, activeLine: L('return node'), pythonLine: P('return node'), why: found ? `The loop stops here because ${val} was matched, so the subtree at that node is returned.` : `The loop stops here because the walk reached an empty child. Every comparison ruled out one side, so ${val} is not in the tree.`, message: found ? 'The subtree rooted here is the answer.' : 'The search fell off the tree: no match.' })
   return { input: { root, val }, tree, result, frames }
 }
 

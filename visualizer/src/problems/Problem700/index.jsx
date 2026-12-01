@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -11,6 +11,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'BST and value (JSON object with root and val)',
   url: 'https://leetcode.com/problems/search-in-a-binary-search-tree/',
   complexity: 'O(h) time for height h, and O(1) extra space for the iterative walk.',
+  intuition: "We do this step and repeat it, moving left or right by comparing values, until the value is found or the search falls off the tree.",
   question: "Find the subtree rooted at the node holding a target value in a binary search tree.",
   approaches: [
     { name: "Iterative BST search", intuition: "Move left or right by comparing values until the target is found.", time: "O(h)", space: "O(1)" },
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function SearchBst() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     if (step.node !== null && step.node !== undefined) roles[step.node] = step.found !== null ? 'found' : 'current'
     return <>
