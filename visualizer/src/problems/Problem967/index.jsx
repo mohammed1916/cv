@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/numbers-with-same-consecutive-differences/',
   complexity: 'Proportional to the number of answers times n. The visualization caps n at 5.',
   question: "List all n-digit numbers without leading zeros whose adjacent digits differ by exactly k.",
+  intuition: "We add one digit at a time and repeat, backtracking when no digit fits, until every number has n digits.",
   approaches: [
     { name: "DFS over digits", intuition: "Choose each next digit as the previous digit plus or minus k when it is in range.", time: "O(output * n)", space: "O(n) plus output" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function SameConsecutiveDifferences() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Digits (${run.input.n} needed)`} length={run.input.n} active={step.digits.length - 1}
       valueAt={i => (i < step.digits.length ? step.digits[i] : '·')} />
     <output aria-label="Found">{`Found so far: ${step.results.length ? step.results.join(', ') : 'none'}`}</output>
