@@ -36,17 +36,22 @@ export function buildTrace(input) {
   const { s } = input
   const frames = []
   let output = ''
-  const frame = (phase, activeLine, pythonLine, message, snapshot) => frames.push({ phase, activeLine, pythonLine, message, snapshot })
-  frame('start', L("let output = ''"), P('output = []'), 'Start with an empty output. Each letter is looked at once, from left to right.', { index: -1, ch: '', kept: null, output, source: s })
+  const frame = (phase, activeLine, pythonLine, message, snapshot, why, compare = null) => frames.push({ phase, activeLine, pythonLine, message, snapshot, why, compare })
+  frame('start', L("let output = ''"), P('output = []'), 'Start with an empty output. Each letter is looked at once, from left to right.', { index: -1, ch: '', kept: null, output, source: s },
+    `We look at each letter of "${s}" once, from left to right, and repeat until the last letter. A letter is kept unless it is a vowel, so the output starts empty.`)
   for (let i = 0; i < s.length; i++) {
     const ch = s[i]
     const kept = !VOWELS.includes(ch)
-    frame('inspect', L("if (!'aeiou'.includes(ch))"), P("if ch not in 'aeiou'"), kept ? `${ch} is not a vowel, so it survives.` : `${ch} is a vowel, so it is skipped.`, { index: i, ch, kept, output, source: s })
+    frame('inspect', L("if (!'aeiou'.includes(ch))"), P("if ch not in 'aeiou'"), kept ? `${ch} is not a vowel, so it survives.` : `${ch} is a vowel, so it is skipped.`, { index: i, ch, kept, output, source: s },
+      `Letter ${i + 1} of ${s.length} is "${ch}". Checking it against the vowels decides whether it is kept, and ${kept ? "it is not a vowel, so it is kept" : "it is a vowel, so it is skipped and the output does not change"}.`,
+      { left: { label: "Letter", value: ch }, right: { label: "Vowels", value: "aeiou" }, op: kept ? "not in" : "in", verdict: kept ? "Not a vowel, so it survives." : "A vowel, so it is skipped." })
     if (kept) {
       output += ch
-      frame('update', L('output += ch'), P('output.append(ch)'), `Append ${ch}. Output is now ${output}.`, { index: i, ch, kept, output, source: s })
+      frame('update', L('output += ch'), P('output.append(ch)'), `Append ${ch}. Output is now ${output}.`, { index: i, ch, kept, output, source: s },
+        `"${ch}" joins the output at the end, so the output now reads "${output}". The loop moves on to the next letter.`)
     }
   }
-  frame('done', L('return output'), P("return ''.join(output)"), output ? `The output is ${output}.` : 'Every letter was a vowel, so the output is empty.', { index: s.length, ch: '', kept: null, output, source: s })
+  frame('done', L('return output'), P("return ''.join(output)"), output ? `The output is ${output}.` : 'Every letter was a vowel, so the output is empty.', { index: s.length, ch: '', kept: null, output, source: s },
+    `The loop stops here because every letter of "${s}" has been checked. The kept letters, in their original order, form "${output}".`)
   return { input, result: output, frames }
 }

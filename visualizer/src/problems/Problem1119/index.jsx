@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
@@ -22,7 +22,7 @@ const definition = {
 }
 
 export default function RemoveVowels() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const s = step.snapshot
       return <>
