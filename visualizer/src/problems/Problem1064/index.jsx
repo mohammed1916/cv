@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -26,7 +26,7 @@ const definition = {
 }
 
 export default function FixedPoint() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { values, lo, hi, mid, answer } = step.state
     return <div>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }} role="img" aria-label="Array values with indices">

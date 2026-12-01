@@ -58,31 +58,42 @@ export function buildTrace(values) {
   let lo = 0
   let hi = values.length - 1
   let answer = -1
-  const push = (phase, key, message, mid = null, pyKey = key) => frames.push({
+  const push = (phase, key, message, mid = null, pyKey = key, why = '', compare = null) => frames.push({
     phase,
     activeLine: codeLine(key),
     pythonLine: pythonLine(pyKey),
     message,
+    why,
+    compare,
     state: { values, lo, hi, mid, answer },
   })
 
-  push('start', 'let lo = 0', `Search indices ${lo} to ${hi}.`, null, 'lo, hi, answer')
+  push('start', 'let lo = 0', `Search indices ${lo} to ${hi}.`, null, 'lo, hi, answer',
+    `We do this step and repeat it until the window of indices is empty. The window starts as indices ${lo} to ${hi}, and no fixed index has been found yet.`)
   while (lo <= hi) {
     const mid = Math.floor((lo + hi) / 2)
     const gap = values[mid] - mid
-    push('probe', 'const mid = Math.floor', `Index ${mid} holds ${values[mid]}, so value minus index is ${gap}.`, mid, 'mid = (lo + hi)')
+    const gapOp = gap === 0 ? '=' : gap < 0 ? '<' : '>'
+    push('probe', 'const mid = Math.floor', `Index ${mid} holds ${values[mid]}, so value minus index is ${gap}.`, mid, 'mid = (lo + hi)',
+      `Index ${mid} is the middle of the window [${lo}, ${hi}]. Its gap is ${values[mid]} - ${mid} = ${gap}. Because values are distinct and increasing, the gap never decreases as the index grows, so the sign of this gap tells which side can hold a fixed index.`,
+      { left: { label: 'Gap at mid', value: gap }, right: { label: 'Zero', value: 0 }, op: gapOp,
+        verdict: gap === 0 ? 'Zero, so this index is a fixed point.' : gap < 0 ? 'Negative, so the fixed point is to the right.' : 'Positive, so the fixed point is to the left or here.' })
     if (gap === 0) {
       answer = mid
       hi = mid - 1
-      push('earlier', 'answer = mid', `Index ${mid} is fixed. Record it and look left for an earlier one.`, mid)
+      push('earlier', 'answer = mid', `Index ${mid} is fixed. Record it and look left for an earlier one.`, mid, 'answer = mid',
+        `Index ${mid} is fixed, so it is a candidate. Backtrack: an earlier fixed index would be further left, so hi moves to ${mid - 1} and the search continues there.`)
     } else if (gap < 0) {
       lo = mid + 1
-      push('move', 'lo = mid + 1', `The gap is negative, so no index at or left of ${mid} can be fixed. Move lo right.`, mid)
+      push('move', 'lo = mid + 1', `The gap is negative, so no index at or left of ${mid} can be fixed. Move lo right.`, mid, 'lo = mid + 1',
+        `The gap at ${mid} is negative, so every index to its left has an even smaller gap and cannot be fixed. lo moves to ${mid + 1}.`)
     } else {
       hi = mid - 1
-      push('move', 'hi = mid - 1', `The gap is positive, so no index at or right of ${mid} can be fixed. Move hi left.`, mid)
+      push('move', 'hi = mid - 1', `The gap is positive, so no index at or right of ${mid} can be fixed. Move hi left.`, mid, 'hi = mid - 1',
+        `The gap at ${mid} is positive, so every index to its right has a gap at least that large and cannot be fixed. hi moves to ${mid - 1}.`)
     }
   }
-  push('done', 'return answer', answer === -1 ? 'No index is fixed, so the answer is -1.' : `The smallest fixed index is ${answer}.`)
+  push('done', 'return answer', answer === -1 ? 'No index is fixed, so the answer is -1.' : `The smallest fixed index is ${answer}.`, null, 'return answer',
+    `The loop stops here because lo = ${lo} has passed hi = ${hi}, so the window is empty. ${answer === -1 ? 'No fixed index was recorded, so the answer is -1.' : `Backtracking through the recorded candidates leaves ${answer} as the smallest fixed index.`}`)
   return { input: values, result: answer, frames }
 }
