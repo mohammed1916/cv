@@ -75,20 +75,20 @@ export function buildTrace(input) {
   const { Project, Employee } = input
   const experience = new Map(Employee.map(row => [row.employee_id, row.experience_years]))
   const frames = []
-  frames.push(frame('load', 'FROM Project p', 'def ', 'Read the project assignments.', ['project_id', 'employee_id'], Project))
+  frames.push(frame('load', 'FROM Project p', 'def ', 'Read the project assignments.', ['project_id', 'employee_id'], Project, { why: 'We start by reading the Project table, one row per employee on a project. Nothing is matched to experience yet, so every row is still a raw assignment.' }))
 
   const joined = Project.filter(row => experience.has(row.employee_id)).map(row => ({
     project_id: row.project_id, employee_id: row.employee_id, experience_years: experience.get(row.employee_id),
   }))
-  frames.push(frame('join', 'JOIN Employee e', 'joined =', `Attach experience to ${joined.length} assignments.`, ['project_id', 'employee_id', 'experience_years'], joined))
+  frames.push(frame('join', 'JOIN Employee e', 'joined =', `Attach experience to ${joined.length} assignments.`, ['project_id', 'employee_id', 'experience_years'], joined, { why: `This frame shows all ${joined.length} assignments with their experience attached. Each one is compared with its project's best value next.` }))
 
   const best = new Map()
   for (const row of joined) best.set(row.project_id, Math.max(best.get(row.project_id) ?? -Infinity, row.experience_years))
   const marked = joined.map(row => ({ ...row, kept: row.experience_years === best.get(row.project_id) ? 'yes' : 'no' }))
-  frames.push(frame('max', 'WHERE e.experience_years', 'kept =', 'Compare each assignment with its project maximum.', ['project_id', 'employee_id', 'experience_years', 'kept'], marked))
+  frames.push(frame('max', 'WHERE e.experience_years', 'kept =', 'Compare each assignment with its project maximum.', ['project_id', 'employee_id', 'experience_years', 'kept'], marked, { why: `We repeat the comparison for each assignment: its experience is set against the best value for its project. Rows that equal that maximum are kept, and ties keep every matching employee.` }))
 
   const result = marked.filter(row => row.kept === 'yes').map(row => ({ project_id: row.project_id, employee_id: row.employee_id }))
     .sort((a, b) => a.project_id - b.project_id || a.employee_id - b.employee_id)
-  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} rows.`, ['project_id', 'employee_id'], result))
+  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} rows.`, ['project_id', 'employee_id'], result, { why: `The loop stops here because every assignment has been compared with its project maximum. The output keeps ${result.length} rows, sorted by project and employee.` }))
   return { input, result, frames }
 }
