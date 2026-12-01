@@ -48,15 +48,19 @@ export function buildTrace(s) {
   let best = 0
   let bestWindow = null
   const snap = (extra = {}) => ({ s, tot: { ...tot }, letter: null, l: 0, r: -1, bad: 0, best, bestWindow, ...extra })
-  frames.push({ phase: 'start', activeLine: L.count, pythonLine: PL.count, message: `Letter copies: ${letters.map(c => `${c}=${tot[c]}`).join(', ')}.`, snapshot: snap() })
+  frames.push({ phase: 'start', activeLine: L.count, pythonLine: PL.count, why: 'We do this step and repeat it until every target letter has been tried. First count every letter, since a run can never be longer than the copies of its target letter.', compare: null, message: `Letter copies: ${letters.map(c => `${c}=${tot[c]}`).join(', ')}.`, snapshot: snap() })
 
   for (const c of letters) {
-    frames.push({ phase: 'start', activeLine: L.reset, pythonLine: PL.reset, message: `Target letter ${c} has ${tot[c]} copies. Start a window with no spare swap used.`, snapshot: snap({ letter: c }) })
+    frames.push({ phase: 'start', activeLine: L.reset, pythonLine: PL.reset, why: `Try target letter ${c}, which has ${tot[c]} copies. Its window starts empty, and no swap is spent yet.`, compare: null, message: `Target letter ${c} has ${tot[c]} copies. Start a window with no spare swap used.`, snapshot: snap({ letter: c }) })
     let l = 0, bad = 0
     for (let r = 0; r < s.length; r++) {
       if (s[r] !== c) bad++
       frames.push({
         phase: 'inspect', activeLine: L.mark, pythonLine: PL.mark,
+        why: s[r] === c
+          ? `Add position ${r}, which is ${c}. It matches the target, so the differing count stays at ${bad}.`
+          : `Add position ${r}, which is ${s[r]} and not ${c}. The differing count rises to ${bad}.`,
+        compare: { left: { label: 'Differing letters', value: bad }, right: { label: 'Allowed', value: 1 }, op: bad > 1 ? '>' : '<=', verdict: bad > 1 ? 'Too many, so the window must shrink.' : 'Within one swap, so the window can keep growing.' },
         message: `Extend the window to position ${r} (${s[r]}). The window [${l}..${r}] has ${bad} letter${bad === 1 ? '' : 's'} that differ from ${c}.`,
         snapshot: snap({ letter: c, l, r, bad }),
       })
@@ -65,6 +69,8 @@ export function buildTrace(s) {
         l++
         frames.push({
           phase: 'update', activeLine: L.drop, pythonLine: PL.drop,
+          why: `Position ${l - 1} leaves from the left. The window still holds ${bad} differing letter${bad === 1 ? '' : 's'}, so the loop ${bad > 1 ? 'keeps shrinking' : 'stops shrinking here'}.`,
+          compare: { left: { label: 'Differing letters', value: bad }, right: { label: 'Allowed', value: 1 }, op: bad > 1 ? '>' : '<=', verdict: bad > 1 ? 'Still too many, so keep shrinking.' : 'Down to one, so the shrink loop exits.' },
           message: `Too many differing letters, so drop position ${l - 1}. The window is now [${l}..${r}].`,
           snapshot: snap({ letter: c, l, r, bad }),
         })
@@ -73,11 +79,13 @@ export function buildTrace(s) {
       if (cap > best) { best = cap; bestWindow = { letter: c, l, r, cap } }
       frames.push({
         phase: 'update', activeLine: L.cap, pythonLine: PL.cap,
+        why: `The window [${l}..${r}] has length ${r - l + 1}. There are only ${tot[c]} copies of ${c}, so the candidate is capped at ${cap}.`,
+        compare: { left: { label: 'Window length', value: r - l + 1 }, right: { label: 'Copies of target', value: tot[c] }, op: r - l + 1 > tot[c] ? '>' : '<=', verdict: r - l + 1 > tot[c] ? 'Longer than the copies, so cap it.' : 'Within the copies, so the length stands.' },
         message: `Window [${l}..${r}] has length ${r - l + 1}, capped by ${tot[c]} copies of ${c} to ${cap}. Best so far: ${best}.`,
         snapshot: snap({ letter: c, l, r, bad, best, bestWindow }),
       })
     }
   }
-  frames.push({ phase: 'done', activeLine: L.ret, pythonLine: PL.ret, message: `The longest obtainable run has length ${best}.`, snapshot: snap({ best, bestWindow }) })
+  frames.push({ phase: 'done', activeLine: L.ret, pythonLine: PL.ret, why: `The loop stops here because every target letter has been tried. The best capped window over all letters is ${best}.`, compare: null, message: `The longest obtainable run has length ${best}.`, snapshot: snap({ best, bestWindow }) })
   return { input: s, result: best, frames }
 }

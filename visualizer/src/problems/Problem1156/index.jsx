@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
@@ -11,6 +11,7 @@ const definition = {
   inputLabel: 'Lowercase letters',
   complexity: 'O(26 × n) time with O(26) counts. The trace accepts up to 40 letters.',
   question: "Find the longest run of one repeated letter that can be made by swapping two characters inside a string.",
+  intuition: "We do this step and repeat it until every target letter has been tried. For each one, a window grows to the right and shrinks while it holds more than one differing letter.",
   approaches: [
     { name: "Run windows per letter", intuition: "For each letter, slide a window that tolerates one foreign character and track its best length, capped by the letter's total count.", time: "O(26 x n)", space: "O(26)" },
   ],
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function RepeatedRunWorkspace() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const chars = [...s.s]
     const marks = {}
