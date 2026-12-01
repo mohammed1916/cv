@@ -36,18 +36,29 @@ export function buildTrace(bits) {
   const n = bits.length
   let i = 0
   const starts = []
-  const frames = [{ phase: 'start', index: 0, starts: [], activeLine: L('let i = 0'), pythonLine: P('index = 0'), message: 'Read characters from the left. Each character starts where the previous one ended.' }]
+  const frames = [{ phase: 'start', index: 0, starts: [], activeLine: L('let i = 0'), pythonLine: P('index = 0'),
+    why: 'We do one character step and repeat it until the walk reaches the final bit or passes it. The walk begins at bit 0, where the first character starts.',
+    message: 'Read characters from the left. Each character starts where the previous one ended.' }]
   while (i < n - 1) {
     starts.push(i)
     if (bits[i] === 1) {
-      frames.push({ phase: 'two', index: i, starts: [...starts], covers: [i, i + 1], activeLine: L('i += 2'), pythonLine: P('index += 2'), message: `Bit ${i} is 1, so a two-bit character covers bits ${i} and ${i + 1}. The next character starts at ${i + 2}.` })
+      frames.push({ phase: 'two', index: i, starts: [...starts], covers: [i, i + 1], activeLine: L('i += 2'), pythonLine: P('index += 2'),
+        compare: { left: { label: `bits[${i}]`, value: bits[i] }, right: { label: 'one', value: 1 }, op: '=', verdict: 'So this character takes two bits.' },
+        why: `Bit ${i} is 1, so it begins a two-bit character covering bits ${i} and ${i + 1}. The walk jumps to ${i + 2}.`,
+        message: `Bit ${i} is 1, so a two-bit character covers bits ${i} and ${i + 1}. The next character starts at ${i + 2}.` })
       i += 2
     } else {
-      frames.push({ phase: 'one', index: i, starts: [...starts], covers: [i], activeLine: L('i += 1'), pythonLine: P('index += 1'), message: `Bit ${i} is 0, a one-bit character. The next character starts at ${i + 1}.` })
+      frames.push({ phase: 'one', index: i, starts: [...starts], covers: [i], activeLine: L('i += 1'), pythonLine: P('index += 1'),
+        compare: { left: { label: `bits[${i}]`, value: bits[i] }, right: { label: 'one', value: 1 }, op: '≠', verdict: 'So this character is a single bit.' },
+        why: `Bit ${i} is 0, so it is a one-bit character on its own. The walk moves one step to ${i + 1}.`,
+        message: `Bit ${i} is 0, a one-bit character. The next character starts at ${i + 1}.` })
       i += 1
     }
   }
   const result = i === n - 1
-  frames.push({ phase: 'done', index: i, starts: [...starts], result, activeLine: L('return i ==='), pythonLine: P('return index =='), message: result ? `The walk lands on the final bit ${n - 1}: the last character is one bit.` : `The walk jumps past the final bit: the last character is two bits.` })
+  frames.push({ phase: 'done', index: i, starts: [...starts], result, activeLine: L('return i ==='), pythonLine: P('return index =='),
+    compare: { left: { label: 'walk index', value: i }, right: { label: 'final bit index', value: n - 1 }, op: result ? '=' : '>', verdict: result ? 'The last character is one bit.' : 'The last character is two bits.' },
+    why: `The loop stops here because the walk index ${i} is no longer before the final bit ${n - 1}. ${result ? 'It landed exactly on the final bit, so the last character is one bit.' : 'It jumped past the final bit, so the final bit was the second bit of a two-bit character.'}`,
+    message: result ? `The walk lands on the final bit ${n - 1}: the last character is one bit.` : `The walk jumps past the final bit: the last character is two bits.` })
   return { input: bits, result, frames }
 }
