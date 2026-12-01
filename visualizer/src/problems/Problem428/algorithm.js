@@ -47,40 +47,43 @@ export function buildTrace(root) {
   const tokens = []
   let nextId = 0
 
-  const push = fields => frames.push({ tokens: [...tokens], tokenPos: null, built: null, current: null, ...fields })
+  const push = fields => frames.push({ tokens: [...tokens], tokenPos: null, built: null, current: null, why: '', compare: null, ...fields })
 
   // Ids follow preorder, the same order the scene uses to number the input tree.
   function emit(node, id) {
     tokens.push(String(node.val))
     tokens.push(String(node.children.length))
     push({ phase: 'emit', activeLine: 7, current: id,
+      why: `Write this node first, as "${node.val}" followed by its child count ${node.children.length}. The count tells the reader how many children come next, so no separator or end marker is needed.`,
       message: `Write "${node.val}" and child count ${node.children.length}.` })
     node.children.forEach(child => {
       const childId = ++nextId
-      push({ phase: 'descend', activeLine: 9, current: id, message: `Visit child ${child.val} of ${node.val}.` })
+      push({ phase: 'descend', activeLine: 9, current: id,
+        why: `The children are written in their original order. This is child ${child.val} of ${node.val}, and it is encoded completely before the next sibling.`,
+        message: `Visit child ${child.val} of ${node.val}.` })
       emit(child, childId)
     })
   }
 
   if (root === null) {
-    push({ phase: 'init', activeLine: 2, message: 'Empty tree: the encoding is the empty string.' })
-    push({ phase: 'encoded', activeLine: 5, message: 'Encoded string: "" (empty).' })
+    push({ phase: 'init', activeLine: 2, why: 'The idea: write each node as a value and a child count, then read those pairs back in the same order. Here the tree is empty, so there is nothing to write.', message: 'Empty tree: the encoding is the empty string.' })
+    push({ phase: 'encoded', activeLine: 5, why: 'The encoding is the empty string, which stands for the empty tree.', message: 'Encoded string: "" (empty).' })
     push({ phase: 'decode', activeLine: 11, message: 'Empty string: rebuild the empty tree.' })
     push({ phase: 'done', activeLine: 13, message: 'Done. The rebuilt tree is empty.' })
     return { input: root, result: { encoded: '', rebuilt: null }, frames }
   }
 
-  push({ phase: 'init', activeLine: 2, message: 'Start: the tree has a root, so write it first.' })
+  push({ phase: 'init', activeLine: 2, why: 'The idea: write each node as its value and child count, then read those pairs back in the same order. The tree has a root, so the walk starts there.', message: 'Start: the tree has a root, so write it first.' })
   emit(root, 0)
   const encoded = tokens.join(',')
-  push({ phase: 'encoded', activeLine: 5, message: `Encoded string: "${encoded}".` })
+  push({ phase: 'encoded', activeLine: 5, why: `The loop stops here because every node has been written and every child has been visited. The ${tokens.length} tokens are joined with commas.`, message: `Encoded string: "${encoded}".` })
 
   // Decode the same tokens into fresh nodes.
   let pos = 0
   let built = null
   const snapshot = node => node ? { val: node.val, children: node.children.map(snapshot) } : null
   let decodeId = 0
-  push({ phase: 'decode', activeLine: 12, message: `Split into ${tokens.length} tokens and start reading at token 0.` })
+  push({ phase: 'decode', activeLine: 12, why: 'Decoding reads the tokens from left to right. Each pair gives a value and the number of children to read next.', message: `Split into ${tokens.length} tokens and start reading at token 0.` })
 
   function read(parent) {
     const id = decodeId++
@@ -91,10 +94,14 @@ export function buildTrace(root) {
     if (parent) parent.children.push(node)
     else built = node
     push({ phase: 'read', activeLine: 15, tokenPos: pos - 2, built: snapshot(built), current: id,
+      why: `Read the pair ${val}, ${count}: the node gets value ${val}, and the count says ${count} child(ren) will follow before this node is finished.`,
+      compare: { left: { label: 'Children to read', value: count }, right: { label: 'Read so far', value: 0 }, op: '>', verdict: count > 0 ? 'Read each child next.' : 'No children, so this node is complete.' },
       message: `Read value ${val} and child count ${count}.` })
     for (let i = 0; i < count; i++) {
       read(node)
       push({ phase: 'attach', activeLine: 18, tokenPos: pos, built: snapshot(built), current: id,
+        why: `Child ${i + 1} of ${val} is finished and attached in place, so the children keep their written order. The loop ${i + 1 < count ? 'continues with the next child' : 'stops here because all ' + count + ' children are read'}.`,
+        compare: { left: { label: 'Children read', value: i + 1 }, right: { label: 'Children expected', value: count }, op: i + 1 < count ? '<' : '=', verdict: i + 1 < count ? 'More to read.' : 'Done with this node.' },
         message: `Attached child ${i + 1} of ${val}.` })
     }
     return node
@@ -102,7 +109,7 @@ export function buildTrace(root) {
 
   read(null)
   const rebuilt = canonical(built)
-  push({ phase: 'done', activeLine: 13, tokenPos: pos, built: snapshot(built), message: 'Done. Rebuilt the same ordered tree.' })
+  push({ phase: 'done', activeLine: 13, tokenPos: pos, built: snapshot(built), why: `The loop stops here because all ${tokens.length} tokens are consumed and the root is complete. The rebuilt tree matches the original.`, message: 'Done. Rebuilt the same ordered tree.' })
   return { input: root, result: { encoded, rebuilt }, frames }
 }
 
