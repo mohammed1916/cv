@@ -36,23 +36,27 @@ export function buildTrace(words) {
   const result = []
   const verdicts = words.map(() => 'pending')
   const push = fields => frames.push({
-    wordIndex: null, word: null, lower: null, rowIndex: null, letterIndex: null, letterOk: null,
+    wordIndex: null, word: null, lower: null, rowIndex: null, letterIndex: null, letterOk: null, why: null, compare: null,
     ...fields,
     result: [...result],
     verdicts: [...verdicts],
   })
 
   if (words.length === 0) {
-    push({ phase: 'init', activeLine: 2, message: 'Empty list: no words to check.' })
-    push({ phase: 'done', activeLine: 9, message: 'Done. The result is empty.' })
+    push({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it until every word has been checked. An empty list has no words, so the outer loop never runs.', message: 'Empty list: no words to check.' })
+    push({ phase: 'done', activeLine: 9, why: 'The loop stops here before it starts because there are no words. The result is empty.', message: 'Done. The result is empty.' })
     return { input: words, result: [], frames }
   }
 
-  push({ phase: 'init', activeLine: 2, message: 'Load the three keyboard rows as letter sets.' })
+  push({ phase: 'init', activeLine: 2,
+    why: `We do this step and repeat it until every one of the ${words.length} word(s) has been checked. The three keyboard rows are loaded first, so each word can be tested against them.`,
+    message: 'Load the three keyboard rows as letter sets.' })
 
   words.forEach((word, wordIndex) => {
     const lower = word.toLowerCase()
-    push({ phase: 'check_word', activeLine: 5, wordIndex, word, lower, message: `Read "${word}" and lowercase it to "${lower}".` })
+    push({ phase: 'check_word', activeLine: 5, wordIndex, word, lower,
+      why: `Word ${wordIndex + 1} is "${word}". Lowercasing it to "${lower}" makes the test ignore case, so "A" and "a" count as the same key.`,
+      message: `Read "${word}" and lowercase it to "${lower}".` })
 
     let fits = -1
     for (let rowIndex = 0; rowIndex < KEYBOARD_ROWS.length && fits < 0; rowIndex++) {
@@ -61,10 +65,20 @@ export function buildTrace(words) {
       for (let letterIndex = 0; letterIndex < lower.length; letterIndex++) {
         const ok = row.includes(lower[letterIndex])
         push({ phase: 'check_letter', activeLine: 7, wordIndex, word, lower, rowIndex, letterIndex, letterOk: ok,
+          why: ok
+            ? `Row ${rowIndex + 1} is "${row}". Letter "${lower[letterIndex]}" of "${lower}" is in it, so the check moves on to the next letter.`
+            : `Row ${rowIndex + 1} is "${row}". Letter "${lower[letterIndex]}" is not in it, so this row cannot hold all of "${lower}".`,
+          compare: { left: { label: `Letter "${lower[letterIndex]}"`, value: lower[letterIndex] }, right: { label: `Row ${rowIndex + 1}`, value: row }, op: ok ? '=' : '≠', verdict: ok ? 'The letter is on this row.' : 'The letter is missing, so this row fails.' },
           message: ok
             ? `Row ${rowIndex + 1}: "${lower[letterIndex]}" is on this row.`
             : `Row ${rowIndex + 1}: "${lower[letterIndex]}" is not on this row, so try the next row.` })
-        if (!ok) { every = false; break }
+        if (!ok) {
+          every = false
+          push({ phase: 'check_letter', activeLine: 7, wordIndex, word, lower, rowIndex, letterIndex, letterOk: false,
+            why: `The letter loop stops here early because "${lower[letterIndex]}" is missing from row ${rowIndex + 1}. There is no need to test the rest of "${lower}" on this row.`,
+            message: `Stop checking row ${rowIndex + 1} for "${word}".` })
+          break
+        }
       }
       if (every) fits = rowIndex
     }
@@ -73,15 +87,19 @@ export function buildTrace(words) {
       result.push(word)
       verdicts[wordIndex] = 'accepted'
       push({ phase: 'found', activeLine: 8, wordIndex, word, lower, rowIndex: fits,
+        why: `Every letter of "${lower}" is on row ${fits + 1}. The row loop breaks here, because one row is enough, and "${word}" is kept.`,
         message: `"${word}" fits on row ${fits + 1}, so it is kept.` })
     } else {
       verdicts[wordIndex] = 'rejected'
       push({ phase: 'reject', activeLine: 6, wordIndex, word, lower,
+        why: `All three rows have been tried for "${lower}" and each one misses a letter. No row holds every letter, so the word is skipped.`,
         message: `No single row holds every letter of "${word}", so it is skipped.` })
     }
   })
 
-  push({ phase: 'done', activeLine: 9, message: `Done. ${result.length} of ${words.length} word(s) fit on one row.` })
+  push({ phase: 'done', activeLine: 9,
+    why: `The loop stops here because all ${words.length} word(s) have been checked. ${result.length} of them fit on one row, and they are returned in input order.`,
+    message: `Done. ${result.length} of ${words.length} word(s) fit on one row.` })
   return { input: words, result: [...result], frames }
 }
 
