@@ -51,40 +51,40 @@ export function buildTrace(n) {
   const frames = []
   const copy = table => table.map(row => [...row])
   let dp = [[1, 0, 0], [0, 0, 0]]
-  const push = fields => frames.push({ day: 0, dp: copy(dp), next: null, source: null, target: null, total: null, message: '', ...fields })
+  const push = fields => frames.push({ day: 0, dp: copy(dp), next: null, source: null, target: null, total: null, message: '', why: '', compare: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: 'Empty record: state (absences 0, trailing L 0) has 1 way.' })
+  push({ phase: 'init', activeLine: 2, why: `We add one day at a time and repeat the same three choices until the record has ${n} day${n === 1 ? '' : 's'}. Before day 1 there is only the empty record, so its state (0 absences, 0 trailing lates) has exactly 1 way.`, message: 'Empty record: state (absences 0, trailing L 0) has 1 way.' })
   for (let day = 1; day <= n; day++) {
     const nxt = [[0, 0, 0], [0, 0, 0]]
-    push({ phase: 'day', activeLine: 4, day, next: copy(nxt), message: `Day ${day}: build the table for the next day.` })
+    push({ phase: 'day', activeLine: 4, day, next: copy(nxt), why: `Day ${day} extends every record of length ${day - 1} by one symbol, so the next table starts empty and is filled from the current one.`, message: `Day ${day}: build the table for the next day.` })
     for (let a = 0; a < 2; a++) {
       for (let l = 0; l < 3; l++) {
         const ways = dp[a][l]
         if (ways === 0) continue
         nxt[a][0] = (nxt[a][0] + ways) % MOD
-        push({ phase: 'present', activeLine: 6, day, source: [a, l], target: [a, 0], next: copy(nxt),
+        push({ phase: 'present', activeLine: 6, day, source: [a, l], target: [a, 0], next: copy(nxt), why: `Present never breaks a rule, so the ${ways} way(s) in (${a}, ${l}) all stay valid. Present also resets the late run, so they land in (${a}, 0).`,
           message: `From (absences ${a}, trailing L ${l}) with ${ways} way(s): P gives (${a}, 0).` })
         if (a === 0) {
           nxt[1][0] = (nxt[1][0] + ways) % MOD
-          push({ phase: 'absent', activeLine: 7, day, source: [a, l], target: [1, 0], next: copy(nxt),
+          push({ phase: 'absent', activeLine: 7, day, source: [a, l], target: [1, 0], next: copy(nxt), why: `Only one absence is allowed in a whole record. This state has used ${a}, so this A is the first and is allowed. The late run resets to 0.`, compare: { left: { label: 'Absences used', value: a }, right: { label: 'Allowed', value: 1 }, op: '<', verdict: 'Under the limit, so A is allowed.' },
             message: `A is allowed (no absence yet): (${a}, ${l}) gives (1, 0).` })
         }
         if (l < 2) {
           nxt[a][l + 1] = (nxt[a][l + 1] + ways) % MOD
-          push({ phase: 'late', activeLine: 8, day, source: [a, l], target: [a, l + 1], next: copy(nxt),
+          push({ phase: 'late', activeLine: 8, day, source: [a, l], target: [a, l + 1], next: copy(nxt), why: `The trailing late run is ${l}, below the maximum of 2, so one more L keeps the record valid. The run grows to ${l + 1}.`, compare: { left: { label: 'Trailing lates', value: l }, right: { label: 'Max run', value: 2 }, op: '<', verdict: 'Under the limit, so this L is allowed.' },
             message: `L extends the run: (${a}, ${l}) gives (${a}, ${l + 1}).` })
         } else {
-          push({ phase: 'blocked', activeLine: 8, day, source: [a, l], target: null, next: copy(nxt),
+          push({ phase: 'blocked', activeLine: 8, day, source: [a, l], target: null, next: copy(nxt), why: `The loop stops adding L from (${a}, ${l}) here. The run is already 2, so a third late in a row would break the rule, and this branch is skipped.`, compare: { left: { label: 'Trailing lates', value: l }, right: { label: 'Max run', value: 2 }, op: '>=', verdict: 'At the limit, so a third L is blocked.' },
             message: `(${a}, ${l}) cannot take L: that would be three lates in a row.` })
         }
       }
     }
     dp = nxt
-    push({ phase: 'end_day', activeLine: 9, day, dp: copy(dp), next: copy(nxt), message: `End of day ${day}: ${dp.flat().reduce((s, w) => (s + w) % MOD, 0)} valid prefixes (mod 10^9 + 7).` })
+    push({ phase: 'end_day', activeLine: 9, day, dp: copy(dp), next: copy(nxt), why: `Every state of day ${day} has been extended, so the loop over states is finished. The next-day table now holds the records of length ${day}${day === n ? `, which is the requested length, so the day loop stops` : ''}.`, message: `End of day ${day}: ${dp.flat().reduce((s, w) => (s + w) % MOD, 0)} valid prefixes (mod 10^9 + 7).` })
   }
 
   const result = dp.flat().reduce((sum, ways) => (sum + ways) % MOD, 0)
-  push({ phase: 'done', activeLine: 10, day: n, dp: copy(dp), total: result, message: `Done. ${result} valid records (mod 10^9 + 7).` })
+  push({ phase: 'done', activeLine: 10, day: n, dp: copy(dp), total: result, why: `The day loop stops after day ${n}, so the table counts every valid record of length ${n}. Adding its six states gives the answer, modulo 10^9 + 7.`, message: `Done. ${result} valid records (mod 10^9 + 7).` })
   return { input: n, result, frames }
 }
 

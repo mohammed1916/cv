@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/student-attendance-record-ii.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: example.n })),
   complexity: 'Time is O(n) with six constant-size states per day. Space is O(1).',
   question: 'Count the attendance records of length n over present, absent and late, where a valid record has at most one absence and no three consecutive lates. Return the count modulo 10^9 + 7.',
+  intuition: 'We add one day at a time and repeat the same three choices until the record has n days, then add up the valid records.',
   approaches: [
     { name: 'Day-by-day state DP', intuition: 'Track how many valid records end in each state: the absence count (0 or 1) and the trailing late run (0, 1 or 2). Each day applies three transitions.', time: 'O(n)', space: 'O(1)' },
   ],
 }
 
 function StudentAttendanceVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <StudentAttendanceScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <StudentAttendanceScene run={run} step={step} />} />
 }
 
 export default withProblemStory(StudentAttendanceVisualizer, storyGuide);
