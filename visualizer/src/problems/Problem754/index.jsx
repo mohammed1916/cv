@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'Target (JSON integer)',
   url: 'https://leetcode.com/problems/reach-a-number/',
   complexity: 'O(sqrt(|target|)) steps; the visualization caps |target| at 20,000.',
+  intuition: "We add steps of size 1, 2, 3, ... and repeat until the sum reaches the target with an even overshoot.",
   question: "Find the fewest steps of increasing length, each step left or right, that land exactly on a target.",
   approaches: [
     { name: "Triangular sum with parity", intuition: "Add 1, 2, 3, ... until the sum reaches the target with matching parity.", time: "O(sqrt target)", space: "O(1)" },
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function ReachANumber() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const sums = step.sums || [0]
     return <>
       <IndexedSequence label="Running sums after k steps" length={sums.length} active={sums.length - 1} valueAt={i => sums[i]} roleAt={i => sums[i] >= step.goal ? 'past target' : ''} />
