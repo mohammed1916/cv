@@ -41,39 +41,53 @@ export function buildTrace({ l1, l2 }) {
   let a = null
   let b = null
   let total = null
-  const push = (phase, activeLine, message) => frames.push({
-    phase, activeLine, message,
+  const push = (phase, activeLine, message, why, compare = null) => frames.push({
+    phase, activeLine, message, why, compare,
     s1: [...s1], s2: [...s2], carry, a, b, total, digit: null,
     result: [...result],
   })
 
-  push('start', 2, `Add [${l1.join('')}] and [${l2.join('')}] from the least significant digit.`)
-  push('load_stacks', 3, `Top of each stack is the last digit; carry starts at 0.`)
+  push('start', 2, `Add [${l1.join('')}] and [${l2.join('')}] from the least significant digit.`,
+    `We do this step and repeat it, one column at a time, until both numbers are used up and no carry is left. The stacks give us the last digit first, which is the column where addition starts. Here we add [${l1.join('')}] and [${l2.join('')}].`)
+  push('load_stacks', 3, `Top of each stack is the last digit; carry starts at 0.`,
+    `Each list is loaded as a stack, so the top is its last digit. The carry starts at 0 because no column has been added yet.`)
   while (s1.length > 0 || s2.length > 0 || carry > 0) {
-    push('processing', 4, `Column: carry ${carry}, ${s1.length} digit(s) left in first, ${s2.length} in second.`)
+    push('processing', 4, `Column: carry ${carry}, ${s1.length} digit(s) left in first, ${s2.length} in second.`,
+      `Start a new column. The carry is ${carry}, and ${s1.length} and ${s2.length} digits remain in the two numbers. The loop continues because at least one of these is not finished.`)
     total = carry
     a = null
     b = null
     if (s1.length > 0) {
       a = s1.pop()
       total += a
-      push('popped1', 6, `Pop ${a} from the first number: running total ${total}.`)
+      push('popped1', 6, `Pop ${a} from the first number: running total ${total}.`,
+        `Pop the top digit ${a} from the first number and add it to the carry. The running total is now ${total}.`)
     }
     if (s2.length > 0) {
       b = s2.pop()
       total += b
-      push('popped2', 7, `Pop ${b} from the second number: running total ${total}.`)
+      push('popped2', 7, `Pop ${b} from the second number: running total ${total}.`,
+        `Pop the top digit ${b} from the second number and add it. The running total is now ${total}.`)
     }
     carry = Math.floor(total / 10)
     const digit = total % 10
     result.unshift(digit)
+    const overflow = total >= 10
     frames.push({
-      phase: 'digit_created', activeLine: 9, message: `Column sum ${total}: write ${digit}, carry ${carry}.`,
+      phase: 'digit_created', activeLine: 9,
+      message: `Column sum ${total}: write ${digit}, carry ${carry}.`,
+      why: overflow
+        ? `The column sum is ${total}, which is ten or more. Write the ones digit ${digit} into the result and carry ${carry} into the next column.`
+        : `The column sum is ${total}, which is under ten. Write ${digit} into the result and carry nothing forward.`,
+      compare: { left: { label: 'Column sum', value: total }, right: { label: 'Ten', value: 10 }, op: overflow ? '>=' : '<', verdict: overflow ? 'Carry one into the next column.' : 'No carry.' },
       s1: [...s1], s2: [...s2], carry, a, b, total, digit, result: [...result],
     })
   }
   frames.push({
-    phase: 'done', activeLine: 10, message: `Done: ${result.join('')}.`,
+    phase: 'done', activeLine: 10,
+    message: `Done: ${result.join('')}.`,
+    why: `The loop stops here because both stacks are empty and the carry is 0. Every column has been written, so the result ${result.join('')} is complete.`,
+    compare: null,
     s1: [], s2: [], carry, a: null, b: null, total: null, digit: null, result: [...result],
   })
   return { input: { l1, l2 }, result, frames }
