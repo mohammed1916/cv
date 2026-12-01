@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, TARGET } from './algorithm'
 
@@ -25,7 +25,7 @@ const definition = {
   ],
 }
 export default function SlidingPuzzle() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Current board, top row" length={3} valueAt={i => (rowOf(step.state, 0)[i] === '0' ? '_' : rowOf(step.state, 0)[i])} roleAt={i => (rowOf(step.state, 0)[i] === '0' ? 'blank' : '')} />
     <IndexedSequence label="Current board, bottom row" length={3} indexOffset={3} valueAt={i => (rowOf(step.state, 1)[i] === '0' ? '_' : rowOf(step.state, 1)[i])} roleAt={i => (rowOf(step.state, 1)[i] === '0' ? 'blank' : '')} />
     <output aria-label="BFS state">Board "{step.state}" at distance {step.dist < 0 ? 'n/a' : step.dist} | queue: {step.queueSize} | seen: {step.seen}{step.added.length ? ` | new: ${step.added.join(', ')}` : ''}</output>
