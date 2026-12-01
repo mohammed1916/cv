@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function MovingStones() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const [lo, hi] = [Math.min(...step.stones), Math.max(...step.stones)]
     return <>
       <IndexedSequence label={`Positions ${lo} to ${hi}`} length={hi - lo + 1} valueAt={i => (step.stones.includes(lo + i) ? 'stone' : '·')} indexOffset={lo} active={step.stones.indexOf(hi) >= 0 ? hi - lo : -1} roleAt={i => (step.stones.includes(lo + i) ? 'stone' : '')} />
