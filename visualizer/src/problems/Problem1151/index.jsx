@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
 const definition = {
   question: "Find the fewest swaps needed to group all ones together in a binary array.",
+  intuition: "We slide a window as wide as the count of ones, step by step, and repeat until the last window is checked, then swap the zeros inside the best window for ones from outside.",
   approaches: [
     { name: "Sliding window of ones count", intuition: "Slide a window the size of the total number of ones and keep the most ones inside it.", time: "O(n)", space: "O(1)" },
   ],
@@ -14,7 +15,7 @@ const definition = {
 }
 
 export default function MinimumSwapsVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const pointers = {}
     const marks = {}

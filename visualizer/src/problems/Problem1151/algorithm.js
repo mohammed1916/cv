@@ -68,12 +68,16 @@ export function buildTrace(bits) {
 
   frames.push({
     phase: 'count', activeLine: at('const ones = bits'), pythonLine: pyAt('ones = sum(bits)'),
+    why: 'Every one has to end up in a single block, so the block must be exactly as wide as the number of ones. Counting them first fixes the window width for the whole pass.',
+    compare: null,
     message: `There are ${ones} ones. The grouped block will be ${ones} cells wide.`,
     snapshot: snap(),
   })
   if (ones === 0) {
     frames.push({
       phase: 'done', activeLine: at('if (ones === 0)'), pythonLine: pyAt('if ones == 0'),
+      why: 'The check ones === 0 is true, so there is no block to build and the function returns zero before any window is read.',
+      compare: { left: { label: 'Ones', value: 0 }, right: { label: 'Needed', value: 0 }, op: '=', verdict: 'Nothing to group, so zero swaps.' },
       message: 'There are no ones, so nothing needs grouping and no swaps are needed.',
       snapshot: snap({ inside: 0, best: 0 }),
     })
@@ -85,28 +89,44 @@ export function buildTrace(bits) {
   let best = inside
   frames.push({
     phase: 'window', activeLine: at('for (let k = 0; k < ones'), pythonLine: pyAt('inside = sum(bits[:ones])'),
+    why: `The first window is the block-width run starting at position 0. Counting its ones gives the first candidate, which here holds ${inside} ones.`,
+    compare: null,
     message: `The first window covers positions 0 to ${ones - 1} and already holds ${inside} ones.`,
     snapshot: snap({ start: 0, inside, best }),
   })
   frames.push({
     phase: 'window', activeLine: at('let best = inside'), pythonLine: pyAt('best = inside'),
+    why: `With only one window checked, the best so far has to be this first count of ${inside}. The next windows will be compared against it.`,
+    compare: null,
     message: `Record ${inside} as the best count so far.`,
     snapshot: snap({ start: 0, inside, best }),
   })
 
   for (let start = 1; start <= n - ones; start++) {
     inside += bits[start + ones - 1] - bits[start - 1]
+    const previousBest = best
     best = Math.max(best, inside)
     frames.push({
       phase: 'slide', activeLine: at('inside += bits'), pythonLine: pyAt('inside += bits'),
+      why: `Slide the window one cell right. Position ${start + ones - 1} enters and position ${start - 1} leaves, so the count changes by only those two cells. The window now holds ${inside} ones.`,
+      compare: { left: { label: 'Ones in this window', value: inside }, right: { label: 'Best before', value: previousBest }, op: inside > previousBest ? '>' : '<=', verdict: inside > previousBest ? 'More ones than before, so this window becomes the best.' : 'Not more than the best, so the best stays.' },
       message: `Slide to start ${start}: position ${start + ones - 1} enters (${bits[start + ones - 1]}) and position ${start - 1} leaves (${bits[start - 1]}). The window holds ${inside} ones.`,
       snapshot: snap({ start, inside, best }),
     })
   }
+  frames.push({
+    phase: 'slide', activeLine: at('for (let start'), pythonLine: pyAt('for start in range'),
+    why: `The loop stops here because start has reached n - ones = ${n - ones}. No window that fits is left, so the best count is final.`,
+    compare: null,
+    message: `No more windows. The best window holds ${best} ones.`,
+    snapshot: snap({ inside, best }),
+  })
 
   const result = ones - best
   frames.push({
     phase: 'done', activeLine: at('return ones - best'), pythonLine: pyAt('return ones - best'),
+    why: `Each zero inside the best window must trade places with a one from outside. The best window keeps ${best} ones, so ${ones} - ${best} = ${result} swaps.`,
+    compare: { left: { label: 'Ones', value: ones }, right: { label: 'Best window', value: best }, op: '>=', verdict: `${ones} - ${best} = ${result} swaps.` },
     message: `The best window keeps ${best} ones, so ${ones} - ${best} = ${result} swaps are needed.`,
     snapshot: snap({ inside, best }),
   })
