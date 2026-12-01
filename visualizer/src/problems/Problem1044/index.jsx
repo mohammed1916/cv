@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/longest-duplicate-substring/',
   complexity: 'O(n log n) expected time with a rolling hash and a binary search on length. The visualization caps input at 30 letters.',
   question: "Find the longest substring that appears at least twice, possibly overlapping.",
+  intuition: "We binary search the length, test each length with hashed windows, and repeat until the range of lengths is empty.",
   approaches: [
     { name: "Binary search with rolling hash", intuition: "If a substring of length L repeats, so does every shorter one; binary search the length and test for repeated hashes.", time: "O(n log n) expected", space: "O(n)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function LongestDuplicateSubstring() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const n = run.input.length
     const max = Math.max(1, n - 1)
     return <>

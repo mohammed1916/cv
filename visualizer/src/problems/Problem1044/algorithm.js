@@ -78,13 +78,14 @@ export function buildTrace(s) {
   let lo = 1
   let hi = n - 1
   let best = ''
-  const frames = [{ phase: 'start', pythonLine: P('lo, hi, best = 1'), activeLine: L('let lo = 1'), lo, hi, mid: null, best, message: `Search lengths from ${lo} to ${hi}.` }]
+  const frames = [{ phase: 'start', pythonLine: P('lo, hi, best = 1'), activeLine: L('let lo = 1'), lo, hi, mid: null, best, why: `We halve the range of possible lengths and repeat until it is empty. Lengths ${lo} to ${hi} are possible at the start, and each tested length is checked for a repeated window.`, compare: null, message: `Search lengths from ${lo} to ${hi}.` }]
   while (lo <= hi) {
     const mid = (lo + hi) >> 1
     const candidate = check(mid)
+    const prevLen = best.length
     if (candidate) { best = candidate; lo = mid + 1 } else hi = mid - 1
-    frames.push({ phase: 'search', pythonLine: P('candidate = check(mid)'), activeLine: L('const candidate'), lo, hi, mid, found: Boolean(candidate), best, message: candidate ? `Length ${mid} has a repeat (${candidate}). Look longer.` : `Length ${mid} has no repeat. Look shorter.` })
+    frames.push({ phase: 'search', pythonLine: P('candidate = check(mid)'), activeLine: L('const candidate'), lo, hi, mid, found: Boolean(candidate), best, why: candidate ? `Length ${mid} has a repeated window, so a repeat of this length exists and the answer is at least ${mid}. The search moves up to lengths above ${mid}.` : `Length ${mid} has no repeated window, so every longer length also fails. The search moves down to lengths below ${mid}.`, compare: { left: { label: 'Length tried', value: mid }, right: { label: 'Longest repeat so far', value: prevLen }, op: mid > prevLen ? '>' : '<=', verdict: candidate ? 'A repeat exists, so look longer.' : 'No repeat, so look shorter.' }, message: candidate ? `Length ${mid} has a repeat (${candidate}). Look longer.` : `Length ${mid} has no repeat. Look shorter.` })
   }
-  frames.push({ phase: 'done', pythonLine: P('return best'), activeLine: L('return best'), lo, hi, mid: null, found: false, best, message: best ? `Longest duplicate: ${best}.` : 'No substring repeats.' })
+  frames.push({ phase: 'done', pythonLine: P('return best'), activeLine: L('return best'), lo, hi, mid: null, found: false, best, why: `The loop stops here because lo (${lo}) has passed hi (${hi}), so no length is left to try. The longest length with a repeat is ${best.length}.`, compare: null, message: best ? `Longest duplicate: ${best}.` : 'No substring repeats.' })
   return { input: s, result: best, frames }
 }
