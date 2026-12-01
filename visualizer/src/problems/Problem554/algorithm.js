@@ -36,29 +36,34 @@ export function buildTrace(wall) {
   const edgeCount = {}
   const width = wall[0].reduce((a, b) => a + b, 0)
   const push = fields => frames.push({
-    rows: wall.length, width, rowIndex: -1, position: 0, changed: null, best: null, bestPositions: [], result: undefined,
+    rows: wall.length, width, rowIndex: -1, position: 0, changed: null, best: null, bestPositions: [], result: undefined, why: '', compare: null,
     ...fields, edgeCount: { ...edgeCount },
   })
 
-  push({ phase: 'iterate', activeLine: 2, message: 'Start with an empty edge-count map.' })
+  push({ phase: 'iterate', activeLine: 2, why: `We walk every row and repeat the seam count until all ${wall.length} rows are read, then take the seam that the most rows share. The map starts empty.`, message: 'Start with an empty edge-count map.' })
 
   wall.forEach((row, rowIndex) => {
-    push({ phase: 'iterate', activeLine: 4, rowIndex, position: 0, message: `Row ${rowIndex + 1}: start at position 0.` })
+    push({ phase: 'iterate', activeLine: 4, rowIndex, position: 0, why: `Row ${rowIndex + 1} starts at position 0, the left wall. Its seams are the running sums of its bricks.`, message: `Row ${rowIndex + 1}: start at position 0.` })
     let position = 0
     for (let i = 0; i < row.length - 1; i++) {
       position += row[i]
       edgeCount[position] = (edgeCount[position] || 0) + 1
       push({ phase: 'edge_count', activeLine: 7, rowIndex, position, changed: position,
+        why: `A vertical line at ${position} would pass this seam, so every row with a seam there is cut one fewer time. This row adds one to that seam.`,
         message: `Brick ${row[i]} ends at ${position}. Seam count there is now ${edgeCount[position]}.` })
     }
+    push({ phase: 'iterate', activeLine: 5, rowIndex, position, why: `The inner loop stops before the last brick of row ${rowIndex + 1}. The row end is the wall edge, not a seam, so it is not counted.`, message: `Row ${rowIndex + 1} ends at the wall edge. No seam is counted there.` })
   })
 
   const best = Math.max(0, ...Object.values(edgeCount))
   const bestPositions = Object.keys(edgeCount).filter(key => edgeCount[key] === best).map(Number)
   push({ phase: 'find_max', activeLine: 8, best, bestPositions, rowIndex: wall.length - 1,
+    why: `The seam loop is finished, so we compare the counts. The best seam is shared by ${best} row(s), and no seam can be shared by more rows than there are.`,
+    compare: { left: { label: 'Rows through best seam', value: best }, right: { label: 'Rows', value: wall.length }, op: '<=', verdict: 'The best seam is at most the row count, so it is a valid cut count.' },
     message: best === 0 ? 'No internal seams. Every row must be cut.' : `Most common seam: ${best} row(s) at position ${bestPositions.join(', ')}.` })
   const result = wall.length - best
   push({ phase: 'result', activeLine: 9, best, bestPositions, rowIndex: wall.length - 1, result,
+    why: `The loop stops here. Rows that do not share the best seam must each be cut once, so the fewest bricks cut is ${wall.length} − ${best} = ${result}.`,
     message: `Fewest bricks cut: ${wall.length} − ${best} = ${result}.` })
   return { input: wall, result, frames }
 }

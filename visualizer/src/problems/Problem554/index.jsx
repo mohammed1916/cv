@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/brick-wall.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.wall) })),
   complexity: 'Time is O(B) for B bricks, using a hash map of seam positions. Space is O(S) for S distinct seams.',
   question: 'Given rows of bricks with equal total width, choose a vertical line that crosses the fewest bricks, and return that count.',
+  intuition: 'We walk each row and repeat the seam count until every row is read, then take the seam that the most rows share.',
   approaches: [
     { name: 'Count seams in a hash map', intuition: 'A line that crosses no brick lies on a seam. The seam shared by the most rows crosses the fewest bricks: rows minus that count.', time: 'O(B)', space: 'O(S)' },
   ],
 }
 
 function BrickWallVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BrickWallScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <BrickWallScene run={run} step={step} />} />
 }
 
 export default withProblemStory(BrickWallVisualizer, storyGuide);
