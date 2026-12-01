@@ -95,38 +95,42 @@ export function buildTrace(text) {
   let sorted = []
   let states = []
   let current = -1
-  const snap = (phase, activeLine, pythonLine, message, extra = {}) => frames.push({
-    phase, activeLine, pythonLine, message,
-    snapshot: { edges: sorted, states: [...states], current, total, groups: groups(), ...extra },
-  })
+  const snap = (phase, activeLine, pythonLine, message, extra = {}) => {
+    const { why = '', compare = null, ...fields } = extra
+    frames.push({
+      phase, activeLine, pythonLine, message, why, compare,
+      snapshot: { edges: sorted, states: [...states], current, total, groups: groups(), ...fields },
+    })
+  }
 
-  snap('setup', JS.setup, PY.setup, `There are ${n} houses and ${pipes.length} pipes. Node 0 stands for the water source.`)
-  snap('build', JS.build, PY.build, `Each house can get a well from the source. That gives ${n} source edges, plus ${pipes.length} pipes.`)
+  snap('setup', JS.setup, PY.setup, `There are ${n} houses and ${pipes.length} pipes. Node 0 stands for the water source.`, { why: `We do this step and repeat it until every house is connected to the source. Here there are ${n} houses and ${pipes.length} pipes, with node 0 as the source.` })
+  snap('build', JS.build, PY.build, `Each house can get a well from the source. That gives ${n} source edges, plus ${pipes.length} pipes.`, { why: `A well is treated as an edge from the source to a house, so the wells and pipes can be compared with one rule. That makes ${n} well edges plus ${pipes.length} pipe edges.` })
   sorted = order.map(index => ({ ...raw[index], id: index }))
   sorted.sort((x, y) => x.cost - y.cost || x.id - y.id)
   states = sorted.map(() => 'pending')
-  snap('sort', JS.sort, PY.sort, `Sorted ${sorted.length} candidate edges by cost. Ties keep their listed order.`)
-  snap('sort', JS.groups, PY.groups, 'Every house and the source starts in its own group.')
-  snap('sort', JS.total, PY.total, 'The total cost starts at 0.')
+  snap('sort', JS.sort, PY.sort, `Sorted ${sorted.length} candidate edges by cost. Ties keep their listed order.`, { why: `Checking the cheapest edges first gives the lowest total. The ${sorted.length} candidate edges are now in cost order.` })
+  snap('sort', JS.groups, PY.groups, 'Every house and the source starts in its own group.', { why: 'Each house starts alone in its own group, so no edge has been kept yet.' })
+  snap('sort', JS.total, PY.total, 'The total cost starts at 0.', { why: 'The total cost starts at 0 and grows only when an edge is kept.' })
 
   for (let k = 0; k < sorted.length; k++) {
     const edge = sorted[k]
     current = k
     const label = edge.kind === 'well' ? `well at house ${edge.v}` : `pipe ${edge.u}-${edge.v}`
-    snap('union', JS.consider, PY.consider, `Consider the ${label} with cost ${edge.cost}.`)
+    snap('union', JS.consider, PY.consider, `Consider the ${label} with cost ${edge.cost}.`, { why: `The loop continues with edge ${k + 1} of ${sorted.length}, the ${label} costing ${edge.cost}. Its two ends are checked next.` })
     const ru = find(edge.u)
     const rv = find(edge.v)
+    const compare = { left: { label: 'Group of one end', value: ru }, right: { label: 'Group of other end', value: rv }, op: ru !== rv ? '!=' : '==', verdict: ru !== rv ? 'Different groups, so the edge joins them.' : 'Same group, so the edge would make a cycle.' }
     if (ru !== rv) {
       parent[ru] = rv
       total += edge.cost
       states[k] = 'taken'
-      snap('union', JS.decide, PY.take, `The two groups differ, so take ${label}. Total ${total}.`)
+      snap('union', JS.decide, PY.take, `The two groups differ, so take ${label}. Total ${total}.`, { compare, why: `The two ends are in groups ${ru} and ${rv}, which differ. Keeping the ${label} connects them for ${edge.cost}, so the total becomes ${total}.` })
     } else {
       states[k] = 'skipped'
-      snap('union', JS.decide, PY.decide, `Both ends are already connected, so skip ${label}.`)
+      snap('union', JS.decide, PY.decide, `Both ends are already connected, so skip ${label}.`, { compare, why: `Both ends are already in group ${ru}. Keeping the ${label} would add a cycle, so it is skipped.` })
     }
   }
   current = -1
-  snap('done', JS.done, PY.done, `Every house is supplied. The total cost is ${total}.`, { total })
+  snap('done', JS.done, PY.done, `Every house is supplied. The total cost is ${total}.`, { total, why: `The loop stops here because all ${sorted.length} candidate edges have been considered. Every house is now connected to the source for a total of ${total}.` })
   return { input: { wells, pipes }, result: total, frames }
 }

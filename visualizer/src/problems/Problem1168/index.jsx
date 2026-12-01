@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { code, python, phases, parseInput, buildTrace } from './algorithm'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/optimize-water-distribution-in-a-village/description/',
   complexity: 'O(E log E) time and O(n) space for n houses and E candidate edges (n wells plus the pipes). The visualization caps n at 20 houses and 40 pipes.',
   question: "Supply water to all houses by building wells or laying pipes, and minimise the total cost.",
+  intuition: "We take the cheapest edge that still connects a new group and repeat until every house is connected to the source.",
   approaches: [
     { name: "Kruskal with a virtual source", intuition: "Treat a well as an edge to a virtual source, sort the candidate edges by cost, and join components with union-find.", time: "O(E log E)", space: "O(n)" },
     { name: "Prim from the source", intuition: "Grow the tree from the virtual source by always taking the cheapest edge to a new house.", time: "O(n^2)", space: "O(n)" },
@@ -32,7 +33,7 @@ const STATE_LABEL = { pending: 'waiting', taken: 'kept', skipped: 'skipped' }
 
 export default function OptimizeWaterDistributionVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => {
         const snap = step.snapshot
