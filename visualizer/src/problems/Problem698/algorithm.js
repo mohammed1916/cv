@@ -14,14 +14,14 @@ export function buildTrace({ nums, k }) {
   const sorted = [...nums].sort((a, b) => b - a)
   const tree = [{ id: 0, parentId: null, depth: 0, decision: null, choice: 'start', subtitle: 'no numbers placed', status: 'waiting' }]
   const returnedIds = []
-  const frames = [{ phase: 'start', index: null, sums: Array(k).fill(0), target: null, bucket: null, activeLine: L('const total = '), pythonLine: P('total = sum('), message: 'Split the numbers into k buckets with equal sums.', nodeId: 0, treeCount: tree.length, returnedIds: [] }]
+  const frames = [{ phase: 'start', index: null, sums: Array(k).fill(0), target: null, bucket: null, activeLine: L('const total = '), pythonLine: P('total = sum('), why: `Total ${total} must divide into ${k} buckets with the same sum. Placing the largest numbers first makes dead ends show up early.`, message: 'Split the numbers into k buckets with equal sums.', nodeId: 0, treeCount: tree.length, returnedIds: [] }]
   if (total % k !== 0) {
-    frames.push({ phase: 'done', index: null, sums: Array(k).fill(0), target: null, bucket: null, result: false, activeLine: L('if (total % k'), pythonLine: P('if total % k'), message: `Total ${total} does not split into ${k} equal parts.`, nodeId: 0, treeCount: tree.length, returnedIds: [] })
+    frames.push({ phase: 'done', index: null, sums: Array(k).fill(0), target: null, bucket: null, result: false, activeLine: L('if (total % k'), pythonLine: P('if total % k'), why: `The loop stops before any search because ${total} mod ${k} is ${total % k}, not 0, so equal buckets are impossible.`, compare: { left: { label: 'Total mod k', value: total % k }, right: { label: 'Needed', value: 0 }, op: '!=', verdict: 'Not equal, so return false.' }, message: `Total ${total} does not split into ${k} equal parts.`, nodeId: 0, treeCount: tree.length, returnedIds: [] })
     return { input: { nums, k }, result: false, frames, tree }
   }
   const target = total / k
   if (sorted[0] > target) {
-    frames.push({ phase: 'done', index: null, sums: Array(k).fill(0), target, bucket: null, result: false, activeLine: L('if (sorted[0] > target)'), pythonLine: P('if ordered[0] > target'), message: `${sorted[0]} is larger than the target ${target}.`, nodeId: 0, treeCount: tree.length, returnedIds: [] })
+    frames.push({ phase: 'done', index: null, sums: Array(k).fill(0), target, bucket: null, result: false, activeLine: L('if (sorted[0] > target)'), pythonLine: P('if ordered[0] > target'), why: `The largest number ${sorted[0]} is bigger than the target ${target}, so it can never fit in one bucket. The search stops here.`, compare: { left: { label: 'Largest number', value: sorted[0] }, right: { label: 'Target', value: target }, op: '>', verdict: 'It cannot fit, so return false.' }, message: `${sorted[0]} is larger than the target ${target}.`, nodeId: 0, treeCount: tree.length, returnedIds: [] })
     return { input: { nums, k }, result: false, frames, tree }
   }
   const sums = Array(k).fill(0)
@@ -41,17 +41,17 @@ export function buildTrace({ nums, k }) {
       sums[b] += sorted[i]
       const nodeId = tree.length
       tree.push({ id: nodeId, parentId, depth: i + 1, decision: 'chosen', choice: `${sorted[i]} → bucket ${b + 1}`, subtitle: `buckets ${sums.join(', ')}`, status: 'waiting' })
-      frames.push({ phase: 'place', index: i, sums: [...sums], target, bucket: b, activeLine: L('sums[b] += sorted[i]'), pythonLine: P('sums[b] += ordered[i]'), message: `Put ${sorted[i]} into bucket ${b + 1}: sum ${sums[b]} of ${target}.`, nodeId, treeCount: tree.length, returnedIds: [...returnedIds] })
+      frames.push({ phase: 'place', index: i, sums: [...sums], target, bucket: b, activeLine: L('sums[b] += sorted[i]'), pythonLine: P('sums[b] += ordered[i]'), why: `${sorted[i]} goes into bucket ${b + 1}, which had room. Its sum is now ${sums[b]} against the target ${target}, so the search moves on to the next number.`, compare: { left: { label: 'Bucket sum', value: sums[b] }, right: { label: 'Target', value: target }, op: sums[b] === target ? '=' : '<', verdict: sums[b] === target ? 'The bucket is full.' : 'There is still room.' }, message: `Put ${sorted[i]} into bucket ${b + 1}: sum ${sums[b]} of ${target}.`, nodeId, treeCount: tree.length, returnedIds: [...returnedIds] })
       if (place(i + 1, nodeId)) return true
       sums[b] -= sorted[i]
       tree[nodeId].status = 'returned'
       returnedIds.push(nodeId)
-      frames.push({ phase: 'undo', index: i, sums: [...sums], target, bucket: b, activeLine: L('sums[b] -= sorted[i]'), pythonLine: P('sums[b] -= ordered[i]'), message: `Bucket ${b + 1} cannot finish with ${sorted[i]}: take it back out.`, nodeId, treeCount: tree.length, returnedIds: [...returnedIds] })
+      frames.push({ phase: 'undo', index: i, sums: [...sums], target, bucket: b, activeLine: L('sums[b] -= sorted[i]'), pythonLine: P('sums[b] -= ordered[i]'), why: `Backtrack: the placements below ${sorted[i]} led to a dead end, so ${sorted[i]} comes back out of bucket ${b + 1} and the next bucket is tried.`, message: `Bucket ${b + 1} cannot finish with ${sorted[i]}: take it back out.`, nodeId, treeCount: tree.length, returnedIds: [...returnedIds] })
     }
     return false
   }
   const result = place(0, 0)
-  frames.push({ phase: 'done', index: null, sums: [...sums], target, bucket: null, result, activeLine: L('return place(0)'), pythonLine: P('return place(0)'), message: result ? 'Every bucket reached the target.' : 'No assignment reaches the target in every bucket.', nodeId: null, treeCount: tree.length, returnedIds: [...returnedIds] })
+  frames.push({ phase: 'done', index: null, sums: [...sums], target, bucket: null, result, activeLine: L('return place(0)'), pythonLine: P('return place(0)'), why: result ? 'The loop stops here because every number is placed and every bucket holds the target sum.' : 'The search stops here because every placement has been backtracked: no assignment fills every bucket.', message: result ? 'Every bucket reached the target.' : 'No assignment reaches the target in every bucket.', nodeId: null, treeCount: tree.length, returnedIds: [...returnedIds] })
   return { input: { nums, k }, result, frames, tree }
 }
 

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
@@ -14,6 +14,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Numbers and k (JSON object)',
   url: 'https://leetcode.com/problems/partition-to-k-equal-sum-subsets/',
   complexity: 'Exponential in the worst case (about k^n placements), pruned by sorting and skipping equal buckets; practical for the 16-number limit here.',
+  intuition: "We do this step and repeat it, placing the next largest number and backtracking on a dead end, until every number is placed or every choice fails.",
   question: "Decide whether an array can be split into k subsets with equal sums.",
   approaches: [
     { name: "Backtracking with bucket filling", intuition: "Fill buckets with the largest numbers first, backtracking when a placement cannot complete the split.", time: "O(k 2^n)", space: "O(n)" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function PartitionKSubsets() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Numbers in descending order" length={[...run.input.nums].sort((a, b) => b - a).length} active={step.index ?? -1}
       valueAt={i => [...run.input.nums].sort((a, b) => b - a)[i]} roleAt={i => (i === step.index ? 'placing' : '')} />
     <RecordStateTable label={`Buckets (target ${step.target ?? '…'})`} columns={['bucket', 'sum']}
