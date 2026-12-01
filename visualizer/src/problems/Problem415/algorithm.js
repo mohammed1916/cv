@@ -66,27 +66,30 @@ export function buildTrace(parsed) {
   let digit = null
   const push = (fields) => frames.push({ i, j, carry, written, a, b, total, digit, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `Add "${num1}" and "${num2}" from the right.` })
+  push({ phase: 'init', activeLine: 2, why: `We add one column at a time from the right and repeat until both numbers and the carry are used up. Addition starts at the ones column, so the pointers start at i=${i} and j=${j}.`, message: `Add "${num1}" and "${num2}" from the right.` })
 
   while (i >= 0 || j >= 0 || carry > 0) {
-    push({ phase: 'check', activeLine: 3, message: `Column pointers i=${i}, j=${j}, carry=${carry}: keep going.` })
+    push({ phase: 'check', activeLine: 3, why: `A column still needs work while a digit remains in either number or a carry is waiting. Here i=${i}, j=${j}, carry=${carry}.`, message: `Column pointers i=${i}, j=${j}, carry=${carry}: keep going.` })
     a = i >= 0 ? Number(num1[i]) : 0
-    push({ phase: 'read', activeLine: 4, message: i >= 0 ? `num1[${i}] = ${a}.` : 'num1 is exhausted, so its digit is 0.' })
+    push({ phase: 'read', activeLine: 4, why: i >= 0 ? `Read the digit of num1 at position ${i}. Columns past the start of num1 count as 0.` : 'num1 has no digits left, so the column uses 0 for it.', message: i >= 0 ? `num1[${i}] = ${a}.` : 'num1 is exhausted, so its digit is 0.' })
     b = j >= 0 ? Number(num2[j]) : 0
-    push({ phase: 'read', activeLine: 5, message: j >= 0 ? `num2[${j}] = ${b}.` : 'num2 is exhausted, so its digit is 0.' })
+    push({ phase: 'read', activeLine: 5, why: j >= 0 ? `Read the digit of num2 at position ${j} in the same column.` : 'num2 has no digits left, so the column uses 0 for it.', message: j >= 0 ? `num2[${j}] = ${b}.` : 'num2 is exhausted, so its digit is 0.' })
     total = a + b + carry
-    push({ phase: 'add', activeLine: 6, message: `${a} + ${b} + carry ${carry} = ${total}.` })
+    push({ phase: 'add', activeLine: 6, why: `Add the two digits and the incoming carry: ${a} + ${b} + ${carry} = ${total}.`, message: `${a} + ${b} + carry ${carry} = ${total}.` })
     digit = String(total % 10)
     written = digit + written
-    push({ phase: 'write', activeLine: 7, message: `Write ${digit}. The answer so far is "${written}".` })
+    push({ phase: 'write', activeLine: 7, why: `The ones digit of ${total} is ${digit}, which is the digit this column keeps. It goes to the left of the answer.`, message: `Write ${digit}. The answer so far is "${written}".` })
     carry = Math.floor(total / 10)
-    push({ phase: 'carry', activeLine: 8, message: `New carry ${carry}.` })
-    push({ phase: 'advance', activeLine: 9, message: 'Move both pointers one column left.' })
+    push({ phase: 'carry', activeLine: 8,
+      why: `Compare the column sum ${total} with 10. A sum of 10 or more leaves a carry of ${carry} for the next column to the left.`,
+      compare: { left: { label: 'Column sum', value: total }, right: { label: 'Base', value: 10 }, op: total >= 10 ? '>=' : '<', verdict: total >= 10 ? `Carry ${carry} moves left.` : 'No carry this column.' },
+      message: `New carry ${carry}.` })
+    push({ phase: 'advance', activeLine: 9, why: 'Both pointers step one column left, toward the more significant digits.', message: 'Move both pointers one column left.' })
     i--
     j--
   }
 
-  push({ phase: 'done', activeLine: 10, message: `Done. The sum is "${written}".` })
+  push({ phase: 'done', activeLine: 10, why: `The loop stops because both numbers are used up and no carry remains. The written digits form the answer.`, message: `Done. The sum is "${written}".` })
   return { input: parsed, result: written, frames }
 }
 
