@@ -74,7 +74,7 @@ export function parseInput(text) {
 export function buildTrace(input) {
   const { Enrollments } = input
   const frames = []
-  frames.push(frame('load', 'FROM Enrollments', 'def ', 'Read the enrollments.', ['student_id', 'course_id', 'grade'], Enrollments))
+  frames.push(frame('load', 'FROM Enrollments', 'def ', 'Read the enrollments.', ['student_id', 'course_id', 'grade'], Enrollments, { why: `We rank each student's courses and keep the top one, and repeat that step for every student until all students are handled. First the table is read: ${Enrollments.length} rows.` }))
 
   const byStudent = new Map()
   for (const row of Enrollments) {
@@ -86,11 +86,15 @@ export function buildTrace(input) {
     const ranked = [...byStudent.get(student)]
       .sort((a, b) => b.grade - a.grade || a.course_id - b.course_id)
       .map((row, index) => ({ student_id: row.student_id, course_id: row.course_id, grade: row.grade, rn: index + 1 }))
-    frames.push(frame('rank', 'PARTITION BY', 'ranked =', `Rank student ${student}'s courses by grade, then by course id.`, ['student_id', 'course_id', 'grade', 'rn'], ranked))
+    frames.push(frame('rank', 'PARTITION BY', 'ranked =', `Rank student ${student}'s courses by grade, then by course id.`, ['student_id', 'course_id', 'grade', 'rn'], ranked, { why: `Student ${student} has ${ranked.length} course${ranked.length === 1 ? '' : 's'}. Sorting from the highest grade down, with the lower course id breaking ties, puts the best course at rn = 1.` }))
     const best = ranked[0]
     result.push({ student_id: best.student_id, course_id: best.course_id, grade: best.grade })
-    frames.push(frame('pick', 'WHERE rn', 'best =', `Keep course ${best.course_id} for student ${student}.`, ['student_id', 'course_id', 'grade'], result))
+    const second = ranked[1]
+    frames.push(frame('pick', 'WHERE rn', 'best =', `Keep course ${best.course_id} for student ${student}.`, ['student_id', 'course_id', 'grade'], result, {
+      why: `Rank 1 for student ${student} is course ${best.course_id} with grade ${best.grade}. Only rn = 1 passes the filter, so this row joins the result.`,
+      compare: second ? { left: { label: 'Best grade', value: best.grade }, right: { label: 'Runner-up grade', value: second.grade }, op: '>=', verdict: best.grade === second.grade ? 'Equal grades, so the lower course id wins.' : 'The best grade is higher, so it is kept.' } : null,
+    }))
   }
-  frames.push(frame('done', 'ORDER BY student_id', 'return', `Return ${result.length} student rows.`, ['student_id', 'course_id', 'grade'], result))
+  frames.push(frame('done', 'ORDER BY student_id', 'return', `Return ${result.length} student rows.`, ['student_id', 'course_id', 'grade'], result, { why: `The loop stops here because every student has been ranked. The ${result.length} kept rows are returned in student order.` }))
   return { input, result, frames }
 }
