@@ -37,8 +37,8 @@ function lookup(lines, fragment, label) {
 }
 const sqlLine = fragment => lookup(SQL_LINES, fragment, 'SQL')
 const pyLine = fragment => lookup(PY_LINES, fragment, 'Python')
-const frame = (phase, sqlFragment, pyFragment, message, rows) => ({
-  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows),
+const frame = (phase, sqlFragment, pyFragment, message, rows, why = message, compare = null) => ({
+  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), why, compare, message, rows: snap(rows),
 })
 
 export const sql = SQL
@@ -81,14 +81,14 @@ export function buildTrace(input) {
   const view = () => [...totals.values()]
   const frames = []
   for (const p of players) totals.set(p.player_id, { player_id: p.player_id, group_id: p.group_id, points: 0 })
-  frames.push(frame('load', 'FROM Players', 'totals = players.merge', 'Every player starts at zero points.', view()))
+  frames.push(frame('load', 'FROM Players', 'totals = players.merge', 'Every player starts at zero points.', view(), `Idea: total each player's points across both sides of every match, then the top player per group wins, with the smaller id breaking ties. We start with ${players.length} players at 0 points.`))
   for (const m of matches) {
     totals.get(m.first_player).points += m.first_score
     totals.get(m.second_player).points += m.second_score
-    frames.push(frame('score', 'SELECT first_player AS', 'points = pd.concat', `Match ${m.match_id} adds ${m.first_score} and ${m.second_score} points.`, view()))
+    frames.push(frame('score', 'SELECT first_player AS', 'points = pd.concat', `Match ${m.match_id} adds ${m.first_score} and ${m.second_score} points.`, view(), `Match ${m.match_id} is a row with two sides. Player ${m.first_player} gets ${m.first_score} and player ${m.second_player} gets ${m.second_score}, so both totals grow. Each player's total is the sum over every side they played.`, m.first_score !== m.second_score ? { left: { label: `Player ${m.first_player} score`, value: m.first_score }, right: { label: `Player ${m.second_player} score`, value: m.second_score }, op: m.first_score > m.second_score ? '>' : '<', verdict: m.first_score > m.second_score ? `Player ${m.first_player} wins this match.` : `Player ${m.second_player} wins this match.` } : null))
   }
   const ranked = view().sort((a, b) => b.points - a.points || a.player_id - b.player_id)
-  frames.push(frame('rank', 'ROW_NUMBER', 'ranked = totals.sort_values', 'Order players: most points first, smaller id on ties.', ranked))
+  frames.push(frame('rank', 'ROW_NUMBER', 'ranked = totals.sort_values', 'Order players: most points first, smaller id on ties.', ranked, `Within each group the first row after ordering by points (highest first) and then by id (smallest first) is the winner. The top of the list is player ${ranked[0]?.player_id ?? '-'} with ${ranked[0]?.points ?? 0} points.`, ranked.length > 1 ? { left: { label: `Player ${ranked[0].player_id} points`, value: ranked[0].points }, right: { label: `Player ${ranked[1].player_id} points`, value: ranked[1].points }, op: ranked[0].points >= ranked[1].points ? '>=' : '<', verdict: ranked[0].points >= ranked[1].points ? 'Higher or equal points rank first.' : 'Lower points rank later.' } : null))
   const seen = new Set()
   const picked = []
   for (const row of ranked) {
@@ -97,7 +97,7 @@ export function buildTrace(input) {
     picked.push({ group_id: row.group_id, player_id: row.player_id })
   }
   const result = picked.sort((a, b) => a.group_id - b.group_id)
-  frames.push(frame('pick', 'WHERE rnk = 1', 'winners = ranked', `Keep the first player of each group: ${result.length} winners.`, result))
-  frames.push(frame('done', 'ORDER BY group_id', 'return winners', 'Winners listed by group.', result))
+  frames.push(frame('pick', 'WHERE rnk = 1', 'winners = ranked', `Keep the first player of each group: ${result.length} winners.`, result, `Only the first row of each group survives the rnk = 1 filter. That row is the group's winner, so ${result.length} groups give ${result.length} winners.`))
+  frames.push(frame('done', 'ORDER BY group_id', 'return winners', 'Winners listed by group.', result, `The winners are complete, so the output is sorted by group id. Nothing else is left to compare.`))
   return { input, result, frames }
 }
