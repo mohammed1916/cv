@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -10,6 +10,7 @@ const definition = {
   inputLabel: 'Lowercase letters (1 to 50)',
   url: 'https://leetcode.com/problems/count-substrings-with-only-one-distinct-letter/',
   complexity: 'O(n) time and O(1) extra space: one pass keeps the current run length and the running total.',
+  intuition: "We extend or reset the current run at each letter and repeat until the last letter has been counted.",
   question: "Count the substrings made from one repeated letter.",
   approaches: [
     { name: "Run lengths", intuition: "For each run of identical letters of length k, add k(k+1)/2 substrings.", time: "O(n)", space: "O(1)" },
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function CountSubstringsWithOneDistinctLetter() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { s, index, run, total } = step.snapshot
     const left = index === null ? null : index - run + 1
     return <>
