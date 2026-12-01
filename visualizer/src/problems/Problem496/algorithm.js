@@ -43,25 +43,36 @@ export function buildTrace({ nums1, nums2 }) {
   const stack = []
   const resolved = new Map()
   const push = fields => frames.push({
-    value: null, index: null, popped: null, answers: null, answered: null,
+    value: null, index: null, popped: null, answers: null, answered: null, why: '', compare: null,
     ...fields,
     stack: [...stack],
     resolved: [...resolved.entries()],
   })
 
-  push({ phase: 'start', activeLine: 2, message: 'Start with an empty answer map and an empty stack.' })
-  push({ phase: 'start', activeLine: 3, message: 'The stack will hold values still waiting for a larger value, smallest on the bottom.' })
+  push({ phase: 'start', activeLine: 2,
+    why: 'We do this step and repeat it for each value of nums2 until every value has been read, then answer each nums1 value from the map. Start with an empty answer map.',
+    message: 'Start with an empty answer map and an empty stack.' })
+  push({ phase: 'start', activeLine: 3,
+    why: 'The stack holds values that still wait for a larger value to their right. The smallest value sits at the bottom.',
+    message: 'The stack will hold values still waiting for a larger value, smallest on the bottom.' })
 
   nums2.forEach((value, index) => {
-    push({ phase: 'scan', activeLine: 4, value, index, message: `Read ${value} from nums2 at index ${index}.` })
+    push({ phase: 'scan', activeLine: 4, value, index,
+      why: `Read ${value} from nums2 at index ${index}. Before it waits, it may settle values that are waiting on the stack.`,
+      message: `Read ${value} from nums2 at index ${index}.` })
     while (stack.length > 0 && stack[stack.length - 1] < value) {
       const popped = stack.pop()
       resolved.set(popped, value)
       push({ phase: 'pop', activeLine: 6, value, index, popped,
+        why: `The loop keeps popping while the top is smaller than ${value}. ${popped} is smaller, so ${value} is its next greater element.`,
+        compare: { left: { label: 'Top of stack', value: popped }, right: { label: 'Current value', value }, op: '<', verdict: 'Smaller, so pop it and record the answer.' },
         message: `${value} is greater than the waiting value ${popped}, so the next greater element of ${popped} is ${value}.` })
     }
     stack.push(value)
-    push({ phase: 'push', activeLine: 7, value, index, message: `Push ${value}. It waits for a larger value.` })
+    push({ phase: 'push', activeLine: 7, value, index,
+      why: `No waiting value on the stack is smaller than ${value}, so the loop stops and ${value} waits for a larger value to its right.`,
+      compare: stack.length > 1 ? { left: { label: 'Top of stack', value: stack[stack.length - 2] }, right: { label: 'Current value', value }, op: '>', verdict: 'Not smaller, so the loop stops here and the value is pushed.' } : null,
+      message: `Push ${value}. It waits for a larger value.` })
   })
 
   const answers = []
@@ -69,9 +80,14 @@ export function buildTrace({ nums1, nums2 }) {
     const answer = resolved.has(x) ? resolved.get(x) : -1
     answers.push(answer)
     push({ phase: 'answer', activeLine: 8, value: x, answered: [x, answer], answers: [...answers],
+      why: answer === -1
+        ? `${x} never met a larger value to its right in nums2, so it stays unresolved and its answer is -1.`
+        : `${x} was settled when ${answer} arrived to its right, so its answer is ${answer}.`,
       message: `${x} → ${answer === -1 ? '-1 (never resolved)' : answer}.` })
   }
-  push({ phase: 'done', activeLine: 9, answers: [...answers], message: `Done. Answers: [${answers.join(', ')}].` })
+  push({ phase: 'done', activeLine: 9, answers: [...answers],
+    why: `Every nums1 value has its answer, and the search through nums2 is finished. The answers are returned in nums1 order.`,
+    message: `Done. Answers: [${answers.join(', ')}].` })
   return { input: { nums1, nums2 }, result: answers, frames }
 }
 
