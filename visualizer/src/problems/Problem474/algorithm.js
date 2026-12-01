@@ -40,13 +40,18 @@ export function buildTrace({ strs, m, n }) {
   const snapshot = () => dp.map(row => [...row])
   const push = fields => frames.push({ dp: snapshot(), m, n, item: null, text: null, zeros: null, ones: null, i: null, j: null, before: null, candidate: null, after: null, changed: false, activeLine: 2, ...fields })
 
-  push({ phase: 'setup', message: `Budget: at most ${m} zeros and ${n} ones.` })
+  push({ phase: 'setup', why: `We go through the strings one at a time and repeat for each. The idea: dp[i][j] holds the most strings that fit in i zeros and j ones, so the answer is dp[${m}][${n}] at the end.`, compare: null, message: `Budget: at most ${m} zeros and ${n} ones.` })
   strs.forEach((text, item) => {
     const zeros = [...text].filter(char => char === '0').length
     const ones = text.length - zeros
-    push({ phase: 'item', item, text, zeros, ones, activeLine: 5, message: `"${text}" costs ${zeros} zero${zeros === 1 ? '' : 's'} and ${ones} one${ones === 1 ? '' : 's'}.` })
+    push({ phase: 'item', item, text, zeros, ones, activeLine: 5,
+      why: `"${text}" is string ${item + 1} of ${strs.length}. It costs ${zeros} zero${zeros === 1 ? '' : 's'} and ${ones} one${ones === 1 ? '' : 's'}, which is what it takes from the budget if chosen.`,
+      compare: null, message: `"${text}" costs ${zeros} zero${zeros === 1 ? '' : 's'} and ${ones} one${ones === 1 ? '' : 's'}.` })
     if (zeros > m || ones > n) {
-      push({ phase: 'skip', item, text, zeros, ones, activeLine: 6, message: `"${text}" does not fit the whole budget, so the table keeps its values.` })
+      push({ phase: 'skip', item, text, zeros, ones, activeLine: 6,
+        why: `The loop stops for this string here because it needs ${zeros} zeros and ${ones} ones, which is more than the budget ${m} and ${n}. It can never be chosen, so the table is left alone.`,
+        compare: { left: { label: 'Zeros needed', value: zeros }, right: { label: 'Zero budget', value: m }, op: zeros > m ? '>' : '<=', verdict: zeros > m ? 'Too many zeros for the budget.' : 'Zeros fit; the ones decide.' },
+        message: `"${text}" does not fit the whole budget, so the table keeps its values.` })
       return
     }
     for (let i = m; i >= zeros; i--) {
@@ -55,12 +60,16 @@ export function buildTrace({ strs, m, n }) {
         const candidate = dp[i - zeros][j - ones] + 1
         dp[i][j] = Math.max(before, candidate)
         push({ phase: 'cell', item, text, zeros, ones, i, j, before, candidate, after: dp[i][j], changed: candidate > before, activeLine: 8,
+          why: `Cell (${i}, ${j}) can either keep its old count ${before}, or take "${text}" on top of the best for the leftover budget (${i - zeros}, ${j - ones}), which gives ${candidate}. The larger one is kept.`,
+          compare: { left: { label: 'Taking it', value: candidate }, right: { label: 'Keeping', value: before }, op: candidate > before ? '>' : '<=', verdict: candidate > before ? 'Taking it is better, so the cell grows.' : 'Keeping the old count is at least as good.' },
           message: `dp[${i}][${j}]: max(${before}, dp[${i - zeros}][${j - ones}] + 1 = ${candidate}) = ${dp[i][j]}.` })
       }
     }
   })
   const result = dp[m][n]
-  push({ phase: 'done', i: m, j: n, activeLine: 9, message: `Done: dp[${m}][${n}] = ${result} strings fit.` })
+  push({ phase: 'done', i: m, j: n, activeLine: 9,
+    why: `The loop stops here because every string has been considered. The full budget cell dp[${m}][${n}] holds ${result}, which is the answer.`,
+    compare: null, message: `Done: dp[${m}][${n}] = ${result} strings fit.` })
   return { input: { strs, m, n }, result, frames }
 }
 
