@@ -46,43 +46,65 @@ export function buildTrace({ maxNumbers, operations }) {
   const frames = []
   const snap = fields => frames.push({ ...fields, inUse: [...inUse], released: [...released], nextFresh, maxNumbers })
 
-  snap({ phase: 'init', op: null, opIndex: -1, number: null, output: null, activeLine: 2, message: `Create ${maxNumbers} numbers, all free.` })
+  snap({ phase: 'init', op: null, opIndex: -1, number: null, output: null, activeLine: 2, message: `Create ${maxNumbers} numbers, all free.`,
+    why: `Every number from 0 to ${maxNumbers - 1} starts free, so no flags are set, the released stack is empty and nextFresh is 0.` })
+
+  // Compare a requested number with the valid range [0, maxNumbers).
+  const rangeCompare = number => {
+    const inRange = number >= 0 && number < maxNumbers
+    return { left: { label: 'number', value: number }, right: { label: 'maxNumbers', value: maxNumbers }, op: inRange ? '<' : '>=', verdict: inRange ? 'In range, so the number can be checked against its flag.' : 'Out of range, so it is never a valid number here.' }
+  }
 
   operations.forEach((op, opIndex) => {
     if (op.type === 'get') {
-      snap({ phase: 'check', op, opIndex, number: null, output: null, activeLine: 4, message: 'get(): choose a free number.' })
+      snap({ phase: 'check', op, opIndex, number: null, output: null, activeLine: 4, message: 'get(): choose a free number.',
+        why: 'get must hand out a free number. Released numbers are reused first, so the directory keeps its numbers in a small range.' })
       let number
       if (released.length > 0) {
         number = released.pop()
-        snap({ phase: 'reuse', op, opIndex, number, output: null, activeLine: 4, message: `Released stack is not empty: reuse ${number}.` })
+        snap({ phase: 'reuse', op, opIndex, number, output: null, activeLine: 4, message: `Released stack is not empty: reuse ${number}.`,
+          why: `The released stack holds numbers that were handed back. Popping the top gives ${number}, the most recently released, which is free.` })
       } else if (nextFresh < maxNumbers) {
         number = nextFresh++
-        snap({ phase: 'fresh', op, opIndex, number, output: null, activeLine: 5, message: `No released numbers: hand out fresh number ${number}.` })
+        snap({ phase: 'fresh', op, opIndex, number, output: null, activeLine: 5, message: `No released numbers: hand out fresh number ${number}.`,
+          why: `Nothing has been released, so the next never-used number is taken. ${number} is below maxNumbers = ${maxNumbers}, so it is in range.`,
+          compare: { left: { label: 'nextFresh', value: number }, right: { label: 'maxNumbers', value: maxNumbers }, op: '<', verdict: 'Still a real number, so it can be handed out.' } })
       } else {
         outputs.push(-1)
-        snap({ phase: 'exhausted', op, opIndex, number: null, output: -1, activeLine: 6, message: 'Every number is in use: get returns -1.' })
+        snap({ phase: 'exhausted', op, opIndex, number: null, output: -1, activeLine: 6, message: 'Every number is in use: get returns -1.',
+          compare: { left: { label: 'nextFresh', value: nextFresh }, right: { label: 'maxNumbers', value: maxNumbers }, op: '>=', verdict: 'No fresh number and nothing released, so get returns -1.' },
+          why: `The loop stops here with -1 because nothing is released and nextFresh = ${nextFresh} has reached maxNumbers = ${maxNumbers}. Every number is in use.` })
         return
       }
       inUse[number] = true
       outputs.push(number)
-      snap({ phase: 'fresh', op, opIndex, number, output: number, activeLine: 7, message: `Mark ${number} in use and return it.` })
+      snap({ phase: 'fresh', op, opIndex, number, output: number, activeLine: 7, message: `Mark ${number} in use and return it.`,
+        why: `Setting the flag for ${number} stops it from being handed out again until it is released.` })
     } else if (op.type === 'check') {
       const available = op.number >= 0 && op.number < maxNumbers && !inUse[op.number]
       outputs.push(available)
-      snap({ phase: 'check', op, opIndex, number: op.number, output: available, activeLine: 9, message: `check(${op.number}): ${available ? 'available' : 'in use'}.` })
+      snap({ phase: 'check', op, opIndex, number: op.number, output: available, activeLine: 9, message: `check(${op.number}): ${available ? 'available' : 'in use'}.`,
+        compare: rangeCompare(op.number),
+        why: `check only reads the flag for ${op.number}. It is available when the number is in range and its flag is not set. Here the flag is ${inUse[op.number] ? 'set' : 'clear'}.` })
     } else {
       outputs.push(null)
       if (op.number >= 0 && op.number < maxNumbers && inUse[op.number]) {
         inUse[op.number] = false
         released.push(op.number)
-        snap({ phase: 'release', op, opIndex, number: op.number, output: null, activeLine: 12, message: `release(${op.number}): free it and push it on the released stack.` })
+        snap({ phase: 'release', op, opIndex, number: op.number, output: null, activeLine: 12, message: `release(${op.number}): free it and push it on the released stack.`,
+          compare: rangeCompare(op.number),
+          why: `${op.number} is in use, so it can be released. Clearing its flag and pushing it on the stack lets the next get reuse it.` })
       } else {
-        snap({ phase: 'release', op, opIndex, number: op.number, output: null, activeLine: 11, message: `release(${op.number}): already free, nothing changes.` })
+        snap({ phase: 'release', op, opIndex, number: op.number, output: null, activeLine: 11, message: `release(${op.number}): already free, nothing changes.`,
+          compare: rangeCompare(op.number),
+          why: `${op.number} is already free, so the release condition is false. Nothing is pushed, which keeps the released stack free of duplicates.` })
       }
     }
   })
 
-  snap({ phase: 'done', op: null, opIndex: operations.length, number: null, output: null, activeLine: 1, message: 'All operations applied.' })
+  // Every operation has been read, so the forEach loop stops and the outputs are final.
+  snap({ phase: 'done', op: null, opIndex: operations.length, number: null, output: null, activeLine: 1, message: 'All operations applied.',
+    why: `The loop stops because all ${operations.length} operations have been applied. The collected outputs are the answer.` })
   return { input: { maxNumbers, operations }, result: outputs, frames }
 }
 
