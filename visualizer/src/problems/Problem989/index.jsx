@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -9,6 +9,7 @@ const definition = {
   url: 'https://leetcode.com/problems/add-to-array-form-of-integer/',
   complexity: 'O(max(n, log k)) time: one step per digit position. The result has one extra digit at most.',
   question: "Add an integer k to a number given as an array of digits and return the digits of the sum.",
+  intuition: "We add one digit position at a time from the right and repeat until the digits and carry run out.",
   approaches: [
     { name: "Digit addition from the right", intuition: "Add digits from the least significant end, carrying the excess to the next position.", time: "O(max(n, log k))", space: "O(max(n, log k))" },
   ],
@@ -30,7 +31,7 @@ const cellStyle = active => ({
 })
 
 export default function Problem989() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { num } = run.input
     const kDigits = String(run.input.k).split('')
     // Right-align both numbers so each column is one position of the addition.

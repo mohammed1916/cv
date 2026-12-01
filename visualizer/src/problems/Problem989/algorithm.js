@@ -58,12 +58,15 @@ export function buildTrace({ num, k }) {
     digits.push(total % 10)
     const nextCarry = Math.floor(total / 10)
     frames.push({ phase: 'add', activeLine: L('const total = carry'), pythonLine: PY('total = carry'), cursor: i, fromNum, fromK, carryIn: carry, total, carryOut: nextCarry,
+      compare: { left: { label: 'Sum here', value: total }, right: { label: 'One digit holds', value: 9 }, op: total > 9 ? '>' : '<=', verdict: total > 9 ? `Too big for one digit: write ${total % 10} and carry ${nextCarry}.` : `It fits in one digit, so write ${total} and carry nothing.` },
+      why: `Position ${digits.length} from the right. We add ${i >= 0 ? `${fromNum} from num` : 'nothing from num, since num has run out'}, ${fromK} from k, and the carry ${carry} from the position before, for ${total}. ${total > 9 ? 'That is more than one digit, so only the last digit is written and the rest is carried.' : 'That fits in one digit, so it is written and nothing is carried.'}`,
       digits: [...digits].reverse(), message: `Position ${digits.length} from the right: ${fromNum} + ${fromK} + carry ${carry} = ${total}. Write ${total % 10}${nextCarry ? `, carry ${nextCarry}` : ''}.` })
     carry = nextCarry
     remaining = Math.floor(remaining / 10)
     i--
   }
   const result = digits.reverse()
-  frames.push({ phase: 'done', activeLine: L('return digits.reverse()'), pythonLine: PY('return digits[::-1]'), cursor: -1, fromNum: null, fromK: null, carryIn: 0, total: null, carryOut: 0, digits: result, message: `The sum is ${result.join('')}.` })
+  frames.push({ phase: 'done', activeLine: L('return digits.reverse()'), pythonLine: PY('return digits[::-1]'), cursor: -1, compare: null,
+    why: `The loop stops here because num has no digits left, k has been used up, and no carry is left. The digits, read from the left, are ${result.join(' ')}.`, fromNum: null, fromK: null, carryIn: 0, total: null, carryOut: 0, digits: result, message: `The sum is ${result.join('')}.` })
   return { input: { num, k }, result, frames }
 }
