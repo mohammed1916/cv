@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,7 +25,7 @@ const definition = {
   ],
 }
 export default function ValidTicTacToeState() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     {[0, 1, 2].map(r => <IndexedSequence key={r} label={`Row ${r}`} length={3} indexOffset={r * 3} valueAt={c => step.cells[r * 3 + c] === ' ' ? '·' : step.cells[r * 3 + c]} roleAt={c => step.line && step.line.includes(r * 3 + c) ? 'win' : ''} />)}
     <output aria-label="Counts">X: {step.x}, O: {step.o}{step.phase === 'done' ? `. Valid: ${run.result}` : ''}</output>
   </>} renderReasoning={({ step }) => <>
