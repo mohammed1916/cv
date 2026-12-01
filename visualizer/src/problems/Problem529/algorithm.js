@@ -63,43 +63,43 @@ export function buildTrace({ board: start, click }) {
     board: copyBoard(board), click, cell: null, mines: null, queue: queue.map(cell => [...cell]), activeLine: 1, ...fields,
   })
 
-  push({ phase: 'init', activeLine: 1, message: `Click (${r0}, ${c0}) on a ${board.length} by ${board[0].length} board.` })
+  push({ phase: 'init', activeLine: 1, why: `The clicked cell (${r0}, ${c0}) decides the whole reveal. First we check whether it is a mine, because a mine ends the game at once.`, message: `Click (${r0}, ${c0}) on a ${board.length} by ${board[0].length} board.` })
 
   if (board[r0][c0] === 'M') {
     board[r0][c0] = 'X'
-    push({ phase: 'mine_hit', cell: [r0, c0], activeLine: 2, message: 'A mine was clicked: the cell becomes X and the game ends.' })
-    push({ phase: 'done', activeLine: 10, message: 'Done. The mine is marked X.' })
+    push({ phase: 'mine_hit', cell: [r0, c0], activeLine: 2, why: `The clicked cell is M, a mine. The rule is to mark it X and stop, so no other cell is revealed.`, message: 'A mine was clicked: the cell becomes X and the game ends.' })
+    push({ phase: 'done', activeLine: 10, why: `The game stops here because the clicked cell was a mine. The board has only this X.`, message: 'Done. The mine is marked X.' })
     return { input: { board: start, click }, result: copyBoard(board), frames }
   }
 
   board[r0][c0] = 'B'
   queue.push([r0, c0])
-  push({ phase: 'start_bfs', cell: [r0, c0], activeLine: 3, message: `Reveal (${r0}, ${c0}) and queue it.` })
+  push({ phase: 'start_bfs', cell: [r0, c0], activeLine: 3, why: `The clicked cell is empty, so it is revealed as B. It goes in the queue, the list of cells still to check.`, message: `Reveal (${r0}, ${c0}) and queue it.` })
 
   while (queue.length > 0) {
     const [row, col] = queue.shift()
-    push({ phase: 'process_cell', cell: [row, col], activeLine: 4, message: `Take (${row}, ${col}) from the front of the queue.` })
+    push({ phase: 'process_cell', cell: [row, col], activeLine: 4, why: `The loop runs while the queue has cells. (${row}, ${col}) is at the front, so it is checked next.`, message: `Take (${row}, ${col}) from the front of the queue.` })
 
     const mines = neighbours(board, row, col).filter(([nr, nc]) => board[nr][nc] === 'M').length
-    push({ phase: 'count_mines', cell: [row, col], mines, activeLine: 5, message: `(${row}, ${col}) has ${mines} adjacent mine${mines === 1 ? '' : 's'}.` })
+    push({ phase: 'count_mines', cell: [row, col], mines, activeLine: 5, compare: { left: { label: 'Adjacent mines', value: mines }, right: { label: 'Threshold', value: 0 }, op: mines > 0 ? '>' : '=', verdict: mines > 0 ? 'It shows a number and does not spread.' : 'No mines are touching it, so it spreads.' }, why: `Counting the eight neighbours of (${row}, ${col}) finds ${mines} mine${mines === 1 ? '' : 's'}. That number decides whether the cell spreads.`, message: `(${row}, ${col}) has ${mines} adjacent mine${mines === 1 ? '' : 's'}.` })
 
     if (mines > 0) {
       board[row][col] = String(mines)
-      push({ phase: 'number_cell', cell: [row, col], mines, activeLine: 6, message: `Show ${mines} at (${row}, ${col}); it does not spread.` })
+      push({ phase: 'number_cell', cell: [row, col], mines, activeLine: 6, why: `Because ${mines} is more than zero, (${row}, ${col}) shows the digit and does not add its neighbours to the queue.`, message: `Show ${mines} at (${row}, ${col}); it does not spread.` })
       continue
     }
 
     board[row][col] = 'B'
-    push({ phase: 'blank_cell', cell: [row, col], mines: 0, activeLine: 8, message: `(${row}, ${col}) is blank: it becomes B and spreads.` })
+    push({ phase: 'blank_cell', cell: [row, col], mines: 0, activeLine: 8, why: `There are no adjacent mines, so (${row}, ${col}) is a blank cell. It must spread to its unrevealed empty neighbours.`, message: `(${row}, ${col}) is blank: it becomes B and spreads.` })
     for (const [nr, nc] of neighbours(board, row, col)) {
       if (board[nr][nc] !== 'E') continue
       board[nr][nc] = 'B'
       queue.push([nr, nc])
-      push({ phase: 'add_to_queue', cell: [nr, nc], activeLine: 9, message: `Reveal and queue neighbour (${nr}, ${nc}).` })
+      push({ phase: 'add_to_queue', cell: [nr, nc], activeLine: 9, why: `Neighbour (${nr}, ${nc}) is still E, so it is unrevealed. It becomes B and joins the back of the queue to be checked later.`, message: `Reveal and queue neighbour (${nr}, ${nc}).` })
     }
   }
 
-  push({ phase: 'done', activeLine: 10, message: 'Done. The queue is empty and the board is revealed.' })
+  push({ phase: 'done', activeLine: 10, why: `The loop stops here because the queue is empty. Every blank cell that can be reached has been checked, so the reveal is complete.`, message: 'Done. The queue is empty and the board is revealed.' })
   return { input: { board: start, click }, result: copyBoard(board), frames }
 }
 
