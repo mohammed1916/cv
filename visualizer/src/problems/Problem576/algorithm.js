@@ -57,7 +57,7 @@ export function buildTrace(input) {
   let lastMemo = null
 
   const push = fields => frames.push({
-    r: null, c: null, moves: null, dir: null, next: null, total: null, value: null, memoHit: false,
+    r: null, c: null, moves: null, dir: null, next: null, total: null, value: null, memoHit: false, why: null, compare: null,
     memoSize: memo.size, lastMemo, stack: stack.map(call => ({ ...call })), ...fields,
   })
 
@@ -66,11 +66,17 @@ export function buildTrace(input) {
     try {
       if (r < 0 || r >= m || c < 0 || c >= n) {
         push({ phase: 'bounds', activeLine: 4, r, c, moves, value: 1,
+          why: `The ball is at (${r}, ${c}), which is outside the ${m}×${n} grid. This move sequence has ended with an exit, so the call counts 1 and stops here without trying more moves.`,
+          compare: r < 0 || r >= m
+            ? { left: { label: 'Row', value: r }, right: { label: 'Grid rows', value: m }, op: r < 0 ? '<' : '>=', verdict: 'Row is outside 0 to m-1, so this is an exit.' }
+            : { left: { label: 'Column', value: c }, right: { label: 'Grid columns', value: n }, op: c < 0 ? '<' : '>=', verdict: 'Column is outside 0 to n-1, so this is an exit.' },
           message: `(${r}, ${c}) is outside the ${m}×${n} grid, so this sequence counts 1.` })
         return 1
       }
       if (moves === 0) {
         push({ phase: 'move_check', activeLine: 5, r, c, moves, value: 0,
+          why: `No moves are left at (${r}, ${c}) and the ball is still inside, so no exit can be reached. This branch backtracks with a count of 0.`,
+          compare: { left: { label: 'Moves left', value: moves }, right: { label: 'Needed to exit', value: 1 }, op: '<', verdict: 'Not enough moves to leave the grid, so the count is 0.' },
           message: `No moves left at (${r}, ${c}) and still inside, so this branch counts 0.` })
         return 0
       }
@@ -78,26 +84,33 @@ export function buildTrace(input) {
       if (memo.has(key)) {
         const value = memo.get(key)
         push({ phase: 'memo_hit', activeLine: 6, r, c, moves, value, memoHit: true,
+          why: `We already solved (${r}, ${c}) with ${moves} moves left. Its stored count ${value} is reused, so the branch backtracks without repeating work.`,
           message: `Memo hit for (${r}, ${c}, ${moves}): reuse ${value}.` })
         return value
       }
       let total = 0
       push({ phase: 'explore', activeLine: 7, r, c, moves, total,
+        why: `This state (${r}, ${c}) with ${moves} moves is new. Its total starts at 0, and each of the four directions will add the exits it reaches.`,
         message: `Start the total for (${r}, ${c}, ${moves}) at 0.` })
       for (const dir of DIRECTIONS) {
         const nr = r + dir.dr
         const nc = c + dir.dc
         push({ phase: 'explore', activeLine: 9, r, c, moves, dir: dir.name, next: [nr, nc], total,
+          why: `Try ${dir.name}: the ball moves to (${nr}, ${nc}), which leaves ${moves - 1} moves. The recursion continues from that cell before the total is updated.`,
           message: `Try ${dir.name}: move to (${nr}, ${nc}) with ${moves - 1} moves left.` })
         const part = explore(nr, nc, moves - 1)
         total += part
         push({ phase: 'accumulate', activeLine: 9, r, c, moves, dir: dir.name, next: [nr, nc], total, value: part,
+          why: `The ${dir.name} branch returned ${part}, so the total for (${r}, ${c}, ${moves}) grows by ${part} to ${total}.`,
+          compare: { left: { label: 'Running total', value: total }, right: { label: 'Branch count', value: part }, op: '=', verdict: `Added ${part} from the ${dir.name} branch.` },
           message: `${dir.name} contributes ${part}. Running total ${total}.` })
       }
       const value = total % MOD
       memo.set(key, value)
       lastMemo = { r, c, moves, value }
       push({ phase: 'memoize', activeLine: 10, r, c, moves, total, value,
+        why: `All four directions have been added, so the total for (${r}, ${c}, ${moves}) is ${total}. Taking it modulo 1000000007 gives ${value}, which is stored and returned to the caller.`,
+        compare: { left: { label: 'Total', value: total }, right: { label: 'Modulus', value: MOD }, op: total >= MOD ? '>=' : '<', verdict: total >= MOD ? 'Too large, so it is reduced modulo 1000000007.' : 'Already below the modulus, so the value is stored as is.' },
         message: `Store (${r}, ${c}, ${moves}) = ${value} (modulo 1000000007).` })
       return value
     } finally {
@@ -106,9 +119,11 @@ export function buildTrace(input) {
   }
 
   push({ phase: 'init', activeLine: 2, r: startRow, c: startColumn, moves: maxMove,
+    why: `We count every move sequence of at most ${maxMove} steps that leaves the ${m}×${n} grid, starting from (${startRow}, ${startColumn}). Each state is solved once and then reused, so the recursion stops at exits or when the moves run out.`,
     message: `Start at (${startRow}, ${startColumn}) with ${maxMove} moves in a ${m}×${n} grid.` })
   const result = explore(startRow, startColumn, maxMove)
   push({ phase: 'result', activeLine: 12, r: startRow, c: startColumn, moves: maxMove, value: result,
+    why: `The loop stops here because the recursion from the start has returned. The count of sequences that leave the grid is ${result}, reduced modulo 1000000007.`,
     message: `Result: ${result} move sequences leave the grid.` })
   return { input, result, frames }
 }
