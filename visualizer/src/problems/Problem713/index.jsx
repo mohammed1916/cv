@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'nums and k (JSON object)',
   url: 'https://leetcode.com/problems/subarray-product-less-than-k/',
   complexity: 'O(n) time: l and r each move forward at most n times. O(1) extra space.',
+  intuition: 'We do this step and repeat it, moving the right end forward and dropping from the left while the product is too large, until the array ends.',
   question: "Count contiguous slices whose product is less than k.",
   approaches: [
     { name: "Sliding window", intuition: "Grow the right end, and shrink from the left while the product is at least k.", time: "O(n)", space: "O(1)" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function SubarrayProductLessThanK() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums (window from l to r)" length={run.input.nums.length} active={step.r}
       valueAt={i => run.input.nums[i]}
       roleAt={i => (i === step.l && i <= step.r ? 'l' : i === step.r ? 'r' : i > step.l && i < step.r ? 'window' : '')} />
