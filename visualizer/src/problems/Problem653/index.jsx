@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/two-sum-iv-input-is-a-bst/',
   complexity: 'O(n) time and O(n) space for the in-order list; O(h) stack space for the walk.',
   question: "Decide whether two different nodes of a binary search tree sum to a target.",
+  intuition: "We read the BST in sorted order and move two pointers inward, repeating until the pointers meet or a pair sums to the target.",
   approaches: [
     { name: "In-order with two pointers", intuition: "Flatten the tree in sorted order and move two pointers inward.", time: "O(n)", space: "O(n)" },
     { name: "Hash set during traversal", intuition: "Store seen values and check each complement.", time: "O(n)", space: "O(n)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function TwoSumBst() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Sorted values from the in-order walk" length={step.sorted.length} active={-1}
       valueAt={i => step.sorted[i]}
       roleAt={i => (i === step.l && i === step.r ? 'l = r' : i === step.l ? 'l' : i === step.r ? 'r' : '')} />
