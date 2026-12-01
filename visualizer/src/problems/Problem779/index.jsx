@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,7 +26,7 @@ const definition = {
   ],
 }
 export default function KthSymbolInGrammar() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Row number of each ancestor (child to root)" length={run.chain.length} active={step.depth} valueAt={i => run.chain[i].row} />
     <IndexedSequence label="Position within that row" length={run.chain.length} active={step.depth} valueAt={i => run.chain[i].pos} roleAt={i => (run.chain[i].pos % 2 ? 'odd' : 'even')} />
     <IndexedSequence label="Symbol (resolved bottom-up)" length={run.chain.length} active={step.depth} valueAt={i => (step.values[i] === null ? '?' : step.values[i])} />
