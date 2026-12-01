@@ -40,17 +40,25 @@ export function buildTrace({ points, k }) {
   const ranked = points.map((point, index) => ({ point, d: point[0] * point[0] + point[1] * point[1], index }))
   ranked.forEach((item, index) => {
     frames.push({ phase: 'measure', activeLine: L('const ranked = points.map'), pythonLine: PY('ranked = [(x * x'), current: index, order: null, chosen: [], k,
+      why: `Point [${item.point}] gets the squared distance ${item.point[0]}² + ${item.point[1]}² = ${item.d}. Squaring skips the square root and keeps the same order, so comparing these numbers is enough.`, compare: null,
       message: `Point [${item.point}] has squared distance ${item.d}.` })
   })
   const sorted = [...ranked].sort((p, q) => p.d - q.d)
   frames.push({ phase: 'sort', activeLine: L('ranked.sort'), pythonLine: PY('ranked.sort'), current: null, order: sorted.map(item => item.index), chosen: [], k,
+    why: `Sorting puts the nearest point first, so the first k entries in this order are the k nearest. Every point has been measured, so the order is final.`, compare: null,
     message: `Sorted by distance: ${sorted.map(item => `[${item.point}] (${item.d})`).join(', ')}.` })
   const chosen = []
   for (let i = 0; i < k; i++) {
     chosen.push(sorted[i].index)
     frames.push({ phase: 'take', activeLine: L('return ranked.slice'), pythonLine: PY('return [point'), current: sorted[i].index, order: sorted.map(item => item.index), chosen: [...chosen], k,
+      why: `We repeat this step and take the next point from the sorted list. [${sorted[i].point}] is rank ${i + 1} with squared distance ${sorted[i].d}, which is within the first ${k}, so it is kept.`,
+      compare: { left: { label: 'Rank', value: i + 1 }, right: { label: 'k', value: k }, op: '<=', verdict: 'Within k, so the point is kept.' },
       message: `Take [${sorted[i].point}] as number ${i + 1} of ${k}.` })
   }
+  const last = sorted[k - 1]
+  frames.push({ phase: 'take', activeLine: L('return ranked.slice'), pythonLine: PY('return [point'), current: null, order: sorted.map(item => item.index), chosen: sorted.slice(0, k).map(item => item.index), k,
+    why: `The loop stops here because ${k} points have been taken. The farthest kept point, [${last.point}] with squared distance ${last.d}, sets the dashed circle.`, compare: null,
+    message: `Stop after ${k} points.` })
   const result = sorted.slice(0, k).map(item => item.point)
   return { input: { points, k }, result, frames, radius: sorted[k - 1].d }
 }

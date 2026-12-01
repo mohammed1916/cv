@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -9,6 +9,7 @@ const definition = {
   url: 'https://leetcode.com/problems/k-closest-points-to-origin/',
   complexity: 'O(n log n) to sort the distances. A selection method could reach O(n) on average.',
   question: "Return the k points nearest to the origin.",
+  intuition: "We measure each point's squared distance, sort the points by it, and repeat taking the next nearest point until we have k of them.",
   approaches: [
     { name: "Sort by squared distance", intuition: "Compare squared distances to avoid square roots, sort, and keep the first k.", time: "O(n log n)", space: "O(n)" },
     { name: "Quickselect", intuition: "Partition by distance until the k nearest are on the left.", time: "O(n) average", space: "O(1) extra" },
@@ -25,7 +26,7 @@ const definition = {
 }
 
 export default function Problem973() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { points } = run.input
     const extent = Math.max(4, ...points.flat().map(Math.abs)) + 1
     const ring = Math.sqrt(run.radius)
