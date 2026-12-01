@@ -56,30 +56,34 @@ export function buildTrace(text) {
   const { queries, words } = parseInput(text)
   const frames = []
   const wordScores = []
-  const snap = (phase, activeLine, pythonLine, message, extra = {}) => frames.push({
-    phase, activeLine, pythonLine, message,
-    snapshot: { wordIndex: -1, queryIndex: -1, wordScores: [...wordScores], target: null, counted: [], answers: [], ...extra },
-  })
+  const snap = (phase, activeLine, pythonLine, message, extra = {}) => {
+    const { why = '', compare = null, ...fields } = extra
+    frames.push({
+      phase, activeLine, pythonLine, message, why, compare,
+      snapshot: { wordIndex: -1, queryIndex: -1, wordScores: [...wordScores], target: null, counted: [], answers: [], ...fields },
+    })
+  }
 
-  snap('setup', L('function countGreater'), P('def count_greater'), `There are ${words.length} words and ${queries.length} queries. Each score counts the smallest letter.`)
-  snap('measure', L('const wordScores'), P('word_scores, answers'), 'Measure every word before answering any query.')
+  snap('setup', L('function countGreater'), P('def count_greater'), `There are ${words.length} words and ${queries.length} queries. Each score counts the smallest letter.`, { why: `We do this step and repeat it until every query has its count. There are ${words.length} words and ${queries.length} queries, and each score counts the smallest letter.` })
+  snap('measure', L('const wordScores'), P('word_scores, answers'), 'Measure every word before answering any query.', { why: 'Each query is compared with every word score, so the word scores are measured once up front.' })
   for (let i = 0; i < words.length; i++) {
     wordScores.push(letterScore(words[i]))
-    snap('measure', L('const wordScores'), P('word_scores, answers'), `${words[i]}: the smallest letter appears ${wordScores[i]} time(s), so its score is ${wordScores[i]}.`, { wordIndex: i })
+    snap('measure', L('const wordScores'), P('word_scores, answers'), `${words[i]}: the smallest letter appears ${wordScores[i]} time(s), so its score is ${wordScores[i]}.`, { wordIndex: i, why: `The smallest letter of ${words[i]} is ${[...words[i]].sort()[0]}, and it appears ${wordScores[i]} time(s). That makes the score ${wordScores[i]}.` })
   }
 
   const answers = []
   for (let q = 0; q < queries.length; q++) {
     const target = letterScore(queries[q])
-    snap('query', L('const target'), P('target = score(q)'), `${queries[q]} has score ${target}. Words must score strictly higher to count.`, { queryIndex: q, target })
+    snap('query', L('const target'), P('target = score(q)'), `${queries[q]} has score ${target}. Words must score strictly higher to count.`, { queryIndex: q, target, why: `Query ${queries[q]} has smallest letter ${[...queries[q]].sort()[0]}, which appears ${target} time(s). Its target is ${target}, and only words scoring above it count.` })
     const counted = []
     wordScores.forEach((score, i) => { if (score > target) counted.push(i) })
     answers.push(counted.length)
     snap('query', L('answers.push'), P('answers.append'), `${counted.length} word(s) score higher than ${target} for ${queries[q]}.`, {
       queryIndex: q, target, counted: [...counted], answers: [...answers],
+      why: `Each word score is compared with the target ${target}. ${counted.length} word(s) score strictly higher, so the answer for ${queries[q]} is ${counted.length}.`,
     })
   }
 
-  snap('done', L('return answers'), P('return answers'), `The answers are ${answers.join(', ')}.`, { answers: [...answers] })
+  snap('done', L('return answers'), P('return answers'), `The answers are ${answers.join(', ')}.`, { answers: [...answers], why: `The outer loop stops here because all ${queries.length} queries have been answered. The answers are returned in query order.` })
   return { input: { queries, words }, result: answers, frames }
 }

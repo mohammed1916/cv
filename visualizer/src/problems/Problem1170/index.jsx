@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, pythonLineMap, phases, parseInput, buildTrace } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/compare-strings-by-frequency-of-the-smallest-character/description/',
   complexity: 'O(L (Q + W)) time for Q queries, W words and string length L, plus the space for the word scores. The visualization caps each list at 20 strings.',
   question: "Compare each query string with each word using the frequency of the smallest letter, and count the words with a larger value.",
+  intuition: "We measure every word, then measure each query and repeat until every query has its count of larger words.",
   approaches: [
     { name: "Precomputed scores and sorting", intuition: "Compute each string's smallest-letter frequency once, sort the word scores, and binary search for each query.", time: "O(L (Q + W) + (Q + W) log W)", space: "O(W)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 
 export default function CompareStringsByFrequencyVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => {
         const snap = step.snapshot
