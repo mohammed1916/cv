@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import OperationLog from '../../components/shared/OperationLog'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -32,7 +32,7 @@ const definition = {
 }
 
 export default function CompleteBinaryTreeInserter() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     step.candidates.forEach(i => { roles[i] = 'visited' })
     if (step.node >= 0) roles[step.node] = 'active'
