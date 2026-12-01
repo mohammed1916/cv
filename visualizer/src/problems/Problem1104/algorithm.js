@@ -32,7 +32,9 @@ const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
 export function buildTrace({ label }) {
   let row = 0
   while (2 ** (row + 1) <= label) row += 1
-  const frames = [{ phase: 'start', pythonLine: P('row = 0'), activeLine: L('let row = 0'), row, path: [label], message: `Label ${label} sits in row ${row} of the tree.` }]
+  const frames = [{ phase: 'start', pythonLine: P('row = 0'), activeLine: L('let row = 0'), row, path: [label], message: `Label ${label} sits in row ${row} of the tree.`,
+    why: `We do this step and repeat it until we reach the root. Each step moves the label up one row, so first we find the row that holds ${label}: rows double in size, and row ${row} is where ${label} fits.`,
+    compare: { left: { label: 'Next row capacity', value: 2 ** (row + 1) }, right: { label: 'Label', value: label }, op: '>', verdict: 'The label is smaller than the first label of the next row, so its row is found.' } }]
   let current = label
   const up = [label]
   while (row > 0) {
@@ -42,9 +44,15 @@ export function buildTrace({ label }) {
     row -= 1
     current = row % 2 === 1 ? 2 ** row + 2 ** (row + 1) - 1 - parentHeap : parentHeap
     up.push(current)
-    frames.push({ phase: 'climb', pythonLine: P('path.insert(0'), activeLine: L('path.unshift(current)'), row, path: up.slice().reverse(), message: `The parent of the previous label is ${current}, in row ${row}.` })
+    const previous = up[up.length - 2]
+    frames.push({ phase: 'climb', pythonLine: P('path.insert(0'), activeLine: L('path.unshift(current)'), row, path: up.slice().reverse(), message: `The parent of the previous label is ${current}, in row ${row}.`,
+      why: `Label ${previous} has heap position ${heap} once odd rows are flipped back. Halving gives ${parentHeap}, so its parent is at position ${parentHeap} in row ${row}, which is label ${current}.`,
+      compare: { left: { label: 'Row', value: row }, right: { label: 'Root row', value: 0 }, op: row > 0 ? '>' : '=', verdict: row > 0 ? 'Still below the root, so climb again.' : 'The root row is reached.' } })
   }
   const result = up.reverse()
-  frames.push({ phase: 'done', pythonLine: P('return path'), activeLine: L('return path'), row: 0, path: result, message: `The path from the root is ${result.join(' to ')}.` })
+  frames.push({ phase: 'done', pythonLine: P('while row > 0'), activeLine: L('while (row > 0)'), row: 0, path: result, message: 'Row 0 reached, so the loop stops.',
+    why: 'The loop stops here because the row is 0, the root row. No parent exists above it, so the climb is complete.',
+    compare: { left: { label: 'Row', value: 0 }, right: { label: 'Root row', value: 0 }, op: '=', verdict: 'The while condition row > 0 is now false, so the loop exits.' } })
+  frames.push({ phase: 'done', pythonLine: P('return path'), activeLine: L('return path'), row: 0, path: result, message: `The path from the root is ${result.join(' to ')}.`, why: `Reversing the collected labels gives the path from the root down to ${label}: ${result.join(' to ')}.` })
   return { input: { label }, result, frames }
 }
