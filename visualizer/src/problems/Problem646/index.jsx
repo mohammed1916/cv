@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IntervalView from '../../components/shared/IntervalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/maximum-length-of-pair-chain/',
   complexity: 'O(n log n) time for the sort and O(n) extra space for the sorted copy.',
   question: "Find the longest chain of pairs where each pair starts after the previous pair ends.",
+  intuition: 'We do this step and repeat it until every pair has been checked.',
   approaches: [
     { name: "Greedy by end value", intuition: "Sort pairs by second value and take every pair that starts after the last taken end.", time: "O(n log n)", space: "O(1)" },
     { name: "Longest-chain DP", intuition: "Compute the best chain ending at each pair.", time: "O(n^2)", space: "O(n)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function PairChain() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const intervals = step.sorted.map((pair, i) => ({
       start: pair[0], end: pair[1], group: 'pairs', label: `[${pair[0]}, ${pair[1]}]`,
       role: i === step.index ? (step.take ? 'merged' : 'current') : step.kept.includes(i) ? 'kept' : i < step.index ? 'rejected' : 'pending',
