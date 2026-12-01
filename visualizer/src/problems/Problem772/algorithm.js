@@ -12,7 +12,7 @@ export function buildTrace(expr) {
   const tokens = tokenize(expr)
   let pos = 0
   let depth = 0
-  const frames = [{ phase: 'start', activeLine: L('tokens = numbers'), pythonLine: 4, a: null, op: null, b: null, value: null, pos: 0, depth: 0, tokens, message: 'Read the expression left to right. * and / are applied before + and -.' }]
+  const frames = [{ phase: 'start', activeLine: L('tokens = numbers'), pythonLine: 4, a: null, op: null, b: null, value: null, pos: 0, depth: 0, tokens, why: 'We read tokens left to right and repeat: combine pending values with each operator until the expression ends. The term level runs before the expression level, so * and / bind tighter than + and -. Nothing has been combined yet.', message: 'Read the expression left to right. * and / are applied before + and -.' }]
   const apply = (a, op, b) => {
     let value, activeLine, pythonLine
     if (op === '+') { value = a + b; activeLine = L('if op is + then'); pythonLine = 14 }
@@ -24,7 +24,8 @@ export function buildTrace(expr) {
       activeLine = L('otherwise value = value divided')
       pythonLine = 28
     }
-    frames.push({ phase: 'apply', activeLine, pythonLine, a, op, b, value, pos, depth, tokens, message: `${a} ${op} ${b} = ${value}.` })
+    const lowLevel = op === '+' || op === '-'
+    frames.push({ phase: 'apply', activeLine, pythonLine, a, op, b, value, pos, depth, tokens, why: lowLevel ? `The expression level sees ${op}, the lowest precedence, so ${a} and ${b} are both finished terms. Depth ${depth}.` : `The term level sees ${op}, which binds tighter than + and -, so ${a} and ${b} combine before any addition here. Depth ${depth}.${op === '/' ? ` Division truncates toward zero, giving ${value}.` : ''}`, message: `${a} ${op} ${b} = ${value}.` })
     return value
   }
   const expression = () => {
@@ -59,7 +60,7 @@ export function buildTrace(expr) {
   }
   const result = expression()
   if (pos !== tokens.length) throw new Error('Unexpected token.')
-  frames.push({ phase: 'done', activeLine: L('return expression()'), pythonLine: 39, a: null, op: null, b: null, value: result, pos, depth: 0, tokens, message: `The expression evaluates to ${result}.` })
+  frames.push({ phase: 'done', activeLine: L('return expression()'), pythonLine: 39, a: null, op: null, b: null, value: result, pos, depth: 0, tokens, why: `The loop stops here because every token has been read, so the top-level expression returns ${result}.`, message: `The expression evaluates to ${result}.` })
   return { input: expr, result, frames }
 }
 

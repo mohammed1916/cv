@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -12,6 +12,7 @@ const definition = {
   url: 'https://leetcode.com/problems/basic-calculator-iii/',
   complexity: 'O(n) time and recursion depth proportional to nesting. The visualization caps input at 40 characters.',
   question: "Evaluate an expression with plus, minus, multiply, divide and parentheses.",
+  intuition: 'We read tokens left to right and repeat: apply pending operators by precedence, until the expression ends.',
   approaches: [
     { name: "Recursive descent", intuition: "Parse terms and factors recursively so multiplication and division bind tighter; division truncates.", time: "O(n)", space: "O(n)" },
   ],
@@ -23,7 +24,7 @@ const definition = {
 
 // Tokens as cells: read tokens are shaded, the token at the read position is outlined.
 export default function BasicCalculatorIII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const tokens = step.tokens || run.input.match(/\d+|[-+*/()]/g) || []
     const pos = step.pos ?? 0
     return <>
