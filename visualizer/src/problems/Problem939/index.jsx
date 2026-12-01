@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import SvgViewport from '../../components/shared/SvgViewport'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -44,7 +44,7 @@ function Scatter({ points, step }) {
 }
 
 export default function MinimumAreaRectangle() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <Scatter points={run.input} step={step} />
     <IndexedSequence label="Points" length={run.input.length} active={step.i} valueAt={i => `(${run.input[i].join(',')})`} roleAt={i => i === step.j ? 'left' : ''} />
     <output aria-label="Best area">Best area so far: {step.best ?? 'none'}</output>
