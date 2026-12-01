@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   inputLabel: 'heights, volume and k (JSON)',
   url: 'https://leetcode.com/problems/pour-water/',
   complexity: 'O(volume * n) time with this scan. The visualization caps input at 30 heights and 50 units.',
+  intuition: "We drop one unit at a time and repeat, letting each unit flow to the lowest reachable cell until all units are placed.",
   question: "Pour units of water onto a terrain so each drop flows to the lowest reachable spot, preferring the left.",
   approaches: [
     { name: "Simulate each unit", intuition: "Drop each unit and let it flow to the lowest reachable position, preferring the left.", time: "O(volume * n)", space: "O(n)" },
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function PourWater() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Ground height (k marked by the run's drop index)" length={step.heights.length} active={step.index ?? run.input.k}
       valueAt={i => step.heights[i]} roleAt={i => (i === run.input.k ? 'read' : '')} />
     <output aria-label="Drop">{step.drop ? `Unit ${step.drop} of ${run.input.volume}` : 'Before the first unit'}</output>

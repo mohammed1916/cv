@@ -23,13 +23,22 @@ export function landing(heights, k) {
 
 export function buildTrace(spec) {
   const heights = [...spec.heights]
-  const frames = [{ phase: 'start', activeLine: L('heights = [...heights]'), pythonLine: 2, heights: [...heights], index: null, side: null, drop: 0, message: `Drop ${spec.volume} unit(s) of water at index ${spec.k}.` }]
+  const frames = [{ phase: 'start', activeLine: L('heights = [...heights]'), pythonLine: 2, heights: [...heights], index: null, side: null, drop: 0, message: `Drop ${spec.volume} unit(s) of water at index ${spec.k}.`, why: `We drop one unit at a time and repeat until all ${spec.volume} units have settled. Each unit flows to the lowest reachable cell, starting from index ${spec.k} at height ${heights[spec.k]}.` }]
   for (let drop = 1; drop <= spec.volume; drop++) {
+    const dropPre = heights[spec.k]
     const { index, side } = landing(heights, spec.k)
+    const landedPre = heights[index]
     heights[index] += 1
-    frames.push({ phase: 'drop', activeLine: L('add one unit of water'), pythonLine: 16, heights: [...heights], index, side, drop, message: `Unit ${drop} settles at index ${index} (${side}).` })
+    const op = landedPre < dropPre ? '<' : landedPre === dropPre ? '=' : '>'
+    const why = side === 'left'
+      ? `The left scan from index ${spec.k} stops at the first cell where the ground rises, and the lowest cell it passed is index ${index} at height ${landedPre}. The unit flows left there.`
+      : side === 'right'
+        ? `Nothing to the left is lower than the drop cell, so the right scan runs. The lowest cell it reached is index ${index} at height ${landedPre}, and the unit flows right there.`
+        : `Neither side has a lower reachable cell, so the unit stays at index ${spec.k} at height ${landedPre}.`
+    frames.push({ phase: 'drop', activeLine: L('add one unit of water'), pythonLine: 16, heights: [...heights], index, side, drop, message: `Unit ${drop} settles at index ${index} (${side}).`, why,
+      compare: { left: { label: 'Landing height', value: landedPre }, right: { label: 'Drop height', value: dropPre }, op, verdict: side === 'here' ? 'The unit settles where it fell.' : `The unit flows to index ${index}.` } })
   }
-  frames.push({ phase: 'done', activeLine: L('return heights'), pythonLine: 17, heights: [...heights], index: null, side: null, drop: spec.volume, message: 'All water has settled.' })
+  frames.push({ phase: 'done', activeLine: L('return heights'), pythonLine: 17, heights: [...heights], index: null, side: null, drop: spec.volume, message: 'All water has settled.', why: `The loop stops here because all ${spec.volume} units have been placed, so the drop counter reached ${spec.volume}. The heights now show where the water settled.` })
   return { input: spec, result: heights, frames }
 }
 
