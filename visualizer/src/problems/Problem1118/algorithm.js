@@ -36,19 +36,23 @@ export function buildTrace(input) {
   const { year, month } = input
   const frames = []
   // Each frame names its JavaScript line and its Python line (code is listed in order).
-  const frame = (phase, jsLine, pyLine, message, snapshot) => frames.push({ phase, activeLine: jsLine, pythonLine: pyLine, message, snapshot })
+  const frame = (phase, jsLine, pyLine, message, snapshot, why, compare = null) => frames.push({ phase, activeLine: jsLine, pythonLine: pyLine, message, snapshot, why, compare })
   const base = { year, month, days: null, leapChecks: null }
 
-  frame('start', 1, 1, `Read year ${year} and month ${month}. Only February depends on the year.`, base)
+  frame('start', 1, 1, `Read year ${year} and month ${month}. Only February depends on the year.`, base,
+    `We check the month once and return its length. Only February needs the year, so the other months return at once. Here we read year ${year} and month ${month}.`)
 
   if ([4, 6, 9, 11].includes(month)) {
-    frame('inspect', 2, 2, `Month ${month} is one of the 30-day months.`, base)
-    frame('done', 3, 3, `Return 30 days for month ${month}.`, { ...base, days: 30 })
+    frame('inspect', 2, 2, `Month ${month} is one of the 30-day months.`, base,
+      `Month ${month} appears in the list of 30-day months 4, 6, 9 and 11, so its length is fixed at 30 and the year does not matter.`)
+    frame('done', 3, 3, `Return 30 days for month ${month}.`, { ...base, days: 30 },
+      `The function stops here because the month is in the 30-day list. It returns 30 without checking the year.`)
     return { input, result: 30, frames }
   }
 
   if (month === 2) {
-    frame('inspect', 5, 4, 'February needs the leap rule, so the year matters.', base)
+    frame('inspect', 5, 4, 'February needs the leap rule, so the year matters.', base,
+      `Month 2 is February, whose length depends on whether ${year} is a leap year. The next frames test the year.`)
     const div4 = year % 4 === 0
     const div100 = year % 100 === 0
     const div400 = year % 400 === 0
@@ -61,14 +65,19 @@ export function buildTrace(input) {
           ? `${year} is a century year divisible by 400, so it is a leap year.`
           : `${year} is a century year not divisible by 400, so it is not a leap year.`
     const checks = { div4, div100, div400, leap }
-    frame('leap', 6, 5, note, { ...base, leapChecks: checks })
+    frame('leap', 6, 5, note, { ...base, leapChecks: checks },
+      `The leap rule checks ${year} % 4, then the century exception. Here ${year} % 4 is ${year % 4}, so the divisible-by-4 test ${div4 ? "passes" : "fails"}.`,
+      { left: { label: `${year} % 4`, value: year % 4 }, right: { label: "Needed", value: 0 }, op: div4 ? "==" : "!=", verdict: div4 ? "Divisible by 4, so the year may be a leap year." : "Not divisible by 4, so there is no leap day." })
     const days = leap ? 29 : 28
-    frame('done', 7, 6, `February of ${year} has ${days} days.`, { ...base, leapChecks: checks, days })
+    frame('done', 7, 6, `February of ${year} has ${days} days.`, { ...base, leapChecks: checks, days },
+      `The function stops here because the leap rule has decided the year. February has ${days} days.`)
     return { input, result: days, frames }
   }
 
-  frame('inspect', 2, 2, `Month ${month} is not in the 30-day list, so it has a fixed length.`, base)
-  frame('done', 9, 7, `Return 31 days for month ${month}.`, { ...base, days: 31 })
+  frame('inspect', 2, 2, `Month ${month} is not in the 30-day list, so it has a fixed length.`, base,
+    `Month ${month} is not in the 30-day list and is not February, so it is a 31-day month and the year does not matter.`)
+  frame('done', 9, 7, `Return 31 days for month ${month}.`, { ...base, days: 31 },
+    `The function stops here because month ${month} has a fixed 31-day length. It returns 31.`)
   return { input, result: 31, frames }
 }
 

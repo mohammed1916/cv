@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { phases, parseInput, buildTrace, code, python, inputLabel, complexity, examples } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
@@ -18,7 +18,7 @@ const definition = {
 }
 
 export default function DaysInMonth() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ step }) => {
       const s = step.snapshot
       const checks = s.leapChecks
