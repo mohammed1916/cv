@@ -49,27 +49,35 @@ export function buildTrace({ tasks, n }) {
     ...fields,
   })
 
-  push({ phase: 'init', index: -1, activeLine: 2, message: `Start with ${tasks.length} tasks and cooldown n = ${n}.` })
+  push({ phase: 'init', index: -1, activeLine: 2, message: `Start with ${tasks.length} tasks and cooldown n = ${n}.`,
+    why: `The idea: the most frequent letter forces the gaps, so first we need every letter's count. We have ${tasks.length} tasks to count.` })
 
   tasks.forEach((task, index) => {
     freq[task] = (freq[task] ?? 0) + 1
     current = task
-    push({ phase: 'counting', index, activeLine: 2, message: `Count "${task}": frequency ${freq[task]}.` })
+    push({ phase: 'counting', index, activeLine: 2, message: `Count "${task}": frequency ${freq[task]}.`,
+      why: `Task ${index + 1} of ${tasks.length} is "${task}", so its count rises to ${freq[task]}.` })
   })
   current = null
 
   maxFreq = Math.max(...Object.values(freq))
-  push({ phase: 'max-freq', index: -1, activeLine: 3, message: `Largest frequency is ${maxFreq}.` })
+  push({ phase: 'max-freq', index: -1, activeLine: 3, message: `Largest frequency is ${maxFreq}.`,
+    why: `Counting finished. The largest count, ${maxFreq}, decides how many full cooldown blocks we need.` })
 
   maxLetters = Object.keys(freq).filter(k => freq[k] === maxFreq).sort()
   maxCount = maxLetters.length
-  push({ phase: 'max-count', index: -1, activeLine: 4, message: `${maxCount} task${maxCount === 1 ? '' : 's'} reach frequency ${maxFreq}: ${maxLetters.join(', ')}.` })
+  push({ phase: 'max-count', index: -1, activeLine: 4, message: `${maxCount} task${maxCount === 1 ? '' : 's'} reach frequency ${maxFreq}: ${maxLetters.join(', ')}.`,
+    why: `Each letter whose count equals ${maxFreq} needs its own slot in the final row. ${maxCount} letter${maxCount === 1 ? ' reaches' : 's reach'} that count.` })
 
   const slots = (maxFreq - 1) * (n + 1) + maxCount
-  push({ phase: 'formula', index: -1, activeLine: 5, slots, message: `Skeleton: (${maxFreq} − 1) × (${n} + 1) + ${maxCount} = ${slots} slots.` })
+  push({ phase: 'formula', index: -1, activeLine: 5, slots, message: `Skeleton: (${maxFreq} − 1) × (${n} + 1) + ${maxCount} = ${slots} slots.`,
+    why: `Between the first ${maxFreq - 1} copies of the top letter we reserve ${n + 1} slots per block (the cooldown plus one), then add the ${maxCount} final slot${maxCount === 1 ? '' : 's'}.` })
 
   const result = Math.max(tasks.length, slots)
-  push({ phase: 'done', index: -1, activeLine: 6, slots, result, message: `Answer: max(${tasks.length}, ${slots}) = ${result}.` })
+  push({ phase: 'done', index: -1, activeLine: 6, slots, result, message: `Answer: max(${tasks.length}, ${slots}) = ${result}.`,
+    compare: { left: { label: 'tasks', value: tasks.length }, right: { label: 'skeleton', value: slots }, op: tasks.length >= slots ? '>=' : '<',
+      verdict: tasks.length >= slots ? 'The tasks already fill the skeleton, so no idle time is needed.' : 'The skeleton is larger, so idle slots are needed.' },
+    why: `The loop has no more tasks to count, so it stops here. The answer is the larger of the two lengths: ${result}.` })
   return { input: { tasks: [...tasks], n }, result, frames }
 }
 
