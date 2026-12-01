@@ -53,40 +53,43 @@ export function buildTrace(nums) {
     ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 2, message: `Array of length ${n}. Try each start index; the direction is the sign of its value.` })
+  snap({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it until a start index finds a same-direction cycle or every start has been tried. Here the array length is read, and each start index will be tried in turn.', message: `Array of length ${n}. Try each start index; the direction is the sign of its value.` })
 
   for (let s = 0; s < n; s++) {
     start = s
     forward = nums[s] > 0
     slow = s
     fast = s
-    snap({ phase: 'start', activeLine: 5, message: `Start ${s}: direction ${forward ? 'forward' : 'backward'}. Slow and fast both begin at ${s}.` })
+    snap({ phase: 'start', activeLine: 5, why: `Start ${s} fixes the direction from nums[${s}] = ${nums[s]}, so the walk may only keep ${forward ? 'forward' : 'backward'} steps. Slow and fast both begin here.`, message: `Start ${s}: direction ${forward ? 'forward' : 'backward'}. Slow and fast both begin at ${s}.` })
 
     for (;;) {
       if (!canStep(slow, forward)) {
-        snap({ phase: 'blocked', activeLine: 7, message: `From slow=${slow} the step to ${next(slow)} changes direction or is a self-loop. Stop this start.` })
+        snap({ phase: 'blocked', activeLine: 7, why: `The loop stops for this start because the next index from slow=${slow} would change direction or land on itself. A cycle cannot pass through this index.`, message: `From slow=${slow} the step to ${next(slow)} changes direction or is a self-loop. Stop this start.` })
         break
       }
       slow = next(slow)
-      snap({ phase: 'move', activeLine: 8, message: `Slow moves one step to ${slow}.` })
+      snap({ phase: 'move', activeLine: 8, why: `Slow takes one valid step. The landing index keeps the direction and is not a self-loop, so the step is allowed. Slow is now ${slow}.`, message: `Slow moves one step to ${slow}.` })
 
       if (!canStep(fast, forward)) {
-        snap({ phase: 'blocked', activeLine: 9, message: `From fast=${fast} the next step is not allowed. Stop this start.` })
+        snap({ phase: 'blocked', activeLine: 9, why: `The loop stops for this start because fast=${fast} has no valid next step in this direction. No cycle can be built from this start.`, message: `From fast=${fast} the next step is not allowed. Stop this start.` })
         break
       }
       fast = next(fast)
-      snap({ phase: 'move', activeLine: 10, message: `Fast moves one step to ${fast}.` })
+      snap({ phase: 'move', activeLine: 10, why: `Fast takes its first valid step to ${fast}. Fast moves two steps for every one of slow, so the gap between them closes.`, message: `Fast moves one step to ${fast}.` })
 
       if (!canStep(fast, forward)) {
-        snap({ phase: 'blocked', activeLine: 11, message: `From fast=${fast} the second step is not allowed. Stop this start.` })
+        snap({ phase: 'blocked', activeLine: 11, why: `The loop stops for this start because fast=${fast} cannot take its second step in this direction.`, message: `From fast=${fast} the second step is not allowed. Stop this start.` })
         break
       }
       fast = next(fast)
-      snap({ phase: 'move', activeLine: 12, message: `Fast moves a second step to ${fast}.` })
+      snap({ phase: 'move', activeLine: 12, why: `Fast takes its second valid step to ${fast}. Both pointers have moved only on allowed steps, so a meeting would prove a cycle.`, message: `Fast moves a second step to ${fast}.` })
 
       if (slow === fast) {
         result = true
-        snap({ phase: 'found', activeLine: 13, found: true, result: true, message: `Slow and fast meet at ${slow}: a cycle of length above one, all in one direction.` })
+        snap({ phase: 'found', activeLine: 13, found: true, result: true,
+        why: `The loop stops here because slow and fast meet at ${slow}. Pointers moving at different speeds can only meet on a cycle, so a same-direction cycle exists and the function returns true.`,
+        compare: { left: { label: 'slow', value: slow }, right: { label: 'fast', value: fast }, op: '=', verdict: 'They meet, so a cycle exists.' },
+        message: `Slow and fast meet at ${slow}: a cycle of length above one, all in one direction.` })
         return { input: nums, result, frames }
       }
     }
@@ -95,7 +98,7 @@ export function buildTrace(nums) {
   start = null
   slow = null
   fast = null
-  snap({ phase: 'done', activeLine: 14, result: false, message: 'No start index leads to a valid cycle. Result: false.' })
+  snap({ phase: 'done', activeLine: 14, result: false, why: 'The loop stops here because every start index has been tried and none produced a meeting. No same-direction cycle exists, so the result is false.', message: 'No start index leads to a valid cycle. Result: false.' })
   return { input: nums, result, frames }
 }
 
