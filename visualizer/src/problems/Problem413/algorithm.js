@@ -57,32 +57,42 @@ export function buildTrace(nums) {
   const push = fields => frames.push({ i: null, isArith: null, diffs: null, ...fields, dp: [...dp], total })
 
   if (nums.length < 3) {
-    push({ phase: 'init', activeLine: 2, message: `Only ${nums.length} value(s), so there is no triple. Return 0.` })
-    push({ phase: 'done', activeLine: 3, message: 'Done. 0 arithmetic slices.' })
+    push({ phase: 'init', activeLine: 2, why: `Only ${nums.length} value(s) cannot form three consecutive values, so no slice exists and the count stays at zero.`, message: `Only ${nums.length} value(s), so there is no triple. Return 0.` })
+    push({ phase: 'done', activeLine: 3, why: 'The loop never runs, so the function stops here and returns 0.', message: 'Done. 0 arithmetic slices.' })
     return { input: nums, result: 0, frames }
   }
 
-  push({ phase: 'init', activeLine: 4, message: `Start with dp = 0 at all ${nums.length} indices and total = 0.` })
+  push({ phase: 'init', activeLine: 4, why: `We check each consecutive triple and repeat until the last value, adding up the slices that end at each index. A slice needs three values, so every dp entry starts at 0 and the total starts at 0.`, message: `Start with dp = 0 at all ${nums.length} indices and total = 0.` })
 
   for (let i = 2; i < nums.length; i++) {
     const diffs = { prev: nums[i - 1] - nums[i - 2], next: nums[i] - nums[i - 1] }
     const isArith = diffs.prev === diffs.next
     const verdict = isArith ? 'equal' : 'different'
     push({ phase: 'check', i, diffs, isArith, activeLine: 6,
+      why: `Compare the step ${diffs.prev} (nums[${i - 1}] - nums[${i - 2}]) with the step ${diffs.next} (nums[${i}] - nums[${i - 1}]). Equal steps mean the three values form one arithmetic run.`,
+      compare: { left: { label: 'Previous step', value: diffs.prev }, right: { label: 'Current step', value: diffs.next }, op: isArith ? '=' : '≠', verdict: isArith ? 'Equal, so the run continues.' : 'Different, so the run breaks.' },
       message: `i=${i}: steps ${diffs.prev} and ${diffs.next} are ${verdict}.` })
 
     if (isArith) {
       dp[i] = dp[i - 1] + 1
-      push({ phase: 'extend', i, diffs, isArith, activeLine: 7, message: `dp[${i}] = dp[${i - 1}] + 1 = ${dp[i]}.` })
+      push({ phase: 'extend', i, diffs, isArith, activeLine: 7,
+        why: `The run continues, so every slice ending at ${i - 1} also ends at ${i}, and one new shortest slice of length 3 starts here. dp[${i}] = ${dp[i]}.`,
+        message: `dp[${i}] = dp[${i - 1}] + 1 = ${dp[i]}.` })
       total += dp[i]
-      push({ phase: 'extend', i, diffs, isArith, activeLine: 8, message: `total += ${dp[i]} → ${total}.` })
+      push({ phase: 'extend', i, diffs, isArith, activeLine: 8,
+        why: `Each slice that ends at ${i} is counted once, so the total grows by dp[${i}] = ${dp[i]}.`,
+        message: `total += ${dp[i]} → ${total}.` })
     } else {
       dp[i] = 0
-      push({ phase: 'reset', i, diffs, isArith, activeLine: 9, message: `dp[${i}] stays 0, so the run is broken.` })
+      push({ phase: 'reset', i, diffs, isArith, activeLine: 9,
+        why: `The steps differ, so no arithmetic slice can end at ${i}. The run is broken and dp[${i}] restarts at 0.`,
+        message: `dp[${i}] stays 0, so the run is broken.` })
     }
   }
 
-  push({ phase: 'done', activeLine: 10, message: `Done. ${total} arithmetic slices.` })
+  push({ phase: 'done', activeLine: 10,
+    why: `The loop stops after index ${nums.length - 1} because no values remain. The total ${total} is the answer.`,
+    message: `Done. ${total} arithmetic slices.` })
   return { input: nums, result: total, frames }
 }
 
