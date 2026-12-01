@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import TrieStateDiagram from '../../components/shared/TrieStateDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/design-search-autocomplete-system/',
   complexity: 'Each character scans the stored sentences. The visualization caps input at 10 sentences and 40 characters.',
   question: "Suggest the three most frequent sentences that share the typed prefix, and save sentences when a terminator is typed.",
+  intuition: "We do this step and repeat it for each typed character until the text ends, saving the typed sentence each time # appears.",
   approaches: [
     { name: "Trie with hot ranking", intuition: "Store sentences in a trie with counts, and collect the top three under the typed prefix.", time: "O(L) per character typed", space: "O(total chars)" },
   ],
@@ -50,7 +51,7 @@ function buildPrefixTree(sentences, times) {
 }
 
 export default function DesignAutocomplete() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { nodes, byId } = buildPrefixTree(run.input.sentences, run.input.times)
     let active = step.phase === 'save' ? '' : step.typed
     while (active && !byId.has(active)) active = active.slice(0, -1)
