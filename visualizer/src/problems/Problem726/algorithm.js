@@ -72,28 +72,28 @@ const snapshot = stack => stack.map(level => [...level.entries()].sort(([a], [b]
 export function buildTrace(formula) {
   const stack = [new Map()]
   let i = 0
-  const frames = [{ phase: 'start', position: 0, depth: 1, levels: snapshot(stack), activeLine: L('const stack'), pythonLine: P('stack = [{}]'), message: 'The outer level counts atoms for the whole formula.' }]
+  const frames = [{ phase: 'start', position: 0, depth: 1, levels: snapshot(stack), why: 'We do this step and repeat it for each character until the formula ends. Here only the outer count level exists, and it is still empty.', activeLine: L('const stack'), pythonLine: P('stack = [{}]'), message: 'The outer level counts atoms for the whole formula.' }]
   while (i < formula.length) {
     const ch = formula[i]
     if (ch === '(') {
       stack.push(new Map())
-      frames.push({ phase: 'open', position: i, depth: stack.length, levels: snapshot(stack), activeLine: L('stack.push(new Map())'), pythonLine: P('stack.append({})'), message: `"(" opens a group; the group gets its own count level (depth ${stack.length}).` })
+      frames.push({ phase: 'open', position: i, depth: stack.length, levels: snapshot(stack), why: `The "(" at position ${i} means the atoms that follow belong to a group. A new count level keeps them apart from the outer counts until the matching ")" arrives.`, activeLine: L('stack.push(new Map())'), pythonLine: P('stack.append({})'), message: `"(" opens a group; the group gets its own count level (depth ${stack.length}).` })
       i++
     } else if (ch === ')') {
       const top = stack.pop()
       const [count, next] = readNumber(formula, i + 1)
       for (const [name, n] of top) stack[stack.length - 1].set(name, (stack[stack.length - 1].get(name) ?? 0) + n * count)
-      frames.push({ phase: 'close', position: i, depth: stack.length, levels: snapshot(stack), activeLine: L('const [count, next] = readNumber(formula, i + 1)'), pythonLine: P('count, i = read_number(formula, i + 1)'), message: `")" closes the group and multiplies it by ${count}; its atoms are added to the level above.` })
+      frames.push({ phase: 'close', position: i, depth: stack.length, levels: snapshot(stack), why: `The ")" at position ${i} ends the group, and the number after it is ${count}. Every count inside is multiplied by ${count} before it is added to the level above.`, activeLine: L('const [count, next] = readNumber(formula, i + 1)'), pythonLine: P('count, i = read_number(formula, i + 1)'), message: `")" closes the group and multiplies it by ${count}; its atoms are added to the level above.` })
       i = next
     } else {
       const [name, afterName] = readName(formula, i)
       const [count, next] = readNumber(formula, afterName)
       stack[stack.length - 1].set(name, (stack[stack.length - 1].get(name) ?? 0) + count)
-      frames.push({ phase: 'atom', position: i, depth: stack.length, levels: snapshot(stack), activeLine: L('const [name, afterName]'), pythonLine: P('name, after_name = read_name'), message: `${name}${count > 1 ? count : ''} is added to the current level.` })
+      frames.push({ phase: 'atom', position: i, depth: stack.length, levels: snapshot(stack), why: `The element ${name} at position ${i} has count ${count}, so ${count} is added to ${name} on the current level. The current level is the innermost open group.`, activeLine: L('const [name, afterName]'), pythonLine: P('name, after_name = read_name'), message: `${name}${count > 1 ? count : ''} is added to the current level.` })
       i = next
     }
   }
   const result = formatCounts(stack[0])
-  frames.push({ phase: 'done', position: formula.length, depth: 1, levels: snapshot(stack), result, activeLine: L('return formatCounts'), pythonLine: P('return format_counts'), message: `Atoms in sorted order: ${result}.` })
+  frames.push({ phase: 'done', position: formula.length, depth: 1, levels: snapshot(stack), result, why: 'The loop stops here because the position has reached the end of the formula. Only the outer level is left, so its names are sorted and printed.', activeLine: L('return formatCounts'), pythonLine: P('return format_counts'), message: `Atoms in sorted order: ${result}.` })
   return { input: formula, result, frames }
 }

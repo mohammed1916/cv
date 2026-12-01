@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'Formula (JSON string)',
   url: 'https://leetcode.com/problems/number-of-atoms/',
   complexity: 'O(n) time for the scan and O(n) space for the stack of levels.',
+  intuition: 'Each open parenthesis gets its own count map. A closing one multiplies its map by the number after it and merges the result into the parent.',
   question: "Count the atoms in a chemical formula that may include nested parentheses and multipliers.",
   approaches: [
     { name: "Stack of counts", intuition: "Keep a stack of atom counts for each open parenthesis; a closing group multiplies into its parent.", time: "O(n)", space: "O(n)" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function NumberOfAtoms() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label="Count levels (top of stack is the last row)" columns={['level', 'atoms']}
       rows={step.levels.map((atoms, level) => ({ level, atoms }))} activeRow={step.levels.length - 1} />
     <output aria-label="Current step">{`Position ${step.position}: ${step.message}`}</output>
