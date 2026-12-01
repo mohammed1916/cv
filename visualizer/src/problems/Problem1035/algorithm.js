@@ -19,7 +19,7 @@ export function buildTrace([a, b]) {
   const dp = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0))
   const frames = []
   const snap = (extra = {}) => ({ a, b, dp: dp.map(row => row.slice()), ...extra })
-  frames.push({ phase: 'setup', activeLine: L('const dp'), pythonLine: PY('dp = [[0]'), message: `The table is ${n + 1} by ${m + 1}. Row 0 and column 0 mean an empty prefix, so they stay 0.`, snapshot: snap({ i: 0, j: 0, match: null }) })
+  frames.push({ phase: 'setup', activeLine: L('const dp'), pythonLine: PY('dp = [[0]'), why: `Each cell reads the cell above it and the cell to its left, so the empty-prefix border of zeros must exist before the loops start.`, compare: null, message: `The table is ${n + 1} by ${m + 1}. Row 0 and column 0 mean an empty prefix, so they stay 0.`, snapshot: snap({ i: 0, j: 0, match: null }) })
   for (let i = 1; i <= n; i++) {
     for (let j = 1; j <= m; j++) {
       const match = a[i - 1] === b[j - 1]
@@ -27,6 +27,13 @@ export function buildTrace([a, b]) {
       else dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1])
       frames.push({
         phase: 'fill', activeLine: match ? L('if (a[i - 1] === b[j - 1])') + 0 : L('else dp[i][j]'), pythonLine: match ? PY('dp[i][j] = dp[i - 1][j - 1] + 1') : PY('dp[i][j] = max'),
+        why: match
+          ? `Cell (${i}, ${j}) pairs a[${i - 1}] with b[${j - 1}]. They are equal, so a link can be added to the best count from the diagonal cell.`
+          : `Cell (${i}, ${j}) pairs a[${i - 1}] with b[${j - 1}]. They differ, so both cannot be linked here, and the best count comes from dropping one of them.`,
+        compare: {
+          left: { label: `a[${i - 1}]`, value: a[i - 1] }, right: { label: `b[${j - 1}]`, value: b[j - 1] },
+          op: match ? '=' : '≠', verdict: match ? 'Equal, so the link extends the diagonal.' : 'Different, so skip one side.',
+        },
         message: match
           ? `a[${i - 1}] = b[${j - 1}] = ${a[i - 1]}. Link them, so dp = dp[${i - 1}][${j - 1}] + 1 = ${dp[i][j]}.`
           : `a[${i - 1}] = ${a[i - 1]} and b[${j - 1}] = ${b[j - 1]} differ. Skip one side: the larger of the two neighbours gives ${dp[i][j]}.`,
@@ -34,7 +41,7 @@ export function buildTrace([a, b]) {
       })
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return dp[n][m]'), pythonLine: PY('return dp[n][m]'), message: `The bottom-right cell is ${dp[n][m]}: the most links possible.`, snapshot: snap({ i: n, j: m, match: null }) })
+  frames.push({ phase: 'done', activeLine: L('return dp[n][m]'), pythonLine: PY('return dp[n][m]'), why: `The loop stops here because every cell from (1, 1) to (${n}, ${m}) has been filled. The bottom-right cell covers both complete arrays.`, compare: null, message: `The bottom-right cell is ${dp[n][m]}: the most links possible.`, snapshot: snap({ i: n, j: m, match: null }) })
   return { input: [a, b], result: dp[n][m], frames }
 }
 

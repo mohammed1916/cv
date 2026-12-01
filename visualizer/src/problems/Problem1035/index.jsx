@@ -1,6 +1,6 @@
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
 
@@ -10,6 +10,7 @@ const definition = {
   url: 'https://leetcode.com/problems/uncrossed-lines/',
   complexity: 'O(n × m) time and space for the table.',
   question: "Match equal numbers from two lists with non-crossing lines and find the largest number of matches.",
+  intuition: "We fill each table cell from its neighbours and repeat until the bottom-right cell holds the answer.",
   approaches: [
     { name: "Longest common subsequence table", intuition: "Equal values extend the diagonal from the smaller table entry; otherwise take the better of dropping one value.", time: "O(n * m)", space: "O(n * m)" },
   ],
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function UncrossedLines() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     return <>
       <IndexedSequence label="First array a" length={run.input[0].length} valueAt={k => run.input[0][k]} active={s.i > 0 ? s.i - 1 : -1} />
