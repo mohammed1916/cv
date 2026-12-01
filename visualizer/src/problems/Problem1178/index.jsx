@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'Words and puzzles (JSON object with words and puzzles arrays)',
   url: 'https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/',
   complexity: 'O(words + puzzles * 2^6) time with one bitmask per word. The visualization caps the input at 12 words and 6 puzzles.',
+  intuition: "We count matching words for each subset of each puzzle and repeat until every puzzle has its count.",
   question: "For each puzzle, count the words that contain its first letter and only letters from the puzzle.",
   approaches: [
     { name: "Letter bitmask subsets", intuition: "Store each word as a letter bitmask, then enumerate the subsets of each puzzle that include its first letter.", time: "O(W + P x 2^7)", space: "O(W + 2^26 sparse)" },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function ValidWordsForPuzzles() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Puzzles" length={run.puzzles.length} active={step.puzzle}
       valueAt={index => run.puzzles[index]}
       roleAt={index => (index < step.answer.length ? `count ${step.answer[index]}` : '')} />
