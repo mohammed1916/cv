@@ -14,23 +14,23 @@ export function buildTrace(courses) {
   const taken = []
   const heap = new TracedHeap((a, b) => b - a, { order: 'max' })
   const hv = () => heapView(heap, { title: 'Max-heap of taken durations (root = longest, the one to drop)' }).heap
-  const frames = [{ phase: 'start', time, taken: [], course: null, heapState: hv(), activeLine: L('sort the courses'), pythonLine: 6, message: 'Process courses in order of their last day.' }]
+  const frames = [{ phase: 'start', time, taken: [], course: null, heapState: hv(), activeLine: L('sort the courses'), pythonLine: 6, message: 'Process courses in order of their last day.', why: 'Taking courses in order of their last day means each new course is checked against the latest deadline so far, so an early drop can free time for later courses.' }]
   for (const course of sorted) {
     time += course.duration
     taken.push(course)
     heap.push(course.duration)
-    frames.push({ phase: 'take', time, taken: taken.map(c => c.duration), course, heapState: hv(), activeLine: L('add duration to time'), pythonLine: 7, message: `Take [${course.duration}, ${course.last}]; finish time ${time}.` })
+    frames.push({ phase: 'take', time, taken: taken.map(c => c.duration), course, heapState: hv(), activeLine: L('add duration to time'), pythonLine: 7, message: `Take [${course.duration}, ${course.last}]; finish time ${time}.`, why: `Add duration ${course.duration} to the running finish time, which is now ${time}. The course is taken for now so the deadline check below can judge it.`, compare: { left: { label: 'finish time', value: time }, right: { label: 'last day', value: course.last }, op: time > course.last ? '>' : '<=', verdict: time > course.last ? 'The deadline is missed, so the longest taken course must go.' : 'The deadline still holds, so the course stays.' } })
     if (time > course.last) {
       let longest = 0
       for (let i = 1; i < taken.length; i++) if (taken[i].duration > taken[longest].duration) longest = i
       const dropped = taken.splice(longest, 1)[0]
       heap.pop()
       time -= dropped.duration
-      frames.push({ phase: 'drop', time, taken: taken.map(c => c.duration), course: dropped, heapState: hv(), activeLine: L('pop the longest'), pythonLine: 10, message: `Past its deadline. Drop the longest course taken so far, duration ${dropped.duration}; time ${time}.` })
+      frames.push({ phase: 'drop', time, taken: taken.map(c => c.duration), course: dropped, heapState: hv(), activeLine: L('pop the longest'), pythonLine: 10, message: `Past its deadline. Drop the longest course taken so far, duration ${dropped.duration}; time ${time}.`, why: `Dropping the longest taken course (duration ${dropped.duration}) removes the most time at no cost to the count, so the finish time falls back to ${time}.` })
     }
   }
   const result = taken.length
-  frames.push({ phase: 'done', time, taken: taken.map(c => c.duration), course: null, result, heapState: hv(), activeLine: L('return the number'), pythonLine: 11, message: `Maximum courses: ${result}.` })
+  frames.push({ phase: 'done', time, taken: taken.map(c => c.duration), course: null, result, heapState: hv(), activeLine: L('return the number'), pythonLine: 11, message: `Maximum courses: ${result}.`, why: `The loop stops here because every course in deadline order has been processed. ${result} courses remain in the schedule.` })
   return { input: courses, result, frames }
 }
 

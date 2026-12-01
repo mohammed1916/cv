@@ -1,8 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import HeapView from '../../components/shared/HeapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
+  intuition: 'Sort the courses by deadline and keep taking them. Whenever the finish time passes a deadline, drop the longest course so far, then repeat until every course has been read.',
   phases: [
     { id: 'start', label: 'Sort by deadline', description: 'Start with an empty schedule.' },
     { id: 'take', label: 'Take course', description: 'Add the course and check its finish time.' },
@@ -28,12 +29,13 @@ const definition = {
 }
 
 export default function CourseScheduleIII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     {step.heapState && <HeapView {...step.heapState} />}
     <p>Finish time {step.time}</p>
     <output aria-label="Courses kept">Courses kept: {step.taken.length}{step.result !== undefined ? ` · final ${step.result}` : ''}</output>
   </>} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
+    {step.why && <p>{step.why}</p>}
     <p><strong>Exchange argument:</strong> when a deadline is missed, removing the longest course taken so far is never worse than removing the newest one, and keeps the count unchanged.</p>
   </>} />
 }
