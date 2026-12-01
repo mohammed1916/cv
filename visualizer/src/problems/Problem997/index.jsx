@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
   number: '997',
+  intuition: 'We count how often each person trusts and is trusted, and repeat that check for each person until one matches the judge pattern.',
   title: 'Find the Town Judge',
   phases, parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Object with n (people from 1 to n) and trust: a list of [a, b] pairs meaning a trusts b',
@@ -25,7 +26,7 @@ const definition = {
 }
 
 export default function Problem997() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <RecordStateTable label="Trust counts per person" columns={['person', 'trusts', 'trusted']}
       rows={step.rows}
       activeRow={step.current === null ? -1 : step.current - 1} />

@@ -60,16 +60,21 @@ export function buildTrace({ n, trust }) {
     trusts[a]++
     trusted[b]++
     frames.push({ phase: 'count', activeLine: L('trusts[a]++'), pythonLine: PY('trusts[a] += 1'), rows: snapshot(), current: null, judge: null,
+      why: `We read each pair in turn and repeat until the last pair. ${a} now trusts ${trusts[a]} people, and ${b} is now trusted by ${trusted[b]}, so both counts are updated.`, compare: null,
       message: `${a} trusts ${b}: ${a} now trusts ${trusts[a]}, and ${b} is trusted by ${trusted[b]}.` })
   }
   let judge = -1
   for (let person = 1; person <= n; person++) {
     const match = trusts[person] === 0 && trusted[person] === n - 1
     frames.push({ phase: match ? 'done' : 'scan', activeLine: L(match ? 'return person' : 'if (trusts[person] === 0'), pythonLine: PY(match ? 'return person' : 'if trusts[person] == 0'), rows: snapshot(), current: person, judge: match ? person : null,
+      why: match ? `${person} trusts nobody and is trusted by ${n - 1} other people. This is the judge pattern. The loop breaks here, so no later person is checked.`
+        : trusts[person] !== 0 ? `${person} still trusts ${trusts[person]} people, so ${person} cannot be the judge. The loop moves on to the next person.`
+        : `${person} trusts nobody, but is trusted by ${trusted[person]} people, not ${n - 1}. The loop moves on to the next person.`,
+      compare: trusts[person] !== 0 && !match ? { left: { label: 'trusts', value: trusts[person] }, right: { label: 'needed', value: 0 }, op: '≠', verdict: 'Trusts someone, so not the judge.' } : match ? { left: { label: 'trusts', value: 0 }, right: { label: 'needed', value: 0 }, op: '=', verdict: `Trusts nobody, and trusted by ${n - 1} others, so ${person} is the judge.` } : { left: { label: 'trusted', value: trusted[person] }, right: { label: 'needed', value: n - 1 }, op: '≠', verdict: 'Not trusted by everyone else.' },
       message: match ? `${person} trusts nobody and is trusted by ${n - 1} people, so ${person} is the judge.`
         : `${person} trusts ${trusts[person]} and is trusted by ${trusted[person]}. That is not the judge pattern.` })
     if (match) { judge = person; break }
   }
-  if (judge === -1) frames.push({ phase: 'done', activeLine: L('return -1'), pythonLine: PY('return -1'), rows: snapshot(), current: null, judge: -1, message: 'Nobody matches the pattern, so there is no judge.' })
+  if (judge === -1) frames.push({ phase: 'done', activeLine: L('return -1'), pythonLine: PY('return -1'), rows: snapshot(), current: null, judge: -1, why: 'Every person has been checked and none matched the judge pattern. The loop stops with no break and returns -1.', compare: null, message: 'Nobody matches the pattern, so there is no judge.' })
   return { input: { n, trust }, result: judge, frames }
 }
