@@ -107,10 +107,11 @@ export function buildTrace(values) {
   let total = 0
   let focus = null
 
-  const snap = (phase, activeLine, message) => frames.push({
+  const snap = (phase, activeLine, message, why = '') => frames.push({
     phase,
     activeLine,
     message,
+    why,
     focus,
     total,
     visited: [...visited],
@@ -125,33 +126,33 @@ export function buildTrace(values) {
     })),
   })
 
-  snap('init', 2, 'Start with total = 0, then call visit(root).')
+  snap('init', 2, 'Start with total = 0, then call visit(root).', 'We visit every node and repeat until the walk reaches an empty child for every branch. Larger keys come first, so the running total already holds their sum when a smaller key is updated.')
 
   function visit(id) {
     if (id === null) {
       focus = null
-      snap('enter', 4, 'visit(null): there is nothing to do, so return.')
+      snap('enter', 4, 'visit(null): there is nothing to do, so return.', 'This branch has no node. The call stops here and returns, so control backtracks to the parent that made the call.')
       return
     }
     focus = id
     const original = nodes[id].value
-    snap('enter', 4, `visit node ${original}.`)
-    snap('right', 5, `Visit the right subtree of ${original} first.`)
+    snap('enter', 4, `visit node ${original}.`, `We enter node ${original}. Its larger keys sit to the right, so the walk must handle the right subtree before the node itself.`)
+    snap('right', 5, `Visit the right subtree of ${original} first.`, `All keys on the right are larger than ${original}. Handling them first makes the running total include them before ${original} is added.`)
     visit(nodes[id].right)
     focus = id
     total += nodes[id].value
-    snap('update', 6, `total += ${original}, so total is ${total}.`)
+    snap('update', 6, `total += ${original}, so total is ${total}.`, `The right subtree has already been added, so adding ${original} gives the sum of every key from ${original} upward: ${total}.`)
     nodes[id].value = total
     visited.push(id)
-    snap('assign', 7, `Node ${original} now stores ${total}.`)
-    snap('left', 8, `Visit the left subtree of ${original}.`)
+    snap('assign', 7, `Node ${original} now stores ${total}.`, `Store the running total in node ${original}. Its key is now the sum of keys at or above it, and the node is marked done.`)
+    snap('left', 8, `Visit the left subtree of ${original}.`, `The left side holds only smaller keys. They are visited last, after the total already covers every larger key.`)
     visit(nodes[id].left)
     focus = null
   }
 
   visit(rootId)
   focus = null
-  snap('done', 10, `Done. The largest key keeps its value; the total is ${total}.`)
+  snap('done', 10, `Done. The largest key keeps its value; the total is ${total}.`, `The loop stops here because the walk has returned from the root and every node is visited. The total ${total} is the sum of all original keys.`)
   return { input: values, result: encode(nodes, rootId), frames }
 }
 
