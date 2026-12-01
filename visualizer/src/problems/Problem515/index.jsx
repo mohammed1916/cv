@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/find-largest-value-each-row.js';
@@ -15,6 +15,7 @@ const definition = {
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Heap-indexed array (JSON; children of index i at 2i+1 and 2i+2, null = no node)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.arr) })),
+  intuition: 'We process one row at a time and repeat until the queue runs empty, keeping the largest value of each row; the stored maxima are the answer.',
   complexity: 'Time is O(n) for n array entries, since each node is dequeued once. Space is O(w) for the widest queue, which is O(n) in the worst case.',
   question: 'Given a binary tree, return the largest value in each row, from the top row down.',
   approaches: [
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function FindLargestValueEachRowVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <FindLargestValueEachRowScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <FindLargestValueEachRowScene run={run} step={step} />} />
 }
 
 export default withProblemStory(FindLargestValueEachRowVisualizer, storyGuide);

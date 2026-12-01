@@ -53,13 +53,13 @@ export function buildTrace(arr) {
   })
 
   if (arr.length === 0) {
-    push({ phase: 'init', activeLine: 2, message: 'The tree is empty, so the answer is the empty list.' })
+    push({ phase: 'init', activeLine: 2, why: 'The tree is empty, so there is no row and no maximum to find.', message: 'The tree is empty, so the answer is the empty list.' })
     push({ phase: 'done', activeLine: 12, message: 'Done. 0 rows.' })
     return { input: arr, result: [], frames, tree: arr }
   }
 
   queue = [0]
-  push({ phase: 'init', activeLine: 3, message: `Queue the root (value ${arr[0]}) and start an empty result list.` })
+  push({ phase: 'init', activeLine: 3, why: `The root ${arr[0]} begins row 0, the only row queued so far, so the queue starts with it.`, message: `Queue the root (value ${arr[0]}) and start an empty result list.` })
 
   while (queue.length > 0) {
     levelNodes = []
@@ -72,30 +72,40 @@ export function buildTrace(arr) {
     for (let k = 0; k < size; k++) {
       const node = queue.shift()
       current = node
-      push({ phase: 'visit', activeLine: 7, message: `Dequeue the node holding ${arr[node]}.` })
+      push({ phase: 'visit', activeLine: 7, why: `Take the node holding ${arr[node]} from the front of the queue. It belongs to row ${depth}, so it must be checked against this row's maximum.`, message: `Dequeue the node holding ${arr[node]}.` })
+      const previousMax = levelMax
       levelMax = levelMax === null ? arr[node] : Math.max(levelMax, arr[node])
       levelNodes.push(node)
-      push({ phase: 'visit', activeLine: 8, message: `levelMax = max(levelMax, ${arr[node]}) = ${levelMax}.` })
+      const compare = previousMax === null ? null : {
+        left: { label: 'Row maximum so far', value: previousMax },
+        right: { label: 'This node', value: arr[node] },
+        op: '>',
+        verdict: arr[node] > previousMax ? `${arr[node]} becomes the new row maximum.` : `${previousMax} stays the row maximum.`,
+      }
+      push({ phase: 'visit', activeLine: 8, compare, why: previousMax === null
+        ? `This is the first node of row ${depth}, so its value ${arr[node]} starts the row maximum.`
+        : `Compare the node value ${arr[node]} with the row maximum ${previousMax}. Keep the larger one.`,
+        message: `levelMax = max(levelMax, ${arr[node]}) = ${levelMax}.` })
 
       const left = 2 * node + 1
       const right = 2 * node + 2
       if (left < arr.length && arr[left] !== null) {
         queue.push(left)
-        push({ phase: 'visit', activeLine: 9, message: `Enqueue the left child ${arr[left]} for the next row.` })
+        push({ phase: 'visit', activeLine: 9, why: `The left child ${arr[left]} sits one row below, so it waits in the queue for row ${depth + 1}.`, message: `Enqueue the left child ${arr[left]} for the next row.` })
       }
       if (right < arr.length && arr[right] !== null) {
         queue.push(right)
-        push({ phase: 'visit', activeLine: 10, message: `Enqueue the right child ${arr[right]} for the next row.` })
+        push({ phase: 'visit', activeLine: 10, why: `The right child ${arr[right]} also sits one row below, so it joins the queue for row ${depth + 1} after the left child.`, message: `Enqueue the right child ${arr[right]} for the next row.` })
       }
     }
 
     result.push(levelMax)
     current = null
-    push({ phase: 'record', activeLine: 11, message: `Row ${depth} maximum ${levelMax} appended to the result.` })
+    push({ phase: 'record', activeLine: 11, why: `The loop for row ${depth} stops here: all ${size} node(s) of that row are visited. Its maximum ${levelMax} is final, so it is stored.`, message:`Row ${depth} maximum ${levelMax} appended to the result.` })
     depth += 1
   }
 
-  push({ phase: 'done', activeLine: 12, message: `Done. ${result.length} row maximum${result.length === 1 ? '' : 's'}: [${result.join(', ')}].` })
+  push({ phase: 'done', activeLine: 12, why: `The outer loop stops because the queue is empty; no row is left. The ${result.length} stored maximum(s) are the answer.`, message: `Done. ${result.length} row maximum${result.length === 1 ? '' : 's'}: [${result.join(', ')}].` })
   return { input: arr, result: [...result], frames, tree: arr }
 }
 
