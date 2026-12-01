@@ -18,7 +18,7 @@ const buttons = () => [
 export function buildTrace({ n, presses }) {
   const press = buttons()
   let level = new Map([[Array(n).fill(1).join(''), Array(n).fill(1)]])
-  const frames = [{ phase: 'start', pythonLine: 15, depth: 0, states: [...level.keys()], activeLine: L('set states to the single'), message: `Start with all ${n} bulbs on: one state.` }]
+  const frames = [{ phase: 'start', pythonLine: 15, depth: 0, states: [...level.keys()], activeLine: L('set states to the single'), why: `We apply a button to every state and repeat for each press, keeping only the distinct results, until the presses run out. Here there is one state: all ${n} bulbs on.`, message: `Start with all ${n} bulbs on: one state.` }]
   for (let d = 1; d <= presses; d++) {
     const next = new Map()
     for (const bits of level.values()) for (const f of press) {
@@ -26,10 +26,10 @@ export function buildTrace({ n, presses }) {
       next.set(after.join(''), after)
     }
     level = next
-    frames.push({ phase: 'press', pythonLine: 21, depth: d, states: [...level.keys()], activeLine: L('set states to nxt'), message: `After ${d} press${d === 1 ? '' : 'es'}: ${level.size} distinct state${level.size === 1 ? '' : 's'}.` })
+    frames.push({ phase: 'press', pythonLine: 21, depth: d, states: [...level.keys()], activeLine: L('set states to nxt'), why: `Press ${d} applies each of the four buttons to every state from the previous press. Duplicates collapse in the set, so the count of distinct states is ${level.size}.`, message: `After ${d} press${d === 1 ? '' : 'es'}: ${level.size} distinct state${level.size === 1 ? '' : 's'}.` })
   }
   const result = level.size
-  frames.push({ phase: 'done', pythonLine: 22, depth: presses, states: [...level.keys()], result, activeLine: L('return the number of states'), message: `${result} distinct states after exactly ${presses} presses.` })
+  frames.push({ phase: 'done', pythonLine: 22, depth: presses, states: [...level.keys()], result, activeLine: L('return the number of states'), why: `The loop stops here because all ${presses} presses have been applied. The distinct states left are the patterns reachable, so the answer is ${result}.`, message: `${result} distinct states after exactly ${presses} presses.` })
   return { input: { n, presses }, result, frames }
 }
 
