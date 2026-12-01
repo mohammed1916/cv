@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import OperationLog from '../../components/shared/OperationLog'
 import HashMapBucketsView from './HashMapBucketsView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -12,6 +12,7 @@ const definition = {
     { id: 'done', label: 'Complete', description: 'All operations complete.' },
   ],
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Operations (JSON array)',
+  intuition: 'We hash each key to a bucket, scan only that bucket, and repeat for every operation until the list ends.',
   url: 'https://leetcode.com/problems/design-hashmap/',
   complexity: 'O(1) expected per operation with a good hash and bounded chains.',
   question: "Implement a hash map from integers to integers without built-in map types.",
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function HashMap() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <HashMapBucketsView step={step} />
     <OperationLog title="Operations" ops={step.log ?? []} current={step.op ?? -1} />
   </>} renderReasoning={({ step }) => <>

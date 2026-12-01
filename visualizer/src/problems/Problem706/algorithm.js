@@ -26,21 +26,32 @@ const L = s => code.findIndex(c => c.text.includes(s)) + 1
 export function buildTrace(ops) {
   const buckets = Array.from({ length: BUCKETS }, () => [])
   const log = []
-  const frames = [{ phase: 'start', buckets: buckets.map(b => [...b]), op: null, activeLine: L('buckets = ten empty lists'), pythonLine: 2, message: `${BUCKETS} buckets of (key, value) pairs.` }]
+  const frames = [{ phase: 'start', buckets: buckets.map(b => [...b]), op: null, activeLine: L('buckets = ten empty lists'), pythonLine: 2, why: 'We hash each key to one of ten buckets and repeat the same step for every operation until the list runs out. Every bucket starts empty.', compare: null, message: `${BUCKETS} buckets of (key, value) pairs.` }]
   ops.forEach(([name, key, value], i) => {
     const bucket = key % BUCKETS
     const list = buckets[bucket]
     const at = list.findIndex(([k]) => k === key)
+    const found = at >= 0
+    const oldValue = found ? list[at][1] : null
+    const lastKey = list.length ? list[list.length - 1][0] : 'none'
     let returned = null
-    if (name === 'put') { if (at >= 0) list[at][1] = value; else list.push([key, value]) }
-    else if (name === 'remove') { if (at >= 0) list.splice(at, 1) }
-    else returned = at >= 0 ? list[at][1] : -1
+    if (name === 'put') { if (found) list[at][1] = value; else list.push([key, value]) }
+    else if (name === 'remove') { if (found) list.splice(at, 1) }
+    else returned = found ? list[at][1] : -1
     log.push({ name, args: name === 'put' ? [key, value] : [key], returned })
     const line = name === 'put' ? L('update the pair for key in bucket') : name === 'remove' ? L('delete the pair for key from bucket') : L('append the value for key in bucket')
-    frames.push({ phase: name, bucket, op: i, key, returned, buckets: buckets.map(b => b.map(([k, v]) => `${k}:${v}`)), log: log.map(x => ({ ...x })), activeLine: line, pythonLine: name === 'put' ? (at >= 0 ? 11 : 14) : name === 'remove' ? 16 : 22,
-      message: `${name}(${key}${name === 'put' ? `, ${value}` : ''}) in bucket ${bucket}${returned === null ? '' : ` → ${returned}`}.` })
+    const why = name === 'put'
+      ? (found ? `Key ${key} is already in bucket ${bucket}, so the scan stops at its pair and the value changes from ${oldValue} to ${value}.` : `No pair with key ${key} is in bucket ${bucket}, so [${key}, ${value}] is appended to the end of its chain.`)
+      : name === 'remove'
+        ? (found ? `Key ${key} is in bucket ${bucket}, so its pair is cut out of the chain.` : `Key ${key} is not in bucket ${bucket}, so there is nothing to delete and the chain is unchanged.`)
+        : (found ? `Key ${key} is in bucket ${bucket}; the scan stops at its pair and returns the value ${returned}.` : `The scan of bucket ${bucket} finds no key ${key}, so -1 is returned.`)
+    const compare = { left: { label: 'Stored key', value: found ? key : lastKey }, right: { label: 'Key', value: key }, op: found ? '==' : '!=',
+      verdict: found ? 'Match: this pair is the one for the key.' : 'No match in this bucket, so the scan moves on or appends.' }
+    frames.push({ phase: name, bucket, op: i, key, returned, buckets: buckets.map(b => b.map(([k, v]) => `${k}:${v}`)), log: log.map(x => ({ ...x })), activeLine: line, pythonLine: name === 'put' ? (found ? 11 : 14) : name === 'remove' ? 16 : 22,
+      why, compare, message: `${name}(${key}${name === 'put' ? `, ${value}` : ''}) in bucket ${bucket}${returned === null ? '' : ` → ${returned}`}.` })
   })
-  frames.push({ phase: 'done', buckets: buckets.map(b => b.map(([k, v]) => `${k}:${v}`)), op: ops.length - 1, log, activeLine: L('return results'), pythonLine: 23, message: 'All operations complete.' })
+  frames.push({ phase: 'done', buckets: buckets.map(b => b.map(([k, v]) => `${k}:${v}`)), op: ops.length - 1, log, activeLine: L('return results'), pythonLine: 23,
+    why: 'The loop stops here because every operation in the list has been applied. The get results collected along the way are returned.', compare: null, message: 'All operations complete.' })
   return { input: ops, result: log.filter(x => x.name === 'get').map(x => x.returned), log, frames }
 }
 
