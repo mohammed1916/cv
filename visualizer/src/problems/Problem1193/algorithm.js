@@ -52,7 +52,7 @@ def monthly_transactions(transactions):
 const pyLines = python.split('\n')
 const L = text => lineOf(sqlLines, text)
 const P = text => lineOf(pyLines, text)
-const frameAt = (phase, sqlText, pyText, message, columns, rows) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, columns, rows: snap(rows) })
+const frameAt = (phase, sqlText, pyText, message, columns, rows, why = message, compare = null) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), why, compare, message, columns, rows: snap(rows) })
 
 export const phases = [
   { id: 'load', label: 'Load', description: 'Read the transaction rows.' },
@@ -85,9 +85,9 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const transactions = input.transactions
-  const frames = [frameAt('load', 'FROM Transactions', 'def monthly_transactions', `Load ${transactions.length} transactions.`, COLS, transactions)]
+  const frames = [frameAt('load', 'FROM Transactions', 'def monthly_transactions', `Load ${transactions.length} transactions.`, COLS, transactions, `Idea: we label every transaction with its month, group by month and country, then count and sum each group. Here we read all ${transactions.length} transaction rows as they are.`)]
   const withMonth = transactions.map(row => ({ ...row, month: row.trans_date.slice(0, 7) }))
-  frames.push(frameAt('month', "DATE_FORMAT(trans_date", 'tx = transactions.assign', 'Each row gets its year and month.', ['id', 'month', 'country', 'state', 'amount'], withMonth.map(({ trans_date, ...rest }) => rest)))
+  frames.push(frameAt('month', "DATE_FORMAT(trans_date", 'tx = transactions.assign', 'Each row gets its year and month.', ['id', 'month', 'country', 'state', 'amount'], withMonth.map(({ trans_date, ...rest }) => rest), `The first seven characters of trans_date give the month. For row ${withMonth[0]?.id ?? '-'}, ${withMonth[0]?.trans_date ?? '-'} becomes ${withMonth[0]?.month ?? '-'}.`))
   const groups = new Map()
   for (const row of withMonth) {
     const key = JSON.stringify([row.month, row.country])
@@ -101,13 +101,13 @@ export function buildTrace(input) {
     groups.set(key, group)
   }
   const grouped = [...groups.values()]
-  frames.push(frameAt('group', 'GROUP BY month, country', 'grouped = tx.groupby', `${grouped.length} month and country groups, NULL country included.`, ['month', 'country', 'trans_count', 'approved_count', 'trans_total_amount', 'approved_total_amount'], grouped))
+  frames.push(frameAt('group', 'GROUP BY month, country', 'grouped = tx.groupby', `${grouped.length} month and country groups, NULL country included.`, ['month', 'country', 'trans_count', 'approved_count', 'trans_total_amount', 'approved_total_amount'], grouped, `Rows with the same (month, country) pair share one counter. A row adds to trans_count always, and adds to approved_count and approved_total_amount only when its state is approved. This gives ${grouped.length} groups.`))
   const result = [...grouped].sort((a, b) => {
     if (a.month !== b.month) return a.month < b.month ? -1 : 1
     if (a.country === null || b.country === null) return (a.country === null) - (b.country === null)
     return a.country < b.country ? -1 : a.country > b.country ? 1 : 0
   })
-  frames.push(frameAt('order', 'ORDER BY month, country IS NULL', 'sort_values(["month", "country"]', 'Sort by month; a NULL country sorts after the named countries.', ['month', 'country', 'trans_count', 'approved_count', 'trans_total_amount', 'approved_total_amount'], result))
-  frames.push(frameAt('done', 'SELECT DATE_FORMAT', 'return grouped', 'Output the monthly summary rows.', ['month', 'country', 'trans_count', 'approved_count', 'trans_total_amount', 'approved_total_amount'], result))
+  frames.push(frameAt('order', 'ORDER BY month, country IS NULL', 'sort_values(["month", "country"]', 'Sort by month; a NULL country sorts after the named countries.', ['month', 'country', 'trans_count', 'approved_count', 'trans_total_amount', 'approved_total_amount'], result, `Groups are ordered by month first. Inside one month, a named country comes before a NULL country, and named countries sort alphabetically.`, result.length > 1 ? { left: { label: 'Month of first group', value: result[0].month }, right: { label: 'Month of second group', value: result[1].month }, op: result[0].month <= result[1].month ? '<=' : '>', verdict: result[0].month <= result[1].month ? 'Already in month order.' : 'Out of order, so the groups are moved.' } : null))
+  frames.push(frameAt('done', 'SELECT DATE_FORMAT', 'return grouped', 'Output the monthly summary rows.', ['month', 'country', 'trans_count', 'approved_count', 'trans_total_amount', 'approved_total_amount'], result, `Every group is now sorted and complete, so the ${result.length} rows are the answer.`))
   return { input, result, frames }
 }
