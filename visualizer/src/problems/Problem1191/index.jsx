@@ -2,7 +2,7 @@ import authoredExamples0 from '../../config/examples/collection--1191.js';
 
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence';
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm';
 
@@ -20,7 +20,7 @@ const definition = {
 const shown = value => (value === null || value === undefined ? 'not computed' : String(value));
 
 function KConcatenationMaximum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot;
     return <>
       <IndexedSequence label="One copy of the array" length={run.input.arr.length} active={s.index ?? -1}

@@ -20,11 +20,15 @@ export function buildTrace({ arr, k }) {
   const snap = extra => ({ arr, k, ...extra })
   let single = 0
   let cur = 0
-  frames.push({ phase: 'start', activeLine: 2, pythonLine: 2, message: `Start with ${k} cop${k === 1 ? 'y' : 'ies'} of the array. The empty run gives 0 so far.`, snapshot: snap({ index: -1, single, cur }) })
+  frames.push({ phase: 'start', activeLine: 2, pythonLine: 2, why: `Idea: the best run is either inside one copy, or it crosses a copy boundary. We scan one copy, keep the larger candidate, and repeat only what the totals allow. Here nothing is scanned yet and the empty run is worth 0.`, compare: null, message: `Start with ${k} cop${k === 1 ? 'y' : 'ies'} of the array. The empty run gives 0 so far.`, snapshot: snap({ index: -1, single, cur }) })
   for (let i = 0; i < arr.length; i++) {
-    cur = Math.max(0, cur + arr[i])
+    const raw = cur + arr[i]
+    cur = Math.max(0, raw)
     single = Math.max(single, cur)
-    frames.push({ phase: 'one-copy', activeLine: 5, pythonLine: 4, message: `Element ${arr[i]} at ${i}: the best run ending here is ${cur} (empty allowed), and the best inside one copy is ${single}.`, snapshot: snap({ index: i, single, cur }) })
+    frames.push({ phase: 'one-copy', activeLine: 5, pythonLine: 4,
+      why: `Element ${arr[i]} at index ${i} either extends the run before it or starts a fresh run. The run before plus ${arr[i]} is ${raw}, and a run below 0 is never kept, so the run ending here is ${cur}.`,
+      compare: { left: { label: 'Run before plus this element', value: raw }, right: { label: 'Empty run', value: 0 }, op: raw > 0 ? '>' : '<=', verdict: raw > 0 ? 'Keep extending the run.' : 'Drop the run and restart from empty.' },
+      message: `Element ${arr[i]} at ${i}: the best run ending here is ${cur} (empty allowed), and the best inside one copy is ${single}.`, snapshot: snap({ index: i, single, cur }) })
   }
   const total = arr.reduce((a, b) => a + b, 0)
   let run = 0
@@ -33,20 +37,20 @@ export function buildTrace({ arr, k }) {
   run = 0
   let suffix = 0
   for (let i = arr.length - 1; i >= 0; i--) { run += arr[i]; suffix = Math.max(suffix, run) }
-  frames.push({ phase: 'totals', activeLine: 8, pythonLine: 6, message: `One copy sums to ${total}. The best prefix is ${prefix} and the best suffix is ${suffix}, both allowed to be empty.`, snapshot: snap({ single, total, prefix, suffix }) })
+  frames.push({ phase: 'totals', activeLine: 8, pythonLine: 6, why: `Across k copies, the boundary pieces are the best suffix of one copy and the best prefix of the next. The total ${total} tells us whether whole middle copies can help. The prefix is ${prefix} and the suffix is ${suffix}, both allowed to be empty.`, compare: null, message: `One copy sums to ${total}. The best prefix is ${prefix} and the best suffix is ${suffix}, both allowed to be empty.`, snapshot: snap({ single, total, prefix, suffix }) })
 
   let result
   if (k === 1) {
     result = single
-    frames.push({ phase: 'combine', activeLine: 21, pythonLine: 16, message: 'With one copy there is no boundary to cross, so the inside-copy answer is final.', snapshot: snap({ single, total, prefix, suffix, result }) })
+    frames.push({ phase: 'combine', activeLine: 21, pythonLine: 16, why: `With k = 1 the array is not repeated, so no run can cross a copy boundary. The loop stops here with the inside-one-copy answer ${single}.`, compare: null, message: 'With one copy there is no boundary to cross, so the inside-copy answer is final.', snapshot: snap({ single, total, prefix, suffix, result }) })
   } else if (total > 0) {
     result = Math.max(single, prefix + suffix + (k - 2) * total)
-    frames.push({ phase: 'combine', activeLine: 22, pythonLine: 17, message: `The total is positive, so every middle copy helps. Candidate: ${prefix} + ${suffix} + ${k - 2} × ${total} = ${prefix + suffix + (k - 2) * total}.`, snapshot: snap({ single, total, prefix, suffix, result: null }) })
+    frames.push({ phase: 'combine', activeLine: 22, pythonLine: 17, why: `The total is ${total}, which is above 0, so each middle copy adds ${total}. Use ${k - 2} middle copies on top of the boundary pieces.`, compare: { left: { label: 'Total of one copy', value: total }, right: { label: 'Zero', value: 0 }, op: '>', verdict: 'Positive, so middle copies help.' }, message: `The total is positive, so every middle copy helps. Candidate: ${prefix} + ${suffix} + ${k - 2} × ${total} = ${prefix + suffix + (k - 2) * total}.`, snapshot: snap({ single, total, prefix, suffix, result: null }) })
   } else {
     result = Math.max(single, prefix + suffix)
-    frames.push({ phase: 'combine', activeLine: 23, pythonLine: 19, message: `The total is not positive, so only the two boundary pieces are combined: ${prefix} + ${suffix}.`, snapshot: snap({ single, total, prefix, suffix, result: null }) })
+    frames.push({ phase: 'combine', activeLine: 23, pythonLine: 19, why: `The total is ${total}, which is not above 0, so adding middle copies never helps. The loop does not repeat; the answer uses only the two boundary pieces, ${prefix} and ${suffix}.`, compare: { left: { label: 'Total of one copy', value: total }, right: { label: 'Zero', value: 0 }, op: '<=', verdict: 'Not positive, so middle copies are skipped.' }, message: `The total is not positive, so only the two boundary pieces are combined: ${prefix} + ${suffix}.`, snapshot: snap({ single, total, prefix, suffix, result: null }) })
   }
-  frames.push({ phase: 'done', activeLine: 24, pythonLine: 19, message: `The largest candidate is ${result}.`, snapshot: snap({ single, total, prefix, suffix, result }) })
+  frames.push({ phase: 'done', activeLine: 24, pythonLine: 19, why: `Every candidate is compared and the largest wins: the answer is ${result}.`, compare: null, message: `The largest candidate is ${result}.`, snapshot: snap({ single, total, prefix, suffix, result }) })
   return { input: { arr, k }, result, frames }
 }
 
