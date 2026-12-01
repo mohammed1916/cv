@@ -23,28 +23,29 @@ export function buildTrace(values) {
   let best = Infinity
   const visited = []
   const order = []
-  const frames = [{ phase: 'start', pythonLine: 26, activeLine: 1, current: null, prev: null, best: null, visited: [], order: [], message: 'In a BST the in-order traversal yields values in increasing order, so the closest pair must be consecutive in that order. Track only the previous value.' }]
+  const frames = [{ phase: 'start', pythonLine: 26, activeLine: 1, current: null, prev: null, best: null, visited: [], order: [], why: 'We walk the tree in sorted order and repeat one step: compare each value with the one before it, until the walk ends. Here nothing is visited yet, so prev is none and best is infinity. In a BST the in-order walk yields values in increasing order, so the closest pair must be consecutive.', compare: null, message: 'In a BST the in-order traversal yields values in increasing order, so the closest pair must be consecutive in that order. Track only the previous value.' }]
   const stack = []
-  const snap = (phase, activeLine, pythonLine, current, message, decision) => frames.push({ phase, activeLine, pythonLine, current: current ? current.id : null, prev, best: best === Infinity ? null : best, visited: [...visited], order: [...order], message, treeWalk: { kind: 'recursion', stack: stack.map(v => ({ label: `inorder(${v})` })), order: [...order], orderLabel: 'In-order values so far (sorted)', decision: decision ?? message } })
+  const snap = (phase, activeLine, pythonLine, current, message, extra = {}) => frames.push({ phase, activeLine, pythonLine, current: current ? current.id : null, prev, best: best === Infinity ? null : best, visited: [...visited], order: [...order], message, why: extra.why ?? message, compare: extra.compare ?? null, treeWalk: { kind: 'recursion', stack: stack.map(v => ({ label: `inorder(${v})` })), order: [...order], orderLabel: 'In-order values so far (sorted)', decision: extra.decision ?? message } })
   function inorder(node) {
     if (!node) return
     stack.push(node.value)
-    snap('descend', 4, 31, node, `Visit node ${node.value}: first finish its left subtree${node.left ? ` (root ${node.left.value})` : ' (empty)'}.`)
+    snap('descend', 4, 31, node, `Visit node ${node.value}: first finish its left subtree${node.left ? ` (root ${node.left.value})` : ' (empty)'}.`, { why: `Node ${node.value} is not handled yet. Smaller values sit to its left, so the in-order walk must finish that side before this node can be compared.` })
     inorder(node.left)
     visited.push(node.id)
     order.push(node.value)
     if (prev !== null) {
       const diff = node.value - prev
+      const before = best
       const improved = diff < best
       best = Math.min(best, diff)
-      snap('visit', 6, 33, node, `In-order visit ${node.value}: difference from previous ${prev} is ${diff}${improved ? ', a new minimum' : `, not below ${best}`}. Best so far: ${best}.`)
-    } else snap('visit', 7, 32, node, `In-order visit ${node.value}: the smallest value, nothing to compare with yet.`)
+      snap('visit', 6, 33, node, `In-order visit ${node.value}: difference from previous ${prev} is ${diff}${improved ? ', a new minimum' : `, not below ${best}`}. Best so far: ${best}.`, { why: `Node ${node.value} follows ${prev} in sorted order, so their gap ${diff} is a candidate. We keep it only if it beats the best gap so far.`, compare: { left: { label: 'Gap', value: diff }, right: { label: 'Best before', value: before === Infinity ? 'none' : before }, op: before === Infinity || improved ? '<' : '>=', verdict: before === Infinity || improved ? 'Smaller, so it becomes the new best.' : 'Not smaller, so the best stays.' } })
+    } else snap('visit', 7, 32, node, `In-order visit ${node.value}: the smallest value, nothing to compare with yet.`, { why: `Node ${node.value} is the first value in sorted order, so there is no previous value to form a gap with. It only becomes the previous value for the next node.` })
     prev = node.value
     inorder(node.right)
     stack.pop()
   }
   inorder(root)
-  frames.push({ phase: 'done', pythonLine: 37, activeLine: 10, current: null, prev, best, visited: [...visited], order: [...order], message: `Minimum difference between any two nodes: ${best}.` })
+  frames.push({ phase: 'done', pythonLine: 37, activeLine: 10, current: null, prev, best, visited: [...visited], order: [...order], why: `The loop stops here because every node has been visited in order. No pair is left to compare, so the smallest gap seen is the answer.`, compare: null, message: `Minimum difference between any two nodes: ${best}.` })
   return { input: [...values], root, result: best, frames }
 }
 export const code = `set prev to none and best to infinity

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import TreeWalkView from '../../components/shared/TreeWalkView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -13,6 +13,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Level-order tree (JSON, null for gaps, up to 63 slots)',
   url: 'https://leetcode.com/problems/minimum-distance-between-bst-nodes/',
   complexity: 'O(n) time and O(h) recursion space for a tree of height h.',
+  intuition: 'We walk the tree in sorted order and repeat one step, comparing each value with the previous one, until every node has been visited.',
   question: "Given a binary search tree, find the smallest difference between the values of any two different nodes.",
   approaches: [
     { name: "In-order walk", intuition: "An in-order walk visits the values in sorted order, so the closest pair must be adjacent; track the previous value.", time: "O(n)", space: "O(h) recursion stack" },
@@ -25,7 +26,7 @@ const definition = {
   ],
 }
 export default function MinimumDistanceBST() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     step.visited.forEach(id => { roles[id] = 'visited' })
     if (step.current !== null) roles[step.current] = 'active'
