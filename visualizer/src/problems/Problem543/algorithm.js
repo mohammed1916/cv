@@ -77,29 +77,43 @@ export function buildTrace(values) {
   let best = 0
   const push = fields => frames.push({ best, depths: { ...depths }, activeId: null, leftDepth: null, rightDepth: null, pathEdges: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: 'Start with best = 0.' })
+  push({ phase: 'init', activeLine: 2,
+    why: `We do this step and repeat it through the subtrees until the root has returned, keeping the best bend seen so far. best starts at 0 because no node has been visited yet.`,
+    message: 'Start with best = 0.' })
 
   function depth(node) {
     if (!node) {
-      push({ phase: 'call', activeLine: 4, message: 'An empty child returns depth 0.' })
+      push({ phase: 'call', activeLine: 4,
+        why: 'The recursion stops here because this child is empty. An empty child returns depth 0, so its parent sees no path on this side.',
+        message: 'An empty child returns depth 0.' })
       return 0
     }
-    push({ phase: 'call', activeLine: 4, activeId: node.id, message: `Visit node ${node.val}. Recurse into its left subtree first.` })
+    push({ phase: 'call', activeLine: 4, activeId: node.id,
+      why: `Enter depth(${node.val}). Its left child is not known to be finished yet, so we recurse into the left subtree first.`,
+      message: `Visit node ${node.val}. Recurse into its left subtree first.` })
     const left = depth(node.left)
-    push({ phase: 'right', activeLine: 6, activeId: node.id, leftDepth: left, message: `Left depth of ${node.val} is ${left}. Recurse into its right subtree.` })
+    push({ phase: 'right', activeLine: 6, activeId: node.id, leftDepth: left,
+      why: `This is a backtrack from the left side: the left subtree of ${node.val} returned depth ${left}. Now recurse into the right subtree, because both depths are needed for the bend at ${node.val}.`,
+      message: `Left depth of ${node.val} is ${left}. Recurse into its right subtree.` })
     const right = depth(node.right)
+    const before = best
     best = Math.max(best, left + right)
     push({ phase: 'combine', activeLine: 7, activeId: node.id, leftDepth: left, rightDepth: right, pathEdges: left + right,
+      why: `At ${node.val}, the path that bends here has ${left} + ${right} = ${left + right} edges. It becomes the new best only if it beats ${before}.`,
+      compare: { left: { label: 'Left + right', value: left + right }, right: { label: 'Best before', value: before }, op: left + right > before ? '>' : '<=', verdict: left + right > before ? 'Longer, so it becomes the best.' : 'Not longer, so the best stays.' },
       message: `Path through ${node.val} has ${left} + ${right} = ${left + right} edges. Best is ${best}.` })
     const current = 1 + Math.max(left, right)
     depths[node.id] = current
     push({ phase: 'return', activeLine: 8, activeId: node.id, leftDepth: left, rightDepth: right, pathEdges: left + right,
+      why: `Backtrack: return depth ${current} = 1 + max(${left}, ${right}) for node ${node.val} to its parent. The parent can now use this depth.`,
       message: `Return depth ${current} for node ${node.val}.` })
     return current
   }
 
   depth(buildTree(values))
-  push({ phase: 'done', activeLine: 10, message: `Done. The diameter is ${best} edges.` })
+  push({ phase: 'done', activeLine: 10,
+    why: `The recursion stops here because every node has been visited and returned. The diameter is the best bend found, ${best} edges.`,
+    message: `Done. The diameter is ${best} edges.` })
   return { input: values, result: best, frames }
 }
 
