@@ -64,36 +64,47 @@ export function buildTrace(values) {
   const count = new Map()
   let maxCount = 0
   const snapshot = fields => frames.push({
-    node: null, val: null, traverseTo: null, result: null,
+    node: null, val: null, traverseTo: null, result: null, why: null, compare: null,
     ...fields,
     count: Object.fromEntries(count),
     maxCount,
   })
 
   const root = decodeTree(values)
-  snapshot({ phase: 'init', activeLine: 2, message: 'Empty count map and maximum count 0.' })
+  snapshot({ phase: 'init', activeLine: 2,
+    why: `We do this step and repeat it until every node has been counted. The walk goes in order, left subtree first, so the values come out sorted and equal values sit next to each other. The count map and maximum start empty at 0.`,
+    message: 'Empty count map and maximum count 0.' })
 
   function inorder(node) {
     if (node === null) return
     if (node.left) snapshot({ phase: 'traverse', activeLine: 5, node: node.id, val: node.val, traverseTo: 'left',
+      why: `Node ${node.val} has a left child, so the in-order walk goes there first. Everything on that side is at most ${node.val}, so it is counted before ${node.val} itself.`,
       message: `From ${node.val}, go into the left subtree first.` })
     inorder(node.left)
     count.set(node.val, (count.get(node.val) ?? 0) + 1)
+    const prevMax = maxCount
+    const occurrences = count.get(node.val)
     snapshot({ phase: 'count', activeLine: 6, node: node.id, val: node.val,
-      message: `Count ${node.val}: now ${count.get(node.val)} occurrence(s).` })
-    if (count.get(node.val) > maxCount) {
-      maxCount = count.get(node.val)
+      why: `Value ${node.val} has been seen ${occurrences} time(s) so far. Adding this node makes ${occurrences} occurrence(s) for ${node.val}.`,
+      compare: { left: { label: `Count of ${node.val}`, value: occurrences }, right: { label: 'Max so far', value: prevMax }, op: occurrences > prevMax ? '>' : '<=', verdict: occurrences > prevMax ? 'This value now beats the maximum.' : 'The maximum does not change.' },
+      message: `Count ${node.val}: now ${occurrences} occurrence(s).` })
+    if (occurrences > maxCount) {
+      maxCount = occurrences
       snapshot({ phase: 'max_update', activeLine: 7, node: node.id, val: node.val,
+        why: `The count ${occurrences} is greater than the previous maximum ${prevMax}, so ${node.val} is now the leader. Any value tied with it will be collected at the end.`,
         message: `The maximum count rises to ${maxCount}.` })
     }
     if (node.right) snapshot({ phase: 'traverse', activeLine: 8, node: node.id, val: node.val, traverseTo: 'right',
+      why: `Node ${node.val} has a right child, so the walk moves there after finishing ${node.val}. The right side holds values at least ${node.val}.`,
       message: `From ${node.val}, go into the right subtree.` })
     inorder(node.right)
   }
 
   inorder(root)
   const result = [...count.entries()].filter(([, occurrences]) => occurrences === maxCount).map(([value]) => value).sort((a, b) => a - b)
-  snapshot({ phase: 'done', activeLine: 10, result: [...result], message: `Modes: [${result.join(', ')}] with count ${maxCount}.` })
+  snapshot({ phase: 'done', activeLine: 10, result: [...result],
+    why: `The walk stops here because every node has been visited and the recursion has returned to the root. The maximum count is ${maxCount}, so the modes are the values that reached it: [${result.join(', ')}].`,
+    message: `Modes: [${result.join(', ')}] with count ${maxCount}.` })
   return { input: values, result, frames }
 }
 
