@@ -24,7 +24,8 @@ export function buildTrace(graph) {
     color[t][c][c] = 2; queue.push([c, c, t, 2])
   }
   const snap = () => ({ mouseTurn: color[1].map(r => r.map(v => SYMBOL[v])), catTurn: color[2].map(r => r.map(v => SYMBOL[v])), queueLength: queue.length })
-  const frames = [{ phase: 'start', pythonLine: 4, activeLine: at('Let n be the number'), ...snap(), colored: [], message: 'Seed the known outcomes: mouse in the hole (0) is a mouse win, and cat on the mouse is a cat win, for either player to move.' }]
+  const frames = [{ phase: 'start', pythonLine: 4, activeLine: at('Let n be the number'), ...snap(), colored: [], compare: null,
+    why: 'Some outcomes are known before any move: the mouse in hole 0 has won, and a cat sharing a node with the mouse has won. These seeds are queued, and every decided state is then used to decide its predecessors.', message: 'Seed the known outcomes: mouse in the hole (0) is a mouse win, and cat on the mouse is a cat win, for either player to move.' }]
   let head = 0
   while (head < queue.length) {
     const [m, c, t, res] = queue[head++]
@@ -44,10 +45,13 @@ export function buildTrace(graph) {
       }
     }
     frames.push({ phase: 'propagate', pythonLine: 23, activeLine: at('for each parent state'), ...snap(), turn: t, cell: [m, c], colored,
+      why: `Pop (mouse ${m}, cat ${c}) with ${t === 1 ? 'the mouse' : 'the cat'} to move, which is decided as a ${res === 1 ? 'mouse' : 'cat'} win. Each predecessor is checked: if the player to move can reach this result, it is decided; otherwise one escape is removed from its count.`,
+      compare: { left: { label: 'Player to move', value: t === 1 ? 'mouse' : 'cat' }, right: { label: 'Winner of this state', value: res === 1 ? 'mouse' : 'cat' }, op: t === res ? '==' : '!=', verdict: t === res ? 'The player to move wins, so each such predecessor is decided at once.' : 'The player to move loses, so a predecessor is decided only when all its escapes are gone.' },
       message: `Pop state (mouse ${m}, cat ${c}, ${t === 1 ? 'mouse' : 'cat'} to move) = ${res === 1 ? 'mouse win' : 'cat win'}. ${notes.length ? notes.join('; ') + '.' : 'No predecessor changes.'}` })
   }
   const result = color[1][1][2]
-  frames.push({ phase: 'done', pythonLine: 35, activeLine: at('return the color of'), ...snap(), turn: 1, cell: [1, 2], colored: [], message: result === 0 ? 'The start state (mouse 1, cat 2) never got a forced result: draw.' : `The start state is a forced ${result === 1 ? 'mouse' : 'cat'} win.` })
+  frames.push({ phase: 'done', pythonLine: 35, activeLine: at('return the color of'), ...snap(), turn: 1, cell: [1, 2], colored: [], compare: null,
+    why: `The loop stops here because the queue is empty, so no state can be decided any further. The start state (mouse 1, cat 2, mouse to move) is ${result === 0 ? 'still undecided, a draw' : `a ${result === 1 ? 'mouse' : 'cat'} win`}.`, message: result === 0 ? 'The start state (mouse 1, cat 2) never got a forced result: draw.' : `The start state is a forced ${result === 1 ? 'mouse' : 'cat'} win.` })
   return { input: graph, result, frames }
 }
 export const code = `Let n be the number of nodes; color and degree start empty, and the cat may never enter hole 0

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   inputLabel: 'Graph adjacency list (JSON)',
   url: 'https://leetcode.com/problems/cat-and-mouse/',
   complexity: 'O(n^3) time and O(n^2) space for n nodes (states times moves). Graphs are capped at 16 nodes.',
+  intuition: "We decide states from the known results and repeat, propagating each decision backwards, until the queue is empty, then read the start state.",
   question: "On a graph, a cat and a mouse move alternately; the mouse wins at node 0 and the cat cannot enter it. Find the winner from the start.",
   approaches: [
     { name: "Retrograde game analysis", intuition: "Mark terminal states, then propagate wins and losses backwards, decreasing each unresolved state's count of moves.", time: "O(n^3)", space: "O(n^2)" },
@@ -29,7 +30,7 @@ const definition = {
 
 const cellFor = (step, turn) => step.turn === turn && step.cell ? { row: step.cell[0], column: step.cell[1] } : null
 export default function CatAndMouse() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const n = step.mouseTurn.length
     const labels = Array.from({ length: n }, (_, i) => i)
     const related = turn => (step.colored ?? []).filter(c => c[0] === turn).map(c => ({ row: c[1], column: c[2] }))
