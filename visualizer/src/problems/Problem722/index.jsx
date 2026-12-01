@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -12,6 +12,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Source lines (JSON array of strings)',
   url: 'https://leetcode.com/problems/remove-comments/',
   complexity: 'O(total characters) time and O(total characters) space for the output.',
+  intuition: 'Track one flag: whether a block comment is open. Outside a block, // ends the line; inside a block, only */ matters.',
   question: "Remove comments from source code, handling line and block comments.",
   approaches: [
     { name: "Character state machine", intuition: "Scan the source as a small state machine: line comments end a line, block comments may span lines.", time: "O(n)", space: "O(n)" },
@@ -41,7 +42,7 @@ function statusRows(source, frames, current) {
 }
 
 export default function RemoveComments() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const current = run.frames.indexOf(step)
     const rows = statusRows(run.input, run.frames, current)
     return <>

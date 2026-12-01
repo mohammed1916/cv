@@ -10,7 +10,7 @@ export function buildTrace(source) {
   const out = []
   let current = ''
   let inBlock = false
-  const frames = [{ phase: 'start', pythonLine: 2, line: 0, output: [], inBlock: false, activeLine: 2, message: 'Scan each line, tracking whether a block comment is open.' }]
+  const frames = [{ phase: 'start', why: 'We do this step and repeat it until the last source line is read. Here no block comment is open yet, so the characters we read count as code.', compare: null, pythonLine: 2, line: 0, output: [], inBlock: false, activeLine: 2, message: 'Scan each line, tracking whether a block comment is open.' }]
   source.forEach((line, lineNo) => {
     let i = 0
     while (i < line.length) {
@@ -19,7 +19,7 @@ export function buildTrace(source) {
         else i++
       } else if (line.startsWith('/*', i)) {
         inBlock = true; i += 2
-        frames.push({ phase: 'block', pythonLine: 14, line: lineNo, kept: current, output: [...out], inBlock, activeLine: 6, message: `Line ${lineNo}: block comment opens.` })
+        frames.push({ phase: 'block', why: `Line ${lineNo} has a /* here, so a block comment opens. Characters are dropped until a */ closes it, and that close may be on a later line.`, compare: null, pythonLine: 14, line: lineNo, kept: current, output: [...out], inBlock, activeLine: 6, message: `Line ${lineNo}: block comment opens.` })
       } else if (line.startsWith('//', i)) {
         break
       } else {
@@ -31,11 +31,11 @@ export function buildTrace(source) {
     if (inBlock) return
     if (current.length) {
       out.push(current)
-      frames.push({ phase: 'emit', pythonLine: 24, line: lineNo, kept: current, output: [...out], inBlock, activeLine: 10, message: `Line ${lineNo} keeps "${current}".` })
-    } else frames.push({ phase: 'drop', pythonLine: 23, line: lineNo, kept: '', output: [...out], inBlock, activeLine: 11, message: `Line ${lineNo} is empty after removing comments: drop it.` })
+      frames.push({ phase: 'emit', why: `Line ${lineNo} is not inside a block comment and still has "${current}" after comments are removed. That text is kept as output entry ${out.length}.`, compare: { left: { label: 'Kept characters', value: current.length }, right: { label: 'Needed to keep', value: 1 }, op: '>=', verdict: 'At least one character remains, so the line is kept.' }, pythonLine: 24, line: lineNo, kept: current, output: [...out], inBlock, activeLine: 10, message: `Line ${lineNo} keeps "${current}".` })
+    } else frames.push({ phase: 'drop', why: `Line ${lineNo} has no characters left once its comments are removed, so there is nothing to output. Dropping it keeps blank comment lines out of the result.`, compare: { left: { label: 'Kept characters', value: 0 }, right: { label: 'Needed to keep', value: 1 }, op: '<', verdict: 'Nothing remains, so the line is dropped.' }, pythonLine: 23, line: lineNo, kept: '', output: [...out], inBlock, activeLine: 11, message: `Line ${lineNo} is empty after removing comments: drop it.` })
     current = ''
   })
-  frames.push({ phase: 'done', pythonLine: 26, line: source.length - 1, output: [...out], inBlock, result: out, activeLine: 13, message: `${out.length} line${out.length === 1 ? '' : 's'} of code remain.` })
+  frames.push({ phase: 'done', why: 'The loop stops here because every source line has been read. The kept lines are returned in their original order.', compare: null, pythonLine: 26, line: source.length - 1, output: [...out], inBlock, result: out, activeLine: 13, message: `${out.length} line${out.length === 1 ? '' : 's'} of code remain.` })
   return { input: source, result: out, frames }
 }
 
