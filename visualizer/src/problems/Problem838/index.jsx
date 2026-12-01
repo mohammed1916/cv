@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -10,6 +10,7 @@ const definition = {
     { id: 'done', label: 'Complete', description: 'The sign of each net force gives the final direction.' },
   ],
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Dominoes string (JSON)',
+  intuition: 'We do this step and repeat it for every domino, one sweep from each side; a domino falls the way its stronger nearby push points.',
   url: 'https://leetcode.com/problems/push-dominoes/',
   complexity: 'O(n) time and O(n) space: two linear sweeps and one pass to build the answer.',
   question: "Each domino is pushed left, pushed right, or standing; find the final state after forces from neighbours settle.",
@@ -28,7 +29,7 @@ const definition = {
   ],
 }
 export default function PushDominoes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Dominoes" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => run.input[i] === '.' ? '' : run.input[i]} />
     <IndexedSequence label="Net force" length={run.input.length} active={step.index} valueAt={i => step.force[i]} roleAt={i => step.force[i] > 0 ? 'right' : step.force[i] < 0 ? 'left' : ''} />
     <output aria-label="Result">{step.phase === 'done' ? `Result: ${run.result}` : `Running force f = ${step.f}`}</output>
