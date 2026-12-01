@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -12,6 +12,7 @@ const definition = {
   url: 'https://leetcode.com/problems/maximum-binary-tree/',
   complexity: 'O(n²) time in the worst case (a sorted array), O(n log n) on average, and O(n) space for the tree.',
   question: "Build a maximum binary tree from an array in which each node is the maximum of its range.",
+  intuition: "We pick the largest value in the current range as its root, then repeat on the left and right parts until every range is empty.",
   approaches: [
     { name: "Monotonic stack", intuition: "Maintain a decreasing stack of nodes; each new value becomes the parent of smaller values it displaces.", time: "O(n)", space: "O(n)" },
   ],
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function MaximumBinaryTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const lo = step.lo ?? 0
     const hi = step.hi ?? run.input.length - 1
     return <>

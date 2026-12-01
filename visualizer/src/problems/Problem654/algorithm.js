@@ -14,14 +14,14 @@ export function buildTrace(nums) {
     let best = lo
     for (let i = lo + 1; i <= hi; i++) if (nums[i] > nums[best]) best = i
     const node = { id: nextId++, value: nums[best], left: null, right: null }
-    frames.push({ phase: 'range', lo, hi, best, value: nums[best], activeLine: L('let best = lo'), pythonLine: P('best = lo'), message: `Range ${lo}…${hi}: the largest value is ${nums[best]} at index ${best}; it becomes this node.` })
+    frames.push({ phase: 'range', lo, hi, best, value: nums[best], compare: { left: { label: 'Maximum so far', value: nums[best] }, right: { label: 'Left edge', value: nums[lo] }, op: best === lo ? '=' : '>', verdict: best === lo ? 'The left edge is already the largest, so it is the root.' : 'A later value beats the left edge, so it becomes the root.' }, why: `Range ${lo}…${hi} is handled as one subtree. Its largest value ${nums[best]} cannot sit below any other node here, so it is the root for this range. The left and right parts are handled next.`, activeLine: L('let best = lo'), pythonLine: P('best = lo'), message: `Range ${lo}…${hi}: the largest value is ${nums[best]} at index ${best}; it becomes this node.` })
     node.left = build(lo, best - 1)
     node.right = build(best + 1, hi)
     return node
   }
   const root = build(0, nums.length - 1)
   const result = levelValues(root)
-  frames.push({ phase: 'done', lo: 0, hi: nums.length - 1, best: null, value: null, result, activeLine: L('return build(0'), pythonLine: P('return build(0'), message: 'The maximum binary tree is built.' })
+  frames.push({ phase: 'done', lo: 0, hi: nums.length - 1, best: null, value: null, result, compare: null, why: 'The recursion stops because every range has produced its node. An empty range returns null, so no more nodes are added.', activeLine: L('return build(0'), pythonLine: P('return build(0'), message: 'The maximum binary tree is built.' })
   return { input: nums, root, result, frames }
 }
 
