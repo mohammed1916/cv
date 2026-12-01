@@ -38,19 +38,24 @@ export function buildTrace(nums) {
   let moves = 0
   const push = fields => frames.push({ values: [...sorted], medianIndex, median, index: null, diff: null, moves, ...fields })
 
-  push({ phase: 'start', activeLine: 1, values: [...nums], message: `Array of ${nums.length} values. Each move changes one value by 1.` })
-  push({ phase: 'sorted', activeLine: 2, message: `Sorted: ${sorted.join(', ')}.` })
-  push({ phase: 'median', activeLine: 3, message: `Median index ${medianIndex} holds ${median}. Move every value to ${median}.` })
-  push({ phase: 'init_moves', activeLine: 4, message: 'Start the total at 0.' })
+  push({ phase: 'start', activeLine: 1, values: [...nums], why: `We do this step and repeat it until every value has been measured against the median. Each move changes one value by 1, so we count the distance for each of the ${nums.length} values.`, message: `Array of ${nums.length} values. Each move changes one value by 1.` })
+  push({ phase: 'sorted', activeLine: 2, why: `Sorting puts the values in order, so the middle value can be found by its position. Sorted: ${sorted.join(', ')}.`, message: `Sorted: ${sorted.join(', ')}.` })
+  push({ phase: 'median', activeLine: 3, why: `Moving every value to the median gives the smallest total distance. The median index is floor(${nums.length} / 2) = ${medianIndex}, which holds ${median}.`, message: `Median index ${medianIndex} holds ${median}. Move every value to ${median}.` })
+  push({ phase: 'init_moves', activeLine: 4, why: 'The total starts at 0 because no distance has been added yet.', message: 'Start the total at 0.' })
 
   sorted.forEach((value, index) => {
     const diff = Math.abs(value - median)
-    push({ phase: 'measure', activeLine: 5, index, diff, message: `Value ${value} is ${diff} away from ${median}.` })
+    push({
+      phase: 'measure', activeLine: 5, index, diff,
+      why: `Value ${value} must travel |${value} - ${median}| = ${diff} steps to reach the median ${median}.`,
+      compare: { left: { label: 'Value', value }, right: { label: 'Median', value: median }, op: value > median ? '>' : value < median ? '<' : '=', verdict: value === median ? 'Already equal to the median, so no move is needed.' : `Distance ${diff} is measured from the median.` },
+      message: `Value ${value} is ${diff} away from ${median}.`,
+    })
     moves += diff
-    push({ phase: 'add_move', activeLine: 6, index, diff, moves, message: `Add ${diff}: total moves ${moves}.` })
+    push({ phase: 'add_move', activeLine: 6, index, diff, moves, why: `The distance ${diff} is added to the running total, which is now ${moves}.`, message: `Add ${diff}: total moves ${moves}.` })
   })
 
-  push({ phase: 'done', activeLine: 7, index: null, diff: null, moves, message: `Return ${moves}: the fewest moves.` })
+  push({ phase: 'done', activeLine: 7, index: null, diff: null, moves, why: `The loop stops here because every sorted value has been measured against the median. The fewest moves is ${moves}.`, message: `Return ${moves}: the fewest moves.` })
   return { input: nums, result: moves, frames }
 }
 
