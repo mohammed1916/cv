@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import TreeAverageView from './TreeAverageView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import './TreeAverageView.css'
@@ -32,7 +32,7 @@ const definition = {
 }
 
 export default function MaximumAverageSubtree() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <TreeAverageView run={run} step={step} />}
     renderReasoning={({ step }) => <p>{step.message}</p>} />
 }

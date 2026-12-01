@@ -35,26 +35,27 @@ export function buildTrace({ values }) {
   const frames = []
   const snap = extra => ({ done: { ...done }, best: { ...best }, ...extra })
 
-  frames.push({ pythonLine: 14, activeLine: L('call visit(root)'), phase: 'start', node: root.id, message: 'Visit the root; each call returns the sum and size of its subtree.', ...snap() })
+  frames.push({ pythonLine: 14, activeLine: L('call visit(root)'), phase: 'start', node: root.id, why: `The root has value ${root.val}. Every subtree's sum and size is needed, and every subtree is reached from the root, so the search starts here.`, message: 'Visit the root; each call returns the sum and size of its subtree.', ...snap() })
 
   function visit(node) {
-    frames.push({ pythonLine: 4, activeLine: L('if node is empty'), phase: 'enter', node: node.id, message: `Enter node ${node.val}; its children are visited first.`, ...snap() })
+    frames.push({ pythonLine: 4, activeLine: L('if node is empty'), phase: 'enter', node: node.id, why: `Node ${node.val} cannot compute its own average until its children report their sums and sizes, so it waits for them.`, message: `Enter node ${node.val}; its children are visited first.`, ...snap() })
     const left = node.left ? visit(node.left) : { total: 0, size: 0 }
     const right = node.right ? visit(node.right) : { total: 0, size: 0 }
     const total = node.val + left.total + right.total
     const size = 1 + left.size + right.size
-    frames.push({ pythonLine: 8, activeLine: L('total is node value'), phase: 'combine', node: node.id, total, size, message: `Subtree at ${node.val} sums to ${total} over ${size} node${size === 1 ? '' : 's'}.`, ...snap() })
+    frames.push({ pythonLine: 8, activeLine: L('total is node value'), phase: 'combine', node: node.id, total, size, why: `The children return sums ${left.total} and ${right.total}. Adding node ${node.val} gives ${total}, and counting the node itself gives ${size}.`, message: `Subtree at ${node.val} sums to ${total} over ${size} node${size === 1 ? '' : 's'}.`, ...snap() })
     const average = total / size
     done[node.id] = { total, size, average }
-    frames.push({ pythonLine: 10, activeLine: L('average is total'), phase: 'average', node: node.id, total, size, average, message: `Average ${total} / ${size} = ${average.toFixed(5)}.`, ...snap() })
+    frames.push({ pythonLine: 10, activeLine: L('average is total'), phase: 'average', node: node.id, total, size, average, why: `An average is the subtree total divided by its node count: ${total} / ${size}.`, message: `Average ${total} / ${size} = ${average.toFixed(5)}.`, ...snap() })
+    const previous = best.value
     const improved = best.value === null || average > best.value
     if (improved) best = { value: average, id: node.id }
-    frames.push({ pythonLine: 11, activeLine: L('if average is above best'), phase: improved ? 'update' : 'keep', node: node.id, average, message: improved ? `${average.toFixed(5)} is the new best average.` : `${average.toFixed(5)} does not beat the best so far.`, ...snap() })
+    frames.push({ pythonLine: 11, activeLine: L('if average is above best'), phase: improved ? 'update' : 'keep', node: node.id, average, compare: previous === null ? undefined : { left: { label: 'this average', value: Number(average.toFixed(5)) }, right: { label: 'best so far', value: Number(previous.toFixed(5)) }, op: '>', verdict: improved }, why: previous === null ? `This is the first subtree average, so it becomes the best so far.` : `The loop compares this subtree's average with the best one seen before, which is ${previous.toFixed(5)}.`, message: improved ? `${average.toFixed(5)} is the new best average.` : `${average.toFixed(5)} does not beat the best so far.`, ...snap() })
     return { total, size }
   }
 
   visit(root)
-  frames.push({ pythonLine: 15, activeLine: L('return best'), phase: 'done', node: null, message: `The largest subtree average is ${best.value.toFixed(5)}.`, ...snap() })
+  frames.push({ pythonLine: 15, activeLine: L('return best'), phase: 'done', node: null, why: `Every subtree has been compared, and the largest average is ${best.value.toFixed(5)}. Nothing else can replace it.`, message: `The largest subtree average is ${best.value.toFixed(5)}.`, ...snap() })
   const plain = nodes.map(n => ({ id: n.id, val: n.val, left: n.left ? n.left.id : null, right: n.right ? n.right.id : null }))
   return { input: { values }, result: best.value, nodes: plain, root: root.id, frames }
 }
