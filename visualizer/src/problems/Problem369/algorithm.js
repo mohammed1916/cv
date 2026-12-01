@@ -47,30 +47,30 @@ export function buildTrace(values) {
     ...fields,
   })
 
-  push({ phase: 'start', activeLine: 2, anchor: -1, message: 'Sentinel 0 placed before the head. The anchor starts there.' })
+  push({ phase: 'start', activeLine: 2, anchor: -1, why: 'We do this step and repeat it for each digit until the list is scanned, so we know the last digit that is not 9. Before the scan, the sentinel stands in as that anchor in case every digit is 9.', message: 'Sentinel 0 placed before the head. The anchor starts there.' })
 
   let notNine = sentinel
   for (let node = nodes[0]; node; node = node.next) {
-    push({ phase: 'scan', activeLine: 4, cursor: node.id, anchor: notNine.id, message: `Visit digit ${node.val}.` })
+    push({ phase: 'scan', activeLine: 4, cursor: node.id, anchor: notNine.id, why: `The scan reaches digit ${node.val}. Only a digit that is not 9 can absorb a carry, so we check it.`, compare: { left: { label: 'Digit', value: node.val }, right: { label: 'Nine', value: 9 }, op: node.val !== 9 ? '≠' : '=', verdict: node.val !== 9 ? 'Not 9, so this digit becomes the anchor.' : 'It is 9, so the carry passes through and the anchor stays.' }, message: `Visit digit ${node.val}.` })
     if (node.val !== 9) {
       notNine = node
-      push({ phase: 'anchor', activeLine: 5, cursor: node.id, anchor: notNine.id, message: `Digit ${node.val} is not 9, so it is the anchor.` })
+      push({ phase: 'anchor', activeLine: 5, cursor: node.id, anchor: notNine.id, why: `Digit ${node.val} is not 9, so adding one here stops the carry. It is the latest such digit seen so far, so it replaces the anchor.`, message: `Digit ${node.val} is not 9, so it is the anchor.` })
     }
   }
 
   notNine.val += 1
-  push({ phase: 'increment', activeLine: 6, anchor: notNine.id, message: `Increment the anchor: it becomes ${notNine.val}.` })
+  push({ phase: 'increment', activeLine: 6, anchor: notNine.id, why: `The scan stops at the end of the list. The anchor is the last non-9 digit, so adding one there is the carry's stopping point. Everything after it was 9, so it will become 0.`, message: `Increment the anchor: it becomes ${notNine.val}.` })
 
   const zeroed = []
   for (let node = notNine.next; node; node = node.next) {
     node.val = 0
     zeroed.push(node.id)
-    push({ phase: 'zero', activeLine: 8, cursor: node.id, anchor: notNine.id, zeroed: [...zeroed], message: `Digit after the anchor is set to 0.` })
+    push({ phase: 'zero', activeLine: 8, cursor: node.id, anchor: notNine.id, zeroed: [...zeroed], why: `These digits came after the anchor, so the carry passed through them and turned 9 into 0. Digit ${node.val} is reset now.`, message: `Digit after the anchor is set to 0.` })
   }
 
   const digits = listSnapshot(nodes[0]).map(entry => entry.val)
   const result = sentinel.val === 1 ? [1, ...digits] : digits
-  push({ phase: 'finish', activeLine: 10, anchor: notNine.id, zeroed: [...zeroed], result, message: `Result: ${result.join('')}.` })
+  push({ phase: 'finish', activeLine: 10, anchor: notNine.id, zeroed: [...zeroed], result, why: 'The loop stops here because the zeroing pass has reached the end of the list. If the sentinel became 1, that new leading digit is returned in front of the digits.', message: `Result: ${result.join('')}.` })
   return { input: values, result, frames }
 }
 
