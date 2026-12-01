@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function DesignExcelSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <DPTable title="Sheet values" values={step.grid} activeCell={step.cell} relatedCells={step.refs} rowLabels={run.rowLabels} columnLabels={run.columnLabels} />
     <output aria-label="Value">{step.value === null ? 'No value returned by this operation' : `Value: ${step.value}`}</output>
   </>} renderReasoning={() => <>
