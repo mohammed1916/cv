@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/robot-room-cleaner.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function RobotRoomVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RobotRoomScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RobotRoomScene run={run} step={step} />} />
 }
 
 export default withProblemStory(RobotRoomVisualizer, storyGuide);

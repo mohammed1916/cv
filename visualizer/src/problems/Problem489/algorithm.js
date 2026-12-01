@@ -118,20 +118,20 @@ export function buildTrace(room) {
   // cell is relative to the start, so the visited set does not depend on the room layout.
   function backtrack(cell, facing) {
     visited.add(`${cell[0]},${cell[1]}`)
-    push({ phase: 'enter', activeLine: 4, cell, message: `Enter relative cell (${cell[0]}, ${cell[1]}): mark it visited.` })
+    push({ phase: 'enter', activeLine: 4, cell, why: `The robot enters relative cell (${cell[0]}, ${cell[1]}). It is marked visited so no later branch enters it again.`, message: `Enter relative cell (${cell[0]}, ${cell[1]}): mark it visited.` })
     api.clean()
-    push({ phase: 'enter', activeLine: 5, cell, message: 'robot.clean() on this cell.' })
+    push({ phase: 'enter', activeLine: 5, cell, why: `The robot cleans the cell it stands on. The cleaned set now holds ${cleanedKeys.length} cell${cleanedKeys.length === 1 ? '' : 's'}.`, message: 'robot.clean() on this cell.' })
 
     for (let i = 0; i < 4; i++) {
       const direction = (facing + i) % 4
       const next = [cell[0] + DIRS[direction][0], cell[1] + DIRS[direction][1]]
       const nextKey = `${next[0]},${next[1]}`
       if (visited.has(nextKey)) {
-        push({ phase: 'probe', activeLine: 9, cell, probe: 'known', direction,
+        push({ phase: 'probe', activeLine: 9, cell, probe: 'known', direction,why: `The cell ahead in direction ${LABELS[direction]} is already visited, so the loop skips it without spending a move() call.`, 
           message: `Facing ${LABELS[direction]}: that cell is already visited, so move() is not called.` })
       } else {
         const moved = api.move()
-        push({ phase: 'probe', activeLine: 9, cell, probe: moved ? 'moved' : 'blocked', direction,
+        push({ phase: 'probe', activeLine: 9, cell, probe: moved ? 'moved' : 'blocked', direction,why: moved ? `move() succeeded, so the robot stands on a new open cell and the recursion enters it next.` : `move() returned false: a wall blocks that direction, so the robot stays where it is and the loop goes on.`, 
           message: moved
             ? `Facing ${LABELS[direction]}: move() succeeded, so recurse into (${next[0]}, ${next[1]}).`
             : `Facing ${LABELS[direction]}: move() is blocked by a wall.` })
@@ -142,19 +142,19 @@ export function buildTrace(room) {
           api.move()
           api.turnRight()
           api.turnRight()
-          push({ phase: 'return', activeLine: 11, cell, direction,
+          push({ phase: 'return', activeLine: 11, cell, direction,why: `The recursion from this branch has stopped, so the loop backtracks: the robot turns around, steps back, and turns to face ${LABELS[direction]} again.`, 
             message: `Back at (${cell[0]}, ${cell[1]}) facing ${LABELS[direction]} again.` })
         }
       }
       api.turnRight()
-      push({ phase: 'turn', activeLine: 12, cell, direction,
+      push({ phase: 'turn', activeLine: 12, cell, direction,why: `The loop has finished this direction, so the robot turns right to try the next one, ${LABELS[(direction + 1) % 4]}.`, 
         message: `Turn right: next direction is ${LABELS[(direction + 1) % 4]}.` })
     }
   }
 
-  push({ phase: 'init', activeLine: 2, message: `Robot starts at the open cell (${startRow}, ${startCol}) facing up.` })
+  push({ phase: 'init', activeLine: 2, why: `We walk the room by recursion and repeat the same routine at each cell: clean it, try the four directions, and walk back after each branch. The loop stops when every reachable cell is clean. The robot starts at the first open cell facing up.`, message: `Robot starts at the open cell (${startRow}, ${startCol}) facing up.` })
   backtrack([0, 0], 0)
-  push({ phase: 'done', activeLine: 13, done: true,
+  push({ phase: 'done', activeLine: 13, done: true,why: `The loop stops here: all four directions were tried at the start, so no open cell is left to enter.`, 
     message: `All ${cleanedKeys.length} reachable cells are clean. The robot is back at its start, facing up.` })
 
   return {
