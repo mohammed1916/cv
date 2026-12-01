@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -17,6 +17,7 @@ const definition = {
   inputLabel: 'Object {richer, quiet} (JSON)',
   url: 'https://leetcode.com/problems/loud-and-rich/',
   complexity: 'O(n + r) time and O(n + r) space with memoization. The visualization caps n at 20 and r at 40.',
+  intuition: 'We search richer people from each person, keep the quietest candidate, and repeat for everyone until every answer is known.',
   question: "Given who is richer than whom and each person's quietness, find for each person the quietest person who is at least as rich.",
   approaches: [
     { name: "DFS with memo over richer edges", intuition: "From each person, search the people who are at least as rich and keep the quietest, reusing results.", time: "O(n + E)", space: "O(n)" },
@@ -33,7 +34,7 @@ const definition = {
 }
 
 export default function LoudAndRich() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const prev = run.frames[run.frames.indexOf(step) - 1]
     const resolved = step.ans.map((a, i) => (a === -1 ? -1 : i)).filter(i => i >= 0)
     return <>
