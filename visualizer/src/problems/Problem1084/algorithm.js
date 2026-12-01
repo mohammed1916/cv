@@ -73,21 +73,21 @@ const END = '2019-03-31'
 export function buildTrace(input) {
   const { Product, Sales } = input
   const frames = []
-  frames.push(frame('load', 'FROM Product p', 'def ', 'Read the product list.', ['product_id', 'product_name'], Product))
+  frames.push(frame('load', 'FROM Product p', 'def ', 'Read the product list.', ['product_id', 'product_name'], Product, { why: `We do this step and repeat it for each product until every product is kept or dropped. The query starts from the ${Product.length} products in the Product table.` }))
 
   const joined = []
   for (const sale of Sales) {
     const product = Product.find(row => row.product_id === sale.product_id)
     if (product) joined.push({ product_id: product.product_id, product_name: product.product_name, sale_date: sale.sale_date })
   }
-  frames.push(frame('join', 'JOIN Sales s', 'joined =', `Pair ${joined.length} sales with their products.`, ['product_id', 'product_name', 'sale_date'], joined))
+  frames.push(frame('join', 'JOIN Sales s', 'joined =', `Pair ${joined.length} sales with their products.`, ['product_id', 'product_name', 'sale_date'], joined, { why: `Each sale is matched to its product by product_id, so every sale date now sits beside its product name. ${joined.length} sales found a product.` }))
 
   const spans = []
   const result = []
   for (const product of Product) {
     const dates = joined.filter(row => row.product_id === product.product_id).map(row => row.sale_date)
     if (dates.length === 0) {
-      frames.push(frame('range', 'MIN(s.sale_date)', 'spans =', `Product ${product.product_id} has no sales, so it does not qualify.`, ['product_id', 'product_name', 'first_sale', 'last_sale', 'kept'], spans))
+      frames.push(frame('range', 'MIN(s.sale_date)', 'spans =', `Product ${product.product_id} has no sales, so it does not qualify.`, ['product_id', 'product_name', 'first_sale', 'last_sale', 'kept'], spans, { why: `Product ${product.product_id} has no sale, so it has no first or last date to test. It does not qualify and is skipped.` }))
       continue
     }
     const first = dates.reduce((a, b) => (a < b ? a : b))
@@ -95,8 +95,11 @@ export function buildTrace(input) {
     const ok = first >= START && last <= END
     spans.push({ product_id: product.product_id, product_name: product.product_name, first_sale: first, last_sale: last, kept: ok ? 'yes' : 'no' })
     if (ok) result.push({ product_id: product.product_id, product_name: product.product_name })
-    frames.push(frame('range', 'MIN(s.sale_date)', 'spans =', `Product ${product.product_id} runs from ${first} to ${last}, so it ${ok ? 'stays' : 'is dropped'}.`, ['product_id', 'product_name', 'first_sale', 'last_sale', 'kept'], spans))
+    frames.push(frame('range', 'MIN(s.sale_date)', 'spans =', `Product ${product.product_id} runs from ${first} to ${last}, so it ${ok ? 'stays' : 'is dropped'}.`, ['product_id', 'product_name', 'first_sale', 'last_sale', 'kept'], spans, {
+      why: `The earliest sale of product ${product.product_id} is ${first}, and the latest is ${last}. Both dates must sit inside the window from ${START} to ${END}, so ${ok ? 'both checks pass and it stays' : 'at least one check fails and it is dropped'}.`,
+      compare: { left: { label: 'First sale', value: first }, right: { label: 'Window start', value: START }, op: first >= START ? '>=' : '<', verdict: first >= START ? 'Not before the window, so this check passes.' : 'Before the window, so the product is dropped.' },
+    }))
   }
-  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} product${result.length === 1 ? '' : 's'}.`, ['product_id', 'product_name'], result))
+  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} product${result.length === 1 ? '' : 's'}.`, ['product_id', 'product_name'], result, { why: 'The loop stops here because every product has been checked against the window. The products that stayed inside it are returned in id order.' }))
   return { input, result, frames }
 }
