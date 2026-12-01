@@ -49,29 +49,29 @@ export function buildTrace(nums) {
     dp: dp.map(map => [...map].map(([diff, count]) => [String(diff), count.toString()])),
   })
 
-  snap({ phase: 'start', activeLine: 4, message: `n = ${n}. Every endpoint starts with an empty difference map.` })
+  snap({ why: `We do this step and repeat it until every endpoint has been paired with every earlier index. Here n = ${n}, and every endpoint starts with an empty difference map, so the answer is still zero.`, phase: 'start', activeLine: 4, message: `n = ${n}. Every endpoint starts with an empty difference map.` })
   for (let i = 0; i < n; i++) {
-    snap({ phase: 'endpoint', i, activeLine: 5, message: `Endpoint i=${i} (value ${nums[i]}).` })
+    snap({ why: `Endpoint i=${i} is the last element of the subsequences counted now. Its difference map starts empty and will record how many subsequences end here with each difference.`, phase: 'endpoint', i, activeLine: 5, message: `Endpoint i=${i} (value ${nums[i]}).` })
     for (let j = 0; j < i; j++) {
       const d = nums[i] - nums[j]
       const cnt = dp[j].get(d) ?? 0n
       snap({
-        phase: 'pair', i, j, d, cnt: cnt.toString(), activeLine: 8,
+        why: `The difference from j to i is ${nums[i]} - ${nums[j]} = ${d}. Only subsequences ending at j with that same difference can take i as the next element.`, compare: { left: { label: 'Subsequences at j', value: Number(cnt) }, right: { label: 'Needed', value: 1 }, op: cnt > 0n ? '>=' : '<', verdict: cnt > 0n ? 'At least one can extend to i.' : 'None exist, so nothing extends to i.' }, phase: 'pair', i, j, d, cnt: cnt.toString(), activeLine: 8,
         message: `Pair (${j}, ${i}): difference ${d}. ${cnt} subsequence(s) ending at j can extend.`,
       })
       ans += cnt
       snap({
-        phase: 'extend', i, j, d, cnt: cnt.toString(), activeLine: 9,
+        why: `${cnt === 0n ? `No subsequence at j has difference ${d}, so the answer does not change.` : `Each of the ${cnt} subsequence(s) ending at j with difference ${d} now also ends at i. Each has length at least 3, so ${cnt} new subsequence(s) are added.`}`, phase: 'extend', i, j, d, cnt: cnt.toString(), activeLine: 9,
         message: cnt === 0n ? 'Nothing to extend, so the answer is unchanged.' : `Add ${cnt} new subsequence(s) of length >= 3. Total ${ans}.`,
       })
       dp[i].set(d, (dp[i].get(d) ?? 0n) + cnt + 1n)
       snap({
-        phase: 'seed', i, j, d, cnt: cnt.toString(), activeLine: 10,
+        why: `Update dp[${i}][${d}] by adding cnt + 1. The +1 is the pair (${j}, ${i}) itself, and the ${cnt} extensions are added too. The stored count is now ${dp[i].get(d)}.`, phase: 'seed', i, j, d, cnt: cnt.toString(), activeLine: 10,
         message: `dp[${i}][${d}] = ${dp[i].get(d)} (the pair plus its extensions).`,
       })
     }
   }
-  snap({ phase: 'done', activeLine: 11, message: `Done. ${ans} arithmetic subsequences.` })
+  snap({ why: `The loop stops here because every endpoint from 0 to ${n - 1} has been paired with all earlier indices. The total of ${ans} is the answer.`, phase: 'done', activeLine: 11, message: `Done. ${ans} arithmetic subsequences.` })
   return { input: nums, result: ans.toString(), frames }
 }
 

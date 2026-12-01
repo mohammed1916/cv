@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/arithmetic-slices-ii.js';
@@ -15,6 +15,7 @@ const definition = {
   build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
   inputLabel: 'Array (JSON array of integers)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.nums) })),
+  intuition: 'We do this step and repeat it until every endpoint has been paired with every earlier index.',
   complexity: 'Time is O(n^2) pair checks with map lookups. Space is O(n^2) in the worst case for the difference maps.',
   question: 'Count the subsequences of length at least three whose consecutive gaps are all equal. Indices must increase, but the chosen elements need not be adjacent.',
   approaches: [
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function ArithmeticSlicesIIVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ArithmeticSlicesIIScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ArithmeticSlicesIIScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ArithmeticSlicesIIVisualizer, storyGuide);
