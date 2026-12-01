@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 
 const cell = { border: '1px solid var(--border)', padding: '4px 8px', textAlign: 'right', fontFamily: 'monospace' }
@@ -13,6 +13,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Table (JSON object with m, n and k)',
   url: 'https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/',
   complexity: 'O(m · log(m·n)) time and O(1) extra space.',
+  intuition: 'We binary search the value, count the products at most that value, and repeat until the range holds one value.',
   question: "Find the kth smallest value in an m by n multiplication table.",
   approaches: [
     { name: "Binary search with row counting", intuition: "Binary search the value and count products no larger than it using one division per row.", time: "O(m log(mn))", space: "O(1)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function KthMultiplication() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { m, n, k } = run.input
     const hasMid = step.mid !== null && step.mid !== undefined
     return <>

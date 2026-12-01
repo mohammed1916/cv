@@ -9,17 +9,23 @@ export function parseInput(text) {
 // Binary search on the answer: count how many products are ≤ mid, row by row, and narrow toward k.
 export function buildTrace({ m, n, k }) {
   let lo = 1, hi = m * n
-  const frames = [{ phase: 'start', pythonLine: 2, lo, hi, mid: null, count: null, activeLine: L('set lo to 1'), message: `Search the value v in [1, ${m * n}] for which at least ${k} products are ≤ v.` }]
+  const frames = [{ phase: 'start', pythonLine: 2, lo, hi, mid: null, count: null, activeLine: L('set lo to 1'), why: `The answer is a value between 1 and ${m * n}, so we search that range instead of listing all ${m * n} products. Each probe counts the products at most the probe and keeps the half that contains the k-th value.`, message: `Search the value v in [1, ${m * n}] for which at least ${k} products are ≤ v.` }]
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2)
     let count = 0
     for (let i = 1; i <= m; i++) count += Math.min(n, Math.floor(mid / i))
     const enough = count >= k
-    frames.push({ phase: 'count', pythonLine: 6, lo, hi, mid, count, enough, activeLine: L('if count is at least k'), message: `mid ${mid}: ${count} products ≤ ${mid}; ${enough ? 'at least k, so answer ≤ mid' : 'fewer than k, so answer > mid'}.` })
+    frames.push({ phase: 'count', pythonLine: 6, lo, hi, mid, count, enough, activeLine: L('if count is at least k'),
+      why: `For mid = ${mid}, row i holds min(${n}, ⌊${mid} ÷ i⌋) products, and the rows add up to ${count}. ${enough ? `That reaches k = ${k}, so the answer is mid or smaller and hi moves to ${mid}.` : `That is below k = ${k}, so the answer is above mid and lo moves to ${mid + 1}.`}`,
+      compare: { left: { label: 'Products ≤ mid', value: count }, right: { label: 'k', value: k }, op: enough ? '>=' : '<', verdict: enough ? 'Enough products, so the answer is at most mid.' : 'Too few products, so the answer is above mid.' },
+      message: `mid ${mid}: ${count} products ≤ ${mid}; ${enough ? 'at least k, so answer ≤ mid' : 'fewer than k, so answer > mid'}.` })
     if (enough) hi = mid
     else lo = mid + 1
   }
-  frames.push({ phase: 'done', pythonLine: 10, lo, hi, mid: null, count: null, result: lo, activeLine: L('return lo'), message: `The ${k}-th smallest product is ${lo}.` })
+  frames.push({ phase: 'done', pythonLine: 10, lo, hi, mid: null, count: null, result: lo, activeLine: L('return lo'),
+    why: `The loop stops here because lo has reached hi, both equal to ${lo}. The range is one value, and that value is the smallest with at least ${k} products at most it.`,
+    compare: { left: { label: 'lo', value: lo }, right: { label: 'hi', value: hi }, op: '=', verdict: 'The range is a single value, so the search stops.' },
+    message: `The ${k}-th smallest product is ${lo}.` })
   return { input: { m, n, k }, result: lo, frames }
 }
 
