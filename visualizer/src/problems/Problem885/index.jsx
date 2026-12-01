@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -16,6 +16,7 @@ const definition = {
   inputLabel: 'Input [rows, cols, rStart, cStart] (JSON)',
   url: 'https://leetcode.com/problems/spiral-matrix-iii/',
   complexity: 'O(max(rows, cols)^2) time: the spiral may wander outside the grid but visits each of rows*cols cells once.',
+  intuition: 'We walk one leg of the spiral at a time and repeat, lengthening the legs every two turns, until every cell is visited.',
   question: "Walk a spiral from a starting cell on an unbounded grid until every cell of an R by C grid is visited; return the visiting order.",
   approaches: [
     { name: "Spiral with growing steps", intuition: "Walk in the order right, down, left, up, lengthening the step every two turns and recording cells inside the grid.", time: "O(max(R, C)^2)", space: "O(R * C)" },
@@ -32,7 +33,7 @@ const definition = {
 }
 
 export default function SpiralMatrixIII() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ step }) => {
       const [r, c] = step.pos
       const inside = r >= 0 && r < step.grid.length && c >= 0 && c < step.grid[0].length
