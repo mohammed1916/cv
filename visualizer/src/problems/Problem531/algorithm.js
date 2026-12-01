@@ -45,35 +45,40 @@ export function buildTrace(picture) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, r: null, c: null, pass: 'count', message: `Start with zero counts for ${rows} rows and ${cols} columns.` })
+  push({ phase: 'init', activeLine: 2, r: null, c: null, pass: 'count', why: `A pixel can only be lonely if we know the totals for its row and column, so the first pass counts everything. The picture has ${rows} rows and ${cols} columns, and all counts start at zero.`, message: `Start with zero counts for ${rows} rows and ${cols} columns.` })
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      push({ phase: 'scan', activeLine: 4, r, c, pass: 'count', message: `Scan [${r}, ${c}]: ${picture[r][c]}.` })
+      push({ phase: 'scan', activeLine: 4, r, c, pass: 'count', why: `The counting loop reads [${r}, ${c}]. Only black cells change the counts, so we check the colour first. This cell is ${picture[r][c]}.`, message: `Scan [${r}, ${c}]: ${picture[r][c]}.` })
       if (picture[r][c] === 'B') {
         rowCount[r]++
         colCount[c]++
-        push({ phase: 'count', activeLine: 5, r, c, pass: 'count', message: `Black at [${r}, ${c}]: row ${r} now has ${rowCount[r]}, column ${c} now has ${colCount[c]}.` })
+        push({ phase: 'count', activeLine: 5, r, c, pass: 'count', why: `Black at [${r}, ${c}] adds one to row ${r} and one to column ${c}. Each count now records how many black pixels that line holds so far.`, message: `Black at [${r}, ${c}]: row ${r} now has ${rowCount[r]}, column ${c} now has ${colCount[c]}.` })
       }
     }
   }
 
-  push({ phase: 'count_done', activeLine: 6, r: null, c: null, pass: 'check', message: 'Counting is complete. Now check each pixel.' })
+  push({ phase: 'count_done', activeLine: 6, r: null, c: null, pass: 'check', why: 'The counting loop stops here because every cell has been read. Each row and column total is final, so the second pass can judge each pixel.', message: 'Counting is complete. Now check each pixel.' })
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const black = picture[r][c] === 'B'
       const alone = black && rowCount[r] === 1 && colCount[c] === 1
-      push({ phase: 'check', activeLine: 8, r, c, pass: 'check', message: `Check [${r}, ${c}]: black=${black}, row count ${rowCount[r]}, column count ${colCount[c]}.` })
+      push({ phase: 'check', activeLine: 8, r, c, pass: 'check',
+        compare: black ? { left: { label: 'Row count', value: rowCount[r] }, right: { label: 'Needed', value: 1 }, op: rowCount[r] === 1 ? '=' : '≠', verdict: rowCount[r] === 1 ? `The column count ${colCount[c]} decides the rest.` : 'Another black pixel shares this row, so it is not lonely.' } : null,
+        why: black
+          ? `[${r}, ${c}] is black, so it can be lonely. Its row holds ${rowCount[r]} black pixel${rowCount[r] === 1 ? '' : 's'} and its column holds ${colCount[c]}.`
+          : `[${r}, ${c}] is white. A white cell can never be lonely, so the check moves on.`,
+        message: `Check [${r}, ${c}]: black=${black}, row count ${rowCount[r]}, column count ${colCount[c]}.` })
       if (alone) {
         lonelyCells.push([r, c])
-        push({ phase: 'lonely', activeLine: 9, r, c, pass: 'check', message: `[${r}, ${c}] is the only black pixel in its row and column.` })
+        push({ phase: 'lonely', activeLine: 9, r, c, pass: 'check', why: `[${r}, ${c}] has row count 1 and column count 1, so it is the only black pixel in both lines. It is counted, and there are now ${lonelyCells.length}.`, message: `[${r}, ${c}] is the only black pixel in its row and column.` })
       }
     }
   }
 
   const result = lonelyCells.length
-  push({ phase: 'done', activeLine: 10, r: null, c: null, pass: 'check', message: `Done. ${result} lonely pixel${result === 1 ? '' : 's'}.` })
+  push({ phase: 'done', activeLine: 10, r: null, c: null, pass: 'check', why: `The check loop stops here because every cell has been judged. ${result} lonely pixel${result === 1 ? '' : 's'} were found, and that count is the answer.`, message: `Done. ${result} lonely pixel${result === 1 ? '' : 's'}.` })
   return { input: picture, result, frames }
 }
 
