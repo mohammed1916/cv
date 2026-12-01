@@ -31,28 +31,30 @@ export function buildTrace(parsed) {
   const oddLetters = () => [...counts.entries()].filter(([, count]) => count % 2 === 1).map(([letter]) => letter).sort()
   const push = fields => frames.push({ sIndex: -1, tIndex: -1, letter: null, code: null, ...fields, result, odd: oddLetters() })
 
-  push({ phase: 'init', activeLine: 2, message: 'Start with result = 0.' })
-  push({ phase: 'xor_s', activeLine: 3, message: 'Begin the loop over s.' })
+  push({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it for every character of s and t until none are left, so the accumulator ends holding only the extra letter. The accumulator starts at 0, the identity for XOR.', message: 'Start with result = 0.' })
+  push({ phase: 'xor_s', activeLine: 3, why: `Now we loop over s, which has ${s.length} character(s). Each one is XORed into the accumulator.`, message: 'Begin the loop over s.' })
   for (let i = 0; i < s.length; i++) {
     const letter = s[i]
     const code = letter.charCodeAt(0)
     result ^= code
     counts.set(letter, (counts.get(letter) ?? 0) + 1)
     push({ phase: 'xor_s', activeLine: 4, sIndex: i, letter, code,
+      why: `'${letter}' has code ${code}. XORing it in cancels any earlier copy of '${letter}' already in the accumulator, and the accumulator is now ${result}.`,
       message: `s[${i}] = '${letter}' (code ${code}): result ^= ${code}.` })
   }
-  push({ phase: 'xor_t', activeLine: 5, message: 'Begin the loop over t.' })
+  push({ phase: 'xor_t', activeLine: 5, why: `The loop over s has ended after ${s.length} character(s). Now we loop over t, the longer string. Its matching letters should cancel the ones from s.`, message: 'Begin the loop over t.' })
   for (let i = 0; i < t.length; i++) {
     const letter = t[i]
     const code = letter.charCodeAt(0)
     result ^= code
     counts.set(letter, (counts.get(letter) ?? 0) + 1)
     push({ phase: 'xor_t', activeLine: 6, tIndex: i, letter, code,
+      why: `'${letter}' has code ${code}. If s also has this letter, the two copies cancel. The accumulator is now ${result}.`,
       message: `t[${i}] = '${letter}' (code ${code}): result ^= ${code}.` })
   }
 
   const answer = String.fromCharCode(result)
-  push({ phase: 'complete', activeLine: 7, message: `Done. Extra character: '${answer}' (code ${result}).` })
+  push({ phase: 'complete', activeLine: 7, why: `The loop stops here because every character of t has been XORed in. Only the extra letter has no partner left, so the accumulator is ${result}, which is '${answer}'.`, message: `Done. Extra character: '${answer}' (code ${result}).` })
   return { input: parsed, result: answer, frames }
 }
 
