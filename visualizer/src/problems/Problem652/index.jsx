@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/find-duplicate-subtrees/',
   complexity: 'O(n) nodes, each serialized once; the key length can add up to O(n²) characters in the worst case.',
   question: "Find one root for each duplicate subtree shape in a binary tree.",
+  intuition: "We serialize each subtree after its children and repeat for every node until the root is done, reporting each shape the second time it appears.",
   approaches: [
     { name: "Subtree serialisation map", intuition: "Serialise each subtree bottom-up and count identical strings, reporting roots whose serialisation appears twice.", time: "O(n^2) worst case", space: "O(n^2)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function DuplicateSubtrees() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     step.found.forEach(id => { roles[id] = 'found' })
     if (step.current !== null) roles[step.current] = 'current'
