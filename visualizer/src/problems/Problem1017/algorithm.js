@@ -76,27 +76,30 @@ export function buildTrace({ n }) {
   let value = n
   if (value === 0) {
     frames.push(frame('start', 'if n == 0', 'if n == 0', 'The value is zero, so the one-digit answer is 0.', { n, digits: [] },
-      'Zero is its own base-negative-two form, so no division is needed.', { left: { label: 'Value', value: n }, right: { label: 'Zero', value: 0 }, op: '==', verdict: 'Equal, so the answer is "0".' }))
+      'Zero is already its own base-negative-two form, so the loop that divides would do nothing and is skipped.', { left: { label: 'Value', value: n }, right: { label: 'Zero', value: 0 }, op: '==', verdict: 'Equal, so the answer is "0".' }))
     frames.push(frame('done', 'return digits reversed', 'return "".join', 'Result: 0.', { n, digits: [], result: '0' },
       'The zero case returns its single digit directly.', null))
     return { input: { n }, result: '0', frames }
   }
   frames.push(frame('start', 'digits = []', 'digits = []', `Start with ${value}.`, { n, value, digits: [] },
-    'Start from the input value with an empty digit list.', loopCompare(value, 'Nonzero, so the loop runs.')))
+    `Start from ${value} with an empty digit list. Each pass below removes one digit, so the list grows as the value shrinks.`, loopCompare(value, 'Nonzero, so the loop runs.')))
   while (value !== 0) {
     const bit = ((value % 2) + 2) % 2
     frames.push(frame('inspect', 'bit = ', 'bit = ',
       `${value} leaves digit ${bit} after subtracting it, so the remainder is even.`, { n, value, bit, digits: [...digits] },
-      `The digit is the remainder mod 2, kept non-negative, so the remaining value divides evenly.`, loopCompare(value, 'Nonzero, so pick another digit.')))
+      `${value} mod 2, kept non-negative, is ${bit}. Subtracting ${bit} makes ${value} - ${bit} divisible by -2, so the division is exact.`, loopCompare(value, 'Nonzero, so pick another digit.')))
     digits.push(bit)
     frames.push(frame('update', 'digits.push', 'digits.append', `Record digit ${bit}.`, { n, value, bit, digits: [...digits] },
-      `Store this digit; digits are collected from least to most significant.`, null))
+      `Digit ${bit} is the least significant digit still unknown, so it goes into the list now. The list holds ${digits.length} digit${digits.length === 1 ? '' : 's'}.`, null))
+    const before = value
     value = (value - bit) / -2
     frames.push(frame('update', 'n = (n - bit)', 'n = (n - bit)', `Divide by negative two: the next value is ${value}.`, { n, value, digits: [...digits] },
-      'Subtracting the digit and dividing by negative two gives the next value to process.', null))
+      `(${before} - ${bit}) / -2 = ${value}. The sign flips here, which is why the digits can stay 0 or 1.`, null))
   }
+  frames.push(frame('done', 'while n != 0', 'while n != 0', `The loop stops here because the value is 0.`, { n, digits: [...digits] },
+    `The value reached 0, so no more digits are needed. ${digits.length} digits were recorded.`, null))
   const result = [...digits].reverse().join('')
   frames.push(frame('done', 'return digits reversed', 'return "".join', `Read the digits last to first: ${result}.`, { n, digits: [...digits], result },
-    'All digits are collected, so reading them in reverse gives the base-negative-two form.', null))
+    `The first digit recorded is the least significant, so reversing the list gives ${result} with the most significant digit first.`, null))
   return { input: { n }, result, frames }
 }

@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 
 const definition = {
   question: "Write an integer in base negative two.",
+  intuition: "We take off one digit, divide by -2, and repeat until the value is 0.",
   approaches: [
     { name: "Repeated division with remainders", intuition: "Take the parity as the next digit, then divide by -2 with the remainder adjusted to stay in range.", time: "O(log n)", space: "O(log n)" },
   ],
@@ -17,7 +18,7 @@ const cell = { border: '1px solid var(--border)', padding: '4px 8px', fontFamily
 
 // One row per division step: the value, the digit taken off, and the next value.
 export default function NegativeBaseVisual() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const current = run.frames.indexOf(step)
       const rows = run.frames.slice(0, current + 1).filter(f => f.phase === 'inspect').map(f => f.snapshot)
