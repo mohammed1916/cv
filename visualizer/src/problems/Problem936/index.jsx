@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function StampingTheSequence() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Target being un-stamped" length={step.t.length} valueAt={i => step.t[i]} active={step.window ?? -1}
       roleAt={i => step.window !== null && i > step.window && i < step.window + run.input.stamp.length ? 'left' : step.t[i] === '?' ? 'match' : ''} />
     <IndexedSequence label="Stamp" length={run.input.stamp.length} valueAt={i => run.input.stamp[i]} />

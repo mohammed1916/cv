@@ -12,7 +12,7 @@ export function buildTrace({ stamp, target }) {
   const t = [...target]
   const res = []
   let stars = 0
-  const frames = [{ phase: 'start', activeLine: L('Let m and n be the lengths'), pythonLine: 2, t: t.join(''), window: null, stars, res: [], message: `Think in reverse: the last stamp fully shows its letters, so find a window equal to "${stamp}" and replace it with wildcards '?'.` }]
+  const frames = [{ phase: 'start', why: `We do this step and repeat it until every position is a wildcard or a full pass removes nothing. Working in reverse, the last stamp shows its letters exactly, so un-stamping starts from a window equal to the stamp. Here the stamp has ${m} letters and the target has ${n}.`, compare: null, activeLine: L('Let m and n be the lengths'), pythonLine: 2, t: t.join(''), window: null, stars, res: [], message: `Think in reverse: the last stamp fully shows its letters, so find a window equal to "${stamp}" and replace it with wildcards '?'.` }]
   let changed = true
   let pass = 0
   while (changed && stars < n) {
@@ -23,19 +23,21 @@ export function buildTrace({ stamp, target }) {
       while (k < m && (t[i + k] === '?' || t[i + k] === stamp[k])) k++
       const hasLetter = t.slice(i, i + m).some(c => c !== '?')
       if (k === m && hasLetter) {
+        const shown = t.slice(i, i + m).filter(c => c !== '?').length
         for (let j = 0; j < m; j++) if (t[i + j] !== '?') { t[i + j] = '?'; stars++ }
         res.push(i)
         changed = true
-        frames.push({ phase: 'erase', activeLine: L('set each non-'), pythonLine: 16, t: t.join(''), window: i, stars, res: [...res], pass, message: `Window at ${i} matches the stamp (wildcards match anything) and still has real letters: stamp it last, turning them into '?'. Wildcards so far: ${stars}.` })
+        frames.push({ phase: 'erase', why: `Window ${i} matches the stamp at every position that is not yet '?', and it still shows ${shown} real letter(s). Un-stamping turns those letters into '?', so an earlier stamp can match through them.`, compare: { left: { label: 'real letters in window', value: shown }, right: { label: 'needed to act', value: 1 }, op: '>=', verdict: 'so un-stamp this window' }, activeLine: L('set each non-'), pythonLine: 16, t: t.join(''), window: i, stars, res: [...res], pass, message: `Window at ${i} matches the stamp (wildcards match anything) and still has real letters: stamp it last, turning them into '?'. Wildcards so far: ${stars}.` })
       } else {
-        frames.push({ phase: 'check', activeLine: L('let k be the count of leading'), pythonLine: 11, t: t.join(''), window: i, stars, res: [...res], pass,
+        frames.push({ phase: 'check', why: k === m ? `Every position of window ${i} is already '?', so there is no letter to un-stamp here. The window is skipped.` : `The check scans the window from the left. Position ${k} is the first that is neither '?' nor equal to the stamp, so the scan stops at k = ${k}.`, compare: k === m ? null : { left: { label: `t[${i + k}]`, value: t[i + k] }, right: { label: `stamp[${k}]`, value: stamp[k] }, op: '≠', verdict: 'mismatch, so this window does not match' }, activeLine: L('let k be the count of leading'), pythonLine: 11, t: t.join(''), window: i, stars, res: [...res], pass,
           message: k === m ? `Window at ${i} is already all wildcards: nothing to undo.` : `Window at ${i} fails at offset ${k}: '${t[i + k]}' vs '${stamp[k]}'.` })
       }
     }
   }
   const ok = stars === n
   const result = ok ? [...res].reverse() : []
-  frames.push({ phase: 'done', activeLine: L('if stars equals n'), pythonLine: 20, t: t.join(''), window: null, stars, res: result, pass, message: ok ? `All ${n} positions are wildcards. Reversing the removal order gives the stamping order: [${result.join(', ')}].` : 'No more windows can be removed but letters remain: impossible, return [].' })
+  frames.push({ phase: 'done', why: `The loop stops here because ${ok ? 'every position is now a wildcard' : 'a full pass removed nothing'}, so no window can be un-stamped any further.`, compare: null, activeLine: L('while changed is true'), pythonLine: 7, t: t.join(''), window: null, stars, res: [...res], pass, message: ok ? `All ${n} positions are wildcards; the loop has stopped.` : 'The loop has stopped: no window matches with letters left.' })
+  frames.push({ phase: 'done', why: ok ? `Every position is '?', so the removal list reversed is the stamping order: [${result.join(', ')}].` : 'Letters remain that no stamp can explain, so the answer is impossible and the result is [].', compare: null, activeLine: L('if stars equals n'), pythonLine: 20, t: t.join(''), window: null, stars, res: result, pass, message: ok ?`All ${n} positions are wildcards. Reversing the removal order gives the stamping order: [${result.join(', ')}].` : 'No more windows can be removed but letters remain: impossible, return [].' })
   return { input: { stamp, target }, result, frames }
 }
 
