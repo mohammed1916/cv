@@ -74,38 +74,38 @@ export function buildTrace({ maze, start, destination }) {
     return [r, c]
   }
 
-  push({ phase: 'init', activeLine: 2, cell: start,
+  push({ phase: 'init', activeLine: 2, cell: start, why: 'We roll the ball from stop to stop and repeat: take the next stop from the queue, roll in each direction, and queue any new stop. This stops when the destination is a stop or the queue is empty. The ball starts at the first stop.', 
     message: `Ball starts at (${start[0]}, ${start[1]}). The start is the first stopping cell.` })
 
   while (head < queue.length) {
     const cell = queue[head++]
-    push({ phase: 'pop', activeLine: 4, cell, message: `Dequeue (${cell[0]}, ${cell[1]}): the ball stops here.` })
+    push({ phase: 'pop', activeLine: 4, cell,  why: `Dequeue (${cell[0]}, ${cell[1]}): this is a place the ball can stop, so its four rolls are explored next.`, message: `Dequeue (${cell[0]}, ${cell[1]}): the ball stops here.` })
 
     if (cell[0] === destination[0] && cell[1] === destination[1]) {
-      push({ phase: 'done', activeLine: 5, cell, winner: true, done: true,
+      push({ phase: 'done', activeLine: 5, cell, winner: true, done: true, why: 'The loop stops here: the ball has stopped exactly on the destination, so the search returns true.', 
         message: `The ball stopped at the destination (${destination[0]}, ${destination[1]}).` })
       return { input: { maze, start, destination }, result: true, frames }
     }
-    push({ phase: 'check', activeLine: 5, cell,
+    push({ phase: 'check', activeLine: 5, cell, why: 'Passing over the destination is not enough: the ball has to stop there. This stop is not the destination, so the search keeps going from it.', compare: { left: { label: 'Stop', value: `(${cell[0]}, ${cell[1]})` }, right: { label: 'Destination', value: `(${destination[0]}, ${destination[1]})` }, op: '≠', verdict: 'Different, so keep exploring.' },
       message: `(${cell[0]}, ${cell[1]}) is not the destination, so keep exploring.` })
 
     DIRS.forEach((dir, index) => {
       const stop = roll(cell, dir)
-      push({ phase: 'roll', activeLine: 7, cell, dir: LABELS[index], stop,
+      push({ phase: 'roll', activeLine: 7, cell, dir: LABELS[index], stop, why: `Rolling ${LABELS[index]} keeps moving through open cells, and the ball stops at (${stop[0]}, ${stop[1]}) because the next cell is a wall or the edge.`, 
         message: `Roll ${LABELS[index]} from (${cell[0]}, ${cell[1]}): stops at (${stop[0]}, ${stop[1]}).` })
       const added = !visited.has(keyOf(stop))
       if (added) {
         visited.add(keyOf(stop))
         queue.push(stop)
       }
-      push({ phase: 'enqueue', activeLine: 8, cell, dir: LABELS[index], stop, added,
+      push({ phase: 'enqueue', activeLine: 8, cell, dir: LABELS[index], stop, added, why: added ? `(${stop[0]}, ${stop[1]}) is a stop the search has not seen, so it joins the queue. The loop goes on to the next direction.` : `(${stop[0]}, ${stop[1]}) was already queued, so it is not added again. The loop goes on to the next direction.`, 
         message: added
           ? `(${stop[0]}, ${stop[1]}) is new: enqueue it.`
           : `(${stop[0]}, ${stop[1]}) was already seen: skip it.` })
     })
   }
 
-  push({ phase: 'done', activeLine: 9, winner: false, done: true,
+  push({ phase: 'done', activeLine: 9, winner: false, done: true, why: 'The loop stops here because the queue is empty: every reachable stop was checked and none was the destination.', 
     message: 'The queue is empty and the destination was never a stopping cell: false.' })
   return { input: { maze, start, destination }, result: false, frames }
 }
