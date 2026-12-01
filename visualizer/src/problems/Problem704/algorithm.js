@@ -36,34 +36,65 @@ export function buildTrace({ nums, target }) {
   const frames = []
   let left = 0
   let right = nums.length - 1
+  // `why` is the reason for this step; `compare` is the two values checked, when the step compares them.
   const at = (phase, activeLine, message, extra = {}) => frames.push({
     phase, activeLine, message, nums: [...nums], target, left, right, mid: extra.mid ?? null, foundIndex: extra.foundIndex ?? -1,
+    why: extra.why ?? null, compare: extra.compare ?? null,
   })
+  const compareMid = (mid, op, verdict) => ({ left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: 'Target', value: target }, op, verdict })
 
-  at('init', 2, `Start with left = 0 and right = ${right}.`)
+  at('init', 2, `Start with left = 0 and right = ${right}.`, {
+    why: `We do this step and repeat it until the target is found or the interval is empty. Each comparison keeps only the half that can still hold the target, so we start with the whole array: left = 0 and right = ${right}.`,
+  })
   let result = -1
   while (true) {
-    at('while_check', 3, left <= right ? `left (${left}) <= right (${right}), so keep searching.` : `left (${left}) > right (${right}), stop.`)
+    at('while_check', 3, left <= right ? `left (${left}) <= right (${right}), so keep searching.` : `left (${left}) > right (${right}), stop.`, {
+      why: left <= right
+        ? `The interval [${left}, ${right}] still has ${right - left + 1} candidate${right - left + 1 === 1 ? '' : 's'}, so the loop continues.`
+        : `The loop stops here because left (${left}) has passed right (${right}). The interval is empty, so the target is not in the array.`,
+    })
     if (left > right) break
     const mid = left + Math.floor((right - left) / 2)
-    at('calc_mid', 4, `mid = ${left} + (${right} - ${left}) // 2 = ${mid}.`, { mid })
-    at('check_target', 5, `Is nums[${mid}] = ${nums[mid]} equal to target ${target}?`, { mid })
+    at('calc_mid', 4, `mid = ${left} + (${right} - ${left}) // 2 = ${mid}.`, {
+      mid, why: `The midpoint of [${left}, ${right}] is index ${mid}. Adding half the width to left avoids overflow in fixed-width languages.`,
+    })
+    at('check_target', 5, `Is nums[${mid}] = ${nums[mid]} equal to target ${target}?`, {
+      mid, why: `Compare the value at the midpoint, nums[${mid}] = ${nums[mid]}, with the target ${target}.`,
+      compare: compareMid(mid, nums[mid] === target ? '=' : nums[mid] < target ? '<' : '>', nums[mid] === target ? 'Equal, so this is the answer.' : 'Not equal, so decide which half to keep.'),
+    })
     if (nums[mid] === target) {
       result = mid
-      at('found', 5, `Yes. Target found at index ${mid}.`, { mid, foundIndex: mid })
+      at('found', 5, `Yes. Target found at index ${mid}.`, {
+        mid, foundIndex: mid,
+        why: `The loop stops here because nums[${mid}] = ${nums[mid]} equals the target ${target}. The answer is index ${mid}.`,
+      })
       break
     }
-    at('check_less', 6, `No. Is nums[${mid}] = ${nums[mid]} less than ${target}?`, { mid })
+    at('check_less', 6, `No. Is nums[${mid}] = ${nums[mid]} less than ${target}?`, {
+      mid, why: `nums[${mid}] = ${nums[mid]} is not the target, so we check its direction: is it smaller than ${target}?`,
+      compare: compareMid(mid, nums[mid] < target ? '<' : '>', nums[mid] < target ? 'Smaller, so the target is to the right.' : 'Larger, so the target is to the left.'),
+    })
     if (nums[mid] < target) {
       left = mid + 1
-      at('update_left', 6, `Yes. Target lies to the right, so left = ${left}.`, { mid })
+      at('update_left', 6, `Yes. Target lies to the right, so left = ${left}.`, {
+        mid, why: `Everything up to index ${mid} is smaller than the target, so the left bound moves to ${left}. The left half is discarded.`,
+      })
     } else {
-      at('check_greater', 7, `No, ${nums[mid]} is greater than ${target}. Target lies to the left.`, { mid })
+      at('check_greater', 7, `No, ${nums[mid]} is greater than ${target}. Target lies to the left.`, {
+        mid, why: `nums[${mid}] = ${nums[mid]} is larger than ${target}, and the array is sorted, so every index from ${mid} onward is too large too.`,
+      })
       right = mid - 1
-      at('update_right', 7, `right = ${right}.`, { mid })
+      at('update_right', 7, `right = ${right}.`, {
+        mid, why: `Discard index ${mid} and everything to its right, so the right bound moves to ${right}.`,
+      })
     }
   }
-  at('done', 8, result === -1 ? 'Interval is empty, so return -1.' : `Return ${result}.`, { foundIndex: result })
+  at('done', 8, result === -1 ? 'Interval is empty, so return -1.' : `Return ${result}.`, {
+    foundIndex: result,
+    why: result === -1
+      ? `The loop stops here because left > right, so no candidate remains. Return -1.`
+      : `The loop stops here at index ${result}, which holds the target. Return ${result}.`,
+  })
   return { input: { nums, target }, result, frames }
 }
 
