@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -23,7 +23,7 @@ const definition = {
   ],
 }
 export default function GlobalAndLocalInversions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => (step.offenders.includes(i) ? 'violation' : '')} />
     <IndexedSequence label="Distance |nums[i] - i|" length={run.input.length} active={step.index} valueAt={i => (i <= step.index ? Math.abs(run.input[i] - i) : '?')} />
     <output aria-label="Verdict">{step.phase === 'done' ? `Ideal permutation: ${run.result}` : 'Scanning...'}</output>
