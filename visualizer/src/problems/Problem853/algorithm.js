@@ -47,18 +47,19 @@ export function buildTrace({ target, position, speed }) {
   const fmt = (r) => (r ? Number((r.num / r.den).toFixed(4)) : 0)
   const push = (phase, activeLine, message, extra = {}) => frames.push({ phase, activeLine, message, index: -1, fleets, slowest: fmt(slowest), leaders: leaders.slice(), ...extra })
   const leaders = []
-  push('start', L('sort the cars'),`Sort cars by position from the closest to the target down to the farthest: [${cars.map((c) => `(${c.p},${c.s})`).join(', ')}].`, { pythonLine: 4 })
+  push('start', L('sort the cars'),`Sort cars by position from the closest to the target down to the farthest: [${cars.map((c) => `(${c.p},${c.s})`).join(', ')}].`, { pythonLine: 4, why: `We do this step and repeat it until every car is placed in a fleet. Cars are sorted nearest the target first, because a car can only catch up with cars ahead of it.` })
   cars.forEach((c, k) => {
     const t = { num: target - c.p, den: c.s }
-    push('time', L('set t to'),`Car at ${c.p} with speed ${c.s} needs (${target} - ${c.p}) / ${c.s} = ${fmt(t)} hours to reach the target alone.`, { pythonLine: 8, index: k, time: fmt(t) })
+    push('time', L('set t to'),`Car at ${c.p} with speed ${c.s} needs (${target} - ${c.p}) / ${c.s} = ${fmt(t)} hours to reach the target alone.`, { pythonLine: 8, index: k, time: fmt(t), why: `Car ${k + 1} of ${cars.length} at position ${c.p} needs ${fmt(t)} hours alone. That is the time it would take with no car in front of it.` })
+    const prev = slowest
     const later = !slowest || t.num * slowest.den > slowest.num * t.den
     if (later) {
       fleets++; slowest = t; leaders.push(k)
-      push('new', L('add one to fleets'),`${fmt(t)} is greater than the slowest fleet ahead, so this car can never catch it: it leads a new fleet. Fleets = ${fleets}.`, { pythonLine: 10, index: k, time: fmt(t) })
+      push('new', L('add one to fleets'),`${fmt(t)} is greater than the slowest fleet ahead, so this car can never catch it: it leads a new fleet. Fleets = ${fleets}.`, { pythonLine: 10, index: k, time: fmt(t), why: prev ? `The car needs ${fmt(t)} hours, more than the ${fmt(prev)} hours of the fleet ahead. It cannot catch that fleet before the target, so it leads a new fleet.` : `No fleet is ahead yet, so this car leads the first fleet.`, compare: prev ? { left: { label: 'This car time', value: fmt(t) }, right: { label: 'Slowest fleet ahead', value: fmt(prev) }, op: '>', verdict: 'Slower, so it leads a new fleet.' } : null })
     } else {
-      push('merge', L('otherwise the car'),`${fmt(t)} is not greater than ${fmt(slowest)}: it catches the fleet ahead before the target and must slow down to join it.`, { pythonLine: 9, index: k, time: fmt(t) })
+      push('merge', L('otherwise the car'),`${fmt(t)} is not greater than ${fmt(slowest)}: it catches the fleet ahead before the target and must slow down to join it.`, { pythonLine: 9, index: k, time: fmt(t), why: `The car needs ${fmt(t)} hours, not more than the ${fmt(slowest)} hours of the fleet ahead. It reaches that fleet before the target and joins it.`, compare: { left: { label: 'This car time', value: fmt(t) }, right: { label: 'Slowest fleet ahead', value: fmt(slowest) }, op: '<=', verdict: 'Not slower, so it joins the fleet ahead.' } })
     }
   })
-  push('done', L('return fleets'), `Done: ${fleets} fleet${fleets === 1 ? '' : 's'} arrive at the target.`, { pythonLine: 12 })
+  push('done', L('return fleets'), `Done: ${fleets} fleet${fleets === 1 ? '' : 's'} arrive at the target.`, { pythonLine: 12, why: `The loop stops here because every car has been placed, in order from nearest the target. Each new leader started one fleet, so ${fleets} fleets reach the target.` })
   return { input: { target, position, speed }, result: fleets, cars, frames }
 }

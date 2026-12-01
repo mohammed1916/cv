@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'Object {target, position, speed} (JSON)',
   url: 'https://leetcode.com/problems/car-fleet/',
   complexity: 'O(n log n) time for sorting, O(n) space. The visualization caps n at 30.',
+  intuition: 'We do this step and repeat it for each car from nearest the target: compare its arrival time with the fleet ahead, and count it as a new fleet only when it is slower.',
   question: "Cars drive toward a target at fixed speeds; a faster car that catches a slower one joins its fleet; count the fleets that reach the target.",
   approaches: [
     { name: "Sort and compare arrival times", intuition: "Sort by position from the front; a car forms a new fleet only if it arrives later than the fleet ahead.", time: "O(n log n)", space: "O(n)" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function CarFleet() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Cars sorted by position (nearest target first): position" length={run.cars.length} active={step.index} valueAt={i => run.cars[i].p} roleAt={i => (step.leaders.includes(i) ? 'left' : '')} />
     <IndexedSequence label="Speed" length={run.cars.length} active={step.index} valueAt={i => run.cars[i].s} />
     <IndexedSequence label="Arrival time alone (hours)" length={run.cars.length} active={step.index} valueAt={i => Number(((run.input.target - run.cars[i].p) / run.cars[i].s).toFixed(2))} />
