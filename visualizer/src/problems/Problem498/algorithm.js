@@ -52,43 +52,60 @@ export function visitOrder(rows, cols) {
 export function buildTrace(mat) {
   const frames = []
   const result = []
-  const push = fields => frames.push({ d: null, dir: null, r: null, c: null, ...fields, result: [...result] })
+  const push = fields => frames.push({ d: null, dir: null, r: null, c: null, why: null, compare: null, ...fields, result: [...result] })
 
   if (mat.length === 0) {
-    push({ phase: 'init', activeLine: 2, message: 'Empty matrix: there is nothing to traverse.' })
-    push({ phase: 'done', activeLine: 16, message: 'Done. The result is empty.' })
+    push({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it until every cell has been appended. An empty matrix has no cells, so the loop never runs.', message: 'Empty matrix: there is nothing to traverse.' })
+    push({ phase: 'done', activeLine: 16, why: 'The loop stops here before it starts because there are no cells. The result stays empty.', message: 'Done. The result is empty.' })
     return { input: mat, result: [], frames }
   }
 
   const m = mat.length
   const n = mat[0].length
-  push({ phase: 'init', activeLine: 3, message: `The matrix has ${m} row(s) and ${n} column(s), so there are ${m + n - 1} diagonals.` })
+  const diagonals = m + n - 1
+  push({ phase: 'init', activeLine: 3, why: `We do this step and repeat it until every diagonal has been walked. The ${m} row(s) and ${n} column(s) make ${diagonals} diagonals, numbered 0 to ${diagonals - 1}, where a diagonal holds the cells with the same row + column.`, message: `The matrix has ${m} row(s) and ${n} column(s), so there are ${diagonals} diagonals.` })
 
-  for (let d = 0; d < m + n - 1; d++) {
+  for (let d = 0; d < diagonals; d++) {
     if (d % 2 === 0) {
       let r = Math.min(d, m - 1)
       let c = d - r
-      push({ phase: 'start', activeLine: 7, d, dir: 'up-right', r, c, message: `Diagonal ${d} is even, so walk up-right from (${r},${c}).` })
+      push({ phase: 'start', activeLine: 7, d, dir: 'up-right', r, c,
+        why: `Diagonal ${d} is even, so the walk goes up-right. Its first cell is (${r},${c}), the lowest row on this diagonal that fits inside the matrix.`,
+        compare: { left: { label: 'd mod 2', value: d % 2 }, right: { label: 'Even test', value: 0 }, op: '=', verdict: 'Even, so this diagonal goes up-right.' },
+        message: `Diagonal ${d} is even, so walk up-right from (${r},${c}).` })
       while (r >= 0 && c < n) {
         result.push(mat[r][c])
-        push({ phase: 'visit', activeLine: 9, d, dir: 'up-right', r, c, message: `Append ${mat[r][c]} from (${r},${c}).` })
+        push({ phase: 'visit', activeLine: 9, d, dir: 'up-right', r, c,
+          why: `Append ${mat[r][c]} from (${r},${c}) because the zigzag reaches this cell now. The next cell on this diagonal is (${r - 1},${c + 1}).`,
+          message: `Append ${mat[r][c]} from (${r},${c}).` })
         r -= 1
         c += 1
       }
+      push({ phase: 'visit', activeLine: 8, d, dir: 'up-right', r, c,
+        why: `The walk stops here because (${r},${c}) is outside the matrix: ${r < 0 ? `row ${r} is above the top edge` : `column ${c} is past the right edge`}. Diagonal ${d} is finished.`,
+        message: `Diagonal ${d} is done.` })
     } else {
       let r = Math.max(0, d - (n - 1))
       let c = d - r
-      push({ phase: 'start', activeLine: 12, d, dir: 'down-left', r, c, message: `Diagonal ${d} is odd, so walk down-left from (${r},${c}).` })
+      push({ phase: 'start', activeLine: 12, d, dir: 'down-left', r, c,
+        why: `Diagonal ${d} is odd, so the walk goes down-left. Its first cell is (${r},${c}), the top-most cell on this diagonal that fits inside the matrix.`,
+        compare: { left: { label: 'd mod 2', value: d % 2 }, right: { label: 'Even test', value: 0 }, op: '≠', verdict: 'Odd, so this diagonal goes down-left.' },
+        message: `Diagonal ${d} is odd, so walk down-left from (${r},${c}).` })
       while (r < m && c >= 0) {
         result.push(mat[r][c])
-        push({ phase: 'visit', activeLine: 14, d, dir: 'down-left', r, c, message: `Append ${mat[r][c]} from (${r},${c}).` })
+        push({ phase: 'visit', activeLine: 14, d, dir: 'down-left', r, c,
+          why: `Append ${mat[r][c]} from (${r},${c}) because the zigzag reaches this cell now. The next cell on this diagonal is (${r + 1},${c - 1}).`,
+          message: `Append ${mat[r][c]} from (${r},${c}).` })
         r += 1
         c -= 1
       }
+      push({ phase: 'visit', activeLine: 13, d, dir: 'down-left', r, c,
+        why: `The walk stops here because (${r},${c}) is outside the matrix: ${r >= m ? `row ${r} is below the bottom edge` : `column ${c} is left of the first column`}. Diagonal ${d} is finished.`,
+        message: `Diagonal ${d} is done.` })
     }
   }
 
-  push({ phase: 'done', activeLine: 16, message: `Done. ${result.length} values in zigzag order.` })
+  push({ phase: 'done', activeLine: 16, why: `The loop stops here because d has reached ${diagonals - 1}, the last diagonal. Every cell has been appended once, so the result holds ${result.length} values.`, message: `Done. ${result.length} values in zigzag order.` })
   return { input: mat, result: [...result], frames }
 }
 
