@@ -44,12 +44,13 @@ function lineOf(lines, key) {
   if (index < 0) throw new Error(`Missing line: ${key}`)
   return index + 1
 }
-const frame = (phase, step, message, snapshot) => ({
+const frame = (phase, step, message, snapshot, explain = {}) => ({
   phase,
   activeLine: lineOf(CODE_TEXT.split('\n'), STEP[step][0]),
   pythonLine: lineOf(PY, STEP[step][1]),
   message,
   snapshot,
+  ...explain,
 })
 
 export const phases = [
@@ -89,20 +90,34 @@ export function buildTrace(input) {
   let right = sorted.length - 1
   let best = -1
   const snap = extra => ({ sorted: [...sorted], left, right, best, limit, ...extra })
-  const frames = [frame('start', 'start', `Sorted order: ${sorted.join(', ')}. Pointers start at both ends.`, snap())]
+  const frames = [frame('start', 'start', `Sorted order: ${sorted.join(', ')}. Pointers start at both ends.`, snap(), {
+    why: `We do this step and repeat it until the two pointers meet, checking one pair each time. The pointers start at the smallest value (${sorted[0]}) and the largest (${sorted[sorted.length - 1]}), so the scan covers every candidate pair.`,
+  })]
   while (left < right) {
     const total = sorted[left] + sorted[right]
-    frames.push(frame('inspect', 'total', `${sorted[left]} + ${sorted[right]} = ${total}; the limit is ${limit}.`, snap({ total })))
+    const compare = { left: { label: 'Pair sum', value: total }, right: { label: 'Limit', value: limit }, op: total < limit ? '<' : '>=', verdict: total < limit ? 'Below the limit, so it can be recorded.' : 'Not below the limit, so it cannot be used.' }
+    frames.push(frame('inspect', 'total', `${sorted[left]} + ${sorted[right]} = ${total}; the limit is ${limit}.`, snap({ total }), {
+      why: `The left pointer holds ${sorted[left]} and the right pointer holds ${sorted[right]}, so their sum is ${total}. This sum is compared with the limit ${limit} before anything moves.`,
+      compare,
+    }))
     if (total < limit) {
       best = Math.max(best, total)
       left += 1
-      frames.push(frame('update', 'best', `${total} is below ${limit}, so it is the best valid sum so far. Move left inward.`, snap({ total })))
+      frames.push(frame('update', 'best', `${total} is below ${limit}, so it is the best valid sum so far. Move left inward.`, snap({ total }), {
+        why: `${total} is below ${limit}, so it is a valid pair. The best becomes ${best}. Moving the left pointer up to ${sorted[left]} may give a larger valid sum, so we try that.`,
+        compare,
+      }))
     } else {
       right -= 1
-      frames.push(frame('inspect', 'shrink', `${total} is not below ${limit}. Move right inward to reduce the sum.`, snap({ total })))
+      frames.push(frame('inspect', 'shrink', `${total} is not below ${limit}. Move right inward to reduce the sum.`, snap({ total }), {
+        why: `${total} is too large for the limit ${limit}. Raising the left pointer would only increase the sum, so the right pointer moves down to ${sorted[right]} to lower it.`,
+        compare,
+      }))
     }
   }
   const result = best
-  frames.push(frame('done', 'done', result === -1 ? 'No pair is strictly below the limit, so return -1.' : `Return ${result}.`, snap({ result })))
+  frames.push(frame('done', 'done', result === -1 ? 'No pair is strictly below the limit, so return -1.' : `Return ${result}.`, snap({ result }), {
+    why: `The loop stops here because the pointers met (left ${left}, right ${right}). Every pair was either recorded or ruled out, so the best valid sum is ${result === -1 ? 'none, and the answer is -1' : result}.`,
+  }))
   return { input, result, frames }
 }

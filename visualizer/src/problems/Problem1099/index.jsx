@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
 const definition = {
   question: "Find the largest pair sum below a limit K from an array of integers.",
+  intuition: "We sort the values and move two pointers inward. Each step tests one pair against the limit, and the loop repeats until the pointers meet.",
   approaches: [
     { name: "Sort and two pointers", intuition: "Sort the values, move the pointers inward, and record each sum below the limit.", time: "O(n log n)", space: "O(1) extra" },
   ],
@@ -13,7 +14,7 @@ const definition = {
 }
 
 export default function ValuePairVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const pointers = s.left < s.right ? { l: s.left, r: s.right } : {}
     return <>
