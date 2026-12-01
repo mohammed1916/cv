@@ -10,17 +10,17 @@ export function buildTrace(moves) {
   let x = 0
   let y = 0
   const path = [[0, 0]]
-  const frames = [{ phase: 'start', move: null, x, y, path: path.map(p => [...p]), activeLine: L('let x = 0'), pythonLine: P('x = y = 0'), message: 'Start at the origin (0, 0).' }]
+  const frames = [{ phase: 'start', move: null, x, y, path: path.map(p => [...p]), activeLine: L('let x = 0'), pythonLine: P('x = y = 0'), why: 'Nothing has moved yet, so both coordinates are still zero.', message: 'Start at the origin (0, 0).' }]
   for (const move of moves) {
     if (move === 'U') y++
     else if (move === 'D') y--
     else if (move === 'L') x--
     else if (move === 'R') x++
     path.push([x, y])
-    frames.push({ phase: 'move', move, x, y, path: path.map(p => [...p]), activeLine: L(`move === '${move}'`), pythonLine: P(`move == '${move}'`),message: `Move ${move}: now at (${x}, ${y}).` })
+    frames.push({ phase: 'move', move, x, y, path: path.map(p => [...p]), activeLine: L(`move === '${move}'`), pythonLine: P(`move == '${move}'`), why: `${move} changes ${'UD'.includes(move) ? 'y' : 'x'} by one step; the other coordinate is untouched.`, message: `Move ${move}: now at (${x}, ${y}).` })
   }
   const result = x === 0 && y === 0
-  frames.push({ phase: 'done', move: null, x, y, path: path.map(p => [...p]), result, activeLine: L('return x === 0'), pythonLine: P('return x == 0'), message: result ? 'Back at the origin.' : `Ended at (${x}, ${y}), not the origin.` })
+  frames.push({ phase: 'done', move: null, x, y, path: path.map(p => [...p]), result, activeLine: L('return x === 0'), pythonLine: P('return x == 0'), compare: { left: { label: '|x| + |y|', value: Math.abs(x) + Math.abs(y) }, right: { label: 'origin distance', value: 0 }, op: '=', verdict: result ? 'Zero distance: back at the origin' : 'Not zero: the robot is elsewhere' }, why: 'All moves are done, so the loop has stopped. The robot is home only if no distance from the origin is left.', message: result ? 'Back at the origin.' : `Ended at (${x}, ${y}), not the origin.` })
   return { input: moves, result, frames }
 }
 
