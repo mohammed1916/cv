@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
 import { wgraphState } from '../../components/shared/wgraphModel.js'
@@ -17,6 +17,7 @@ const definition = {
   inputLabel: 'Input {edges, maxMoves, n} (JSON)',
   url: 'https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/',
   complexity: 'O((V + E) log V) time with a heap; subdivision nodes are never materialised.',
+  intuition: 'We run closest-first steps from node 0 and repeat until the heap is empty, then count the partial edges.',
   question: "Edges are subdivided into chains of new nodes; count the original and new nodes reachable from node 0 within a given number of moves.",
   approaches: [
     { name: "Dijkstra then count partial edges", intuition: "Run Dijkstra from node 0, then count the new nodes on each edge reachable from either end within the remaining moves.", time: "O(E log V)", space: "O(V)" },
@@ -33,7 +34,7 @@ const definition = {
 }
 
 export default function ReachableNodesInSubdividedGraph() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const { n, edges } = run.input
       const nodes = Array.from({ length: n }, (_, i) => String(i))
