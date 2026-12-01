@@ -49,26 +49,40 @@ export function buildTrace(parsed, randomInt = seededRandomInt(398)) {
   const matches = []
   const push = fields => frames.push({ ...fields, count, result, matches: [...matches] })
 
-  push({ phase: 'init', i: -1, activeLine: 2, roll: null, message: `Start pick(${target}) with count 0 and no answer.` })
+  push({ phase: 'init', i: -1, activeLine: 2, roll: null, why: `We do this step and repeat it until every index of nums has been scanned. Here we start pick(${target}) with count 0 and no answer yet.`, compare: null, message: `Start pick(${target}) with count 0 and no answer.` })
   for (let i = 0; i < nums.length; i++) {
     if (nums[i] !== target) {
-      push({ phase: 'scan', i, activeLine: 5, roll: null, message: `nums[${i}] = ${nums[i]} is not the target, so continue.` })
+      push({ phase: 'scan', i, activeLine: 5, roll: null,
+        why: `nums[${i}] = ${nums[i]} is compared with the target ${target}. They differ, so this index cannot be the answer and the loop moves on.`,
+        compare: { left: { label: `nums[${i}]`, value: nums[i] }, right: { label: 'Target', value: target }, op: '≠', verdict: 'Different, so skip it.' },
+        message: `nums[${i}] = ${nums[i]} is not the target, so continue.` })
       continue
     }
     count += 1
     matches.push(i)
-    push({ phase: 'found', i, activeLine: 6, roll: null, message: `Match at index ${i}: count becomes ${count}.` })
+    push({ phase: 'found', i, activeLine: 6, roll: null,
+      why: `nums[${i}] = ${target} equals the target, so it is the ${count}-th match. Only the count changes here; the answer is decided by the random draw next.`,
+      compare: { left: { label: `nums[${i}]`, value: nums[i] }, right: { label: 'Target', value: target }, op: '=', verdict: `A match, so it is candidate number ${count}.` },
+      message: `Match at index ${i}: count becomes ${count}.` })
     const value = randomInt(1, count)
     if (!Number.isInteger(value) || value < 1 || value > count) throw new Error(`randomInt(1, ${count}) returned ${value}.`)
     const roll = { low: 1, high: count, value }
     if (value === 1) {
       result = i
-      push({ phase: 'pick', i, activeLine: 8, roll, message: `randomInt(1, ${count}) = 1, so index ${i} replaces the answer (chance 1/${count}).` })
+      push({ phase: 'pick', i, activeLine: 8, roll,
+        why: `The draw randomInt(1, ${count}) picks a number from 1 to ${count}. It returned 1, so index ${i} takes over the answer. Each of the ${count} matches has the same 1/${count} chance.`,
+        compare: { left: { label: 'Draw', value }, right: { label: 'Replace when', value: 1 }, op: '=', verdict: 'Equal to 1, so this index replaces the answer.' },
+        message: `randomInt(1, ${count}) = 1, so index ${i} replaces the answer (chance 1/${count}).` })
     } else {
-      push({ phase: 'skip', i, activeLine: 9, roll, message: `randomInt(1, ${count}) = ${value}, so the answer stays ${result}.` })
+      push({ phase: 'skip', i, activeLine: 9, roll,
+        why: `The draw randomInt(1, ${count}) returned ${value}, not 1. The previous answer ${result} is kept, so this match is not chosen.`,
+        compare: { left: { label: 'Draw', value }, right: { label: 'Replace when', value: 1 }, op: '≠', verdict: 'Not 1, so the answer stays.' },
+        message: `randomInt(1, ${count}) = ${value}, so the answer stays ${result}.` })
     }
   }
-  push({ phase: 'done', i: nums.length, activeLine: 10, roll: null, message: `Return ${result}.` })
+  push({ phase: 'done', i: nums.length, activeLine: 10, roll: null,
+    why: `The loop stops here because every index from 0 to ${nums.length - 1} has been scanned. The kept index is ${result}.`,
+    compare: null, message: `Return ${result}.` })
   return { input: parsed, result, frames }
 }
 

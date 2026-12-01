@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/random-pick-index.js';
@@ -22,6 +22,7 @@ const definition = {
     input: JSON.stringify({ nums: example.nums, target: PRESET_TARGETS[index] }),
   })),
   complexity: 'Time is O(n) for one scan. Space is O(1) for the count and the kept answer (the visual also lists matches, which is O(k)).',
+  intuition: 'We do this step and repeat it until the scan reaches the last index, keeping one random match as we go.',
   question: 'Given an array and a target that occurs in it, return a random index of a matching element so that every matching index is equally likely.',
   approaches: [
     { name: 'Reservoir sampling over matches', intuition: 'Keep a count k of matches seen. The k-th match replaces the answer with probability 1/k, which keeps every match equally likely without storing them.', time: 'O(n) per call', space: 'O(1)' },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 function RandomPickVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RandomPickScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RandomPickScene run={run} step={step} />} />
 }
 
 export default withProblemStory(RandomPickVisualizer, storyGuide);
