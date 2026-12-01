@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -18,6 +18,7 @@ const definition = {
   url: 'https://leetcode.com/problems/bus-routes/',
   complexity: 'O(total stops across routes) time and space; each bus is boarded once and each stop enqueued once.',
   question: "Given bus routes, find the fewest buses needed to travel from a source stop to a target stop.",
+  intuition: "We board a bus, ride it, and transfer, repeating until the target is reached. Searching one bus-count level at a time means the first arrival uses the fewest buses.",
   approaches: [
     { name: "BFS over buses", intuition: "Map each stop to the buses that serve it; move between buses that share a stop, counting each bus taken.", time: "O(total route length)", space: "O(total route length)" },
   ],
@@ -32,7 +33,7 @@ const definition = {
   ],
 }
 export default function BusRoutes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Bus routes (index = bus)" length={run.input.routes.length} active={step.bus} valueAt={i => `[${run.input.routes[i].join(',')}]`} roleAt={i => step.seenBuses.includes(i) ? 'boarded' : ''} />
     <StackLane title="BFS queue: stop@buses (front first)" items={step.queue.map(([s, d]) => `${s}@${d}`)} note={`source ${run.input.source}, target ${run.input.target}`} />
     <IndexedSequence label="Stops seen" length={step.seenStops.length} active={-1} valueAt={i => step.seenStops[i]} />
