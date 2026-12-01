@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/set-mismatch/',
   complexity: 'O(n) time and O(n) space for the counters.',
   question: "Find the number that appears twice and the number that is missing from an array holding 1 to n.",
+  intuition: "We do this step and repeat it for each value, counting every number and then checking each counter, until every value from 1 to n has been checked.",
   approaches: [
     { name: "Count table", intuition: "Count occurrences and report the value with count two and the value with count zero.", time: "O(n)", space: "O(n)" },
     { name: "XOR and sum difference", intuition: "Combine the array with 1..n to separate the duplicate and missing values.", time: "O(n)", space: "O(1)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function SetMismatch() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Counter for each value" length={run.input.length} indexOffset={1}
       active={step.value === null ? -1 : step.value - 1}
       valueAt={i => step.counts[i + 1]}
