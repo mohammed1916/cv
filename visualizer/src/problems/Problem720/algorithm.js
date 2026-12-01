@@ -43,16 +43,26 @@ export function buildTrace(words) {
   const built = new Set([''])
   let best = ''
   const rows = []
-  const frames = [{ phase: 'start', current: null, rows: [], best, activeLine: L('const built'), pythonLine: P("built = {''}"), message: 'The empty prefix counts as built, so every single letter word can start a chain.' }]
+  const frames = [{ phase: 'start', current: null, rows: [], best, activeLine: L('const built'), pythonLine: P("built = {''}"),
+    why: 'We check each word, shortest first, and repeat until every word has been checked. The empty prefix counts as built, so every single-letter word can start a chain.',
+    message: 'The empty prefix counts as built, so every single letter word can start a chain.' }]
   for (const word of sorted) {
     const parent = word.slice(0, -1)
     const buildable = built.has(parent)
+    const prevBest = best
     if (buildable) { built.add(word); if (word.length > best.length) best = word }
     rows.push({ word, parent: parent === '' ? '(empty)' : parent, buildable })
+    const parentLabel = parent === '' ? '(empty)' : `"${parent}"`
     frames.push({ phase: buildable ? 'build' : 'skip', current: word, rows: rows.map(r => ({ ...r })), best,
       activeLine: L(buildable ? 'built.add(word)' : 'const buildable'), pythonLine: P(buildable ? 'built.add(word)' : 'if word[:-1] in built'),
+      ...(buildable ? { compare: { left: { label: 'length of word', value: word.length }, right: { label: 'best length', value: prevBest.length }, op: word.length > prevBest.length ? '>' : '<=', verdict: word.length > prevBest.length ? `"${word}" is now the best word.` : 'It does not beat the best word yet.' } } : {}),
+      why: buildable
+        ? `${parentLabel} is buildable, so "${word}" is buildable too and joins the set.`
+        : `${parentLabel} is not in the buildable set, so "${word}" cannot be built one letter at a time. It is skipped.`,
       message: buildable ? `"${word}" can be built: "${parent || 'nothing'}" is buildable, so "${word}" joins the set.` : `"${word}" cannot be built, because "${parent}" is not in the buildable set.` })
   }
-  frames.push({ phase: 'done', current: null, rows: rows.map(r => ({ ...r })), best, result: best, activeLine: L('return best'), pythonLine: P('return best'), message: best ? `Longest buildable word: "${best}".` : 'No word can be built one letter at a time, so the answer is the empty string.' })
+  frames.push({ phase: 'done', current: null, rows: rows.map(r => ({ ...r })), best, result: best, activeLine: L('return best'), pythonLine: P('return best'),
+    why: `The loop stops here because every word in the sorted list has been checked. The longest buildable word, with the smallest tie, is ${best ? `"${best}"` : 'none'}.`,
+    message: best ? `Longest buildable word: "${best}".` : 'No word can be built one letter at a time, so the answer is the empty string.' })
   return { input: words, result: best, frames }
 }
