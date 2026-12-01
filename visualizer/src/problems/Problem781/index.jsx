@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -24,7 +24,7 @@ const definition = {
   ],
 }
 export default function RabbitsInForest() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Answers" length={run.input.length} valueAt={i => run.input[i]} />
     <IndexedSequence label="Distinct answers (tally)" length={run.entries.length} active={step.phase === 'group' ? step.groups.length - 1 : -1} valueAt={i => `${run.entries[i][0]} x${run.entries[i][1]}`} roleAt={i => (i < step.groups.length ? 'grouped' : '')} />
     <IndexedSequence label="Rabbits contributed per answer" length={run.entries.length} valueAt={i => (step.groups[i] ? step.groups[i].added : '?')} />

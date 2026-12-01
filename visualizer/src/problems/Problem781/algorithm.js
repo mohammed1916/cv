@@ -7,8 +7,8 @@ export function buildTrace(answers) {
   const counts = new Map()
   for (const a of answers) counts.set(a, (counts.get(a) || 0) + 1)
   const entries = [...counts.entries()]
-  const frames = [{ phase: 'start', pythonLine: 4, activeLine: 1, groups: [], total: 0, message: 'A rabbit answering a saw a other rabbits of its colour, so its colour has a+1 rabbits. Rabbits with the same answer can share a colour group of exactly a+1.' }]
-  frames.push({ phase: 'count', pythonLine: 5, activeLine: 2, groups: [], total: 0, message: `Tally answers: ${entries.map(([a, c]) => `${a}x${c}`).join(', ')}.` })
+  const frames = [{ phase: 'start', pythonLine: 4, activeLine: 1, groups: [], total: 0, compare: null, why: 'We group rabbits by their answer, and repeat for each distinct answer until every group is counted. The idea: a rabbit that answers a means a+1 rabbits share its colour, so each colour group has exactly a+1 members. Rabbits with the same answer can share one such group.', message: 'A rabbit answering a saw a other rabbits of its colour, so its colour has a+1 rabbits. Rabbits with the same answer can share a colour group of exactly a+1.' }]
+  frames.push({ phase: 'count', pythonLine: 5, activeLine: 2, groups: [], total: 0, compare: null, why: `Tally how many rabbits gave each answer first. The tally is ${entries.map(([a, c]) => `${c} for answer ${a}`).join(', ')}, so each answer will be handled as one batch.`, message: `Tally answers: ${entries.map(([a, c]) => `${a}x${c}`).join(', ')}.` })
   let total = 0
   const groups = []
   for (const [a, c] of entries) {
@@ -17,9 +17,12 @@ export function buildTrace(answers) {
     const added = need * size
     total += added
     groups.push({ answer: a, count: c, size, need, added })
-    frames.push({ phase: 'group', pythonLine: 9, activeLine: 6, groups: groups.map(g => ({ ...g })), total, message: `${c} rabbit${c > 1 ? 's' : ''} answered ${a}. A colour group holds ${size}, so ${c} rabbits need ceil(${c}/${size}) = ${need} group${need > 1 ? 's' : ''}, i.e. ${added} rabbits (counting silent ones). Total: ${total}.` })
+    frames.push({ phase: 'group', pythonLine: 9, activeLine: 6, groups: groups.map(g => ({ ...g })), total,
+      compare: { left: { label: 'Rabbits answering ' + a, value: c }, right: { label: 'One group holds', value: size }, op: c > size ? '>' : '<=', verdict: need > 1 ? `Too many for one group, so ${need} groups are needed.` : 'They fit in one group.' },
+      why: `${c} rabbit${c > 1 ? 's' : ''} answered ${a}, so each colour group holds ${size}. Dividing gives ceil(${c}/${size}) = ${need} group${need > 1 ? 's' : ''}, and every group counts as ${size} rabbits, even silent ones. This adds ${added} to the total, which is now ${total}.`,
+      message: `${c} rabbit${c > 1 ? 's' : ''} answered ${a}. A colour group holds ${size}, so ${c} rabbits need ceil(${c}/${size}) = ${need} group${need > 1 ? 's' : ''}, i.e. ${added} rabbits (counting silent ones). Total: ${total}.` })
   }
-  frames.push({ phase: 'done', pythonLine: 10, activeLine: 9, groups: groups.map(g => ({ ...g })), total, message: `Minimum rabbits in the forest: ${total}.` })
+  frames.push({ phase: 'done', pythonLine: 10, activeLine: 9, groups: groups.map(g => ({ ...g })), total, compare: null, why: `The loop stops here because every distinct answer has been handled. The minimum is the sum of all group sizes, ${total}.`, message: `Minimum rabbits in the forest: ${total}.` })
   return { input: [...answers], result: total, entries, frames }
 }
 export const code = `function numRabbits(answers) {
