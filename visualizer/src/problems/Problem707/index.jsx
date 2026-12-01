@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import ListPointerView from '../../components/shared/ListPointerView'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -12,6 +12,7 @@ const definition = {
     { id: 'done', label: 'Complete', description: 'All operations complete.' },
   ],
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Operations (JSON array)',
+  intuition: 'We walk a pointer from a dummy head to the spot before the target, rewire next pointers there, and repeat for each operation until the list of operations ends.',
   url: 'https://leetcode.com/problems/design-linked-list/',
   complexity: 'O(index) per operation, which is O(n) in the worst case, and O(1) extra space.',
   question: "Implement a singly linked list with get, add and delete by index.",
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function LinkedListDesign() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <ListPointerView {...step.view} />
     <OperationLog title="Operations" ops={step.log ?? []} current={step.op ?? -1} />
   </>} renderReasoning={({ step }) => <>
