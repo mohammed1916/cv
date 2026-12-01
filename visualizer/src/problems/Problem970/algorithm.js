@@ -77,9 +77,13 @@ export function buildTrace({ x, y, bound }) {
     const message = status === 'over' ? `${a} + ${b} = ${sum} is over the bound ${bound}, so it is skipped.`
       : status === 'repeat' ? `${a} + ${b} = ${sum} was already found through another pair.`
         : `${a} + ${b} = ${sum} is new and within the bound.`
-    frames.push({ phase: 'grid', activeLine: L(sum > bound ? 'if (a + b <= bound)' : 'found.add'), pythonLine: PY('if a + b <= bound'), current: [i, j], cells: [...cells], found: [...found].sort((p, q) => p - q), rows, cols, message })
+    const why = status === 'over' ? `Pair ${a} from x and ${b} from y gives ${sum}. That is above the bound ${bound}, so the check fails and the sum is not kept.`
+      : status === 'repeat' ? `Pair ${a} from x and ${b} from y gives ${sum}. The sum is already in the found list, so keeping it again would add nothing.`
+        : `Pair ${a} from x and ${b} from y gives ${sum}. That is within the bound ${bound}, so the sum is kept.`
+    const compare = { left: { label: `${a} + ${b}`, value: sum }, right: { label: 'Bound', value: bound }, op: sum > bound ? '>' : '<=', verdict: sum > bound ? 'Over the bound, so it is skipped.' : 'Within the bound, so it is kept.' }
+    frames.push({ phase: 'grid', activeLine: L(sum > bound ? 'if (a + b <= bound)' : 'found.add'), pythonLine: PY('if a + b <= bound'), current: [i, j], cells: [...cells], found: [...found].sort((p, q) => p - q), rows, cols, why, compare, message })
   }))
   const result = [...found].sort((p, q) => p - q)
-  frames.push({ phase: 'done', activeLine: L('return [...found]'), pythonLine: PY('return sorted(found)'), current: null, cells: [...cells], found: result, rows, cols, message: `${result.length} distinct powerful integers are within the bound.` })
+  frames.push({ phase: 'done', activeLine: L('return [...found]'), pythonLine: PY('return sorted(found)'), current: null, cells: [...cells], found: result, rows, cols, why: `The loops stop here because every power of x and every power of y has been paired. The ${result.length} distinct sums that stayed within the bound are returned in sorted order.`, compare: null, message: `${result.length} distinct powerful integers are within the bound.` })
   return { input: { x, y, bound }, result, frames }
 }

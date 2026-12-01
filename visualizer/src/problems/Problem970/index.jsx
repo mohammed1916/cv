@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -9,6 +9,7 @@ const definition = {
   url: 'https://leetcode.com/problems/powerful-integers/',
   complexity: 'O(log_x(bound) * log_y(bound)) pairs, plus a sort of the distinct sums.',
   question: "Find all integers of the form x^i + y^j that do not exceed a bound.",
+  intuition: "We add each power of x to each power of y and repeat until every pair has been tried, keeping each sum that stays within the bound.",
   approaches: [
     { name: "Double loop over powers", intuition: "Enumerate the powers of x and y up to the bound and collect the sums that stay within it.", time: "O(log^2 bound)", space: "O(log^2 bound)" },
   ],
@@ -30,7 +31,7 @@ const CELL_STYLE = {
 }
 
 export default function Problem970() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <table aria-label="Pairs of powers" style={{ borderCollapse: 'collapse', width: 'max-content' }}>
       <thead><tr><th scope="col">x^i \ y^j</th>{step.cols.map((b, j) => <th key={j} scope="col" style={{ padding: 6, color: 'var(--text-muted)' }}>{b}</th>)}</tr></thead>
       <tbody>{step.rows.map((a, i) => <tr key={i}>
