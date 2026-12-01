@@ -37,6 +37,8 @@ export function buildTrace({ s1, n1, s2, n2 }) {
   const snapshot = fields => ({ ...fields, s1, s2, cnt: [...cnt], nxt: [...nxt] })
 
   frames.push(snapshot({ phase: 'init', activeLine: 2, start: null, from: null, j: null, total: 0, block: 0,
+    why: `We do this step and repeat it until all ${n1} copies of s1 have been walked. First, each pointer position in s2 gets one row in a table: how far one copy of s1 moves it.`,
+    compare: null,
     message: `Target s2 "${s2}" has ${m} letters, so the table has ${m} rows.` }))
 
   for (let start = 0; start < m; start++) {
@@ -49,12 +51,16 @@ export function buildTrace({ s1, n1, s2, n2 }) {
     cnt[start] = c
     nxt[start] = j
     frames.push(snapshot({ phase: 'table', activeLine: 8, start, from: null, j: null, total: 0, block: 0,
+      why: `Pointer ${start} starts at s2[${start}]. Scanning one copy of s1 matches ${c} full copies of s2, and the pointer ends at s2[${j}], so this row is now known.`,
+      compare: null,
       message: `Pointer ${start}: one copy of s1 completes ${c} copies of s2 and leaves the pointer at ${j}.` }))
   }
 
   let j = 0
   let total = 0
   frames.push(snapshot({ phase: 'block', activeLine: 9, start: null, from: null, j, total, block: 0,
+    why: 'The walk starts at pointer 0 with nothing counted yet. Each copy of s1 will add the completed copies from the current row, then move the pointer by that row.',
+    compare: null,
     message: 'Start the walk with pointer 0 and no completed copies.' }))
 
   for (let block = 1; block <= n1; block++) {
@@ -63,8 +69,12 @@ export function buildTrace({ s1, n1, s2, n2 }) {
     j = nxt[j]
     if (block <= VISUAL_BLOCKS) {
       frames.push(snapshot({ phase: 'block', activeLine: 11, start: null, from, j: from, total, block,
+        why: `Copy ${block} reads row ${from}. That row says this copy completes ${cnt[from]} copies of s2, so the running total becomes ${total}.`,
+        compare: null,
         message: `Copy ${block}: pointer ${from} adds ${cnt[from]} completed copies, total ${total}.` }))
       frames.push(snapshot({ phase: 'block', activeLine: 12, start: null, from, j, total, block,
+        why: `The pointer now moves from ${from} to ${j}, the landing spot in the table, so the next copy starts there.`,
+        compare: null,
         message: `Copy ${block}: pointer moves from ${from} to ${j}.` }))
     }
   }
@@ -72,6 +82,8 @@ export function buildTrace({ s1, n1, s2, n2 }) {
   const result = Math.floor(total / n2)
   const visualNote = n1 > VISUAL_BLOCKS ? ` (visual limit: frames show the first ${VISUAL_BLOCKS} of ${n1} copies)` : ''
   frames.push(snapshot({ phase: 'done', activeLine: 13, start: null, from: null, j, total, block: n1, result,
+    why: `The loop stops here because all ${n1} copies of s1 have been walked. The total of ${total} completed s2 copies is divided by n2 = ${n2} to get the answer.`,
+    compare: { left: { label: 'Completed s2 copies', value: total }, right: { label: 'n2', value: n2 }, op: '>=', verdict: total >= n2 ? `Enough for at least one full repeat, so the answer is ${result}.` : `Fewer than n2, so the answer is ${result}.` },
     message: `Total ${total} completed copies of s2, so the answer is floor(${total} / ${n2}) = ${result}.${visualNote}` }))
   return { input: { s1, n1, s2, n2 }, result, frames }
 }
