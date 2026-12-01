@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/delete-operation.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '583',
+  intuition: 'We compare one character pair per table cell and repeat until every cell is filled; the corner cell then gives the common length.',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Two lowercase strings (JSON object with s1 and s2)',
@@ -26,7 +27,7 @@ const definition = {
 }
 
 function DeleteOperationVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <DeleteOperationScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <DeleteOperationScene run={run} step={step} />} />
 }
 
 export default withProblemStory(DeleteOperationVisualizer, storyGuide);

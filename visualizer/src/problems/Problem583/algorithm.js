@@ -45,7 +45,7 @@ export function buildTrace({ s1, s2 }) {
   frames.push({
     phase: 'init', activeLine: 3, i: null, j: null, charA: null, charB: null, match: null, dp: table(),
     lcs: null, deletions: null, result: null, done: false,
-    message: `Build a ${m + 1} by ${n + 1} table of zeros. dp[i][j] is the LCS length of s1[0..i-1] and s2[0..j-1].`,
+    why: `The table needs a row for every prefix of s1 (0 to ${m} characters) and a column for every prefix of s2 (0 to ${n}). The zero row and column are the empty prefixes.`, message: `Build a ${m + 1} by ${n + 1} table of zeros. dp[i][j] is the LCS length of s1[0..i-1] and s2[0..j-1].`,
   })
 
   for (let i = 1; i <= m; i++) {
@@ -55,21 +55,21 @@ export function buildTrace({ s1, s2 }) {
       frames.push({
         phase: 'check_char', activeLine: 6, i, j, charA, charB, match: null, dp: table(),
         lcs: null, deletions: null, result: null, done: false,
-        message: `Compare s1[${i - 1}] = '${charA}' with s2[${j - 1}] = '${charB}' for dp[${i}][${j}].`,
+        why: `Cell dp[${i}][${j}] depends on whether the characters ending its two prefixes match, so the scan compares them first.`, compare: { left: { label: `s1[${i - 1}]`, value: charA }, right: { label: `s2[${j - 1}]`, value: charB }, op: '=', verdict: charA === charB ? 'Equal, so this cell extends the diagonal.' : 'Different, so this cell takes the better neighbour.' }, message: `Compare s1[${i - 1}] = '${charA}' with s2[${j - 1}] = '${charB}' for dp[${i}][${j}].`,
       })
       if (charA === charB) {
         dp[i][j] = dp[i - 1][j - 1] + 1
         frames.push({
           phase: 'char_match', activeLine: 7, i, j, charA, charB, match: true, dp: table(),
           lcs: null, deletions: null, result: null, done: false,
-          message: `Match. dp[${i}][${j}] = dp[${i - 1}][${j - 1}] + 1 = ${dp[i][j]}.`,
+          why: `The characters match, so both strings can keep this character. The best common length so far is the diagonal cell plus one.`, message: `Match. dp[${i}][${j}] = dp[${i - 1}][${j - 1}] + 1 = ${dp[i][j]}.`,
         })
       } else {
         dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1])
         frames.push({
           phase: 'char_nomatch', activeLine: 9, i, j, charA, charB, match: false, dp: table(),
           lcs: null, deletions: null, result: null, done: false,
-          message: `No match. dp[${i}][${j}] = max(${dp[i - 1][j]}, ${dp[i][j - 1]}) = ${dp[i][j]}.`,
+          why: `The characters differ, so one of them must be dropped. The cell keeps the larger of the two neighbours, since dropping either one is an option.`, compare: { left: { label: `dp[${i - 1}][${j}]`, value: dp[i - 1][j] }, right: { label: `dp[${i}][${j - 1}]`, value: dp[i][j - 1] }, op: '>=', verdict: 'The larger of the two is copied into this cell.' }, message: `No match. dp[${i}][${j}] = max(${dp[i - 1][j]}, ${dp[i][j - 1]}) = ${dp[i][j]}.`,
         })
       }
     }
@@ -79,14 +79,14 @@ export function buildTrace({ s1, s2 }) {
   frames.push({
     phase: 'compute_lcs', activeLine: 10, i: m, j: n, charA: null, charB: null, match: null, dp: table(),
     lcs, deletions: null, result: null, done: false,
-    message: `LCS length = dp[${m}][${n}] = ${lcs}.`,
+    why: `Both loops have finished their last row and column, so the loop stops here. The corner cell holds the longest common subsequence of the full strings.`, message: `LCS length = dp[${m}][${n}] = ${lcs}.`,
   })
 
   const result = m + n - 2 * lcs
   frames.push({
     phase: 'done', activeLine: 11, i: m, j: n, charA: null, charB: null, match: null, dp: table(),
     lcs, deletions: result, result, done: true,
-    message: `Return ${m} + ${n} - 2 x ${lcs} = ${result} deletions.`,
+    why: `Every character outside the common subsequence must be deleted once, so the answer is the total length minus twice the common length.`, message: `Return ${m} + ${n} - 2 x ${lcs} = ${result} deletions.`,
   })
 
   return { input: { s1, s2 }, result, frames }
