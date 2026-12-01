@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'String of uppercase letters (JSON)',
   url: 'https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/',
   complexity: 'O(n) time with precomputed neighbours (the shown code uses rfind/find, O(n * 26) in practice); O(1) extra space.',
+  intuition: "We do this step and repeat it until every position has been counted. Each letter counts in the windows between its neighbouring copies, so multiply those start and end choices.",
   question: "Sum the number of unique characters over all substrings of s, where a unique character occurs exactly once in that substring.",
   approaches: [
     { name: "Contribution by neighbours", intuition: "Each position counts in the substrings where it is the only occurrence of its letter, which depends on the previous and next occurrences of that letter.", time: "O(n)", space: "O(26)" },
@@ -19,7 +20,7 @@ const definition = {
   examples: [{ label: 'ABC', input: '"ABC"' }, { label: 'ABA', input: '"ABA"' }, { label: 'LEETCODE', input: '"LEETCODE"' }, { label: 'Single letter', input: '"A"' }, { label: 'Repeated letter', input: '"AAAA"' }, { label: 'Longest allowed, alphabet repeated', input: '"ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUV"' }, { label: 'Long run: 100 letters', input: '"ADEDDCACCECEDBCACECAAAEDEEDCEACEAAAEBECDABCAEECADECABBBDECCECDCBDBACAAEAAEEBCAECCDBDDACBAEDBDBEBDBCD"' }],
 }
 export default function UniqueCharacterSubstrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="String" length={run.input.length} active={step.index} valueAt={i => run.input[i]}
       roleAt={i => step.index >= 0 && step.phase !== 'done' && (i === step.left ? 'prev copy' : i === step.right ? 'next copy' : i > step.left && i < step.right && i !== step.index ? 'window' : '')} />
     <IndexedSequence label="Contribution of each position" length={run.input.length} active={step.phase === 'add' ? step.index : -1}
