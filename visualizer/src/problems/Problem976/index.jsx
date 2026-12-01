@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -9,6 +9,7 @@ const definition = {
   url: 'https://leetcode.com/problems/largest-perimeter-triangle/',
   complexity: 'O(n log n) for the sort, then one pass over the sorted lengths.',
   question: "Choose three lengths from an array that form a non-degenerate triangle, and return the largest perimeter.",
+  intuition: 'We test the next three sorted lengths and repeat until one triple closes a triangle or the lengths run out.',
   approaches: [
     { name: "Sort and check neighbours", intuition: "After sorting in descending order, the first consecutive triple that forms a triangle gives the largest perimeter.", time: "O(n log n)", space: "O(1) extra" },
   ],
@@ -25,7 +26,7 @@ const definition = {
 }
 
 export default function Problem976() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const sorted = step.sorted
     const i = step.i
     const role = index => {
