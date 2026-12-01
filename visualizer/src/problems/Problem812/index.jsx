@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/largest-triangle-area/',
   complexity: 'O(n^3) time and O(1) extra space; fine for n up to 50.',
   question: "Given points on a plane, find the largest area of a triangle formed by any three of them.",
+  intuition: "We test each triple and repeat until none are left, keeping the largest area.",
   approaches: [
     { name: "Try every triple with the shoelace formula", intuition: "Compute the doubled area of each triple directly and keep the maximum.", time: "O(n^3)", space: "O(1)" },
   ],
@@ -30,7 +31,7 @@ const S = 4, OFF = 54
 const sx = v => (v + 50) * S / 1 * 0.9 + OFF / 6
 const sy = v => (50 - v) * S * 0.9 + OFF / 6
 export default function LargestTriangleArea() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const poly = t => t ? t.map(i => `${sx(run.input[i][0])},${sy(run.input[i][1])}`).join(' ') : ''
     return <>
       <svg viewBox="0 0 380 380" role="img" aria-label="Point plane" style={{ maxWidth: 360, width: '100%' }}>
