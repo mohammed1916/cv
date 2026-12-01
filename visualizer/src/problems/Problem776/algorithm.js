@@ -25,13 +25,20 @@ export function parseInput(text) {
 
 export function buildTrace(spec) {
   const roles = {}
-  const frames = [{ phase: 'start', pythonLine: 42, activeLine: L('To split the tree at target'), node: null, roles: {}, message: `Split the tree at ${spec.target}: values at most ${spec.target} go left, larger values go right.` }]
+  const frames = [{ phase: 'start', pythonLine: 42, activeLine: L('To split the tree at target'), node: null, roles: {},
+    why: `We do this step and repeat it on each subtree until every node has been assigned to the small or large tree. Each node is compared with the target ${spec.target} once, and its subtree is split the same way. Splitting keeps the BST order, so the two results stay valid trees.`,
+    message: `Split the tree at ${spec.target}: values at most ${spec.target} go left, larger values go right.` }]
   // Splits a subtree; returns the roots of the two resulting trees. Pointers are rewired in place.
   const split = node => {
     if (!node) return [null, null]
     const small = node.value <= spec.target
     roles[node.id] = small ? 'small' : 'large'
-    frames.push({ phase: 'visit', pythonLine: 35, activeLine: L(small ? 'if root.value is at most target' : '(left, right) = split root.left'), node: node.id, roles: { ...roles }, message: `${node.value} is ${small ? 'at most' : 'greater than'} ${spec.target}, so it stays in the ${small ? 'left' : 'right'} tree.` })
+    frames.push({ phase: 'visit', pythonLine: 35, activeLine: L(small ? 'if root.value is at most target' : '(left, right) = split root.left'), node: node.id, roles: { ...roles },
+      why: small
+        ? `The node holds ${node.value}, which is at most ${spec.target}. The node stays in the small tree, so its right subtree may still hold small values and must be split next. Its left subtree is already entirely small.`
+        : `The node holds ${node.value}, which is greater than ${spec.target}. It joins the large tree, so its left subtree may still hold small values and must be split next. Its right subtree is already entirely large.`,
+      compare: { left: { label: 'Node value', value: node.value }, right: { label: 'Target', value: spec.target }, op: small ? '<=' : '>', verdict: small ? 'At most the target: this node goes to the small tree.' : 'Greater than the target: this node goes to the large tree.' },
+      message: `${node.value} is ${small ? 'at most' : 'greater than'} ${spec.target}, so it stays in the ${small ? 'left' : 'right'} tree.` })
     if (small) {
       const [smallPart, largePart] = split(node.right)
       node.right = smallPart
@@ -43,7 +50,9 @@ export function buildTrace(spec) {
   }
   const [smallRoot, largeRoot] = split(treeFromLevelOrder(spec.arr))
   const result = [inorder(smallRoot), inorder(largeRoot)]
-  frames.push({ phase: 'done', pythonLine: 43, activeLine: L('To split the tree at target'), node: null, roles: { ...roles }, message: `Left tree: [${result[0].join(', ')}]. Right tree: [${result[1].join(', ')}].` })
+  frames.push({ phase: 'done', pythonLine: 43, activeLine: L('To split the tree at target'), node: null, roles: { ...roles },
+    why: `Every node has been visited and the recursion has unwound back to the root, so no subtree is left to split. The loop stops here, and the two rewired trees are read in order: small values first, then large.`,
+    message: `Left tree: [${result[0].join(', ')}]. Right tree: [${result[1].join(', ')}].` })
   return { input: spec, root: treeFromLevelOrder(spec.arr), result, frames }
 }
 

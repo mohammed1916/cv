@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function SplitBST() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const tags = Object.fromEntries(Object.entries(step.roles).map(([id, role]) => [id, role === 'small' ? '≤ target' : '> target']))
     const roles = {}
     for (const [id, role] of Object.entries(step.roles)) roles[id] = role === 'small' ? 'visited' : 'active'
