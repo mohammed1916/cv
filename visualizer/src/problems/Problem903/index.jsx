@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'DI string s (JSON)',
   url: 'https://leetcode.com/problems/valid-permutations-for-di-sequence/',
   complexity: 'O(n^2) time and O(n) space (the visualization keeps each row; s is capped at 100 characters).',
+  intuition: 'We do this step and repeat it for each D or I until the whole string is read. Each character decides how the new last value compares with the one before it, and the row of counts is rebuilt from prefix sums.',
   question: "Count the permutations of 0 to n that match a string of D (decrease) and I (increase) relations.",
   approaches: [
     { name: "Interval DP with prefix sums", intuition: "dp[i][j] counts arrangements of the first i+1 values ending with rank j; prefix sums give each transition.", time: "O(n^2)", space: "O(n^2)" },
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function ValidPermutationsDI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="s (D/I)" length={run.input.length} active={step.i ?? -1} valueAt={i => run.input[i]} roleAt={i => i < step.i ? 'read' : ''} />
     <IndexedSequence label="dp: count by rank of last element" length={step.dp.length} valueAt={i => step.dp[i]} />
     {step.prefix && <IndexedSequence label="Prefix sums of previous dp" length={step.prefix.length} valueAt={i => step.prefix[i]} />}

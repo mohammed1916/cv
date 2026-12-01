@@ -6,7 +6,7 @@ export function parseInput(text) {
 }
 export function buildTrace(s) {
   let dp = [1]
-  const frames = [{ phase: 'start', pythonLine: 3, activeLine: L('start with dp = [1]'), dp: [...dp], i: -1, message: 'With one element there is exactly one arrangement; dp[j] counts arrangements whose last element has rank j among those placed.' }]
+  const frames = [{ phase: 'start', pythonLine: 3, activeLine: L('start with dp = [1]'), dp: [...dp], i: -1, why: 'We do this step and repeat it for each D or I in the string until every character has been read. Each character adds one more value to the permutation, and dp counts the arrangements that fit the characters read so far.', message: 'With one element there is exactly one arrangement; dp[j] counts arrangements whose last element has rank j among those placed.' }]
   for (let i = 0; i < s.length; i++) {
     const c = s[i]
     const prefix = [0]
@@ -15,15 +15,20 @@ export function buildTrace(s) {
     for (let j = 0; j <= i + 1; j++) {
       next.push(c === 'I' ? prefix[j] : (prefix[i + 1] - prefix[j] + MOD) % MOD)
     }
-    frames.push({ phase: 'prefix', pythonLine: 7, activeLine: L('build prefix sums'), dp: [...dp], prefix: prefix.slice(1), i, c, message: `Prefix sums of dp let us add ranges in O(1).` })
+    frames.push({ phase: 'prefix', pythonLine: 7, activeLine: L('build prefix sums'), dp: [...dp], prefix: prefix.slice(1), i, c, why: `Prefix sums let us add any range of old counts in O(1). The row has ${dp.length} entries, so prefix[j] is the total of the first j of them.`, message: `Prefix sums of dp let us add ranges in O(1).` })
     dp = next
     frames.push({ phase: c === 'I' ? 'increase' : 'decrease', pythonLine: c === 'I' ? 9 : 11, activeLine: c === 'I' ? L('set dp[j] to prefix[j]') : L('set dp[j] to the sum of old dp[j]'), dp: [...dp], i, c,
+      why: c === 'I'
+        ? `Character ${i} is I, so the new element is larger than the one before it. Only old ranks below the new rank can come before it.`
+        : `Character ${i} is D, so the new element is smaller than the one before it. Only old ranks at or above the new rank can come before it.`,
+      compare: { left: { label: 'Character s[' + i + ']', value: c }, right: { label: 'Increase marker', value: 'I' }, op: c === 'I' ? '=' : '!=', verdict: c === 'I' ? 'It is I, so the prefix rule applies.' : 'It is D, so the suffix rule applies.' },
       message: c === 'I'
         ? `s[${i}] = I: the new last element must exceed the previous one. New rank j can follow any old rank below j, so dp[j] = sum of old dp[0..j-1].`
         : `s[${i}] = D: the new last element must be below the previous one. New rank j can follow any old rank at least j, so dp[j] = sum of old dp[j..${i}].` })
   }
+  frames.push({ phase: 'done', pythonLine: 4, activeLine: L('for each index i'), dp: [...dp], i: s.length - 1, c: null, why: `The loop stops here because every character of s, from index 0 to ${s.length - 1}, has been applied. No characters are left to add.`, compare: { left: { label: 'Next index', value: s.length }, right: { label: 'Length of s', value: s.length }, op: '=', verdict: 'Equal, so the loop ends.' }, message: `All ${s.length} characters have been read.` })
   const result = dp.reduce((a, b) => (a + b) % MOD, 0)
-  frames.push({ phase: 'done', pythonLine: 12, activeLine: L('return the sum of dp'), dp: [...dp], i: s.length - 1, message: `Sum of all ranks of the last element: ${result} valid permutations.` })
+  frames.push({ phase: 'done', pythonLine: 12, activeLine: L('return the sum of dp'), dp: [...dp], i: s.length - 1, why: `Each entry of the final row counts the valid permutations whose last value has that rank. Adding them gives the answer ${result}, taken modulo 1000000007.`, message: `Sum of all ranks of the last element: ${result} valid permutations.` })
   return { input: s, result, frames }
 }
 export const code = `Let n be the length of s, and start with dp = [1], the single arrangement of one element
