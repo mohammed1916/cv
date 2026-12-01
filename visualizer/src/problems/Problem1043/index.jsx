@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -11,6 +11,7 @@ const definition = {
   url: 'https://leetcode.com/problems/partition-array-for-maximum-sum/',
   complexity: 'O(n * k) time and O(n) space: each prefix tries every block length up to k.',
   question: "Split an array into contiguous pieces of length at most k, replacing each piece by its maximum times its length, to maximise the total.",
+  intuition: "We fill best totals prefix by prefix, try every last-block length up to k, and repeat until the whole array has a best total.",
   approaches: [
     { name: "DP over prefixes", intuition: "For each prefix, try every length of the last piece up to k and add that piece's maximum times its length.", time: "O(n * k)", space: "O(n)" },
   ],
@@ -52,7 +53,7 @@ function Blocks({ run, step }) {
 }
 
 export default function PartitionWorkspace() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
     renderVisual={({ run, step }) => <>
       <Blocks run={run} step={step} />
