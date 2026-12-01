@@ -63,45 +63,57 @@ export function buildTrace({ operations }, seed = DEFAULT_SEED) {
   const results = []
   const snap = fields => frames.push({ ...fields, array: [...array], indexOf: [...indexOf.entries()] })
 
-  snap({ phase: 'init', op: null, opIndex: -1, activeLine: 2, result: null, message: 'Create an empty array and an empty value-to-index map.' })
+  snap({ phase: 'init', op: null, opIndex: -1, activeLine: 2, result: null, message: 'Create an empty array and an empty value-to-index map.',
+  why: 'The array will hold the values so getRandom can pick any position uniformly, and the map will record where each value sits. Both start empty.' })
 
   operations.forEach((op, opIndex) => {
     if (op.type === 'insert') {
       if (indexOf.has(op.val)) {
         results.push(false)
-        snap({ phase: 'duplicate', op, opIndex, activeLine: 4, result: false, message: `insert(${op.val}): already present, return false.` })
+        snap({ phase: 'duplicate', op, opIndex, activeLine: 4, result: false, message: `insert(${op.val}): already present, return false.`,
+    why: `${op.val} is already a key in the map, so the set cannot hold it twice. The function returns false here and the array is left unchanged.` })
         return
       }
       indexOf.set(op.val, array.length)
-      snap({ phase: 'append', op, opIndex, activeLine: 5, result: null, message: `insert(${op.val}): record index ${array.length} in the map.` })
+      snap({ phase: 'append', op, opIndex, activeLine: 5, result: null, message: `insert(${op.val}): record index ${array.length} in the map.`,
+      why: `The new value will sit at the end of the array, at index ${array.length}. Recording that index now lets a later delete find it in one lookup.` })
       array.push(op.val)
       results.push(true)
-      snap({ phase: 'append', op, opIndex, activeLine: 5, result: true, message: `Append ${op.val} at index ${array.length - 1}, return true.` })
+      snap({ phase: 'append', op, opIndex, activeLine: 5, result: true, message: `Append ${op.val} at index ${array.length - 1}, return true.`,
+      why: `${op.val} is now stored at index ${array.length - 1}, matching the map entry. The set has grown, so the function returns true.` })
     } else if (op.type === 'delete') {
       if (!indexOf.has(op.val)) {
         results.push(false)
-        snap({ phase: 'absent', op, opIndex, activeLine: 7, result: false, message: `delete(${op.val}): not present, return false.` })
+        snap({ phase: 'absent', op, opIndex, activeLine: 7, result: false, message: `delete(${op.val}): not present, return false.`,
+      why: `${op.val} is not a key in the map, so there is nothing to remove. The function returns false and stops early.` })
         return
       }
       const index = indexOf.get(op.val)
       const last = array[array.length - 1]
-      snap({ phase: 'swap', op, opIndex, activeLine: 8, result: null, swapIndex: index, lastVal: last, message: `delete(${op.val}): the last element is ${last}.` })
+      snap({ phase: 'swap', op, opIndex, activeLine: 8, result: null, swapIndex: index, lastVal: last, message: `delete(${op.val}): the last element is ${last}.`,
+      compare: { left: { label: 'slot', value: index }, right: { label: 'last index', value: array.length - 1 }, op: index === array.length - 1 ? '=' : '<', verdict: index === array.length - 1 ? 'The value is already last, so no swap is needed.' : 'The value is not last, so the last element must move into its slot.' },
+      why: `${op.val} sits at index ${index}, and the last element ${last} will fill that slot so the array stays gap-free.` })
       array[index] = last
       indexOf.set(last, index)
-      snap({ phase: 'swap', op, opIndex, activeLine: 9, result: null, swapIndex: index, lastVal: last, message: `Overwrite slot ${index} with ${last} and update its index.` })
+      snap({ phase: 'swap', op, opIndex, activeLine: 9, result: null, swapIndex: index, lastVal: last, message: `Overwrite slot ${index} with ${last} and update its index.`,
+      why: `Writing ${last} into slot ${index} overwrites ${op.val}. The map entry for ${last} now points to ${index}, so later lookups stay correct.` })
       array.pop()
       indexOf.delete(op.val)
       results.push(true)
-      snap({ phase: 'swap', op, opIndex, activeLine: 10, result: true, swapIndex: null, lastVal: null, message: `Remove the old last slot and the map entry for ${op.val}, return true.` })
+      snap({ phase: 'swap', op, opIndex, activeLine: 10, result: true, swapIndex: null, lastVal: null, message: `Remove the old last slot and the map entry for ${op.val}, return true.`,
+      why: `The old last slot is a duplicate copy now, so it is removed from the array, and ${op.val} is removed from the map. Delete is finished and returns true.` })
     } else {
       const pick = Math.floor(random() * array.length)
       const value = array[pick]
       results.push(value)
-      snap({ phase: 'random', op, opIndex, activeLine: 12, result: value, pickIndex: pick, message: `getRandom: index ${pick} of ${array.length}, value ${value}.` })
+      snap({ phase: 'random', op, opIndex, activeLine: 12, result: value, pickIndex: pick, message: `getRandom: index ${pick} of ${array.length}, value ${value}.`,
+      compare: { left: { label: 'pick', value: pick }, right: { label: 'length', value: array.length }, op: '<', verdict: 'The index is below the length, so it names a real element.' },
+      why: `A random index from 0 to ${array.length - 1} is drawn. Every element has the same chance, so the value at ${pick} is uniformly random.` })
     }
   })
 
-  snap({ phase: 'done', op: null, opIndex: operations.length, activeLine: 1, result: null, message: 'All operations applied.' })
+  snap({ phase: 'done', op: null, opIndex: operations.length, activeLine: 1, result: null, message: 'All operations applied.',
+  why: `The loop stops after all ${operations.length} operations. The results array holds each answer in order.` })
   return { input: { operations }, result: results, frames }
 }
 
