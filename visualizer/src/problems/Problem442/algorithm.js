@@ -37,26 +37,38 @@ export function buildTrace(input) {
   const frames = []
   const result = []
   const push = (fields) => frames.push({
+    compare: null,
+    why: '',
     ...fields,
     values: [...nums],
     duplicates: [...result],
   })
 
-  push({ phase: 'init', i: -1, index: null, activeLine: 2, message: `Start with ${nums.length} values and no duplicates.` })
+  push({ phase: 'init', i: -1, index: null, activeLine: 2, message: `Start with ${nums.length} values and no duplicates.`,
+    why: `We do this step and repeat it for every value until the whole array is read. Each value marks its own slot by flipping that slot's sign, so no extra memory is needed. Here we start with ${nums.length} values and an empty result.` })
   for (let i = 0; i < nums.length; i++) {
     const value = Math.abs(nums[i])
     const index = value - 1
-    push({ phase: 'read', i, index, activeLine: 4, message: `nums[${i}] = ${value}, so its slot is ${index}.` })
-    if (nums[index] < 0) {
+    push({ phase: 'read', i, index, activeLine: 4, message: `nums[${i}] = ${value}, so its slot is ${index}.`,
+      why: `Read nums[${i}] = ${value}. Its target slot is ${index}, one less than the value, because values run from 1 to n and slots start at 0.` })
+    const slotValue = nums[index]
+    const seen = slotValue < 0
+    if (seen) {
       result.push(value)
-      push({ phase: 'found', i, index, activeLine: 6, message: `Slot ${index} is already negative: ${value} is a duplicate.` })
+      push({ phase: 'found', i, index, activeLine: 6, message: `Slot ${index} is already negative: ${value} is a duplicate.`,
+        why: `Slot ${index} is already negative, so an earlier value already flipped it. That earlier value was ${value}, so ${value} is a duplicate and goes into the result.`,
+        compare: { left: { label: 'Slot value', value: slotValue }, right: { label: 'Zero', value: 0 }, op: '<', verdict: 'Negative, so this value was seen before.' } })
     } else {
-      push({ phase: 'check', i, index, activeLine: 5, message: `Slot ${index} is positive: ${value} is new.` })
+      push({ phase: 'check', i, index, activeLine: 5, message: `Slot ${index} is positive: ${value} is new.`,
+        why: `Check slot ${index}. Its value is ${slotValue}, which is not negative, so no earlier value pointed here. ${value} is new.`,
+        compare: { left: { label: 'Slot value', value: slotValue }, right: { label: 'Zero', value: 0 }, op: '>', verdict: 'Positive, so this value is new.' } })
       nums[index] = -nums[index]
-      push({ phase: 'mark', i, index, activeLine: 7, message: `Negate slot ${index} to mark ${value} as seen.` })
+      push({ phase: 'mark', i, index, activeLine: 7, message: `Negate slot ${index} to mark ${value} as seen.`,
+        why: `Flip slot ${index} to negative. Any later copy of ${value} will find this sign and be reported as a duplicate.` })
     }
   }
-  push({ phase: 'done', i: nums.length, index: null, activeLine: 8, message: `Done: duplicates ${result.length ? result.join(', ') : 'none'}.` })
+  push({ phase: 'done', i: nums.length, index: null, activeLine: 8, message: `Done: duplicates ${result.length ? result.join(', ') : 'none'}.`,
+    why: `The loop stops here because every index from 0 to ${nums.length - 1} has been read. The result holds ${result.length ? result.join(', ') : 'no values'}, which are the values that appeared twice.` })
   return { input, result, frames }
 }
 
