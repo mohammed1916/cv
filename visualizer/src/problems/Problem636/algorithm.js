@@ -19,21 +19,26 @@ export function buildTrace({ n, logs }) {
   const result = Array(n).fill(0)
   const stack = []
   let previous = 0
-  const frames = [{ phase: 'start', stack: [], result: [...result], activeLine: L('const result = Array'), pythonLine: P('res = [0] * n'), message: 'Keep a stack of running functions; charge elapsed time to the top.' }]
+  const frames = [{ phase: 'start', stack: [], result: [...result], activeLine: L('const result = Array'), pythonLine: P('res = [0] * n'), why: 'We keep a stack of running functions and repeat over the logs in time order. Each event charges the time since the last event to the function on top. The loop stops after the last log. Here the stack is empty, so nothing is charged yet.', message: 'Keep a stack of running functions; charge elapsed time to the top.' }]
   for (const log of logs) {
     if (log.kind === 'start') {
+      const caller = stack.length ? stack[stack.length - 1] : null
       if (stack.length) result[stack[stack.length - 1]] += log.time - previous
       stack.push(log.id)
-      frames.push({ phase: 'start', stack: [...stack], result: [...result], current: log.id, activeLine: L('stack.push(id)'), pythonLine: P('stack.append(fid)'), message: `Function ${log.id} starts at ${log.time}; it becomes the top.` })
+      const why = caller === null
+        ? `Function ${log.id} starts at ${log.time} while nothing is running, so no one is charged. It becomes the top of the stack.`
+        : `Function ${log.id} starts at ${log.time}. Function ${caller} was on top, so it is charged the ${log.time - previous} ticks from ${previous} up to ${log.time}. It pauses until ${log.id} ends.`
+      frames.push({ phase: 'start', stack: [...stack], result: [...result], current: log.id, activeLine: L('stack.push(id)'), pythonLine: P('stack.append(fid)'), why, message: `Function ${log.id} starts at ${log.time}; it becomes the top.` })
       previous = log.time
     } else {
-      result[stack[stack.length - 1]] += log.time - previous + 1
+      const charged = log.time - previous + 1
+      result[stack[stack.length - 1]] += charged
       stack.pop()
-      frames.push({ phase: 'end', stack: [...stack], result: [...result], current: log.id, activeLine: L('stack.pop()'), pythonLine: P('prev = time + 1'), message: `Function ${log.id} ends at ${log.time}; it ran through ${log.time}.` })
+      frames.push({ phase: 'end', stack: [...stack], result: [...result], current: log.id, activeLine: L('stack.pop()'), pythonLine: P('prev = time + 1'), why: `Function ${log.id} ends at ${log.time}. It was on top, so it is charged ${charged} ticks, from ${previous} through ${log.time} inclusive. The function below it resumes at ${log.time + 1}.`, message: `Function ${log.id} ends at ${log.time}; it ran through ${log.time}.` })
       previous = log.time + 1
     }
   }
-  frames.push({ phase: 'done', stack: [], result: [...result], activeLine: L('return result'), pythonLine: P('return res'), message: 'Exclusive times are complete.' })
+  frames.push({ phase: 'done', stack: [], result: [...result], activeLine: L('return result'), pythonLine: P('return res'), why: `The loop stops here because all ${logs.length} logs have been read and the stack is empty. Every total is final, so the result is returned.`, message: 'Exclusive times are complete.' })
   return { input: { n, logs }, result, frames }
 }
 

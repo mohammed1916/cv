@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function ExclusiveTime() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <StackLane title="Call stack" items={step.stack.map(id => `f${id}`)} note={step.stack.length ? 'top is running' : 'idle'} />
     <IndexedSequence label="Exclusive time per function" length={run.input.n} active={step.current ?? -1} valueAt={i => step.result[i]}
       roleAt={i => (i === step.current ? 'current' : '')} />
