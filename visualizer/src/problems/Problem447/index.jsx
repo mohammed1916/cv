@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/number-of-boomerangs.js';
@@ -15,6 +15,7 @@ const definition = {
   build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
   inputLabel: 'Points (JSON array of [x, y] pairs)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.points) })),
+  intuition: 'We do this step and repeat it until every point has been the pivot once.',
   complexity: 'Time is O(n^2) with one hash-map update per ordered pair of points. Space is O(n) for each pivot map.',
   question: 'Count ordered triples (i, j, k) of distinct points where the pivot i is the same distance from j and from k.',
   approaches: [
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function BoomerangsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BoomerangsScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <BoomerangsScene run={run} step={step} />} />
 }
 
 export default withProblemStory(BoomerangsVisualizer, storyGuide);

@@ -45,23 +45,23 @@ export function buildTrace(points) {
   let ans = 0
   const snap = fields => frames.push({ i: null, j: null, d: null, groups: [], ans, ...fields })
 
-  snap({ phase: 'start', activeLine: 2, message: `${points.length} points. Start with 0 boomerangs.` })
+  snap({ why: `We do this step and repeat it until every point has been the pivot once. There are ${points.length} points, and the boomerang total starts at 0.`, phase: 'start', activeLine: 2, message: `${points.length} points. Start with 0 boomerangs.` })
   for (let i = 0; i < points.length; i++) {
     const groups = new Map()
-    snap({ phase: 'pivot', i, activeLine: 4, groups: [], message: `Pivot ${i} at (${points[i]}). Its distance map starts empty.` })
+    snap({ why: `Point ${i} at (${points[i]}) is the pivot. Its distance groups start empty, so no earlier point is recorded yet.`, phase: 'pivot', i, activeLine: 4, groups: [], message: `Pivot ${i} at (${points[i]}). Its distance map starts empty.` })
     for (let j = 0; j < points.length; j++) {
       if (j === i) continue
       const d = sq(points[i], points[j])
-      snap({ phase: 'measure', i, j, d, groups: [...groups].map(([k, c]) => [k, c]), activeLine: 6, message: `Pivot ${i} to point ${j}: squared distance ${d}.` })
+      snap({ why: `The squared distance from pivot ${i} to point ${j} is (${points[i][0] - points[j][0]})^2 + (${points[i][1] - points[j][1]})^2 = ${d}. Squares avoid square roots, so equal distances match exactly.`, phase: 'measure', i, j, d, groups: [...groups].map(([k, c]) => [k, c]), activeLine: 6, message: `Pivot ${i} to point ${j}: squared distance ${d}.` })
       const c = groups.get(d) ?? 0
       ans += 2 * c
-      snap({ phase: 'count', i, j, d, groups: [...groups].map(([k, v]) => [k, v]), activeLine: 7,
+      snap({ why: `${c === 0 ? `No earlier point is at squared distance ${d} from pivot ${i}, so point ${j} forms no boomerang yet.` : `${c} earlier point(s) share squared distance ${d} with pivot ${i}. Each pairs with point ${j} in two orders, adding ${2 * c}.`}`, compare: { left: { label: 'Earlier points at this distance', value: c }, right: { label: 'Needed', value: 1 }, op: c > 0 ? '>=' : '<', verdict: c > 0 ? 'So point j forms boomerangs.' : 'So nothing is added.' }, phase: 'count', i, j, d, groups: [...groups].map(([k, v]) => [k, v]), activeLine: 7,
         message: c === 0 ? 'No earlier point at this distance, so nothing new to count.' : `${c} earlier point(s) at distance ${d}: +${2 * c} ordered boomerangs.` })
       groups.set(d, c + 1)
-      snap({ phase: 'record', i, j, d, groups: [...groups].map(([k, v]) => [k, v]), activeLine: 8, message: `Record point ${j} in distance group ${d} (now ${c + 1}).` })
+      snap({ why: `Point ${j} joins distance group ${d}, which now holds ${c + 1} point(s). Later points at this distance will pair with it.`, phase: 'record', i, j, d, groups: [...groups].map(([k, v]) => [k, v]), activeLine: 8, message: `Record point ${j} in distance group ${d} (now ${c + 1}).` })
     }
   }
-  snap({ phase: 'done', activeLine: 9, message: `Done. ${ans} boomerangs.` })
+  snap({ why: `The loop stops here because every point has been the pivot and checked against all others. The total of ${ans} boomerangs is the answer.`, phase: 'done', activeLine: 9, message: `Done. ${ans} boomerangs.` })
   return { input: points, result: ans, frames }
 }
 
