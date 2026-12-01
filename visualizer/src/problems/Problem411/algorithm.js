@@ -62,6 +62,8 @@ export function buildTrace({ word, dictionary }) {
     dictWord: null,
     conflict: null,
     run: null,
+    why: null,
+    compare: null,
     ...fields,
     pieces: [...pieces],
     best,
@@ -70,41 +72,54 @@ export function buildTrace({ word, dictionary }) {
   function explore(i, pieces) {
     const text = pieces.join('')
     if (best !== null && text.length >= best.length) {
-      record({ phase: 'prune', activeLine: 4, i, pieces, message: `"${text}" is already at least as long as the best "${best}".` })
+      record({ phase: 'prune', activeLine: 4, i, pieces, message: `"${text}" is already at least as long as the best "${best}".`,
+        why: `"${text}" has length ${text.length}, which is not shorter than the best "${best}" (length ${best.length}). Any completion only adds more pieces, so this branch is cut off.`,
+        compare: { left: { label: 'Current length', value: text.length }, right: { label: 'Best length', value: best.length }, op: '>=', verdict: 'Not shorter, so this branch is pruned.' } })
       return
     }
 
     if (i === n) {
-      record({ phase: 'candidate', activeLine: 6, i, pieces, candidate: text, message: `Complete candidate "${text}". Check it against the dictionary.` })
+      record({ phase: 'candidate', activeLine: 6, i, pieces, candidate: text, message: `Complete candidate "${text}". Check it against the dictionary.`,
+        why: `Every letter of the word is now kept or replaced, so "${text}" is a complete abbreviation. It can become the best answer only if no dictionary word also fits it.` })
       for (let index = 0; index < dictionary.length; index++) {
         const conflict = matches(text, dictionary[index])
         record({ phase: 'match', activeLine: 7, i, pieces, candidate: text, dictIndex: index, dictWord: dictionary[index], conflict,
           message: conflict
             ? `"${dictionary[index]}" also fits "${text}", so the candidate is not unique.`
-            : `"${dictionary[index]}" does not fit "${text}".` })
+            : `"${dictionary[index]}" does not fit "${text}".`,
+          why: conflict
+            ? `"${dictionary[index]}" has the same length as the word and agrees with every kept letter of "${text}". The candidate could mean that word, so it is rejected.`
+            : `"${dictionary[index]}" disagrees with "${text}" somewhere, so it does not hide the word. We check the next dictionary word.`,
+          compare: { left: { label: 'Dictionary word', value: dictionary[index] }, right: { label: 'Candidate', value: text }, op: conflict ? '==' : '!=', verdict: conflict ? 'They agree, so the candidate is ambiguous.' : 'They disagree, so this is not a conflict.' } })
         if (conflict) return
       }
       best = text
-      record({ phase: 'found', activeLine: 7, i, pieces, candidate: text, message: `No dictionary word fits "${text}". New best length ${text.length}.` })
+      record({ phase: 'found', activeLine: 7, i, pieces, candidate: text, message: `No dictionary word fits "${text}". New best length ${text.length}.`,
+        why: `No dictionary word fits "${text}", so it identifies the word uniquely. It is shorter than the best so far, so it replaces the best.` })
       return
     }
 
-    record({ phase: 'choose', activeLine: 9, i, pieces, message: `Keep the letter '${word[i]}' at position ${i}.` })
+    record({ phase: 'choose', activeLine: 9, i, pieces, message: `Keep the letter '${word[i]}' at position ${i}.`,
+      why: `Keeping '${word[i]}' at position ${i} leaves the letter in the abbreviation. We then explore every choice for the rest of the word, starting at position ${i + 1}.` })
     explore(i + 1, [...pieces, word[i]])
 
     const endsWithNumber = pieces.length > 0 && /^[0-9]+$/.test(pieces[pieces.length - 1])
     if (!endsWithNumber) {
       for (let length = 1; length <= n - i; length++) {
         record({ phase: 'choose', activeLine: 12, i, pieces, run: length,
-          message: `Replace the next ${length} letter${length === 1 ? '' : 's'} by "${length}".` })
+          message: `Replace the next ${length} letter${length === 1 ? '' : 's'} by "${length}".`,
+          why: `Replacing ${length} letter${length === 1 ? '' : 's'} by "${length}" shortens the abbreviation. The previous piece is a letter, so the number does not touch another number.`,
+          compare: { left: { label: 'Run length', value: length }, right: { label: 'Letters left', value: n - i }, op: '<=', verdict: 'Fits in the remaining word.' } })
         explore(i + length, [...pieces, String(length)])
       }
     }
   }
 
-  record({ phase: 'init', activeLine: 2, i: 0, message: `Search abbreviations of "${word}" against ${dictionary.length} dictionary word${dictionary.length === 1 ? '' : 's'}.` })
+  record({ phase: 'init', activeLine: 2, i: 0, message: `Search abbreviations of "${word}" against ${dictionary.length} dictionary word${dictionary.length === 1 ? '' : 's'}.`,
+    why: `We build abbreviations one piece at a time and repeat until every choice is explored, checking each finished one against the dictionary. The best answer starts empty, so nothing is kept yet.` })
   explore(0, [])
-  record({ phase: 'done', activeLine: 14, i: n, message: best === null ? 'No abbreviation is unique for this dictionary.' : `Shortest unique abbreviation: "${best}".` })
+  record({ phase: 'done', activeLine: 14, i: n, message: best === null ? 'No abbreviation is unique for this dictionary.' : `Shortest unique abbreviation: "${best}".`,
+    why: `The search stops here because every choice at every position has been explored or pruned. ${best === null ? 'No abbreviation is unique for this dictionary.' : `The shortest unique abbreviation is "${best}".`}` })
   return { input: { word, dictionary }, result: best, frames }
 }
 
