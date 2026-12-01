@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'Piles (JSON, even length ≤ 20, odd total)',
   url: 'https://leetcode.com/problems/stone-game/',
   complexity: 'O(n^2) time and space for interval DP. (Alex in fact always wins, but the DP proves it.)',
+  intuition: 'We fill the lead table one interval at a time and repeat until the full row is filled.',
   question: "Two players take piles from either end of a row; with optimal play, decide whether the first player wins.",
   approaches: [
     { name: "Interval DP", intuition: "Let dp[i][j] be the best score difference on piles i to j, choosing the end that leaves the opponent the worse range.", time: "O(n^2)", space: "O(n^2)" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function StoneGame() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const n = run.input.length
       const cell = step.cell
