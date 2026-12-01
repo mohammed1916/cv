@@ -55,27 +55,29 @@ export function buildTrace({ greed, cookies }) {
     ...fields,
   })
 
-  push({ phase: 'start', activeLine: 2, message: `${greed.length} children and ${cookies.length} cookies.` })
+  push({ phase: 'start', activeLine: 2, why: `We pair the least demanding child with the smallest cookie that satisfies them, and repeat until either the children or the cookies run out. There are ${greed.length} children and ${cookies.length} cookies, not yet ordered.`, message: `${greed.length} children and ${cookies.length} cookies.` })
 
   g.sort((a, b) => a - b)
   s.sort((a, b) => a - b)
-  push({ phase: 'sorted', activeLine: 3, message: `Greed ${JSON.stringify(g)}; sizes ${JSON.stringify(s)}.` })
+  push({ phase: 'sorted', activeLine: 3, why: `Sorting lets one scan meet the children in order of greed and the cookies in order of size, so each cookie is looked at once.`, message: `Greed ${JSON.stringify(g)}; sizes ${JSON.stringify(s)}.` })
 
-  push({ phase: 'init_pointers', activeLine: 4, message: 'i = 0 (least demanding child), j = 0 (smallest cookie).' })
+  push({ phase: 'init_pointers', activeLine: 4, why: `Both pointers start at the smallest values: child 0 is the least demanding and cookie 0 is the smallest. The loop stops as soon as either pointer passes the end of its list.`, message: 'i = 0 (least demanding child), j = 0 (smallest cookie).' })
 
   while (i < g.length && j < s.length) {
-    push({ phase: 'checking', activeLine: 5, message: `Child ${i} needs ${g[i]}; cookie ${j} has size ${s[j]}.` })
+    push({ phase: 'checking', activeLine: 5, why: `Child ${i} needs ${g[i]}, and cookie ${j} has size ${s[j]}. The cookie works only if it is at least the greed factor.`,
+      compare: { left: { label: 'Cookie size', value: s[j] }, right: { label: 'Greed', value: g[i] }, op: s[j] >= g[i] ? '>=' : '<', verdict: s[j] >= g[i] ? 'The cookie is big enough, so the child is satisfied.' : 'The cookie is too small for this child, so it is skipped.' },
+      message: `Child ${i} needs ${g[i]}; cookie ${j} has size ${s[j]}.` })
     if (s[j] >= g[i]) {
       pairs.push([i, j])
       i++
-      push({ phase: 'matched', activeLine: 7, message: `Cookie ${s[j]} satisfies the child needing ${g[i - 1]}. Satisfied: ${i}.` })
+      push({ phase: 'matched', activeLine: 7, why: `Cookie ${s[j]} meets the need of ${g[i - 1]}, so that child takes it. The child pointer moves on to the next, more demanding child, and the cookie pointer moves on too because each cookie serves one child.`, message: `Cookie ${s[j]} satisfies the child needing ${g[i - 1]}. Satisfied: ${i}.` })
     } else {
-      push({ phase: 'skip_cookie', activeLine: 8, message: `Cookie ${s[j]} is too small for ${g[i]}; skip it.` })
+      push({ phase: 'skip_cookie', activeLine: 8, why: `Cookie ${s[j]} is smaller than ${g[i]}. Children are sorted, so every later child needs at least ${g[i]}; this cookie can never satisfy anyone and is skipped.`, message: `Cookie ${s[j]} is too small for ${g[i]}; skip it.` })
     }
     j++
   }
 
-  push({ phase: 'done', activeLine: 9, message: `Done: ${i} children satisfied.` })
+  push({ phase: 'done', activeLine: 9, why: `The loop stops here because either every child has been checked or the cookies have run out. ${i} child(ren) were satisfied, which is the most that can be matched.`, message: `Done: ${i} children satisfied.` })
   return { input: { greed, cookies }, result: i, frames }
 }
 
