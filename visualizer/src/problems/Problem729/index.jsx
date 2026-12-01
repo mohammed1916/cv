@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IntervalView from '../../components/shared/IntervalView'
 import { intervalView } from '../../components/shared/intervalModel.js'
 import OperationLog from '../../components/shared/OperationLog'
@@ -37,7 +37,7 @@ function IntervalViewFor({ step }) {
 }
 
 export default function MyCalendarI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IntervalViewFor step={step} />
     <table aria-label="Booked intervals">
       <thead><tr><th>Booked</th></tr></thead>

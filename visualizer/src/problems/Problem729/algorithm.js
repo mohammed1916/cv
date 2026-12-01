@@ -11,15 +11,22 @@ export function parseInput(text) {
 export function buildTrace(ops) {
   const booked = []
   const results = []
-  const frames = [{ phase: 'start', booked: [], op: null, activeLine: 1, pythonLine: 2, message: 'Empty calendar.' }]
+  const frames = [{ phase: 'start', booked: [], op: null, activeLine: 1, pythonLine: 2, compare: null, why: 'We take each booking in order and repeat for every one: accept it only if it overlaps no booked interval. This stops after the last booking. The calendar starts empty, so the first booking is always accepted.', message: 'Empty calendar.' }]
   ops.forEach(([s, e], i) => {
     const clash = booked.find(([bs, be]) => s < be && bs < e) ?? null
     if (!clash) booked.push([s, e])
     results.push(clash === null)
-    frames.push({ phase: clash ? 'reject' : 'accept', op: i, booked: booked.map(x => [...x]), attempt: [s, e], clash, result: results.slice(), activeLine: clash ? 4 : 5, pythonLine: clash ? 5 : 8,
+    const why = clash
+      ? `[${s}, ${e}) and the booked [${clash[0]}, ${clash[1]}) both overlap: ${s} is less than ${clash[1]}, and ${clash[0]} is less than ${e}. They share time, so the booking is refused.`
+      : booked.length === 1
+        ? `The calendar was empty, so [${s}, ${e}) overlaps nothing and is booked.`
+        : `No booked interval passes both overlap tests with [${s}, ${e}), so it overlaps nothing and is booked.`
+    // The compare strip shows the first test on the clashing interval: does the new start come before its end?
+    const compare = clash ? { left: { label: 'New start', value: s }, right: { label: 'Booked end', value: clash[1] }, op: '<', verdict: 'Yes, so the first overlap test passes.' } : null
+    frames.push({ phase: clash ? 'reject' : 'accept', op: i, booked: booked.map(x => [...x]), attempt: [s, e], clash, why, compare, result: results.slice(), activeLine: clash ? 4 : 5, pythonLine: clash ? 5 : 8,
       message: clash ? `[${s}, ${e}) overlaps [${clash[0]}, ${clash[1]}): rejected.` : `[${s}, ${e}) is free: booked.` })
   })
-  frames.push({ phase: 'done', op: ops.length - 1, booked: booked.map(x => [...x]), result: results, activeLine: 6, pythonLine: 9, message: `Results: [${results.join(', ')}].` })
+  frames.push({ phase: 'done', op: ops.length - 1, booked: booked.map(x => [...x]), result: results, compare: null, why: `The loop stops here because every booking has been processed. The results list holds one answer per booking: ${results.filter(Boolean).length} accepted and ${results.filter(x => !x).length} refused.`, activeLine: 6, pythonLine: 9, message: `Results: [${results.join(', ')}].` })
   return { input: ops, result: results, frames }
 }
 
