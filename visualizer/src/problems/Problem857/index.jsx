@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HeapView from '../../components/shared/HeapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -13,6 +13,7 @@ const definition = {
     { id: 'done', label: 'Complete', description: 'Report the minimum cost.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
+  intuition: 'We do this step and repeat it for each worker in ratio order until the list is used up. Each worker sets a pay ratio, and the cheapest k-worker group under that ratio is kept.',
   inputLabel: 'Object {quality, wage, k} (JSON, up to 30 workers)',
   url: 'https://leetcode.com/problems/minimum-cost-to-hire-k-workers/',
   complexity: 'O(n log n) for the sort plus O(n log k) heap work.',
@@ -32,7 +33,7 @@ const definition = {
 }
 
 export default function MinimumCostToHireKWorkers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Workers sorted by wage / quality (value = ratio)" length={run.sorted.length} active={step.index}
       valueAt={i => (run.sorted[i].w / run.sorted[i].q).toFixed(2)}
       roleAt={i => i <= step.index ? (i === step.bestIdx ? 'written' : 'shifted') : ''} />
