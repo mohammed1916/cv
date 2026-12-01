@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/sum-of-subsequence-widths/',
   complexity: 'O(n log n) time for sorting plus O(n) for the sum; O(n) space for powers of two.',
   question: "Sum the width (maximum minus minimum) over all subsequences of an array, modulo 1000000007.",
+  intuition: 'We visit each sorted value once, add its weighted contribution, and repeat until every element is counted.',
   approaches: [
     { name: "Sort and powers of two", intuition: "After sorting, each value is the maximum in 2^i subsets and the minimum in 2^(n-1-i) subsets, so the widths combine as powers of two.", time: "O(n log n)", space: "O(1) extra" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function SumOfSubsequenceWidths() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label={step.phase === 'start' ? 'nums (unsorted)' : 'nums (sorted)'} length={step.nums.length} valueAt={i => step.nums[i]} active={step.index}
         roleAt={i => (step.index >= 0 && i < step.index ? 'done' : '')} />
