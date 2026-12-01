@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import authoredExamples from '../../config/examples/collection--1014.js'
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/best-sightseeing-pair/',
   complexity: 'O(n) time and O(1) auxiliary space: one pass keeps only the best left contribution.',
   question: "Pick two places to maximise the sum of their scores minus the distance between them.",
+  intuition: "We keep the best left place seen so far, score each new place against it, and repeat until the last place is scored.",
   approaches: [
     { name: "Running best left term", intuition: "For each right place, add its score to the best left score minus its index; keep the best left value as you scan.", time: "O(n)", space: "O(1)" },
   ],
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function BestSightseeingPair() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.state
     return <>
       <IndexedSequence label="Values" length={run.input.values.length} valueAt={k => run.input.values[k]} active={s.j} roleAt={k => (k === s.leftIndex ? 'left' : '')} />
