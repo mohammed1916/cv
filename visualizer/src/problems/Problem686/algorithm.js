@@ -11,14 +11,19 @@ export function buildTrace({ a, b }) {
   const limit = Math.ceil(b.length / a.length) + 1
   let repeated = ''
   let result = -1
-  const frames = [{ phase: 'start', count: 0, text: '', at: -1, limit, activeLine: L('const limit = '), pythonLine: P('limit = '), message: `Try up to ${limit} copies of ${a}.` }]
+  const frames = [{ phase: 'start', count: 0, text: '', at: -1, limit, activeLine: L('const limit = '), pythonLine: P('limit = '), compare: null, why: `We repeat a and check for b after each copy, and stop once we reach the limit. Here a has ${a.length} letter(s) and b has ${b.length}, so b can need about ${Math.ceil(b.length / a.length)} copies. The limit is ${limit} copies, and no copy has been added yet.`, message: `Try up to ${limit} copies of ${a}.` }]
   for (let count = 1; count <= limit; count++) {
     repeated += a
     const at = repeated.indexOf(b)
-    frames.push({ phase: 'repeat', count, text: repeated, at, matchLength: b.length, limit, activeLine: L('repeated += a'), pythonLine: P('repeated += a'), message: `${count} cop${count === 1 ? 'y' : 'ies'}: ${at >= 0 ? `b starts at index ${at}.` : 'b is not inside yet.'}` })
+    frames.push({ phase: 'repeat', count, text: repeated, at, matchLength: b.length, limit, activeLine: L('repeated += a'), pythonLine: P('repeated += a'),
+      why: `Copy ${count} of a is appended, so the text is now ${repeated.length} letter(s) long. ${at >= 0 ? `b first appears at index ${at}, so ${count} copies is the answer.` : `b is not inside yet, so the loop checks the next copy.`}`,
+      compare: { left: { label: 'Copies so far', value: count }, right: { label: 'Limit', value: limit }, op: '<=', verdict: at >= 0 ? 'b is found, so the loop breaks here.' : count < limit ? 'Still within the limit, so the loop continues.' : 'This is the last allowed copy.' },
+      message: `${count} cop${count === 1 ? 'y' : 'ies'}: ${at >= 0 ? `b starts at index ${at}.` : 'b is not inside yet.'}` })
     if (at >= 0) { result = count; break }
   }
-  frames.push({ phase: 'done', count: result, text: repeated, at: -1, limit, result, activeLine: L('return -1'), pythonLine: P('return -1'), message: result === -1 ? 'No number of copies contains b.' : `${result} copies are needed.` })
+  frames.push({ phase: 'done', count: result, text: repeated, at: -1, limit, result, activeLine: L('return -1'), pythonLine: P('return -1'), compare: null,
+    why: result === -1 ? `The loop stops here because all ${limit} allowed copies were tried and b never appears in the repeated text. The answer is -1.` : `The loop stops early at copy ${result}, because b was found there. Later copies are not needed.`,
+    message: result === -1 ? 'No number of copies contains b.' : `${result} copies are needed.` })
   return { input: { a, b }, result, frames }
 }
 

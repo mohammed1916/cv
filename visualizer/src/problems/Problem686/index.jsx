@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   url: 'https://leetcode.com/problems/repeated-string-match/',
   complexity: 'O(|a| · k + |b| · k) time for k = ⌈|b| / |a|⌉ + 1 copies, with the built-in substring search.',
   question: "Find the fewest copies of a string that must be concatenated for another string to be a substring.",
+  intuition: "We append one more copy of a and check for b, and repeat until b appears or we reach the copy limit.",
   approaches: [
     { name: "Repeat until long enough", intuition: "Repeat the string until its length reaches the target length plus one copy, then check the substring.", time: "O(n m)", space: "O(m)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function RepeatedStringMatch() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const roleAt = i => (step.at >= 0 && i >= step.at && i < step.at + (step.matchLength ?? 0) ? 'b' : '')
     return <>
       <IndexedSequence label={`Repeated text after ${step.count} cop${step.count === 1 ? 'y' : 'ies'}`} length={step.text.length} active={-1}
