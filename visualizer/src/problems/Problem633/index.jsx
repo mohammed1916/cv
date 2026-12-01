@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function SumOfSquares() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Squares 0² … top²" length={run.frames[0].right + 1} active={-1}
       valueAt={i => i * i}
       roleAt={i => (i === step.left && i === step.right ? 'l = r' : i === step.left ? 'l' : i === step.right ? 'r' : '')} />

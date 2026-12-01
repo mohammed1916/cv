@@ -10,22 +10,23 @@ export function buildTrace(c) {
   const top = Math.floor(Math.sqrt(c))
   let left = 0
   let right = top
-  const frames = [{ phase: 'start', c, left, right, sum: null, result: null, activeLine: L('let left = 0'), pythonLine: P('left = 0'), message: `Put left on 0² and right on ${top}², the largest square not above ${c}.` }]
+  const frames = [{ phase: 'start', why: 'We move the pointers toward each other and repeat until they cross. Left starts at 0 and right at the largest square not above c, so every candidate pair lies between them.', c, left, right, sum: null, result: null, activeLine: L('let left = 0'), pythonLine: P('left = 0'), message: `Put left on 0² and right on ${top}², the largest square not above ${c}.` }]
   let result = false
   while (left <= right) {
     const sum = left * left + right * right
     const hit = sum === c
-    frames.push({ phase: 'inspect', c, left, right, sum, result: null, activeLine: L('const sum'), pythonLine: P('total = '), message: `${left}² + ${right}² = ${sum} compared with ${c}.` })
+    const verdict = hit ? 'Equal, so the pair is found.' : sum < c ? 'Too small, so left moves up.' : 'Too large, so right moves down.'
+    frames.push({ phase: 'inspect', why: `The pair ${left}² and ${right}² adds to ${sum}. This is compared with the target ${c} to decide which pointer can move.`, compare: { left: { label: 'Sum of squares', value: sum }, right: { label: 'Target c', value: c }, op: hit ? '=' : sum < c ? '<' : '>', verdict }, c, left, right, sum, result: null, activeLine: L('const sum'), pythonLine: P('total = '), message: `${left}² + ${right}² = ${sum} compared with ${c}.` })
     if (hit) { result = true; break }
     if (sum < c) {
       left++
-      frames.push({ phase: 'update', c, left, right, sum, result: null, activeLine: L('left++'), pythonLine: P('left += 1'), message: `${sum} is below ${c}: move left up to ${left}², which increases the sum.` })
+      frames.push({ phase: 'update', why: `The sum ${sum} is below ${c}, and only a larger left square can raise it, so left moves up to ${left}².`, c, left, right, sum, result: null, activeLine: L('left++'), pythonLine: P('left += 1'), message: `${sum} is below ${c}: move left up to ${left}², which increases the sum.` })
     } else {
       right--
-      frames.push({ phase: 'update', c, left, right, sum, result: null, activeLine: L('right--'), pythonLine: P('right -= 1'), message: `${sum} is above ${c}: move right down to ${right}², which decreases the sum.` })
+      frames.push({ phase: 'update', why: `The sum ${sum} is above ${c}, and only a smaller right square can lower it, so right moves down to ${right}².`, c, left, right, sum, result: null, activeLine: L('right--'), pythonLine: P('right -= 1'), message: `${sum} is above ${c}: move right down to ${right}², which decreases the sum.` })
     }
   }
-  frames.push({ phase: 'done', c, left, right, sum: null, result, activeLine: L(result ? 'return true' : 'return false'), pythonLine: P(result ? 'return True' : 'return False'), message: result ? `${c} = ${left}² + ${right}².` : `The pointers crossed without a match, so ${c} is not a sum of two squares.` })
+  frames.push({ phase: 'done', why: result ? `The loop stops here because the sum of ${left}² and ${right}² equals ${c}, so a valid pair has been found.` : `The loop stops here because left has passed right, so every pair of squares has been ruled out without a match.`, c, left, right, sum: null, result, activeLine: L(result ? 'return true' : 'return false'), pythonLine: P(result ? 'return True' : 'return False'), message: result ? `${c} = ${left}² + ${right}².` : `The pointers crossed without a match, so ${c} is not a sum of two squares.` })
   return { input: c, result, frames }
 }
 
