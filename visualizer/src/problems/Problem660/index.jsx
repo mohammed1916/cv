@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'n (JSON number)',
   url: 'https://leetcode.com/problems/remove-9/',
   complexity: 'O(log n) time and space. The visualization accepts n up to 1,000,000.',
+  intuition: 'We take the remainder by 9 and divide by 9 repeatedly until nothing is left, then read the digits as base 10.',
   question: "Return the nth positive integer that contains no digit 9.",
   approaches: [
     { name: "Base-9 reinterpretation", intuition: "The nth such number has the base-9 digits of n, read back as a base-10 number.", time: "O(log n)", space: "O(log n)" },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function Remove9() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Base-9 digits, least significant first" length={step.digits.length} valueAt={i => step.digits[i]} />
     <output aria-label="Result">{step.result === null ? `Remaining quotient: ${step.quotient}` : `Result: ${step.result}`}</output>
   </>} renderReasoning={() => <>
