@@ -12,12 +12,14 @@ export function buildTrace(ops) {
   const booked = []
   const doubled = []
   const results = []
-  const frames = [{ phase: 'start', booked: [], doubled: [], op: null, activeLine: 1, pythonLine: 2, message: 'No bookings; no double bookings.' }]
+  const frames = [{ phase: 'start', booked: [], doubled: [], op: null, activeLine: 1, pythonLine: 2, compare: null, why: 'We take each booking in order and repeat for every one: refuse it if it lands inside a double-booked span, otherwise accept it and record its new overlaps. This stops after the last booking. Nothing is booked yet, so nothing is double-booked.', message: 'No bookings; no double bookings.' }]
   ops.forEach(([s, e], i) => {
     const clash = doubled.find(([ds, de]) => s < de && ds < e) ?? null
     if (clash) {
       results.push(false)
-      frames.push({ phase: 'reject', op: i, booked: booked.map(x => [...x]), doubled: doubled.map(x => [...x]), attempt: [s, e], result: results.slice(), activeLine: 4, pythonLine: 5, message: `[${s}, ${e}) would make a triple booking inside [${clash[0]}, ${clash[1]}).` })
+      frames.push({ phase: 'reject', op: i, booked: booked.map(x => [...x]), doubled: doubled.map(x => [...x]), attempt: [s, e], result: results.slice(), activeLine: 4, pythonLine: 5,
+        compare: { left: { label: 'New start', value: s }, right: { label: 'Doubled end', value: clash[1] }, op: '<', verdict: 'Yes, and the other test also holds, so the booking would triple up here.' },
+        why: `[${s}, ${e}) overlaps the double-booked span [${clash[0]}, ${clash[1]}). A third booking there is not allowed, so this booking is refused and the steps for it stop here; the loop moves on to the next booking.`, message: `[${s}, ${e}) would make a triple booking inside [${clash[0]}, ${clash[1]}).` })
       return
     }
     for (const [bs, be] of booked) {
@@ -26,9 +28,10 @@ export function buildTrace(ops) {
     }
     booked.push([s, e])
     results.push(true)
-    frames.push({ phase: 'accept', op: i, booked: booked.map(x => [...x]), doubled: doubled.map(x => [...x]), attempt: [s, e], result: results.slice(), activeLine: 6, pythonLine: 12, message: `[${s}, ${e}) accepted; ${doubled.length} double-booked span${doubled.length === 1 ? '' : 's'}.` })
+    frames.push({ phase: 'accept', op: i, booked: booked.map(x => [...x]), doubled: doubled.map(x => [...x]), attempt: [s, e], result: results.slice(), activeLine: 6, pythonLine: 12, compare: null,
+      why: `No double-booked span overlaps [${s}, ${e}), so it is accepted. Each overlap with an earlier booking is now recorded as double-booked: ${doubled.length} span${doubled.length === 1 ? '' : 's'} in total.`, message: `[${s}, ${e}) accepted; ${doubled.length} double-booked span${doubled.length === 1 ? '' : 's'}.` })
   })
-  frames.push({ phase: 'done', op: ops.length - 1, booked: booked.map(x => [...x]), doubled: doubled.map(x => [...x]), result: results, activeLine: 7, pythonLine: 13, message: `Results: [${results.join(', ')}].` })
+  frames.push({ phase: 'done', op: ops.length - 1, booked: booked.map(x => [...x]), doubled: doubled.map(x => [...x]), result: results, compare: null, why: 'The loop stops here because every booking has been processed. The results list holds one answer per booking.', activeLine: 7, pythonLine: 13, message: `Results: [${results.join(', ')}].` })
   return { input: ops, result: results, frames }
 }
 
