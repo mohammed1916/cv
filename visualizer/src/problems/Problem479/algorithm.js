@@ -23,18 +23,18 @@ export function buildTrace(n) {
 
   if (n === 1) {
     // One-digit factors: 1 × 9 = 9 is the largest palindrome. The two-digit palindrome scan does not apply to n = 1.
-    push({ phase: 'found', activeLine: 2, result: '9', factor: '9', other: '1', message: 'One-digit factors: the largest palindrome is 9 = 1 × 9.' })
+    push({ phase: 'found', activeLine: 2, result: '9', factor: '9', other: '1', why: 'With one-digit factors the largest product is 1 times 9, so the palindrome scan does not apply here.', message: 'One-digit factors: the largest palindrome is 9 = 1 × 9.' })
     return { input: n, result: '9', frames }
   }
 
   const hi = 10n ** BigInt(n) - 1n
   const lo = 10n ** BigInt(n - 1)
-  push({ phase: 'init', activeLine: 3, hi: hi.toString(), lo: lo.toString(), message: `Factors have ${n} digits: range [${lo}, ${hi}].` })
+  push({ phase: 'init', activeLine: 3, hi: hi.toString(), lo: lo.toString(), why: `Both factors must have ${n} digits, so they lie between ${lo} and ${hi}. Palindromes are then scanned from the largest downward.`, message: `Factors have ${n} digits: range [${lo}, ${hi}].` })
 
   for (let h = hi; h >= lo; h--) {
     const leftHalf = h.toString()
     const p = BigInt(leftHalf + [...leftHalf].reverse().join(''))
-    push({ phase: 'candidate', activeLine: 6, h: leftHalf, p: p.toString(), hi: hi.toString(), lo: lo.toString(), message: `Left half ${leftHalf} gives palindrome ${p}.` })
+    push({ phase: 'candidate', activeLine: 6, h: leftHalf, p: p.toString(), hi: hi.toString(), lo: lo.toString(), why: `Mirror the left half ${leftHalf} to build the palindrome ${p}. Scanning the halves downward makes each palindrome smaller than the last.`, message: `Left half ${leftHalf} gives palindrome ${p}.` })
 
     let d = hi
     let tries = 0
@@ -48,7 +48,7 @@ export function buildTrace(n) {
       d--
     }
     const stoppedAt = factor === null ? d.toString() : factor.toString()
-    push({ phase: 'search', activeLine: 7, h: leftHalf, p: p.toString(), hi: hi.toString(), lo: lo.toString(),
+    push({ phase: 'search', activeLine: 7, why: factor === null ? `The inner loop stops here because d × d is below ${p}. Any factor pair has a larger factor of at least √${p}, and that range has already been tried.` : `${factor} divides ${p}, so the loop stops at d = ${factor}. The other factor ${p / factor} is also ${n} digits.`, compare: { left: { label: 'd × d', value: (d * d).toString() }, right: { label: 'p', value: p.toString() }, op: factor === null ? '<' : '>=', verdict: factor === null ? 'The divisor range is exhausted for this p.' : 'Still in range, and d divides p.' }, h: leftHalf, p: p.toString(), hi: hi.toString(), lo: lo.toString(),
       d: stoppedAt, stoppedAt, tries, factor: factor === null ? null : factor.toString(),
       other: factor === null ? null : (p / factor).toString(),
       message: factor === null
@@ -56,14 +56,14 @@ export function buildTrace(n) {
         : `${factor} divides ${p}, and ${p / factor} is also ${n} digits.` })
 
     if (factor !== null) {
-      push({ phase: 'found', activeLine: 8, h: leftHalf, p: p.toString(), hi: hi.toString(), lo: lo.toString(),
+      push({ phase: 'found', activeLine: 8, why: `The palindrome ${p} has a factor pair with both factors ${n} digits. Palindromes were scanned from the largest, so this is the answer and the loop returns here.`, h: leftHalf, p: p.toString(), hi: hi.toString(), lo: lo.toString(),
         d: factor.toString(), factor: factor.toString(), other: (p / factor).toString(), tries, result: p.toString(),
         message: `Largest palindrome: ${factor} × ${p / factor} = ${p}.` })
       return { input: n, result: p.toString(), frames }
     }
   }
 
-  push({ phase: 'done', activeLine: 9, hi: hi.toString(), lo: lo.toString(), result: '-1', message: 'No palindrome has two n-digit factors (-1).' })
+  push({ phase: 'done', activeLine: 9, why: 'The loop stops here because every palindrome in range has been checked and none has two n-digit factors.', hi: hi.toString(), lo: lo.toString(), result: '-1', message: 'No palindrome has two n-digit factors (-1).' })
   return { input: n, result: '-1', frames }
 }
 
