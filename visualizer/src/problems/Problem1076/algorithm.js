@@ -67,21 +67,21 @@ export function parseInput(text) {
 export function buildTrace(input) {
   const { Project } = input
   const frames = []
-  frames.push(frame('load', 'FROM Project', 'def ', 'Read the project assignments.', ['project_id', 'employee_id'], Project))
+  frames.push(frame('load', 'FROM Project', 'def ', 'Read the project assignments.', ['project_id', 'employee_id'], Project, { why: 'We start by reading the Project table, one row per employee on a project. Nothing is counted yet, so every row is still a raw assignment.' }))
 
   const counts = new Map()
   for (const row of Project) counts.set(row.project_id, (counts.get(row.project_id) ?? 0) + 1)
   const summary = []
   for (const [project, employees] of counts) {
     summary.push({ project_id: project, employees })
-    frames.push(frame('count', 'GROUP BY project_id', 'counts =', `Project ${project} has ${employees} employee${employees === 1 ? '' : 's'}.`, ['project_id', 'employees'], summary))
+    frames.push(frame('count', 'GROUP BY project_id', 'counts =', `Project ${project} has ${employees} employee${employees === 1 ? '' : 's'}.`, ['project_id', 'employees'], summary, { why: `We repeat this count for each project. Project ${project} has ${employees} employee rows, so its count is ${employees}.` }))
   }
 
   const top = Math.max(...counts.values())
   const marked = summary.map(row => ({ ...row, kept: row.employees === top ? 'yes' : 'no' }))
-  frames.push(frame('max', 'HAVING COUNT', 'kept =', `The largest count is ${top}.`, ['project_id', 'employees', 'kept'], marked))
+  frames.push(frame('max', 'HAVING COUNT', 'kept =', `The largest count is ${top}.`, ['project_id', 'employees', 'kept'], marked, { why: `We compare each project's count with the largest count, ${top}. Projects equal to ${top} are kept, so every tie stays in the result.` }))
 
   const result = marked.filter(row => row.kept === 'yes').map(row => ({ project_id: row.project_id })).sort((a, b) => a.project_id - b.project_id)
-  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} project${result.length === 1 ? '' : 's'}.`, ['project_id'], result))
+  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} project${result.length === 1 ? '' : 's'}.`, ['project_id'], result, { why: `The loop stops here because every project has been counted and compared with the largest count. The output keeps ${result.length} project${result.length === 1 ? '' : 's'} at that count.` }))
   return { input, result, frames }
 }
