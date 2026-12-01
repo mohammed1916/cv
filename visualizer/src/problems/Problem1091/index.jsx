@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/shortest-path-in-binary-matrix/',
   complexity: 'O(n^2) time and space for an n by n grid. The visualization caps the grid at 8 by 8.',
   question: "Find the shortest 8-directional path of open cells from the top-left to the bottom-right of a grid.",
+  intuition: "We do this step and repeat it, one layer of cells at a time, until the bottom right cell is reached or no cells are left in the queue.",
   approaches: [
     { name: "BFS by layers", intuition: "Expand the frontier one step at a time; the first time the target is reached gives the shortest length.", time: "O(n^2)", space: "O(n^2)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function ShortestPathBinaryMatrix() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { grid } = run.input
     const view = { rows: grid.length, cols: grid.length, text: () => '', blocked: (r, c) => grid[r][c] === 1 }
     return <>
