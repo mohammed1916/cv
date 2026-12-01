@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'Board (JSON array of rows, 0 = empty)',
   url: 'https://leetcode.com/problems/candy-crush/',
   complexity: 'O(rows * cols) per round, with at most one round per cleared layer.',
+  intuition: 'Mark every run first, then clear and let candies fall. Repeating the same rule on the new board finds the chain reactions.',
   question: "Simulate crushing runs of three equal candies on a board until the board is stable.",
   approaches: [
     { name: "Repeat crush and fall", intuition: "Mark runs of three or more equal candies, drop the rest, and repeat until nothing is marked.", time: "O(rounds mn)", space: "O(mn)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function CandyCrush() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <MatrixGrid label={`Board, round ${step.round}`} matrix={step.board}
       highlightedCells={step.crushed.map(([row, col]) => ({ row, col }))} />
     <output aria-label="Step">{step.message}</output>

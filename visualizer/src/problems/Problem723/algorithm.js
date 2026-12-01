@@ -85,18 +85,18 @@ function gravity(board) {
 
 export function buildTrace(start) {
   let board = copy(start)
-  const frames = [{ phase: 'start', board: copy(board), crushed: [], round: 0, activeLine: L('let grid'), pythonLine: P('grid = [row'), message: 'Look for three or more equal candies in a row or column.' }]
+  const frames = [{ phase: 'start', board: copy(board), crushed: [], round: 0, why: 'We do this step and repeat it until no run of three equal candies is left on the board. Here the board is copied and no round has run yet.', compare: null, activeLine: L('let grid'), pythonLine: P('grid = [row'), message: 'Look for three or more equal candies in a row or column.' }]
   let round = 0
   for (;;) {
     const crushed = crushable(board)
     if (crushed.length === 0) break
     round++
-    frames.push({ phase: 'mark', board: copy(board), crushed, round, activeLine: L('const crushed = new Set'), pythonLine: P('crushed = set()'), message: `Round ${round}: ${crushed.length} candies sit in a run of three and are marked.` })
+    frames.push({ phase: 'mark', board: copy(board), crushed, round, why: `Round ${round} scans every cell for runs of three equal candies. ${crushed.length} candies are in such runs, so they are marked before anything is cleared.`, compare: { left: { label: 'Marked candies', value: crushed.length }, right: { label: 'Needed to continue', value: 1 }, op: '>=', verdict: 'Marks exist, so the crush and fall must run.' }, activeLine: L('const crushed = new Set'), pythonLine: P('crushed = set()'), message: `Round ${round}: ${crushed.length} candies sit in a run of three and are marked.` })
     for (const [r, c] of crushed) board[r][c] = 0
-    frames.push({ phase: 'clear', board: copy(board), crushed: [], round, activeLine: L('set each cell in crushed'), pythonLine: P('grid[r][c] = 0'), message: 'Marked cells become empty.' })
+    frames.push({ phase: 'clear', board: copy(board), crushed: [], round, why: 'Every marked cell is set to empty at once. The marks were fixed before this, so clearing one candy cannot change which candies were in a run.', compare: null, activeLine: L('set each cell in crushed'), pythonLine: P('grid[r][c] = 0'), message: 'Marked cells become empty.' })
     board = gravity(board)
-    frames.push({ phase: 'drop', board: copy(board), crushed: [], round, activeLine: L('candies fall to the bottom'), pythonLine: P('grid = gravity'), message: 'Candies above fall into the empty cells below them.' })
+    frames.push({ phase: 'drop', board: copy(board), crushed: [], round, why: 'Gravity pulls each column down. Candies keep their order and fall into the empty cells below them, so the next round scans the new layout.', compare: null, activeLine: L('candies fall to the bottom'), pythonLine: P('grid = gravity'), message: 'Candies above fall into the empty cells below them.' })
   }
-  frames.push({ phase: 'done', board: copy(board), crushed: [], round, result: board, activeLine: L('return grid'), pythonLine: P('return grid'), message: `Stable after ${round} round${round === 1 ? '' : 's'}.` })
+  frames.push({ phase: 'done', board: copy(board), crushed: [], round, result: board, why: 'The loop stops here because the last scan found no run of three equal candies. Nothing more can be crushed, so this board is the stable result.', compare: { left: { label: 'Marked in last scan', value: 0 }, right: { label: 'Needed to continue', value: 1 }, op: '<', verdict: 'No marks, so the loop breaks.' }, activeLine: L('return grid'), pythonLine: P('return grid'), message: `Stable after ${round} round${round === 1 ? '' : 's'}.` })
   return { input: start, result: board, frames }
 }
