@@ -78,20 +78,20 @@ export function buildTrace(input) {
   const { Product, Sales } = input
   const names = new Map(Product.map(row => [row.product_id, row.product_name]))
   const frames = []
-  frames.push(frame('load', 'FROM Sales s', 'def ', 'Read the sales records.', ['buyer_id', 'product_id'], Sales))
+  frames.push(frame('load', 'FROM Sales s', 'def ', 'Read the sales records.', ['buyer_id', 'product_id'], Sales, { why: `We do this step and repeat it for each sale until every buyer is either kept or excluded. The query first reads all ${Sales.length} sales, with no product names attached yet.` }))
 
   const named = Sales.map(sale => ({ buyer_id: sale.buyer_id, product_id: sale.product_id, product_name: names.get(sale.product_id) ?? '' }))
-  frames.push(frame('names', 'JOIN Product p', 'named =', 'Attach the product name to each sale.', ['buyer_id', 'product_id', 'product_name'], named))
+  frames.push(frame('names', 'JOIN Product p', 'named =', 'Attach the product name to each sale.', ['buyer_id', 'product_id', 'product_name'], named, { why: 'Each sale only stores a product_id. The join looks up its name in the Product table, so the filter can read the names directly.' }))
 
   const s8 = [...new Set(named.filter(row => row.product_name === 'Kettle').map(row => row.buyer_id))].sort((a, b) => a - b)
   const iphone = new Set(named.filter(row => row.product_name === 'Toaster').map(row => row.buyer_id))
   const candidates = s8.map(buyer_id => ({ buyer_id, product_name: 'Kettle' }))
-  frames.push(frame('scan', "p.product_name = 'Kettle'", 's8 =', `Collect ${s8.length} buyers of Kettle.`, ['buyer_id', 'product_name'], candidates))
+  frames.push(frame('scan', "p.product_name = 'Kettle'", 's8 =', `Collect ${s8.length} buyers of Kettle.`, ['buyer_id', 'product_name'], candidates, { why: `Only sales of Kettle start a candidate. This gives ${s8.length} distinct buyers, and each one is a candidate until a Toaster purchase rules it out.` }))
 
   const excluded = candidates.map(row => ({ buyer_id: row.buyer_id, bought_iphone: iphone.has(row.buyer_id) ? 'yes' : 'no', kept: iphone.has(row.buyer_id) ? 'no' : 'yes' }))
-  frames.push(frame('exclude', 'NOT IN', 'iphone =', 'Remove buyers who also bought the second product.', ['buyer_id', 'bought_iphone', 'kept'], excluded))
+  frames.push(frame('exclude', 'NOT IN', 'iphone =', 'Remove buyers who also bought the second product.', ['buyer_id', 'bought_iphone', 'kept'], excluded, { why: 'Each candidate is checked against the set of Toaster buyers. A buyer found there is excluded; a buyer not found there is kept.' }))
 
   const result = excluded.filter(row => row.kept === 'yes').map(row => ({ buyer_id: row.buyer_id }))
-  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} buyer${result.length === 1 ? '' : 's'}.`, ['buyer_id'], result))
+  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} buyer${result.length === 1 ? '' : 's'}.`, ['buyer_id'], result, { why: 'The loop stops here because every candidate has been checked against the Toaster buyers. The buyers that remain are the answer, sorted by id.' }))
   return { input, result, frames }
 }

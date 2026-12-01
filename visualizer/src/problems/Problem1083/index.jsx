@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases, examples, complexity, inputLabel } from './algorithm'
 import SqlStages from './SqlStages'
@@ -16,7 +16,7 @@ const definition = {
 }
 
 export default function SqlStageVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) =>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) =>
     <SqlStages phases={phases} step={step} resultCount={run.result.length} />}
   renderReasoning={() => <p>Each stage shows the rows the query holds at that moment: the load, the grouping or join, the filter, then the output. Shaded rows are kept; struck rows are dropped.</p>} />
 }
