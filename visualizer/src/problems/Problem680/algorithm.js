@@ -9,22 +9,22 @@ export function parseInput(text) {
 export function buildTrace(s) {
   let l = 0
   let r = s.length - 1
-  const frames = [{ phase: 'start', l, r, skipped: null, activeLine: L('let l = 0'), pythonLine: P('l, r = 0, len(s) - 1'), message: 'Compare the two ends and move inward.' }]
+  const frames = [{ phase: 'start', l, r, skipped: null, activeLine: L('let l = 0'), pythonLine: P('l, r = 0, len(s) - 1'), why: 'We do this step for each pair of ends and repeat, moving inward, until the ends differ or the pointers meet. The left pointer starts at the first letter and the right at the last.', message: 'Compare the two ends and move inward.' }]
   let result = true
   while (l < r) {
     if (s[l] !== s[r]) {
       const dropLeft = isPal(s, l + 1, r)
       const dropRight = isPal(s, l, r - 1)
       result = dropLeft || dropRight
-      frames.push({ phase: 'mismatch', l, r, skipped: null, activeLine: L('if (s[l] !== s[r])'), pythonLine: P('if s[l] != s[r]'), message: `${s[l]} ≠ ${s[r]}: try dropping one. Without ${s[l]}: ${dropLeft ? 'palindrome' : 'not'}. Without ${s[r]}: ${dropRight ? 'palindrome' : 'not'}.` })
-      frames.push({ phase: 'done', l, r, skipped: dropLeft ? 'left' : dropRight ? 'right' : null, activeLine: L(result ? 'return true' : 'return false'), pythonLine: P(result ? 'return True' : 'return False'), result, message: result ? 'One deletion makes it a palindrome.' : 'Neither deletion works.' })
+      frames.push({ phase: 'mismatch', l, r, skipped: null, activeLine: L('if (s[l] !== s[r])'), pythonLine: P('if s[l] != s[r]'), why: `The loop stops here at the first mismatch, "${s[l]}" against "${s[r]}". Only now can one deletion help, so both options are tested: without "${s[l]}" the rest is ${dropLeft ? 'a palindrome' : 'not a palindrome'}, and without "${s[r]}" it is ${dropRight ? 'a palindrome' : 'not a palindrome'}.`, compare: { left: { label: 'Left letter', value: s[l] }, right: { label: 'Right letter', value: s[r] }, op: '≠', verdict: 'They differ, so one side must be dropped.' }, message: `${s[l]} ≠ ${s[r]}: try dropping one. Without ${s[l]}: ${dropLeft ? 'palindrome' : 'not'}. Without ${s[r]}: ${dropRight ? 'palindrome' : 'not'}.` })
+      frames.push({ phase: 'done', l, r, skipped: dropLeft ? 'left' : dropRight ? 'right' : null, activeLine: L(result ? 'return true' : 'return false'), pythonLine: P(result ? 'return True' : 'return False'), result, why: `The loop stops here because the first mismatch was handled. ${result ? 'Dropping one letter leaves a palindrome.' : 'Neither drop leaves a palindrome, so the answer is false.'}`, message: result ? 'One deletion makes it a palindrome.' : 'Neither deletion works.' })
       return { input: s, result, frames }
     }
     l++
     r--
-    frames.push({ phase: 'match', l, r, skipped: null, activeLine: L('l++'), pythonLine: P('l += 1'), message: `Ends match: move inward to ${l} and ${r}.` })
+    frames.push({ phase: 'match', l, r, skipped: null, activeLine: L('l++'), pythonLine: P('l += 1'), why: `"${s[l - 1]}" and "${s[r + 1]}" are equal, so both ends are settled. The pointers move inward to ${l} and ${r}, and the loop continues while l is less than r.`, compare: { left: { label: 'Left letter', value: s[l - 1] }, right: { label: 'Right letter', value: s[r + 1] }, op: '=', verdict: 'Equal, so move inward.' }, message: `Ends match: move inward to ${l} and ${r}.` })
   }
-  frames.push({ phase: 'done', l, r, skipped: null, activeLine: L('return true'), pythonLine: P('return True'), result: true, message: 'Every pair matched, so it is already a palindrome.' })
+  frames.push({ phase: 'done', l, r, skipped: null, activeLine: L('return true'), pythonLine: P('return True'), result: true, why: 'The loop stops here because the pointers met with no mismatch. The word is already a palindrome, so no deletion is needed.', message: 'Every pair matched, so it is already a palindrome.' })
   return { input: s, result, frames }
 }
 
