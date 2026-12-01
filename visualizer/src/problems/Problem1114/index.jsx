@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 
 const METHOD_NAMES = ["first()", "second()", "third()"];
 
 const definition = {
+  intuition: "Each method waits for the word before it, prints its own word, and then releases the next waiting method, so the output is always first, second, third.",
   number: "1114",
   phases: [
     { id: "arrive", label: "Arrive", description: "A thread calls its method." },
@@ -34,7 +35,7 @@ const definition = {
 
 export default function PrintInOrderVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <>

@@ -43,7 +43,7 @@ export function buildTrace(input) {
     order.push(WORDS[value])
     done.add(value)
     statuses[index] = "printed"
-    snapshot("print", PRINT_LINE[value], `Thread ${index + 1} prints "${WORDS[value]}".`, index, { pythonLine: P(`out.append("${WORDS[value]}")`) })
+    snapshot("print", PRINT_LINE[value], `Thread ${index + 1} prints "${WORDS[value]}".`, index, { pythonLine: P(`out.append("${WORDS[value]}")`), why: value === 1 ? `${METHODS[value]}() has no word before it, so it prints at once. Printing releases any method waiting on "first".` : `"${WORDS[value - 1]}" has already printed, so ${METHODS[value]}() may print now. Its own print releases the next waiting method, if there is one.` })
     const next = value + 1
     if (blocked.has(next)) {
       const nextIndex = blocked.get(next)
@@ -54,18 +54,18 @@ export function buildTrace(input) {
 
   nums.forEach((value, index) => {
     statuses[index] = "arrived"
-    snapshot("arrive", START_LINE, `Thread ${index + 1} calls ${METHODS[value]}().`, index, { pythonLine: P('t.start()') })
+    snapshot("arrive", START_LINE, `Thread ${index + 1} calls ${METHODS[value]}().`, index, { pythonLine: P('t.start()'), why: `The loop repeats for each thread, one per value in nums, and this thread calls ${METHODS[value]}() now. Printing must follow the order 1, 2, 3, so the next word due is number ${order.length + 1}. The check decides whether this call prints or waits.`, compare: { left: { label: 'Method number', value }, right: { label: 'Next due', value: order.length + 1 }, op: value === order.length + 1 ? '=' : '≠', verdict: value === order.length + 1 ? 'Equal, so this method may print now.' : 'Different, so this method must wait for its predecessor.' } })
     if (value === 1 || done.has(value - 1)) {
       printValue(value, index)
     } else {
       statuses[index] = "waiting"
       blocked.set(value, index)
-      snapshot("wait", WAIT_LINE[value], `${METHODS[value]}() waits until "${WORDS[value - 1]}" has printed.`, index, { pythonLine: P(value === 2 ? 'first_done.wait()' : 'second_done.wait()') })
+      snapshot("wait", WAIT_LINE[value], `${METHODS[value]}() waits until "${WORDS[value - 1]}" has printed.`, index, { pythonLine: P(value === 2 ? 'first_done.wait()' : 'second_done.wait()'), why: `${METHODS[value]}() must wait because "${WORDS[value - 1]}" has not printed yet. Its event stays unset until then, so this thread blocks and prints nothing.` })
     }
   })
 
   const result = order.join("")
-  snapshot("done", RETURN_LINE, `Return "${result}".`, null, { result, pythonLine: P('return "".join(out)') })
+  snapshot("done", RETURN_LINE, `Return "${result}".`, null, { result, pythonLine: P('return "".join(out)'), why: `The loop stops here because every thread has been started and every method that could print has printed. The joined output "${result}" is the answer.` })
   return { input, result, frames, order }
 }
 
