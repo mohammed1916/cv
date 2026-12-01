@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/moving-stones-until-consecutive-ii/',
   complexity: 'O(n log n) time for sorting and O(n) for the window. The visualization caps input at 10 stones.',
   question: "Given distinct stone positions, find the minimum and maximum moves until the stones occupy consecutive positions, where each move takes an end stone to an empty spot.",
+  intuition: "We sort the stones, slide a window of span n across them, and repeat until the last window is checked; the window holding the most stones needs the fewest moves.",
   approaches: [
     { name: "Sorted sliding window", intuition: "After sorting, each window of stones that fits a block of the right size needs only the missing spots counted; the minimum is the best window.", time: "O(n log n)", space: "O(n)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function MovingStones() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Sorted stones" length={step.sorted.length} valueAt={i => step.sorted[i]} active={step.i}
       roleAt={i => (step.i < 0 ? '' : i === step.i ? 'l' : i === step.j ? 'r' : i > step.i && i < step.j ? 'window' : '')} />
     <output aria-label="Result">{`Window from l to r holds ${step.j >= 0 && step.i >= 0 ? step.j - step.i + 1 : 0} stones. Fewest so far: ${step.least ?? '-'}. Most: ${step.most ?? '-'}.`}</output>
