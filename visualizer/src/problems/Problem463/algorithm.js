@@ -68,38 +68,38 @@ export function buildTrace(grid) {
   let perimeter = 0
   const push = fields => frames.push({ r: null, c: null, perimeter, ...fields })
 
-  push({ phase: 'start', activeLine: 2, message: `Grid of ${rows} row(s) and ${cols} column(s).` })
-  push({ phase: 'init', activeLine: 3, perimeter: 0, message: 'Start the perimeter at 0.' })
+  push({ phase: 'start', activeLine: 2, why: `We do this step and repeat it for every cell until the whole grid has been scanned. This grid has ${rows} row(s) and ${cols} column(s).`, message: `Grid of ${rows} row(s) and ${cols} column(s).` })
+  push({ phase: 'init', activeLine: 3, perimeter: 0, why: 'No land has been found yet, so the perimeter starts at 0.', message: 'Start the perimeter at 0.' })
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const land = grid[r][c] === 1
-      push({ phase: 'visit', activeLine: 5, r, c, message: land ? `Cell (${r}, ${c}) is land.` : `Cell (${r}, ${c}) is water: nothing to add.` })
+      push({ phase: 'visit', activeLine: 5, r, c, why: `Next cell is (${r}, ${c}), which holds ${grid[r][c]}. Only a 1 can add to the perimeter.`, compare: { left: { label: 'Cell value', value: grid[r][c] }, right: { label: 'Land', value: 1 }, op: land ? '=' : '!=', verdict: land ? 'Land, so its sides are checked.' : 'Water, so nothing is added.' }, message: land ? `Cell (${r}, ${c}) is land.` : `Cell (${r}, ${c}) is water: nothing to add.` })
       if (!land) continue
 
-      push({ phase: 'land', activeLine: 6, r, c, message: `Land at (${r}, ${c}): check its neighbours.` })
+      push({ phase: 'land', activeLine: 6, r, c, why: `Cell (${r}, ${c}) is land, so it starts a count of sides. The four sides are checked against its neighbours next.`, message: `Land at (${r}, ${c}): check its neighbours.` })
       perimeter += 4
-      push({ phase: 'add', activeLine: 7, r, c, message: `Add four sides: perimeter ${perimeter}.` })
+      push({ phase: 'add', activeLine: 7, r, c, why: 'A land cell starts with four open sides, so we add 4 before looking at neighbours.', message: `Add four sides: perimeter ${perimeter}.` })
 
       const upLand = r > 0 && grid[r - 1][c] === 1
       if (upLand) {
         perimeter -= 2
-        push({ phase: 'up', activeLine: 9, r, c, message: `Land above shares a side: remove 2, perimeter ${perimeter}.` })
+        push({ phase: 'up', activeLine: 9, r, c, why: `The cell above, (${r - 1}, ${c}), is land. The side between them is shared, so it is not perimeter. Both cells had counted it, so remove 2.`, compare: { left: { label: 'Row', value: r }, right: { label: 'First row', value: 0 }, op: '>', verdict: 'Not the top row, so the cell above is land.' }, message: `Land above shares a side: remove 2, perimeter ${perimeter}.` })
       } else {
-        push({ phase: 'up', activeLine: 8, r, c, message: r > 0 ? 'Water above: that side stays on the perimeter.' : 'Top edge of the grid: that side stays on the perimeter.' })
+        push({ phase: 'up', activeLine: 8, r, c, why: r > 0 ? `The cell above, (${r - 1}, ${c}), is water, so this side stays on the perimeter.` : `Row ${r} is the top edge, so the side above faces outside the grid and stays on the perimeter.`, compare: { left: { label: 'Row', value: r }, right: { label: 'First row', value: 0 }, op: r > 0 ? '>' : '=', verdict: r > 0 ? 'Not the top row, but the cell above is water.' : 'Top row, so there is no cell above.' }, message: r > 0 ? 'Water above: that side stays on the perimeter.' : 'Top edge of the grid: that side stays on the perimeter.' })
       }
 
       const leftLand = c > 0 && grid[r][c - 1] === 1
       if (leftLand) {
         perimeter -= 2
-        push({ phase: 'left', activeLine: 11, r, c, message: `Land to the left shares a side: remove 2, perimeter ${perimeter}.` })
+        push({ phase: 'left', activeLine: 11, r, c, why: `The cell to the left, (${r}, ${c - 1}), is land. The shared side is not perimeter, so remove 2 more.`, compare: { left: { label: 'Column', value: c }, right: { label: 'First column', value: 0 }, op: '>', verdict: 'Not the left column, so the left cell is land.' }, message: `Land to the left shares a side: remove 2, perimeter ${perimeter}.` })
       } else {
-        push({ phase: 'left', activeLine: 10, r, c, message: c > 0 ? 'Water to the left: that side stays on the perimeter.' : 'Left edge of the grid: that side stays on the perimeter.' })
+        push({ phase: 'left', activeLine: 10, r, c, why: c > 0 ? `The cell to the left, (${r}, ${c - 1}), is water, so this side stays on the perimeter.` : `Column ${c} is the left edge, so this side faces outside the grid and stays on the perimeter.`, compare: { left: { label: 'Column', value: c }, right: { label: 'First column', value: 0 }, op: c > 0 ? '>' : '=', verdict: c > 0 ? 'Not the left column, but the left cell is water.' : 'Left column, so there is no cell to the left.' }, message: c > 0 ? 'Water to the left: that side stays on the perimeter.' : 'Left edge of the grid: that side stays on the perimeter.' })
       }
     }
   }
 
-  push({ phase: 'done', activeLine: 12, r: null, c: null, perimeter, message: `Return ${perimeter}: the island perimeter.` })
+  push({ phase: 'done', activeLine: 12, r: null, c: null, perimeter, why: `The loop stops here because every row and column has been scanned. The island perimeter is ${perimeter}.`, message: `Return ${perimeter}: the island perimeter.` })
   return { input: grid, result: perimeter, frames }
 }
 
