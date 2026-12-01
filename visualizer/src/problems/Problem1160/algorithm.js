@@ -53,7 +53,7 @@ export function buildTrace({ words, chars }) {
   let total = 0
   const verdicts = []
   const snap = (extra = {}) => ({ words, chars, supply, wordIndex: -1, used: {}, position: -1, verdicts: [...verdicts], total, ...extra })
-  frames.push({ phase: 'start', activeLine: L.supply, pythonLine: PL.supply, message: `Supply: ${Object.keys(supply).sort().map(c => `${c}×${supply[c]}`).join(', ')}. Each word gets the whole supply.`, snapshot: snap() })
+  frames.push({ phase: 'start', activeLine: L.supply, pythonLine: PL.supply, why: 'We do this step and repeat it until every word has been checked. Each word is spelled from the same supply, and the lengths of the words that fit are added up.', compare: null, message: `Supply: ${Object.keys(supply).sort().map(c => `${c}×${supply[c]}`).join(', ')}. Each word gets the whole supply.`, snapshot: snap() })
 
   words.forEach((word, wi) => {
     const used = {}
@@ -65,6 +65,8 @@ export function buildTrace({ words, chars }) {
         failedAt = p
         frames.push({
           phase: 'inspect', activeLine: L.fail, pythonLine: PL.fail,
+          why: `Position ${p} needs ${used[x]} copies of ${x}, but the supply has only ${supply[x] || 0}. The loop breaks here, so the rest of this word is not checked.`,
+          compare: { left: { label: 'Copies needed', value: used[x] }, right: { label: 'Supply', value: supply[x] || 0 }, op: '>', verdict: 'Too many, so this word cannot be written.' },
           message: `Word ${wi + 1} "${word}" needs ${used[x]} copies of ${x}, but the supply has ${supply[x] || 0}. It fails.`,
           snapshot: snap({ wordIndex: wi, used: { ...used }, position: p }),
         })
@@ -72,6 +74,8 @@ export function buildTrace({ words, chars }) {
       }
       frames.push({
         phase: 'inspect', activeLine: L.scan, pythonLine: PL.scan,
+        why: `Position ${p} uses ${x} for the ${used[x]} time${used[x] === 1 ? '' : 's'}. The supply has ${supply[x]}, so this letter still fits and the scan moves on.`,
+        compare: { left: { label: 'Copies needed', value: used[x] }, right: { label: 'Supply', value: supply[x] }, op: '<=', verdict: 'Still within the supply.' },
         message: `Word ${wi + 1} "${word}": letter ${x} is used ${used[x]} time${used[x] === 1 ? '' : 's'}, within the supply of ${supply[x]}.`,
         snapshot: snap({ wordIndex: wi, used: { ...used }, position: p }),
       })
@@ -81,6 +85,8 @@ export function buildTrace({ words, chars }) {
       verdicts.push({ word, ok: true })
       frames.push({
         phase: 'update', activeLine: L.add, pythonLine: PL.add,
+        why: `Every letter of "${word}" fit the supply, so the word is accepted. Its length ${word.length} joins the total.`,
+        compare: null,
         message: `Word ${wi + 1} "${word}" fits. Add its length ${word.length}; the total is ${total}.`,
         snapshot: snap({ wordIndex: wi, used: { ...used }, position: word.length - 1 }),
       })
@@ -88,11 +94,13 @@ export function buildTrace({ words, chars }) {
       verdicts.push({ word, ok: false })
       frames.push({
         phase: 'update', activeLine: L.add, pythonLine: PL.add,
+        why: `A letter of "${word}" ran past the supply, so the word is skipped. The total stays at ${total}.`,
+        compare: null,
         message: `Word ${wi + 1} "${word}" is skipped, so the total stays ${total}.`,
         snapshot: snap({ wordIndex: wi, used: { ...used }, position: failedAt }),
       })
     }
   })
-  frames.push({ phase: 'done', activeLine: L.ret, pythonLine: PL.ret, message: `Accepted words add up to a total length of ${total}.`, snapshot: snap({ wordIndex: words.length - 1 }) })
+  frames.push({ phase: 'done', activeLine: L.ret, pythonLine: PL.ret, why: `The loop stops here because every word has been checked. The accepted lengths add up to ${total}.`, compare: null, message: `Accepted words add up to a total length of ${total}.`, snapshot: snap({ wordIndex: words.length - 1 }) })
   return { input: { words, chars }, result: total, frames }
 }

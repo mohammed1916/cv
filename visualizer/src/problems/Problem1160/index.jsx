@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
@@ -12,6 +12,7 @@ const definition = {
   inputLabel: 'JSON: {"words":[...],"chars":"..."}',
   complexity: 'O(total word length + chars) time with O(26) counts. The trace accepts up to 6 words of up to 6 letters and 20 supply letters.',
   question: "Count the total length of the words that can be spelled using only the letters available in a bag of characters.",
+  intuition: "We do this step and repeat it until every word has been checked. A word counts only when every one of its letters fits the bag.",
   approaches: [
     { name: "Letter count comparison", intuition: "Count letters in the bag and in each word, and keep a word only when every letter count is covered.", time: "O(total word length + chars)", space: "O(26)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function FormableWordsWorkspace() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
     renderVisual={({ step }) => {
       const s = step.snapshot
