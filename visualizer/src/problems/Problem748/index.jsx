@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function ShortestCompletingWord() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Needed plate letters" length={step.need.length} valueAt={i => `${step.need[i][0]}x${step.need[i][1]}`} roleAt={i => step.missing.some(m => m.startsWith(step.need[i][0] + ':')) ? 'missing' : ''} />
     <IndexedSequence label="Words" length={run.input.words.length} active={step.index} valueAt={i => run.input.words[i]} roleAt={i => i === step.best ? 'best' : ''} />
     <output aria-label="Best word">Best so far: {step.best >= 0 ? run.input.words[step.best] : 'none'}</output>
