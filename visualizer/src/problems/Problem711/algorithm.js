@@ -34,7 +34,7 @@ export function buildTrace(rows) {
   const land = (r, c) => r >= 0 && c >= 0 && r < height && c < width && grid[r][c] === 1
   const seen = Array.from({ length: height }, () => Array(width).fill(false))
   const shapes = new Set()
-  const frames = [{ phase: 'start', pythonLine: 4, activeLine: L('shapes = empty set'), cell: null, island: [], shapes: 0, message: 'Scan the grid. Each unseen land cell starts an island.' }]
+  const frames = [{ phase: 'start', pythonLine: 4, activeLine: L('shapes = empty set'), cell: null, island: [], shapes: 0, why: 'We do this step and repeat it until every land cell has been seen, then count the distinct shapes. This first beat sets the set empty before any island is found.', message: 'Scan the grid. Each unseen land cell starts an island.' }]
   for (let r = 0; r < height; r++) {
     for (let c = 0; c < width; c++) {
       if (!land(r, c) || seen[r][c]) continue
@@ -42,7 +42,7 @@ export function buildTrace(rows) {
       const explore = (y, x) => {
         seen[y][x] = true
         island.push([y, x])
-        frames.push({ phase: 'explore', pythonLine: 23, activeLine: L('append (r, c) to island'), cell: [y, x], island: [...island], shapes: shapes.size, message: `Collect (${y + 1}, ${x + 1}) into this island.` })
+        frames.push({ phase: 'explore', pythonLine: 23, activeLine: L('append (r, c) to island'), cell: [y, x], island: [...island], shapes: shapes.size, why: `The cell (${y + 1}, ${x + 1}) is land and not yet seen, so it joins the island and is marked seen. Its four neighbours are checked next, so the island grows outward.`, message: `Collect (${y + 1}, ${x + 1}) into this island.` })
         for (const [dy, dx] of MOVES) {
           if (land(y + dy, x + dx) && !seen[y + dy][x + dx]) explore(y + dy, x + dx)
         }
@@ -51,10 +51,10 @@ export function buildTrace(rows) {
       const key = canonicalShape(island)
       const isNew = !shapes.has(key)
       shapes.add(key)
-      frames.push({ phase: isNew ? 'new' : 'repeat', pythonLine: 34, activeLine: L('shapes.add('), cell: [r, c], island: [...island], shapes: shapes.size, key, message: isNew ? 'A shape not seen before, once every rotation and reflection of it is considered.' : 'Same shape as an earlier island once rotations and reflections are allowed.' })
+      frames.push({ phase: isNew ? 'new' : 'repeat', pythonLine: 34, activeLine: L('shapes.add('), cell: [r, c], island: [...island], shapes: shapes.size, key, why: isNew ? `This island has ${island.length} cells, and its smallest symmetric key is new to the set of ${shapes.size - 1} earlier shape${shapes.size - 1 === 1 ? '' : 's'}, so it is a new shape.` : `This island's smallest symmetric key already appears among the ${shapes.size} stored shape${shapes.size === 1 ? '' : 's'}, so it is the same shape as an earlier island.`, compare: { left: { label: 'Stored keys matching this one', value: isNew ? 0 : 1 }, right: { label: 'Zero means new', value: 0 }, op: isNew ? '=' : '≠', verdict: isNew ? 'No match, so the shape is counted.' : 'A match, so the set does not grow.' }, message: isNew ? 'A shape not seen before, once every rotation and reflection of it is considered.' : 'Same shape as an earlier island once rotations and reflections are allowed.' })
     }
   }
-  frames.push({ phase: 'done', pythonLine: 35, activeLine: L('return the number of shapes'), cell: null, island: [], shapes: shapes.size, message: `${shapes.size} distinct shape(s) up to rotation and reflection.` })
+  frames.push({ phase: 'done', pythonLine: 35, activeLine: L('return the number of shapes'), cell: null, island: [], shapes: shapes.size, why: `The loop stops here because every cell has been scanned and every island has been collected. The set holds ${shapes.size} distinct key${shapes.size === 1 ? '' : 's'}, so that many shapes are returned.`, message: `${shapes.size} distinct shape(s) up to rotation and reflection.` })
   return { input: rows, grid, result: shapes.size, frames }
 }
 

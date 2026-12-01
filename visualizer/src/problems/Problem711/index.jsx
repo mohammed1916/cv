@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'Grid (JSON array of 0/1 strings)',
   url: 'https://leetcode.com/problems/number-of-distinct-islands-ii/',
   complexity: 'O(rows * columns) cells, with eight symmetric copies of each island. The visualization caps the grid at 10 by 10.',
+  intuition: 'We do this step and repeat it until every land cell has been seen, then count the distinct shapes.',
   question: "Count island shapes in which rotations and reflections of the same island count as one shape.",
   approaches: [
     { name: "Canonical shape signature", intuition: "Normalise each island's cells under all rotations and reflections, then count distinct canonical forms.", time: "O(mn log)", space: "O(mn)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function NumberOfDistinctIslandsII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid label="Grid (island highlighted)" matrix={run.grid}
       activeCell={step.cell ? { row: step.cell[0], col: step.cell[1] } : null}
       highlightedCells={step.island.map(([row, col]) => ({ row, col }))} />
