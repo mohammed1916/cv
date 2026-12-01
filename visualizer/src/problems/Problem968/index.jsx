@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -16,6 +16,7 @@ const definition = {
   url: 'https://leetcode.com/problems/binary-tree-cameras/',
   complexity: 'O(n) time and O(h) stack space. The visualization caps input at 15 nodes.',
   question: "Place the fewest cameras on a binary tree so that every node is watched; a camera watches its parent, itself and its children.",
+  intuition: "We decide the children before their parent and repeat up the tree, placing a camera only where one is needed.",
   approaches: [
     { name: "Greedy post-order states", intuition: "Give each subtree one of three states (needs a camera, has a camera, watched without one) and place cameras when a child is unwatched.", time: "O(n)", space: "O(h)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function BinaryTreeCameras() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     const tags = {}
     for (const [id, state] of Object.entries(step.states)) {

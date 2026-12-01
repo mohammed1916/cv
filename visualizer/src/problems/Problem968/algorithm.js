@@ -13,7 +13,7 @@ const NEEDS = 0, CAMERA = 1, WATCHED = 2
 export function buildTrace(arr) {
   const root = treeFromLevelOrder(arr)
   const states = new Map()
-  const frames = [{ phase: 'start', activeLine: L('set cameras to 0'), pythonLine: 27, node: null, states: {}, cameras: 0, message: 'Work from the leaves upward. Place a camera only when a node cannot be watched otherwise.' }]
+  const frames = [{ phase: 'start', why: 'We decide each subtree from its children, working upward. A camera is placed only when a child needs watching, and the root is checked last.', activeLine: L('set cameras to 0'), pythonLine: 27, node: null, states: {}, cameras: 0, message: 'Work from the leaves upward. Place a camera only when a node cannot be watched otherwise.' }]
   let cameras = 0
   // Post-order: children are decided before their parent.
   const visit = node => {
@@ -33,14 +33,15 @@ export function buildTrace(arr) {
       message = `${node.value}'s children are both watched without cameras, so ${node.value} must wait for its parent.`
     }
     states.set(node.id, state)
-    frames.push({ phase: 'visit', activeLine: L(state === CAMERA ? 'add 1 to cameras and return CAMERA' : state === WATCHED ? 'if left or right is CAMERA' : 'return NEEDS'), pythonLine: state === CAMERA ? 34 : state === WATCHED ? 37 : 38, node: node.id, states: Object.fromEntries(states), cameras, message })
+    const needs = (left === NEEDS ? 1 : 0) + (right === NEEDS ? 1 : 0)
+    frames.push({ phase: 'visit', why: state === CAMERA ? `${node.value} has a child that needs watching, so a camera here watches that child, this node and its parent.` : state === WATCHED ? `${node.value} needs no camera of its own, because a child's camera already watches it.` : `Neither child needs watching and neither has a camera, so ${node.value} is left for its parent to watch.`, compare: { left: { label: 'Children needing watch', value: needs }, right: { label: 'Cameras needed here', value: 0 }, op: needs > 0 ? '>' : '=', verdict: needs > 0 ? 'So this node gets a camera.' : 'None, so no camera here.' }, activeLine: L(state === CAMERA ? 'add 1 to cameras and return CAMERA' : state === WATCHED ? 'if left or right is CAMERA' : 'return NEEDS'), pythonLine: state === CAMERA ? 34 : state === WATCHED ? 37 : 38, node: node.id, states: Object.fromEntries(states), cameras, message })
     return state
   }
   if (visit(root) === NEEDS) {
     cameras++
-    frames.push({ phase: 'root', activeLine: L('if visit(root) is NEEDS'), pythonLine: 40, node: root.id, states: Object.fromEntries(states), cameras, message: 'The root itself is not watched, so it gets a camera.' })
+    frames.push({ phase: 'root', why: 'The root has no parent to watch it, and it still needs watching, so it gets its own camera. The traversal stops after this step.', activeLine: L('if visit(root) is NEEDS'), pythonLine: 40, node: root.id, states: Object.fromEntries(states), cameras, message: 'The root itself is not watched, so it gets a camera.' })
   }
-  frames.push({ phase: 'done', activeLine: L('return cameras'), pythonLine: 41, node: null, states: Object.fromEntries(states), cameras, message: `${cameras} camera(s) cover the tree.` })
+  frames.push({ phase: 'done', why: `The loop stops here because every node has a state and the root is settled. ${cameras} camera(s) watch the whole tree.`, activeLine: L('return cameras'), pythonLine: 41, node: null, states: Object.fromEntries(states), cameras, message: `${cameras} camera(s) cover the tree.` })
   return { input: arr, root: treeFromLevelOrder(arr), result: cameras, frames }
 }
 
