@@ -36,38 +36,61 @@ export function buildTrace(s) {
     count,
     foundCount: found.length,
     recent: found.slice(-RECENT).map(([l, r]) => ({ l, r, text: s.slice(l, r + 1) })),
+    why: null,
+    compare: null,
     ...fields,
   })
+  // A stop frame marks the moment an expansion loop exits: a mismatch, or one pointer past the string edge.
+  const stop = (phase, activeLine, center, l, r, isEven) => {
+    const inside = l >= 0 && r < n
+    const why = inside
+      ? `The loop stops here because s[${l}] = '${s[l]}' and s[${r}] = '${s[r]}' differ, so no longer palindrome grows from this centre.`
+      : `The loop stops here because ${l < 0 ? 'L' : 'R'} has run past the ${l < 0 ? 'start' : 'end'} of the string, so no longer palindrome grows from this centre.`
+    push({ phase, activeLine, center, l, r, isEven, why, message: inside ? `Mismatch at L = ${l}, R = ${r}; this centre stops.` : `Expansion stops at the ${l < 0 ? 'start' : 'end'} of the string.`,
+      compare: inside ? { left: { label: `s[${l}]`, value: s[l] }, right: { label: `s[${r}]`, value: s[r] }, op: '≠', verdict: 'Mismatch: stop expanding this centre.' } : null })
+  }
 
-  push({ phase: 'init', activeLine: 2, message: `Start expanding around each centre of "${s}".` })
+  push({ phase: 'init', activeLine: 2, message: `Start expanding around each centre of "${s}".`,
+    why: `We do this step and repeat it until every centre of "${s}" has been expanded. Each centre grows outward while its two ends match. There are ${2 * n - 1} centres: one per character and one per gap.` })
 
   for (let center = 0; center < n; center++) {
     let l = center
     let r = center
-    push({ phase: 'center-odd', activeLine: 4, center, l, r, message: `Centre ${center} ('${s[center]}'): odd expansion starts at L = R = ${center}.` })
+    push({ phase: 'center-odd', activeLine: 4, center, l, r, message: `Centre ${center} ('${s[center]}'): odd expansion starts at L = R = ${center}.`,
+      why: `Odd palindromes are centred on one character. Centre ${center} is '${s[center]}', so L and R both start on it and the first test is that character against itself.` })
     while (l >= 0 && r < n && s[l] === s[r]) {
       found.push([l, r])
       count++
-      push({ phase: 'expand-odd', activeLine: 6, center, l, r, message: `"${s.slice(l, r + 1)}" (${l}..${r}) is a palindrome: count ${count}.` })
+      push({ phase: 'expand-odd', activeLine: 6, center, l, r, message: `"${s.slice(l, r + 1)}" (${l}..${r}) is a palindrome: count ${count}.`,
+        why: `s[${l}] = '${s[l]}' and s[${r}] = '${s[r]}' match, so "${s.slice(l, r + 1)}" reads the same both ways and counts. L moves left and R moves right to test a longer one.`,
+        compare: { left: { label: `s[${l}]`, value: s[l] }, right: { label: `s[${r}]`, value: s[r] }, op: '=', verdict: 'Match: count it and widen.' } })
       l--
       r++
     }
+    stop('expand-odd', 5, center, l, r, false)
 
     l = center
     r = center + 1
     push({ phase: 'center-even', activeLine: 7, center, l, r, isEven: true,
       message: r < n ? `Centre between ${center} and ${r}: even expansion starts at L = ${l}, R = ${r}.`
-        : `Centre after ${center} has no right neighbour, so no even palindrome starts here.` })
+        : `Centre after ${center} has no right neighbour, so no even palindrome starts here.`,
+      why: r < n
+        ? `Even palindromes sit between two neighbours. For centre ${center}, L = ${l} and R = ${r}, and those two characters are compared next.`
+        : `Centre ${center} is the last character, so there is no right neighbour and no even palindrome can start here.` })
     while (l >= 0 && r < n && s[l] === s[r]) {
       found.push([l, r])
       count++
-      push({ phase: 'expand-even', activeLine: 9, center, l, r, isEven: true, message: `"${s.slice(l, r + 1)}" (${l}..${r}) is an even palindrome: count ${count}.` })
+      push({ phase: 'expand-even', activeLine: 9, center, l, r, isEven: true, message: `"${s.slice(l, r + 1)}" (${l}..${r}) is an even palindrome: count ${count}.`,
+        why: `s[${l}] = '${s[l]}' and s[${r}] = '${s[r]}' match, so the even palindrome "${s.slice(l, r + 1)}" counts. Both pointers move outward.`,
+        compare: { left: { label: `s[${l}]`, value: s[l] }, right: { label: `s[${r}]`, value: s[r] }, op: '=', verdict: 'Match: count it and widen.' } })
       l--
       r++
     }
+    stop('expand-even', 8, center, l, r, true)
   }
 
-  push({ phase: 'done', activeLine: 10, message: `Done. ${count} palindromic substrings (counted by position).` })
+  push({ phase: 'done', activeLine: 10, message: `Done. ${count} palindromic substrings (counted by position).`,
+    why: `The loop stops here because every centre has been expanded. The count of ${count} is the number of palindromic substrings, counted by position.` })
   return { input: s, result: count, frames }
 }
 
