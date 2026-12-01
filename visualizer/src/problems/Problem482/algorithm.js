@@ -36,38 +36,38 @@ export function buildTrace({ s, k }) {
   let end = 0
   const push = fields => frames.push({ i: null, ch: null, cleaned: [...cleaned], groups: [...groups], start, end, result: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: 'Start with an empty cleaned list.' })
+  push({ phase: 'init', activeLine: 2, why: 'The output is built from the characters that survive the cleaning, so the cleaned list starts empty and fills as the key is scanned.', message: 'Start with an empty cleaned list.' })
   for (let i = 0; i < s.length; i++) {
     const ch = s[i]
     if (ch === '-') {
-      push({ phase: 'skip', activeLine: 4, i, ch, message: `Position ${i}: a dash is removed.` })
+      push({ phase: 'skip', activeLine: 4, i, ch, why: `The character at position ${i} is a dash. Dashes are only separators in the key, so it is removed and never copied.`, message: `Position ${i}: a dash is removed.` })
     } else {
       cleaned.push(ch.toUpperCase())
-      push({ phase: 'keep', activeLine: 5, i, ch, message: `Position ${i}: '${ch}' is kept as '${ch.toUpperCase()}'.` })
+      push({ phase: 'keep', activeLine: 5, i, ch, why: `The character '${ch}' at position ${i} is a real key character. The rule keeps it, but in uppercase, so it becomes '${ch.toUpperCase()}'.`, message: `Position ${i}: '${ch}' is kept as '${ch.toUpperCase()}'.` })
     }
   }
 
-  push({ phase: 'check', activeLine: 6, message: cleaned.length === 0 ? 'Nothing is left after removing dashes.' : `${cleaned.length} characters remain.` })
+  push({ phase: 'check', activeLine: 6, why: `Only the kept characters are grouped. ${cleaned.length} remain after the scan, and the answer is empty only when none remain.`, compare: { left: { label: 'Characters kept', value: cleaned.length }, right: { label: 'Empty', value: 0 }, op: '>', verdict: cleaned.length > 0 ? 'Something remains, so grouping goes ahead.' : 'Nothing remains, so the answer is empty.' }, message: cleaned.length === 0 ? 'Nothing is left after removing dashes.' : `${cleaned.length} characters remain.` })
   if (cleaned.length === 0) {
-    push({ phase: 'done', activeLine: 6, message: 'The answer is the empty string.', result: '' })
+    push({ phase: 'done', activeLine: 6, why: 'The check found no characters, so there is no group to form. The function stops here and returns the empty string.', message: 'The answer is the empty string.', result: '' })
     return { input: { s, k }, result: '', frames }
   }
 
   end = cleaned.length
-  push({ phase: 'groups', activeLine: 7, message: `The boundary starts at ${end}, the end of the cleaned list.` })
+  push({ phase: 'groups', activeLine: 7, why: `Groups are formed from the right, so the boundary starts at the end of the cleaned list, position ${end}.`, message: `The boundary starts at ${end}, the end of the cleaned list.` })
   while (end > 0) {
-    push({ phase: 'loop', activeLine: 8, message: `${end} characters remain left of the boundary.` })
+    push({ phase: 'loop', activeLine: 8, why: `The loop repeats while characters remain to the left of the boundary. ${end} of them remain, so another group must be formed.`, compare: { left: { label: 'Characters left', value: end }, right: { label: 'Empty', value: 0 }, op: '>', verdict: 'Still characters, so keep forming groups.' }, message: `${end} characters remain left of the boundary.` })
     start = Math.max(0, end - k)
-    push({ phase: 'window', activeLine: 9, message: `Window cleaned[${start}..${end}): at most ${k} characters.` })
+    push({ phase: 'window', activeLine: 9, why: `A group holds at most k = ${k} characters. Counting left from the boundary ${end} gives a window starting at ${start}, so the group covers ${end - start} characters.`, message: `Window cleaned[${start}..${end}): at most ${k} characters.` })
     const group = cleaned.slice(start, end).join('')
     groups.unshift(group)
-    push({ phase: 'prepend', activeLine: 10, message: `Prepend the group "${group}".` })
+    push({ phase: 'prepend', activeLine: 10, why: `Groups are built from the right, so this one goes in front of the groups already formed. Its characters are "${group}".`, message: `Prepend the group "${group}".` })
     end = start
-    push({ phase: 'advance', activeLine: 11, message: `The boundary moves to ${end}.` })
+    push({ phase: 'advance', activeLine: 11, why: `The next group must end where this one began, so the boundary moves to ${end}.`, message: `The boundary moves to ${end}.` })
   }
 
   const result = groups.join('-')
-  push({ phase: 'done', activeLine: 12, message: `Join the groups: "${result}".`, result })
+  push({ phase: 'done', activeLine: 12, why: `The loop stops here because the boundary reached 0, so every character is in a group. The groups are joined with dashes to give the key.`, message: `Join the groups: "${result}".`, result })
   return { input: { s, k }, result, frames }
 }
 
