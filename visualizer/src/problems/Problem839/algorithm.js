@@ -63,7 +63,9 @@ export function buildTrace(strs) {
   const find = i => { while (parent[i] !== i) i = parent[i]; return i }
   let groups = n
   const snapshot = () => ({ parent: [...parent], size: [...size] })
-  const frames = [{ phase: 'start', pair: null, groups, ...snapshot(), activeLine: L('const parent'), pythonLine: P('parent = list'), message: `${n} strings start in separate groups.` }]
+  const frames = [{ phase: 'start', pair: null, groups, ...snapshot(), activeLine: L('const parent'), pythonLine: P('parent = list'),
+    why: 'We do this step and repeat it for every pair of strings, merging the groups of pairs that are similar, until every pair has been checked. At the start each string is its own group.',
+    message: `${n} strings start in separate groups.` }]
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
     const sim = similar(strs[i], strs[j])
     if (!sim) continue
@@ -71,11 +73,20 @@ export function buildTrace(strs) {
     if (a !== b) {
       if (size[a] < size[b]) { parent[a] = b; size[b] += size[a] } else { parent[b] = a; size[a] += size[b] }
       groups--
-      frames.push({ phase: 'merge', pair: [i, j], groups, ...snapshot(), activeLine: L('merging two groups'), pythonLine: P('groups -= 1'), message: `"${strs[i]}" and "${strs[j]}" are similar: their groups merge, leaving ${groups}.` })
+      frames.push({ phase: 'merge', pair: [i, j], groups, ...snapshot(), activeLine: L('merging two groups'), pythonLine: P('groups -= 1'),
+        why: `"${strs[i]}" and "${strs[j]}" are similar, so they must share a group. Their group roots differ, so the two groups join and the count drops to ${groups}.`,
+        compare: { left: { label: 'Root of first string', value: a }, right: { label: 'Root of second string', value: b }, op: '≠', verdict: 'Different roots, so the groups merge.' },
+        message: `"${strs[i]}" and "${strs[j]}" are similar: their groups merge, leaving ${groups}.` })
     } else {
-      frames.push({ phase: 'same', pair: [i, j], groups, ...snapshot(), activeLine: L('if (a !== b)'), pythonLine: P('if a != b'), message: `"${strs[i]}" and "${strs[j]}" are similar but already in one group.` })
+      frames.push({ phase: 'same', pair: [i, j], groups, ...snapshot(), activeLine: L('if (a !== b)'), pythonLine: P('if a != b'),
+        why: `"${strs[i]}" and "${strs[j]}" are similar, but both already have root ${a}. They are in one group, so nothing merges and the count stays at ${groups}.`,
+        compare: { left: { label: 'Root of first string', value: a }, right: { label: 'Root of second string', value: b }, op: '=', verdict: 'Same root, so they are already joined.' },
+        message: `"${strs[i]}" and "${strs[j]}" are similar but already in one group.` })
     }
   }
-  frames.push({ phase: 'done', pair: null, groups, ...snapshot(), result: groups, activeLine: L('return groups'), pythonLine: P('return groups'), message: `${groups} group${groups === 1 ? '' : 's'} of similar strings.` })
+  frames.push({ phase: 'done', pair: null, groups, ...snapshot(), result: groups, activeLine: L('return groups'), pythonLine: P('return groups'),
+    why: `The loop stops here because every pair of strings has been checked. The ${groups} group${groups === 1 ? '' : 's'} left are the answer.`,
+    compare: null,
+    message: `${groups} group${groups === 1 ? '' : 's'} of similar strings.` })
   return { input: strs, result: groups, labels: strs, frames }
 }

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import DisjointSetView from '../../components/shared/DisjointSetView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -11,6 +11,7 @@ const definition = {
   ],
   parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Strings (JSON array of anagrams of equal length)',
+  intuition: 'We do this step and repeat it for every pair of strings, merging groups for similar pairs until all pairs are checked; the groups left are the answer.',
   url: 'https://leetcode.com/problems/similar-string-groups/',
   complexity: 'O(n^2 * L) time for n strings of length L, with union-find for the groups.',
   question: "Two strings are similar if they are equal or differ at exactly two positions that swap; count the groups formed by similarity.",
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function SimilarStringGroups() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <DisjointSetView parent={step.parent} size={step.size} labels={run.labels} />
     <output aria-label="Groups">{`Groups: ${step.groups}`}</output>
     <p role="status">{step.message}</p>
