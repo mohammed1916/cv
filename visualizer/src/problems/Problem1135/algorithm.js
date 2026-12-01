@@ -79,12 +79,16 @@ export function buildTrace(input) {
   const snap = (extra = {}) => ({ parent: parent.slice(1), joined: [...extra.joined ?? []], total: extra.total ?? 0, current: extra.current ?? null })
   const frames = [{
     phase: 'start', activeLine: 2, pythonLine: P('parent = list('),
+    why: `Every city starts in its own group, because no road has been built yet. We will repeat the check for each road in cost order and stop when the roads run out.`,
+    compare: null,
     message: `Start with ${cities} separate ${cities === 1 ? 'city' : 'cities'}.`,
     snapshot: snap(),
   }]
   const sorted = roads.map((road, index) => ({ road, index })).sort((p, q) => p.road[2] - q.road[2] || p.index - q.index)
   frames.push({
     phase: 'sort', activeLine: 4, pythonLine: P('sorted(roads'),
+    why: 'Sorting by cost puts the cheapest road first. Taking cheap roads first is what keeps the total as small as possible.',
+    compare: null,
     message: `Sorted roads by cost: ${sorted.map(s => `${s.road[0]}-${s.road[1]} (${s.road[2]})`).join(', ') || 'none'}.`,
     snapshot: snap(),
   })
@@ -95,6 +99,8 @@ export function buildTrace(input) {
     const rb = find(b)
     frames.push({
       phase: 'consider', activeLine: 8, pythonLine: P('ra, rb = find'),
+      why: `Road ${a}-${b} costs ${cost}, the cheapest road not yet decided. We find the group of city ${a} and the group of city ${b} to see whether the road would join two groups.`,
+      compare: { left: { label: `Group of city ${a}`, value: ra }, right: { label: `Group of city ${b}`, value: rb }, op: ra !== rb ? '!=' : '==', verdict: ra !== rb ? 'Different groups, so the road can be built.' : 'Same group, so the road would make a loop.' },
       message: `Road ${a}-${b} costs ${cost}. ${ra !== rb ? 'Its ends are in different groups.' : 'Its ends are already in one group.'}`,
       snapshot: snap({ joined: [...joined], total, current: [a, b] }),
     })
@@ -104,12 +110,16 @@ export function buildTrace(input) {
       joined.push([a, b])
       frames.push({
         phase: 'join', activeLine: 11, pythonLine: P('parent[ra] = rb'),
+        why: `The two groups are now merged by this road, so cities ${a} and ${b} are connected. The cost ${cost} is added, making the total ${total}.`,
+        compare: null,
         message: `Build road ${a}-${b}. Total cost is now ${total}.`,
         snapshot: snap({ joined: [...joined], total, current: [a, b] }),
       })
     } else {
       frames.push({
         phase: 'skip', activeLine: 10, pythonLine: P('if ra != rb'),
+        why: `Cities ${a} and ${b} are already connected through earlier roads. Building this road would add cost without connecting anything new, so it is skipped and the loop moves on.`,
+        compare: null,
         message: `Skip road ${a}-${b}. It would connect cities that are already linked.`,
         snapshot: snap({ joined: [...joined], total, current: [a, b] }),
       })
@@ -118,6 +128,8 @@ export function buildTrace(input) {
   const result = joined.length === cities - 1 ? total : -1
   frames.push({
     phase: 'done', activeLine: 16, pythonLine: P('return total if'),
+    why: `The loop stops here because all ${sorted.length} roads have been considered. ${result === -1 ? `Only ${joined.length} were built, so some city is cut off and -1 is returned.` : `${joined.length} roads now connect all ${cities} cities, so the total ${total} is returned.`}`,
+    compare: { left: { label: 'Roads built', value: joined.length }, right: { label: 'Cities minus one', value: cities - 1 }, op: joined.length === cities - 1 ? '==' : '!=', verdict: joined.length === cities - 1 ? 'Enough roads, so every city is connected.' : 'Too few roads, so some city is unreachable.' },
     message: result === -1 ? `Only ${joined.length} road${joined.length === 1 ? '' : 's'} were built, so some city cannot be reached.` : `All cities are connected with total cost ${result}.`,
     snapshot: snap({ joined: [...joined], total, current: null }),
   })

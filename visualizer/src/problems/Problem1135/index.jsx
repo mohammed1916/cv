@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Object with cities and roads [a, b, cost] (JSON)',
+  intuition: 'We do this step and repeat it for each road, cheapest first, until every city is connected or the roads run out.',
   url: 'https://leetcode.com/problems/connecting-cities-with-minimum-cost/',
   complexity: 'O(m log m) time to sort m roads, plus near-constant union-find work per road. The visualization caps the input at 8 cities and 20 roads.',
   question: "Choose roads that connect all cities at the smallest total cost.",
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function ConnectingCities() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { cities, roads } = run.input
     const { parent, joined, total, current } = step.snapshot
     const rootOf = c => { let x = c; while (parent[x - 1] !== x) x = parent[x - 1]; return x }
