@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/find-smallest-letter-greater-than-target/',
   complexity: 'O(log n) time and O(1) extra space.',
   question: "Find the first letter alphabetically after a target letter, wrapping around if needed.",
+  intuition: "Binary search on the sorted letters: each test rules out half of the range until the first greater letter is pinned down.",
   approaches: [
     { name: "Binary search with wrap", intuition: "Binary search for the first letter above the target and wrap to the first letter if none exists.", time: "O(log n)", space: "O(1)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function NextGreatestLetter() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Letters (target ${run.input.target})`} length={run.input.letters.length} active={step.mid ?? -1}
       valueAt={i => run.input.letters[i]}
       roleAt={i => (i === step.lo && i === step.hi - 1 ? 'lo, hi' : i === step.lo ? 'lo' : i === step.hi ? 'hi' : i === step.mid ? 'mid' : i > step.lo && i < step.hi ? 'range' : '')} />
