@@ -86,7 +86,9 @@ const AVAILABLE_BY = '2019-05-23'
 export function buildTrace(input) {
   const { Books, Orders } = input
   const frames = []
-  frames.push(frame('load', 'FROM Books b', 'def ', 'Read the books.', ['book_id', 'name', 'available_from'], Books))
+  frames.push(frame('load', 'FROM Books b', 'def ', 'Read the books.', ['book_id', 'name', 'available_from'], Books, {
+    why: `We check each of the ${Books.length} books in turn: count its copies sold in the window, then keep it only if it passes both checks. The loop stops after the last book, and the kept books are returned in id order.`,
+  }))
 
   const inWindow = Orders.filter(order => order.dispatch_date > WINDOW_START && order.dispatch_date <= WINDOW_END)
   const rows = []
@@ -94,16 +96,23 @@ export function buildTrace(input) {
   for (const book of Books) {
     const sold = inWindow.filter(order => order.book_id === book.book_id).reduce((total, order) => total + order.quantity, 0)
     rows.push({ book_id: book.book_id, name: book.name, available_from: book.available_from, sold_in_window: sold })
-    frames.push(frame('window', 'AND o.dispatch_date', 'window =', `Book ${book.book_id} sold ${sold} copies in the window.`, ['book_id', 'name', 'sold_in_window'], rows))
+    frames.push(frame('window', 'AND o.dispatch_date', 'window =', `Book ${book.book_id} sold ${sold} copies in the window.`, ['book_id', 'name', 'sold_in_window'], rows, {
+      why: `Only orders dispatched after ${WINDOW_START} and up to ${WINDOW_END} count. Book ${book.book_id} has ${sold} copies in that range, and orders outside it are ignored.`,
+    }))
 
     const available = book.available_from <= AVAILABLE_BY
     const ok = available && sold < 10
     rows[rows.length - 1].kept = ok ? 'yes' : 'no'
     if (ok) result.push({ book_id: book.book_id, name: book.name })
     const reason = !available ? 'is not available for a month' : sold < 10 ? 'passes the sales limit' : 'sold ten or more copies'
-    frames.push(frame('filter', 'WHERE b.available_from', 'books = books', `Book ${book.book_id} ${reason}.`, ['book_id', 'name', 'sold_in_window', 'kept'], rows))
+    frames.push(frame('filter', 'WHERE b.available_from', 'books = books', `Book ${book.book_id} ${reason}.`, ['book_id', 'name', 'sold_in_window', 'kept'], rows, {
+      why: `Book ${book.book_id} was available from ${book.available_from}, ${available ? `which is on or before ${AVAILABLE_BY}, so the availability check passes` : `which is after ${AVAILABLE_BY}, so it is dropped whatever it sold`}. Its ${sold} sales are then compared with the limit of 10.`,
+      compare: { left: { label: 'Copies sold in window', value: sold }, right: { label: 'Sales limit', value: 10 }, op: sold < 10 ? '<' : '>=', verdict: sold < 10 ? 'Under the limit.' : 'At or over the limit, so it is excluded.' },
+    }))
   }
   result.sort((a, b) => a.book_id - b.book_id)
-  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} book${result.length === 1 ? '' : 's'}.`, ['book_id', 'name'], result))
+  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} book${result.length === 1 ? '' : 's'}.`, ['book_id', 'name'], result, {
+    why: `The loop stops here because every book has been checked. The ${result.length} book${result.length === 1 ? '' : 's'} that passed both checks are returned.`,
+  }))
   return { input, result, frames }
 }
