@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 
 const definition = {
@@ -7,6 +7,7 @@ const definition = {
   url: 'https://leetcode.com/problems/last-person-to-fit-in-the-bus/',
   complexity: 'One running sum over the queue in boarding order.',
   question: "Find the name of the last passenger who can board a bus without exceeding its weight limit, in a queue.",
+  intuition: "We add weights in turn order and repeat until the next person would push the total past the limit, then report the last person who fit.",
   approaches: [
     { name: "Running weight sum", intuition: "Add weights in boarding order until the next person would exceed the limit.", time: "O(n)", space: "O(1)" },
   ],
@@ -38,7 +39,7 @@ function StageStrip({ phases, current }) {
 }
 
 export default function LastPersonToFitInTheBus() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <StageStrip phases={phases} current={step.phase} />
     <h3>Boarding so far</h3>
     <RowTable rows={step.rows} />

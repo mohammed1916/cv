@@ -29,8 +29,8 @@ function lookup(lines, fragment, label) {
 }
 const sqlLine = fragment => lookup(SQL_LINES, fragment, 'SQL')
 const pyLine = fragment => lookup(PY_LINES, fragment, 'Python')
-const frame = (phase, sqlFragment, pyFragment, message, rows) => ({
-  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows),
+const frame = (phase, sqlFragment, pyFragment, message, rows, why, compare = null) => ({
+  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows), why, compare,
 })
 
 export const sql = SQL
@@ -64,22 +64,33 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const ordered = [...input.queue].sort((a, b) => a.turn - b.turn)
-  const frames = [frame('load', 'FROM Queue', 'ordered = queue.sort_values', 'Boarding order is by turn.', ordered)]
+  const frames = [frame('load', 'FROM Queue', 'ordered = queue.sort_values', 'Boarding order is by turn.', ordered,
+    `We add each weight in turn order and repeat until the next person would push the total past ${CAPACITY}. The last person who still fit is the answer. First, the queue is sorted by turn so the running total follows the real boarding line.`)]
   const rows = []
   let running = 0
   let last = null
+  let overflowed = false
   for (const person of ordered) {
     running += person.weight
     rows.push({ person_name: person.person_name, weight: person.weight, turn: person.turn, running })
     if (running > CAPACITY) {
-      frames.push(frame('stop', 'WHERE running', 'fitting = ordered[', `${person.person_name} would make the total ${running}, so boarding stops.`, rows))
+      overflowed = true
+      frames.push(frame('stop', 'WHERE running', 'fitting = ordered[', `${person.person_name} would make the total ${running}, so boarding stops.`, rows,
+        `The loop stops here because ${person.person_name}'s running total would be ${running}, which is over the limit of ${CAPACITY}. Boarding is strictly in turn order, so no lighter person further back can board first.`,
+        { left: { label: 'Running total', value: running }, right: { label: 'Limit', value: CAPACITY }, op: '>', verdict: 'Over the limit, so boarding stops here.' }))
       break
     }
     last = person.person_name
-    frames.push(frame('accumulate', 'SUM(weight) OVER', 'ordered["running"] =', `${person.person_name} fits with a running total of ${running}.`, rows))
+    frames.push(frame('accumulate', 'SUM(weight) OVER', 'ordered["running"] =', `${person.person_name} fits with a running total of ${running}.`, rows,
+      `${person.person_name} at turn ${person.turn} adds ${person.weight}, so the running total becomes ${running}. That is within the limit, so this person stays on board and the loop continues.`,
+      { left: { label: 'Running total', value: running }, right: { label: 'Limit', value: CAPACITY }, op: '<=', verdict: 'Within the limit, so this person boards.' }))
   }
   const result = last === null ? [] : [{ person_name: last }]
-  frames.push(frame('pick', 'ORDER BY turn DESC', 'return fitting', `The last person still on board is ${last ?? 'nobody'}.`, result))
-  frames.push(frame('done', 'LIMIT 1', 'return fitting', 'Result returned.', result))
+  frames.push(frame('pick', 'ORDER BY turn DESC', 'return fitting', `The last person still on board is ${last ?? 'nobody'}.`, result,
+    overflowed
+      ? `The loop has exited early at the overflow, so the last person who fit is ${last ?? 'nobody'}. Everyone after the overflow is ignored.`
+      : `The loop has finished the whole queue without an overflow, so the last person on board is ${last ?? 'nobody'}.`))
+  frames.push(frame('done', 'LIMIT 1', 'return fitting', 'Result returned.', result,
+    `The query keeps the single row ${last ? `for ${last}` : '(none)'} after ordering by turn, so the answer is ${last ?? 'nobody'}.`))
   return { input, result, frames }
 }
