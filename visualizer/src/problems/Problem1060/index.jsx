@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MissingLineView from './MissingLineView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -36,7 +36,7 @@ const definition = {
 
 export default function MissingElementInSortedArray() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <MissingLineView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Each index has a missing count that never decreases, so a binary search finds the last element with fewer than k missing values.</p>}
