@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -10,6 +10,7 @@ const definition = {
   ],
   parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Sorted circular list values (from the head) and insert (JSON)',
+  intuition: 'We walk around the circle, stop at the first gap where the new value fits, and repeat that check until we find the gap or come back to the start.',
   url: 'https://leetcode.com/problems/insert-into-a-sorted-circular-linked-list/',
   complexity: 'O(n) time and O(1) extra space. The visualization caps the list at 15 values.',
   question: "Insert a value into a sorted circular linked list while keeping it sorted.",
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function InsertCircularList() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     if (step.prev !== null) roles[step.prev] = 'active'
     if (step.cur !== null) roles[step.cur] = 'visited'

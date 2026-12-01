@@ -15,7 +15,8 @@ export function buildTrace(spec) {
   const n = values.length
   const frames = []
   if (n === 0) {
-    frames.push({ phase: 'done', pythonLine: 7, activeLine: L('if head is empty'), prev: null, cur: null, nodes: [], result: [insert], message: 'The list is empty: the new node points to itself.' })
+    frames.push({ phase: 'done', pythonLine: 7, activeLine: L('if head is empty'), prev: null, cur: null, nodes: [], result: [insert],
+      why: 'The loop stops here before it starts because there is no head. The new node is its own next, so the one-node cycle is complete.', message: 'The list is empty: the new node points to itself.' })
     return { input: spec, result: [insert], frames, head: null }
   }
   const nodes = values.map((value, id) => ({ id, value, next: null }))
@@ -32,16 +33,25 @@ export function buildTrace(spec) {
   do {
     const cur = prev.next
     const fits = (prev.value <= insert && insert <= cur.value) || (prev.value > cur.value && (insert >= prev.value || insert <= cur.value))
-    frames.push({ phase: 'scan', pythonLine: fits ? 18 : 17, activeLine: L('cur = prev.next'), prev: prev.id, cur: cur.id, nodes: order(n), result: null, fits, message: fits ? `${insert} belongs between ${prev.value} and ${cur.value}.` : `${insert} does not belong between ${prev.value} and ${cur.value}; keep walking.` })
+    const compare = { left: { label: `Insert ${insert} against`, value: prev.value }, right: { label: 'Next value', value: cur.value }, op: fits ? '<=' : '>',
+      verdict: fits ? 'The insert fits in this gap, so the scan stops here.' : 'The insert does not fit in this gap, so the scan moves on.' }
+    frames.push({ phase: 'scan', pythonLine: fits ? 18 : 17, activeLine: L('cur = prev.next'), prev: prev.id, cur: cur.id, nodes: order(n), result: null, fits, compare,
+      why: fits ? `The gap from ${prev.value} to ${cur.value} holds ${insert}, so the new node goes here. The loop stops here because the gap was found.`
+        : `${insert} is not in the gap from ${prev.value} to ${cur.value}, so the walk moves one node forward and checks again.`,
+      message: fits ? `${insert} belongs between ${prev.value} and ${cur.value}.` : `${insert} does not belong between ${prev.value} and ${cur.value}; keep walking.` })
     if (fits) { pivot = prev; break }
     prev = cur
   } while (prev !== head)
+  if (pivot === null) frames.push({ phase: 'scan', pythonLine: 17, activeLine: L('while'), prev: head.id, cur: head.next.id, nodes: order(n), result: null, fits: false,
+    why: `The loop stops here because the walk came back to the head without a fitting gap. ${insert} is a new minimum or maximum, so it goes after the wrap point.`, message: `No gap fits ${insert}; it belongs at the wrap point after the head.` })
   // If nothing fits, the value is a new maximum or minimum: place it after the wrap point (the head works when all values are equal).
   const at = pivot ?? head
   at.next = { id: n, value: insert, next: at.next }
   const result = order(n + 1).map(item => item.value)
-  frames.push({ phase: 'insert', pythonLine: 23, activeLine: L('link a new node holding insert'), prev: at.id, cur: at.next.id, nodes: order(n + 1), result: null, fits: true, message: `Insert ${insert} after ${at.value}. The head stays where it was.` })
-  frames.push({ phase: 'done', pythonLine: 29, activeLine: L('return head'), prev: null, cur: null, nodes: order(n + 1), result, message: `Read the cycle from the head: ${result.join(', ')}.` })
+  frames.push({ phase: 'insert', pythonLine: 23, activeLine: L('link a new node holding insert'), prev: at.id, cur: at.next.id, nodes: order(n + 1), result: null, fits: true,
+    why: `${insert} is linked after ${at.value}, so its next pointer takes over the old link. The head stays where it was.`, message: `Insert ${insert} after ${at.value}. The head stays where it was.` })
+  frames.push({ phase: 'done', pythonLine: 29, activeLine: L('return head'), prev: null, cur: null, nodes: order(n + 1), result,
+    why: `The loop stops here because the new node is linked in. Reading the cycle from the head gives ${result.join(', ')}.`, message: `Read the cycle from the head: ${result.join(', ')}.` })
   return { input: spec, result, frames, head: head.id }
 }
 
