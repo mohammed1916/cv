@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -11,6 +11,7 @@ const definition = {
   ],
   parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Text (JSON string)',
+  intuition: 'We check each character, shift only the uppercase letters down to lowercase, and repeat until the string ends.',
   url: 'https://leetcode.com/problems/to-lower-case/',
   complexity: 'O(n) time and O(n) space for the output.',
   question: "Convert every capital letter in a string to lowercase and leave other characters unchanged.",
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function ToLowerCase() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Input characters (the current one is marked)" length={run.input.length} active={step.index}
       valueAt={i => run.input[i]}
       roleAt={i => (i < step.index ? (/[A-Z]/.test(run.input[i]) ? 'shifted' : 'kept') : '')} />
