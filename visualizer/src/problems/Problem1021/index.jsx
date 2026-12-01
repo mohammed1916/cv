@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 
 const definition = {
   question: "Remove the outer pair of parentheses from each top-level group of a valid parentheses string and join the results.",
+  intuition: "We track depth, keep the brackets inside each outer pair, and repeat until the string ends.",
   approaches: [
     { name: "Depth counter", intuition: "Track nesting depth; skip a bracket that opens or closes at depth zero and keep the rest.", time: "O(n)", space: "O(n)" },
   ],
@@ -17,7 +18,7 @@ const cell = { border: '1px solid var(--border)', padding: '4px 8px', fontFamily
 
 // Each character with its depth and whether it is kept; the current character is outlined.
 export default function NestingDepthVisual() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ step }) => {
       const s = step.snapshot.s
       let depth = 0
