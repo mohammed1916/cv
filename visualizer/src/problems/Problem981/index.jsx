@@ -1,8 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
+  intuition: 'We handle each operation in order and repeat until none are left: a set appends to a list, and a get binary-searches that list for the latest time not after the query.',
   phases: [
     { id: 'start', label: 'Empty store', description: 'No keys are stored yet.' },
     { id: 'set', label: 'Set', description: 'Append a timestamped value to the key’s list.' },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function TimeBasedKeyValueStore() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label={step.key ? `Entries for ${step.key} (time, value)` : 'Entries'} length={step.entries.length}
       active={step.mid ?? step.found ?? -1}
       valueAt={i => `${step.entries[i][0]}:${step.entries[i][1]}`}
