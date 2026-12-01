@@ -25,24 +25,33 @@ export function buildTrace(turnedOn) {
   const frames = []
   const times = []
   let checked = 0
-  const push = fields => frames.push({ times: [...times], checked, turnedOn, h: null, m: null, hBits: null, mBits: null, ...fields })
+  const push = fields => frames.push({ times: [...times], checked, turnedOn, h: null, m: null, hBits: null, mBits: null, why: null, compare: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `Find all times with exactly ${turnedOn} LED(s) lit.` })
+  push({ phase: 'init', activeLine: 2, why: `We do this step and repeat it for every hour and minute, keeping each time whose lit-LED count equals ${turnedOn}.`, message: `Find all times with exactly ${turnedOn} LED(s) lit.` })
   for (let h = 0; h < 12; h++) {
     const hBits = bitCount(h)
-    push({ phase: 'hour_bits', activeLine: 3, h, hBits, message: `Hour ${h} lights ${hBits} hour LED(s).` })
+    push({ phase: 'hour_bits', activeLine: 3, h, hBits, why: `Hour ${h} in binary lights ${hBits} hour LED(s). That count is fixed for all 60 minutes of this hour.`, message: `Hour ${h} lights ${hBits} hour LED(s).` })
     for (let m = 0; m < 60; m++) {
       const mBits = bitCount(m)
       checked += 1
-      if (hBits + mBits === turnedOn) {
+      const total = hBits + mBits
+      if (total === turnedOn) {
         times.push(formatTime(h, m))
-        push({ phase: 'match_found', activeLine: 6, h, m, hBits, mBits, message: `${formatTime(h, m)} lights ${hBits} + ${mBits} = ${turnedOn} LEDs: record it.` })
+        push({ phase: 'match_found', activeLine: 6, h, m, hBits, mBits,
+          why: `Adding the lit LEDs gives ${hBits} + ${mBits} = ${total}, which equals ${turnedOn}, so ${formatTime(h, m)} is a valid time.`,
+          compare: { left: { label: 'Lit LEDs', value: total }, right: { label: 'Turned on', value: turnedOn }, op: '=', verdict: 'Equal, so record this time.' },
+          message: `${formatTime(h, m)} lights ${hBits} + ${mBits} = ${turnedOn} LEDs: record it.` })
       } else {
-        push({ phase: 'check', activeLine: 5, h, m, hBits, mBits, message: `${formatTime(h, m)} lights ${hBits} + ${mBits} = ${hBits + mBits} LEDs, not ${turnedOn}.` })
+        push({ phase: 'check', activeLine: 5, h, m, hBits, mBits,
+          why: `${formatTime(h, m)} lights ${hBits} + ${mBits} = ${total} LEDs. That is not ${turnedOn}, so this time is rejected.`,
+          compare: { left: { label: 'Lit LEDs', value: total }, right: { label: 'Turned on', value: turnedOn }, op: '≠', verdict: 'Different, so reject it.' },
+          message: `${formatTime(h, m)} lights ${hBits} + ${mBits} = ${total} LEDs, not ${turnedOn}.` })
       }
     }
   }
-  push({ phase: 'done', activeLine: 7, message: `Found ${times.length} time(s) after checking ${checked} candidates.` })
+  push({ phase: 'done', activeLine: 7,
+    why: `The loop stops here because hours 0 to 11 and minutes 0 to 59 have all been checked. ${times.length} time(s) matched.`,
+    message: `Found ${times.length} time(s) after checking ${checked} candidates.` })
   return { input: turnedOn, result: [...times], frames }
 }
 
