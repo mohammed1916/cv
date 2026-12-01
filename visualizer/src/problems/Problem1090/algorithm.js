@@ -42,23 +42,36 @@ export function buildTrace(input) {
   let total = 0
   let taken = 0
   const used = {}
-  const frames = [{ phase: 'start', pythonLine: P('order = sorted'), activeLine: L('const order'), index: -1, total, taken, message: 'Sort the items by value, largest first.' }]
+  const frames = [{ phase: 'start', pythonLine: P('order = sorted'), activeLine: L('const order'), index: -1, total, taken, compare: null,
+    why: 'We do this step and repeat it until num_wanted items are taken or the list runs out. The items are sorted from largest value down, so each step considers the best item still left. Nothing is taken yet, so the total is zero.',
+    message: 'Sort the items by value, largest first.' }]
   for (const i of order) {
     if (taken >= num_wanted) {
-      frames.push({ phase: 'stop', pythonLine: P('if taken >= num_wanted'), activeLine: L('if (taken >= numWanted)'), index: i, total, taken, message: `${taken} items taken, which is num_wanted; stop.` })
+      frames.push({ phase: 'stop', pythonLine: P('if taken >= num_wanted'), activeLine: L('if (taken >= numWanted)'), index: i, total, taken,
+        compare: { left: { label: 'Items taken', value: taken }, right: { label: 'num_wanted', value: num_wanted }, op: '>=', verdict: 'The wanted count is reached, so the loop stops here and no later item is read.' },
+        why: `The loop stops here because ${taken} items have been taken, which is num_wanted. The remaining items are smaller, so none of them can add more value.`,
+        message: `${taken} items taken, which is num_wanted; stop.` })
       break
     }
     const label = labels[i]
     const count = used[label] ?? 0
     if (count >= use_limit) {
-      frames.push({ phase: 'skip', pythonLine: P('if count >= use_limit'), activeLine: L('if (count >= useLimit)'), index: i, total, taken, message: `Skip ${values[i]}: label ${label} already has ${use_limit} items.` })
+      frames.push({ phase: 'skip', pythonLine: P('if count >= use_limit'), activeLine: L('if (count >= useLimit)'), index: i, total, taken,
+        compare: { left: { label: `Label ${label} used`, value: count }, right: { label: 'use_limit', value: use_limit }, op: '>=', verdict: 'The label is full, so this item is skipped and the next one is checked.' },
+        why: `Item ${i} has label ${label}, which already has ${count} of its ${use_limit} allowed items. Taking it would break that label's limit, so the loop moves on to the next item.`,
+        message: `Skip ${values[i]}: label ${label} already has ${use_limit} items.` })
       continue
     }
     total += values[i]
     taken += 1
     used[label] = count + 1
-    frames.push({ phase: 'take', pythonLine: P('total += values[i]'), activeLine: L('total += values[i]'), index: i, total, taken, message: `Take ${values[i]} with label ${label}; total is ${total}.` })
+    frames.push({ phase: 'take', pythonLine: P('total += values[i]'), activeLine: L('total += values[i]'), index: i, total, taken,
+      compare: { left: { label: `Label ${label} used`, value: count }, right: { label: 'use_limit', value: use_limit }, op: '<', verdict: 'The label still has room, so the item is taken.' },
+      why: `Item ${i} has value ${values[i]} and label ${label}, which has room. Adding it raises the total to ${total} and the count taken to ${taken}.`,
+      message: `Take ${values[i]} with label ${label}; total is ${total}.` })
   }
-  frames.push({ phase: 'done', pythonLine: P('return total'), activeLine: L('return total'), index: -1, total, taken, message: `Largest total is ${total}.` })
+  frames.push({ phase: 'done', pythonLine: P('return total'), activeLine: L('return total'), index: -1, total, taken, compare: null,
+    why: `The loop has finished, so the total of ${total} is the largest that the label limits allow.`,
+    message: `Largest total is ${total}.` })
   return { input, result: total, frames }
 }

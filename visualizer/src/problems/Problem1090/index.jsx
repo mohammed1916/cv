@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/largest-values-from-labels/',
   complexity: 'O(n log n) time for n items. The visualization caps items at 12.',
   question: "Choose a set of items with a size limit, where each label can be used only a limited number of times, to maximise total value.",
+  intuition: "We do this step and repeat it until num_wanted items are taken or the list runs out.",
   approaches: [
     { name: "Sort by value with label caps", intuition: "Take items from highest to lowest value, skipping any label that has reached its cap.", time: "O(n log n)", space: "O(n)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function LargestValuesFromLabels() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Items" length={run.input.values.length} valueAt={index => `${run.input.values[index]} (label ${run.input.labels[index]})`} active={step.index} />
     <output aria-label="Running total">{`Total ${step.total} from ${step.taken} of ${run.input.num_wanted} wanted items`}</output>
   </>} renderReasoning={() => <>
