@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import PagedGrid from '../../components/shared/PagedGrid'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -16,6 +16,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Object {grid, hits} (JSON)',
   url: 'https://leetcode.com/problems/bricks-falling-when-hit/',
   complexity: 'O(R*C + H) union-find operations, near-linear with path compression and union by size.',
+  intuition: 'We do this step and repeat it until every hit has been undone in reverse order.'
   question: "Given a grid of bricks and a list of hits, count how many bricks fall after each hit, where bricks connected to the top fall too.",
   approaches: [
     { name: "Reverse time with union-find", intuition: "Remove all hit bricks first, then add them back in reverse order; each restored brick joins the component attached to the roof, and the gain is the change in its size.", time: "O(R C + H) with near-constant union operations", space: "O(R C)" },
@@ -27,7 +28,7 @@ const definition = {
   ],
 }
 export default function BricksFallingWhenHit() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <PagedGrid label="Brick grid" rows={run.input.grid.length} columns={run.input.grid[0].length} cellAt={(r, c) => {
       const v = step.g[r][c], attached = step.attached[r][c], current = step.cell && step.cell[0] === r && step.cell[1] === c
       const label = current ? 'current hit' : v === 1 ? (attached ? 'stable' : 'loose') : v === 0 ? 'removed' : 'empty'
