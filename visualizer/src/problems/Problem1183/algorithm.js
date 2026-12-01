@@ -21,13 +21,13 @@ export function buildTrace({ width, height, sideLength: S, maxOnes: K }) {
   const base = { counts: counts.map(r => r.slice()), picked: [], order: [], cur: null, total: 0, board: emptyBoard() }
   const push = (f) => frames.push({ ...base, counts: base.counts.map(r => r.slice()), picked: base.picked.slice(), order: base.order.slice(), board: base.board.map(r => r.slice()), ...f })
 
-  push({ pythonLine: PY('counts = {}'), phase: 'start', activeLine: L('for each row r'), message: `Board ${width} wide by ${height} tall; every ${S} by ${S} window may hold at most ${K} ones.`, ok: null })
+  push({ pythonLine: PY('counts = {}'), phase: 'start', activeLine: L('for each row r'), why: `We check every residue class of the board and repeat until the allowed ones are spent. Here the board is ${width} wide and ${height} tall, and each ${S} by ${S} window may hold at most ${K} ones, so the classes are ranked and the top ${K} are kept.`, message: `Board ${width} wide by ${height} tall; every ${S} by ${S} window may hold at most ${K} ones.`, ok: null })
 
   if (S > Math.min(width, height)) {
-    push({ pythonLine: PY('if side > min(width, height)'), phase: 'free', activeLine: L('if side is larger'), message: `No ${S} by ${S} window fits on this board, so no limit applies. Every cell can be a one.`, ok: true })
+    push({ pythonLine: PY('if side > min(width, height)'), phase: 'free', activeLine: L('if side is larger'), why: `The side ${S} is larger than the smaller board edge ${Math.min(width, height)}, so no full window fits and no limit applies. The early return is taken here.`, compare: { left: { label: 'side', value: S }, right: { label: 'smaller edge', value: Math.min(width, height) }, op: '>', verdict: 'No window fits, so every cell can be a one.' }, message: `No ${S} by ${S} window fits on this board, so no limit applies. Every cell can be a one.`, ok: true })
     const total = width * height
     base.board = Array.from({ length: height }, () => Array(width).fill(1))
-    push({ pythonLine: PY('return width * height'), phase: 'done', activeLine: L('return width times height'), message: `Result: ${total}.`, total, ok: true })
+    push({ pythonLine: PY('return width * height'), phase: 'done', activeLine: L('return width times height'), why: `The early return stops the algorithm here: every board cell is a one, so the total is the full area ${width} times ${height}.`, message: `Result: ${total}.`, total, ok: true })
     return { input: { width, height, sideLength: S, maxOnes: K }, result: total, frames }
   }
 
@@ -37,7 +37,7 @@ export function buildTrace({ width, height, sideLength: S, maxOnes: K }) {
       counts[r][c] = classCount(r, c)
       base.counts = counts.map(row => row.slice())
       base.cur = [r, c]
-      push({ pythonLine: PY('counts[(r, c)] ='), phase: 'count', activeLine: L('count the board cells whose row'), message: `Residue (${r}, ${c}) covers ${counts[r][c]} board cell${counts[r][c] === 1 ? '' : 's'}.`, ok: null })
+      push({ pythonLine: PY('counts[(r, c)] ='), phase: 'count', activeLine: L('count the board cells whose row'), why: `Cells in residue (${r}, ${c}) sit at rows ${r}, ${r + S}, and so on, and at columns ${c}, ${c + S}, and so on. Counting them is a ceiling division of the board height and width by ${S}.`, message: `Residue (${r}, ${c}) covers ${counts[r][c]} board cell${counts[r][c] === 1 ? '' : 's'}.`, ok: null })
     }
   }
   base.cur = null
@@ -46,7 +46,7 @@ export function buildTrace({ width, height, sideLength: S, maxOnes: K }) {
   for (let r = 0; r < S; r++) for (let c = 0; c < S; c++) order.push([r, c])
   order.sort((a, b) => counts[b[0]][b[1]] - counts[a[0]][a[1]] || a[0] - b[0] || a[1] - b[1])
   base.order = order.map(([r, c]) => `${r},${c}`)
-  push({ pythonLine: PY('order = sorted(counts'), phase: 'sort', activeLine: L('sort the pattern cells'), message: `Rank residue classes by how many cells they cover, largest first.`, ok: null })
+  push({ pythonLine: PY('order = sorted(counts'), phase: 'sort', activeLine: L('sort the pattern cells'), why: `Each window holds one cell from every class, so a class covering more board cells gives more ones. Sorting puts the biggest classes first, with ties broken by row and column.`, message: `Rank residue classes by how many cells they cover, largest first.`, ok: null })
 
   let total = 0
   const picked = []
@@ -60,10 +60,10 @@ export function buildTrace({ width, height, sideLength: S, maxOnes: K }) {
     base.board = board.map(row => row.slice())
     base.picked = picked.slice()
     base.total = total
-    push({ pythonLine: PY('for k in order[:max_ones]'), phase: 'pick', activeLine: L('for the first maxOnes cells'), message: `Keep residue (${r}, ${c}) as ones: +${counts[r][c]}, running total ${total}.`, ok: true })
+    push({ pythonLine: PY('for k in order[:max_ones]'), phase: 'pick', activeLine: L('for the first maxOnes cells'), why: `Only ${K} ones are allowed, so we take the next largest class (${r}, ${c}) as ones and add its ${counts[r][c]} cells to the total. The loop stops when all ${K} allowed picks are used or the classes run out.`, message: `Keep residue (${r}, ${c}) as ones: +${counts[r][c]}, running total ${total}.`, ok: true })
   }
   base.cur = null
-  push({ pythonLine: PY('return total'), phase: 'done', activeLine: L('return total'), message: `Best total is ${total} with ${picked.length} class${picked.length === 1 ? '' : 'es'} kept.`, total, ok: true })
+  push({ pythonLine: PY('return total'), phase: 'done', activeLine: L('return total'), why: `The loop stops here because all allowed picks are spent. The total is the sum of the largest ${picked.length} residue class counts, so no other pattern can give more ones in every window.`, message: `Best total is ${total} with ${picked.length} class${picked.length === 1 ? '' : 'es'} kept.`, total, ok: true })
   return { input: { width, height, sideLength: S, maxOnes: K }, result: total, frames }
 }
 
