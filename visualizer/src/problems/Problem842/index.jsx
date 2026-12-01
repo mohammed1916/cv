@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace"
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/split-array-into-fibonacci-sequence/',
   complexity: 'Only the first two numbers branch (at most 10 digits each); the rest are forced by the sum, so about O(n^2 * n) time. The recursion stack is O(n).',
   question: "Split a digit string into a Fibonacci-like sequence of non-negative 32-bit integers.",
+  intuition: "We extend the sequence one segment at a time and repeat, backtracking whenever a segment breaks the Fibonacci rule, until all digits are used.",
   approaches: [
     { name: "Backtracking on the first two terms", intuition: "Choose the first two lengths, then extend the sequence greedily and backtrack when a term does not match the digits.", time: "O(n^2) starts, each checked in O(n)", space: "O(n)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
   ],
 }
 export default function SplitFibonacci() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Digits" length={run.input.length} active={step.j} valueAt={i => run.input[i]} roleAt={i => (step.i >= 0 && step.j >= 0 && i >= step.i && i <= step.j ? 'segment' : '')} />
     <IndexedSequence label="Sequence so far" length={step.res.length} active={step.res.length - 1} valueAt={i => step.res[i]} />
     <RecursiveCallTree label="Search tree" emptyLabel="No segments tried yet."
