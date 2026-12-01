@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
 import { wgraphState } from '../../components/shared/wgraphModel.js'
@@ -17,6 +17,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Flights problem (JSON)',
   url: 'https://leetcode.com/problems/cheapest-flights-within-k-stops/',
   complexity: 'O(E k log(E k)) time worst case; visualization limited to 10 cities and 30 flights.',
+  intuition: 'We do this step and repeat it, expanding the cheapest state with its flight count, until the destination is popped or no states remain.',
   question: "Find the cheapest price from a source city to a destination using at most k stops, or report that no route exists.",
   approaches: [
     { name: "Dijkstra with stop count", intuition: "Explore states ordered by cost, carrying the number of flights used, and stop expanding beyond k stops.", time: "O(E k log(E k))", space: "O(E k)" },
@@ -29,7 +30,7 @@ const definition = {
   ],
 }
 export default function CheapestFlights() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <WeightedGraphView {...wgraphState({
       labels: Array.from({ length: run.input.n }, (_, i) => String(i)), edges: run.input.flights, directed: true, title: 'Flight graph (weights are prices; distance = cheapest price found so far, ignoring the stop limit)',
       dist: step.best, active: step.cur && step.phase !== 'push' ? step.cur[2] : -1, ops: step.ops,

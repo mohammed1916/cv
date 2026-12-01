@@ -25,31 +25,31 @@ export function buildTrace({ n, flights, src, dst, k }) {
   best[src] = 0
   const fmt = h => h.slice(0, 12).map(([c, s, u]) => `$${c} @${u} (${s})`)
   const PYL = { 3: 8, 7: 12, 8: 14, 10: 10, 11: 17, 12: 18 }
-  const mk = (phase, activeLine, message, extra = {}) => ({ phase, activeLine, pythonLine: PYL[activeLine], message, heap: fmt(heap.data), heapState: heapView(heap, { title: 'Priority queue (root = cheapest; entries are $cost @city (flights used))' }).heap, more: Math.max(0, heap.size - 12), seen: seen.map(x => x === k + 2 ? '-' : x), cur: null, best: [...best], ops: [], ...extra })
-  const frames = [mk('start', 3, `Push (cost 0, stops 0, city ${src}). Entries are (cost, edges used, city); the cheapest cost pops first. At most ${k + 1} flights are allowed.`)]
+  const mk = (phase, activeLine, message, extra = {}) => ({ phase, activeLine, pythonLine: PYL[activeLine], message, why: message, compare: null, heap: fmt(heap.data), heapState: heapView(heap, { title: 'Priority queue (root = cheapest; entries are $cost @city (flights used))' }).heap, more: Math.max(0, heap.size - 12), seen: seen.map(x => x === k + 2 ? '-' : x), cur: null, best: [...best], ops: [], ...extra })
+  const frames = [mk('start', 3, `We do this step and repeat it until the destination is popped or the heap is empty. Push (cost 0, stops 0, city ${src}). Entries are (cost, edges used, city); the cheapest cost pops first. At most ${k + 1} flights are allowed.`)]
   let result = -1
   while (heap.size) {
     const [cost, stops, u] = heap.pop()
     if (u === dst) {
       result = cost
-      frames.push(mk('found', 7, `Popped destination ${dst} with cost ${cost}. Heap order guarantees no cheaper valid route exists.`, { cur: [cost, stops, u] }))
+      frames.push(mk('found', 7, `Popped destination ${dst} with cost ${cost}. Heap order guarantees no cheaper valid route exists.`, { cur: [cost, stops, u], why: `The loop stops here because the destination ${dst} was popped. The heap pops the cheapest state first, so cost ${cost} is the cheapest valid route.` }))
       break
     }
     if (stops >= seen[u] || stops > k) {
-      frames.push(mk('skip', 8, stops > k ? `City ${u} was reached with ${stops} flights, so one more would exceed ${k + 1}: skip.` : `City ${u} was already expanded with ${seen[u]} flights at lower or equal cost, so this ${stops}-flight state is dominated: skip.`, { cur: [cost, stops, u] }))
+      frames.push(mk('skip', 8, stops > k ? `City ${u} was reached with ${stops} flights, so one more would exceed ${k + 1}: skip.` : `City ${u} was already expanded with ${seen[u]} flights at lower or equal cost, so this ${stops}-flight state is dominated: skip.`, { cur: [cost, stops, u], why: stops > k ? `The check is whether the flight count ${stops} is more than the limit ${k}. It is, so this state cannot lead to a route within the limit and the search backtracks.` : `The check is whether ${stops} flights is at least the ${seen[u]} already used at city ${u}. It is, so this state is dominated and the search backtracks.`, compare: stops > k ? { left: { label: 'Flights', value: stops }, right: { label: 'Limit', value: k }, op: '>', verdict: 'Over the limit, so skip.' } : { left: { label: 'Flights', value: stops }, right: { label: 'Fewest seen', value: seen[u] }, op: '>=', verdict: 'Dominated, so skip.' } }))
       continue
     }
     seen[u] = stops
-    frames.push(mk('pop', 10, `Pop (cost ${cost}, flights ${stops}) at city ${u} and expand its ${graph[u].length} outgoing flight(s).`, { cur: [cost, stops, u], ops: [{ type: 'pop', node: u, dist: cost }] }))
+    frames.push(mk('pop', 10, `Pop (cost ${cost}, flights ${stops}) at city ${u} and expand its ${graph[u].length} outgoing flight(s).`, { cur: [cost, stops, u], why: `This state is the cheapest pending one and is not dominated, so city ${u} is expanded with ${stops} flight(s). Each outgoing flight adds one more flight.`, ops: [{ type: 'pop', node: u, dist: cost }] }))
     for (const [v, w] of graph[u]) {
       const old = best[v]
       heap.push([cost + w, stops + 1, v])
       const improved = cost + w < old
       if (improved) best[v] = cost + w
-      frames.push(mk('push', 11, `Push flight ${u} to ${v}: cost ${cost} + ${w} = ${cost + w} using ${stops + 1} flight(s).`, { cur: [cost + w, stops + 1, v], from: u, flight: [u, v, w], ops: [{ type: 'relax', u, v, w, base: cost, candidate: cost + w, old, result: improved ? 'improved' : 'kept' }, { type: 'push', node: v, dist: cost + w }] }))
+      frames.push(mk('push', 11, `Push flight ${u} to ${v}: cost ${cost} + ${w} = ${cost + w} using ${stops + 1} flight(s).`, { cur: [cost + w, stops + 1, v], from: u, flight: [u, v, w], why: `Taking the flight ${u} to ${v} costs ${w} more, so the candidate is ${cost + w}. We compare it with the best price to ${v} found so far.`, compare: { left: { label: 'Candidate price', value: cost + w }, right: { label: 'Best to ' + v, value: old === Infinity ? 'none' : old }, op: improved ? '<' : '>=', verdict: improved ? 'Cheaper, so it becomes the new best.' : 'Not cheaper, so the best stays.' }, ops: [{ type: 'relax', u, v, w, base: cost, candidate: cost + w, old, result: improved ? 'improved' : 'kept' }, { type: 'push', node: v, dist: cost + w }] }))
     }
   }
-  frames.push(mk('done', result >= 0 ? 7 : 12, result >= 0 ? `Cheapest price: ${result}.` : `Destination unreachable within ${k} stops: return -1.`, { cur: null }))
+  frames.push(mk('done', result >= 0 ? 7 : 12, result >= 0 ? `Cheapest price: ${result}.` : `Destination unreachable within ${k} stops: return -1.`, { cur: null, why: result >= 0 ? `The loop stops here with the answer ${result} already returned at the destination.` : `The loop stops here because the heap is empty. No route reaches ${dst} within ${k} stops, so the answer is -1.` }))
   return { input: { n, flights, src, dst, k }, result, frames }
 }
 export const code = `set graph to the adjacency lists built from flights
