@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import EmployeeFreeTimeView from './EmployeeFreeTimeView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -32,7 +32,7 @@ const definition = {
 
 export default function EmployeeFreeTime() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <EmployeeFreeTimeView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Sweeping the sorted intervals while tracking reach shows every gap that starts after all earlier work has ended.</p>}

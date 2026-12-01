@@ -70,23 +70,38 @@ export function parseInput(text) {
 
 export function buildTrace(schedules) {
   const frames = []
-  const add = (phase, line, py, message, state) => frames.push({ phase, activeLine: L(line), pythonLine: P(py), message, ...state })
+  const add = (phase, line, py, message, state) => frames.push({ phase, activeLine: L(line), pythonLine: P(py), message, compare: null, ...state })
   const flat = []
   schedules.forEach((busy, owner) => busy.forEach(([start, end]) => flat.push({ owner, start, end })))
-  add('flatten', 'flatten every', 'intervals.append', `Collected ${flat.length} busy intervals from ${schedules.length} employees.`, { items: flat.slice(), current: -1, reach: null, free: [], result: null })
+  add('flatten', 'flatten every', 'intervals.append', `Collected ${flat.length} busy intervals from ${schedules.length} employees.`, { items: flat.slice(), current: -1, reach: null, free: [], result: null,
+    why: `We do this step and repeat it until every busy interval is sorted and swept. First, collect the ${flat.length} busy intervals of all ${schedules.length} employees into one list, ignoring who owns each one.` })
   const sorted = flat.slice().sort((a, b) => a.start - b.start || a.end - b.end)
-  add('sort', 'sort the list', 'intervals.sort()', 'Sorted every interval by start time.', { items: sorted.slice(), current: -1, reach: null, free: [], result: null })
+  add('sort', 'sort the list', 'intervals.sort()', 'Sorted every interval by start time.', { items: sorted.slice(), current: -1, reach: null, free: [], result: null,
+    why: 'Sorting by start time puts the busy intervals in timeline order, so a free gap can only appear when an interval starts after everything before it has ended.' })
   const free = []
   let reach = null
   sorted.forEach((item, index) => {
-    add('compare', 'for each interval', 'for start, end in intervals', `Interval [${item.start}, ${item.end}] of employee ${item.owner} is next.`, { items: sorted, current: index, reach, free: free.slice(), result: null })
+    const before = reach
+    add('compare', 'for each interval', 'for start, end in intervals', `Interval [${item.start}, ${item.end}] of employee ${item.owner} is next.`, { items: sorted, current: index, reach, free: free.slice(), result: null,
+      why: before === null
+        ? `Interval [${item.start}, ${item.end}] is the first one, so there is no reach yet and nothing to compare against.`
+        : `Compare the start ${item.start} of [${item.start}, ${item.end}] with the reach ${before}, the latest end seen so far.`,
+      compare: before === null ? null : { left: { label: 'Start', value: item.start }, right: { label: 'Reach', value: before }, op: item.start > before ? '>' : '<=', verdict: item.start > before ? 'The start is after reach, so there is a free gap.' : 'The start overlaps reach, so there is no gap here.' } })
     if (reach !== null && item.start > reach) {
       free.push([reach, item.start])
-      add('gap', 'if reach exists', 'free.append', `Start ${item.start} is after reach ${reach}, so [${reach}, ${item.start}] is free.`, { items: sorted, current: index, reach, free: free.slice(), result: null })
+      add('gap', 'if reach exists', 'free.append', `Start ${item.start} is after reach ${reach}, so [${reach}, ${item.start}] is free.`, { items: sorted, current: index, reach, free: free.slice(), result: null,
+        why: `Nobody is busy from ${reach} to ${item.start}, so [${reach}, ${item.start}] is recorded as a free gap.` })
     }
     reach = reach === null || item.end > reach ? item.end : reach
-    add('extend', 'set reach', 'reach = end', `Reach is now ${reach}.`, { items: sorted, current: index, reach, free: free.slice(), result: null })
+    add('extend', 'set reach', 'reach = end', `Reach is now ${reach}.`, { items: sorted, current: index, reach, free: free.slice(), result: null,
+      why: before === null
+        ? `Reach was empty, so it becomes the end ${item.end} of this interval.`
+        : item.end > before
+          ? `The end ${item.end} is later than reach ${before}, so reach moves forward to ${item.end}.`
+          : `The end ${item.end} does not pass reach ${before}, so reach stays at ${before}.`,
+      compare: before === null ? null : { left: { label: 'End', value: item.end }, right: { label: 'Reach', value: before }, op: item.end > before ? '>' : '<=', verdict: item.end > before ? 'Later, so reach advances.' : 'Not later, so reach stays.' } })
   })
-  add('done', 'return the free gaps', 'return free', `${free.length} free gap${free.length === 1 ? '' : 's'} found.`, { items: sorted, current: -1, reach, free: free.slice(), result: free.map(gap => gap.slice()) })
+  add('done', 'return the free gaps', 'return free', `${free.length} free gap${free.length === 1 ? '' : 's'} found.`, { items: sorted, current: -1, reach, free: free.slice(), result: free.map(gap => gap.slice()),
+    why: `The loop stops here because every interval in sorted order has been checked. The last reach is ${reach}, and the ${free.length} gap${free.length === 1 ? '' : 's'} between busy stretches are the free time.` })
   return { input: schedules, result: free, frames }
 }
