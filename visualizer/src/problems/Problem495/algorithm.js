@@ -39,14 +39,18 @@ export function buildTrace({ timeSeries, duration }) {
   const frames = []
   const segments = []
   let total = 0
-  const push = fields => frames.push({ ...fields, total, segments: segments.map(segment => ({ ...segment })) })
+  const push = fields => frames.push({ why: '', compare: null, ...fields, total, segments: segments.map(segment => ({ ...segment })) })
 
   if (timeSeries.length === 0) {
-    push({ phase: 'done', activeLine: 2, i: null, gap: null, message: 'No attacks: 0 damage.' })
+    push({ phase: 'done', activeLine: 2, i: null, gap: null,
+      why: 'There are no attacks, so there is nothing to poison. The answer is 0 and the function returns right away.',
+      message: 'No attacks: 0 damage.' })
     return { input: { timeSeries, duration }, result: 0, frames }
   }
 
-  push({ phase: 'start', activeLine: 3, i: null, gap: null, message: `Start the total at 0 for ${timeSeries.length} attack${timeSeries.length === 1 ? '' : 's'} of ${duration} seconds.` })
+  push({ phase: 'start', activeLine: 3, i: null, gap: null,
+    why: `We do this step and repeat it for each attack gap until the last attack is reached, then add the final full duration. Start the total at 0 for ${timeSeries.length} attack${timeSeries.length === 1 ? '' : 's'} of ${duration} seconds.`,
+    message: `Start the total at 0 for ${timeSeries.length} attack${timeSeries.length === 1 ? '' : 's'} of ${duration} seconds.` })
 
   for (let i = 0; i < timeSeries.length - 1; i++) {
     const gap = timeSeries[i + 1] - timeSeries[i]
@@ -54,6 +58,8 @@ export function buildTrace({ timeSeries, duration }) {
     total += counted
     segments.push({ index: i, start: timeSeries[i], counted, end: timeSeries[i] + duration })
     push({ phase: 'gap', activeLine: 5, i, gap, counted, next: timeSeries[i + 1],
+      why: `The next attack at ${timeSeries[i + 1]} resets the poison, so this attack can only count up to the gap. The gap is ${gap} and the duration is ${duration}, so ${counted} second${counted === 1 ? '' : 's'} count here.`,
+      compare: { left: { label: 'Gap to next attack', value: gap }, right: { label: 'Duration', value: duration }, op: gap < duration ? '<' : '≥', verdict: `The smaller value, ${counted}, is added.` },
       message: `Attack at ${timeSeries[i]}, next at ${timeSeries[i + 1]}: gap ${gap}, so ${counted} new second${counted === 1 ? '' : 's'} are poisoned. Total ${total}.` })
   }
 
@@ -61,8 +67,11 @@ export function buildTrace({ timeSeries, duration }) {
   total += duration
   segments.push({ index: last, start: timeSeries[last], counted: duration, end: timeSeries[last] + duration })
   push({ phase: 'tail', activeLine: 6, i: last, gap: null, counted: duration,
+    why: `The loop stops here because the last attack has no next attack to reset it. It always adds the full ${duration} seconds, so the total becomes ${total}.`,
     message: `Last attack at ${timeSeries[last]} adds the full ${duration}. Total ${total}.` })
-  push({ phase: 'done', activeLine: 6, i: null, gap: null, message: `Done. Total poisoned time is ${total}.` })
+  push({ phase: 'done', activeLine: 6, i: null, gap: null,
+    why: `All gaps and the last attack are counted, so the total poisoned time is ${total}.`,
+    message: `Done. Total poisoned time is ${total}.` })
   return { input: { timeSeries, duration }, result: total, frames }
 }
 
