@@ -41,19 +41,37 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const stones = [...input].sort((a, b) => b - a)
-  const frames = [{ phase: 'start', activeLine: 2, pythonLine: 2, message: 'Sort the stones from heaviest to lightest.', snapshot: { stones: [...stones], picked: null } }]
+  const frames = [{
+    phase: 'start', activeLine: 2, pythonLine: 2, message: 'Sort the stones from heaviest to lightest.', snapshot: { stones: [...stones], picked: null },
+    why: 'We smash the two heaviest stones and repeat until one stone or none is left. First, sort the stones so the heaviest two are always at the top.',
+    compare: null,
+  }]
   while (stones.length > 1) {
     const x = stones.shift()
     const y = stones.shift()
-    frames.push({ phase: 'pick', activeLine: 5, pythonLine: 4, message: `Take ${x} and ${y} off the top of the list.`, snapshot: { stones: [...stones], picked: [x, y] } })
+    frames.push({
+      phase: 'pick', activeLine: 5, pythonLine: 4, message: `Take ${x} and ${y} off the top of the list.`, snapshot: { stones: [...stones], picked: [x, y] },
+      why: `These are the two heaviest remaining stones, ${x} and ${y}. Taking them from the top is the only move this round, because the heaviest pair must be smashed first.`,
+      compare: null,
+    })
     if (x !== y) {
       stones.push(x - y)
       stones.sort((a, b) => b - a)
     }
     const message = x === y ? `${x} equals ${y}, so both stones vanish.` : `${x} - ${y} = ${x - y} goes back into the sorted list.`
-    frames.push({ phase: 'smash', activeLine: 6, pythonLine: 6, message, snapshot: { stones: [...stones], picked: [x, y] } })
+    frames.push({
+      phase: 'smash', activeLine: 6, pythonLine: 6, message, snapshot: { stones: [...stones], picked: [x, y] },
+      why: x === y
+        ? `The check x !== y is false here, so both stones vanish and nothing is added back. The list now has ${stones.length} stone${stones.length === 1 ? '' : 's'}.`
+        : `The check x !== y is true, so the difference ${x} - ${y} = ${x - y} is pushed back and the list is re-sorted. The list now has ${stones.length} stone${stones.length === 1 ? '' : 's'}.`,
+      compare: { left: { label: 'Heavier stone x', value: x }, right: { label: 'Lighter stone y', value: y }, op: x === y ? '==' : '!=', verdict: x === y ? 'Equal, so both vanish.' : 'Different, so the difference survives.' },
+    })
   }
   const result = stones.length ? stones[0] : 0
-  frames.push({ phase: 'done', activeLine: 11, pythonLine: 8, message: result ? `One stone remains with weight ${result}.` : 'No stone remains, so the answer is 0.', snapshot: { stones: [...stones], picked: null } })
+  frames.push({
+    phase: 'done', activeLine: 11, pythonLine: 8, message: result ? `One stone remains with weight ${result}.` : 'No stone remains, so the answer is 0.', snapshot: { stones: [...stones], picked: null },
+    why: `The loop stops here because ${stones.length > 1 ? 'more than one stone remains' : 'at most one stone remains'}, so the while condition is false. ${result ? `The last stone weighs ${result}.` : 'Nothing is left, so the answer is 0.'}`,
+    compare: { left: { label: 'Stones left', value: stones.length }, right: { label: 'Loop needs more than', value: 1 }, op: stones.length > 1 ? '>' : '<=', verdict: stones.length > 1 ? 'Still more than one, so the loop would continue.' : 'Not more than one, so the loop stops.' },
+  })
   return { input, result, frames }
 }
