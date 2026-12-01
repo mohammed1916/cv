@@ -62,11 +62,18 @@ export function buildTrace({ nums }) {
     frames.push({
       phase: 'scan', activeLine: L(takeLeft ? 'result[write] = left' : 'result[write] = right'), pythonLine: PY(takeLeft ? 'result[write] = left' : 'result[write] = right'),
       l, r, write, left, right, result: [...result],
+      why: takeLeft
+        ? `We repeat this step until every position is filled. The left square ${nums[l]}² = ${left} beats the right square ${nums[r]}² = ${right}, so the larger one goes to position ${write}, the largest free slot.`
+        : `We repeat this step until every position is filled. The right square ${nums[r]}² = ${right} is at least the left square ${nums[l]}² = ${left}, so it goes to position ${write}, the largest free slot.`,
+      compare: { left: { label: `square from l (${nums[l]})`, value: left }, right: { label: `square from r (${nums[r]})`, value: right }, op: takeLeft ? '>' : '<=',
+        verdict: takeLeft ? 'The left square is larger, so it fills this slot and l moves in.' : 'The right square is at least as large, so it fills this slot and r moves in.' },
       message: takeLeft ? `${nums[l]}² = ${left} is larger than ${nums[r]}² = ${right}. Place ${left} at position ${write} and move the left pointer in.`
         : `${nums[r]}² = ${right} is at least ${nums[l]}² = ${left}. Place ${right} at position ${write} and move the right pointer in.`,
     })
     if (takeLeft) { result[write] = left; l++ } else { result[write] = right; r-- }
   }
-  frames.push({ phase: 'done', activeLine: L('return result'), pythonLine: PY('return result'), l: null, r: null, write: null, left: null, right: null, result: [...result], message: 'Every square is placed, and the result is in order.' })
+  frames.push({ phase: 'done', activeLine: L('return result'), pythonLine: PY('return result'), l: null, r: null, write: null, left: null, right: null, result: [...result],
+    why: 'The loop stops here because the write position has reached the front of the result, so every slot is filled. The pointers have met, and the result is in sorted order.',
+    message: 'Every square is placed, and the result is in order.' })
   return { input: { nums }, result, frames }
 }

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -10,6 +10,7 @@ const definition = {
   url: 'https://leetcode.com/problems/squares-of-a-sorted-array/',
   complexity: 'O(n) time with two pointers and O(n) space for the result.',
   question: "Return the squares of a sorted array, also sorted.",
+  intuition: 'We take the larger of the two end squares and repeat, filling the result from the back, until every position is filled.',
   approaches: [
     { name: "Two pointers from the ends", intuition: "The largest square is at one end, so fill the result from the back with the larger of the two end squares.", time: "O(n)", space: "O(n)" },
     { name: "Square then sort", intuition: "Square every value and sort the result.", time: "O(n log n)", space: "O(n)" },
@@ -42,7 +43,7 @@ function Output({ values, write }) {
 }
 
 export default function Problem977() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const nums = run.input.nums
     const hasPointers = step.l !== null
     return <>
