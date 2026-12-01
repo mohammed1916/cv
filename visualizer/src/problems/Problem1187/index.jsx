@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   inputLabel: 'Object with arr1 and arr2 (JSON)',
   url: 'https://leetcode.com/problems/make-array-strictly-increasing/',
   complexity: 'O(n * m log m) time with the sorted unique arr2. The visualization caps each array at 8 values.',
+  intuition: "We update the reachable states for each position and repeat until the array ends or no state survives.",
   question: "Make an array strictly increasing by replacing elements with values from a second array, using the fewest replacements.",
   approaches: [
     { name: "DP over last value", intuition: "Keep the fewest replacements for each last value, and binary search the sorted second array for the next larger value.", time: "O(n x m log m)", space: "O(n x m)" },
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function IncreasingArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="arr1" length={run.input.arr1.length} active={step.index}
       valueAt={index => run.input.arr1[index]} roleAt={index => (index < step.index ? 'done' : '')} />
     <output aria-label="Possible last values">{step.states.length === 0 ? 'No possible states' : `States (last value: replacements): ${step.states.map(([last, ops]) => `${last}: ${ops}`).join(', ')}`}</output>
