@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function LongestFibSubseq() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="arr" length={run.input.length} active={step.k} valueAt={i => run.input[i]} roleAt={i => (i === step.j ? 'left' : i === step.i ? 'right' : '')} />
     <DPTable title="dp[j][k] (rows j, columns k)" values={step.dp} activeCell={step.k >= 0 ? { row: step.j, column: step.k } : null}
       relatedCells={step.i >= 0 && step.i < step.j ? [{ row: step.i, column: step.j }] : []} rowLabels={run.input} columnLabels={run.input} />

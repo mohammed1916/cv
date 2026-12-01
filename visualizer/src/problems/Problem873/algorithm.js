@@ -43,23 +43,43 @@ export function buildTrace(arr) {
   let best = 0
   const frames = []
   const push = (phase, activeLine, message, extra = {}) => frames.push({ phase, activeLine, message, dp: dp.map((r) => [...r]), best, j: -1, k: -1, i: -1, ...extra })
-  push('start', L('map each value in arr'), 'Every pair is a Fibonacci-like sequence of length 2, so dp starts at 2. dp[j][k] is the longest chain ending with arr[j], arr[k].', { pythonLine: 2 })
+  push('start', L('map each value in arr'), 'Every pair is a Fibonacci-like sequence of length 2, so dp starts at 2. dp[j][k] is the longest chain ending with arr[j], arr[k].', {
+    pythonLine: 2,
+    why: 'We check each pair (arr[j], arr[k]) and repeat until every pair has been tried, keeping the longest chain found. Every pair starts with length 2, and the value-to-index map lets us find a needed predecessor quickly.',
+  })
   for (let k = 0; k < n; k++) {
     for (let j = 0; j < k; j++) {
       const need = arr[k] - arr[j]
       const i = idx.has(need) ? idx.get(need) : -1
-      push('lookup', L('the index of need'), `Chain ends (${arr[j]}, ${arr[k]}): the previous element must be ${arr[k]} - ${arr[j]} = ${need}${i >= 0 ? ` (found at index ${i})` : ' (not in arr)'}.`, { j, k, i, pythonLine: 8 })
+      push('lookup', L('the index of need'), `Chain ends (${arr[j]}, ${arr[k]}): the previous element must be ${arr[k]} - ${arr[j]} = ${need}${i >= 0 ? ` (found at index ${i})` : ' (not in arr)'}.`, {
+        j, k, i, pythonLine: 8,
+        why: `For the pair (${arr[j]}, ${arr[k]}), a Fibonacci-like chain needs ${need} just before ${arr[j]}. We look that value up in the index map.`,
+      })
       if (i >= 0 && i < j) {
         dp[j][k] = dp[i][j] + 1
         best = Math.max(best, dp[j][k])
-        push('extend', L('set dp[j][k]'), `${need} sits at index ${i} before ${j}, so extend the chain ending (${arr[i]}, ${arr[j]}): dp[${j}][${k}] = ${dp[j][k]}. best = ${best}.`, { j, k, i, pythonLine: 10 })
+        push('extend', L('set dp[j][k]'), `${need} sits at index ${i} before ${j}, so extend the chain ending (${arr[i]}, ${arr[j]}): dp[${j}][${k}] = ${dp[j][k]}. best = ${best}.`, {
+          j, k, i, pythonLine: 10,
+          why: `${need} sits at index ${i}, which is before ${j}, so it can come first in the chain. The chain grows by one: dp[${j}][${k}] = ${dp[j][k]}.`,
+          compare: { left: { label: `Index of ${need}`, value: i }, right: { label: `Index j`, value: j }, op: '<', verdict: 'The predecessor comes before arr[j], so the chain extends.' },
+        })
       } else if (i >= 0) {
-        push('skip', L('is at least 0'), `Index ${i} is not before j=${j}, so ${need} cannot precede ${arr[j]} in an increasing chain; the pair stays at 2.`, { j, k, i, pythonLine: 9 })
+        push('skip', L('is at least 0'), `Index ${i} is not before j=${j}, so ${need} cannot precede ${arr[j]} in an increasing chain; the pair stays at 2.`, {
+          j, k, i, pythonLine: 9,
+          why: `${need} exists, but at index ${i}, which is not before ${j}. Using it would break the increasing order, so this pair stays at length 2.`,
+          compare: { left: { label: `Index of ${need}`, value: i }, right: { label: `Index j`, value: j }, op: '>=', verdict: 'Not before arr[j], so no chain can be extended here.' },
+        })
       } else {
-        push('skip', L('is at least 0'), `No valid predecessor, so the pair stays at length 2.`, { j, k, i, pythonLine: 9 })
+        push('skip', L('is at least 0'), `No valid predecessor, so the pair stays at length 2.`, {
+          j, k, i, pythonLine: 9,
+          why: `${need} is not in arr at all, so no earlier element can form a chain with (${arr[j]}, ${arr[k]}). The pair stays at length 2.`,
+        })
       }
     }
   }
-  push('done', L('return best'), best >= 3 ? `Done: the longest Fibonacci-like subsequence has length ${best}.` : 'Done: no chain of length 3 exists, so the answer is 0.', { pythonLine: 12 })
+  push('done', L('return best'), best >= 3 ? `Done: the longest Fibonacci-like subsequence has length ${best}.` : 'Done: no chain of length 3 exists, so the answer is 0.', {
+    pythonLine: 12,
+    why: best >= 3 ? `The loop stops here because every pair has been checked. The longest chain has length ${best}.` : 'The loop stops here because every pair has been checked and none extended past length 2, so the answer is 0.',
+  })
   return { input: arr, result: best, frames }
 }
