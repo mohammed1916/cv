@@ -87,25 +87,25 @@ export function buildTrace({ prices, target }) {
   let error = rows.reduce((sum, r) => sum + r.frac, 0)
   const state = (extra = {}) => ({ rows: rows.map(r => ({ ...r })), floorSum, ups, error, current: -1, result: null, ...extra })
   const add = (phase, line, py, message, extra) => frames.push({ phase, activeLine: L(line), pythonLine: P(py), message, ...state(extra) })
-  add('start', 'const floorSum', 'floor_sum = sum', `Rounding every price down gives a floor sum of ${floorSum}; target ${target} needs ${ups} round-up${ups === 1 ? '' : 's'}.`, {})
-  rows.forEach((row, index) => add('floor', 'const floorSum', 'micro = [int', `${row.text} rounds down to ${row.floor}, with fractional part ${(row.frac / SCALE).toFixed(6)}.`, { current: index }))
+  add('start', 'const floorSum', 'floor_sum = sum', `Rounding every price down gives a floor sum of ${floorSum}; target ${target} needs ${ups} round-up${ups === 1 ? '' : 's'}.`, { why: `Rounding every price down is the cheapest start, giving floor sum ${floorSum}. Reaching the target ${target} needs exactly ${ups} round-up${ups === 1 ? '' : 's'}, since ups is the target minus the floor sum.` })
+  rows.forEach((row, index) => add('floor', 'const floorSum', 'micro = [int', `${row.text} rounds down to ${row.floor}, with fractional part ${(row.frac / SCALE).toFixed(6)}.`, { current: index, why: `Splitting ${row.text} into whole part ${row.floor} and fraction ${(row.frac / SCALE).toFixed(6)} shows what rounding down keeps and what rounding up would add.` }))
   if (ups < 0 || ups > fractional) {
-    add('impossible', "return '-1'", 'return "-1"', `The target needs ${ups} round-ups, but only ${fractional} prices are fractional.`, { result: '-1' })
+    add('impossible', "return '-1'", 'return "-1"', `The target needs ${ups} round-ups, but only ${fractional} prices are fractional.`, { result: '-1', why: 'The loop breaks early: round-ups can only come from fractional prices, so a negative count or one larger than the fractional count is impossible and the answer is -1.', compare: { left: { label: 'Round-ups needed', value: ups }, right: { label: 'Fractional prices', value: fractional }, op: ups < 0 ? '<' : '>', verdict: 'Outside the usable range, so no choice of round-ups reaches the target.' } })
     return { input: { prices, target }, result: '-1', frames }
   }
-  add('need', 'const ups', 'ups = target - floor_sum', `${ups} of the ${fractional} fractional prices must round up.`, {})
+  add('need', 'const ups', 'ups = target - floor_sum', `${ups} of the ${fractional} fractional prices must round up.`, { why: `Exactly ${ups} of the ${fractional} fractional prices must round up. Choosing the cheapest ones keeps the error as small as possible.` })
   rows.forEach((row, index) => {
-    if (row.delta !== null) add('cost', 'const extra', 'extra = sorted', `${row.text}: rounding up adds ${(row.delta / SCALE).toFixed(6)} to the error.`, { current: index })
+    if (row.delta !== null) add('cost', 'const extra', 'extra = sorted', `${row.text}: rounding up adds ${(row.delta / SCALE).toFixed(6)} to the error.`, { current: index, why: `Rounding ${row.text} up instead of down adds SCALE minus twice its fraction, here ${(row.delta / SCALE).toFixed(6)}. Fractions near one half cost the least.` })
   })
   const order = rows.map((r, i) => i).filter(i => rows[i].delta !== null).sort((a, b) => rows[a].delta - rows[b].delta || a - b)
-  add('sort', '.sort((a, b) => a - b)', 'extra = sorted', 'Cheapest round-up first.', { order: order.slice() })
+  add('sort', '.sort((a, b) => a - b)', 'extra = sorted', 'Cheapest round-up first.', { order: order.slice(), why: `Sorting the extra costs puts the cheapest round-ups first. The first ${ups} entries are the ones the next loop picks.` })
   for (let k = 0; k < ups; k++) {
     const index = order[k]
     rows[index].choice = 'up'
     error += rows[index].delta
-    add('pick', 'error += extra', 'error += sum(extra[:ups])', `Round ${rows[index].text} up; error is now ${(error / SCALE).toFixed(6)}.`, { current: index, order: order.slice(), picked: k + 1 })
+    add('pick', 'error += extra', 'error += sum(extra[:ups])', `Round ${rows[index].text} up; error is now ${(error / SCALE).toFixed(6)}.`, { current: index, order: order.slice(), picked: k + 1, why: `Round-up ${k + 1} of ${ups} is the cheapest one left, so it adds ${(rows[index].delta / SCALE).toFixed(6)} to the error. The loop repeats until all ${ups} are chosen.` })
   }
   const result = formatThousandths(error)
-  add('done', 'return `', 'return str(', `Minimum error is ${result}.`, { result, current: -1, order: order.slice(), picked: ups })
+  add('done', 'return `', 'return str(', `Minimum error is ${result}.`, { result, current: -1, order: order.slice(), picked: ups, why: `The loop stops because all ${ups} round-ups are chosen. The total error is rounded to three decimals for the answer.` })
   return { input: { prices, target }, result, frames }
 }

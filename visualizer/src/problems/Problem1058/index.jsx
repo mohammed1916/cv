@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RoundingTableView from './RoundingTableView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -22,6 +22,7 @@ const definition = {
   url: 'https://leetcode.com/problems/minimize-rounding-error-to-meet-target/description/',
   complexity: 'O(n log n) time for n prices, from sorting the round-up costs; O(n) space. Calculations use integer micro-units. The visualization caps input at 8 prices with up to 3 integer digits and 6 decimals; the official bounds are not verified.',
   question: "Round each price down or up so the total reaches a target, minimising the total rounding error.",
+  intuition: 'We do this step and repeat it, picking the cheapest round-up next, until the target has its required round-ups; the total error is then reported.',
   approaches: [
     { name: "Greedy by round-up cost", intuition: "Round every price down first, then round up the prices whose round-up cost is smallest until the target count is reached.", time: "O(n log n)", space: "O(n)" },
   ],
@@ -38,7 +39,7 @@ const definition = {
 
 export default function MinimizeRoundingError() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <RoundingTableView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Rounding everything down is the cheapest start; each round-up then costs one extra amount, and the cheapest ones are chosen to close the gap to the target.</p>}
