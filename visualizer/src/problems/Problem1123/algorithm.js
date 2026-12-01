@@ -23,11 +23,11 @@ const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
 
 export function buildTrace(arr) {
   const root = treeFromLevelOrder(arr)
-  const frames = [{ phase: 'start', activeLine: L('call deepest on the root'), pythonLine: P('return deepest(build(arr), 0)'), node: null, deepest: [], message: 'Ask every subtree for its deepest depth and common ancestor.' }]
+  const frames = [{ phase: 'start', activeLine: L('call deepest on the root'), pythonLine: P('return deepest(build(arr), 0)'), node: null, deepest: [], why: `The root sits at depth 0. Each subtree reports the depth of its deepest leaf and the node where the deepest leaves first meet, so the answer can be built bottom-up.`, message: 'Ask every subtree for its deepest depth and common ancestor.' }]
   const deepest = (node, depth) => {
     if (!node) return { depth: depth - 1, lca: null }
     if (!node.left && !node.right) {
-      frames.push({ phase: 'leaf', activeLine: L('if node is a leaf'), pythonLine: P('return depth, node'), node: node.id, deepest: [], message: `Leaf ${node.value} at depth ${depth}.` })
+      frames.push({ phase: 'leaf', activeLine: L('if node is a leaf'), pythonLine: P('return depth, node'), node: node.id, deepest: [], why: `A leaf has no children, so its deepest leaf is itself at depth ${depth}. It reports that depth and itself as the candidate.`, message: `Leaf ${node.value} at depth ${depth}.` })
       return { depth, lca: node }
     }
     const left = deepest(node.left, depth + 1)
@@ -35,10 +35,10 @@ export function buildTrace(arr) {
     let out
     if (left.depth === right.depth) {
       out = { depth: left.depth, lca: node }
-      frames.push({ phase: 'join', activeLine: L('if the two depths are equal'), pythonLine: P('return left_depth, node'), node: node.id, deepest: [], message: `Both sides reach depth ${left.depth}, so ${node.value} is the common ancestor.` })
+      frames.push({ phase: 'join', activeLine: L('if the two depths are equal'), pythonLine: P('return left_depth, node'), node: node.id, deepest: [], why: `The left subtree reaches depth ${left.depth} and the right reaches ${right.depth}. Equal depths mean the deepest leaves sit on both sides, so ${node.value} is their lowest common ancestor.`, compare: { left: { label: 'left depth', value: left.depth }, right: { label: 'right depth', value: right.depth }, op: '=', verdict: true }, message: `Both sides reach depth ${left.depth}, so ${node.value} is the common ancestor.` })
     } else {
       out = left.depth > right.depth ? left : right
-      frames.push({ phase: 'pass', activeLine: L('otherwise return'), pythonLine: P('return (left_depth, left_lca)'), node: node.id, deepest: [], message: `${node.value} passes up the deeper side at depth ${out.depth}.` })
+      frames.push({ phase: 'pass', activeLine: L('otherwise return'), pythonLine: P('return (left_depth, left_lca)'), node: node.id, deepest: [], why: `The left depth is ${left.depth} and the right depth is ${right.depth}. All deepest leaves are on the deeper side, so its result is passed up unchanged.`, compare: { left: { label: 'left depth', value: left.depth }, right: { label: 'right depth', value: right.depth }, op: '>', verdict: left.depth > right.depth }, message: `${node.value} passes up the deeper side at depth ${out.depth}.` })
     }
     return out
   }
@@ -51,7 +51,7 @@ export function buildTrace(arr) {
     collect(node.right, depth + 1, max)
   }
   collect(root, 0, found.depth)
-  frames.push({ phase: 'done', activeLine: L('return the value'), pythonLine: P('return deepest(build(arr), 0)'), node: found.lca.id, deepest: deepestIds, message: `Answer: ${found.lca.value}.` })
+  frames.push({ phase: 'done', activeLine: L('return the value'), pythonLine: P('return deepest(build(arr), 0)'), node: found.lca.id, deepest: deepestIds, why: `The recursion has returned to the root with depth ${found.depth}. The answer is the common ancestor ${found.lca.value}, and no further subtree needs checking.`, message: `Answer: ${found.lca.value}.` })
   return { input: arr, root, result: found.lca.value, frames }
 }
 
