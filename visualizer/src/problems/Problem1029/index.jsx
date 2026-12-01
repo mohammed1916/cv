@@ -1,6 +1,6 @@
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
 
@@ -10,6 +10,7 @@ const definition = {
   url: 'https://leetcode.com/problems/two-city-scheduling/',
   complexity: 'O(n log n) time for the sort and O(n) for the assignment.',
   question: "Send exactly half of 2n people to city A and half to city B so that the total travel cost is as small as possible.",
+  intuition: "We sort people by how much more city B costs them and repeat the placement until everyone is assigned. The first half in sorted order goes to A and the rest to B.",
   approaches: [
     { name: "Sort by cost difference", intuition: "Start with everyone sent to city A, then move the people whose cost to B is least larger than their cost to A.", time: "O(n log n)", space: "O(n)" },
   ],
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function TwoCityScheduling() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     return <>
       <IndexedSequence label="People (cost A / cost B)" length={run.input.length} valueAt={k => `${run.input[k][0]}/${run.input[k][1]}`} active={-1} />
