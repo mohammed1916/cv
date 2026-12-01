@@ -155,12 +155,14 @@ export function buildTrace(input) {
   const frames = []
   const push = (phase, activeLine, message, extra) => {
     const snapshot = { ...laneSnapshot(head, level, extra.path ?? [], extra.target ?? null, extra.op ?? null), results: [...results] }
-    frames.push({ phase, activeLine, message, values: snapshot.levels[0] ?? [], results: [...results], snapshot, touched: extra.touched ?? -1, call: extra.call ?? null })
+    frames.push({ phase, activeLine, message, values: snapshot.levels[0] ?? [], results: [...results], snapshot, touched: extra.touched ?? -1, call: extra.call ?? null, why: extra.why ?? message, compare: extra.compare ?? null })
   }
 
-  push('start', LINE.start, 'Start with an empty skiplist. The bottom lane is an empty sorted list.', { path: [] })
+  push('start', LINE.start, 'Start with an empty skiplist. The bottom lane is an empty sorted list.', { path: [],
+    why: 'We walk down from the top lane, moving right while the next value is smaller than the one we want, and repeat that drop until we reach the bottom lane. Here the skiplist is empty, so every lane is empty.' })
   operations.forEach((op, call) => {
     const num = args[call]
+    const levelBefore = level
     const update = Array(MAX_LEVEL).fill(head)
     const path = []
     let node = head
@@ -185,16 +187,24 @@ export function buildTrace(input) {
         update[i].next[i] = created
       }
       results.push(null)
-      push('add', LINE.add, `add(${num}): the new node has height ${lvl} and joins lanes 0 to ${lvl - 1}. Duplicates are kept.`, { path, target: num, op, touched: lvl, call })
+      const grows = lvl > levelBefore
+      push('add', LINE.add, `add(${num}): the new node has height ${lvl} and joins lanes 0 to ${lvl - 1}. Duplicates are kept.`, { path, target: num, op, touched: lvl, call,
+        why: `We walked down to the spot where ${num} belongs, then linked the new node into lanes 0 to ${lvl - 1}. Its height ${lvl} comes from the insert counter, so it is ${grows ? 'taller than any node before and opens a new top lane' : 'no taller than the existing top lane'}.`,
+        compare: { left: { label: 'New height', value: lvl }, right: { label: 'Lanes before', value: levelBefore }, op: grows ? '>' : '<=', verdict: grows ? 'Taller, so a new top lane opens.' : 'Fits the existing lanes.' } })
     } else if (op === 'search') {
-      const found = update[0].next[0] !== null && update[0].next[0].val === num
+      const candidate = update[0].next[0]
+      const found = candidate !== null && candidate.val === num
       results.push(found)
-      push('search', LINE.search, `search(${num}): ${found ? 'found' : 'not found'} on the bottom lane.`, { path, target: num, op, call })
+      push('search', LINE.search, `search(${num}): ${found ? 'found' : 'not found'} on the bottom lane.`, { path, target: num, op, call,
+        why: `The walk stops here on the bottom lane because we can no longer drop. The first value at or after ${num} is ${candidate ? candidate.val : 'missing (the end of the list)'}, and ${found ? 'it matches, so the answer is true' : 'it does not match, so the answer is false'}.`,
+        compare: { left: { label: 'Value found', value: candidate ? candidate.val : 'none' }, right: { label: 'Searched', value: num }, op: found ? '=' : '≠', verdict: found ? 'Match, so search returns true.' : 'No match, so search returns false.' } })
     } else {
       const target = update[0].next[0]
       if (target === null || target.val !== num) {
         results.push(false)
-        push('erase', LINE.erase, `erase(${num}): not present, so return false.`, { path, target: num, op, call })
+        push('erase', LINE.erase, `erase(${num}): not present, so return false.`, { path, target: num, op, call,
+          why: `The walk stops on the bottom lane with ${target ? `value ${target.val} in front` : 'nothing in front'}. ${num} is not there, so there is nothing to unlink and the call returns false.`,
+          compare: { left: { label: 'Value found', value: target ? target.val : 'none' }, right: { label: 'Erased', value: num }, op: '≠', verdict: 'No match, so nothing is removed.' } })
         return
       }
       for (let i = 0; i < target.next.length; i++) {
@@ -202,12 +212,16 @@ export function buildTrace(input) {
       }
       while (level > 1 && head.next[level - 1] === null) level--
       results.push(true)
-      push('erase', LINE.erase, `erase(${num}): unlink it from every lane it joined, and return true.`, { path, target: num, op, call })
+      push('erase', LINE.erase, `erase(${num}): unlink it from every lane it joined, and return true.`, { path, target: num, op, call,
+        why: `The walk stops on the bottom lane at ${num}. We unlink it from each lane it joined, lanes 0 to ${target.next.length - 1}, so the lanes skip it. Any empty top lane is then removed.`,
+        compare: { left: { label: 'Value found', value: target.val }, right: { label: 'Erased', value: num }, op: '=', verdict: 'Match, so one copy is unlinked.' } })
     }
   })
   frames.push({
     phase: 'done', activeLine: LINE.done, message: `Return the ${results.length} results.`,
     values: laneSnapshot(head, level, [], null, null).values, results: [...results], snapshot: { ...laneSnapshot(head, level, [], null, null), results: [...results] }, touched: -1, call: null,
+    why: `The loop stops here because every one of the ${results.length} calls has been handled. Each call's result is collected in order, so the answer is [${results.map(v => (v === null ? 'null' : String(v))).join(', ')}].`,
+    compare: null,
   })
   return { input: { operations, args }, result: [...results], frames }
 }

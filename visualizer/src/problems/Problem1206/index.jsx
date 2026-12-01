@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import { meta } from "./meta";
 import { code, python, pythonLineMap, phases, inputLabel, complexity, examples, parseInput, buildTrace } from "./algorithm";
 
@@ -14,6 +14,7 @@ const definition = {
   url: `https://leetcode.com/problems/${meta.slug}/`,
   complexity,
   question: "Design a skiplist that supports adding, searching and erasing numbers.",
+  intuition: "We walk down from the top lane, moving right while the next value is smaller, and repeat that drop until we reach the bottom lane, then add, search or erase there.",
   approaches: [
     { name: "Layered linked list", intuition: "Each node has several forward links, and searches start at the highest level and drop down.", time: "O(log n) expected", space: "O(n)" },
   ],
@@ -48,7 +49,7 @@ function Lanes({ levels, path, target }) {
 
 export default function DesignSkiplistWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ step }) => {
         const snap = step.snapshot;
