@@ -51,7 +51,7 @@ def active_businesses(events):
 const pyLines = python.split('\n')
 const L = text => lineOf(sqlLines, text)
 const P = text => lineOf(pyLines, text)
-const frameAt = (phase, sqlText, pyText, message, columns, rows) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, columns, rows: snap(rows) })
+const frameAt = (phase, sqlText, pyText, message, columns, rows, why = '', compare = null) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, columns, rows: snap(rows), why, compare })
 
 export const phases = [
   { id: 'load', label: 'Load', description: 'Read the event rows.' },
@@ -90,7 +90,8 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const events = input.events
-  const frames = [frameAt('load', 'WITH averages', 'def active_businesses', `Load ${events.length} event rows.`, COLS, events)]
+  const frames = [frameAt('load', 'WITH averages', 'def active_businesses', `Load ${events.length} event rows.`, COLS, events,
+    'We do this check for each event row and repeat it until every row has been compared with its type average, then count the qualifying rows per business. This frame loads the rows the repeat will read.')]
   const groups = new Map()
   for (const row of events) {
     const group = groups.get(row.event_type) || { sum: 0, count: 0 }
@@ -99,21 +100,30 @@ export function buildTrace(input) {
     groups.set(row.event_type, group)
   }
   const averages = [...groups].map(([event_type, group]) => ({ event_type, avg_occurrences: group.sum / group.count }))
-  frames.push(frameAt('average', 'AVG(occurrences)', 'groupby("event_type")', `Average each of the ${averages.length} event types.`, ['event_type', 'avg_occurrences'], averages))
+  frames.push(frameAt('average', 'AVG(occurrences)', 'groupby("event_type")', `Average each of the ${averages.length} event types.`, ['event_type', 'avg_occurrences'], averages,
+    `Each event type needs one average before any row can be compared with it. The loop adds the occurrences of each type and divides by its row count, giving ${averages.length} averages.`))
   const avgOf = new Map(averages.map(row => [row.event_type, row.avg_occurrences]))
   const joined = events.map(row => ({ ...row, avg_occurrences: avgOf.get(row.event_type) }))
-  frames.push(frameAt('join', 'JOIN averages', 'events.join(averages', 'Attach the average of each row’s type.', [...COLS, 'avg_occurrences'], joined))
+  frames.push(frameAt('join', 'JOIN averages', 'events.join(averages', 'Attach the average of each row’s type.', [...COLS, 'avg_occurrences'], joined,
+    'Each row is matched to its own type average by the event_type key. Every row now carries the average it will be compared against.'))
   const above = joined.filter(row => row.occurrences > row.avg_occurrences)
-  frames.push(frameAt('compare', 'WHERE e.occurrences', 'above = joined', `${above.length} rows are strictly above their type average.`, [...COLS, 'avg_occurrences'], above))
+  const first = joined[0]
+  const firstAbove = first ? first.occurrences > first.avg_occurrences : false
+  const compare = first ? { left: { label: `Row ${first.business_id} ${first.event_type} occurrences`, value: first.occurrences }, right: { label: 'Type average', value: Number(first.avg_occurrences.toFixed(2)) }, op: firstAbove ? '>' : '<=', verdict: firstAbove ? 'Strictly above, so this row is kept.' : 'Not above, so this row is dropped.' } : null
+  frames.push(frameAt('compare', 'WHERE e.occurrences', 'above = joined', `${above.length} rows are strictly above their type average.`, [...COLS, 'avg_occurrences'], above,
+    `The loop checks each row and keeps it only when its occurrences are strictly above its type average. ${above.length} of ${joined.length} rows pass, so the loop moves on to counting them.`, compare))
   const perBusiness = new Map()
   for (const row of above) perBusiness.set(row.business_id, (perBusiness.get(row.business_id) || 0) + 1)
   const counted = [...perBusiness].map(([business_id, types_above]) => ({ business_id, types_above }))
-  frames.push(frameAt('count', 'HAVING COUNT(*) > 1', 'counts = above', 'Count the types each business beats.', ['business_id', 'types_above'], counted))
+  frames.push(frameAt('count', 'HAVING COUNT(*) > 1', 'counts = above', 'Count the types each business beats.', ['business_id', 'types_above'], counted,
+    'Each kept row adds one to its business. A business with a larger count beats more event types than the others.'))
   const result = counted
     .filter(row => row.types_above > 1)
     .map(row => ({ business_id: row.business_id }))
     .sort((a, b) => a.business_id - b.business_id)
-  frames.push(frameAt('order', 'ORDER BY e.business_id', 'sort_values("business_id")', 'Keep businesses that beat more than one type, in id order.', ['business_id'], result))
-  frames.push(frameAt('done', 'SELECT e.business_id', 'return chosen', 'Output the qualifying business ids.', ['business_id'], result))
+  frames.push(frameAt('order', 'ORDER BY e.business_id', 'sort_values("business_id")', 'Keep businesses that beat more than one type, in id order.', ['business_id'], result,
+    'The HAVING test keeps a business only when it beats more than one type. The kept ids are then sorted by business_id.'))
+  frames.push(frameAt('done', 'SELECT e.business_id', 'return chosen', 'Output the qualifying business ids.', ['business_id'], result,
+    `The loop stops here because every row has been compared and every business counted. ${result.length} business ids qualify.`))
   return { input, result, frames }
 }
