@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'Words (JSON array of lowercase words)',
   url: 'https://leetcode.com/problems/unique-morse-code-words/',
   complexity: 'O(total letters) time and O(total length) space.',
+  intuition: 'We do this step and repeat it until every word has been converted and added to the set.'
   question: "Count the distinct Morse code transformations among a list of words.",
   approaches: [
     { name: "Set of encoded strings", intuition: "Replace each letter with its Morse code, join the codes, and count distinct results with a set.", time: "O(total length)", space: "O(total length)" },
@@ -25,7 +26,7 @@ const definition = {
 }
 
 export default function UniqueMorseCodeWords() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Words" length={run.input.length} valueAt={k => run.input[k]} active={step.index ?? -1} />
     <RecordStateTable label="Words, their Morse strings, and whether they are new" columns={['word', 'morse', 'status']}
       rows={step.rows.map(r => ({ word: r.word, morse: r.code, status: r.fresh ? 'new' : 'repeat' }))}
