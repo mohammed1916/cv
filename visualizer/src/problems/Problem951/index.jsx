@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -36,7 +36,7 @@ export default function FlipEquivalentTrees() {
     if (step[key] !== null && step[key] !== undefined) roles[step[key]] = step.phase === 'base' || step.phase === 'return' ? (step.verdict ? 'match' : 'pruned') : 'active'
     return roles
   }
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <BinaryTreeLane title="Tree A (root1)" root={run.tree1} roles={rolesFor(step, 'a')} />
     <BinaryTreeLane title="Tree B (root2)" root={run.tree2} roles={rolesFor(step, 'b')} />
     <output aria-label="Verdict">{step.verdict === undefined ? 'Comparing...' : step.verdict ? 'Equivalent so far' : 'Not equivalent'}; recursion depth {step.stack.length}</output>

@@ -18,20 +18,24 @@ function offsetIds(node, offset) {
 // Merge of two trees: values add where both exist; otherwise the existing subtree is kept.
 export function buildTrace({ a, b }) {
   const ta = treeFromLevelOrder(a), tb = offsetIds(treeFromLevelOrder(b), 10000)
-  const frames = [{ phase: 'start', current: null, activeLine: 2, message: 'Walk both trees together from the roots.' }]
+  const frames = [{ phase: 'start', current: null, activeLine: 2, message: 'Walk both trees together from the roots.',
+    why: 'The idea: two trees overlay position by position, so we walk them together from the roots and add values wherever both have a node.' }]
   function merge(x, y) {
     if (!x) return y
     if (!y) return x
     const node = { id: x.id, value: x.value + y.value, left: null, right: null }
-    frames.push({ phase: 'merge', current: node.id, activeLine: 5, message: `Both nodes exist: ${x.value} + ${y.value} = ${node.value}.` })
+    frames.push({ phase: 'merge', current: node.id, activeLine: 5, message: `Both nodes exist: ${x.value} + ${y.value} = ${node.value}.`,
+      why: `Both trees have a node at this position, so their values add: ${x.value} + ${y.value} = ${node.value}. Then we recurse into the left and right children.` })
     node.left = merge(x.left, y.left)
     node.right = merge(x.right, y.right)
     return node
   }
   const root = merge(ta, tb)
-  if (!root) frames.push({ phase: 'merge', current: null, activeLine: 3, message: 'Both trees are empty.' })
+  if (!root) frames.push({ phase: 'merge', current: null, activeLine: 3, message: 'Both trees are empty.',
+    why: 'Both inputs are empty, so there is nothing to merge and the function returns null.' })
   const serial = levelOrderFromTree(root)
-  frames.push({ phase: 'done', current: null, result: serial, activeLine: 7, message: `Merged level order: [${serial.map(v => (v === null ? 'null' : v)).join(', ')}].` })
+  frames.push({ phase: 'done', current: null, result: serial, activeLine: 7, message: `Merged level order: [${serial.map(v => (v === null ? 'null' : v)).join(', ')}].`,
+    why: 'Every branch has returned, so the recursion stops and the merged tree is written back in level order.' })
   return { input: { a, b }, root, result: serial, frames }
 }
 

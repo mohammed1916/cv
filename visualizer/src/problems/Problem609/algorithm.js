@@ -8,7 +8,8 @@ export function parseInput(text) {
 
 export function buildTrace(paths) {
   const byContent = new Map()
-  const frames = [{ phase: 'start', line: -1, groups: [], activeLine: 2, message: 'Group every file path by its content.' }]
+  const frames = [{ phase: 'start', line: -1, groups: [], activeLine: 2, message: 'Group every file path by its content.',
+    why: 'The idea: two files are duplicates exactly when their contents match, so we bucket each path under its content. No groups exist yet.' }]
   paths.forEach((entry, line) => {
     const [dir, ...files] = entry.trim().split(' ')
     for (const file of files) {
@@ -17,11 +18,14 @@ export function buildTrace(paths) {
       const full = `${dir}/${name}`
       if (!byContent.has(content)) byContent.set(content, [])
       byContent.get(content).push(full)
-      frames.push({ phase: 'add', line, groups: [...byContent.entries()].map(([c, p]) => [c, [...p]]), current: full, activeLine: 6, message: `${full} has content "${content}".` })
+      const seen = byContent.get(content).length
+      frames.push({ phase: 'add', line, groups: [...byContent.entries()].map(([c, p]) => [c, [...p]]), current: full, activeLine: 6, message: `${full} has content "${content}".`,
+        why: seen === 1 ? `No earlier file has content "${content}", so ${full} starts a new group.` : `${full} joins the group for "${content}", which now holds ${seen} paths.` })
     }
   })
   const result = [...byContent.values()].filter(group => group.length > 1)
-  frames.push({ phase: 'done', line: paths.length - 1, groups: [...byContent.entries()].map(([c, p]) => [c, [...p]]), result, activeLine: 9, message: `${result.length} duplicate group${result.length === 1 ? '' : 's'} found.` })
+  frames.push({ phase: 'done', line: paths.length - 1, groups: [...byContent.entries()].map(([c, p]) => [c, [...p]]), result, activeLine: 9, message: `${result.length} duplicate group${result.length === 1 ? '' : 's'} found.`,
+    why: `Every path has been read, so the loop stops. Only groups with at least two paths are duplicates: ${result.length} kept.` })
   return { input: paths, result, frames }
 }
 

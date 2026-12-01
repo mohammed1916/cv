@@ -18,16 +18,18 @@ export function parseInput(text) {
 export function buildTrace({ root1, root2 }) {
   const tree1 = treeFromLevelOrder(root1), tree2 = treeFromLevelOrder(root2)
   const name = (n, tag) => (n ? `${tag}${n.value}` : 'null')
-  const frames = [{ phase: 'start', activeLine: L('compare the pair'), pythonLine: 34, a: tree1?.id ?? null, b: tree2?.id ?? null, stack: [], message: 'Compare the two roots. Two trees are flip equivalent if the roots match and the children match either straight or crossed.' }]
+  const frames = [{ phase: 'start', activeLine: L('compare the pair'), pythonLine: 34, a: tree1?.id ?? null, b: tree2?.id ?? null, stack: [], why: 'We compare the two roots, then repeat the same check on child pairs, first straight and then crossed. The loop stops when a pair mismatches or every pair matches.', message: 'Compare the two roots. Two trees are flip equivalent if the roots match and the children match either straight or crossed.' }]
   const rec = (a, b, stack) => {
     const ids = { a: a ? a.id : null, b: b ? b.id : null }
-    frames.push({ phase: 'visit', activeLine: L('compare the pair'), pythonLine: 26, ...ids, stack: [...stack], message: `flipEquiv(${name(a, 'A')}, ${name(b, 'B')}).` })
+    frames.push({ phase: 'visit', activeLine: L('compare the pair'), pythonLine: 26, ...ids, stack: [...stack], why: `This pair is the next one to check. Its values are ${a ? a.value : 'empty'} and ${b ? b.value : 'empty'}, so the test decides whether these two positions can match.`, message: `flipEquiv(${name(a, 'A')}, ${name(b, 'B')}).` })
     if (!a && !b) {
-      frames.push({ phase: 'base', activeLine: L('if both are empty'), pythonLine: 27, ...ids, stack: [...stack], verdict: true, message: 'Both are empty: equivalent.' })
+      frames.push({ phase: 'base', activeLine: L('if both are empty'), pythonLine: 27, ...ids, stack: [...stack], verdict: true, why: 'Both sides are empty, so there is nothing to disagree about. The loop stops at this branch and reports a match.', message: 'Both are empty: equivalent.' })
       return true
     }
     if (!a || !b || a.value !== b.value) {
       frames.push({ phase: 'base', activeLine: L('if only one is empty'), pythonLine: 29, ...ids, stack: [...stack], verdict: false,
+        why: !a || !b ? 'One side is empty and the other is not, so this pair can never match under any flip. The recursion stops here and backtracks.' : `The values differ, so no flip can make these roots equal. The recursion stops here and backtracks.`,
+        compare: a && b ? { left: { label: 'A value', value: a.value }, right: { label: 'B value', value: b.value }, op: '!=', verdict: 'Different, so this pair fails.' } : null,
         message: !a || !b ? 'Exactly one side is empty: not equivalent.' : `Values differ (${a.value} vs ${b.value}): not equivalent.` })
       return false
     }
@@ -36,14 +38,14 @@ export function buildTrace({ root1, root2 }) {
     let flipped = false
     if (!ok) {
       flipped = true
-      frames.push({ phase: 'flip', activeLine: L('if straight is false'), pythonLine: 33, ...ids, stack: [...stack], message: `Straight pairing failed under ${a.value}: try crossing the children (A.left with B.right, A.right with B.left).` })
+      frames.push({ phase: 'flip', activeLine: L('if straight is false'), pythonLine: 33, ...ids, stack: [...stack], why: `The straight pairing under ${a.value} failed, so the loop tries the other order. Crossing the children is the only remaining option at this node.`, message: `Straight pairing failed under ${a.value}: try crossing the children (A.left with B.right, A.right with B.left).` })
       ok = rec(a.left, b.right, next) && rec(a.right, b.left, next)
     }
-    frames.push({ phase: 'return', activeLine: L('return straight, or'), pythonLine: flipped ? 33 : 32, ...ids, stack: [...stack], verdict: ok, message: `Subtrees at ${a.value} are ${ok ? '' : 'not '}flip equivalent.` })
+    frames.push({ phase: 'return', activeLine: L('return straight, or'), pythonLine: flipped ? 33 : 32, ...ids, stack: [...stack], verdict: ok, why: `Both children at ${a.value} have been settled, so this subtree pair is ${ok ? 'equivalent' : 'not equivalent'}. The recursion returns that verdict to its parent and stops here.`, message: `Subtrees at ${a.value} are ${ok ? '' : 'not '}flip equivalent.` })
     return ok
   }
   const result = rec(tree1, tree2, [])
-  frames.push({ phase: 'done', activeLine: L('return straight, or'), pythonLine: 34, a: null, b: null, stack: [], verdict: result, message: result ? 'The trees are flip equivalent.' : 'The trees are not flip equivalent.' })
+  frames.push({ phase: 'done', activeLine: L('return straight, or'), pythonLine: 34, a: null, b: null, stack: [], verdict: result, why: `The loop stops here because the root pair has been decided. The trees are ${result ? 'flip equivalent' : 'not flip equivalent'}.`, message: result ? 'The trees are flip equivalent.' : 'The trees are not flip equivalent.' })
   return { input: { root1: [...root1], root2: [...root2] }, tree1, tree2, result, frames }
 }
 

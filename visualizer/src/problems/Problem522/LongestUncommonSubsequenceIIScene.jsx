@@ -7,7 +7,7 @@ export default function LongestUncommonSubsequenceIIScene({ run, step }) {
       <div className="lus2-cards">
         {list.map((word, index) => {
           const isCandidate = index === step.candidate
-          const isCompare = index === step.compare
+          const isCompare = index === step.compareIndex
           const cls = [
             'lus2-card',
             isCandidate ? (step.phase === 'blocked' ? 'lus2-card--blocked' : step.phase === 'found' ? 'lus2-card--found' : 'lus2-card--candidate') : '',

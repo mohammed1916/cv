@@ -10,14 +10,14 @@ export function parseInput(text) {
 // D(0) = 1, D(1) = 0, and D(i) = (i - 1) × (D(i - 1) + D(i - 2)), reduced modulo 1e9+7.
 export function buildTrace(n) {
   const d = [1, 0]
-  const frames = [{ phase: 'start', n, row: [...d], index: 1, result: null, activeLine: L('let previous = 1'), pythonLine: P('previous, current = 1, 0'), message: 'Start the table with D(0) = 1 and D(1) = 0.' }]
+  const frames = [{ phase: 'start', why: 'We fill the table one cell at a time and repeat until cell n is reached. The two base cases are known, so each later cell only needs the two before it.', n, row: [...d], index: 1, result: null, activeLine: L('let previous = 1'), pythonLine: P('previous, current = 1, 0'), message: 'Start the table with D(0) = 1 and D(1) = 0.' }]
   for (let i = 2; i <= n; i++) {
     const next = ((i - 1) * (d[i - 1] + d[i - 2])) % MOD
     d.push(next)
-    frames.push({ phase: 'fill', n, row: [...d], index: i, result: null, activeLine: L('const next'), pythonLine: P('previous, current = current'), message: `D(${i}) = (${i} − 1) × (D(${i - 1}) + D(${i - 2})) = ${next}.` })
+    frames.push({ phase: 'fill', why: `Cell ${i} counts arrangements where ${i - 1} choices of position each pair with the cells D(${i - 1}) and D(${i - 2}) already stored. Those two values give D(${i}) = ${next}.`, n, row: [...d], index: i, result: null, activeLine: L('const next'), pythonLine: P('previous, current = current'), message: `D(${i}) = (${i} − 1) × (D(${i - 1}) + D(${i - 2})) = ${next}.` })
   }
   const result = d[n]
-  frames.push({ phase: 'done', n, row: [...d], index: n, result, activeLine: L('return current'), pythonLine: P('return current'), message: `D(${n}) = ${result}.` })
+  frames.push({ phase: 'done', why: `The loop stops here because i has reached n = ${n}, the last cell needed. D(${n}) = ${result} is the answer.`, n, row: [...d], index: n, result, activeLine: L('return current'), pythonLine: P('return current'), message: `D(${n}) = ${result}.` })
   return { input: n, result, frames }
 }
 

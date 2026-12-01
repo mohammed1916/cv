@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/4-keys-keyboard/',
   complexity: 'O(n²) time for the nested scan, with O(n) extra space for the table.',
   question: "Find the most A characters that can appear after n presses of a four-key keyboard.",
+  intuition: "We press A or paste a copy, and repeat for each key press until all n presses are used.",
   approaches: [
     { name: "DP over ending copy blocks", intuition: "Track the best count after each press, treating the last few presses as a copy-and-paste block.", time: "O(n)", space: "O(n)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function FourKeysKeyboard() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <DPTable title="Best screen length after each press" values={[step.dp]}
       activeCell={step.phase === 'start' ? null : { row: 0, column: step.index }}
       relatedCells={step.split ? [{ row: 0, column: step.split }] : []}

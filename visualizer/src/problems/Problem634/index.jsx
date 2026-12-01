@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,7 +26,7 @@ const definition = {
 }
 
 export default function Derangement() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <DPTable title="D(k) table" values={[step.row]} activeCell={step.phase === 'start' ? null : { row: 0, column: step.index }}
       relatedCells={step.phase === 'fill' ? [{ row: 0, column: step.index - 1 }, { row: 0, column: step.index - 2 }] : []}
       columnLabels={step.row.map((_, k) => k)} />
