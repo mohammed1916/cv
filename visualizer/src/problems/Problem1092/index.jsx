@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import DPDependencyView from '../../components/shared/DPDependencyView'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 
 const definition = {
   question: "Return the shortest string that contains both given strings as subsequences.",
+  intuition: "We do this step and repeat it for every pair of suffixes until the top left cell holds the answer length, then walk the table to build the string.",
   approaches: [
     { name: "LCS table, then merge", intuition: "Fill the longest common subsequence table, then walk it to merge the two strings.", time: "O(n * m)", space: "O(n * m)" },
   ],
@@ -16,7 +17,7 @@ const definition = {
 }
 
 export default function ShortestCommonSupersequence() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { str1, str2 } = run.input
     const cell = step.cell
     const [i, j] = cell ?? [0, 0]
