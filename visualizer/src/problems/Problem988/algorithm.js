@@ -12,23 +12,33 @@ const letter = v => String.fromCharCode(97 + v)
 export function buildTrace(arr) {
   const root = treeFromLevelOrder(arr)
   let best = null
-  const frames = [{ phase: 'start', activeLine: L('set best to nothing'), pythonLine: P('best = None'), node: null, path: '', best: null, message: 'Walk down from the root. At each leaf, the string reads from the leaf up to the root.' }]
+  const frames = [{ phase: 'start', activeLine: L('set best to nothing'), pythonLine: P('best = None'), node: null, path: '', best: null, compare: null,
+    why: 'We walk from the root down to every leaf. Each leaf gives one word, read from the leaf up to the root, and the smallest word wins.',
+    message: 'Walk down from the root. At each leaf, the string reads from the leaf up to the root.' }]
   const visit = (node, path) => {
     if (!node) return
     // path holds the letters from the root down to this node; each leaf reads them in reverse.
     const next = path + letter(node.value)
     if (!node.left && !node.right) {
       const word = [...next].reverse().join('')
+      const prevBest = best
       if (best === null || word < best) best = word
-      frames.push({ phase: 'leaf', activeLine: L('if best is unset'), pythonLine: P('if best is None or word < best'), node: node.id, path: next, best, message: `Leaf ${node.value} reads ${word}. Best so far: ${best}.` })
+      frames.push({ phase: 'leaf', activeLine: L('if best is unset'), pythonLine: P('if best is None or word < best'), node: node.id, path: next, best,
+        compare: { left: { label: 'This word', value: word }, right: { label: 'Best before', value: prevBest ?? 'none' }, op: prevBest === null || word < prevBest ? '<' : '>=', verdict: prevBest === null ? 'There is no best yet, so this word becomes the best.' : word < prevBest ? 'It is smaller, so it replaces the best.' : 'It is not smaller, so the best stays.' },
+        why: `The leaf ${node.value} gives the word ${word}, read from the leaf up to the root. ${prevBest === null ? 'There is no best yet, so it becomes the best.' : word < prevBest ? `It is smaller than ${prevBest}, so it replaces the best.` : `It is not smaller than ${prevBest}, so the best stays ${prevBest}.`}`,
+        message: `Leaf ${node.value} reads ${word}. Best so far: ${best}.` })
       return
     }
-    frames.push({ phase: 'visit', activeLine: L('for each child'), pythonLine: P('path = path + chr'), node: node.id, path: next, best, message: `Extend the path with ${letter(node.value)}.` })
+    frames.push({ phase: 'visit', activeLine: L('for each child'), pythonLine: P('path = path + chr'), node: node.id, path: next, best, compare: null,
+      why: `Extend the path with ${letter(node.value)}: the letters so far, from the root down, are ${next}. The children are checked next, one after the other.`,
+      message: `Extend the path with ${letter(node.value)}.` })
     visit(node.left, next)
     visit(node.right, next)
   }
   visit(root, '')
-  frames.push({ phase: 'done', activeLine: L('return best'), pythonLine: P('return best'), node: null, path: '', best, message: `Smallest string: ${best}.` })
+  frames.push({ phase: 'done', activeLine: L('return best'), pythonLine: P('return best'), node: null, path: '', best, compare: null,
+    why: `The loop stops here because every path from the root to a leaf has been read, so no word is left to compare. The smallest word is ${best}.`,
+    message: `Smallest string: ${best}.` })
   return { input: arr, root: treeFromLevelOrder(arr), result: best, frames }
 }
 

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/smallest-string-starting-from-leaf/',
   complexity: 'O(n * h) time for string building. The visualization caps input at 15 nodes.',
   question: "Return the lexicographically smallest string formed by reading a path from some leaf up to the root.",
+  intuition: "We walk down to each leaf, read its word upward, and repeat until every leaf has been checked.",
   approaches: [
     { name: "DFS building strings upward", intuition: "Build the string from each leaf up to the root and keep the smallest candidate.", time: "O(n * depth)", space: "O(depth) plus candidates" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function SmallestFromLeaf() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     if (step.node !== null) roles[step.node] = 'active'
     return <>
