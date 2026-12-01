@@ -13,17 +13,25 @@ export function buildTrace({ A, B }) {
   const votes = new Map()
   const pairs = []
   let best = 0, bestKey = null
-  const frames = [{ phase: 'start', pair: -1, best: 0, bestKey: null, pythonLine: 5, activeLine: 4, message: `A has ${onesA.length} one(s), B has ${onesB.length}. Sliding A by (dr, dc) overlaps a pair of 1s exactly when their offset equals that shift.` }]
+  const frames = [{ phase: 'start', pair: -1, best: 0, bestKey: null, pythonLine: 5, activeLine: 4,
+    why: 'We do this step and repeat it until every 1 in A has been paired with every 1 in B. Then the shift with the most votes is the answer. Nothing is paired yet, so every shift has zero votes.',
+    message: `A has ${onesA.length} one(s), B has ${onesB.length}. Sliding A by (dr, dc) overlaps a pair of 1s exactly when their offset equals that shift.` }]
   for (const [ai, aj] of onesA) for (const [bi, bj] of onesB) {
     const key = `${bi - ai},${bj - aj}`
     const c = (votes.get(key) || 0) + 1
+    const prevBest = best
     votes.set(key, c)
     pairs.push(key)
     if (c > best) { best = c; bestKey = key }
     frames.push({ phase: 'vote', pair: pairs.length - 1, a: [ai, aj], b: [bi, bj], key, votesForKey: c, best, bestKey, pythonLine: 9, activeLine: 9,
+      why: `Pair A's 1 at (${ai},${aj}) with B's 1 at (${bi},${bj}). Their offset is (${bi - ai}, ${bj - aj}), so this pair adds one vote to that shift, which now has ${c}.`,
+      compare: { left: { label: 'Votes for this shift', value: c }, right: { label: 'Best before', value: prevBest }, op: c > prevBest ? '>' : '<=', verdict: c > prevBest ? 'More than the best so far, so this shift becomes the best.' : 'Not more than the best, so the best stays.' },
       message: `A's 1 at (${ai},${aj}) and B's 1 at (${bi},${bj}) agree on shift (${key}). That shift now has ${c} vote(s). Best: ${best}.` })
   }
-  frames.push({ phase: 'done', pair: pairs.length - 1, best, bestKey, pythonLine: 10, activeLine: 10, message: best ? `Largest overlap is ${best}, achieved by shifting A by (${bestKey}).` : 'No pair of 1s exists, so the overlap is 0.' })
+  frames.push({ phase: 'done', pair: pairs.length - 1, best, bestKey, pythonLine: 10, activeLine: 10,
+    why: best ? `The loop stops here because every 1 in A has been paired with every 1 in B. The largest vote count is ${best}, for shift (${bestKey}).` : 'The loop stops here because there is no pair of 1s to compare. No shift gets a vote, so the answer is 0.',
+    compare: null,
+    message: best ? `Largest overlap is ${best}, achieved by shifting A by (${bestKey}).` : 'No pair of 1s exists, so the overlap is 0.' })
   return { input: { A, B }, pairs, result: best, frames }
 }
 export const code = `function largestOverlap(A, B)

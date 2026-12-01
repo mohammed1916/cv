@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -10,6 +10,7 @@ const definition = {
     { id: 'done', label: 'Complete', description: 'Return the highest vote count.' },
   ],
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Object with matrices A and B (JSON)',
+  intuition: 'We do this step and repeat it until every pair of 1s has been compared; the shift with the most matching pairs wins.',
   url: 'https://leetcode.com/problems/image-overlap/',
   complexity: 'O(a * b) time for a ones in A and b ones in B (at most n^4); O(n^2) space for the vote table.',
   question: "Two binary images of equal size can be shifted over each other; find the largest number of positions where both have a 1.",
@@ -27,7 +28,7 @@ const definition = {
   ],
 }
 export default function ImageOverlap() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const tally = new Map()
     for (let i = 0; i <= step.pair; i++) tally.set(run.pairs[i], (tally.get(run.pairs[i]) || 0) + 1)
     const top = [...tally.entries()].sort((x, y) => y[1] - x[1]).slice(0, 8)
