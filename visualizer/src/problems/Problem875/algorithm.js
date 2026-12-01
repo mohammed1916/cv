@@ -34,33 +34,51 @@ export function buildTrace({ piles, h }) {
   let hours = null
   let fits = null
   const frames = []
-  const snap = (phase, activeLine, message) => frames.push({
-    phase, activeLine, message, lo, hi, mid, hours, fits, piles: piles.slice(), h,
+  const snap = (phase, activeLine, message, extra = {}) => frames.push({
+    phase, activeLine, message, lo, hi, mid, hours, fits, piles: piles.slice(), h, ...extra,
   })
 
-  snap('init', 2, `Piles: [${piles.join(', ')}], h = ${h}. Search speeds in [${lo}, ${hi}].`)
+  snap('init', 2, `Piles: [${piles.join(', ')}], h = ${h}. Search speeds in [${lo}, ${hi}].`, {
+    why: `We test one speed at a time and repeat, halving the range, until only one speed is left. The slowest possible answer is 1 and the fastest useful one is the largest pile, so the range starts at [${lo}, ${hi}].`,
+  })
   while (lo < hi) {
-    snap('search', 3, `Search range [${lo}, ${hi}].`)
+    snap('search', 3, `Search range [${lo}, ${hi}].`, {
+      why: `The loop continues because lo < hi, so more than one speed could still be the minimum.`,
+      compare: { left: { label: 'lo', value: lo }, right: { label: 'hi', value: hi }, op: '<', verdict: 'lo is still below hi, so the search continues.' },
+    })
     mid = Math.floor((lo + hi) / 2)
-    snap('mid', 4, `Test speed ${mid} bananas per hour.`)
+    snap('mid', 4, `Test speed ${mid} bananas per hour.`, {
+      why: `We test the midpoint ${mid}. If it works, the answer is at most ${mid}; if not, the answer is above ${mid}.`,
+    })
     hours = 0
     for (const pile of piles) hours += Math.ceil(pile / mid)
-    snap('hours', 5, `At speed ${mid} the piles take ${hours} hours in total.`)
+    snap('hours', 5, `At speed ${mid} the piles take ${hours} hours in total.`, {
+      why: `Each pile takes ceil(pile / ${mid}) hours, because a partly eaten hour still takes a full hour. Adding these gives ${hours} hours.`,
+    })
     fits = hours <= h
-    snap('decide', 6, `${hours} ${fits ? '≤' : '>'} ${h}: speed ${mid} ${fits ? 'works' : 'is too slow'}.`)
+    snap('decide', 6, `${hours} ${fits ? '≤' : '>'} ${h}: speed ${mid} ${fits ? 'works' : 'is too slow'}.`, {
+      why: `We compare the total hours with the limit h. The speed works only when the total is no more than h.`,
+      compare: { left: { label: 'Hours needed', value: hours }, right: { label: 'Hours allowed h', value: h }, op: '<=', verdict: fits ? `Speed ${mid} works.` : `Speed ${mid} is too slow.` },
+    })
     if (fits) {
       hi = mid
-      snap('narrow_hi', 6, `Keep the lower half: hi = ${mid}.`)
+      snap('narrow_hi', 6, `Keep the lower half: hi = ${mid}.`, {
+        why: `Speed ${mid} works, and any faster speed would also work, so the answer is at most ${mid}. We set hi = ${mid} and keep the lower half.`,
+      })
     } else {
       lo = mid + 1
-      snap('narrow_lo', 7, `Keep the upper half: lo = ${mid + 1}.`)
+      snap('narrow_lo', 7, `Keep the upper half: lo = ${mid + 1}.`, {
+        why: `Speed ${mid} is too slow, and every slower speed is too slow too, so the answer is above ${mid}. We set lo = ${mid + 1} and keep the upper half.`,
+      })
     }
   }
 
   mid = null
   hours = null
   fits = null
-  snap('done', 8, `Minimum speed = ${lo}.`)
+  snap('done', 8, `Minimum speed = ${lo}.`, {
+    why: `The loop stops here because lo = hi, so only one speed is left. ${lo} is the least speed that finishes in time.`,
+  })
   return { input: { piles, h }, result: lo, frames }
 }
 
