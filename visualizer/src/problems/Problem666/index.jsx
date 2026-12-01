@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -8,11 +8,13 @@ const definition = {
     { id: 'start', label: 'Index nodes', description: 'Each node is looked up by depth and position.' },
     { id: 'visit', label: 'Walk down', description: 'Each node extends the number from its parent by one digit.' },
     { id: 'leaf', label: 'Add a leaf', description: 'A leaf’s full number joins the total.' },
+    { id: 'back', label: 'Backtrack', description: 'The walk returns from a finished leaf to its parent.' },
     { id: 'done', label: 'Total', description: 'The sum of every root-to-leaf number.' },
   ],
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Nodes (JSON array of three-digit strings DPV)',
   url: 'https://leetcode.com/problems/path-sum-iv/',
   complexity: 'O(n) time for n nodes and O(depth) recursion space.',
+  intuition: 'We extend the number one digit at a time down each branch, and repeat until every leaf has joined the total.',
   question: "Sum every root-to-leaf path of a binary tree given as three-digit codes for depth, position and value.",
   approaches: [
     { name: "Build tree then DFS", intuition: "Decode the codes into a tree, then add each root-to-leaf path as a number.", time: "O(n)", space: "O(n)" },
@@ -42,7 +44,7 @@ function toTree(items) {
 }
 
 export default function PathSumIV() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const root = toTree(run.input)
     const roles = {}
     const find = (node, key) => (!node ? null : node.key === key ? node : find(node.left, key) ?? find(node.right, key))

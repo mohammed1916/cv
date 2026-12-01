@@ -21,24 +21,25 @@ export function parseInput(text) {
 export function buildTrace(items) {
   const values = new Map(items.map(s => [`${s[0]}-${s[1]}`, Number(s[2])]))
   let total = 0
-  const frames = [{ phase: 'start', path: [], total, leaves: [], activeLine: L('const values = new Map'), pythonLine: P('values = {}'), message: 'Store each node by depth and position, then walk down from the root.' }]
+  const frames = [{ phase: 'start', path: [], total, leaves: [], activeLine: L('const values = new Map'), pythonLine: P('values = {}'), why: `There are ${items.length} nodes. Each one is stored under its depth and position, so a child is found from its parent without pointers. No node has been visited yet and the total is 0.`, message: 'Store each node by depth and position, then walk down from the root.' }]
   const leaves = []
   const dfs = (depth, pos, acc) => {
     const key = `${depth}-${pos}`
     const here = acc * 10 + values.get(key)
     const left = values.has(`${depth + 1}-${2 * pos - 1}`), right = values.has(`${depth + 1}-${2 * pos}`)
-    frames.push({ phase: 'visit', path: [key], total, leaves: [...leaves], value: here, activeLine: L('const here = '), pythonLine: P('here = acc'), message: `Visit ${key}: the number so far is ${here}.` })
+    frames.push({ phase: 'visit', path: [key], total, leaves: [...leaves], value: here, activeLine: L('const here = '), pythonLine: P('here = acc'), why: `${key} extends the number from its parent: ${acc} × 10 + ${values.get(key)} = ${here}. ${left || right ? 'It has children, so the walk continues down to them.' : 'It has no children, so this number is complete.'}`, message: `Visit ${key}: the number so far is ${here}.` })
     if (!left && !right) {
       total += here
       leaves.push(here)
-      frames.push({ phase: 'leaf', path: [key], total, leaves: [...leaves], value: here, activeLine: L('total += here'), pythonLine: P('total += here'), message: `Leaf ${here}: add it to the total, now ${total}.` })
+      frames.push({ phase: 'leaf', path: [key], total, leaves: [...leaves], value: here, activeLine: L('total += here'), pythonLine: P('total += here'), why: `${key} has no children, so ${here} is a full root-to-leaf number. Adding it to the total gives ${total}.`, message: `Leaf ${here}: add it to the total, now ${total}.` })
+      frames.push({ phase: 'back', path: [key], total, leaves: [...leaves], value: here, activeLine: L('return'), pythonLine: P('return'), why: `The leaf at ${key} is finished, so the recursion returns to its parent. The parent then tries its other child if it has one.`, message: `Backtrack from ${key} to its parent.` })
       return
     }
     if (left) dfs(depth + 1, 2 * pos - 1, here)
     if (right) dfs(depth + 1, 2 * pos, here)
   }
   dfs(1, 1, 0)
-  frames.push({ phase: 'done', path: [], total, leaves: [...leaves], result: total, activeLine: L('return total'), pythonLine: P('return total'), message: `Sum of root-to-leaf numbers: ${total}.` })
+  frames.push({ phase: 'done', path: [], total, leaves: [...leaves], result: total, activeLine: L('return total'), pythonLine: P('return total'), why: `The recursion stops here because every branch has ended at a leaf and returned to the root. The sum of the ${leaves.length} root-to-leaf numbers is ${total}.`, message: `Sum of root-to-leaf numbers: ${total}.` })
   return { input: items, result: total, frames }
 }
 
