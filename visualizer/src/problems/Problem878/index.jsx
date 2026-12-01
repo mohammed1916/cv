@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'Input [n, a, b] (JSON)',
   url: 'https://leetcode.com/problems/nth-magical-number/',
   complexity: 'O(log(n * min(a, b))) time and O(1) space.',
+  intuition: 'We halve the search range and repeat until lo meets hi, which is the smallest value with at least n magical numbers.',
   question: "Find the n-th positive integer divisible by a or b, modulo 1000000007.",
   approaches: [
     { name: "Binary search with inclusion-exclusion", intuition: "Binary search the value and count multiples of a or b up to it using the least common multiple.", time: "O(log(n * max(a, b)))", space: "O(1)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function NthMagicalNumber() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const domainHi = run.input.n * Math.min(run.input.a, run.input.b)
       return <>

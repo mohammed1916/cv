@@ -14,24 +14,24 @@ export function buildTrace({ n, a, b }) {
   const l = (a / gcd(a, b)) * b
   let lo = 1
   let hi = n * Math.min(a, b)
-  const frames = [{ phase: 'start', pythonLine: 6, lo, hi, mid: null, count: null, activeLine: L('let l be the least common'), message: `lcm(${a}, ${b}) = ${l}. The answer lies in [1, n * min(a, b)] = [${lo}, ${hi}].` }]
+  const frames = [{ phase: 'start', pythonLine: 6, lo, hi, mid: null, count: null, activeLine: L('let l be the least common'), why: 'The answer is found by halving a search range. The least common multiple of a and b is one repeating block, so it is needed for the counting step.', compare: null, message: `lcm(${a}, ${b}) = ${l}. The answer lies in [1, n * min(a, b)] = [${lo}, ${hi}].` }]
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2)
     const count = Math.floor(mid / a) + Math.floor(mid / b) - Math.floor(mid / l)
     frames.push({
-      phase: 'probe', pythonLine: 10, lo, hi, mid, count, activeLine: L('count the magical numbers'),
+      phase: 'probe', pythonLine: 10, lo, hi, mid, count, activeLine: L('count the magical numbers'), why: `Counting up to mid: multiples of a and of b are added, but multiples of both were added twice, so the lcm multiples are subtracted once. This gives ${count} magical numbers at most ${mid}.`, compare: { left: { label: 'Count at mid', value: count }, right: { label: 'Target n', value: n }, op: count >= n ? '>=' : '<', verdict: count >= n ? 'Enough magical numbers, so the answer is at most mid.' : 'Too few, so the answer is above mid.' }, 
       message: `mid = ${mid}: ${Math.floor(mid / a)} multiples of ${a} + ${Math.floor(mid / b)} multiples of ${b} - ${Math.floor(mid / l)} of lcm ${l} = ${count} magical numbers up to mid.`,
     })
     if (count >= n) {
       hi = mid
-      frames.push({ phase: 'shrink', lo, hi, mid, count, pythonLine: 11, activeLine: L('set hi to mid'), message: `${count} ≥ ${n}: the n-th magical number is at most ${mid}, so hi = ${mid}.` })
+      frames.push({ phase: 'shrink', lo, hi, mid, count, pythonLine: 11, activeLine: L('set hi to mid'), why: `The loop keeps the half that still holds the answer. Since ${count} reaches ${n}, the n-th magical number is at most ${mid}, so hi moves down to mid.`, compare: null, message: `${count} ≥ ${n}: the n-th magical number is at most ${mid}, so hi = ${mid}.` })
     } else {
       lo = mid + 1
-      frames.push({ phase: 'shrink', lo, hi, mid, count, pythonLine: 13, activeLine: L('set lo to mid + 1'), message: `${count} < ${n}: the answer is above ${mid}, so lo = ${lo}.` })
+      frames.push({ phase: 'shrink', lo, hi, mid, count, pythonLine: 13, activeLine: L('set lo to mid + 1'), why: `Only ${count} magical numbers are at most ${mid}, fewer than ${n}. The n-th one must be larger, so lo moves up past mid.`, compare: null, message: `${count} < ${n}: the answer is above ${mid}, so lo = ${lo}.` })
     }
   }
   const result = lo % MOD
-  frames.push({ phase: 'done', pythonLine: 14, lo, hi, mid: null, count: null, activeLine: L('return lo, taken mod'), message: `lo = hi = ${lo}; return ${lo} mod 1,000,000,007 = ${result}.` })
+  frames.push({ phase: 'done', pythonLine: 14, lo, hi, mid: null, count: null, activeLine: L('return lo, taken mod'), why: `The loop stops here because lo and hi have met at ${lo}. This is the smallest value with at least n magical numbers, and the mod is applied only at the return.`, compare: null, message: `lo = hi = ${lo}; return ${lo} mod 1,000,000,007 = ${result}.` })
   return { input: { n, a, b }, lcm: l, answer: lo, result, frames }
 }
 
