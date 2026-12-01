@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/investments-2016.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '585',
+  intuition: "We count shared values and unique locations first, then add each qualifying row's total, and repeat until the last row is read.",
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON array of {pid, tiv_2015, tiv_2016, lat, lon}',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function InvestmentsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <InvestmentsScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <InvestmentsScene run={run} step={step} />} />
 }
 
 export default withProblemStory(InvestmentsVisualizer, storyGuide);

@@ -47,18 +47,18 @@ export function buildTrace(rows) {
     total,
   })
 
-  push({ phase: 'init', index: -1, activeLine: 2, message: `Open Insurance with ${rows.length} rows. Total starts at 0.` })
+  push({ phase: 'init', index: -1, activeLine: 2, why: 'We do one pass that counts tiv_2015 and location values, then one pass that adds tiv_2016 only for qualifying rows. The total starts at zero.', message: `Open Insurance with ${rows.length} rows. Total starts at 0.` })
 
   for (const row of rows) tivCounts[row.tiv_2015] = (tivCounts[row.tiv_2015] ?? 0) + 1
   const sharedValues = Object.keys(tivCounts).filter(k => tivCounts[k] > 1)
-  push({ phase: 'shared_tiv', index: -1, activeLine: 5, message: `tiv_2015 values with more than one row: ${sharedValues.length ? sharedValues.join(', ') : 'none'}.` })
+  push({ phase: 'shared_tiv', index: -1, activeLine: 5, why: 'A tiv_2015 value is shared only when it appears in more than one row, so every row is counted before any test.', message: `tiv_2015 values with more than one row: ${sharedValues.length ? sharedValues.join(', ') : 'none'}.` })
 
   for (const row of rows) {
     const key = `${row.lat},${row.lon}`
     locCounts[key] = (locCounts[key] ?? 0) + 1
   }
   const uniqueLocs = Object.keys(locCounts).filter(k => locCounts[k] === 1)
-  push({ phase: 'unique_location', index: -1, activeLine: 9, message: `Locations held by exactly one row: ${uniqueLocs.length}.` })
+  push({ phase: 'unique_location', index: -1, activeLine: 9, why: 'A location is unique when its (lat, lon) pair appears in exactly one row, so the location counts are built first.', message: `Locations held by exactly one row: ${uniqueLocs.length}.` })
 
   rows.forEach((row, index) => {
     const key = `${row.lat},${row.lon}`
@@ -66,18 +66,18 @@ export function buildTrace(rows) {
     const unique = locCounts[key] === 1
     statuses[index] = 'current'
     push({ phase: 'check_row', index, activeLine: 3,
-      message: `PID ${row.pid}: tiv_2015 ${row.tiv_2015} is ${shared ? 'shared' : 'not shared'}; location (${key}) is ${unique ? 'unique' : 'not unique'}.` })
+      why: `Row PID ${row.pid} must pass two tests: its tiv_2015 must be shared and its location must be unique. The shared test is checked first.`, compare: { left: { label: 'Rows with this tiv_2015', value: tivCounts[row.tiv_2015] }, right: { label: 'Needed', value: 1 }, op: '>', verdict: shared ? 'More than one, so the shared test passes.' : 'Only one row, so the row fails the shared test.' }, message: `PID ${row.pid}: tiv_2015 ${row.tiv_2015} is ${shared ? 'shared' : 'not shared'}; location (${key}) is ${unique ? 'unique' : 'not unique'}.` })
     if (shared && unique) {
       total += row.tiv_2016
       statuses[index] = 'include'
-      push({ phase: 'include', index, activeLine: 3, message: `Include PID ${row.pid}: add ${row.tiv_2016}, total ${total}.` })
+      push({ phase: 'include', index, activeLine: 3, why: 'Both tests pass, so this row is one of the investments and its tiv_2016 is added to the total.', message: `Include PID ${row.pid}: add ${row.tiv_2016}, total ${total}.` })
     } else {
       statuses[index] = 'exclude'
-      push({ phase: 'exclude', index, activeLine: 3, message: `Exclude PID ${row.pid}; total stays ${total}.` })
+      push({ phase: 'exclude', index, activeLine: 3, why: 'At least one test fails, so this row adds nothing and the total is unchanged.', message: `Exclude PID ${row.pid}; total stays ${total}.` })
     }
   })
 
-  push({ phase: 'done', index: -1, activeLine: 1, message: `Done. SUM(tiv_2016) = ${total}.` })
+  push({ phase: 'done', index: -1, activeLine: 1, why: 'The scan has reached the last row, so the loop stops here. The running total is the SUM of tiv_2016.', message: `Done. SUM(tiv_2016) = ${total}.` })
   return { input: rows, result: total, frames }
 }
 
