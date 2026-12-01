@@ -54,29 +54,43 @@ export function buildTrace({ k, w, profits, capital }) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Sorted ${n} project(s) by capital.` })
+  push({ phase: 'init', activeLine: 2,
+    why: `We sort the ${n} projects by the capital they need, so the affordable ones always sit at the front of the list. We start with capital ${w} and may pick up to ${k} projects.`,
+    message: `Sorted ${n} project(s) by capital.` })
 
   for (let round = 1; round <= k; round++) {
-    push({ phase: 'round', activeLine: 4, round, message: `Round ${round} with capital ${capitalNow}.` })
+    push({ phase: 'round', activeLine: 4, round,
+      why: `Round ${round} starts with capital ${capitalNow}. The next pick must fit this capital, because capital is the only thing that unlocks projects.`,
+      message: `Round ${round} with capital ${capitalNow}.` })
     while (next < n && projects[next].capital <= capitalNow) {
       const project = projects[next]
       next += 1
       pool.push(project.profit)
       pool.sort((a, b) => b - a)
       push({ phase: 'admit', activeLine: 6, round, admittedProfit: project.profit,
+        why: `The next project needs capital ${project.capital}. We compare that with our capital ${capitalNow}. It fits, so its profit ${project.profit} joins the pool.`,
+        compare: { left: { label: 'Project capital', value: project.capital }, right: { label: 'Current capital', value: capitalNow }, op: '<=', verdict: 'Affordable, so admit it.' },
         message: `Project (capital ${project.capital}, profit ${project.profit}) fits capital ${capitalNow}, so admit it.` })
     }
     if (pool.length === 0) {
-      push({ phase: 'no_project', activeLine: 7, round, message: `Round ${round}: no project is affordable, so stop.` })
+      push({ phase: 'no_project', activeLine: 7, round,
+        why: `The loop stops here because no project is affordable with capital ${capitalNow} and the pool is empty. No later round can add capital, so the search breaks out.`,
+        message: `Round ${round}: no project is affordable, so stop.` })
       break
     }
     const best = pool.shift()
-    push({ phase: 'pick', activeLine: 8, round, picked: best, message: `Round ${round}: pick the largest profit ${best}.` })
+    push({ phase: 'pick', activeLine: 8, round, picked: best,
+      why: `The pool holds ${pool.length + 1} affordable profit(s). We take the largest, ${best}, because capital only grows and this is the best choice available now.`,
+      message: `Round ${round}: pick the largest profit ${best}.` })
     capitalNow += best
-    push({ phase: 'grow', activeLine: 9, round, picked: best, message: `Capital grows to ${capitalNow}.` })
+    push({ phase: 'grow', activeLine: 9, round, picked: best,
+      why: `Adding ${best} raises the capital to ${capitalNow}. Projects that needed more capital may now become affordable in the next round.`,
+      message: `Capital grows to ${capitalNow}.` })
   }
 
-  push({ phase: 'done', activeLine: 10, round: k, w: capitalNow, message: `Done. Final capital is ${capitalNow}.` })
+  push({ phase: 'done', activeLine: 10, round: k, w: capitalNow,
+    why: `The loop ends here, either because all ${k} rounds ran or because no project was affordable. The final capital after the picks is ${capitalNow}.`,
+    message: `Done. Final capital is ${capitalNow}.` })
   return { input: { k, w, profits, capital }, result: capitalNow, frames }
 }
 
