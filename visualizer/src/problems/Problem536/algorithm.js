@@ -57,12 +57,12 @@ export function buildTrace(s) {
   })
 
   if (s === '') {
-    snapshot({ phase: 'init', i: 0, token: '', focus: null, activeLine: 2, message: 'Empty string: the answer is the empty tree.' })
-    snapshot({ phase: 'done', i: 0, token: '', focus: null, activeLine: 15, message: 'Done: no nodes were created.' })
+    snapshot({ phase: 'init', i: 0, token: '', focus: null, activeLine: 2, why: 'The input is empty, so there is no node to read and no loop to run.', message: 'Empty string: the answer is the empty tree.' })
+    snapshot({ phase: 'done', i: 0, token: '', focus: null, activeLine: 15, why: 'The loop stops here at once because there is nothing to scan, so the empty tree is returned.', message: 'Done: no nodes were created.' })
     return { input: s, result: null, frames }
   }
 
-  snapshot({ phase: 'init', i: 0, token: '', focus: null, activeLine: 3, message: `Start on "${s}" with an empty stack and no root.` })
+  snapshot({ phase: 'init', i: 0, token: '', focus: null, activeLine: 3, why: 'We read the string left to right and repeat one token at a time: "(" opens a child group, ")" closes one, and a number makes a node. The loop stops after the last character.', message: `Start on "${s}" with an empty stack and no root.` })
 
   let i = 0
   while (i < s.length) {
@@ -70,17 +70,17 @@ export function buildTrace(s) {
       const owner = stack.at(-1)
       groups[owner] += 1
       pending = true
-      snapshot({ phase: 'open', i, token: '(', focus: owner, activeLine: 7,
+      snapshot({ phase: 'open', i, token: '(', focus: owner, activeLine: 7, why: `A "(" means the next child group of node ${nodes[owner].value} starts now. That is group ${groups[owner]}: group 1 is the left child and group 2 is the right child.`,
         message: `"(" opens child group ${groups[owner]} of node ${nodes[owner].value}.` })
       i += 1
     } else if (s[i] === ')') {
       if (pending) {
         pending = false
-        snapshot({ phase: 'pop', i, token: ')', focus: stack.at(-1), activeLine: 9,
+        snapshot({ phase: 'pop', i, token: ')', focus: stack.at(-1), activeLine: 9, why: 'This ")" comes right after "(", so the group is empty. That child stays absent and the node on top keeps the stack.',
           message: '")" right after "(" closes an empty group, so that child stays absent.' })
       } else {
         const closed = stack.pop()
-        snapshot({ phase: 'pop', i, token: ')', focus: closed, activeLine: 9,
+        snapshot({ phase: 'pop', i, token: ')', focus: closed, activeLine: 9, why: `This ")" closes node ${nodes[closed].value}. Its groups are finished, so we backtrack: pop it and return control to its parent on the stack.`,
           message: `")" finishes node ${nodes[closed].value}, so pop it from the stack.` })
       }
       i += 1
@@ -92,25 +92,29 @@ export function buildTrace(s) {
       nodes.push({ id, value, left: null, right: null })
       groups.push(0)
       let where
+      let compare = null
       if (stack.length === 0) {
         rootId = id
         where = 'it becomes the root'
       } else {
         const parent = stack.at(-1)
         const side = groups[parent] === 1 ? 'left' : 'right'
+        compare = { left: { label: `Groups opened on ${nodes[parent].value}`, value: groups[parent] }, right: { label: 'Left group', value: 1 }, op: groups[parent] === 1 ? '=' : '>', verdict: groups[parent] === 1 ? 'It is the first group, so this is the left child.' : 'It is a later group, so this is the right child.' }
         nodes[parent][side] = id
         where = `attach it as the ${side} child of ${nodes[parent].value}`
       }
       stack.push(id)
       pending = false
       i += match[0].length
-      snapshot({ phase: 'number', i: start, token: match[0], focus: id, activeLine: 14,
+      snapshot({ phase: 'number', i: start, token: match[0], focus: id, activeLine: 14, compare,
+        why: `The token ${value} is a whole node. Attach it where the open group points, then push it so its own groups can be read next.`,
         message: `Read ${value}: ${where}, then push it.` })
     }
   }
 
   const toNested = id => (id === null ? null : { val: nodes[id].value, left: toNested(nodes[id].left), right: toNested(nodes[id].right) })
   snapshot({ phase: 'done', i: s.length, token: '', focus: null, activeLine: 15,
+    why: `The loop stops here because every character has been read and the stack is unwound. The root is ${rootId === null ? 'none' : nodes[rootId].value}.`,
     message: `Done. The root is ${rootId === null ? 'none' : nodes[rootId].value}.` })
   return { input: s, result: toNested(rootId), frames }
 }
