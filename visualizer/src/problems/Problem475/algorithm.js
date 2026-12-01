@@ -41,18 +41,28 @@ export function buildTrace({ houses, heaters }) {
     houses: [...sortedHouses], heaters: [...sortedHeaters], radius, h, house: null, hi: null, dist: null, activeLine: 2, ...fields,
   })
 
-  push({ phase: 'sorted', message: `Sorted houses: ${sortedHouses.join(', ')}. Sorted heaters: ${sortedHeaters.join(', ')}.` })
+  push({ phase: 'sorted', why: 'We walk the houses from left to right and repeat for each house. The idea: the nearest heater to a house only moves right as houses move right, so one pointer is enough. The answer is the largest nearest distance.', compare: null, message: `Sorted houses: ${sortedHouses.join(', ')}. Sorted heaters: ${sortedHeaters.join(', ')}.` })
   sortedHouses.forEach((house, hi) => {
-    push({ phase: 'house', house, hi, activeLine: 4, message: `House ${house}: nearest heater so far is ${sortedHeaters[h]}.` })
+    push({ phase: 'house', house, hi, activeLine: 4,
+      why: `House ${house} is next. The pointer starts at heater ${sortedHeaters[h]}, the nearest one seen so far, and may move right only.`,
+      compare: null, message: `House ${house}: nearest heater so far is ${sortedHeaters[h]}.` })
     while (h + 1 < sortedHeaters.length && Math.abs(sortedHeaters[h + 1] - house) <= Math.abs(sortedHeaters[h] - house)) {
       h++
-      push({ phase: 'advance', house, hi, activeLine: 6, message: `Heater ${sortedHeaters[h]} is no farther from ${house} than ${sortedHeaters[h - 1]}, so move to it.` })
+      push({ phase: 'advance', house, hi, activeLine: 6,
+        why: `The next heater ${sortedHeaters[h]} is at distance ${Math.abs(sortedHeaters[h] - house)} from house ${house}, which is no farther than the current one at distance ${Math.abs(sortedHeaters[h - 1] - house)}. So the pointer moves to it.`,
+        compare: { left: { label: 'Next heater distance', value: Math.abs(sortedHeaters[h] - house) }, right: { label: 'Current distance', value: Math.abs(sortedHeaters[h - 1] - house) }, op: '<=', verdict: 'Not farther, so the pointer advances.' },
+        message: `Heater ${sortedHeaters[h]} is no farther from ${house} than ${sortedHeaters[h - 1]}, so move to it.` })
     }
     const dist = Math.abs(sortedHeaters[h] - house)
     radius = Math.max(radius, dist)
-    push({ phase: 'measure', house, hi, dist, activeLine: 7, message: `House ${house} to heater ${sortedHeaters[h]}: distance ${dist}. Radius is now ${radius}.` })
+    push({ phase: 'measure', house, hi, dist, activeLine: 7,
+      why: `The pointer stops here because the next heater, if any, is farther from house ${house}. The nearest is heater ${sortedHeaters[h]} at distance ${dist}, so the radius must be at least ${dist}.`,
+      compare: { left: { label: 'Distance', value: dist }, right: { label: 'Radius', value: radius }, op: dist === radius ? '=' : '<', verdict: dist === radius ? 'This house sets the radius.' : 'Within the radius already.' },
+      message: `House ${house} to heater ${sortedHeaters[h]}: distance ${dist}. Radius is now ${radius}.` })
   })
-  push({ phase: 'done', activeLine: 8, message: `Done: the minimum radius is ${radius}.` })
+  push({ phase: 'done', activeLine: 8,
+    why: `The loop stops here because every house has been measured. The largest nearest distance is ${radius}, so that is the smallest shared radius.`,
+    compare: null, message: `Done: the minimum radius is ${radius}.` })
   return { input: { houses, heaters }, result: radius, frames }
 }
 
