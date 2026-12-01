@@ -18,7 +18,7 @@ export function buildTrace({ words, queries }) {
       buckets.get(key).add(word)
     }
   }
-  const frames = [{ phase: 'build', query: null, pattern: null, bucket: [], matched: null, results: [], activeLine: L('const buckets = new Map()'), pythonLine: P('buckets = {}'), message: `Indexed ${buckets.size} wildcard pattern(s) from ${words.length} word(s).` }]
+  const frames = [{ phase: 'build', query: null, pattern: null, bucket: [], matched: null, results: [], activeLine: L('const buckets = new Map()'), pythonLine: P('buckets = {}'), why: `We do this step for every word and every letter position. Each word is stored under its wildcard key, giving ${buckets.size} distinct pattern(s) from ${words.length} word(s), so a query needs one lookup per position.`, message: `Indexed ${buckets.size} wildcard pattern(s) from ${words.length} word(s).` }]
   const results = []
   for (const query of queries) {
     let matched = false
@@ -26,13 +26,13 @@ export function buildTrace({ words, queries }) {
       const pattern = query.slice(0, i) + '*' + query.slice(i + 1)
       const bucket = [...(buckets.get(pattern) ?? [])]
       const hit = bucket.some(w => w !== query)
-      frames.push({ phase: 'probe', query, pattern, bucket, matched: hit, results: [...results], activeLine: L('const pattern = '), pythonLine: P('pattern = '), message: `${query} with position ${i} wildcarded: ${bucket.length ? bucket.join(', ') : 'no stored word'}${hit ? ' has a different word, so match.' : ''}` })
+      frames.push({ phase: 'probe', query, pattern, bucket, matched: hit, results: [...results], activeLine: L('const pattern = '), pythonLine: P('pattern = '), why: `Position ${i} of "${query}" is wildcarded to "${pattern}". ${bucket.length ? `Stored under this key: ${bucket.join(', ')}.` : 'No stored word shares this key.'} ${hit ? 'A different stored word exists, so exactly one letter can change.' : 'None of them differs from the query, so this position gives no answer.'}`, compare: { left: { label: 'Different words under key', value: bucket.filter(w => w !== query).length }, right: { label: 'Needed', value: 1 }, op: hit ? '>=' : '<', verdict: hit ? 'Enough, so this query matches.' : 'Not enough, so try the next position.' }, message: `${query} with position ${i} wildcarded: ${bucket.length ? bucket.join(', ') : 'no stored word'}${hit ? ' has a different word, so match.' : ''}` })
       matched = hit
     }
     results.push(matched)
-    frames.push({ phase: 'answer', query, pattern: null, bucket: [], matched, results: [...results], activeLine: L('results.push('), pythonLine: P('results.append('), message: `${query}: ${matched ? 'true' : 'false'}.` })
+    frames.push({ phase: 'answer', query, pattern: null, bucket: [], matched, results: [...results], activeLine: L('results.push('), pythonLine: P('results.append('), why: matched ? `The loop stops early: a wildcard position already found a different stored word, so "${query}" is one letter away. Answer: true.` : `Every position of "${query}" was tried and none found a different stored word. Answer: false.`, message: `${query}: ${matched ? 'true' : 'false'}.` })
   }
-  frames.push({ phase: 'done', query: null, pattern: null, bucket: [], matched: null, results: [...results], result: results, activeLine: L('return results'), pythonLine: P('return results'), message: 'Every query has an answer.' })
+  frames.push({ phase: 'done', query: null, pattern: null, bucket: [], matched: null, results: [...results], result: results, activeLine: L('return results'), pythonLine: P('return results'), why: `The loop stops here because every query has been answered. The results hold ${results.length} boolean(s) in query order.`, message: 'Every query has an answer.' })
   return { input: { words, queries }, result: results, frames }
 }
 

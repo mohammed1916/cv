@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/implement-magic-dictionary/',
   complexity: 'Building costs O(total letters) for the words; each query costs O(length²) in the worst case using set membership per pattern.',
   question: "Decide whether a word can be changed into a dictionary word by changing exactly one letter.",
+  intuition: 'We index words by wildcard keys, then look up each query one position at a time until every query has an answer.',
   approaches: [
     { name: "Wildcard buckets", intuition: "Store each word with each position replaced by a wildcard, then look up the query's wildcard forms.", time: "O(L)", space: "O(total chars)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function MagicDictionary() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <RecordStateTable label={step.query ? `Query ${step.query}: wildcard pattern` : 'Query'} columns={['pattern', 'stored words', 'result']}
       rows={step.pattern ? [{ pattern: step.pattern, 'stored words': step.bucket.join(', ') || 'none', result: step.matched ? 'match' : 'no match' }] : []} />
     <RecordStateTable label="Answers so far" columns={['query', 'answer']}
