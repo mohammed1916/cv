@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -9,6 +9,7 @@ const definition = {
   url: 'https://leetcode.com/problems/longest-turbulent-subarray/',
   complexity: 'O(n) time: one pass with a window that only moves forward. O(1) extra space.',
   question: "Find the longest subarray in which the comparisons between neighbours alternate between rising and falling.",
+  intuition: 'We extend the window one value at a time while the comparisons alternate, and repeat until the last value is checked.',
   approaches: [
     { name: "Sliding window on comparisons", intuition: "Extend the window while each comparison flips direction; restart it at the previous element when the pattern breaks.", time: "O(n)", space: "O(1)" },
   ],
@@ -26,7 +27,7 @@ const definition = {
 const SIGN = { 1: 'up', [-1]: 'down', 0: 'flat' }
 
 export default function Problem978() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const arr = run.input.arr
     const inWindow = index => step.l !== null && index >= step.l && index <= step.r
     return <section aria-label="Values with the turbulent window" style={{ display: 'grid', gap: 8 }}>

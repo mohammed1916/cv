@@ -76,8 +76,18 @@ export function buildTrace({ arr }) {
     }
     best = Math.max(best, r - l + 1)
     const lines = { equal: ['l = r; // equal', 'l = r  #'], repeat: ['l = r - 1;', 'l = r - 1  #'], flip: ['the direction flipped', 'the direction flipped'] }[branch]
-    frames.push({ phase: 'scan', activeLine: L(lines[0]), pythonLine: PY(lines[1]), l, r, sign, best, message })
+    const why = branch === 'equal'
+      ? `We repeat this step for each neighbour pair. ${arr[r - 1]} and ${arr[r]} are equal, so neither move counts as a zigzag. The window restarts at position ${r}, which now has length 1.`
+      : branch === 'repeat'
+        ? `${arr[r - 1]} then ${arr[r]} moves the same way as the previous step, so the zigzag is broken. The window restarts at position ${r - 1} and includes ${arr[r]} as its new end, length ${r - l + 1}.`
+        : `${arr[r - 1]} then ${arr[r]} ${sign > 0 ? 'rises' : 'falls'}, the opposite of the last step, so the zigzag continues. The window now runs from ${l} to ${r}, length ${r - l + 1}.`
+    frames.push({ phase: 'scan', activeLine: L(lines[0]), pythonLine: PY(lines[1]), l, r, sign, best, why,
+      compare: { left: { label: `arr[${r}]`, value: arr[r] }, right: { label: `arr[${r - 1}]`, value: arr[r - 1] }, op: sign > 0 ? '>' : sign < 0 ? '<' : '=',
+        verdict: branch === 'equal' ? 'Equal, so the window restarts.' : branch === 'repeat' ? 'Same direction as before, so the window restarts.' : 'Direction flipped, so the window keeps growing.' },
+      message })
   }
-  frames.push({ phase: 'done', activeLine: L('return best'), pythonLine: PY('return best'), l: null, r: null, sign: 0, best, message: `The longest turbulent subarray has length ${best}.` })
+  frames.push({ phase: 'done', activeLine: L('return best'), pythonLine: PY('return best'), l: null, r: null, sign: 0, best,
+    why: `The loop stops here because r has reached the last index, so every neighbour pair has been checked. The longest window found has length ${best}.`,
+    message: `The longest turbulent subarray has length ${best}.` })
   return { input: { arr }, result: best, frames }
 }
