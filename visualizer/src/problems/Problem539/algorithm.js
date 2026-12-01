@@ -50,35 +50,57 @@ export function buildTrace(times) {
     ...fields,
   })
   const finite = value => (Number.isFinite(value) ? value : null)
+  // Shown in the comparison strip in place of Infinity, which has no readable number.
+  const readable = value => (Number.isFinite(value) ? value : 'none yet')
 
-  snap({ phase: 'init', activeLine: 1, message: `Start with ${times.length} time points.` })
+  snap({ phase: 'init', activeLine: 1,
+    why: `We do this step and repeat it until every neighbouring gap has been compared, then check the wrap-around gap. We were given ${times.length} clock times, so first we turn each one into a number of minutes.`,
+    message: `Start with ${times.length} time points.` })
 
   const minutes = times.map(time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3)))
-  snap({ phase: 'convert', activeLine: 2, minutes: [...minutes], message: `Minutes after midnight: ${minutes.join(', ')}.` })
+  snap({ phase: 'convert', activeLine: 2, minutes: [...minutes],
+    why: `Each "HH:MM" becomes HH × 60 + MM, so the clock becomes a plain number we can subtract. "${times[0]}" becomes ${minutes[0]}, and the other times follow the same rule.`,
+    message: `Minutes after midnight: ${minutes.join(', ')}.` })
 
   minutes.sort((a, b) => a - b)
-  snap({ phase: 'sort', activeLine: 3, minutes: [...minutes], sorted: true, message: `Sorted minutes: ${minutes.join(', ')}.` })
+  snap({ phase: 'sort', activeLine: 3, minutes: [...minutes], sorted: true,
+    why: `Sorting puts the times in clock order, so the closest pair is always next to each other. The earliest is ${minutes[0]} and the latest is ${minutes[minutes.length - 1]}.`,
+    message: `Sorted minutes: ${minutes.join(', ')}.` })
 
   let best = Infinity
-  snap({ phase: 'init', activeLine: 4, minutes: [...minutes], sorted: true, best: null, message: 'best starts at infinity, so the first gap always improves it.' })
+  snap({ phase: 'init', activeLine: 4, minutes: [...minutes], sorted: true, best: null,
+    why: 'best starts at infinity, so the first neighbouring gap always becomes the best. No gap has been measured yet.',
+    message: 'best starts at infinity, so the first gap always improves it.' })
 
   for (let i = 0; i < minutes.length - 1; i++) {
     snap({ phase: 'compare', activeLine: 5, minutes: [...minutes], sorted: true, i, best: finite(best),
+      why: `Loop step i = ${i}: the next neighbouring pair is ${minutes[i]} and ${minutes[i + 1]}. The loop repeats for each pair until the last one has been checked.`,
       message: `Compare neighbours ${minutes[i]} and ${minutes[i + 1]}.` })
     const diff = minutes[i + 1] - minutes[i]
+    const prevBest = best
     best = Math.min(best, diff)
     snap({ phase: 'compare', activeLine: 6, minutes: [...minutes], sorted: true, i, diff, best: finite(best),
+      why: `The gap is ${minutes[i + 1]} − ${minutes[i]} = ${diff} minutes. It replaces the best only if it is smaller than ${readable(prevBest)}.`,
+      compare: { left: { label: 'Gap', value: diff }, right: { label: 'Best before', value: readable(prevBest) }, op: diff < prevBest ? '<' : '>=', verdict: diff < prevBest ? 'Smaller, so it becomes the best.' : 'Not smaller, so the best stays.' },
       message: `Gap ${minutes[i + 1]} − ${minutes[i]} = ${diff}, so best is ${best}.` })
   }
+
+  snap({ phase: 'compare', activeLine: 5, minutes: [...minutes], sorted: true, best: finite(best),
+    why: `The loop stops here because all ${minutes.length - 1} neighbouring pairs have been compared. The smallest neighbour gap is ${best}, and only the wrap-around gap is left to check.`,
+    message: `All ${minutes.length - 1} neighbouring pairs are compared.` })
 
   const first = minutes[0]
   const last = minutes[minutes.length - 1]
   const wrap = DAY - last + first
+  const beforeWrap = best
   best = Math.min(best, wrap)
   snap({ phase: 'wrap', activeLine: 7, minutes: [...minutes], sorted: true, wrap, best: finite(best),
+    why: `The clock is circular, so the gap from ${last} through midnight to ${first} is 1440 − ${last} + ${first} = ${wrap} minutes. It must beat the best of ${readable(beforeWrap)}.`,
+    compare: { left: { label: 'Wrap gap', value: wrap }, right: { label: 'Best before', value: readable(beforeWrap) }, op: wrap < beforeWrap ? '<' : '>=', verdict: wrap < beforeWrap ? 'Smaller, so the wrap gap becomes the best.' : 'Not smaller, so the best stays.' },
     message: `Wrap-around: ${DAY} − ${last} + ${first} = ${wrap}, so best is ${best}.` })
 
   snap({ phase: 'done', activeLine: 8, minutes: [...minutes], sorted: true, wrap, best: finite(best), result: best,
+    why: `The loop stops here because both the neighbouring gaps and the wrap-around gap have been checked. The smallest gap is ${best} minutes.`,
     message: `Done. The minimum difference is ${best} minutes.` })
   return { input: times, result: best, frames }
 }
