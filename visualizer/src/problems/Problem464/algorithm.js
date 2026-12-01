@@ -57,18 +57,18 @@ export function buildTrace({ maxChoosable: m, desiredTotal }) {
     })
   }
 
-  push({ phase: 'start', activeLine: 1, message: `Numbers 1 to ${m}, target ${desiredTotal}. Can the first player force a win?` })
+  push({ phase: 'start', activeLine: 1, why: `We do this step and repeat it, trying each unused number, until a choice wins or every choice is ruled out. Here the numbers are 1 to ${m} and the target is ${desiredTotal}.`, message: `Numbers 1 to ${m}, target ${desiredTotal}. Can the first player force a win?` })
 
   if (desiredTotal <= 0) {
-    push({ phase: 'quick', activeLine: 2, outcome: true, message: 'The target is already met, so the first player wins.' })
-    push({ phase: 'done', activeLine: 2, outcome: true, message: 'Return true.' })
+    push({ phase: 'quick', activeLine: 2, outcome: true, why: `The check stops here because the target ${desiredTotal} is already met with zero moves, so the first player wins.`, message: 'The target is already met, so the first player wins.' })
+    push({ phase: 'done', activeLine: 2, outcome: true, why: 'The check stops here: the target is already met, so the answer is true.', message: 'Return true.' })
     return { input: { maxChoosable: m, desiredTotal }, result: true, frames }
   }
 
   const maxSum = (m * (m + 1)) / 2
   if (maxSum < desiredTotal) {
-    push({ phase: 'impossible', activeLine: 3, outcome: false, message: `All numbers add to ${maxSum}, below ${desiredTotal}. Nobody can reach the target.` })
-    push({ phase: 'done', activeLine: 3, outcome: false, message: 'Return false.' })
+    push({ phase: 'impossible', activeLine: 3, outcome: false, why: `Every number added together gives ${maxSum}, which is below the target ${desiredTotal}. No play can reach it, so the check stops here.`, compare: { left: { label: 'Sum of all numbers', value: maxSum }, right: { label: 'Target', value: desiredTotal }, op: '<', verdict: 'The target cannot be reached.' }, message: `All numbers add to ${maxSum}, below ${desiredTotal}. Nobody can reach the target.` })
+    push({ phase: 'done', activeLine: 3, outcome: false, why: 'The check stops here: the target is out of reach, so the answer is false.', message: 'Return false.' })
     return { input: { maxChoosable: m, desiredTotal }, result: false, frames }
   }
 
@@ -76,25 +76,25 @@ export function buildTrace({ maxChoosable: m, desiredTotal }) {
     throw new Error(`Visual limit: the step-by-step search trace covers up to ${VISUAL_LIMIT_NUMBERS} numbers. The Python solution has no such limit.`)
   }
 
-  push({ phase: 'init_memo', activeLine: 4, message: 'Start an empty memo keyed by the set of used numbers.' })
+  push({ phase: 'init_memo', activeLine: 4, why: 'The memo starts empty. Each set of used numbers is solved once and its answer is stored for reuse.', message: 'Start an empty memo keyed by the set of used numbers.' })
 
   function canWin(used, total) {
     if (memo.has(used)) {
       const stored = memo.get(used)
-      push({ phase: 'memo_hit', activeLine: 6, usedMask: used, total, outcome: stored, message: `Used set ${listOf(used, m).join(', ') || 'empty'} is in the memo: ${stored ? 'win' : 'loss'}.` })
+      push({ phase: 'memo_hit', activeLine: 6, usedMask: used, total, outcome: stored, why: `This used set was solved before, so the stored answer is reused: ${stored ? 'win' : 'loss'}. The search does not repeat here.`, message: `Used set ${listOf(used, m).join(', ') || 'empty'} is in the memo: ${stored ? 'win' : 'loss'}.` })
       return stored
     }
-    push({ phase: 'enter', activeLine: 5, usedMask: used, total, message: `Player to move, used ${listOf(used, m).join(', ') || 'nothing'}, total ${total}.` })
+    push({ phase: 'enter', activeLine: 5, usedMask: used, total, why: `The player to move faces used set ${listOf(used, m).join(', ') || 'empty'} with total ${total}. Their goal is a number that wins from here.`, message: `Player to move, used ${listOf(used, m).join(', ') || 'nothing'}, total ${total}.` })
 
     for (let n = 1; n <= m; n += 1) {
       const bit = 1 << (n - 1)
       if (used & bit) continue
-      push({ phase: 'try', activeLine: 8, usedMask: used, total, candidate: n, message: `Try ${n}: total would become ${total + n}.` })
+      push({ phase: 'try', activeLine: 8, usedMask: used, total, candidate: n, why: `Try ${n}: the total would become ${total + n}. We compare that with the target ${desiredTotal} to see whether it wins at once.`, compare: { left: { label: 'Total after taking ' + n, value: total + n }, right: { label: 'Target', value: desiredTotal }, op: total + n >= desiredTotal ? '>=' : '<', verdict: total + n >= desiredTotal ? 'Reaches the target, so it wins now.' : 'Below the target, so the reply must be checked.' }, message: `Try ${n}: total would become ${total + n}.` })
 
       if (total + n >= desiredTotal) {
-        push({ phase: 'winning_move', activeLine: 9, usedMask: used, total, candidate: n, message: `${n} reaches ${total + n}, which is at least ${desiredTotal}.` })
+        push({ phase: 'winning_move', activeLine: 9, usedMask: used, total, candidate: n, why: `The loop stops here because ${n} reaches ${total + n}, which meets the target ${desiredTotal}. One winning number is enough, so the rest are skipped.`, message: `${n} reaches ${total + n}, which is at least ${desiredTotal}.` })
         memo.set(used, true)
-        push({ phase: 'store_win', activeLine: 10, usedMask: used, total, candidate: n, outcome: true, message: 'Store: the player to move wins from this set.' })
+        push({ phase: 'store_win', activeLine: 10, usedMask: used, total, candidate: n, outcome: true, why: 'The loop stops here: a winning number was found, so this used set is stored as a win.', message: 'Store: the player to move wins from this set.' })
         return true
       }
 
@@ -102,21 +102,21 @@ export function buildTrace({ maxChoosable: m, desiredTotal }) {
       const opponentWins = canWin(used | bit, total + n)
       depth -= 1
       if (!opponentWins) {
-        push({ phase: 'losing_reply', activeLine: 9, usedMask: used, total, candidate: n, message: `After ${n} the opponent loses, so ${n} is a winning move.` })
+        push({ phase: 'losing_reply', activeLine: 9, usedMask: used, total, candidate: n, why: `The loop stops here: the recursive check says the opponent has no winning reply after ${n}. So ${n} wins, and the other numbers are not needed.`, message: `After ${n} the opponent loses, so ${n} is a winning move.` })
         memo.set(used, true)
-        push({ phase: 'store_win', activeLine: 10, usedMask: used, total, candidate: n, outcome: true, message: 'Store: the player to move wins from this set.' })
+        push({ phase: 'store_win', activeLine: 10, usedMask: used, total, candidate: n, outcome: true, why: 'The loop stops here: a winning number was found, so this used set is stored as a win.', message: 'Store: the player to move wins from this set.' })
         return true
       }
-      push({ phase: 'reject', activeLine: 9, usedMask: used, total, candidate: n, message: `After ${n} the opponent wins, so try another number.` })
+      push({ phase: 'reject', activeLine: 9, usedMask: used, total, candidate: n, why: `After ${n} the opponent has a winning reply, so ${n} does not help. The loop continues with the next unused number.`, message: `After ${n} the opponent wins, so try another number.` })
     }
 
     memo.set(used, false)
-    push({ phase: 'store_lose', activeLine: 11, usedMask: used, total, outcome: false, message: 'No number wins from this set: store a loss.' })
+    push({ phase: 'store_lose', activeLine: 11, usedMask: used, total, outcome: false, why: 'The loop stops here because every unused number has been tried and each one lets the opponent win. This set is stored as a loss.', message: 'No number wins from this set: store a loss.' })
     return false
   }
 
   const result = canWin(0, 0)
-  push({ phase: 'done', activeLine: 12, usedMask: 0, total: 0, outcome: result, message: `Return ${result}: the first player ${result ? 'can' : 'cannot'} force a win.` })
+  push({ phase: 'done', activeLine: 12, usedMask: 0, total: 0, outcome: result, why: `The search for the empty set has finished, so the first player ${result ? 'can' : 'cannot'} force a win.`, message: `Return ${result}: the first player ${result ? 'can' : 'cannot'} force a win.` })
   return { input: { maxChoosable: m, desiredTotal }, result, frames }
 }
 
