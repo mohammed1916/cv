@@ -44,6 +44,8 @@ export function buildTrace({ base, digits }) {
     phase,
     activeLine,
     message,
+    why: '',
+    compare: null,
     base: current,
     result,
     processed: [...processed],
@@ -53,29 +55,56 @@ export function buildTrace({ base, digits }) {
     ...extra,
   })
 
-  snap('init', 2, `MOD = ${MOD}. Exponent digits are processed from the right.`)
-  snap('init', 3, `base = a mod ${MOD} = ${current}.`)
-  snap('init', 4, 'result = 1.')
+  snap('init', 2, `MOD = ${MOD}. Exponent digits are processed from the right.`, {
+    why: `We do this step and repeat it for each exponent digit, from the right, until every digit has been used. First we fix the modulus MOD = ${MOD}, which keeps every number small.`,
+  })
+  snap('init', 3, `base = a mod ${MOD} = ${current}.`, {
+    why: `Reduce the base first: a mod ${MOD} = ${current}. Reducing early does not change the final remainder, and it keeps the products small.`,
+  })
+  snap('init', 4, 'result = 1.', {
+    why: 'result starts at 1, the empty product. Each digit will multiply its contribution into it.',
+  })
 
   for (let i = digits.length - 1; i >= 0; i--) {
     const digit = digits[i]
-    snap('digit', 5, `Take digit b[${i}] = ${digit}.`, { index: i, digit })
+    snap('digit', 5, `Take digit b[${i}] = ${digit}.`, {
+      index: i,
+      digit,
+      why: `Take b[${i}] = ${digit}, the rightmost digit not yet used. Digits are read from the right so that each one is paired with the right power of 10.`,
+    })
 
     let power = 1
     for (let step = 0; step < digit; step++) power = (power * current) % MOD
-    snap('power', 6, `power = base^${digit} mod ${MOD} = ${power}.`, { index: i, digit, power })
+    snap('power', 6, `power = base^${digit} mod ${MOD} = ${power}.`, {
+      index: i,
+      digit,
+      power,
+      why: `This digit contributes base^${digit} mod ${MOD} = ${power}. The base here is already raised to 10^${digits.length - 1 - i} from the earlier shifts, so this is the factor for this decimal place.`,
+    })
 
     result = (result * power) % MOD
     processed.push(digit)
-    snap('multiply', 7, `result = result × power mod ${MOD} = ${result}.`, { index: i, digit, power })
+    snap('multiply', 7, `result = result × power mod ${MOD} = ${result}.`, {
+      index: i,
+      digit,
+      power,
+      why: `Multiply this factor into the running product and reduce: result = result × ${power} mod ${MOD} = ${result}.`,
+    })
 
     let next = 1
     for (let step = 0; step < 10; step++) next = (next * current) % MOD
     current = next
-    snap('shift', 8, `base = base^10 mod ${MOD} = ${current}, the power for the next place to the left.`, { index: i, digit, power })
+    snap('shift', 8, `base = base^10 mod ${MOD} = ${current}, the power for the next place to the left.`, {
+      index: i,
+      digit,
+      power,
+      why: `Moving one decimal place left multiplies the exponent by 10, so the base is raised to the tenth power: base^10 mod ${MOD} = ${current}. This is the factor for the next digit.`,
+    })
   }
 
-  snap('done', 9, `Return ${result}.`)
+  snap('done', 9, `Return ${result}.`, {
+    why: `The loop stops here because every exponent digit has been processed. The accumulated product, reduced modulo ${MOD}, is ${result}.`,
+  })
   return { input: { base, digits: [...digits] }, result, frames }
 }
 
