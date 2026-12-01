@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Object with n and edges (JSON)',
   url: 'https://leetcode.com/problems/sum-of-distances-in-tree/',
   complexity: 'O(n) time and space: two DFS passes over the n - 1 edges.',
+  intuition: 'We repeat the subtree merge up the tree and then the one-edge shift down it, until every node has its answer.',
   question: "For each node of a tree, return the sum of the distances from that node to all other nodes.",
   approaches: [
     { name: "Two DFS passes with rerooting", intuition: "One post-order pass computes subtree sizes and distance sums; a pre-order pass moves the answer from a parent to each child.", time: "O(n)", space: "O(n)" },
@@ -30,7 +31,7 @@ const definition = {
   ],
 }
 export default function SumOfDistancesInTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     if (step.u >= 0) roles[step.u] = 'focus'
     if (step.v >= 0) roles[step.v] = 'target'
