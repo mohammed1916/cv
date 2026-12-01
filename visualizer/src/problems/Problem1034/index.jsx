@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function ColoringBorder() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const inComp = new Set(step.members.map(([r, c]) => `${r},${c}`))
     const border = new Set(step.borders.map(([r, c]) => `${r},${c}`))
     const cur = step.cell ? `${step.cell[0]},${step.cell[1]}` : null

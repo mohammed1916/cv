@@ -20,13 +20,13 @@ export function buildTrace(input) {
   const original = grid[row][col]
   const inside = Array.from({ length: R }, () => new Array(C).fill(false))
   const members = []
-  const frames = [{ phase: 'start', pythonLine: 4, activeLine: L('set original to the value'), cell: null, members: [], borders: [], message: `The starting cell holds ${original}.` }]
+  const frames = [{ phase: 'start', pythonLine: 4, activeLine: L('set original to the value'), cell: null, members: [], borders: [], why: `We do this step and repeat it, taking one cell off the stack, until the stack is empty. Then we recolor the border cells. The start cell (${row}, ${col}) holds ${original}, and only neighbours with that value can join its component.`, compare: null, message: `The starting cell holds ${original}.` }]
   inside[row][col] = true
   const stack = [[row, col]]
   while (stack.length) {
     const [r, c] = stack.pop()
     members.push([r, c])
-    frames.push({ phase: 'flood', pythonLine: 8, activeLine: L('take a cell'), cell: [r, c], members: members.map(m => [...m]), borders: [], message: `Visit (${r}, ${c}) in the component.` })
+    frames.push({ phase: 'flood', pythonLine: 8, activeLine: L('take a cell'), cell: [r, c], members: members.map(m => [...m]), borders: [], why: `Take (${r}, ${c}) off the stack and add it to the component. Its value ${grid[r][c]} matches the start value ${original}, so its matching unmarked neighbours are pushed next.`, compare: { left: { label: 'Cell value', value: grid[r][c] }, right: { label: 'Start value', value: original }, op: '=', verdict: 'Equal, so the cell belongs to the component.' }, message: `Visit (${r}, ${c}) in the component.` })
     for (const [dr, dc] of DIRS) {
       const nr = r + dr
       const nc = c + dc
@@ -36,6 +36,7 @@ export function buildTrace(input) {
       }
     }
   }
+  frames.push({ phase: 'flood', pythonLine: 8, activeLine: L('take a cell'), cell: null, members: members.map(m => [...m]), borders: [], why: `The loop stops here because the stack is empty. Every cell reached from (${row}, ${col}) through value ${original} is now in the component: ${members.length} cells.`, compare: null, message: `Component found: ${members.length} cells.` })
   const out = grid.map(line => [...line])
   const borders = []
   for (const [r, c] of members) {
@@ -47,10 +48,10 @@ export function buildTrace(input) {
     if (onBorder) {
       out[r][c] = color
       borders.push([r, c])
-      frames.push({ phase: 'border', pythonLine: 19, activeLine: L('recolor the cell'), cell: [r, c], members: members.map(m => [...m]), borders: borders.map(b => [...b]), message: `(${r}, ${c}) touches the edge or another value, so it becomes ${color}.` })
+      frames.push({ phase: 'border', pythonLine: 19, activeLine: L('recolor the cell'), cell: [r, c], members: members.map(m => [...m]), borders: borders.map(b => [...b]), why: `(${r}, ${c}) is on the border because one of its neighbours is outside the grid or outside the component. It is recolored to ${color}.`, compare: null, message: `(${r}, ${c}) touches the edge or another value, so it becomes ${color}.` })
     }
   }
-  frames.push({ phase: 'done', pythonLine: 21, activeLine: L('return the grid'), cell: null, members: members.map(m => [...m]), borders: borders.map(b => [...b]), message: `${borders.length} border cells recolored.` })
+  frames.push({ phase: 'done', pythonLine: 21, activeLine: L('return the grid'), cell: null, members: members.map(m => [...m]), borders: borders.map(b => [...b]), why: `The loop stops here because every component cell has been checked. ${borders.length} border cells are recolored, and the grid is returned.`, compare: null, message: `${borders.length} border cells recolored.` })
   return { input, result: out, frames }
 }
 
