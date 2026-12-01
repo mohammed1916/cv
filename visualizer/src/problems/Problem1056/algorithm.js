@@ -58,22 +58,22 @@ export function buildTrace(n) {
   let processed = 0
   const state = (extra = {}) => ({ digits, flipped: flipped.slice(), processed, rotated, current: -1, verdict: null, ...extra })
   const add = (phase, line, py, message, extra) => frames.push({ phase, activeLine: L(line), pythonLine: P(py), message, ...state(extra) })
-  add('start', 'let rotated = 0', 'rotated = 0', `Read ${n} from its last digit. Rotation table: 0→0, 1→1, 6→9, 8→8, 9→6.`, {})
+  add('start', 'let rotated = 0', 'rotated = 0', `Read ${n} from its last digit. Rotation table: 0→0, 1→1, 6→9, 8→8, 9→6.`, { why: `Each digit of ${n} must rotate to a valid digit. The table says what each one becomes, and ${n} has ${digits.length} digit${digits.length === 1 ? '' : 's'} to check, starting from the right.` })
   while (rest > 0) {
     const position = digits.length - 1 - processed
     const digit = rest % 10
-    add('digit', 'const digit = rest % 10', 'digit = rest % 10', `Last digit of ${rest} is ${digit}.`, { current: position })
+    add('digit', 'const digit = rest % 10', 'digit = rest % 10', `Last digit of ${rest} is ${digit}.`, { current: position, why: `${digit} is the rightmost digit of ${rest}. After rotation it becomes the leftmost digit, so it is handled first.` })
     if (!(digit in FLIP)) {
-      add('reject', 'return false', 'return False', `${digit} cannot be rotated into a digit, so ${n} is not confusing.`, { current: position, verdict: false })
+      add('reject', 'return false', 'return False', `${digit} cannot be rotated into a digit, so ${n} is not confusing.`, { current: position, verdict: false, why: `Digit ${digit} has no 180-degree partner (only 0, 1, 6, 8 and 9 do), so no rotation of ${n} can be valid. The loop breaks early and returns false.` })
       return { input: n, result: false, frames }
     }
     flipped[position] = FLIP[digit]
     rotated = rotated * 10 + FLIP[digit]
     rest = Math.floor(rest / 10)
     processed += 1
-    add('rotate', 'rotated = rotated * 10', 'rotated = rotated * 10 + flip[digit]', `${digit} rotates to ${FLIP[digit]}; rotated so far is ${rotated}.`, { current: position })
+    add('rotate', 'rotated = rotated * 10', 'rotated = rotated * 10 + flip[digit]', `${digit} rotates to ${FLIP[digit]}; rotated so far is ${rotated}.`, { current: position, why: `Multiplying rotated by 10 shifts the digits built so far one place left, then ${FLIP[digit]} fills the ones place. Rotated is now ${rotated}.` })
   }
   const result = rotated !== n
-  add('compare', 'return rotated !== n', 'return rotated != n', `Rotated value ${rotated} ${result ? 'differs from' : 'equals'} ${n}.`, { verdict: result })
+  add('compare', 'return rotated !== n', 'return rotated != n', `Rotated value ${rotated} ${result ? 'differs from' : 'equals'} ${n}.`, { verdict: result, why: `The loop stops because rest reached 0 after all ${digits.length} digits. Only now can the rotated number ${rotated} be compared with ${n}.`, compare: { left: { label: 'Rotated value', value: rotated }, right: { label: 'Original', value: n }, op: '≠', verdict: result ? 'Different, so it is a confusing number.' : 'Equal, so it is not confusing.' } })
   return { input: n, result, frames }
 }

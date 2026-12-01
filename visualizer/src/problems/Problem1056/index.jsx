@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import DigitFlipView from './DigitFlipView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -19,6 +19,7 @@ const definition = {
   url: 'https://leetcode.com/problems/confusing-number/description/',
   complexity: 'O(d) time and O(1) extra space for d decimal digits. The visualization caps the input at 9 digits; the official numeric bound is not verified.',
   question: "Decide whether a number turns into a different valid number when every digit is rotated 180 degrees.",
+  intuition: 'We do this step and repeat it, reading one digit from the right and rotating it, until no digits are left; then we compare the rotated number with the original.',
   approaches: [
     { name: "Digit mapping and reverse compare", intuition: "Map each digit to its rotation, build the rotated number from the last digit backward, and compare with the original.", time: "O(d)", space: "O(1)" },
   ],
@@ -35,7 +36,7 @@ const definition = {
 
 export default function ConfusingNumber() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <DigitFlipView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Rotating turns the last digit into the first, so the rotated number is built from right to left.</p>}
