@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -7,6 +7,7 @@ const definition = {
   url: 'https://leetcode.com/problems/maximum-of-absolute-value-expression/',
   complexity: 'O(n) time for each of the four sign pairs, so O(n) overall, and O(1) extra space. The visualization caps each list at 10 entries.',
   question: "Maximise a sum of absolute differences over pairs of indices, using four sign combinations.",
+  intuition: "We do this step and repeat it until all four sign pairs have been checked and the largest spread is kept.",
   approaches: [
     { name: "Four sign patterns with min and max", intuition: "Expand the absolute values into four linear forms; for each, track the maximum and minimum while scanning.", time: "O(n)", space: "O(1)" },
   ],
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function MaxAbsValueExpression() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { values, scanned, low, high, s1, s2, best } = step.snapshot
     const top = Math.max(1, ...values.map(v => Math.abs(v)))
     return <>
