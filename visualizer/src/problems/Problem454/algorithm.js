@@ -49,27 +49,29 @@ export function buildTrace(arrays) {
     ...fields,
   })
 
-  push({ phase: 'start', activeLine: 2, message: `Build pair sums from nums1 (${nums1.length} values) and nums2 (${nums2.length} values).` })
+  push({ phase: 'start', activeLine: 2, why: `We store every pair sum from nums1 and nums2, then repeat over each pair from nums3 and nums4 until all pairs are checked. A tuple sums to zero when the two halves cancel, so the table starts empty.`, message: `Build pair sums from nums1 (${nums1.length} values) and nums2 (${nums2.length} values).` })
 
   nums1.forEach((a, ia) => nums2.forEach((b, ib) => {
     const sum = a + b
     pairCount.set(sum, (pairCount.get(sum) ?? 0) + 1)
-    push({ phase: 'building_map', activeLine: 5, sum, ia, ib, message: `${a} + ${b} = ${sum}; the table now has ${pairCount.get(sum)} pair(s) with that sum.` })
+    push({ phase: 'building_map', activeLine: 5, sum, ia, ib, why: `${a} + ${b} = ${sum}. Adding one to the count for ${sum} means the table keeps how many pairs share that sum, so repeated sums are not lost.`, message: `${a} + ${b} = ${sum}; the table now has ${pairCount.get(sum)} pair(s) with that sum.` })
   }))
 
-  push({ phase: 'map_complete', activeLine: 6, message: `Table complete: ${pairCount.size} distinct sums. Now check pairs from nums3 and nums4.` })
+  push({ phase: 'map_complete', activeLine: 6, why: `The two nested loops over nums1 and nums2 stop here because every pair has been recorded. The table holds ${pairCount.size} distinct sum(s), each with its count.`, message: `Table complete: ${pairCount.size} distinct sums. Now check pairs from nums3 and nums4.` })
 
   nums3.forEach((c, ic) => nums4.forEach((d, id) => {
     const need = -(c + d)
     const matched = pairCount.get(need) ?? 0
-    push({ phase: 'checking', activeLine: 9, need, ic, id, matched, message: `${c} + ${d} = ${c + d}; look for sum ${need}: ${matched} pair(s).` })
+    push({ phase: 'checking', activeLine: 9, need, ic, id, matched, why: `${c} + ${d} = ${c + d}. A tuple sums to zero only if the first pair sums to ${need}, so the table is checked for ${need}.`,
+      compare: { left: { label: 'Pairs with sum', value: matched }, right: { label: 'Needed', value: 0 }, op: matched > 0 ? '>' : '=', verdict: matched > 0 ? 'Some pairs match, so they all count.' : 'No pair matches, so nothing is added.' },
+      message: `${c} + ${d} = ${c + d}; look for sum ${need}: ${matched} pair(s).` })
     if (matched > 0) {
       total += matched
-      push({ phase: 'found', activeLine: 9, need, ic, id, matched, message: `Found ${matched} pair(s). Total is now ${total}.` })
+      push({ phase: 'found', activeLine: 9, need, ic, id, matched, why: `The table holds ${matched} pair(s) with sum ${need}, and each one makes a zero-sum tuple with this pair. The total grows by ${matched} to ${total}.`, message: `Found ${matched} pair(s). Total is now ${total}.` })
     }
   }))
 
-  push({ phase: 'done', activeLine: 10, message: `Done: ${total} index tuples sum to zero.` })
+  push({ phase: 'done', activeLine: 10, why: `The loop stops here because every pair from nums3 and nums4 has been checked. The total of ${total} counts every index tuple whose four values sum to zero.`, message: `Done: ${total} index tuples sum to zero.` })
   return { input: arrays, result: total, frames }
 }
 
