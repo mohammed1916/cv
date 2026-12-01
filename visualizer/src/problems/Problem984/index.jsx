@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
+  intuition: 'We repeatedly add the letter with the most copies left, skipping it when it would make three in a row, until no letter can be added.',
   phases: [
     { id: 'start', label: 'Counts', description: 'Start with the given numbers of a, b and c.' },
     { id: 'add', label: 'Add a letter', description: 'Choose the most plentiful letter that is allowed next.' },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function StringWithoutTriples() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Letters so far" length={step.s.length} valueAt={k => step.s[k]} active={step.s.length - 1} />
     <StackLane title="String so far" items={[...step.s]} note={`a ${step.left.a} · b ${step.left.b} · c ${step.left.c} left`} />
     <output aria-label="Message">{step.message}</output>

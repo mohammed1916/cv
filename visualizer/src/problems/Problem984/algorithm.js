@@ -11,22 +11,22 @@ export function parseInput(text) {
 export function buildTrace(spec) {
   const left = { a: spec.a, b: spec.b, c: spec.c }
   let s = ''
-  const frames = [{ phase: 'start', activeLine: L('set counts to a'), pythonLine: 2, s: '', left: { ...left }, letter: null, message: 'Always add the letter with the most copies left, unless it would make three in a row.' }]
+  const frames = [{ phase: 'start', activeLine: L('set counts to a'), pythonLine: 2, s: '', left: { ...left }, letter: null, why: 'Each step adds one letter. The letter with the most copies left is taken, unless it would make three equal letters in a row.', message: 'Always add the letter with the most copies left, unless it would make three in a row.' }]
   while (left.a + left.b + left.c > 0) {
     const options = ['a', 'b', 'c']
       .filter(ch => left[ch] > 0)
       .filter(ch => !(s.length >= 2 && s.at(-1) === ch && s.at(-2) === ch))
       .sort((x, y) => left[y] - left[x] || (x < y ? -1 : 1))
     if (options.length === 0) {
-      frames.push({ phase: 'stuck', activeLine: L('return the empty string'), pythonLine: 14, s, left: { ...left }, letter: null, message: 'Every remaining letter would make three in a row, so no string exists.' })
+      frames.push({ phase: 'stuck', activeLine: L('return the empty string'), pythonLine: 14, s, left: { ...left }, letter: null, why: 'The loop stops here because every letter still in stock would make three equal letters in a row. No valid next letter exists, so the answer is the empty string.', message: 'Every remaining letter would make three in a row, so no string exists.' })
       return { input: spec, result: '', frames }
     }
     const letter = options[0]
     left[letter]--
     s += letter
-    frames.push({ phase: 'add', activeLine: L('append ch to s'), pythonLine: 10, s, left: { ...left }, letter, message: `Add ${letter}: ${left[letter]} ${letter} left.` })
+    frames.push({ phase: 'add', activeLine: L('append ch to s'), pythonLine: 10, s, left: { ...left }, letter, why: `${letter} has the most copies among the allowed letters, and the string does not already end in two ${letter}s, so adding it is safe. It is taken to keep the counts balanced.`, compare: { left: { label: `${letter} copies before`, value: left[letter] + 1 }, right: { label: 'Runner-up copies', value: options[1] ? left[options[1]] : 0 }, op: '>=', verdict: 'It has at least as many copies as any other allowed letter, so it goes next.' }, message: `Add ${letter}: ${left[letter]} ${letter} left.` })
   }
-  frames.push({ phase: 'done', activeLine: L('return s'), pythonLine: 15, s, left: { ...left }, letter: null, message: `Built ${s}.` })
+  frames.push({ phase: 'done', activeLine: L('return s'), pythonLine: 15, s, left: { ...left }, letter: null, why: `The loop stops here because every letter has been used up, so all counts are zero. The string ${s} is the answer.`, message: `Built ${s}.` })
   return { input: spec, result: s, frames }
 }
 
