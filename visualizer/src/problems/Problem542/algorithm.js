@@ -41,8 +41,10 @@ export function buildTrace(mat) {
   let processed = 0
   const snapshot = () => dist.map(row => [...row])
   const push = fields => frames.push({ dist: snapshot(), queue: queue.map(cell => [...cell]), processed, ...fields })
+  const readable = value => (Number.isFinite(value) ? value : 'infinity')
 
   push({ phase: 'init', activeLine: 3, currentCell: null, neighbour: null,
+    why: `We do this step and repeat it until the queue is empty. The grid is ${rows} by ${cols}, and every cell starts with an unknown distance, shown as infinity.`,
     message: `Create a ${rows} by ${cols} grid of distances, all starting at infinity.` })
 
   for (let r = 0; r < rows; r++) {
@@ -51,6 +53,7 @@ export function buildTrace(mat) {
         dist[r][c] = 0
         queue.push([r, c])
         push({ phase: 'init_queue', activeLine: 7, currentCell: [r, c], neighbour: null,
+          why: `The 0 at (${r}, ${c}) is a source, so its distance is 0. It joins the queue now, and every zero starts its wave at the same time.`,
           message: `Zero at (${r}, ${c}) gets distance 0 and joins the queue.` })
       }
     }
@@ -61,6 +64,7 @@ export function buildTrace(mat) {
     const [r, c] = queue.shift()
     processed++
     push({ phase: 'processing', activeLine: 9, currentCell: [r, c], neighbour: null,
+      why: `Take (${r}, ${c}) from the front. Its distance ${dist[r][c]} is final, because the queue hands out cells in order of distance. ${queue.length} cells are still waiting.`,
       message: `Dequeue (${r}, ${c}) with distance ${dist[r][c]}. Queue now holds ${queue.length} cells.` })
 
     for (const [dr, dc] of directions) {
@@ -68,16 +72,24 @@ export function buildTrace(mat) {
       const nc = c + dc
       if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue
       if (dist[nr][nc] > dist[r][c] + 1) {
+        const previous = dist[nr][nc]
         dist[nr][nc] = dist[r][c] + 1
         queue.push([nr, nc])
         push({ phase: 'update', activeLine: 12, currentCell: [r, c], neighbour: [nr, nc],
+          why: `The neighbour (${nr}, ${nc}) is reached through (${r}, ${c}) at distance ${dist[nr][nc]}. That is shorter than its current ${readable(previous)}, so it takes the new value and joins the queue.`,
+          compare: { left: { label: 'Current', value: readable(previous) }, right: { label: 'Through this cell', value: dist[nr][nc] }, op: '>', verdict: 'The new route is shorter, so the neighbour is updated.' },
           message: `Neighbour (${nr}, ${nc}) improves to ${dist[nr][nc]} through (${r}, ${c}).` })
       }
     }
   }
 
+  push({ phase: 'done', activeLine: 8, currentCell: null, neighbour: null,
+    why: `The loop stops here because the queue is empty. Every cell that could be improved has been reached, so each distance is final.`,
+    message: `Queue is empty, so the WHILE loop stops.` })
+
   const result = snapshot()
   push({ phase: 'done', activeLine: 13, currentCell: null, neighbour: null,
+    why: `Return the distance grid. Each of the ${rows * cols} cells now holds its distance to the nearest 0.`,
     message: `Queue empty after ${processed} cells. Every distance is final.` })
   return { input: mat, result, frames }
 }
