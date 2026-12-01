@@ -91,7 +91,7 @@ function countWithRows(n, d, frames, add, bound) {
     rows.push({ p, high, cur, low, added })
     add('place', d === 0 ? 'if (highPart >= 1)' : 'total += highPart * p', d === 0 ? 'if high_part >= 1' : 'total += high_part * p',
       `Place ${p}: prefix ${high}, digit ${cur}, suffix ${low} adds ${added} occurrence${added === 1 ? '' : 's'} of ${d} for ${bound}.`,
-      { bound, n, rows: rows.map(r => ({ ...r })), total, p, high, cur, low })
+      { bound, n, rows: rows.map(r => ({ ...r })), total, p, high, cur, low, why: `At place ${p}, the prefix is ${high} and the digit is ${cur}. Compared with ${d}, this place adds ${added} occurrence${added === 1 ? '' : 's'}; the loop moves to the next place next.`, compare: { left: { label: 'Digit here', value: cur }, right: { label: 'Target digit', value: d }, op: cur > d ? '>' : cur === d ? '=' : '<', verdict: cur > d ? 'A larger digit means the whole block counts once.' : cur === d ? 'An equal digit means the suffix counts too.' : 'A smaller digit adds nothing from this block.' } })
     p *= 10
   }
   return total
@@ -103,12 +103,12 @@ export function buildTrace({ d, low, high }) {
     phase, activeLine: L(line), pythonLine: P(py), message,
     d, low, high, bound: null, n: null, rows: [], total: 0, p: -1, upper: null, lower: null, result: null, ...extra,
   })
-  add('start', 'return countUpTo(high) - countUpTo(low - 1)', 'return count_upto(high) - count_upto(low - 1)', `Count digit ${d} in every number from ${low} to ${high}.`, {})
+  add('start', 'return countUpTo(high) - countUpTo(low - 1)', 'return count_upto(high) - count_upto(low - 1)', `Count digit ${d} in every number from ${low} to ${high}.`, { why: 'We count the digit up to high, then up to low - 1, repeating one place at a time until the bound is used up. Subtracting the two counts gives the range.' })
   const upper = countWithRows(high, d, frames, add, `high = ${high}`)
-  add('upper', 'return total', 'return count_upto(high)', `count(${high}, ${d}) = ${upper}.`, { bound: 'high', n: high, upper, total: upper, rows: [] })
+  add('upper', 'return total', 'return count_upto(high)', `count(${high}, ${d}) = ${upper}.`, { bound: 'high', n: high, upper, total: upper, rows: [], why: 'The place loop stops here, because no digits of high remain. The count up to high is complete.' })
   const lower = countWithRows(low - 1, d, frames, add, `low - 1 = ${low - 1}`)
-  add('lower', 'return countUpTo(high) - countUpTo(low - 1)', 'return count_upto(high) - count_upto(low - 1)', `count(${low - 1}, ${d}) = ${lower}.`, { bound: 'low-1', n: low - 1, upper, lower, total: lower, rows: [] })
+  add('lower', 'return countUpTo(high) - countUpTo(low - 1)', 'return count_upto(high) - count_upto(low - 1)', `count(${low - 1}, ${d}) = ${lower}.`, { bound: 'low-1', n: low - 1, upper, lower, total: lower, rows: [], why: 'The place loop stops here as well. The count up to low - 1 is complete, so it can be removed from the upper count.' })
   const result = upper - lower
-  add('done', 'return countUpTo(high) - countUpTo(low - 1)', 'return count_upto(high) - count_upto(low - 1)', `${upper} - ${lower} = ${result} occurrences of ${d}.`, { upper, lower, result })
+  add('done', 'return countUpTo(high) - countUpTo(low - 1)', 'return count_upto(high) - count_upto(low - 1)', `${upper} - ${lower} = ${result} occurrences of ${d}.`, { upper, lower, result, compare: { left: { label: 'Up to high', value: upper }, right: { label: 'Up to low - 1', value: lower }, op: '>=', verdict: 'The upper count is never smaller, so the difference is the count in the range.' }, why: 'Subtracting the count below low leaves only the numbers from low to high.' })
   return { input: { d, low, high }, result, frames }
 }

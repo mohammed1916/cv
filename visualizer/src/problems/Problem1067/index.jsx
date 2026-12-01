@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import PlaceSplitView from './PlaceSplitView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -18,6 +18,7 @@ const definition = {
   inputLabel: 'Object with d (digit 0 to 9), low and high (1 <= low <= high)',
   url: 'https://leetcode.com/problems/digit-count-in-range/description/',
   complexity: 'O(log high) time and O(1) extra space: one pass over the decimal places of each bound. The visualization caps high at 99999; the official numeric bounds are not verified.',
+  intuition: 'Count the digit one place at a time for the upper bound and the lower bound, and repeat for each place until the bound is used up. Then subtract the two counts.',
   question: "Count how many times each digit from 0 to 9 appears across all numbers in a range.",
   approaches: [
     { name: "Digit-position counting", intuition: "For each decimal place, count each digit from the full cycles and the remainder of the bounds.", time: "O(log high)", space: "O(1)" },
@@ -35,7 +36,7 @@ const definition = {
 
 export default function DigitCountInRange() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <PlaceSplitView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Counting up to a bound one place at a time avoids listing numbers; the range answer is the upper count minus the count below low.</p>}
