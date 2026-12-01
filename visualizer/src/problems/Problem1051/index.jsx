@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function HeightChecker() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { heights, expected, current, mismatches } = step.snapshot
     return <>
       <IndexedSequence label="Lineup" length={heights.length} valueAt={i => heights[i]} active={current}

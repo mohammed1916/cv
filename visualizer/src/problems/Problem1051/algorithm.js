@@ -41,22 +41,34 @@ export function buildTrace(input) {
   const mismatches = []
   let count = 0
 
-  const frame = (phase, pythonLine, activeLine, message, current, expectedShown) => frames.push({
+  const frame = (phase, pythonLine, activeLine, message, current, expectedShown, extra = {}) => frames.push({
     phase, pythonLine, activeLine, message,
     snapshot: { heights, expected: expectedShown, current, mismatches: [...mismatches], count },
+    ...extra,
   })
 
-  frame('start', P('def height_checker'), L('function heightChecker'), `Start with ${heights.length} positions. Heights are compared in their original order.`, -1, null)
-  frame('sort', P('expected = sorted'), L('const expected'), `The target lineup is ${expected.join(', ')}. Sorting a copy keeps the original visible.`, -1, expected)
+  frame('start', P('def height_checker'), L('function heightChecker'), `Start with ${heights.length} positions. Heights are compared in their original order.`, -1, null, {
+    why: `We do this step and repeat it for every position until the lineup has been compared with its sorted target. The lineup has ${heights.length} positions, and we keep them in their original order.`,
+  })
+  frame('sort', P('expected = sorted'), L('const expected'), `The target lineup is ${expected.join(', ')}. Sorting a copy keeps the original visible.`, -1, expected, {
+    why: `Sorting a copy gives the height every position should have. The original list is not changed, so each position can still be checked against its own starting height.`,
+  })
   for (let i = 0; i < heights.length; i++) {
     const differs = heights[i] !== expected[i]
-    frame('compare', P('if heights[i] != expected[i]'), L('if (heights[i] !== expected[i])'), `Position ${i}: ${heights[i]} against target ${expected[i]}. ${differs ? 'They differ.' : 'They match.'}`, i, expected)
+    frame('compare', P('if heights[i] != expected[i]'), L('if (heights[i] !== expected[i])'), `Position ${i}: ${heights[i]} against target ${expected[i]}. ${differs ? 'They differ.' : 'They match.'}`, i, expected, {
+      why: `The loop moves to position ${i}. Its height is ${heights[i]} and the target at the same position is ${expected[i]}, so we compare the two.`,
+      compare: { left: { label: `Height at ${i}`, value: heights[i] }, right: { label: 'Target at same position', value: expected[i] }, op: differs ? '!=' : '==', verdict: differs ? 'They differ, so this position is out of order.' : 'They match, so this position is in order.' },
+    })
     if (differs) {
       mismatches.push(i)
       count += 1
-      frame('count', P('count += 1'), L('count += 1'), `Position ${i} is a mismatch, so the count becomes ${count}.`, i, expected)
+      frame('count', P('count += 1'), L('count += 1'), `Position ${i} is a mismatch, so the count becomes ${count}.`, i, expected, {
+        why: `The comparison at position ${i} found a difference, so the count of mismatched positions rises by one, to ${count}.`,
+      })
     }
   }
-  frame('done', P('return count'), L('return count'), `${count} positions differ from the target lineup, so that is the answer.`, -1, expected)
+  frame('done', P('return count'), L('return count'), `${count} positions differ from the target lineup, so that is the answer.`, -1, expected, {
+    why: `The loop stops here because every position from 0 to ${heights.length - 1} has been compared. The count of differing positions is ${count}.`,
+  })
   return { input, result: count, frames }
 }
