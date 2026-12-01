@@ -1,8 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 
 const definition = {
   question: "Decide whether a car with a fixed capacity can carry all passengers on trips with pick-up and drop-off stops.",
+  intuition: "We do this step and repeat it for each trip and then for each stop, until the load goes over capacity or every stop has been checked.",
   approaches: [
     { name: "Difference array sweep", intuition: "Add passengers at each pick-up stop and subtract them at drop-off, then accumulate along the stops and compare with capacity.", time: "O(t + S)", space: "O(S)" },
   ],
@@ -19,7 +20,7 @@ const definition = {
 }
 
 export default function CarPooling() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { capacity, delta, load, stop } = step.state
     return <div>
       <div role="img" aria-label="Load by stop" style={{ display: 'flex', alignItems: 'flex-end', gap: 4, height: 120, fontFamily: 'monospace', fontSize: '.7rem' }}>

@@ -55,19 +55,23 @@ export function buildTrace({ capacity, trips }) {
   const delta = Array(STOPS).fill(0)
   let load = 0
   let result = true
-  const push = (phase, key, message, extra = {}, pyKey = key) => frames.push({
+  const push = (phase, key, message, extra = {}, pyKey = key, why = message, compare = null) => frames.push({
     phase,
     activeLine: codeLine(key),
     pythonLine: pythonLine(pyKey),
     message,
+    why,
+    compare,
     state: { capacity, delta: [...delta], load, stop: null, trip: null, ...extra },
   })
 
-  push('start', 'const delta = Array(21)', `Capacity ${capacity}. Every stop starts with no net change.`, {}, 'delta = [0] * 21')
+  push('start', 'const delta = Array(21)', `Capacity ${capacity}. Every stop starts with no net change.`, {}, 'delta = [0] * 21',
+    `We do this step and repeat it for each trip, then sweep the stops in order, until the load goes over capacity or the last stop is checked. Every stop starts with no net change, so the load is zero.`)
   trips.forEach(([passengers, start, end], index) => {
     delta[start] += passengers
     delta[end] -= passengers
-    push('record', 'delta[start] += passengers', `Trip ${index + 1}: ${passengers} passenger(s) board at stop ${start} and leave at stop ${end}.`, { trip: index })
+    push('record', 'delta[start] += passengers', `Trip ${index + 1}: ${passengers} passenger(s) board at stop ${start} and leave at stop ${end}.`, { trip: index }, undefined,
+      `Trip ${index + 1} adds ${passengers} at its pick-up stop ${start} and subtracts ${passengers} at its drop-off stop ${end}. The passengers are on board between those two stops only.`)
   })
 
   load = 0
@@ -76,14 +80,19 @@ export function buildTrace({ capacity, trips }) {
     const over = load > capacity
     push('sweep', 'load += delta[stop]', over
       ? `Stop ${stop}: load ${load} exceeds capacity ${capacity}.`
-      : `Stop ${stop}: load ${load} is within capacity ${capacity}.`, { stop })
+      : `Stop ${stop}: load ${load} is within capacity ${capacity}.`, { stop }, undefined,
+      `Stop ${stop} adds its net change, so the load on the bus after this stop is ${load}. The load is checked against the capacity of ${capacity} before the next stop.`,
+      { left: { label: `Load at stop ${stop}`, value: load }, right: { label: 'Capacity', value: capacity }, op: over ? '>' : '<=', verdict: over ? 'The bus is over capacity here.' : 'The load fits, so the sweep continues.' })
     if (over) {
       result = false
-      push('done', 'if (load > capacity)', 'The trips cannot all be carried at once.', { stop }, 'if load > capacity')
+      push('done', 'if (load > capacity)', 'The trips cannot all be carried at once.', { stop }, 'if load > capacity',
+        `The loop stops here because the load ${load} at stop ${stop} is above the capacity ${capacity}. One over-full stop is enough to rule the trips out, so later stops are not checked.`,
+        { left: { label: `Load at stop ${stop}`, value: load }, right: { label: 'Capacity', value: capacity }, op: '>', verdict: 'Over capacity, so the answer is false.' })
       return { input: { capacity, trips }, result, frames }
     }
   }
-  push('done', 'return true', 'Every stop stays within capacity, so all trips fit.', {}, 'return True')
+  push('done', 'return true', 'Every stop stays within capacity, so all trips fit.', {}, 'return True',
+    'The loop has checked every stop and none went over capacity, so all the trips fit together.')
   return { input: { capacity, trips }, result, frames }
 }
 
