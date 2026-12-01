@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import authoredExamples0 from "../../config/examples/local--417.js";
 import ParticleFlowView from "./ParticleFlowView";
 import { code, python, parseInput, buildTrace, pythonLineMap, phases } from "./algorithm.js";
@@ -27,7 +27,7 @@ const definition = {
 
 export default function Problem417Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <ParticleFlowView run={run} step={step} />}
       renderReasoning={({ run, step }) => (

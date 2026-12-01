@@ -149,6 +149,8 @@ export function buildTrace(input) {
       activeLine,
       pythonLine,
       message,
+      why: extra.why ?? null,
+      compare: extra.compare ?? null,
       reach: {
         pacific: sortedCells(reach.pacific),
         atlantic: sortedCells(reach.atlantic),
@@ -168,11 +170,13 @@ export function buildTrace(input) {
     const queue = starts.map(([r, c]) => [r, c]);
     emit(name, seedLine, seedPython,
       `${name === "pacific" ? "Pacific" : "Atlantic"} wave starts on ${starts.length} border cell${starts.length === 1 ? "" : "s"}.`,
-      { ocean: name, frontier: queue });
+      { ocean: name, frontier: queue,
+        why: `The ${name} ocean touches ${starts.length} border cell${starts.length === 1 ? "" : "s"}. Each one is a starting point, because water there can flow straight out to that ocean.` });
     while (queue.length > 0) {
       const [r, c] = queue.shift();
       emit(name, 9, 11, `Pop (${r}, ${c}) at height ${heights[r][c]}; the wave now checks its neighbours.`,
-        { ocean: name, frontier: queue, current: [r, c] });
+        { ocean: name, frontier: queue, current: [r, c],
+          why: `Take (${r}, ${c}) from the front of the queue. Its height ${heights[r][c]} is the level the wave must not fall below when it climbs to a neighbour.` });
       for (const [dr, dc] of DIRECTIONS) {
         const nr = r + dr;
         const nc = c + dc;
@@ -192,11 +196,21 @@ export function buildTrace(input) {
           message = `(${nr}, ${nc}) is height ${heights[nr][nc]}, at least ${heights[r][c]}: the ${name} wave reaches it.`;
         }
         emit(name, verdict === "accepted" ? 12 : 11, verdict === "accepted" ? 16 : 14, message,
-          { ocean: name, frontier: queue, current: [r, c], neighbour: [nr, nc], verdict });
+          { ocean: name, frontier: queue, current: [r, c], neighbour: [nr, nc], verdict,
+            compare: verdict === "visited" ? null : {
+              left: { label: "Neighbour height", value: heights[nr][nc] },
+              right: { label: "Current height", value: heights[r][c] },
+              op: verdict === "lower" ? "<" : ">=",
+              verdict: verdict === "lower" ? "Lower, so water cannot climb to it." : "Not lower, so the wave reaches it.",
+            },
+            why: verdict === "visited"
+              ? `(${nr}, ${nc}) was already reached by this wave, so there is nothing new to add.`
+              : `Compare the neighbour (${nr}, ${nc}) with the current cell. ${verdict === "lower" ? "It is lower, so the uphill flood stops there." : "It is at least as high, so the flood moves onto it."}` });
       }
     }
     emit(name, 13, 18, `${name === "pacific" ? "Pacific" : "Atlantic"} wave finished with ${set.size} reachable cells.`,
-      { ocean: name, frontier: [] });
+      { ocean: name, frontier: [],
+        why: `The queue is empty, so the while loop stops here. No more cells can be reached from the ${name} ocean.` });
   }
 
   const pacificStarts = [];
@@ -206,18 +220,22 @@ export function buildTrace(input) {
   for (let r = 0; r < rows; r += 1) atlanticStarts.push([r, cols - 1]);
   for (let c = 0; c < cols - 1; c += 1) atlanticStarts.push([rows - 1, c]);
 
-  emit("setup", 1, 3, "Read the height grid. Water flows downhill, so we flood uphill from each ocean.");
-  emit("setup", 2, 6, `The grid is ${rows} x ${cols}. Pacific borders the top row and left column; Atlantic borders the bottom row and right column.`);
+  emit("setup", 1, 3, "Read the height grid. Water flows downhill, so we flood uphill from each ocean.",
+    { why: "We flood uphill from each ocean and repeat until no wave can climb further. Water flows downhill, so a cell drains to an ocean when a path of non-increasing heights leads there, and flooding uphill finds the same cells in one pass." });
+  emit("setup", 2, 6, `The grid is ${rows} x ${cols}. Pacific borders the top row and left column; Atlantic borders the bottom row and right column.`,
+    { why: `The grid has ${rows} rows and ${cols} columns. The two oceans are named by their borders, so the floods start from those edge cells.` });
   flood("pacific", pacificStarts, 3, 18);
   flood("atlantic", atlanticStarts, 4, 19);
 
   const answer = sortedCells(reach.pacific).filter(([r, c]) => reach.atlantic.has(key(r, c)));
-  emit("compare", 5, 21, "Keep only the cells that both waves reached.", { answer: null });
+  emit("compare", 5, 21, "Keep only the cells that both waves reached.",
+    { answer: null, why: `Both floods have finished. A cell belongs to the answer only when it is in both the Pacific and Atlantic sets.` });
   emit("done", 5, 21,
     answer.length === 0
       ? "No cell is reached by both oceans."
       : `${answer.length} cell${answer.length === 1 ? "" : "s"} reached by both oceans.`,
-    { answer });
+    { answer,
+      why: `The loop stops once every cell is checked. The intersection has ${answer.length} cell${answer.length === 1 ? "" : "s"}, which is returned.` });
 
   return { rows, cols, heights, answer, frames };
 }
