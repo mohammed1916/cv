@@ -28,17 +28,26 @@ export function buildTrace(input) {
   let col = 0
   let moves = ''
   let typed = ''
-  const frames = [{ phase: 'start', activeLine: L('set row and col'), pythonLine: P('row, col = 0, 0'), row, col, moves, typed, message: 'Start on the letter a at row 0, column 0.' }]
+  const frames = [{ phase: 'start', activeLine: L('set row and col'), pythonLine: P('row, col = 0, 0'), row, col, moves, typed,
+    why: `We repeat one letter at a time until the whole target is typed. The walker starts on a, at row 0 and column 0, before any letter is selected.`,
+    compare: null, message: 'Start on the letter a at row 0, column 0.' }]
   for (const ch of target) {
     const goal = position(ch)
     const segment = plan(row, col, ch, goal)
     moves += segment + '!'
     typed += ch
+    const from = { row, col }
     row = goal.row
     col = goal.col
-    frames.push({ phase: 'letter', activeLine: L('add the selection'), pythonLine: P("moves.append('!')"), row, col, moves, typed, message: `${segment ? `Move ${segment}` : 'Stay put'}, then select ${ch}.` })
+    frames.push({ phase: 'letter', activeLine: L('add the selection'), pythonLine: P("moves.append('!')"), row, col, moves, typed,
+      why: `The next letter is ${ch}, at row ${goal.row} and column ${goal.col}. We came from row ${from.row}, column ${from.col}. ${ch === 'z' ? 'z is alone on the last row, so horizontal moves come first to stay on the board.' : 'Vertical moves come first, then horizontal, so every step stays on the board.'} The segment ${segment || 'is empty'} then ! selects ${ch}.`,
+      compare: { left: { label: 'Letter', value: ch }, right: { label: 'z', value: 'z' }, op: ch === 'z' ? '=' : '≠', verdict: ch === 'z' ? 'It is z, so horizontal moves come first.' : 'Not z, so vertical moves come first.' },
+      message: `${segment ? `Move ${segment}` : 'Stay put'}, then select ${ch}.` })
   }
-  frames.push({ phase: 'done', activeLine: L('return moves'), pythonLine: P("return ''.join(moves)"), row, col, moves, typed, message: `The moves spell ${typed}.` })
+  frames.push({ phase: 'done', activeLine: L('return moves'), pythonLine: P("return ''.join(moves)"), row, col, moves, typed,
+    why: `The loop stops here because every letter of the target has been typed. ${typed.length} of ${target.length} letters are selected, so the move sequence is complete.`,
+    compare: { left: { label: 'Typed letters', value: typed.length }, right: { label: 'Target length', value: target.length }, op: typed.length === target.length ? '=' : '≠', verdict: 'Equal, so return the full move sequence.' },
+    message: `The moves spell ${typed}.` })
   return { input, result: moves, frames }
 }
 
