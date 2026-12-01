@@ -52,41 +52,48 @@ export function buildTrace(nText) {
   const push = fields => frames.push({ m: null, lo: null, hi: null, mid: null, total: null, digits: null, verdict: null, result: null, ...fields })
   const str = value => (value === null ? null : value.toString())
 
-  push({ phase: 'init', activeLine: 1, message: `Find the smallest base k ≥ 2 in which ${n} is written only with 1 digits.` })
+  push({ phase: 'init', activeLine: 1, why: `A base k is good when ${n} written in base k has only 1s. The two-digit form 1 × (k) + 1 always works with k = ${n - 1n}, so that is the fallback to beat.`, message: `Find the smallest base k ≥ 2 in which ${n} is written only with 1 digits.` })
   const maxDigits = (n + 1n).toString(2).length - 1
 
   for (let m = maxDigits; m >= 3; m--) {
-    push({ phase: 'digits', activeLine: 2, m, message: `Try digit count m = ${m}.` })
+    push({ phase: 'digits', activeLine: 2, m, why: `More digits force a smaller base, so the search starts with the largest digit count that can fit. For this count, m = ${m}, the all-ones sum must equal ${n}.`, message: `Try digit count m = ${m}.` })
     let lo = 2n
     let hi = n - 1n
-    push({ phase: 'digits', activeLine: 3, m, lo: str(lo), hi: str(hi), message: `Search bases from ${lo} to ${hi}.` })
+    push({ phase: 'digits', activeLine: 3, m, lo: str(lo), hi: str(hi), why: `The sum 1 + k + … grows with k, so only bases between ${lo} and ${hi} can match. Those are the candidates for this digit count.`, message: `Search bases from ${lo} to ${hi}.` })
     while (lo <= hi) {
       const mid = (lo + hi) / 2n
-      push({ phase: 'probe', activeLine: 5, m, lo: str(lo), hi: str(hi), mid: str(mid), message: `Probe the middle base ${mid}.` })
+      push({ phase: 'probe', activeLine: 5, m, lo: str(lo), hi: str(hi), mid: str(mid), why: `The search keeps the candidate range [${lo}, ${hi}]. Its middle is ${mid}, which splits the candidates in half.`, message: `Probe the middle base ${mid}.` })
       const total = allOnesValue(mid, m, n)
       const verdict = total === n ? 'equal' : total < n ? 'less' : 'greater'
       const exceeded = total > n ? ' (partial sum already above n)' : ''
+      const op = total === n ? '=' : total < n ? '<' : '>'
       push({ phase: 'probe', activeLine: 6, m, lo: str(lo), hi: str(hi), mid: str(mid), total: str(total), digits: digitsOf(n, mid), verdict,
+        why: `At base ${mid}, the all-ones sum for ${m} digits is ${total}${exceeded}. The comparison with n decides which half of the range can still hold the answer.`,
+        compare: { left: { label: `Sum at base ${mid}`, value: str(total) }, right: { label: 'n', value: str(n) }, op, verdict: total === n ? 'Equal, so this base is good.' : total < n ? 'Too small, so the base must grow.' : 'Too large, so the base must shrink.' },
         message: `1 + ${mid} + … = ${total}${exceeded}, compared with ${n}.` })
       if (total === n) {
         push({ phase: 'found', activeLine: 7, m, lo: str(lo), hi: str(hi), mid: str(mid), total: str(total), digits: digitsOf(n, mid), verdict, result: str(mid),
+          why: `The loop stops here because the sum equals n. For ${m} ones the sum only grows with the base, so ${mid} is the only base that matches, and it is the smallest good base found.`,
           message: `${n} is ${mid} written as ${m} ones, so base ${mid} is good.` })
         return { input: n.toString(), result: mid.toString(), frames }
       }
       if (total < n) {
         lo = mid + 1n
         push({ phase: 'lower', activeLine: 8, m, lo: str(lo), hi: str(hi), mid: str(mid), total: str(total), digits: digitsOf(n, mid), verdict,
+          why: `The sum at ${mid} is below n, so every base up to ${mid} is too small. The lower bound moves past it to ${lo}.`,
           message: `Too small: the lower bound becomes ${lo}.` })
       } else {
         hi = mid - 1n
         push({ phase: 'upper', activeLine: 8, m, lo: str(lo), hi: str(hi), mid: str(mid), total: str(total), digits: digitsOf(n, mid), verdict,
+          why: `The sum at ${mid} is above n, so every base from ${mid} upward is too large. The upper bound moves below it to ${hi}.`,
           message: `Too large: the upper bound becomes ${hi}.` })
       }
     }
+    push({ phase: 'digits', activeLine: 4, m, why: `The loop stops here because the candidate range is empty: no base gives ${m} ones. The search backtracks and tries one digit fewer.`, message: `No base works with ${m} ones. Try fewer digits.` })
   }
 
   const fallback = (n - 1n).toString()
-  push({ phase: 'fallback', activeLine: 9, result: fallback, message: `No longer all-ones form fits, so use the two-digit form: base ${fallback}.` })
+  push({ phase: 'fallback', activeLine: 9, result: fallback, why: `No longer all-ones form fits, so the answer is the two-digit form with base ${fallback}. This is the smallest base that works.`, message: `No longer all-ones form fits, so use the two-digit form: base ${fallback}.` })
   return { input: n.toString(), result: fallback, frames }
 }
 
