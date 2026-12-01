@@ -38,41 +38,58 @@ export function buildTrace(s) {
   let result = null
   const push = fields => frames.push({
     index: -1, ch: null, stack: clone(stack), pending: pending === '' ? null : pending,
-    result: clone(result), ...fields,
+    result: clone(result), why: '', compare: null, ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: 'Empty stack, no pending number.' })
+  push({ phase: 'init', activeLine: 2,
+    why: 'We do this step and repeat it, reading one character at a time, until the whole text is consumed. Each "[" opens a list, each closing "]" finishes one, and the stack keeps the lists that are still open. The stack is empty and no number is pending.',
+    message: 'Empty stack, no pending number.' })
   for (let index = 0; index < s.length; index++) {
     const ch = s[index]
     if (ch === '[') {
       stack.push([])
-      push({ phase: 'open', activeLine: 4, index, ch, message: `"[" pushes a new list (depth ${stack.length}).` })
+      push({ phase: 'open', activeLine: 4, index, ch,
+        why: `Character ${index} is "[", so a new empty list opens. It is pushed on top of the stack, which now holds ${stack.length} open list${stack.length === 1 ? '' : 's'}, so the nesting depth is ${stack.length}.`,
+        message: `"[" pushes a new list (depth ${stack.length}).` })
     } else if (ch === '-' || (ch >= '0' && ch <= '9')) {
       pending += ch
-      push({ phase: 'number', activeLine: 5, index, ch, message: `Number so far: "${pending}".` })
+      push({ phase: 'number', activeLine: 5, index, ch,
+        why: `Character ${index} is "${ch}", which is part of a number. It is added to the pending text, which now reads "${pending}". The number is not stored until a "," or "]" ends it.`,
+        message: `Number so far: "${pending}".` })
     } else if (ch === ',' || ch === ']') {
       if (pending !== '') {
         stack[stack.length - 1].push(Number(pending))
         const added = pending
         pending = ''
-        push({ phase: 'add', activeLine: 7, index, ch, message: `Add ${added} to the list on top.` })
+        push({ phase: 'add', activeLine: 7, index, ch,
+          why: `Character ${index} is "${ch}", which ends the pending number. ${added} is stored in the list on top of the stack, and the pending text is cleared.`,
+          message: `Add ${added} to the list on top.` })
       }
       if (ch === ']') {
         const finished = stack.pop()
         if (stack.length === 0) result = finished
         else stack[stack.length - 1].push(finished)
+        const depth = stack.length
         push({ phase: 'close', activeLine: 8, index, ch,
-          message: stack.length === 0 ? 'Stack empty: this list is the answer.' : `Close the list and add it to depth ${stack.length}.` })
+          why: depth === 0
+            ? `Character ${index} is "]", which closes the outermost list. We pop it, the stack is now empty, so the loop stops here and this list is the answer.`
+            : `Character ${index} is "]", which closes the innermost open list. We pop it and backtrack: it is added as a value of the list below, which is now on top at depth ${depth}.`,
+          compare: { left: { label: 'Open lists left', value: depth }, right: { label: 'Outermost', value: 0 }, op: depth === 0 ? '=' : '>', verdict: depth === 0 ? 'Empty, so this list is the answer.' : 'Still open, so keep reading.' },
+          message: depth === 0 ? 'Stack empty: this list is the answer.' : `Close the list and add it to depth ${depth}.` })
       }
     }
   }
 
   if (pending !== '') {
     result = Number(pending)
-    push({ phase: 'complete', activeLine: 9, result, message: `A bare integer: return ${result}.` })
+    push({ phase: 'complete', activeLine: 9, result,
+      why: `The text ends with a pending number, so the input is a single integer. The loop stops at the end of the text, and we return ${result}.`,
+      message: `A bare integer: return ${result}.` })
     return { input: s, result, frames }
   }
-  push({ phase: 'complete', activeLine: 10, result, message: 'Return the parsed list.' })
+  push({ phase: 'complete', activeLine: 10, result,
+    why: 'The loop stops here because the text has no characters left and no number is pending. The stack is empty, so the answer is the outermost list that was built.',
+    message: 'Return the parsed list.' })
   return { input: s, result, frames }
 }
 
