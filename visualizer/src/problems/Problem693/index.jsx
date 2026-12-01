@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/binary-number-with-alternating-bits/',
   complexity: 'O(b) time for b bits and O(b) space for the binary string.',
   question: "Check whether a number's binary digits alternate between zero and one.",
+  intuition: "We compare each binary digit with the one before it, and repeat until a pair matches or the digits run out.",
   approaches: [
     { name: "Shift and XOR", intuition: "Shifting the number and XORing with itself leaves all ones exactly when the bits alternate.", time: "O(1)", space: "O(1)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function AlternatingBits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label={`Bits of ${step.bits} (most significant first)`} length={step.bits.length} active={step.i ?? -1}
       valueAt={i => step.bits[i]}
       roleAt={i => (step.i !== null && i === step.i ? 'r' : step.i !== null && i === step.i - 1 ? 'l' : '')} />
