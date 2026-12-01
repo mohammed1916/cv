@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/brace-expansion-ii.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: [...sampleExamples, ...authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.expression) }))],
   complexity,
   question: 'Expand a brace expression into the distinct words it represents, in sorted order.',
+  intuition: 'We read the expression left to right and repeat one step per character: letters extend every prefix, a nested group multiplies prefixes, and a comma closes an alternative. The loop stops at the closing brace or the end of the text.',
   approaches: [
     { name: 'Recursive descent with sets', intuition: 'Each group returns its word set. Adjacent operands multiply prefixes by choices; commas take a union of the alternatives.', time: 'Output-sensitive', space: 'O(words × length)' },
   ],
 };
 
 function BraceExpansionIIVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BraceExpansionIIScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <BraceExpansionIIScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(BraceExpansionIIVisualizer, storyGuide);

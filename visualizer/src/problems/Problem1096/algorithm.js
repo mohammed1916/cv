@@ -79,12 +79,13 @@ export const pythonLineMap = Object.fromEntries(Object.values(STEP).map(([pseudo
   lineOf(PY, py),
 ]))
 
-const frame = (step, message, snapshot) => ({
+const frame = (step, message, snapshot, explain = {}) => ({
   phase: step,
   activeLine: lineOf(CODE_LINES, STEP[step][0]),
   pythonLine: lineOf(PY, STEP[step][1]),
   message,
   snapshot,
+  ...explain,
 })
 
 export const phases = [
@@ -177,7 +178,7 @@ export function buildTrace(expression) {
     let union = new Set()
     let product = new Set([''])
 
-    const record = (step, message, extra = {}) => {
+    const record = (step, message, extra = {}, explain = {}) => {
       call.union = sorted(union)
       call.product = sorted(product)
       frames.push(frame(step, message, {
@@ -188,16 +189,21 @@ export function buildTrace(expression) {
         union: sorted(union),
         product: sorted(product),
         ...extra,
-      }))
+      }, explain))
     }
 
-    record('start', `Enter a group at depth ${depth}: union is empty, product holds the empty prefix.`)
+    // The loop repeats over the characters of this group until a closing brace or the end of the text.
+    record('start', `Enter a group at depth ${depth}: union is empty, product holds the empty prefix.`, {}, {
+      why: `We read the text left to right and repeat one step per character until we reach a "}" or the end. This call starts at position ${call.start} with an empty union and the empty prefix "" as its product.`,
+    })
     while (pos < s.length && s[pos] !== '}') {
       if (s[pos] === ',') {
         union = new Set([...union, ...product])
         product = new Set([''])
         pos += 1
-        record('comma', 'A comma ends this alternative; its words join the union.')
+        record('comma', 'A comma ends this alternative; its words join the union.', {}, {
+          why: `A comma at position ${pos - 1} separates alternatives, so the words built so far (${sorted(union).length} in the union) are kept, and the product restarts from the empty prefix.`,
+        })
       } else if (s[pos] === '{') {
         pos += 1
         const inner = parseExpr(id, depth + 1)
@@ -206,6 +212,8 @@ export function buildTrace(expression) {
         product = concat(product, inner)
         record('group', `Combine the prefixes with the ${inner.size} word${inner.size === 1 ? '' : 's'} from the nested group.`, {
           leftSet, rightSet: sorted(inner), resultSet: sorted(product),
+        }, {
+          why: `The nested group returned ${inner.size} word${inner.size === 1 ? '' : 's'}. Each current prefix is joined with each of them, so ${leftSet.length} prefix${leftSet.length === 1 ? '' : 'es'} become ${product.size} word${product.size === 1 ? '' : 's'}.`,
         })
       } else {
         const begin = pos
@@ -213,13 +221,17 @@ export function buildTrace(expression) {
         const word = s.slice(begin, pos)
         const leftSet = sorted(product)
         product = concat(product, new Set([word]))
-        record('letters', `Append "${word}" to every prefix.`, { leftSet, rightSet: [word], resultSet: sorted(product), word })
+        record('letters', `Append "${word}" to every prefix.`, { leftSet, rightSet: [word], resultSet: sorted(product), word }, {
+          why: `The run of letters "${word}" has no braces or commas around it, so it is appended to every prefix. ${leftSet.length} prefix${leftSet.length === 1 ? '' : 'es'} become ${product.size} word${product.size === 1 ? '' : 's'}.`,
+        })
       }
     }
     const returned = new Set([...union, ...product])
     call.status = 'returned'
     call.returnValue = sorted(returned)
-    record('return', `Return ${returned.size} word${returned.size === 1 ? '' : 's'} from parse(${call.start}) to its parent.`)
+    record('return', `Return ${returned.size} word${returned.size === 1 ? '' : 's'} from parse(${call.start}) to its parent.`, {}, {
+      why: `The loop stops here because ${pos < s.length && s[pos] === '}' ? `position ${pos} holds the "}" that closes this group` : 'the text has ended'}. The union and the last product together are this group's ${returned.size} word${returned.size === 1 ? '' : 's'}, which go back to the parent group.`,
+    })
     return returned
   }
 
@@ -227,6 +239,8 @@ export function buildTrace(expression) {
   const result = sorted(words)
   frames.push(frame('done', `Return the ${result.length} distinct word${result.length === 1 ? '' : 's'} in sorted order.`, {
     activeCallId: null, depth: 0, pos, calls: snapshotCalls(), union: [], product: result, result,
+  }, {
+    why: `The loop stops here because the top-level call has read every character. Its ${result.length} distinct word${result.length === 1 ? '' : 's'} are listed in sorted order as the answer.`,
   }))
   return { input: expression, result, frames }
 }
