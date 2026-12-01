@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/binary-tree-longest-consecutive-sequence-ii.js';
@@ -10,6 +10,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 
 const definition = {
   ...algorithm,
+  intuition: 'We do this step and repeat it on each node in post-order until every node has its rising and falling chains, then take the best path.',
   number: '549',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function BTLongestConsecutiveIIVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BTLongestConsecutiveIIScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <BTLongestConsecutiveIIScene run={run} step={step} />} />
 }
 
 export default withProblemStory(BTLongestConsecutiveIIVisualizer, storyGuide);

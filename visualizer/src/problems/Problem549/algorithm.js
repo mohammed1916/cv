@@ -61,7 +61,9 @@ function walk(tree, emit) {
   const dfs = id => {
     if (id === null) return { inc: 0, dec: 0 }
     const { val, left, right } = nodes[id]
-    note({ phase: 'enter', activeLine: 4, node: id, pair: null, message: `Visit node ${id} (value ${val}).` })
+    note({ phase: 'enter', activeLine: 4, node: id, pair: null,
+      why: `The depth-first walk reaches node ${id} with value ${val}. Its children are handled first, because a chain through this node depends on their results.`,
+      message: `Visit node ${id} (value ${val}).` })
     const kids = []
     for (const child of [left, right]) {
       if (child === null) continue
@@ -73,6 +75,8 @@ function walk(tree, emit) {
     known[id] = { inc, dec }
     best = Math.max(best, inc, dec)
     note({ phase: 'chain', activeLine: 6, node: id, pair: null,
+      why: `Node ${id} (value ${val}) gathers its children. The longest rising chain going down from it is ${inc}, and the falling chain is ${dec}. Both count this node.`,
+      compare: { left: { label: 'Rising chain', value: inc }, right: { label: 'Falling chain', value: dec }, op: inc >= dec ? '>=' : '<', verdict: inc >= dec ? `Rising is at least falling, so ${inc} is the longer arm.` : `Falling is longer, so ${dec} is the longer arm.` },
       message: `Node ${id}: rising chain down ${inc}, falling chain down ${dec}.` })
 
     for (let a = 0; a < kids.length; a++) {
@@ -85,17 +89,24 @@ function walk(tree, emit) {
         const decB = B.val === val - 1 ? B.dec : 0
         const incB = B.val === val + 1 ? B.inc : 0
         const through = Math.max(1 + decA + incB, 1 + incA + decB)
+        const beforePair = best
         best = Math.max(best, through)
         note({ phase: 'pair', activeLine: 9, node: id, pair: [A.id, B.id], candidate: through,
+          why: `A path can bend at node ${id}: one arm falls into it and the other rises out of it. Joining children ${A.id} and ${B.id} through ${id} gives ${through} nodes, counting ${id} once.`,
+          compare: { left: { label: 'Through this node', value: through }, right: { label: 'Best before', value: beforePair }, op: through > beforePair ? '>' : '<=', verdict: through > beforePair ? 'Longer, so it becomes the best.' : 'Not longer, so the best stays.' },
           message: `Through node ${id} joining ${A.id} and ${B.id}: ${through} nodes.` })
       }
     }
     return { inc, dec }
   }
 
-  note({ phase: 'init', activeLine: 2, node: null, pair: null, message: `${nodes.length} nodes. Best so far 0.` })
+  note({ phase: 'init', activeLine: 2, node: null, pair: null,
+    why: `We do this step and repeat it on every node, in post-order, until the whole tree has its chains, then take the best path. The tree has ${nodes.length} nodes and the best so far is 0.`,
+    message: `${nodes.length} nodes. Best so far 0.` })
   dfs(root)
-  note({ phase: 'done', activeLine: 12, node: null, pair: null, message: `Done. Longest consecutive path: ${best} nodes.` })
+  note({ phase: 'done', activeLine: 12, node: null, pair: null,
+    why: `The loop over the tree stops here because the depth-first walk has returned from the root, so every node has been visited. The longest consecutive path has ${best} nodes.`,
+    message: `Done. Longest consecutive path: ${best} nodes.` })
   return { best }
 }
 
