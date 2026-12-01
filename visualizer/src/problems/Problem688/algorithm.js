@@ -14,7 +14,7 @@ export function parseInput(text) {
 export function buildTrace({ n, k, row, column }) {
   let prob = Array.from({ length: n }, () => Array(n).fill(0))
   prob[row][column] = 1
-  const frames = [{ phase: 'start', step: 0, board: prob.map(r => [...r]), activeLine: L('let prob = '), pythonLine: P('prob = [['), message: `The knight starts at (${row}, ${column}) with probability 1.` }]
+  const frames = [{ phase: 'start', step: 0, board: prob.map(r => [...r]), activeLine: L('let prob = '), pythonLine: P('prob = [['), compare: null, why: `Each move spreads probability out of the current squares. Here the knight starts on (${row}, ${column}) with probability 1, and every other square holds 0. We repeat one move at a time for ${k} move(s).`, message: `The knight starts at (${row}, ${column}) with probability 1.` }]
   for (let step = 1; step <= k; step++) {
     const next = Array.from({ length: n }, () => Array(n).fill(0))
     for (let r = 0; r < n; r++) {
@@ -27,10 +27,16 @@ export function buildTrace({ n, k, row, column }) {
       }
     }
     prob = next
-    frames.push({ phase: 'step', step, board: prob.map(r => [...r]), activeLine: L('next[nr][nc] +='), pythonLine: P('nxt[nr][nc] +='), message: `After move ${step}: the board holds ${total(prob).toFixed(4)} probability.` })
+    const onBoard = total(prob)
+    frames.push({ phase: 'step', step, board: prob.map(r => [...r]), activeLine: L('next[nr][nc] +='), pythonLine: P('nxt[nr][nc] +='),
+      why: `Move ${step}: each square with probability p sends p / 8 to each legal target, and moves that leave the board are lost. After this move ${onBoard.toFixed(4)} probability is still on the board, so ${(1 - onBoard).toFixed(4)} has fallen off.`,
+      compare: { left: { label: 'Moves done', value: step }, right: { label: 'Moves asked', value: k }, op: step < k ? '<' : '=', verdict: step < k ? 'Moves remain, so the loop continues.' : 'All moves are done, so the loop is about to stop.' },
+      message: `After move ${step}: the board holds ${onBoard.toFixed(4)} probability.` })
   }
   const result = total(prob)
-  frames.push({ phase: 'done', step: k, board: prob.map(r => [...r]), result, activeLine: L('return prob.flat'), pythonLine: P('return sum'), message: `Probability the knight is still on the board: ${result.toFixed(4)}.` })
+  frames.push({ phase: 'done', step: k, board: prob.map(r => [...r]), result, activeLine: L('return prob.flat'), pythonLine: P('return sum'), compare: null,
+    why: `The loop stops here because all ${k} move(s) are done. The probability still on the board is the answer: ${result.toFixed(4)}.`,
+    message: `Probability the knight is still on the board: ${result.toFixed(4)}.` })
   return { input: { n, k, row, column }, result, frames }
 }
 

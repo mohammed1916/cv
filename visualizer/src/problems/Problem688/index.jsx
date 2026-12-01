@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   url: 'https://leetcode.com/problems/knight-probability-in-chessboard/',
   complexity: 'O(k · n²) time and O(n²) space for the probability boards.',
   question: "Find the chance that a knight stays on the board after a given number of random moves.",
+  intuition: "We move the probability one knight step at a time and repeat until every requested move is done.",
   approaches: [
     { name: "DP over board probabilities", intuition: "Propagate probability mass one move at a time across the board.", time: "O(k n^2)", space: "O(n^2)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function KnightProbability() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { row, column } = run.input
     return <>
       <MatrixGrid label={`Probability after ${step.step} move(s); start square marked`} matrix={step.board.map(r => r.map(v => Number(v.toFixed(4))))}
