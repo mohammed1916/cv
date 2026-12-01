@@ -63,23 +63,28 @@ export function buildTrace({ questions, answers }) {
   let best = null
   const snapshot = () => rows.map(row => ({ ...row }))
   const push = fields => frames.push({
-    questionId: null, matches: null, rows: snapshot(), best: best ? { ...best } : null, result: null, ...fields,
+    questionId: null, matches: null, rows: snapshot(), best: best ? { ...best } : null, result: null, compare: null, why: '', ...fields,
   })
 
   push({ phase: 'load_questions', activeLine: 2,
+    why: `We do this step for each question and repeat it until every question has a rate, then keep the best one. First we read ${questions.length} question${questions.length === 1 ? '' : 's'} with their submission counts.`,
     message: questions.length ? `Load ${questions.length} question(s).` : 'No questions, so the result is null.' })
   push({ phase: 'load_answers', activeLine: 3,
+    why: 'Only accepted answers count toward the rate, so every row with is_accepted = 0 is dropped before any counting.',
     message: `Keep the answers with is_accepted = 1.` })
   for (const answer of answers) if (answer.is_accepted === 1) accepted.push(answer)
   push({ phase: 'load_answers', activeLine: 3,
+    why: `${accepted.length} of ${answers.length} answer rows have is_accepted = 1. The other ${answers.length - accepted.length} are set aside and never counted.`,
     message: `${accepted.length} accepted answer row(s) kept out of ${answers.length}.` })
 
   for (const question of questions) {
     const matches = accepted.filter(answer => answer.question_id === question.id).length
     push({ phase: 'join_data', questionId: question.id, matches, activeLine: 4,
+      why: `Join question ${question.id} to the accepted answers whose question_id is ${question.id}. This finds ${matches} matching row${matches === 1 ? '' : 's'}.`,
       message: `Join question ${question.id} to ${matches} accepted answer row(s).` })
     rows.push({ questionId: question.id, submissions: question.submissions, accepted: matches, rate: null })
     push({ phase: 'aggregate', questionId: question.id, matches, activeLine: 5,
+      why: `Count the joined rows for question ${question.id}: ${matches} accepted answer${matches === 1 ? '' : 's'}, and it was submitted ${question.submissions} time${question.submissions === 1 ? '' : 's'}. The next question is handled the same way.`,
       message: `Question ${question.id}: accepted count ${matches}, submissions ${question.submissions}.` })
   }
 
@@ -87,16 +92,34 @@ export function buildTrace({ questions, answers }) {
     row.rate = row.submissions === 0 ? '0.000' : (row.accepted / row.submissions).toFixed(3)
   }
   push({ phase: 'calculate_rate', activeLine: 6,
+    why: rows.length ? 'Each rate is accepted count divided by submissions. A question with zero submissions gets rate 0, so the division never runs for it.' : 'There are no questions, so there is no rate to compute.',
     message: rows.length ? 'Rate = accepted count ÷ submissions, shown to three decimals.' : 'No rows to rate.' })
 
   for (const row of rows) {
-    if (best === null || beats(row, best)) best = { ...row }
-    push({ phase: 'find_highest', questionId: row.questionId, activeLine: 7,
+    const previous = best
+    const wins = best === null || beats(row, best)
+    if (wins) best = { ...row }
+    const sameRate = previous !== null && fraction(row).num * fraction(previous).den === fraction(previous).num * fraction(row).den
+    const compare = previous === null ? null : {
+      left: { label: `Rate of ${row.questionId}`, value: row.rate },
+      right: { label: 'Best so far', value: previous.rate },
+      op: sameRate ? '=' : (wins ? '>' : '<'),
+      verdict: sameRate
+        ? (wins ? `Equal rates, and ${row.questionId} has the smaller id, so it takes the lead.` : `Equal rates, but ${previous.questionId} has the smaller id, so it keeps the lead.`)
+        : (wins ? `${row.questionId} is higher, so it becomes the best so far.` : `${previous.questionId} stays ahead.`),
+    }
+    push({ phase: 'find_highest', questionId: row.questionId, activeLine: 7, compare,
+      why: previous === null
+        ? `There is no best yet, so question ${row.questionId} with rate ${row.rate} becomes the best so far.`
+        : `Compare question ${row.questionId} (rate ${row.rate}) with the best so far (question ${previous.questionId}, rate ${previous.rate}). ${wins ? 'It wins, so it replaces the best.' : 'It does not win, so the best stays.'}`,
       message: `Question ${row.questionId} has rate ${row.rate}. Best so far: ${best.questionId} (${best.rate}).` })
   }
 
   const result = best ? best.questionId : null
   push({ phase: 'done', questionId: result, result, activeLine: 8,
+    why: result === null
+      ? 'Every question has been compared, but there were none, so the result is null.'
+      : `Every question has been compared, and nothing beats question ${result}. Its rate is ${best.rate}, so it is returned.`,
     message: result === null ? 'Result: null, because there are no questions.' : `Result: question ${result}.` })
   return { input: { questions, answers }, result, frames }
 }

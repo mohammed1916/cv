@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/highest-answer-rate.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '578',
+  intuition: 'We do this step for each question and repeat it until every rate is known, then keep the best one and stop.',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON object with "questions" (id, submissions) and "answers" (question_id, is_accepted)',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function AnswerRateVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <AnswerRateScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <AnswerRateScene run={run} step={step} />} />
 }
 
 export default withProblemStory(AnswerRateVisualizer, storyGuide);
