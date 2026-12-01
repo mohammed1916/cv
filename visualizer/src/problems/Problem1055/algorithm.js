@@ -60,28 +60,28 @@ export function buildTrace({ source, target }) {
   let next = 0
   const state = (extra = {}) => ({ source, target, assign: assign.slice(), next, pieces, scan: -1, ...extra })
   const add = (phase, line, py, message, extra) => frames.push({ phase, activeLine: L(line), pythonLine: P(py), message, ...state(extra) })
-  add('start', 'let pieces = 0', 'pieces = 0', 'Nothing is formed yet. Target position 0 is the next letter needed.', {})
+  add('start', 'let pieces = 0', 'pieces = 0', 'Nothing is formed yet. Target position 0 is the next letter needed.', { why: 'We need the first target letter, so next is 0 and no piece has been counted yet. Each piece will be one left-to-right pass over source.' })
   let result = null
   while (next < target.length) {
     pieces += 1
     const before = next
-    add('piece', 'pieces++', 'pieces += 1', `Piece ${pieces} starts at target position ${next} (needs "${target[next]}").`, {})
+    add('piece', 'pieces++', 'pieces += 1', `Piece ${pieces} starts at target position ${next} (needs "${target[next]}").`, { why: `Target position ${next} is still unmatched, so piece ${pieces} starts a fresh pass over source from its first letter.` })
     for (let j = 0; j < source.length; j++) {
       if (next < target.length && source[j] === target[next]) {
         assign[next] = pieces
-        add('take', 'next++', 'next_index += 1', `source[${j}] = "${source[j]}" matches target[${next}]; piece ${pieces} takes it.`, { scan: j })
+        add('take', 'next++', 'next_index += 1', `source[${j}] = "${source[j]}" matches target[${next}]; piece ${pieces} takes it.`, { scan: j, why: `The letter "${source[j]}" equals target[${next}], the next letter still needed, so piece ${pieces} takes it and the needed position moves forward.`, compare: { left: { label: 'Source letter', value: source[j] }, right: { label: 'Needed letter', value: target[next] }, op: '=', verdict: 'Match, so the piece advances.' } })
         next += 1
       } else {
-        add('scan', 'if (next < target.length', 'if next_index < len(target) and letter', `source[${j}] = "${source[j]}" does not help piece ${pieces}.`, { scan: j })
+        add('scan', 'if (next < target.length', 'if next_index < len(target) and letter', `source[${j}] = "${source[j]}" does not help piece ${pieces}.`, { scan: j, why: next < target.length ? `Piece ${pieces} is looking for target position ${next}, and "${source[j]}" is not that letter, so the piece skips it and moves on.` : 'Every target letter is already placed, so this source letter changes nothing.', compare: next < target.length ? { left: { label: 'Source letter', value: source[j] }, right: { label: 'Needed letter', value: target[next] }, op: '≠', verdict: 'No match, so the piece skips this letter.' } : null })
       }
     }
     if (next === before) {
-      add('stuck', 'return -1', 'return -1', `No letter matched in piece ${pieces}; target "${target[next]}" at position ${next} cannot be formed.`, {})
+      add('stuck', 'return -1', 'return -1', `No letter matched in piece ${pieces}; target "${target[next]}" at position ${next} cannot be formed.`, { why: `A full pass over source matched nothing for piece ${pieces}, so target position ${next} can never be reached. The loop breaks here and returns -1.` })
       result = -1
       break
     }
   }
   if (result === null) result = pieces
-  add('done', 'return pieces', 'return pieces', result === -1 ? 'The target cannot be formed.' : `${result} piece${result === 1 ? '' : 's'} form the target.`, { pieces: result === -1 ? pieces : result, next })
+  add('done', 'return pieces', 'return pieces', result === -1 ? 'The target cannot be formed.' : `${result} piece${result === 1 ? '' : 's'} form the target.`, { pieces: result === -1 ? pieces : result, next, why: result === -1 ? 'The loop stopped early with -1 because a full pass made no progress.' : `The loop stops because next (${next}) reached the target length ${target.length}, so ${pieces} piece${pieces === 1 ? '' : 's'} cover the whole target.` })
   return { input: { source, target }, result, frames }
 }
