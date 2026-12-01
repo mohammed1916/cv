@@ -15,24 +15,43 @@ export function buildTrace(values) {
   const view = (slow, fast) => tracker.snapshot(table, 0, [{ label: 'slow', nodeId: slow }, { label: 'fast', nodeId: fast < n ? fast : null }], [slow], { title: 'Pointers (slow = slow.next, fast = fast.next.next)' })
   let slow = 0
   let fast = 0
-  const frames = [{ phase: 'start', slow, fast, view: view(slow, fast), activeLine: L('set slow and fast'), message: 'Both pointers start at the head. fast will move twice as quickly as slow.', pythonLine: 11 }]
+  const frames = [{
+    phase: 'start', slow, fast, view: view(slow, fast), activeLine: L('set slow and fast'),
+    message: 'Both pointers start at the head. fast will move twice as quickly as slow.',
+    why: 'We move the pointers and repeat until fast runs off the end of the list. Both start at the head, so the gap between them is zero.',
+    pythonLine: 11,
+  }]
   while (fast < n && fast + 1 < n) {
-    frames.push({ phase: 'check', slow, fast, view: view(slow, fast), activeLine: L('while fast is not empty'), message: `fast is at node ${fast} and fast.next exists, so the pointers can advance.`, pythonLine: 12 })
+    frames.push({
+      phase: 'check', slow, fast, view: view(slow, fast), activeLine: L('while fast is not empty'),
+      message: `fast is at node ${fast} and fast.next exists, so the pointers can advance.`,
+      why: `fast is at node ${fast} and has ${n - fast - 1} node(s) after it, so it can jump two more. The loop continues.`,
+      compare: { left: { label: 'Nodes after fast', value: n - fast - 1 }, right: { label: 'Needed for a double step', value: 1 }, op: '>=', verdict: 'Enough nodes remain, so both pointers move.' },
+      pythonLine: 12,
+    })
     slow += 1
     fast += 2
     frames.push({
       phase: 'advance', slow, fast, view: view(slow, fast), activeLine: L('move slow forward one node'),
       message: `slow moves to node ${slow}; fast jumps two nodes to ${fast < n ? `node ${fast}` : 'null'}. slow has travelled half as far as fast.`,
+      why: `slow moves one node and fast moves two, so fast always covers twice the distance of slow. Now slow is at ${slow} and fast is at ${fast < n ? fast : 'null'}.`,
       pythonLine: 13,
     })
   }
   frames.push({
     phase: 'check', slow, fast, view: view(slow, fast), activeLine: L('while fast is not empty'),
     message: fast >= n ? 'fast is null, so the list had even length and slow is the second middle node.' : `fast is on the last node (fast.next is null), so slow is the exact middle.`,
+    why: `The loop stops here because fast can no longer advance two nodes. ${fast >= n ? 'fast is past the end, so the list has even length.' : 'fast is on the last node, so the list has odd length.'}`,
+    compare: { left: { label: 'fast index', value: fast }, right: { label: 'List length', value: n }, op: '>=', verdict: fast >= n ? 'fast is null, so slow is the second middle node.' : 'fast is on the last node, so slow is the exact middle.' },
     pythonLine: 12,
   })
   const result = values.slice(slow)
-  frames.push({ phase: 'done', slow, fast, view: view(slow, fast), activeLine: L('return slow'), message: `Return the node at index ${slow}; the returned list is [${result.join(', ')}].`, pythonLine: 19 })
+  frames.push({
+    phase: 'done', slow, fast, view: view(slow, fast), activeLine: L('return slow'),
+    message: `Return the node at index ${slow}; the returned list is [${result.join(', ')}].`,
+    why: `slow is the answer, so we return the list starting from index ${slow}.`,
+    pythonLine: 19,
+  })
   return { input: [...values], result, frames }
 }
 

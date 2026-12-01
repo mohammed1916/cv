@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import ListPointerView from '../../components/shared/ListPointerView'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function MiddleOfTheLinkedList() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const nodes = run.input.map((value, id) => ({ id, value }))
       const pointers = [{ id: step.slow, label: 'slow', tone: 'primary' }]
