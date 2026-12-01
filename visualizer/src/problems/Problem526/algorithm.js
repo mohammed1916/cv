@@ -33,33 +33,46 @@ export function buildTrace(n) {
     pos: 0, candidate: null, valid: null, arrangement: [...arrangement], used: [...used].sort((a, b) => a - b), count, n, ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Start for n = ${n}: positions 1..${n}, no values used yet.` })
+  push({ phase: 'init', activeLine: 2, message: `Start for n = ${n}: positions 1..${n}, no values used yet.`,
+    why: 'We do this step and repeat it, position by position, until every position is filled or every choice has been tried. Position 1 starts with no values used.' })
 
   function place(pos) {
     if (pos > n) {
       count += 1
-      push({ pos, phase: 'found', activeLine: 4, message: `Position ${pos} is past n, so arrangement [${arrangement.join(', ')}] counts. Total ${count}.` })
+      push({ pos, phase: 'found', activeLine: 4, message: `Position ${pos} is past n, so arrangement [${arrangement.join(', ')}] counts. Total ${count}.`,
+        why: `The loop stops here because position ${pos} is past n: every position has a value, so the arrangement [${arrangement.join(', ')}] is beautiful and the total becomes ${count}.` })
       return
     }
-    push({ pos, phase: 'place', activeLine: 5, message: `Fill position ${pos}: try values 1..${n}.` })
+    push({ pos, phase: 'place', activeLine: 5, message: `Fill position ${pos}: try values 1..${n}.`,
+      why: `Position ${pos} needs a value, so we try each value from 1 to ${n} in turn. The values already placed for positions 1 to ${pos - 1} stay fixed.` })
     for (let v = 1; v <= n; v++) {
       const related = v % pos === 0 || pos % v === 0
       const allowed = !used.has(v) && related
+      const verdict = used.has(v)
+        ? 'Already used, so it is not allowed.'
+        : related
+          ? (v % pos === 0 ? 'The value divides the position, so it is allowed.' : 'The position divides the value, so it is allowed.')
+          : 'Neither divides the other, so it is not allowed.'
       push({ pos, candidate: v, valid: allowed, phase: 'check', activeLine: 6,
-        message: `Position ${pos}, value ${v}: ${used.has(v) ? 'already used' : related ? 'divisible relation holds' : 'no divisible relation'}${allowed ? ', allowed.' : '.'}` })
+        message: `Position ${pos}, value ${v}: ${used.has(v) ? 'already used' : related ? 'divisible relation holds' : 'no divisible relation'}${allowed ? ', allowed.' : '.'}`,
+        why: `Value ${v} is tested for position ${pos}. A value must be unused and must divide the position or be divisible by it.`,
+        compare: { left: { label: 'Value', value: v }, right: { label: 'Position', value: pos }, op: '≠', verdict } })
       if (!allowed) continue
       used.add(v)
       arrangement.push(v)
-      push({ pos, candidate: v, valid: true, phase: 'choose', activeLine: 7, message: `Place ${v} at position ${pos}.` })
+      push({ pos, candidate: v, valid: true, phase: 'choose', activeLine: 7, message: `Place ${v} at position ${pos}.`,
+        why: `Value ${v} fits position ${pos}, so it is placed there and marked used. The search then moves on to position ${pos + 1}.` })
       place(pos + 1)
       arrangement.pop()
       used.delete(v)
-      push({ pos, candidate: v, valid: true, phase: 'undo', activeLine: 8, message: `Remove ${v} from position ${pos}.` })
+      push({ pos, candidate: v, valid: true, phase: 'undo', activeLine: 8, message: `Remove ${v} from position ${pos}.`,
+        why: `Backtrack: every continuation after value ${v} at position ${pos} has been explored, so ${v} is removed and position ${pos} tries its next value.` })
     }
   }
 
   place(1)
-  push({ pos: n + 1, phase: 'done', activeLine: 10, message: `Done. ${count} beautiful arrangements for n = ${n}.` })
+  push({ pos: n + 1, phase: 'done', activeLine: 10, message: `Done. ${count} beautiful arrangements for n = ${n}.`,
+    why: `The loop stops here because every value for position 1 has been tried and every branch explored. The count ${count} is the answer.` })
   return { input: n, result: count, frames }
 }
 
