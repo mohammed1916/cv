@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import authoredExamples from '../../config/examples/collection--1013.js'
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/partition-array-into-three-parts-with-equal-sum/',
   complexity: 'O(n) time and O(1) auxiliary space: one total pass and one scan.',
   question: "Decide whether an array can be cut into three non-empty contiguous parts that have equal sums.",
+  intuition: "We close a part each time the running sum reaches one third of the total, and repeat until the array ends.",
   approaches: [
     { name: "Prefix target scan", intuition: "The total must split into thirds; scan for prefix sums reaching one third and then two thirds in order.", time: "O(n)", space: "O(1)" },
   ],
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function PartitionThreeEqualParts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.state
     const arr = run.input.arr
     const current = run.frames.indexOf(step)
