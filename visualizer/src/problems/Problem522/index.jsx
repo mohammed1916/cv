@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-uncommon-subsequence-ii.js';
@@ -15,6 +15,7 @@ const definition = {
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Strings as a JSON array',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.strs) })),
+  intuition: 'Try the longest strings first. The first one that no other string contains is the answer, because a whole string is always a valid candidate.',
   complexity: 'Time is O(n^2 * L) for n strings of length up to L, since each candidate is tested against the others. Space is O(n * L) for the sorted copy.',
   question: 'Given several strings, return the length of the longest string that is a subsequence of exactly one of them, or -1 if no such string exists.',
   approaches: [
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function LongestUncommonSubsequenceIIVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LongestUncommonSubsequenceIIScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <LongestUncommonSubsequenceIIScene run={run} step={step} />} />
 }
 
 export default withProblemStory(LongestUncommonSubsequenceIIVisualizer, storyGuide);

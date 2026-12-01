@@ -43,21 +43,30 @@ export function buildTrace(strs) {
   const frames = []
   const ordered = [...strs].sort((x, y) => y.length - x.length)
   const snapshot = list => [...list]
-  frames.push({ phase: 'init', activeLine: 1, strs: snapshot(strs), ordered: [], candidate: -1, compare: -1,
-    result: null, word: '', message: `Start with ${strs.length} strings.` })
-  frames.push({ phase: 'sort', activeLine: 2, strs: snapshot(strs), ordered: snapshot(ordered), candidate: -1, compare: -1,
-    result: null, word: '', message: 'Sorted longest first.' })
+  const frame = fields => frames.push({ strs: snapshot(strs), ordered: snapshot(ordered), candidate: -1, compareIndex: -1,
+    result: null, word: '', why: '', ...fields })
+  frame({ phase: 'init', activeLine: 1, ordered: [],
+    why: `We try candidates one at a time, longest first, and stop at the first one no other string contains. There are ${strs.length} strings to consider.`,
+    message: `Start with ${strs.length} strings.` })
+  frame({ phase: 'sort', activeLine: 2, ordered: snapshot(ordered),
+    why: `Sorting longest first means the first candidate that survives is the longest possible answer, so later candidates never need to be checked for length.`,
+    message: 'Sorted longest first.' })
 
   for (let i = 0; i < ordered.length; i++) {
     const candidate = ordered[i]
-    frames.push({ phase: 'candidate', activeLine: 3, strs: snapshot(strs), ordered: snapshot(ordered), candidate: i, compare: -1,
-      result: null, word: candidate, message: `Candidate "${candidate}" (index ${i} in sorted order).` })
+    frame({ phase: 'candidate', activeLine: 3, candidate: i, word: candidate,
+      why: `The next candidate is "${candidate}" with length ${candidate.length}. It is the longest entry not yet ruled out, so it is the best one to test.`,
+      message: `Candidate "${candidate}" (index ${i} in sorted order).` })
     let blockedBy = -1
     for (let j = 0; j < ordered.length; j++) {
       if (j === i) continue
       const contained = isSubsequence(candidate, ordered[j])
-      frames.push({ phase: 'scan', activeLine: 4, strs: snapshot(strs), ordered: snapshot(ordered), candidate: i, compare: j,
-        result: null, word: candidate, contained, message: contained
+      frame({ phase: 'scan', activeLine: 4, candidate: i, compareIndex: j, word: candidate, contained,
+        why: contained
+          ? `"${candidate}" can be read from "${ordered[j]}" by skipping letters, so this candidate is a subsequence of another entry. That makes it not uncommon.`
+          : `"${candidate}" cannot be read from "${ordered[j]}", so this entry does not block the candidate. The other entries still need checking.`,
+        compare: { left: { label: 'Candidate', value: candidate }, right: { label: 'Other', value: ordered[j] }, op: contained ? 'in' : 'not in', verdict: contained ? 'Contained, so the candidate is blocked.' : 'Not contained, so keep checking.' },
+        message: contained
           ? `"${candidate}" is a subsequence of "${ordered[j]}".`
           : `"${candidate}" is not a subsequence of "${ordered[j]}".` })
       if (contained) {
@@ -66,17 +75,20 @@ export function buildTrace(strs) {
       }
     }
     if (blockedBy >= 0) {
-      frames.push({ phase: 'blocked', activeLine: 4, strs: snapshot(strs), ordered: snapshot(ordered), candidate: i, compare: blockedBy,
-        result: null, word: candidate, message: `Blocked: "${candidate}" appears inside "${ordered[blockedBy]}".` })
+      frame({ phase: 'blocked', activeLine: 4, candidate: i, compareIndex: blockedBy, word: candidate,
+        why: `The loop stops checking "${candidate}" here, because "${ordered[blockedBy]}" already contains it. A blocked candidate is not uncommon, so the search moves to the next candidate.`,
+        message: `Blocked: "${candidate}" appears inside "${ordered[blockedBy]}".` })
       continue
     }
-    frames.push({ phase: 'found', activeLine: 5, strs: snapshot(strs), ordered: snapshot(ordered), candidate: i, compare: -1,
-      result: candidate.length, word: candidate, message: `Found "${candidate}": answer ${candidate.length}.` })
+    frame({ phase: 'found', activeLine: 5, candidate: i, compareIndex: -1, word: candidate, result: candidate.length,
+      why: `The loop stops here because "${candidate}" is not a subsequence of any other entry. It is uncommon, and it is the longest such entry, so its length ${candidate.length} is the answer.`,
+      message: `Found "${candidate}": answer ${candidate.length}.` })
     return { input: strs, result: candidate.length, frames }
   }
 
-  frames.push({ phase: 'none', activeLine: 6, strs: snapshot(strs), ordered: snapshot(ordered), candidate: -1, compare: -1,
-    result: -1, word: '', message: 'No uncommon subsequence: answer -1.' })
+  frame({ phase: 'none', activeLine: 6, result: -1,
+    why: 'The loop stops here because every candidate was blocked by another entry. No uncommon subsequence exists, so the answer is -1.',
+    message: 'No uncommon subsequence: answer -1.' })
   return { input: strs, result: -1, frames }
 }
 
