@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
 const definition = {
   number: meta.number, phases, parse: parseInput, build: buildTrace, code, python, inputLabel,
+  intuition: "We slide the window one day right and repeat until the last window has been scored.",
   question: "Compute a score for a diet plan from the calories of consecutive days in a window of length k.",
   approaches: [
     { name: "Sliding window sum", intuition: "Keep the running total of the last k days and compare it with the lower and upper bounds.", time: "O(n)", space: "O(1)" },
@@ -15,7 +16,7 @@ const definition = {
 const VERDICT = { above: 'above the upper limit: +1', below: 'below the lower limit: -1', inside: 'inside the limits: no change' }
 
 export default function DietPlanPerformance() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { values, window, start, total, score, sums, low, high, verdict } = step.snapshot
     const pointers = start === null ? {} : { l: start, r: start + window - 1 }
     const marks = {}

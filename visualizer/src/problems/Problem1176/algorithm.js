@@ -54,15 +54,17 @@ export function buildTrace({ values, window, low, high }) {
   const sums = []
   const frames = []
   const state = { values, window, low, high, start: null, total: null, verdict: null, score: 0, sums }
-  const push = (phase, key, message) => frames.push({
-    phase, activeLine: L[key], pythonLine: P[key], message,
+  const push = (phase, key, message, why, compare) => frames.push({
+    phase, activeLine: L[key], pythonLine: P[key], message, why,
+    ...(compare ? { compare } : {}),
     snapshot: { ...state, sums: [...sums] },
   })
 
   let total = 0
   for (let i = 0; i < window; i++) total += values[i]
   Object.assign(state, { start: 0, total })
-  push('setup', 'init', `The first window has ${window} values and totals ${total}.`)
+  push('setup', 'init', `The first window has ${window} values and totals ${total}.`,
+    `Adding the first ${window} values once is the only full sum we need. The first window totals ${total}, and every later total will be updated from it.`)
 
   for (let start = 0; start <= n - window; start++) {
     if (start > 0) {
@@ -70,7 +72,8 @@ export function buildTrace({ values, window, low, high }) {
       const leaving = values[start - 1]
       total += entering - leaving
       Object.assign(state, { start, total })
-      push('slide', 'slide', `The window starting at index ${start} adds ${entering} and drops ${leaving}, so its total is ${total}.`)
+      push('slide', 'slide', `The window starting at index ${start} adds ${entering} and drops ${leaving}, so its total is ${total}.`,
+        `The window moves one day right: ${entering} enters on the right and ${leaving} leaves on the left. One addition and one subtraction give the new total of ${total}, with no re-summing.`)
     }
     let verdict = 'inside'
     if (total > high) { verdict = 'above'; state.score += 1 } else if (total < low) { verdict = 'below'; state.score -= 1 }
@@ -82,11 +85,18 @@ export function buildTrace({ values, window, low, high }) {
       : verdict === 'below'
         ? `${total} is below ${low}, so the score goes down by 1.`
         : `${total} lies within [${low}, ${high}], so the score stays the same.`
-    push('score', key, `Window at index ${start}: ${reason} Score is now ${state.score}.`)
+    const compare = verdict === 'above'
+      ? { left: { label: 'Window total', value: total }, right: { label: 'upper limit', value: high }, op: '>', verdict: 'Above the upper limit, so the score goes up by 1.' }
+      : verdict === 'below'
+        ? { left: { label: 'Window total', value: total }, right: { label: 'lower limit', value: low }, op: '<', verdict: 'Below the lower limit, so the score goes down by 1.' }
+        : { left: { label: 'Window total', value: total }, right: { label: 'upper limit', value: high }, op: '<=', verdict: `Not above the upper limit, and not below the lower limit ${low}, so no change.` }
+    push('score', key, `Window at index ${start}: ${reason} Score is now ${state.score}.`,
+      `Window ${start} covers ${window} days with total ${total}. It is checked against both limits, and only one outcome applies.`, compare)
   }
 
   Object.assign(state, { start: null, verdict: null })
-  push('done', 'ret', `Final score: ${state.score}.`)
+  push('done', 'ret', `Final score: ${state.score}.`,
+    `The loop stops here: the last window starts at index ${n - window}, so every window has been scored. The final score is ${state.score}.`)
   return { input: { values, window, low, high }, result: state.score, frames }
 }
 
