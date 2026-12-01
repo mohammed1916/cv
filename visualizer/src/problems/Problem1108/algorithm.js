@@ -35,12 +35,14 @@ function lineOf(lines, key) {
   if (index < 0) throw new Error(`Missing line: ${key}`)
   return index + 1
 }
-const frame = (phase, step, message, snapshot) => ({
+const frame = (phase, step, message, snapshot, why, compare = null) => ({
   phase,
   activeLine: lineOf(CODE_TEXT.split('\n'), STEP[step][0]),
   pythonLine: lineOf(PY, STEP[step][1]),
   message,
   snapshot,
+  why,
+  compare,
 })
 
 export const phases = [
@@ -75,21 +77,28 @@ export function buildTrace(address) {
   const out = []
   let rendered = ''
   const snap = extra => ({ address, out: [...out], rendered, ...extra })
-  const frames = [frame('start', 'start', 'The output starts empty.', snap({ index: -1 }))]
+  const frames = [frame('start', 'start', 'The output starts empty.', snap({ index: -1 }),
+    `We start with an empty output and then repeat one step for each character. The address has ${address.length} characters, so the loop will run ${address.length} times.`)]
   for (let index = 0; index < address.length; index++) {
     const ch = address[index]
-    frames.push(frame('read', 'read', `Read "${ch}" at position ${index}.`, snap({ index })))
+    frames.push(frame('read', 'read', `Read "${ch}" at position ${index}.`, snap({ index }),
+      `The loop is at position ${index} of ${address.length - 1}. The character here is "${ch}", and the next check decides what goes to the output.`))
     if (ch === '.') {
       out.push('[.]')
       rendered = out.join('')
-      frames.push(frame('dot', 'dot', 'A separator becomes [.] in the output.', snap({ index })))
+      frames.push(frame('dot', 'dot', 'A separator becomes [.] in the output.', snap({ index }),
+        `The check asks whether "${ch}" equals the dot, and it does, so the three characters [.] are written instead of the dot.`,
+        { left: { label: 'character', value: ch }, right: { label: 'dot', value: '.' }, op: '=', verdict: 'It matches, so the dot is replaced.' }))
     } else {
       out.push(ch)
       rendered = out.join('')
-      frames.push(frame('keep', 'keep', `Digit "${ch}" is copied unchanged.`, snap({ index })))
+      frames.push(frame('keep', 'keep', `Digit "${ch}" is copied unchanged.`, snap({ index }),
+        `The check asks whether "${ch}" equals the dot, and it does not, so the character is copied as it is.`,
+        { left: { label: 'character', value: ch }, right: { label: 'dot', value: '.' }, op: '≠', verdict: 'It differs, so the character is copied unchanged.' }))
     }
   }
   const result = out.join('')
-  frames.push(frame('done', 'done', 'Return the rewritten address.', snap({ index: address.length, rendered: result })))
+  frames.push(frame('done', 'done', 'Return the rewritten address.', snap({ index: address.length, rendered: result }),
+    `The loop stops here because position ${address.length} is past the last character, so every character has been read. The output holds ${out.length} pieces and is returned.`))
   return { input: address, result, frames }
 }

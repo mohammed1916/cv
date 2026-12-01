@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
 const definition = {
+  intuition: "We copy the address one character at a time, and repeat until the last character, writing [.] wherever a dot appears.",
   question: "Replace every dot in an IPv4 address with the marker [.].",
   approaches: [
     { name: "Scan and copy", intuition: "Copy each character, substituting the marker for each dot.", time: "O(n)", space: "O(n)" },
@@ -14,7 +15,7 @@ const definition = {
 }
 
 export default function DefangVisual() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const s = step.snapshot
       const pointers = s.index >= 0 && s.index < s.address.length ? { read: s.index } : {}
