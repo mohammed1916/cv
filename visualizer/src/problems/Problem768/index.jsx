@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/max-chunks-to-make-sorted-ii/',
   complexity: 'O(n) time and O(n) space with the monotonic stack.',
   question: "Split an array into the most chunks that can each be sorted and concatenated into a sorted array.",
+  intuition: 'We read values left to right and repeat: start a new chunk or merge chunks, until the array ends.',
   approaches: [
     { name: "Monotonic stack of chunk maxima", intuition: "Keep a stack of chunk maxima and merge chunks when a smaller value arrives.", time: "O(n)", space: "O(n)" },
   ],
@@ -24,7 +25,7 @@ const definition = {
   ],
 }
 export default function MaxChunksII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Array" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => (i < step.index ? 'seen' : '')} />
     <StackLane title="Chunk maxima stack" items={step.stack} note={step.held !== undefined ? `held: ${step.held}` : undefined} />
     <output aria-label="Chunk count">{step.phase === 'done' ? 'Maximum chunks' : 'Chunks so far'}: {step.stack.length}</output>
