@@ -37,33 +37,33 @@ export function buildTrace(urls) {
   const snapshot = () => ({ urlToCode: [...urlToCode.entries()], codeToUrl: [...codeToUrl.entries()], counter })
   const push = fields => frames.push({ urls, ...snapshot(), url: null, code: null, tinyUrl: null, decoded: null, reused: false, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: 'Start with empty maps and a counter at 0.' })
+  push({ phase: 'init', activeLine: 2, why: 'We encode and then decode each URL, and repeat for every URL in the list. The maps start empty so the first URL gets code 0.', message: 'Start with empty maps and a counter at 0.' })
 
   for (const url of urls) {
-    push({ phase: 'lookup', activeLine: 4, url, message: `Encode ${url}: is this URL already stored?` })
+    push({ phase: 'lookup', activeLine: 4, url, why: `Before giving ${url} a code, check the long-to-code map. A repeated URL must reuse its code, so one long URL always has one tiny URL.`, message: `Encode ${url}: is this URL already stored?` })
     let code
     if (urlToCode.has(url)) {
       code = urlToCode.get(url)
-      push({ phase: 'encoded', activeLine: 8, url, code, reused: true, tinyUrl: PREFIX + code, message: `Seen before: reuse code ${code}.` })
+      push({ phase: 'encoded', activeLine: 8, url, code, reused: true, tinyUrl: PREFIX + code, why: `${url} is already in the map with code ${code}, so that code is reused and the counter does not move.`, message: `Seen before: reuse code ${code}.` })
     } else {
       code = String(counter)
-      push({ phase: 'assign', activeLine: 6, url, code, message: `New URL: the counter gives code ${code}.` })
+      push({ phase: 'assign', activeLine: 6, url, code, why: `${url} is new, so it takes the current counter value ${code}. The counter then moves on, so the next new URL gets a different code.`, message: `New URL: the counter gives code ${code}.` })
       counter++
       urlToCode.set(url, code)
       codeToUrl.set(code, url)
-      push({ phase: 'store', activeLine: 7, url, code, message: `Store ${code} → ${url} and ${url} → ${code}.` })
-      push({ phase: 'encoded', activeLine: 8, url, code, tinyUrl: PREFIX + code, message: `Tiny URL: ${PREFIX + code}.` })
+      push({ phase: 'store', activeLine: 7, url, code, why: `Encode looks up URLs and decode looks up codes, so the code is written to both maps. Without the reverse entry, ${code} could not be decoded.`, message: `Store ${code} → ${url} and ${url} → ${code}.` })
+      push({ phase: 'encoded', activeLine: 8, url, code, tinyUrl: PREFIX + code, why: `The tiny URL is the fixed prefix followed by the code ${code}. This is the answer that encode returns.`, message: `Tiny URL: ${PREFIX + code}.` })
     }
     const tinyUrl = PREFIX + code
 
     const extracted = tinyUrl.slice(tinyUrl.lastIndexOf('/') + 1)
-    push({ phase: 'extract', activeLine: 10, url, code: extracted, tinyUrl, message: `Decode ${tinyUrl}: the last segment is ${extracted}.` })
+    push({ phase: 'extract', activeLine: 10, url, code: extracted, tinyUrl, why: `Decode only reads the last path segment of ${tinyUrl}. That segment is ${extracted}, which is the key for the reverse map.`, message: `Decode ${tinyUrl}: the last segment is ${extracted}.` })
     const decoded = codeToUrl.get(extracted)
-    push({ phase: 'decoded', activeLine: 11, url, code: extracted, tinyUrl, decoded, message: `${extracted} maps back to ${decoded}.` })
+    push({ phase: 'decoded', activeLine: 11, url, code: extracted, tinyUrl, decoded, why: `The reverse map turns ${extracted} back into ${decoded}. The round trip works when this equals the original ${url}.`, message: `${extracted} maps back to ${decoded}.` })
     results.push(decoded)
   }
 
-  push({ phase: 'done', activeLine: 11, url: null, code: null, tinyUrl: null, decoded: null, message: `Done. ${results.length} round trip${results.length === 1 ? '' : 's'} succeeded.` })
+  push({ phase: 'done', activeLine: 11, url: null, code: null, tinyUrl: null, decoded: null, why: `The loop stops here because every URL in the list has been encoded and decoded. ${results.length} round trip${results.length === 1 ? '' : 's'} finished.`, message: `Done. ${results.length} round trip${results.length === 1 ? '' : 's'} succeeded.` })
   return { input: urls, result: results, frames }
 }
 
