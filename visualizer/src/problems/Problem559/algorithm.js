@@ -63,10 +63,13 @@ export function buildTrace(tokens) {
 
   if (!tree) {
     snap({ phase: 'check', activeLine: 2, node: null, child: null, best: null, depth: null,
+      why: 'The function first asks whether the node exists. There is no root, so there is nothing to descend into and the depth is the base case 0.',
       message: 'The root is empty, so the depth is 0.' })
     snap({ phase: 'return', activeLine: 3, node: null, child: null, best: null, depth: 0,
+      why: 'Returning 0 here is the stop condition for the empty tree. No loop runs and no recursion happens.',
       message: 'Return 0 for the empty tree.' })
     snap({ phase: 'done', activeLine: 3, node: null, child: null, best: null, depth: 0,
+      why: 'The stop condition was met at the root, so the whole computation ends with depth 0.',
       message: 'Done. Maximum depth is 0.' })
     return { input: tokens, result: 0, frames, nodes: [] }
   }
@@ -76,23 +79,31 @@ export function buildTrace(tokens) {
     const node = nodes[id]
     calls.push(id)
     snap({ phase: 'check', activeLine: 2, node: id, child: null, best: null, depth: null,
+      why: `We enter node ${node.val}. It exists, so it counts as one level, and its depth is at least 1 before we look at its children.`,
       message: `Enter node ${node.val}. It exists, so its depth is at least 1.` })
     let best = 0
     snap({ phase: 'loop', activeLine: 5, node: id, child: null, best, depth: null,
+      why: node.children.length === 0
+        ? `${node.val} has no children, so the loop has nothing to visit. The loop stops immediately with best = 0.`
+        : `${node.val} has ${node.children.length} child(ren). We will visit each one, recurse, and keep the largest depth found, starting from best = 0.`,
       message: node.children.length === 0
         ? `${node.val} has no children, so the loop body never runs.`
         : `Start the loop over ${node.children.length} child(ren) of ${node.val}.` })
     for (const childId of node.children) {
       snap({ phase: 'recurse', activeLine: 6, node: id, child: childId, best, depth: null,
+        why: `We descend into child ${nodes[childId].val} and ask it for its own depth. Its answer will tell us how deep the subtree below ${node.val} goes.`,
         message: `Recurse into child ${nodes[childId].val}.` })
       const childDepth = visit(childId)
       best = Math.max(best, childDepth)
       snap({ phase: 'compare', activeLine: 7, node: id, child: childId, best, depth: null, childDepth,
+        why: `The child returned depth ${childDepth}. We compare it with the best so far and keep the larger value, so best is now ${best}.`,
+        compare: { left: { label: 'Child depth', value: childDepth }, right: { label: 'Best so far', value: best }, op: '<=', verdict: 'Best is at least the child depth, so keep it.' },
         message: `Child ${nodes[childId].val} has depth ${childDepth}; best is now ${best}.` })
     }
     const depth = 1 + best
     returned.push([id, depth])
     snap({ phase: 'return', activeLine: 8, node: id, child: null, best, depth,
+      why: `The loop is finished, so we backtrack from ${node.val}. Its depth is one more than the deepest child, giving 1 + ${best} = ${depth}, which is returned to the caller.`,
       message: `Return 1 + ${best} = ${depth} from ${node.val}.` })
     calls.pop()
     return depth
@@ -100,6 +111,7 @@ export function buildTrace(tokens) {
 
   const rootDepth = visit(0)
   snap({ phase: 'done', activeLine: 8, node: null, child: null, best: null, depth: rootDepth,
+    why: `The root call has returned, and every branch has been explored and backtracked. The longest root-to-leaf path has ${rootDepth} node(s).`,
     message: `Done. Maximum depth is ${rootDepth}.` })
   return { input: tokens, result: rootDepth, frames, nodes }
 }
