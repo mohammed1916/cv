@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -33,7 +33,7 @@ const definition = {
 }
 
 export default function PrimePalindrome() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const digits = step.p === null || step.p === undefined ? '' : String(step.p)
     const halfLen = step.half === null || step.half === undefined ? 0 : String(step.half).length
     return <>
