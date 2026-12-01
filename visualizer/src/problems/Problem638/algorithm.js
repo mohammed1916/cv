@@ -14,27 +14,32 @@ export function parseInput(text) {
 // or applies an offer that fits without overbuying and continues from the smaller remainder.
 export function buildTrace({ price, special, needs }) {
   const memo = new Map()
-  const frames = [{ phase: 'start', needs: [...needs], best: null, offer: null, activeLine: L('const memo = new Map()'), pythonLine: P('memo = {}'), message: 'Compare buying the remaining items at list price with applying each offer that fits.' }]
+  const frames = [{ phase: 'start', needs: [...needs], best: null, offer: null, activeLine: L('const memo = new Map()'), pythonLine: P('memo = {}'), why: 'We repeat over the remaining needs. Each state compares buying everything at list price with each offer that fits, then continues on the smaller remainder. The search stops when no offer fits and the memo has the answer. Nothing has been priced yet.', message: 'Compare buying the remaining items at list price with applying each offer that fits.' }]
   const listCost = counts => counts.reduce((sum, q, i) => sum + q * price[i], 0)
   function solve(counts, offerPath) {
     const key = counts.join(',')
-    if (memo.has(key)) return memo.get(key)
+    if (memo.has(key)) {
+      frames.push({ phase: 'offer', needs: [...counts], best: memo.get(key), offer: null, path: offerPath, activeLine: L('if (memo.has(key))'), pythonLine: P('if remaining in memo'), why: `The needs [${counts.join(', ')}] were already solved from another offer order. The loop does not repeat that work, so it returns the saved best of ${memo.get(key)} and stops this branch here.`, message: `Reuse the saved best ${memo.get(key)} for [${counts.join(', ')}].` })
+      return memo.get(key)
+    }
     let best = listCost(counts)
-    frames.push({ phase: 'price', needs: [...counts], best, offer: null, path: offerPath, activeLine: L('let best = listCost'), pythonLine: P('best = sum('), message: `Remaining [${counts.join(', ')}]: list price ${best}.` })
+    frames.push({ phase: 'price', needs: [...counts], best, offer: null, path: offerPath, activeLine: L('let best = listCost'), pythonLine: P('best = sum('), why: `For the remaining needs [${counts.join(', ')}], buying everything at list price costs ${best}. That is the starting best, and each offer must beat it.`, message: `Remaining [${counts.join(', ')}]: list price ${best}.` })
     for (const offer of special) {
       const take = offer.slice(0, -1)
       if (take.every((c, i) => c <= counts[i])) {
         const rest = counts.map((q, i) => q - take[i])
         const cost = offer[offer.length - 1] + solve(rest, [...offerPath, offer])
+        const previousBest = best
         if (cost < best) best = cost
-        frames.push({ phase: 'offer', needs: [...counts], best, offer, path: offerPath, activeLine: L('best = Math.min'), pythonLine: P('best = min('), message: `Offer [${offer.join(', ')}] fits; best for these needs is ${best}.` })
+        const verdict = cost < previousBest ? 'Cheaper, so it becomes the best.' : 'Not cheaper, so the best stays.'
+        frames.push({ phase: 'offer', needs: [...counts], best, offer, path: offerPath, activeLine: L('best = Math.min'), pythonLine: P('best = min('), why: `Offer [${offer.join(', ')}] fits, leaving [${rest.join(', ')}] to buy. Its total is the bundle price plus the best for the rest, which is ${cost}. That is compared with the best so far.`, compare: { left: { label: 'Offer route cost', value: cost }, right: { label: 'Best before', value: previousBest }, op: cost < previousBest ? '<' : '>=', verdict }, message: `Offer [${offer.join(', ')}] fits; best for these needs is ${best}.` })
       }
     }
     memo.set(key, best)
     return best
   }
   const result = solve([...needs], [])
-  frames.push({ phase: 'done', needs: [...needs], best: result, offer: null, result, activeLine: L('return solve'), pythonLine: P('return solve('), message: `Minimum price: ${result}.` })
+  frames.push({ phase: 'done', needs: [...needs], best: result, offer: null, result, activeLine: L('return solve'), pythonLine: P('return solve('), why: `The loop stops here because every offer has been checked for the full list and the memo holds each state. The cheapest total for the original needs is ${result}.`, message: `Minimum price: ${result}.` })
   return { input: { price, special, needs }, result, frames }
 }
 
