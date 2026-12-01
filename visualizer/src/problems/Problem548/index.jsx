@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/split-array-with-equal-sum.js';
@@ -10,6 +10,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 
 const definition = {
   ...algorithm,
+  intuition: 'We do this step and repeat it for each middle cut until we find a right cut whose parts are all equal, or run out of cuts.',
   number: '548',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function SplitArrayEqualSumVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SplitArrayEqualSumScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SplitArrayEqualSumScene run={run} step={step} />} />
 }
 
 export default withProblemStory(SplitArrayEqualSumVisualizer, storyGuide);

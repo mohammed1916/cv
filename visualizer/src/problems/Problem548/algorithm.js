@@ -62,26 +62,39 @@ export function buildTrace(nums) {
     nums: [...nums], pre: null, cuts: null, parts: null, seen: null, found: false, result: null, message: '', ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `${n} values. Looking for cuts i < j < k that make four equal parts.` })
+  push({ phase: 'init', activeLine: 2,
+    why: `We do this step and repeat it for each middle cut until a right cut gives four equal parts, or the cuts run out. Here there are ${n} values, and we need three cuts that leave four nonempty parts of equal sum.`,
+    message: `${n} values. Looking for cuts i < j < k that make four equal parts.` })
   if (n < 7) {
-    push({ phase: 'none', activeLine: 3, message: `Only ${n} values: four nonempty parts need at least 7, so the answer is false.` })
-    push({ phase: 'done', activeLine: 11, result: false, message: 'Done. No split exists.' })
+    push({ phase: 'none', activeLine: 3,
+      why: `Four nonempty parts need at least 7 values, because three cut values sit between them. With ${n} values there is no room, so the loop never starts.`,
+      compare: { left: { label: 'Values', value: n }, right: { label: 'Needed', value: 7 }, op: '<', verdict: 'Too few values, so no split exists.' },
+      message: `Only ${n} values: four nonempty parts need at least 7, so the answer is false.` })
+    push({ phase: 'done', activeLine: 11, result: false,
+      why: 'The loop stops here before it starts because the array is too short. The answer is false.',
+      message: 'Done. No split exists.' })
     return { input: nums, result: false, frames }
   }
 
   const pre = [0]
   for (let x = 0; x < n; x++) pre.push(pre[x] + nums[x])
-  push({ phase: 'prefix', activeLine: 5, pre: [...pre], message: `Prefix sums: pre[${n}] = ${pre[n]} is the total.` })
+  push({ phase: 'prefix', activeLine: 5, pre: [...pre],
+    why: `Prefix sums let any part's sum be read with one subtraction. The total is pre[${n}] = ${pre[n]}, and any part is pre[end] minus pre[start], so every comparison below is one subtraction each.`,
+    message: `Prefix sums: pre[${n}] = ${pre[n]} is the total.` })
 
   for (let j = 3; j <= n - 4; j++) {
     const seen = new Set()
-    push({ phase: 'middle', activeLine: 6, cuts: { j }, seen: [], message: `Middle cut j=${j}. Start with no remembered left sums.` })
+    push({ phase: 'middle', activeLine: 6, cuts: { j }, seen: [],
+      why: `Fix the middle cut at j=${j}. The left cut i must sit before it, so we start with an empty set of left sums that could match the middle part.`,
+      message: `Middle cut j=${j}. Start with no remembered left sums.` })
     for (let i = 1; i <= j - 2; i++) {
       const left = pre[i]
       const mid = pre[j] - pre[i + 1]
       const matched = left === mid
       if (matched) seen.add(left)
       push({ phase: 'left', activeLine: matched ? 8 : 7, cuts: { i, j }, parts: [left, mid], seen: [...seen],
+        why: `With the middle cut at ${j} and the left cut at ${i}, the left part sums to ${left} and the middle part sums to ${mid}. ${matched ? 'They are equal, so this sum is remembered as a candidate.' : 'They differ, so this left cut cannot be the first of four equal parts.'}`,
+        compare: { left: { label: 'Left part', value: left }, right: { label: 'Middle part', value: mid }, op: matched ? '=' : '!=', verdict: matched ? 'Equal, so the sum is remembered.' : 'Different, so nothing is remembered.' },
         message: matched
           ? `Left cut i=${i}: left part ${left} equals middle part ${mid}. Remember ${left}.`
           : `Left cut i=${i}: left part ${left} differs from middle part ${mid}.` })
@@ -91,16 +104,21 @@ export function buildTrace(nums) {
       const last = pre[n] - pre[k + 1]
       const hit = last === third && seen.has(third)
       push({ phase: 'right', activeLine: 10, cuts: { i: null, j, k }, parts: [third, last], seen: [...seen],
+        why: `With the right cut at ${k}, the third part sums to ${third} and the last part to ${last}. ${hit ? `The last part matches, and ${third} is a remembered left sum, so the split is found.` : 'The check needs the last part to equal the third and the third to be remembered. If either fails, the next right cut is tried.'}`,
+        compare: { left: { label: 'Third part', value: third }, right: { label: 'Last part', value: last }, op: third === last ? '=' : '!=', verdict: hit ? 'Equal, and the third part is remembered.' : 'Not a match, so try the next right cut.' },
         message: `Right cut k=${k}: third part ${third}, last part ${last}. ${hit ? `Both match a remembered left sum ${third}.` : seen.has(third) && last === third ? '' : 'Not all four equal.'}`.trim() })
       if (hit) {
         push({ phase: 'found', activeLine: 10, cuts: { j, k }, parts: [third, last], seen: [...seen], found: true, result: true,
+          why: `The loop stops here because cuts j=${j} and k=${k} give four equal parts of sum ${third}. The search can end with true.`,
           message: `Found: cuts j=${j}, k=${k} with four equal parts of sum ${third}.` })
         return { input: nums, result: true, frames }
       }
     }
   }
 
-  push({ phase: 'done', activeLine: 11, result: false, message: 'Done. No triple of cuts gives four equal parts.' })
+  push({ phase: 'done', activeLine: 11, result: false,
+    why: `The loop stops here because every middle cut from 3 to ${n - 4} has been tried, and no right cut gave four equal parts. The answer is false.`,
+    message: 'Done. No triple of cuts gives four equal parts.' })
   return { input: nums, result: false, frames }
 }
 
