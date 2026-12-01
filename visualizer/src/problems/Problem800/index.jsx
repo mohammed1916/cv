@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   inputLabel: 'Color (JSON string "#rrggbb")',
   url: 'https://leetcode.com/problems/similar-rgb-color/',
   complexity: 'O(1) time: each channel has only 16 candidates.',
+  intuition: 'We do this step and repeat it until all three channels have a digit.'
   question: "Given a colour #RRGGBB, find the most similar shorthand colour #XYXYXY, minimising the squared distance.",
   approaches: [
     { name: "Nearest shorthand per channel", intuition: "Each shorthand channel is a multiple of 17, so round each channel to the nearest multiple of 17 independently.", time: "O(1)", space: "O(1)" },
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function SimilarRgb() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Candidate shorthand values for ${step.channel === null ? 'the channel' : ['red', 'green', 'blue'][step.channel]} (digit d gives 17 * d)`} length={16} active={step.channel === null || step.digit === null ? -1 : step.digit}
       valueAt={d => d * 17} roleAt={d => step.value !== null && d === Math.round(step.value / 17) ? 'closest' : ''} />
     <IndexedSequence label="Chosen digits (red, green, blue)" length={3} active={step.channel ?? -1}

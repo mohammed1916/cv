@@ -8,7 +8,7 @@ const NAMES = ['red', 'green', 'blue']
 
 export function buildTrace(color) {
   const parts = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16))
-  const frames = [{ phase: 'start', activeLine: L('split the color'), pythonLine: 2, channel: null, value: null, digit: null, digits: [], message: `Split ${color} into red, green and blue. Each channel can only be a repeated hex digit, such as 11 or ee.` }]
+  const frames = [{ phase: 'start', activeLine: L('split the color'), pythonLine: 2, channel: null, value: null, digit: null, digits: [], why: `Split ${color} into red ${parts[0]}, green ${parts[1]} and blue ${parts[2]}. Each channel can be snapped on its own, because a shorthand color repeats one hex digit per channel.`, message: `Split ${color} into red, green and blue. Each channel can only be a repeated hex digit, such as 11 or ee.` }]
   const digits = []
   parts.forEach((value, channel) => {
     // Shorthand values are 17 * d for d = 0..15; the nearest one wins (no two are equally close for integer channels).
@@ -17,10 +17,18 @@ export function buildTrace(color) {
       if (Math.abs(value - d * 17) < Math.abs(value - digit * 17)) digit = d
     }
     digits.push(digit)
-    frames.push({ phase: 'channel', activeLine: L('find the digit'), pythonLine: 5, channel, value, digit, digits: [...digits], message: `${NAMES[channel]} ${value} is nearest to ${digit * 17}, written ${digit.toString(16)}${digit.toString(16)}.` })
+    const chosen = Math.abs(value - digit * 17)
+    const other = value >= digit * 17 && digit < 15 ? digit + 1 : digit - 1
+    const alt = Math.abs(value - other * 17)
+    frames.push({ phase: 'channel', activeLine: L('find the digit'), pythonLine: 5, channel, value, digit, digits: [...digits],
+      why: `${NAMES[channel]} is ${value}. The candidates are 0, 17, 34 and so on up to 255. ${digit * 17} is nearest, ${chosen} away, while the neighbour ${other * 17} is ${alt} away, so digit ${digit.toString(16)} is kept.`,
+      compare: { left: { label: `Distance to ${digit * 17}`, value: chosen }, right: { label: `Distance to ${other * 17}`, value: alt }, op: chosen <= alt ? '<=' : '>', verdict: chosen <= alt ? 'The chosen candidate is at least as close.' : 'The neighbour is closer.' },
+      message: `${NAMES[channel]} ${value} is nearest to ${digit * 17}, written ${digit.toString(16)}${digit.toString(16)}.` })
   })
   const result = '#' + digits.map(d => d.toString(16) + d.toString(16)).join('')
-  frames.push({ phase: 'done', activeLine: L('return'), pythonLine: 7, channel: null, value: null, digit: null, digits: [...digits], message: `Result: ${result}.` })
+  frames.push({ phase: 'done', activeLine: L('return'), pythonLine: 7, channel: null, value: null, digit: null, digits: [...digits],
+    why: `The loop stops here because all three channels have a digit: ${digits.map(d => d.toString(16)).join(', ')}. Nothing is left to snap, so the shorthand color is assembled.`,
+    message: `Result: ${result}.` })
   return { input: color, result, frames }
 }
 
