@@ -47,19 +47,19 @@ export function buildTrace(text) {
   const frames = []
   const pos = {}
   const base = { letter: '', position: -1, from: -1, letterIndex: -1, cost: 0, total: 0, positions: pos }
-  const snap = (phase, activeLine, pythonLine, message, extra = {}) => frames.push({
-    phase, activeLine, pythonLine, message, snapshot: { ...base, positions: { ...pos }, ...extra },
+  const snap = (phase, activeLine, pythonLine, message, extra = {}, why = message) => frames.push({
+    phase, activeLine, pythonLine, why, message, snapshot: { ...base, positions: { ...pos }, ...extra },
   })
 
-  snap('setup', L('const pos = {}'), P('pos = {}'), `The keyboard is ${keyboard}. The finger starts at position 0, the first key.`)
+  snap('setup', L('const pos = {}'), P('pos = {}'), `The keyboard is ${keyboard}. The finger starts at position 0, the first key.`, {}, 'We do this step and repeat it until every typed letter has been walked. First the keyboard is read into a position table, and the finger starts on the first key at position 0.')
   for (let i = 0; i < keyboard.length; i++) {
     pos[keyboard[i]] = i
-    snap('map', L('pos[keyboard[i]] = i'), P('for i, ch in enumerate'), `${keyboard[i]} is at position ${i}.`, { letter: keyboard[i], position: i })
+    snap('map', L('pos[keyboard[i]] = i'), P('for i, ch in enumerate'), `${keyboard[i]} is at position ${i}.`, { letter: keyboard[i], position: i }, `${keyboard[i]} is key number ${i} on the row, so its position is ${i}. Recording it lets every later letter find its position in one lookup.`)
   }
 
   let current = 0
   let total = 0
-  snap('walk', L('let current = 0'), P('current = total'), 'The finger is at position 0 and the total travel is 0.', { from: 0, position: 0 })
+  snap('walk', L('let current = 0'), P('current = total'), 'The finger is at position 0 and the total travel is 0.', { from: 0, position: 0 }, 'The finger starts at position 0 with a total of 0. Each typed letter adds the distance from the finger to that letter.')
   for (let k = 0; k < word.length; k++) {
     const letter = word[k]
     const p = pos[letter]
@@ -68,11 +68,11 @@ export function buildTrace(text) {
     total += cost
     snap('walk', L('total += Math.abs'), P('total += abs'), `Move from position ${from} to ${letter} at ${p}: ${cost} steps, total ${total}.`, {
       letter, position: p, from, letterIndex: k, cost, total,
-    })
+    }, `The finger is at position ${from} and the next letter ${letter} sits at ${p}. The walk costs |${p} - ${from}| = ${cost}, so the total becomes ${total}.`)
     current = p
-    snap('walk', L('current = pos[c]'), P('current = pos[ch]'), `The finger now rests on ${letter}.`, { letter, position: p, from, letterIndex: k, cost, total })
+    snap('walk', L('current = pos[c]'), P('current = pos[ch]'), `The finger now rests on ${letter}.`, { letter, position: p, from, letterIndex: k, cost, total }, `The finger now rests on ${letter} at position ${p}, so this is the starting point for the next letter.`)
   }
 
-  snap('done', L('return total'), P('return total'), `Report the total travel: ${total}.`, { total, position: current, letterIndex: word.length - 1, cost: 0 })
+  snap('done', L('return total'), P('return total'), `Report the total travel: ${total}.`, { total, position: current, letterIndex: word.length - 1, cost: 0 }, `The loop stops here because every letter in the word has been typed. The total finger travel is ${total}.`)
   return { input: { keyboard, word }, result: total, frames }
 }
