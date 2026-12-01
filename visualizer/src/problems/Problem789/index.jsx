@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -36,7 +36,7 @@ function Board({ ghosts, target, current }) {
   </svg>
 }
 export default function EscapeTheGhosts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <Board ghosts={run.input.ghosts} target={run.input.target} current={step.current} />
     <IndexedSequence label="Ghost distance to target" length={Math.max(step.dists.length, 1)} active={step.current} valueAt={i => step.dists[i] ?? ' '} roleAt={i => step.dists[i] !== undefined && step.dists[i] <= step.mine ? 'blocks' : ''} />
     <output aria-label="Your distance">Your distance: {step.mine}. {step.phase === 'done' ? `Can escape: ${run.result}` : ''}</output>

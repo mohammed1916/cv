@@ -9,20 +9,31 @@ export function parseInput(text) {
 export function buildTrace({ ghosts, target }) {
   const mine = Math.abs(target[0]) + Math.abs(target[1])
   const dists = []
-  const frames = [{ phase: 'start', activeLine: 1, pythonLine: 2, current: -1, dists: [], mine, message: `You need ${mine} moves to reach [${target}] (|${target[0]}| + |${target[1]}|). A ghost that can arrive in the same time or sooner can simply wait there.` }]
+  const frames = [{ phase: 'start', activeLine: 1, pythonLine: 2, current: -1, dists: [], mine, compare: null,
+    why: `We check each ghost and repeat until one can reach the target no later than you, or no ghosts are left. First, your own distance is |${target[0]}| + |${target[1]}| = ${mine} moves to reach [${target}].`,
+    message: `You need ${mine} moves to reach [${target}] (|${target[0]}| + |${target[1]}|). A ghost that can arrive in the same time or sooner can simply wait there.` }]
   let result = true
   for (let i = 0; i < ghosts.length; i++) {
     const [gx, gy] = ghosts[i]
     const d = Math.abs(gx - target[0]) + Math.abs(gy - target[1])
     dists.push(d)
+    const cmp = { left: { label: `Ghost ${i} moves`, value: d }, right: { label: 'Your moves', value: mine }, op: d <= mine ? '<=' : '>' }
     if (d <= mine) {
       result = false
-      frames.push({ phase: 'caught', activeLine: 4, pythonLine: 5, current: i, dists: [...dists], mine, message: `Ghost ${i} at [${gx},${gy}] is ${d} away, which is at most your ${mine}: it reaches the target first (or at the same time) and blocks you.` })
+      frames.push({ phase: 'caught', activeLine: 4, pythonLine: 5, current: i, dists: [...dists], mine,
+        compare: { ...cmp, verdict: 'Ghost arrives no later than you, so it can wait on the target.' },
+        why: `Ghost ${i} needs ${d} moves to reach the target, and you need ${mine}. Since ${d} is not more than ${mine}, the loop stops here: this ghost blocks you.`,
+        message: `Ghost ${i} at [${gx},${gy}] is ${d} away, which is at most your ${mine}: it reaches the target first (or at the same time) and blocks you.` })
       break
     }
-    frames.push({ phase: 'safe', activeLine: 5, pythonLine: 4, current: i, dists: [...dists], mine, message: `Ghost ${i} at [${gx},${gy}] needs ${d} moves, strictly more than your ${mine}: it cannot stop you.` })
+    frames.push({ phase: 'safe', activeLine: 5, pythonLine: 4, current: i, dists: [...dists], mine,
+      compare: { ...cmp, verdict: 'Ghost is strictly farther, so it cannot stop you.' },
+      why: `Ghost ${i} is ${d} moves from the target, and you are ${mine}. ${d} is strictly more than ${mine}, so this ghost cannot stop you and the loop continues.`,
+      message: `Ghost ${i} at [${gx},${gy}] needs ${d} moves, strictly more than your ${mine}: it cannot stop you.` })
   }
-  frames.push({ phase: 'done', activeLine: result ? 6 : 4, pythonLine: result ? 6 : 5, current: -1, dists: [...dists], mine, message: result ? 'No ghost is close enough: you can escape.' : 'A ghost can intercept: you cannot escape.' })
+  frames.push({ phase: 'done', activeLine: result ? 6 : 4, pythonLine: result ? 6 : 5, current: -1, dists: [...dists], mine, compare: null,
+    why: result ? `Every ghost needed more moves than you, so no loop break happened and the function returns True.` : `The loop has already stopped on a blocking ghost, so the function returns False.`,
+    message: result ? 'No ghost is close enough: you can escape.' : 'A ghost can intercept: you cannot escape.' })
   return { input: { ghosts, target }, result, frames }
 }
 export const code = `set mine to |target x| + |target y|, your moves to the target
