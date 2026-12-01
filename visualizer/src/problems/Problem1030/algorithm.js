@@ -22,19 +22,19 @@ export function buildTrace(values) {
   const frames = []
   const dist = (r, c) => Math.abs(r - r0) + Math.abs(c - c0)
   const snap = (cur) => ({ rows, cols, centre: [r0, c0], current: cur, order: order.map(x => x.slice()), queue: queue.map(x => x.slice()) })
-  frames.push({ phase: 'start', activeLine: L('const seen'), pythonLine: P('queue = deque'), message: `Start at the centre (${r0}, ${c0}). Its distance is 0.`, snapshot: snap(null) })
+  frames.push({ phase: 'start', activeLine: L('const seen'), pythonLine: P('queue = deque'), why: `We do this step and repeat it, popping one cell and recording it, until the queue is empty. That means every cell has been listed. The centre (${r0}, ${c0}) has distance 0, so it goes into the queue first.`, compare: null, message: `Start at the centre (${r0}, ${c0}). Its distance is 0.`, snapshot: snap(null) })
   let head = 0
   while (head < queue.length) {
     const [r, c] = queue[head++]
     order.push([r, c])
-    frames.push({ phase: 'expand', activeLine: L('for (let head'), pythonLine: P('while queue'), message: `Pop (${r}, ${c}) at distance ${dist(r, c)} and append it to the order.`, snapshot: snap([r, c]) })
+    frames.push({ phase: 'expand', activeLine: L('for (let head'), pythonLine: P('while queue'), why: `Pop (${r}, ${c}) from the front of the queue and record it. Its distance is ${dist(r, c)}. Its unseen neighbours go to the back, one step farther out, so they come after every cell already waiting.`, compare: order.length > 1 ? { left: { label: 'Distance now', value: dist(r, c) }, right: { label: 'Distance before', value: dist(...order[order.length - 2]) }, op: '>=', verdict: 'Not smaller, so the order is still nondecreasing.' } : null, message: `Pop (${r}, ${c}) at distance ${dist(r, c)} and append it to the order.`, snapshot: snap([r, c]) })
     for (const [nr, nc] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) {
       if (nr < 0 || nc < 0 || nr >= rows || nc >= cols || seen[nr][nc]) continue
       seen[nr][nc] = true
       queue.push([nr, nc])
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return order'), pythonLine: P('return order'), message: `All ${order.length} cells are listed in distance order.`, snapshot: snap(null) })
+  frames.push({ phase: 'done', activeLine: L('return order'), pythonLine: P('return order'), why: `The loop stops here because the queue is empty: every reachable cell has been popped and recorded. The order holds all ${order.length} cells, sorted by distance from the centre.`, compare: null, message: `All ${order.length} cells are listed in distance order.`, snapshot: snap(null) })
   return { input: values, result: order, frames }
 }
 
