@@ -83,6 +83,7 @@ export function buildTrace(grid) {
   })
 
   snap({ phase: 'init', current: null, neighbour: null, activeLine: 3,
+    why: 'We do this step and repeat it until the frontier heap is empty: pop the lowest frontier cell and look at its unvisited neighbours. Water can only sit in a cell that is lower than the wall around it, so we start from the border, which cannot hold water. Here the heap and visited set are empty.',
     message: `Map ${m} by ${n}. Start with an empty heap and no visited cells.` })
 
   for (let r = 0; r < m; r++) {
@@ -92,6 +93,7 @@ export function buildTrace(grid) {
       surface[r][c] = grid[r][c]
       heap.push({ level: grid[r][c], r, c })
       snap({ phase: 'seed', current: { r, c }, neighbour: null, activeLine: 4,
+        why: `Cell (${r}, ${c}) is on the border, so water can drain out past it. It is marked visited and pushed at its own height ${grid[r][c]}, which is the level water would reach there.`,
         message: `Border cell (${r}, ${c}) at height ${grid[r][c]} enters the heap.` })
     }
   }
@@ -99,6 +101,7 @@ export function buildTrace(grid) {
   while (heap.size > 0) {
     const { level, r, c } = heap.pop()
     snap({ phase: 'pop', current: { r, c, level }, neighbour: null, activeLine: 7,
+      why: `Cell (${r}, ${c}) has the lowest level ${level} in the heap. Water inside the walls can rise no higher than this lowest wall, so this cell is expanded next.`,
       message: `Pop the lowest frontier cell (${r}, ${c}) with level ${level}.` })
     for (const [dr, dc] of DIRECTIONS) {
       const nr = r + dr
@@ -106,6 +109,7 @@ export function buildTrace(grid) {
       if (nr < 0 || nr >= m || nc < 0 || nc >= n) continue
       if (visited[nr][nc]) {
         snap({ phase: 'skip', current: { r, c, level }, neighbour: { r: nr, c: nc }, activeLine: 8,
+          why: `Neighbour (${nr}, ${nc}) has already been pushed into the heap, so it is not added again. The check stops here for this direction.`,
           message: `Neighbour (${nr}, ${nc}) is already visited.` })
         continue
       }
@@ -116,17 +120,22 @@ export function buildTrace(grid) {
         surface[nr][nc] = level
         heap.push({ level, r: nr, c: nc })
         snap({ phase: 'fill', current: { r, c, level }, neighbour: { r: nr, c: nc }, activeLine: 10,
+          why: `Neighbour height ${height} is below the frontier level ${level}, so water is trapped there up to ${level}. It holds ${level - height}, and the cell is pushed at level ${level}.`,
+          compare: { left: { label: 'Neighbour height', value: height }, right: { label: 'Frontier level', value: level }, op: '<', verdict: 'Lower, so it holds water.' },
           message: `Cell (${nr}, ${nc}) at ${height} holds water up to ${level}: +${level - height}, total ${water}.` })
       } else {
         surface[nr][nc] = height
         heap.push({ level: height, r: nr, c: nc })
         snap({ phase: 'spill', current: { r, c, level }, neighbour: { r: nr, c: nc }, activeLine: 11,
+          why: `Neighbour height ${height} is not below the frontier level ${level}, so water cannot stay there. The cell becomes a new wall at its own height ${height}, and it is pushed at that level.`,
+          compare: { left: { label: 'Neighbour height', value: height }, right: { label: 'Frontier level', value: level }, op: '>=', verdict: 'Not lower, so it holds nothing.' },
           message: `Cell (${nr}, ${nc}) at ${height} is not lower than ${level}: it holds nothing and joins the heap at ${height}.` })
       }
     }
   }
 
-  snap({ phase: 'done', current: null, neighbour: null, activeLine: 12, message: `Done. Total trapped water ${water}.` })
+  snap({ phase: 'done', current: null, neighbour: null, activeLine: 12,
+    why: `The loop stops here because the heap is empty and every cell has been visited. The water held across all cells totals ${water}.`, message: `Done. Total trapped water ${water}.` })
   return { input: grid, result: water, frames }
 }
 
