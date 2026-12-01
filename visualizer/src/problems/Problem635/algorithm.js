@@ -19,19 +19,19 @@ export function buildTrace({ ops }) {
   const frames = []
   const state = () => logs.map(([id, ts]) => `log ${id} at ${ts}`)
   let matched = []
-  frames.push({ phase: 'start', pythonLine: PL('logs = []'), activeLine: L('start with no logs'), state: [], logs: [], window: null, matched: [], message: 'No logs are stored yet.' })
+  frames.push({ phase: 'start', why: 'We handle each operation in order and repeat until the list ends. Storing appends a log; retrieving trims stamps and compares them. No logs exist yet.', pythonLine: PL('logs = []'), activeLine: L('start with no logs'), state: [], logs: [], window: null, matched: [], message: 'No logs are stored yet.' })
   for (const op of ops) {
     if (op[0] === 'put') {
       logs.push([op[1], op[2]])
-      frames.push({ phase: 'put', pythonLine: PL('logs.append'), activeLine: L('append its id'), state: state(), logs: logs.map(([id, ts]) => [id, ts]), window: null, matched: [], message: `Store log ${op[1]} at ${op[2]}.` })
+      frames.push({ phase: 'put', why: `Log ${op[1]} is appended with its full stamp ${op[2]}. The stamp is kept whole so that any later granularity can trim it.`, pythonLine: PL('logs.append'), activeLine: L('append its id'), state: state(), logs: logs.map(([id, ts]) => [id, ts]), window: null, matched: [], message: `Store log ${op[1]} at ${op[2]}.` })
       continue
     }
     const [, start, end, gran] = op
     const idx = UNITS.indexOf(gran)
     matched = logs.filter(([, ts]) => cut(ts, idx) >= cut(start, idx) && cut(ts, idx) <= cut(end, idx)).map(([id]) => id).sort((a, b) => a - b)
-    frames.push({ phase: 'retrieve', pythonLine: PL('result = sorted'), activeLine: L('keep the ids whose'), state: [...state(), `matched: ${matched.join(', ') || 'none'}`], logs: logs.map(([id, ts]) => [id, ts]), window: { start, end, gran }, matched: [...matched], message: `Compare every stamp down to ${gran}: ${matched.length} match${matched.length === 1 ? '' : 'es'}.` })
+    frames.push({ phase: 'retrieve', why: `Both bounds and every stored stamp are cut to ${gran}. A log matches when its cut stamp lies between the two cut bounds, which gives ${matched.length} match${matched.length === 1 ? '' : 'es'}.`, pythonLine: PL('result = sorted'), activeLine: L('keep the ids whose'), state: [...state(), `matched: ${matched.join(', ') || 'none'}`], logs: logs.map(([id, ts]) => [id, ts]), window: { start, end, gran }, matched: [...matched], message: `Compare every stamp down to ${gran}: ${matched.length} match${matched.length === 1 ? '' : 'es'}.` })
   }
-  frames.push({ phase: 'done', pythonLine: PL('return result'), activeLine: L('return the last matched'), state: [...state(), `last result: ${matched.join(', ') || 'none'}`], logs: logs.map(([id, ts]) => [id, ts]), window: null, matched: [...matched], message: 'All operations are finished.' })
+  frames.push({ phase: 'done', why: 'The loop stops here because the last operation has been handled. The ids from the most recent retrieve are returned.', pythonLine: PL('return result'), activeLine: L('return the last matched'), state: [...state(), `last result: ${matched.join(', ') || 'none'}`], logs: logs.map(([id, ts]) => [id, ts]), window: null, matched: [...matched], message: 'All operations are finished.' })
   return { input: { ops }, result: matched, frames }
 }
 

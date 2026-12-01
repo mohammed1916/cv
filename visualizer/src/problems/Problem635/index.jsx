@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -34,7 +34,7 @@ const cell = { border: '1px solid var(--border)', padding: '4px 8px', fontFamily
 
 // Each stored log shown against the query window: its stamp, the stamp cut to the granularity, and whether it lands in range.
 export default function DesignLogStorageSystem() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const logs = step.logs || []
     const win = step.window
     const idx = win ? UNITS.indexOf(win.gran) : -1
