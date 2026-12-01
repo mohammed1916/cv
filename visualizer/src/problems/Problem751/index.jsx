@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function IpToCidr() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="CIDR blocks so far" length={step.blocks.length} active={step.blocks.length - 1} valueAt={i => step.blocks[i]} />
     <output aria-label="Remaining">{`Next start: ${step.start ?? 'none'}, addresses left: ${step.remaining}`}</output>
   </>} renderReasoning={() => <>
