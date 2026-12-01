@@ -10,16 +10,17 @@ export function parseInput(text) {
 // Count each word. Sort by count (highest first), breaking ties alphabetically, then keep the first k.
 export function buildTrace({ words, k }) {
   const count = new Map()
-  const frames = [{ phase: 'start', entries: [], chosen: [], activeLine: L('const count = new Map()'), pythonLine: P('count = Counter'), message: 'Count every word.' }]
+  const frames = [{ phase: 'start', entries: [], chosen: [], activeLine: L('const count = new Map()'), pythonLine: P('count = Counter'), why: 'Ranking needs a count for every distinct word, so we start with an empty tally and add each word in turn.', message: 'Count every word.' }]
   for (const w of words) {
     count.set(w, (count.get(w) ?? 0) + 1)
-    frames.push({ phase: 'count', entries: [...count].map(([word, c]) => ({ word, count: c })), chosen: [], activeLine: L('count.set(w'), pythonLine: P('count = Counter'),message: `${w}: now ${count.get(w)}.` })
+    frames.push({ phase: 'count', entries: [...count].map(([word, c]) => ({ word, count: c })), chosen: [], activeLine: L('count.set(w'), pythonLine: P('count = Counter'),why: `"${w}" appears once more, so its count rises to ${count.get(w)}. Ranking waits until every word has been counted.`, message: `${w}: now ${count.get(w)}.` })
   }
   const sorted = [...count.keys()].sort((a, b) => count.get(b) - count.get(a) || (a < b ? -1 : a > b ? 1 : 0))
   const entries = sorted.map(word => ({ word, count: count.get(word) }))
-  frames.push({ phase: 'sort', entries, chosen: [], activeLine: L('.sort('), pythonLine: P('sorted('), message: 'Sort by count, then alphabetically.' })
+  const compare = sorted.length > 1 ? { left: { label: `"${sorted[0]}" count`, value: count.get(sorted[0]) }, right: { label: `"${sorted[1]}" count`, value: count.get(sorted[1]) }, op: '>=', verdict: 'Higher counts rank first. Equal counts fall back to alphabetical order, so the front of the list is the answer.' } : null
+  frames.push({ phase: 'sort', entries, chosen: [], activeLine: L('.sort('), pythonLine: P('sorted('), why: 'Two words can share a count, so the sort needs a second key. Count descending first, then word ascending, so ties come out alphabetically.', compare, message: 'Sort by count, then alphabetically.' })
   const result = sorted.slice(0, k)
-  frames.push({ phase: 'done', entries, chosen: result, result, activeLine: L('return'), pythonLine: P('return'), message: `Top ${k}: ${result.join(', ')}.` })
+  frames.push({ phase: 'done', entries, chosen: result, result, activeLine: L('return'), pythonLine: P('return'), why: `The loop stops here because the list is already ranked. Taking the first ${k} gives the answer, and the ranking is final.`, message: `Top ${k}: ${result.join(', ')}.` })
   return { input: { words, k }, result, frames }
 }
 

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/top-k-frequent-words/',
   complexity: 'O(n + d log d) time for n words with d distinct values, and O(d) space for the counts.',
   question: "Pick the k most frequent words, breaking ties alphabetically.",
+  intuition: "We count each word, then sort by count and spelling, repeating the count for each word until every word is tallied.",
   approaches: [
     { name: "Count then heap", intuition: "Count frequencies, then keep the best k with a heap ordered by count and then alphabetically.", time: "O(n log k)", space: "O(n)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function TopKFrequentWords() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label="Words, counts and rank" columns={['word', 'count', 'chosen']}
       rows={step.entries.map(e => ({ word: e.word, count: e.count, chosen: step.chosen.includes(e.word) ? 'yes' : '' }))} />
   </>} renderReasoning={({ step }) => <>
