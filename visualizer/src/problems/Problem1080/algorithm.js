@@ -42,31 +42,33 @@ export function buildTrace({ root: arr, limit }) {
   const original = treeFromLevelOrder(arr)
   const working = treeFromLevelOrder(arr)
   const removed = []
-  const frames = [{ phase: 'start', pythonLine: 51, activeLine: L('let pruned be a copy'), node: null, removed: [], message: `Remove every node that only lies on paths with sum below ${limit}.` }]
+  const frames = [{ phase: 'start', pythonLine: 51, activeLine: L('let pruned be a copy'), node: null, removed: [], message: `Remove every node that only lies on paths with sum below ${limit}.`, why: `We do this step and repeat it for every node, going down from the root, until each leaf is decided. We start at the root with a running sum of zero and nothing removed. A path is sufficient when its total reaches ${limit}.`, compare: null }]
   const keep = (node, sum) => {
     if (!node) return null
     const total = sum + node.value
     if (!node.left && !node.right) {
-      if (total >= limit) {
-        frames.push({ phase: 'keep', pythonLine: 46, activeLine: L('if node is a leaf'), node: node.id, removed: [...removed], message: `Leaf ${node.value} has path sum ${total}, which is enough.` })
+      const enough = total >= limit
+      const compare = { left: { label: 'Path sum', value: total }, right: { label: 'Limit', value: limit }, op: enough ? '>=' : '<', verdict: enough ? 'Enough, so the leaf stays.' : 'Below the limit, so the leaf goes.' }
+      if (enough) {
+        frames.push({ phase: 'keep', pythonLine: 46, activeLine: L('if node is a leaf'), node: node.id, removed: [...removed], message: `Leaf ${node.value} has path sum ${total}, which is enough.`, why: `Leaf ${node.value} ends a root-to-leaf path whose sum is ${total}. That is at least ${limit}, so this path is sufficient and the leaf stays.`, compare })
         return node
       }
       removed.push(node.id)
-      frames.push({ phase: 'remove', pythonLine: 46, activeLine: L('if node is a leaf'), node: node.id, removed: [...removed], message: `Leaf ${node.value} has path sum ${total}, below ${limit}; remove it.` })
+      frames.push({ phase: 'remove', pythonLine: 46, activeLine: L('if node is a leaf'), node: node.id, removed: [...removed], message: `Leaf ${node.value} has path sum ${total}, below ${limit}; remove it.`, why: `Leaf ${node.value} ends a path whose sum is ${total}, which is below ${limit}. No sufficient path goes through it, so it is removed.`, compare })
       return null
     }
     node.left = keep(node.left, total)
     node.right = keep(node.right, total)
     if (!node.left && !node.right) {
       removed.push(node.id)
-      frames.push({ phase: 'remove', pythonLine: 49, activeLine: L('if both children were removed'), node: node.id, removed: [...removed], message: `Both children of ${node.value} were removed, so it goes too.` })
+      frames.push({ phase: 'remove', pythonLine: 49, activeLine: L('if both children were removed'), node: node.id, removed: [...removed], message: `Both children of ${node.value} were removed, so it goes too.`, why: `Backtracking to ${node.value}: both of its children were removed, so no sufficient path runs through it. It is removed too.`, compare: null })
       return null
     }
     return node
   }
   const pruned = keep(working, 0)
   const result = serialize(pruned)
-  frames.push({ phase: 'done', pythonLine: 38, activeLine: L('return the level-order list'), node: null, removed: [...removed], message: `Remaining tree: [${result.map(v => (v === null ? 'null' : v)).join(', ')}].` })
+  frames.push({ phase: 'done', pythonLine: 38, activeLine: L('return the level-order list'), node: null, removed: [...removed], message: `Remaining tree: [${result.map(v => (v === null ? 'null' : v)).join(', ')}].`, why: 'The loop stops here because every node has been visited and decided, and the root call has returned. What remains is the pruned tree in level order, with trailing empty entries dropped.', compare: null })
   return { input: { root: arr, limit }, original, result, frames }
 }
 
