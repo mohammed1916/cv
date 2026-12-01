@@ -101,7 +101,7 @@ export function buildTrace(operations) {
     }
   }
 
-  snapshot({ phase: 'start', activeLine: 1, message: 'Start with no keys: a count-0 head sentinel and an unbounded tail sentinel.' })
+  snapshot({ phase: 'start', activeLine: 1, why: 'We keep every key in buckets sorted by count and repeat one move per operation: inc moves a key one bucket up, dec one bucket down. The two ends of the list give the minimum and maximum. Nothing is stored yet, so both ends are empty.', message: 'Start with no keys: a count-0 head sentinel and an unbounded tail sentinel.' })
 
   for (const [index, operation] of operations.entries()) {
     opIndex = index + 1
@@ -110,12 +110,12 @@ export function buildTrace(operations) {
 
     if (type === 'inc') {
       const old = location.get(key) ?? head
-      snapshot({ phase: 'inc', activeLine: 4, currentOp: label, movingKey: key,
+      snapshot({ phase: 'inc', activeLine: 4, currentOp: label, movingKey: key, why: 'inc moves the key up by exactly one count. Its old bucket tells where to look; a new key starts beside the head sentinel at count 0.',
         message: `inc("${key}"): ${old === head ? 'a new key starts at the head sentinel' : `"${key}" is in the count ${old.count} bucket`}.` })
       const nextCount = old.count + 1
       const existed = old.next.count === nextCount
       const target = existed ? old.next : insertAfter(old, nextCount)
-      snapshot({ phase: 'inc', activeLine: 5, currentOp: label, movingKey: key,
+      snapshot({ phase: 'inc', activeLine: 5, currentOp: label, movingKey: key, why: 'Only the next bucket can hold count plus one, so checking that one neighbour is enough. If it is missing, a new bucket goes between the old one and its neighbour, which keeps the order.', compare: { left: { label: 'Next bucket count', value: old.next.count }, right: { label: 'Needed count', value: nextCount }, op: '=', verdict: existed ? 'It matches, so the key joins that bucket.' : 'It differs, so a new bucket is created.' },
         message: existed ? `Bucket ${nextCount} already sits next to it.` : `No bucket ${nextCount} exists, so one is inserted after ${old === head ? 'the head' : `bucket ${old.count}`}.` })
       target.keys.add(key)
       location.set(key, target)
@@ -123,34 +123,34 @@ export function buildTrace(operations) {
         old.keys.delete(key)
         dropIfEmpty(old)
       }
-      snapshot({ phase: 'inc', activeLine: 7, currentOp: label, movingKey: key,
+      snapshot({ phase: 'inc', activeLine: 7, currentOp: label, movingKey: key, why: 'The key now lives in its new bucket. Its old bucket no longer holds it, so the key is removed there, and an empty old bucket is unlinked so the list stays clean.',
         message: `Moved "${key}" to count ${nextCount}${old !== head && old.keys.size === 0 ? ', and its old bucket is now empty and removed' : ''}.` })
     } else if (type === 'dec') {
       const old = location.get(key)
       const nextCount = old.count - 1
-      snapshot({ phase: 'dec', activeLine: 9, currentOp: label, movingKey: key,
+      snapshot({ phase: 'dec', activeLine: 9, currentOp: label, movingKey: key, why: 'dec moves the key down by exactly one count, and it can only be decremented while it exists. The target count is one less than its current count.',
         message: `dec("${key}"): "${key}" is in count ${old.count}; the target count is ${nextCount}.` })
       if (nextCount > 0) {
         const existed = old.prev.count === nextCount
         const target = existed ? old.prev : insertAfter(old.prev, nextCount)
-        snapshot({ phase: 'dec', activeLine: 10, currentOp: label, movingKey: key,
+        snapshot({ phase: 'dec', activeLine: 10, currentOp: label, movingKey: key, why: 'The bucket for the target count can only be the previous neighbour, so checking it is enough. If it is missing, a new bucket is inserted just before the current one.', compare: { left: { label: 'Previous bucket count', value: old.prev.count }, right: { label: 'Target count', value: nextCount }, op: '=', verdict: existed ? 'It matches, so the key joins that bucket.' : 'It differs, so a new bucket is created.' },
           message: existed ? `Bucket ${nextCount} is already the previous neighbour.` : `No bucket ${nextCount} exists, so one is inserted before bucket ${old.count}.` })
         target.keys.add(key)
         location.set(key, target)
       } else {
         location.delete(key)
-        snapshot({ phase: 'dec', activeLine: 11, currentOp: label, movingKey: key,
+        snapshot({ phase: 'dec', activeLine: 11, currentOp: label, movingKey: key, why: 'The count would fall to 0, which means the key is no longer stored. The key is forgotten, so it leaves every bucket. The loop of work ends here for this operation.',
           message: `Count reaches 0, so "${key}" is forgotten.` })
       }
       old.keys.delete(key)
       dropIfEmpty(old)
-      snapshot({ phase: 'dec', activeLine: 12, currentOp: label, movingKey: key,
+      snapshot({ phase: 'dec', activeLine: 12, currentOp: label, movingKey: key, why: 'The key has left its old bucket and, if its count stayed positive, joined the new one. Empty old buckets are removed so the two ends stay correct.',
         message: `"${key}" left count ${old.count}${nextCount > 0 ? ` and joined count ${nextCount}` : ''}.` })
     } else {
       const bucket = type === 'getMinKey' ? head.next : tail.prev
       const result = bucket === head || bucket === tail ? '' : bucket.keys.values().next().value
       results.push(result)
-      snapshot({ phase: 'query', activeLine: type === 'getMinKey' ? 14 : 16, currentOp: label, result,
+      snapshot({ phase: 'query', activeLine: type === 'getMinKey' ? 14 : 16, currentOp: label, result, why: 'getMinKey reads the first real bucket and getMaxKey reads the last real bucket. Every key in one bucket has the same count, so any key there is a valid answer. An empty end gives an empty string, which is the stop case for this query.',
         message: result ? `${label} returns "${result}" from count ${bucket.count}.` : `${label} returns an empty string: no keys are stored.` })
     }
   }
