@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 import DPDependencyView from '../../components/shared/DPDependencyView'
 import { Vars } from './SeqKit'
@@ -12,6 +12,7 @@ const definition = {
   inputLabel: 'Dice, faces and target as JSON: [dice, faces, target]',
   complexity: 'O(dice × target × faces) time with O(target) memory. The trace accepts dice up to 8, faces up to 8, and target up to 40.',
   question: "Count the ways that a set of dice with a given number of faces can add up to a target total.",
+  intuition: "We build a table one die at a time, reading the previous row for each sum, and repeat until every die is added, then read the target sum from the last row.",
   approaches: [
     { name: "Dice-by-sum table", intuition: "Extend the number of ways for one more die by trying each face value against the previous totals.", time: "O(dice x target x faces)", space: "O(target)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function DiceRollsVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const s = step.snapshot
     const done = step.phase === 'done'
     const values = done ? [s.prev] : [s.prev, s.cur ?? s.prev.map(() => null)]

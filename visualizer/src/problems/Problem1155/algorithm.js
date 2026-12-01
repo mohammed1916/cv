@@ -44,7 +44,7 @@ export function buildTrace({ dice, faces, target }) {
   let prev = Array(target + 1).fill(0)
   prev[0] = 1
   const snapshot = (extra = {}) => ({ dice, faces, target, row: 0, prev: [...prev], cur: null, reads: [], sum: null, ...extra })
-  frames.push({ phase: 'start', activeLine: L.base, pythonLine: PL.base, message: `With zero dice, only sum 0 is possible. That is the starting row.`, snapshot: snapshot() })
+  frames.push({ phase: 'start', activeLine: L.base, pythonLine: PL.base, why: 'With zero dice the only reachable total is 0, so the starting row has a 1 at sum 0 and zeros everywhere else. Every later row is built from this one.', compare: null, message: `With zero dice, only sum 0 is possible. That is the starting row.`, snapshot: snapshot() })
 
   for (let die = 1; die <= dice; die++) {
     const cur = Array(target + 1).fill(0)
@@ -54,6 +54,10 @@ export function buildTrace({ dice, faces, target }) {
       for (let f = 1; f <= faces; f++) if (s - f >= 0) { reads.push(s - f); total += prev[s - f] }
       frames.push({
         phase: 'inspect', activeLine: L.read, pythonLine: PL.read,
+        why: reads.length
+          ? `The last die shows one face f, so sum ${s} came from sum ${s} - f for each face. The previous row holds the counts for sums ${reads.join(', ')}, and those are added together.`
+          : `Sum ${s} is smaller than every face, so no die can finish it and the previous row has nothing to contribute.`,
+        compare: { left: { label: 'Sum', value: s }, right: { label: 'Largest face', value: faces }, op: s >= faces ? '>=' : '<', verdict: s >= faces ? 'Every face can be the last one, so each earlier sum is read.' : 'Only faces up to the sum can be the last one.' },
         message: reads.length
           ? `Sum ${s} with ${die} dice: the last die shows one of its faces, so read previous sums ${reads.join(', ')}.`
           : `Sum ${s} with ${die} dice: no face can be the last one, so the count is 0.`,
@@ -62,12 +66,15 @@ export function buildTrace({ dice, faces, target }) {
       cur[s] = total % MOD
       frames.push({
         phase: 'update', activeLine: s === target ? L.swap : L.read, pythonLine: s === target ? PL.swap : PL.read,
+        why: `The sum of those reads is the count of ways to reach ${s} with ${die} dice, so it is written into row ${die} at position ${s}${s === target ? ', which is the target sum' : ''}.`,
+        compare: null,
         message: `Store ${cur[s]} for sum ${s} in row ${die}.`,
         snapshot: snapshot({ row: die, cur: [...cur], reads, sum: s }),
       })
     }
     prev = cur
   }
-  frames.push({ phase: 'done', activeLine: L.ret, pythonLine: PL.ret, message: `After ${dice} dice, ${prev[target]} ways reach sum ${target}.`, snapshot: snapshot({ row: dice, cur: null }) })
+  frames.push({ phase: 'inspect', activeLine: L.die, pythonLine: PL.die, why: `The loop stops here because all ${dice} dice have been added, one row at a time. No more rows are built, so the last row is the one to read.`, compare: null, message: `All ${dice} rows are built.`, snapshot: snapshot({ row: dice, cur: null }) })
+  frames.push({ phase: 'done', activeLine: L.ret, pythonLine: PL.ret, why: `The answer is the entry at sum ${target} in the last row, which counts every way the ${dice} dice can add up to ${target}.`, compare: null, message: `After ${dice} dice, ${prev[target]} ways reach sum ${target}.`, snapshot: snapshot({ row: dice, cur: null }) })
   return { input: { dice, faces, target }, result: prev[target], frames }
 }
