@@ -81,49 +81,52 @@ export function buildTrace({ capacity, ops }) {
 
   const touch = key => {
     const f = keyFreq.get(key)
-    snap({ phase: 'touch', activeLine: 13, message: `Take ${key} out of frequency ${f}.` })
+    snap({ phase: 'touch', activeLine: 13, why: `Each use moves ${key} from frequency ${f} to frequency ${f + 1}. Removing it from the old list is the first half of that move.`, message: `Take ${key} out of frequency ${f}.` })
     freqList.set(f, freqList.get(f).filter(k => k !== key))
     if (freqList.get(f).length === 0 && f === minFreq) minFreq = f + 1
     keyFreq.set(key, f + 1)
     freqList.set(f + 1, [...(freqList.get(f + 1) ?? []), key])
-    snap({ phase: 'touch', activeLine: 15, message: `${key} now has frequency ${f + 1} and is its newest entry.` })
+    snap({ phase: 'touch', activeLine: 15, why: `${key} joins frequency ${f + 1} as its newest entry, so it is evicted last within that frequency. This keeps the least-recently-used tie-break.`, message: `${key} now has frequency ${f + 1} and is its newest entry.` })
   }
 
-  snap({ phase: 'init', activeLine: 2, message: `LFUCache(capacity ${capacity}). The cache is empty.` })
+  snap({ phase: 'init', activeLine: 2, why: `We do this step and repeat it until every operation has been processed. The cache starts empty with capacity ${capacity}, so no key has a frequency yet.`, message: `LFUCache(capacity ${capacity}). The cache is empty.` })
 
   for (const entry of ops) {
     evicted = null
     activeKey = entry.key
     if (entry.type === 'get') {
       op = `get(${entry.key})`
-      snap({ phase: 'lookup', activeLine: 4, message: `get(${entry.key}): is ${entry.key} in the cache?` })
+      snap({ phase: 'lookup', activeLine: 4, why: `get(${entry.key}) first asks whether ${entry.key} is stored. The answer decides between the miss branch and the hit branch.`, message: `get(${entry.key}): is ${entry.key} in the cache?` })
       if (!keyVal.has(entry.key)) {
         outputs.push(-1)
-        snap({ phase: 'miss', activeLine: 4, output: -1, message: `${entry.key} is absent: return -1.` })
+        snap({ phase: 'miss', activeLine: 4, output: -1, why: `${entry.key} is absent, so this get returns -1 and no frequency changes. The loop backtracks to the next operation.`, message: `${entry.key} is absent: return -1.` })
         continue
       }
       touch(entry.key)
       const value = keyVal.get(entry.key)
       outputs.push(value)
-      snap({ phase: 'hit', activeLine: 6, output: value, message: `Return ${value}, the stored value of ${entry.key}.` })
+      snap({ phase: 'hit', activeLine: 6, output: value, why: `${entry.key} is present with value ${value}. Its use was already recorded by touch, so this get returns ${value} and the loop moves on.`, message: `Return ${value}, the stored value of ${entry.key}.` })
       continue
     }
 
     op = `put(${entry.key}, ${entry.value})`
     if (capacity === 0) {
-      snap({ phase: 'skip', activeLine: 8, message: 'Capacity is 0: put stores nothing.' })
+      snap({ phase: 'skip', activeLine: 8, why: 'Capacity is 0, so this put stops here. No key can be stored, and the loop moves to the next operation.', message: 'Capacity is 0: put stores nothing.' })
       continue
     }
     if (keyVal.has(entry.key)) {
       keyVal.set(entry.key, entry.value)
-      snap({ phase: 'update', activeLine: 9, message: `${entry.key} is present: its value becomes ${entry.value}.` })
+      snap({ phase: 'update', activeLine: 9, why: `put on ${entry.key}, which is already stored, replaces its value with ${entry.value}. It also counts as one use, so the next step moves it up a frequency.`, message: `${entry.key} is present: its value becomes ${entry.value}.` })
       touch(entry.key)
       continue
     }
     if (keyVal.size === capacity) {
       const victim = freqList.get(minFreq)[0]
       evicted = victim
-      snap({ phase: 'evict', activeLine: 10, message: `Cache is full. Evict ${victim}: lowest frequency ${minFreq}, and the oldest there.` })
+      snap({ phase: 'evict', activeLine: 10,
+        why: `The cache is full, so the loop must make room. The victim is the oldest key at the lowest frequency ${minFreq}: least frequently used, and least recently used among ties.`,
+        compare: { left: { label: 'size', value: keyVal.size }, right: { label: 'capacity', value: capacity }, op: '=', verdict: 'Full, so one key is evicted before the insert.' },
+        message: `Cache is full. Evict ${victim}: lowest frequency ${minFreq}, and the oldest there.` })
       freqList.set(minFreq, freqList.get(minFreq).slice(1))
       keyVal.delete(victim)
       keyFreq.delete(victim)
@@ -132,13 +135,13 @@ export function buildTrace({ capacity, ops }) {
     keyFreq.set(entry.key, 1)
     freqList.set(1, [...(freqList.get(1) ?? []), entry.key])
     minFreq = 1
-    snap({ phase: 'insert', activeLine: 11, message: `Insert ${entry.key} with frequency 1.` })
+    snap({ phase: 'insert', activeLine: 11, why: `${entry.key} is new, so it enters with frequency 1 as the newest entry. Frequency 1 is now the lowest, so minFreq becomes 1.`, message: `Insert ${entry.key} with frequency 1.` })
   }
 
   op = null
   activeKey = null
   evicted = null
-  snap({ phase: 'done', activeLine: 2, result: [...outputs], message: `All operations done. Outputs: [${outputs.join(', ')}].` })
+  snap({ phase: 'done', activeLine: 2, result: [...outputs], why: `The loop stops here because every operation has been processed. The get outputs, in order, are the answer: [${outputs.join(', ')}].`, message: `All operations done. Outputs: [${outputs.join(', ')}].` })
   return { input: { capacity, ops }, result: [...outputs], frames }
 }
 
