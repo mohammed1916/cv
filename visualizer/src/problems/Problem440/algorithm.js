@@ -44,25 +44,37 @@ export function buildTrace({ n, k }) {
   let remaining = k - 1
   const push = fields => frames.push({ steps: null, levels: [], ...fields, cur, remaining, n, k })
 
-  push({ phase: 'init', activeLine: 2, message: `Start at prefix 1 with ${remaining} value(s) to pass.` })
-  push({ phase: 'init', activeLine: 3, message: `remaining = k - 1 = ${remaining}.` })
+  push({ phase: 'init', activeLine: 2,
+    why: `We walk the prefix tree and repeat one check until no values remain to pass. Each check counts the numbers under the current prefix. Start at prefix 1 with ${remaining} value(s) to pass.`,
+    message: `Start at prefix 1 with ${remaining} value(s) to pass.` })
+  push({ phase: 'init', activeLine: 3,
+    why: `Passing the first number, 1, is free because we are counting the k-th one, so ${k} - 1 = ${remaining} values remain to pass.`,
+    message: `remaining = k - 1 = ${remaining}.` })
 
   while (remaining > 0) {
     const { count: steps, levels } = countUnder(cur, n)
     push({ phase: 'count', activeLine: 5, steps, levels,
+      compare: { left: { label: `Values under ${cur}`, value: steps }, right: { label: 'Remaining to pass', value: remaining }, op: steps <= remaining ? '<=' : '>', verdict: steps <= remaining ? 'The whole subtree is passed in one jump.' : 'The answer is inside this subtree, so we go down.' },
+      why: `Prefix ${cur} has ${steps} numbers in [1, ${n}] that start with it. Comparing that count with the ${remaining} values still to pass tells us whether the answer is inside this subtree.`,
       message: `Prefix ${cur} has ${steps} value(s) in [1, ${n}] (remaining ${remaining}).` })
     if (steps <= remaining) {
       cur += 1
       remaining -= steps
-      push({ phase: 'skip', activeLine: 7, steps, message: `${steps} <= ${remaining + steps}: skip that subtree; next prefix ${cur}, remaining ${remaining}.` })
+      push({ phase: 'skip', activeLine: 7, steps,
+        why: `The subtree of ${cur - 1} holds ${steps} values, which is no more than the rank left, so all of them are passed. We move to the next sibling prefix ${cur}, and remaining drops to ${remaining}.`,
+        message: `${steps} <= ${remaining + steps}: skip that subtree; next prefix ${cur}, remaining ${remaining}.` })
     } else {
       cur *= 10
       remaining -= 1
-      push({ phase: 'descend', activeLine: 8, steps, message: `${steps} > ${remaining + 1}: descend to prefix ${cur}, remaining ${remaining}.` })
+      push({ phase: 'descend', activeLine: 8, steps,
+        why: `The subtree holds ${steps} values, more than the rank left, so the answer is inside it. We step onto its first child ${cur} and pass only that child itself, so remaining drops to ${remaining}.`,
+        message: `${steps} > ${remaining + 1}: descend to prefix ${cur}, remaining ${remaining}.` })
     }
   }
 
-  push({ phase: 'complete', activeLine: 9, steps: null, levels: [], message: `Done: the ${k}-th number is ${cur}.` })
+  push({ phase: 'complete', activeLine: 9, steps: null, levels: [],
+    why: `The loop stops here because remaining is 0, so no values are left to pass. The current prefix ${cur} is the ${k}-th number in lexicographic order.`,
+    message: `Done: the ${k}-th number is ${cur}.` })
   return { input: { n, k }, result: cur, frames }
 }
 
