@@ -68,7 +68,8 @@ export function buildTrace({ matrix, k }) {
   const push = fields => frames.push({ ...fields, heap: heap.map(item => ({ ...item })), extracted: [...extracted], k, n })
 
   for (let index = Math.floor(heap.length / 2) - 1; index >= 0; index--) siftDown(heap, index)
-  push({ phase: 'init', row: 0, col: null, popped: null, pushed: null, activeLine: 4, message: `Heapify the first row: the heap top is ${heap[0].value}.` })
+  push({ phase: 'init', row: 0, col: null, popped: null, pushed: null, activeLine: 4, message: `Heapify the first row: the heap top is ${heap[0].value}.`,
+    why: `Each column starts at its top cell, and the heap keeps the smallest of those ${n} cells on top. The smallest value in the whole matrix must be one of them.` })
 
   for (let count = 1; count <= k - 1; count++) {
     const top = heap[0]
@@ -76,23 +77,29 @@ export function buildTrace({ matrix, k }) {
     if (heap.length > 0) { heap[0] = last; siftDown(heap, 0) }
     extracted.push(top.value)
     push({ phase: 'pop', row: top.row, col: top.col, popped: top, pushed: null, activeLine: 6,
-      message: `Extraction ${count} of ${k - 1}: pop ${top.value} from column ${top.col} (row ${top.row}).` })
+      message: `Extraction ${count} of ${k - 1}: pop ${top.value} from column ${top.col} (row ${top.row}).`,
+      why: `The heap top ${top.value} is the smallest unseen cell, so it is the ${count}-th value in sorted order. We take it out and repeat until ${k - 1} values are removed.` })
 
     if (top.row + 1 < n) {
       const next = { value: matrix[top.row + 1][top.col], row: top.row + 1, col: top.col }
       heap.push(next)
       siftUp(heap, heap.length - 1)
       push({ phase: 'push', row: next.row, col: next.col, popped: top, pushed: next, activeLine: 8,
-        message: `Push matrix[${next.row}][${next.col}] = ${next.value} to continue column ${next.col}.` })
+        message: `Push matrix[${next.row}][${next.col}] = ${next.value} to continue column ${next.col}.`,
+        compare: { left: { label: 'pushed', value: next.value }, right: { label: 'popped', value: top.value }, op: '>=', verdict: 'Columns are sorted, so the cell below is never smaller.' },
+        why: `Column ${top.col} is sorted, so the cell below ${top.value} is at least ${top.value}. Adding it keeps that column's next candidate in the heap.` })
     } else {
       push({ phase: 'skip', row: top.row, col: top.col, popped: top, pushed: null, activeLine: 7,
-        message: `Row ${top.row} is the last row, so column ${top.col} has nothing to push.` })
+        message: `Row ${top.row} is the last row, so column ${top.col} has nothing to push.`,
+        why: `Row ${top.row} is the bottom row, so column ${top.col} has no cell below to offer. That column simply drops out of the heap.` })
     }
   }
 
+  // The pop loop has run k - 1 times, so it stops; the heap top is the answer.
   const result = heap[0].value
   push({ phase: 'done', row: heap[0].row, col: heap[0].col, popped: null, pushed: null, activeLine: 9,
-    message: `Answer: the heap top ${result} is the ${k}-th smallest cell.` })
+    message: `Answer: the heap top ${result} is the ${k}-th smallest cell.`,
+    why: `The loop stops after ${k - 1} extractions, so the heap top is the next value in sorted order, which is the ${k}-th smallest.` })
   return { input: { matrix, k }, result, frames }
 }
 
