@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'BST and range (JSON object with root, low and high)',
   url: 'https://leetcode.com/problems/trim-a-binary-search-tree/',
   complexity: 'O(n) time for n nodes and O(h) recursion space.',
+  intuition: 'We check each node against the range, cut what falls outside, and repeat until every node has been visited.',
   question: "Trim a binary search tree so every remaining value lies within a given range.",
   approaches: [
     { name: "Recursive pruning", intuition: "Discard subtrees outside the range and splice in the trimmed children.", time: "O(n)", space: "O(h)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function TrimBst() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     step.removed.forEach(id => { roles[id] = 'removed' })
     if (step.current !== null) roles[step.current] = step.phase === 'cut' ? 'current-cut' : 'current'

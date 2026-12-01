@@ -15,27 +15,38 @@ export function buildTrace({ root, low, high }) {
   const original = treeFromLevelOrder(root)
   const tree = treeFromLevelOrder(root)
   const removed = []
-  const frames = [{ phase: 'start', current: null, removed: [], kept: [], activeLine: L('if (!root) return null'), pythonLine: P('if node is None'), message: `Keep only values from ${low} to ${high}.` }]
+  const frames = [{ phase: 'start', current: null, removed: [], kept: [], activeLine: L('if (!root) return null'), pythonLine: P('if node is None'), why: `The tree is a BST, so one comparison with the root tells which subtree can hold values in [${low}, ${high}]. We have not compared any node yet.`, message: `Keep only values from ${low} to ${high}.` }]
   const trim = node => {
     if (!node) return null
     if (node.value < low) {
       removed.push(node.id)
-      frames.push({ phase: 'cut', current: node.id, removed: [...removed], kept: [], activeLine: L('if (root.val < low)'), pythonLine: P('if node["val"] < low'), message: `${node.value} is below ${low}: drop it and keep its right subtree.` })
+      frames.push({ phase: 'cut', current: node.id, removed: [...removed], kept: [], activeLine: L('if (root.val < low)'), pythonLine: P('if node["val"] < low'),
+        why: `${node.value} is smaller than ${low}, so the node and its left subtree are out. The right subtree can still hold values in range, so the search continues there.`,
+        compare: { left: { label: 'Node value', value: node.value }, right: { label: 'Low', value: low }, op: '<', verdict: 'Below the range, so drop it and keep its right subtree.' },
+        message: `${node.value} is below ${low}: drop it and keep its right subtree.` })
       return trim(node.right)
     }
     if (node.value > high) {
       removed.push(node.id)
-      frames.push({ phase: 'cut', current: node.id, removed: [...removed], kept: [], activeLine: L('if (root.val > high)'), pythonLine: P('if node["val"] > high'), message: `${node.value} is above ${high}: drop it and keep its left subtree.` })
+      frames.push({ phase: 'cut', current: node.id, removed: [...removed], kept: [], activeLine: L('if (root.val > high)'), pythonLine: P('if node["val"] > high'),
+        why: `${node.value} is larger than ${high}, so the node and its right subtree are out. The left subtree can still hold values in range, so the search continues there.`,
+        compare: { left: { label: 'Node value', value: node.value }, right: { label: 'High', value: high }, op: '>', verdict: 'Above the range, so drop it and keep its left subtree.' },
+        message: `${node.value} is above ${high}: drop it and keep its left subtree.` })
       return trim(node.left)
     }
-    frames.push({ phase: 'keep', current: node.id, removed: [...removed], kept: [], activeLine: L('root.left = trimBST'), pythonLine: P('node["left"] = trim'), message: `${node.value} is in range: keep it and trim both children.` })
+    frames.push({ phase: 'keep', current: node.id, removed: [...removed], kept: [], activeLine: L('root.left = trimBST'), pythonLine: P('node["left"] = trim'),
+      why: `${node.value} lies inside [${low}, ${high}], so it stays. Its left and right children are trimmed next, each with the same range.`,
+      compare: { left: { label: 'Node value', value: node.value }, right: { label: 'Low', value: low }, op: '>=', verdict: `It is not below ${low} and not above ${high}, so it is kept.` },
+      message: `${node.value} is in range: keep it and trim both children.` })
     node.left = trim(node.left)
     node.right = trim(node.right)
     return node
   }
   const trimmed = trim(tree)
   const result = toLevelOrder(trimmed)
-  frames.push({ phase: 'done', current: null, removed: [...removed], kept: [], result, activeLine: L('return root'), pythonLine: P('return node'), message: `Trimmed tree: [${result.map(v => (v === null ? 'null' : v)).join(', ')}].` })
+  frames.push({ phase: 'done', current: null, removed: [...removed], kept: [], result, activeLine: L('return root'), pythonLine: P('return node'),
+    why: `The recursion stops here because every path has ended at an empty child. ${removed.length} node${removed.length === 1 ? '' : 's'} were cut, and the trimmed tree is [${result.map(v => (v === null ? 'null' : v)).join(', ')}].`,
+    message: `Trimmed tree: [${result.map(v => (v === null ? 'null' : v)).join(', ')}].` })
   return { input: { root, low, high }, original, root: trimmed, result, frames }
 }
 
