@@ -51,42 +51,44 @@ export function buildTrace(points) {
     ...fields,
   })
 
-  push({ phase: 'start', activeLine: 2, message: `${points.length} balloons to pop.` })
+  push({ phase: 'start', activeLine: 2, why: `We sort the balloons by right end, then repeat: keep the current arrow while the next balloon still contains it, otherwise shoot a new arrow, until every balloon is checked. There are ${points.length} balloons and no arrow yet.`, message: `${points.length} balloons to pop.` })
   if (points.length === 0) {
-    push({ phase: 'done', activeLine: 2, message: 'No balloons: 0 arrows.' })
+    push({ phase: 'done', activeLine: 2, why: 'The loop stops before it starts because there are no balloons, so no arrow is needed and the answer is 0.', message: 'No balloons: 0 arrows.' })
     return { input: points, result: 0, frames }
   }
 
   balloons = points.map(([start, end]) => [start, end]).sort((a, b) => a[1] - b[1])
   sorted = true
-  push({ phase: 'sorted', activeLine: 3, message: `Sorted by right end: ${balloons.map(([s, e]) => `[${s},${e}]`).join(' ')}.` })
+  push({ phase: 'sorted', activeLine: 3, why: `Sorting by right end means the balloon that ends earliest is handled first. Its right end is the tightest place an arrow can go, so it is the natural first shot.`, message: `Sorted by right end: ${balloons.map(([s, e]) => `[${s},${e}]`).join(' ')}.` })
 
   arrows = 1
   arrow = balloons[0][1]
   current = 0
   group = [0]
-  push({ phase: 'first_arrow', activeLine: 5, message: `First arrow at ${arrow}, the right end of [${balloons[0][0]},${balloons[0][1]}].` })
+  push({ phase: 'first_arrow', activeLine: 5, why: `Shoot at ${arrow}, the right end of the earliest-ending balloon [${balloons[0][0]},${balloons[0][1]}]. Every later balloon ends at or after ${arrow}, so this arrow can pop any of them that start by ${arrow}.`, message: `First arrow at ${arrow}, the right end of [${balloons[0][0]},${balloons[0][1]}].` })
 
   for (let i = 1; i < balloons.length; i++) {
     current = i
     const [start, end] = balloons[i]
     push({
       phase: 'checking', activeLine: 7,
+      why: `Balloon ${i} is [${start},${end}]. The arrow at ${arrow} reaches it only if its start is not after the arrow, so compare ${start} with ${arrow}.`,
+      compare: { left: { label: 'Balloon start', value: start }, right: { label: 'Arrow', value: arrow }, op: start > arrow ? '>' : '<=', verdict: start > arrow ? 'The start is after the arrow, so a new arrow is needed.' : 'The start is not after the arrow, so the same arrow pops it.' },
       message: `Balloon ${i} starts at ${start}; the arrow is at ${arrow}. ${start > arrow ? 'The start is after the arrow.' : 'The start is not after the arrow.'}`,
     })
     if (start > arrow) {
       arrows++
       arrow = end
       group = [i]
-      push({ phase: 'new_arrow', activeLine: 9, message: `No current arrow reaches it. Shoot arrow ${arrows} at ${arrow}.` })
+      push({ phase: 'new_arrow', activeLine: 9, why: `Balloon ${i} starts at ${start}, after the old arrow, so no arrow in use reaches it. Shoot arrow ${arrows} at its right end ${arrow}, which covers it and every later balloon that starts by ${arrow}.`, message: `No current arrow reaches it. Shoot arrow ${arrows} at ${arrow}.` })
     } else {
       group = [...group, i]
-      push({ phase: 'overlap', activeLine: 7, message: `The arrow at ${arrow} also pops [${start},${end}].` })
+      push({ phase: 'overlap', activeLine: 7, why: `The arrow at ${arrow} lies inside [${start},${end}]: the start ${start} is not after it, and the end ${end} is not before it because balloons are sorted by right end. One arrow pops both, so no new arrow is needed.`, message: `The arrow at ${arrow} also pops [${start},${end}].` })
     }
   }
 
   current = null
-  push({ phase: 'done', activeLine: 10, message: `Done: ${arrows} arrows.` })
+  push({ phase: 'done', activeLine: 10, why: `The loop stops here because every balloon from index 1 to ${balloons.length - 1} has been checked. Each arrow in use covers its group, so ${arrows} arrow(s) is the minimum found.`, message: `Done: ${arrows} arrows.` })
   return { input: points, result: arrows, frames }
 }
 
