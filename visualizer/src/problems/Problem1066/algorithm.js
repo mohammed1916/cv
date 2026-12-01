@@ -87,29 +87,29 @@ export function buildTrace({ workers, bikes }) {
   const frames = []
   const state = (extra = {}) => ({ workers, bikes, n, m, dp: dp.map(v => (v === INF ? null : v)), mask: -1, worker: -1, bike: -1, candidate: null, ...extra })
   const add = (phase, line, py, message, extra) => frames.push({ phase, activeLine: L(line), pythonLine: P(py), message, ...state(extra) })
-  add('start', 'const dp = new Array', 'dp[0] = 0', `Place ${n} worker${n === 1 ? '' : 's'} on ${m} bike${m === 1 ? '' : 's'}; dp[mask] is the least cost of seating the first popcount(mask) workers on the bikes in mask.`, {})
+  add('start', 'const dp = new Array', 'dp[0] = 0', `Place ${n} worker${n === 1 ? '' : 's'} on ${m} bike${m === 1 ? '' : 's'}; dp[mask] is the least cost of seating the first popcount(mask) workers on the bikes in mask.`, { why: 'We track the cheapest cost for each set of bikes, and repeat by seating the next worker until every set has been checked. The cheapest full set is the answer.' })
   let result = INF
   for (let mask = 0; mask < size; mask++) {
     if (dp[mask] === INF) continue
     const w = popcount(mask)
     if (w === n) {
       result = Math.min(result, dp[mask])
-      add('full', 'if (w === n)', 'if w == n', `Mask ${mask} uses ${n} bikes: a full assignment costing ${dp[mask]}.`, { mask })
+      add('full', 'if (w === n)', 'if w == n', `Mask ${mask} uses ${n} bikes: a full assignment costing ${dp[mask]}.`, { mask, why: `Mask ${mask} holds ${w} bikes, which equals the ${n} workers, so every worker is seated. This cost is a candidate answer.`, compare: { left: { label: 'Workers seated', value: w }, right: { label: 'Workers', value: n }, op: '=', verdict: 'Every worker is seated, so this set is complete.' } })
       continue
     }
-    add('mask', 'if (dp[mask] === Infinity)', 'if dp[mask] == INF', `Mask ${mask} is reachable with cost ${dp[mask]}; worker ${w} is next.`, { mask, worker: w })
+    add('mask', 'if (dp[mask] === Infinity)', 'if dp[mask] == INF', `Mask ${mask} is reachable with cost ${dp[mask]}; worker ${w} is next.`, { mask, worker: w, why: `Mask ${mask} is reachable at cost ${dp[mask]}, and ${w} workers are seated. Worker ${w} is the next one to place.` })
     for (let b = 0; b < m; b++) {
       if (mask & (1 << b)) continue
       const candidate = dp[mask] + dist(w, b)
       const next = mask | (1 << b)
       const improved = candidate < dp[next]
-      add('try', 'for (let b = 0; b < m; b++)', 'for b in range(m)', `Worker ${w} takes bike ${b}: ${dp[mask]} + ${dist(w, b)} = ${candidate}.`, { mask, worker: w, bike: b, candidate, nextMask: next })
+      add('try', 'for (let b = 0; b < m; b++)', 'for b in range(m)', `Worker ${w} takes bike ${b}: ${dp[mask]} + ${dist(w, b)} = ${candidate}.`, { mask, worker: w, bike: b, candidate, nextMask: next, compare: { left: { label: 'Candidate', value: candidate }, right: { label: 'Stored cost', value: dp[next] === INF ? 'unset' : dp[next] }, op: improved ? '<' : '>=', verdict: improved ? 'The new cost is cheaper, so it replaces the stored one.' : 'The stored cost is already as cheap, so nothing changes.' }, why: `Worker ${w} takes bike ${b}, which costs ${dist(w, b)}. The candidate is compared with the cost already stored for mask ${next}.` })
       if (improved) {
         dp[next] = candidate
-        add('store', 'dp[next] = Math.min', 'dp[nxt] = dp[mask] + dist', `Mask ${next} now costs ${candidate}.`, { mask, worker: w, bike: b, candidate, nextMask: next })
+        add('store', 'dp[next] = Math.min', 'dp[nxt] = dp[mask] + dist', `Mask ${next} now costs ${candidate}.`, { mask, worker: w, bike: b, candidate, nextMask: next, why: `The candidate ${candidate} is cheaper, so mask ${next} stores it for later workers.` })
       }
     }
   }
-  add('done', 'return best', 'return min(dp[mask]', `Minimum total distance is ${result}.`, { mask: -1, worker: -1, bike: -1, candidate: null, result })
+  add('done', 'return best', 'return min(dp[mask]', `Minimum total distance is ${result}.`, { mask: -1, worker: -1, bike: -1, candidate: null, result, why: 'The mask loop stops here, because every reachable set has been checked. The cheapest full assignment is the answer.' })
   return { input: { workers, bikes }, result, frames }
 }

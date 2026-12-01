@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BikeMaskView from './BikeMaskView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -19,6 +19,7 @@ const definition = {
   inputLabel: 'Object with workers and bikes lists of [x, y] points',
   url: 'https://leetcode.com/problems/campus-bikes-ii/description/',
   complexity: 'O(2^M * M) time for M bikes and O(2^M) space, using a bitmask over bikes. The visualization caps input at 6 workers, 8 bikes and coordinates 0 to 20; the official bounds are not verified.',
+  intuition: 'Track the cheapest cost for each set of bikes already taken, and repeat by seating the next worker. The cheapest full set is the answer.',
   question: "Assign workers to bikes so that the total Manhattan distance is as small as possible.",
   approaches: [
     { name: "Bitmask DP over bikes", intuition: "Process workers in order; the state is the set of bikes already taken, and each worker takes a free bike.", time: "O(2^M * M)", space: "O(2^M)" },
@@ -36,7 +37,7 @@ const definition = {
 
 export default function CampusBikesII() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <BikeMaskView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Each bike set remembers the cheapest way to seat the first workers on exactly those bikes, so every global choice is compared rather than just the nearest pair.</p>}
