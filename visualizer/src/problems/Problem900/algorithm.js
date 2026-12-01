@@ -24,30 +24,33 @@ export function buildTrace({ encoding, ops }) {
   let i = 0
   const log = []
   const results = []
-  const frames = [{ phase: 'start', enc: [...enc], i, n: null, current: -1, log: [], pythonLine: 3, activeLine: L('Store the encoding'), message: 'Store the encoding and a pointer i at the first run (count at even index, value at odd index).' }]
+  const frames = [{ phase: 'start', enc: [...enc], i, n: null, current: -1, log: [], pythonLine: 3, activeLine: L('Store the encoding'), why: 'We do this step and repeat it until the skip count fits inside one run or every run is used up. First, store the pairs as (count, value) and point at the first run, so no run is ever expanded into single elements.', message: 'Store the encoding and a pointer i at the first run (count at even index, value at odd index).' }]
   ops.forEach((n0, k) => {
     let n = n0
-    frames.push({ phase: 'next', pythonLine: 7, enc: [...enc], i, n, current: k, log: log.concat({ name: 'next', args: [n0] }), activeLine: L('To next(n)'), message: `next(${n0}): we must skip ${n0} element(s) and report the last one skipped.` })
+    frames.push({ phase: 'next', pythonLine: 7, enc: [...enc], i, n, current: k, log: log.concat({ name: 'next', args: [n0] }), activeLine: L('To next(n)'), why: `next(${n0}) must skip ${n0} elements from where the last call stopped. The pointer is kept, so no run is visited twice.`, message: `next(${n0}): we must skip ${n0} element(s) and report the last one skipped.` })
     while (i < enc.length && enc[i] < n) {
-      frames.push({ phase: 'skip', enc: [...enc], i, n, current: k, log: log.concat({ name: 'next', args: [n0] }), pythonLine: 8, activeLine: L('subtract that run'), message: `Run at ${i} has ${enc[i]} copies of ${enc[i + 1]}, and ${enc[i]} < ${n}, so the whole run is consumed and the target is further on (n becomes ${n - enc[i]}).` })
+      frames.push({ phase: 'skip', enc: [...enc], i, n, current: k, log: log.concat({ name: 'next', args: [n0] }), pythonLine: 8, activeLine: L('subtract that run'), why: `The run at pointer ${i} holds ${enc[i]} copies of ${enc[i + 1]}. That is fewer than the remaining n = ${n}, so every copy in the run is skipped and the target lies further on.`, compare: { left: { label: 'Run copies', value: enc[i] }, right: { label: 'n remaining', value: n }, op: '<', verdict: 'Fewer copies than n, so skip the whole run.' }, message: `Run at ${i} has ${enc[i]} copies of ${enc[i + 1]}, and ${enc[i]} < ${n}, so the whole run is consumed and the target is further on (n becomes ${n - enc[i]}).` })
       n -= enc[i]
       i += 2
+    }
+    if (i < enc.length) {
+      frames.push({ phase: 'take', enc: [...enc], i, n, current: k, log: log.concat({ name: 'next', args: [n0] }), pythonLine: 7, activeLine: L('while pointer i is inside'), why: `The loop stops at pointer ${i} because the run holds ${enc[i]} copies, which is at least the remaining n = ${n}. The target element is inside this run, so the skipping ends here.`, compare: { left: { label: 'Run copies', value: enc[i] }, right: { label: 'n remaining', value: n }, op: '>=', verdict: 'Enough copies, so the loop stops here.' }, message: `Stop skipping: the run at ${i} has ${enc[i]} copies, enough for the remaining ${n}.` })
     }
     let returned
     if (i >= enc.length) {
       returned = -1
       results.push(-1)
       log.push({ name: 'next', args: [n0], returned })
-      frames.push({ phase: 'exhaust', enc: [...enc], i, n, current: k, log: [...log], pythonLine: 11, activeLine: L('return -1'), message: `Every run is used up before ${n0} elements were skipped: return -1.` })
+      frames.push({ phase: 'exhaust', enc: [...enc], i, n, current: k, log: [...log], pythonLine: 11, activeLine: L('return -1'), why: `The loop stopped because pointer ${i} is past the last pair, so no run is left with the remaining n = ${n}. The runs ran out before ${n0} elements were skipped, and the answer is -1.`, compare: { left: { label: 'Pointer i', value: i }, right: { label: 'Encoding length', value: enc.length }, op: '>=', verdict: 'The pointer is past the end, so return -1.' }, message: `Every run is used up before ${n0} elements were skipped: return -1.` })
     } else {
       enc[i] -= n
       returned = enc[i + 1]
       results.push(returned)
       log.push({ name: 'next', args: [n0], returned })
-      frames.push({ phase: 'take', enc: [...enc], i, n, current: k, log: [...log], pythonLine: 12, activeLine: L('remove n copies'), message: `The run at ${i} has at least the remaining ${n}: remove ${n} copies (count becomes ${enc[i]}) and return its value ${returned}.` })
+      frames.push({ phase: 'take', enc: [...enc], i, n, current: k, log: [...log], pythonLine: 12, activeLine: L('remove n copies'), why: `The run at ${i} still has enough copies for the remaining n = ${n}. Removing ${n} of them leaves ${enc[i]}, and the element reached is its value ${returned}.`, message: `The run at ${i} has at least the remaining ${n}: remove ${n} copies (count becomes ${enc[i]}) and return its value ${returned}.` })
     }
   })
-  frames.push({ phase: 'done', enc: [...enc], i, n: null, current: ops.length - 1, log: [...log], pythonLine: 20, activeLine: L('return the value of the run'), message: `Results: [${results.join(', ')}].` })
+  frames.push({ phase: 'done', enc: [...enc], i, n: null, current: ops.length - 1, log: [...log], pythonLine: 20, activeLine: L('return the value of the run'), why: `All ${ops.length} next() calls are processed, so the iterator is finished. The results in call order are [${results.join(', ')}].`, message: `Results: [${results.join(', ')}].` })
   return { input: { encoding, ops }, result: results, frames }
 }
 

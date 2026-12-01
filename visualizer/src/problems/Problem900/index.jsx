@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -16,6 +16,7 @@ const definition = {
   inputLabel: 'Operations (LeetCode JSON: names, args)',
   url: 'https://leetcode.com/problems/rle-iterator/',
   complexity: 'Amortised O(1) per call: the pointer only moves forward over each run once. O(len(encoding)) space.',
+  intuition: 'We do this step and repeat it until the skip count fits inside one run or every run is used up. Runs are never expanded: a short run is skipped whole and a long one gives up only the copies still needed.',
   question: "Implement an iterator over a run-length encoded array where next(n) skips n elements and returns the last one skipped.",
   approaches: [
     { name: "Pointer into runs", intuition: "Keep an index into the encoded pairs and the remaining count of the current run, consuming runs as needed.", time: "O(1) amortised per run", space: "O(1)" },
@@ -32,7 +33,7 @@ const definition = {
 }
 
 export default function RLEIterator() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ step }) => <>
       <IndexedSequence label="Encoding (even index = count, odd index = value)" length={step.enc.length} valueAt={i => step.enc[i]} active={step.i < step.enc.length ? step.i : -1}
         roleAt={i => (i < step.i ? 'consumed' : '')} />
