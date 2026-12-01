@@ -49,20 +49,30 @@ export function buildTrace(count) {
   // The sample at sorted position k: walk the counts until more than k samples have been seen.
   const at = k => { let seen = 0; for (let v = 0; v < 256; v++) { seen += count[v]; if (seen > k) return v } return -1 }
   let low = null, high = null, weighted = 0, mode = 0, best = -1
-  const frames = [{ pythonLine: P('total = sum'), phase: 'start', activeLine: L('const total'), value: null, message: `There are ${total} samples. Scan the values from 0 to 255.` }]
+  const frames = [{ pythonLine: P('total = sum'), phase: 'start', activeLine: L('const total'), value: null, compare: null,
+    why: `We do this step and repeat it for each value from 0 to 255 that has samples, until every value has been scanned. The total of ${total} samples is known from the counts, so the scan only needs to track the values as it goes.`,
+    message: `There are ${total} samples. Scan the values from 0 to 255.` }]
   for (let v = 0; v < 256; v++) {
     const c = count[v]
     if (c === 0) continue
     if (low === null) low = v
     high = v
     weighted += v * c
+    const beforeBest = best
     if (c > best) { best = c; mode = v }
-    frames.push({ pythonLine: P('weighted += v * c'), phase: 'scan', activeLine: L('weighted += v * c'), value: v, message: `${c} sample(s) of ${v}. Running sum ${weighted}, smallest ${low}, largest ${high}, mode ${mode}.` })
+    frames.push({ pythonLine: P('weighted += v * c'), phase: 'scan', activeLine: L('weighted += v * c'), value: v,
+      compare: { left: { label: `Count of ${v}`, value: c }, right: { label: 'Best count so far', value: beforeBest }, op: c > beforeBest ? '>' : '<=', verdict: c > beforeBest ? `${v} is the new mode candidate.` : 'The current mode still stands.' },
+      why: `The value ${v} occurs ${c} time(s). Its contribution to the sum is ${v} times ${c}, which brings the running sum to ${weighted}. The mode changes only when this count beats the best count of ${beforeBest}.`,
+      message: `${c} sample(s) of ${v}. Running sum ${weighted}, smallest ${low}, largest ${high}, mode ${mode}.` })
   }
   const mean = weighted / total
   const median = total % 2 === 1 ? at((total - 1) / 2) : (at(total / 2 - 1) + at(total / 2)) / 2
   const result = [low, high, mean, median, mode]
-  frames.push({ pythonLine: P('median = at'), phase: 'median', activeLine: L('const median'), value: null, message: `Mean is ${mean}. The middle sample gives median ${median}.` })
-  frames.push({ pythonLine: P('return [low'), phase: 'done', activeLine: L('return [low, high'), value: null, message: `Statistics: [${result.join(', ')}].` })
+  frames.push({ pythonLine: P('median = at'), phase: 'median', activeLine: L('const median'), value: null, compare: null,
+    why: `The scan has finished, so the mean is the sum ${weighted} divided by ${total}, which is ${mean}. The median is read from the sorted positions by walking the counts until the middle sample is passed.`,
+    message: `Mean is ${mean}. The middle sample gives median ${median}.` })
+  frames.push({ pythonLine: P('return [low'), phase: 'done', activeLine: L('return [low, high'), value: null, compare: null,
+    why: `The loop stops here because there are no values left to scan. The five statistics are ready, so the function returns them.`,
+    message: `Statistics: [${result.join(', ')}].` })
   return { input: count, result, frames }
 }

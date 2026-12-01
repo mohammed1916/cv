@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -21,6 +21,7 @@ const definition = {
   url: 'https://leetcode.com/problems/statistics-from-a-large-sample/',
   complexity: 'O(256 + total) time and O(1) extra space. The visualization caps the total at 200 samples.',
   question: "From a frequency table of samples with values 0 to 255, compute the minimum, maximum, mean, median and mode.",
+  intuition: "We do this step and repeat it for each value that has samples, until every value has been scanned and the statistics are known.",
   approaches: [
     { name: "Counted scan", intuition: "Walk the counts once; the median uses the middle positions of the cumulative counts.", time: "O(256 + total)", space: "O(1)" },
   ],
@@ -44,7 +45,7 @@ function expandCounts(counts) {
 }
 
 export default function LargeSample() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Sample counts by value" length={256} valueAt={i => run.input[i]}
       active={step.value ?? -1} roleAt={i => (run.input[i] > 0 ? 'has samples' : '')} />
     <IndexedSequence label="Sorted sample, written out from the counts" length={expandCounts(run.input).length} valueAt={i => expandCounts(run.input)[i]}
