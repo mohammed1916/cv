@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'String s (JSON)',
   url: 'https://leetcode.com/problems/partition-labels/',
   complexity: 'O(n) time, O(26) extra space; the visualization caps the string at 200 characters.',
+  intuition: "We extend each part to the last copy of its letters and cut when the scan reaches that reach, repeating until the string ends.",
   question: "Split a string into the most parts so that each letter appears in only one part.",
   approaches: [
     { name: "Last occurrence window", intuition: "Cut the string at every point where the window contains all occurrences of its letters.", time: "O(n)", space: "O(1)" },
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function PartitionLabels() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="String" length={run.input.length} active={step.i} valueAt={i => run.input[i]}
       roleAt={i => step.cuts.includes(i) ? 'cut' : i >= step.start && i <= step.end && step.i >= 0 ? 'window' : ''} />
     <StackLane title="Last index of each letter" items={step.last.map(([c, i]) => `${c}:${i}`)} />
