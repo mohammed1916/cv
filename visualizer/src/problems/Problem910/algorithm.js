@@ -10,17 +10,22 @@ export function buildTrace({ nums, k }) {
   const a = [...nums].sort((x, y) => x - y)
   const n = a.length
   let ans = a[n - 1] - a[0]
-  const frames = [{ phase: 'start', pythonLine: 4, activeLine: L('Sort nums into a'), split: -1, ans, message: `Sorted: [${a.join(', ')}]. Adding nothing to everything gives range ${ans}. In an optimal answer, small values get +${k} and large values get -${k}, so only prefix/suffix splits matter.` }]
+  const frames = [{ phase: 'start', pythonLine: 4, activeLine: L('Sort nums into a'), split: -1, ans, compare: null,
+    why: `Sorting puts the smallest value at one end and the largest at the other. With no shift at all the spread is ${a[n - 1]} - ${a[0]} = ${ans}, which is the first candidate every split must beat.`, message: `Sorted: [${a.join(', ')}]. Adding nothing to everything gives range ${ans}. In an optimal answer, small values get +${k} and large values get -${k}, so only prefix/suffix splits matter.` }]
   for (let i = 0; i < n - 1; i++) {
     const high = Math.max(a[n - 1] - k, a[i] + k)
     const low = Math.min(a[0] + k, a[i + 1] - k)
     const range = high - low
+    const before = ans
     const better = range < ans
     if (better) ans = range
     frames.push({ phase: better ? 'improve' : 'split', pythonLine: 8, activeLine: L('set ans to the smaller of ans'), split: i, high, low, range, ans,
+      why: `Split after index ${i}. Values up to a[${i}] = ${a[i]} gain +${k}, and values from a[${i + 1}] = ${a[i + 1]} lose ${k}. The top becomes the larger of ${a[n - 1]} - ${k} and ${a[i]} + ${k}; the bottom becomes the smaller of ${a[0]} + ${k} and ${a[i + 1]} - ${k}.`,
+      compare: { left: { label: 'Range of this split', value: range }, right: { label: 'Best before', value: before }, op: better ? '<' : '>=', verdict: better ? 'Smaller, so it becomes the new best.' : 'Not smaller, so the best stays.' },
       message: `Split after index ${i}: indices 0..${i} get +${k}, the rest get -${k}. Max = max(${a[n - 1]}-${k}, ${a[i]}+${k}) = ${high}; min = min(${a[0]}+${k}, ${a[i + 1]}-${k}) = ${low}. Range ${range}${better ? ', a new best.' : `, not better than ${ans}.`}` })
   }
-  frames.push({ phase: 'done', pythonLine: 9, activeLine: L('return ans'), split: -1, ans, message: `Smallest possible range: ${ans}.` })
+  frames.push({ phase: 'done', pythonLine: 9, activeLine: L('return ans'), split: -1, ans, compare: null,
+    why: `The loop stops here because every split index from 0 to ${n - 2} has been tried. The smallest range found is ${ans}.`, message: `Smallest possible range: ${ans}.` })
   return { input: { nums, k }, sorted: a, result: ans, frames }
 }
 export const code = `Sort nums into a, let n be its length, and set ans to the largest value minus the smallest value

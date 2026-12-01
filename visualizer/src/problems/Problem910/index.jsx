@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'Object {nums, k} (JSON)',
   url: 'https://leetcode.com/problems/smallest-range-ii/',
   complexity: 'O(n log n) time for the sort, then O(n) for the splits. nums is capped at 100 values.',
+  intuition: "We try each split point after sorting, and repeat until every split has been compared, then keep the smallest range.",
   question: "Add a value between -k and k to each element of an array; minimise the difference between the largest and smallest values.",
   approaches: [
     { name: "Sort and split", intuition: "After sorting, the best choice raises the smallest prefix and lowers the rest, so try each split point.", time: "O(n log n)", space: "O(1) extra" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function SmallestRangeII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Sorted nums (left of split: +k, right: -k)" length={run.sorted.length} active={step.split} valueAt={i => run.sorted[i]}
       roleAt={i => step.split < 0 ? '' : i <= step.split ? 'plus' : 'minus'} />
     <output aria-label="Range">{step.range === undefined ? '' : `This split: ${step.low} to ${step.high} (range ${step.range}). `}Best range: {step.ans}</output>
