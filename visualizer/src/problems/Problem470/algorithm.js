@@ -54,7 +54,9 @@ export function buildTrace(n) {
   const tally = new Array(10).fill(0)
   const snapshot = fields => ({ ...fields, tally: [...tally], outputs: outputs.slice(-12) })
   frames.push(snapshot({ phase: 'start', activeLine: 1, sample: 1, attempt: 0, row: null, col: null, idx: null,
-    value: null, message: `Draw ${n} samples. The rand7 source is a fixed stream, so the run is reproducible.` }))
+    value: null,
+    why: `We do this step and repeat it until ${n} rand10 values have been accepted. Each attempt draws two rand7 values and keeps the pair only when it lands in the 40 uniform slots.`,
+    compare: null, message: `Draw ${n} samples. The rand7 source is a fixed stream, so the run is reproducible.` }))
 
   for (let sample = 1; sample <= n; sample++) {
     const show = sample <= VISUAL_SAMPLES
@@ -66,8 +68,12 @@ export function buildTrace(n) {
       const idx = (row - 1) * 7 + col
       if (show) {
         frames.push(snapshot({ phase: 'draw', activeLine: 3, sample, attempt, row, col, idx: null, value: null,
+          why: `Attempt ${attempt} of sample ${sample} draws two rand7 values, row ${row} and column ${col}. Together they pick one of 49 equally likely pairs.`,
+          compare: null,
           message: `Sample ${sample}, attempt ${attempt}: rand7 gives row ${row} and column ${col}.` }))
         frames.push(snapshot({ phase: 'combine', activeLine: 4, sample, attempt, row, col, idx, value: null,
+          why: `The pair becomes one index: (${row} - 1) × 7 + ${col} = ${idx}. Only indices 1 to 40 are kept, since they split evenly into 10 groups of 4.`,
+          compare: { left: { label: 'Index', value: idx }, right: { label: 'Keep up to', value: 40 }, op: idx <= 40 ? '≤' : '>', verdict: idx <= 40 ? 'Kept, so the loop will stop on this attempt.' : 'Too high, so this pair is redrawn.' },
           message: `Index = (${row} - 1) × 7 + ${col} = ${idx}.` }))
       }
       if (idx <= 40) {
@@ -75,16 +81,22 @@ export function buildTrace(n) {
         tally[value - 1] += 1
         outputs.push(value)
         if (show) frames.push(snapshot({ phase: 'accept', activeLine: 5, sample, attempt, row, col, idx, value,
+          why: `The loop stops here for sample ${sample} because index ${idx} is at most 40. Its value is ((${idx} - 1) mod 10) + 1 = ${value}, which is returned as this sample.`,
+          compare: null,
           message: `Index ${idx} ≤ 40 is accepted: rand10 = ${value}.` }))
         break
       }
       if (show) frames.push(snapshot({ phase: 'reject', activeLine: 6, sample, attempt, row, col, idx, value: null,
+        why: `Index ${idx} is above 40, so it is discarded. Going back to draw again keeps every value 1 to 10 equally likely; keeping it would bias the answer.`,
+        compare: { left: { label: 'Index', value: idx }, right: { label: 'Keep up to', value: 40 }, op: '>', verdict: 'Rejected, so the attempt is repeated.' },
         message: `Index ${idx} > 40 is rejected. Draw a new pair.` }))
     }
   }
 
   const note = n > VISUAL_SAMPLES ? ` (visual limit: frames show the first ${VISUAL_SAMPLES} of ${n} samples)` : ''
   frames.push(snapshot({ phase: 'done', activeLine: 1, sample: n, attempt: 0, row: null, col: null, idx: null, value: null,
+    why: `The loop stops here because all ${n} samples have been accepted. Each one is a value from 1 to 10, produced uniformly.`,
+    compare: null,
     message: `Returned ${n} samples, each in 1 to 10.${note}` }))
   return { input: n, result: outputs, draws, frames }
 }
