@@ -40,21 +40,21 @@ export function buildTrace(input) {
   const { arr1, arr2 } = input
   const frames = []
   // Each frame names its JavaScript line (code) and its Python line (python).
-  const frame = (phase, jsLine, pyLine, message, snapshot) => frames.push({ phase, activeLine: jsLine, pythonLine: pyLine, message, snapshot })
+  const frame = (phase, jsLine, pyLine, message, why, snapshot) => frames.push({ phase, activeLine: jsLine, pythonLine: pyLine, message, why, snapshot })
   const counts = new Map()
   for (const v of arr1) counts.set(v, (counts.get(v) || 0) + 1)
   const countList = () => [...counts.entries()].sort((a, b) => a[0] - b[0]).map(([value, count]) => ({ value, count }))
   const result = []
   const listed = new Set(arr2)
 
-  frame('start', 2, 2, `Read arr1 (${arr1.length} values) and arr2 (${arr2.length} values). arr2 sets the front of the answer.`, { counts: countList(), result: [], current: null, listed: arr2 })
-  frame('count', 3, 2, 'Every value of arr1 now has a count. Counts are the only state we need to rebuild the array.', { counts: countList(), result: [], current: null, listed: arr2 })
+  frame('start', 2, 2, `Read arr1 (${arr1.length} values) and arr2 (${arr2.length} values). arr2 sets the front of the answer.`, `arr2 is the order to follow, so its ${arr2.length} values come first. Both arrays are needed before counting.`, { counts: countList(), result: [], current: null, listed: arr2 })
+  frame('count', 3, 2, 'Every value of arr1 now has a count. Counts are the only state we need to rebuild the array.', `arr1 has ${arr1.length} values across ${counts.size} distinct values. Storing one count per value is enough to rebuild the array.`, { counts: countList(), result: [], current: null, listed: arr2 })
 
   for (const v of arr2) {
     const copies = counts.get(v)
     for (let k = 0; k < copies; k++) result.push(v)
     counts.set(v, 0)
-    frame('place', 5, 4, `Value ${v} is listed first in arr2, so write its ${copies} copies. The answer is now ${result.join(', ')}.`, { counts: countList(), result: [...result], current: v, listed: arr2 })
+    frame('place', 5, 4, `Value ${v} is listed first in arr2, so write its ${copies} copies. The answer is now ${result.join(', ')}.`, `Value ${v} is next in arr2, so all ${copies} of its copies go before the next listed value. Its count is set to 0 so it is not written again.`, { counts: countList(), result: [...result], current: v, listed: arr2 })
   }
 
   const leftovers = [...counts.keys()].filter(v => !listed.has(v) && counts.get(v) > 0).sort((a, b) => a - b)
@@ -62,9 +62,9 @@ export function buildTrace(input) {
     const copies = counts.get(v)
     for (let k = 0; k < copies; k++) result.push(v)
     counts.set(v, 0)
-    frame('tail', 7, 6, `Value ${v} is not in arr2, so it goes after the listed values, in ascending order. ${copies} copies are appended.`, { counts: countList(), result: [...result], current: v, listed: arr2 })
+    frame('tail', 7, 6, `Value ${v} is not in arr2, so it goes after the listed values, in ascending order. ${copies} copies are appended.`, `Value ${v} is missing from arr2, so it has no place in the listed order. Leftovers are sorted ascending, and this is the next one, with ${copies} copies.`, { counts: countList(), result: [...result], current: v, listed: arr2 })
   }
 
-  frame('done', 8, 8, `The rearranged array is ${result.join(', ')}.`, { counts: countList(), result: [...result], current: null, listed: arr2 })
+  frame('done', 8, 8, `The rearranged array is ${result.join(', ')}.`, `Every value of arr1 is placed exactly once, listed values first and leftovers after, so the loops are finished and the array is complete.`, { counts: countList(), result: [...result], current: null, listed: arr2 })
   return { input, result, frames }
 }

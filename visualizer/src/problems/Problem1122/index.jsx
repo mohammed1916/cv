@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 import { Sequence } from './SeqKit'
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function RelativeSort() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ step }) => {
       const s = step.snapshot
       const pick = s.current === null || s.current === undefined ? -1 : s.listed.indexOf(s.current)
