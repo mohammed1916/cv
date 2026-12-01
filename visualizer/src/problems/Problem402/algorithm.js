@@ -31,30 +31,41 @@ export function buildTrace({ num, k }) {
   const frames = []
   const stack = []
   let remaining = k
-  const push = fields => frames.push({ stack: [...stack], remaining, index: null, digit: null, removed: null, text: null, ...fields })
+  const push = fields => frames.push({ stack: [...stack], remaining, index: null, digit: null, removed: null, text: null, why: null, compare: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `Remove ${k} digit(s) from ${num}. The stack starts empty.` })
+  push({ phase: 'init', activeLine: 2, why: `We do this step and repeat it for each digit, popping larger digits while removals remain, until the digits are read. Here we have ${k} removal(s) to spend.`, message: `Remove ${k} digit(s) from ${num}. The stack starts empty.` })
   for (let index = 0; index < num.length; index++) {
     const digit = num[index]
-    push({ phase: 'process', activeLine: 3, index, digit, message: `Read digit ${digit} at position ${index}.` })
+    push({ phase: 'process', activeLine: 3, index, digit, why: `Digit ${digit} at position ${index} is the next one to place. Every digit before it is already on the stack.`, message: `Read digit ${digit} at position ${index}.` })
     while (stack.length > 0 && remaining > 0 && stack[stack.length - 1] > digit) {
       const removed = stack.pop()
       remaining -= 1
-      push({ phase: 'pop', activeLine: 5, index, digit, removed, message: `Top ${removed} > ${digit} and removals remain: pop ${removed}, k is now ${remaining}.` })
+      push({ phase: 'pop', activeLine: 5, index, digit, removed,
+        why: `The top ${removed} is larger than ${digit}, and ${remaining + 1} removal(s) were left, so removing ${removed} makes the number smaller here.`,
+        compare: { left: { label: 'Top of stack', value: removed }, right: { label: 'Current digit', value: Number(digit) }, op: '>', verdict: 'Larger, and a removal remains, so pop it.' },
+        message: `Top ${removed} > ${digit} and removals remain: pop ${removed}, k is now ${remaining}.` })
     }
+    // The loop stopped either because the stack is empty, no removals are left, or the top is not larger.
+    const topValue = stack.length > 0 ? stack[stack.length - 1] : null
+    const stopReason = stack.length === 0 ? 'the stack is empty'
+      : remaining === 0 ? 'no removals are left'
+      : `the top ${topValue} is not larger than ${digit}`
     stack.push(digit)
-    push({ phase: 'push', activeLine: 6, index, digit, message: `Push ${digit}.` })
+    push({ phase: 'push', activeLine: 6, index, digit,
+      why: `The pop loop stops here because ${stopReason}. Digit ${digit} is pushed, so the stack stays in non-decreasing order.`,
+      compare: topValue === null ? null : { left: { label: 'Top of stack', value: topValue }, right: { label: 'Current digit', value: Number(digit) }, op: topValue > Number(digit) ? '>' : '<=', verdict: topValue > Number(digit) ? 'Larger, but no removal is left.' : 'Not larger, so keep it.' },
+      message: `Push ${digit}.` })
   }
   if (remaining > 0) {
     const kept = stack.slice(0, stack.length - remaining)
     stack.length = 0
     stack.push(...kept)
-    push({ phase: 'trim_end', activeLine: 7, message: `${remaining} removal(s) still left: drop the last ${remaining} digit(s) of the stack.` })
+    push({ phase: 'trim_end', activeLine: 7, why: `${remaining} removal(s) are still left after reading every digit. The stack is non-decreasing, so the largest digits are at the end; dropping ${remaining} from the end is the smallest choice.`, message: `${remaining} removal(s) still left: drop the last ${remaining} digit(s) of the stack.` })
   }
   const joined = stack.join('')
   const result = joined.replace(/^0+/, '') || '0'
-  push({ phase: 'trim_zeros', activeLine: 8, text: joined, message: `Stack reads "${joined}"; without leading zeros it is "${result}".` })
-  push({ phase: 'done', activeLine: 9, text: result, message: `Final result: "${result}".` })
+  push({ phase: 'trim_zeros', activeLine: 8, text: joined, why: `Leading zeros add no value, so they are removed from "${joined}", leaving "${result}".`, message: `Stack reads "${joined}"; without leading zeros it is "${result}".` })
+  push({ phase: 'done', activeLine: 9, text: result, why: `The loop stops here because every digit has been read and the leftover removals are spent. The answer is "${result}".`, message: `Final result: "${result}".` })
   return { input: { num, k }, result, frames }
 }
 

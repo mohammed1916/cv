@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/remove-k-digits.js';
@@ -19,14 +19,15 @@ const definition = {
     input: JSON.stringify({ num: example.num, k: example.k }),
   })),
   complexity: 'Time is O(n) because each digit is pushed once and popped at most once. Space is O(n) for the stack.',
-  question: 'Given a string of digits and a count k, delete k digits so that the remaining number is as small as possible. Leading zeros do not count.',
+  intuition: 'We do this step and repeat it, removing a larger digit whenever a smaller one arrives, until no removals are left to spend.',
+  question:'Given a string of digits and a count k, delete k digits so that the remaining number is as small as possible. Leading zeros do not count.',
   approaches: [
     { name: 'Monotonic stack with greedy pops', intuition: 'While a removal remains and the top digit is larger than the current digit, pop it. Digits left on the stack are non-decreasing, so any leftover removals come off the end.', time: 'O(n)', space: 'O(n)' },
   ],
 }
 
 function RemoveKDigitsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveKDigitsScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveKDigitsScene run={run} step={step} />} />
 }
 
 export default withProblemStory(RemoveKDigitsVisualizer, storyGuide);
