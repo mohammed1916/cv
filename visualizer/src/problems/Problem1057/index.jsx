@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BikePlaneView from './BikePlaneView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -21,6 +21,7 @@ const definition = {
   url: 'https://leetcode.com/problems/campus-bikes/description/',
   complexity: 'O(M * N log(M * N)) time for M workers and N bikes, from sorting all pairs; O(M * N) space. The visualization caps input at 6 workers, 8 bikes and coordinates 0 to 20; the official bounds are not verified.',
   question: "Assign each worker a distinct bike by nearest Manhattan distance, breaking ties by worker then bike index.",
+  intuition: 'We do this step and repeat it, checking the next closest worker-bike pair, until every pair has been considered and each free worker has a bike.',
   approaches: [
     { name: "Sort all pairs, then greedy pick", intuition: "Sort every worker-bike pair by distance and indices, and take each pair whose worker and bike are both still free.", time: "O(M N log(M N))", space: "O(M N)" },
   ],
@@ -37,7 +38,7 @@ const definition = {
 
 export default function CampusBikes() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <BikePlaneView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Each pair is taken in order of distance, so the closest free pairs are assigned first; a worker or bike is never used twice.</p>}
