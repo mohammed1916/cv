@@ -35,16 +35,28 @@ export function buildTrace(spec) {
   const { arr, target } = spec
   const reads = []
   let left = 0, right = 1
-  const frames = [{ phase: 'start', activeLine: L('let left = 0'), pythonLine: 7, probe: null, value: null, left, right, reads: [], result: null, message: `The size is unknown, so probe index 1 and keep doubling until the value reaches ${target}.` }]
-  // `why` receives the value read, so the message can say what the reader's answer means.
-  const read = (index, phase, line, why) => {
+  const frames = [{ phase: 'start', activeLine: L('let left = 0'), pythonLine: 7, probe: null, value: null, left, right, reads: [], result: null,
+    why: `We probe and repeat until a probe reaches ${target} or more, then binary search the range those probes bound. The size is unknown, so we start by reading index 1.`,
+    compare: null,
+    message: `The size is unknown, so probe index 1 and keep doubling until the value reaches ${target}.` }]
+  // `explain` receives the value read and the index, and returns the frame's reason and comparison.
+  const read = (index, phase, line, explain) => {
     const value = index < arr.length ? arr[index] : BEYOND
     reads.push(index)
     const shown = value === BEYOND ? 'past the end (the reader returns 2147483647)' : value
-    frames.push({ phase, activeLine: line, pythonLine: phase === 'expand' ? 8 : 13, probe: index, value, left, right, reads: [...reads], result: null, message: `Read index ${index}: ${shown}. ${why(value)}` })
+    const { why, compare, verdict } = explain(value, index)
+    frames.push({ phase, activeLine: line, pythonLine: phase === 'expand' ? 8 : 13, probe: index, value, left, right, reads: [...reads], result: null, why, compare,
+      message: `Read index ${index}: ${shown}. ${verdict}` })
     return value
   }
-  const expanding = value => (value < target ? 'Still below the target, so double the probe.' : 'At or above the target: the answer lies left of this probe.')
+  const expanding = (value, index) => {
+    const below = value < target
+    const verdict = below ? 'Still below the target, so double the probe.' : 'At or above the target: the answer lies left of this probe.'
+    const why = below
+      ? `Index ${index} reads ${value === BEYOND ? 'past the end' : value}, which is still below ${target}. The target can lie further right, so the next probe doubles to ${index * 2}.`
+      : `The loop stops here because index ${index} reads ${value === BEYOND ? 'past the end' : value}, which is at or above ${target}. The target must lie between the last probe below it and this one.`
+    return { why, verdict, compare: { left: { label: 'Value read', value: value === BEYOND ? 'past end' : value }, right: { label: 'Target', value: target }, op: below ? '<' : '>=', verdict: below ? 'Keep doubling.' : 'Stop doubling.' } }
+  }
   while (read(right, 'expand', L('while (reader(right) < target)'), expanding) < target) {
     left = right
     right *= 2
@@ -55,12 +67,25 @@ export function buildTrace(spec) {
     const mid = Math.floor((lo + hi) / 2)
     left = lo
     right = hi
-    const value = read(mid, 'search', L('const value = reader(mid)'), v => (v === target ? 'That is the target.' : v < target ? 'Too small: search the right half.' : 'Too large: search the left half.'))
+    const value = read(mid, 'search', L('const value = reader(mid)'), (v, index) => {
+      const range = `Binary search range is [${lo}, ${hi}], so the midpoint is ${index}.`
+      if (v === target) return { why: `${range} Index ${index} holds ${v}, the target. The loop stops here because the value matches.`, verdict: 'That is the target.',
+        compare: { left: { label: 'Value at mid', value: v }, right: { label: 'Target', value: target }, op: '=', verdict: 'Found, so return the index.' } }
+      if (v < target) return { why: `${range} Index ${index} holds ${v}, which is too small. The target can only be in the right half, so lo moves to ${index + 1}.`, verdict: 'Too small: search the right half.',
+        compare: { left: { label: 'Value at mid', value: v }, right: { label: 'Target', value: target }, op: '<', verdict: 'Discard the left half.' } }
+      return { why: `${range} Index ${index} holds ${v}, which is too large. The target can only be in the left half, so hi moves to ${index - 1}.`, verdict: 'Too large: search the left half.',
+        compare: { left: { label: 'Value at mid', value: v }, right: { label: 'Target', value: target }, op: '>', verdict: 'Discard the right half.' } }
+    })
     if (value === target) { result = mid; break }
     if (value < target) lo = mid + 1
     else hi = mid - 1
   }
-  frames.push({ phase: 'done', activeLine: result === -1 ? L('return -1') : L('return mid'), pythonLine: result === -1 ? 20 : 15, probe: null, value: null, left: lo, right: hi, reads: [...reads], result, message: result === -1 ? `${target} is not in the array.` : `${target} is at index ${result}.` })
+  frames.push({ phase: 'done', activeLine: result === -1 ? L('return -1') : L('return mid'), pythonLine: result === -1 ? 20 : 15, probe: null, value: null, left: lo, right: hi, reads: [...reads], result,
+    why: result === -1
+      ? `The loop stops here because the range [${lo}, ${hi}] is empty, so ${target} is not in the array.`
+      : `The loop stops here because index ${result} holds ${target}. The answer is ${result}.`,
+    compare: null,
+    message: result === -1 ? `${target} is not in the array.` : `${target} is at index ${result}.` })
   return { input: spec, arr, result, reads, frames }
 }
 
