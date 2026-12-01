@@ -63,14 +63,14 @@ export function parseInput(text) {
 export function buildTrace(input) {
   const { Sales } = input
   const frames = []
-  frames.push(frame('load', 'FROM Sales', 'def ', `Load ${Sales.length} sales records.`, ['sale_id', 'product_id', 'quantity'], Sales))
+  frames.push(frame('load', 'FROM Sales', 'def ', `Load ${Sales.length} sales records.`, ['sale_id', 'product_id', 'quantity'], Sales, { why: 'We add each sale to its product total, repeat for every sale, and stop when the sales run out. Then one row per product is output.' }))
   const totals = new Map()
   for (const sale of Sales) {
     totals.set(sale.product_id, (totals.get(sale.product_id) ?? 0) + sale.quantity)
     const summary = [...totals].map(([product_id, total_quantity]) => ({ product_id, total_quantity }))
-    frames.push(frame('scan', 'SUM(quantity)', 'totals =', `Add ${sale.quantity} to product ${sale.product_id}.`, ['product_id', 'total_quantity'], summary))
+    frames.push(frame('scan', 'SUM(quantity)', 'totals =', `Add ${sale.quantity} to product ${sale.product_id}.`, ['product_id', 'total_quantity'], summary, { why: `Product ${sale.product_id} now totals ${totals.get(sale.product_id)} after adding ${sale.quantity}. The next sale is read next.` }))
   }
   const result = [...totals].map(([product_id, total_quantity]) => ({ product_id, total_quantity })).sort((a, b) => a.product_id - b.product_id)
-  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} product rows.`, ['product_id', 'total_quantity'], result))
+  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} product rows.`, ['product_id', 'total_quantity'], result, { why: 'The sales loop stops here, because every sale has been added. Each product now has one total, sorted by product id.' }))
   return { input, result, frames }
 }
