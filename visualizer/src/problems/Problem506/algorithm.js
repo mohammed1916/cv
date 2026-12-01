@@ -42,28 +42,34 @@ export function buildTrace(scores) {
 
   const order = scores.map((_, index) => index).sort((a, b) => scores[b] - scores[a])
   snap({ phase: 'sort', activeLine: 3, order: [...order],
+    why: `We sort the ${n} athletes by score, highest first, so position in the sorted list is the rank. The original positions are kept so each label can be written back to the right athlete.`,
     message: `Sorted by score, highest first: positions [${order.join(', ')}].` })
 
   for (let rank = 1; rank <= n; rank += 1) {
     const idx = order[rank - 1]
     snap({ phase: 'rank', activeLine: 6, order: [...order], rank, idx, placed: rank - 1,
+      why: `Rank ${rank} is the athlete with score ${scores[idx]}, the ${rank === 1 ? 'highest' : 'next highest'} left in the order. Their rank decides the label.`,
       message: `Rank ${rank}: athlete at original position ${idx} with score ${scores[idx]}.` })
     let label
     if (rank <= 3) {
       label = MEDALS[rank - 1]
       snap({ phase: 'medal', activeLine: 7, order: [...order], rank, idx, label, placed: rank - 1,
+        why: `Rank ${rank} is within the top three, so it gets the medal "${label}". The medal names are fixed by the problem, not by the score.`,
         message: `Rank ${rank} is a medal place: "${label}".` })
     } else {
       label = String(rank)
       snap({ phase: 'plain', activeLine: 8, order: [...order], rank, idx, label, placed: rank - 1,
+        why: `Rank ${rank} is past the medal places, so its label is its number "${label}". The check rank <= 3 failed here.`,
         message: `Rank ${rank} is past the medals: label "${label}".` })
     }
     answer[idx] = label
     snap({ phase: 'assign', activeLine: 9, order: [...order], rank, idx, label, placed: rank,
+      why: `We write "${label}" into the answer at original position ${idx}, so the athlete who scored ${scores[idx]} gets this rank.`,
       message: `answer[${idx}] = "${label}".` })
   }
 
   snap({ phase: 'done', activeLine: 10, order: [...order], rank: n, idx: null, label: null, placed: n,
+    why: `The loop stops here because every rank from 1 to ${n} has been written. Each original position now has its label.`,
     message: `Done. Answer: [${answer.map(text => `"${text}"`).join(', ')}].` })
   return { input: [...scores], result: [...answer], frames }
 }
