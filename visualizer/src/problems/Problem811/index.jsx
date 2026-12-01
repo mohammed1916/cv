@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HashMapView from '../../components/shared/HashMapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/subdomain-visit-count/',
   complexity: 'O(total characters) time with a hash map of at most (entries * labels) keys.',
   question: "Given count-prefixed domain visits, return the visit count for every domain and each of its parent subdomains.",
+  intuition: "We credit each domain's suffixes and repeat for every entry until all counts are added.",
   approaches: [
     { name: "Suffix count map", intuition: "Split each domain at its dots and add the count to every suffix in a hash map.", time: "O(total length)", space: "O(total length)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
   ],
 }
 export default function SubdomainVisitCount() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="cpdomains" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => i < step.index ? 'done' : ''} />
     <IndexedSequence label="Hash map counts (insertion order)" length={step.entries.length} active={step.entries.findIndex(([d]) => d === step.sub)} valueAt={i => `${step.entries[i][0]}: ${step.entries[i][1]}`} />
     <HashMapView maps={[{ name: 'counts', isSet: false, keyLabel: 'domain', valueLabel: 'count', entries: step.entries }]} />

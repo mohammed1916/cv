@@ -9,20 +9,20 @@ export function buildTrace(cpdomains) {
   const frames = []
   const snap = () => [...counts.entries()]
   const push = (phase, activeLine, message, extra = {}) => frames.push({ phase, activeLine, message, entries: snap(), index: -1, sub: null, ...extra })
-  push('start', L('set counts to'), 'Every visit to a domain also counts as a visit to each parent domain, so each entry credits all of its dot-suffixes.', { pythonLine: 2 })
+  push('start', L('set counts to'), 'Every visit to a domain also counts as a visit to each parent domain, so each entry credits all of its dot-suffixes.', { why: 'Every visit to a domain is also a visit to each parent, so each entry must credit all of its suffixes. We start with an empty map and repeat for each entry.', pythonLine: 2 })
   cpdomains.forEach((entry, i) => {
     const [num, domain] = entry.split(' ')
     const n = Number(num)
-    push('parse', L('split entry'), `Split "${entry}" into count ${n} and domain "${domain}".`, { index: i, pythonLine: 4 })
+    push('parse', L('split entry'), `Split "${entry}" into count ${n} and domain "${domain}".`, { index: i, why: `Split "${entry}" at the space: count ${n} is the number before it, and the domain "${domain}" is what gets credited. Its suffixes are handled next.`, pythonLine: 4 })
     const parts = domain.split('.')
     for (let j = 0; j < parts.length; j++) {
       const sub = parts.slice(j).join('.')
       counts.set(sub, (counts.get(sub) || 0) + n)
-      push('credit', L('add n to counts'), `Credit "${sub}" with ${n}: total is now ${counts.get(sub)}.`, { index: i, sub, pythonLine: 9 })
+      push('credit', L('add n to counts'), `Credit "${sub}" with ${n}: total is now ${counts.get(sub)}.`, { index: i, sub, why: `Suffix ${j + 1} of ${parts.length}: "${sub}" is a parent of ${domain}, so it receives the same ${n} visits. The loop repeats until every suffix of the domain is credited.`, pythonLine: 9 })
     }
   })
   const result = [...counts.entries()].map(([d, c]) => `${c} ${d}`)
-  push('done', L('return one'), `${result.length} distinct (sub)domains counted.`, { pythonLine: 10 })
+  push('done', L('return one'), `${result.length} distinct (sub)domains counted.`, { why: `The loop stops here because every entry has been split and every suffix credited. The map holds ${result.length} keys, which we return as "count domain" strings.`, pythonLine: 10 })
   return { input: cpdomains, result, frames }
 }
 export const code = `set counts to an empty map from domain to count
