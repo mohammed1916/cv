@@ -102,31 +102,39 @@ export function buildTrace({ rects }) {
   const push = fields => frames.push({ r: null, k: null, base: null, offset: null, width: null, point: null, activeRect: null,
     ...fields, prefix: [...prefix], total, points: points.map(p => [...p]) })
 
-  push({ phase: 'start', activeLine: 2, message: `Start with ${rects.length} rectangle${rects.length === 1 ? '' : 's'} and a total of 0.` })
+  push({ phase: 'start', activeLine: 2, why: `We do this step and repeat it until every one of the ${DRAWS} picks is drawn. First the total is 0, because no rectangle has been counted yet.`, message: `Start with ${rects.length} rectangle${rects.length === 1 ? '' : 's'} and a total of 0.` })
   rects.forEach((rect, index) => {
-    total += pointCount(rect)
-    push({ phase: 'build', activeLine: 4, activeRect: index, message: `Rectangle ${index} has ${pointCount(rect)} lattice points.` })
+    const [x1, y1, x2, y2] = rect
+    const count = pointCount(rect)
+    total += count
+    push({ phase: 'build', activeLine: 4, activeRect: index, why: `Rectangle ${index} spans x from ${x1} to ${x2} and y from ${y1} to ${y2}, so it holds (${x2 - x1 + 1}) × (${y2 - y1 + 1}) = ${count} lattice points. The border counts too.`, message: `Rectangle ${index} has ${count} lattice points.` })
     prefix.push(total)
-    push({ phase: 'build', activeLine: 5, activeRect: index, message: `Prefix sum ${index} is ${total}.` })
+    push({ phase: 'build', activeLine: 5, activeRect: index, why: `Adding ${count} points to the running total gives ${total}. Storing it as prefix ${index} means every point up to and including rectangle ${index} is counted.`, message: `Prefix sum ${index} is ${total}.` })
   })
+  push({ phase: 'build', activeLine: 3, why: `The build loop stops here because every rectangle has been counted. The last prefix sum, ${total}, is the number of lattice points, so each pick draws an index from [0, ${total}).`, message: `Build finished. Total ${total} points.` })
 
   const random = mulberry32(SEED)
   for (let draw = 1; draw <= DRAWS; draw++) {
     const k = Math.floor(random() * total)
-    push({ phase: 'draw', activeLine: 12, k, message: `Pick ${draw}: random k = ${k}, from [0, ${total}).` })
+    push({ phase: 'draw', activeLine: 12, k, why: `Pick ${draw} needs one random index. Each lattice point owns exactly one index in [0, ${total}), so drawing k = ${k} gives every point the same chance.`, message: `Pick ${draw}: random k = ${k}, from [0, ${total}).` })
     const located = pickAt(rects, prefix, k)
     push({ phase: 'search', activeLine: 7, k, r: located.r, activeRect: located.r,
+      why: `Binary search finds the first prefix sum greater than k. Rectangle ${located.r} has prefix ${prefix[located.r]}, which is the first one above k = ${k}, so the point lies inside it.`,
+      compare: { left: { label: 'Prefix sum', value: prefix[located.r] }, right: { label: 'k', value: k }, op: '>', verdict: 'The first prefix above k is the rectangle that holds the point.' },
       message: `Binary search: rectangle ${located.r} is the first whose prefix sum ${prefix[located.r]} is greater than ${k}.` })
     push({ phase: 'offset', activeLine: 8, k, r: located.r, activeRect: located.r, base: located.base, offset: located.offset,
+      why: `The earlier rectangles hold ${located.base} points, so the offset inside rectangle ${located.r} is ${k} − ${located.base} = ${located.offset}. It counts points from the rectangle's first corner.`,
       message: `Offset ${located.offset} = ${k} − ${located.base} inside rectangle ${located.r}.` })
     push({ phase: 'offset', activeLine: 9, k, r: located.r, activeRect: located.r, base: located.base, offset: located.offset, width: located.width,
+      why: `The rectangle is ${located.width} points wide, so offset ${located.offset} splits into column ${located.offset % located.width} and row ${Math.floor(located.offset / located.width)}. Filling row by row keeps the mapping one-to-one.`,
       message: `Rectangle width ${located.width}: column ${located.offset % located.width}, row ${Math.floor(located.offset / located.width)}.` })
     points.push(located.point)
     push({ phase: 'result', activeLine: 10, k, r: located.r, activeRect: located.r, base: located.base, offset: located.offset,
       width: located.width, point: located.point,
+      why: `The point is (${located.point[0]}, ${located.point[1]}). Adding the rectangle's x1 and y1 back to the column and row gives the real lattice point.`,
       message: `Pick ${draw} returns (${located.point[0]}, ${located.point[1]}).` })
   }
-  push({ phase: 'done', activeLine: 12, message: `Done. ${DRAWS} points drawn; each lattice point is equally likely.` })
+  push({ phase: 'done', activeLine: 12, why: `The loop stops here because all ${DRAWS} picks have been drawn. Each returned point came from a random index, so every lattice point in the union is equally likely.`, message: `Done. ${DRAWS} points drawn; each lattice point is equally likely.` })
   return { input: { rects }, result: points, frames }
 }
 
