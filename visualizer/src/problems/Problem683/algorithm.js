@@ -13,7 +13,7 @@ export function buildTrace(spec) {
   // on[p] for positions 1..n; the padding at 0 and n + 1 is always dark.
   const on = Array(n + 2).fill(false)
   const lit = () => on.slice(1, n + 1)
-  const frames = [{ phase: 'start', pythonLine: 3, activeLine: L('const on = Array(n + 2)'), day: 0, position: null, left: null, right: null, lit: lit(), hit: null, result: null, message: `Bulbs come on one per day. Look for two lit bulbs with exactly ${k} dark bulbs between them.` }]
+  const frames = [{ phase: 'start', pythonLine: 3, activeLine: L('const on = Array(n + 2)'), day: 0, position: null, left: null, right: null, lit: lit(), hit: null, result: null, why: `We do this step and repeat it until two lit bulbs have exactly ${k} dark bulbs between them, or the days run out. Bulbs light one per day, so no pattern exists before day 1.`, message: `Bulbs come on one per day. Look for two lit bulbs with exactly ${k} dark bulbs between them.` }]
   let answer = -1
   for (let day = 1; day <= n; day++) {
     const position = bulbs[day - 1]
@@ -24,14 +24,16 @@ export function buildTrace(spec) {
     const leftHit = left >= 1 && on[left] && between(left, position)
     const rightHit = right <= n && on[right] && between(position, right)
     const hit = leftHit || rightHit
-    frames.push({ phase: 'light', pythonLine: 5, activeLine: L('on[pos] = true'), day, position, left, right, lit: lit(), hit: hit ? (leftHit ? left : right) : null, result: null, message: hit ? `Day ${day}: bulb ${position} lights, and bulb ${leftHit ? left : right} has exactly ${k} dark bulbs between them.` : `Day ${day}: bulb ${position} lights. No lit pair fits the gap yet.` })
+    frames.push({ phase: 'light', pythonLine: 5, activeLine: L('on[pos] = true'), day, position, left, right, lit: lit(), hit: hit ? (leftHit ? left : right) : null, result: null, why: `Day ${day} lights bulb ${position}. Its candidate partners are ${left} and ${right}, each ${k + 1} steps away. ${hit ? 'The gap between one of them and this bulb is all dark, so the pattern holds.' : 'Neither partner is lit with an all-dark gap, so no pattern yet.'}`,
+      compare: { left: { label: 'Left partner', value: left }, right: { label: 'First position', value: 1 }, op: left >= 1 ? '>=' : '<', verdict: left >= 1 ? 'Inside the row, so the left partner is checked.' : 'Off the left edge, so the left partner is skipped.' },
+      message: hit ? `Day ${day}: bulb ${position} lights, and bulb ${leftHit ? left : right} has exactly ${k} dark bulbs between them.` : `Day ${day}: bulb ${position} lights. No lit pair fits the gap yet.` })
     if (hit) {
       answer = day
-      frames.push({ phase: 'match', pythonLine: leftHit ? 8 : 10, activeLine: leftHit ? L('if (left >= 1') : L('if (right <= n'), day, position, left, right, lit: lit(), hit: leftHit ? left : right, result: day, message: `The first day with the pattern is day ${day}.` })
+      frames.push({ phase: 'match', pythonLine: leftHit ? 8 : 10, activeLine: leftHit ? L('if (left >= 1') : L('if (right <= n'), day, position, left, right, lit: lit(), hit: leftHit ? left : right, result: day, why: `The loop breaks here because day ${day} completes the pattern: bulb ${leftHit ? left : right} and bulb ${position} have exactly ${k} dark bulbs between them. Later days cannot give an earlier answer.`, message: `The first day with the pattern is day ${day}.` })
       break
     }
   }
-  if (answer === -1) frames.push({ phase: 'done', pythonLine: 11, activeLine: L('return -1'), day: n, position: null, left: null, right: null, lit: lit(), hit: null, result: -1, message: 'No day produces the pattern.' })
+  if (answer === -1) frames.push({ phase: 'done', pythonLine: 11, activeLine: L('return -1'), day: n, position: null, left: null, right: null, lit: lit(), hit: null, result: -1, why: `The loop stops here because all ${n} days have been checked without a pair of lit bulbs with exactly ${k} dark bulbs between them. The answer is -1.`, message: 'No day produces the pattern.' })
   return { input: spec, result: answer, frames }
 }
 

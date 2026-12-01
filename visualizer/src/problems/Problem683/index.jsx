@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/k-empty-slots/',
   complexity: 'O(n * k) time with this scan, or O(n log n) with an ordered set. The visualization caps input at 30 bulbs.',
   question: "Find the first day on which two lit bulbs have exactly k dark bulbs between them.",
+  intuition: 'We do this step and repeat it for each day until two lit bulbs have exactly k dark bulbs between them, or the days run out.',
   approaches: [
     { name: "Ordered slot window", intuition: "Turn bulbs on in order and check each new bulb's neighbours in position order for a gap of k.", time: "O(n log n)", space: "O(n)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function KEmptySlots() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Bulbs (position order)" length={run.input.bulbs.length}
       active={step.position === null ? -1 : step.position - 1}
       valueAt={i => (step.lit[i] ? 'on' : 'off')}
