@@ -16,18 +16,18 @@ export function buildTrace(values) {
   const rows = h + 1
   const cols = 2 ** (h + 1) - 1
   const matrix = Array.from({ length: rows }, () => Array(cols).fill(''))
-  const frames = [{ phase: 'start', matrix: matrix.map(r => [...r]), cell: null, rows, cols, activeLine: L('const matrix = Array'), pythonLine: P('res = [[""]'), message: `Height ${h}: ${rows} rows and ${cols} columns.` }]
+  const frames = [{ phase: 'start', matrix: matrix.map(r => [...r]), cell: null, rows, cols, compare: null, why: `The height is ${h}, so the grid needs ${rows} rows and ${cols} columns. Each node is placed once, row by row, and the placement stops when every child slot is empty.`, activeLine: L('const matrix = Array'), pythonLine: P('res = [[""]'), message: `Height ${h}: ${rows} rows and ${cols} columns.` }]
   const place = (node, row, lo, hi) => {
     if (!node) return
     const mid = Math.floor((lo + hi) / 2)
     matrix[row][mid] = String(node.value)
-    frames.push({ phase: 'place', matrix: matrix.map(r => [...r]), cell: { row, col: mid }, rows, cols, activeLine: L('matrix[row][mid]'), pythonLine: P('res[row][mid]'), message: `${node.value} goes to row ${row}, column ${mid}; its children split columns ${lo}–${mid - 1} and ${mid + 1}–${hi}.` })
+    frames.push({ phase: 'place', matrix: matrix.map(r => [...r]), cell: { row, col: mid }, rows, cols, compare: null, why: `${node.value} takes the middle column ${mid} of its range ${lo}–${hi}. Its children need the two halves, so they can sit on the next row without colliding.`, activeLine: L('matrix[row][mid]'), pythonLine: P('res[row][mid]'), message: `${node.value} goes to row ${row}, column ${mid}; its children split columns ${lo}–${mid - 1} and ${mid + 1}–${hi}.` })
     place(node.left, row + 1, lo, mid - 1)
     place(node.right, row + 1, mid + 1, hi)
   }
   place(root, 0, 0, cols - 1)
   const result = matrix
-  frames.push({ phase: 'done', matrix: matrix.map(r => [...r]), cell: null, rows, cols, result, activeLine: L('return matrix'), pythonLine: P('return res'), message: 'Every node has its fixed position.' })
+  frames.push({ phase: 'done', matrix: matrix.map(r => [...r]), cell: null, rows, cols, result, compare: null, why: 'The recursion stops at each empty child, because placing null does nothing. Every node now has its fixed cell, so the grid is complete.', activeLine: L('return matrix'), pythonLine: P('return res'), message: 'Every node has its fixed position.' })
   return { input: values, result, frames }
 }
 

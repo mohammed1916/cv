@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   url: 'https://leetcode.com/problems/print-binary-tree/',
   complexity: 'O(n) placements; the matrix has (height + 1) × (2^(height+1) − 1) cells.',
   question: "Print a binary tree as a grid of its nodes, with each level's children centred between their parents.",
+  intuition: "We place each node in the middle of its column range and split that range for its children, repeating row by row until every node is placed.",
   approaches: [
     { name: "Recursive column halving", intuition: "Split the column range in half at each level so every node is centred between its children.", time: "O(h 2^h)", space: "O(h 2^h)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function PrintBinaryTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <MatrixGrid label={`Layout: ${step.rows} × ${step.cols}`} matrix={step.matrix}
       activeCell={step.cell} highlightedCells={step.cell ? [step.cell] : []} showFlatIndices={false} />
     <output aria-label="Layout size">{`Rows ${step.rows}, columns ${step.cols}`}</output>
