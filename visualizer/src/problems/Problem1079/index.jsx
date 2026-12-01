@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/letter-tile-possibilities/',
   complexity: 'Exponential in the number of tiles in the worst case. The visualization caps tiles at 7.',
   question: "Count the distinct non-empty sequences that can be formed from the letter tiles, using each tile at most once.",
+  intuition: "We use one available tile at a time, repeat until no tile is left to use, then put it back and try the next letter.",
   approaches: [
     { name: "Backtracking over letter counts", intuition: "Keep counts of each letter; from each available letter, recurse and count one new sequence per node.", time: "O(n!) worst case", space: "O(n)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function TilePossibilities() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Current sequence" length={step.word.length} active={step.word.length - 1}
       valueAt={index => step.word[index]} roleAt={() => 'built'} />
     <output aria-label="Sequences counted">{`Sequence: "${step.word || 'empty'}" · count ${step.total}`}</output>
