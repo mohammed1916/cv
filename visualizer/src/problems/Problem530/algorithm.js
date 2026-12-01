@@ -81,32 +81,37 @@ export function buildTrace(parsed) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, currentIndex: -1, message: 'Start the inorder walk. prev is none and the best difference is infinity.' })
+  push({ phase: 'init', activeLine: 2, currentIndex: -1, why: 'Inorder order visits a binary search tree from smallest to largest, so the closest pair is always two neighbours in that walk. We start with no previous value and an infinite best.', message: 'Start the inorder walk. prev is none and the best difference is infinity.' })
 
   function inorder(node) {
     if (node === null) return
     inorder(node.left)
     const index = sequence.length
-    push({ phase: 'visit', activeLine: 6, currentIndex: index, current: node.val, message: prev === null
+    push({ phase: 'visit', activeLine: 6, currentIndex: index, current: node.val, why: prev === null
+      ? `The first node in order is ${node.val}. There is no previous value, so no difference can be taken yet.`
+      : `Node ${node.val} is next in order. Its previous inorder value is ${prev}, so the gap between them is a candidate.`, message: prev === null
       ? `Visit ${node.val}: no previous value yet, so there is nothing to compare.`
       : `Visit ${node.val}: its previous inorder value is ${prev}.` })
     if (prev !== null) {
       const diff = node.val - prev
-      push({ phase: 'compare', activeLine: 7, currentIndex: index, current: node.val, diff, message: `Difference ${node.val} - ${prev} = ${diff}.` })
-      if (best === null || diff < best) {
+      const isNewBest = best === null || diff < best
+      push({ phase: 'compare', activeLine: 7, currentIndex: index, current: node.val, diff,
+        compare: { left: { label: 'Difference', value: diff }, right: { label: 'Best so far', value: best === null ? 'infinity' : best }, op: isNewBest ? '<' : '>=', verdict: isNewBest ? 'It is smaller, so it becomes the new best.' : 'It is not smaller, so the best stays.' },
+        why: `The gap from ${prev} to ${node.val} is ${diff}. We keep only the smallest gap seen so far.`, message: `Difference ${node.val} - ${prev} = ${diff}.` })
+      if (isNewBest) {
         best = diff
-        push({ phase: 'update', activeLine: 7, currentIndex: index, current: node.val, diff, message: `${diff} is the new best difference.` })
+        push({ phase: 'update', activeLine: 7, currentIndex: index, current: node.val, diff, why: `${diff} beats the old best, so it replaces it. The best is now ${best}.`, message: `${diff} is the new best difference.` })
       }
     }
     sequence.push(node.val)
     prev = node.val
-    push({ phase: 'advance', activeLine: 8, currentIndex: index, current: node.val, message: `Remember ${node.val} as prev.` })
+    push({ phase: 'advance', activeLine: 8, currentIndex: index, current: node.val, why: `Node ${node.val} is finished, so it becomes prev. The walk then goes into its right subtree, where the next value will be compared with it.`, message: `Remember ${node.val} as prev.` })
     inorder(node.right)
   }
 
   inorder(root)
   const result = best
-  push({ phase: 'done', activeLine: 11, currentIndex: -1, message: `Done. Minimum absolute difference: ${result}.` })
+  push({ phase: 'done', activeLine: 11, currentIndex: -1, why: `The walk stops here because every node has been visited in order and the recursion has returned to the root. The smallest gap found is ${result}.`, message: `Done. Minimum absolute difference: ${result}.` })
   return { input: parsed.levels, result, frames, root }
 }
 
