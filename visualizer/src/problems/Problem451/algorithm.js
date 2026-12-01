@@ -38,26 +38,26 @@ export function buildTrace(s) {
     ...fields,
   })
 
-  push({ phase: 'start', activeLine: 2, message: `Start with an empty tally for "${s}".` })
+  push({ phase: 'start', activeLine: 2, why: `We count every character, then emit one block per distinct character, most frequent first, and repeat until the result is complete. The tally is empty, so nothing is counted for "${s}" yet.`, message: `Start with an empty tally for "${s}".` })
 
   for (const ch of s) {
     tally.set(ch, (tally.get(ch) ?? 0) + 1)
     read++
-    push({ phase: 'counting', activeLine: 4, currentChar: ch, message: `Read '${ch}': count ${tally.get(ch)}.` })
+    push({ phase: 'counting', activeLine: 4, currentChar: ch, why: `Character ${read} of the string is '${ch}', so its tally goes up to ${tally.get(ch)}. The tally now has ${tally.size} distinct character(s).`, message: `Read '${ch}': count ${tally.get(ch)}.` })
   }
 
-  push({ phase: 'counted', activeLine: 5, message: `All ${read} characters counted; ${tally.size} distinct.` })
+  push({ phase: 'counted', activeLine: 5, why: `The loop over the string stops here because all ${read} characters have been read. The tally holds each of the ${tally.size} distinct characters with its full count, and the sort can start.`, message: `All ${read} characters counted; ${tally.size} distinct.` })
 
   order = [...tally].sort((a, b) => b[1] - a[1])
-  push({ phase: 'sorted', activeLine: 5, message: `Order by count: ${order.map(([ch, n]) => `'${ch}'×${n}`).join(', ')}.` })
+  push({ phase: 'sorted', activeLine: 5, why: `Sorting by count puts the most frequent character first, so its block is emitted first and the most repeated letters sit together at the front. The order is ${order.map(([ch, n]) => `'${ch}'×${n}`).join(', ')}.`, message: `Order by count: ${order.map(([ch, n]) => `'${ch}'×${n}`).join(', ')}.` })
 
   for (const [ch, count] of order) {
     result += ch.repeat(count)
     emitted++
-    push({ phase: 'building', activeLine: 8, currentChar: ch, message: `Emit '${ch}' × ${count}. Result "${result}".` })
+    push({ phase: 'building', activeLine: 8, currentChar: ch, why: `Repeat '${ch}' ${count} time(s) because it appears ${count} time(s) in the string. Appending the whole block keeps every copy of '${ch}' together.`, message: `Emit '${ch}' × ${count}. Result "${result}".` })
   }
 
-  push({ phase: 'done', activeLine: 9, message: `Done: "${result}".` })
+  push({ phase: 'done', activeLine: 9, why: `The loop stops here because all ${emitted} block(s) have been emitted, one for each distinct character. The result "${result}" has ${result.length} characters, the same as the input.`, message: `Done: "${result}".` })
   return { input: s, result, frames }
 }
 
