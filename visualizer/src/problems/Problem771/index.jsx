@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/jewels-and-stones/',
   complexity: 'O(j + s) time for j jewel types and s stones, and O(j) extra space.',
   question: "Count how many letters in a collection are jewels.",
+  intuition: 'We check each stone and repeat: count it if its letter is in the jewel set, until all stones are checked.',
   approaches: [
     { name: "Set membership count", intuition: "Store the jewel letters in a set and count stones that are in it.", time: "O(n + m)", space: "O(n)" },
   ],
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function JewelsAndStones() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Stones (jewel types: ${run.input.jewels || 'none'})`} length={run.input.stones.length} active={step.index}
       valueAt={i => run.input.stones[i]}
       roleAt={i => (i < step.index ? (run.input.jewels.includes(run.input.stones[i]) ? 'jewel' : 'stone') : '')} />

@@ -36,12 +36,12 @@ export const python = PY_LINES.join('\n')
 export function buildTrace({ jewels, stones }) {
   const isJewel = new Set(jewels)
   let count = 0
-  const frames = [{ phase: 'start', index: -1, count, activeLine: L('const isJewel'), pythonLine: P('is_jewel = set'), message: `Jewel types: ${[...isJewel].join(' ') || 'none'}.` }]
+  const frames = [{ phase: 'start', index: -1, count, activeLine: L('const isJewel'), pythonLine: P('is_jewel = set'), why: 'We check each stone and repeat: count it when its letter is in the jewel set, until every stone is checked. The jewel letters go into a set first, so each check is a single lookup. Count starts at 0.', message: `Jewel types: ${[...isJewel].join(' ') || 'none'}.` }]
   for (let i = 0; i < stones.length; i++) {
     const hit = isJewel.has(stones[i])
     if (hit) count++
-    frames.push({ phase: hit ? 'jewel' : 'stone', index: i, count, activeLine: L('if (isJewel.has(stone))'), pythonLine: P('if stone in is_jewel'), message: hit ? `'${stones[i]}' is a jewel: count ${count}.` : `'${stones[i]}' is not a jewel.` })
+    frames.push({ phase: hit ? 'jewel' : 'stone', index: i, count, activeLine: L('if (isJewel.has(stone))'), pythonLine: P('if stone in is_jewel'), why: `'${stones[i]}' ${hit ? 'is in' : 'is not in'} the jewel set {${[...isJewel].join(', ') || 'none'}}. The set answers this in one lookup, and only a match raises the count.`, compare: { left: { label: 'Stone', value: stones[i] }, right: { label: 'Jewel letters', value: jewels || 'none' }, op: hit ? '=' : '≠', verdict: hit ? 'It matches a jewel, so count goes up.' : 'No jewel matches, so count stays.' }, message: hit ? `'${stones[i]}' is a jewel: count ${count}.` : `'${stones[i]}' is not a jewel.` })
   }
-  frames.push({ phase: 'done', index: stones.length - 1, count, result: count, activeLine: L('return count'), pythonLine: P('return count'), message: `${count} stone${count === 1 ? '' : 's'} are jewels.` })
+  frames.push({ phase: 'done', index: stones.length - 1, count, result: count, activeLine: L('return count'), pythonLine: P('return count'), why: `The loop stops here because all ${stones.length} stones have been checked. The count is ${count}, the number of stones whose letter was in the jewel set.`, message: `${count} stone${count === 1 ? '' : 's'} are jewels.` })
   return { input: { jewels, stones }, result: count, frames }
 }
