@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/array-partition.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.nums) })),
   complexity: 'Time is O(n log n) for n numbers, dominated by the sort. Space is O(n) for the sorted copy (O(log n) extra if sorting in place).',
   question: 'Group 2n integers into n pairs so that the sum of the smaller value in each pair is as large as possible.',
+  intuition: 'We sort the numbers and repeat over each neighbour pair, adding the smaller value, until no pairs remain.',
   approaches: [
     { name: 'Sort, then take even positions', intuition: 'Adjacent values after sorting make the smallest possible losses, so add the value at every even index.', time: 'O(n log n)', space: 'O(n)' },
   ],
 }
 
 function ArrayPartitionVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ArrayPartitionScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ArrayPartitionScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ArrayPartitionVisualizer, storyGuide);

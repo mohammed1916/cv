@@ -45,20 +45,32 @@ export function buildTrace(nums) {
     chosen: [...chosen],
   })
 
-  snap({ phase: 'sort', activeLine: 2, index: -1, pair: null, message: `Start with ${original.length} numbers, unsorted.` })
+  snap({ phase: 'sort', activeLine: 2, index: -1, pair: null,
+    why: `We have ${original.length} numbers in arbitrary order. Pairing needs neighbours that are close in value, so the first step is to sort them.`,
+    message: `Start with ${original.length} numbers, unsorted.` })
   sorted = [...nums].sort((a, b) => a - b)
-  snap({ phase: 'sort', activeLine: 2, index: -1, pair: null, message: `Sorted ascending: [${sorted.join(', ')}].` })
+  snap({ phase: 'sort', activeLine: 2, index: -1, pair: null,
+    why: `After sorting, the numbers run from smallest to largest. Two neighbours at positions 0 and 1 are the closest pair available, so their loss in the total is smallest.`,
+    message: `Sorted ascending: [${sorted.join(', ')}].` })
 
-  snap({ phase: 'iterate', activeLine: 3, index: -1, pair: null, message: 'Start total at 0.' })
+  snap({ phase: 'iterate', activeLine: 3, index: -1, pair: null,
+    why: 'The total starts at 0. The loop will add one smaller value from each pair, so no pair has been counted yet.',
+    message: 'Start total at 0.' })
   for (let i = 0; i < sorted.length; i += 2) {
     const pair = [sorted[i], sorted[i + 1]]
-    snap({ phase: 'iterate', activeLine: 4, index: i, pair, message: `Pair at positions ${i} and ${i + 1}: (${pair[0]}, ${pair[1]}).` })
+    snap({ phase: 'iterate', activeLine: 4, index: i, pair,
+      why: `We take the pair at positions ${i} and ${i + 1}, which are (${pair[0]}, ${pair[1]}). Stepping by two means each number belongs to exactly one pair.`,
+      message: `Pair at positions ${i} and ${i + 1}: (${pair[0]}, ${pair[1]}).` })
     total += sorted[i]
     chosen.push(i)
-    snap({ phase: 'sum_pair', activeLine: 5, index: i, pair, message: `The minimum of (${pair[0]}, ${pair[1]}) is ${pair[0]}; total becomes ${total}.` })
+    snap({ phase: 'sum_pair', activeLine: 5, index: i, pair,
+      why: `In a sorted pair the first value is the smaller one, so ${pair[0]} is the minimum that is counted. The total becomes ${total}.`,
+      message: `The minimum of (${pair[0]}, ${pair[1]}) is ${pair[0]}; total becomes ${total}.` })
   }
 
-  snap({ phase: 'done', activeLine: 6, index: -1, pair: null, result: total, message: `Done: maximum sum of pair minimums = ${total}.` })
+  snap({ phase: 'done', activeLine: 6, index: -1, pair: null, result: total,
+    why: `No pairs are left, so the loop stops. The total of ${total} is the largest possible sum of pair minimums.`,
+    message: `Done: maximum sum of pair minimums = ${total}.` })
   return { input: nums, result: total, frames }
 }
 
