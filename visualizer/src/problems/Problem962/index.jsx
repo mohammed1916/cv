@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -10,6 +10,7 @@ const definition = {
   url: 'https://leetcode.com/problems/maximum-width-ramp/',
   complexity: 'O(n) time: each position is pushed and popped at most once. O(n) space for the stack.',
   question: "Find the largest distance j - i with i < j and nums[i] at most nums[j].",
+  intuition: "We keep the left candidates that could still start a ramp, and repeat from the right end until every end has been paired; the widest pair is the answer.",
   approaches: [
     { name: "Monotonic stack and sweep from the right", intuition: "Keep decreasing candidates for the left side in a stack, then sweep from the right to find the furthest partner.", time: "O(n)", space: "O(n)" },
   ],
@@ -25,7 +26,7 @@ const definition = {
 }
 
 export default function Problem962() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Values" length={run.input.nums.length} active={step.right ?? -1}
       valueAt={index => run.input.nums[index]}
       roleAt={index => (index === step.left ? 'l (start)' : index === step.right ? 'r (end)' : step.stack.includes(index) ? 'candidate' : '')} />

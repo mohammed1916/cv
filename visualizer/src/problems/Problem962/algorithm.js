@@ -57,19 +57,28 @@ export function buildTrace({ nums }) {
   nums.forEach((value, i) => {
     if (stack.length === 0 || value < nums[stack[stack.length - 1]]) {
       stack.push(i)
-      snap('stack', 'stack.push(i)', 'stack.append(i)', `Index ${i} (value ${value}) is lower than every earlier value, so it is a start candidate.`, { right: i })
+      snap('stack', 'stack.push(i)', 'stack.append(i)', `Index ${i} (value ${value}) is lower than every earlier value, so it is a start candidate.`, { right: i,
+        why: `We scan left to right and repeat for each index. Index ${i} has value ${value}, which is below every earlier candidate, so it can be the left end of a ramp and joins the stack.`,
+        compare: { left: { label: `Value at ${i}`, value }, right: { label: 'Last candidate', value: nums[stack[stack.length - 1]] ?? 'none' }, op: '<', verdict: 'Lower, so it becomes a candidate.' } })
     } else {
-      snap('stack', 'nums[i] < nums[stack', 'if not stack or nums[i]', `Index ${i} (value ${value}) is not lower than the last candidate, so it cannot start a ramp.`, { right: i })
+      snap('stack', 'nums[i] < nums[stack', 'if not stack or nums[i]', `Index ${i} (value ${value}) is not lower than the last candidate, so it cannot start a ramp.`, { right: i,
+        why: `Index ${i} has value ${value}, which is not lower than the candidate at ${stack[stack.length - 1]}. An earlier index is at least as far left and no lower, so this one cannot be a better start.`,
+        compare: { left: { label: `Value at ${i}`, value }, right: { label: `Candidate ${stack[stack.length - 1]}`, value: nums[stack[stack.length - 1]] }, op: '>=', verdict: 'Not lower, so it is skipped as a start.' } })
     }
   })
   for (let j = nums.length - 1; j >= 0; j--) {
-    snap('sweep', 'for (let j', 'for j in range', `Sweep reaches index ${j} (value ${nums[j]}).`, { right: j })
+    snap('sweep', 'for (let j', 'for j in range', `Sweep reaches index ${j} (value ${nums[j]}).`, { right: j,
+      why: `We sweep from the right end and repeat for each index, going down. Index ${j} has value ${nums[j]}, so we check which candidate starts it can pair with.` })
     while (stack.length > 0 && nums[stack[stack.length - 1]] <= nums[j]) {
       const i = stack.pop()
+      const bestBefore = best
       if (j - i > best) { best = j - i; bestPair = [i, j] }
-      snap('sweep', 'best = Math.max', 'best = max', `Start ${i} (value ${nums[i]}) reaches end ${j}: width ${j - i}. Best is now ${best}.`, { left: i, right: j })
+      snap('sweep', 'best = Math.max', 'best = max', `Start ${i} (value ${nums[i]}) reaches end ${j}: width ${j - i}. Best is now ${best}.`, { left: i, right: j,
+        why: `Start ${i} has value ${nums[i]}, which is at most ${nums[j]} at end ${j}, so this is a valid ramp. The popped start is the leftmost one this end can reach, so the width ${j - i} is the best from it. Best is now ${best}.`,
+        compare: { left: { label: `Width ${j} - ${i}`, value: j - i }, right: { label: 'Best before', value: bestBefore }, op: j - i > bestBefore ? '>' : '<=', verdict: j - i > bestBefore ? 'Wider, so it becomes the best.' : 'Not wider, so the best stays.' } })
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return best'), pythonLine: PY('return best'), message: `The widest ramp has width ${best}.`, stack: [], best, bestPair, left: bestPair ? bestPair[0] : null, right: bestPair ? bestPair[1] : null })
+  frames.push({ phase: 'done', activeLine: L('return best'), pythonLine: PY('return best'), message: `The widest ramp has width ${best}.`, stack: [], best, bestPair, left: bestPair ? bestPair[0] : null, right: bestPair ? bestPair[1] : null,
+    why: `The loop stops here because every index has been swept from the right and every candidate start has been checked. The widest ramp has width ${best}.` })
   return { input: { nums }, result: best, frames }
 }
