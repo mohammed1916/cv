@@ -15,12 +15,14 @@ export function buildTrace(edges) {
   const n = edges.length
   const parentOf = Array(n + 1).fill(0)
   let first = null, second = null
-  const frames = [{ phase: 'start', dsu: Array.from({ length: n }, (_, i) => i + 1), edge: null, candidates: null, activeLine: L('const parentOf = Array'), pythonLine: P('parent = [0]'), message: 'Look for a node that has two parents.' }]
+  const frames = [{ phase: 'start', dsu: Array.from({ length: n }, (_, i) => i + 1), edge: null, candidates: null, activeLine: L('const parentOf = Array'), pythonLine: P('parent = [0]'), why: 'We do this step and repeat it over every edge until a cycle is found. First look for a node with two parents: if one exists, one of its two edges must be removed.', message: 'Look for a node that has two parents.' }]
   for (const [u, v] of edges) {
     if (parentOf[v] !== 0) {
       first = [parentOf[v], v]
       second = [u, v]
-      frames.push({ phase: 'twoParents', dsu: Array.from({ length: n }, (_, i) => i + 1), edge: [u, v], candidates: [first, second], activeLine: L('first = [parentOf[v], v]'), pythonLine: P('first = [parent[v], v]'), message: `Node ${v} has two parents: ${first[0]} and ${u}.` })
+      frames.push({ phase: 'twoParents', dsu: Array.from({ length: n }, (_, i) => i + 1), edge: [u, v], candidates: [first, second], activeLine: L('first = [parentOf[v], v]'), pythonLine: P('first = [parent[v], v]'), why: `Node ${v} already had parent ${first[0]} when ${u} → ${v} arrived, so ${v} now has two incoming edges. One of them must be removed, so both are kept as candidates.`,
+      compare: { left: { label: `Parent of ${v} before`, value: first[0] }, right: { label: 'Unset parent', value: 0 }, op: '!==', verdict: 'Already set, so this node has two parents.' },
+      message: `Node ${v} has two parents: ${first[0]} and ${u}.` })
     } else parentOf[v] = u
   }
   const root = Array.from({ length: n + 1 }, (_, i) => i)
@@ -29,20 +31,26 @@ export function buildTrace(edges) {
   let result = null
   for (const [u, v] of edges) {
     if (second && u === second[0] && v === second[1]) {
-      frames.push({ phase: 'skip', dsu: snapshot(), edge: [u, v], candidates: second ? [first, second] : null, activeLine: L('if (second && u === second[0]'), pythonLine: P('if second and'), message: `Skip ${u} → ${v} for now; it is the second candidate.` })
+      frames.push({ phase: 'skip', dsu: snapshot(), edge: [u, v], candidates: second ? [first, second] : null, activeLine: L('if (second && u === second[0]'), pythonLine: P('if second and'), why: `${u} → ${v} is the second candidate, so it is set aside. Every other edge is joined first, and the set-joining check decides which candidate is removed.`,
+      compare: { left: { label: 'Edge source', value: u }, right: { label: 'Candidate source', value: second[0] }, op: '===', verdict: 'Same edge as the second candidate, so skip it.' },
+      message: `Skip ${u} → ${v} for now; it is the second candidate.` })
       continue
     }
     const ru = find(u), rv = find(v)
     if (ru === rv) {
       result = first ?? [u, v]
-      frames.push({ phase: 'cycle', dsu: snapshot(), edge: [u, v], candidates: second ? [first, second] : null, result, activeLine: L('if (ru === rv)'), pythonLine: P('if ru == rv'), message: `${u} → ${v} closes a cycle, so ${result[0]} → ${result[1]} is the edge to remove.` })
+      frames.push({ phase: 'cycle', dsu: snapshot(), edge: [u, v], candidates: second ? [first, second] : null, result, activeLine: L('if (ru === rv)'), pythonLine: P('if ru == rv'), why: `The loop stops here because ${u} and ${v} already share a root (${ru}), so ${u} → ${v} closes a cycle. The first candidate ${result[0]} → ${result[1]} is the edge that must go.`,
+      compare: { left: { label: `Root of ${u}`, value: ru }, right: { label: `Root of ${v}`, value: rv }, op: '===', verdict: 'Same root, so the edge closes a cycle.' },
+      message: `${u} → ${v} closes a cycle, so ${result[0]} → ${result[1]} is the edge to remove.` })
       break
     }
     root[rv] = ru
-    frames.push({ phase: 'union', dsu: snapshot(), edge: [u, v], candidates: second ? [first, second] : null, activeLine: L('root[rv] = ru'), pythonLine: P('root[rv] = ru'), message: `Join ${u} and ${v} without a cycle.` })
+    frames.push({ phase: 'union', dsu: snapshot(), edge: [u, v], candidates: second ? [first, second] : null, activeLine: L('root[rv] = ru'), pythonLine: P('root[rv] = ru'), why: `Roots ${ru} and ${rv} differ, so ${u} → ${v} joins two sets without a cycle. Root ${rv} is attached under ${ru}.`,
+      compare: { left: { label: `Root of ${u}`, value: ru }, right: { label: `Root of ${v}`, value: rv }, op: '!==', verdict: 'Different roots, so the edge is safe to join.' },
+      message: `Join ${u} and ${v} without a cycle.` })
   }
   if (result === null) result = second
-  frames.push({ phase: 'done', dsu: snapshot(), edge: null, candidates: null, result, activeLine: L('return second'), pythonLine: P('return second'), message: `Remove ${result[0]} → ${result[1]}.` })
+  frames.push({ phase: 'done', dsu: snapshot(), edge: null, candidates: null, result, activeLine: L('return second'), pythonLine: P('return second'), why: `The loop stops here because every edge has been processed. The edge to remove is ${result[0]} → ${result[1]}, which leaves a rooted tree.`, message: `Remove ${result[0]} → ${result[1]}.` })
   return { input: edges, result, frames }
 }
 

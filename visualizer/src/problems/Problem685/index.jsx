@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import DisjointSetView from '../../components/shared/DisjointSetView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/redundant-connection-ii/',
   complexity: 'O(n α(n)) time with union-find, where α is the inverse Ackermann function.',
   question: "Remove one directed edge so the remaining graph is a rooted tree.",
+  intuition: 'We do this step and repeat it for each edge until a cycle shows which edge to remove.',
   approaches: [
     { name: "Union find with parent check", intuition: "Find the node with two parents and use union find to detect the cycle that the removal must break.", time: "O(n α(n))", space: "O(n)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function RedundantConnectionII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const n = run.input.length
     const parent = step.dsu.map(x => x - 1)
     const size = Array(n).fill(0)
