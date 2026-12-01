@@ -29,30 +29,44 @@ export function buildTrace({ ransomNote, magazine }) {
   const counts = {}
   const push = fields => frames.push({
     ransom: ransomNote, magazine, magIndex: -1, noteIndex: -1, letter: null,
-    missing: false, result: null, counts: { ...counts }, ...fields,
+    missing: false, result: null, counts: { ...counts }, why: '', compare: null, ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: 'Start with an empty count table.' })
+  push({ phase: 'init', activeLine: 2,
+    why: 'We do this step and repeat it until the note is fully checked or a letter runs out. First, we count every letter the magazine offers. Nothing is counted yet, so the table is empty.',
+    message: 'Start with an empty count table.' })
   for (let i = 0; i < magazine.length; i++) {
     const letter = magazine[i]
     counts[letter] = (counts[letter] ?? 0) + 1
-    push({ phase: 'count', activeLine: 3, magIndex: i, letter, message: `magazine[${i}] = '${letter}': count is now ${counts[letter]}.` })
+    push({ phase: 'count', activeLine: 3, magIndex: i, letter,
+      why: `The magazine letter at index ${i} is '${letter}'. We add one to its count, so the table now shows ${counts[letter]} copies of '${letter}'.`,
+      message: `magazine[${i}] = '${letter}': count is now ${counts[letter]}.` })
   }
 
   for (let j = 0; j < ransomNote.length; j++) {
     const letter = ransomNote[j]
-    push({ phase: 'spend', activeLine: 4, noteIndex: j, letter, message: `Next ransom letter '${letter}' at index ${j}.` })
+    push({ phase: 'spend', activeLine: 4, noteIndex: j, letter,
+      why: `Next, the note needs '${letter}' at index ${j}. We check whether the table still has a copy of it.`,
+      compare: { left: { label: `Copies of '${letter}' left`, value: counts[letter] ?? 0 }, right: { label: 'Needed', value: 1 }, op: (counts[letter] ?? 0) > 0 ? '>=' : '<', verdict: (counts[letter] ?? 0) > 0 ? 'Enough copies, so spend one.' : 'Not enough copies, so the note cannot be built.' },
+      message: `Next ransom letter '${letter}' at index ${j}.` })
     if (!(counts[letter] > 0)) {
       push({ phase: 'missing', activeLine: 5, noteIndex: j, letter, missing: true, result: false,
+        why: `The table has no '${letter}' left, so the loop stops here at index ${j}. The note cannot be built from this magazine, so the answer is false.`,
         message: `No '${letter}' is left, so the note cannot be built.` })
-      push({ phase: 'complete', activeLine: 5, noteIndex: j, letter, missing: true, result: false, message: 'Return false.' })
+      push({ phase: 'complete', activeLine: 5, noteIndex: j, letter, missing: true, result: false,
+        why: 'The loop has exited early because a letter was missing. The answer is false, and no later letter is checked.',
+        message: 'Return false.' })
       return { input: { ransomNote, magazine }, result: false, frames }
     }
     counts[letter] -= 1
-    push({ phase: 'spend', activeLine: 6, noteIndex: j, letter, message: `Use one '${letter}': ${counts[letter]} left.` })
+    push({ phase: 'spend', activeLine: 6, noteIndex: j, letter,
+      why: `We use one copy of '${letter}' for this note letter. The table now has ${counts[letter]} left, and the loop continues with the next note letter.`,
+      message: `Use one '${letter}': ${counts[letter]} left.` })
   }
 
-  push({ phase: 'complete', activeLine: 7, result: true, message: 'Every letter was covered: return true.' })
+  push({ phase: 'complete', activeLine: 7, result: true,
+    why: 'The loop stops here because every note letter found a copy in the table. The answer is true.',
+    message: 'Every letter was covered: return true.' })
   return { input: { ransomNote, magazine }, result: true, frames }
 }
 
