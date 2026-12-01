@@ -55,15 +55,18 @@ export function buildTrace(input) {
     visited: [...visited],
   })
 
-  snap({ phase: 'init', path: null, val: null, isLeft: false, activeLine: 2, message: 'Start with total 0 at the root (not a left child).' })
+  snap({ phase: 'init', path: null, val: null, isLeft: false, activeLine: 2,
+    why: 'We do this step and repeat it until every node has been visited. Each visit asks one question: is this node a leaf that sits on a left branch? The total starts at 0 and the root is not a left child.', message: 'Start with total 0 at the root (not a left child).' })
 
   function visit(node, isLeft, path) {
     if (node === null) {
-      snap({ phase: 'empty', path, val: null, isLeft, activeLine: 4, message: `Empty ${path === '' ? 'root' : path} child: return.` })
+      snap({ phase: 'empty', path, val: null, isLeft, activeLine: 4,
+      why: `The ${path === '' ? 'root' : path} child is missing, so there is no value to add. The walk returns here and the total stays at ${total}.`, message: `Empty ${path === '' ? 'root' : path} child: return.` })
       return
     }
     visited.push(path)
     snap({ phase: 'visit', path, val: node.val, isLeft, activeLine: 4,
+      why: `Node ${node.val} exists at ${path === '' ? 'the root' : path}. ${isLeft ? 'It was reached as a left child, so it may count if it is a leaf.' : 'It is not a left child, so it cannot count, even if it is a leaf.'}`,
       message: `Visit ${path === '' ? 'root' : path} (value ${node.val}), ${isLeft ? 'a left child' : 'not a left child'}.` })
     const isLeaf = node.left === null && node.right === null
     if (isLeaf) {
@@ -71,21 +74,26 @@ export function buildTrace(input) {
         total += node.val
         addedLeaves.push(path)
         snap({ phase: 'add_leaf', path, val: node.val, isLeft, activeLine: 6,
+          why: `The node has no children, so it is a leaf, and it is a left child. Its value ${node.val} is added, so the total becomes ${total}. The loop stops descending along this branch here.`,
           message: `Left leaf ${node.val}: total becomes ${total}.` })
       } else {
         snap({ phase: 'skip_leaf', path, val: node.val, isLeft, activeLine: 6,
+          why: `The node is a leaf, but it is not a left child. The check for a left leaf fails, so the value ${node.val} is not added and the branch stops here.`,
           message: `Leaf ${node.val} is not a left child: it adds nothing.` })
       }
       return
     }
-    snap({ phase: 'descend', path, val: node.val, isLeft, activeLine: 8, message: `${node.val} has children: walk the left child first.` })
+    snap({ phase: 'descend', path, val: node.val, isLeft, activeLine: 8,
+      why: `Node ${node.val} has at least one child, so it is not a leaf and cannot count itself. We walk the left child first, marking it as a left child.`, message: `${node.val} has children: walk the left child first.` })
     visit(node.left, true, `${path}L`)
-    snap({ phase: 'descend', path, val: node.val, isLeft, activeLine: 9, message: `Now walk the right child of ${node.val}.` })
+    snap({ phase: 'descend', path, val: node.val, isLeft, activeLine: 9,
+      why: `The left branch under ${node.val} is finished. Now the right child is walked, marked as not a left child, so leaves beneath it on that side cannot count directly.`, message: `Now walk the right child of ${node.val}.` })
     visit(node.right, false, `${path}R`)
   }
 
   visit(root, false, '')
-  snap({ phase: 'done', path: null, val: null, isLeft: false, activeLine: 11, message: `Done. Sum of left leaves = ${total}.` })
+  snap({ phase: 'done', path: null, val: null, isLeft: false, activeLine: 11,
+    why: `The loop stops here because the walk has returned from the root, so every node has been visited. The total of left leaves is ${total}.`, message: `Done. Sum of left leaves = ${total}.` })
   return { input: root, result: total, frames }
 }
 
