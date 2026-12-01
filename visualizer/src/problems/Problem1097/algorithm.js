@@ -82,7 +82,9 @@ const nextDay = day => new Date(Date.parse(`${day}T00:00:00Z`) + 86400000).toISO
 export function buildTrace(input) {
   const { Activity } = input
   const frames = []
-  frames.push(frame('load', 'FROM (SELECT', 'def ', 'Read the daily activity rows.', ['player_id', 'event_date'], Activity))
+  frames.push(frame('load', 'FROM (SELECT', 'def ', 'Read the daily activity rows.', ['player_id', 'event_date'], Activity, {
+    why: `We find each player's install date, check the next day for each player, then count the cohorts. The loop repeats over the ${Activity.length} activity rows and then over the players, and it stops when every cohort has been output. These rows are read first.`,
+  }))
 
   const install = new Map()
   for (const row of Activity) {
@@ -92,7 +94,9 @@ export function buildTrace(input) {
   const installRows = []
   for (const [player, day] of install) {
     installRows.push({ player_id: player, install_dt: day })
-    frames.push(frame('install', 'MIN(event_date)', 'install =', `Player ${player} installed on ${day}.`, ['player_id', 'install_dt'], installRows))
+    frames.push(frame('install', 'MIN(event_date)', 'install =', `Player ${player} installed on ${day}.`, ['player_id', 'install_dt'], installRows, {
+      why: `The install date is the earliest event date for player ${player}, so the smallest date among its rows is ${day}. Every later date for this player is not the install.`,
+    }))
   }
 
   const active = new Set(Activity.map(row => `${row.player_id}|${row.event_date}`))
@@ -101,7 +105,9 @@ export function buildTrace(input) {
     const next = nextDay(day)
     const kept = active.has(`${player}|${next}`)
     checked.push({ player_id: player, install_dt: day, next_day: next, kept: kept ? 'yes' : 'no' })
-    frames.push(frame('retention', 'EXISTS', 'cohort["kept"]', `Player ${player} ${kept ? 'is' : 'is not'} active on ${next}.`, ['player_id', 'install_dt', 'next_day', 'kept'], checked))
+    frames.push(frame('retention', 'EXISTS', 'cohort["kept"]', `Player ${player} ${kept ? 'is' : 'is not'} active on ${next}.`, ['player_id', 'install_dt', 'next_day', 'kept'], checked, {
+      why: `The next day after install ${day} is ${next}. Player ${player} ${kept ? 'has a row on that day, so it counts as retained' : 'has no row on that day, so it is not retained'}.`,
+    }))
   }
 
   const cohorts = new Map()
@@ -118,8 +124,12 @@ export function buildTrace(input) {
     const retention = (Math.round((retained / installs) * 100) / 100).toFixed(2)
     summary.push({ install_dt: day, installs, retained, Day1_retention: retention })
     result.push({ install_dt: day, installs, Day1_retention: retention })
-    frames.push(frame('group', 'GROUP BY f.install_dt', 'out =', `Cohort ${day} has ${installs} installs and ${retained} retained.`, ['install_dt', 'installs', 'retained', 'Day1_retention'], summary))
+    frames.push(frame('group', 'GROUP BY f.install_dt', 'out =', `Cohort ${day} has ${installs} installs and ${retained} retained.`, ['install_dt', 'installs', 'retained', 'Day1_retention'], summary, {
+      why: `Players who installed on ${day} form one cohort. ${retained} of ${installs} came back the next day, so the retention is ${retention}.`,
+    }))
   }
-  frames.push(frame('done', 'ORDER BY f.install_dt', 'return', `Return ${result.length} cohort rows.`, ['install_dt', 'installs', 'Day1_retention'], result))
+  frames.push(frame('done', 'ORDER BY f.install_dt', 'return', `Return ${result.length} cohort rows.`, ['install_dt', 'installs', 'Day1_retention'], result, {
+    why: `The loop stops here because every install date cohort has been counted. The ${result.length} rows are returned in date order.`,
+  }))
   return { input, result, frames }
 }
