@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'Input ["encoded", k] (JSON)',
   url: 'https://leetcode.com/problems/decoded-string-at-index/',
   complexity: 'O(|s|) time and O(1) space; the decoded string, possibly astronomically long, is never built.',
+  intuition: 'We scan the encoded string to find its decoded length, then repeat backwards until k lands on a letter.',
   question: "A string is decoded by repeating prefixes for digits; find the k-th letter of the decoded string without building it.",
   approaches: [
     { name: "Length then reverse walk", intuition: "Compute the decoded length, then walk backwards, reducing k modulo the length at each repeat.", time: "O(n)", space: "O(1)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function DecodedStringAtIndex() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const chars = [...run.input.s]
       return <>
