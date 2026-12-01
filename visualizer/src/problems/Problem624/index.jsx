@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -12,6 +12,7 @@ const definition = {
   inputLabel: 'Arrays (JSON array of arrays)',
   url: 'https://leetcode.com/problems/maximum-distance-in-arrays/',
   complexity: 'O(total length) time and O(1) extra space: only the running minimum and maximum are kept.',
+  intuition: 'Scan the arrays in order and keep only the earlier smallest and largest values. Step through each later array and stop when the last one has been compared.',
   question: "Choose one number from each of several sorted arrays so that the difference between the two chosen numbers is as large as possible.",
   approaches: [
     { name: "Track running minimum and maximum", intuition: "The best pair uses the smallest or largest value seen so far, so one pass with running extremes is enough.", time: "O(n)", space: "O(1)" },
@@ -58,13 +59,14 @@ function RangeChart({ arrays, current, lo, hi }) {
 }
 
 export default function MaxDistanceArrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <RangeChart arrays={run.input} current={step.array} lo={step.lo ?? null} hi={step.hi ?? null} />
     <output aria-label="Tracked range" style={{ display: 'block', color: 'var(--text)', marginTop: 8 }}>
       Earlier range: [{step.lo}, {step.hi}] · best {step.best ?? '—'}{step.pair ? ` · pair ${step.pair.join(' and ')}` : ''}
     </output>
   </>} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
+    {step.why && <p>{step.why}</p>}
     <p><strong>Why extremes suffice:</strong> for a fixed later value, the farthest earlier value is either the smallest or the largest, so two numbers capture every earlier array.</p>
   </>} />
 }
