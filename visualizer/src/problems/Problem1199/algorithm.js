@@ -76,6 +76,8 @@ export function buildTrace(input) {
   const frames = [];
   frames.push({
     pythonLine: P('heapq.heapify(blocks)'), phase: 'setup', activeLine: L('const pool = [...blocks]'),
+    why: `Every block is its own worker that starts at its time. We repeat the merge step until one entry is left, so we keep merging the two fastest workers from this pool of ${pool.length}.`,
+    compare: null,
     pool: [...pool], first: null, second: null, merged: null, merges: [], answer: null,
     message: `${pool.length} block${pool.length === 1 ? '' : 's'} in the pool, split time ${split}.`,
   });
@@ -88,6 +90,8 @@ export function buildTrace(input) {
     merges.push({ first, second, merged });
     frames.push({
       pythonLine: P('heapq.heappush(blocks, second'), phase: 'merge', activeLine: L('pool.push(second + split)'),
+      why: `The two smallest entries are ${first} and ${second}. Merging them now keeps the slower workers for later, when fewer splits are added to them. The pair finishes at ${second} + ${split} = ${merged}.`,
+      compare: { left: { label: 'Smaller entry', value: first }, right: { label: 'Larger entry', value: second }, op: '<=', verdict: 'The two smallest merge first.' },
       pool: [...pool].sort((a, b) => a - b), first, second, merged, merges: merges.map((m) => ({ ...m })), answer: null,
       message: `Merge ${first} and ${second}: the pair finishes at ${second} + ${split} = ${merged}.`,
     });
@@ -95,6 +99,8 @@ export function buildTrace(input) {
   const answer = pool[0];
   frames.push({
     pythonLine: P('return blocks[0]'), phase: 'done', activeLine: L('return pool[0]'),
+    why: `The loop stops here because only one entry is left, so no more merges are possible. That entry, ${answer}, is the finishing time of the whole build.`,
+    compare: null,
     pool: [answer], first: null, second: null, merged: null, merges: merges.map((m) => ({ ...m })), answer,
     message: `One entry is left: the minimum building time is ${answer}.`,
   });
