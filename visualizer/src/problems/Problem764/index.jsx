@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'n and mines (JSON object)',
   url: 'https://leetcode.com/problems/largest-plus-sign/',
   complexity: 'O(n^3) for this direct version; a run-length table gives O(n^2).',
+  intuition: "We measure the four arms from each cell and stop at the first mine or edge, repeating for every cell and keeping the largest.",
   question: "Find the largest axis-aligned plus sign of ones in a grid with blocked cells.",
   approaches: [
     { name: "Four-direction run DP", intuition: "Compute the arm length in each direction at every cell, then take the smallest arm length of each centre.", time: "O(n^2)", space: "O(n^2)" },
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function LargestPlusSign() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid label="Grid (1 = open, 0 = mine)" matrix={step.grid}
       activeCell={step.cell ? { row: step.cell[0], col: step.cell[1] } : null}
       highlightedCells={step.bestCell && step.phase === 'done' ? [{ row: step.bestCell[0], col: step.bestCell[1] }] : []} />
