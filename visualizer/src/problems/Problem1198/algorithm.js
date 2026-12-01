@@ -86,6 +86,8 @@ export function buildTrace(input) {
   const frames = [];
   frames.push({
     pythonLine: P('pointers = [0] * len(mat)'), phase: 'setup', activeLine: L('const pointers = Array(mat.length)'),
+    why: `Each row is sorted, so its pointer starts at the smallest value and moves only forward. With ${rows} rows, we keep ${rows} pointers and never step back.`,
+    compare: null,
     pointers: [...pointers], values: null, low: null, high: null, advanced: [], answer: null,
     message: `${rows} row${rows === 1 ? '' : 's'} of ${cols} values, every pointer at its first value.`,
   });
@@ -97,6 +99,8 @@ export function buildTrace(input) {
     const high = Math.max(...values);
     frames.push({
       pythonLine: P('low, high = min(values)'), phase: 'compare', activeLine: L('const low = Math.min'),
+      why: `The lowest head is ${low} and the highest is ${high}. A common value cannot be below ${high}, because the highest row has already passed everything smaller.`,
+      compare: { left: { label: 'Lowest head', value: low }, right: { label: 'Highest head', value: high }, op: low === high ? '=' : '≠', verdict: low === high ? 'All heads agree, so this is common.' : 'Heads differ, so some rows must move on.' },
       pointers: [...pointers], values, low, high, advanced: [], answer: null,
       message: `Heads are ${values.join(', ')}: low ${low}, high ${high}.`,
     });
@@ -105,6 +109,8 @@ export function buildTrace(input) {
       found = true;
       frames.push({
         pythonLine: P('return low'), phase: 'done', activeLine: L('if (low === high) return low'),
+        why: `The loop stops here because every row shows ${low}. Since each row is sorted and no smaller value was common, ${low} is the smallest common element.`,
+        compare: { left: { label: 'Lowest head', value: low }, right: { label: 'Highest head', value: high }, op: '=', verdict: 'Equal, so the search returns.' },
         pointers: [...pointers], values, low, high, advanced: [], answer,
         message: `Every row shows ${low}, so ${low} is the smallest common value.`,
       });
@@ -119,6 +125,8 @@ export function buildTrace(input) {
     }
     frames.push({
       pythonLine: P('pointers[r] += 1'), phase: 'advance', activeLine: L('if (row[pointers[r]] < high)'),
+      why: `Rows whose head is below ${high} cannot hold the answer at that value, so each moves one step forward. The row at ${high} stays put.`,
+      compare: null,
       pointers: [...pointers], values, low, high, advanced, answer: null,
       message: `Rows ${advanced.map((r) => r + 1).join(', ')} hold a value below ${high}, so they move on.`,
     });
@@ -126,6 +134,8 @@ export function buildTrace(input) {
   if (!found) {
     frames.push({
       pythonLine: P('return -1'), phase: 'done', activeLine: L('return -1'),
+      why: 'The loop stops here because a row ran out of values. No value can be checked past its end, so no value can be common to every row.',
+      compare: null,
       pointers: [...pointers], values: null, low: null, high: null, advanced: [], answer: -1,
       message: 'A row ran out of values, so no common element exists.',
     });

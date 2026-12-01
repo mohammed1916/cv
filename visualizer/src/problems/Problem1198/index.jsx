@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import PointerTracksView from './PointerTracksView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/find-smallest-common-element-in-all-rows/',
   complexity: 'O(R · C) time and O(R) space for R rows of C values, moving each pointer forward only. The visualization caps the matrix at 6 rows and 10 columns with values from 0 to 1000; the official bounds were not verified.',
   question: "Find the smallest value that appears in every row of a matrix whose rows are sorted.",
+  intuition: "We advance the row pointers that sit below the highest head and repeat until every head shows the same value, or a row runs out.",
   approaches: [
     { name: "Advancing row pointers", intuition: "Advance each row's pointer past values smaller than the largest pointer; stop when all pointers agree.", time: "O(R x C)", space: "O(R)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 
 export default function SmallestCommonElement() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <PointerTracksView run={run} step={step} />}
       renderReasoning={({ run, step }) => (
