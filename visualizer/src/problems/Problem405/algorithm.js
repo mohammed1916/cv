@@ -26,31 +26,40 @@ export function buildTrace(num) {
   const frames = []
   const out = []
   const snap = fields => frames.push({ ...fields, out: [...out] })
-  snap({ phase: 'init', value: num, digit: null, activeLine: 1, message: `Start with num = ${num}.` })
+  snap({ phase: 'init', value: num, digit: null, activeLine: 1,
+    why: 'We do this step and repeat it until the working value reaches 0: take the lowest four bits as one hex digit, drop them, and repeat. Negative numbers first become their 32-bit unsigned form. Here we start with the given number.', message: `Start with num = ${num}.` })
 
   if (num === 0) {
-    snap({ phase: 'zero', value: 0, digit: null, activeLine: 2, message: 'Zero converts to "0".' })
-    snap({ phase: 'done', value: 0, digit: null, activeLine: 9, message: 'Done: "0".' })
+    snap({ phase: 'zero', value: 0, digit: null, activeLine: 2,
+      why: 'The number is exactly 0, so no digit loop is needed. The hex string for zero is "0".', message: 'Zero converts to "0".' })
+    snap({ phase: 'done', value: 0, digit: null, activeLine: 9,
+      why: 'The loop stops here before it starts because the input is 0. The answer is "0".', message: 'Done: "0".' })
     return { input: num, result: '0', frames }
   }
 
   let value = num
   if (num < 0) {
     value = num + 2 ** 32
-    snap({ phase: 'twos', value, digit: null, activeLine: 4, message: `Negative: add 2^32 to get the unsigned value ${value}.` })
+    snap({ phase: 'twos', value, digit: null, activeLine: 4,
+      why: `The number ${num} is below 0, so its bit pattern is read as unsigned 32-bit. Adding 2^32 gives ${value}, which has the same bits and is non-negative.`,
+      compare: { left: { label: 'Number', value: num }, right: { label: 'Zero', value: 0 }, op: '<', verdict: 'Negative, so convert to two\'s complement first.' }, message: `Negative: add 2^32 to get the unsigned value ${value}.` })
   }
 
   while (value > 0) {
     const digit = DIGITS[value % 16]
     out.push(digit)
     snap({ phase: 'digit', value, digit, activeLine: 7,
+      why: `The lowest four bits of ${value} give ${value % 16}, which is digit '${digit}' in base 16. It is appended now, so the digits are collected from least significant to most significant.`,
       message: `${value} MOD 16 = ${value % 16}, so the digit is '${digit}'.` })
     value = Math.floor(value / 16)
-    snap({ phase: 'shift', value, digit, activeLine: 8, message: `Divide by 16: the working value is now ${value}.` })
+    snap({ phase: 'shift', value, digit, activeLine: 8,
+      why: `Dividing by 16 drops those four bits, leaving ${value}. ${value > 0 ? 'The value is still positive, so the loop repeats.' : 'The value is now 0, so the loop stops here and no more digits are taken.'}`,
+      compare: { left: { label: 'Working value', value }, right: { label: 'Zero', value: 0 }, op: value > 0 ? '>' : '<=', verdict: value > 0 ? 'Keep taking nibbles.' : 'Loop exits.' }, message: `Divide by 16: the working value is now ${value}.` })
   }
 
   const result = out.reverse().join('')
-  snap({ phase: 'done', value: 0, digit: null, activeLine: 9, message: `Done: "${result}".` })
+  snap({ phase: 'done', value: 0, digit: null, activeLine: 9,
+    why: `The loop stops here because the working value is 0. The collected digits were reversed to read most significant first, giving "${result}".`, message: `Done: "${result}".` })
   return { input: num, result, frames }
 }
 
