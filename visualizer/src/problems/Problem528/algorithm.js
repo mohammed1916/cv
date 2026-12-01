@@ -49,34 +49,34 @@ export function traceForTarget(weights, target) {
     prefix: [...prefix], weights, total, target, lo, hi, mid, index: null, ...fields,
   })
 
-  push({ phase: 'init', activeLine: 1, message: `Weights ${weights.join(', ')}: build prefix sums first.` })
+  push({ phase: 'init', activeLine: 1, why: `We will pick an index by turning the weights into one line of integers. Here there are ${weights.length} weights and nothing is summed yet.`, message: `Weights ${weights.join(', ')}: build prefix sums first.` })
 
   for (let i = 0; i < weights.length; i++) {
     total += weights[i]
     prefix.push(total)
-    push({ phase: 'compute_prefix', activeLine: 2, message: `prefix[${i}] = ${total}: index ${i} owns integers ${i === 0 ? 0 : prefix[i - 1]} to ${total - 1}.` })
+    push({ phase: 'compute_prefix', activeLine: 2, why: `Index ${i} has weight ${weights[i]}, so it owns ${weights[i]} integers. Its prefix is the running total ${total}.`, message: `prefix[${i}] = ${total}: index ${i} owns integers ${i === 0 ? 0 : prefix[i - 1]} to ${total - 1}.` })
   }
 
   lo = 0
   hi = weights.length - 1
-  push({ phase: 'pick_start', activeLine: 4, message: `Target ${target} is drawn from [0, ${total - 1}]. Search indices ${lo}..${hi}.` })
+  push({ phase: 'pick_start', activeLine: 4, why: `The total is ${total}, so the target is one whole number in [0, ${total - 1}]. Every integer in that range belongs to exactly one index. The demo target is ${target}.`, message: `Target ${target} is drawn from [0, ${total - 1}]. Search indices ${lo}..${hi}.` })
 
-  push({ phase: 'binary_search', activeLine: 5, message: `Search range lo = ${lo}, hi = ${hi}.` })
+  push({ phase: 'binary_search', activeLine: 5, why: `The search keeps a range lo..hi that must contain the answer. It starts as all indices, lo = ${lo} and hi = ${hi}, and it halves each round.`, message: `Search range lo = ${lo}, hi = ${hi}.` })
   while (lo < hi) {
     mid = Math.floor((lo + hi) / 2)
-    push({ phase: 'binary_search', activeLine: 7, message: `mid = ${mid}: prefix[${mid}] = ${prefix[mid]}.` })
+    push({ phase: 'binary_search', activeLine: 7, why: `The middle of ${lo}..${hi} is ${mid}. Its prefix ${prefix[mid]} tells us whether the target lies before or after this index's interval.`, message: `mid = ${mid}: prefix[${mid}] = ${prefix[mid]}.` })
     if (prefix[mid] > target) {
       hi = mid
-      push({ phase: 'binary_search', activeLine: 8, message: `${prefix[mid]} > ${target}, so the answer is mid or earlier: hi = ${hi}.` })
+      push({ phase: 'binary_search', activeLine: 8, compare: { left: { label: `prefix[${mid}]`, value: prefix[mid] }, right: { label: 'target', value: target }, op: '>', verdict: 'The target is before this interval, so the answer is mid or earlier.' }, why: `${prefix[mid]} is greater than ${target}, so the answer is at mid or earlier. hi moves to ${hi}.`, message: `${prefix[mid]} > ${target}, so the answer is mid or earlier: hi = ${hi}.` })
     } else {
       lo = mid + 1
-      push({ phase: 'binary_search', activeLine: 8, message: `${prefix[mid]} <= ${target}, so the answer is later: lo = ${lo}.` })
+      push({ phase: 'binary_search', activeLine: 8, compare: { left: { label: `prefix[${mid}]`, value: prefix[mid] }, right: { label: 'target', value: target }, op: '<=', verdict: 'The target is past this interval, so the answer is later.' }, why: `${prefix[mid]} is at most ${target}, so index ${mid} ends before the target. lo moves to ${lo}.`, message: `${prefix[mid]} <= ${target}, so the answer is later: lo = ${lo}.` })
     }
     mid = null
   }
 
-  push({ phase: 'pick_result', activeLine: 9, lo, hi, index: lo, message: `Target ${target} falls in index ${lo}'s interval.` })
-  push({ phase: 'done', activeLine: 9, lo, hi, index: lo, message: `Done. Picked index ${lo}.` })
+  push({ phase: 'pick_result', activeLine: 9, lo, hi, index: lo, why: `The loop stops here because lo = ${lo} equals hi = ${hi}: only one index is left, and it is the first prefix above the target.`, message: `Target ${target} falls in index ${lo}'s interval.` })
+  push({ phase: 'done', activeLine: 9, lo, hi, index: lo, why: `Return index ${lo}. Its interval contains the target ${target}, so each index is picked in proportion to its weight.`, message: `Done. Picked index ${lo}.` })
   return { input: weights, target, result: lo, frames }
 }
 
