@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/magic-squares-in-grid/',
   complexity: 'O(R*C) time (each window costs a constant 9 cells) and O(1) extra space.',
   question: "Count the 3 by 3 subgrids that form a magic square with distinct values 1 to 9.",
+  intuition: "We check each 3 by 3 window in turn and repeat until every window has been tried; a window counts only when its centre, digits and eight line sums all pass.",
   approaches: [
     { name: "Check each window", intuition: "For each 3 by 3 window, check distinct values and equal row, column and diagonal sums.", time: "O(9 * m * n)", space: "O(1)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
   ],
 }
 export default function MagicSquaresInGrid() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const related = []
     if (step.r >= 0) for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) related.push({ row: step.r + i, column: step.c + j })
     return <>
