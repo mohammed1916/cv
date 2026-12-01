@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'Object {left, right} (JSON)',
   url: 'https://leetcode.com/problems/super-palindromes/',
   complexity: 'About 2000 candidate roots, each checked in O(digits). The visualization caps right at 10^12 (LeetCode allows 10^18) and shows the latest 60 candidates.',
+  intuition: 'We do this step and repeat it for each half from 1 to 999 until every palindromic root has been tried. Each root is squared, and it counts only if the square is inside the range and is itself a palindrome.',
   question: "Count the palindromes in a range whose squares are also palindromes.",
   approaches: [
     { name: "Generate palindromic roots", intuition: "Generate palindromes up to the square root of the upper bound, square them and test for palindromes.", time: "O(10^(d/2))", space: "O(1)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function SuperPalindromes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const cands = step.candidates ?? []
     return <>
       <IndexedSequence label="Candidate roots (latest 60)" length={cands.length} active={step.index === undefined || step.index < 0 ? -1 : cands.length - 1}

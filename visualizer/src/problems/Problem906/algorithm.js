@@ -8,7 +8,7 @@ export function parseInput(text) {
 }
 export function buildTrace({ left, right }) {
   const lo = Number(left), hi = Number(right)
-  const frames = [{ phase: 'start', pythonLine: 2, activeLine: L('Let L and R'), count: 0, candidates: [], message: `Count x in [${lo}, ${hi}] with x and sqrt(x) both palindromes. Every palindromic root is built from a half, so only those roots are tried.` }]
+  const frames = [{ phase: 'start', pythonLine: 2, activeLine: L('Let L and R'), count: 0, candidates: [], why: 'We do this step and repeat it for each half from 1 to 999 until every palindromic root has been tried. A palindrome is fixed by its first half, so each root is built from a half and then squared and tested.', message: `Count x in [${lo}, ${hi}] with x and sqrt(x) both palindromes. Every palindromic root is built from a half, so only those roots are tried.` }]
   const candidates = []
   let count = 0
   for (let half = 1; half < 1000; half++) {
@@ -22,10 +22,15 @@ export function buildTrace({ left, right }) {
       if (ok) count++
       candidates.push({ root, sq, ok })
       frames.push({ phase: ok ? 'accept' : 'reject', pythonLine: ok ? 11 : 10, activeLine: ok ? L('increase count by 1') : L('if L <= sq <= R'), count, candidates: candidates.map(c => ({ ...c })).slice(-60), index: candidates.length - 1, half,
+        why: ok
+          ? `Root ${root} is a palindrome built from half ${half}, and its square ${sq} lies in [${lo}, ${hi}] and reads the same both ways, so it counts.`
+          : `Root ${root} is a palindrome built from half ${half}. Its square ${sq} lies in the range, but it is not a palindrome, so it does not count.`,
+        compare: { left: { label: 'Square', value: sq }, right: { label: 'Upper bound R', value: hi }, op: '<=', verdict: ok ? 'In range and a palindrome, so count it.' : 'In range, but not a palindrome, so skip it.' },
         message: ok ? `Root ${root} (from half ${half}): ${root}^2 = ${sq} is a palindrome, so it counts. Total ${count}.` : `Root ${root} (from half ${half}): ${root}^2 = ${sq} is not a palindrome.` })
     }
   }
-  frames.push({ phase: 'done', pythonLine: 12, activeLine: L('return count'), count, candidates: candidates.slice(-60).map(c => ({ ...c })), index: -1, message: `${count} super-palindromes in [${lo}, ${hi}].` })
+  frames.push({ phase: 'done', pythonLine: 7, activeLine: L('for each half'), count, candidates: candidates.slice(-60).map(c => ({ ...c })), index: -1, why: `The loop stops here because every half from 1 to 999 has been used, so every palindromic root up to the bound has been generated and tested. Nothing more can be added.`, message: `All halves are tried. Count so far ${count}.` })
+  frames.push({ phase: 'done', pythonLine: 12, activeLine: L('return count'), count, candidates: candidates.slice(-60).map(c => ({ ...c })), index: -1, why: `The answer is ${count}: that many roots from the generated list have squares in [${lo}, ${hi}] that are palindromes.`, message: `${count} super-palindromes in [${lo}, ${hi}].` })
   return { input: { left, right }, result: count, frames }
 }
 export const code = `Let L and R be the bounds as integers, and set count to 0
