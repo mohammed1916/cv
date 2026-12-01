@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,7 +26,7 @@ const definition = {
   ],
 }
 export default function CustomSortString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="order" length={run.input.order.length} valueAt={i => run.input.order[i]} roleAt={i => step.phase !== 'count' && run.input.order[i] === step.current ? 'now' : ''} />
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} />
     <IndexedSequence label="Remaining counts (char:count)" length={Math.max(step.counts.length, 1)} valueAt={i => step.counts[i] ?? ' '} />
