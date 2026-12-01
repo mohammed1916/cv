@@ -66,23 +66,23 @@ export function buildTrace(values) {
     sums: { ...sums }, counts: countList(), ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 2, message: 'Counts start empty. Walk the tree bottom-up, post-order.' })
+  snap({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it for every node until the whole tree is summed. Each subtree sum needs its children first, so we walk bottom-up. Counts start empty.', message: 'Counts start empty. Walk the tree bottom-up, post-order.' })
 
   function subtreeSum(node) {
     if (node === null) {
-      snap({ phase: 'base', activeLine: 4, message: 'Empty child: its contribution is 0.' })
+      snap({ phase: 'base', activeLine: 4, why: 'A missing child has no values below it, so it contributes 0 to its parent sum and is not counted itself. This is where the recursion stops going down.', message: 'Empty child: its contribution is 0.' })
       return 0
     }
-    snap({ phase: 'enter', activeLine: 4, nodeId: node.id,
+    snap({ phase: 'enter', activeLine: 4, nodeId: node.id, why: `Visit node ${node.val}. Its subtree sum is ${node.val} plus the sums of both children, so we recurse into the children before we can finish this node.`,
       message: `Visit node ${node.val}. Its subtree sum needs both children first.` })
     const left = subtreeSum(node.left)
     const right = subtreeSum(node.right)
     const total = node.val + left + right
-    snap({ phase: 'combine', activeLine: 5, nodeId: node.id, total,
+    snap({ phase: 'combine', activeLine: 5, nodeId: node.id, total, why: `The recursion backtracks to ${node.val}: both children have returned ${left} and ${right}, so the subtree sum is ${node.val} + ${left} + ${right} = ${total}.`,
       message: `Subtree sum at ${node.val} = ${node.val} + ${left} + ${right} = ${total}.` })
     sums[node.id] = total
     counts.set(total, (counts.get(total) ?? 0) + 1)
-    snap({ phase: 'count', activeLine: 6, nodeId: node.id, total,
+    snap({ phase: 'count', activeLine: 6, nodeId: node.id, total, why: `Record the sum ${total} in the frequency map. It has now been seen ${counts.get(total)} time(s), and ${total} is returned to the parent.`,
       message: `counts[${total}] is now ${counts.get(total)}. Return ${total} to the parent.` })
     return total
   }
@@ -91,8 +91,8 @@ export function buildTrace(values) {
 
   const best = Math.max(...counts.values())
   const result = [...counts.entries()].filter(([, count]) => count === best).map(([sum]) => sum).sort((a, b) => a - b)
-  snap({ phase: 'select', activeLine: 8, best, message: `The largest frequency is ${best}.` })
-  snap({ phase: 'done', activeLine: 9, best, result,
+  snap({ phase: 'select', activeLine: 8, best, why: `The recursion has finished and every subtree sum is counted. The loop stops here: the largest count in the map is ${best}, so only sums with that count can be the answer.`, message: `The largest frequency is ${best}.` })
+  snap({ phase: 'done', activeLine: 9, best, result, why: `Return every sum whose count equals ${best}. These are the ties, so the answer is [${result.join(', ')}].`,
     message: `Done. Most frequent subtree sum(s), each seen ${best} time(s): [${result.join(', ')}].` })
   return { input: [...values], result, frames, tree: root }
 }
