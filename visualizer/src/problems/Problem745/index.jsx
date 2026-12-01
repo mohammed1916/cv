@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/prefix-and-suffix-search/',
   complexity: 'Constructor O(sum of len^3) time and O(sum of len^2) keys; each query O(len). Capped at 12 words of 7 letters and 20 queries.',
   question: "Find the largest index of a word that has a given prefix and suffix.",
+  intuition: "Precompute a lookup key for every suffix and prefix pair of each word, so each query becomes one table lookup.",
   approaches: [
     { name: "Hash of suffix#prefix keys", intuition: "Precompute every suffix#prefix key per word so each query is one hash lookup.", time: "O(L^2) per word", space: "O(n L^2)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function PrefixAndSuffixSearch() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Words" length={run.input.words.length} active={step.phase === 'insert' ? step.wordIndex : step.phase === 'query' ? step.wordIndex : -1} valueAt={i => run.input.words[i]} />
     {step.keys.length > 0 && <IndexedSequence label="Keys added for the current word (suffix#prefix)" length={step.keys.length} valueAt={i => step.keys[i]} />}
     <OperationLog title="Queries" ops={run.input.queries.map(([p, s], i) => ({ name: 'f', args: [p, s], returned: run.result[i] }))} current={step.queryIndex} through={step.phase === 'done' ? run.input.queries.length - 1 : step.queryIndex} />
