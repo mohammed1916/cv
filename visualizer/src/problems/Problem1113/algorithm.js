@@ -44,7 +44,7 @@ export const python = `def reported_posts(actions):
 const pyLines = python.split('\n')
 const L = text => lineOf(sqlLines, text)
 const P = text => lineOf(pyLines, text)
-const frameAt = (phase, sqlText, pyText, message, columns, rows) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, columns, rows: snap(rows) })
+const frameAt = (phase, sqlText, pyText, message, columns, rows, why) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, why, columns, rows: snap(rows) })
 
 export const phases = [
   { id: 'load', label: 'Load', description: 'Read the action rows.' },
@@ -81,22 +81,22 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const actions = input.actions
-  const frames = [frameAt('load', 'FROM Actions', 'def reported_posts', `Load ${actions.length} action rows.`, COLS, actions)]
+  const frames = [frameAt('load', 'FROM Actions', 'def reported_posts', `Load ${actions.length} action rows.`, COLS, actions, `We repeat one step per action row, then group the reports by reason. First the query reads all ${actions.length} rows from the action table. Nothing is removed yet.`)]
   const day = actions.filter(row => row.action === 'report' && row.action_date === '2019-07-04')
-  frames.push(frameAt('filter', 'WHERE action', 'day = actions', `${day.length} report rows fall on 2019-07-04.`, COLS, day))
+  frames.push(frameAt('filter', 'WHERE action', 'day = actions', `${day.length} report rows fall on 2019-07-04.`, COLS, day, `Only rows with action = 'report' and the target date pass the WHERE filter. ${day.length} of ${actions.length} rows pass, and the rest are dropped.`))
   const seen = new Set()
   const unique = []
   for (const row of day) {
     const key = `${row.post_id}|${row.extra}`
     if (!seen.has(key)) { seen.add(key); unique.push({ post_id: row.post_id, extra: row.extra }) }
   }
-  frames.push(frameAt('distinct', 'SELECT DISTINCT', 'unique = day', `Keep one row per post and reason; ${unique.length} remain.`, ['post_id', 'extra'], unique))
+  frames.push(frameAt('distinct', 'SELECT DISTINCT', 'unique = day', `Keep one row per post and reason; ${unique.length} remain.`, ['post_id', 'extra'], unique, `The loop stops here because every report row has been checked. A post reported twice for the same reason is counted once, so ${unique.length} distinct post and reason pairs remain.`))
   const byReason = new Map()
   for (const row of unique) byReason.set(row.extra, (byReason.get(row.extra) || 0) + 1)
   const grouped = [...byReason].map(([report_reason, report_count]) => ({ report_reason, report_count }))
-  frames.push(frameAt('group', 'GROUP BY extra', 'groupby("extra")', `Count the distinct posts for ${grouped.length} reasons.`, ['report_reason', 'report_count'], grouped))
+  frames.push(frameAt('group', 'GROUP BY extra', 'groupby("extra")', `Count the distinct posts for ${grouped.length} reasons.`, ['report_reason', 'report_count'], grouped, `Each pair of kept rows adds one to its reason's count. The loop stops here because all ${unique.length} pairs have been added to ${grouped.length} reason totals.`))
   const result = [...grouped].sort((a, b) => (a.report_reason < b.report_reason ? -1 : a.report_reason > b.report_reason ? 1 : 0))
-  frames.push(frameAt('order', 'ORDER BY report_reason', 'sort_values("report_reason")', 'Sort the reasons alphabetically.', ['report_reason', 'report_count'], result))
-  frames.push(frameAt('done', 'SELECT extra AS report_reason', 'return counts', 'Output report_reason and report_count.', ['report_reason', 'report_count'], result))
+  frames.push(frameAt('order', 'ORDER BY report_reason', 'sort_values("report_reason")', 'Sort the reasons alphabetically.', ['report_reason', 'report_count'], result, `ORDER BY compares the reason text. Reasons are placed in alphabetical order, so the output order does not depend on the row order of the table.`))
+  frames.push(frameAt('done', 'SELECT extra AS report_reason', 'return counts', 'Output report_reason and report_count.', ['report_reason', 'report_count'], result, `The query stops here because every step has finished. The ${result.length} reason rows are the output.`))
   return { input, result, frames }
 }

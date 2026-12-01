@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import TableView from './TableView'
 import { buildTrace, parseInput, code, sql, python, phases, inputLabel, complexity, examples } from './algorithm'
 import { meta } from './meta'
 
 const definition = {
+  intuition: 'We repeat one step per action row, then keep one row per post and reason and count what remains, until the query has output every reason.',
   question: "Count the posts reported on each day within a window.",
   approaches: [
     { name: "Join and group in SQL", intuition: "Keep report rows on the target days, remove duplicate posts, and group by day.", time: "O(n)", space: "O(n)" },
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function KnowledgeDerivedTableProblem() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <TableView run={run} step={step} />}
     renderReasoning={() => <>
       <p>{meta.description}</p>
