@@ -50,25 +50,30 @@ export function buildTrace({ nums, k }) {
   })
 
   snap({ phase: 'init', activeLine: 3, index: -1, value: null, need: null, found: 0,
+    why: 'We start with the empty prefix, sum 0, recorded once. This lets a subarray that begins at index 0 be counted when its prefix equals k.',
     message: `seen = {0: 1}: the empty prefix sum is recorded once. k = ${k}.` })
 
   nums.forEach((value, index) => {
     prefix += value
     snap({ phase: 'add', activeLine: 5, index, value, need: null, found: 0,
+      why: `We add nums[${index}] = ${value} to the running total. The prefix sum up to this position is now ${prefix}, which is the sum of every number so far.`,
       message: `Add nums[${index}] = ${value}: the prefix sum is now ${prefix}.` })
 
     const need = prefix - k
     const found = seen.get(need) ?? 0
     count += found
     snap({ phase: 'check', activeLine: 6, index, value, need, found,
+      why: `If an earlier prefix equals ${need}, the numbers between it and here sum to ${prefix} − ${need} = ${k}. We look up ${need} and find ${found} earlier occurrence(s), so ${found} subarray(s) end at index ${index}.`,
       message: `Need ${prefix} − ${k} = ${need}: seen ${found} time(s), so count becomes ${count}.` })
 
     seen.set(prefix, (seen.get(prefix) ?? 0) + 1)
     snap({ phase: 'store', activeLine: 7, index, value, need: null, found: 0,
+      why: `We record prefix ${prefix} so that later positions can use it as an earlier prefix. It has now been seen ${seen.get(prefix)} time(s).`,
       message: `Store prefix ${prefix}: now seen ${seen.get(prefix)} time(s).` })
   })
 
   snap({ phase: 'done', activeLine: 8, index: nums.length, value: null, need: null, found: 0, result: count,
+    why: `Every number has been added and counted. The loop has ended, and the total of ${count} is the number of subarrays whose sum is ${k}.`,
     message: `Done: ${count} subarray(s) sum to ${k}.` })
   return { input: { nums, k }, result: count, frames }
 }

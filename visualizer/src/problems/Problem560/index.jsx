@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/subarray-sum-equals-k.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ nums: example.nums, k: example.k }) })),
   complexity: 'Time is O(n) for n numbers, with one hash-map lookup and one update per number. Space is O(n) for the map of prefix sums.',
   question: 'Count the contiguous, non-empty subarrays whose sum equals k. The numbers can be negative, so a sliding window does not apply.',
+  intuition: 'We keep a running prefix sum, and repeat for each number, counting earlier prefixes that match, until the array ends.',
   approaches: [
     { name: 'Prefix sums with a hash map', intuition: 'If the prefix sum is P, every earlier prefix equal to P − k ends a subarray with sum k. Store prefix counts as you go.', time: 'O(n)', space: 'O(n)' },
   ],
 }
 
 function SubarraySumKVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SubarraySumKScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SubarraySumKScene run={run} step={step} />} />
 }
 
 export default withProblemStory(SubarraySumKVisualizer, storyGuide);
