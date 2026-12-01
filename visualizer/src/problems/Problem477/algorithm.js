@@ -30,18 +30,18 @@ export function buildTrace(nums) {
   let total = 0
   const push = fields => frames.push({ n, bit: null, column: null, ones: null, zeros: null, contribution: null, total, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `n = ${n}. The total starts at 0.` })
+  push({ phase: 'init', activeLine: 2, why: 'Two numbers differ at a bit only when one has a 1 there and the other has a 0. We count those pairs one bit column at a time, so the total is a sum over columns.', message: `n = ${n}. The total starts at 0.` })
   for (let bit = 0; bit < 32; bit++) {
-    push({ phase: 'scan', activeLine: 4, bit, message: `Bit ${bit}: read this column for all ${n} numbers.` })
+    push({ phase: 'scan', activeLine: 4, bit, why: `The loop repeats for each bit position. Bit ${bit} is the next column, and every number contributes one entry to it.`, message: `Bit ${bit}: read this column for all ${n} numbers.` })
     const column = nums.map(value => (value >>> bit) & 1)
     const ones = column.reduce((sum, value) => sum + value, 0)
     const zeros = n - ones
-    push({ phase: 'count', activeLine: 6, bit, column, ones, zeros, message: `Bit ${bit}: ${ones} ones and ${zeros} zeros.` })
+    push({ phase: 'count', activeLine: 6, bit, column, ones, zeros, why: `In bit ${bit}, ${ones} numbers have a 1 and ${zeros} have a 0. Any 1 paired with a 0 differs at this bit.`, message: `Bit ${bit}: ${ones} ones and ${zeros} zeros.` })
     const contribution = ones * zeros
     total += contribution
-    push({ phase: 'add', activeLine: 7, bit, column, ones, zeros, contribution, message: `${ones} × ${zeros} = ${contribution} differing pairs. Total is ${total}.` })
+    push({ phase: 'add', activeLine: 7, bit, column, ones, zeros, contribution, why: `Every 1 pairs with every 0, so this column adds ${ones} × ${zeros} = ${contribution} differing pairs to the running total.`, message: `${ones} × ${zeros} = ${contribution} differing pairs. Total is ${total}.` })
   }
-  push({ phase: 'done', activeLine: 8, bit: null, total, message: `Done. Total Hamming distance is ${total}.` })
+  push({ phase: 'done', activeLine: 8, bit: null, total, why: 'The loop stops here because all 32 bit columns have been counted, so no differing pair is missed. The total is the answer.', message: `Done. Total Hamming distance is ${total}.` })
   return { input: nums, result: total, frames }
 }
 
