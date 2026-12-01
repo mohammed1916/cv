@@ -44,22 +44,22 @@ export function buildTrace(nums) {
     ...fields,
   })
 
-  push({ phase: 'start', activeLine: 1, message: `Array ${JSON.stringify(nums)}.` })
+  push({ phase: 'start', activeLine: 1, why: `We find the smallest value, then repeat one step for each element: add its distance above that value to the total, until every element is counted. The array is ${JSON.stringify(nums)}.`, message: `Array ${JSON.stringify(nums)}.` })
 
   target = Math.min(...nums)
-  push({ phase: 'found_min', activeLine: 2, message: `Target = ${target}, the smallest value.` })
+  push({ phase: 'found_min', activeLine: 2, why: `The target is ${target}, the smallest value. The other elements can only come down to it, never below it, so every element is measured against ${target}.`, message: `Target = ${target}, the smallest value.` })
 
   for (let i = 0; i < nums.length; i++) {
     current = i
     const diff = nums[i] - target
-    push({ phase: 'calculating', activeLine: 5, message: `nums[${i}] = ${nums[i]}: ${nums[i]} − ${target} = ${diff} moves.` })
+    push({ phase: 'calculating', activeLine: 5, why: `nums[${i}] = ${nums[i]} sits ${diff} above the target ${target}, so it needs ${diff} relative move(s) to come down to the target.`, message: `nums[${i}] = ${nums[i]}: ${nums[i]} − ${target} = ${diff} moves.` })
     moves += diff
     diffs[i] = diff
-    push({ phase: 'updated', activeLine: 5, message: `Running total: ${moves}.` })
+    push({ phase: 'updated', activeLine: 5, why: `Add ${diff} to the running total, which is now ${moves}. Each element is added once, so the total is the sum of all the distances.`, message: `Running total: ${moves}.` })
   }
 
   current = null
-  push({ phase: 'done', activeLine: 6, message: `Total moves: ${moves}.` })
+  push({ phase: 'done', activeLine: 6, why: `The loop stops here because every index from 0 to ${nums.length - 1} has been added. The total of ${moves} is the minimum number of moves.`, message: `Total moves: ${moves}.` })
   return { input: nums, result: moves, frames }
 }
 
