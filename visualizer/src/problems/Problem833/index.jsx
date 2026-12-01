@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Object with s, indices, sources, targets (JSON)',
   url: 'https://leetcode.com/problems/find-and-replace-in-string/',
   complexity: 'O(k log k + k * L) time for k operations and string length L; O(L) space.',
+  intuition: 'We repeat the check-then-replace step for each operation, from the largest index down, until none are left, then return the string.',
   question: "Apply a list of replacements to a string, where each replacement happens only if its source text appears at the given index in the original string.",
   approaches: [
     { name: "Sort and rebuild", intuition: "Sort the replacements by index and rebuild the string, checking each source against the original.", time: "O(n + k log k)", space: "O(n)" },
@@ -27,7 +28,7 @@ const definition = {
   ],
 }
 export default function FindAndReplaceInString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const op = step.op && step.op.source ? step.op : null
     return <>
       <IndexedSequence label="Original string" length={run.input.s.length} valueAt={i => run.input.s[i]}
