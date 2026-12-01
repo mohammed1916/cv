@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function SoupServings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label="States evaluated (A units, B units, chance)" columns={['A units', 'B units', 'chance']}
       rows={step.rows.map(r => ({ 'A units': r.a, 'B units': r.b, chance: r.p }))} activeRow={-1} />
     <output aria-label="Step">{step.message}</output>
