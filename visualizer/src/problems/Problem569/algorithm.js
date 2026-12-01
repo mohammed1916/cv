@@ -51,32 +51,41 @@ export function buildTrace(rows) {
     bounds: { ...bounds },
     kept: kept.map(row => ({ ...row })),
   })
-  const push = fields => frames.push({ current: null, ...snapshot(), ...fields })
+  const push = fields => frames.push({ current: null, why: null, compare: null, ...snapshot(), ...fields })
 
-  push({ phase: 'init', activeLine: 5, message: `Employee has ${rows.length} rows.` })
+  push({ phase: 'init', activeLine: 5,
+    why: `We put each employee row into its company group, then keep only the median rows of each group, and repeat that check until every row has been tested. Here the table has ${rows.length} rows and no group exists yet.`,
+    message: `Employee has ${rows.length} rows.` })
 
   for (const row of rows) {
     groups[row.company] = groups[row.company] ?? []
     groups[row.company].push({ id: row.id, salary: row.salary, rn: null })
     push({ phase: 'partition', activeLine: 5, current: { id: row.id, company: row.company, rn: null, cnt: null, keep: null },
+      why: `PARTITION BY company puts row ${row.id} into the ${row.company} group. Its salary ${row.salary} is not compared yet, because the position comes later.`,
       message: `Row ${row.id} (${row.salary}) joins the ${row.company} group.` })
   }
 
   for (const company of Object.keys(groups)) {
     groups[company].sort(byRank)
     groups[company].forEach((member, index) => { member.rn = index + 1 })
-    push({ phase: 'rank', activeLine: 3, message: `${company}: ORDER BY salary, id gives rn 1 to ${groups[company].length}.` })
+    push({ phase: 'rank', activeLine: 3,
+      why: `Within ${company}, rows are ordered by salary and then id, so the lowest salary gets rn 1. The group has ${groups[company].length} rows, so the largest rn is ${groups[company].length}.`,
+      message: `${company}: ORDER BY salary, id gives rn 1 to ${groups[company].length}.` })
   }
 
   for (const company of Object.keys(groups)) {
     counts[company] = groups[company].length
-    push({ phase: 'count', activeLine: 4, message: `${company}: cnt = ${counts[company]}.` })
+    push({ phase: 'count', activeLine: 4,
+      why: `COUNT(*) over the ${company} group gives cnt = ${counts[company]}. The median positions depend on this size.`,
+      message: `${company}: cnt = ${counts[company]}.` })
   }
 
   for (const company of Object.keys(groups)) {
     const cnt = counts[company]
     bounds[company] = { lo: cnt / 2, hi: cnt / 2 + 1 }
-    push({ phase: 'bounds', activeLine: 9, message: `${company}: keep rn from ${cnt / 2} to ${cnt / 2 + 1} (decimal division).` })
+    push({ phase: 'bounds', activeLine: 9,
+      why: `With cnt = ${cnt}, the median positions are cnt / 2 = ${cnt / 2} and cnt / 2 + 1 = ${cnt / 2 + 1}. Decimal division keeps the half position, so an even group keeps two rows.`,
+      message: `${company}: keep rn from ${cnt / 2} to ${cnt / 2 + 1} (decimal division).` })
   }
 
   for (const company of Object.keys(groups)) {
@@ -84,18 +93,27 @@ export function buildTrace(rows) {
       const cnt = counts[company]
       const keep = member.rn >= cnt / 2 && member.rn <= cnt / 2 + 1
       const current = { id: member.id, company, rn: member.rn, cnt, keep }
-      push({ phase: 'test_row', activeLine: 9, current, message: `${company} row ${member.id}: rn ${member.rn} ${keep ? 'is' : 'is not'} in [${cnt / 2}, ${cnt / 2 + 1}].` })
+      const compare = { left: { label: 'Row position rn', value: member.rn }, right: { label: 'Lower median position', value: cnt / 2 }, op: member.rn >= cnt / 2 ? '>=' : '<', verdict: member.rn >= cnt / 2 ? 'Not below the lower median, so the upper bound is checked next.' : 'Below the lower median, so the row is dropped.' }
+      push({ phase: 'test_row', activeLine: 9, current, compare,
+        why: `Row ${member.id} has rn ${member.rn} in ${company}. The WHERE clause needs rn >= ${cnt / 2} and rn <= ${cnt / 2 + 1}, so both sides must hold.`,
+        message: `${company} row ${member.id}: rn ${member.rn} ${keep ? 'is' : 'is not'} in [${cnt / 2}, ${cnt / 2 + 1}].` })
       if (keep) {
         kept = [...kept, { id: member.id, company, salary: member.salary }]
-        push({ phase: 'keep', activeLine: 7, current, message: `Keep row ${member.id}.` })
+        push({ phase: 'keep', activeLine: 7, current, compare: null,
+          why: `Both bounds hold for row ${member.id}, so the WHERE clause keeps it in the output.`,
+          message: `Keep row ${member.id}.` })
       } else {
-        push({ phase: 'drop', activeLine: 9, current, message: `Drop row ${member.id}.` })
+        push({ phase: 'drop', activeLine: 9, current, compare: null,
+          why: `Row ${member.id} fails a bound at rn ${member.rn}, so the WHERE clause removes it.`,
+          message: `Drop row ${member.id}.` })
       }
     }
   }
 
   const result = [...kept].sort((a, b) => (a.company < b.company ? -1 : a.company > b.company ? 1 : 0) || (a.salary - b.salary) || (a.id - b.id))
-  push({ phase: 'done', activeLine: 10, current: null, kept: result, message: `Done: ${result.length} median row(s).` })
+  push({ phase: 'done', activeLine: 10, current: null, kept: result,
+    why: `The loop stops here because every row in every company has been tested. ORDER BY company, salary now sorts the ${result.length} kept row(s).`,
+    message: `Done: ${result.length} median row(s).` })
   return { input: rows, result, frames }
 }
 
