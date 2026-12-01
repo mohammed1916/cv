@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/reshape-matrix.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '566',
+  intuition: "We fill the new grid cell by cell from the flat list, and we repeat until every target cell is set.",
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Object with mat, r and c (JSON)',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function ReshapeMatrixVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ReshapeMatrixScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ReshapeMatrixScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ReshapeMatrixVisualizer, storyGuide);

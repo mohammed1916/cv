@@ -53,38 +53,43 @@ export function buildTrace({ mat, r, c }) {
     flat: [...flat], result: snapshotResult(), cell: null, source: null, flatIndex: null, ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Original ${m}x${n}, target ${r}x${c}.` })
+  const countCompare = (left, right) => ({
+    left: { label: `${m} × ${n} cells`, value: left }, right: { label: `${r} × ${c} cells`, value: right },
+    op: left === right ? '=' : '≠', verdict: left === right ? 'The counts match, so a reshape is possible.' : 'The counts differ, so a reshape is impossible.',
+  })
+  push({ phase: 'init', activeLine: 2, why: `We read the original size ${m} × ${n} and the target size ${r} × ${c}. Only the number of cells matters for the check.`, compare: null, message: `Original ${m}x${n}, target ${r}x${c}.` })
 
   if (m * n !== r * c) {
-    push({ phase: 'check', activeLine: 3, message: `${m} * ${n} = ${m * n} ≠ ${r} * ${c} = ${r * c}.` })
-    push({ phase: 'reject', activeLine: 3, message: 'Cell counts differ: return the original matrix.' })
+    push({ phase: 'check', activeLine: 3, why: `A reshape keeps every cell, so the cell counts must match. Here ${m} × ${n} = ${m * n} does not equal ${r} × ${c} = ${r * c}.`, compare: countCompare(m * n, r * c), message: `${m} * ${n} = ${m * n} ≠ ${r} * ${c} = ${r * c}.` })
+    push({ phase: 'reject', activeLine: 3, why: `The loop never starts and the function stops here, because the counts differ. It returns the original ${m} × ${n} matrix unchanged.`, compare: null, message: 'Cell counts differ: return the original matrix.' })
     const original = mat.map(row => [...row])
     result = original
-    push({ phase: 'done', activeLine: 3, message: 'Done: the original matrix is returned.' })
+    push({ phase: 'done', activeLine: 3, why: `The function stops here with the original matrix. No cells were moved.`, compare: null, message: 'Done: the original matrix is returned.' })
     return { input: { mat, r, c }, result: original, frames }
   }
 
-  push({ phase: 'check', activeLine: 3, message: `${m} * ${n} = ${m * n} = ${r} * ${c}: reshape is possible.` })
-  push({ phase: 'flatten', activeLine: 4, message: 'Start an empty flat list.' })
+  push({ phase: 'check', activeLine: 3, why: `The counts match: ${m} × ${n} = ${m * n} and ${r} × ${c} = ${r * c}. Every cell has one place in the new shape, so the reshape can proceed.`, compare: countCompare(m * n, r * c), message: `${m} * ${n} = ${m * n} = ${r} * ${c}: reshape is possible.` })
+  push({ phase: 'flatten', activeLine: 4, why: 'We first list every cell in row-major order, so the values keep their order when we refill the new shape.', compare: null, message: 'Start an empty flat list.' })
   for (let row = 0; row < m; row++) {
     for (let col = 0; col < n; col++) {
       const value = mat[row][col]
-      push({ phase: 'read', activeLine: 6, source: [row, col], message: `Next value is mat[${row}][${col}] = ${value}.` })
+      push({ phase: 'read', activeLine: 6, source: [row, col], why: `We read the next cell in row-major order: mat[${row}][${col}] is ${value}.`, compare: null, message: `Next value is mat[${row}][${col}] = ${value}.` })
       flat = [...flat, value]
-      push({ phase: 'read', activeLine: 7, source: [row, col], message: `Append ${value}: flat has ${flat.length} values.` })
+      push({ phase: 'read', activeLine: 7, source: [row, col], why: `Appending ${value} keeps its place in the sequence, so the flat list now has ${flat.length} value${flat.length === 1 ? '' : 's'}.`, compare: null, message: `Append ${value}: flat has ${flat.length} values.` })
     }
   }
   result = Array.from({ length: r }, () => Array(c).fill(null))
-  push({ phase: 'alloc', activeLine: 8, message: `Allocate an empty ${r}x${c} result.` })
+  push({ phase: 'alloc', activeLine: 8, why: `We create an empty ${r} × ${c} grid to receive the flat values, one row at a time.`, compare: null, message: `Allocate an empty ${r}x${c} result.` })
   for (let i = 0; i < r; i++) {
     for (let j = 0; j < c; j++) {
       const k = i * c + j
       result[i][j] = flat[k]
       push({ phase: 'fill', activeLine: 11, cell: [i, j], flatIndex: k,
+        why: `Cell [${i}][${j}] of the new grid takes flat index ${i} × ${c} + ${j} = ${k}, which holds ${flat[k]}.`, compare: null,
         message: `result[${i}][${j}] = flat[${i} * ${c} + ${j}] = flat[${k}] = ${flat[k]}.` })
     }
   }
-  push({ phase: 'done', activeLine: 12, message: 'Done: the reshaped matrix is complete.' })
+  push({ phase: 'done', activeLine: 12, why: `The loop stops here because every cell of the ${r} × ${c} grid is filled. The reshaped matrix is complete.`, compare: null, message: 'Done: the reshaped matrix is complete.' })
   return { input: { mat, r, c }, result: snapshotResult(), frames }
 }
 
