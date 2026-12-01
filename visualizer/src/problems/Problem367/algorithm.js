@@ -26,40 +26,42 @@ export function buildTrace(num) {
   const frames = []
   const push = fields => frames.push({ num, left: null, right: null, mid: null, square: null, result: null, ...fields })
 
-  push({ phase: 'init', activeLine: 1, message: `Check whether ${num} is a perfect square.` })
+  push({ phase: 'init', activeLine: 1, why: `We do this step and repeat it, halving the range of possible roots, until the range is empty or the midpoint squares to ${num}. Here we first check whether ${num} is 1.`, compare: { left: { label: 'num', value: num }, right: { label: 'Edge value', value: 1 }, op: num === 1 ? '=' : '≠', verdict: num === 1 ? 'It matches the edge case, so the answer is immediate.' : 'It does not match, so the search is needed.' }, message: `Check whether ${num} is a perfect square.` })
 
   if (num === 1) {
-    push({ phase: 'edge-case', activeLine: 2, message: '1 = 1 × 1, so 1 is a perfect square.' })
-    push({ phase: 'found', activeLine: 2, result: true, message: 'Return true.' })
+    push({ phase: 'edge-case', activeLine: 2, why: '1 is 1 × 1, so the only root is 1 and no search is needed.', message: '1 = 1 × 1, so 1 is a perfect square.' })
+    push({ phase: 'found', activeLine: 2, result: true, why: 'The edge case has already answered the question, so we return true without entering the loop.', message: 'Return true.' })
     return { input: num, result: true, frames }
   }
 
   let left = 1
   let right = num
-  push({ phase: 'setup', activeLine: 3, left, right, message: `Set left = 1 and right = ${num}.` })
+  push({ phase: 'setup', activeLine: 3, left, right, why: `Any root of ${num} must lie between 1 and ${num}, so the search starts with that whole range.`, message: `Set left = 1 and right = ${num}.` })
 
   while (left <= right) {
     const mid = Math.floor((left + right) / 2)
-    push({ phase: 'compute-mid', activeLine: 5, left, right, mid, message: `mid = floor((${left} + ${right}) / 2) = ${mid}.` })
+    push({ phase: 'compute-mid', activeLine: 5, left, right, mid, why: `The midpoint of [${left}, ${right}] is the next guess. Squaring it tells us whether the root is above or below it.`, message: `mid = floor((${left} + ${right}) / 2) = ${mid}.` })
 
     const square = mid * mid
-    push({ phase: 'compute-square', activeLine: 6, left, right, mid, square, message: `${mid} × ${mid} = ${square}, compared with ${num}.` })
+    push({ phase: 'compute-square', activeLine: 6, left, right, mid, square, why: `Squaring ${mid} gives a value we can compare with ${num}, which decides which half can still hold the root.`,
+      compare: { left: { label: 'mid²', value: square }, right: { label: 'num', value: num }, op: square === num ? '=' : square < num ? '<' : '>', verdict: square === num ? 'Equal, so the root is found.' : square < num ? 'Too small, so the root is in the upper half.' : 'Too large, so the root is in the lower half.' },
+      message: `${mid} × ${mid} = ${square}, compared with ${num}.` })
 
     if (square === num) {
-      push({ phase: 'found', activeLine: 7, left, right, mid, square, result: true, message: `${mid}² = ${num}, so return true.` })
+      push({ phase: 'found', activeLine: 7, left, right, mid, square, result: true, why: `The loop stops here because ${mid}² equals ${num}, so ${mid} is an exact root.`, message: `${mid}² = ${num}, so return true.` })
       return { input: num, result: true, frames }
     }
 
     if (square < num) {
-      push({ phase: 'search-right', activeLine: 8, left, right, mid, square, message: `${square} < ${num}: the root is larger, so left becomes ${mid + 1}.` })
+      push({ phase: 'search-right', activeLine: 8, left, right, mid, square, why: `${square} is below ${num}, so every root up to ${mid} is too small. The range moves up and keeps ${mid + 1} as its new lower end.`, message: `${square} < ${num}: the root is larger, so left becomes ${mid + 1}.` })
       left = mid + 1
     } else {
-      push({ phase: 'search-left', activeLine: 9, left, right, mid, square, message: `${square} > ${num}: the root is smaller, so right becomes ${mid - 1}.` })
+      push({ phase: 'search-left', activeLine: 9, left, right, mid, square, why: `${square} is above ${num}, so every root from ${mid} upward is too large. The range moves down to end at ${mid - 1}.`, message: `${square} > ${num}: the root is smaller, so right becomes ${mid - 1}.` })
       right = mid - 1
     }
   }
 
-  push({ phase: 'done', activeLine: 10, left, right, result: false, message: `The range [${left}, ${right}] is empty, so ${num} is not a perfect square. Return false.` })
+  push({ phase: 'done', activeLine: 10, left, right, result: false, why: `The loop stops here because the range is empty: left ${left} is past right ${right}, so no whole number squares to ${num}.`, message: `The range [${left}, ${right}] is empty, so ${num} is not a perfect square. Return false.` })
   return { input: num, result: false, frames }
 }
 
