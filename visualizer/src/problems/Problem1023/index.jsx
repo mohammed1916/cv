@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 
 const definition = {
   question: "For each query string, decide whether it matches a pattern once lowercase letters are allowed to be inserted anywhere.",
+  intuition: "We match each query against the pattern letter by letter, and repeat until the query runs out or fails.",
   approaches: [
     { name: "Two-pointer match", intuition: "Walk the query and pattern together; a lowercase letter in the query is skipped unless it matches, and capitals must match exactly.", time: "O(Q * L)", space: "O(1)" },
   ],
@@ -17,7 +18,7 @@ const cell = { border: '1px solid var(--border)', padding: '4px 8px', fontFamily
 
 // Alignment of the current query: a matched pattern letter, a skipped lowercase letter, or a failing capital.
 export default function PatternMatchVisual() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ step }) => {
       const pattern = step.snapshot.pattern
       const query = step.snapshot.query
