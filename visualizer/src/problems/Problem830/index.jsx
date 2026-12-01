@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 's (JSON string of lowercase letters)',
   url: 'https://leetcode.com/problems/positions-of-large-groups/',
   complexity: 'O(n) time and O(1) extra space besides the output.',
+  intuition: 'We move along the string and repeat the run check until the scan reaches the end, then return every run of three or more.',
   question: "Find the intervals of runs of identical letters that are at least three characters long.",
   approaches: [
     { name: "Single scan of runs", intuition: "Track where the current run starts and emit an interval whenever a run of length three or more ends.", time: "O(n)", space: "O(1) besides output" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function LargeGroups() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="s (current run and large groups marked)" length={run.input.length} active={step.i < run.input.length ? step.i : -1}
       valueAt={i => run.input[i]}
       roleAt={i => (i === step.start && step.phase !== 'done' ? 'l' : i === step.i - 1 && step.phase !== 'done' ? 'r' : step.runs.some(([a, b]) => i >= a && i <= b) ? 'group' : '')} />

@@ -38,16 +38,16 @@ export const python = PY_LINES.join('\n')
 export function buildTrace(s) {
   const result = []
   let start = 0
-  const frames = [{ phase: 'start', i: 0, start: 0, runs: [], activeLine: L('let start = 0'), pythonLine: P('start = 0'), message: `Start a run at position 0 ('${s[0]}').` }]
+  const frames = [{ phase: 'start', i: 0, start: 0, runs: [], activeLine: L('let start = 0'), pythonLine: P('start = 0'), why: 'The scan needs a starting point for the first run, so the first letter opens it at position 0.', message: `Start a run at position 0 ('${s[0]}').` }]
   for (let i = 1; i <= s.length; i++) {
     if (i === s.length || s[i] !== s[start]) {
       const length = i - start
       if (length >= 3) result.push([start, i - 1])
-      frames.push({ phase: length >= 3 ? 'group' : 'short', i, start, end: i - 1, runs: result.map(r => [...r]), activeLine: L(length >= 3 ? 'groups of three' : 'if (i === s.length'), pythonLine: P(length >= 3 ? 'result.append' : 'if i == len'),
+      frames.push({ phase: length >= 3 ? 'group' : 'short', i, start, end: i - 1, runs: result.map(r => [...r]), why: `The letter at ${i} ${i === s.length ? 'is past the end' : `is '${s[i]}', not '${s[start]}'`}, so the run from ${start} to ${i - 1} is finished and its length ${length} is now known.`, compare: { left: { label: 'run length', value: length }, right: { label: 'group threshold', value: 3 }, op: '>=', verdict: length >= 3 ? 'Large group: record it' : 'Too short: ignore it' }, activeLine: L(length >= 3 ? 'groups of three' : 'if (i === s.length'), pythonLine: P(length >= 3 ? 'result.append' : 'if i == len'),
         message: length >= 3 ? `The run "${s.slice(start, i)}" from ${start} to ${i - 1} has ${length} letters: a large group.` : `The run "${s.slice(start, i)}" has only ${length} letter${length === 1 ? '' : 's'}.` })
       start = i
     }
   }
-  frames.push({ phase: 'done', i: s.length, start, runs: result.map(r => [...r]), result, activeLine: L('return result'), pythonLine: P('return result'), message: `${result.length} large group${result.length === 1 ? '' : 's'} found.` })
+  frames.push({ phase: 'done', i: s.length, start, runs: result.map(r => [...r]), result, why: 'The loop stops here because i has reached s.length, so every run has been closed and the collected groups are complete.', activeLine: L('return result'), pythonLine: P('return result'), message: `${result.length} large group${result.length === 1 ? '' : 's'} found.` })
   return { input: s, result, frames }
 }
