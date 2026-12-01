@@ -55,19 +55,19 @@ export function parseInput(text) {
 export function buildTrace({ expression, evalvars, evalints }) {
   const env = new Map(evalvars.map((v, i) => [v, evalints[i]]))
   const tokens = tokenize(expression)
-  const frames = [{ phase: 'start', activeLine: L('const tokens = expression.match'), pythonLine: 5, pos: 0, depth: 0, poly: '', message: `Tokenize "${expression}" into ${tokens.length} tokens. Known variables: ${evalvars.length ? evalvars.map((v, i) => `${v}=${evalints[i]}`).join(', ') : 'none'}.` }]
+  const frames = [{ phase: 'start', activeLine: L('const tokens = expression.match'), pythonLine: 5, pos: 0, depth: 0, poly: '', why: 'We tokenize, then repeat: read an atom, multiply while * follows, add or subtract while + or - follows, and stop when no tokens remain. Known variables become numbers as they are read. Nothing is read yet, so pos is 0.', message: `Tokenize "${expression}" into ${tokens.length} tokens. Known variables: ${evalvars.length ? evalvars.map((v, i) => `${v}=${evalints[i]}`).join(', ') : 'none'}.` }]
   let pos = 0
   let depth = 0
-  const push = (phase, activeLine, message, poly, pythonLine) => frames.push({ phase, activeLine, pythonLine, pos, depth, poly: poly ? show(poly) : '', message })
+  const push = (phase, activeLine, message, poly, pythonLine, why) => frames.push({ phase, activeLine, pythonLine, pos, depth, poly: poly ? show(poly) : '', why, message })
   function atom() {
     const t = tokens[pos++]
     if (t === '(') {
       depth++
-      push('atom', L("if (t === '(')"), 'Open parenthesis: parse the inner expression as its own polynomial.', undefined, 41)
+      push('atom', L("if (t === '(')"), 'Open parenthesis: parse the inner expression as its own polynomial.', undefined, 41, 'The next token is "(", so this group is a sub-expression. Its polynomial is built first, and only then does the outer level use it.')
       const p = expr()
       pos++
       depth--
-      push('atom', L('skip the closing parenthesis'), `Close parenthesis: inner polynomial is ${show(p)}.`, p, 42)
+      push('atom', L('skip the closing parenthesis'), `Close parenthesis: inner polynomial is ${show(p)}.`, p, 42, `The inner loop stopped at ")", so the group is complete. Depth steps back to ${depth} and the group\'s polynomial is used as a single atom.`)
       return p
     }
     let p
@@ -77,7 +77,7 @@ export function buildTrace({ expression, evalvars, evalints }) {
     if (/^\d+$/.test(t)) { const v = Number(t); p = new Map(v ? [['', v]] : []); note = `Number ${t} is a constant term.` }
     else if (env.has(t)) { const v = env.get(t); p = new Map(v ? [['', v]] : []); line = L('if (env.has(t))'); pyLine = 46; note = `Variable ${t} is known (${v}), so it becomes the constant ${v}.` }
     else { p = new Map([[t, 1]]); line = L('return new Map([[t, 1]])'); pyLine = 48; note = `Variable ${t} is unknown, so it stays symbolic as 1*${t}.` }
-    push('atom', line, note, p, pyLine)
+    push('atom', line, note, p, pyLine, `The next token is "${t}", an operand, so it becomes a polynomial right away. ${note}`)
     return p
   }
   function term() {
@@ -87,7 +87,7 @@ export function buildTrace({ expression, evalvars, evalints }) {
       const q = atom()
       const before = show(p)
       p = mul(p, q)
-      push('combine', L("while (pos < tokens.length && tokens[pos] === '*')"), `Multiply (${before}) by (${show(q)}): every term pairs with every term, variable lists are sorted, like terms add. Result: ${show(p)}.`, p, 35)
+      push('combine', L("while (pos < tokens.length && tokens[pos] === '*')"), `Multiply (${before}) by (${show(q)}): every term pairs with every term, variable lists are sorted, like terms add. Result: ${show(p)}.`, p, 35, `The * operator binds tighter than + and -, so (${before}) and (${show(q)}) are multiplied before any addition at this level. Every pair of terms multiplies, and like terms merge.`)
     }
     return p
   }
@@ -98,13 +98,13 @@ export function buildTrace({ expression, evalvars, evalints }) {
       const q = term()
       const before = show(p)
       p = add(p, q, op === '+' ? 1 : -1)
-      push('combine', L('const op = tokens[pos++]'), `${op === '+' ? 'Add' : 'Subtract'} (${show(q)}) ${op === '+' ? 'to' : 'from'} (${before}); like terms combine and zero terms vanish. Result: ${show(p)}.`, p, 27)
+      push('combine', L('const op = tokens[pos++]'), `${op === '+' ? 'Add' : 'Subtract'} (${show(q)}) ${op === '+' ? 'to' : 'from'} (${before}); like terms combine and zero terms vanish. Result: ${show(p)}.`, p, 27, `The sum loop repeats while + or - follows. The left side (${before}) is complete at this level, so it ${op === '+' ? 'gains' : 'loses'} the terms of (${show(q)}), and zero coefficients are dropped.`)
     }
     return p
   }
   const poly = expr()
   const result = formatPoly(poly)
-  frames.push({ phase: 'done', activeLine: L('return formatPoly(expr())'), pythonLine: 51, pos: tokens.length, depth: 0, poly: show(poly), message: `Sort terms by degree (descending) then lexicographically: ${JSON.stringify(result)}.` })
+  frames.push({ phase: 'done', activeLine: L('return formatPoly(expr())'), pythonLine: 51, pos: tokens.length, depth: 0, poly: show(poly), why: 'The loop stops here because pos has reached the end of the token list, so the outer expression is complete. Terms are sorted by degree, highest first, then by variable names.', message: `Sort terms by degree (descending) then lexicographically: ${JSON.stringify(result)}.` })
   return { input: { expression, evalvars, evalints, tokens }, result, frames }
 }
 export const code = `function basicCalculatorIV(expression, evalvars, evalints) {

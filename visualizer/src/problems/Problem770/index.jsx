@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/basic-calculator-iv/',
   complexity: 'Polynomial multiplication dominates: roughly O(t1 * t2) per product for polynomials with t1 and t2 terms.',
   question: "Evaluate an expression with variables into a simplified polynomial in the remaining variables.",
+  intuition: 'We parse left to right and repeat: multiply terms, then add or subtract them, until the expression ends.',
   approaches: [
     { name: "Sparse polynomial arithmetic", intuition: "Parse into sparse polynomials, substitute known variables and combine like terms.", time: "O(n^2)", space: "O(n)" },
   ],
@@ -25,7 +26,7 @@ const definition = {
   ],
 }
 export default function BasicCalculatorIV() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Tokens" length={run.input.tokens.length} active={step.phase === 'start' ? -1 : Math.min(step.pos - 1, run.input.tokens.length - 1)} valueAt={i => run.input.tokens[i]} roleAt={i => (i < step.pos ? 'consumed' : '')} />
     <output aria-label="Current polynomial">Current polynomial (depth {step.depth}): {step.poly || '-'}</output>
     {step.phase === 'done' && <output aria-label="Answer">Answer: {JSON.stringify(run.result)}</output>}
