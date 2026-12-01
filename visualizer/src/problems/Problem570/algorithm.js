@@ -48,25 +48,34 @@ export function buildTrace(rows) {
   const order = []
   let output = []
   const push = fields => frames.push({
-    rowIndex: null, rowId: null, rowName: null, managerId: null, joined: null,
+    rowIndex: null, rowId: null, rowName: null, managerId: null, joined: null, why: null, compare: null,
     groups: order.map(id => ({ ...groups.get(id) })), output: [...output], ...fields,
   })
   const frames = []
 
-  push({ phase: 'init', activeLine: 2, message: `Index ${rows.length} employee row(s) by id.` })
+  push({ phase: 'init', activeLine: 2,
+    why: `We join each report to its manager, count the reports per manager, and keep the managers with at least ${THRESHOLD}. First, the ${rows.length} rows are indexed by id so a managerId can find its manager.`,
+    message: `Index ${rows.length} employee row(s) by id.` })
 
   rows.forEach((row, index) => {
     push({ phase: 'scan', rowIndex: index, rowId: row.id, rowName: row.name, managerId: row.managerId, activeLine: 4,
+      why: `Row ${index + 1} is ${row.name} (id ${row.id}). Its managerId is ${row.managerId === null ? 'NULL' : row.managerId}, which the JOIN will try to match.`,
       message: `Read row ${index + 1}: ${row.name} (id ${row.id}).` })
     const manager = row.managerId === null ? undefined : byId.get(row.managerId)
     if (!manager) {
       push({ phase: 'join', rowIndex: index, rowId: row.id, rowName: row.name, managerId: row.managerId, joined: false, activeLine: 5,
+        why: row.managerId === null
+          ? `${row.name} has a NULL managerId, and NULL matches no id, so this row is skipped. The loop moves on to the next row.`
+          : `No employee has id ${row.managerId}, so the JOIN finds no manager. This row is skipped and the loop moves on.`,
+        compare: { left: { label: 'managerId', value: row.managerId === null ? 'NULL' : row.managerId }, right: { label: 'Matching employee id', value: 'none' }, op: '≠', verdict: 'No match, so the JOIN drops this row.' },
         message: row.managerId === null
           ? `${row.name} has no manager (NULL), so the JOIN drops this row.`
           : `${row.name} points to manager id ${row.managerId}, which matches no employee, so the JOIN drops this row.` })
       return
     }
     push({ phase: 'join', rowIndex: index, rowId: row.id, rowName: row.name, managerId: manager.id, joined: true, activeLine: 5,
+      why: `The managerId ${row.managerId} matches the employee id ${manager.id}, so ${manager.name} is this row's manager and the row survives the JOIN.`,
+      compare: { left: { label: 'managerId', value: row.managerId }, right: { label: 'Employee id', value: manager.id }, op: '=', verdict: 'They match, so the row joins.' },
       message: `${row.name} joins manager ${manager.name} (id ${manager.id}).` })
     if (!groups.has(manager.id)) {
       groups.set(manager.id, { managerId: manager.id, name: manager.name, count: 0 })
@@ -74,6 +83,7 @@ export function buildTrace(rows) {
     }
     groups.get(manager.id).count += 1
     push({ phase: 'group', rowIndex: index, rowId: row.id, rowName: row.name, managerId: manager.id, joined: true, activeLine: 6,
+      why: `GROUP BY the manager puts ${row.name} under ${manager.name}. That group now has ${groups.get(manager.id).count} direct report(s).`,
       message: `Group ${manager.name}: ${groups.get(manager.id).count} direct report(s) so far.` })
   })
 
@@ -81,6 +91,8 @@ export function buildTrace(rows) {
     const group = groups.get(id)
     const passed = group.count >= THRESHOLD
     push({ phase: passed ? 'having_pass' : 'having_fail', managerId: id, activeLine: 7,
+      why: `HAVING checks ${group.name}'s count of ${group.count} against ${THRESHOLD}. ${passed ? 'It reaches the threshold, so the name is kept.' : 'It falls short, so the group is dropped.'}`,
+      compare: { left: { label: `${group.name}'s reports`, value: group.count }, right: { label: 'Threshold', value: THRESHOLD }, op: passed ? '>=' : '<', verdict: passed ? 'Reaches five, so keep the name.' : 'Fewer than five, so drop the group.' },
       message: passed
         ? `${group.name} has ${group.count} direct reports, which reaches ${THRESHOLD}. Keep the name.`
         : `${group.name} has ${group.count} direct report(s), fewer than ${THRESHOLD}. Drop the group.` })
@@ -89,6 +101,7 @@ export function buildTrace(rows) {
 
   const result = output
   push({ phase: 'done', activeLine: 8,
+    why: `The loop stops here because every manager group has been checked against HAVING. The output is the names that passed: ${result.length ? result.join(', ') : 'none'}.`,
     message: result.length ? `Result: ${result.join(', ')}.` : `Result: no manager has ${THRESHOLD} or more direct reports.` })
   frames.at(-1).output = result
   return { input: rows, result, frames }

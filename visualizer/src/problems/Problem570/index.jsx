@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
@@ -29,7 +29,7 @@ const definition = {
 }
 
 function ManagersVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ManagerReportsScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ManagerReportsScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ManagersVisualizer, storyGuide);
