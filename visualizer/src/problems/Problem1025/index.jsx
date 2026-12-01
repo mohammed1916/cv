@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 
 const definition = {
   question: "Two players alternately remove a proper divisor of a number from it; decide whether the first player wins.",
+  intuition: "We decide each pile size in turn and repeat until the target pile is decided. A pile is winning when some legal move leaves the opponent a losing pile.",
   approaches: [
     { name: "Dynamic programming over values", intuition: "A number is winning when some proper divisor leaves a losing number for the opponent; fill the table from small values upward.", time: "O(n^1.5)", space: "O(n)" },
     { name: "Parity rule", intuition: "Even numbers win for the first player, because an odd number is always left behind by a legal move from an even one.", time: "O(1)", space: "O(1)" },
@@ -20,7 +21,7 @@ export default function StateTableVisual() {
       border: '1px solid currentColor', borderRadius: 4 }}>
     {index}:{value ? 'W' : 'L'}
   </span>
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ step }) => <section aria-label="State table">
       <p>Pile size being decided: <strong>{step.snapshot.i}</strong>{step.snapshot.x ? <> · trying divisor <strong>{step.snapshot.x}</strong></> : null}</p>
       <div>{step.snapshot.wins.slice(1, (step.snapshot.n ?? step.snapshot.wins.length - 1) + 1).map((value, index) => cell(value, index + 1))}</div>

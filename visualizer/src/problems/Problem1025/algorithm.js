@@ -29,11 +29,13 @@ function lineOf(lines, key) {
   if (index < 0) throw new Error(`Missing line: ${key}`)
   return index + 1
 }
-const frame = (phase, pseudoKey, pyKey, message, snapshot) => ({
+const frame = (phase, pseudoKey, pyKey, message, snapshot, why, compare = null) => ({
   phase,
   activeLine: lineOf(PSEUDO, pseudoKey),
   pythonLine: lineOf(PY_LINES, pyKey),
   message,
+  why,
+  compare,
   snapshot,
 })
 
@@ -67,24 +69,36 @@ export function parseInput(text) {
 export function buildTrace({ n }) {
   const frames = []
   const wins = Array(n + 1).fill(false)
-  frames.push(frame('start', 'const wins = Array(n + 1)', 'wins = [False]', `Prepare states 0 through ${n}, all losing until shown otherwise.`, { n, i: 0, wins: [...wins] }))
+  frames.push(frame('start', 'const wins = Array(n + 1)', 'wins = [False]', `Prepare states 0 through ${n}, all losing until shown otherwise.`, { n, i: 0, wins: [...wins] },
+    `We decide each pile size from 1 to ${n} in turn and repeat until pile ${n} is decided. Every state starts as losing, and a state turns winning only when a legal move reaches a losing state. The table starts with pile 0 and every pile up to ${n} still marked losing.`))
   for (let i = 1; i <= n; i++) {
-    frames.push(frame('inspect', 'for (let i = 1; i <= n; i++)', 'for i in range', `Decide pile size ${i}.`, { n, i, x: null, wins: [...wins] }))
+    frames.push(frame('inspect', 'for (let i = 1; i <= n; i++)', 'for i in range', `Decide pile size ${i}.`, { n, i, x: null, wins: [...wins] },
+      `Pile ${i} is the next state to decide. Every smaller pile is already in the table, so the only question is which divisors of ${i} lead to a losing smaller pile.`))
     let found = false
     for (let x = 1; x < i && !found; x++) {
       const divides = i % x === 0
+      const remainder = i % x
       frames.push(frame('inspect', 'if (i % x === 0', 'if i % x == 0', divides
         ? `Taking ${x} leaves ${i - x}.`
-        : `${x} does not divide ${i}, so it is not a legal move.`, { n, i, x, wins: [...wins] }))
+        : `${x} does not divide ${i}, so it is not a legal move.`, { n, i, x, wins: [...wins] },
+        divides
+          ? `${x} divides ${i} with no remainder, so taking ${x} is legal and leaves pile ${i - x}. ${wins[i - x] ? `Pile ${i - x} is winning for the player to move, so this move hands the opponent a win and does not help.` : `Pile ${i - x} is losing, so this move may decide pile ${i}.`}`
+          : `${i} divided by ${x} leaves remainder ${remainder}, so ${x} is not a legal move and is skipped.`,
+        { left: { label: `${i} mod ${x}`, value: remainder }, right: { label: 'Zero', value: 0 }, op: divides ? '===' : '!==', verdict: divides ? 'Legal divisor, so check the pile it leaves.' : 'Not a divisor, so skip it.' }))
       if (divides && !wins[i - x]) {
         found = true
-        frames.push(frame('update', 'found = true', 'found = True', `${i - x} is losing for the opponent, so ${i} is winning.`, { n, i, x, wins: [...wins] }))
+        frames.push(frame('update', 'found = true', 'found = True', `${i - x} is losing for the opponent, so ${i} is winning.`, { n, i, x, wins: [...wins] },
+          `Pile ${i - x} is losing for the player to move, so the player who takes ${x} wins from ${i}. The loop stops here because one winning move is enough to decide pile ${i}; the remaining divisors need not be checked.`))
       }
     }
     wins[i] = found
-    frames.push(frame('update', 'wins[i] = found', 'wins[i] = found', `State ${i} is ${found ? 'winning' : 'losing'}.`, { n, i, x: null, wins: [...wins] }))
+    frames.push(frame('update', 'wins[i] = found', 'wins[i] = found', `State ${i} is ${found ? 'winning' : 'losing'}.`, { n, i, x: null, wins: [...wins] },
+      found
+        ? `The search found a legal move to a losing pile, so pile ${i} is winning and is recorded as W.`
+        : `No legal divisor led to a losing pile, so pile ${i} is losing and stays L. Every move from ${i} gives the opponent a winning position.`))
   }
   const result = wins[n]
-  frames.push(frame('done', 'return wins[n]', 'return wins[n]', `The first player ${result ? 'wins' : 'loses'} from ${n}.`, { n, i: n, wins: [...wins], result }))
+  frames.push(frame('done', 'return wins[n]', 'return wins[n]', `The first player ${result ? 'wins' : 'loses'} from ${n}.`, { n, i: n, wins: [...wins], result },
+    `The loop stops here because every pile size from 1 to ${n} has been decided. The answer for pile ${n} is ${result ? 'winning' : 'losing'}, so the first player ${result ? 'wins' : 'loses'}.`))
   return { input: { n }, result, frames }
 }
