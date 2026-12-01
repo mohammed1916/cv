@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import BraceExpansionView from "./BraceExpansionView";
 import { code, python, parseInput, buildTrace, phases, inputLabel, complexity, examples } from "./algorithm.js";
 
@@ -20,7 +20,7 @@ const definition = {
 
 export default function Problem1087Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <BraceExpansionView run={run} step={step} />}
       renderReasoning={({ step }) => (

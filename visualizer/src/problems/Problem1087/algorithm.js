@@ -58,21 +58,23 @@ export function buildTrace({ s }) {
   groups.forEach((group, k) => {
     const braced = group.display.length > 1
     emit('parse', braced ? 'const options' : 'groups.push([s[i]])', braced ? 'options = sorted' : 'groups.append([s[i]])',
-      `Read ${group.display}: ${group.options.join(', ')}.`, { groups: groups.slice(0, k + 1) })
+      `Read ${group.display}: ${group.options.join(', ')}.`, { groups: groups.slice(0, k + 1), why: k === 0
+        ? `We do this step and repeat it for each group from left to right, choosing one letter per group, until every group is set; the combinations then come out sorted. Read group 1 first: ${group.display} offers ${group.options.join(', ')}.`
+        : `Read group ${k + 1}, ${group.display}, which offers ${group.options.join(', ')}. Its letters are sorted, so later combinations keep the sorted order.` })
   })
 
-  emit('start', 'walk(0, \'\')', 'walk(0, ', `Begin at group 1 with an empty prefix; ${groups.length} group(s) to set.`)
+  emit('start', 'walk(0, \'\')', 'walk(0, ', `Begin at group 1 with an empty prefix; ${groups.length} group(s) to set.`, { why: `The walk starts at group 1 with an empty prefix. It must choose one letter for each of the ${groups.length} group${groups.length === 1 ? '' : 's'} before a combination is complete.` })
 
   function walk(index, prefix) {
     if (index === groups.length) {
       results.push(prefix)
       emit('emit', 'if (index === groups.length)', 'if index ==', `Every group is set, so ${prefix} joins the results.`,
-        { depth: index, prefix, emitted: results.length - 1 })
+        { depth: index, prefix, emitted: results.length - 1, why: `The walk has set every group, and the prefix "${prefix}" is one full combination. The walk stops descending here and returns; it is recorded as result ${results.length}.` })
       return
     }
-    emit('enter', 'walk = (index, prefix)', 'def walk', `Choose from ${groups[index].display} after prefix "${prefix}".`, { depth: index, prefix })
+    emit('enter', 'walk = (index, prefix)', 'def walk', `Choose from ${groups[index].display} after prefix "${prefix}".`, { depth: index, prefix, why: `Group ${index + 1} of ${groups.length} is ${groups[index].display}. The walk must pick one of its letters, and it will try each one in turn after the prefix "${prefix}".` })
     for (const option of groups[index].options) {
-      emit('try', 'for (const c of groups[index])', 'walk(index + 1', `Take ${option} from ${groups[index].display}.`, { depth: index, prefix, option })
+      emit('try', 'for (const c of groups[index])', 'walk(index + 1', `Take ${option} from ${groups[index].display}.`, { depth: index, prefix, option, why: `Take ${option} and extend the prefix to "${prefix}${option}", then go deeper. When every path through ${option} is done, the walk backtracks here and tries the next letter of ${groups[index].display}.` })
       walk(index + 1, prefix + option)
     }
   }
@@ -80,7 +82,7 @@ export function buildTrace({ s }) {
   walk(0, '')
 
   const sorted = [...results].sort()
-  emit('done', 'return results.sort()', 'return sorted(results)', `${sorted.length} expansion(s) in lexicographic order.`, { results: sorted })
+  emit('done', 'return results.sort()', 'return sorted(results)', `${sorted.length} expansion(s) in lexicographic order.`, { results: sorted, why: `The walk stops here because every path has been explored and backtracked out. Sorting the ${sorted.length} result${sorted.length === 1 ? '' : 's'} gives the answer in lexicographic order.` })
   return { input: { s }, result: sorted, answer: sorted, frames }
 }
 
