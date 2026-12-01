@@ -30,26 +30,35 @@ export function buildTrace(input) {
   let fooPermit = true
   let barPermit = false
 
-  const snapshot = (phase, activeLine, message, round, pythonLine) => {
-    frames.push({ phase, activeLine, message, round, fooPermit, barPermit, printedCount: tokens.length, result: null, pythonLine })
+  const snapshot = (phase, activeLine, message, round, pythonLine, why, compare = null) => {
+    frames.push({ phase, activeLine, message, why, compare, round, fooPermit, barPermit, printedCount: tokens.length, result: null, pythonLine })
   }
 
-  snapshot("setup", 1, "Set fooPermit to 1 and barPermit to 0.", 0, P('foo_sem = threading.Semaphore(1)'))
-  snapshot("start", START_LINE, "Start the foo thread and the bar thread.", 0, P('t.start()'))
+  snapshot("setup", 1, "Set fooPermit to 1 and barPermit to 0.", 0, P('foo_sem = threading.Semaphore(1)'),
+    `We alternate foo and bar, repeating until all ${n} rounds are printed. Setup gives fooPermit to foo first, so foo prints first, and leaves barPermit empty so bar must wait for foo.`)
+  snapshot("start", START_LINE, "Start the foo thread and the bar thread.", 0, P('t.start()'),
+    "Both threads start. Foo can run at once because its permit is available; bar blocks on its empty permit until foo releases it.")
   for (let round = 1; round <= n; round++) {
     fooPermit = false
-    snapshot("foo", FOO_WAIT_LINE, `Round ${round}: foo acquires its permit.`, round, P('foo_sem.acquire()'))
+    snapshot("foo", FOO_WAIT_LINE, `Round ${round}: foo acquires its permit.`, round, P('foo_sem.acquire()'),
+      `Round ${round} of ${n} is still to run, so the loop continues. Foo takes its permit, so fooPermit is now taken and no second foo can print before bar answers.`,
+      { left: { label: "Round", value: round }, right: { label: "Total rounds", value: n }, op: "<=", verdict: "Within the total, so this round runs." })
     tokens.push("foo")
     barPermit = true
-    snapshot("foo", FOO_PRINT_LINE, `Foo prints "foo" and releases bar.`, round, P('out.append("foo")'))
+    snapshot("foo", FOO_PRINT_LINE, `Foo prints "foo" and releases bar.`, round, P('out.append("foo")'),
+      `Foo prints "foo" for round ${round}. Releasing bar sets barPermit to available, which lets bar print the matching "bar".`)
     barPermit = false
-    snapshot("bar", BAR_WAIT_LINE, `Round ${round}: bar acquires its permit.`, round, P('bar_sem.acquire()'))
+    snapshot("bar", BAR_WAIT_LINE, `Round ${round}: bar acquires its permit.`, round, P('bar_sem.acquire()'),
+      `Bar takes the permit that foo just released, so barPermit is now taken. Bar may print only because foo has printed first in this round.`)
     tokens.push("bar")
     fooPermit = true
-    snapshot("bar", BAR_PRINT_LINE, `Bar prints "bar" and releases foo.`, round, P('out.append("bar")'))
+    snapshot("bar", BAR_PRINT_LINE, `Bar prints "bar" and releases foo.`, round, P('out.append("bar")'),
+      `Bar prints "bar" and gives fooPermit back. Round ${round} is complete with ${round * 2} printed words, so the next round may begin.`)
   }
   const result = tokens.join("")
-  snapshot("done", RETURN_LINE, `Return "${result}".`, n, P('return "".join(out)'))
+  snapshot("done", RETURN_LINE, `Return "${result}".`, n, P('return "".join(out)'),
+    `The loop stops here because all ${n} rounds have printed, and the permits have returned to their starting order. The joined output is "${result}".`,
+    { left: { label: "Rounds printed", value: n }, right: { label: "Total rounds", value: n }, op: "==", verdict: "Every round has run, so the loop exits." })
   frames[frames.length - 1].result = result
   return { input, result, frames, tokens }
 }
