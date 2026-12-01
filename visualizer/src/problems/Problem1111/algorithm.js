@@ -59,6 +59,7 @@ export function buildTrace(s) {
 
   frames.push({
     phase: 'start', activeLine: L('let depth = 0'), pythonLine: P('depth = 0'),
+    why: `We walk the brackets left to right and repeat one step per bracket until the last one. Each bracket takes the group that matches its depth parity, so the two groups stay shallow. The string has ${s.length} brackets, and the depth starts at 0.`,
     message: `The string has ${s.length} brackets. Start at depth 0; bracket groups are decided one character at a time.`,
     snapshot: snap(-1),
   })
@@ -70,6 +71,7 @@ export function buildTrace(s) {
       groups.push(depth % 2)
       frames.push({
         phase: 'inspect', activeLine: L("if (ch === '(')"), pythonLine: P("if ch == '('"),
+        why: `Character ${i + 1} is an opening bracket, so the depth grows by one before it is labelled. Its label is the depth parity, ${depth % 2}.`,
         message: `Character ${i + 1} is an opening bracket. Depth rises to ${depth}, so it joins group ${depth % 2}.`,
         snapshot: snap(i),
       })
@@ -77,6 +79,7 @@ export function buildTrace(s) {
       groups.push(depth % 2)
       frames.push({
         phase: 'inspect', activeLine: L('} else {'), pythonLine: P('else:'),
+        why: `Character ${i + 1} is a closing bracket. It closes depth ${depth} and takes that same parity label, ${depth % 2}, so it pairs with its opening bracket. Only after labelling does the depth fall.`,
         message: `Character ${i + 1} is a closing bracket that closes depth ${depth}, so it joins group ${depth % 2}. Depth then falls to ${depth - 1}.`,
         snapshot: snap(i),
       })
@@ -86,6 +89,7 @@ export function buildTrace(s) {
 
   frames.push({
     phase: 'done', activeLine: L('return groups'), pythonLine: P('return groups'),
+    why: `The loop stops here because all ${s.length} brackets have been labelled. The depth is back to 0, so every opening bracket found its closing bracket. The returned labels are the answer.`,
     message: `Return the group labels: ${groups.join(' ')}.`,
     snapshot: snap(s.length, { complete: true }),
   })
