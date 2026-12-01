@@ -29,32 +29,40 @@ export function buildTrace({ x, y }) {
   let position = 0
   const push = fields => frames.push({ x, y, z, count, position, lowest: null, ...fields })
 
-  push({ phase: 'start', activeLine: 1, z: null, message: `Compare x = ${x} and y = ${y}.` })
-  push({ phase: 'xor', activeLine: 2, message: `z = x XOR y = ${z} (binary ${z.toString(2)}). Each 1 bit marks a differing position.` })
-  push({ phase: 'init', activeLine: 3, count: 0, message: 'Start the count at 0.' })
+  push({ phase: 'start', activeLine: 1, z: null, why: `We do this step and repeat it until z has no 1 bits left. Here we read x = ${x} and y = ${y} and compare them bit by bit.`, message: `Compare x = ${x} and y = ${y}.` })
+  push({ phase: 'xor', activeLine: 2, why: `XOR gives a 1 exactly where the bits of x and y differ. z = ${x} XOR ${y} = ${z}, binary ${z.toString(2)}, so the number of 1s in z is the answer.`, message: `z = x XOR y = ${z} (binary ${z.toString(2)}). Each 1 bit marks a differing position.` })
+  push({ phase: 'init', activeLine: 3, count: 0, why: 'The count starts at 0 because no differing position has been found yet.', message: 'Start the count at 0.' })
 
   for (;;) {
+    const more = z > 0
     push({
       phase: 'check', activeLine: 4,
-      message: z > 0 ? `z = ${z} is above 0, so read its lowest bit.` : 'z = 0, so no set bits remain. Stop.',
+      why: more
+        ? `The loop repeats while z has a set bit. z = ${z} is above 0, so at least one differing position is still unread.`
+        : `The loop stops here because z = 0: every set bit of x XOR y has been read and counted.`,
+      compare: { left: { label: 'z', value: z }, right: { label: 'Zero', value: 0 }, op: more ? '>' : '=', verdict: more ? 'Above zero, so keep reading bits.' : 'Zero, so the loop exits.' },
+      message: more ? `z = ${z} is above 0, so read its lowest bit.` : 'z = 0, so no set bits remain. Stop.',
     })
     if (z === 0) break
 
     const lowest = z & 1
-    push({ phase: 'read', activeLine: 5, lowest, message: `Lowest bit of z is ${lowest} at position ${position}.` })
+    push({ phase: 'read', activeLine: 5, lowest, why: `The lowest bit of z is the bit for position ${position}. z AND 1 keeps only that bit, which is ${lowest}.`, message: `Lowest bit of z is ${lowest} at position ${position}.` })
 
     count += lowest
     push({
       phase: 'count', activeLine: 6, lowest,
+      why: lowest
+        ? `Position ${position} differs between x and y, so the count goes up by 1.`
+        : `Position ${position} matches between x and y, so adding 0 leaves the count unchanged.`,
       message: lowest ? `Position ${position} differs: count becomes ${count}.` : `Position ${position} matches: count stays ${count}.`,
     })
 
     z >>= 1
     position += 1
-    push({ phase: 'shift', activeLine: 7, lowest: null, message: `Shift z right: position ${position} is now the lowest bit.` })
+    push({ phase: 'shift', activeLine: 7, lowest: null, why: `Shifting z right moves the bit for position ${position} into the lowest place, so the next read checks it.`, message: `Shift z right: position ${position} is now the lowest bit.` })
   }
 
-  push({ phase: 'done', activeLine: 8, z: 0, count, lowest: null, message: `Return ${count}: the Hamming distance.` })
+  push({ phase: 'done', activeLine: 8, z: 0, count, lowest: null, why: `The loop has ended, so every position has been counted. The Hamming distance is ${count}.`, message: `Return ${count}: the Hamming distance.` })
   return { input: { x, y }, result: count, frames }
 }
 
