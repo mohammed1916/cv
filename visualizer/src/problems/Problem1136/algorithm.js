@@ -90,6 +90,8 @@ export function buildTrace(input) {
   const counts = () => Object.fromEntries(indegree.slice(1).map((c, i) => [i + 1, c]))
   const frames = [{
     phase: 'start', activeLine: 2, pythonLine: P('indegree = [0]'),
+    why: 'We repeat semester by semester until no course is ready. First, count how many prerequisites each course still waits for. A course with a count of zero can run in the first semester.',
+    compare: null,
     message: 'Count how many unfinished prerequisites each course has.',
     snapshot: { unmet: counts(), available: [], semester: 0, finished: [], current: [] },
   }]
@@ -101,6 +103,8 @@ export function buildTrace(input) {
     semesters++
     frames.push({
       phase: 'unlock', activeLine: 12, pythonLine: P('available = [c for'),
+      why: `The loop runs again because ${available.length} course${available.length === 1 ? ' is' : 's are'} ready. Semester ${semesters} takes exactly the courses whose unmet count is zero: ${available.join(', ')}.`,
+      compare: { left: { label: 'Ready courses', value: available.length }, right: { label: 'Needed to continue', value: 1 }, op: '>=', verdict: 'At least one course is ready, so this semester runs.' },
       message: `Semester ${semesters}: courses ${available.join(', ')} have no unmet prerequisites.`,
       snapshot: { unmet: counts(), available: [...available], semester: semesters, finished: [...finished], current: [...available] },
     })
@@ -114,6 +118,10 @@ export function buildTrace(input) {
     }
     frames.push({
       phase: 'semester', activeLine: 19, pythonLine: P('for d in needed_by'),
+      why: upcoming.length
+        ? `Each finished course lowers the unmet count of the courses that need it. ${upcoming.join(', ')} reached zero, so they are ready for semester ${semesters + 1}.`
+        : `Each finished course lowers the unmet count of the courses that need it. None reached zero, so there is no new layer.`,
+      compare: null,
       message: upcoming.length ? `Finishing semester ${semesters} unlocks ${upcoming.join(', ')} for the next semester.` : `Finishing semester ${semesters} unlocks nothing new.`,
       snapshot: { unmet: counts(), available: [...upcoming], semester: semesters, finished: [...finished], current: [...available] },
     })
@@ -122,6 +130,8 @@ export function buildTrace(input) {
   const result = finished.length === courses ? semesters : -1
   frames.push({
     phase: 'done', activeLine: 24, pythonLine: P('return semesters if'),
+    why: `The loop stops here because no course is left to unlock. ${finished.length} of ${courses} courses finished, and the final check decides the answer.`,
+    compare: { left: { label: 'Finished courses', value: finished.length }, right: { label: 'Total courses', value: courses }, op: finished.length === courses ? '=' : '≠', verdict: finished.length === courses ? 'Every course finished, so return the semester count.' : 'Some course never unlocked, so the answer is -1.' },
     message: result === -1 ? `Only ${finished.length} of ${courses} courses could be finished, so the prerequisites form a cycle.` : `All ${courses} courses are finished in ${result} semester${result === 1 ? '' : 's'}.`,
     snapshot: { unmet: counts(), available: [], semester: semesters, finished: [...finished], current: [] },
   })
