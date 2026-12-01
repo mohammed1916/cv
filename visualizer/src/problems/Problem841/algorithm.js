@@ -13,21 +13,21 @@ export function buildTrace(rooms) {
   const push = (phase, activeLine, pythonLine, message, extra) => frames.push({ phase, activeLine, pythonLine, message, visited: [...visited], stack: [], current: -1, ...extra })
   const stack = [0]
   visited[0] = true
-  push('start', 4, 5, 'Room 0 is always unlocked. Mark it visited and put it on the stack of rooms to explore.', { stack: [...stack] })
+  push('start', 4, 5, 'Room 0 is always unlocked. Mark it visited and put it on the stack of rooms to explore.', { stack: [...stack], why: 'We explore by repeating one step: take a room from the stack, collect its keys, and open any locked room they reach. Room 0 is the starting point, so it is marked and pushed first.', compare: null })
   while (stack.length) {
     const room = stack.pop()
-    push('visit', 6, 7, `Pop room ${room} and walk in. It holds keys [${rooms[room].join(', ')}].`, { stack: [...stack], current: room })
+    push('visit', 6, 7, `Pop room ${room} and walk in. It holds keys [${rooms[room].join(', ')}].`, { stack: [...stack], current: room, why: `The stack is not empty, so we take the most recent room, ${room}. Its keys tell us which rooms we can now open.`, compare: null })
     for (const key of rooms[room]) {
       if (!visited[key]) {
         visited[key] = true; stack.push(key)
-        push('key', 9, 10, `Key ${key} opens room ${key}, which was still locked: mark it visited and push it.`, { stack: [...stack], current: room, key })
+        push('key', 9, 10, `Key ${key} opens room ${key}, which was still locked: mark it visited and push it.`, { stack: [...stack], current: room, key, why: `Room ${key} has not been visited, so the key opens new ground. Marking it stops us from entering it twice, and pushing it lets us explore its keys later.`, compare: { left: { label: 'Room', value: key }, right: { label: 'Visited', value: 'no' }, op: '≠', verdict: 'It was locked, so open it.' } })
       } else {
-        push('skip', 10, 9, `Key ${key} opens room ${key}, which is already visited: ignore it.`, { stack: [...stack], current: room, key })
+        push('skip', 10, 9, `Key ${key} opens room ${key}, which is already visited: ignore it.`, { stack: [...stack], current: room, key, why: `Room ${key} is already visited, so this key adds nothing new. We skip it and keep going through the keys of room ${room}.`, compare: { left: { label: 'Room', value: key }, right: { label: 'Visited', value: 'yes' }, op: '=', verdict: 'Already open, so ignore the key.' } })
       }
     }
   }
   const ok = visited.every(Boolean)
-  push('done', 11, 12, ok ? `All ${n} rooms are visited: return True.` : `Rooms ${visited.map((v, i) => (v ? -1 : i)).filter(i => i >= 0).join(', ')} stay locked: return False.`, {})
+  push('done', 11, 12, ok ? `All ${n} rooms are visited: return True.` : `Rooms ${visited.map((v, i) => (v ? -1 : i)).filter(i => i >= 0).join(', ')} stay locked: return False.`, { why: `The loop stops here because the stack is empty: no room is left to explore. ${ok ? 'Every room was reached, so the answer is True.' : 'Some rooms were never reached, so the answer is False.'}`, compare: { left: { label: 'Visited rooms', value: visited.filter(Boolean).length }, right: { label: 'Total rooms', value: n }, op: ok ? '=' : '<', verdict: ok ? 'Every room is open.' : 'Some rooms stay locked.' } })
   return { input: rooms.map(r => [...r]), result: ok, frames }
 }
 export const code = `function canVisitAllRooms(rooms)

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/keys-and-rooms/',
   complexity: 'O(n + total keys) time and O(n) space: each room is pushed once and each key examined once.',
   question: "Each room holds keys to other rooms; starting in room 0, decide whether every room can be visited.",
+  intuition: "We open a room, take its keys, and repeat until no new room can be opened; the rooms reached are the ones we can visit.",
   approaches: [
     { name: "Stack reachability", intuition: "Walk the keys with a stack and visit each unvisited room once.", time: "O(V + E)", space: "O(V)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
   ],
 }
 export default function KeysAndRooms() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Room keys" length={run.input.length} active={step.current} valueAt={i => `[${run.input[i].join(',')}]`} roleAt={i => (step.visited[i] ? 'visited' : 'locked')} />
     <StackLane title="Stack of rooms to explore" items={step.stack} note={step.key === undefined ? '' : `key ${step.key}`} />
     <output aria-label="Result">{step.phase === 'done' ? `Result: ${run.result ? 'True' : 'False'}` : `Visited ${step.visited.filter(Boolean).length} of ${run.input.length}`}</output>
