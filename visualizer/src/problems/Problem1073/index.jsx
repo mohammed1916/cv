@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/adding-two-negabinary-numbers/',
   complexity: 'O(max(m, n)) time and space. The visualization caps each array at 30 digits.',
   question: "Add two numbers written in base negative two and return their base -2 digits.",
+  intuition: "We do this step and repeat it until both digit arrays and the carry are used up. Add the digits from the right, keeping a base -2 carry.",
   approaches: [
     { name: "Right-to-left addition with carry", intuition: "Add digits from the least significant end, carrying with base -2 rules.", time: "O(max(m, n))", space: "O(max(m, n))" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function NegabinarySum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Answer digits, most significant first" length={step.written.length} valueAt={index => step.written[index]} active={step.written.length - 1} />
     <output aria-label="Carry">{`Carry: ${step.carry ?? 0}`}</output>
   </>} renderReasoning={() => <>

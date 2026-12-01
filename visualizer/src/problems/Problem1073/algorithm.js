@@ -41,7 +41,8 @@ export const python = LINES.map(([, py]) => py).join('\n')
 const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
 
 export function buildTrace({ arr1, arr2 }) {
-  const frames = [{ phase: 'start', pythonLine: P('carry = 0'), activeLine: L('let carry = 0'), written: [], carry: 0, cols: { i: arr1.length - 1, j: arr2.length - 1 }, message: 'Add from the least significant digit. Carries are base -2, so they can be negative.' }]
+  const frames = [{ phase: 'start', pythonLine: P('carry = 0'), activeLine: L('let carry = 0'), written: [], carry: 0, cols: { i: arr1.length - 1, j: arr2.length - 1 }, message: 'Add from the least significant digit. Carries are base -2, so they can be negative.',
+    why: `We do this step and repeat it until both digit arrays and the carry are used up. Start at the last digit of each array with carry 0; in base -2 a carry can be negative.` }]
   let carry = 0
   let i = arr1.length - 1
   let j = arr2.length - 1
@@ -53,12 +54,17 @@ export function buildTrace({ arr1, arr2 }) {
     const digit = ((total % 2) + 2) % 2
     carry = -((total - digit) / 2)
     written.push(digit)
-    frames.push({ phase: 'digit', pythonLine: P('answer.append(digit)'), activeLine: L('const digit ='), written: written.slice().reverse(), carry, cols: { i: i >= 0 ? i : -1, j: j >= 0 ? j : -1 }, message: `${a} + ${b} + carry gives ${total}. Write ${digit} and carry ${carry}.` })
+    frames.push({ phase: 'digit', pythonLine: P('answer.append(digit)'), activeLine: L('const digit ='), written: written.slice().reverse(), carry, cols: { i: i >= 0 ? i : -1, j: j >= 0 ? j : -1 }, message: `${a} + ${b} + carry gives ${total}. Write ${digit} and carry ${carry}.`,
+      why: `The digits here are ${a} and ${b}, with carry ${total - a - b} from the step before. Their total is ${total}; splitting it in base -2 writes digit ${digit} and carries ${carry}.` })
     i -= 1
     j -= 1
   }
+  frames.push({ phase: 'digit', pythonLine: P('while i >= 0 or j >= 0'), activeLine: L('while (i >= 0'), written: written.slice().reverse(), carry, cols: { i: -1, j: -1 }, message: 'The loop stops: both arrays are used up and the carry is 0.',
+    why: `The loop stops here because both digit arrays are used up and the carry is ${carry}. No more digits remain to add, so the written digits are the answer.`,
+    compare: { left: { label: 'Carry', value: carry }, right: { label: 'Zero', value: 0 }, op: carry === 0 ? '===' : '!==', verdict: carry === 0 ? 'Zero, so the loop exits.' : 'Not zero, so the loop would keep going.' } })
   while (written.length > 1 && written[written.length - 1] === 0) written.pop()
   const result = written.reverse()
-  frames.push({ phase: 'done', pythonLine: P('answer[::-1]'), activeLine: L('return written.reverse()'), written: result, carry: 0, message: `The sum in base -2 is ${result.join('')}.` })
+  frames.push({ phase: 'done', pythonLine: P('answer[::-1]'), activeLine: L('return written.reverse()'), written: result, carry: 0, message: `The sum in base -2 is ${result.join('')}.`,
+    why: `Leading zeros are removed, then the digits are reversed to most significant first. The sum in base -2 is ${result.join('')}.` })
   return { input: { arr1, arr2 }, result, frames }
 }
