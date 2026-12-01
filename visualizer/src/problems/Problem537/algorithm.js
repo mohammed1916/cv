@@ -36,30 +36,34 @@ export function buildTrace(parsed) {
   const frames = []
   // Snapshots copy this object, so a frame only shows values computed up to its own step.
   const known = { a: null, b: null, c: null, d: null, ac: null, bd: null, ad: null, bc: null, real: null, imag: null, result: null }
-  const snap = (phase, activeLine, message) => frames.push({ phase, activeLine, message, ...known })
+  const snap = (phase, activeLine, message, why = '', compare = null) => frames.push({ phase, activeLine, message, why, compare, ...known })
 
-  snap('init', 1, `Multiply ${num1} by ${num2} using (a+bi)(c+di).`)
+  snap('init', 1, `Multiply ${num1} by ${num2} using (a+bi)(c+di).`, 'We split both numbers into parts and compute the real and imaginary parts once each, then stop. There is no loop, so the steps below fill in one fixed formula.')
 
   known.a = a
   known.b = b
-  snap('parse', 2, `num1 = ${a}+${b}i, so a = ${a} and b = ${b}.`)
+  snap('parse', 2, `num1 = ${a}+${b}i, so a = ${a} and b = ${b}.`, `Split ${num1} at the plus sign: the first number is the real part a = ${a}, and the number before "i" is the imaginary part b = ${b}.`)
 
   known.c = c
   known.d = d
-  snap('parse', 3, `num2 = ${c}+${d}i, so c = ${c} and d = ${d}.`)
+  snap('parse', 3, `num2 = ${c}+${d}i, so c = ${c} and d = ${d}.`, `The same split on ${num2} gives c = ${c} and d = ${d}. Now all four numbers are known.`)
 
   known.ac = a * c
   known.bd = b * d
   known.real = known.ac - known.bd
-  snap('calc_real', 4, `Real part: ${a}·${c} − ${b}·${d} = ${known.ac} − ${known.bd} = ${known.real}.`)
+  snap('calc_real', 4, `Real part: ${a}·${c} − ${b}·${d} = ${known.ac} − ${known.bd} = ${known.real}.`,
+    `Because i·i = -1, the b·d term flips sign, so the real part is a·c minus b·d.`,
+    { left: { label: 'a·c', value: known.ac }, right: { label: 'b·d', value: known.bd }, op: known.ac >= known.bd ? '>=' : '<', verdict: `Subtracting b·d gives the real part ${known.real}.` })
 
   known.ad = a * d
   known.bc = b * c
   known.imag = known.ad + known.bc
-  snap('calc_imag', 5, `Imaginary part: ${a}·${d} + ${b}·${c} = ${known.ad} + ${known.bc} = ${known.imag}.`)
+  snap('calc_imag', 5, `Imaginary part: ${a}·${d} + ${b}·${c} = ${known.ad} + ${known.bc} = ${known.imag}.`,
+    `Expanding (a+bi)(c+di) gives a·d and b·c as the two i terms, and they add together.`,
+    { left: { label: 'a·d', value: known.ad }, right: { label: 'b·c', value: known.bc }, op: known.ad >= known.bc ? '>=' : '<', verdict: `Adding both gives the imaginary part ${known.imag}.` })
 
   known.result = `${known.real}+${known.imag}i`
-  snap('done', 6, `Result: ${known.result}.`)
+  snap('done', 6, `Result: ${known.result}.`, `Nothing is left to compute: the real and imaginary parts are both ready, so the function stops and returns ${known.result}.`)
   return { input: `${num1}, ${num2}`, result: known.result, frames }
 }
 
