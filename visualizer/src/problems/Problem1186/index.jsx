@@ -2,7 +2,7 @@ import authoredExamples0 from '../../config/examples/collection--1186.js';
 
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence';
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm';
 
@@ -12,6 +12,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, pythonLineMap, phases,
   inputLabel: 'Integer array (JSON object)',
   complexity: 'O(n) time and O(1) extra space: each position updates two running states.',
+  intuition: "We update two running states for each value and repeat until the last value is read.",
   question: "Find the maximum sum of a subarray after deleting at most one element.",
   approaches: [
     { name: "Two-state Kadane", intuition: "Track the best sum with no deletion and the best sum where one element has been removed.", time: "O(n)", space: "O(1)" },
@@ -20,7 +21,7 @@ const definition = {
 };
 
 function MaxSubarrayWithOneDeletion() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot;
     return <>
       <IndexedSequence label="Input values" length={run.input.arr.length} active={s.index ?? -1}
