@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/chalkboard-xor-game/',
   complexity: 'O(n) time, O(1) extra space; the game tree is never searched.',
   question: "Players take turns erasing one number from a chalkboard, and a player whose move makes the XOR of the remaining numbers zero loses; decide whether the first player wins.",
+  intuition: "We fold each number into the XOR and repeat until the list is empty, then apply the parity rule.",
   approaches: [
     { name: "Parity rule", intuition: "If the count is even or the XOR is already zero, the first player wins; otherwise the parity of the count decides the result.", time: "O(n)", space: "O(1)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
   ],
 }
 export default function ChalkboardXorGame() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Chalkboard numbers" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => i <= step.index ? 'folded' : ''} />
     <IndexedSequence label="Prefix XOR" length={step.prefix.length} active={step.index} valueAt={i => step.prefix[i]} />
     <output aria-label="XOR state">XOR = {step.x} (binary {step.x.toString(2)}); count = {run.input.length} ({run.input.length % 2 ? 'odd' : 'even'})</output>
