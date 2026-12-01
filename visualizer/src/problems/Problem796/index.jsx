@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,7 +25,7 @@ const definition = {
 }
 
 export default function RotateString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <RecordStateTable label={`Rotations of "${run.input.s}" compared with "${run.input.goal}"`} columns={['shift', 'rotation', 'equals goal?']}
       rows={run.input.s.length === run.input.goal.length ? Array.from({ length: run.input.s.length }, (_, k) => ({ shift: k, rotation: run.input.s.slice(k) + run.input.s.slice(0, k), 'equals goal?': (step.shift >= k || step.phase === 'done') && (run.input.s.slice(k) + run.input.s.slice(0, k)) === run.input.goal ? 'yes' : (step.shift >= k ? 'no' : '') })) : []}
       activeRow={step.shift} />
