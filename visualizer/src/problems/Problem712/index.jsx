@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'Two strings (JSON object with s1 and s2)',
   url: 'https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/',
   complexity: 'O(m * n) time and O(m * n) space for the table.',
+  intuition: 'We do this step and repeat it for every pair of prefixes until the full strings are compared, then read the bottom-right cell.',
   question: "Find the lowest total ASCII value of characters deleted to make two strings equal.",
   approaches: [
     { name: "LCS-style DP", intuition: "Compare prefixes of both strings and pay the ASCII value of any character that is skipped.", time: "O(mn)", space: "O(mn)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function MinimumAsciiDeleteSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="s1 (rows)" length={run.input.s1.length} valueAt={k => run.input.s1[k]} active={step.phase === 'done' ? -1 : step.row - 1} />
     <IndexedSequence label="s2 (columns)" length={run.input.s2.length} valueAt={k => run.input.s2[k]} active={step.phase === 'done' ? -1 : step.column - 1} />
     <MatrixGrid label="dp table: rows follow s1, columns follow s2" matrix={step.table}
