@@ -24,20 +24,30 @@ const L = s => code.findIndex(c => c.text.includes(s)) + 1
 export function buildTrace(ops) {
   const buckets = Array.from({ length: BUCKETS }, () => [])
   const log = []
-  const frames = [{ phase: 'start', buckets: buckets.map(b => [...b]), op: null, activeLine: L('buckets = ten empty lists'), pythonLine: 2, message: `${BUCKETS} buckets; the bucket index is key mod ${BUCKETS}.` }]
+  const frames = [{ phase: 'start', buckets: buckets.map(b => [...b]), op: null, activeLine: L('buckets = ten empty lists'), pythonLine: 2,
+    why: `We do this step and repeat it for each operation until the list is exhausted. Each key goes to one bucket, found by key mod ${BUCKETS}, so every operation only scans that one short list.`,
+    compare: null, message: `${BUCKETS} buckets; the bucket index is key mod ${BUCKETS}.` }]
   ops.forEach(([name, key], i) => {
     const bucket = key % BUCKETS
     const list = buckets[bucket]
+    const before = list.length
     let returned = null
     if (name === 'add') { if (!list.includes(key)) list.push(key) }
     else if (name === 'remove') { const at = list.indexOf(key); if (at >= 0) list.splice(at, 1) }
     else returned = list.includes(key)
     log.push({ name, args: [key], returned })
     const line = name === 'add' ? L('append key to bucket unless it is already there') : name === 'remove' ? L('delete key from bucket if it is there') : L('append whether key is in bucket to results')
+    const why = name === 'add'
+      ? `${key} mod ${BUCKETS} = ${bucket}, so the key belongs in bucket ${bucket}. ${list.length > before ? `It was absent, so it is appended and the bucket now holds ${list.length} key${list.length === 1 ? '' : 's'}.` : 'It is already there, so the set is unchanged.'}`
+      : name === 'remove'
+        ? `${key} mod ${BUCKETS} = ${bucket}, so look only in bucket ${bucket}. ${before > list.length ? 'It was found and deleted.' : 'It is absent, so nothing changes.'}`
+        : `${key} mod ${BUCKETS} = ${bucket}, so look only in bucket ${bucket}, which holds [${list.join(', ')}]. ${returned ? 'The key is there.' : 'The key is not there.'}`
     frames.push({ phase: name, bucket, op: i, key, returned, buckets: buckets.map(b => [...b]), log: log.map(x => ({ ...x })), activeLine: line, pythonLine: name === 'add' ? 7 : name === 'remove' ? 10 : 13,
-      message: `${name}(${key}) → bucket ${bucket}${returned === null ? '' : `, returns ${returned}`}.` })
+      why, compare: null, message: `${name}(${key}) → bucket ${bucket}${returned === null ? '' : `, returns ${returned}`}.` })
   })
-  frames.push({ phase: 'done', buckets: buckets.map(b => [...b]), log, activeLine: L('return results'), pythonLine: 14, message: 'All operations complete.' })
+  frames.push({ phase: 'done', buckets: buckets.map(b => [...b]), log, activeLine: L('return results'), pythonLine: 14,
+    why: 'The loop stops here because every operation has been applied and each contains answer has been recorded in order.',
+    compare: null, message: 'All operations complete.' })
   return { input: ops, result: log.filter(x => x.name === 'contains').map(x => x.returned), log, frames }
 }
 
