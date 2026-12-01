@@ -41,19 +41,26 @@ export function buildTrace(n) {
     left, head, step, remaining, row: row ? [...row] : null,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Start with ${n} number(s). Head 1, step 1, eliminate from the left.` })
+  push({ phase: 'init', activeLine: 2, why: `We do this step and repeat it, halving the row each round, until one number remains. Here there are ${n} number(s). The head starts at 1, the first number, and the step is 1, the gap between neighbours.`, message: `Start with ${n} number(s). Head 1, step 1, eliminate from the left.` })
 
   let round = 0
   while (remaining > 1) {
     round++
     const direction = left ? 'left to right' : 'right to left'
-    push({ phase: 'check', activeLine: 3, round, message: `Round ${round}: ${remaining} remain, eliminating ${direction}.` })
+    push({ phase: 'check', activeLine: 3, round,
+      compare: { left: { label: 'Remaining', value: remaining }, right: { label: 'Stop at', value: 1 }, op: '>', verdict: 'More than one number is left, so the loop continues.' },
+      why: `Round ${round} starts with ${remaining} number(s). Since ${remaining} is more than 1, we remove every other one, working ${direction}.`,
+      message: `Round ${round}: ${remaining} remain, eliminating ${direction}.` })
 
     const moved = left || remaining % 2 === 1
     let removed = null
     if (row) removed = eliminateRow(row, left).removed
     if (moved) head += step
     push({ phase: 'eliminate', activeLine: 4, round, moved, removed,
+      compare: left ? null : { left: { label: 'Remaining is odd', value: remaining % 2 }, right: { label: 'Odd flag', value: 1 }, op: '===', verdict: remaining % 2 === 1 ? 'Odd, so the last number is removed and the head moves.' : 'Even, so the head stays.' },
+      why: moved
+        ? (left ? `Removing from the left always takes the head number, so the head moves forward by ${step} to ${head}.` : `${remaining} is odd, so the right-hand removal takes the head too, and the head moves by ${step} to ${head}.`)
+        : `${remaining} is even, so the right-hand removal skips the head, which stays at ${head}.`,
       message: moved ? `The head moves by ${step}; head is now ${head}.` : `The head stays at ${head} (even count from the right).` })
 
     if (row) row = eliminateRow(row, left).next
@@ -61,10 +68,11 @@ export function buildTrace(n) {
     remaining = Math.floor(remaining / 2)
     left = !left
     push({ phase: 'round_end', activeLine: 7, round, moved, removed,
+      why: `Half the numbers are gone, so ${remaining} remain. The gap between survivors doubles to ${step}, and the next round goes ${left ? 'left to right' : 'right to left'}.`,
       message: `${remaining} remain. Step is now ${step}; next direction is ${left ? 'left to right' : 'right to left'}.` })
   }
 
-  push({ phase: 'complete', activeLine: 8, message: `Done. The last remaining number is ${head}.` })
+  push({ phase: 'complete', activeLine: 8, why: `The loop stops here because only ${remaining} number is left, which is not more than 1. That survivor is the head, ${head}.`, message: `Done. The last remaining number is ${head}.` })
   return { input: n, result: head, frames }
 }
 
