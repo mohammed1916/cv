@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   inputLabel: 'values and k (JSON object)',
   url: 'https://leetcode.com/problems/split-linked-list-in-parts/',
   complexity: 'O(n + k) time for the walk and the cuts; the parts reuse the existing nodes.',
+  intuition: 'Give every part the same base size, and let the first remainder parts take one extra node. Then cut consecutive runs in order.',
   question: "Split a linked list into k consecutive parts whose lengths differ by at most one.",
   approaches: [
     { name: "Count then cut", intuition: "Count the nodes, then cut them into k parts, with earlier parts one longer when needed.", time: "O(n + k)", space: "O(k)" },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function SplitLinkedList() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="List nodes (the part being cut is marked)" length={run.input.values.length} active={step.cuts?.[0] ?? -1}
       valueAt={i => run.input.values[i]}
       roleAt={i => (step.cuts && i >= step.cuts[0] && i < step.cuts[1] ? 'part ' + step.part : '')} />

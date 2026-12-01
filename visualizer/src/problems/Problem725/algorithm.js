@@ -44,16 +44,19 @@ export function buildTrace({ values, k }) {
   const n = values.length
   const base = Math.floor(n / k), extra = n % k
   const parts = []
-  const frames = [{ phase: 'start', part: -1, cuts: [], parts: [], activeLine: L('const base'), pythonLine: P('base, extra'), message: `${n} nodes into ${k} parts: each gets ${base}, and the first ${extra} get one more.` }]
+  const frames = [{ phase: 'start', part: -1, cuts: [], parts: [], why: `We do this step and repeat it once per part until all ${k} parts are cut. Before cutting, the base size is ${base} and the first ${extra} parts each get one extra node.`, compare: null, activeLine: L('const base'), pythonLine: P('base, extra'), message: `${n} nodes into ${k} parts: each gets ${base}, and the first ${extra} get one more.` }]
   let position = 0
   for (let part = 0; part < k; part++) {
     const size = base + (part < extra ? 1 : 0)
     const cut = values.slice(position, position + size)
     parts.push(cut)
-    frames.push({ phase: 'cut', part, cuts: [position, position + size], parts: parts.map(p => [...p]), activeLine: L('cut the next run'), pythonLine: P('parts.append'),
+    frames.push({ phase: 'cut', part, cuts: [position, position + size], parts: parts.map(p => [...p]),
+      why: `Part ${part} is compared with the number of extra nodes, ${extra}. ${part < extra ? `It is among the first ${extra}, so it takes base ${base} plus one.` : `It is past the first ${extra}, so it takes only the base ${base}.`} The cut then starts at position ${position}.`,
+      compare: { left: { label: 'Part index', value: part }, right: { label: 'Extra parts', value: extra }, op: part < extra ? '<' : '>=', verdict: part < extra ? 'It gets one extra node.' : 'It gets the base size only.' },
+      activeLine: L('cut the next run'), pythonLine: P('parts.append'),
       message: size === 0 ? `Part ${part}: no nodes are left, so it is empty.` : `Part ${part} takes ${size} node${size === 1 ? '' : 's'}: positions ${position} to ${position + size - 1}.` })
     position += size
   }
-  frames.push({ phase: 'done', part: k - 1, cuts: [], parts: parts.map(p => [...p]), result: parts, activeLine: L('return parts'), pythonLine: P('return parts'), message: `${k} parts returned.` })
+  frames.push({ phase: 'done', part: k - 1, cuts: [], parts: parts.map(p => [...p]), result: parts, why: 'The loop stops here because all k parts have been cut. They are returned in order, and any part with no nodes stays empty.', compare: null, activeLine: L('return parts'), pythonLine: P('return parts'), message: `${k} parts returned.` })
   return { input: { values, k }, result: parts, frames }
 }
