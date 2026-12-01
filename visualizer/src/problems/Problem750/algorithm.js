@@ -42,7 +42,7 @@ export const python = PY_LINES.join('\n')
 // Fix a pair of rows. Each column where both rows hold a 1 is a possible side; any two such columns form a rectangle.
 export function buildTrace(grid) {
   let total = 0
-  const frames = [{ phase: 'start', rows: null, shared: [], total, activeLine: L('let total = 0'), pythonLine: P('total = 0'), message: 'Fix two rows at a time. Their shared columns are the candidate sides.' }]
+  const frames = [{ phase: 'start', rows: null, shared: [], total, activeLine: L('let total = 0'), pythonLine: P('total = 0'), why: 'We do this step for every pair of rows, and repeat until the last pair is counted. A rectangle is two rows and two columns, so we fix two rows at a time. No pair is chosen yet and the total is zero.', message: 'Fix two rows at a time. Their shared columns are the candidate sides.' }]
   for (let r1 = 0; r1 < grid.length; r1++) {
     for (let r2 = r1 + 1; r2 < grid.length; r2++) {
       const shared = []
@@ -50,9 +50,11 @@ export function buildTrace(grid) {
       const added = shared.length * (shared.length - 1) / 2
       total += added
       frames.push({ phase: 'pair', rows: [r1, r2], shared, total, added, activeLine: L('let shared = 0'), pythonLine: P('shared = 0'),
+        compare: { left: { label: 'Shared columns', value: shared.length }, right: { label: 'Needed for one rectangle', value: 2 }, op: shared.length >= 2 ? '>=' : '<', verdict: shared.length >= 2 ? `Any two of these make a rectangle, so this pair adds ${added}.` : 'Fewer than two shared columns, so this pair adds nothing.' },
+        why: `Rows ${r1} and ${r2} are fixed. Only a column where both rows hold a 1 can be a side, and the ${shared.length} shared column${shared.length === 1 ? '' : 's'} here give ${shared.length} choose 2 = ${added} rectangle${added === 1 ? '' : 's'} for this pair.`,
         message: `Rows ${r1} and ${r2} share ${shared.length} column${shared.length === 1 ? '' : 's'} with a 1 (${shared.join(', ') || 'none'}), giving ${added} rectangle${added === 1 ? '' : 's'}.` })
     }
   }
-  frames.push({ phase: 'done', rows: null, shared: [], total, result: total, activeLine: L('return total'), pythonLine: P('return total'), message: `${total} corner rectangle${total === 1 ? '' : 's'} in total.` })
+  frames.push({ phase: 'done', rows: null, shared: [], total, result: total, activeLine: L('return total'), pythonLine: P('return total'), why: `The loop stops here because every pair of rows has been counted. Adding every pair's rectangles gives ${total}.`, message: `${total} corner rectangle${total === 1 ? '' : 's'} in total.` })
   return { input: grid, result: total, frames }
 }
