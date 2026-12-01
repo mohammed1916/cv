@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 
@@ -7,6 +7,7 @@ const definition = {
   approaches: [
     { name: "Track remainder states", intuition: "Build the number remainder by remainder modulo K; if a remainder repeats or the count passes K, no answer exists.", time: "O(K)", space: "O(K)" },
   ],
+  intuition: 'We append one digit at a time, keep only its remainder mod k, and repeat until the remainder is zero or a remainder repeats.',
   number: meta.number,
   phases, parse: parseInput, build: buildTrace, code, python, inputLabel,
   url: `https://leetcode.com/problems/${meta.slug}/`,
@@ -17,7 +18,7 @@ const cell = { border: '1px solid var(--border)', padding: '4px 8px', fontFamily
 
 // One row per number made of ones: its length and remainder modulo k. A repeated remainder ends the search.
 export default function SmallestRepunitVisual() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const current = run.frames.indexOf(step)
       const rows = run.frames.slice(0, current + 1).filter(f => f.phase === 'inspect').map(f => f.snapshot)
