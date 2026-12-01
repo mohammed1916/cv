@@ -44,10 +44,12 @@ export function buildTrace(items) {
   const kept = []
   const removed = []
   let keptEnd = null // null stands for minus infinity before the first keep
-  const snap = (phase, activeLine, message, current = null) => frames.push({
+  const snap = (phase, activeLine, message, current = null, why = '', compare = null) => frames.push({
     phase,
     activeLine,
     message,
+    why,
+    compare,
     current,
     order: sorted.map(item => ({ ...item })),
     kept: kept.map(item => ({ ...item })),
@@ -56,21 +58,30 @@ export function buildTrace(items) {
     removedCount: removed.length,
   })
 
-  snap('start', 1, `Start with ${items.length} intervals and no kept interval.`)
-  snap('sort', 2, `Sorted by end: ${sorted.map(item => `[${item.start}, ${item.end}]`).join(', ')}.`)
-  snap('start', 3, 'keptEnd = minus infinity, removed = 0.')
+  snap('start', 1, `Start with ${items.length} intervals and no kept interval.`, null,
+    'We sort by end and repeat: keep an interval if it starts at or after the last kept end, otherwise remove it. This stops after the last interval.')
+  snap('sort', 2, `Sorted by end: ${sorted.map(item => `[${item.start}, ${item.end}]`).join(', ')}.`, null,
+    'Ending earliest leaves the most room for later intervals, so the greedy choice is to look at intervals in end order.')
+  snap('start', 3, 'keptEnd = minus infinity, removed = 0.', null,
+    'Nothing is kept yet, so the kept end is minus infinity and the first interval can never clash.')
   for (const item of sorted) {
-    snap('check', 4, `Consider [${item.start}, ${item.end}]: is ${item.start} ≥ ${keptEnd ?? '−∞'}?`, item.index)
+    const first = keptEnd === null
+    snap('check', 4, `Consider [${item.start}, ${item.end}]: is ${item.start} ≥ ${keptEnd ?? '−∞'}?`, item.index,
+      `Compare this interval's start with the end of the last kept interval. Only a start before that end means an overlap.`,
+      { left: { label: 'Start', value: item.start }, right: { label: 'Kept end', value: keptEnd ?? '−∞' }, op: '>=', verdict: first ? 'Nothing is kept yet, so it is kept.' : (item.start >= keptEnd ? 'It starts at or after the kept end, so it is kept.' : 'It starts too early, so it overlaps.') })
     if (keptEnd === null || item.start >= keptEnd) {
       kept.push(item)
       keptEnd = item.end
-      snap('keep', 6, `${item.start} ≥ the kept end, so keep [${item.start}, ${item.end}]; keptEnd becomes ${keptEnd}.`, item.index)
+      snap('keep', 6, `${item.start} ≥ the kept end, so keep [${item.start}, ${item.end}]; keptEnd becomes ${keptEnd}.`, item.index,
+        `[${item.start}, ${item.end}] touches nothing kept, so it stays. Its end ${keptEnd} is now the boundary for later intervals.`)
     } else {
       removed.push(item)
-      snap('remove', 8, `${item.start} < ${keptEnd}, so [${item.start}, ${item.end}] overlaps; remove it.`, item.index)
+      snap('remove', 8, `${item.start} < ${keptEnd}, so [${item.start}, ${item.end}] overlaps; remove it.`, item.index,
+        `[${item.start}, ${item.end}] begins before the kept interval ends, so one of the two must go. The one ending later is the one removed, and the count goes up by one.`)
     }
   }
-  snap('done', 9, `Done: remove ${removed.length} interval${removed.length === 1 ? '' : 's'}.`)
+  snap('done', 9, `Done: remove ${removed.length} interval${removed.length === 1 ? '' : 's'}.`, null,
+    `The loop stops here because every interval has been considered. The removal count ${removed.length} is the answer.`)
   return { input: items, result: removed.length, frames }
 }
 
