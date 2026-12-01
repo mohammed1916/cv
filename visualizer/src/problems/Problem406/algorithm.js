@@ -39,24 +39,31 @@ export function buildTrace(people) {
   })
 
   snap({ phase: 'init', index: -1, person: null, insertAt: null, activeLine: 2,
+    why: 'We do this step and repeat it until every person is placed. Each person goes to index k, because exactly k taller-or-equal people must stand in front, and taller people are already placed. The queue starts empty, and people are sorted tallest first.',
     message: `Sorted ${order.length} people: tallest first, then smaller k first.` })
 
   for (let index = 0; index < order.length; index++) {
     const [h, k] = order[index]
     snap({ phase: 'pick', index, person: [h, k], insertAt: k, activeLine: 4,
+      why: `Person ${index + 1} of ${order.length} is height ${h} with k = ${k}. Everyone already placed is at least as tall, so the k count can be checked against the queue length right now.`,
       message: `Next person: height ${h}, k = ${k}.` })
     if (k > queue.length) {
       snap({ phase: 'fail', index, person: [h, k], insertAt: k, activeLine: 5,
+        why: `The loop stops here because k = ${k} is larger than the ${queue.length} people already placed, so there are not enough taller people to stand in front. No valid queue exists.`,
+        compare: { left: { label: 'k', value: k }, right: { label: 'Placed so far', value: queue.length }, op: '>', verdict: 'Too few people in front, so the queue fails.' },
         message: `Only ${queue.length} people placed, but k = ${k}: no queue fits this count.` })
       throw new Error(`No queue satisfies the counts: person (${h}, ${k}) needs ${k} taller-or-equal people in front.`)
     }
     queue.splice(k, 0, [h, k])
     snap({ phase: 'insert', index, person: [h, k], insertAt: k, activeLine: 6,
+      why: `k = ${k} is not larger than the ${queue.length - 1} people already placed, so the check passes. Inserting at index ${k} leaves exactly ${k} people in front.`,
+      compare: { left: { label: 'k', value: k }, right: { label: 'Placed so far', value: queue.length - 1 }, op: '<=', verdict: 'Enough people placed, so insert at index k.' },
       message: `Insert (${h}, ${k}) at index ${k}.` })
   }
 
   const result = queue.map(pair => [...pair])
   snap({ phase: 'done', index: order.length, person: null, insertAt: null, activeLine: 7,
+    why: `The loop stops here because every person has been placed. Each person has exactly k taller-or-equal people in front, giving a queue of ${result.length} people.`,
     message: `Done: ${result.length} people in queue order.` })
   return { input: people, result, frames }
 }
