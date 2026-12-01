@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HeapView from '../../components/shared/HeapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'arr and k (JSON)',
   url: 'https://leetcode.com/problems/k-th-smallest-prime-fraction/',
   complexity: 'O((n + k) log n) time, O(n) space. Visualization limited to 12 values.',
+  intuition: 'We pop the smallest fraction and push its successor, repeating until k-1 pops have happened, so the heap top is the k-th smallest.',
   question: "Given sorted primes and k, return the k-th smallest fraction formed by two entries with the numerator earlier in the list.",
   approaches: [
     { name: "Min-heap over rows", intuition: "Start with the fraction arr[0]/arr[j] for every j, pop the smallest, and push its successor in the same column.", time: "O((n + k) log n)", space: "O(n)" },
@@ -26,7 +27,7 @@ const definition = {
   ],
 }
 export default function KthSmallestPrimeFraction() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="arr" length={run.input.arr.length} valueAt={i => run.input.arr[i]} roleAt={i => step.current ? (i === step.current[0] ? 'numerator' : i === step.current[1] ? 'denominator' : '') : ''} />
     {step.heapState && <HeapView {...step.heapState} />}
     <IndexedSequence label="Popped in order" length={Math.max(step.popped.length, 1)} valueAt={i => step.popped[i] ?? ' '} indexOffset={1} />
