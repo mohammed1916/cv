@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -9,6 +9,7 @@ const definition = {
   ],
   parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'rec1 and rec2 (JSON object of [x1, y1, x2, y2])',
+  intuition: 'We do this step and repeat it for the x-axis, then the y-axis; the rectangles overlap only if both shared parts have positive length.',
   url: 'https://leetcode.com/problems/rectangle-overlap/',
   complexity: 'O(1) time and O(1) space.',
   question: "Decide whether two axis-aligned rectangles overlap with positive area, so touching edges do not count.",
@@ -40,7 +41,7 @@ function Scene({ rec1, rec2 }) {
 }
 
 export default function RectangleOverlap() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <Scene rec1={run.input.rec1} rec2={run.input.rec2} />
     <output aria-label="Step">{step.message}</output>
   </>} renderReasoning={() => <>

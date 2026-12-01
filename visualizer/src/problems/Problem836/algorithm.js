@@ -37,10 +37,22 @@ export function buildTrace({ rec1, rec2 }) {
   const overlapX = ax1 < bx2 && bx1 < ax2
   const overlapY = ay1 < by2 && by1 < ay2
   const result = overlapX && overlapY
+  // The shared part of each axis runs from its larger left edge to its smaller right edge.
+  const xLeft = Math.max(ax1, bx1), xRight = Math.min(ax2, bx2)
+  const yLeft = Math.max(ay1, by1), yRight = Math.min(ay2, by2)
   const frames = [
-    { phase: 'x', rec1, rec2, axis: 'x', ok: overlapX, activeLine: L('const overlapX'), pythonLine: P('overlap_x ='), message: `x ranges [${ax1}, ${ax2}] and [${bx1}, ${bx2}] ${overlapX ? 'overlap' : 'do not overlap'}.` },
-    { phase: 'y', rec1, rec2, axis: 'y', ok: overlapY, activeLine: L('const overlapY'), pythonLine: P('overlap_y ='), message: `y ranges [${ay1}, ${ay2}] and [${by1}, ${by2}] ${overlapY ? 'overlap' : 'do not overlap'}.` },
-    { phase: 'done', rec1, rec2, axis: null, ok: result, result, activeLine: L('return overlapX'), pythonLine: P('return overlap_x'), message: result ? 'Both ranges overlap, so the rectangles share area.' : 'At least one axis has no overlap, so the rectangles are apart or only touch.' },
+    { phase: 'x', rec1, rec2, axis: 'x', ok: overlapX, activeLine: L('const overlapX'), pythonLine: P('overlap_x ='),
+      why: `Check the x-axis first. The shared x-part runs from ${xLeft} to ${xRight}, and it has positive width only when ${xRight} is greater than ${xLeft}.`,
+      compare: { left: { label: 'Shared right edge', value: xRight }, right: { label: 'Shared left edge', value: xLeft }, op: overlapX ? '>' : '<=', verdict: overlapX ? 'The x-part has positive width.' : 'No positive x-width, so the rectangles cannot share area.' },
+      message: `x ranges [${ax1}, ${ax2}] and [${bx1}, ${bx2}] ${overlapX ? 'overlap' : 'do not overlap'}.` },
+    { phase: 'y', rec1, rec2, axis: 'y', ok: overlapY, activeLine: L('const overlapY'), pythonLine: P('overlap_y ='),
+      why: `Now the y-axis. The shared y-part runs from ${yLeft} to ${yRight}. Both axes must have positive width for the rectangles to share area.`,
+      compare: { left: { label: 'Shared top edge', value: yRight }, right: { label: 'Shared bottom edge', value: yLeft }, op: overlapY ? '>' : '<=', verdict: overlapY ? 'The y-part has positive height.' : 'No positive y-height, so the rectangles cannot share area.' },
+      message: `y ranges [${ay1}, ${ay2}] and [${by1}, ${by2}] ${overlapY ? 'overlap' : 'do not overlap'}.` },
+    { phase: 'done', rec1, rec2, axis: null, ok: result, result, activeLine: L('return overlapX'), pythonLine: P('return overlap_x'),
+      why: `Both axis checks are finished: x ${overlapX ? 'overlaps' : 'does not overlap'} and y ${overlapY ? 'overlaps' : 'does not overlap'}. The answer is ${result}, because positive-area overlap needs both.`,
+      compare: null,
+      message: result ? 'Both ranges overlap, so the rectangles share area.' : 'At least one axis has no overlap, so the rectangles are apart or only touch.' },
   ]
   return { input: { rec1, rec2 }, result, frames }
 }
