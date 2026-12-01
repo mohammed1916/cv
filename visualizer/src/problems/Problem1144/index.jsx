@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
-import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
+import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel, idea } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
 const definition = {
   question: "Find the fewest decrements that make an array alternate between peaks and valleys.",
+  intuition: idea,
   approaches: [
     { name: "Two patterns, cheaper one wins", intuition: "Try lowering even positions or odd positions; price each pattern and keep the cheaper.", time: "O(n)", space: "O(1)" },
   ],
@@ -14,7 +15,7 @@ const definition = {
 }
 
 export default function ZigzagDecrementsVisual() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const s = step.snapshot
       const values = s.nums

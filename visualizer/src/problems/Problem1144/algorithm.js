@@ -1,6 +1,8 @@
 // Original teaching model. The values are invented for this visualization.
 // Valleys never touch each other, so each one is priced by its own neighbours and the two alternating patterns are compared.
 
+export const idea = 'We price each valley and repeat for every position of each pattern until both patterns are priced, then keep the cheaper one.'
+
 export const phases = [
   { id: 'setup', label: 'Setup', description: 'Two patterns are possible: lower the even positions, or lower the odd positions.' },
   { id: 'even', label: 'Even valleys', description: 'Price the pattern whose valleys sit at even positions.' },
@@ -69,6 +71,8 @@ export function buildTrace(nums) {
   frames.push({
     phase: 'setup', activeLine: at('const cost = start'), pythonLine: pyAt('def min_decrements'),
     message: `${n} values. A valley must sit below both of its neighbours. Lowering a valley never affects another valley, because valleys are never next to each other.`,
+    why: `${idea} Here we price two patterns, and valleys never touch, so each one is priced from its own neighbours.`,
+    compare: null,
     snapshot: snap(),
   })
 
@@ -86,12 +90,26 @@ export function buildTrace(nums) {
       const message = cut > 0
         ? `Valley at position ${i} (value ${nums[i]}): ${neighbourText}, so lower it by ${cut} to ${lower - 1}.`
         : `Valley at position ${i} (value ${nums[i]}): ${neighbourText}, so it is already below and costs nothing.`
+      const why = Number.isFinite(lower)
+        ? `The loop visits valley ${i} and repeats for each valley of this pattern. The valley must be below its smallest neighbour, ${lower}. ${cut > 0 ? `Its value ${nums[i]} is too high, so ${cut} moves are needed.` : `Its value ${nums[i]} is already below, so no move is needed.`}`
+        : `Valley ${i} is the only value in the array, so there is no neighbour to compare with and it costs nothing.`
       frames.push({
         phase, activeLine: at(cut > 0 ? 'total += ' : 'if (nums[i] >= lower)'), pythonLine: pyAt(cut > 0 ? 'total += nums[i]' : 'if nums[i] >= lower'),
-        message,
+        message, why,
+        compare: Number.isFinite(lower)
+          ? { left: { label: `Value at ${i}`, value: nums[i] }, right: { label: 'Smallest neighbour', value: lower }, op: nums[i] >= lower ? '>=' : '<', verdict: cut > 0 ? `It must drop to ${lower - 1}, which costs ${cut}.` : 'Already below its neighbour, so it costs nothing.' }
+          : null,
         snapshot: snap({ start, index: i, lower: Number.isFinite(lower) ? lower : null, cut, total, roles }),
       })
     }
+    // The loop over this pattern's valleys has ended: this stop frame records the pattern's total before the next pattern starts.
+    frames.push({
+      phase, activeLine: at('return total'), pythonLine: pyAt('return total'),
+      message: `The ${start === 0 ? 'even' : 'odd'} pattern costs ${total} in total.`,
+      why: `The loop stops here because the next valley would be past the end of the array, so every valley of the ${start === 0 ? 'even' : 'odd'} pattern has been priced at ${total}.`,
+      compare: null,
+      snapshot: snap({ start, index: null, lower: null, cut: 0, total, roles }),
+    })
     totals.push(total)
   }
 
@@ -99,6 +117,8 @@ export function buildTrace(nums) {
   frames.push({
     phase: 'done', activeLine: at('return Math.min(cost(0)'), pythonLine: pyAt('return min(cost(0), cost(1))'),
     message: `Even-valley pattern costs ${totals[0]}, odd-valley pattern costs ${totals[1]}. The answer is ${result}.`,
+    why: `The two totals are compared and the smaller one is kept. Even pattern ${totals[0]} against odd pattern ${totals[1]} gives ${result}.`,
+    compare: { left: { label: 'Even pattern', value: totals[0] }, right: { label: 'Odd pattern', value: totals[1] }, op: totals[0] <= totals[1] ? '<=' : '>', verdict: `The cheaper pattern, ${result}, is the answer.` },
     snapshot: snap({ total: result, roles: roleFor(totals[0] <= totals[1] ? 0 : 1) }),
   })
   return { input: nums, result, frames }
