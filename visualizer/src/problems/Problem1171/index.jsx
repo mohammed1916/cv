@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/',
   complexity: 'O(n) time and O(n) space with a hash map of running sums.',
   question: "Remove every run of consecutive nodes in a linked list whose values sum to zero, repeating until none remain.",
+  intuition: "We keep a running total and cut out each stretch between two equal totals, and we repeat until the pointer reaches the end of the list.",
   approaches: [
     { name: "Prefix sums in a map", intuition: "Record the last node for each running sum, and skip the nodes between equal prefix sums.", time: "O(n)", space: "O(n)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function ZeroSumNodes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const nodes = run.input.head.map((value, id) => ({ id, value }))
     const roles = {}
     nodes.forEach(node => { roles[node.id] = step.removed[node.id] ? 'removed' : 'kept' })
