@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/interval-list-intersections/',
   complexity: 'O(m + n) time for lists of m and n intervals. The visualization caps each list at 12 intervals.',
   question: "Given two sorted lists of disjoint intervals, return the intervals where they overlap.",
+  intuition: "We compare the current pair, advance the interval that ends first, and repeat until one list runs out.",
   approaches: [
     { name: "Two pointers", intuition: "Intersect the current pair and advance whichever interval ends first.", time: "O(m + n)", space: "O(output)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function IntervalListIntersections() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="List a" length={run.input.a.length} active={step.i} valueAt={i => `[${run.input.a[i]}]`} />
     <IndexedSequence label="List b" length={run.input.b.length} active={step.j} valueAt={i => `[${run.input.b[i]}]`} />
     <output aria-label="Overlaps">{`Overlaps: ${step.result.map(r => `[${r}]`).join(', ') || 'none yet'}`}</output>

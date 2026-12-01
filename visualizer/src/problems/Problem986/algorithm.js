@@ -16,21 +16,32 @@ export function parseInput(text) {
 export function buildTrace(spec) {
   const { a, b } = spec
   const result = []
-  const frames = [{ phase: 'start', activeLine: L('set i and j to 0'), pythonLine: 2, i: 0, j: 0, pair: null, result: [], message: 'Walk both lists together. Two intervals overlap when the larger start is at most the smaller end.' }]
+  const frames = [{ phase: 'start', activeLine: L('set i and j to 0'), pythonLine: 2, i: 0, j: 0, pair: null, result: [], compare: null,
+    why: 'We walk both sorted lists together and repeat one pair at a time until one list runs out. Two intervals overlap when the larger start is at most the smaller end.',
+    message: 'Walk both lists together. Two intervals overlap when the larger start is at most the smaller end.' }]
   let i = 0, j = 0
   while (i < a.length && j < b.length) {
     const lo = Math.max(a[i][0], b[j][0]), hi = Math.min(a[i][1], b[j][1])
+    const nextMove = a[i][1] < b[j][1] ? `[${a[i]}] ends first, so list a moves on.` : `[${b[j]}] ends no later, so list b moves on.`
     if (lo <= hi) {
       result.push([lo, hi])
-      frames.push({ phase: 'overlap', activeLine: L('append [lo, hi]'), pythonLine: 8, i, j, pair: [lo, hi], result: result.map(r => [...r]), message: `[${a[i]}] and [${b[j]}] overlap at [${lo}, ${hi}].` })
+      frames.push({ phase: 'overlap', activeLine: L('append [lo, hi]'), pythonLine: 8, i, j, pair: [lo, hi], result: result.map(r => [...r]),
+        compare: { left: { label: 'Larger start', value: lo }, right: { label: 'Smaller end', value: hi }, op: '<=', verdict: 'So the two intervals share the part from lo to hi.' },
+        why: `The larger start is ${lo} and the smaller end is ${hi}. ${lo} is at most ${hi}, so [${a[i]}] and [${b[j]}] share a stretch, and [${lo}, ${hi}] is recorded. ${nextMove}`,
+        message: `[${a[i]}] and [${b[j]}] overlap at [${lo}, ${hi}].` })
     } else {
-      frames.push({ phase: 'skip', activeLine: L('if lo is at most hi'), pythonLine: 7, i, j, pair: null, result: result.map(r => [...r]), message: `[${a[i]}] and [${b[j]}] do not overlap.` })
+      frames.push({ phase: 'skip', activeLine: L('if lo is at most hi'), pythonLine: 7, i, j, pair: null, result: result.map(r => [...r]),
+        compare: { left: { label: 'Larger start', value: lo }, right: { label: 'Smaller end', value: hi }, op: '>', verdict: 'No shared part, so nothing is recorded.' },
+        why: `The larger start is ${lo} and the smaller end is ${hi}. ${lo} is more than ${hi}, so [${a[i]}] and [${b[j]}] have no shared part. ${nextMove}`,
+        message: `[${a[i]}] and [${b[j]}] do not overlap.` })
     }
     // Advance the interval that ends first; it cannot overlap anything later in the other list.
     if (a[i][1] < b[j][1]) i++
     else j++
   }
-  frames.push({ phase: 'done', activeLine: L('return result'), pythonLine: 13, i, j, pair: null, result: result.map(r => [...r]), message: `${result.length} overlap(s) found.` })
+  frames.push({ phase: 'done', activeLine: L('return result'), pythonLine: 13, i, j, pair: null, result: result.map(r => [...r]), compare: null,
+    why: `The loop stops here because i is ${i} of ${a.length} and j is ${j} of ${b.length}: one list has no intervals left, so no later pair can overlap. ${result.length} overlap(s) were recorded.`,
+    message: `${result.length} overlap(s) found.` })
   return { input: spec, result, frames }
 }
 
