@@ -58,16 +58,19 @@ export function buildTrace({ text, queries }) {
   const masks = [0]
   const answers = []
   const state = { text, index: null, letter: null, masks, query: null, letters: [], odd: null, need: null, k: null, answer: null, answers }
-  const push = (phase, key, message) => frames.push({
-    phase, activeLine: L[key], pythonLine: P[key], message,
+  const push = (phase, key, message, why, compare) => frames.push({
+    phase, activeLine: L[key], pythonLine: P[key], message, why,
+    ...(compare ? { compare } : {}),
     snapshot: { ...state, masks: [...masks], answers: [...answers], letters: [...state.letters] },
   })
 
-  push('prefix', 'prefix', 'Start with mask 0: the empty prefix has no letter with an odd count.')
+  push('prefix', 'prefix', 'Start with mask 0: the empty prefix has no letter with an odd count.',
+    'Bit j of the mask records the parity of letter j. The empty prefix has no letters, so every bit is 0.')
   for (let i = 0; i < text.length; i++) {
     masks.push(masks[i] ^ bitOf(text[i]))
     Object.assign(state, { index: i, letter: text[i] })
-    push('prefix', 'step', `Toggle ${text[i]} at index ${i}. Its parity flips, and the mask is now ${masks[i + 1]}.`)
+    push('prefix', 'step', `Toggle ${text[i]} at index ${i}. Its parity flips, and the mask is now ${masks[i + 1]}.`,
+      `Each ${text[i]} flips its own bit with XOR, so an even number of ${text[i]}s cancels out and an odd number leaves the bit set.`)
   }
 
   for (const [l, r, k] of queries) {
@@ -76,16 +79,21 @@ export function buildTrace({ text, queries }) {
     const need = Math.floor(odd / 2)
     const answer = need <= k
     Object.assign(state, { query: [l, r, k], letters, odd, need: null, k, answer: null, index: null, letter: null })
-    push('query', 'odd', `Substring ${l} to ${r}: ${odd} letter${odd === 1 ? '' : 's'} with an odd count${odd ? ` (${letters.join(', ')})` : ''}.`)
+    push('query', 'odd', `Substring ${l} to ${r}: ${odd} letter${odd === 1 ? '' : 's'} with an odd count${odd ? ` (${letters.join(', ')})` : ''}.`,
+      `XOR of mask[${r + 1}] and mask[${l}] cancels every letter counted an even number of times, leaving ${odd} letter${odd === 1 ? '' : 's'} with an odd count inside the substring.`)
     Object.assign(state, { need })
-    push('query', 'need', `One odd letter may stay in the center, so the rest must be paired. That takes ${need} replacement${need === 1 ? '' : 's'}.`)
+    push('query', 'need', `One odd letter may stay in the center, so the rest must be paired. That takes ${need} replacement${need === 1 ? '' : 's'}.`,
+      `One odd letter can sit in the center of a palindrome, and each replacement fixes two odd letters. With ${odd} odd letters that is floor(${odd} / 2) = ${need}.`)
     answers.push(answer)
     Object.assign(state, { answer, answers: [...answers] })
-    push('query', 'answer', `${need} ≤ ${k}? ${answer ? 'Yes, so this substring can become a palindrome.' : 'No, so it cannot.'}`)
+    push('query', 'answer', `${need} ≤ ${k}? ${answer ? 'Yes, so this substring can become a palindrome.' : 'No, so it cannot.'}`,
+      `The allowance is k = ${k}, and the substring needs ${need} replacements. Compare the two numbers to decide this query.`,
+      { left: { label: 'replacements needed', value: need }, right: { label: 'k', value: k }, op: '<=', verdict: answer ? 'Yes, so this substring can become a palindrome.' : 'No, so it cannot.' })
   }
 
   Object.assign(state, { query: null, letters: [], odd: null, need: null, k: null, answer: null })
-  push('done', 'ret', `Answers in query order: ${answers.map(a => (a ? 'true' : 'false')).join(', ')}.`)
+  push('done', 'ret', `Answers in query order: ${answers.map(a => (a ? 'true' : 'false')).join(', ')}.`,
+    `The loop stops after query ${queries.length}: no queries remain, so the answers are returned in the order they were asked.`)
   return { input: { text, queries }, result: answers, frames }
 }
 

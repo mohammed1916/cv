@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
 const definition = {
   number: meta.number, phases, parse: parseInput, build: buildTrace, code, python, inputLabel,
+  intuition: "We build parity masks once, then answer each query with one XOR and a bit count until every query is answered.",
   question: "For each query, decide whether a substring can be rearranged into a palindrome after replacing at most a given number of letters.",
   approaches: [
     { name: "Prefix parity masks", intuition: "Store the parity of each letter's count in prefix masks, then count the set bits in the query's mask.", time: "O(n + q x 26)", space: "O(n)" },
@@ -29,7 +30,7 @@ function ParityRow({ letters }) {
 }
 
 export default function CanMakePalindromeFromSubstring() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { text, query, letters, need, k, answer, answers, index } = step.snapshot
     const [l, r] = query ?? [-1, -2]
     const chars = [...text]
