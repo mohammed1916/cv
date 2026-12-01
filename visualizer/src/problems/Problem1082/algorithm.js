@@ -67,20 +67,20 @@ export function parseInput(text) {
 export function buildTrace(input) {
   const { Sales } = input
   const frames = []
-  frames.push(frame('load', 'FROM Sales', 'def ', 'Read the sales records.', ['seller_id', 'price'], Sales))
+  frames.push(frame('load', 'FROM Sales', 'def ', 'Read the sales records.', ['seller_id', 'price'], Sales, { why: `We do this step and repeat it for each sale until every sale has been added to its seller's total. The query first reads all ${Sales.length} sales, and no totals exist yet.` }))
 
   const totals = new Map()
   for (const sale of Sales) {
     totals.set(sale.seller_id, (totals.get(sale.seller_id) ?? 0) + sale.price)
     const summary = [...totals].map(([seller_id, total]) => ({ seller_id, total_price: total }))
-    frames.push(frame('sum', 'GROUP BY seller_id', 'totals =', `Add ${sale.price} to seller ${sale.seller_id}.`, ['seller_id', 'total_price'], summary))
+    frames.push(frame('sum', 'GROUP BY seller_id', 'totals =', `Add ${sale.price} to seller ${sale.seller_id}.`, ['seller_id', 'total_price'], summary, { why: `This sale of ${sale.price} belongs to seller ${sale.seller_id}, so that seller's running total becomes ${totals.get(sale.seller_id)}.` }))
   }
 
   const top = Math.max(...totals.values())
   const marked = [...totals].map(([seller_id, total]) => ({ seller_id, total_price: total, kept: total === top ? 'yes' : 'no' }))
-  frames.push(frame('max', 'HAVING SUM', 'kept =', `The largest total is ${top}.`, ['seller_id', 'total_price', 'kept'], marked))
+  frames.push(frame('max', 'HAVING SUM', 'kept =', `The largest total is ${top}.`, ['seller_id', 'total_price', 'kept'], marked, { why: `The HAVING test compares each seller's total with the largest total, ${top}. A seller equal to it is kept; a smaller total is dropped.` }))
 
   const result = marked.filter(row => row.kept === 'yes').map(row => ({ seller_id: row.seller_id })).sort((a, b) => a.seller_id - b.seller_id)
-  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} seller${result.length === 1 ? '' : 's'}.`, ['seller_id'], result))
+  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} seller${result.length === 1 ? '' : 's'}.`, ['seller_id'], result, { why: `The loop stops here because every seller has been compared with the largest total. The sellers that stayed are sorted by id and returned.` }))
   return { input, result, frames }
 }
