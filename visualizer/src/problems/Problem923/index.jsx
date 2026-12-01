@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function ThreeSumMultiplicity() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Sorted arr (i, j, k pointers)" length={run.sorted.length} active={step.i} valueAt={i => run.sorted[i]}
       roleAt={i => i === step.j ? 'left' : i === step.k ? 'right' : step.j2 !== undefined && i > step.j && i <= step.j2 ? 'run' : step.k2 !== undefined && i < step.k && i >= step.k2 ? 'run' : ''} />
     <output aria-label="Total">{step.sum === undefined ? '' : `Current sum ${step.sum} (target ${run.input.target}). `}Triples counted: {step.ans}</output>
