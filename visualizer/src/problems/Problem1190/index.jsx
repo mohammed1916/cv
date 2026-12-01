@@ -2,7 +2,7 @@ import authoredExamples0 from '../../config/examples/collection--1190.js';
 
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence';
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm';
 
@@ -10,6 +10,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, pythonLineMap, phases,
   inputLabel: 'Text with brackets (JSON object)',
   complexity: 'O(n) time and O(n) extra space: a stack pairs brackets, then one walk writes each letter once.',
+  intuition: "We walk the string, jumping at brackets and writing letters, and repeat until the walk leaves the string.",
   question: "Reverse the letters inside every pair of matching parentheses, starting from the innermost pair.",
   approaches: [
     { name: "Stack of segments", intuition: "Push the text at each open bracket and reverse it when the matching close bracket appears.", time: "O(n)", space: "O(n)" },
@@ -18,7 +19,7 @@ const definition = {
 };
 
 function ReverseInParentheses() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot;
     const text = run.input.s;
     return <>
