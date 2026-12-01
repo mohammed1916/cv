@@ -36,34 +36,40 @@ export function buildTrace(s) {
   const stack = []
   let current = ''
   let count = 0
-  const emit = (phase, activeLine, index, ch, message) => frames.push({
+  const emit = (phase, activeLine, index, ch, message, why) => frames.push({
     phase, activeLine, index, ch: ch ?? null, current, count,
-    stack: stack.map(entry => ({ ...entry })), message,
+    stack: stack.map(entry => ({ ...entry })), message, why,
   })
 
-  emit('start', 3, -1, null, `Start with s = "${s}", current = "", count = 0.`)
+  emit('start', 3, -1, null, `Start with s = "${s}", current = "", count = 0.`,
+    `Nothing has been read yet, so the decoded text is empty, no count is pending, and no group is open. The stack is empty.`)
   for (let i = 0; i < s.length; i++) {
     const ch = s[i]
     if (ch >= '0' && ch <= '9') {
       count = count * 10 + Number(ch)
-      emit('digit', 5, i, ch, `Digit '${ch}': count is now ${count}.`)
+      emit('digit', 5, i, ch, `Digit '${ch}': count is now ${count}.`,
+        `'${ch}' is a digit, so the pending repeat count becomes ${count}. Digits that arrive in a row form one number, so a count like 12 is built as 1 then 12.`)
     } else if (ch === '[') {
       stack.push({ count, prefix: current })
-      emit('open', 6, i, ch, `'[': push (count ${count}, text "${current}"), then start an empty inner text.`)
+      emit('open', 6, i, ch, `'[': push (count ${count}, text "${current}"), then start an empty inner text.`,
+        `'[' opens a group that repeats what is inside it ${count} time(s). The text "${current}" and count ${count} are pushed so they can be restored at the matching ']'.`)
       current = ''
       count = 0
     } else if (ch === ']') {
       const { count: repeats, prefix } = stack.pop()
       const inner = current
       current = prefix + inner.repeat(repeats)
-      emit('close', 7, i, ch, `']': pop (count ${repeats}, prefix "${prefix}"). "${prefix}" + "${inner}" × ${repeats} = "${current}".`)
+      emit('close', 7, i, ch, `']': pop (count ${repeats}, prefix "${prefix}"). "${prefix}" + "${inner}" × ${repeats} = "${current}".`,
+        `']' closes the innermost group. The inner text "${inner}" is repeated ${repeats} time(s) and joined to the saved prefix "${prefix}", giving "${current}". The stack now has ${stack.length} open group(s).`)
     } else {
       current += ch
-      emit('letter', 8, i, ch, `Letter '${ch}': current is "${current}".`)
+      emit('letter', 8, i, ch, `Letter '${ch}': current is "${current}".`,
+        `'${ch}' is a letter, not a digit or bracket, so it is plain text at the current depth. It is appended to the inner text, which is now "${current}".`)
     }
   }
 
-  emit('done', 9, s.length, null, `Done. Decoded string: "${current}".`)
+  emit('done', 9, s.length, null, `Done. Decoded string: "${current}".`,
+    `The loop stops here because every character of s has been read. The stack has ${stack.length} open group(s), so nothing is left unclosed, and the decoded text is "${current}".`)
   return { input: s, result: current, frames }
 }
 
