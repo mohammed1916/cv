@@ -34,13 +34,18 @@ export const python = PY_LINES.join('\n')
 export function buildTrace(n) {
   const MODN = 1000000007n
   const dp = [1n, 1n, 2n]
-  const frames = [{ phase: 'base', i: n < 3 ? n : 2, dp: dp.slice(0, Math.max(n, 2) + 1).map(String), reads: [], activeLine: L('const dp = [1n'), pythonLine: P('dp = [1, 1, 2]'), message: 'Base cases: 1 tiling for width 0 and 1, and 2 tilings for width 2.' }]
+  const frames = [{ phase: 'base', i: n < 3 ? n : 2, dp: dp.slice(0, Math.max(n, 2) + 1).map(String), reads: [], activeLine: L('const dp = [1n'), pythonLine: P('dp = [1, 1, 2]'),
+    why: 'We fill the table from left to right and repeat one recurrence until width n is reached. The first three widths are known, so they are written down before the loop starts.',
+    message: 'Base cases: 1 tiling for width 0 and 1, and 2 tilings for width 2.' }]
   for (let i = 3; i <= n; i++) {
     dp[i] = (2n * dp[i - 1] + dp[i - 3]) % MODN
     frames.push({ phase: 'step', i, dp: dp.map(String), reads: [i - 1, i - 3], activeLine: L('dp[i] = (2n'), pythonLine: P('dp.append'),
+      why: `Width ${i} reads two earlier entries: dp[${i - 1}] = ${dp[i - 1]} (a vertical domino on the last column) and dp[${i - 3}] = ${dp[i - 3]} (the tromino block three columns back). Twice the first plus the second gives dp[${i}].`,
       message: `dp[${i}] = 2 · dp[${i - 1}] + dp[${i - 3}] = 2 · ${dp[i - 1]} + ${dp[i - 3]}, reduced modulo 1,000,000,007 to ${dp[i]}.` })
   }
   const result = Number(dp[n])
-  frames.push({ phase: 'done', i: n, dp: dp.map(String), reads: [], result, activeLine: L('return dp[n]'), pythonLine: P('return dp[n]'), message: `Tilings of a 2 by ${n} board: ${result}.` })
+  frames.push({ phase: 'done', i: n, dp: dp.map(String), reads: [], result, activeLine: L('return dp[n]'), pythonLine: P('return dp[n]'),
+    why: n < 3 ? `Width ${n} is already a base case, so no loop runs and the answer is read straight from the table.` : `The loop stops after width ${n}, because that is the last width asked for. The answer is dp[${n}].`,
+    message: `Tilings of a 2 by ${n} board: ${result}.` })
   return { input: n, result, frames }
 }
