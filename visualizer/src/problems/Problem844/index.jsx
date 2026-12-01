@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace"
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/backspace-string-compare/',
   complexity: 'O(n + m) time and O(1) extra space.',
   question: "Compare two strings after applying backspaces, where each # erases the character before it.",
+  intuition: "We move two pointers backwards and repeat, skipping erased characters, until both strings are used up or a surviving pair differs.",
   approaches: [
     { name: "Two pointers from the end", intuition: "Walk both strings backwards, skipping characters erased by later #, and compare the surviving characters.", time: "O(n + m)", space: "O(1)" },
     { name: "Stack build", intuition: "Build each final string with a stack and compare.", time: "O(n + m)", space: "O(n + m)" },
@@ -37,7 +38,7 @@ function Pointer({ label, text, pointer, name, erased }) {
 }
 
 export default function BackspaceCompare() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <Pointer label="s (pointer i)" text={run.input.s} pointer={step.i} name="i" erased={step.erased?.s} />
     <Pointer label="t (pointer j)" text={run.input.t} pointer={step.j} name="j" erased={step.erased?.t} />
     <output aria-label="Step">{step.message}</output>
