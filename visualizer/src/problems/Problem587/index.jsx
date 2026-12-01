@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/erect-fence.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '587',
+  intuition: 'We walk the points in angle order, popping only on right turns, and repeat until every candidate is tried.',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'JSON array of [x, y] points',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function ErectFenceVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ErectFenceScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ErectFenceScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ErectFenceVisualizer, storyGuide);
