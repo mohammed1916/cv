@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,7 +25,7 @@ const definition = {
 }
 export default function ReachingPoints() {
   const target = run => [run.input.sx, run.input.sy]
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Start (sx, sy)" length={2} valueAt={i => target(run)[i]} />
     <IndexedSequence label="Current backward point (tx, ty)" length={2} valueAt={i => [step.tx, step.ty][i]} roleAt={i => (i === 0 ? 'x' : 'y')} />
     <output aria-label="Verdict">{step.phase === 'done' ? `Reachable: ${run.result}` : 'Working backwards...'}</output>
