@@ -131,7 +131,7 @@ export function buildTrace(parsed) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 3, message: `Window size k = ${k}. Both heaps start empty.` })
+  push({ phase: 'init', activeLine: 3, why: 'The window needs two heaps: small keeps the lower half, large keeps the upper half. Both start empty, so the median is always at a top.', message: `Window size k = ${k}. Both heaps start empty.` })
 
   for (let i = 0; i < nums.length; i++) {
     const x = nums[i]
@@ -149,6 +149,8 @@ export function buildTrace(parsed) {
       where = 'large'
     }
     push({ phase: 'insert', activeLine: 5, i, inserted: x, windowStart, windowEnd: i,
+      why: `Each new value goes to the heap it belongs in. ${x} is compared with the top of small${top === null ? ', which is empty here, so it goes to small' : ` (${top})`}, so the lower and upper halves stay ordered.`,
+      compare: top === null ? null : { left: { label: 'x', value: x }, right: { label: 'top of small', value: top }, op: where === 'small' ? '<=' : '>', verdict: where === 'small' ? 'At most the top, so it goes to small.' : 'Above the top, so it goes to large.' },
       message: `Insert ${x} into ${where}${top === null ? '' : ` (top of small was ${top})`}.` })
 
     if (i >= k) {
@@ -159,7 +161,7 @@ export function buildTrace(parsed) {
       else largeSize--
       delayed.set(old, (delayed.get(old) ?? 0) + 1)
       prune()
-      push({ phase: 'expire', activeLine: 6, i, expired: old, windowStart: i - k + 1, windowEnd: i,
+      push({ phase: 'expire', activeLine: 6, i, expired: old, why: `${old} is now outside the window. Removing it from the middle of a heap is slow, so it is marked and removed only when it reaches a top.`, windowStart: i - k + 1, windowEnd: i,
         message: `${old} leaves the window. It is marked for deletion and removed when it reaches a top.` })
     }
 
@@ -179,18 +181,18 @@ export function buildTrace(parsed) {
       smallSize++
     }
     prune()
-    push({ phase: 'rebalance', activeLine: 7, i, windowStart, windowEnd: i,
+    push({ phase: 'rebalance', activeLine: 7, i, why: `small must hold the lower half of the ${size} live values, which is ${target}. Moving tops between the heaps restores that count.`, compare: { left: { label: 'small size', value: smallSize }, right: { label: 'Target', value: target }, op: '=', verdict: 'small now holds the lower half, so the median is at its top.' }, windowStart, windowEnd: i,
       message: `Live values: ${size}. small holds ${smallSize}, large holds ${largeSize}.` })
 
     if (i >= k - 1) {
       const median = k % 2 === 1 ? small.top() : (small.top() + large.top()) / 2
       result.push(median)
-      push({ phase: 'median', activeLine: 9, i, median, windowStart: i - k + 1, windowEnd: i,
+      push({ phase: 'median', activeLine: 9, i, median, why: k % 2 === 1 ? `The window has an odd size ${k}, so the median is the top of small, the middle value.` : `The window has an even size ${k}, so the median is the average of the tops of small and large.`, windowStart: i - k + 1, windowEnd: i,
         message: `Window [${nums.slice(i - k + 1, i + 1).join(', ')}]: median ${median}.` })
     }
   }
 
-  push({ phase: 'done', activeLine: 10, message: `Done. ${result.length} medians.` })
+  push({ phase: 'done', activeLine: 10, why: 'The loop stops here because the window has reached the last value, so every window has its median. The list of medians is the answer.', message: `Done. ${result.length} medians.` })
   return { input: parsed, result: [...result], frames }
 }
 
