@@ -45,23 +45,29 @@ export function buildTrace({ buckets, minutesToDie, minutesToTest }) {
     buckets, minutesToDie, minutesToTest, rounds, states, pigs, capacity, ...fields,
   })
 
-  snap({ phase: 'start', activeLine: 2, message: `${minutesToTest} / ${minutesToDie} gives ${rounds} test round(s), so each pig has ${states} outcomes (die in round 1..${rounds}, or survive).` })
-  snap({ phase: 'init', activeLine: 3, message: 'Start with 0 pigs: 1 labelling, enough for only one bucket.' })
+  snap({ phase: 'start', activeLine: 2, why: `We do this step and repeat it until the label count reaches the bucket count. First, ${minutesToTest} / ${minutesToDie} gives ${rounds} test round(s), so each pig has ${states} outcomes: it dies in one round or survives.`, message: `${minutesToTest} / ${minutesToDie} gives ${rounds} test round(s), so each pig has ${states} outcomes (die in round 1..${rounds}, or survive).` })
+  snap({ phase: 'init', activeLine: 3, why: 'Start with zero pigs. With no pigs there is exactly one labelling, the empty one, which can tell apart only a single bucket.', message: 'Start with 0 pigs: 1 labelling, enough for only one bucket.' })
 
   while (capacity < buckets) {
-    snap({ phase: 'check', activeLine: 4, message: `${states}^${pigs} = ${capacity} labels, fewer than ${buckets} buckets. Keep going.` })
+    snap({ phase: 'check', activeLine: 4,
+      why: `The loop repeats while the labels are too few. ${states}^${pigs} = ${capacity} labels cannot give ${buckets} buckets their own labelling, so another pig is needed.`,
+      compare: { left: { label: 'labels', value: capacity }, right: { label: 'buckets', value: buckets }, op: '<', verdict: 'Too few labels, so add a pig.' },
+      message: `${states}^${pigs} = ${capacity} labels, fewer than ${buckets} buckets. Keep going.` })
     pigs += 1
     capacity *= states
-    snap({ phase: 'add', activeLine: 5, message: `Add a pig: ${states}^${pigs} = ${capacity} labels.` })
+    snap({ phase: 'add', activeLine: 5, why: `Not enough labels, so one more pig joins. It can end in any of the ${states} outcomes, so the label count multiplies by ${states}.`, message: `Add a pig: ${states}^${pigs} = ${capacity} labels.` })
   }
 
   const exampleBucket = buckets - 1
   snap({
     phase: 'check', activeLine: 4, capacity, pigs,
+    why: `The loop stops here because ${capacity} labels is at least ${buckets} buckets. Each bucket can now get its own labelling, so ${pigs} pig(s) is enough.`,
+    compare: { left: { label: 'labels', value: capacity }, right: { label: 'buckets', value: buckets }, op: '>=', verdict: 'Enough labels, so the loop stops.' },
     message: `${states}^${pigs} = ${capacity} labels, at least ${buckets} buckets. Stop.`,
   })
   snap({
     phase: 'done', activeLine: 6, pigs, capacity,
+    why: `The answer is ${pigs} pig(s). Each bucket has its own base-${states} label, and bucket ${exampleBucket} is shown as those digits.`,
     result: pigs,
     exampleBucket,
     exampleDigits: digitsOf(exampleBucket, states, pigs),
