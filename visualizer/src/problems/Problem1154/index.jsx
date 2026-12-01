@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'Date as YYYY-MM-DD',
   complexity: 'O(1) time and space: at most eleven month lengths are added.',
   question: "Given a date in a year, return which day of that year it is.",
+  intuition: "We start from the day of the month and add each earlier month's length, and repeat until the target month is reached, which gives the day number.",
   approaches: [
     { name: "Sum month lengths", intuition: "Add the days of every earlier month, leap-year February included, then add the day of month.", time: "O(1)", space: "O(1)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function DayOfYearWorkspace() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
     renderVisual={({ step }) => {
       const s = step.snapshot

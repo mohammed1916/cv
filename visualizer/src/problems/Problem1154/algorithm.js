@@ -56,11 +56,15 @@ export function buildTrace({ year, month, day }) {
   })
   frames.push({
     phase: 'start', activeLine: L.leap, pythonLine: PL.leap,
+    why: `Whether ${year} is a leap year decides if February has 28 or 29 days, and every later month length depends on that choice.`,
+    compare: null,
     message: `${year} is ${leap ? 'a leap' : 'not a leap'} year, so February has ${leap ? 29 : 28} days.`,
     snapshot: snapshot(),
   })
   frames.push({
     phase: 'start', activeLine: L.total, pythonLine: PL.total,
+    why: `The answer counts the days before this month and then the day itself, so the running total starts at ${day}, the day of the month.`,
+    compare: null,
     message: `Start the total at day ${day} of month ${month}.`,
     snapshot: snapshot(),
   })
@@ -68,6 +72,8 @@ export function buildTrace({ year, month, day }) {
     const length = monthLength(m, year)
     frames.push({
       phase: 'inspect', activeLine: L.loop, pythonLine: PL.loop,
+      why: `The loop repeats while the month number is less than ${month}. Month ${m} is earlier than the target, so its full length is added.`,
+      compare: { left: { label: 'Month', value: m }, right: { label: 'Target month', value: month }, op: '<', verdict: 'Earlier than the target, so this month is added.' },
       message: `Month ${m} is complete and has ${length} days.`,
       snapshot: snapshot({ focus: m }),
     })
@@ -75,12 +81,23 @@ export function buildTrace({ year, month, day }) {
     counted.push(m)
     frames.push({
       phase: 'update', activeLine: L.add, pythonLine: PL.add,
+      why: `Month ${m} has ${length} days, so the running total grows by ${length} and now counts every day up to the end of month ${m}.`,
+      compare: null,
       message: `Add ${length}. The total is now ${total}.`,
       snapshot: snapshot({ focus: m }),
     })
   }
   frames.push({
+    phase: 'inspect', activeLine: L.loop, pythonLine: PL.loop,
+    why: `The loop stops here because month ${month} is no longer less than the target month ${month}. All earlier months have been added.`,
+    compare: { left: { label: 'Month', value: month }, right: { label: 'Target month', value: month }, op: '=', verdict: 'Not less than the target, so the loop exits.' },
+    message: `All months before month ${month} are added.`,
+    snapshot: snapshot(),
+  })
+  frames.push({
     phase: 'done', activeLine: L.ret, pythonLine: PL.ret,
+    why: `The total already counts the earlier months and the day, so it is the one-based day number of ${day} in month ${month}.`,
+    compare: null,
     message: `Day ${day} of month ${month} is day ${total} of the year.`,
     snapshot: snapshot(),
   })
