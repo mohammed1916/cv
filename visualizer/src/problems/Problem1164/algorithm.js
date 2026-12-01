@@ -49,7 +49,7 @@ def product_price(products):
 const pyLines = python.split('\n')
 const L = text => lineOf(sqlLines, text)
 const P = text => lineOf(pyLines, text)
-const frameAt = (phase, sqlText, pyText, message, columns, rows) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, columns, rows: snap(rows) })
+const frameAt = (phase, sqlText, pyText, message, columns, rows, why = message) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), why, message, columns, rows: snap(rows) })
 
 export const phases = [
   { id: 'load', label: 'Load', description: 'Read every price change.' },
@@ -84,23 +84,23 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const products = input.products
-  const frames = [frameAt('load', 'FROM Products q', 'def product_price', `Load ${products.length} price changes.`, COLS, products)]
+  const frames = [frameAt('load', 'FROM Products q', 'def product_price', `Load ${products.length} price changes.`, COLS, products, `We apply each clause once, in order, until every product has one price. The query starts by reading all ${products.length} price changes, because any of them could be the newest one for its product.`)]
   const eligible = products.filter(row => row.change_date <= DATE)
-  frames.push(frameAt('filter', 'WHERE q.product_id', 'eligible = products', `${eligible.length} changes happened on or before ${DATE}.`, COLS, eligible))
+  frames.push(frameAt('filter', 'WHERE q.product_id', 'eligible = products', `${eligible.length} changes happened on or before ${DATE}.`, COLS, eligible, `The WHERE clause keeps only rows whose change date is on or before ${DATE}. ${eligible.length} of ${products.length} changes pass, and the rest are dropped before grouping.`))
   const latestByProduct = new Map()
   for (const row of [...eligible].sort((a, b) => (a.change_date < b.change_date ? -1 : a.change_date > b.change_date ? 1 : 0))) {
     latestByProduct.set(row.product_id, row)
   }
   const latest = [...latestByProduct.values()].map(row => ({ product_id: row.product_id, new_price: row.new_price, change_date: row.change_date }))
-  frames.push(frameAt('latest', 'ORDER BY q.change_date', 'latest = eligible', 'Keep the newest qualifying change for each product.', COLS, latest))
+  frames.push(frameAt('latest', 'ORDER BY q.change_date', 'latest = eligible', 'Keep the newest qualifying change for each product.', COLS, latest, `Each product keeps only its newest qualifying change. The newest is the one with the latest change date, so ${latest.length} row${latest.length === 1 ? '' : 's'} remain.`))
   const allIds = [...new Set(products.map(row => row.product_id))]
   const priced = allIds.map(product_id => ({
     product_id,
     price: latestByProduct.has(product_id) ? latestByProduct.get(product_id).new_price : START_PRICE,
   }))
-  frames.push(frameAt('fill', 'COALESCE((', 'merged["price"]', 'Products with no qualifying change keep the starting price of 10.', ['product_id', 'price'], priced))
+  frames.push(frameAt('fill', 'COALESCE((', 'merged["price"]', 'Products with no qualifying change keep the starting price of 10.', ['product_id', 'price'], priced, `The COALESCE default fills in ${START_PRICE} when no qualifying change exists for a product. This applies to ${priced.filter(row => !latestByProduct.has(row.product_id)).length} product${priced.filter(row => !latestByProduct.has(row.product_id)).length === 1 ? '' : 's'} here.`))
   const result = [...priced].sort((a, b) => a.product_id - b.product_id)
-  frames.push(frameAt('order', 'ORDER BY p.product_id', 'sort_values("product_id")', 'Sort by product id.', ['product_id', 'price'], result))
-  frames.push(frameAt('done', 'SELECT p.product_id', 'return merged', 'Output product_id and price.', ['product_id', 'price'], result))
+  frames.push(frameAt('order', 'ORDER BY p.product_id', 'sort_values("product_id")', 'Sort by product id.', ['product_id', 'price'], result, `The ORDER BY sorts the ${result.length} result rows by product id, so the output is in a fixed order.`))
+  frames.push(frameAt('done', 'SELECT p.product_id', 'return merged', 'Output product_id and price.', ['product_id', 'price'], result, `The query stops here: it has produced one row for each of the ${result.length} products, with product_id and price.`))
   return { input, result, frames }
 }
