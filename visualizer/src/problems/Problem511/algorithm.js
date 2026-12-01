@@ -41,26 +41,26 @@ export function buildTrace(rows) {
   const snapshotGroups = () => [...groups].map(([player, indices]) => ({ player, indices: [...indices] }))
   const push = fields => frames.push({ groups: snapshotGroups(), kept: kept.map(entry => ({ ...entry })), rowIndex: null, player: null, ordered: [], result: null, ...fields })
 
-  push({ phase: 'group', activeLine: 2, message: `Start with ${rows.length} rows and no groups.` })
+  push({ phase: 'group', activeLine: 2, why: `We do this step and repeat it for every row until each player has a group. Then each group is ordered by date and only its earliest row is kept. Here the groups start empty.`, message: `Start with ${rows.length} rows and no groups.` })
   rows.forEach((row, index) => {
     if (!groups.has(row.player_id)) groups.set(row.player_id, [])
     groups.get(row.player_id).push(index)
-    push({ phase: 'group', activeLine: 4, rowIndex: index, message: `Row ${index}: player ${row.player_id} on ${row.event_date} joins its group.` })
+    push({ phase: 'group', activeLine: 4, rowIndex: index, why: `Row ${index} belongs to player ${row.player_id}. Appending it to that player's group keeps the input order inside the group.`, message: `Row ${index}: player ${row.player_id} on ${row.event_date} joins its group.` })
   })
 
   for (const [player, indices] of groups) {
     const ordered = [...indices].sort((a, b) => (rows[a].event_date < rows[b].event_date ? -1 : rows[a].event_date > rows[b].event_date ? 1 : a - b))
-    push({ phase: 'order', activeLine: 7, player, ordered, message: `Player ${player}: order by event_date, earliest first.` })
+    push({ phase: 'order', activeLine: 7, player, ordered, why: `Sort player ${player}'s group by date so the earliest row comes first. ${ordered.length > 1 ? `Comparing the first two dates, ${rows[ordered[0]].event_date} comes before ${rows[ordered[1]].event_date}.` : 'The group has one row, so no comparison is needed.'}`, compare: ordered.length > 1 ? { left: { label: 'first date', value: rows[ordered[0]].event_date }, right: { label: 'next date', value: rows[ordered[1]].event_date }, op: '<=', verdict: 'Earlier date first, so the order is correct.' } : null, message: `Player ${player}: order by event_date, earliest first.` })
     const first = rows[ordered[0]]
-    push({ phase: 'pick', activeLine: 8, player, ordered, rowIndex: ordered[0], message: `Player ${player}: row 1 is ${first.event_date}.` })
+    push({ phase: 'pick', activeLine: 8, player, ordered, rowIndex: ordered[0], why: `The first row of the sorted group is the earliest activity, so it is row 1 for player ${player}.`, message: `Player ${player}: row 1 is ${first.event_date}.` })
     kept.push({ player_id: player, first_login: first.event_date, device_id: first.device_id })
-    push({ phase: 'pick', activeLine: 9, player, ordered, rowIndex: ordered[0], message: `Keep player ${player} with first login ${first.event_date}.` })
+    push({ phase: 'pick', activeLine: 9, player, ordered, rowIndex: ordered[0], why: `Keep ${first.event_date} as player ${player}'s first login. The later rows of this group are not needed.`, message: `Keep player ${player} with first login ${first.event_date}.` })
   }
 
   const result = kept
     .map(entry => ({ player_id: entry.player_id, first_login: entry.first_login }))
     .sort((a, b) => a.player_id - b.player_id)
-  push({ phase: 'done', activeLine: 11, result, message: `Done. ${result.length} players.` })
+  push({ phase: 'done', activeLine: 11, result, why: `The player loop stops here because every group has been picked. Sort the kept rows by player_id and return them.`, message: `Done. ${result.length} players.` })
   return { input: rows, result, frames }
 }
 
