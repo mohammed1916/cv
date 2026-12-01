@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'arr (JSON array that rises then falls)',
   url: 'https://leetcode.com/problems/peak-index-in-a-mountain-array/',
   complexity: 'O(log n) time and O(1) extra space.',
+  intuition: 'We do this step and repeat it until lo and hi meet: check the middle pair, keep the side that still contains the peak, and stop with one index.',
   question: "Find the index of the peak in an array that rises strictly and then falls strictly.",
   approaches: [
     { name: "Binary search on the slope", intuition: "If the array is still rising at the middle, the peak is to the right; otherwise it is at or to the left.", time: "O(log n)", space: "O(1)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function PeakIndex() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Mountain array (lo, mid and hi marked)" length={run.input.length} active={step.mid ?? step.lo}
       valueAt={i => run.input[i]}
       roleAt={i => (i === step.lo && i === step.hi ? 'lo = hi' : i === step.lo ? 'lo' : i === step.hi ? 'hi' : i === step.mid ? 'mid' : i > step.lo && i < step.hi ? 'range' : '')} />
