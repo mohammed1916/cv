@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -9,6 +9,7 @@ const definition = {
   inputLabel: 'Object with grid: rows of -1 (obstacle), 0 (empty), 1 (start) and 2 (end), at most 12 squares',
   url: 'https://leetcode.com/problems/unique-paths-iii/',
   complexity: 'Exponential in the number of empty squares in the worst case, since every walk is tried. The grid is capped at 12 squares here.',
+  intuition: 'We step to each open neighbour and repeat from there until the walk reaches the end, then backtrack to try the next neighbour.',
   question: "On a grid with a start, an end and obstacles, count the paths from start to end that visit every empty square exactly once.",
   approaches: [
     { name: "Backtracking with visited marks", intuition: "Walk each open neighbour, mark cells as visited, and count a path only when it ends at the target after covering all empty cells.", time: "exponential, bounded by the small board", space: "O(board size)" },
@@ -28,7 +29,7 @@ const definition = {
 const CELL = 52
 
 export default function Problem980() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const grid = run.input.grid
     const order = new Map(step.path.map((p, i) => [`${p[0]},${p[1]}`, i + 1]))
     const at = step.at ? `${step.at[0]},${step.at[1]}` : null

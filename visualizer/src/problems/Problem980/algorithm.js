@@ -121,9 +121,13 @@ export function buildTrace({ grid }) {
     if (grid[r][c] === 2) {
       if (remaining === 0) {
         count++
-        push('done', 'count++', 'count += 1', `Reached the target with every empty square used. This is walk number ${count}.`, { at: [r, c], remaining, found: true })
+        push('done', 'count++', 'count += 1', `Reached the target with every empty square used. This is walk number ${count}.`, { at: [r, c], remaining, found: true,
+          why: `The walk reached the target, so this route is checked. It counts only if no empty square is left unvisited. Here the count of unvisited empty squares is ${remaining}, so this walk is a valid one and the count goes up to ${count}.`,
+          compare: { left: { label: 'Unvisited empty squares', value: remaining }, right: { label: 'Required', value: 0 }, op: '=', verdict: 'Every empty square was covered, so this walk is counted.' } })
       } else {
-        push('backtrack', 'if (grid[r][c] === 2)', 'if grid[r][c] == 2', `The target is reached too early, with ${remaining} empty square(s) unused. This walk is abandoned.`, { at: [r, c], remaining })
+        push('backtrack', 'if (grid[r][c] === 2)', 'if grid[r][c] == 2', `The target is reached too early, with ${remaining} empty square(s) unused. This walk is abandoned.`, { at: [r, c], remaining,
+          why: `The walk reached the target, but ${remaining} empty square(s) are still unvisited. The walk stops at the target and this branch is abandoned, since a walk that ends now cannot cover the whole board.`,
+          compare: { left: { label: 'Unvisited empty squares', value: remaining }, right: { label: 'Required', value: 0 }, op: '≠', verdict: 'Not zero, so this walk is not counted.' } })
       }
       return
     }
@@ -141,19 +145,23 @@ export function buildTrace({ grid }) {
         ? addNode(nodeId, label, 'pruned', subtitle, `${next} empty square(s) unused`)
         : addNode(nodeId, label, 'chosen', subtitle)
       activeNode = child
-      push('walk', 'visited[nr][nc] = true', 'visited[nr][nc] = True', `Step to (${nr},${nc}). ${next} empty square(s) are still unvisited.`, { at: [nr, nc], remaining: next })
+      push('walk', 'visited[nr][nc] = true', 'visited[nr][nc] = True', `Step to (${nr},${nc}). ${next} empty square(s) are still unvisited.`, { at: [nr, nc], remaining: next,
+        why: `The next square (${nr},${nc}) is open and not yet on the path, so the walk moves onto it. It is ${grid[nr][nc] === 0 ? 'empty, so one fewer empty square remains to visit' : 'not empty, so the count of empty squares stays the same'}.` })
       walk(nr, nc, next, child)
       path.pop()
       visited[nr][nc] = false
       activeNode = nodeId
-      push('backtrack', 'visited[nr][nc] = false', 'visited[nr][nc] = False', `Back up from (${nr},${nc}) and free the square for other walks.`, { at: [r, c], remaining, undone: [nr, nc] })
+      push('backtrack', 'visited[nr][nc] = false', 'visited[nr][nc] = False', `Back up from (${nr},${nc}) and free the square for other walks.`, { at: [r, c], remaining, undone: [nr, nc],
+        why: `Every walk through (${nr},${nc}) has been explored, so the walk backtracks: (${nr},${nc}) is cleared from the path and the search tries the next direction from (${r},${c}).` })
     }
   }
   visited[start[0]][start[1]] = true
   const root = addNode(null, `start (${start[0]},${start[1]})`, 'chosen', `1 square on the path, ${empties} empty to visit`)
   activeNode = root
-  push('walk', 'visited[start[0]][start[1]] = true', 'visited[start[0]][start[1]] = True', `Start at (${start[0]},${start[1]}) with ${empties} empty square(s) to visit.`, { at: start, remaining: empties })
+  push('walk', 'visited[start[0]][start[1]] = true', 'visited[start[0]][start[1]] = True', `Start at (${start[0]},${start[1]}) with ${empties} empty square(s) to visit.`, { at: start, remaining: empties,
+    why: `The search starts on the start square, which is marked visited. Every empty square (${empties} here) must be covered by the walk, so this count is the target for each route.` })
   walk(start[0], start[1], empties, root)
-  frames.push({ phase: 'done', activeLine: L('return count'), pythonLine: PY('return count'), message: `${count} walk(s) cover every empty square and end on the target.`, path: [], count, at: null, remaining: 0, nodeId: null, treeCount: tree.length })
+  frames.push({ phase: 'done', activeLine: L('return count'), pythonLine: PY('return count'), message: `${count} walk(s) cover every empty square and end on the target.`, path: [], count, at: null, remaining: 0, nodeId: null, treeCount: tree.length,
+    why: `The search stops here because every direction from the start has been explored. The number of walks that covered every empty square and ended on the target is ${count}.` })
   return { input: { grid }, result: count, frames, tree }
 }
