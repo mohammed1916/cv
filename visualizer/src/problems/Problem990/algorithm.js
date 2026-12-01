@@ -47,6 +47,8 @@ export function parseInput(text) {
   return { equations }
 }
 
+const IDEA = 'We merge equal variables and then check each inequality, repeating until every inequality is checked or one contradicts the merges.'
+
 export function buildTrace({ equations }) {
   const parent = Array.from({ length: 26 }, (_, i) => i)
   const find = x => (parent[x] === x ? x : (parent[x] = find(parent[x])))
@@ -64,17 +66,23 @@ export function buildTrace({ equations }) {
   const frames = []
   for (const eq of equations.filter(e => e[1] === '=')) {
     parent[find(at(eq[0]))] = find(at(eq[3]))
-    frames.push({ phase: 'unite', activeLine: L('parent[find(at(eq[0]))]'), pythonLine: PY('parent[find(ord(eq[0]) - 97)] = find(ord(eq[3])'), equation: eq, status: 'merged', groups: groups(), conflict: null, verdict: null,
+    frames.push({ phase: 'unite', activeLine: L('parent[find(at(eq[0]))]'), pythonLine: PY('parent[find(ord(eq[0]) - 97)] = find(ord(eq[3])'), equation: eq, status: 'merged', groups: groups(), conflict: null, verdict: null, compare: null,
+      why: `Equal variables must share a group, so ${eq[0]} and ${eq[3]} are merged into one group. Every later check reads these groups.`,
       message: `${eq} puts ${eq[0]} and ${eq[3]} into one group.` })
   }
   let verdict = true
   for (const eq of equations.filter(e => e[1] === '!')) {
-    const clash = find(at(eq[0])) === find(at(eq[3]))
-    frames.push({ phase: clash ? 'done' : 'check', activeLine: L(clash ? 'return false' : 'if (eq[1] === \'!\''), pythonLine: PY(clash ? 'return False' : 'if eq[1] == "!"'), equation: eq, status: clash ? 'conflict' : 'ok', groups: groups(), conflict: clash ? eq : null, verdict: clash ? false : null,
+    const ra = find(at(eq[0])), rb = find(at(eq[3]))
+    const clash = ra === rb
+    const compare = { left: { label: `Group of ${eq[0]}`, value: letter(ra) }, right: { label: `Group of ${eq[3]}`, value: letter(rb) }, op: clash ? '==' : '!=', verdict: clash ? 'Same group, so this inequality fails.' : 'Different groups, so this inequality holds.' }
+    frames.push({ phase: clash ? 'done' : 'check', activeLine: L(clash ? 'return false' : 'if (eq[1] === \'!\''), pythonLine: PY(clash ? 'return False' : 'if eq[1] == "!"'), equation: eq, status: clash ? 'conflict' : 'ok', groups: groups(), conflict: clash ? eq : null, verdict: clash ? false : null, compare,
+      why: clash ? `The loop stops here because ${eq} says ${eq[0]} and ${eq[3]} differ, but the merges already put them in one group. No assignment can satisfy both, so the answer is false.` : `${eq} is checked: ${eq[0]} and ${eq[3]} sit in different groups, so this inequality can hold. The loop moves on.`,
       message: clash ? `${eq} says ${eq[0]} and ${eq[3]} differ, but they are already in the same group. No assignment works.`
         : `${eq} holds: ${eq[0]} and ${eq[3]} are in different groups.` })
     if (clash) { verdict = false; break }
   }
-  if (verdict) frames.push({ phase: 'done', activeLine: L('return true'), pythonLine: PY('return True'), equation: null, status: 'ok', groups: groups(), conflict: null, verdict: true, message: 'Every inequality joins different groups, so the equations can all hold.' })
+  if (verdict) frames.push({ phase: 'done', activeLine: L('return true'), pythonLine: PY('return True'), equation: null, status: 'ok', groups: groups(), conflict: null, verdict: true, compare: null,
+    why: 'Every inequality joined two different groups, so no variable is forced both equal and different. The loop ended after the last check, so return true.', message: 'Every inequality joins different groups, so the equations can all hold.' })
+  if (frames.length) frames[0].why = `${IDEA} ${frames[0].why}`
   return { input: { equations }, result: verdict, frames }
 }
