@@ -46,8 +46,8 @@ function lookup(lines, fragment, label) {
 }
 const sqlLine = fragment => lookup(SQL_LINES, fragment, 'SQL')
 const pyLine = fragment => lookup(PY_LINES, fragment, 'Python')
-const frame = (phase, sqlFragment, pyFragment, message, rows) => ({
-  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows),
+const frame = (phase, sqlFragment, pyFragment, message, rows, why, compare = null) => ({
+  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows), why, compare,
 })
 
 export const sql = SQL
@@ -94,23 +94,31 @@ export function buildTrace(input) {
     return groups.get(key)
   }
   const table = () => [...groups.values()]
-  const frames = [frame('load', 'FROM Transactions', 'tx = transactions.assign', `Read ${transactions.length} transactions and ${chargebacks.length} chargebacks.`, [])]
+  const frames = [frame('load', 'FROM Transactions', 'tx = transactions.assign', `Read ${transactions.length} transactions and ${chargebacks.length} chargebacks.`, [],
+    'We add each approved transaction to its month and country, then each chargeback to the month it was filed, and repeat until both lists are read. Then the two groups are merged on their keys. Here we only read both streams.')]
   for (const t of transactions) {
     if (t.state !== 'approved') continue
     const g = slot(t.trans_date.slice(0, 7), t.country)
     g.approved_count += 1
     g.approved_amount += t.amount
-    frames.push(frame('approved', 'WHERE state', 'approved = tx[', `Transaction ${t.id} is approved and counts toward ${g.month} ${t.country}.`, table()))
+    frames.push(frame('approved', 'WHERE state', 'approved = tx[', `Transaction ${t.id} is approved and counts toward ${g.month} ${t.country}.`, table(),
+      `Transaction ${t.id} passes the state check, so it counts. It adds one to the approved count and ${t.amount} to the amount for ${g.month} ${t.country}. Declined rows never reach this step.`))
   }
   for (const cb of chargebacks) {
     const t = byId.get(cb.trans_id)
     const g = slot(cb.trans_date.slice(0, 7), t.country)
     g.chargeback_count += 1
     g.chargeback_amount += t.amount
-    frames.push(frame('chargeback', 'JOIN Transactions t', 'cb = chargebacks.merge', `Chargeback on transaction ${cb.trans_id} is filed ${cb.trans_date}.`, table()))
+    const txMonth = t.trans_date.slice(0, 7)
+    const cbMonth = cb.trans_date.slice(0, 7)
+    frames.push(frame('chargeback', 'JOIN Transactions t', 'cb = chargebacks.merge', `Chargeback on transaction ${cb.trans_id} is filed ${cb.trans_date}.`, table(),
+      `The chargeback for transaction ${cb.trans_id} counts in the month it was filed, ${cbMonth}, but takes its country and amount from the transaction. Its own transaction month is ${txMonth}.`,
+      { left: { label: 'Chargeback month', value: cbMonth }, right: { label: 'Transaction month', value: txMonth }, op: cbMonth === txMonth ? '=' : '≠', verdict: cbMonth === txMonth ? 'Same month, so it joins the sale\'s month.' : 'Different months, so it lands in the filing month, not the sale month.' }))
   }
   const result = table().sort((a, b) => a.month.localeCompare(b.month) || a.country.localeCompare(b.country))
-  frames.push(frame('merge', 'FROM (SELECT month', 'out = keys.merge', 'Keep every month and country seen in either stream; missing sums become 0.', result))
-  frames.push(frame('done', 'ORDER BY k.month', 'return out', 'Rows listed by month and country.', result))
+  frames.push(frame('merge', 'FROM (SELECT month', 'out = keys.merge', 'Keep every month and country seen in either stream; missing sums become 0.', result,
+    'Both loops have finished, so the reading stops here. Every month and country from either stream becomes one row, and a missing side is filled with 0.'))
+  frames.push(frame('done', 'ORDER BY k.month', 'return out', 'Rows listed by month and country.', result,
+    'The rows are sorted by month and then country, which is the final answer.'))
   return { input, result, frames }
 }

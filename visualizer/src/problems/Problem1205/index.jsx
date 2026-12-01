@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 
 const definition = {
@@ -7,6 +7,7 @@ const definition = {
   url: 'https://leetcode.com/problems/monthly-transactions-ii/',
   complexity: 'One pass per stream, then a keyed merge of the month and country groups.',
   question: "Report monthly approved and charged-back totals per country, joined by month and country.",
+  intuition: "We add each approved transaction, then each chargeback, to its month and country, and repeat until both lists are read, then merge the two groups on their keys.",
   approaches: [
     { name: "Keyed merge of two groups", intuition: "Group approvals and chargebacks by month and country, then combine the two groups on their keys.", time: "O(n)", space: "O(groups)" },
   ],
@@ -37,7 +38,7 @@ function StageStrip({ phases, current }) {
 }
 
 export default function MonthlyTransactionsII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <StageStrip phases={phases} current={step.phase} />
     <h3>Month and country groups</h3>
     <RowTable rows={step.rows} />
