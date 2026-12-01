@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'String s (JSON, 1-500 lowercase letters)',
   url: 'https://leetcode.com/problems/reorganize-string/',
   complexity: 'O(n + k log k) time for k distinct letters and O(n) space.',
+  intuition: "We place the most common letters two slots apart and wrap to the odd slots, repeating until every letter is placed or the count rules it out.",
   question: "Rearrange a string so that no two adjacent letters are equal, or report that it cannot.",
   approaches: [
     { name: "Fill even then odd slots", intuition: "Place the most frequent letters first into even slots, then odd slots, so no neighbours match.", time: "O(n)", space: "O(n)" },
@@ -26,7 +27,7 @@ const definition = {
   ],
 }
 export default function ReorganizeString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Input string" length={run.input.length} valueAt={i => run.input[i]} />
     <IndexedSequence label="Result slots" length={run.input.length} active={step.i} valueAt={i => step.res[i] || '_'} roleAt={i => (step.res[i] ? 'filled' : '')} />
     <output aria-label="Letter counts">Counts (most frequent first): {step.counts.map(([c, k]) => `${c}:${k}`).join('  ')}</output>
