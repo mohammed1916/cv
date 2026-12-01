@@ -65,27 +65,40 @@ function explainMismatch(node, sub) {
 export function buildTrace({ root, sub }) {
   const frames = []
   const visited = []
-  const push = fields => frames.push({ checkId: null, matchId: null, result: null, visited: [...visited], ...fields })
+  const push = fields => frames.push({ checkId: null, matchId: null, result: null, visited: [...visited], why: null, compare: null, ...fields })
 
   function dfs(node) {
     if (!node) {
-      push({ phase: 'empty', activeLine: 2, message: 'Reached an empty spot. An empty tree cannot match subRoot, which has nodes, so return false.' })
+      push({ phase: 'empty', activeLine: 2,
+        why: 'The recursion reached a missing child. An empty tree cannot match subRoot, which has nodes, so this branch backtracks and returns false.',
+        message: 'Reached an empty spot. An empty tree cannot match subRoot, which has nodes, so return false.' })
       return false
     }
     visited.push(node.id)
-    push({ phase: 'check', checkId: node.id, activeLine: 3, message: `Check the subtree rooted at ${node.val} against subRoot.` })
+    push({ phase: 'check', checkId: node.id, activeLine: 3,
+      why: `We compare the whole subtree at ${node.val} with subRoot, not just its root value. Both must have the same shape and the same values at every position.`,
+      compare: { left: { label: 'Node value', value: node.val }, right: { label: "subRoot's root", value: sub.val }, op: node.val === sub.val ? '=' : '≠', verdict: node.val === sub.val ? 'Same root value, so the full subtree is compared.' : 'Different root value, so this subtree cannot match.' },
+      message: `Check the subtree rooted at ${node.val} against subRoot.` })
     if (isSameTree(node, sub)) {
       push({ phase: 'match', checkId: node.id, matchId: node.id, result: true, activeLine: 3,
+        why: `The loop stops here because the subtree at ${node.val} is identical to subRoot in shape and values. The answer is true, so the search returns immediately.`,
         message: `The subtree at ${node.val} has the same shape and values as subRoot. Return true.` })
       return true
     }
-    push({ phase: 'mismatch', checkId: node.id, result: false, activeLine: 4, message: explainMismatch(node, sub) })
+    push({ phase: 'mismatch', checkId: node.id, result: false, activeLine: 4,
+      why: `The subtree at ${node.val} is not identical to subRoot, so this node cannot be the answer. The search moves to its left child, then to its right child if the left gives no match.`,
+      message: explainMismatch(node, sub) })
     return dfs(node.left) || dfs(node.right)
   }
 
-  push({ phase: 'init', activeLine: 1, message: 'Start isSubtree(root, subRoot) at the root.' })
+  push({ phase: 'init', activeLine: 1,
+    why: 'We repeat one check at every node of root: is the subtree starting here identical to subRoot? We stop as soon as one node matches, or after every node has been tried.',
+    message: 'Start isSubtree(root, subRoot) at the root.' })
   const result = dfs(root)
   push({ phase: 'done', activeLine: result ? 3 : 4, result,
+    why: result
+      ? 'The search stopped at the first matching node, so the answer is true.'
+      : 'The loop stops here because every node of root has been checked and none matched subRoot. The answer is false.',
     message: result ? 'A matching subtree exists. Result: true.' : 'No node has an identical subtree. Result: false.' })
   return { input: { root, sub }, result, frames }
 }
