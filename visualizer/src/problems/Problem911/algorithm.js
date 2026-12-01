@@ -12,14 +12,18 @@ export function buildTrace({ persons, times, queries }) {
   const leaders = []
   const counts = {}
   let lead = -1
-  const frames = [{ phase: 'start', pythonLine: 4, activeLine: L('Process the votes'), vote: -1, leaders: [], counts: {}, qDone: 0, answers: [], message: 'Process the votes in time order, recording who leads after each one. Ties go to the most recent vote.' }]
+  const frames = [{ phase: 'start', pythonLine: 4, activeLine: L('Process the votes'), vote: -1, leaders: [], counts: {}, qDone: 0, answers: [], compare: null,
+    why: 'We process the votes in time order and record the leader after each one. Then every query only has to look up the leader at its time.', message: 'Process the votes in time order, recording who leads after each one. Ties go to the most recent vote.' }]
   for (let i = 0; i < persons.length; i++) {
     const p = persons[i]
     counts[p] = (counts[p] ?? 0) + 1
+    const leadBefore = lead
     const takes = lead === -1 || counts[p] >= counts[lead]
     if (takes) lead = p
     leaders.push(lead)
     frames.push({ phase: 'vote', pythonLine: takes ? 10 : 9, activeLine: takes ? L('set lead to p') : L('if lead is -1'), vote: i, leaders: [...leaders], counts: { ...counts }, qDone: 0, answers: [],
+      why: `Vote ${i} goes to person ${p}, who now has ${counts[p]} vote(s). ${leadBefore === -1 ? 'There is no leader yet, so this vote takes the lead.' : `The leader has ${counts[leadBefore]}.`} A tie goes to this newer vote, so the lead moves when ${p} has at least as many.`,
+      compare: { left: { label: `Votes for ${p}`, value: counts[p] }, right: { label: 'Leader votes', value: leadBefore === -1 ? 0 : counts[leadBefore] }, op: takes ? '>=' : '<', verdict: takes ? 'At least as many, so the lead changes.' : 'Fewer, so the leader keeps the lead.' },
       message: `t=${times[i]}: person ${p} now has ${counts[p]} vote(s). ${takes ? `That ties or beats the leader, so ${p} leads.` : `The leader keeps the lead.`}` })
   }
   const answers = []
@@ -29,9 +33,12 @@ export function buildTrace({ persons, times, queries }) {
     const i = lo - 1
     answers.push(leaders[i])
     frames.push({ phase: 'query', pythonLine: 12, activeLine: L('return the recorded leader'), vote: i, leaders: [...leaders], counts: { ...counts }, qIndex: qi, qDone: qi + 1, answers: [...answers],
+      why: `Query t = ${t} asks who led at that time. Binary search finds the last vote at or before ${t}: index ${i}, time ${times[i]}. The leader recorded there is ${leaders[i]}.`,
+      compare: { left: { label: 'Vote time used', value: times[i] }, right: { label: 'Query time', value: t }, op: '<=', verdict: 'The vote is not after the query, so it counts.' },
       message: `q(${t}): binary search finds the last vote at or before ${t}, index ${i} (time ${times[i]}); the leader then was ${leaders[i]}.` })
   })
-  frames.push({ phase: 'done', pythonLine: 12, activeLine: L('return the recorded leader'), vote: -1, leaders: [...leaders], counts: { ...counts }, qDone: queries.length, qIndex: queries.length - 1, answers: [...answers], message: `Answers: [${answers.join(', ')}].` })
+  frames.push({ phase: 'done', pythonLine: 12, activeLine: L('return the recorded leader'), vote: -1, leaders: [...leaders], counts: { ...counts }, qDone: queries.length, qIndex: queries.length - 1, answers: [...answers], compare: null,
+    why: `The loop stops here because every query has been answered. The answers, in order, are [${answers.join(', ')}].`, message: `Answers: [${answers.join(', ')}].` })
   return { input: { persons, times, queries }, leaders, result: answers, frames }
 }
 export const code = `Process the votes in time order, with lead set to -1 and no votes counted

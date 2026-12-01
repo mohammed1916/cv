@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'Object {persons, times, queries} (JSON)',
   url: 'https://leetcode.com/problems/online-election/',
   complexity: 'O(n) construction and O(log n) per query. Inputs are capped at 60 votes and 40 queries.',
+  intuition: "We record the leader after every vote, and repeat that for each vote until the votes run out, so each query can look up its answer.",
   question: "Given votes with times, answer queries for the leading candidate at a given time, where ties go to the most recent leader.",
   approaches: [
     { name: "Precomputed leaders and binary search", intuition: "Record the leader after each vote and binary search the last vote at or before each query time.", time: "O(n + q log n)", space: "O(n)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function OnlineElection() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Vote times" length={run.input.times.length} active={step.vote} valueAt={i => run.input.times[i]} />
     <IndexedSequence label="Person voted for" length={run.input.persons.length} active={step.vote} valueAt={i => run.input.persons[i]} />
     <IndexedSequence label="Leader after each vote" length={step.leaders.length} active={step.vote} valueAt={i => step.leaders[i]} />
