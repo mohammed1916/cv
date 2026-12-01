@@ -66,29 +66,32 @@ export function buildTrace(input) {
   const push = fields => frames.push({ sorted: [], dp: [], parent: [], i: null, j: null, divisible: null, improves: null, best: null, chain: [], result: null, ...fields })
 
   if (input.length === 0) {
-    push({ phase: 'empty', activeLine: 2, result: [], message: 'No numbers: return the empty list.' })
+    push({ phase: 'empty', activeLine: 2, result: [], why: 'The loop stops before it starts because there are no numbers. The only valid answer is the empty list.', message: 'No numbers: return the empty list.' })
     return { input, result: [], frames }
   }
 
   const nums = [...input].sort((a, b) => a - b)
   const n = nums.length
-  push({ phase: 'sort', activeLine: 3, sorted: [...nums], message: `Sorted ascending: [${nums.join(', ')}].` })
+  push({ phase: 'sort', activeLine: 3, sorted: [...nums], why: `We do this step and repeat it for each number until every chain end is checked, so the answer is the longest chain. Sorting first means a divisor always appears before the numbers it can divide.`, message: `Sorted ascending: [${nums.join(', ')}].` })
 
   const dp = new Array(n).fill(1)
   const parent = new Array(n).fill(-1)
-  push({ phase: 'setup', activeLine: 4, sorted: [...nums], dp: [...dp], parent: [...parent], message: 'Start every chain at length 1 with no parent.' })
+  push({ phase: 'setup', activeLine: 4, sorted: [...nums], dp: [...dp], parent: [...parent], why: 'Every number alone is already a chain of length 1, so each dp value starts at 1. No parent is known yet, so each parent is -1.', message: 'Start every chain at length 1 with no parent.' })
 
   for (let i = 0; i < n; i++) {
-    push({ phase: 'outer', activeLine: 5, sorted: [...nums], dp: [...dp], parent: [...parent], i, message: `Consider nums[${i}] = ${nums[i]} as the chain end.` })
+    push({ phase: 'outer', activeLine: 5, sorted: [...nums], dp: [...dp], parent: [...parent], i, why: `Next we make nums[${i}] = ${nums[i]} the end of a chain. We look back at every smaller number to see whether it can be the step before it.`, message: `Consider nums[${i}] = ${nums[i]} as the chain end.` })
     for (let j = 0; j < i; j++) {
       const divisible = nums[i] % nums[j] === 0
       const improves = divisible && dp[j] + 1 > dp[i]
       push({ phase: 'compare', activeLine: 7, sorted: [...nums], dp: [...dp], parent: [...parent], i, j, divisible, improves,
+        why: `A chain can step from nums[${j}] to nums[${i}] only if nums[${i}] is divisible by nums[${j}]. Then the chain through nums[${j}] has length ${dp[j] + 1}, which we compare with the current ${dp[i]}.`,
+        compare: { left: { label: `chain via ${nums[j]}`, value: dp[j] + 1 }, right: { label: 'current chain', value: dp[i] }, op: improves ? '>' : '<=', verdict: !divisible ? `${nums[i]} is not divisible by ${nums[j]}, so this step is skipped.` : improves ? 'Longer, so this divisor becomes the parent.' : 'Not longer, so the parent stays.' },
         message: `${nums[i]} % ${nums[j]} = ${nums[i] % nums[j]}${divisible ? ' (divisible)' : ''}${improves ? `, and chain ${dp[j] + 1} beats ${dp[i]}` : ''}.` })
       if (improves) {
         dp[i] = dp[j] + 1
         parent[i] = j
         push({ phase: 'update', activeLine: 8, sorted: [...nums], dp: [...dp], parent: [...parent], i, j, divisible, improves,
+          why: `The chain through nums[${j}] is longer, so nums[${i}] takes that chain: its length becomes ${dp[i]} and its parent is nums[${j}].`,
           message: `dp[${i}] = ${dp[i]}, parent[${i}] = ${j}.` })
       }
     }
@@ -96,17 +99,19 @@ export function buildTrace(input) {
 
   let best = 0
   for (let k = 1; k < n; k++) if (dp[k] > dp[best]) best = k
-  push({ phase: 'best', activeLine: 9, sorted: [...nums], dp: [...dp], parent: [...parent], best, message: `Longest chain has length ${dp[best]}, ending at index ${best}.` })
+  push({ phase: 'best', activeLine: 9, sorted: [...nums], dp: [...dp], parent: [...parent], best, why: `The loop stops here because every chain end has been checked. The longest chain has length ${dp[best]}, so we start the walk back from its end.`, message: `Longest chain has length ${dp[best]}, ending at index ${best}.` })
 
   const chainIndices = []
   for (let at = best; at !== -1; at = parent[at]) {
     chainIndices.unshift(at)
     push({ phase: 'collect', activeLine: 10, sorted: [...nums], dp: [...dp], parent: [...parent], best, chain: [...chainIndices],
+      why: `Backtrack along the parent links: nums[${at}] belongs to the chain, and its parent is the next step back. We keep going until a number has no parent.`,
       message: `Add ${nums[at]} to the chain.` })
   }
 
   const result = chainIndices.map(index => nums[index])
   push({ phase: 'done', activeLine: 11, sorted: [...nums], dp: [...dp], parent: [...parent], best, chain: [...chainIndices], result,
+    why: 'The walk stops here because the parent link is -1, so there is nothing earlier in the chain. The values were collected from the end, so they are reversed into ascending order.',
     message: `Return [${result.join(', ')}].` })
   return { input, result, frames }
 }
