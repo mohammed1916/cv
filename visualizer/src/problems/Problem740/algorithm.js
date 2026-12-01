@@ -45,7 +45,7 @@ export function buildTrace(nums) {
   for (const v of nums) points[v] += v
   let takenPrevious = 0, skippedPrevious = 0
   const rows = []
-  const frames = [{ phase: 'start', v: 0, points: [...points], rows: [], activeLine: L('const points'), pythonLine: P('points = [0]'), message: `Each value v earns v times its count. The largest value is ${maxValue}.` }]
+  const frames = [{ phase: 'start', v: 0, points: [...points], rows: [], why: `We do this step and repeat for every value from 1 up to ${maxValue}: each value either is taken, which gives up the value just before it, or is skipped. Here nothing is counted yet, so the best totals start at zero and the first value is read next.`, activeLine: L('const points'), pythonLine: P('points = [0]'), message: `Each value v earns v times its count. The largest value is ${maxValue}.` }]
   for (let v = 1; v <= maxValue; v++) {
     const skip = Math.max(skippedPrevious, takenPrevious)
     const take = skippedPrevious + points[v]
@@ -53,10 +53,12 @@ export function buildTrace(nums) {
     skippedPrevious = skip
     takenPrevious = take
     rows.push({ v, points: points[v], take, skip, choice: points[v] === 0 ? '–' : taken ? 'take' : 'skip' })
-    frames.push({ phase: points[v] === 0 ? 'empty' : taken ? 'take' : 'skip', v, points: [...points], rows: rows.map(r => ({ ...r })), activeLine: L(taken ? 'const take' : 'const skip'), pythonLine: P(taken ? 'new_take =' : 'new_skip ='),
+    frames.push({ phase: points[v] === 0 ? 'empty' : taken ? 'take' : 'skip', v, points: [...points], rows: rows.map(r => ({ ...r })),
+      why: points[v] === 0 ? `Value ${v} is absent, so it earns nothing and the best totals carry forward unchanged.` : taken ? `Taking ${v} earns ${points[v]} but forbids ${v - 1}, so the total is the best up to ${v - 2} plus ${points[v]}. The larger total wins.` : `Skipping ${v} keeps the best total so far, because taking it would forbid ${v - 1} and lose more points.`,
+      compare: { left: { label: `Take ${v}`, value: take }, right: { label: `Skip ${v}`, value: skip }, op: taken ? '>' : '<=', verdict: taken ? 'Taking wins at this value.' : 'Skipping keeps the best total.' }, activeLine: L(taken ? 'const take' : 'const skip'), pythonLine: P(taken ? 'new_take =' : 'new_skip ='),
       message: points[v] === 0 ? `${v} does not appear, so the running totals carry forward.` : taken ? `Take ${v} (earns ${points[v]}): the value ${v - 1} is given up, giving ${take}.` : `Skip ${v}: keeping the best total so far, ${skip}.` })
   }
   const result = Math.max(takenPrevious, skippedPrevious)
-  frames.push({ phase: 'done', v: maxValue, points: [...points], rows: rows.map(r => ({ ...r })), result, activeLine: L('return Math.max'), pythonLine: P('return max(take, skip)'), message: `Best total: ${result}.` })
+  frames.push({ phase: 'done', v: maxValue, points: [...points], rows: rows.map(r => ({ ...r })), result, why: `The loop has passed every value up to ${maxValue}, so it stops here. The answer is the larger of the two best totals, ${result}.`, activeLine: L('return Math.max'), pythonLine: P('return max(take, skip)'), message: `Best total: ${result}.` })
   return { input: nums, result, frames }
 }
