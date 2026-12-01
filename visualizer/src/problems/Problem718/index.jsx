@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function RepeatedSubarray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums1 (rows)" length={run.input.nums1.length} active={step.row - 1}
       valueAt={i => run.input.nums1[i]} roleAt={i => (step.row - 1 === i ? 'row' : '')} />
     <IndexedSequence label="nums2 (columns)" length={run.input.nums2.length} active={step.column - 1}
