@@ -22,15 +22,23 @@ const L = s => code.findIndex(c => c.text.includes(s)) + 1
 export function buildTrace(arr) {
   const root = treeFromLevelOrder(arr)
   let best = 0
-  const frames = [{ phase: 'start', pythonLine: 25, activeLine: L('set best to zero'), node: null, best, message: 'Walk down from the root, keeping the smallest and largest ancestor value.' }]
+  const frames = [{ phase: 'start', pythonLine: 25, activeLine: L('set best to zero'), node: null, best,
+    why: 'We walk the tree and repeat at each node until every node has been visited. Each node is compared with the smallest and largest value on its path from the root. Best starts at zero, and the root begins the path with no ancestors yet.',
+    message: 'Walk down from the root, keeping the smallest and largest ancestor value.' }]
   const visit = (node, low, high) => {
     if (!node) return
     if (low !== null) {
       const gap = Math.max(Math.abs(node.value - low), Math.abs(node.value - high))
+      const previous = best
       best = Math.max(best, gap)
-      frames.push({ phase: 'compare', pythonLine: 32, activeLine: L('if there are ancestors'), node: node.id, best, message: `Node ${node.value} differs from its ancestors by up to ${gap}.` })
+      frames.push({ phase: 'compare', pythonLine: 32, activeLine: L('if there are ancestors'), node: node.id, best,
+        why: `Node ${node.value} has ancestors with smallest value ${low} and largest value ${high}. The farther of ${node.value} minus ${low} and ${node.value} minus ${high} is ${gap}, which is the largest gap this node can make with an ancestor.`,
+        compare: { left: { label: 'Gap at this node', value: gap }, right: { label: 'Best before', value: previous }, op: gap > previous ? '>' : '<=', verdict: gap > previous ? 'Larger, so it becomes the best.' : 'Not larger, so the best stays.' },
+        message: `Node ${node.value} differs from its ancestors by up to ${gap}.` })
     } else {
-      frames.push({ phase: 'visit', pythonLine: 31, activeLine: L('if node is empty'), node: node.id, best, message: `Root ${node.value} has no ancestors yet.` })
+      frames.push({ phase: 'visit', pythonLine: 31, activeLine: L('if node is empty'), node: node.id, best,
+        why: `Node ${node.value} is the root, so it has no ancestors and there is no gap to measure yet. It only sets the first range: from ${node.value} to ${node.value}.`,
+        message: `Root ${node.value} has no ancestors yet.` })
     }
     const newLow = low === null ? node.value : Math.min(low, node.value)
     const newHigh = high === null ? node.value : Math.max(high, node.value)
@@ -38,7 +46,9 @@ export function buildTrace(arr) {
     visit(node.right, newLow, newHigh)
   }
   visit(root, null, null)
-  frames.push({ phase: 'done', pythonLine: 39, activeLine: L('return best'), node: null, best, message: `Largest difference: ${best}.` })
+  frames.push({ phase: 'done', pythonLine: 39, activeLine: L('return best'), node: null, best,
+    why: `The loop stops here because every node has been visited, and the recursion has returned from the root. No subtree is left to check, so the largest gap seen anywhere is ${best}.`,
+    message: `Largest difference: ${best}.` })
   return { input: arr, root: treeFromLevelOrder(arr), result: best, frames }
 }
 

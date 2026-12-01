@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,7 +13,8 @@ const definition = {
   inputLabel: 'Tree values 0-99 (JSON level order)',
   url: 'https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/',
   complexity: 'O(n) time and O(h) space. The visualization caps input at 15 nodes.',
-  question: "Find the largest absolute difference between a node and any of its descendants in a binary tree.",
+  question: "Find the largest absolute difference between a node and any of its ancestors in a binary tree.",
+  intuition: "We visit each node in turn and repeat until the whole tree is visited. Each node is compared with the smallest and largest value above it, which is enough to find its largest gap.",
   approaches: [
     { name: "DFS carrying min and max", intuition: "Pass the smallest and largest values seen on the path; at each node compare with them and update the answer.", time: "O(n)", space: "O(h)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function MaxAncestorDifference() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     if (step.node !== null) roles[step.node] = 'active'
     return <>
