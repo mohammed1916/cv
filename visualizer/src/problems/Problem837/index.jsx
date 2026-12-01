@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -11,6 +11,7 @@ const definition = {
   ],
   parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'n, k and maxPts (JSON object)',
+  intuition: 'We do this step and repeat it for each score from 1 up to n, adding chances into a sliding window until the last score is reached.',
   url: 'https://leetcode.com/problems/new-21-game/',
   complexity: 'O(n) time and O(n) space for the table; the window itself is O(1).',
   question: "A player draws random points from 1 to maxPts until the total reaches at least k; find the probability that the final total is at most n.",
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function New21Game() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label={`Chance of each score (window from ${step.lo} to ${step.hi})`} length={(step.dp ?? [1]).length} active={step.x}
       valueAt={i => (step.dp ? step.dp[i].toFixed(3) : '–')}
       roleAt={i => (i === step.lo ? 'window start' : i === step.hi ? 'window end' : '')} />

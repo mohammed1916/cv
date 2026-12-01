@@ -50,12 +50,17 @@ export const python = PY_LINES.join('\n')
 // A sliding window holds the last maxPts probabilities that can still lead to a continuing game (scores below k).
 export function buildTrace({ n, k, maxPts }) {
   if (k === 0 || n >= k + maxPts - 1) {
-    return { input: { n, k, maxPts }, result: 1, frames: [{ phase: 'done', x: n, lo: 0, hi: 0, windowSum: 1, answer: 1, activeLine: L('return 1'), pythonLine: P('return 1.0'), message: 'Alice cannot be stopped before reaching k, so the answer is 1.' }] }
+    return { input: { n, k, maxPts }, result: 1, frames: [{ phase: 'done', x: n, lo: 0, hi: 0, windowSum: 1, answer: 1, activeLine: L('return 1'), pythonLine: P('return 1.0'),
+      why: `The loop is skipped here. Alice's game ends no higher than k + maxPts - 1 = ${k + maxPts - 1}, and that is at most n, so every game counts and the answer is 1.`,
+      compare: { left: { label: 'Target plus range', value: k + maxPts - 1 }, right: { label: 'n', value: n }, op: '<=', verdict: 'Every final score is within n, so the chance is 1.' },
+      message: 'Alice cannot be stopped before reaching k, so the answer is 1.' }] }
   }
   const dp = new Array(n + 1).fill(0)
   dp[0] = 1
   let windowSum = 1, answer = 0
-  const frames = [{ phase: 'start', x: 0, lo: 0, hi: 0, windowSum, answer, activeLine: L('const dp ='), pythonLine: P('dp = [0.0]'), message: 'Score 0 has chance 1; the window holds it.' }]
+  const frames = [{ phase: 'start', x: 0, lo: 0, hi: 0, windowSum, answer, activeLine: L('const dp ='), pythonLine: P('dp = [0.0]'),
+    why: 'We do this step and repeat it for each score x from 1 up to n, until the last score is reached. Score 0 starts with chance 1, so the window holds that chance.',
+    message: 'Score 0 has chance 1; the window holds it.' }]
   for (let x = 1; x <= n; x++) {
     dp[x] = windowSum / maxPts
     const keeps = x < k
@@ -64,8 +69,13 @@ export function buildTrace({ n, k, maxPts }) {
     const dropped = x - maxPts >= 0 && x - maxPts < k
     if (dropped) windowSum -= dp[x - maxPts]
     frames.push({ phase: keeps ? 'keep' : 'win', x, lo: Math.max(0, x - maxPts), hi: Math.min(x, k - 1), windowSum, answer, dp: dp.slice(0, x + 1), activeLine: L(keeps ? 'windowSum += dp[x]' : 'answer += dp[x]'), pythonLine: P(keeps ? 'window += dp[x]' : 'answer += dp[x]'),
+      why: `Score ${x} has chance ${dp[x].toFixed(4)}, the window's average over the last ${maxPts} scores that stay below k. ${keeps ? 'It keeps the game going, so it joins the window.' : 'It is at least k, so it joins the answer instead.'}`,
+      compare: { left: { label: 'Score x', value: x }, right: { label: 'Target k', value: k }, op: keeps ? '<' : '>=', verdict: keeps ? 'Below k, so the game continues.' : 'At least k, so the game ends here.' },
       message: keeps ? `Score ${x} has chance ${dp[x].toFixed(4)} and keeps the game going.` : `Score ${x} is at least k, so its chance ${dp[x].toFixed(4)} adds to the answer.` })
   }
-  frames.push({ phase: 'done', x: n, lo: 0, hi: 0, windowSum, answer, result: answer, activeLine: L('return answer'), pythonLine: P('return answer'), message: `Chance that Alice wins: ${answer.toFixed(5)}.` })
+  frames.push({ phase: 'done', x: n, lo: 0, hi: 0, windowSum, answer, result: answer, activeLine: L('return answer'), pythonLine: P('return answer'),
+    why: `The loop stops here because x has reached n, so every score up to n has its chance. The answer adds the chances of scores from k to n: ${answer.toFixed(5)}.`,
+    compare: null,
+    message: `Chance that Alice wins: ${answer.toFixed(5)}.` })
   return { input: { n, k, maxPts }, result: answer, frames }
 }
