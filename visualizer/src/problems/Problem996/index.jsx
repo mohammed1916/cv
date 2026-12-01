@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
@@ -11,12 +11,14 @@ const definition = {
     { id: 'reject', label: 'Reject', description: 'The adjacent sum is not a perfect square, so skip this value.' },
     { id: 'duplicate', label: 'Repeat', description: 'An equal value was already tried at this position.' },
     { id: 'complete', label: 'Count', description: 'A full arrangement is squareful; add one to the count.' },
+    { id: 'backtrack', label: 'Backtrack', description: 'Undo the last value and try the next index.' },
     { id: 'done', label: 'Return', description: 'Report the number of distinct squareful arrangements.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Integers from 0 to 20 (JSON): {"nums": [...]}',
   url: 'https://leetcode.com/problems/number-of-squareful-arrays/',
   complexity: 'Worst case O(n!) time for backtracking over at most 8 values; duplicate skipping prunes equal values.',
+  intuition: 'We place one value at a time and repeat until every value is used, keeping only steps whose neighbours sum to a perfect square.',
   question: "Count the permutations of an array in which every adjacent pair sums to a perfect square.",
   approaches: [
     { name: "Backtracking with duplicate skipping", intuition: "Build permutations one value at a time, allowing only values whose sum with the previous value is a square.", time: "O(n!) worst case, pruned", space: "O(n)" },
@@ -32,7 +34,7 @@ const definition = {
 }
 
 export default function NumberOfSquarefulArrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const sorted = [...run.input.nums].sort((a, b) => a - b)
     return <>
       <IndexedSequence label="Sorted values (used marks a placed value)" length={sorted.length} valueAt={j => sorted[j]} active={step.index ?? -1}
