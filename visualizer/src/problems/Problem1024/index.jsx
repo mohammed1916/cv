@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import IntervalView from '../../components/shared/IntervalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/video-stitching/',
   complexity: 'O(n * k) time for n clips and k clips taken. The visualization caps clips at 12.',
   question: "Find the fewest video clips that cover the whole interval from time zero to time T.",
+  intuition: "We extend the covered prefix with the clip that reaches furthest, and repeat until time is covered or no clip helps.",
   approaches: [
     { name: "Greedy furthest reach", intuition: "Among clips that start within the covered range, take the one that reaches furthest, then repeat from its end.", time: "O(n + T)", space: "O(T)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function VideoStitching() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { clips, time } = run.input
     const intervals = clips.map(([start, end], index) => ({
       start, end, label: `clip ${index}`,
