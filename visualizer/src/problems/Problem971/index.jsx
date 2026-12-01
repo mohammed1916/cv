@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -11,6 +11,8 @@ const definition = {
     { id: 'done', label: 'Complete', description: 'Report the flipped nodes.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
+  question: 'Flip nodes so that the tree\'s preorder walk matches the given voyage, and report which nodes were flipped.',
+  intuition: 'We walk the tree in preorder and repeat for each node until every node is matched, flipping a node whenever its left child is not the next value in the voyage.',
   inputLabel: 'Tree and voyage (JSON)',
   url: 'https://leetcode.com/problems/flip-binary-tree-to-match-preorder-traversal/',
   complexity: 'O(n) time and O(h) stack space. The visualization caps input at 15 nodes.',
@@ -29,7 +31,7 @@ const definition = {
 }
 
 export default function FlipToMatchPreorder() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     for (const v of step.flipped) roles[run.root && findId(run.root, v)] = 'match'
     if (step.node !== null) roles[step.node] = step.phase === 'fail' ? 'pruned' : 'active'
