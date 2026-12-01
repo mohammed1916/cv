@@ -35,14 +35,20 @@ export function buildTrace({ s, k }) {
 
   push({
     phase: 'init', activeLine: 2, blockStart: null, segStart: null, segEnd: null, finishedUpTo: 0,
+    why: `We do this step and repeat it until the block start passes the end of the string. There are ${n} characters, and k = ${k}, so each block is ${2 * k} characters long and only its first ${k} are reversed.`,
     message: `Start with ${n} characters and k = ${k}.`,
   })
 
   for (let i = 0; i < n; i += 2 * k) {
     const end = Math.min(i + k, n)
     const blockEnd = Math.min(i + 2 * k, n)
+    const fullSegment = i + k <= n
     push({
       phase: 'process', activeLine: 4, blockStart: i, segStart: i, segEnd: end, finishedUpTo: i,
+      why: `The block starts at ${i}. ${fullSegment
+        ? `Since ${i + k} is at most ${n}, the full ${k} characters are reversed: [${i}, ${end}).`
+        : `Only ${n - i} characters remain, fewer than k = ${k}, so all of them are reversed: [${i}, ${end}).`}`,
+      compare: { left: { label: 'i + k', value: i + k }, right: { label: 'Length', value: n }, op: fullSegment ? '<=' : '>', verdict: fullSegment ? 'Within the string, so the segment has k characters.' : 'Past the end, so the segment stops at the last character.' },
       message: `Block starts at ${i}. The segment to reverse is [${i}, ${end}).`,
     })
     const segment = chars.slice(i, end).reverse()
@@ -50,15 +56,25 @@ export function buildTrace({ s, k }) {
     const tail = blockEnd - end
     push({
       phase: 'reverse', activeLine: 5, blockStart: i, segStart: i, segEnd: end, finishedUpTo: blockEnd,
+      why: tail > 0
+        ? `After reversing [${i}, ${end}) to "${segment.join('')}", the next ${tail} characters of this block (positions ${end} to ${blockEnd - 1}) stay as they were, because only the first k are reversed.`
+        : `Reversing [${i}, ${end}) to "${segment.join('')}" finishes this block, because the block has no characters after position ${end}.`,
       message: tail > 0
         ? `Reversed to "${segment.join('')}". Positions ${end} to ${blockEnd - 1} are not reversed in this block.`
         : `Reversed to "${segment.join('')}". The block ends here, so nothing else changes.`,
     })
   }
 
+  push({
+    phase: 'done', activeLine: 3, blockStart: null, segStart: null, segEnd: null, finishedUpTo: n,
+    why: `The loop stops here because the next block start is at or past the end of the ${n} characters. Every block has been handled.`,
+    message: `Loop stops after the last block.`,
+  })
+
   const result = chars.join('')
   push({
     phase: 'done', activeLine: 6, blockStart: null, segStart: null, segEnd: null, finishedUpTo: n,
+    why: `Join the list back into one string: "${result}". This is the answer, with each reversed head in its place.`,
     message: `Done. Result "${result}".`,
   })
   return { input: { s, k }, result, frames }
