@@ -39,13 +39,16 @@ export function buildTrace(nums) {
     i: null, pass: 0, cursor: null, resolved: null, ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 3, message: `n = ${n}. result starts as all -1; the stack holds indices whose next greater value is still unknown.` })
+  snap({ phase: 'init', activeLine: 3, why: `We keep one answer slot per position, all -1 for now. The stack will hold positions still waiting for a larger value. We walk the circle twice so every position can see the values that wrap around to the front.`, message: `n = ${n}. result starts as all -1; the stack holds indices whose next greater value is still unknown.` })
 
   for (let i = 0; i < 2 * n; i += 1) {
     const idx = i % n
     const pass = i < n ? 1 : 2
     snap({
       phase: pass === 2 ? 'wrap' : 'visit', activeLine: 6, i, pass, cursor: idx,
+      why: pass === 2
+        ? `This is the second lap, so index ${idx} is visited again. We only resolve waiting positions now and push nothing new.`
+        : `The walk reaches index ${idx} with value ${nums[idx]}. Before it waits, it must check whether it is the larger value that some waiting position has been looking for.`,
       message: pass === 2
         ? `Second pass: i=${i} visits index ${idx} (value ${nums[idx]}). Resolve leftovers only.`
         : `i=${i} visits index ${idx} (value ${nums[idx]}). Can it resolve anything on the stack?`,
@@ -55,28 +58,35 @@ export function buildTrace(nums) {
     while (stack.length > 0 && nums[stack[stack.length - 1]] < nums[idx]) {
       const top = stack[stack.length - 1]
       snap({ phase: 'pop', activeLine: 7, i, pass, cursor: idx,
+        why: `The stack top is index ${top} with value ${nums[top]}. We compare it with the current value ${nums[idx]}. The current value is larger, so the top has found its next greater value.`,
+        compare: { left: { label: `nums[${top}]`, value: nums[top] }, right: { label: `nums[${idx}]`, value: nums[idx] }, op: '<', verdict: 'Smaller, so the current value resolves it.' },
         message: `nums[${top}] = ${nums[top]} < ${nums[idx]}, so index ${top} has found its next greater value.` })
       stack.pop()
       result[top] = nums[idx]
       popped = true
       snap({ phase: 'pop', activeLine: 8, i, pass, cursor: idx, resolved: top,
+        why: `Index ${top} is removed from the stack, and its answer is set to ${nums[idx]}. It no longer needs to wait.`,
         message: `result[${top}] = ${nums[idx]}.` })
     }
 
     if (!popped && stack.length > 0) {
       const top = stack[stack.length - 1]
       snap({ phase: 'skip', activeLine: 7, i, pass, cursor: idx,
+        why: `The stack top is index ${top} with value ${nums[top]}. We compare it with ${nums[idx]}. It is not smaller, so this position does not resolve it and the scan at this index stops.`,
+        compare: { left: { label: `nums[${top}]`, value: nums[top] }, right: { label: `nums[${idx}]`, value: nums[idx] }, op: '>=', verdict: 'Not smaller, so nothing is resolved here.' },
         message: `Stack top nums[${top}] = ${nums[top]} is not smaller than ${nums[idx]}, so nothing resolves here.` })
     }
 
     if (i < n) {
       stack.push(idx)
       snap({ phase: 'push', activeLine: 9, i, pass, cursor: idx,
+        why: `Index ${idx} has no known answer yet, so it waits on the stack. The first lap is the only place that pushes, so each position is added exactly once.`,
         message: `First pass: push index ${idx} (value ${nums[idx]}) and wait for a bigger value.` })
     }
   }
 
   snap({ phase: 'done', activeLine: 10, i: 2 * n, pass: 2, cursor: null,
+    why: `The loop stops here because both laps are finished. Indices still on the stack have no larger value anywhere on the circle, so they keep -1.`,
     message: `Done. Indices still on the stack (${stack.length ? stack.join(', ') : 'none'}) keep -1. Result: [${result.join(', ')}]` })
   return { input: [...nums], result: [...result], frames }
 }
