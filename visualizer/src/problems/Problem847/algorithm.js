@@ -20,24 +20,34 @@ export function buildTrace(graph) {
   let head = 0
   const frames = []
   const push = (phase, activeLine, message, extra = {}) => frames.push({ phase, activeLine, message, mask: 0, node: -1, dist: 0, queueLen: queue.length - head, queueHead: queue.slice(head, head + 6).map(([m, v, d]) => `${bits(m, n)}@${v}:${d}`), seenCount: seen.size, ...extra })
-  push('start', 3, `Every node is a possible start: seed the queue with the ${n} states (mask with only that node, node, distance 0). A state is (set of nodes visited, node we stand on).`, { pythonLine: 7 })
+  push('start', 3, `Every node is a possible start: seed the queue with the ${n} states (mask with only that node, node, distance 0). A state is (set of nodes visited, node we stand on).`, { pythonLine: 7,
+    why: `We do this step and repeat it, taking the oldest state from the queue, until a state has every node visited. Each of the ${n} nodes can be the start, so each one is queued with distance 0 and only itself visited.` })
   while (head < queue.length) {
     const [mask, node, dist] = queue[head++]
+    const visited = bits(mask, n).replace(/0/g, '').length
     if (mask === full) {
-      push('found', 7, `State mask ${bits(mask, n)} has every node visited after ${dist} edge${dist === 1 ? '' : 's'}. BFS reaches states in order of distance, so ${dist} is the minimum.`, { pythonLine: 11, mask, node, dist })
-      push('done', 7, `Shortest path length: ${dist}.`, { pythonLine: 11, mask, node, dist })
+      push('found', 7, `State mask ${bits(mask, n)} has every node visited after ${dist} edge${dist === 1 ? '' : 's'}. BFS reaches states in order of distance, so ${dist} is the minimum.`, { pythonLine: 11, mask, node, dist,
+        why: `The loop stops here because this state has all ${n} nodes visited, which is the full mask. The queue hands out states in order of distance, so ${dist} edge${dist === 1 ? '' : 's'} is the shortest possible.`,
+        compare: { left: { label: 'Visited nodes', value: visited }, right: { label: 'All nodes', value: n }, op: '==', verdict: 'Every node is visited, so this walk is complete.' } })
+      push('done', 7, `Shortest path length: ${dist}.`, { pythonLine: 11, mask, node, dist,
+        why: `The search stops here with a shortest path of ${dist} edge${dist === 1 ? '' : 's'}. No later state can be shorter, so there is no backtracking to do.` })
       return { input: graph.map(r => [...r]), result: dist, frames }
     }
-    push('pop', 6, `Pop state (mask ${bits(mask, n)}, node ${node}) at distance ${dist}; ${n - bits(mask, n).replace(/0/g, '').length} node(s) still unvisited.`, { pythonLine: 9, mask, node, dist })
+    push('pop', 6, `Pop state (mask ${bits(mask, n)}, node ${node}) at distance ${dist}; ${n - visited} node(s) still unvisited.`, { pythonLine: 9, mask, node, dist,
+      why: `We take the oldest state, at distance ${dist}: standing on node ${node} with ${visited} of ${n} nodes visited. It is not full yet, so we try each neighbour of ${node} from here.`,
+      compare: { left: { label: 'Visited nodes', value: visited }, right: { label: 'All nodes', value: n }, op: '<', verdict: 'Not everything is visited yet, so keep expanding.' } })
     for (const nxt of graph[node]) {
       const nm = mask | (1 << nxt)
       if (!seen.has(nm * 8 + nxt)) {
         seen.add(nm * 8 + nxt); queue.push([nm, nxt, dist + 1])
-        push('push', 11, `Move to ${nxt}: new state (mask ${bits(nm, n)}, node ${nxt}) at distance ${dist + 1}; enqueue it.`, { pythonLine: 16, mask: nm, node: nxt, dist: dist + 1, from: node })
-      } else push('skip', 12, `Move to ${nxt} gives state (mask ${bits(nm, n)}, node ${nxt}) which was already seen at an equal or shorter distance: skip.`, { pythonLine: 14, mask, node, dist, from: node })
+        push('push', 11, `Move to ${nxt}: new state (mask ${bits(nm, n)}, node ${nxt}) at distance ${dist + 1}; enqueue it.`, { pythonLine: 16, mask: nm, node: nxt, dist: dist + 1, from: node,
+          why: `Moving from ${node} to ${nxt} adds ${nxt} to the visited set, giving mask ${bits(nm, n)}. This exact state (mask and node) has not been seen, so it is new and goes to the back of the queue at distance ${dist + 1}.` })
+      } else push('skip', 12, `Move to ${nxt} gives state (mask ${bits(nm, n)}, node ${nxt}) which was already seen at an equal or shorter distance: skip.`, { pythonLine: 14, mask, node, dist, from: node,
+        why: `Moving from ${node} to ${nxt} would give mask ${bits(nm, n)} on node ${nxt}, but that state was already seen at an equal or shorter distance. Adding it again cannot give a shorter path, so we skip it.` })
     }
   }
-  push('done', 13, 'Queue exhausted (only possible for an empty graph): return 0.', { pythonLine: 17 })
+  push('done', 13, 'Queue exhausted (only possible for an empty graph): return 0.', { pythonLine: 17,
+    why: 'The loop stops here because the queue is empty. Every reachable state was explored without finding a full mask, so the result is 0.' })
   return { input: graph.map(r => [...r]), result: 0, frames }
 }
 export const code = `function shortestPathLength(graph)

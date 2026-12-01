@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
@@ -32,7 +32,7 @@ const definition = {
   ],
 }
 export default function ShortestPathAllNodes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const prev = run.frames[run.frames.indexOf(step) - 1], pushed = step.phase === 'push', bitsSet = run.input.map((_, i) => ((step.mask >> i) & 1 ? i : -1)).filter(i => i >= 0)
     return <>
     <GraphTraversalView title="Graph: nodes in the current mask are visited" n={run.input.length} edges={edgesFromAdjacency(run.input)}
