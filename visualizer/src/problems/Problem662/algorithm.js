@@ -12,14 +12,15 @@ export function parseInput(text) {
 // down by the first position of each level so the numbers stay small.
 export function buildTrace(values) {
   const root = treeFromLevelOrder(values)
-  const frames = [{ phase: 'start', depth: 0, level: [], width: null, best: 0, activeLine: L('let best = 0'), pythonLine: P('best = 0'), message: 'Give the root position 0; the width of a level spans its outermost nodes.' }]
+  const frames = [{ phase: 'start', depth: 0, level: [], width: null, best: 0, activeLine: L('let best = 0'), pythonLine: P('best = 0'), why: 'Idea: we walk the tree one level at a time, numbering nodes as in a complete tree, and repeat until a level has no nodes left. A level’s width is its last position minus its first, plus one. The root gets position 0.', message: 'Give the root position 0; the width of a level spans its outermost nodes.' }]
   let best = 0
   let level = root ? [{ node: root, pos: 0 }] : []
   let depth = 0
   while (level.length) {
     const width = level[level.length - 1].pos - level[0].pos + 1
+    const before = best
     best = Math.max(best, width)
-    frames.push({ phase: 'level', depth, level: level.map(({ node, pos }) => ({ id: node.id, value: node.value, pos })), width, best, activeLine: L('best = Math.max'), pythonLine: P('best = max('), message: `Level ${depth}: positions ${level[0].pos}…${level[level.length - 1].pos}, width ${width}.` })
+    frames.push({ phase: 'level', depth, level: level.map(({ node, pos }) => ({ id: node.id, value: node.value, pos })), width, best, compare: { left: { label: 'This level width', value: width }, right: { label: 'Best so far', value: before }, op: width > before ? '>' : '<=', verdict: width > before ? 'Wider, so the best becomes this level.' : 'Not wider, so the best stays.' }, activeLine: L('best = Math.max'), pythonLine: P('best = max('), why: `Level ${depth} holds ${level.length} present node${level.length === 1 ? '' : 's'}, but its width counts the gaps too: positions ${level[0].pos} to ${level[level.length - 1].pos} give ${width}.`, message: `Level ${depth}: positions ${level[0].pos}…${level[level.length - 1].pos}, width ${width}.` })
     const next = []
     for (const { node, pos } of level) {
       if (node.left) next.push({ node: node.left, pos: 2 * pos })
@@ -32,7 +33,7 @@ export function buildTrace(values) {
     level = next
     depth++
   }
-  frames.push({ phase: 'done', depth, level: [], width: null, best, result: best, activeLine: L('return best'), pythonLine: P('return best'), message: `Maximum width: ${best}.` })
+  frames.push({ phase: 'done', depth, level: [], width: null, best, result: best, activeLine: L('return best'), pythonLine: P('return best'), why: `The loop stops here because the next level is empty, so no nodes remain below. The widest level seen was ${best} wide.`, message: `Maximum width: ${best}.` })
   return { input: values, root, result: best, frames }
 }
 
