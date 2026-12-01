@@ -17,8 +17,11 @@ export function buildTrace(ops) {
   const xs = [...new Set(ops.flat())].sort((a, b) => a - b)
   const seg = new SegTree(Math.max(1, xs.length - 1), 'max-add')
   const segView = () => ({ seg: { ...seg.snapshot(), coords: xs, title: 'Segment tree of overlap counts (max, lazy add)' } })
-  const frames = [{ phase: 'start', delta: [], best: 0, op: null, activeLine: 1, pythonLine: 2, ...segView(), message: 'Empty calendar: maximum overlap 0.' }]
+  const frames = [{ phase: 'start', delta: [], best: 0, op: null, activeLine: 1, pythonLine: 2, compare: null, ...segView(),
+    why: 'We do this step and repeat it until every booking is added: record +1 at its start and -1 at its end, then sweep for the largest running total. The loop stops after the last booking. Right now nothing is booked, so the peak is 0.',
+    message: 'Empty calendar: maximum overlap 0.' }]
   ops.forEach(([s, e], i) => {
+    const prevBest = results.at(-1) ?? 0
     delta.set(s, (delta.get(s) ?? 0) + 1)
     delta.set(e, (delta.get(e) ?? 0) - 1)
     const points = [...delta.keys()].sort((a, b) => a - b)
@@ -26,9 +29,14 @@ export function buildTrace(ops) {
     for (const p of points) { running += delta.get(p); best = Math.max(best, running) }
     results.push(best)
     seg.update(xs.indexOf(s), xs.indexOf(e) - 1, 1)
-    frames.push({ phase: 'add', op: i, attempt: [s, e], delta: points.map(p => [p, delta.get(p)]), best, result: results.slice(), activeLine: 5, pythonLine: 10, ...segView(), message: `[${s}, ${e}) added: the maximum overlap is now ${best}.` })
+    frames.push({ phase: 'add', op: i, attempt: [s, e], delta: points.map(p => [p, delta.get(p)]), best, result: results.slice(), activeLine: 5, pythonLine: 10, ...segView(),
+      why: `Booking [${s}, ${e}) adds +1 at ${s} and -1 at ${e}. Sweeping the points in order gives a largest running total of ${best}, so ${best} bookings can overlap now.`,
+      compare: { left: { label: 'Peak now', value: best }, right: { label: 'Peak before', value: prevBest }, op: best > prevBest ? '>' : '=', verdict: best > prevBest ? 'The overlap grew, so the new peak is recorded.' : 'The overlap did not grow.' },
+      message: `[${s}, ${e}) added: the maximum overlap is now ${best}.` })
   })
-  frames.push({ phase: 'done', op: ops.length - 1, delta: [...delta.keys()].sort((a, b) => a - b).map(p => [p, delta.get(p)]), best: results.at(-1), result: results, activeLine: 7, pythonLine: 11, ...segView(), message: `Maximum overlaps: [${results.join(', ')}].` })
+  frames.push({ phase: 'done', op: ops.length - 1, delta: [...delta.keys()].sort((a, b) => a - b).map(p => [p, delta.get(p)]), best: results.at(-1), result: results, activeLine: 7, pythonLine: 11, compare: null, ...segView(),
+    why: `The loop stops here because every booking has been added. The peak after each booking was recorded, giving [${results.join(', ')}].`,
+    message: `Maximum overlaps: [${results.join(', ')}].` })
   return { input: ops, result: results, frames }
 }
 

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IntervalView from '../../components/shared/IntervalView'
 import { intervalView } from '../../components/shared/intervalModel.js'
 import SegtreeView from '../../components/shared/SegtreeView'
@@ -38,7 +38,7 @@ function IntervalViewFor({ run, step }) {
 }
 
 export default function MyCalendarIII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IntervalViewFor run={run} step={step} />
     {step.seg && <SegtreeView {...step.seg} />}
     <table aria-label="Markers">
