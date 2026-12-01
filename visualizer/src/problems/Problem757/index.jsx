@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IntervalView from '../../components/shared/IntervalView'
 import { intervalView } from '../../components/shared/intervalModel.js'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -17,6 +17,7 @@ const definition = {
   inputLabel: 'Intervals (JSON)',
   url: 'https://leetcode.com/problems/set-intersection-size-at-least-two/',
   complexity: 'O(n log n) time for sorting plus one pass; capped at 40 intervals.',
+  intuition: "We sort by right end and repeat for each interval: if it lacks two chosen points, add the rightmost points that help most.",
   question: "Find the smallest set of integer points so that every interval contains at least two of them.",
   approaches: [
     { name: "Greedy by right end", intuition: "Sort by right end and keep the two latest chosen points, adding the rightmost points needed.", time: "O(n log n)", space: "O(n)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function SetIntersectionSizeTwo() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     {(() => {
       const { interval } = intervalView({ title: 'Intervals sorted by right end, with the points chosen so far', closed: true, note: step.message, marker: step.index >= 0 ? run.sorted[step.index][1] : null, markerLabel: 'current end',
         intervals: [...run.sorted.map(([start, end], i) => ({ start, end, group: 'Sorted intervals', role: i === step.index ? (step.phase === 'skip' ? 'kept' : 'current') : i < step.index ? 'done' : 'pending' })), ...step.chosen.map(p => ({ start: p, end: p, label: String(p), group: 'Chosen points', role: 'merged' }))] })
