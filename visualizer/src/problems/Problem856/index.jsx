@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -11,6 +11,7 @@ const definition = {
     { id: 'done', label: 'Complete', description: 'The outer score is the answer.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
+  intuition: 'We do this step and repeat it for each character until the string ends. An open bracket starts a level, and a close bracket folds that level into the one outside it.',
   inputLabel: 'Balanced parentheses (JSON string)',
   url: 'https://leetcode.com/problems/score-of-parentheses/',
   complexity: 'O(n) time and O(n) space for the stack.',
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function ScoreOfParentheses() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label="Stack of open levels (top is the last row)" columns={['level', 'score']}
       rows={step.stack.map((score, level) => ({ level, score }))} activeRow={step.stack.length - 1} />
     <output aria-label="Step">{`Position ${step.pos}: ${step.message}`}</output>
