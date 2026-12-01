@@ -28,11 +28,13 @@ export function buildTrace(n) {
   let round = 0
   const push = fields => frames.push({ round, teams: [...teams], matchIndex: null, left: null, right: null, newTeams: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `Teams 1 to ${n} in seed order.` })
+  push({ phase: 'init', activeLine: 2, why: `We pair teams from the two ends of the row and repeat until one bracket string is left. Here the row holds the ${n} teams in seed order, 1 to ${n}, so the first round pairs team 1 with team ${n}.`,
+    message: `Teams 1 to ${n} in seed order.` })
 
   while (teams.length > 1) {
     round++
-    push({ phase: 'round', activeLine: 3, message: `Round ${round}: ${teams.length} teams make ${teams.length / 2} matches.` })
+    push({ phase: 'round', activeLine: 3, why: `The loop continues because ${teams.length} teams remain, and more than one team means another round is needed. Round ${round} makes ${teams.length / 2} matches from the current row.`,
+      message: `Round ${round}: ${teams.length} teams make ${teams.length / 2} matches.` })
     const next = []
     for (let i = 0; i < teams.length / 2; i++) {
       const left = teams[i]
@@ -40,13 +42,16 @@ export function buildTrace(n) {
       const match = `(${left},${right})`
       next.push(match)
       push({ phase: 'match', activeLine: 8, matchIndex: i, left, right, newTeams: [...next],
+        why: `Position ${i} is paired with position ${teams.length - 1 - i}, the mirrored slot, giving teams ${left} and ${right}. Writing them as ${match} makes this match one entry of the next round.`,
+        compare: { left: { label: 'Left position', value: i }, right: { label: 'Right position', value: teams.length - 1 - i }, op: '<', verdict: 'The left slot is before the right slot, so the pair is new and the loop moves inward.' },
         message: `Match ${left} against ${right}: write ${match}.` })
     }
     teams = next
   }
 
   const result = teams[0]
-  push({ phase: 'done', activeLine: 10, round, teams: [result], message: `Done. The bracket is ${result}.` })
+  push({ phase: 'done', activeLine: 10, round, teams: [result], why: `The loop stops here because only one entry is left, so length(teams) is 1 and the condition length > 1 is false. That entry, ${result}, is the complete bracket after ${round} rounds.`,
+    message: `Done. The bracket is ${result}.` })
   return { input: n, result, frames }
 }
 

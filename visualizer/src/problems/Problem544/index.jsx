@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/output-contest-matches.js';
@@ -10,6 +10,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 
 const definition = {
   ...algorithm,
+  intuition: 'We do this step and repeat it until one bracket string is left: each round pairs mirrored teams and writes the matches as the next round.',
   number: '544',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function OutputContestMatches() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <OutputContestMatchesScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <OutputContestMatchesScene run={run} step={step} />} />
 }
 
 export default withProblemStory(OutputContestMatches, storyGuide);
