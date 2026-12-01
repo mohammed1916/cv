@@ -81,7 +81,9 @@ export function buildTrace(input) {
   const frames = [];
   frames.push({
     pythonLine: P('result = set()'), phase: 'setup', activeLine: L('const result = new Set()'),
-    i: null, j: null, matched: null, merged: null, result: [], message: `${phrases.length} phrase${phrases.length === 1 ? '' : 's'} to compare in order.`,
+    i: null, j: null, matched: null, merged: null, result: [],
+    message: `${phrases.length} phrase${phrases.length === 1 ? '' : 's'} to compare in order.`,
+    why: `We check every ordered pair of phrases and repeat until all pairs are tried. There ${phrases.length === 1 ? 'is 1 phrase' : `are ${phrases.length} phrases`}, so the set of results starts empty and fills as pairs join.`,
   });
   for (let i = 0; i < phrases.length; i += 1) {
     for (let j = 0; j < phrases.length; j += 1) {
@@ -94,6 +96,8 @@ export function buildTrace(input) {
           pythonLine: P('if last_word == first_word:'), phase: 'pair', activeLine: L('if (lastWord === firstWord)'),
           i, j, matched: false, merged: null, result: [...found].sort(),
           message: `"${last}" does not match "${first}", so ${i} and ${j} do not join.`,
+          why: `Phrase ${i} ends with "${last}", and phrase ${j} starts with "${first}". The two words differ, so these phrases share no join point and the pair is skipped.`,
+          compare: { left: { label: 'last word', value: last }, right: { label: 'first word', value: first }, op: '≠', verdict: 'The words differ, so there is no join.' },
         });
         continue;
       }
@@ -106,13 +110,17 @@ export function buildTrace(input) {
         message: isNew
           ? `"${last}" matches, so the merged phrase "${merged}" joins the result.`
           : `"${last}" matches, and "${merged}" is already in the result.`,
+        why: `Phrase ${i} ends with "${last}", and phrase ${j} starts with the same word. The shared word is written once, so the merged phrase is "${merged}". ${isNew ? 'It is new, so it is added.' : 'It was already added by an earlier pair, and a set keeps only one copy.'}`,
+        compare: { left: { label: 'last word', value: last }, right: { label: 'first word', value: first }, op: '=', verdict: 'The words match, so the pair joins.' },
       });
     }
   }
   const result = [...found].sort();
   frames.push({
     pythonLine: P('return sorted(result)'), phase: 'done', activeLine: L('return [...result].sort()'),
-    i: null, j: null, matched: null, merged: null, result, message: `${result.length} distinct phrase${result.length === 1 ? '' : 's'} in lexicographic order.`,
+    i: null, j: null, matched: null, merged: null, result,
+    message: `${result.length} distinct phrase${result.length === 1 ? '' : 's'} in lexicographic order.`,
+    why: `Every ordered pair has been checked, so the set holds each distinct join once. The loops stop here, and sorting the set gives the answer in lexicographic order.`,
   });
   return { input: phrases, answer: result, frames };
 }
