@@ -1,8 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
   number: '999',
+  intuition: 'We send a ray from the rook in each direction and repeat until all four are walked, counting a black pawn only when it is the first piece the ray meets.',
   title: 'Available Captures for Rook',
   phases, parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Object with board: eight strings of eight characters, using R (rook), B (bishop), p (pawn) and . (empty)',
@@ -35,7 +36,7 @@ const definition = {
 const DIRECTION_LABEL = { down: 'down', up: 'up', right: 'right', left: 'left' }
 
 export default function Problem999() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const board = run.input.board
     const [rr, rc] = run.rook
     const rayKeys = new Set(step.ray.map(([r, c]) => `${r},${c}`))

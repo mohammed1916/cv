@@ -75,11 +75,15 @@ export function buildTrace({ board }) {
         captures++
         ray.push([r, c])
         frames.push({ phase: 'ray', activeLine: L('captures++'), pythonLine: PY('captures += 1'), direction: name, ray: [...ray], stop: [r, c], outcome: 'pawn', captures,
+          why: `Going ${name}, the first piece the rook meets is a black pawn at (${r},${c}). Nothing blocks it, so it can be captured. The ray breaks here and the count rises to ${captures}.`,
+          compare: { left: { label: 'first piece', value: 'p' }, right: { label: 'black pawn', value: 'p' }, op: '=', verdict: 'A black pawn, so this direction captures one.' },
           message: `Going ${name}, the first piece is a black pawn at (${r},${c}). It can be captured: total ${captures}.` })
         break
       }
       if (cell !== '.') {
         frames.push({ phase: 'ray', activeLine: L('a bishop blocks'), pythonLine: PY('a bishop blocks'), direction: name, ray: [...ray], stop: [r, c], outcome: 'blocked', captures,
+          why: `Going ${name}, the first piece the rook meets is at (${r},${c}), not a black pawn. That piece blocks the ray, so the loop breaks here with no capture in this direction.`,
+          compare: { left: { label: 'first piece', value: cell }, right: { label: 'black pawn', value: 'p' }, op: '≠', verdict: 'Not a black pawn, so nothing is captured here.' },
           message: `Going ${name}, the first piece is a ${cell === 'B' ? 'bishop' : 'piece'} at (${r},${c}). It blocks the way, so nothing more is counted here.` })
         break
       }
@@ -89,10 +93,12 @@ export function buildTrace({ board }) {
     }
     if (r < 0 || r >= 8 || c < 0 || c >= 8) {
       frames.push({ phase: 'ray', activeLine: L('while (r >= 0'), pythonLine: PY('while 0 <= r < 8'), direction: name, ray: [...ray], stop: null, outcome: 'edge', captures,
+        why: `Going ${name}, the ray walks over empty squares until the edge. The while loop exits because the next square is off the board, so there is nothing to capture in this direction.`, compare: null,
         message: `Going ${name}, the ray reaches the edge of the board with no piece in the way.` })
     }
   }
   frames.push({ phase: 'done', activeLine: L('return captures'), pythonLine: PY('return captures'), direction: null, ray: [], stop: null, outcome: null, captures,
+    why: `All four directions have been walked, so the loop over directions stops. The rook can capture ${captures} pawn(s), and that total is returned.`, compare: null,
     message: `The rook can capture ${captures} pawn(s).` })
   return { input: { board }, result: captures, frames, rook: [r0, c0] }
 }
