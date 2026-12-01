@@ -53,28 +53,44 @@ export function buildTrace(input) {
   let bestStart = 0
   let start = 0
 
-  const frame = (phase, pythonKey, activeKey, message) => frames.push({
+  const frame = (phase, pythonKey, activeKey, message, extra = {}) => frames.push({
     phase, pythonLine: P(pythonKey), activeLine: L(activeKey), message,
     snapshot: {
       customers, grumpy, minutes, calm,
       windowStart: start, windowEnd: start + minutes, window, best, bestStart,
     },
+    ...extra,
   })
 
-  frame('start', 'base = 0', 'let base = 0', `Window length ${minutes} over ${customers.length} minutes. A window can recover grumpy minutes only.`)
-  frame('baseline', 'for i in range(len(customers))', 'base += customers[i]', `Calm minutes already satisfy ${calm} customers, so they count once and never change.`)
-  frame('window', 'for i in range(minutes)', 'window += customers[i] * grumpy[i]', `The first window covers minutes 0 to ${minutes - 1}. It recovers ${window} customers.`)
-  frame('best', 'best = window', 'let best = window', `Best so far is ${best}, from the window starting at minute 0.`)
+  frame('start', 'base = 0', 'let base = 0', `Window length ${minutes} over ${customers.length} minutes. A window can recover grumpy minutes only.`, {
+    why: `We do this step and repeat it, sliding a window of ${minutes} minutes across the day, until the last minute is reached. Calm minutes are always satisfied, so the window only adds grumpy minutes it covers.`,
+  })
+  frame('baseline', 'for i in range(len(customers))', 'base += customers[i]', `Calm minutes already satisfy ${calm} customers, so they count once and never change.`, {
+    why: `Each minute with grumpy = 0 is already satisfied, so its customers are added to the baseline once. The baseline comes to ${calm}.`,
+  })
+  frame('window', 'for i in range(minutes)', 'window += customers[i] * grumpy[i]', `The first window covers minutes 0 to ${minutes - 1}. It recovers ${window} customers.`, {
+    why: `The window starts at minute 0 and covers ${minutes} minutes. Only grumpy minutes inside it are recovered, so the window adds ${window} customers.`,
+  })
+  frame('best', 'best = window', 'let best = window', `Best so far is ${best}, from the window starting at minute 0.`, {
+    why: `The first window is the best seen so far, so its recovered total of ${best} is stored as the best.`,
+  })
   for (let end = minutes; end < customers.length; end++) {
     start = end - minutes + 1
     window += recoverable(end) - recoverable(end - minutes)
-    frame('slide', 'window += customers[end]', 'window += customers[end] * grumpy[end]', `Shift the window to minutes ${start} to ${end}: add minute ${end}, drop minute ${end - minutes}. It recovers ${window}.`)
+    frame('slide', 'window += customers[end]', 'window += customers[end] * grumpy[end]', `Shift the window to minutes ${start} to ${end}: add minute ${end}, drop minute ${end - minutes}. It recovers ${window}.`, {
+      why: `Sliding the window one minute right adds minute ${end} and removes minute ${end - minutes}. Only the two grumpy counts change, so the recovered total is updated in one step.`,
+    })
+    const previousBest = best
     if (window > best) { best = window; bestStart = start }
-    frame('best', 'best = max', 'best = Math.max', `${window} against best ${best}${window === best && bestStart === start ? ' (new best)' : ''}.`)
+    frame('best', 'best = max', 'best = Math.max', `${window} against best ${best}${window === best && bestStart === start ? ' (new best)' : ''}.`, {
+      why: `The new window recovers ${window}, and it is compared with the best before it, ${previousBest}. A larger value replaces the best.`,
+      compare: { left: { label: 'This window', value: window }, right: { label: 'Best before', value: previousBest }, op: window > previousBest ? '>' : '<=', verdict: window > previousBest ? 'Larger, so it becomes the best.' : 'Not larger, so the best stays.' },
+    })
   }
   const result = calm + best
   frames.push({
     phase: 'done', pythonLine: P('return base + best'), activeLine: L('return base + best'),
+    why: `The loop stops here because every window from the start to the end of the day has been checked. The answer adds the calm baseline ${calm} to the best recovered total ${best}.`,
     message: `Answer: ${calm} calm plus ${best} recovered gives ${result}.`,
     snapshot: { customers, grumpy, minutes, calm, windowStart: bestStart, windowEnd: bestStart + minutes, window: best, best, bestStart },
   })

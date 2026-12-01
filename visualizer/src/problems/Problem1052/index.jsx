@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function GrumpyBookstoreOwner() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { customers, grumpy, windowStart, windowEnd, window, best, bestStart, calm } = step.snapshot
     return <>
       <IndexedSequence label="Customers per minute" length={customers.length} valueAt={i => customers[i]}
