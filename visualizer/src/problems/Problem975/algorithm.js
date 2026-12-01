@@ -22,16 +22,27 @@ export function buildTrace(arr) {
   // canOdd[i]: starting at i, the next jump is odd and the end is reachable. canEven likewise for an even jump.
   const canOdd = Array(n).fill(false), canEven = Array(n).fill(false)
   canOdd[n - 1] = canEven[n - 1] = true
-  const frames = [{ phase: 'start', activeLine: L('set canOdd[last]'), pythonLine: 19, index: n - 1, odd: null, even: null, canOdd: [...canOdd], canEven: [...canEven], message: 'The last index reaches itself. Work backwards and decide each index from the indices after it.' }]
+  const frames = [{ phase: 'start', activeLine: L('set canOdd[last]'), pythonLine: 19, index: n - 1, odd: null, even: null, canOdd: [...canOdd], canEven: [...canEven],
+    why: `The last index is the end, so it reaches itself with either kind of jump. Its answers are true: canOdd[${n - 1}] and canEven[${n - 1}]. The loop now works backwards from index ${n - 2}.`,
+    message: 'The last index reaches itself. Work backwards and decide each index from the indices after it.' }]
   for (let i = n - 2; i >= 0; i--) {
     const oddTo = jumpTarget(arr, i, true)
     const evenTo = jumpTarget(arr, i, false)
     canOdd[i] = oddTo !== -1 && canEven[oddTo]
     canEven[i] = evenTo !== -1 && canOdd[evenTo]
-    frames.push({ phase: 'fill', activeLine: L('set canEven[i] to'), pythonLine: 24, index: i, odd: oddTo, even: evenTo, canOdd: [...canOdd], canEven: [...canEven], message: `From ${i}: an odd jump goes to ${oddTo === -1 ? 'nowhere' : oddTo} and ${canOdd[i] ? 'can finish' : 'cannot finish'}; an even jump goes to ${evenTo === -1 ? 'nowhere' : evenTo} and ${canEven[i] ? 'can finish' : 'cannot finish'}.` })
+    const oddText = oddTo === -1 ? 'no index has a value at least arr[' + i + ']' : `index ${oddTo} (value ${arr[oddTo]})`
+    const evenText = evenTo === -1 ? 'no index has a value at most arr[' + i + ']' : `index ${evenTo} (value ${arr[evenTo]})`
+    const compare = oddTo === -1 ? null : { left: { label: `arr[${oddTo}]`, value: arr[oddTo] }, right: { label: `arr[${i}]`, value: arr[i] }, op: '>=',
+      verdict: arr[oddTo] >= arr[i] ? 'The odd target is at least arr[i], so the odd jump is valid.' : 'Not at least arr[i], so there is no odd target here.' }
+    frames.push({ phase: 'fill', activeLine: L('set canEven[i] to'), pythonLine: 24, index: i, odd: oddTo, even: evenTo, canOdd: [...canOdd], canEven: [...canEven],
+      why: `Index ${i} needs its odd answer and its even answer. The odd jump goes to ${oddText}, so canOdd[${i}] is ${canOdd[i]} because canEven at that index is ${oddTo === -1 ? 'not available' : canEven[oddTo]}. The even jump goes to ${evenText}, so canEven[${i}] is ${canEven[i]}.`,
+      compare,
+      message: `From ${i}: an odd jump goes to ${oddTo === -1 ? 'nowhere' : oddTo} and ${canOdd[i] ? 'can finish' : 'cannot finish'}; an even jump goes to ${evenTo === -1 ? 'nowhere' : evenTo} and ${canEven[i] ? 'can finish' : 'cannot finish'}.` })
   }
   const result = canOdd.filter(Boolean).length
-  frames.push({ phase: 'done', activeLine: L('return the number of true'), pythonLine: 25, index: null, odd: null, even: null, canOdd: [...canOdd], canEven: [...canEven], message: `${result} starting index(es) reach the end.` })
+  frames.push({ phase: 'done', activeLine: L('return the number of true'), pythonLine: 25, index: null, odd: null, even: null, canOdd: [...canOdd], canEven: [...canEven],
+    why: `The loop stops here because index 0 is the last one decided, so every index from the end back to 0 has both answers. Counting the true values in canOdd gives ${result}.`,
+    message: `${result} starting index(es) reach the end.` })
   return { input: arr, result, frames }
 }
 

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { jumpTarget } from './algorithm'
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/odd-even-jump/',
   complexity: 'O(n^2) time with the scan in this visualization (O(n log n) with sorting). The visualization caps input at 20 values.',
   question: "Starting from each index, odd-numbered jumps go to the smallest larger or equal value and even ones to the largest smaller or equal value; count starts that reach the end.",
+  intuition: 'We decide one index at a time, from right to left, and repeat until every index has an odd answer and an even answer.',
   approaches: [
     { name: "Next jumps with stacks and backward DP", intuition: "Find each index's odd and even jump targets with sorted stacks, then compute from the right which starts reach the end.", time: "O(n log n)", space: "O(n)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function OddEvenJump() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Values" length={run.input.length} active={step.index ?? -1} valueAt={i => run.input[i]}
       roleAt={i => (step.canOdd[i] ? 'read' : '')} />
     <IndexedSequence label="Starts that can finish with an odd jump" length={run.input.length} active={step.index ?? -1}
