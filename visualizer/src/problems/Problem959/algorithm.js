@@ -97,7 +97,7 @@ export function buildTrace({ grid }) {
     phase, activeLine: L(js), pythonLine: PY(py), message, groups: groups(),
     parent: [...parent], cell: null, edge: null, ...extra,
   })
-  snap('split', 'const parent = Array.from', 'parent = list(range', 'Every triangle starts in its own group.')
+  snap('split', 'const parent = Array.from', 'parent = list(range', 'Every triangle starts in its own group.', { why: `Every cell is split into four triangles, so there are ${4 * n * n} triangles. Each one starts alone, and the grid has ${groups()} groups before any joins.` })
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
       const t = 4 * (r * n + c)
@@ -108,7 +108,8 @@ export function buildTrace({ grid }) {
       const message = ch === '/' ? `Cell (${r},${c}) holds a slash: top joins left, right joins bottom.`
         : ch === '\\' ? `Cell (${r},${c}) holds a backslash: top joins right, left joins bottom.`
           : `Cell (${r},${c}) is open: all four triangles join.`
-      snap('cells', ch === '/' ? 'if (ch === \'/\')' : ch === '\\' ? "else if (ch === '\\\\')" : 'else { join(top, right)', ch === '/' ? 'if ch == "/"' : ch === '\\' ? 'elif ch ==' : 'else:', message, { cell: [r, c] })
+      const why = `The loop reads cell (${r},${c}). ${ch === ' ' ? 'Open space lets all four triangles touch, so they join.' : ch === '/' ? 'The slash is a wall from bottom-left to top-right, so it joins top with left and right with bottom.' : 'The backslash is a wall from top-left to bottom-right, so it joins top with right and left with bottom.'} Groups now: ${groups()}.`
+      snap('cells', ch === '/' ? 'if (ch === \'/\')' : ch === '\\' ? "else if (ch === '\\\\')" : 'else { join(top, right)', ch === '/' ? 'if ch == "/"' : ch === '\\' ? 'elif ch ==' : 'else:', message, { cell: [r, c], why })
     }
   }
   for (let r = 0; r < n; r++) {
@@ -116,15 +117,15 @@ export function buildTrace({ grid }) {
       const t = 4 * (r * n + c)
       if (c + 1 < n) {
         join(t + 1, t + 7)
-        snap('edges', 'if (c + 1 < n)', 'if c + 1 < n:', `Right triangle of (${r},${c}) joins left triangle of (${r},${c + 1}).`, { cell: [r, c], edge: 'right' })
+        snap('edges', 'if (c + 1 < n)', 'if c + 1 < n:', `Right triangle of (${r},${c}) joins left triangle of (${r},${c + 1}).`, { cell: [r, c], edge: 'right', why: `The shared edge between (${r},${c}) and (${r},${c + 1}) has no wall, so the two triangles that touch it are one region. Groups now: ${groups()}.` })
       }
       if (r + 1 < n) {
         join(t + 2, t + 4 * n)
-        snap('edges', 'if (r + 1 < n)', 'if r + 1 < n:', `Bottom triangle of (${r},${c}) joins top triangle of (${r + 1},${c}).`, { cell: [r, c], edge: 'down' })
+        snap('edges', 'if (r + 1 < n)', 'if r + 1 < n:', `Bottom triangle of (${r},${c}) joins top triangle of (${r + 1},${c}).`, { cell: [r, c], edge: 'down', why: `The shared edge between (${r},${c}) and (${r + 1},${c}) has no wall, so the bottom triangle of the upper cell joins the top triangle of the lower one. Groups now: ${groups()}.` })
       }
     }
   }
   const count = groups()
-  frames.push({ phase: 'done', activeLine: L('return roots.size'), pythonLine: PY('return len'), message: `${count} groups remain, so there are ${count} regions.`, groups: count, parent: [...parent], cell: null, edge: null })
+  frames.push({ phase: 'done', activeLine: L('return roots.size'), pythonLine: PY('return len'), message: `${count} groups remain, so there are ${count} regions.`, groups: count, parent: [...parent], cell: null, edge: null, why: `The loop stops here because every cell and every shared edge has been checked. The ${count} groups that remain are the regions.` })
   return { input: { grid }, result: count, frames }
 }

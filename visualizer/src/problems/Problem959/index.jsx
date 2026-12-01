@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -9,6 +9,7 @@ const definition = {
   url: 'https://leetcode.com/problems/regions-cut-by-slashes/',
   complexity: 'O(n^2) cells and triangles, with near-constant work per union in the disjoint-set forest.',
   question: "Count the regions created by slashes and backslashes written in each cell of an n by n grid.",
+  intuition: "We join neighbouring triangles one cell at a time, and repeat until every wall and shared edge is checked; the groups left over are the regions.",
   approaches: [
     { name: "Union-find over cell triangles", intuition: "Split each cell into four triangles, join them according to the slash, and join neighbouring cells across shared edges.", time: "O(n^2 alpha)", space: "O(n^2)" },
   ],
@@ -51,7 +52,7 @@ function Cell({ ch, base, parent, active }) {
 }
 
 export default function Problem959() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step, run }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step, run }) => {
     const grid = run.input.grid
     const n = grid.length
     const groups = new Set(step.parent.map((_, i) => rootOf(step.parent, i))).size
