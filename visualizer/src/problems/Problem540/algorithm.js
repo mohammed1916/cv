@@ -51,31 +51,50 @@ export function buildTrace(nums) {
   let hi = nums.length - 1
   const snap = fields => frames.push({ lo, hi, mid: null, pairMatched: null, answer: null, ...fields })
 
-  snap({ phase: 'init', activeLine: 2, message: `Window is indexes ${lo} to ${hi}.` })
+  snap({ phase: 'init', activeLine: 2,
+    why: `We do this step and repeat it until one index is left in the window, and that index holds the single element. The window starts over all ${nums.length} elements, from index ${lo} to ${hi}.`,
+    message: `Window is indexes ${lo} to ${hi}.` })
 
   while (lo < hi) {
     let mid = Math.floor((lo + hi) / 2)
-    snap({ phase: 'search', activeLine: 4, mid, message: `mid = ⌊(${lo} + ${hi}) / 2⌋ = ${mid}.` })
+    snap({ phase: 'search', activeLine: 4, mid,
+      why: `The middle of the window is floor((${lo} + ${hi}) / 2) = ${mid}. Looking at the middle halves the window at each step.`,
+      message: `mid = ⌊(${lo} + ${hi}) / 2⌋ = ${mid}.` })
 
     if (mid % 2 === 1) {
+      const odd = mid
       mid -= 1
-      snap({ phase: 'adjust', activeLine: 5, mid, message: `mid is odd, so step to ${mid} to start on a pair.` })
+      snap({ phase: 'adjust', activeLine: 5, mid,
+        why: `mid = ${odd} is odd, so it is the second half of a pair. Step back to ${mid} so that ${mid} and ${mid + 1} form the pair we compare.`,
+        message: `mid is odd, so step to ${mid} to start on a pair.` })
     } else {
-      snap({ phase: 'adjust', activeLine: 5, mid, message: `mid is even, so it already starts a pair.` })
+      snap({ phase: 'adjust', activeLine: 5, mid,
+        why: `mid = ${mid} is even, so it already starts a pair with index ${mid + 1}. No step is needed.`,
+        message: `mid is even, so it already starts a pair.` })
     }
 
     if (nums[mid] === nums[mid + 1]) {
       lo = mid + 2
       snap({ phase: 'go_right', activeLine: 6, mid, pairMatched: true,
+        why: `The pair at ${mid} is intact: nums[${mid}] and nums[${mid + 1}] are both ${nums[mid]}. The single element must come after this pair, so lo moves to ${lo}.`,
+        compare: { left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: `nums[${mid + 1}]`, value: nums[mid + 1] }, op: '=', verdict: 'Equal, so the pair is intact and the search goes right.' },
         message: `nums[${mid}] = nums[${mid + 1}] = ${nums[mid]}: the pair is intact, so lo = ${lo}.` })
     } else {
       hi = mid
       snap({ phase: 'go_left', activeLine: 7, mid, pairMatched: false,
+        why: `The pair at ${mid} is broken: nums[${mid}] = ${nums[mid]} and nums[${mid + 1}] = ${nums[mid + 1]} differ. The single element is at or before ${mid}, so hi moves to ${hi}.`,
+        compare: { left: { label: `nums[${mid}]`, value: nums[mid] }, right: { label: `nums[${mid + 1}]`, value: nums[mid + 1] }, op: '≠', verdict: 'Different, so the pair is broken and the search goes left.' },
         message: `nums[${mid}] = ${nums[mid]} differs from nums[${mid + 1}] = ${nums[mid + 1]}: hi = ${hi}.` })
     }
   }
 
-  snap({ phase: 'done', activeLine: 8, answer: nums[lo], message: `Window is one index, so the single element is ${nums[lo]}.` })
+  snap({ phase: 'done', activeLine: 3,
+    why: `The loop stops here because lo = ${lo} and hi = ${hi} are equal, so the condition lo < hi is false. The window holds one index.`,
+    message: `Loop stops: lo equals hi at ${lo}.` })
+
+  snap({ phase: 'done', activeLine: 8, answer: nums[lo],
+    why: `The answer is nums[${lo}] = ${nums[lo]}. It is the one value without a partner, because every other value sits in an intact pair.`,
+    message: `Window is one index, so the single element is ${nums[lo]}.` })
   return { input: nums, result: nums[lo], frames }
 }
 
