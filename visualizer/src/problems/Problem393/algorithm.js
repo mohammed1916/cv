@@ -36,52 +36,70 @@ export function buildTrace(data) {
   let remaining = 0
   let characters = 0
   let status = 'running'
-  const emit = (phase, activeLine, index, byte, message) => frames.push({
+  const emit = (phase, activeLine, index, byte, message, why, compare = null) => frames.push({
     phase, activeLine, index, byte, bits: byte == null ? '' : bitsOf(byte),
-    remaining, characters, status, message,
+    remaining, characters, status, message, why, compare,
   })
 
-  emit('start', 2, -1, null, 'Start with remaining = 0 and no character open.')
+  emit('start', 2, -1, null, 'Start with remaining = 0 and no character open.',
+    'Nothing is open yet, so remaining = 0. The next byte is read as the start of a new character.')
   for (let i = 0; i < data.length; i++) {
     const byte = data[i] & 0xff
-    emit('loop', 4, i, byte, `Byte ${i}: ${byte} = ${bitsOf(byte)}.`)
+    const bits = bitsOf(byte)
+    emit('loop', 4, i, byte, `Byte ${i}: ${byte} = ${bits}.`,
+      remaining === 0
+        ? `Byte ${i} is ${bits}, and no character is open. Its top bits decide whether it starts a new character.`
+        : `Byte ${i} is ${bits}, and ${remaining} continuation byte(s) are still owed. It must continue the open character.`)
 
     if (remaining === 0) {
       if (byte >> 7 === 0) {
         characters += 1
-        emit('ascii', 6, i, byte, 'Top bit 0: a one-byte character, complete.')
+        emit('ascii', 6, i, byte, 'Top bit 0: a one-byte character, complete.',
+          `The top bit of ${bits} is 0, so this is a one-byte character. Nothing is owed, so it is complete and the loop moves on.`,
+          { left: { label: 'Top bit', value: 0 }, right: { label: 'Need for 1-byte', value: 0 }, op: '=', verdict: 'Matches, so it is a complete character.' })
         continue
       }
       const lead = byte >> 5 === 0b110 ? 2 : byte >> 4 === 0b1110 ? 3 : byte >> 3 === 0b11110 ? 4 : 0
       if (lead === 0) {
         status = 'invalid'
-        emit('invalid', 10, i, byte, `${bitsOf(byte)} is not a valid lead byte. Result: false.`)
+        emit('invalid', 10, i, byte, `${bits} is not a valid lead byte. Result: false.`,
+          `${bits} matches none of the lead patterns 110xxxxx, 1110xxxx or 11110xxx, so no character can start with it. The loop stops here and the answer is false.`)
         return { input: data, result: false, frames }
       }
       remaining = lead - 1
       emit('lead', lead === 2 ? 7 : lead === 3 ? 8 : 9, i, byte,
-        `A ${lead}-byte character starts here, so ${remaining} continuation byte(s) are owed.`)
+        `A ${lead}-byte character starts here, so ${remaining} continuation byte(s) are owed.`,
+        `${bits} starts a ${lead}-byte character, so the next ${remaining} byte(s) must each begin with 10 before the character is complete.`)
       continue
     }
 
     if (byte >> 6 !== 0b10) {
       status = 'invalid'
-      emit('invalid', 12, i, byte, `${bitsOf(byte)} does not start with 10 but a continuation was owed. Result: false.`)
+      emit('invalid', 12, i, byte, `${bits} does not start with 10 but a continuation was owed. Result: false.`,
+        `A continuation was owed, but ${bits} does not start with 10. The character is broken, so the loop stops here and the answer is false.`)
       return { input: data, result: false, frames }
     }
-    emit('continuation', 12, i, byte, `${bitsOf(byte)} starts with 10: a valid continuation byte.`)
+    emit('continuation', 12, i, byte, `${bits} starts with 10: a valid continuation byte.`,
+      `${bits} starts with 10, as a continuation byte must. It is used for the open character.`,
+      { left: { label: 'Top two bits', value: bits.slice(0, 2) }, right: { label: 'Required', value: '10' }, op: '=', verdict: 'Matches, so the byte is accepted.' })
     remaining -= 1
     if (remaining === 0) characters += 1
     emit('decrement', 13, i, byte, remaining === 0
       ? 'That completes the character. Nothing is owed now.'
-      : `${remaining} continuation byte(s) still owed.`)
+      : `${remaining} continuation byte(s) still owed.`,
+      remaining === 0
+        ? 'The last owed byte has arrived, so the character is complete and the next byte starts fresh.'
+        : `One continuation byte has been used, leaving ${remaining} still owed. The next byte must also begin with 10.`)
   }
 
   const valid = remaining === 0
   status = valid ? 'valid' : 'invalid'
   emit('done', 14, data.length, null, valid
     ? `All bytes read, nothing owed. Result: true.`
-    : `The input ends with ${remaining} continuation byte(s) still owed. Result: false.`)
+    : `The input ends with ${remaining} continuation byte(s) still owed. Result: false.`,
+    valid
+      ? 'The loop stops here because every byte has been read. Nothing is owed, so every character is complete and the answer is true.'
+      : `The loop stops here because every byte has been read, but ${remaining} continuation byte(s) are still owed. The input ends mid-character, so the answer is false.`)
   return { input: data, result: valid, frames }
 }
 
