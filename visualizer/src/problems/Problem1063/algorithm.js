@@ -51,17 +51,21 @@ export function buildTrace(input) {
   let total = 0
   const closed = []
 
-  const frame = (phase, activeLine, message, right) => frames.push({
-    phase, activeLine, pythonLine: PYLINE[phase], message,
+  const frame = (phase, activeLine, message, right, why = '', compare = null) => frames.push({
+    phase, activeLine, pythonLine: PYLINE[phase], message, why, compare,
     snapshot: { nums, right, stack: [...stack], total, closed: [...closed] },
   })
 
-  frame('start', LINE.start, 'No starts are open and the total is 0. A start is a left end whose subarrays are still valid.', -1)
+  frame('start', LINE.start, 'No starts are open and the total is 0. A start is a left end whose subarrays are still valid.', -1,
+    `We do this step and repeat it until the right boundary has passed the last value. Each right boundary adds the valid subarrays that end just before it. No start is open yet, so the total is 0.`)
   for (let right = 0; right <= n; right++) {
     const atEnd = right === n
     frame('scan', LINE.scan, atEnd
       ? 'The array has ended, so every remaining start closes at the end boundary.'
-      : `Next right boundary: value ${nums[right]} at position ${right}.`, right)
+      : `Next right boundary: value ${nums[right]} at position ${right}.`, right,
+      atEnd
+        ? `The loop has reached the end boundary at ${n}. Every start still open closes here, so the subarrays that run to the last position are counted.`
+        : `Look at position ${right} with value ${nums[right]}. Any open start whose value is larger than ${nums[right]} can no longer extend past this position, so it has to close.`)
     while (stack.length && (atEnd || nums[stack[stack.length - 1]] > nums[right])) {
       const start = stack.pop()
       const count = right - start
@@ -69,13 +73,19 @@ export function buildTrace(input) {
       closed.push({ start, count })
       frame('close', LINE.close, atEnd
         ? `Start ${start} closes at the end. Its ${count} subarrays run to the last position.`
-        : `Start ${start} (value ${nums[start]}) closes at ${right}, where ${nums[right]} is smaller. Its ${count} valid subarrays are counted.`, right)
+        : `Start ${start} (value ${nums[start]}) closes at ${right}, where ${nums[right]} is smaller. Its ${count} valid subarrays are counted.`, right,
+        atEnd
+          ? `Start ${start} has no smaller value to its right, so its ${count} subarrays are all valid. The stack top is removed and ${count} is added to the total.`
+          : `Start ${start} is closed because its value ${nums[start]} is larger than ${nums[right]}. Its valid subarrays end just before position ${right}: ${count} of them, which are added to the total.`,
+        atEnd ? null : { left: { label: `Open start value`, value: nums[start] }, right: { label: 'Value at right', value: nums[right] }, op: '>', verdict: 'Larger, so this start closes.' })
     }
     if (!atEnd) {
       stack.push(right)
-      frame('push', LINE.push, `Position ${right} opens as a start. Open starts now hold values in nondecreasing order.`, right)
+      frame('push', LINE.push, `Position ${right} opens as a start. Open starts now hold values in nondecreasing order.`, right,
+        `Nothing open is larger than ${nums[right]} now, so position ${right} can start new subarrays. It is pushed to the stack and waits for a smaller value to close it.`)
     }
   }
-  frame('done', LINE.done, `All closes added up to ${total} valid subarrays.`, n)
+  frame('done', LINE.done, `All closes added up to ${total} valid subarrays.`, n,
+    `The loop stops here because the right boundary has reached the end of the array, and every start has been closed. Backtrack over the closed counts: they add up to ${total} valid subarrays.`)
   return { input, result: total, frames }
 }
