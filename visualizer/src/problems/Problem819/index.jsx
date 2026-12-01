@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/most-common-word/',
   complexity: 'O(n + b) time for n characters and b banned words; O(n) space for the counts.',
   question: "Find the most frequent word in a paragraph that is not banned, ignoring case and punctuation.",
+  intuition: "We read the words one at a time and repeat: skip a banned word, otherwise count it and check whether it now leads. The leader after the last word is the answer.",
   approaches: [
     { name: "Normalise and count", intuition: "Lowercase the paragraph, split it into words on non-letters, and count words that are not banned.", time: "O(n + m)", space: "O(n)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
   ],
 }
 export default function MostCommonWord() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Words in the paragraph" length={run.words.length} active={step.index} valueAt={i => run.words[i]}
       roleAt={i => run.input.banned.includes(run.words[i]) ? 'banned' : ''} />
     <IndexedSequence label="Counts so far" length={step.counts.length} valueAt={i => `${step.counts[i][0]}: ${step.counts[i][1]}`}
