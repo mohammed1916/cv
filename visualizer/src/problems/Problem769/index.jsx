@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/max-chunks-to-make-sorted/',
   complexity: 'O(n) time and O(1) extra space.',
   question: "Split a permutation of 0 to n-1 into the most chunks that can be sorted independently.",
+  intuition: 'We scan the prefix and repeat: cut whenever the prefix maximum equals its index, until the permutation ends.',
   approaches: [
     { name: "Prefix maximum equals index", intuition: "Cut wherever the prefix maximum equals the index.", time: "O(n)", space: "O(1)" },
   ],
@@ -23,7 +24,7 @@ const definition = {
   ],
 }
 export default function MaxChunksToMakeSorted() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Permutation" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => (step.cuts.includes(i) ? 'cut' : '')} />
     <output aria-label="Prefix maximum">Prefix max: {step.prefixMax < 0 ? 'n/a' : step.prefixMax} | Chunks: {step.count}</output>
   </>} renderReasoning={({ step }) => <>
