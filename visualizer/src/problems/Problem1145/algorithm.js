@@ -26,18 +26,24 @@ const find = (node, v) => {
 export function buildTrace({ tree, x }) {
   const root = treeFromLevelOrder(tree)
   const n = collect(root).length
-  const frames = [{ phase: 'start', pythonLine: 36, activeLine: L('count all nodes'), node: null, regions: {}, sizes: null, message: `The tree has ${n} nodes. Player 1 colors node ${x}.` }]
+  const idea = 'We count the nodes on each side of x, and repeat the count for every node until the largest side can be compared with half the tree.'
+  const frames = [{ phase: 'start', pythonLine: 36, activeLine: L('count all nodes'), node: null, regions: {}, sizes: null, message: `The tree has ${n} nodes. Player 1 colors node ${x}.`,
+    why: `${idea} Player 1 has already colored x, so the total count n = ${n} is the reference for every later check.`, compare: null }]
   const target = find(root, x)
   const left = collect(target.left).map(v => v.id)
   const right = collect(target.right).map(v => v.id)
   const parentSide = collect(root).map(v => v.id).filter(id => id !== target.id && !left.includes(id) && !right.includes(id))
   const sizes = { left: left.length, right: right.length, parent: parentSide.length }
   const regions = { left, right, parent: parentSide }
-  frames.push({ phase: 'locate', pythonLine: 40, activeLine: L('find the node whose value is x'), node: target.id, regions, sizes, message: `Node ${x} splits the rest into a left region of ${sizes.left}, a right region of ${sizes.right} and a parent side of ${sizes.parent}.` })
+  frames.push({ phase: 'locate', pythonLine: 40, activeLine: L('find the node whose value is x'), node: target.id, regions, sizes, message: `Node ${x} splits the rest into a left region of ${sizes.left}, a right region of ${sizes.right} and a parent side of ${sizes.parent}.`,
+    why: `The walk from the root repeats at each node until it finds ${x}. Node ${x} then splits the other ${n - 1} nodes into three regions: left ${sizes.left}, right ${sizes.right} and parent side ${sizes.parent}.`, compare: null })
   const biggest = Math.max(sizes.left, sizes.right, sizes.parent)
   const result = biggest * 2 > n
-  frames.push({ phase: 'compare', pythonLine: 42, activeLine: L('if biggest times 2'), node: target.id, regions, sizes, message: `The largest region has ${biggest} nodes, ${result ? 'more than' : 'not more than'} half of ${n}.` })
-  frames.push({ phase: 'done', pythonLine: 42, activeLine: L('return'), node: null, regions, sizes, message: result ? 'Player 2 can win by coloring the largest region.' : 'Player 2 cannot win from any neighbor of x.' })
+  frames.push({ phase: 'compare', pythonLine: 42, activeLine: L('if biggest times 2'), node: target.id, regions, sizes, message: `The largest region has ${biggest} nodes, ${result ? 'more than' : 'not more than'} half of ${n}.`,
+    why: `The code compares twice the largest region with n. Doubling avoids halving n. The largest region is ${biggest}, so twice it is ${biggest * 2}, against ${n}.`,
+    compare: { left: { label: 'Largest region times 2', value: biggest * 2 }, right: { label: 'Total nodes n', value: n }, op: result ? '>' : '<=', verdict: result ? 'Player 2 can take that region whole and win.' : 'No region is big enough, so Player 2 cannot win.' } })
+  frames.push({ phase: 'done', pythonLine: 42, activeLine: L('return'), node: null, regions, sizes, message: result ? 'Player 2 can win by coloring the largest region.' : 'Player 2 cannot win from any neighbor of x.',
+    why: `This is the last step: the comparison has already decided the answer, so no other region is counted. Result: ${result ? 'true' : 'false'}.`, compare: null })
   return { input: { tree, x }, root, result, frames }
 }
 

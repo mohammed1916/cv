@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/binary-tree-coloring-game/',
   complexity: 'O(n) time and O(h) stack space. The visualization caps input at 15 nodes.',
   question: "Decide whether the second player can choose a node that guarantees a win in a tree-colouring game.",
+  intuition: 'We count the nodes on each side of x, and repeat the count for every node until the largest side can be compared with half the tree.',
   approaches: [
     { name: "Subtree size counts", intuition: "Compute the sizes of the subtrees around the first player's node; the second player wins when one part exceeds half the nodes.", time: "O(n)", space: "O(h)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function BinaryTreeColoringGame() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     Object.entries(step.regions || {}).forEach(([name, ids]) => {
       const role = name === 'left' ? 'visited' : name === 'right' ? 'match' : 'pruned'
