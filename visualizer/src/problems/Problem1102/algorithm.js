@@ -110,6 +110,7 @@ export function buildTrace(input) {
     pythonLine: P('best = [[-1]'), phase: 'setup', activeLine: L('const best = Array.from'),
     current: null, neighbour: null, score: null, improved: null, best: snapshot(best), frontier: frontier.map((cell) => ({ ...cell })),
     message: `Start at the top-left cell with score ${grid[0][0]}.`,
+    why: `We do this step and repeat it: take the frontier cell with the best score so far, and offer each neighbour the smaller of that path score and its own value, until the frontier is empty. The top-left cell starts with its own value, ${grid[0][0]}, because the path so far is just that cell.`,
   });
   while (frontier.length) {
     let pick = 0;
@@ -121,6 +122,7 @@ export function buildTrace(input) {
       pythonLine: P('negative, r, c = heapq.heappop'), phase: 'expand', activeLine: L('const [r, c] = frontier.shift()'),
       current: { r, c }, neighbour: null, score: null, improved: null, best: snapshot(best), frontier: frontier.map((cell) => ({ ...cell })),
       message: `Expand (${r}, ${c}) with path score ${best[r][c]}.`,
+      why: `Cell (${r}, ${c}) has the highest path score in the frontier, ${best[r][c]}. Expanding the best cell first means each neighbour is judged by the strongest path that reaches it.`,
     });
     for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nr = r + dr;
@@ -128,6 +130,7 @@ export function buildTrace(input) {
       if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue;
       const score = Math.min(best[r][c], grid[nr][nc]);
       const improved = score > best[nr][nc];
+      const before = best[nr][nc];
       if (improved) {
         best[nr][nc] = score;
         frontier.push({ r: nr, c: nc });
@@ -138,14 +141,23 @@ export function buildTrace(input) {
         message: improved
           ? `(${nr}, ${nc}) gets score ${score}, which improves its best, so it joins the frontier.`
           : `(${nr}, ${nc}) would get ${score}, which does not beat its best ${best[nr][nc]}.`,
+        why: `The path through (${r}, ${c}) keeps the smaller of ${best[r][c]} and ${grid[nr][nc]}, which is ${score}. ${improved ? `That beats the neighbour's previous best of ${before}, so the path is recorded.` : `That does not beat the neighbour's best of ${before}, so the earlier path is kept.`}`,
+        compare: { left: { label: 'New path score', value: score }, right: { label: 'Neighbour best', value: before }, op: improved ? '>' : '<=', verdict: improved ? 'Better, so the neighbour joins the frontier.' : 'Not better, so nothing changes.' },
       });
     }
   }
   const answer = best[rows - 1][cols - 1];
   frames.push({
+    pythonLine: P('while frontier:'), phase: 'done', activeLine: L('while (frontier.length)'),
+    current: null, neighbour: null, score: null, improved: null, best: snapshot(best), frontier: [],
+    message: 'The frontier is empty, so the loop stops.',
+    why: 'The loop stops here because the frontier is empty. Every cell that could improve has been expanded, so no later step can raise a score.',
+  });
+  frames.push({
     pythonLine: P('return best[rows - 1][cols - 1]'), phase: 'done', activeLine: L('return best[rows - 1][cols - 1]'),
     current: null, neighbour: null, score: null, improved: null, best: snapshot(best), frontier: [],
     message: `The bottom-right cell's best score is ${answer}.`,
+    why: `The bottom-right cell's best path score is ${answer}, so that is the largest possible minimum on a path from start to finish.`,
   });
   return { input: grid, answer, best, frames };
 }
