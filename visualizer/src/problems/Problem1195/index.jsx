@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 const WORKERS = [
@@ -36,7 +36,7 @@ const definition = {
 }
 
 export default function FizzBuzzMultithreaded() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const n = run.input.n
     const printed = step.state.length
     const current = step.phase === 'start' || step.phase === 'done' ? null : printed

@@ -8,7 +8,7 @@ const WORKER = { fizzbuzz: 'fizzbuzz worker', fizz: 'fizz worker', buzz: 'buzz w
 
 export function buildTrace({ n }) {
   const printed = []
-  const frames = [{ phase: 'start', pythonLine: PL('out = []'), activeLine: L('const out = []'), state: [], message: `Print 1 through ${n} across four workers.` }]
+  const frames = [{ phase: 'start', pythonLine: PL('out = []'), activeLine: L('const out = []'), state: [], why: `Idea: we step through 1 to ${n} and print each number with the first matching rule: 15 first, then 3, then 5, else the number. We repeat that until ${n} is printed. Nothing is printed yet, so the list is empty.`, message: `Print 1 through ${n} across four workers.` }]
   for (let i = 1; i <= n; i++) {
     let kind
     let line
@@ -19,9 +19,14 @@ export function buildTrace({ n }) {
     else { kind = 'number'; line = PL('out.append(str(i))'); ln = L('String(i)') }
     const word = kind === 'number' ? String(i) : kind
     printed.push(word)
-    frames.push({ phase: kind, pythonLine: line, activeLine: ln, state: [...printed], message: `${WORKER[kind]} prints ${word} for ${i}.` })
+    const test = kind === 'fizzbuzz' ? 15 : kind === 'fizz' ? 3 : kind === 'buzz' ? 5 : 15
+    const why = kind === 'number'
+      ? `${i} is not divisible by 15, 3 or 5, so the number worker prints ${i} itself.`
+      : `${i} is divisible by ${test}, so the ${WORKER[kind]} takes this turn and prints "${word}". The earlier 15 rule already ruled out the others.`
+    const compare = { left: { label: `${i} mod ${test}`, value: i % test }, right: { label: 'Zero', value: 0 }, op: kind === 'number' ? '!==' : '===', verdict: kind === 'number' ? 'Not zero, so this is a plain number.' : `Zero, so a ${kind} worker owns ${i}.` }
+    frames.push({ phase: kind, pythonLine: line, activeLine: ln, state: [...printed], why, compare, message: `${WORKER[kind]} prints ${word} for ${i}.` })
   }
-  frames.push({ phase: 'done', pythonLine: PL('return out'), activeLine: L('return out'), state: [...printed], message: 'Every number has been printed in order.' })
+  frames.push({ phase: 'done', pythonLine: PL('return out'), activeLine: L('return out'), state: [...printed], why: `The loop stops here because i has passed ${n}, the last value. All ${n} outputs are printed in order.`, compare: null, message: 'Every number has been printed in order.' })
   return { input: { n }, result: printed, frames }
 }
 
