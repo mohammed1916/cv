@@ -37,7 +37,7 @@ export function buildTrace(input) {
   let index = 0
   let count = 0
   let root = null
-  frames.push({ phase: 'start', activeLine: L('set index to 0'), pythonLine: P('index = 0'), cursor: 0, consumed: 0, node: null, low: null, high: null, tree: null, why: 'Start with an empty tree and read preorder from its first value.', compare: null, message: 'The first preorder value is the root. Each later value goes left or right of its ancestors, inside the bounds they leave.' })
+  frames.push({ phase: 'start', activeLine: L('set index to 0'), pythonLine: P('index = 0'), cursor: 0, consumed: 0, node: null, low: null, high: null, tree: null, why: 'We place the next preorder value inside its bounds, then repeat for its left and right sides until the values run out or a bound fails. Start with an empty tree and read preorder from its first value.', compare: null, message: 'The first preorder value is the root. Each later value goes left or right of its ancestors, inside the bounds they leave.' })
   const build = (low, high, parent, side) => {
     const cursor = index < preorder.length ? index : -1
     if (cursor === -1 || !(low < preorder[index] && preorder[index] < high)) {
@@ -47,7 +47,7 @@ export function buildTrace(input) {
       const compare = cursor === -1 ? null : preorder[index] <= low
         ? { left: { label: 'Value', value: preorder[index] }, right: { label: 'Lower bound', value: show(low) }, op: '>', verdict: 'Not above the lower bound, so it cannot start this subtree.' }
         : { left: { label: 'Value', value: preorder[index] }, right: { label: 'Upper bound', value: show(high) }, op: '<', verdict: 'Not below the upper bound, so it cannot start this subtree.' }
-      frames.push({ phase: 'skip', activeLine: L('return nothing'), pythonLine: P('return None'), cursor, consumed: index, node: null, low: show(low), high: show(high), tree: snapshot(root), why: 'A subtree whose value fails its bounds is empty, so the search returns nothing here.', compare, message })
+      frames.push({ phase: 'skip', activeLine: L('return nothing'), pythonLine: P('return None'), cursor, consumed: index, node: null, low: show(low), high: show(high), tree: snapshot(root), why: `The loop stops here because ${cursor === -1 ? 'no values are left' : `${preorder[index]} fails the bounds (${show(low)}, ${show(high)})`}, so this call returns nothing and backtracks to its parent.`, compare, message })
       return null
     }
     const value = preorder[index]
@@ -56,8 +56,9 @@ export function buildTrace(input) {
     const node = { id: count++, value, left: null, right: null }
     if (parent) parent[side] = node
     else root = node
-    frames.push({ phase: 'place', activeLine: L('create node holding value'), pythonLine: P('node = TreeNode(value)'), cursor: cursorValue, consumed: index, node: node.id, low: show(low), high: show(high), tree: snapshot(root), why: 'The value fits between its bounds, so it becomes the next node and its children are built next.', compare: { left: { label: 'Value', value }, right: { label: 'Lower bound', value: show(low) }, op: '>', verdict: 'Above the lower bound, and below the upper bound, so it is placed here.' }, message: `Place ${value}. Its subtree must stay between ${show(low)} and ${show(high)}.` })
+    frames.push({ phase: 'place', activeLine: L('create node holding value'), pythonLine: P('node = TreeNode(value)'), cursor: cursorValue, consumed: index, node: node.id, low: show(low), high: show(high), tree: snapshot(root), why: `${value} fits strictly between ${show(low)} and ${show(high)}, so it becomes a node and its left and right subtrees are built next.`, compare: { left: { label: 'Value', value }, right: { label: 'Lower bound', value: show(low) }, op: '>', verdict: 'Above the lower bound, and below the upper bound, so it is placed here.' }, message: `Place ${value}. Its subtree must stay between ${show(low)} and ${show(high)}.` })
     build(low, value, node, 'left')
+    frames.push({ phase: 'place', activeLine: L('set the right child of node'), pythonLine: P('node.right = build'), cursor: index < preorder.length ? index : -1, consumed: index, node: node.id, low: show(low), high: show(high), tree: snapshot(root), why: `The left subtree of ${value} is finished, so the search backtracks to ${value} and builds its right side within (${value}, ${show(high)}).`, compare: null, message: `Backtrack to ${value}. Its left side is done; the right side must lie in (${value}, ${show(high)}).` })
     build(value, high, node, 'right')
     return node
   }
