@@ -23,15 +23,15 @@ export function buildTrace(equation) {
   const a = leftSide.coefficient - rightSide.coefficient
   const b = rightSide.constant - leftSide.constant
   const frames = [
-    { phase: 'split', left: leftSide, right: rightSide, a: null, b: null, result: null, activeLine: L('const [left, right]'), pythonLine: P('left, right = equation.split'), message: `Left side: ${leftSide.coefficient}x + ${leftSide.constant}; right side: ${rightSide.coefficient}x + ${rightSide.constant}.` },
-    { phase: 'move', left: leftSide, right: rightSide, a, b, result: null, activeLine: L('const a = '), pythonLine: P('a, b = a1 - a2'), message: `Move everything to one side: ${a}x = ${b}.` },
+    { phase: 'split', left: leftSide, right: rightSide, a: null, b: null, result: null, activeLine: L('const [left, right]'), pythonLine: P('left, right = equation.split'), why: 'We reduce both sides to one coefficient of x and one number, then solve a single equation a·x = b. There is no loop to repeat: each side is read once, term by term, and the answer follows from the two numbers.', message: `Left side: ${leftSide.coefficient}x + ${leftSide.constant}; right side: ${rightSide.coefficient}x + ${rightSide.constant}.` },
+    { phase: 'move', left: leftSide, right: rightSide, a, b, result: null, activeLine: L('const a = '), pythonLine: P('a, b = a1 - a2'), why: `Move the right side's x-terms to the left and its numbers to the right, giving ${a}x = ${b}. Whether a is zero decides which answer applies.`, compare: { left: { label: 'Coefficient a', value: a }, right: { label: 'Zero', value: 0 }, op: a === 0 ? '=' : '≠', verdict: a === 0 ? 'No single x is fixed, so the constant b decides the answer.' : 'a is not zero, so x is b divided by a.' }, message: `Move everything to one side: ${a}x = ${b}.` },
   ]
   let result
   if (a === 0 && b === 0) result = 'Infinite solutions'
   else if (a === 0) result = 'No solution'
   else result = `x=${b / a}`
   const isLinear = a !== 0
-  frames.push({ phase: 'done', left: leftSide, right: rightSide, a, b, result, activeLine: L(isLinear ? 'return `x=' : "'Infinite solutions'"), pythonLine: P(isLinear ? "return 'x='" : "return 'Infinite"), message: `Result: ${result}.` })
+  frames.push({ phase: 'done', left: leftSide, right: rightSide, a, b, result, activeLine: L(isLinear ? 'return `x=' : "'Infinite solutions'"), pythonLine: P(isLinear ? "return 'x='" : "return 'Infinite"), why: isLinear ? `The loop stops here because there is nothing more to reduce: a = ${a} is not zero, so x = ${b} / ${a} = ${b / a}.` : `The check stops here: a is zero, and b is ${b}. ${b === 0 ? 'Both sides agree for every x, so there are infinitely many solutions.' : 'The equation says 0 = ' + b + ', which no x satisfies.'}`, compare: isLinear ? null : { left: { label: 'Constant b', value: b }, right: { label: 'Zero', value: 0 }, op: b === 0 ? '=' : '≠', verdict: b === 0 ? 'Every x works.' : 'No x works.' }, message: `Result: ${result}.` })
   return { input: equation, result, frames }
 }
 
