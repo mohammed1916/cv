@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/maximum-average-subarray-ii/',
   complexity: 'O(n log(range / precision)) time with prefix sums. The visualization caps input at 30 values and runs a fixed 40 iterations.',
   question: "Find the maximum average of a contiguous subarray whose length is at least k.",
+  intuition: "We do this step and repeat it, halving the range of guesses, until 40 halvings have run, keeping the highest guess that is still reachable.",
   approaches: [
     { name: "Binary search on the answer", intuition: "Subtract a guessed average from each value and check whether a subarray of length at least k has a non-negative sum.", time: "O(n log(range))", space: "O(n)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function MaximumAverageSubarray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Values" length={run.nums.length} valueAt={i => run.nums[i]} />
     <AnswerRangeBar title="Average search" min={Math.min(...run.nums)} max={Math.max(...run.nums)}
       low={step.lo} high={step.hi} probe={step.mid} verdict={step.feasible} />
