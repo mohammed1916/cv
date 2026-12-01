@@ -28,30 +28,39 @@ export function buildTrace(s) {
   const snapshot = () => dp.map(row => [...row])
   const push = fields => frames.push({ i: -1, j: -1, len: 0, dp: snapshot(), ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `Start with an ${n}×${n} table of zeros for "${s}".` })
+  push({ phase: 'init', activeLine: 2, why: `An empty palindrome has no letters, so every cell starts at 0 until a substring is measured. The table is ${n}×${n} for the ${n} letters of "${s}".`, message: `Start with an ${n}×${n} table of zeros for "${s}".` })
   for (let i = 0; i < n; i++) dp[i][i] = 1
-  push({ phase: 'init', activeLine: 3, message: 'Every single letter is a palindrome of length 1, so the diagonal is 1.' })
+  push({ phase: 'init', activeLine: 3, why: 'A single letter is already a palindrome of length 1, so each diagonal cell dp[i][i] is 1 before any longer substring is checked.', message: 'Every single letter is a palindrome of length 1, so the diagonal is 1.' })
 
   for (let len = 2; len <= n; len++) {
-    push({ phase: 'loop', activeLine: 4, len, message: `Fill substrings of length ${len}.` })
+    push({ phase: 'loop', activeLine: 4, len, why: `Substrings of length ${len} need the answers for shorter substrings inside them, and those are already filled. Work through every start position for length ${len}.`, message: `Fill substrings of length ${len}.` })
     for (let i = 0; i + len <= n; i++) {
       const j = i + len - 1
-      push({ phase: 'loop', activeLine: 6, i, j, len, message: `Substring s[${i}..${j}] = "${s.slice(i, j + 1)}": compare s[${i}] = '${s[i]}' with s[${j}] = '${s[j]}'.` })
+      const endCompare = {
+        left: { label: `s[${i}]`, value: s[i] },
+        right: { label: `s[${j}]`, value: s[j] },
+        op: '=',
+        verdict: s[i] === s[j] ? 'The ends match, so they can wrap the inner palindrome.' : 'The ends differ, so only one of them can be kept.',
+      }
+      push({ phase: 'loop', activeLine: 6, i, j, len, compare: endCompare, why: `Look at the substring s[${i}..${j}] = "${s.slice(i, j + 1)}". Its outer letters decide the next value, so compare '${s[i]}' with '${s[j]}'.`, message: `Substring s[${i}..${j}] = "${s.slice(i, j + 1)}": compare s[${i}] = '${s[i]}' with s[${j}] = '${s[j]}'.` })
       if (s[i] === s[j]) {
         const inner = dp[i + 1][j - 1]
         dp[i][j] = inner + 2
-        push({ phase: 'match', activeLine: 7, i, j, len, message: `Ends match: dp[${i}][${j}] = inner ${inner} + 2 = ${dp[i][j]}.` })
+        push({ phase: 'match', activeLine: 7, i, j, len, why: `Both ends are '${s[i]}', so both can join the palindrome. The inner answer ${inner} gains 2, giving ${dp[i][j]}.`, message: `Ends match: dp[${i}][${j}] = inner ${inner} + 2 = ${dp[i][j]}.` })
       } else {
         const below = dp[i + 1][j]
         const left = dp[i][j - 1]
         dp[i][j] = Math.max(below, left)
-        push({ phase: 'mismatch', activeLine: 8, i, j, len, message: `Ends differ: dp[${i}][${j}] = max(${below}, ${left}) = ${dp[i][j]}.` })
+        push({ phase: 'mismatch', activeLine: 8, i, j, len,
+          compare: { left: { label: `dp[${i + 1}][${j}] (drop left end)`, value: below }, right: { label: `dp[${i}][${j - 1}] (drop right end)`, value: left }, op: 'max', verdict: `${Math.max(below, left)} is kept as dp[${i}][${j}].` },
+          why: `Only one end can be dropped. Dropping the left end gives ${below}; dropping the right end gives ${left}. Keep the larger, ${dp[i][j]}.`,
+          message: `Ends differ: dp[${i}][${j}] = max(${below}, ${left}) = ${dp[i][j]}.` })
       }
     }
   }
 
   const result = n === 0 ? 0 : dp[0][n - 1]
-  push({ phase: 'done', activeLine: 9, i: 0, j: n - 1, len: n, message: `Done. Longest palindromic subsequence length: ${result}.` })
+  push({ phase: 'done', activeLine: 9, i: 0, j: n - 1, len: n, why: `The length loop stops here because every substring length up to ${n} is filled. The whole string's cell dp[0][${n - 1}] is therefore final: ${result}.`, message:`Done. Longest palindromic subsequence length: ${result}.` })
   return { input: s, result, frames }
 }
 

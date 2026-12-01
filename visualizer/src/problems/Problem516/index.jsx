@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-palindromic-subsequence.js';
@@ -15,6 +15,7 @@ const definition = {
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'String of lowercase letters (visual limit: 24 characters)',
   examples: authoredExamples.map(example => ({ label: example.label, input: example.s })),
+  intuition: 'We fill a table of substrings from short to long and repeat for every start position until the whole string is covered; its full-length cell is the answer.',
   complexity: 'Time is O(n²) and space is O(n²) for the interval table. The table can be reduced to O(n) rows when only the length is needed.',
   question: 'Given a string of lowercase letters, find the length of its longest subsequence that reads the same forwards and backwards.',
   approaches: [
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function LongestPalindromicSubsequenceVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LongestPalindromicSubsequenceScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <LongestPalindromicSubsequenceScene run={run} step={step} />} />
 }
 
 export default withProblemStory(LongestPalindromicSubsequenceVisualizer, storyGuide);
