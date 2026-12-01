@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -12,6 +12,7 @@ const definition = {
     { id: 'done', label: 'Complete', description: 'All operations finished.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
+  intuition: 'We do this step and repeat it for each operation until the list is used up. Each new student takes the widest gap, measured from the nearest neighbour.',
   inputLabel: 'Object {n, ops} (JSON, n up to 40, up to 40 ops)',
   url: 'https://leetcode.com/problems/exam-room/',
   complexity: 'seat is O(k) over k seated students, leave is O(k); the visualization is capped at 40 seats.',
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function ExamRoom() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const n = run.input.n
     const occ = new Set(step.students ?? [])
     const logOps = run.input.ops.map((op, k) => ({ name: op[0], args: op.slice(1), returned: k < (step.returned ?? []).length ? step.returned[k] : undefined }))

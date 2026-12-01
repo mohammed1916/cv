@@ -38,38 +38,44 @@ export function buildTrace({ n, ops }) {
   const students = []
   const returned = []
   const base = (extra) => ({ students: students.slice(), opIndex: -1, returned: returned.slice(), cand: null, best: null, bestSeat: null, ...extra })
-  frames.push(base({ pythonLine: 5, phase: 'start', activeLine: 2, message: `Empty room with ${n} seats (0..${n - 1}). Keep the occupied seats in a sorted list.` }))
+  frames.push(base({ pythonLine: 5, phase: 'start', activeLine: 2, why: 'We do this step and repeat it for each operation until the list of operations is used up. The room is empty, so the sorted list of students starts empty.', message: `Empty room with ${n} seats (0..${n - 1}). Keep the occupied seats in a sorted list.` }))
   ops.forEach((op, k) => {
     if (op[0] === 'leave') {
       students.splice(students.indexOf(op[1]), 1)
       returned.push(null)
-      frames.push(base({ pythonLine: 8, phase: 'leave', activeLine: 5, opIndex: k, message: `Student leaves seat ${op[1]}; remove it from the sorted list. Gaps on both sides merge.` }))
+      frames.push(base({ pythonLine: 8, phase: 'leave', activeLine: 5, opIndex: k, why: `Operation ${k} is a leave of seat ${op[1]}. Removing it from the sorted list merges the two gaps on either side into one larger gap.`, message: `Student leaves seat ${op[1]}; remove it from the sorted list. Gaps on both sides merge.` }))
       return
     }
     if (!students.length) {
       students.push(0); returned.push(0)
-      frames.push(base({ pythonLine: 12, phase: 'seat', activeLine: 7, opIndex: k, cand: { seat: 0, dist: 0 }, bestSeat: 0, message: 'Empty room: every seat is equally far from nobody, so take seat 0.' }))
+      frames.push(base({ pythonLine: 12, phase: 'seat', activeLine: 7, opIndex: k, cand: { seat: 0, dist: 0 }, bestSeat: 0, why: `Operation ${k} seats a student in an empty room. No neighbour exists, so the first seat, 0, is chosen.`, message: 'Empty room: every seat is equally far from nobody, so take seat 0.' }))
       return
     }
     let best = students[0], seat = 0
-    frames.push(base({ pythonLine: 14, phase: 'candidate', activeLine: 9, opIndex: k, best, bestSeat: seat, cand: { seat: 0, dist: students[0] }, message: `Seat 0 is ${students[0]} away from the first student. Best so far: seat 0, distance ${best}.` }))
+    frames.push(base({ pythonLine: 14, phase: 'candidate', activeLine: 9, opIndex: k, best, bestSeat: seat, cand: { seat: 0, dist: students[0] }, why: `The room has students, so seat 0 is the first candidate. Its distance to the first student at ${students[0]} is ${students[0]}, which starts the best so far.`, message: `Seat 0 is ${students[0]} away from the first student. Best so far: seat 0, distance ${best}.` }))
     for (let i = 0; i + 1 < students.length; i++) {
       const a = students[i], b = students[i + 1], d = Math.floor((b - a) / 2)
+      const before = best
       const better = d > best
       if (better) { best = d; seat = a + d }
       frames.push(base({ pythonLine: better ? 18 : 17, phase: 'candidate', activeLine: better ? 13 : 12, opIndex: k, best, bestSeat: seat, cand: { seat: a + d, dist: d },
+        why: `The gap between ${a} and ${b} has room for a seat ${d} away from both ends, so its middle seat ${a + d} is the candidate. The gap is compared with the best so far before it can replace it.`,
+        compare: { left: { label: 'Gap distance', value: d }, right: { label: 'Best before', value: before }, op: better ? '>' : '<=', verdict: better ? 'Strictly larger, so this seat becomes the best.' : 'Not larger, so the lower seat stays.' },
         message: `Gap between ${a} and ${b}: the middle seat ${a + d} is ${d} from both. ${better ? 'Strictly better, so it becomes the best.' : 'Not strictly better; ties keep the lower seat.'}` }))
     }
     const last = students[students.length - 1]
     const ed = n - 1 - last
+    const beforeEdge = best
     const better = ed > best
     if (better) { best = ed; seat = n - 1 }
     frames.push(base({ pythonLine: better ? 20 : 19, phase: 'candidate', activeLine: 14, opIndex: k, best, bestSeat: seat, cand: { seat: n - 1, dist: ed },
+      why: `The last seat ${n - 1} has no neighbour on its right, so its distance is the full gap to the final student at ${last}. That distance is compared with the best so far.`,
+      compare: { left: { label: 'Edge distance', value: ed }, right: { label: 'Best before', value: beforeEdge }, op: better ? '>' : '<=', verdict: better ? 'Strictly larger, so the last seat wins.' : 'Not larger, so the best seat stays.' },
       message: `Last seat ${n - 1} is ${ed} from the final student. ${better ? 'Strictly better, so take it.' : 'Not strictly better.'}` }))
     students.push(seat); students.sort((x, y) => x - y); returned.push(seat)
-    frames.push(base({ pythonLine: 21, phase: 'seat', activeLine: 15, opIndex: k, best, bestSeat: seat, cand: { seat, dist: best }, message: `Seat the student at ${seat} (distance ${best} to the nearest neighbour) and insert it in sorted order.` }))
+    frames.push(base({ pythonLine: 21, phase: 'seat', activeLine: 15, opIndex: k, best, bestSeat: seat, cand: { seat, dist: best }, why: `The best seat for operation ${k} is ${seat}, with distance ${best} to its nearest student. The student is placed there and inserted into the sorted list.`, message: `Seat the student at ${seat} (distance ${best} to the nearest neighbour) and insert it in sorted order.` }))
   })
-  frames.push(base({ pythonLine: 23, phase: 'done', activeLine: 16, opIndex: ops.length - 1, message: `All operations done. Returned values: ${JSON.stringify(returned)}.` }))
+  frames.push(base({ pythonLine: 23, phase: 'done', activeLine: 16, opIndex: ops.length - 1, why: 'The loop stops here because every operation has been processed. The returned values are the answer.', message: `All operations done. Returned values: ${JSON.stringify(returned)}.` }))
   return { input: { n, ops }, result: returned, frames }
 }
 
