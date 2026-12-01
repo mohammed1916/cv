@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import DPDependencyView from '../../components/shared/DPDependencyView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/delete-columns-to-make-sorted-iii/',
   complexity: 'O(rows * columns^2) time. The visualization caps the grid at 6 rows and 10 columns.',
   question: "Remove the fewest columns from a string array so that the remaining rows are in lexicographic order.",
+  intuition: "We extend chains of kept columns one column at a time, and repeat until every column has been tried as the end of a chain; the longest chain tells us which columns to keep.",
   approaches: [
     { name: "Longest chain of kept columns", intuition: "Find the longest sequence of columns that stay sorted for every row, using a DP over pairs of columns.", time: "O(m^2 * n)", space: "O(m)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function DeleteColumnsIII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Columns" length={run.cols} active={step.column ?? -1} valueAt={i => `col ${i}`} />
     <IndexedSequence label="Longest kept chain ending at each column" length={run.cols} active={step.column ?? -1} valueAt={i => step.dp[i]} />
     {step.column !== null && <DPDependencyView title="Chain ending at this column" shape="linear" values={step.dp} target={step.column}

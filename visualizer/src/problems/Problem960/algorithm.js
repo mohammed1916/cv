@@ -13,7 +13,7 @@ export function buildTrace(strs) {
   // dp[j]: the most columns that can be kept with column j as the last one kept.
   const dp = Array(cols).fill(1)
   const from = Array(cols).fill(-1)
-  const frames = [{ phase: 'start', activeLine: L('for each column j, set dp'), pythonLine: 3, column: null, dp: [...dp], from: null, message: 'Each column alone is a valid choice. Look for longer chains of columns that stay sorted in every row.' }]
+  const frames = [{ phase: 'start', activeLine: L('for each column j, set dp'), pythonLine: 3, column: null, dp: [...dp], from: null, message: 'Each column alone is a valid choice. Look for longer chains of columns that stay sorted in every row.', why: `We check each column and repeat until the last column is read. Every one of the ${cols} columns starts with a chain of length 1, so the best so far is 1.` }]
   for (let j = 0; j < cols; j++) {
     for (let i = 0; i < j; i++) {
       if (strs.every(row => row[i] <= row[j]) && dp[i] + 1 > dp[j]) {
@@ -21,12 +21,14 @@ export function buildTrace(strs) {
         from[j] = i
       }
     }
-    frames.push({ phase: 'fill', activeLine: L('set dp[j] to dp[i] plus 1'), pythonLine: from[j] === -1 ? 5 : 7, column: j, dp: [...dp], from: from[j], message: from[j] === -1 ? `Column ${j} starts a new chain of length 1.` : `Column ${j} extends the chain ending at column ${from[j]} to length ${dp[j]}.` })
+    frames.push({ phase: 'fill', activeLine: L('set dp[j] to dp[i] plus 1'), pythonLine: from[j] === -1 ? 5 : 7, column: j, dp: [...dp], from: from[j], message: from[j] === -1 ? `Column ${j} starts a new chain of length 1.` : `Column ${j} extends the chain ending at column ${from[j]} to length ${dp[j]}.`,
+      why: from[j] === -1 ? `No earlier column j can sit before column ${j} with every row still sorted, so column ${j} keeps dp = 1.` : `Column ${j} can follow column ${from[j]} because every row is sorted across those two columns, so the chain grows to ${dp[j]}.`,
+      compare: from[j] === -1 ? null : { left: { label: `Chain through column ${from[j]}`, value: dp[from[j]] + 1 }, right: { label: 'Chain of column j alone', value: 1 }, op: '>', verdict: 'Longer, so column j takes this chain.' } })
   }
   let best = 0
   for (let j = 1; j < cols; j++) if (dp[j] > dp[best]) best = j
   const result = cols - dp[best]
-  frames.push({ phase: 'done', activeLine: L('return cols minus'), pythonLine: 8, column: best, dp: [...dp], from: null, message: `Keep ${dp[best]} columns and delete ${result}.` })
+  frames.push({ phase: 'done', activeLine: L('return cols minus'), pythonLine: 8, column: best, dp: [...dp], from: null, message: `Keep ${dp[best]} columns and delete ${result}.`, why: `The loop stops here because every column has been tried as the last kept column. The longest chain keeps ${dp[best]} columns, so ${cols} minus ${dp[best]} columns are deleted.` })
   return { input: strs, cols, result, frames }
 }
 
