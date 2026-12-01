@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RouteGraphView from './RouteGraphView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -12,6 +12,7 @@ const definition = {
     { id: 'continue', label: 'Continue', description: 'The destination has an outgoing edge.' },
     { id: 'cycle', label: 'Cycle', description: 'The path returns to itself.' },
     { id: 'settle', label: 'Settle', description: 'Every continuation is good.' },
+    { id: 'backtrack', label: 'Backtrack', description: 'One branch fails, so the search stops checking this node.' },
     { id: 'done', label: 'Result', description: 'Report the answer.' },
   ],
   parse: parseInput,
@@ -22,6 +23,7 @@ const definition = {
   url: 'https://leetcode.com/problems/all-paths-from-source-lead-to-destination/description/',
   complexity: 'O(V + E) time and O(V + E) space for V nodes and E edges, from a depth-first search. The visualization caps the graph at 8 nodes and 12 edges; the official bounds are not verified.',
   question: "Decide whether every path from a source leads to a destination that is reachable, has no cycle, and has no dead end other than the destination.",
+  intuition: 'We do this step and repeat it, walking one edge at a time from the source, until every branch reaches the destination or a cycle or dead end stops the walk.',
   approaches: [
     { name: "DFS with visit states", intuition: "Walk from the source marking nodes as in progress or done; a cycle or a dead end that is not the destination fails.", time: "O(V + E)", space: "O(V + E)" },
   ],
@@ -39,7 +41,7 @@ const definition = {
 
 export default function AllPathsToDestination() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <RouteGraphView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} The search keeps the current path; returning to a node on that path is a cycle, and any dead end other than the destination ends the search as false.</p>}

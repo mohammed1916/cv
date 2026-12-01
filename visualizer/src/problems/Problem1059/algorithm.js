@@ -97,38 +97,38 @@ export function buildTrace({ n, edges, source, destination }) {
   })
   function visit(node) {
     if (mark[node] === 1) {
-      add('cycle', 'if (mark[node] === 1)', 'if state[node] == 1', `Node ${node} is already on the path: a cycle can repeat forever.`, { current: node, verdict: false })
+      add('cycle', 'if (mark[node] === 1)', 'if state[node] == 1', `Node ${node} is already on the path: a cycle can repeat forever.`, { current: node, verdict: false, why: `The function returns here: node ${node} is already in progress on this path, so a walk could repeat forever and never reach a stopping point.` })
       return false
     }
     if (mark[node] === 2) {
-      add('known', 'if (mark[node] === 2)', 'if state[node] == 2', `Node ${node} was already proven to reach only the destination.`, { current: node })
+      add('known', 'if (mark[node] === 2)', 'if state[node] == 2', `Node ${node} was already proven to reach only the destination.`, { current: node, why: `Node ${node} was settled earlier, so its answer is reused and this branch returns true without exploring its edges again.` })
       return true
     }
     mark[node] = 1
     path.push(node)
-    add('enter', 'mark[node] = 1', 'state[node] = 1', `Enter node ${node}.`, { current: node })
+    add('enter', 'mark[node] = 1', 'state[node] = 1', `Enter node ${node}.`, { current: node, why: `Node ${node} joins the current path and is marked in progress. A return to it before it finishes would mean a cycle.` })
     let ok
     if (outgoing[node].length === 0) {
       ok = node === destination
-      add('sink', 'if (outgoing[node].length === 0)', 'if not graph[node]', ok ? `Node ${node} is the destination and has no way out.` : `Node ${node} is a dead end, not the destination.`, { current: node, verdict: ok })
+      add('sink', 'if (outgoing[node].length === 0)', 'if not graph[node]', ok ? `Node ${node} is the destination and has no way out.` : `Node ${node} is a dead end, not the destination.`, { current: node, verdict: ok, why: `Node ${node} has no outgoing edges. It counts as good only when it is the destination ${destination}.` })
     } else if (node === destination) {
       ok = false
-      add('continue', 'else if (node === destination)', 'elif node == destination', `Destination ${node} can keep moving, so some path does not stop here.`, { current: node, verdict: false })
+      add('continue', 'else if (node === destination)', 'elif node == destination', `Destination ${node} can keep moving, so some path does not stop here.`, { current: node, verdict: false, why: `Node ${node} is the destination but has outgoing edges, so a walk could move past it and never stop. This branch returns false.` })
     } else {
       ok = true
       for (const next of outgoing[node]) {
-        add('edge', 'for (const next of outgoing[node])', 'for nxt in graph[node]', `Follow the edge ${node} → ${next}.`, { current: node, edge: [node, next] })
-        if (!visit(next)) { ok = false; break }
+        add('edge', 'for (const next of outgoing[node])', 'for nxt in graph[node]', `Follow the edge ${node} → ${next}.`, { current: node, edge: [node, next], why: `Every outgoing edge must lead only to good nodes. We check ${node} → ${next} now and continue only if it returns true.` })
+        if (!visit(next)) { add('backtrack', 'if (!visit(next))', 'ok = all(visit(nxt)', `Edge ${node} → ${next} leads to a failing branch, so node ${node} cannot be good. The loop stops checking its other edges and backtracks.`, { current: node, edge: [node, next], verdict: false, why: `The loop breaks here: one failing edge is enough to make node ${node} fail, so its remaining edges are not visited.` }); ok = false; break }
       }
     }
     if (ok) {
       mark[node] = 2
-      add('settle', 'if (ok) mark[node] = 2', 'state[node] = 2', `Node ${node} reaches only the destination.`, { current: node, verdict: true })
+      add('settle', 'if (ok) mark[node] = 2', 'state[node] = 2', `Node ${node} reaches only the destination.`, { current: node, verdict: true, why: `Every edge from ${node} returned true, so the walk backtracks from ${node} and marks it settled for later reuse.` })
     }
     path.pop()
     return ok
   }
   const result = visit(source)
-  add('done', 'return visit(source)', 'return visit(source)', result ? 'Every path from the source ends at the destination.' : 'Some path loops, dead-ends, or passes through the destination.', { verdict: result })
+  add('done', 'return visit(source)', 'return visit(source)', result ? 'Every path from the source ends at the destination.' : 'Some path loops, dead-ends, or passes through the destination.', { verdict: result, why: `The search from source ${source} has returned, so the loop over its branches has ended. The answer is ${result}.` })
   return { input: { n, edges, source, destination }, result, frames }
 }
