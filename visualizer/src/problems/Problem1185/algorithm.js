@@ -38,13 +38,13 @@ export const python = LINES.map(([, py]) => py).join('\n')
 const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
 
 export function buildTrace({ day, month, year }) {
-  const frames = [{ phase: 'start', activeLine: L('let days = 0'), pythonLine: P('days = 0'), days: 0, index: -1, message: `Count the days from 1 January 1971 to ${day}/${month}/${year}.` }]
+  const frames = [{ phase: 'start', activeLine: L('let days = 0'), pythonLine: P('days = 0'), days: 0, index: -1, message: `Count the days from 1 January 1971 to ${day}/${month}/${year}.`, why: `We count days from a known Friday and repeat one year at a time until we reach the target date. Here the target is ${day}/${month}/${year}, so we start counting at zero from 1 January 1971.` }]
   let days = 0
   for (let y = 1971; y < year; y++) days += isLeap(y) ? 366 : 365
-  frames.push({ phase: 'years', activeLine: L('for (let y = 1971'), pythonLine: P('for y in range(1971, year)'), days, index: -1, message: `Whole years before ${year} add ${days} days.` })
+  frames.push({ phase: 'years', activeLine: L('for (let y = 1971'), pythonLine: P('for y in range(1971, year)'), days, index: -1, message: `Whole years before ${year} add ${days} days.`, why: `Each whole year from 1971 up to ${year - 1} adds 365 days, or 366 in a leap year. The loop stops here because the year counter reaches ${year}, so the day count covers every full year before it.` })
   for (let m = 1; m < month; m++) days += monthLength(m, year)
   days += day - 1
   const index = (5 + days) % 7
-  frames.push({ phase: 'done', activeLine: L('return names['), pythonLine: P('return names['), days, index, message: `${days} days after a Friday is ${NAMES[index]}.` })
+  frames.push({ phase: 'done', activeLine: L('return names['), pythonLine: P('return names['), days, index, message: `${days} days after a Friday is ${NAMES[index]}.`, why: `Adding the full months and the days so far gives ${days} days after 1 January 1971. Since that date was a Friday, adding 5 and taking the remainder modulo 7 picks the weekday name.` })
   return { input: { day, month, year }, result: NAMES[index], index, frames }
 }
