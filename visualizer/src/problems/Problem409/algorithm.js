@@ -38,16 +38,20 @@ export function buildTrace(s) {
     index: -1,
     count: 0,
     pairs: 0,
+    why: null,
+    compare: null,
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: 'Start with an empty tally.' })
+  push({ phase: 'init', activeLine: 2, message: 'Start with an empty tally.',
+    why: 'We count every letter, then add up pairs, and repeat for each letter until the tally is used up. The tally starts empty, so no letter has been seen yet.' })
 
   for (let index = 0; index < s.length; index++) {
     const char = s[index]
     tally.set(char, (tally.get(char) ?? 0) + 1)
     push({ phase: 'count', activeLine: 4, index, current: char, count: tally.get(char),
-      message: `'${char}' seen again: count becomes ${tally.get(char)}.` })
+      message: `'${char}' seen again: count becomes ${tally.get(char)}.`,
+      why: `Position ${index} holds '${char}', so its count goes up to ${tally.get(char)}. Only the total matters for the palindrome, not the order.` })
   }
 
   for (const [char, count] of tally) {
@@ -55,22 +59,29 @@ export function buildTrace(s) {
     length += 2 * pairs
     paired += 1
     push({ phase: 'pair', activeLine: 7, current: char, count, pairs,
-      message: `'${char}' has ${count}: ${pairs} mirrored pair${pairs === 1 ? '' : 's'}, adding ${2 * pairs}.` })
+      message: `'${char}' has ${count}: ${pairs} mirrored pair${pairs === 1 ? '' : 's'}, adding ${2 * pairs}.`,
+      why: `'${char}' has ${count} copies. Each pair needs two copies, so it gives ${pairs} pair${pairs === 1 ? '' : 's'} and adds ${2 * pairs} characters.`,
+      compare: { left: { label: 'Copies', value: count }, right: { label: 'Pair size', value: 2 }, op: count >= 2 ? '>=' : '<', verdict: count >= 2 ? 'At least two copies, so a pair forms.' : 'Only one copy, so no pair forms.' } })
     if (count % 2 === 1) {
       center = true
       push({ phase: 'odd', activeLine: 8, current: char, count, pairs,
-        message: `'${char}' is odd, so one copy is left over for the centre.` })
+        message: `'${char}' is odd, so one copy is left over for the centre.`,
+        why: `${count} is odd, so one copy of '${char}' has no partner. That single copy may sit in the centre, and only one centre is ever used.`,
+        compare: { left: { label: 'Count mod 2', value: count % 2 }, right: { label: 'Zero', value: 0 }, op: '!=', verdict: 'Odd, so a centre candidate exists.' } })
     }
   }
 
   if (center) {
     length += 1
-    push({ phase: 'center', activeLine: 9, message: `At least one letter is odd, so the centre adds 1. Length ${length}.` })
+    push({ phase: 'center', activeLine: 9, message: `At least one letter is odd, so the centre adds 1. Length ${length}.`,
+      why: `At least one letter left an unpaired copy, so one of those copies can go in the middle. That adds 1, giving length ${length}.` })
   } else {
-    push({ phase: 'center', activeLine: 9, message: 'Every count is even, so no centre is needed.' })
+    push({ phase: 'center', activeLine: 9, message: 'Every count is even, so no centre is needed.',
+      why: 'Every letter has an even count, so every copy has a partner and no middle character is needed. The length stays as the sum of pairs.' })
   }
 
-  push({ phase: 'done', activeLine: 10, message: `Longest palindrome length: ${length}.` })
+  push({ phase: 'done', activeLine: 10, message: `Longest palindrome length: ${length}.`,
+    why: `The loop stops here because every letter has been counted and paired. The pairs and at most one centre make the longest palindrome, length ${length}.` })
   return { input: s, result: length, frames }
 }
 
