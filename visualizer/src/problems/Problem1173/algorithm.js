@@ -40,7 +40,7 @@ def immediate_percentage(delivery):
 const pyLines = python.split('\n')
 const L = text => lineOf(sqlLines, text)
 const P = text => lineOf(pyLines, text)
-const frameAt = (phase, sqlText, pyText, message, columns, rows) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, columns, rows: snap(rows) })
+const frameAt = (phase, sqlText, pyText, message, columns, rows, extra = {}) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, columns, rows: snap(rows), ...extra })
 
 export const phases = [
   { id: 'load', label: 'Load', description: 'Read the delivery rows.' },
@@ -69,14 +69,20 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const deliveries = input.deliveries
-  const frames = [frameAt('load', 'FROM Delivery', 'def immediate_percentage', `Load ${deliveries.length} deliveries.`, COLS, deliveries)]
+  const frames = [frameAt('load', 'FROM Delivery', 'def immediate_percentage', `Load ${deliveries.length} deliveries.`, COLS, deliveries, { why: 'The query reads the whole Delivery table first, so every row is available to the filter that follows.' })]
   const flagged = deliveries.map(row => ({ delivery_id: row.delivery_id, is_immediate: row.order_date === row.customer_pref_delivery_date ? 1 : 0 }))
-  frames.push(frameAt('compare', 'SUM(CASE WHEN order_date', 'flags = delivery', 'A delivery is immediate when the preferred date equals the order date.', ['delivery_id', 'is_immediate'], flagged))
+  frames.push(frameAt('compare', 'SUM(CASE WHEN order_date', 'flags = delivery', 'A delivery is immediate when the preferred date equals the order date.', ['delivery_id', 'is_immediate'], flagged, {
+    why: `Each row is checked on its own: is_immediate is 1 only when order_date equals customer_pref_delivery_date. Row 1 is the first example.`,
+    compare: deliveries.length ? { left: { label: 'order_date of row 1', value: deliveries[0].order_date }, right: { label: 'preferred date', value: deliveries[0].customer_pref_delivery_date }, op: '=', verdict: deliveries[0].order_date === deliveries[0].customer_pref_delivery_date ? 'They match, so row 1 is immediate.' : 'They differ, so row 1 is not immediate.' } : undefined,
+  }))
   const immediate = flagged.reduce((sum, row) => sum + row.is_immediate, 0)
-  frames.push(frameAt('count', 'COUNT(*)', 'flags = delivery', `${immediate} of ${flagged.length} deliveries are immediate.`, ['immediate', 'total'], [{ immediate, total: flagged.length }]))
+  frames.push(frameAt('count', 'COUNT(*)', 'flags = delivery', `${immediate} of ${flagged.length} deliveries are immediate.`, ['immediate', 'total'], [{ immediate, total: flagged.length }], {
+    why: `Only rows flagged 1 add to the count, so ${immediate} of the ${flagged.length} rows are immediate.`,
+    compare: { left: { label: 'immediate', value: immediate }, right: { label: 'total', value: flagged.length }, op: '<=', verdict: 'The immediate count can never be more than the total.' },
+  }))
   const share = flagged.length ? Math.round((10000 * immediate) / flagged.length) / 100 : 0
-  frames.push(frameAt('percent', 'SELECT ROUND', 'share = round', 'Divide by the total and round to two decimals.', ['immediate_percentage'], [{ immediate_percentage: share }]))
+  frames.push(frameAt('percent', 'SELECT ROUND', 'share = round', 'Divide by the total and round to two decimals.', ['immediate_percentage'], [{ immediate_percentage: share }], { why: `Dividing ${immediate} by ${flagged.length} and rounding to two decimals gives ${share}.` }))
   const result = [{ immediate_percentage: share }]
-  frames.push(frameAt('done', 'SELECT ROUND', 'return pd', 'Output immediate_percentage.', ['immediate_percentage'], result))
+  frames.push(frameAt('done', 'SELECT ROUND', 'return pd', 'Output immediate_percentage.', ['immediate_percentage'], result, { why: `The query stops here: the single result row is immediate_percentage = ${share}.` }))
   return { input, result, frames }
 }
