@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import TableView from './TableView'
 import { buildTrace, parseInput, code, sql, python, phases, inputLabel, complexity, examples } from './algorithm'
 import { meta } from './meta'
@@ -14,6 +14,7 @@ const definition = {
   inputLabel,
   complexity,
   question: "Report, for each user, how many orders they placed in the year 2019 in a relational table of users and orders.",
+  intuition: "We do this step and repeat it until every user has one output row. Count each user's 2019 orders, and keep users who placed none, with a zero.",
   approaches: [
     { name: "Left join and count", intuition: "Join every user to their 2019 orders and count the matches, keeping users with zero orders.", time: "O(U + O) with hashing", space: "O(U + O)" },
   ],
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function KnowledgeDerivedTableProblem() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <TableView run={run} step={step} />}
     renderReasoning={() => <>
       <p>{meta.description}</p>

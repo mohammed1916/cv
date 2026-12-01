@@ -101,5 +101,15 @@ export function buildTrace(input) {
   const result = [...joined].sort((a, b) => a.buyer_id - b.buyer_id)
   frames.push(frameAt('order', 'ORDER BY u.user_id', 'sort_values("buyer_id")', 'Sort by user id.', ['buyer_id', 'join_date', 'orders_2019'], result))
   frames.push(frameAt('done', 'SELECT u.user_id', 'return result', 'Output buyer_id, join_date and orders_2019.', ['buyer_id', 'join_date', 'orders_2019'], result))
+  // Narration for each frame, in the same order as the frames above.
+  const why = [
+    `We do this step and repeat it until every user has one output row. Start with the users, because every user must appear in the answer.`,
+    `Only orders dated in 2019 can count. ${inYear.length} of ${orders.length} orders pass the year test.`,
+    `Group the 2019 orders by buyer. Each buyer's tally is how many of those orders they placed.`,
+    `Attach each user's tally. A user with no 2019 orders has no match, so the default zero is used and the user is kept.`,
+    `Sort the rows by user id so the output has a fixed order.`,
+    `The loop stops here because every user has a row. The table is returned with buyer_id, join_date and orders_2019.`,
+  ]
+  frames.forEach((frame, index) => { frame.why = why[index] })
   return { input, result, frames }
 }
