@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, partialTree, code, python } from './algorithm'
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/',
   complexity: 'O(n) time and space with a postorder index map (a node with one child is attached as the left child, so any valid tree is accepted).',
   question: "Build a binary tree from its preorder and postorder traversals.",
+  intuition: 'We take the next preorder value as a root, find its left child in postorder to split the ranges, and repeat on each side until the tree is complete.',
   approaches: [
     { name: "Recursive split with postorder index", intuition: "The first preorder value is the root; the next preorder value is the left child, found in postorder to split the ranges.", time: "O(n)", space: "O(n)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function ConstructFromPreAndPostorder() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const { preorder, postorder } = run.input
       const hasRange = step.preLo !== null
