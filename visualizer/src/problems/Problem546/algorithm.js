@@ -59,24 +59,31 @@ export function buildTrace(boxes) {
     memoList: solved.slice(), memoHit: null, result: null, ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `${n} boxes. dp(i, j, k) is the best score for boxes[i..j] with k boxes of colour boxes[i] attached on the left.` })
+  push({ phase: 'init', activeLine: 2,
+    why: `We solve smaller row pieces and repeat until the whole row is removed, keeping the best score for each state. Here the row has ${n} boxes, and the first state is dp(0, ${n - 1}, 0) with no boxes attached.`,
+    message: `${n} boxes. dp(i, j, k) is the best score for boxes[i..j] with k boxes of colour boxes[i] attached on the left.` })
 
   const dp = (i, j, k, depth) => {
     if (i > j) {
-      push({ phase: 'base', activeLine: 4, range: [i, j], k, depth, message: `dp(${i}, ${j}, ${k}): empty range, so 0 points.` })
+      push({ phase: 'base', activeLine: 4, range: [i, j], k, depth,
+        why: `The loop stops here because the sub-row is empty: i=${i} is past j=${j}, so there are no boxes left to score. The recursion backtracks with 0 points.`,
+        message: `dp(${i}, ${j}, ${k}): empty range, so 0 points.` })
       return 0
     }
     const key = `${i},${j},${k}`
     if (memo.has(key)) {
       push({ phase: 'memo_hit', activeLine: 5, range: [i, j], k, depth, memoHit: key, candidate: memo.get(key),
+        why: `The state (${key}) is already in the memo, so the answer ${memo.get(key)} is reused instead of solving the same sub-row again. This stops the recursion from branching here.`,
         message: `dp(${key}) was solved before: ${memo.get(key)} points. Reuse it.` })
       return memo.get(key)
     }
     push({ phase: 'enter', activeLine: 3, range: [i, j], k, depth,
+      why: `The state (${key}) is new. The row from box ${i} to box ${j} has ${k} extra box(es) of colour ${boxes[i]} glued to its left, and the best score for it has to be worked out.`,
       message: `dp(${key}): solve colours ${boxes.slice(i, j + 1).join(',')} with k=${k} attached.` })
 
     let best = (k + 1) * (k + 1) + dp(i + 1, j, 0, depth + 1)
     push({ phase: 'take', activeLine: 6, range: [i, j], k, depth, candidate: best,
+      why: `Removing the front group now is one option: the ${k + 1} box(es) of colour ${boxes[i]} score ${k + 1} squared, and the rest of the row is solved with no attached boxes. This gives ${best} so far.`,
       message: `Remove the ${k + 1} box(es) of colour ${boxes[i]} now: ${(k + 1) * (k + 1)} + dp(${i + 1}, ${j}, 0) gives ${best}.` })
 
     for (let m = i + 1; m <= j; m++) {
@@ -84,20 +91,25 @@ export function buildTrace(boxes) {
       const left = dp(i + 1, m - 1, 0, depth + 1)
       const right = dp(m, j, k + 1, depth + 1)
       const value = left + right
+      const before = best
       best = Math.max(best, value)
       push({ phase: 'split', activeLine: 9, range: [i, j], k, depth, candidate: best,
+        why: `Box ${m} has the same colour as box ${i}, so the two can be merged: the middle part is solved alone, and the part from m onward keeps ${k + 1} attached boxes. The merged total ${value} is compared with the best so far.`,
+        compare: { left: { label: 'Merged total', value }, right: { label: 'Best before', value: before }, op: value > before ? '>' : '<=', verdict: value > before ? 'Higher, so this merge becomes the best.' : 'Not higher, so the best stays.' },
         message: `Match at m=${m} (colour ${boxes[m]}): dp(${i + 1}, ${m - 1}, 0) + dp(${m}, ${j}, ${k + 1}) = ${left} + ${right} = ${value}. Best ${best}.` })
     }
 
     memo.set(key, best)
     solved.push({ key, value: best })
     push({ phase: 'best', activeLine: 10, range: [i, j], k, depth, candidate: best,
+      why: `All options for (${key}) have been checked, so the best of them, ${best}, is stored. Later calls with the same state will reuse it, and the recursion now backtracks to its caller.`,
       message: `Store dp(${key}) = ${best}.` })
     return best
   }
 
   const result = dp(0, n - 1, 0, 0)
   push({ phase: 'done', activeLine: 12, range: [0, n - 1], k: 0, depth: 0, result,
+    why: `The loop over the whole row stops here: dp(0, ${n - 1}, 0) has returned, so every box has been removed. The maximum total is ${result}.`,
     message: `Done. Maximum total points: ${result}.` })
   return { input: boxes, result, frames }
 }

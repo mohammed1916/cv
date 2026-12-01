@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/remove-boxes.js';
@@ -10,6 +10,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 
 const definition = {
   ...algorithm,
+  intuition: 'We do this step and repeat it over every sub-row until the whole row is removed, keeping the best score for each state.',
   number: '546',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function RemoveBoxesVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveBoxesScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveBoxesScene run={run} step={step} />} />
 }
 
 export default withProblemStory(RemoveBoxesVisualizer, storyGuide);
