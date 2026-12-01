@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   url: 'https://leetcode.com/problems/employee-importance/',
   complexity: 'O(n) time for n employees and O(depth) recursion space.',
   question: "Add up the importance of an employee and all subordinates reachable through the reporting tree.",
+  intuition: "We add this employee's importance, then repeat for each subordinate until there are none left.",
   approaches: [
     { name: "DFS over reports", intuition: "Walk the reporting tree from one employee, adding importance over every subordinate reached.", time: "O(n)", space: "O(n)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function EmployeeImportance() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <RecordStateTable label={`Counted from ${run.input.id}`} columns={['employee', 'importance']}
       rows={step.counted.map(c => ({ employee: c.id, importance: c.importance }))} activeRow={step.counted.length - 1} />
     <output aria-label="Running total">{`Total so far: ${step.total}`}</output>

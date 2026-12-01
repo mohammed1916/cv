@@ -17,16 +17,16 @@ export function buildTrace({ employees, id }) {
   const byId = new Map(employees.map(([eid, importance, subs]) => [eid, { importance, subs }]))
   const counted = []
   let total = 0
-  const frames = [{ phase: 'start', id, counted: [], total, activeLine: L('const byId = new Map'), pythonLine: P('by_id = {'), message: `Start at employee ${id}.` }]
+  const frames = [{ phase: 'start', id, counted: [], total, activeLine: L('const byId = new Map'), pythonLine: P('by_id = {'), why: `A walk needs a first employee, so we begin at ${id}, the employee we were asked about.`, message: `Start at employee ${id}.` }]
   const visit = eid => {
     const { importance, subs } = byId.get(eid)
     total += importance
     counted.push({ id: eid, importance })
-    frames.push({ phase: 'visit', id: eid, counted: counted.map(c => ({ ...c })), total, activeLine: L('total += importance'), pythonLine: P('total += importance'), message: `Employee ${eid}: add ${importance}, total ${total}.` })
+    frames.push({ phase: 'visit', id: eid, counted: counted.map(c => ({ ...c })), total, activeLine: L('total += importance'), pythonLine: P('total += importance'), why: `Employee ${eid} contributes their own ${importance}, so the total grows by that amount before we look at their ${subs.length} direct subordinate(s).`, message: `Employee ${eid}: add ${importance}, total ${total}.` })
     for (const sub of subs) visit(sub)
   }
   visit(id)
-  frames.push({ phase: 'done', id: null, counted: counted.map(c => ({ ...c })), total, result: total, activeLine: L('return total'), pythonLine: P('return total'), message: `Total importance: ${total}.` })
+  frames.push({ phase: 'done', id: null, counted: counted.map(c => ({ ...c })), total, result: total, activeLine: L('return total'), pythonLine: P('return total'), why: `Every employee in the subtree has been visited once, so the running total ${total} covers the whole subtree and is the answer.`, message: `Total importance: ${total}.` })
   return { input: { employees, id }, result: total, frames }
 }
 
