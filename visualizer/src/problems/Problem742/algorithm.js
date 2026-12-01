@@ -42,19 +42,27 @@ export function buildTrace(spec) {
   const neighbours = node => [node.left, node.right, parent.get(node.id)].filter(Boolean)
   const queue = [start]
   const seen = new Set([start.id])
-  const frames = [{ phase: 'start', activeLine: L('set queue to the target'), pythonLine: 40, node: start.id, queue: [start.value], visited: [start.id], message: `Start at ${spec.k} and search outward. Parent links count as edges.` }]
+  const frames = [{ phase: 'start', activeLine: L('set queue to the target'), pythonLine: 40, node: start.id, queue: [start.value], visited: [start.id],
+    why: `We do this step and repeat it until the first leaf leaves the queue. Search outward from the target, one edge at a time, so the first leaf reached is the closest. Here the queue holds only ${spec.k}, the target, and parent links count as edges.`,
+    message: `Start at ${spec.k} and search outward. Parent links count as edges.` }]
   while (queue.length) {
     const node = queue.shift()
     if (!node.left && !node.right) {
-      frames.push({ phase: 'found', activeLine: L('return its value'), pythonLine: 44, node: node.id, queue: queue.map(n => n.value), visited: [...seen], message: `${node.value} is a leaf at the smallest distance from ${spec.k}.` })
+      frames.push({ phase: 'found', activeLine: L('return its value'), pythonLine: 44, node: node.id, queue: queue.map(n => n.value), visited: [...seen],
+        why: `The loop stops here because ${node.value} has no left and no right child, so it is a leaf. Every node nearer to ${spec.k} was dequeued before it, so this leaf is the closest one.`,
+        message: `${node.value} is a leaf at the smallest distance from ${spec.k}.` })
       return { input: spec, root: treeFromLevelOrder(spec.arr), result: node.value, frames }
     }
+    let added = 0
     for (const next of neighbours(node)) {
       if (seen.has(next.id)) continue
       seen.add(next.id)
       queue.push(next)
+      added++
     }
-    frames.push({ phase: 'expand', activeLine: L('for each neighbour nxt'), pythonLine: 48, node: node.id, queue: queue.map(n => n.value), visited: [...seen], message: `${node.value} is not a leaf: queue its unseen neighbours.` })
+    frames.push({ phase: 'expand', activeLine: L('for each neighbour nxt'), pythonLine: 48, node: node.id, queue: queue.map(n => n.value), visited: [...seen],
+      why: `${node.value} has at least one child, so it is not a leaf and the search keeps going. Its ${added} unseen neighbour${added === 1 ? '' : 's'} join the back of the queue, so they are checked after every node that is nearer.`,
+      message: `${node.value} is not a leaf: queue its unseen neighbours.` })
   }
   throw new Error('A tree always has a leaf.')
 }

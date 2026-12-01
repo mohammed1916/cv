@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/closest-leaf-in-a-binary-tree/',
   complexity: 'O(n) time and space. The visualization caps input at 30 nodes.',
   question: "Find the leaf closest to a given target node in a binary tree, measured along tree edges.",
+  intuition: "Search outward from the target one edge at a time; the first leaf the search reaches is the closest.",
   approaches: [
     { name: "BFS over parent-linked graph", intuition: "Treat parent links as edges and search outward from the target until the first leaf appears.", time: "O(n)", space: "O(n)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function ClosestLeaf() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     for (const id of step.visited) roles[id] = 'visited'
     roles[step.node] = step.phase === 'found' ? 'match' : 'active'
