@@ -10,7 +10,7 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const root = treeFromLevelOrder(input.values)
-  const frames = [{ phase: 'start', pythonLine: 5, activeLine: L('put the root in a queue'), level: 0, ids: [], levelSum: null, bestLevel: null, bestSum: null, message: 'Put the root in a queue. Level 1 holds only the root.' }]
+  const frames = [{ phase: 'start', pythonLine: 5, activeLine: L('put the root in a queue'), level: 0, ids: [], levelSum: null, bestLevel: null, bestSum: null, why: 'We do this step and repeat it until the queue is empty, keeping the best level seen so far. Level 1 holds only the root, so the root is the first candidate.', message: 'Put the root in a queue. Level 1 holds only the root.' }]
   let frontier = root ? [root] : []
   let level = 1
   let bestLevel = null
@@ -18,18 +18,23 @@ export function buildTrace(input) {
   while (frontier.length > 0) {
     const levelSum = frontier.reduce((sum, n) => sum + n.value, 0)
     const ids = frontier.map(n => n.id)
-    frames.push({ phase: 'level', pythonLine: 20, activeLine: L('set level sum to'), level, ids, levelSum, bestLevel, bestSum, message: `Level ${level} sums to ${levelSum}.` })
+    frames.push({ phase: 'level', pythonLine: 20, activeLine: L('set level sum to'), level, ids, levelSum, bestLevel, bestSum, why: `Level ${level} holds ${ids.length} node${ids.length === 1 ? '' : 's'}. Adding their values gives a level sum of ${levelSum}, which is the number to compare with the best so far.`, message: `Level ${level} sums to ${levelSum}.` })
+    const prevBest = bestSum
     if (bestSum === null || levelSum > bestSum) {
       bestSum = levelSum
       bestLevel = level
-      frames.push({ phase: 'better', pythonLine: 22, activeLine: L('set best sum to level sum'), level, ids, levelSum, bestLevel, bestSum, message: `${levelSum} is the new best sum, reached at level ${level}.` })
+      frames.push({ phase: 'better', pythonLine: 22, activeLine: L('set best sum to level sum'), level, ids, levelSum, bestLevel, bestSum,
+        compare: prevBest === null ? null : { left: { label: 'Level sum', value: levelSum }, right: { label: 'Best sum', value: prevBest }, op: '>', verdict: `Greater, so level ${level} becomes the best.` },
+        why: prevBest === null ? `No best level exists yet, so level ${level} becomes the best by default.` : `${levelSum} is greater than the earlier best ${prevBest}, so level ${level} takes over as the best.`, message: `${levelSum} is the new best sum, reached at level ${level}.` })
     } else {
-      frames.push({ phase: 'keep', pythonLine: 21, activeLine: L('if best sum is none'), level, ids, levelSum, bestLevel, bestSum, message: `${levelSum} does not beat ${bestSum}, so level ${bestLevel} stays the best.` })
+      frames.push({ phase: 'keep', pythonLine: 21, activeLine: L('if best sum is none'), level, ids, levelSum, bestLevel, bestSum,
+        compare: { left: { label: 'Level sum', value: levelSum }, right: { label: 'Best sum', value: bestSum }, op: '<=', verdict: `Not greater, so level ${bestLevel} stays the best.` },
+        why: `${levelSum} is not greater than ${bestSum}. A tie never replaces the earlier level, so level ${bestLevel} stays.`, message: `${levelSum} does not beat ${bestSum}, so level ${bestLevel} stays the best.` })
     }
     frontier = frontier.flatMap(n => [n.left, n.right].filter(Boolean))
     level++
   }
-  frames.push({ phase: 'done', pythonLine: 25, activeLine: L('return best level'), level: 0, ids: [], levelSum: null, bestLevel, bestSum, message: `Smallest level with the maximum sum: ${bestLevel}.` })
+  frames.push({ phase: 'done', pythonLine: 25, activeLine: L('return best level'), level: 0, ids: [], levelSum: null, bestLevel, bestSum, why: `The loop stops here because the queue is empty, so no level is left to check. Level ${bestLevel} is the smallest level with the largest sum.`, message: `Smallest level with the maximum sum: ${bestLevel}.` })
   return { input, root, result: bestLevel, frames }
 }
 
