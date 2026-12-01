@@ -24,14 +24,14 @@ export function buildTrace(num) {
   const snap = fields => frames.push({ num, negative: num < 0, value: null, remainder: null, iteration: 0, digits: '', result: null, ...fields })
 
   if (num === 0) {
-    snap({ phase: 'check_zero', activeLine: 2, value: 0, digits: '0', message: 'num = 0, so the answer is "0".' })
-    snap({ phase: 'done', activeLine: 10, value: 0, digits: '0', result: '0', message: 'Done. Result: "0".' })
+    snap({ phase: 'check_zero', activeLine: 2, value: 0, digits: '0', why: 'Zero has the same base-7 form in every base, so we can answer "0" without any division. The loop below would never run for zero.', message: 'num = 0, so the answer is "0".' })
+    snap({ phase: 'done', activeLine: 10, value: 0, digits: '0', result: '0', why: 'The loop stops here because there was nothing to divide. The answer is "0".', message: 'Done. Result: "0".' })
     return { input: num, result: '0', frames }
   }
 
   let value = Math.abs(num)
   let digits = ''
-  snap({ phase: 'start', activeLine: 4, value, message: `num = ${num}, negative = ${num < 0}. Work with |num| = ${value}.` })
+  snap({ phase: 'start', activeLine: 4, value, why: `We record the sign of ${num} and then work with its absolute value ${value}, because the digits of a negative number are the digits of its magnitude.`, message: `num = ${num}, negative = ${num < 0}. Work with |num| = ${value}.` })
 
   let iteration = 0
   while (value > 0) {
@@ -39,18 +39,20 @@ export function buildTrace(num) {
     iteration += 1
     digits = `${remainder}${digits}`
     snap({ phase: 'extract', activeLine: 7, value, remainder, iteration, digits,
+      why: `Dividing by 7 leaves remainder ${remainder}. That is the lowest base-7 digit, so it goes at the front of the digits found so far.`,
       message: `${value} mod 7 = ${remainder}. Prepend it: digits = "${digits}".` })
     value = Math.floor(value / 7)
     snap({ phase: 'divide', activeLine: 8, value, remainder, iteration, digits,
+      why: value === 0 ? `The loop stops here because ${value} is no longer positive. Every base-7 digit has been collected.` : `We drop the remainder by dividing by 7, leaving ${value}. The next digit is the remainder of ${value} by 7.`,
       message: value === 0 ? `${value} is zero, so the loop ends.` : `Divide by 7: value = ${value}.` })
   }
 
   if (num < 0) {
     digits = `-${digits}`
-    snap({ phase: 'negate', activeLine: 9, value: 0, iteration, digits, message: `Negative input: prepend "-" to get "${digits}".` })
+    snap({ phase: 'negate', activeLine: 9, value: 0, iteration, digits, why: `The input was negative, so the sign is added to the front of the digits. The magnitude's digits stay the same.`, message: `Negative input: prepend "-" to get "${digits}".` })
   }
 
-  snap({ phase: 'done', activeLine: 10, value: 0, iteration, digits, result: digits, message: `Done. Result: "${digits}".` })
+  snap({ phase: 'done', activeLine: 10, value: 0, iteration, digits, result: digits, why: `The loop stops here because the value reached zero. The collected digits "${digits}" are the base-7 form.`, message: `Done. Result: "${digits}".` })
   return { input: num, result: digits, frames }
 }
 
