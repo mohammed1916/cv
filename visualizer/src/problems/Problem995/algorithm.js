@@ -25,30 +25,30 @@ export function buildTrace(input) {
   const flipped = Array(n).fill(0)
   let active = 0
   let count = 0
-  const frames = [{ phase: 'start', activeLine: L('set flipped to'), pythonLine: P('flipped = [0] * n'), i: -1, flipped: [...flipped], bits: [...nums], active, count, result: null, message: `Scan left to right. A window of ${k} starting at i flips bits i to i+${k - 1}.` }]
+  const frames = [{ phase: 'start', activeLine: L('set flipped to'), pythonLine: P('flipped = [0] * n'), i: -1, flipped: [...flipped], bits: [...nums], active, count, result: null, why: 'We scan the bits left to right and repeat for each index until the last one, flipping a window only when a 0 has no flip covering it. Nothing is flipped yet.', compare: null, message: `Scan left to right. A window of ${k} starting at i flips bits i to i+${k - 1}.` }]
   let result = null
   for (let i = 0; i < n; i++) {
     if (i >= k) {
       active ^= flipped[i - k]
-      frames.push({ phase: 'expire', activeLine: L('remove flipped at i - k'), pythonLine: P('active ^= flipped[i - k]'), i, flipped: [...flipped], bits: effectiveBits(nums, flipped, k), active, count, result: null, message: `Index ${i}: the window that started at ${i - k} no longer covers it, so the flip parity is ${active}.` })
+      frames.push({ phase: 'expire', activeLine: L('remove flipped at i - k'), pythonLine: P('active ^= flipped[i - k]'), i, flipped: [...flipped], bits: effectiveBits(nums, flipped, k), active, count, result: null, why: `The window that started at ${i - k} stops covering index ${i}, so its flip leaves the parity. The parity covering ${i} is now ${active}.`, compare: null, message: `Index ${i}: the window that started at ${i - k} no longer covers it, so the flip parity is ${active}.` })
     }
     if (nums[i] !== active) {
-      frames.push({ phase: 'scan', activeLine: L('if nums at i equals active'), pythonLine: P('if nums[i] == active:'), i, flipped: [...flipped], bits: effectiveBits(nums, flipped, k), active, count, result: null, message: `Index ${i} reads ${nums[i]} with flip parity ${active}, which is already 1. No flip here.` })
+      frames.push({ phase: 'scan', activeLine: L('if nums at i equals active'), pythonLine: P('if nums[i] == active:'), i, flipped: [...flipped], bits: effectiveBits(nums, flipped, k), active, count, result: null, why: `The loop reads bit ${i} as ${nums[i]} against the parity ${active}. They differ, so the bit is already 1 after the flips and no window starts here.`, compare: { left: { label: 'bit', value: nums[i] }, right: { label: 'parity', value: active }, op: '≠', verdict: 'They differ, so the bit is already 1. Move on.' }, message: `Index ${i} reads ${nums[i]} with flip parity ${active}, which is already 1. No flip here.` })
       continue
     }
     if (i + k > n) {
       result = -1
-      frames.push({ phase: 'impossible', activeLine: L('return -1'), pythonLine: P('return -1'), i, flipped: [...flipped], bits: effectiveBits(nums, flipped, k), active, count, result, message: `Index ${i} is 0 but a window of ${k} starting here would run past the end. Return -1.` })
+      frames.push({ phase: 'impossible', activeLine: L('return -1'), pythonLine: P('return -1'), i, flipped: [...flipped], bits: effectiveBits(nums, flipped, k), active, count, result, why: `The loop stops here. A window of ${k} from ${i} would end at index ${i + k - 1}, past the last index ${n - 1}, so no flip can fix this 0. The loop breaks with -1.`, compare: { left: { label: 'i + k', value: i + k }, right: { label: 'n', value: n }, op: '>', verdict: 'The window does not fit, so the search stops with -1.' }, message: `Index ${i} is 0 but a window of ${k} starting here would run past the end. Return -1.` })
       break
     }
     flipped[i] = 1
     active ^= 1
     count++
-    frames.push({ phase: 'flip', activeLine: L('toggle active'), pythonLine: P('active ^= 1'), i, flipped: [...flipped], bits: effectiveBits(nums, flipped, k), active, count, result: null, message: `Index ${i} is 0 with no pending flip. Flip the window starting at ${i}; ${count} flip${count === 1 ? '' : 's'} so far.` })
+    frames.push({ phase: 'flip', activeLine: L('toggle active'), pythonLine: P('active ^= 1'), i, flipped: [...flipped], bits: effectiveBits(nums, flipped, k), active, count, result: null, why: `The bit ${nums[i]} matches the parity ${active ^ 1} from before this flip, so it reads 0. The only window that can fix this bit starts here, so the flip is forced.`, compare: { left: { label: 'bit', value: nums[i] }, right: { label: 'parity', value: active ^ 1 }, op: '=', verdict: 'They match, so this 0 needs a flip starting here.' }, message: `Index ${i} is 0 with no pending flip. Flip the window starting at ${i}; ${count} flip${count === 1 ? '' : 's'} so far.` })
   }
   if (result === null) {
     result = count
-    frames.push({ phase: 'done', activeLine: L('return count'), pythonLine: P('return count'), i: -1, flipped: [...flipped], bits: effectiveBits(nums, flipped, k), active, count, result, message: `Every bit is 1. Minimum flips: ${count}.` })
+    frames.push({ phase: 'done', activeLine: L('return count'), pythonLine: P('return count'), i: -1, flipped: [...flipped], bits: effectiveBits(nums, flipped, k), active, count, result, why: `The loop has finished every index without returning -1, so every bit reads 1. The loop stops here and returns the count of ${count} flip(s).`, compare: null, message: `Every bit is 1. Minimum flips: ${count}.` })
   }
   return { input, result, frames }
 }
