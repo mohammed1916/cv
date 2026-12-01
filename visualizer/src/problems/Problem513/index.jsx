@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/find-bottom-left-tree-value.js';
@@ -15,6 +15,7 @@ const definition = {
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Tree in level order (JSON array, null for a missing child)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.arr) })),
+  intuition: 'We take the first node of each level and repeat until the queue is empty; the last level’s first node is the answer.',
   complexity: 'Time is O(n) because each node is queued and dequeued once. Space is O(w) for the widest level of the queue.',
   question: 'Given a binary tree, return the value of the node that is furthest down and furthest left.',
   approaches: [
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function FindBottomLeftTreeValueVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BottomLeftTreeScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <BottomLeftTreeScene run={run} step={step} />} />
 }
 
 export default withProblemStory(FindBottomLeftTreeValueVisualizer, storyGuide);

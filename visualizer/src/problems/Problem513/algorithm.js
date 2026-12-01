@@ -97,35 +97,35 @@ export function buildTrace(arr) {
   })
 
   if (!root) {
-    push({ phase: 'done', activeLine: 2, result: null, message: 'Empty tree: return null.' })
+    push({ phase: 'done', activeLine: 2, result: null, why: 'The tree has no node at all, so there is no value to return and the answer is null.', message: 'Empty tree: return null.' })
     return { input: arr, result: null, frames, tree }
   }
 
   queue.push(root)
   let leftmost = root.val
-  push({ phase: 'start', activeLine: 4, leftmost, message: `Queue the root ${root.val}. Leftmost so far: ${leftmost}.` })
+  push({ phase: 'start', activeLine: 4, leftmost, why: `The root ${root.val} is alone on level 0, so it is the leftmost value seen so far.`, message: `Queue the root ${root.val}. Leftmost so far: ${leftmost}.` })
 
   while (queue.length > 0) {
     const levelNodes = [...queue]
     levelIds = levelNodes.map(node => node.id)
     leftmost = levelNodes[0].val
     const depth = levelNodes[0].depth
-    push({ phase: 'level', activeLine: 6, leftmost, depth, message: `Level ${depth} starts. Its first node is ${leftmost}.` })
+    push({ phase: 'level', activeLine: 6, leftmost, depth, why: `Level ${depth} holds ${levelNodes.length} queued node(s). Its first one, ${leftmost}, is the leftmost node of this level, so it replaces the older leftmost value.`, message: `Level ${depth} starts. Its first node is ${leftmost}.` })
     for (const node of levelNodes) {
       queue.shift()
       processed.push(node.id)
-      push({ phase: 'visit', activeLine: 8, current: node.id, leftmost, depth, message: `Dequeue ${node.val} from level ${depth}.` })
+      push({ phase: 'visit', activeLine: 8, current: node.id, leftmost, depth, why: `Remove ${node.val} from the front of the queue so its children can be queued for level ${depth + 1}. The rest of level ${depth} still waits its turn.`, message: `Dequeue ${node.val} from level ${depth}.` })
       if (node.left) {
         queue.push(node.left)
-        push({ phase: 'child', activeLine: 9, current: node.id, leftmost, depth, message: `${node.val} has a left child ${node.left.val}; enqueue it.` })
+        push({ phase: 'child', activeLine: 9, current: node.id, leftmost, depth, why: `${node.val} has a left child ${node.left.val}. It sits one level deeper, so it joins the back of the queue for level ${depth + 1}.`, message: `${node.val} has a left child ${node.left.val}; enqueue it.` })
       }
       if (node.right) {
         queue.push(node.right)
-        push({ phase: 'child', activeLine: 10, current: node.id, leftmost, depth, message: `${node.val} has a right child ${node.right.val}; enqueue it.` })
+        push({ phase: 'child', activeLine: 10, current: node.id, leftmost, depth, why: `${node.val} has a right child ${node.right.val}. It is queued after any left sibling, so it is one level deeper and to the right.`, message: `${node.val} has a right child ${node.right.val}; enqueue it.` })
       }
     }
   }
-  push({ phase: 'done', activeLine: 11, result: leftmost, leftmost, depth: frames.at(-1).depth, message: `Return the bottom-left value ${leftmost}.` })
+  push({ phase: 'done', activeLine: 11, result: leftmost, leftmost, depth: frames.at(-1).depth, why: `The loop stops here because the queue is empty: no deeper level is left. The last level started with leftmost ${leftmost}, so that is the answer.`, message: `Return the bottom-left value ${leftmost}.` })
   return { input: arr, result: leftmost, frames, tree }
 }
 
