@@ -41,27 +41,33 @@ export function buildTrace({ s, k }) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Start with k=${k}, empty counts, best=0.` })
+  push({ phase: 'init', activeLine: 2, why: `The idea: slide one window across the string and repeat. Add the letter on the right, shrink from the left only while the window needs more than k changes, then record its size. Here the window is empty and no changes are used, so the best is 0.`, compare: null, message: `Start with k=${k}, empty counts, best=0.` })
 
   for (let right = 0; right < s.length; right++) {
     counts[s[right]] = (counts[s[right]] || 0) + 1
     maxCount = Math.max(maxCount, counts[s[right]])
     push({ phase: 'expand', r: right, activeChar: s[right], activeLine: 5,
+      why: `The window grows to the right: '${s[right]}' joins it, so '${s[right]}' now appears ${counts[s[right]]} time(s) in the window. The window is not checked yet.`,
+      compare: null,
       message: `r=${right}: '${s[right]}' now appears ${counts[s[right]]} time(s); maxCount=${maxCount}.` })
 
     while (right - left + 1 - maxCount > k) {
       counts[s[left]] -= 1
       push({ phase: 'shrink', r: right, activeChar: s[left], activeLine: 7,
+        why: `The window is too big: keeping the most common letter (${maxCount}) and changing the rest needs ${right - left + 1 - maxCount} changes, more than k=${k}. Drop '${s[left]}' from the left to shrink the window and check again.`,
+        compare: { left: { label: 'Changes needed', value: right - left + 1 - maxCount }, right: { label: 'k', value: k }, op: '>', verdict: 'Too many, so the left edge moves right.' },
         message: `Size ${right - left + 1} - maxCount ${maxCount} = ${right - left + 1 - maxCount} > k=${k}: drop '${s[left]}' from the left.` })
       left += 1
     }
 
     best = Math.max(best, right - left + 1)
     push({ phase: 'update', r: right, activeChar: s[right], activeLine: 9,
+      why: `The shrink loop stops here because the WHILE test is now false: the window needs ${right - left + 1 - maxCount} change(s), which is at most k=${k}. This window is valid, so its size ${right - left + 1} is compared with the best.`,
+      compare: { left: { label: 'Window size', value: right - left + 1 }, right: { label: 'Best before', value: best }, op: '<=', verdict: 'Keep the larger of the two as the best.' },
       message: `Valid window [${left}, ${right}] "${s.slice(left, right + 1)}" has size ${right - left + 1}; best=${best}.` })
   }
 
-  push({ phase: 'done', r: s.length - 1, activeLine: 10, message: `Done. Longest valid window: ${best}.` })
+  push({ phase: 'done', r: s.length - 1, activeLine: 10, why: `The loop stops here because every letter from index 0 to ${s.length - 1} has been scanned. The longest valid window had length ${best}.`, compare: null, message: `Done. Longest valid window: ${best}.` })
   return { input: { s, k }, result: best, frames }
 }
 
