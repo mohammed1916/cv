@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/valid-parenthesis-string/',
   complexity: 'O(n) time and O(1) extra space for the two counters.',
   question: "Decide whether a string with brackets and wildcard stars can be read as a valid bracket sequence.",
+  intuition: 'We read each character and repeat until the string ends or a close bracket cannot be matched.',
   approaches: [
     { name: "Range of open brackets", intuition: "Track the minimum and maximum possible count of open brackets as each character is read.", time: "O(n)", space: "O(1)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function ValidParenthesisString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Characters" length={run.input.length} active={step.index ?? -1}
       valueAt={i => run.input[i]}
       roleAt={i => (i === step.index ? 'reading' : i < (step.index ?? -1) ? 'read' : '')} />
