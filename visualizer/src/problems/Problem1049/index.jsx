@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -40,7 +40,7 @@ function Sums({ step }) {
 }
 
 export default function LastStoneTwoWorkspace() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
     renderVisual={({ run, step }) => <>
       <Sums step={step} />

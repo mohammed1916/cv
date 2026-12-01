@@ -48,16 +48,34 @@ export function buildTrace(input) {
   const reachable = Array(half + 1).fill(false)
   reachable[0] = true
   const sums = () => reachable.flatMap((ok, t) => (ok ? [t] : []))
-  const frames = [{ phase: 'start', activeLine: 2, pythonLine: 2, message: `Total weight is ${total}, so each group should aim near ${half}.`, snapshot: { total, half, stone: null, reachable: [...reachable], sums: sums() } }]
+  const frames = [{
+    phase: 'start', activeLine: 2, pythonLine: 2, message: `Total weight is ${total}, so each group should aim near ${half}.`, snapshot: { total, half, stone: null, reachable: [...reachable], sums: sums() },
+    why: `We try the stones one at a time and repeat the same update for each stone until all of them are added. The aim is a group sum close to half of the total ${total}, which is ${half}. Only the empty sum 0 is reachable at first.`,
+    compare: null,
+  }]
   for (const s of input) {
     for (let t = half; t >= s; t--) {
       if (reachable[t - s]) reachable[t] = true
     }
-    frames.push({ phase: 'stone', activeLine: 8, pythonLine: 5, message: s > half ? `Stone ${s} is heavier than ${half}, so no new sums up to half appear.` : `Add stone ${s}: sums up to ${half} that use it are now reachable.`, snapshot: { total, half, stone: s, reachable: [...reachable], sums: sums() } })
+    frames.push({
+      phase: 'stone', activeLine: 8, pythonLine: 5, message: s > half ? `Stone ${s} is heavier than ${half}, so no new sums up to half appear.` : `Add stone ${s}: sums up to ${half} that use it are now reachable.`, snapshot: { total, half, stone: s, reachable: [...reachable], sums: sums() },
+      why: s > half
+        ? `Stone ${s} is heavier than the half-target ${half}, so it cannot fit in a group sum up to ${half}. The loop for it does nothing, and the reachable sums stay the same.`
+        : `Stone ${s} can extend any reachable sum t into t + ${s}, as long as the result stays at or below ${half}. Each such sum becomes reachable.`,
+      compare: { left: { label: 'Stone weight', value: s }, right: { label: 'Half of total', value: half }, op: s > half ? '>' : '<=', verdict: s > half ? 'Too heavy to add any sum up to half.' : 'Fits under half, so it can add new sums.' },
+    })
   }
   const best = Math.max(...sums())
-  frames.push({ phase: 'choose', activeLine: 12, pythonLine: 9, message: `The largest reachable sum up to ${half} is ${best}.`, snapshot: { total, half, stone: null, reachable: [...reachable], sums: sums(), best } })
+  frames.push({
+    phase: 'choose', activeLine: 12, pythonLine: 9, message: `The largest reachable sum up to ${half} is ${best}.`, snapshot: { total, half, stone: null, reachable: [...reachable], sums: sums(), best },
+    why: `The loop stops here because every stone has been added, so the reachable sums are final. The largest reachable sum up to ${half} is ${best}, the group sum closest to half.`,
+    compare: { left: { label: 'Best reachable sum', value: best }, right: { label: 'Half of total', value: half }, op: best <= half ? '<=' : '>', verdict: best <= half ? 'At most half, so it is a valid group sum.' : 'Above half, which is not allowed.' },
+  })
   const result = total - 2 * best
-  frames.push({ phase: 'done', activeLine: 13, pythonLine: 10, message: `The two groups differ by ${total} - 2 × ${best} = ${result}, which is the final weight.`, snapshot: { total, half, stone: null, reachable: [...reachable], sums: sums(), best } })
+  frames.push({
+    phase: 'done', activeLine: 13, pythonLine: 10, message: `The two groups differ by ${total} - 2 × ${best} = ${result}, which is the final weight.`, snapshot: { total, half, stone: null, reachable: [...reachable], sums: sums(), best },
+    why: `The two groups have sums ${best} and ${total - best}, so their difference is ${total} - 2 × ${best} = ${result}. That is the smallest final weight this split allows.`,
+    compare: null,
+  })
   return { input, result, frames }
 }
