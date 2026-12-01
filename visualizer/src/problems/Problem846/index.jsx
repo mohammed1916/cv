@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
   ],
 }
 export default function HandOfStraights() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Distinct cards" length={run.keys.length} active={step.card === null ? -1 : run.keys.indexOf(step.card)} valueAt={i => run.keys[i]}
       roleAt={i => (step.k === run.keys[i] ? 'taking' : '')} />
     <IndexedSequence label="Copies remaining" length={run.keys.length} active={step.k === null ? -1 : run.keys.indexOf(step.k)} valueAt={i => step.counts[i]} />
