@@ -22,19 +22,27 @@ export function buildTrace({ visits }) {
   const state = () => [...counts].map(([key, c]) => `${key.split(',').join(' then ')}: ${c} user${c === 1 ? '' : 's'}`)
   const rows = () => [...counts].map(([key, c]) => ({ pattern: key.split(',').join(' -> '), users: c }))
   const timelines = [...byUser].map(([user, sites]) => ({ user, sites }))
-  const frames = [{ phase: 'sort', pythonLine: PL('visits.sort'), activeLine: L('const sorted'), state: [], rows: [], timelines, user: null, message: 'Order every visit by time.' }]
+  const frames = [{ phase: 'sort', pythonLine: PL('visits.sort'), activeLine: L('const sorted'), state: [], rows: [], timelines, user: null, why: 'Each user\'s pattern must be read in visiting order, so every visit is sorted by time first. Ties keep their input order.', compare: null, message: 'Order every visit by time.' }]
   for (const [user, sites] of byUser) {
     const seen = new Set()
     for (let i = 0; i < sites.length; i++) for (let j = i + 1; j < sites.length; j++) for (let k = j + 1; k < sites.length; k++) {
       seen.add([sites[i], sites[j], sites[k]].join(','))
     }
     for (const key of seen) counts.set(key, (counts.get(key) || 0) + 1)
-    frames.push({ phase: 'user', pythonLine: PL('for user, sites'), activeLine: L('counts.set(pattern'), state: state(), rows: rows(), timelines, user, message: `${user} has ${seen.size} distinct pattern${seen.size === 1 ? '' : 's'}.` })
+    frames.push({ phase: 'user', pythonLine: PL('for user, sites'), activeLine: L('counts.set(pattern'), state: state(), rows: rows(), timelines, user,
+      why: `${user} visited ${sites.length} sites in order. Each distinct three-site pattern is counted once for ${user}, even if it appears more than once in ${user}'s history.`,
+      compare: null, message: `${user} has ${seen.size} distinct pattern${seen.size === 1 ? '' : 's'}.` })
   }
+  frames.push({ phase: 'user', pythonLine: PL('for user, sites'), activeLine: L('counts.set(pattern'), state: state(), rows: rows(), timelines, user: null,
+    why: `The loop stops here because every user has been counted. No more patterns are added to the tally, so the totals are final.`,
+    compare: null, message: 'All users are counted.' })
   let best = null
   for (const [key, c] of counts) if (!best || c > best.c || (c === best.c && key < best.key)) best = { key, c }
   if (!best) throw new Error('No user visited three sites, so there is no pattern.')
-  frames.push({ phase: 'done', pythonLine: PL('return list(best)'), activeLine: L('return best.pattern'), state: [...state(), `best: ${best.key}`], rows: rows(), timelines, user: null, message: `${best.key.split(',').join(' then ')} is shared by the most users.` })
+  frames.push({ phase: 'done', pythonLine: PL('return list(best)'), activeLine: L('return best.pattern'), state: [...state(), `best: ${best.key}`], rows: rows(), timelines, user: null,
+    why: `The winning pattern is the one with the most users. ${best.c} user${best.c === 1 ? '' : 's'} share it, and ties go to the alphabetically earlier pattern.`,
+    compare: { left: { label: 'Users sharing it', value: best.c }, right: { label: 'Users in total', value: byUser.size }, op: '<=', verdict: `${best.key.split(',').join(' then ')} is shared by the most users.` },
+    message: `${best.key.split(',').join(' then ')} is shared by the most users.` })
   return { input: { visits }, result: best.key.split(','), frames }
 }
 

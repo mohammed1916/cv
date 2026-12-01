@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/analyze-user-website-visit-pattern/',
   complexity: 'O(u * v^3) for u users with at most v visits each, plus a sort. The visualization caps the input at 30 visits.',
   question: "Find the most common three-site visit pattern in time order, counted across distinct users.",
+  intuition: "We go user by user, list each three-site pattern once per user, and repeat until every user is counted, then pick the pattern shared by the most users.",
   approaches: [
     { name: "Per-user pattern sets and counts", intuition: "For each user, list each distinct three-site pattern in time order once, count across users, and pick the most frequent, with ties broken alphabetically.", time: "O(u * v^3)", space: "O(u * v^3)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function AnalyzeUserWebsiteVisitPattern() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <section aria-label="Visit timelines">
       <p><strong>Each user's sites in time order</strong> (the user being counted is bold)</p>
       <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 6 }}>
