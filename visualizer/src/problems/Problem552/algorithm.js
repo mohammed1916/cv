@@ -48,42 +48,43 @@ const cloneDp = dp => dp.map(row => [...row])
 export function buildTrace(n) {
   const frames = []
   let dp = [[1, 0, 0], [0, 0, 0]]
-  const push = fields => frames.push({ ...fields, n, day: fields.day ?? 0, dp: cloneDp(dp), nxt: fields.nxt ? cloneDp(fields.nxt) : null, changed: fields.changed ?? [] })
+  const push = fields => frames.push({ why: '', compare: null, ...fields, n, day: fields.day ?? 0, dp: cloneDp(dp), nxt: fields.nxt ? cloneDp(fields.nxt) : null, changed: fields.changed ?? [] })
 
-  push({ phase: 'init', activeLine: 3, message: `n = ${n}. dp[0][0] = 1: one way to have an empty record.`, changed: [[0, 0]] })
+  push({ phase: 'init', activeLine: 3, why: `We fill a table one day at a time and repeat the same step until the record has ${n} days. Before any day, the only record is the empty one, so dp[0][0] = 1.`, message: `n = ${n}. dp[0][0] = 1: one way to have an empty record.`, changed: [[0, 0]] })
 
   for (let day = 1; day <= n; day++) {
     const nxt = [[0, 0, 0], [0, 0, 0]]
-    push({ phase: 'day', activeLine: 5, day, nxt, message: `Day ${day} of ${n}: start an all-zero table for the next day.` })
+    push({ phase: 'day', activeLine: 5, day, nxt, why: `Day ${day} starts from zero. Every record of length ${day} is one symbol longer than a record of length ${day - 1}, so the next table is built fresh.`, message: `Day ${day} of ${n}: start an all-zero table for the next day.` })
     for (let a = 0; a < 2; a++) {
       for (let l = 0; l < 3; l++) {
         const ways = dp[a][l]
         if (!ways) continue
-        push({ phase: 'day', activeLine: 6, day, nxt, changed: [[a, l]],
+        push({ phase: 'day', activeLine: 6, day, nxt, changed: [[a, l]], why: `This state (absences ${a}, late run ${l}) holds ${ways} way(s), so each day type is tried from it next.`,
           message: `State a=${a}, late run=${l} holds ${ways} way(s). Extend it by each day type.` })
         nxt[a][0] = (nxt[a][0] + ways) % MOD
-        push({ phase: 'present', activeLine: 7, day, nxt, changed: [[a, 0]],
+        push({ phase: 'present', activeLine: 7, day, nxt, changed: [[a, 0]], why: `Present never breaks a rule. The ${ways} way(s) keep the absence count at ${a} and move the late run to 0.`,
           message: `Present: add ${ways} to nxt[a=${a}][late=0].` })
         if (a < 1) {
           nxt[a + 1][0] = (nxt[a + 1][0] + ways) % MOD
-          push({ phase: 'absent', activeLine: 8, day, nxt, changed: [[a + 1, 0]],
+          push({ phase: 'absent', activeLine: 8, day, nxt, changed: [[a + 1, 0]], why: `Absences are capped at one here (fewer than two in total). This state has ${a}, so one more A is allowed and moves the count to ${a + 1}.`, compare: { left: { label: 'Absences used', value: a }, right: { label: 'Allowed', value: 1 }, op: '<', verdict: 'Under the limit, so A is allowed.' },
             message: `Absent: add ${ways} to nxt[a=${a + 1}][late=0].` })
         }
         if (l < 2) {
           nxt[a][l + 1] = (nxt[a][l + 1] + ways) % MOD
-          push({ phase: 'late', activeLine: 9, day, nxt, changed: [[a, l + 1]],
+          push({ phase: 'late', activeLine: 9, day, nxt, changed: [[a, l + 1]], why: `The late run is ${l}, below the cap of 2, so this L is allowed and extends the run to ${l + 1}.`, compare: { left: { label: 'Trailing lates', value: l }, right: { label: 'Max run', value: 2 }, op: '<', verdict: 'Under the limit, so this L is allowed.' },
             message: `Late: add ${ways} to nxt[a=${a}][late=${l + 1}].` })
         }
       }
     }
     dp = nxt
     push({ phase: 'commit', activeLine: 10, day, changed: nxt.flatMap((row, a) => row.map((_, l) => [a, l])),
+      why: `Day ${day} is complete, so nxt replaces dp. ${day === n ? `This is day ${n}, the last one, so the day loop stops here.` : `The loop moves on to day ${day + 1}.`}`,
       message: `Day ${day} committed. The table now counts records of length ${day}.` })
   }
 
   const total = countRecords(n)
-  push({ phase: 'sum', activeLine: 11, day: n, changed: [], message: 'Add every state of the final table, modulo 1e9+7.' })
-  push({ phase: 'done', activeLine: 11, day: n, changed: [], result: total, message: `Done. ${total} rewardable records of length ${n}.` })
+  push({ phase: 'sum', activeLine: 11, day: n, changed: [], why: `The day loop has finished, so every state of the final table is added. Each one counts records that are valid after ${n} days.`, message: 'Add every state of the final table, modulo 1e9+7.' })
+  push({ phase: 'done', activeLine: 11, day: n, changed: [], result: total, why: `The loop stops here because all ${n} days are processed. The sum of the six states is the count of rewardable records, modulo 1e9+7.`, message: `Done. ${total} rewardable records of length ${n}.` })
   return { input: n, result: total, frames }
 }
 
