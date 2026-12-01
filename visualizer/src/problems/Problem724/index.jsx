@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'nums (JSON object with a nums array)',
   url: 'https://leetcode.com/problems/find-pivot-index/',
   complexity: 'O(n) time and O(1) extra space.',
+  intuition: 'Compute the total once. Walking left to right, the right sum is total minus the left sum minus the current value, so no index needs a second pass.',
   question: "Find the index whose sum to the left equals the sum to the right.",
   approaches: [
     { name: "Prefix sums", intuition: "Keep a running left sum and compare it with the total minus the left sum minus the value.", time: "O(n)", space: "O(1)" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function FindPivotIndex() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums (left of i, i, right of i)" length={run.input.length} active={step.index}
       valueAt={i => run.input[i]}
       roleAt={i => (i === step.index ? 'i' : i < step.index ? 'left' : 'right')} />
