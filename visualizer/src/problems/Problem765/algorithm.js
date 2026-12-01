@@ -56,11 +56,17 @@ export function buildTrace(row) {
   const at = new Array(seats.length)
   seats.forEach((p, i) => { at[p] = i })
   let swaps = 0
-  const frames = [{ phase: 'start', pair: null, seats: [...seats], swapped: [], swaps, activeLine: L('const seats = row'), pythonLine: P('seats = list'), message: 'Seats 0 and 1 form the first pair of seats; couples are the people (0, 1), (2, 3), and so on.' }]
+  const frames = [{ phase: 'start', pair: null, seats: [...seats], swapped: [], swaps, activeLine: L('const seats = row'), pythonLine: P('seats = list'),
+    why: 'Each couple is the pair of people (0, 1), (2, 3), and so on. We walk the seats two at a time and fix each pair that is split.',
+    message: 'Seats 0 and 1 form the first pair of seats; couples are the people (0, 1), (2, 3), and so on.' }]
   for (let i = 0; i < seats.length; i += 2) {
     const partner = seats[i] ^ 1
-    if (seats[i + 1] === partner) {
-      frames.push({ phase: 'together', pair: [i, i + 1], seats: [...seats], swapped: [], swaps, activeLine: L('continue'), pythonLine: P('continue'), message: `Seats ${i} and ${i + 1} already hold couple ${seats[i] >> 1}; nothing to do.` })
+    const mate = seats[i + 1]
+    if (mate === partner) {
+      frames.push({ phase: 'together', pair: [i, i + 1], seats: [...seats], swapped: [], swaps, activeLine: L('continue'), pythonLine: P('continue'),
+        why: `Seat ${i} holds ${seats[i]}, so the partner is ${partner}. Seat ${i + 1} holds ${mate}, which is that partner, so the couple already sits together. The continue skips to the next pair.`,
+        compare: { left: { label: `Seat-mate at ${i + 1}`, value: mate }, right: { label: 'Partner', value: partner }, op: '=', verdict: 'They match, so nothing is swapped.' },
+        message: `Seats ${i} and ${i + 1} already hold couple ${seats[i] >> 1}; nothing to do.` })
       continue
     }
     const j = at[partner]
@@ -69,8 +75,12 @@ export function buildTrace(row) {
     seats[i + 1] = partner; at[partner] = i + 1
     swaps++
     frames.push({ phase: 'swap', pair: [i, i + 1], seats: [...seats], swapped: [i + 1, j], swaps, activeLine: L('seats[i + 1] = partner'), pythonLine: P('seats[i + 1] = partner'),
+      why: `Seat ${i} holds ${seats[i]}, but its partner ${partner} sits in seat ${j}, not beside it. Swapping seat ${i + 1} with seat ${j} seats the partner next to ${seats[i]}. That fixes one couple.`,
+      compare: { left: { label: `Seat-mate at ${i + 1}`, value: mate }, right: { label: 'Partner', value: partner }, op: '≠', verdict: 'They differ, so one swap is needed.' },
       message: `Seat ${i} holds ${seats[i]}, whose partner ${partner} sits in seat ${j}. Swap ${other} and ${partner}: swap ${swaps}.` })
   }
-  frames.push({ phase: 'done', pair: null, seats: [...seats], swapped: [], swaps, result: swaps, activeLine: L('return the number of swaps'), pythonLine: P('return swaps'), message: `${swaps} swap${swaps === 1 ? '' : 's'} make every couple sit together.` })
+  frames.push({ phase: 'done', pair: null, seats: [...seats], swapped: [], swaps, result: swaps, activeLine: L('return the number of swaps'), pythonLine: P('return swaps'),
+    why: 'The loop stops after the last pair of seats, because every couple has been checked. The swap count is final.',
+    message: `${swaps} swap${swaps === 1 ? '' : 's'} make every couple sit together.` })
   return { input: row, result: swaps, frames }
 }

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'Row (JSON array: person sitting in each seat)',
   url: 'https://leetcode.com/problems/couples-holding-hands/',
   complexity: 'O(n) time and O(n) space for the position table.',
+  intuition: "We walk the seats in pairs and swap a seat-mate into place whenever a couple is split, repeating until every pair is checked.",
   question: "Find the fewest swaps of seated people so each couple sits side by side.",
   approaches: [
     { name: "Union find on couple cycles", intuition: "Link the couples that share seats; each cycle of k couples needs k minus one swaps.", time: "O(n α(n))", space: "O(n)" },
@@ -25,7 +26,7 @@ const definition = {
 }
 
 export default function CouplesHoldingHands() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Seats (person in each seat; couple = person >> 1)" length={step.seats.length} active={step.pair ? step.pair[0] : -1}
       valueAt={i => step.seats[i]}
       roleAt={i => (step.swapped.includes(i) ? 'swapped' : step.pair && (i === step.pair[0] || i === step.pair[1]) ? 'pair' : '')} />
