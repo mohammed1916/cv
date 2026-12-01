@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -15,6 +15,7 @@ const definition = {
   inputLabel: 'n and k (JSON)',
   url: 'https://leetcode.com/problems/cracking-the-safe/',
   complexity: 'O(k^n) edges visited, each with O(n) string work. The visualization caps k^n at 500.',
+  intuition: "We take an unused password, follow it to the next node, and repeat until every outgoing password of a node is used.",
   question: "Build the shortest string that contains every password of a given length and alphabet as a substring.",
   approaches: [
     { name: "Hierholzer Eulerian cycle", intuition: "Walk an Eulerian cycle of the de Bruijn graph with Hierholzer DFS to build the shortest string.", time: "O(k^n)", space: "O(k^n)" },
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function CrackingTheSafe() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Answer built so far (reverse order)" length={step.ans.length} active={step.ans.length - 1} valueAt={i => step.ans[i]} />
     <output aria-label="Current edge">Node: "{step.node || '(empty)'}" {step.edge ? `| edge: ${step.edge}` : ''} | depth {step.depth}</output>
     <output aria-label="Coverage">Passwords marked: {step.seen} / {step.total}</output>
