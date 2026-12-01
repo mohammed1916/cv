@@ -16,7 +16,7 @@ export function buildTrace({ ops }) {
   const frames = []
   const state = () => [...paths].map(([p, v]) => `${p} = ${v}`)
   const results = []
-  frames.push({ phase: 'start', pythonLine: PL('paths = {}'), activeLine: L.start, state: [], entries: [], message: 'No paths exist yet.' })
+  frames.push({ phase: 'start', why: 'No operations have run yet. The map of stored paths is empty, and the root is always present.', pythonLine: PL('paths = {}'), activeLine: L.start, state: [], entries: [], message: 'No paths exist yet.' })
   for (const op of ops) {
     if (op[0] === 'create') {
       const [, path, value] = op
@@ -25,19 +25,19 @@ export function buildTrace({ ops }) {
       const exists = paths.has(path)
       if (!parentOk || exists) {
         results.push(false)
-        frames.push({ phase: 'reject', pythonLine: PL('results.append(False)'), activeLine: L.reject, state: state(), entries: [...paths], message: exists ? `${path} already exists.` : `Parent ${parent} is missing.` })
+        frames.push({ phase: 'reject', why: exists ? `${path} is already stored, and a path can only be created once. The create is rejected, so the result is false.` : `The parent ${parent} is not stored yet, so ${path} cannot be created. The create is rejected, so the result is false.`, pythonLine: PL('results.append(False)'), activeLine: L.reject, state: state(), entries: [...paths], message: exists ? `${path} already exists.` : `Parent ${parent} is missing.` })
       } else {
         paths.set(path, value)
         results.push(true)
-        frames.push({ phase: 'create', pythonLine: PL('paths[path] = value'), activeLine: L.create, state: state(), entries: [...paths], message: `Create ${path} with ${value}.` })
+        frames.push({ phase: 'create', why: `${parent === '' ? 'The parent is the root, which always exists' : `The parent ${parent} is stored`}, and ${path} is not stored yet. The create is allowed, so ${path} now stores ${value}.`, pythonLine: PL('paths[path] = value'), activeLine: L.create, state: state(), entries: [...paths], message: `Create ${path} with ${value}.` })
       }
     } else {
       const v = paths.has(op[1]) ? paths.get(op[1]) : -1
       results.push(v)
-      frames.push({ phase: 'get', pythonLine: PL('results.append(paths.get'), activeLine: L.get, state: state(), entries: [...paths], message: `get ${op[1]} returns ${v}.` })
+      frames.push({ phase: 'get', why: `${op[1]} is looked up in the map. ${paths.has(op[1]) ? `It is stored with ${v}, so that value is returned.` : 'It is not stored, so the answer is -1.'}`, pythonLine: PL('results.append(paths.get'), activeLine: L.get, state: state(), entries: [...paths], message: `get ${op[1]} returns ${v}.` })
     }
   }
-  frames.push({ phase: 'done', pythonLine: PL('return results'), activeLine: L.done, state: state(), entries: [...paths], message: 'All operations are finished.' })
+  frames.push({ phase: 'done', why: `The loop stops here because all ${ops.length} operations have been handled. The recorded results are returned in order.`, pythonLine: PL('return results'), activeLine: L.done, state: state(), entries: [...paths], message: 'All operations are finished.' })
   return { input: { ops }, result: results, frames }
 }
 

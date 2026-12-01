@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 // Folder tree built from the stored full paths: each path is one node, and its value sits on that node.
@@ -40,6 +40,7 @@ const definition = {
   url: 'https://leetcode.com/problems/design-file-system/',
   complexity: 'O(L) per operation, where L is the path length. The visualization caps the input at 20 operations.',
   question: "Design a file system that creates paths and sets values only when the parent path already exists.",
+  intuition: "We check the parent and the path for each operation, then store or reject it, and repeat until every operation is handled.",
   approaches: [
     { name: "Path map", intuition: "Store each full path in a map and check that its parent path is present before creating it.", time: "O(L) per operation", space: "O(total path length)" },
   ],
@@ -53,7 +54,7 @@ const definition = {
 }
 
 export default function DesignFileSystem() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <FolderTree entries={step.entries} />
     <output aria-label="Current step">{step.message}</output>
   </>} renderReasoning={() => <>
