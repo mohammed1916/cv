@@ -52,42 +52,55 @@ export function buildTrace(nums) {
   let third = null
   const push = fields => frames.push({ index: null, num: null, reason: null, ...fields, first, second, third })
 
-  push({ phase: 'init', activeLine: 2, message: 'No maximum is tracked yet.' })
+  push({ phase: 'init', activeLine: 2, why: 'We read the values one at a time and repeat until the array ends, keeping the three largest distinct values seen so far. Nothing has been read yet, so all three slots are empty.', message: 'No maximum is tracked yet.' })
 
   nums.forEach((num, index) => {
-    push({ phase: 'scan', index, num, activeLine: 3, message: `Read nums[${index}] = ${num}.` })
+    push({ phase: 'scan', index, num, activeLine: 3, why: `Read nums[${index}] = ${num}. It is checked against the tracked slots before anything moves.`, message: `Read nums[${index}] = ${num}.` })
 
     if (num === first || num === second || num === third) {
       push({ phase: 'skip', index, num, activeLine: 4, reason: 'duplicate',
+        why: `${num} already occupies one of the three slots. Keeping it twice would make a repeated value count as two ranks, so the loop skips it and moves on.`,
         message: `${num} is already one of the tracked maxima, so it is skipped.` })
       return
     }
 
+    const oldFirst = first
+    const oldSecond = second
+    const oldThird = third
     if (first === null || num > first) {
       third = second
       second = first
       first = num
       push({ phase: 'update_first', index, num, activeLine: 6,
+        why: `${num} beats the first slot, so it becomes the first maximum and every older value moves down one rank.`,
+        compare: { left: { label: 'Value', value: num }, right: { label: 'First', value: oldFirst ?? 0 }, op: '>', verdict: 'Larger, so it takes first place.' },
         message: `${num} is a new first maximum. The old values move down one rank.` })
     } else if (second === null || num > second) {
       third = second
       second = num
       push({ phase: 'update_second', index, num, activeLine: 8,
+        why: `${num} is not larger than the first maximum, but it beats the second slot, so it takes second place and the old second drops to third.`,
+        compare: { left: { label: 'Value', value: num }, right: { label: 'Second', value: oldSecond ?? 0 }, op: '>', verdict: 'Larger than the second, so it takes second place.' },
         message: `${num} is a new second maximum. The old second becomes third.` })
     } else if (third === null || num > third) {
       third = num
-      push({ phase: 'update_third', index, num, activeLine: 10, message: `${num} is a new third maximum.` })
+      push({ phase: 'update_third', index, num, activeLine: 10,
+        why: `${num} is below the first two maxima but beats the third slot, so it replaces the third.`,
+        compare: { left: { label: 'Value', value: num }, right: { label: 'Third', value: oldThird ?? 0 }, op: '>', verdict: 'Larger than the third, so it replaces it.' },
+        message: `${num} is a new third maximum.` })
     } else {
       push({ phase: 'skip', index, num, activeLine: 9, reason: 'small',
+        why: `${num} is not larger than the third slot, so the top three cannot change and the loop moves on.`,
+        compare: { left: { label: 'Value', value: num }, right: { label: 'Third', value: third }, op: '<=', verdict: 'Not larger, so nothing changes.' },
         message: `${num} is not larger than the third maximum, so nothing changes.` })
     }
   })
 
   if (third === null) {
-    push({ phase: 'done', activeLine: 11, message: `Fewer than three distinct values. Return the maximum ${first}.` })
+    push({ phase: 'done', activeLine: 11, why: `The loop stops after the last value. The third slot is still empty, so fewer than three distinct values were seen and the answer falls back to the largest, ${first}.`, message: `Fewer than three distinct values. Return the maximum ${first}.` })
     return { input: nums, result: first, frames }
   }
-  push({ phase: 'done', activeLine: 12, message: `Return the third distinct maximum, ${third}.` })
+  push({ phase: 'done', activeLine: 12, why: `The loop stops after the last value because no values remain. The third slot holds ${third}, which is the third distinct maximum.`, message: `Return the third distinct maximum, ${third}.` })
   return { input: nums, result: third, frames }
 }
 
