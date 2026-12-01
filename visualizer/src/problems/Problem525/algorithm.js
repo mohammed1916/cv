@@ -40,30 +40,39 @@ export function buildTrace(nums) {
     i: -1, value: null, count, best, window, walk: [...walk], seen: [...seen.entries()], ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: 'Start: balance 0 is recorded at index -1.' })
+  push({ phase: 'init', activeLine: 2, message: 'Start: balance 0 is recorded at index -1.',
+    why: 'We do this step and repeat it for every value until the array runs out, keeping the earliest index for each balance. Balance 0 at index -1 stands for the empty prefix, so a window starting at index 0 can be measured.' })
 
   for (let i = 0; i < nums.length; i++) {
     const value = nums[i]
-    push({ phase: 'scan', i, value, activeLine: 4, message: `Read nums[${i}] = ${value}.` })
+    push({ phase: 'scan', i, value, activeLine: 4, message: `Read nums[${i}] = ${value}.`,
+      why: `Read nums[${i}] = ${value}. Each value moves the balance one step, so the balance after index ${i} summarises nums[0..${i}].` })
 
     count += value === 1 ? 1 : -1
     walk.push(count)
-    push({ phase: 'update', i, value, activeLine: 5, message: `Balance becomes ${count} (${value === 1 ? '+1 for a 1' : '-1 for a 0'}).` })
+    push({ phase: 'update', i, value, activeLine: 5, message: `Balance becomes ${count} (${value === 1 ? '+1 for a 1' : '-1 for a 0'}).`,
+      why: `${value === 1 ? 'A 1 adds +1' : 'A 0 adds -1'}, so the balance is now ${count}. Equal 0s and 1s between two indices means the balance returns to the same value.` })
 
     if (seen.has(count)) {
       const first = seen.get(count)
       const length = i - first
+      const previousBest = best
       best = Math.max(best, length)
       window = [first + 1, i]
-      push({ phase: 'hit', i, value, activeLine: 7, message: `Balance ${count} was first seen at index ${first}, so nums[${first + 1}..${i}] has length ${length}.` })
+      push({ phase: 'hit', i, value, activeLine: 7, message: `Balance ${count} was first seen at index ${first}, so nums[${first + 1}..${i}] has length ${length}.`,
+        why: `Balance ${count} was first seen at index ${first}, so nums[${first + 1}..${i}] holds equal 0s and 1s and has length ${length}. Compare it with the best window so far.`,
+        compare: { left: { label: 'Window length', value: length }, right: { label: 'Best so far', value: previousBest }, op: length > previousBest ? '>' : '<=',
+          verdict: length > previousBest ? 'Longer, so it becomes the new best.' : 'Not longer, so the best stays.' } })
       window = null
     } else {
       seen.set(count, i)
-      push({ phase: 'store', i, value, activeLine: 8, message: `First time balance ${count} appears: store index ${i}.` })
+      push({ phase: 'store', i, value, activeLine: 8, message: `First time balance ${count} appears: store index ${i}.`,
+        why: `Balance ${count} has not appeared before, so index ${i} is stored. The earliest index gives the longest window for any later repeat.` })
     }
   }
 
-  push({ phase: 'done', i: nums.length, value: null, activeLine: 9, message: `Done. Longest balanced window: ${best}.` })
+  push({ phase: 'done', i: nums.length, value: null, activeLine: 9, message: `Done. Longest balanced window: ${best}.`,
+    why: `The loop stops here because every value has been read. The longest balanced window found is ${best}.` })
   return { input: nums, result: best, frames }
 }
 
