@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/goat-latin/',
   complexity: 'O(n^2) time and space in the worst case, because the i-th word receives i trailing a letters.',
   question: "Convert a sentence to Goat Latin: vowel-initial words get ma appended, consonant-initial words move their first letter to the end, and each word gets a run of a letters by position.",
+  intuition: "We rewrite each word by its first letter, add the a-suffix for its position, and repeat for every word until the sentence is done.",
   approaches: [
     { name: "Single pass rewrite", intuition: "Rewrite each word according to its first letter and add the a-suffix for its index.", time: "O(total length)", space: "O(total length)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
   ],
 }
 export default function GoatLatin() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Words" length={run.words.length} active={step.index} valueAt={i => run.words[i]} />
     <IndexedSequence label="Transformed words" length={step.out.length} active={-1} valueAt={i => step.out[i]} />
     <output aria-label="Current word">{step.word ? `${step.word} becomes ${step.current}` : 'No word in progress'}</output>
