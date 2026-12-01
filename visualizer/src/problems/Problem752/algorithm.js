@@ -45,9 +45,9 @@ export function parseInput(text) {
 
 export function buildTrace({ deadends, target }) {
   const dead = new Set(deadends)
-  const frames = [{ phase: 'start', activeLine: L('dead ='), pythonLine: 4, node: '0000', steps: 0, queueSize: 0, seen: 0, fresh: [], blocked: [], path: [], message: `Each state is a 4-digit string; one move turns one wheel up or down (wrapping 9<->0). ${dead.size} dead end${dead.size === 1 ? '' : 's'} are forbidden.` }]
+  const frames = [{ phase: 'start', activeLine: L('dead ='), pythonLine: 4, node: '0000', steps: 0, queueSize: 0, seen: 0, fresh: [], blocked: [], path: [], why: `We do this step and repeat it until the target is dequeued or the queue is empty. Each step tries the eight single-wheel turns of the current state, so the first time we reach the target it took the fewest moves. We start at 0000 with 0 moves.`, message: `Each state is a 4-digit string; one move turns one wheel up or down (wrapping 9<->0). ${dead.size} dead end${dead.size === 1 ? '' : 's'} are forbidden.` }]
   if (dead.has('0000')) {
-    frames.push({ phase: 'done', activeLine: L('"0000" is dead'), pythonLine: 6, node: '0000', steps: -1, queueSize: 0, seen: 0, fresh: [], blocked: [], path: [], message: 'The start state 0000 is a dead end: the lock is stuck immediately, answer -1.' })
+    frames.push({ phase: 'done', activeLine: L('"0000" is dead'), pythonLine: 6, node: '0000', steps: -1, queueSize: 0, seen: 0, fresh: [], blocked: [], path: [], why: 'The loop never starts here: 0000 is a dead end, so the lock cannot be turned off its start. The check stops the search at once with the answer -1.', message: 'The start state 0000 is a dead end: the lock is stuck immediately, answer -1.' })
     return { input: { deadends, target }, result: -1, frames }
   }
   const parent = new Map([['0000', null]])
@@ -57,9 +57,12 @@ export function buildTrace({ deadends, target }) {
   while (head < queue.length) {
     const node = queue[head++]
     const steps = dist.get(node)
-    frames.push({ phase: 'pop', activeLine: L('take the oldest'), pythonLine: 10, node, steps, queueSize: queue.length - head, seen: parent.size, fresh: [], blocked: [], path: [], message: `Dequeue ${node} (${steps} move${steps === 1 ? '' : 's'}). BFS pops states in order of distance, so the first time the target is popped is the shortest.` })
+    frames.push({ phase: 'pop', activeLine: L('take the oldest'), pythonLine: 10, node, steps, queueSize: queue.length - head, seen: parent.size, fresh: [], blocked: [], path: [],
+      compare: { left: { label: 'Popped state', value: node }, right: { label: 'Target', value: target }, op: node === target ? '==' : '!=', verdict: node === target ? 'Match: the search stops here.' : 'No match, so we expand this state.' },
+      why: `Take ${node} from the front. It was queued after ${steps} move${steps === 1 ? '' : 's'}. BFS dequeues in order of distance, so ${steps} is the fewest moves to reach it, and ${queue.length - head} state${queue.length - head === 1 ? '' : 's'} wait behind it.`,
+      message: `Dequeue ${node} (${steps} move${steps === 1 ? '' : 's'}). BFS pops states in order of distance, so the first time the target is popped is the shortest.` })
     if (node === target) {
-      frames.push({ phase: 'done', activeLine: L('return steps'), pythonLine: 12, node, steps, queueSize: queue.length - head, seen: parent.size, fresh: [], blocked: [], path: pathTo(node), message: `Reached ${target} after ${steps} moves.` })
+      frames.push({ phase: 'done', activeLine: L('return steps'), pythonLine: 12, node, steps, queueSize: queue.length - head, seen: parent.size, fresh: [], blocked: [], path: pathTo(node), why: `The loop stops here because ${node} is the target. The first time BFS pops it, it has used the fewest moves, so ${steps} is the answer. The path shows the turns that led here.`, message: `Reached ${target} after ${steps} moves.` })
       return { input: { deadends, target }, result: steps, frames }
     }
     const fresh = [], blocked = []
@@ -68,8 +71,10 @@ export function buildTrace({ deadends, target }) {
       if (dead.has(nxt)) blocked.push(nxt)
       else if (!parent.has(nxt)) { parent.set(nxt, node); dist.set(nxt, steps + 1); queue.push(nxt); fresh.push(nxt) }
     }
-    frames.push({ phase: 'expand', activeLine: L('mark nxt as seen'), pythonLine: 17, node, steps, queueSize: queue.length - head, seen: parent.size, fresh, blocked, path: [], message: `Eight neighbours of ${node}: ${fresh.length} new (queued), ${blocked.length} dead end${blocked.length === 1 ? '' : 's'} (skipped), the rest already seen.` })
+    frames.push({ phase: 'expand', activeLine: L('mark nxt as seen'), pythonLine: 17, node, steps, queueSize: queue.length - head, seen: parent.size, fresh, blocked, path: [],
+      why: `From ${node} we try 8 single-wheel turns. ${fresh.length} new state${fresh.length === 1 ? ' is' : 's are'} queued with ${steps + 1} moves. ${blocked.length} dead end${blocked.length === 1 ? ' is' : 's are'} skipped, and any state already seen is skipped too.`,
+      message: `Eight neighbours of ${node}: ${fresh.length} new (queued), ${blocked.length} dead end${blocked.length === 1 ? '' : 's'} (skipped), the rest already seen.` })
   }
-  frames.push({ phase: 'done', activeLine: L('ran out'), pythonLine: 19, node: '', steps: -1, queueSize: 0, seen: parent.size, fresh: [], blocked: [], path: [], message: `The queue is empty after reaching ${parent.size} states: the target is walled off by dead ends. Answer -1.` })
+  frames.push({ phase: 'done', activeLine: L('ran out'), pythonLine: 19, node: '', steps: -1, queueSize: 0, seen: parent.size, fresh: [], blocked: [], path: [], why: `The loop stops here because the queue is empty. Every reachable state was seen (${parent.size}) and the target never came up, so dead ends wall it off. The answer is -1.`, message: `The queue is empty after reaching ${parent.size} states: the target is walled off by dead ends. Answer -1.` })
   return { input: { deadends, target }, result: -1, frames }
 }
