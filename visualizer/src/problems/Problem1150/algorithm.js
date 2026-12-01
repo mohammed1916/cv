@@ -84,6 +84,7 @@ export function buildTrace({ nums, target }) {
 
   frames.push({
     phase: 'lower', activeLine: at('let lo = 0'), pythonLine: pyAt('lo, hi = 0'),
+    why: `We repeat one binary search for each edge of the target block. A majority needs more than ${n / 2} copies, so we first find where the copies start, then where they end, and only then count them.`,
     message: `Length ${n}, target ${target}. A majority needs more than ${n / 2} copies, so first find where the copies start, then where they end.`,
     snapshot: snap(),
   })
@@ -96,6 +97,11 @@ export function buildTrace({ nums, target }) {
       const goRight = nums[mid] < target || (afterEqual && nums[mid] === target)
       frames.push({
         phase, activeLine: at(goRight ? 'lo = mid + 1' : 'hi = mid'), pythonLine: pyAt(goRight ? 'lo = mid + 1' : 'hi = mid'),
+        why: goRight
+          ? `The middle value ${nums[mid]} is ${nums[mid] < target ? 'below' : 'equal to'} the target, so the ${boundary} boundary must lie after position ${mid}. The search keeps the right half, from ${mid + 1} up to ${hi}.`
+          : `The middle value ${nums[mid]} is above the target, or it equals the target and this is the ${boundary} search, so the ${boundary} boundary is at ${mid} or earlier. The search keeps the left half, from ${lo} up to ${mid}.`,
+        compare: { left: { label: 'Value at mid', value: nums[mid] }, right: { label: 'Target', value: target }, op: nums[mid] < target ? '<' : nums[mid] === target ? '=' : '>',
+          verdict: goRight && nums[mid] < target ? 'Smaller, so go right.' : goRight ? 'Equal, and this search looks for the end, so go right.' : 'Not smaller, so go left.' },
         message: goRight
           ? `Position ${mid} holds ${nums[mid]}, which is not past the ${boundary} boundary yet. Search the right half.`
           : `Position ${mid} holds ${nums[mid]}, so the ${boundary} boundary is at ${mid} or earlier. Search the left half.`,
@@ -106,6 +112,7 @@ export function buildTrace({ nums, target }) {
     }
     frames.push({
       phase, activeLine: at('return lo'), pythonLine: pyAt('return lo'),
+      why: `The loop stops here because the range has closed: lo and hi both equal ${lo}. Every position before ${lo} is below the ${afterEqual ? 'or equal to the ' : ''}target, so the ${boundary} boundary is ${lo}.`,
       message: `The ${boundary} boundary is at index ${lo}.`,
       snapshot: snap({ lo, hi: lo, mid: null, boundary }),
     })
@@ -117,6 +124,8 @@ export function buildTrace({ nums, target }) {
   const count = upper - lower
   frames.push({
     phase: 'count', activeLine: at('const count = upper'), pythonLine: pyAt('count = upper - lower'),
+    why: `The copies of ${target} fill the positions from ${lower} up to, but not including, ${upper}. Subtracting gives the number of copies, ${count}, without counting them one by one.`,
+    compare: { left: { label: 'Copies', value: count }, right: { label: 'Half the length', value: n / 2 }, op: count > n / 2 ? '>' : '<=', verdict: count > n / 2 ? 'More than half, so a majority is possible.' : 'Not more than half, so it cannot be a majority.' },
     message: `${upper} - ${lower} = ${count} copies of ${target}.`,
     snapshot: snap({ lo: lower, hi: upper, mid: null, boundary: 'count' }),
   })
@@ -124,6 +133,8 @@ export function buildTrace({ nums, target }) {
   const result = 2 * count > n
   frames.push({
     phase: 'done', activeLine: at('return 2 * count'), pythonLine: pyAt('return 2 * count'),
+    why: `The loop stops here because both boundaries are known, so there is nothing left to search. The test 2 x count > length decides the answer: ${2 * count} against ${n}.`,
+    compare: { left: { label: 'Twice count', value: 2 * count }, right: { label: 'Length', value: n }, op: result ? '>' : '<=', verdict: result ? `${target} is a majority element.` : `${target} is not a majority element.` },
     message: `Twice ${count} is ${2 * count}, which ${result ? 'is more than' : 'is not more than'} ${n}. So ${target} ${result ? 'is' : 'is not'} a majority element.`,
     snapshot: snap({ lo: lower, hi: upper, mid: null, boundary: 'count', result }),
   })

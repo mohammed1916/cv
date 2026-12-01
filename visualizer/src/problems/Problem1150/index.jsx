@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
 const definition = {
   question: "Decide whether a target is a majority element in a sorted array, appearing more than half the time.",
+  intuition: "In a sorted array the copies of a value sit in one block. Two binary searches find the block's edges, and its width decides the answer.",
   approaches: [
     { name: "Binary search for boundaries", intuition: "Find the first and last positions of the target by binary search and compare their gap with half the length.", time: "O(log n)", space: "O(1)" },
   ],
@@ -14,7 +15,7 @@ const definition = {
 }
 
 export default function MajorityElementVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const pointers = {}
     if (s.lo < s.nums.length) pointers.l = s.lo
