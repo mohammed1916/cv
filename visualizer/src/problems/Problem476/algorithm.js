@@ -23,21 +23,21 @@ export function buildTrace(num) {
   let bit = 1
   const push = fields => frames.push({ num, binary, mask, bit, complement: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `Start with mask 0 and bit 1 for num=${num} (binary ${binary}).` })
+  push({ phase: 'init', activeLine: 2, why: 'We need the highest bit position that num uses. Start with an empty mask and bit 1, the lowest position, then build ones upward from the right.', compare: null, message: `Start with mask 0 and bit 1 for num=${num} (binary ${binary}).` })
   for (;;) {
     const inside = bit <= num
-    push({ phase: 'check', activeLine: 4, message: inside
+    push({ phase: 'check', activeLine: 4, why: inside ? `The loop keeps going while bit ${bit} is at most ${num}, because that position still lies inside the binary length of num.` : `The loop stops here because bit ${bit} is above ${num}. Every significant position is already in the mask, so no more bits are added.`, compare: { left: { label: 'Bit', value: bit }, right: { label: 'num', value: num }, op: inside ? '<=' : '>', verdict: inside ? 'Inside the significant bits, so mark it.' : 'Past the top bit, so the loop breaks.' }, message: inside
       ? `${bit} <= ${num}, so bit ${bit} lies within the significant bits.`
       : `${bit} > ${num}: every significant bit is covered.` })
     if (!inside) break
     mask = mask | bit
-    push({ phase: 'mark', activeLine: 5, message: `mask |= ${bit}, so mask is now ${mask.toString(2)}.` })
+    push({ phase: 'mark', activeLine: 5, why: `Bit ${bit} is a significant position of num, so OR-ing it in sets that position of the mask to 1.`, compare: null, message: `mask |= ${bit}, so mask is now ${mask.toString(2)}.` })
     bit = bit * 2
-    push({ phase: 'shift', activeLine: 6, message: `bit doubles to ${bit}.` })
+    push({ phase: 'shift', activeLine: 6, why: `Doubling moves the bit one place to the left, to ${bit}, so the next test looks at the next position.`, compare: null, message: `bit doubles to ${bit}.` })
   }
 
   const complement = mask ^ num
-  push({ phase: 'answer', activeLine: 7, complement, message: `${mask.toString(2)} XOR ${binary} = ${complement.toString(2)}, so the complement is ${complement}.` })
+  push({ phase: 'answer', activeLine: 7, complement, why: `The mask is now all ones over the significant bits. XOR with num flips each of those bits and leaves the leading zeros alone.`, compare: { left: { label: 'Mask', value: mask }, right: { label: 'num', value: num }, op: '≠', verdict: 'XOR flips each significant bit, giving the complement.' }, message: `${mask.toString(2)} XOR ${binary} = ${complement.toString(2)}, so the complement is ${complement}.` })
   return { input: num, result: complement, frames }
 }
 
