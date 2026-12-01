@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import authoredExamples from '../../config/examples/collection--1011.js'
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/',
   complexity: 'O(n log(sum of weights)) time and O(1) auxiliary space: each probe packs the list once.',
   question: "Find the smallest ship capacity that ships all packages in their given order within a set number of days.",
+  intuition: "We test the middle capacity by packing days greedily, keep the half that can still work, and repeat until the bounds meet.",
   approaches: [
     { name: "Binary search on capacity", intuition: "Feasibility is monotone in capacity; test a candidate by packing greedily day by day and narrow the search range.", time: "O(n log(sum of weights))", space: "O(1)" },
   ],
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function ShipWithinDays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.state
     const max = Math.max(1, ...s.loads, s.mid ?? 1)
     const total = run.input.weights.reduce((a, b) => a + b, 0)
