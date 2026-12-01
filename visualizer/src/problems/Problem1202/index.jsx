@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, inputLabel, complexity, examples } from './algorithm'
@@ -6,6 +6,7 @@ import { buildTrace, parseInput, code, python, pythonLineMap, phases, inputLabel
 const definition = {
   number: meta.number, phases, parse: parseInput, build: buildTrace, code, python, pythonLineMap, inputLabel,
   question: "Given pairs of swappable positions in a string, return the smallest string reachable by those swaps.",
+  intuition: "We join the two components of each swap pair and repeat until every pair has been read, then sort the letters inside each component.",
   approaches: [
     { name: "Union-find and sorted groups", intuition: "Join swappable positions with union-find, then place each group's sorted letters into its positions.", time: "O(n log n)", space: "O(n)" },
   ],
@@ -13,7 +14,7 @@ const definition = {
 }
 
 export default function SmallestStringWithSwapsVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { letters, result, group, pair } = step.snapshot
     const pairs = run.input.pairs
     const n = letters.length

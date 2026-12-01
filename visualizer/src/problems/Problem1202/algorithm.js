@@ -96,7 +96,13 @@ export function buildTrace({ s, pairs }) {
   const out = [...s]
   const frames = []
   const snap = (extra = {}) => ({ letters: [...s], parent: [...parent], result: out.join(''), ...extra })
-  frames.push({ phase: 'start', activeLine: 2, message: `Each of the ${n} positions starts as its own component.`, snapshot: snap() })
+  frames.push({
+    phase: 'start', activeLine: 2,
+    why: `We join the two components of each swap pair and repeat until every pair has been read, then sort the letters inside each component. Here each of the ${n} positions is alone, so no letter can move yet.`,
+    compare: null,
+    message: `Each of the ${n} positions starts as its own component.`,
+    snapshot: snap(),
+  })
   pairs.forEach(([i, j], pair) => {
     const ri = find(i)
     const rj = find(j)
@@ -104,6 +110,10 @@ export function buildTrace({ s, pairs }) {
     if (merged) parent[Math.max(ri, rj)] = Math.min(ri, rj)
     frames.push({
       phase: 'inspect', activeLine: 10,
+      why: merged
+        ? `Pair ${i} and ${j} lets letters move between those two positions. Their roots are ${ri} and ${rj}, which differ, so the two components join into one.`
+        : `Pair ${i} and ${j} lets letters move between those two positions. Their roots are both ${ri}, so they already share a component and nothing changes.`,
+      compare: { left: { label: `Root of ${i}`, value: ri }, right: { label: `Root of ${j}`, value: rj }, op: merged ? '≠' : '=', verdict: merged ? 'Different components, so they join.' : 'Same component already, so nothing changes.' },
       message: merged ? `Pair ${i} and ${j} joins components ${Math.min(ri, rj)} and ${Math.max(ri, rj)}.` : `Pair ${i} and ${j} is already connected, so nothing changes.`,
       snapshot: snap({ pair, merged }),
     })
@@ -119,11 +129,19 @@ export function buildTrace({ s, pairs }) {
     members.forEach((position, k) => { out[position] = letters[k] })
     frames.push({
       phase: 'update', activeLine: 21,
+      why: `The pair loop has stopped because every pair has been read, so each component is final. This component's positions ${members.join(', ')} take its letters ${letters.join('')} in increasing order, and the smallest letter goes to the earliest position.`,
+      compare: null,
       message: `Positions ${members.join(', ')} receive ${letters.join('')} in increasing order.`,
       snapshot: snap({ group: [...members] }),
     })
   }
   const result = out.join('')
-  frames.push({ phase: 'done', activeLine: 23, message: `Return ${result}.`, snapshot: snap() })
+  frames.push({
+    phase: 'done', activeLine: 23,
+    why: `The loop stops here because every component has been sorted and written back. Each position now holds the smallest letter its component allows, so the answer is ${result}.`,
+    compare: null,
+    message: `Return ${result}.`,
+    snapshot: snap(),
+  })
   return { input: { s, pairs }, result, frames }
 }
