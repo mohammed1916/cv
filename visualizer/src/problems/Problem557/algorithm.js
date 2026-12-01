@@ -27,26 +27,32 @@ export function buildTrace(s) {
   const frames = []
   const words = s.split(' ')
   const reversedWords = []
-  const snap = fields => frames.push({ ...fields, words: [...words], reversedWords: [...reversedWords] })
+  const snap = fields => frames.push({ why: null, compare: null, ...fields, words: [...words], reversedWords: [...reversedWords] })
 
   snap({ phase: 'split', activeLine: 2, index: -1, word: null, reversed: null, joined: null,
+    why: `The string has ${words.length} word(s) separated by ${words.length - 1} space(s). Splitting at every space gives one list item per word, and the loop below will visit them in order.`,
     message: `Split the string into ${words.length} piece(s) at each space.` })
 
   words.forEach((word, index) => {
     snap({ phase: 'iterate', activeLine: 4, index, word, reversed: null, joined: null,
+      why: `The loop takes word ${index + 1} of ${words.length}, "${word}". Each word is handled on its own, so the spaces between words stay where they are.`,
       message: `Word ${index + 1} of ${words.length}: "${word}".` })
     const reversed = word.split('').reverse().join('')
     snap({ phase: 'reverse', activeLine: 5, index, word, reversed, joined: null,
+      why: `Reversing "${word}" puts its last character first. The result "${reversed}" is the word with its letters in the opposite order, and its length is still ${word.length}.`,
       message: `Reverse "${word}" to "${reversed}".` })
     reversedWords.push(reversed)
     snap({ phase: 'append', activeLine: 6, index, word, reversed, joined: null,
+      why: `"${reversed}" is stored at position ${index} of the output list, so the final word order matches the input word order.`,
       message: `Append "${reversed}" to the output list.` })
   })
 
   const result = reversedWords.join(' ')
   snap({ phase: 'join', activeLine: 7, index: words.length, word: null, reversed: null, joined: result,
+    why: `All ${words.length} words are reversed and stored. Joining them with single spaces restores the original separators, so the loop has ended and no word is left.`,
     message: `Join the ${reversedWords.length} reversed piece(s) with the original spaces.` })
   snap({ phase: 'done', activeLine: 7, index: words.length, word: null, reversed: null, joined: result,
+    why: `The loop has finished and the joined string is the answer, "${result}". Nothing else needs to change.`,
     result, message: `Done: "${result}".` })
   return { input: s, result, frames }
 }
