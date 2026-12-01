@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/24-game/',
   complexity: 'O(1) time for four cards: at most a few hundred combinations are explored.',
   question: "Decide whether four numbers can reach 24 by combining pairs with the four arithmetic operations.",
+  intuition: 'We combine a pair of numbers and repeat until one number is left, then check whether it is 24.',
   approaches: [
     { name: "Recursive pair combination", intuition: "Repeatedly combine two numbers with each operation until one value remains, and check for 24.", time: "O(1)", space: "O(1)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function TwentyFourGame() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label={`Numbers left (depth ${step.depth})`} columns={['slot', 'value']}
       rows={step.pool.map((value, index) => ({ slot: index + 1, value: Number(value.toFixed(3)) }))} />
     <output aria-label="Current combination">{step.combine ?? (step.phase === 'done' ? (step.result ? 'Reached 24' : 'Not reachable') : 'Choose a pair')}</output>
