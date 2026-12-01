@@ -69,13 +69,13 @@ export function buildTrace(input) {
   const { Project, Employee } = input
   const experience = new Map(Employee.map(row => [row.employee_id, row.experience_years]))
   const frames = []
-  frames.push(frame('load', 'FROM Project p', 'def ', 'Read the project assignments.', ['project_id', 'employee_id'], Project))
+  frames.push(frame('load', 'FROM Project p', 'def ', 'Read the project assignments.', ['project_id', 'employee_id'], Project, { why: 'We start by reading the Project table, one row per employee on a project. Nothing is joined or averaged yet, so every row is still a raw assignment.' }))
 
   const joined = []
   for (const row of Project) {
     if (!experience.has(row.employee_id)) continue
     joined.push({ project_id: row.project_id, employee_id: row.employee_id, experience_years: experience.get(row.employee_id) })
-    frames.push(frame('join', 'JOIN Employee e', 'joined =', `Attach experience ${experience.get(row.employee_id)} to employee ${row.employee_id}.`, ['project_id', 'employee_id', 'experience_years'], joined))
+    frames.push(frame('join', 'JOIN Employee e', 'joined =', `Attach experience ${experience.get(row.employee_id)} to employee ${row.employee_id}.`, ['project_id', 'employee_id', 'experience_years'], joined, { why: `We repeat this step for each assignment. Employee ${row.employee_id} has ${experience.get(row.employee_id)} years of experience, so project ${row.project_id} gets that value on its joined row.` }))
   }
 
   const groups = new Map()
@@ -92,8 +92,8 @@ export function buildTrace(input) {
     const average = (Math.round((sum / count) * 100) / 100).toFixed(2)
     summary.push({ project_id: project, average_years: average })
     result.push({ project_id: project, average_years: average })
-    frames.push(frame('group', 'GROUP BY p.project_id', 'avg =', `Project ${project} averages ${average} years over ${count} employees.`, ['project_id', 'average_years'], summary))
+    frames.push(frame('group', 'GROUP BY p.project_id', 'avg =', `Project ${project} averages ${average} years over ${count} employees.`, ['project_id', 'average_years'], summary, { why: `We repeat this step for each project. Project ${project} has ${count} joined rows whose experience adds up to ${sum}, so its average is ${sum} divided by ${count}, rounded to ${average}.` }))
   }
-  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} project rows.`, ['project_id', 'average_years'], result))
+  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} project rows.`, ['project_id', 'average_years'], result, { why: `The loop stops here because every project in the joined rows has been averaged. The output lists ${result.length} rows in project order.` }))
   return { input, result, frames }
 }
