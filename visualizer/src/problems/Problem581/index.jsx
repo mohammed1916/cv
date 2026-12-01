@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/shortest-unsorted.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '581',
+  intuition: 'We do this step for each index in two passes and repeat until the boundaries are known, then return the span length.',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Integer array (JSON, 1 to 10000 items)',
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function ShortestUnsortedVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ShortestUnsortedScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ShortestUnsortedScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ShortestUnsortedVisualizer, storyGuide);
