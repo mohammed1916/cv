@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import authoredExamples from '../../config/examples/collection--1010.js'
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/pairs-of-songs-with-total-durations-divisible-by-60/',
   complexity: 'O(n) time and O(1) auxiliary space, because there are always exactly sixty buckets.',
   question: "Count pairs of song durations whose total is a multiple of 60.",
+  intuition: "We read each song once, count its partners in sixty remainder buckets, and repeat until the last song is read.",
   approaches: [
     { name: "Remainder buckets", intuition: "Bucket durations by remainder mod 60; a remainder r pairs with 60 minus r, and remainders 0 and 30 pair with themselves.", time: "O(n)", space: "O(1)" },
   ],
@@ -22,7 +23,7 @@ const definition = {
 }
 
 export default function PairsDivisibleBy60() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.state
     return <>
       <IndexedSequence label="Songs (time)" length={run.input.time.length} valueAt={k => run.input.time[k]} active={s.index} roleAt={k => (k < s.index ? 'paired' : '')} />
