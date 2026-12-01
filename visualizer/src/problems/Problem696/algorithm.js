@@ -18,13 +18,13 @@ export function buildTrace(s) {
     i = j
   }
   let total = 0
-  const frames = [{ phase: 'start', runs: [...runs], index: null, total, activeLine: L('const runs = []'), pythonLine: P('groups = []'), message: `Split ${s} into runs of equal characters.` }]
+  const frames = [{ phase: 'start', runs: [...runs], index: null, total, activeLine: L('const runs = []'), pythonLine: P('groups = []'), why: `Split the string into runs of equal characters. The runs are ${runs.join(', ')}: only these block lengths matter for counting.`, message: `Split ${s} into runs of equal characters.` }]
   for (let k = 1; k < runs.length; k++) {
     const add = Math.min(runs[k - 1], runs[k])
     total += add
-    frames.push({ phase: 'pair', runs: [...runs], index: k, add, total, activeLine: L('total += Math.min'), pythonLine: P('total += min('), message: `Runs ${runChars[k - 1]}×${runs[k - 1]} and ${runChars[k]}×${runs[k]} give min = ${add} substrings.` })
+    frames.push({ phase: 'pair', runs: [...runs], index: k, add, total, activeLine: L('total += Math.min'), pythonLine: P('total += min('), why: `Runs ${runChars[k - 1]}×${runs[k - 1]} and ${runChars[k]}×${runs[k]} sit side by side. The shorter one, ${add}, limits how many matched substrings cross their boundary, so ${add} is added to the total.`, compare: { left: { label: 'Run before', value: runs[k - 1] }, right: { label: 'Run after', value: runs[k] }, op: runs[k - 1] <= runs[k] ? '<=' : '>', verdict: `The shorter run gives ${add}.` }, message: `Runs ${runChars[k - 1]}×${runs[k - 1]} and ${runChars[k]}×${runs[k]} give min = ${add} substrings.` })
   }
-  frames.push({ phase: 'done', runs: [...runs], index: null, total, result: total, activeLine: L('return total'), pythonLine: P('return total'), message: `Total valid substrings: ${total}.` })
+  frames.push({ phase: 'done', runs: [...runs], index: null, total, result: total, activeLine: L('return total'), pythonLine: P('return total'), why: `The loop stops here because every neighbouring pair of runs has been counted. The total ${total} is the answer.`, message: `Total valid substrings: ${total}.` })
   return { input: s, result: total, runChars, frames }
 }
 

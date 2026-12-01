@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -11,6 +11,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Binary string (JSON string of 0 and 1)',
   url: 'https://leetcode.com/problems/count-binary-substrings/',
   complexity: 'O(n) time and O(number of runs) space.',
+  intuition: "We do this step and repeat it until every neighbouring pair of runs has been counted.",
   question: "Count substrings made of one block of zeros followed by one block of ones, or the reverse, with equal lengths.",
   approaches: [
     { name: "Adjacent run lengths", intuition: "Group the string into runs and count the overlap between each pair of neighbouring runs.", time: "O(n)", space: "O(n)" },
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function CountBinarySubstrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Run lengths (character in brackets)" length={step.runs.length} active={step.index ?? -1}
       valueAt={i => `${step.runs[i]}`}
       roleAt={i => (step.index !== null && i === step.index ? 'cur' : step.index !== null && i === step.index - 1 ? 'prev' : run.runChars[i])} />
