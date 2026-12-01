@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -10,6 +10,7 @@ const definition = {
     { id: 'done', label: 'Complete', description: 'Report the receptor.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
+  intuition: 'We do this step and repeat it, reducing the fraction, until the remainder is zero. Then the parity of the reduced numbers picks the receptor.',
   inputLabel: 'Array [p, q] (JSON, 1 <= q <= p <= 1000)',
   url: 'https://leetcode.com/problems/mirror-reflection/',
   complexity: 'O(log p) for the gcd, O(1) for the parity test.',
@@ -50,7 +51,7 @@ function Unfolded({ m, n }) {
 }
 
 export default function MirrorReflection() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { p, q } = run.input
     const m = step.m, n = step.n
     return <>
