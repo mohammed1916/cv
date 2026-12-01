@@ -39,25 +39,25 @@ export function buildTrace(nums) {
   const result = []
   const snap = fields => frames.push({ k: null, v: null, t: null, ...fields, cells: [...work], result: [...result] })
 
-  snap({ phase: 'start', activeLine: 1, message: `n = ${n}. Each value v marks position v - 1.` })
+  snap({ why: `We do this step and repeat it until every value has marked its position. Here n = ${n}; values 1 to n map to positions 0 to n-1, and the work is on a copy so the input is not changed.`, phase: 'start', activeLine: 1, message: `n = ${n}. Each value v marks position v - 1.` })
   for (let k = 0; k < n; k++) {
     const v = Math.abs(work[k])
     const t = v - 1
-    snap({ phase: 'scan', k, v, t, activeLine: 3, message: `Value ${v} marks position ${t} (value ${v} → index ${t}).` })
+    snap({ why: `Value ${v} is read at index k=${k}. It marks position ${t}, because the position is the value minus 1.`, phase: 'scan', k, v, t, activeLine: 3, message: `Value ${v} marks position ${t} (value ${v} → index ${t}).` })
     if (work[t] > 0) {
       work[t] = -work[t]
-      snap({ phase: 'mark', k, v, t, activeLine: 4, message: `Position ${t} was positive, so mark it: ${work[t]}.` })
+      snap({ why: `Position ${t} is still positive, so value ${v} has not been seen before. Negating the entry records that ${v} is present.`, phase: 'mark', k, v, t, activeLine: 4, message: `Position ${t} was positive, so mark it: ${work[t]}.` })
     } else {
-      snap({ phase: 'duplicate', k, v, t, activeLine: 4, message: `Position ${t} is already marked: value ${v} was seen before.` })
+      snap({ why: `Position ${t} is already negative, so value ${v} was marked earlier. This is a repeat, and nothing changes.`, compare: { left: { label: 'Entry at position', value: work[t] }, right: { label: 'Unmarked needs', value: 0 }, op: '<', verdict: 'Not positive, so the value was seen before.' }, phase: 'duplicate', k, v, t, activeLine: 4, message: `Position ${t} is already marked: value ${v} was seen before.` })
     }
   }
   for (let i = 0; i < n; i++) {
     const unmarked = work[i] > 0
     if (unmarked) result.push(i + 1)
-    snap({ phase: 'collect', k: i, v: i + 1, t: i, activeLine: 7,
+    snap({ why: `${work[i] > 0 ? `Position ${i} is still positive, so value ${i + 1} never appeared in the array.` : `Position ${i} is negative, so value ${i + 1} was marked, which means it appeared.`}`, compare: { left: { label: 'Entry at position', value: work[i] }, right: { label: 'Unmarked needs', value: 0 }, op: work[i] > 0 ? '>' : '<=', verdict: work[i] > 0 ? `${i + 1} is missing.` : `${i + 1} is present.` }, phase: 'collect', k: i, v: i + 1, t: i, activeLine: 7,
       message: unmarked ? `Position ${i} still positive: ${i + 1} is missing.` : `Position ${i} is marked: ${i + 1} is present.` })
   }
-  snap({ phase: 'done', activeLine: 8, message: `Done. ${result.length} missing number(s).` })
+  snap({ why: `The loop stops here because every position from 0 to ${n - 1} has been checked. The missing numbers are [${result.join(', ')}].`, phase: 'done', activeLine: 8, message: `Done. ${result.length} missing number(s).` })
   return { input: nums, result: [...result], frames }
 }
 

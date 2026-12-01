@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/find-all-numbers-disappeared-in-an-array.js';
@@ -15,6 +15,7 @@ const definition = {
   build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
   inputLabel: 'Array (JSON array; values from 1 to n)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.nums) })),
+  intuition: 'We do this step and repeat it until every value has marked its position, then we read the unmarked positions.',
   complexity: 'Time is O(n). Space is O(1) beyond the output, because the marks are stored in the array itself.',
   question: 'Given an array of length n whose values are 1 to n, return every value in 1 to n that does not appear.',
   approaches: [
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function DisappearedVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <DisappearedScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <DisappearedScene run={run} step={step} />} />
 }
 
 export default withProblemStory(DisappearedVisualizer, storyGuide);
