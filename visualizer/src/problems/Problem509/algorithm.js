@@ -24,20 +24,20 @@ export function buildTrace(n) {
 
   if (n < 2) {
     dp.push(...[0, 1].slice(0, n + 1))
-    push({ phase: 'base', i: n, activeLine: 2, message: `n = ${n} is a base case, so F(${n}) = ${n}.` })
-    push({ phase: 'done', i: n, activeLine: 2, result: n, message: `Return ${n}.` })
+    push({ phase: 'base', i: n, activeLine: 2, why: `We do this step and repeat it, adding the two previous terms, until index n is reached. Here n = ${n} is already 0 or 1, so the answer is n itself and no table is needed.`, compare: { left: { label: 'n', value: n }, right: { label: 'base limit', value: 2 }, op: '<', verdict: 'Below 2, so this is a base case.' }, message: `n = ${n} is a base case, so F(${n}) = ${n}.` })
+    push({ phase: 'done', i: n, activeLine: 2, result: n, why: `Return ${n} directly from the base case.`, message: `Return ${n}.` })
     return { input: n, result: n, frames }
   }
 
   dp.push(0, 1)
-  push({ phase: 'init', i: 1, activeLine: 3, message: 'Create the table with F(0)=0 and F(1)=1.' })
+  push({ phase: 'init', i: 1, activeLine: 3, why: 'We do this step and repeat it until the table reaches index n. The first two terms are fixed by definition: F(0) = 0 and F(1) = 1, so the table starts with them.', message: 'Create the table with F(0)=0 and F(1)=1.' })
   for (let i = 2; i <= n; i++) {
-    push({ phase: 'loop', i, activeLine: 4, message: `Check i = ${i} against n = ${n}.` })
+    push({ phase: 'loop', i, activeLine: 4, why: `The loop repeats while i stays at or below n. Here i = ${i} is at most ${n}, so one more term is needed.`, compare: { left: { label: 'i', value: i }, right: { label: 'n', value: n }, op: '<=', verdict: 'Still within range, so the loop continues.' }, message: `Check i = ${i} against n = ${n}.` })
     dp.push(dp[i - 1] + dp[i - 2])
-    push({ phase: 'compute', i, activeLine: 5, message: `F(${i}) = F(${i - 1}) + F(${i - 2}) = ${dp[i - 1]} + ${dp[i - 2]} = ${dp[i]}.` })
+    push({ phase: 'compute', i, activeLine: 5, why: `Each term is the sum of the two terms before it. F(${i}) needs F(${i - 1}) and F(${i - 2}), which are already in the table, so we store their sum at slot ${i}.`, message: `F(${i}) = F(${i - 1}) + F(${i - 2}) = ${dp[i - 1]} + ${dp[i - 2]} = ${dp[i]}.` })
   }
-  push({ phase: 'loop', i: n + 1, activeLine: 4, message: `i = ${n + 1} is past n, so the loop stops.` })
-  push({ phase: 'done', i: n, activeLine: 6, result: dp[n], message: `Return F(${n}) = ${dp[n]}.` })
+  push({ phase: 'loop', i: n + 1, activeLine: 4, why: `The loop stops here because i = ${n + 1} is past n = ${n}. Every entry up to F(${n}) is in the table, so we return the last one.`, compare: { left: { label: 'i', value: n + 1 }, right: { label: 'n', value: n }, op: '>', verdict: 'Past the limit, so the loop stops.' }, message: `i = ${n + 1} is past n, so the loop stops.` })
+  push({ phase: 'done', i: n, activeLine: 6, result: dp[n], why: `Return the last table entry, which is F(${n}) = ${dp[n]}.`, message: `Return F(${n}) = ${dp[n]}.` })
   return { input: n, result: dp[n], frames }
 }
 
