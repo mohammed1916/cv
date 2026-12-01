@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -7,6 +7,7 @@ const definition = {
   phases: [
     { id: 'start', label: 'Sorted', description: 'Smaller values are processed first.' },
     { id: 'pairs', label: 'Factor pairs', description: 'Each pair of factors adds its product of tree counts.' },
+    { id: 'stop', label: 'Stop', description: 'The factor search stops at the root itself.' },
     { id: 'leaf', label: 'Leaf only', description: 'No pair of factors means only the single-node tree.' },
     { id: 'done', label: 'Complete', description: 'Add the tree counts for every root.' },
   ],
@@ -15,6 +16,7 @@ const definition = {
   url: 'https://leetcode.com/problems/binary-trees-with-factors/',
   complexity: 'O(n^2) time and O(n) space.',
   question: "Count binary trees where each non-leaf value equals the product of its two children's values, using values from a distinct array.",
+  intuition: "We take each value as a root in increasing order, count its factor pairs, and repeat until every root is counted.",
   approaches: [
     { name: "Sorted DP with division check", intuition: "Sort the values; for each root count pairs of children whose product is the root, using a hash map of counts.", time: "O(n^2)", space: "O(n)" },
   ],
@@ -29,7 +31,7 @@ const definition = {
 }
 
 export default function BinaryTreesWithFactors() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="arr" length={run.input.arr.length} valueAt={k => run.input.arr[k]} active={run.input.arr.indexOf(step.x)} />
     <RecordStateTable label="Roots processed in order" columns={['root', 'factor pairs', 'trees rooted here']}
       rows={step.rows.map(r => ({ root: r.value, 'factor pairs': r.pairs, 'trees rooted here': r.trees }))}
