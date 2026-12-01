@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -16,6 +16,7 @@ const definition = {
   url: 'https://leetcode.com/problems/flower-planting-with-no-adjacent/',
   complexity: 'O(n + p) time for p paths, since each garden checks at most three neighbours.',
   question: "Assign one of four flower types to each garden so that no two connected gardens share a type.",
+  intuition: "We walk through the gardens in order, give each the smallest type its neighbours do not use, and repeat until the last garden is planted.",
   approaches: [
     { name: "Greedy colouring", intuition: "Each garden has at most three neighbours, so the first unused type among four always works.", time: "O(n + p)", space: "O(n + p)" },
   ],
@@ -31,7 +32,7 @@ const definition = {
 }
 
 export default function FlowerPlanting() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { n, paths } = run.input
     const current = step.garden ? step.garden - 1 : null
     const done = Array.from({ length: n }, (_, i) => i).filter(i => step.garden && i < step.garden - 1)
