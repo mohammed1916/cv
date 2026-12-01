@@ -58,7 +58,10 @@ export function buildTrace(input) {
       if (member.type === "H") hPermits++
       else oPermits++
       snapshot("release", member.type === "H" ? H_PRINT_LINE : O_PRINT_LINE,
-        `Thread ${member.index + 1} prints "${member.type}" and releases its permit.`, member.index, { pythonLine: member.type === "H" ? P('out.append("H")') : P('out.append("O")') })
+        `Thread ${member.index + 1} prints "${member.type}" and releases its permit.`, member.index, {
+          pythonLine: member.type === "H" ? P('out.append("H")') : P('out.append("O")'),
+          why: `The barrier now holds a full group of three, so the group prints together. Thread ${member.index + 1} prints "${member.type}" and returns its ${member.type} permit. Inside a group, H prints before O, so each molecule reads HHO.`,
+        })
     }
   }
 
@@ -66,30 +69,46 @@ export function buildTrace(input) {
     const index = queue.findIndex((t) => (t.type === "H" ? hPermits : oPermits) > 0)
     if (index < 0) return
     const member = queue.splice(index, 1)[0]
+    const freeBefore = member.type === "H" ? hPermits : oPermits
     if (member.type === "H") hPermits--
     else oPermits--
     barrier.push(member)
     statuses[member.index] = "barrier"
     snapshot("barrier", member.type === "H" ? H_BARRIER_LINE : O_BARRIER_LINE,
-      `Thread ${member.index + 1} holds a ${member.type} permit and waits at the barrier.`, member.index, { pythonLine: member.type === "H" ? P("barrier.wait()") : P("o_sem.acquire()") + 1 })
+      `Thread ${member.index + 1} holds a ${member.type} permit and waits at the barrier.`, member.index, {
+        pythonLine: member.type === "H" ? P("barrier.wait()") : P("o_sem.acquire()") + 1,
+        why: `A ${member.type} permit is free, so thread ${member.index + 1} takes it and joins the barrier. The barrier needs ${3 - barrier.length} more thread${3 - barrier.length === 1 ? "" : "s"} before it opens.`,
+        compare: { left: { label: `Free ${member.type} permits`, value: freeBefore }, right: { label: "Needed", value: 1 }, op: ">=", verdict: "Enough permits, so the thread enters the barrier." },
+      })
     if (barrier.length === 3) releaseGroup()
     tryAdmit()
   }
 
   [...water].forEach((type, index) => {
     statuses[index] = "arrived"
-    snapshot("arrive", START_LINE, `Thread ${index + 1} calls ${type === "H" ? "hydrogen" : "oxygen"}().`, index, { pythonLine: P('t.start()') })
+    snapshot("arrive", START_LINE, `Thread ${index + 1} calls ${type === "H" ? "hydrogen" : "oxygen"}().`, index, {
+      pythonLine: P('t.start()'),
+      why: `Thread ${index + 1} is the ${type === "H" ? "hydrogen" : "oxygen"} in "${water}" at position ${index + 1}. Threads start in string order, and each one checks for a free permit before it does anything else.`,
+    })
     queue.push({ type, index })
     tryAdmit()
     if (statuses[index] !== "barrier" && statuses[index] !== "printed") {
+      const free = type === "H" ? hPermits : oPermits
       statuses[index] = "waiting"
       snapshot("wait", type === "H" ? H_WAIT_LINE : O_WAIT_LINE,
-        `No ${type === "H" ? "hydrogen" : "oxygen"} permit is free; thread ${index + 1} waits.`, index, { pythonLine: P(type === "H" ? "h_sem.acquire()" : "o_sem.acquire()") })
+        `No ${type === "H" ? "hydrogen" : "oxygen"} permit is free; thread ${index + 1} waits.`, index, {
+          pythonLine: P(type === "H" ? "h_sem.acquire()" : "o_sem.acquire()"),
+          why: `All ${type === "H" ? "hydrogen" : "oxygen"} permits are in use, so thread ${index + 1} must wait until one is released. It cannot join the barrier yet.`,
+          compare: { left: { label: `Free ${type} permits`, value: free }, right: { label: "Needed", value: 1 }, op: "<", verdict: "None free, so the thread waits." },
+        })
     }
   })
 
   const result = order.join("")
-  snapshot("done", RETURN_LINE, `Return "${result}".`, null, { result, pythonLine: P('return "".join(out)') })
+  snapshot("done", RETURN_LINE, `Return "${result}".`, null, {
+    result, pythonLine: P('return "".join(out)'),
+    why: `The loop stops here because every thread has arrived and every full group has printed. The molecules read "${result}".`,
+  })
   return { input, result, frames, order }
 }
 
