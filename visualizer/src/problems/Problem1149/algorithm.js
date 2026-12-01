@@ -79,7 +79,8 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const views = input.views
-  const frames = [frameAt('load', 'FROM Views', 'def article_views_ii', `Load ${views.length} view rows.`, COLS, views)]
+  const frames = [{ ...frameAt('load', 'FROM Views', 'def article_views_ii', `Load ${views.length} view rows.`, COLS, views),
+    why: `We read all ${views.length} view rows. A viewer qualifies only if, on one date, they saw two or more different articles, so the rows must be grouped by viewer and date first.` }]
   const groups = new Map()
   for (const row of views) {
     const key = `${row.viewer_id}|${row.view_date}`
@@ -88,13 +89,20 @@ export function buildTrace(input) {
     groups.set(key, group)
   }
   const grouped = [...groups.values()].map(group => ({ viewer_id: group.viewer_id, view_date: group.view_date, distinct_articles: group.articles.size }))
-  frames.push(frameAt('group', 'GROUP BY viewer_id, view_date', 'per_day = views', 'Count the distinct articles each viewer saw on each date.', ['viewer_id', 'view_date', 'distinct_articles'], grouped))
+  frames.push({ ...frameAt('group', 'GROUP BY viewer_id, view_date', 'per_day = views', 'Count the distinct articles each viewer saw on each date.', ['viewer_id', 'view_date', 'distinct_articles'], grouped),
+    why: `Each viewer and date pair becomes one group. The group size is the number of different article ids in it, so repeat views of one article add nothing. There are ${grouped.length} groups.` })
   const busy = grouped.filter(row => row.distinct_articles > 1)
-  frames.push(frameAt('filter', 'HAVING COUNT', 'busy = per_day', 'Two views of one article on one day count as a single article.', ['viewer_id', 'view_date', 'distinct_articles'], busy))
+  frames.push({ ...frameAt('filter', 'HAVING COUNT', 'busy = per_day', 'Two views of one article on one day count as a single article.', ['viewer_id', 'view_date', 'distinct_articles'], busy),
+    why: `HAVING keeps a group only when its distinct article count is above one. ${busy.length} of the ${grouped.length} groups pass, and the rest saw at most one article that day.`,
+    compare: { left: { label: 'Distinct articles', value: busy.length ? busy[0].distinct_articles : 1 }, right: { label: 'Needed', value: 1 }, op: '>', verdict: busy.length ? 'More than one, so this viewer-day counts.' : 'No group has more than one, so nothing passes.' } })
   const ids = [...new Set(busy.map(row => row.viewer_id))].map(id => ({ id }))
-  frames.push(frameAt('distinct', 'SELECT DISTINCT viewer_id', 'ids = busy', 'Keep one row per qualifying viewer.', ['id'], ids))
+  frames.push({ ...frameAt('distinct', 'SELECT DISTINCT viewer_id', 'ids = busy', 'Keep one row per qualifying viewer.', ['id'], ids),
+    why: `A viewer with busy days on several dates would repeat. DISTINCT keeps one row per viewer, leaving ${ids.length} viewer${ids.length === 1 ? '' : 's'}.` })
   const result = [...ids].sort((a, b) => a.id - b.id)
-  frames.push(frameAt('order', 'ORDER BY id', 'sort_values("id")', 'Sort the ids ascending.', ['id'], result))
-  frames.push(frameAt('done', 'SELECT DISTINCT viewer_id', 'return ids', 'Output the viewer ids.', ['id'], result))
+  frames.push({ ...frameAt('order', 'ORDER BY id', 'sort_values("id")', 'Sort the ids ascending.', ['id'], result),
+    why: `ORDER BY lists the viewer ids from smallest to largest so the answer is in a fixed order.` })
+  // The query has no loop, so there is no break or backtrack: this final frame reports the output.
+  frames.push({ ...frameAt('done', 'SELECT DISTINCT viewer_id', 'return ids', 'Output the viewer ids.', ['id'], result),
+    why: `The query stops here because every clause has run. The ${result.length} viewer id${result.length === 1 ? '' : 's'} left are the answer.` })
   return { input, result, frames }
 }

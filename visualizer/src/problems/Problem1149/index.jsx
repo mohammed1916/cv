@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import TableView from './TableView'
 import { buildTrace, parseInput, code, sql, python, phases, inputLabel, complexity, examples } from './algorithm'
 import { meta } from './meta'
 
 const definition = {
   question: "Find users who viewed more than one article on the same day.",
+  intuition: "Group views by viewer and date, count the distinct articles in each group, and keep the groups with more than one.",
   approaches: [
     { name: "Join and group in SQL", intuition: "Group views by user and day, count distinct articles, and keep the groups above one.", time: "O(n)", space: "O(n)" },
   ],
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function KnowledgeDerivedTableProblem() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <TableView run={run} step={step} />}
     renderReasoning={() => <>
       <p>{meta.description}</p>
