@@ -51,14 +51,14 @@ export function buildTrace({ ring, key }) {
     layer: [...cost],
   })
 
-  push({ phase: 'start', activeLine: 2, message: `Pointer at index 0 with cost 0. Ring length ${n}.` })
+  push({ phase: 'start', activeLine: 2, why: `The pointer begins at index 0 for free, so only index 0 is reachable at cost 0. Every other position is still unreachable on a ring of length ${n}.`, message: `Pointer at index 0 with cost 0. Ring length ${n}.` })
 
   for (let k = 0; k < key.length; k++) {
     const letter = key[k]
     const targets = []
     for (let p = 0; p < n; p++) if (ring[p] === letter) targets.push(p)
     const next = Array(n).fill(Infinity)
-    push({ phase: 'letter', activeLine: 3, k, letter, targets, message: `Key letter ${k + 1} is "${letter}"; it appears at ${targets.join(', ')}.` })
+    push({ phase: 'letter', activeLine: 3, k, letter, targets, why: `Key letter ${k + 1} is "${letter}", so the pointer must land on one of the ${targets.length} ring position(s) showing it.`, message:`Key letter ${k + 1} is "${letter}"; it appears at ${targets.join(', ')}.` })
 
     for (const p of targets) {
       let best = Infinity
@@ -72,19 +72,32 @@ export function buildTrace({ ring, key }) {
         }
       }
       next[p] = best + 1
+      // Runner-up: the cheapest total from any other reachable source, shown beside the winner.
+      let runnerUp = Infinity
+      for (let q = 0; q < n; q++) {
+        if (cost[q] === Infinity || q === bestSource) continue
+        runnerUp = Math.min(runnerUp, cost[q] + rotation(q, p, n))
+      }
+      const compare = runnerUp === Infinity ? null : {
+        left: { label: `Via source ${bestSource}`, value: best },
+        right: { label: 'Best other source', value: runnerUp },
+        op: '<=',
+        verdict: best <= runnerUp ? `Source ${bestSource} is cheapest for position ${p}.` : `Another source is cheaper for position ${p}.`,
+      }
       push({
         phase: 'candidate', activeLine: 7, k, letter, targets, candidate: p, source: bestSource,
-        rotation: rotation(bestSource, p, n), next,
+        rotation: rotation(bestSource, p, n), next, compare,
+        why: `Position ${p} shows "${letter}", so the pointer must end there. Every reachable source is tried; the best one is source ${bestSource} at total ${best} before the press.`,
         message: `Position ${p}: cheapest from ${bestSource} (rotate ${rotation(bestSource, p, n)}), plus 1 press = ${next[p]}.`,
       })
     }
 
     cost = next
-    push({ phase: 'commit', activeLine: 8, k, letter, targets, message: `Layer after "${key.slice(0, k + 1)}" recorded.` })
+    push({ phase: 'commit', activeLine: 8, k, letter, targets, why: `Every matching position for "${letter}" now has its cost. These costs replace the previous layer, which is no longer needed.`, message:`Layer after "${key.slice(0, k + 1)}" recorded.` })
   }
 
   const result = Math.min(...cost)
-  push({ phase: 'done', activeLine: 9, result, message: `Minimum steps: ${result}.` })
+  push({ phase: 'done', activeLine: 9, result, why: `The loop stops here because every key letter has been spelled. The cheapest final state costs ${result} steps, so that is the answer.`, message:`Minimum steps: ${result}.` })
   return { input: { ring, key }, result, frames }
 }
 
