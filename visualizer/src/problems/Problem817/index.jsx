@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/linked-list-components/',
   complexity: 'O(n + m) time and O(m) space for the set.',
   question: "Given a linked list with unique values and a subset G, count the maximal runs of consecutive list nodes whose values are in G.",
+  intuition: "We walk the list once and repeat for each node. A run begins at a node in the subset whose predecessor is not, so counting those starts counts the runs.",
   approaches: [
     { name: "Count run ends", intuition: "Count the nodes in G whose next node is not in G (or is missing), using a set for membership.", time: "O(n)", space: "O(n)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 }
 const roleOf = mark => (mark === 'start' || mark === 'inside' ? 'match' : mark === 'gap' ? 'removed' : '')
 export default function LinkedListComponents() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const nodes = run.input.head.map((value, i) => ({ id: i, value }))
     const roles = {}
     step.marks.forEach((m, i) => { if (roleOf(m)) roles[i] = roleOf(m) })
