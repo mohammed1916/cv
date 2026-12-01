@@ -39,7 +39,7 @@ export const python = PY_LINES.join('\n')
 export function buildTrace({ prices, fee }) {
   let cash = 0, hold = -prices[0]
   const cashRow = [cash], holdRow = [hold], actions = ['start']
-  const frames = [{ phase: 'start', day: 0, cashRow: [...cashRow], holdRow: [...holdRow], actions: [...actions], activeLine: L('let cash'), pythonLine: P('cash = 0'), message: `Day 0 at price ${prices[0]}: buying gives hold = -${prices[0]}; not buying keeps cash = 0.` }]
+  const frames = [{ phase: 'start', day: 0, cashRow: [...cashRow], holdRow: [...holdRow], actions: [...actions], activeLine: L('let cash'), pythonLine: P('cash = 0'), why: 'We do this step for each later day and repeat it until the last price, keeping the best cash and hold profits. Day 0 has only one choice: buying gives hold = -price, and cash stays 0.', compare: null, message: `Day 0 at price ${prices[0]}: buying gives hold = -${prices[0]}; not buying keeps cash = 0.` }]
   for (let i = 1; i < prices.length; i++) {
     const sell = hold + prices[i] - fee
     const nextCash = Math.max(cash, sell)
@@ -52,11 +52,13 @@ export function buildTrace({ prices, fee }) {
     holdRow.push(hold)
     actions.push(action)
     frames.push({ phase: action, day: i, cashRow: [...cashRow], holdRow: [...holdRow], actions: [...actions], activeLine: L('const nextCash'), pythonLine: P('next_cash ='),
+      why: action === 'sell' ? `Selling today gives yesterday's hold ${holdRow[i - 1]} + ${prices[i]} - ${fee} = ${sell}. That beats yesterday's cash of ${cashRow[i - 1]}, so the sale is taken and the fee is paid.` : action === 'buy' ? `Buying today from yesterday's cash gives ${cashRow[i - 1]} - ${prices[i]} = ${buy}. That beats yesterday's hold of ${holdRow[i - 1]}, so the hold state improves.` : `Selling gives ${sell} and buying gives ${buy}. Neither beats yesterday's state, so both states carry over.`,
+      compare: action === 'buy' ? { left: { label: 'Buy from cash', value: buy }, right: { label: 'Keep hold', value: holdRow[i - 1] }, op: '>', verdict: 'Buying is better, so the hold state takes it.' } : { left: { label: 'Sell value', value: sell }, right: { label: 'Keep cash', value: cashRow[i - 1] }, op: sell > cashRow[i - 1] ? '>' : '<=', verdict: sell > cashRow[i - 1] ? 'Selling is better, so the cash state takes it.' : 'Keeping cash is at least as good.' },
       message: action === 'sell' ? `Day ${i} (price ${prices[i]}): selling the share gives ${sell}, which beats cash ${nextCash === sell ? cashRow[i - 1] : cashRow[i - 1]}; the fee is paid.`
         : action === 'buy' ? `Day ${i} (price ${prices[i]}): buying from cash gives ${buy}, better than keeping the share.`
           : `Day ${i} (price ${prices[i]}): neither move beats yesterday, so both states carry over.` })
   }
   const result = cash
-  frames.push({ phase: 'done', day: prices.length - 1, cashRow: [...cashRow], holdRow: [...holdRow], actions: [...actions], result, activeLine: L('return cash'), pythonLine: P('return cash'), message: `Best profit with no share in hand at the end: ${result}.` })
+  frames.push({ phase: 'done', day: prices.length - 1, cashRow: [...cashRow], holdRow: [...holdRow], actions: [...actions], result, activeLine: L('return cash'), pythonLine: P('return cash'), why: `The loop stops here because the last price has been processed. The cash state after the final day is ${result}, and that is the answer.`, compare: null, message: `Best profit with no share in hand at the end: ${result}.` })
   return { input: { prices, fee }, result, frames }
 }

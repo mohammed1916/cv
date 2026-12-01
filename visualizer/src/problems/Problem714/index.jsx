@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -15,6 +15,7 @@ const definition = {
   inputLabel: 'prices and fee (JSON object)',
   url: 'https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/',
   complexity: 'O(n) time and O(1) extra space when only the latest pair is kept. The table here keeps every day to show the states.',
+  intuition: 'We do this step and repeat it for each day, keeping the best cash and hold profits, until the last price is read.',
   question: "Maximise profit from buying and selling stock when each transaction pays a fee.",
   approaches: [
     { name: "Hold or cash state DP", intuition: "Track the best profit while holding and while in cash, paying the fee on each sale.", time: "O(n)", space: "O(1)" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function StockWithFee() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="prices by day" length={run.input.prices.length} active={step.day}
       valueAt={i => run.input.prices[i]}
       roleAt={i => (i === step.day ? 'today' : i < step.day ? step.actions[i] ?? '' : '')} />
