@@ -35,17 +35,23 @@ export function buildTrace(candies) {
   const half = n / 2
   const frames = []
   const seen = new Set()
-  const push = fields => frames.push({ n, half, types: [...seen], ...fields })
+  const push = fields => frames.push({ n, half, types: [...seen], why: null, compare: null, ...fields })
 
   push({ phase: 'setup', index: null, candy: null, isNew: null, result: null, activeLine: 2,
+    why: `We repeat one step for every candy: record its type once, then cap the count at half. Here n = ${n}, so Alice may eat at most ${half} candies, and the set of seen types is still empty.`,
     message: `n = ${n}, so Alice may eat at most ${half} candies.` })
 
   candies.forEach((candy, index) => {
     push({ phase: 'scan', index, candy, isNew: null, result: null, activeLine: 4,
+      why: `Candy ${index} has type ${candy}. We only need to know whether this type is already in the set, so the candy's position does not matter.`,
       message: `Read candy ${index}: type ${candy}.` })
     const isNew = !seen.has(candy)
     if (isNew) seen.add(candy)
     push({ phase: isNew ? 'new_type' : 'repeat_type', index, candy, isNew, result: null, activeLine: 5,
+      compare: { left: { label: 'Types seen so far', value: seen.size }, right: { label: 'Allowed', value: half }, op: seen.size <= half ? '<=' : '>', verdict: seen.size <= half ? 'Still within the cap, so the count can grow.' : 'Above the cap, so the answer will be the cap.' },
+      why: isNew
+        ? `Type ${candy} is not in the set, so the set grows to ${seen.size} distinct type(s).`
+        : `Type ${candy} is already in the set, so adding it again changes nothing. The count stays at ${seen.size}.`,
       message: isNew
         ? `Type ${candy} is new. Distinct types so far: ${seen.size}.`
         : `Type ${candy} is already in the set. Distinct types stay at ${seen.size}.` })
@@ -53,6 +59,8 @@ export function buildTrace(candies) {
 
   const result = Math.min(seen.size, half)
   push({ phase: 'result', index: null, candy: null, isNew: null, result, activeLine: 6,
+    why: `The loop stops here because all ${n} candies have been read. The answer is the smaller of ${seen.size} distinct types and ${half} allowed, which is ${result}.`,
+    compare: { left: { label: 'Distinct types', value: seen.size }, right: { label: 'Allowed', value: half }, op: seen.size <= half ? '<=' : '>', verdict: seen.size <= half ? 'Every distinct type fits, so the answer is the distinct count.' : 'Too many types, so the answer is capped at half.' },
     message: `min(${seen.size} distinct types, ${half} allowed) = ${result}.` })
 
   return { input: candies, result, frames }
