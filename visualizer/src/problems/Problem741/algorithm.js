@@ -74,11 +74,11 @@ export function buildTrace(grid) {
   let dp = Array.from({ length: n }, () => Array(n).fill(NEG))
   const frames = []
   if (grid[0][0] === -1 || grid[n - 1][n - 1] === -1) {
-    frames.push({ phase: 'done', k: 0, walkers: [], dp: dp.map(r => r.map(String)), result: 0, activeLine: L('return 0 //'), pythonLine: P('return 0'), message: 'A corner is a thorn, so no round trip exists and the answer is 0.' })
+    frames.push({ phase: 'done', k: 0, walkers: [], dp: dp.map(r => r.map(String)), result: 0, why: `We do this step and repeat: move both walkers one diagonal at a time and keep the best total for each pair of rows, until they reach the bottom-right corner. Here a corner is a thorn, so no round trip can start or finish and the loop never runs. The answer stops at 0.`, activeLine: L('return 0 //'), pythonLine: P('return 0'), message: 'A corner is a thorn, so no round trip exists and the answer is 0.' })
     return { input: grid, result: 0, frames }
   }
   dp[0][0] = grid[0][0]
-  frames.push({ phase: 'start', k: 0, walkers: [[0, 0], [0, 0]], dp: dp.map(r => r.map(v => (v === NEG ? '–' : String(v)))), activeLine: L('dp[0][0] = grid[0][0]'), pythonLine: P('dp[0][0] = grid[0][0]'), message: 'Both walkers start at the top-left corner with its cherry collected once.' })
+  frames.push({ phase: 'start', k: 0, walkers: [[0, 0], [0, 0]], dp: dp.map(r => r.map(v => (v === NEG ? '–' : String(v)))), why: `We do this step and repeat: move both walkers one diagonal at a time and keep the best total for each pair of rows, until they reach the bottom-right corner. Both walkers start at the top-left, which holds ${grid[0][0]} cherr${grid[0][0] === 1 ? 'y' : 'ies'}, collected once.`, activeLine: L('dp[0][0] = grid[0][0]'), pythonLine: P('dp[0][0] = grid[0][0]'), message: 'Both walkers start at the top-left corner with its cherry collected once.' })
   for (let k = 1; k <= 2 * (n - 1); k++) {
     const next = Array.from({ length: n }, () => Array(n).fill(NEG))
     for (let r1 = Math.max(0, k - n + 1); r1 <= Math.min(n - 1, k); r1++) {
@@ -97,11 +97,14 @@ export function buildTrace(grid) {
     dp = next
     const reached = dp[n - 1][n - 1]
     frames.push({ phase: 'step', k, walkers: [[Math.min(k, n - 1), k - Math.min(k, n - 1)], [Math.max(0, k - n + 1), Math.min(n - 1, k)]], dp: dp.map(r => r.map(v => (v === NEG ? '–' : String(v)))),
+      why: `After ${k} diagonal step${k === 1 ? '' : 's'}, each walker has moved ${k} cell${k === 1 ? '' : 's'}. Each pair of rows takes the best of its earlier states, and a pair that lands on the same cell counts that cherry once. A thorn leaves its pair empty.`,
       activeLine: L('next[r1][r2] = best'), pythonLine: P('nxt[r1][r2] ='),
       message: `After ${k} step${k === 1 ? '' : 's'} each, the walkers' best totals are stored for every pair of rows (r1, r2).${reached === NEG ? '' : ` The corner is reachable with total ${reached}.`}` })
   }
   const final = dp[n - 1][n - 1]
   const result = final === NEG ? 0 : Math.max(0, final)
-  frames.push({ phase: 'done', k: 2 * (n - 1), walkers: [[n - 1, n - 1], [n - 1, n - 1]], dp: dp.map(r => r.map(v => (v === NEG ? '–' : String(v)))), result, activeLine: L('return Math.max(0'), pythonLine: P('return max(0'), message: `Best round trip collects ${result} cherr${result === 1 ? 'y' : 'ies'}.` })
+  frames.push({ phase: 'done', k: 2 * (n - 1), walkers: [[n - 1, n - 1], [n - 1, n - 1]], dp: dp.map(r => r.map(v => (v === NEG ? '–' : String(v)))), result,
+    why: final === NEG ? 'Both walkers have reached the step limit, but no route to the corner avoids every thorn. The loop stops here and the answer is 0.' : `Both walkers have reached the bottom-right corner, so the loop stops. The total is compared with the floor of 0 and the best round trip is ${result}.`,
+    compare: { left: { label: 'Corner total', value: final === NEG ? 0 : final }, right: { label: 'Floor', value: 0 }, op: '>=', verdict: 'Negative or unreachable totals are floored at 0.' }, activeLine: L('return Math.max(0'), pythonLine: P('return max(0'), message: `Best round trip collects ${result} cherr${result === 1 ? 'y' : 'ies'}.` })
   return { input: grid, result, frames }
 }
