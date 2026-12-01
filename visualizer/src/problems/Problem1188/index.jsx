@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'Object with capacity and ops: ["enqueue", value] or ["dequeue"]',
   url: 'https://leetcode.com/problems/design-bounded-blocking-queue/',
   complexity: 'O(1) per call in this replay. The visualization caps the input at 20 calls.',
+  intuition: "We replay each call in order and repeat until every call has run or is still parked.",
   question: "Design a bounded queue that blocks producers when full and consumers when empty, safe for concurrent use.",
   approaches: [
     { name: "Mutex with conditions", intuition: "Guard the queue with one lock and wait on two conditions, one for space and one for items.", time: "O(1) per call", space: "O(capacity)" },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function DesignBoundedBlockingQueue() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const capacity = run.input.capacity
     const slots = Array.from({ length: capacity }, (_, i) => step.state[i])
     const waiting = step.phase === 'blocked'
