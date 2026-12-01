@@ -28,26 +28,54 @@ export function parseInput(text) {
 export function buildTrace({ s, t }) {
   const frames = []
   let i = 0
-  const push = fields => frames.push({ j: -1, ch: null, matched: null, result: null, ...fields, i, need: s.length })
+  const push = fields => frames.push({ j: -1, ch: null, matched: null, result: null, compare: null, why: '', ...fields, i, need: s.length })
 
-  push({ phase: 'init', activeLine: 2, message: s.length === 0 ? 'Empty s matches anywhere.' : `Look for "${s}" in "${t}"; pointer at s[0].` })
+  push({
+    phase: 'init', activeLine: 2,
+    why: `We need s to appear in t in the same order, with other letters allowed between. The pointer starts at s[0] and nothing is matched yet: 0 of ${s.length}.`,
+    message: s.length === 0 ? 'Empty s matches anywhere.' : `Look for "${s}" in "${t}"; pointer at s[0].`,
+  })
   for (let j = 0; j < t.length; j++) {
     const ch = t[j]
-    push({ phase: 'loop', activeLine: 3, j, ch, message: `Read t[${j}] = '${ch}'.` })
+    push({
+      phase: 'loop', activeLine: 3, j, ch,
+      why: `Read t[${j}] = '${ch}'. Each character of t is looked at once, from left to right, and only the pointer in s decides whether it is used.`,
+      message: `Read t[${j}] = '${ch}'.`,
+    })
     if (i === s.length) {
-      push({ phase: 'found', activeLine: 4, j, ch, result: true, message: `All ${s.length} characters of s are matched. Return true.` })
+      push({
+        phase: 'found', activeLine: 4, j, ch, result: true,
+        why: `The loop stops here early because all ${s.length} characters of s are matched in order. The rest of t cannot undo that, so the answer is true.`,
+        compare: { left: { label: 'Matched', value: i }, right: { label: 'Length of s', value: s.length }, op: '=', verdict: 'Every character of s was found, so return true.' },
+        message: `All ${s.length} characters of s are matched. Return true.`,
+      })
       return { input: { s, t }, result: true, frames }
     }
     if (ch === s[i]) {
       i++
-      push({ phase: 'match', activeLine: 5, j, ch, matched: true, message: `'${ch}' = s[${i - 1}]: advance the pointer to ${i}.` })
+      push({
+        phase: 'match', activeLine: 5, j, ch, matched: true,
+        why: `'${ch}' is the character the pointer waits for, s[${i - 1}]. It is used up, so the pointer moves on to s[${i}].`,
+        compare: { left: { label: 't[j]', value: ch }, right: { label: 's[i]', value: s[i - 1] }, op: '=', verdict: 'Equal, so advance the pointer.' },
+        message: `'${ch}' = s[${i - 1}]: advance the pointer to ${i}.`,
+      })
     } else {
-      push({ phase: 'skip', activeLine: 5, j, ch, matched: false, message: `'${ch}' does not match s[${i}] = '${s[i]}': pointer stays at ${i}.` })
+      push({
+        phase: 'skip', activeLine: 5, j, ch, matched: false,
+        why: `'${ch}' is not s[${i}] = '${s[i]}', the character still needed. This letter of t is skipped and the pointer must wait for the same letter.`,
+        compare: { left: { label: 't[j]', value: ch }, right: { label: 's[i]', value: s[i] }, op: '≠', verdict: 'Different, so keep the pointer where it is.' },
+        message: `'${ch}' does not match s[${i}] = '${s[i]}': pointer stays at ${i}.`,
+      })
     }
   }
 
   const ok = i === s.length
-  push({ phase: 'done', activeLine: 6, result: ok, message: ok ? 'The pointer reached the end of s. Return true.' : `Pointer is at ${i} of ${s.length}. Return false.` })
+  push({
+    phase: 'done', activeLine: 6, result: ok,
+    why: `The loop stops here because t has no characters left. The pointer is at ${i} of ${s.length}, so ${ok ? 'every character of s was matched' : 'some character of s was never matched'}.`,
+    compare: { left: { label: 'Matched', value: i }, right: { label: 'Length of s', value: s.length }, op: ok ? '=' : '≠', verdict: ok ? 'Return true.' : 'Return false.' },
+    message: ok ? 'The pointer reached the end of s. Return true.' : `Pointer is at ${i} of ${s.length}. Return false.`,
+  })
   return { input: { s, t }, result: ok, frames }
 }
 

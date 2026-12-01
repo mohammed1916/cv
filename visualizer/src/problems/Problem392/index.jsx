@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/is-subsequence.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '392',
+  intuition: 'We move one pointer along s and advance it on each matching letter of t, repeating until s is used up or t ends.',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Strings s (line 1) and t (line 2)',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function SubsequenceVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SubsequenceScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SubsequenceScene run={run} step={step} />} />
 }
 
 export default withProblemStory(SubsequenceVisualizer, storyGuide);
