@@ -65,7 +65,9 @@ export function parseInput(text) {
 export function buildTrace(input) {
   const { ActorDirector } = input
   const frames = []
-  frames.push(frame('load', 'FROM ActorDirector', 'def ', `Load ${ActorDirector.length} collaboration records.`, ['actor_id', 'director_id', 'timestamp'], ActorDirector))
+  frames.push(frame('load', 'FROM ActorDirector', 'def ', `Load ${ActorDirector.length} collaboration records.`, ['actor_id', 'director_id', 'timestamp'], ActorDirector, {
+    why: `We do this step and repeat it until every actor and director pair has been counted and checked against three. First the table is loaded: ${ActorDirector.length} collaboration rows, each with an actor, a director and a timestamp. Nothing is grouped yet.`,
+  }))
 
   const counts = new Map()
   for (const row of ActorDirector) {
@@ -79,9 +81,14 @@ export function buildTrace(input) {
     const ok = pair.collaborations >= 3
     summary.push({ ...pair, kept: ok ? 'yes' : 'no' })
     if (ok) result.push({ actor_id: pair.actor_id, director_id: pair.director_id })
-    frames.push(frame('group', 'HAVING', 'counts =', `Pair ${pair.actor_id} and ${pair.director_id} has ${pair.collaborations} record${pair.collaborations === 1 ? '' : 's'}, so it ${ok ? 'stays' : 'is dropped'}.`, ['actor_id', 'director_id', 'collaborations', 'kept'], summary))
+    frames.push(frame('group', 'HAVING', 'counts =', `Pair ${pair.actor_id} and ${pair.director_id} has ${pair.collaborations} record${pair.collaborations === 1 ? '' : 's'}, so it ${ok ? 'stays' : 'is dropped'}.`, ['actor_id', 'director_id', 'collaborations', 'kept'], summary, {
+      why: `The loop takes the next pair and counts its rows. This pair has ${pair.collaborations} row${pair.collaborations === 1 ? '' : 's'}, and HAVING keeps a pair only when its count is at least 3.`,
+      compare: { left: { label: 'Records for this pair', value: pair.collaborations }, right: { label: 'Needed', value: 3 }, op: ok ? '>=' : '<', verdict: ok ? 'Enough records, so the pair stays.' : 'Too few records, so the pair is dropped.' },
+    }))
   }
   result.sort((a, b) => a.actor_id - b.actor_id || a.director_id - b.director_id)
-  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} pair${result.length === 1 ? '' : 's'}.`, ['actor_id', 'director_id'], result))
+  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} pair${result.length === 1 ? '' : 's'}.`, ['actor_id', 'director_id'], result, {
+    why: `The loop stops here because every pair has been counted. The pairs that stayed are sorted by actor and then director, and ${result.length} pair${result.length === 1 ? '' : 's'} remain.`,
+  }))
   return { input, result, frames }
 }
