@@ -82,15 +82,19 @@ export function buildTrace(s) {
     letters: { ...letters },
     digit: null,
     output: '',
+    why: '',
+    compare: null,
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 1, message: `Read "${s}", ${s.length} letters.` })
-  push({ phase: 'count_letters', activeLine: 2, message: `Letter totals: ${Object.keys(letters).sort().map(c => `${c}=${letters[c]}`).join(', ')}.` })
+  push({ phase: 'init', activeLine: 1, why: `The idea: each digit word has a letter that identifies it, so count the letters first, then resolve the digits in an order where each one is known by subtraction. Nothing is known yet for this string of ${s.length} letters.`, message: `Read "${s}", ${s.length} letters.` })
+  push({ phase: 'count_letters', activeLine: 2, why: 'Count every letter once. The totals are the only input the rest of the method needs, so the order of the letters does not matter.', message: `Letter totals: ${Object.keys(letters).sort().map(c => `${c}=${letters[c]}`).join(', ')}.` })
 
   for (const { digit, letter } of UNIQUE) {
     count[digit] = letters[letter] ?? 0
     push({ phase: 'unique', activeLine: 3, digit,
+      why: `The letter '${letter}' is in "${WORDS[digit]}" but in no other digit word that is still unresolved, so every '${letter}' belongs to ${digit}. The loop continues to the next unique letter.`,
+      compare: { left: { label: `'${letter}' count`, value: count[digit] }, right: { label: 'Digit', value: digit }, op: '=', verdict: `So ${digit} appears ${count[digit]} time(s).` },
       message: `'${letter}' appears only in "${WORDS[digit]}": ${digit} = ${count[digit]}.` })
   }
 
@@ -99,6 +103,8 @@ export function buildTrace(s) {
     const line = { 1: 4, 3: 5, 5: 6, 7: 7, 9: 8 }[digit]
     count[digit] = (letters[letter] ?? 0) - removed
     push({ phase: 'subtract', activeLine: line, digit,
+      why: `'${letter}' also appears in digit words that are already known, so those copies are removed first. What is left of '${letter}' is exactly the copies of "${WORDS[digit]}".`,
+      compare: { left: { label: `'${letter}' total`, value: letters[letter] ?? 0 }, right: { label: 'Used by known digits', value: removed }, op: '>=', verdict: `The difference is ${count[digit]}, the count of ${digit}.` },
       message: `'${letter}' total ${letters[letter] ?? 0}, minus ${removed} used by ${subtract.map(other => other).join(', ')}: ${digit} = ${count[digit]}.` })
   }
 
@@ -106,10 +112,13 @@ export function buildTrace(s) {
   for (let digit = 0; digit <= 9; digit++) {
     output += String(digit).repeat(count[digit])
     push({ phase: 'build', activeLine: 9, digit, output,
+      why: `The build loop appends ${digit} exactly ${count[digit]} time(s), because that is its count. The loop moves to digit ${digit + 1 <= 9 ? digit + 1 : 'after 9'}.`,
+      compare: null,
       message: `Append ${digit} × ${count[digit]}. Output: "${output}".` })
   }
 
   push({ phase: 'done', activeLine: 9, digit: null, output,
+    why: 'The loop stops here because all ten digits, 0 to 9, have been appended in increasing order.',
     message: `Done. ${output.length} digits: "${output}".` })
   return { input: s, result: output, frames }
 }
