@@ -6,29 +6,38 @@ export function parseInput(text) {
 const at = s => code.findIndex(c => c.text.includes(s)) + 1
 export function buildTrace(input) {
   const nums = [...input]
-  const frames = [{ phase: 'start', pythonLine: 28, activeLine: at('Merge sort the whole array'), nums: [...nums], lo: 0, hi: nums.length, depth: 0, message: 'Merge sort splits the array until single elements, then merges sorted halves.' }]
+  const frames = [{ phase: 'start', pythonLine: 28, activeLine: at('Merge sort the whole array'), nums: [...nums], lo: 0, hi: nums.length, depth: 0, compare: null,
+    why: `Merge sort keeps halving the array until single values remain, then merges sorted halves back together. The whole array of ${nums.length} values is the first range.`, message: 'Merge sort splits the array until single elements, then merges sorted halves.' }]
   function sort(lo, hi, depth) {
     if (hi - lo <= 1) return
     const mid = (lo + hi) >> 1
-    frames.push({ phase: 'split', pythonLine: 6, activeLine: at('let mid be'), nums: [...nums], lo, hi, mid, depth, message: `Split [${lo}, ${hi}) at ${mid}: sort [${lo}, ${mid}) and [${mid}, ${hi}) first.` })
+    frames.push({ phase: 'split', pythonLine: 6, activeLine: at('let mid be'), nums: [...nums], lo, hi, mid, depth, compare: null,
+      why: `The range [${lo}, ${hi}) holds ${hi - lo} values, more than one, so it must be split at ${mid}. Both halves are sorted before they are merged.`, message: `Split [${lo}, ${hi}) at ${mid}: sort [${lo}, ${mid}) and [${mid}, ${hi}) first.` })
     sort(lo, mid, depth + 1)
     sort(mid, hi, depth + 1)
     const left = nums.slice(lo, mid), right = nums.slice(mid, hi)
     let i = 0, j = 0, k = lo
-    const place = (from, v, line, msg, py) => {
+    const place = (from, v, line, msg, py, why, compare) => {
       nums[k] = v
-      frames.push({ phase: 'place', pythonLine: py, activeLine: line, nums: [...nums], lo, hi, mid, k, left, right, i, j, depth, message: msg })
+      frames.push({ phase: 'place', pythonLine: py, activeLine: line, nums: [...nums], lo, hi, mid, k, left, right, i, j, depth, message: msg, why, compare })
       k++
     }
     while (i < left.length && j < right.length) {
-      if (left[i] <= right[j]) { place('l', left[i], at('write left[i] into nums[k] and move i forward'), `${left[i]} (left) is not larger than ${right[j]} (right): write ${left[i]} at index ${k}.`, 14); i++ }
-      else { place('r', right[j], at('write right[j] into nums[k] and move j forward'), `${right[j]} (right) is smaller than ${left[i]} (left): write ${right[j]} at index ${k}.`, 17); j++ }
+      if (left[i] <= right[j]) { place('l', left[i], at('write left[i] into nums[k] and move i forward'), `${left[i]} (left) is not larger than ${right[j]} (right): write ${left[i]} at index ${k}.`, 14,
+        `The two fronts are ${left[i]} on the left and ${right[j]} on the right. The left one is not larger, so it is written next, and equal values keep their original order.`,
+        { left: { label: 'Left front', value: left[i] }, right: { label: 'Right front', value: right[j] }, op: '<=', verdict: 'Not larger, so the left value goes first.' }); i++ }
+      else { place('r', right[j], at('write right[j] into nums[k] and move j forward'), `${right[j]} (right) is smaller than ${left[i]} (left): write ${right[j]} at index ${k}.`, 17,
+        `The right front ${right[j]} is smaller than the left front ${left[i]}, so the right value is written next.`,
+        { left: { label: 'Left front', value: left[i] }, right: { label: 'Right front', value: right[j] }, op: '>', verdict: 'Smaller on the right, so the right value goes first.' }); j++ }
     }
-    while (i < left.length) { place('l', left[i], at('copy leftover left items'), `Right half is exhausted: copy leftover ${left[i]} to index ${k}.`, 21); i++ }
-    while (j < right.length) { place('r', right[j], at('copy leftover right items'), `Left half is exhausted: copy leftover ${right[j]} to index ${k}.`, 25); j++ }
+    while (i < left.length) { place('l', left[i], at('copy leftover left items'), `Right half is exhausted: copy leftover ${left[i]} to index ${k}.`, 21,
+      `The right half has no values left, so the remaining left value ${left[i]} is already in order and is copied back.`, null); i++ }
+    while (j < right.length) { place('r', right[j], at('copy leftover right items'), `Left half is exhausted: copy leftover ${right[j]} to index ${k}.`, 25,
+      `The left half has no values left, so the remaining right value ${right[j]} is already in order and is copied back.`, null); j++ }
   }
   sort(0, nums.length, 0)
-  frames.push({ phase: 'done', pythonLine: 29, activeLine: at('return nums'), nums: [...nums], lo: 0, hi: nums.length, depth: 0, message: `Sorted: [${nums.join(', ')}].` })
+  frames.push({ phase: 'done', pythonLine: 29, activeLine: at('return nums'), nums: [...nums], lo: 0, hi: nums.length, depth: 0, compare: null,
+    why: `The recursion stops here because every range has been split down to single values and merged back. The array is now sorted: [${nums.join(', ')}].`, message: `Sorted: [${nums.join(', ')}].` })
   return { input: [...input], result: nums, frames }
 }
 export const code = `Merge sort the whole array by calling sort(0, length of nums)

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'Array nums (JSON)',
   url: 'https://leetcode.com/problems/sort-an-array/',
   complexity: 'O(n log n) time, O(n) extra space, stable. The visualization caps the array at 64 values.',
+  intuition: "We split the array in half and sort each half, and repeat until single values remain, then merge them back in order.",
   question: "Sort an array of integers in ascending order.",
   approaches: [
     { name: "Merge sort", intuition: "Split the array in halves, sort each half, and merge them.", time: "O(n log n)", space: "O(n)" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function SortAnArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="nums (current range highlighted)" length={step.nums.length} active={step.k ?? -1} valueAt={i => step.nums[i]}
       roleAt={i => step.phase === 'done' ? 'sorted' : i >= step.lo && i < step.hi ? 'range' : ''} />
     {step.left && <IndexedSequence label="Left half (copy)" length={step.left.length} active={step.i < step.left.length ? step.i : -1} valueAt={i => step.left[i]} roleAt={i => i < step.i ? 'used' : ''} />}
