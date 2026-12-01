@@ -37,12 +37,16 @@ export function buildTrace(expression) {
   const push = fields => frames.push({ at: null, stack: [...stack], condition: null, ...fields })
 
   let i = expression.length - 1
-  push({ phase: 'init', activeLine: 2, message: `Start from the right end of "${expression}" with an empty stack.` })
+  push({ phase: 'init', activeLine: 2,
+    why: `We scan from the right and repeat one step per character until the left end is passed. Each step either pushes a finished value or collapses a condition with the two values above it. Start at index ${i} with an empty stack.`,
+    message: `Start from the right end of "${expression}" with an empty stack.` })
 
   while (i >= 0) {
     const c = expression[i]
     if (c === ':') {
-      push({ phase: 'skip_colon', activeLine: 6, at: i, message: `Index ${i} is ':': skip it.` })
+      push({ phase: 'skip_colon', activeLine: 6, at: i,
+        why: `Index ${i} is a colon. It only separates the two branches of a condition, so it carries no value and nothing is pushed.`,
+        message: `Index ${i} is ':': skip it.` })
       i -= 1
     } else if (c === '?') {
       const condition = expression[i - 1]
@@ -51,16 +55,22 @@ export function buildTrace(expression) {
       const chosen = condition === 'T' ? whenTrue : whenFalse
       stack.push(chosen)
       push({ phase: 'process_ternary', activeLine: 10, at: i, condition,
+        compare: { left: { label: 'Condition', value: condition }, right: { label: 'Test', value: 'T' }, op: condition === 'T' ? '=' : '≠', verdict: condition === 'T' ? 'True, so keep the branch just before the question mark.' : 'False, so keep the other branch.' },
+        why: `The question mark at ${i} has the condition '${condition}' at ${i - 1}. Its two branch values are the top of the stack, and the ${condition === 'T' ? 'first' : 'second'} pop is the one that is kept.`,
         message: `Condition '${condition}' at ${i - 1}: keep ${condition === 'T' ? 'the true' : 'the false'} branch '${chosen}'.` })
       i -= 2
     } else {
       stack.push(c)
-      push({ phase: 'push_char', activeLine: 12, at: i, message: `Push '${c}' from index ${i}.` })
+      push({ phase: 'push_char', activeLine: 12, at: i,
+        why: `The character '${c}' at index ${i} is a finished value, so it goes onto the stack for a condition to the left to use.`,
+        message: `Push '${c}' from index ${i}.` })
       i -= 1
     }
   }
 
-  push({ phase: 'complete', activeLine: 13, at: null, message: `Done: the answer is '${stack[stack.length - 1]}'.` })
+  push({ phase: 'complete', activeLine: 13, at: null,
+    why: `The loop stops here because index ${i} has passed the left end. Every condition has been collapsed, so the one value left on the stack is the answer '${stack[stack.length - 1]}'.`,
+    message: `Done: the answer is '${stack[stack.length - 1]}'.` })
   return { input: expression, result: stack[stack.length - 1], frames }
 }
 
