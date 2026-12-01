@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HeapView from '../../components/shared/HeapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -8,6 +8,7 @@ const definition = {
     { id: 'start', label: 'Input', description: 'Start with the initial fuel.' },
     { id: 'drive', label: 'Drive', description: 'Consume fuel to reach the next point.' },
     { id: 'refuel', label: 'Refuel', description: 'Use the largest passed station to stay alive.' },
+    { id: 'stop', label: 'Stop refuelling', description: 'Fuel is no longer negative, so the refuel loop ends.' },
     { id: 'push', label: 'Remember station', description: 'Add its fuel to the max-heap.' },
     { id: 'done', label: 'Complete', description: 'Stops needed, or -1.' },
   ],
@@ -33,7 +34,7 @@ const definition = {
 }
 
 export default function MinRefuelStops() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const pts = run.points
     return <>
       <IndexedSequence label="Positions along the road (last = target)" length={pts.length} active={step.index} valueAt={i => pts[i][0]} roleAt={i => i === pts.length - 1 ? 'right' : i < step.index ? 'written' : ''} />

@@ -22,27 +22,51 @@ export function buildTrace({ target, startFuel, stations }) {
   let fuel = startFuel, stops = 0, prev = 0
   const frames = []
   const f = (phase, activeLine, message, extra = {}) => frames.push({ phase, activeLine, message, index: -1, heap: [...heap.data], heapState: heapView(heap, { title: "Max-heap of passed stations' fuel (root = largest)" }).heap, fuel, stops, prev, ...extra })
-  f('start', L('let heap be an empty'), `Start with ${startFuel} fuel at position 0. Stations are only "used" later, when we actually run dry.`, { pythonLine: 5 })
+  f('start', L('let heap be an empty'), `Start with ${startFuel} fuel at position 0. Stations are only "used" later, when we actually run dry.`, { pythonLine: 5, why: `We do this step and repeat it until the target is reached or we run dry with no station left. The tank starts with ${startFuel} fuel, and the heap of passed stations is still empty.` })
   for (let i = 0; i < points.length; i++) {
     const [pos, gas] = points[i]
     fuel -= pos - prev
-    f('drive', L('subtract pos - prev'), `Drive from ${prev} to ${pos} (${pos - prev} units): fuel is now ${fuel}${fuel < 0 ? ', which is negative, so we must have refuelled earlier' : ''}.`, { index: i, pythonLine: 8 })
+    const driveWhy = `Driving from ${prev} to ${pos} costs ${pos - prev} fuel. We compare the fuel left with zero to see whether the tank could cover this leg.`
+    f('drive', L('subtract pos - prev'), `Drive from ${prev} to ${pos} (${pos - prev} units): fuel is now ${fuel}${fuel < 0 ? ', which is negative, so we must have refuelled earlier' : ''}.`, {
+      index: i, pythonLine: 8, why: driveWhy,
+      compare: { left: { label: 'Fuel after driving', value: fuel }, right: { label: 'Zero', value: 0 }, op: '<', verdict: fuel < 0 ? 'Negative, so the tank ran dry before this point and a passed station is needed.' : 'Not negative, so we reached this point without refuelling.' },
+    })
+    let refuelled = false
     while (heap.size && fuel < 0) {
       const g = heap.pop()
-      fuel += g; stops++
-      f('refuel', L('take the largest fuel'), `Retroactively refuel at the best passed station (${g} fuel). Stops: ${stops}, fuel: ${fuel}.`, { index: i, pythonLine: 10 })
+      fuel += g; stops++; refuelled = true
+      f('refuel', L('take the largest fuel'), `Retroactively refuel at the best passed station (${g} fuel). Stops: ${stops}, fuel: ${fuel}.`, {
+        index: i, pythonLine: 10,
+        why: `The tank is short, so we take the largest fuel in the heap (${g}), because it adds the most fuel for one stop.`,
+        compare: { left: { label: 'Fuel now', value: fuel }, right: { label: 'Zero', value: 0 }, op: '<', verdict: fuel < 0 ? 'Still negative, so the loop takes another station.' : 'Not negative now, so the refuel loop is about to stop.' },
+      })
+    }
+    if (refuelled && fuel >= 0) {
+      f('stop', L('while the heap is not empty'), `The refuel loop stops: fuel is ${fuel}, no longer negative, so the leg to ${pos} is covered.`, {
+        index: i, pythonLine: 9,
+        why: `The refuel loop stops here because fuel is no longer negative. Any further stops would not be needed to reach ${pos}.`,
+      })
     }
     if (fuel < 0) {
-      f('done', L('if fuel is still negative'), `Even using every passed station we cannot reach ${pos}: return -1.`, { index: i, pythonLine: 13 })
+      f('done', L('if fuel is still negative'), `Even using every passed station we cannot reach ${pos}: return -1.`, {
+        index: i, pythonLine: 13,
+        why: `The refuel loop stopped with fuel still negative and the heap empty, so ${pos} cannot be reached. The stop here returns -1.`,
+      })
       return { input: { target, startFuel, stations }, points, result: -1, frames }
     }
     if (i < stations.length) {
       heap.push(gas)
-      f('push', L('push gas into the heap'), `Reached station at ${pos}: remember its ${gas} fuel in the max-heap without stopping yet.`, { index: i, pythonLine: 14 })
+      f('push', L('push gas into the heap'), `Reached station at ${pos}: remember its ${gas} fuel in the max-heap without stopping yet.`, {
+        index: i, pythonLine: 14,
+        why: `The station at ${pos} offers ${gas} fuel. We remember it, because we may never need to stop there.`,
+      })
     }
     prev = pos
   }
-  f('done', L('return stops'), `Reached the target ${target} with ${stops} refuelling stop(s).`, { index: points.length - 1, pythonLine: 16 })
+  f('done', L('return stops'), `Reached the target ${target} with ${stops} refuelling stop(s).`, {
+    index: points.length - 1, pythonLine: 16,
+    why: `The loop stops here because the target is the last point and we reached it. The answer is the number of refuels: ${stops}.`,
+  })
   return { input: { target, startFuel, stations }, points, result: stops, frames }
 }
 
