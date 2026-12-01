@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function MaximizeSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { values, flipped, remaining, sum, pointer } = step.snapshot
     return <>
       <IndexedSequence label="Sorted values" length={step.snapshot.values.length} valueAt={k => step.snapshot.values[k]} active={pointer} roleAt={k => (flipped.includes(k) ? 'flipped' : '')} />
