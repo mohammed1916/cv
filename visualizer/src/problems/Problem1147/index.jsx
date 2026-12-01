@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/longest-chunked-palindrome-decomposition/',
   complexity: 'O(n^3) time in this straightforward form. The visualization caps input at 40 letters.',
   question: "Split a string into the largest number of chunks that form a palindrome of chunks.",
+  intuition: "Peel equal prefix and suffix pairs off the ends, since each pair adds two chunks. Whatever is left in the middle is closed off as one chunk.",
   approaches: [
     { name: "Two-end chunk matching", intuition: "Match the shortest equal prefix and suffix, then recurse on the middle.", time: "O(n^3)", space: "O(n)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function ChunkedPalindrome() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Text" length={run.input.text.length} valueAt={i => run.input.text[i]} active={step.left}
       roleAt={i => (i === step.left ? 'l' : i === step.right - 1 ? 'r' : i < step.left || i >= step.right ? 'chunked' : 'open')} />
     <output aria-label="Chunk count">{`Chunks so far: ${step.count}`}</output>

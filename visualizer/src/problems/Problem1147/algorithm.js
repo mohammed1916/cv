@@ -36,7 +36,7 @@ export function buildTrace({ text }) {
   let count = 0
   let left = 0
   let right = text.length
-  frames.push({ phase: 'start', pythonLine: P('count = 0'), activeLine: L('let count = 0'), left, right, count, result: null, message: `Start with all of ${text}. Each step peels off the shortest equal prefix and suffix.` })
+  frames.push({ phase: 'start', pythonLine: P('count = 0'), activeLine: L('let count = 0'), left, right, count, result: null, why: `We repeat one step while the unmatched part is not empty: find the shortest prefix that equals the suffix of the same length, and peel both off. The unmatched part starts as the whole text, so count is 0 and the window spans ${right} letters.`, message: `Start with all of ${text}. Each step peels off the shortest equal prefix and suffix.` })
   while (left < right) {
     let size = 0
     for (let candidate = 1; candidate <= Math.floor((right - left) / 2); candidate++) {
@@ -44,14 +44,18 @@ export function buildTrace({ text }) {
     }
     if (size === 0) {
       count += 1
-      frames.push({ phase: 'middle', pythonLine: P('if size == 0'), activeLine: L('if (size === 0)'), left, right, count, result: null, message: `No prefix matches a suffix in ${text.slice(left, right)}, so it stays as one chunk.` })
+      frames.push({ phase: 'middle', pythonLine: P('if size == 0'), activeLine: L('if (size === 0)'), left, right, count, result: null,
+        why: `The loop stops here because no candidate length from 1 up to half the unmatched part matched at both ends. The remaining ${text.slice(left, right)} cannot be split further, so it counts as one chunk and the loop breaks.`,
+        compare: { left: { label: 'Matches found', value: 0 }, right: { label: 'Needed to split', value: 1 }, op: '<', verdict: 'Nothing matched, so the middle is kept whole.' }, message: `No prefix matches a suffix in ${text.slice(left, right)}, so it stays as one chunk.` })
       break
     }
     count += 2
-    frames.push({ phase: 'pair', pythonLine: P('count += 2'), activeLine: L('count += 2'), left, right, count, result: null, message: `Prefix ${text.slice(left, left + size)} matches the suffix. Two chunks added; count is ${count}.` })
+    frames.push({ phase: 'pair', pythonLine: P('count += 2'), activeLine: L('count += 2'), left, right, count, result: null,
+      why: `The shortest matching prefix and suffix have length ${size}, so both ends become finished chunks and count rises by 2. The unmatched part shrinks to ${text.slice(left + size, right - size)}, and the loop repeats on it.`,
+      compare: { left: { label: 'Prefix length', value: size }, right: { label: 'Unmatched length', value: right - left }, op: '<=', verdict: 'The matched pair fits inside the unmatched part, so it can be peeled off.' }, message: `Prefix ${text.slice(left, left + size)} matches the suffix. Two chunks added; count is ${count}.` })
     left += size
     right -= size
   }
-  frames.push({ phase: 'done', pythonLine: P('return count'), activeLine: L('return count'), left, right, count, result: count, message: `The longest decomposition has ${count} chunks.` })
+  frames.push({ phase: 'done', pythonLine: P('return count'), activeLine: L('return count'), left, right, count, result: count, why: `The loop stops here because the unmatched part is empty or was closed as one chunk. Every letter now sits in a chunk, and the count ${count} is returned.`, message: `The longest decomposition has ${count} chunks.` })
   return { input: { text }, result: count, frames }
 }
