@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -11,6 +11,7 @@ const definition = {
   url: 'https://leetcode.com/problems/valid-boomerang/',
   complexity: 'O(1) time and O(1) space: one cross product of two edge vectors.',
   question: "Decide whether three points are not all on one straight line.",
+  intuition: "We build two edge vectors from one corner and test once whether they are parallel, then stop.",
   approaches: [
     { name: "Cross product of edge vectors", intuition: "Three points are collinear exactly when the cross product of two edge vectors is zero.", time: "O(1)", space: "O(1)" },
   ],
@@ -38,7 +39,7 @@ function Plot({ points }) {
 }
 
 export default function BoomerangWorkspace() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
     renderVisual={({ run, step }) => <>
       <Plot points={run.input} />

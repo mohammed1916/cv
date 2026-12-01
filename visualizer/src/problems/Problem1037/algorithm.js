@@ -48,11 +48,11 @@ export function buildTrace(points) {
   const cross = ax * by - ay * bx
   const result = cross !== 0
   const frames = [
-    { phase: 'start', activeLine: 2, pythonLine: 2, message: 'Read the three points P0, P1 and P2.', snapshot: { points } },
-    { phase: 'inspect', activeLine: 4, pythonLine: 3, message: `Edge P0 to P1 is (${ax}, ${ay}).`, snapshot: { points, a: [ax, ay], b: null, cross: null } },
-    { phase: 'inspect', activeLine: 6, pythonLine: 4, message: `Edge P0 to P2 is (${bx}, ${by}).`, snapshot: { points, a: [ax, ay], b: [bx, by], cross: null } },
-    { phase: 'update', activeLine: 7, pythonLine: 5, message: `Cross product ${ax} * ${by} - ${ay} * ${bx} = ${cross}.`, snapshot: { points, a: [ax, ay], b: [bx, by], cross } },
-    { phase: 'done', activeLine: 8, pythonLine: 6, message: result ? 'The cross product is nonzero, so the points form a triangle.' : 'The cross product is zero, so the points are collinear or two of them coincide.', snapshot: { points, a: [ax, ay], b: [bx, by], cross } },
+    { phase: 'start', activeLine: 2, pythonLine: 2, why: `We need all three points before measuring anything. The points are (${x0}, ${y0}), (${x1}, ${y1}) and (${x2}, ${y2}).`, compare: null, message: 'Read the three points P0, P1 and P2.', snapshot: { points } },
+    { phase: 'inspect', activeLine: 4, pythonLine: 3, why: `Both edges start at P0, so we subtract P0 from P1. The first edge vector is (${ax}, ${ay}).`, compare: null, message: `Edge P0 to P1 is (${ax}, ${ay}).`, snapshot: { points, a: [ax, ay], b: null, cross: null } },
+    { phase: 'inspect', activeLine: 6, pythonLine: 4, why: `The second edge from the same corner, P0 to P2, is (${bx}, ${by}). Two edges from one corner are the only pair needed to test the line.`, compare: null, message: `Edge P0 to P2 is (${bx}, ${by}).`, snapshot: { points, a: [ax, ay], b: [bx, by], cross: null } },
+    { phase: 'update', activeLine: 7, pythonLine: 5, why: `Two edges are parallel exactly when their cross product is zero. Here it is ${ax} * ${by} - ${ay} * ${bx} = ${cross}.`, compare: { left: { label: 'Cross product', value: cross }, right: { label: 'Line test', value: 0 }, op: cross !== 0 ? '≠' : '=', verdict: cross !== 0 ? 'Not zero, so the edges point different ways.' : 'Zero, so the edges are parallel.' }, message: `Cross product ${ax} * ${by} - ${ay} * ${bx} = ${cross}.`, snapshot: { points, a: [ax, ay], b: [bx, by], cross } },
+    { phase: 'done', activeLine: 8, pythonLine: 6, why: `The check stops here: one cross product decides the answer, so no more comparisons follow. The result is ${result}.`, compare: null, message: result ? 'The cross product is nonzero, so the points form a triangle.' : 'The cross product is zero, so the points are collinear or two of them coincide.', snapshot: { points, a: [ax, ay], b: [bx, by], cross } },
   ]
   return { input: points, result, frames }
 }
