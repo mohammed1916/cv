@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-uncommon-subsequence-i.js';
@@ -15,6 +15,7 @@ const definition = {
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Two strings as a JSON array',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify([example.a, example.b]) })),
+  intuition: 'Equal strings share every subsequence, so the answer is -1. Otherwise the longer string cannot fit inside the other, so its length is the answer.',
   complexity: 'Time is O(n + m) to compare the two strings. Space is O(1).',
   question: 'Given two strings, return the length of their longest uncommon subsequence, or -1 if none exists.',
   approaches: [
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function LongestUncommonSubsequenceIVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LongestUncommonSubsequenceIScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <LongestUncommonSubsequenceIScene run={run} step={step} />} />
 }
 
 export default withProblemStory(LongestUncommonSubsequenceIVisualizer, storyGuide);
