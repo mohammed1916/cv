@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function DistributeCandies() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Candies per person" length={run.input.numPeople} valueAt={i => step.totals[i]}
       active={step.person} indexOffset={0} roleAt={i => (i === step.person ? 'receiving' : '')} />
     <output aria-label="Candies left">{`Candies left: ${step.left}`}</output>

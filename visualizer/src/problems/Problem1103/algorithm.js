@@ -36,15 +36,22 @@ export function buildTrace(input) {
   let left = candies
   let give = 1
   let person = 0
-  const frames = [{ phase: 'start', pythonLine: P('result = [0]'), activeLine: L('const totals'), person: -1, totals: [...totals], left, message: `${candies} candies and ${numPeople} people. The first gift is 1.` }]
+  const frames = [{ phase: 'start', pythonLine: P('result = [0]'), activeLine: L('const totals'), person: -1, totals: [...totals], left, message: `${candies} candies and ${numPeople} people. The first gift is 1.`, why: `We do this step and repeat it until the candies run out. Each person starts at 0, and the gifts follow 1, 2, 3, ... in turn around the people. Here ${candies} candies are waiting and the first gift is 1.` }]
   while (left > 0) {
     const amount = Math.min(give, left)
+    const remainingBefore = left
     totals[person] += amount
     left -= amount
-    frames.push({ phase: 'give', pythonLine: P('amount = min'), activeLine: L('const amount'), person, totals: [...totals], left, message: `Give ${amount} to person ${person}. ${left} candies remain.` })
+    const fits = give <= remainingBefore
+    frames.push({ phase: 'give', pythonLine: P('amount = min'), activeLine: L('const amount'), person, totals: [...totals], left, message: `Give ${amount} to person ${person}. ${left} candies remain.`,
+      why: `The planned gift is ${give}, and ${remainingBefore} candies were left. ${fits ? `The full gift fits, so person ${person} receives all ${amount}.` : `Not enough is left, so person ${person} receives only the ${amount} remaining and the cycle ends.`}`,
+      compare: { left: { label: 'Planned gift', value: give }, right: { label: 'Candies left before', value: remainingBefore }, op: fits ? '<=' : '>', verdict: fits ? 'The full gift is handed over.' : 'The gift is cut short to what remains.' } })
     give += 1
     person = (person + 1) % numPeople
   }
-  frames.push({ phase: 'done', pythonLine: P('return result'), activeLine: L('return totals'), person: -1, totals: [...totals], left, message: `Final totals: ${totals.join(', ')}.` })
+  frames.push({ phase: 'done', pythonLine: P('while left > 0'), activeLine: L('while (left > 0)'), person: -1, totals: [...totals], left, message: 'No candies are left, so the loop stops.',
+    why: 'The loop stops here because the candies left have reached 0, so the condition left > 0 is false. No further gift can be made.',
+    compare: { left: { label: 'Candies left', value: left }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'The while condition is now false, so the loop exits.' } })
+  frames.push({ phase: 'done', pythonLine: P('return result'), activeLine: L('return totals'), person: -1, totals: [...totals], left, message: `Final totals: ${totals.join(', ')}.`, why: `Every gift has been added to its person, so the totals are final: ${totals.join(', ')}.` })
   return { input, result: totals, frames }
 }
