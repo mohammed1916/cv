@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/dinner-plate-stacks/',
   complexity: 'O(log n) per push and popAtStack with a min heap of stacks that have room. The visualization caps input at 15 operations.',
   question: "Design a set of stacks with a fixed capacity that can push to the leftmost non-full stack and pop from a chosen index.",
+  intuition: "We put each plate on the lowest stack with room, and we answer each operation in turn until every operation has been answered.",
   approaches: [
     { name: "Min-heap of non-full stacks", intuition: "Track stacks that still have room in a min-heap so pushes go to the leftmost open one.", time: "O(log n) per operation", space: "O(n)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function DinnerPlates() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <table aria-label="Plate stacks">
       <thead><tr><th scope="col">Stack</th><th scope="col">Plates (bottom to top)</th></tr></thead>
       <tbody>{step.stacks.length === 0 ? <tr><td colSpan={2}>No stacks yet</td></tr> : step.stacks.map((s, i) => (

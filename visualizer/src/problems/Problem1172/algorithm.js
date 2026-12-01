@@ -24,7 +24,7 @@ export function buildTrace({ capacity, operations, arguments: args }) {
   const stacks = []
   const room = new Set()
   const result = []
-  const frames = [{ phase: 'start', pythonLine: 4, activeLine: L.start, stacks: [], picked: -1, message: `Each stack holds ${capacity}.` }]
+  const frames = [{ phase: 'start', pythonLine: 4, activeLine: L.start, stacks: [], picked: -1, why: `No plates exist yet, so the first push opens stack 0. Each stack holds at most ${capacity}.`, message: `Each stack holds ${capacity}.` }]
   const lowestRoom = () => {
     for (const i of [...room]) if (i >= stacks.length || stacks[i].length >= capacity) room.delete(i)
     return room.size ? Math.min(...room) : -1
@@ -38,7 +38,7 @@ export function buildTrace({ capacity, operations, arguments: args }) {
       stacks[s].push(args[i][0])
       if (stacks[s].length === capacity) room.delete(s)
       picked = s
-      frames.push({ phase: 'push', pythonLine: 15, activeLine: L.push, stacks: stacks.map(x => [...x]), picked, message: `Push ${args[i][0]} onto stack ${s}.` })
+      frames.push({ phase: 'push', pythonLine: 15, activeLine: L.push, stacks: stacks.map(x => [...x]), picked, why: `Push ${args[i][0]} goes to the lowest stack with room, which is stack ${s}. It now holds ${stacks[s].length} of ${capacity}.`, compare: { left: { label: 'stack size', value: stacks[s].length }, right: { label: 'capacity', value: capacity }, op: '<=', verdict: stacks[s].length === capacity ? 'The stack is full, so it leaves the room heap.' : 'The stack still has room, so it stays in the room heap.' }, message: `Push ${args[i][0]} onto stack ${s}.` })
     } else if (op === 'pop') {
       while (stacks.length && stacks[stacks.length - 1].length === 0) stacks.pop()
       if (stacks.length === 0) {
@@ -49,7 +49,7 @@ export function buildTrace({ capacity, operations, arguments: args }) {
         room.add(s)
         picked = s
       }
-      frames.push({ phase: 'pop', pythonLine: picked === -1 ? 23 : 26, activeLine: L.pop, stacks: stacks.map(x => [...x]), picked, message: `pop returns ${answer}.` })
+      frames.push({ phase: 'pop', pythonLine: picked === -1 ? 23 : 26, activeLine: L.pop, stacks: stacks.map(x => [...x]), picked, why: answer === -1 ? `Every stack is empty, so there is nothing to pop and the answer is -1. The loop stops here for this operation.` : `The rightmost non-empty stack is ${picked}, so pop takes its top value ${answer} and that stack regains room.`, compare: answer === -1 ? { left: { label: 'stacks left', value: stacks.length }, right: { label: 'stacks needed', value: 1 }, op: '<', verdict: 'No stack remains to pop from, so the answer is -1.' } : undefined, message: `pop returns ${answer}.` })
     } else {
       const s = args[i][0]
       if (s >= stacks.length || stacks[s].length === 0) {
@@ -59,11 +59,11 @@ export function buildTrace({ capacity, operations, arguments: args }) {
         room.add(s)
         picked = s
       }
-      frames.push({ phase: 'popAtStack', pythonLine: picked === -1 ? 32 : 34, activeLine: L.popAtStack, stacks: stacks.map(x => [...x]), picked, message: `popAtStack ${s} returns ${answer}.` })
+      frames.push({ phase: 'popAtStack', pythonLine: picked === -1 ? 32 : 34, activeLine: L.popAtStack, stacks: stacks.map(x => [...x]), picked, why: answer === -1 ? `Stack ${s} is missing or empty, so there is no plate to take and the answer is -1.` : `Stack ${s} is the one named, so its top plate ${answer} is taken and the stack regains room.`, compare: { left: { label: 'index', value: s }, right: { label: 'stacks', value: stacks.length }, op: '<', verdict: s < stacks.length ? 'The index names an existing stack.' : 'The index is past the last stack, so the answer is -1.' }, message: `popAtStack ${s} returns ${answer}.` })
     }
     result.push(answer)
   })
-  frames.push({ phase: 'done', pythonLine: 37, activeLine: L.done, stacks: stacks.map(x => [...x]), picked: -1, message: 'All operations are answered.' })
+  frames.push({ phase: 'done', pythonLine: 37, activeLine: L.done, stacks: stacks.map(x => [...x]), picked: -1, why: `The loop stops because all ${operations.length} operations are answered. The results are in order.`, message: 'All operations are answered.' })
   return { input: { capacity, operations, arguments: args }, result, frames }
 }
 
