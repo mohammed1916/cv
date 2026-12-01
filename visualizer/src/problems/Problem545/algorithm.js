@@ -89,24 +89,35 @@ export function buildTrace(values) {
     result: null, ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: 'Boundary = root, then the left boundary, then the leaves left to right, then the right boundary bottom-up.' })
+  push({ phase: 'init', activeLine: 2,
+    why: 'We do this step and repeat it until the walk runs out of boundary nodes: the boundary is built in three passes, the left edge, the leaves, and the right edge read bottom-up. Nothing is collected yet.',
+    message: 'Boundary = root, then the left boundary, then the leaves left to right, then the right boundary bottom-up.' })
 
   boundary.push(root.val)
   marks[root.id] = 'root'
-  push({ phase: 'root', activeLine: 3, cursor: root.id, message: `Start with the root ${root.val}.` })
+  push({ phase: 'root', activeLine: 3, cursor: root.id,
+    why: `The root ${root.val} is always the first boundary value, so it is appended before any walk starts. It is not repeated later as a leaf.`,
+    message: `Start with the root ${root.val}.` })
 
   let node = root.left
   if (!node) {
-    push({ phase: 'left_boundary', activeLine: 6, message: 'No left child, so the left boundary is empty.' })
+    push({ phase: 'left_boundary', activeLine: 6,
+      why: 'The root has no left child, so the test for a left node is false and the left boundary is empty.',
+      message: 'No left child, so the left boundary is empty.' })
   }
   while (node && !isLeaf(node)) {
     boundary.push(node.val)
     marks[node.id] = 'left'
-    push({ phase: 'left_boundary', activeLine: 7, cursor: node.id, message: `Left boundary: append ${node.val}. Prefer the left child.` })
+    push({ phase: 'left_boundary', activeLine: 7, cursor: node.id,
+      why: `Node ${node.val} has a child, so it is an internal node on the left edge and is appended. The next node is its left child if it has one, otherwise its right child.`,
+      compare: { left: { label: 'Children of node', value: (node.left ? 1 : 0) + (node.right ? 1 : 0) }, right: { label: 'Leaf threshold', value: 0 }, op: '>', verdict: 'It has a child, so it is not a leaf and stays on the left edge.' },
+      message: `Left boundary: append ${node.val}. Prefer the left child.` })
     node = node.left || node.right
   }
   if (node && isLeaf(node)) {
-    push({ phase: 'left_boundary', activeLine: 6, cursor: node.id, message: `Node ${node.val} is a leaf, so it stops the left boundary. It is collected in the leaf pass.` })
+    push({ phase: 'left_boundary', activeLine: 6, cursor: node.id,
+      why: `The loop stops here because node ${node.val} is a leaf, which fails the not-a-leaf test. Leaves are not added on the left pass; the leaf pass collects them in order.`,
+      message: `Node ${node.val} is a leaf, so it stops the left boundary. It is collected in the leaf pass.` })
   }
 
   const collectLeaves = current => {
@@ -114,13 +125,17 @@ export function buildTrace(values) {
     if (isLeaf(current) && current !== root) {
       boundary.push(current.val)
       marks[current.id] = 'leaf'
-      push({ phase: 'leaves', activeLine: 11, cursor: current.id, message: `Leaf ${current.val} appended, left to right.` })
+      push({ phase: 'leaves', activeLine: 11, cursor: current.id,
+        why: `Node ${current.val} has no children, so it is a leaf. The leaf pass reaches it in left-to-right order and appends it.`,
+        message: `Leaf ${current.val} appended, left to right.` })
       return
     }
     collectLeaves(current.left)
     collectLeaves(current.right)
   }
-  push({ phase: 'leaves', activeLine: 14, message: 'Walk the whole tree left to right and append every leaf, except the root.' })
+  push({ phase: 'leaves', activeLine: 14,
+    why: 'Every leaf in the tree belongs to the boundary, so a full left-to-right walk checks each node. Internal nodes are skipped here because they were handled on an edge.',
+    message: 'Walk the whole tree left to right and append every leaf, except the root.' })
   collectLeaves(root.left)
   collectLeaves(root.right)
 
@@ -128,26 +143,38 @@ export function buildTrace(values) {
   rightList = right
   node = root.right
   if (!node) {
-    push({ phase: 'right_boundary', activeLine: 17, message: 'No right child, so the right boundary is empty.' })
+    push({ phase: 'right_boundary', activeLine: 17,
+      why: 'The root has no right child, so the right edge is empty and nothing is collected from it.',
+      message: 'No right child, so the right boundary is empty.' })
   }
   while (node && !isLeaf(node)) {
     right.push(node.val)
     marks[node.id] = 'right'
-    push({ phase: 'right_boundary', activeLine: 19, cursor: node.id, message: `Right boundary (collected top-down): ${node.val}. Prefer the right child.` })
+    push({ phase: 'right_boundary', activeLine: 19, cursor: node.id,
+      why: `Node ${node.val} is internal, so it is collected on the right edge. It is stored top-down and reversed later so the output reads bottom-up.`,
+      message: `Right boundary (collected top-down): ${node.val}. Prefer the right child.` })
     node = node.right || node.left
   }
   if (node && isLeaf(node)) {
-    push({ phase: 'right_boundary', activeLine: 18, cursor: node.id, message: `Node ${node.val} is a leaf, so it stops the right boundary. It was already collected as a leaf.` })
+    push({ phase: 'right_boundary', activeLine: 18, cursor: node.id,
+      why: `The loop stops here because node ${node.val} is a leaf, so the not-a-leaf test fails. It was already collected in the leaf pass, so it is not added again.`,
+      message: `Node ${node.val} is a leaf, so it stops the right boundary. It was already collected as a leaf.` })
   }
 
   const reversed = [...right].reverse()
   reversedList = reversed
-  push({ phase: 'reverse', activeLine: 21, message: right.length
-    ? `Reverse the right boundary: [${right.join(', ')}] becomes [${reversed.join(', ')}].`
-    : 'Nothing to reverse, because the right boundary is empty.' })
+  push({ phase: 'reverse', activeLine: 21,
+    why: right.length
+      ? `The right edge was collected top-down, but the answer needs it bottom-up. Reversing [${right.join(', ')}] gives [${reversed.join(', ')}].`
+      : 'The right edge is empty, so reversing it changes nothing.',
+    message: right.length
+      ? `Reverse the right boundary: [${right.join(', ')}] becomes [${reversed.join(', ')}].`
+      : 'Nothing to reverse, because the right boundary is empty.' })
 
   const result = [...boundary, ...reversed]
-  push({ phase: 'done', activeLine: 21, message: `Done. The boundary is [${result.join(', ')}].`, result })
+  push({ phase: 'done', activeLine: 21,
+    why: `The walk stops here because the left edge, the leaves, and the right edge have all been processed. Joining the boundary and the reversed right edge gives [${result.join(', ')}].`,
+    message: `Done. The boundary is [${result.join(', ')}].`, result })
   return { input: values, result, frames }
 }
 

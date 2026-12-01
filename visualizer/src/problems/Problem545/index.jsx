@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/boundary-of-binary-tree.js';
@@ -10,6 +10,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 
 const definition = {
   ...algorithm,
+  intuition: 'We do this step and repeat it along each edge of the tree until the boundary is complete: left edge, leaves, then the right edge reversed.',
   number: '545',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function BoundaryOfBinaryTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BoundaryOfBinaryTreeScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <BoundaryOfBinaryTreeScene run={run} step={step} />} />
 }
 
 export default withProblemStory(BoundaryOfBinaryTree, storyGuide);
