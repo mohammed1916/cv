@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/kill-process.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '582',
+  intuition: 'We do this step for each process on the stack and repeat until every descendant is killed, then stop and return the list.',
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Process table (JSON object with pid, ppid and kill)',
@@ -27,7 +28,7 @@ const definition = {
 }
 
 function KillProcessVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <KillProcessScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <KillProcessScene run={run} step={step} />} />
 }
 
 export default withProblemStory(KillProcessVisualizer, storyGuide);
