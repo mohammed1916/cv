@@ -46,30 +46,65 @@ export function buildTrace(nums) {
   })
 
   if (nums.length <= 1) {
-    snap('init', 2, `Length ${nums.length} <= 1: the answer is ${nums.length}.`)
-    snap('done', 2, `Return ${nums.length}.`, { result: nums.length })
+    snap('init', 2, `Length ${nums.length} <= 1: the answer is ${nums.length}.`, {
+      why: `There ${nums.length === 1 ? 'is 1 value' : 'are 0 values'}, so there is no neighbour pair to compare. The answer is the length itself.`,
+    })
+    snap('done', 2, `Return ${nums.length}.`, {
+      result: nums.length,
+      why: 'Nothing is left to scan, so the function returns the length straight away.',
+    })
     return { input: [...nums], result: nums.length, frames }
   }
 
-  snap('init', 3, `up = 1 and down = 1 (the first element counts as either kind of end).`)
+  snap('init', 3, `up = 1 and down = 1 (the first element counts as either kind of end).`, {
+    why: 'Any single value is a wiggle of length 1, so both counters start at 1 before the first pair is compared.',
+  })
+
+  // Compare the current value with its left neighbour; the verdict names what the pair allows.
+  const pairCompare = i => {
+    const op = nums[i] > nums[i - 1] ? '>' : nums[i] < nums[i - 1] ? '<' : '='
+    const verdict = op === '>' ? 'A rise, so it may extend a wiggle that ended in a fall.'
+      : op === '<' ? 'A fall, so it may extend a wiggle that ended in a rise.'
+        : 'Equal values, so the pair is not a wiggle step.'
+    return { left: { label: `nums[${i}]`, value: nums[i] }, right: { label: `nums[${i - 1}]`, value: nums[i - 1] }, op, verdict }
+  }
 
   for (let i = 1; i < nums.length; i++) {
-    snap('scan', 4, `Compare nums[${i}] = ${nums[i]} with nums[${i - 1}] = ${nums[i - 1]}.`, { index: i })
+    snap('scan', 4, `Compare nums[${i}] = ${nums[i]} with nums[${i - 1}] = ${nums[i - 1]}.`, {
+      index: i,
+      compare: pairCompare(i),
+      why: `Look at the pair nums[${i - 1}] and nums[${i}] to find the direction of this step. Only a change of direction can extend the wiggle.`,
+    })
     if (nums[i] > nums[i - 1]) {
       up = down + 1
       selected = [...selected, i]
-      snap('rise', 5, `Rise: up = down + 1 = ${up}.`, { index: i })
+      snap('rise', 5, `Rise: up = down + 1 = ${up}.`, {
+        index: i,
+        why: `${nums[i]} is larger than ${nums[i - 1]}, so this step rises. A rise follows a fall-ending wiggle of length down = ${down}, so up becomes ${up}.`,
+      })
     } else if (nums[i] < nums[i - 1]) {
       down = up + 1
       selected = [...selected, i]
-      snap('fall', 6, `Fall: down = up + 1 = ${down}.`, { index: i })
+      snap('fall', 6, `Fall: down = up + 1 = ${down}.`, {
+        index: i,
+        why: `${nums[i]} is smaller than ${nums[i - 1]}, so this step falls. A fall follows a rise-ending wiggle of length up = ${up}, so down becomes ${down}.`,
+      })
     } else {
-      snap('flat', 6, 'Equal neighbours do not change the wiggle.', { index: i })
+      snap('flat', 6, 'Equal neighbours do not change the wiggle.', {
+        index: i,
+        why: `${nums[i]} equals ${nums[i - 1]}, so neither direction is present. The counters stay as they are and this value is skipped.`,
+      })
     }
   }
 
+  // The for loop has no pairs left, so it stops here; the answer is the longer wiggle.
   const result = Math.max(up, down)
-  snap('done', 7, `Return max(up=${up}, down=${down}) = ${result}.`, { index: null, result })
+  snap('done', 7, `Return max(up=${up}, down=${down}) = ${result}.`, {
+    index: null,
+    result,
+    compare: { left: { label: 'up', value: up }, right: { label: 'down', value: down }, op: up >= down ? '>=' : '<', verdict: 'The longer counter is the answer.' },
+    why: `The loop stops because every neighbour pair has been compared. A wiggle can end on either a rise or a fall, so the answer is the larger of up and down.`,
+  })
   return { input: [...nums], result, frames }
 }
 
