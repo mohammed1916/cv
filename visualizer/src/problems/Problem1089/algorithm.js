@@ -49,40 +49,54 @@ export function buildTrace(input) {
   const n = arr.length
   const frames = []
   let last = null
-  const push = (phase, key, message, extra = {}, pyKey = key) => frames.push({
+  const push = (phase, key, message, extra = {}, pyKey = key, why = '', compare = null) => frames.push({
     phase,
     activeLine: codeLine(key),
     pythonLine: pythonLine(pyKey),
+    why,
+    compare,
     message,
     state: { arr: [...arr], n, last, src: null, value: null, ...extra },
   })
 
-  push('start', 'const zeros = arr.filter', `Array length ${n}. Positions past the end are discarded.`, {}, 'zeros = arr.count(0)')
+  push('start', 'const zeros = arr.filter', `Array length ${n}. Positions past the end are discarded.`, {}, 'zeros = arr.count(0)',
+    `We do this step and repeat it for each original value from the right until every value is read, so each zero can be copied twice without overwriting an unread value. Here the array has length ${n}, and positions past the end will be dropped.`)
   const zeros = arr.filter(v => v === 0).length
   last = n + zeros - 1
-  push('count', 'const zeros = arr.filter', `${zeros} zeros, so the expanded array has length ${n + zeros}. Its last slot is virtual index ${last}.`, {}, 'zeros = arr.count(0)')
+  push('count', 'const zeros = arr.filter', `${zeros} zeros, so the expanded array has length ${n + zeros}. Its last slot is virtual index ${last}.`, {}, 'zeros = arr.count(0)',
+    `Each zero needs one extra slot, so count the ${zeros} zero${zeros === 1 ? '' : 's'} first. The write pointer therefore starts at virtual index ${last}, the end of the expanded array.`)
 
   for (let src = n - 1; src >= 0; src--) {
     const value = arr[src]
-    push('read', 'value = arr[src]', `Read ${value} from original index ${src}.`, { src, value })
+    push('read', 'value = arr[src]', `Read ${value} from original index ${src}.`, { src, value },
+      'value = arr[src]', `Read the original value ${value} at index ${src}. Reading from the right keeps every unread value safe from being overwritten.`)
     if (last < n) {
       arr[last] = value
-      push('write', 'if (last < arr.length) arr[last] = value', `Write ${value} at index ${last}.`, { src, value }, 'if last < len(arr): arr[last] = value')
+      push('write', 'if (last < arr.length) arr[last] = value', `Write ${value} at index ${last}.`, { src, value }, 'if last < len(arr): arr[last] = value',
+        `Check whether the write slot ${last} is inside the array. It is, so ${value} is written there.`,
+        { left: { label: 'Write slot', value: last }, right: { label: 'Array length', value: n }, op: '<', verdict: 'Inside the array, so the write happens.' })
     } else {
-      push('write', 'if (last < arr.length) arr[last] = value', `Virtual index ${last} is past the end, so ${value} is discarded.`, { src, value }, 'if last < len(arr): arr[last] = value')
+      push('write', 'if (last < arr.length) arr[last] = value', `Virtual index ${last} is past the end, so ${value} is discarded.`, { src, value }, 'if last < len(arr): arr[last] = value',
+        `Check whether the write slot ${last} is inside the array. It is not, so ${value} is discarded. The loop continues with the next value on the left.`,
+        { left: { label: 'Write slot', value: last }, right: { label: 'Array length', value: n }, op: '>=', verdict: 'Past the end, so the write is discarded.' })
     }
     last -= 1
     if (value === 0) {
       if (last < n) {
         arr[last] = 0
-        push('write', 'if (last < arr.length) arr[last] = 0', `The zero also writes a second copy at index ${last}.`, { src, value }, 'if last < len(arr): arr[last] = 0')
+        push('write', 'if (last < arr.length) arr[last] = 0', `The zero also writes a second copy at index ${last}.`, { src, value }, 'if last < len(arr): arr[last] = 0',
+          `This value is zero, so it needs a second slot. Slot ${last} is inside the array, so the second zero is written there.`,
+          { left: { label: 'Second zero slot', value: last }, right: { label: 'Array length', value: n }, op: '<', verdict: 'Inside the array, so the second zero is written.' })
       } else {
-        push('write', 'if (last < arr.length) arr[last] = 0', `The second copy would land at ${last}, past the end, so it is discarded.`, { src, value }, 'if last < len(arr): arr[last] = 0')
+        push('write', 'if (last < arr.length) arr[last] = 0', `The second copy would land at ${last}, past the end, so it is discarded.`, { src, value }, 'if last < len(arr): arr[last] = 0',
+          `This value is zero, so it needs a second slot. Slot ${last} is past the end, so this second zero is discarded.`,
+          { left: { label: 'Second zero slot', value: last }, right: { label: 'Array length', value: n }, op: '>=', verdict: 'Past the end, so the second zero is discarded.' })
       }
       last -= 1
     }
   }
-  push('done', 'return arr', `Final array: [${arr.join(', ')}].`)
+  push('done', 'return arr', `Final array: [${arr.join(', ')}].`, {}, 'return arr',
+    `The read loop stops here because every original value has been read from the right. The array now holds the expanded values, cut to the original length: [${arr.join(', ')}].`)
   return { input, result: arr, frames }
 }
 
