@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   url: 'https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/',
   complexity: 'O(n) time after prefix sums, and O(n) space for the side tables.',
   question: "Find three non-overlapping subarrays of length k with the largest total sum and return their start indices.",
+  intuition: "We slide the middle window one step at a time and repeat, keeping the best total, until the middle window reaches the last valid start.",
   approaches: [
     { name: "Best window to each side", intuition: "Precompute the best window starting at or before and at or after each position, then combine the middle window.", time: "O(n)", space: "O(n)" },
   ],
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function MaxSumThreeSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const windows = step.starts ?? step.best ?? []
     const role = i => {
       const inWindow = windows.some(s => i >= s && i < s + run.input.k)
