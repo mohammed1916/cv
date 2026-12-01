@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function ShortestSuperstring() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`dp[mask=${step.mask.toString(2).padStart(run.input.length, '0')}][last] (best overlap)`} length={run.input.length}
       valueAt={i => step.row[i]} active={step.last ?? -1} roleAt={i => step.mask >> i & 1 ? 'match' : ''} />
     <IndexedSequence label="Words (index = bit position)" length={run.input.length} valueAt={i => run.input[i]}
