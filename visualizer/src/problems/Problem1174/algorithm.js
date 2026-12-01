@@ -53,7 +53,7 @@ def immediate_percentage_first(delivery):
 const pyLines = python.split('\n')
 const L = text => lineOf(sqlLines, text)
 const P = text => lineOf(pyLines, text)
-const frameAt = (phase, sqlText, pyText, message, columns, rows) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, columns, rows: snap(rows) })
+const frameAt = (phase, sqlText, pyText, message, columns, rows, extra = {}) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, columns, rows: snap(rows), ...extra })
 
 export const phases = [
   { id: 'load', label: 'Load', description: 'Read the delivery rows.' },
@@ -96,22 +96,28 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const deliveries = input.deliveries
-  const frames = [frameAt('load', 'FROM Delivery', 'def immediate_percentage_first', `Load ${deliveries.length} deliveries.`, COLS, deliveries)]
+  const frames = [frameAt('load', 'FROM Delivery', 'def immediate_percentage_first', `Load ${deliveries.length} deliveries.`, COLS, deliveries, { why: 'The query starts from every delivery row, because a customer’s first order can only be found across all of that customer’s rows.' })]
   const earliest = new Map()
   for (const row of deliveries) {
     const current = earliest.get(row.customer_id)
     if (current === undefined || row.order_date < current) earliest.set(row.customer_id, row.order_date)
   }
   const firstDates = [...earliest].map(([customer_id, first_date]) => ({ customer_id, first_date }))
-  frames.push(frameAt('first', 'MIN(order_date)', 'first_dates = delivery', `Find the first order date of ${firstDates.length} customers.`, ['customer_id', 'first_date'], firstDates))
+  frames.push(frameAt('first', 'MIN(order_date)', 'first_dates = delivery', `Find the first order date of ${firstDates.length} customers.`, ['customer_id', 'first_date'], firstDates, { why: `MIN(order_date) per customer takes each customer's earliest date. ${firstDates.length} customers have one.` }))
   const firsts = deliveries.filter(row => row.order_date === earliest.get(row.customer_id))
-  frames.push(frameAt('firsts', 'JOIN first_orders', 'firsts = firsts[', 'Keep the orders placed on each customer’s first date.', COLS, firsts))
+  frames.push(frameAt('firsts', 'JOIN first_orders', 'firsts = firsts[', 'Keep the orders placed on each customer’s first date.', COLS, firsts, {
+    why: `A row survives only when its order_date equals its customer's earliest date. That keeps ${firsts.length} of ${deliveries.length} rows.`,
+    compare: { left: { label: 'first orders kept', value: firsts.length }, right: { label: 'all rows', value: deliveries.length }, op: '<=', verdict: 'Later orders from the same customer drop out here.' },
+  }))
   const flagged = firsts.map(row => ({ delivery_id: row.delivery_id, is_immediate: row.order_date === row.customer_pref_delivery_date ? 1 : 0 }))
-  frames.push(frameAt('compare', 'SUM(CASE WHEN order_date', 'flags = firsts', 'Mark first orders whose preferred date is the order date.', ['delivery_id', 'is_immediate'], flagged))
+  frames.push(frameAt('compare', 'SUM(CASE WHEN order_date', 'flags = firsts', 'Mark first orders whose preferred date is the order date.', ['delivery_id', 'is_immediate'], flagged, {
+    why: 'Each kept first order is compared with its own preferred date. A match is flagged 1, and a mismatch is flagged 0.',
+    compare: firsts.length ? { left: { label: 'order_date of first row', value: firsts[0].order_date }, right: { label: 'preferred date', value: firsts[0].customer_pref_delivery_date }, op: '=', verdict: firsts[0].order_date === firsts[0].customer_pref_delivery_date ? 'They match, so this first order is immediate.' : 'They differ, so this first order is not immediate.' } : undefined,
+  }))
   const immediate = flagged.reduce((sum, row) => sum + row.is_immediate, 0)
   const share = flagged.length ? Math.round((10000 * immediate) / flagged.length) / 100 : 0
-  frames.push(frameAt('percent', 'SELECT ROUND', 'share = round', `${immediate} of ${flagged.length} first orders are immediate.`, ['immediate_percentage'], [{ immediate_percentage: share }]))
+  frames.push(frameAt('percent', 'SELECT ROUND', 'share = round', `${immediate} of ${flagged.length} first orders are immediate.`, ['immediate_percentage'], [{ immediate_percentage: share }], { why: `${immediate} of ${flagged.length} first orders are immediate, so the share is ${share}.` }))
   const result = [{ immediate_percentage: share }]
-  frames.push(frameAt('done', 'FROM firsts', 'return pd', 'Output immediate_percentage.', ['immediate_percentage'], result))
+  frames.push(frameAt('done', 'FROM firsts', 'return pd', 'Output immediate_percentage.', ['immediate_percentage'], result, { why: `The query stops here: the single result row is immediate_percentage = ${share}.` }))
   return { input, result, frames }
 }
