@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -15,6 +15,7 @@ const definition = {
   inputLabel: 'Object with arr (maximum tree, level order) and val (JSON)',
   url: 'https://leetcode.com/problems/maximum-binary-tree-ii/',
   complexity: 'O(h) time, where h is the height of the tree. Only the right spine is walked. The visualization caps the tree at 12 entries.',
+  intuition: 'We walk down the right spine of the maximum tree and repeat one comparison per node until val either becomes a new root or finds an empty spot.',
   question: "Insert a value into a maximum binary tree built from an earlier array, where the new value is appended as the last element of that array.",
   approaches: [
     { name: "Walk the right spine", intuition: "The new value either becomes the root or is inserted on the right spine, pushing the smaller subtree down.", time: "O(n)", space: "O(h)" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function MaximumBinaryTreeII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     if (step.node !== null) roles[step.node] = step.node === step.newId ? 'match' : 'active'
     const tags = step.node === step.newId ? { [step.newId]: 'new' } : {}

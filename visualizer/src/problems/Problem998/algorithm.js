@@ -54,10 +54,10 @@ export function buildTrace({ arr, val }) {
   const newId = nextId
   const frames = []
   const PY = { start: P('def insert_into_max_tree'), attach: P('return TreeNode(val)'), wrap: P('return TreeNode(val, node)'), descend: P('if val > node.val:'), relink: P('node.right = insert(node.right)'), done: P('return level_order(insert(build(arr)))') }
-  const record = (phase, activeLine, node, message) => {
-    frames.push({ phase, activeLine, pythonLine: PY[phase], node, newId, tree: snapshot(work), message })
+  const record = (phase, activeLine, node, message, why = message, compare = null) => {
+    frames.push({ phase, activeLine, pythonLine: PY[phase], node, newId, tree: snapshot(work), message, why, compare })
   }
-  record('start', L('def insertIntoMaxTree'), null, `Insert ${val} after [${show(arr)}]. Start at the root ${arr[0]}.`)
+  record('start', L('def insertIntoMaxTree'), null, `Insert ${val} after [${show(arr)}]. Start at the root ${arr[0]}.`, `We walk down the right spine, repeating one comparison per node until val finds its place. We start at the root ${arr[0]}, the largest value.`)
   // Attach the returned subtree where it came from: under `parent` on `side`, or as the new root.
   const attach = (parent, side, child) => {
     if (parent) parent[side] = child
@@ -67,23 +67,23 @@ export function buildTrace({ arr, val }) {
     if (!node) {
       const leaf = { id: nextId++, value: val, left: null, right: null }
       attach(parent, side, leaf)
-      record('attach', L('return a new node with value val'), leaf.id, `An empty spot is reached, so ${val} becomes a leaf here.`)
+      record('attach', L('return a new node with value val'), leaf.id, `An empty spot is reached, so ${val} becomes a leaf here.`, `The recursion stops here: there is no node left on the right spine, so ${val} becomes a new leaf and the walk backtracks up with it attached.`)
       return leaf
     }
     if (val > node.value) {
       const wrapper = { id: nextId++, value: val, left: node, right: null }
       attach(parent, side, wrapper)
-      record('wrap', L('whose left child is root'), wrapper.id, `${val} is larger than ${node.value}, so it becomes the root of this subtree and ${node.value} moves to its left.`)
+      record('wrap', L('whose left child is root'), wrapper.id, `${val} is larger than ${node.value}, so it becomes the root of this subtree and ${node.value} moves to its left.`, `The recursion stops here: ${val} is larger than ${node.value}, so ${val} wraps this node as its new root and ${node.value} becomes its left child.`, { left: { label: 'val', value: val }, right: { label: 'root', value: node.value }, op: '>', verdict: 'Larger, so val takes this place.' })
       return wrapper
     }
-    record('descend', L('if val is greater than root'), node.id, `${val} is not larger than ${node.value}, so it belongs somewhere in the right subtree.`)
+    record('descend', L('if val is greater than root'), node.id, `${val} is not larger than ${node.value}, so it belongs somewhere in the right subtree.`, `The loop keeps descending: ${val} is smaller than ${node.value}, so ${node.value} stays put and the walk goes to its right child.`, { left: { label: 'val', value: val }, right: { label: 'root', value: node.value }, op: '<', verdict: 'Smaller, so keep to the right.' })
     insert(node.right, node, 'right')
-    record('relink', L('root.right = insertIntoMaxTree'), node.id, `${node.value}'s right child is now the subtree that contains ${val}.`)
+    record('relink', L('root.right = insertIntoMaxTree'), node.id, `${node.value}'s right child is now the subtree that contains ${val}.`, `The recursion backtracks to ${node.value}: the subtree returned from the right side is attached as its right child, and the root stays in place.`)
     return node
   }
   insert(work, null, null)
   const result = levelOrder(work)
-  record('done', L('return root'), newId, `New maximum tree: [${show(result)}].`)
+  record('done', L('return root'), newId, `New maximum tree: [${show(result)}].`, `The walk has finished and the rebuilt root is returned. The loop stops here, and the new maximum tree serializes to [${show(result)}].`)
   return { input: { arr, val }, root, result, frames }
 }
 
