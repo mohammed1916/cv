@@ -57,31 +57,31 @@ export function buildTrace({ root, key }) {
   let current = root
   const snap = fields => frames.push({ current: null, found: null, successor: null, ...fields, tree: copy(current) })
 
-  snap({ phase: 'start', activeLine: 1, message: `Search for key ${key} from the root.` })
+  snap({ why: `We do this step and repeat it until the key is found or an empty child is reached. Search for ${key} from the root, comparing at each node.`, phase: 'start', activeLine: 1, message: `Search for key ${key} from the root.` })
 
   function del(node, k, path) {
     if (node === null) {
-      snap({ phase: 'not_found', activeLine: 2, message: `Reached an empty child: key ${k} is not in the tree here.` })
+      snap({ why: `An empty child is reached, so key ${k} is not in this part of the tree. The search stops here and this branch is returned unchanged.`, phase: 'not_found', activeLine: 2, message: `Reached an empty child: key ${k} is not in the tree here.` })
       return null
     }
-    snap({ phase: 'checking', activeLine: 3, current: path, message: `At node ${node.val}: compare ${k} with ${node.val}.` })
+    snap({ why: `At node ${node.val}, compare ${k} with ${node.val}. A BST sends smaller keys left and larger keys right, so this comparison picks the one direction the key can take.`, compare: { left: { label: 'Key', value: k }, right: { label: 'Node', value: node.val }, op: k < node.val ? '<' : k > node.val ? '>' : '=', verdict: k < node.val ? 'Smaller, so go left.' : k > node.val ? 'Larger, so go right.' : 'Equal, so this node is the one to delete.' }, phase: 'checking', activeLine: 3, current: path, message: `At node ${node.val}: compare ${k} with ${node.val}.` })
     if (k < node.val) {
-      snap({ phase: 'go_left', activeLine: 4, current: path, message: `${k} < ${node.val}: search the left subtree.` })
+      snap({ why: `${k} is smaller than ${node.val}, so the key can only be in the left subtree. The search moves to the left child.`, phase: 'go_left', activeLine: 4, current: path, message: `${k} < ${node.val}: search the left subtree.` })
       node.left = del(node.left, k, path + 'L')
       return node
     }
     if (k > node.val) {
-      snap({ phase: 'go_right', activeLine: 6, current: path, message: `${k} > ${node.val}: search the right subtree.` })
+      snap({ why: `${k} is larger than ${node.val}, so the key can only be in the right subtree. The search moves to the right child.`, phase: 'go_right', activeLine: 6, current: path, message: `${k} > ${node.val}: search the right subtree.` })
       node.right = del(node.right, k, path + 'R')
       return node
     }
-    snap({ phase: 'found_node', activeLine: 7, current: path, found: path, message: `Found ${k} at this node.` })
+    snap({ why: `Node ${node.val} at ${path === '' ? 'the root' : path} holds key ${k}. The search ends here, and this node is removed next.`, phase: 'found_node', activeLine: 7, current: path, found: path, message: `Found ${k} at this node.` })
     if (node.left === null) {
-      snap({ phase: 'delete_node', activeLine: 8, found: path, message: 'No left child: replace this node with its right child (which may be empty).' })
+      snap({ why: 'The loop stops here because this node has no left child. Replace it with its right child, which may be empty, and the search ends.', phase: 'delete_node', activeLine: 8, found: path, message: 'No left child: replace this node with its right child (which may be empty).' })
       return node.right
     }
     if (node.right === null) {
-      snap({ phase: 'delete_node', activeLine: 9, found: path, message: 'No right child: replace this node with its left child.' })
+      snap({ why: 'The loop stops here because this node has no right child. Replace it with its left child, and the search ends.', phase: 'delete_node', activeLine: 9, found: path, message: 'No right child: replace this node with its left child.' })
       return node.left
     }
     let successorPath = path + 'R'
@@ -90,16 +90,16 @@ export function buildTrace({ root, key }) {
       successorNode = successorNode.left
       successorPath += 'L'
     }
-    snap({ phase: 'successor', activeLine: 10, found: path, successor: successorPath, message: `Two children: the inorder successor is ${successorNode.val}, the smallest value on the right.` })
+    snap({ why: `This node has two children, so it cannot be spliced out directly. Walking left inside the right subtree reaches ${successorNode.val}, the smallest value larger than ${k}.`, phase: 'successor', activeLine: 10, found: path, successor: successorPath, message: `Two children: the inorder successor is ${successorNode.val}, the smallest value on the right.` })
     node.val = successorNode.val
-    snap({ phase: 'replace', activeLine: 11, found: path, successor: successorPath, message: `Copy ${successorNode.val} into this node.` })
-    snap({ phase: 'remove_successor', activeLine: 12, found: path, successor: successorPath, message: `Now remove the old copy of ${successorNode.val} from the right subtree.` })
+    snap({ why: `Copy ${successorNode.val} into this node. Every value on its right is larger than ${successorNode.val}, so the BST order still holds.`, phase: 'replace', activeLine: 11, found: path, successor: successorPath, message: `Copy ${successorNode.val} into this node.` })
+    snap({ why: `The old copy of ${successorNode.val} still sits in the right subtree. Delete it there; it has no left child, so that deletion is a simple splice.`, phase: 'remove_successor', activeLine: 12, found: path, successor: successorPath, message: `Now remove the old copy of ${successorNode.val} from the right subtree.` })
     node.right = del(node.right, successorNode.val, path + 'R')
     return node
   }
 
   current = del(root, key, '')
-  snap({ phase: 'done', activeLine: 13, message: present ? 'Deletion complete. Return the updated root.' : 'Key not found: the tree is returned unchanged.' })
+  snap({ why: `${present ? `The loop stops here because key ${key} has been removed. Return the root of the updated tree.` : `The search stops here because key ${key} is absent. The tree is returned unchanged.`}`, phase: 'done', activeLine: 13, message: present ? 'Deletion complete. Return the updated root.' : 'Key not found: the tree is returned unchanged.' })
   return { input: { tree: inputTree, key }, result: copy(current), frames }
 }
 
