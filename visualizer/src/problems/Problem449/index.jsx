@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import { toLevelOrder } from '../../components/shared/binaryTree.js';
 import storyGuide from './storyGuide.json';
@@ -16,6 +16,7 @@ const definition = {
   build: text => assertWorkspaceRun(algorithm, buildTrace(parseInput(text))),
   inputLabel: 'Tree (JSON level-order array, null for missing children)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(toLevelOrder(example.tree)) })),
+  intuition: 'We do this step and repeat it until every node has been written, then read the values back using bounds.',
   complexity: 'Time is O(n) for both directions, with one visit per node. Space is O(n) for the string and the rebuilt tree, plus the recursion depth.',
   question: 'Design a way to turn a binary search tree into a string and back again into the same tree, without storing anything beyond the string.',
   approaches: [
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function SerializeBSTVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SerializeBSTScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SerializeBSTScene run={run} step={step} />} />
 }
 
 export default withProblemStory(SerializeBSTVisualizer, storyGuide);

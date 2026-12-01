@@ -75,49 +75,49 @@ export function buildTrace(root) {
     rebuilt: nest(placed),
   })
 
-  snap({ phase: 'start', activeLine: 2, message: 'Start with an empty output list.' })
+  snap({ why: `We do this step and repeat it until every node has been written, then read the values back using bounds. The output list is empty and the walk starts at the root.`, phase: 'start', activeLine: 2, message: 'Start with an empty output list.' })
   function write(node, path) {
     if (node === null) {
-      snap({ phase: 'null_node', activeLine: 4, message: 'Empty child: write nothing and return.' })
+      snap({ why: 'This child is empty, so nothing is written and the call returns. Empty children are the base case of the walk.', phase: 'null_node', activeLine: 4, message: 'Empty child: write nothing and return.' })
       return
     }
     serial.push(String(node.val))
     written.push(path)
-    snap({ phase: 'write_node', current: path, val: node.val, activeLine: 5, message: `Write ${node.val} in preorder.` })
+    snap({ why: `Node ${node.val} is at ${path === '' ? 'the root' : path}. Preorder writes a node before its left and right subtrees, so ${node.val} goes into the output now.`, phase: 'write_node', current: path, val: node.val, activeLine: 5, message: `Write ${node.val} in preorder.` })
     write(node.left, path + 'L')
     write(node.right, path + 'R')
   }
   write(root, '')
 
   const text = serial.join(',')
-  snap({ phase: 'serialized', activeLine: 9, message: `Serialized: "${text}".` })
+  snap({ why: `Every node has been written, so the walk stops. Joining the output with commas gives the string ${text}, the whole serialized form.`, phase: 'serialized', activeLine: 9, message: `Serialized: "${text}".` })
 
   const values = text === '' ? [] : text.split(',').map(Number)
   let pos = 0
-  snap({ phase: 'deserialize_start', activeLine: 12, pos, values, message: `Read ${values.length} value(s) from the start of the string.` })
+  snap({ why: `The string is split into ${values.length} value(s) and the read position starts at 0. The build consumes values in this same preorder order.`, phase: 'deserialize_start', activeLine: 12, pos, values, message: `Read ${values.length} value(s) from the start of the string.` })
 
   function build(low, high, path) {
     if (pos === values.length) {
-      snap({ phase: 'null_node', activeLine: 14, pos, low: bound(low), high: bound(high), message: 'No values left: return an empty child.' })
+      snap({ why: `All ${values.length} values have been read, so there is nothing left to place. Return an empty child, which stops this branch of the build.`, phase: 'null_node', activeLine: 14, pos, low: bound(low), high: bound(high), message: 'No values left: return an empty child.' })
       return null
     }
     const v = values[pos]
-    snap({ phase: 'read_value', activeLine: 15, pos, val: v, low: bound(low), high: bound(high), message: `Read ${v} at position ${pos}; bounds (${bound(low) ?? '−∞'}, ${bound(high) ?? '+∞'}).` })
+    snap({ why: `Read ${v} at position ${pos}. It must fall between the bounds from its ancestors, (${bound(low) ?? '-∞'}, ${bound(high) ?? '+∞'}), to belong in this subtree.`, compare: { left: { label: 'Value', value: v }, right: { label: 'Upper bound', value: bound(high) ?? '+∞' }, op: v > high ? '>' : '<=', verdict: v > high ? 'Above the upper bound, so it is not in this subtree.' : 'Not above the upper bound, so the lower bound is checked next.' }, phase: 'read_value', activeLine: 15, pos, val: v, low: bound(low), high: bound(high), message: `Read ${v} at position ${pos}; bounds (${bound(low) ?? '−∞'}, ${bound(high) ?? '+∞'}).` })
     if (v < low || v > high) {
-      snap({ phase: 'bound_reject', activeLine: 16, pos, val: v, low: bound(low), high: bound(high), message: `${v} is outside the bounds, so it belongs to a later subtree.` })
+      snap({ why: `${v} is outside (${bound(low) ?? '-∞'}, ${bound(high) ?? '+∞'}), so it belongs to a later subtree. This branch stops here without consuming ${v}.`, phase: 'bound_reject', activeLine: 16, pos, val: v, low: bound(low), high: bound(high), message: `${v} is outside the bounds, so it belongs to a later subtree.` })
       return null
     }
     pos += 1
     const node = { val: v, left: null, right: null }
     placed.push({ path, val: v })
-    snap({ phase: 'build_node', activeLine: 18, pos, val: v, current: path, low: bound(low), high: bound(high), message: `Create node ${v}; its left subtree uses bounds (${bound(low) ?? '−∞'}, ${v}).` })
+    snap({ why: `${v} fits the bounds, so consume it and create the node at ${path === '' ? 'the root' : path}. Its left subtree takes values below ${v}, and its right subtree takes values above it.`, phase: 'build_node', activeLine: 18, pos, val: v, current: path, low: bound(low), high: bound(high), message: `Create node ${v}; its left subtree uses bounds (${bound(low) ?? '−∞'}, ${v}).` })
     node.left = build(low, v, path + 'L')
     node.right = build(v, high, path + 'R')
     return node
   }
 
   const tree = build(-Infinity, Infinity, '')
-  snap({ phase: 'done', activeLine: 22, pos, message: `Done. The rebuilt tree has ${placed.length} node(s).` })
+  snap({ why: `The loop stops here because every value has been consumed. The rebuilt tree has ${placed.length} node(s), the same count as the input.`, phase: 'done', activeLine: 22, pos, message: `Done. The rebuilt tree has ${placed.length} node(s).` })
   return { input: toLevelOrder(root), result: { serialized: text, tree }, frames }
 }
 
