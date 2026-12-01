@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -18,6 +18,7 @@ const definition = {
   url: 'https://leetcode.com/problems/maximum-frequency-stack/',
   complexity: 'O(1) per push and pop; O(n) space for the level stacks.',
   question: "Design a stack-like structure where pop removes the most frequent value, breaking ties by most recent push.",
+  intuition: 'We apply each push or pop in order, and repeat until every operation has run.',
   approaches: [
     { name: "Frequency map and stack per frequency", intuition: "Track each value's count and keep a stack of values for each count level; pop from the highest level.", time: "O(1) per operation", space: "O(n)" },
   ],
@@ -33,7 +34,7 @@ const definition = {
 }
 
 export default function MaximumFrequencyStack() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ step }) => <>
       <OperationLog title="Operations" ops={step.log} current={step.current >= 0 ? step.log.length - 1 : -1} />
       <IndexedSequence label="Frequency of each value (value → count)" length={step.freq.length} valueAt={i => `${step.freq[i][0]} → ${step.freq[i][1]}`} active={-1} />
