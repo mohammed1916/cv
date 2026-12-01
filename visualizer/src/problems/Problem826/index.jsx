@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Object with difficulty, profit, worker (JSON)',
   url: 'https://leetcode.com/problems/most-profit-assigning-work/',
   complexity: 'O(n log n + m log m) time for sorting; the two-pointer sweep is O(n + m).',
+  intuition: "We do this step and repeat it until every worker has taken the best job they can do. Sort jobs and workers, then let each worker unlock the jobs within reach.",
   question: "Assign each worker to at most one job they can do to maximise total profit, where a job can be done by any worker whose ability meets its difficulty.",
   approaches: [
     { name: "Sort and sweep", intuition: "Sort jobs by difficulty and workers by ability; for each worker, carry the best profit among jobs they can do.", time: "O(n log n)", space: "O(n)" },
@@ -27,7 +28,7 @@ const definition = {
   ],
 }
 export default function MostProfitAssigningWork() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Jobs sorted by difficulty (difficulty/profit)" length={run.jobs.length} active={step.phase === 'absorb' ? step.i : -1}
       valueAt={i => `${run.jobs[i][0]}/${run.jobs[i][1]}`} roleAt={i => i === step.i && step.phase === 'absorb' ? 'job pointer' : i < step.i ? 'unlocked' : ''} />
     <IndexedSequence label="Workers sorted by ability" length={run.workers.length} active={step.w} valueAt={i => run.workers[i]} roleAt={i => i === step.w ? 'worker pointer' : i < step.w || step.phase === 'done' ? 'paid' : ''} />
