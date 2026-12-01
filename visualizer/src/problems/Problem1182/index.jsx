@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function ShortestDistanceToTargetColor() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { colors, arr, lo, hi, mid, index, color, best, answers } = step.snapshot
     const list = arr ?? []
     const roleAt = i => {
