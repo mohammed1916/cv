@@ -35,36 +35,49 @@ export function buildTrace(words) {
   const push = fields => frames.push({ n, ...fields })
   let result = true
 
-  push({ phase: 'init', activeLine: 2, i: null, j: null, char: null, mirror: null, verdict: null,
+  push({ phase: 'init', activeLine: 2, i: null, j: null, char: null, mirror: null, verdict: null, compare: null,
+    why: `We check rows from the top, and repeat cell by cell until every cell has been compared with its mirror or a mismatch stops us. A valid square needs row k to equal column k, so the ${n} words must form a square and every cell (i, j) must match (j, i).`,
     message: `Check ${n} words as a square. Row k must equal column k.` })
 
   rows:
   for (let i = 0; i < n; i++) {
-    push({ phase: 'row', activeLine: 3, i, j: null, char: null, mirror: null, verdict: null,
+    push({ phase: 'row', activeLine: 3, i, j: null, char: null, mirror: null, verdict: null, compare: null,
+      why: `Row ${i} is the word "${words[i]}" of length ${words[i].length}. Its cells are compared with the cells of column ${i} next, one at a time from column 0.`,
       message: `Row ${i}: "${words[i]}".` })
     for (let j = 0; j < words[i].length; j++) {
       const char = words[i][j]
       if (j >= n || i >= words[j].length) {
         push({ phase: 'shape_fail', activeLine: 5, i, j, char, mirror: null, verdict: 'missing',
+          why: `The loop stops here because the mirror of (${i}, ${j}) does not exist: index ${j} is ${j >= n ? `at least the ${n} words` : `past the end of word ${j}`}. A square needs every cell to have a mirror, so the answer is false.`,
+          compare: { left: { label: 'Row index j', value: j }, right: { label: 'Word count', value: n }, op: j >= n ? '>=' : '<', verdict: 'No mirror, so not a square.' },
           message: `Cell (${i}, ${j}) = '${char}' has no mirror at (${j}, ${i}). Not a square.` })
         result = false
         break rows
       }
       const mirror = words[j][i]
       push({ phase: 'check_cell', activeLine: 6, i, j, char, mirror, verdict: 'pending',
+        why: `Cell (${i}, ${j}) holds '${char}'. Its mirror (${j}, ${i}) is the letter '${mirror}', which must be the same for the square to hold.`,
+        compare: { left: { label: `(${i}, ${j})`, value: char }, right: { label: `Mirror (${j}, ${i})`, value: mirror }, op: char === mirror ? '==' : '!=', verdict: char === mirror ? 'Same letter, so keep checking.' : 'Different letters.' },
         message: `Compare (${i}, ${j}) = '${char}' with its mirror (${j}, ${i}) = '${mirror}'.` })
       if (char !== mirror) {
         push({ phase: 'mismatch', activeLine: 6, i, j, char, mirror, verdict: 'differ',
+          why: `The loop stops here because '${char}' at (${i}, ${j}) differs from its mirror '${mirror}' at (${j}, ${i}). One mismatch is enough to rule out a word square, so the answer is false.`,
+          compare: { left: { label: `(${i}, ${j})`, value: char }, right: { label: `Mirror (${j}, ${i})`, value: mirror }, op: '!=', verdict: 'Different, so not a word square.' },
           message: `'${char}' differs from '${mirror}'. Not a word square.` })
         result = false
         break rows
       }
       push({ phase: 'match', activeLine: 6, i, j, char, mirror, verdict: 'same',
+        why: `'${char}' at (${i}, ${j}) equals its mirror '${mirror}' at (${j}, ${i}), so this pair is consistent. The loop moves to the next cell of row ${i}.`,
+        compare: { left: { label: `(${i}, ${j})`, value: char }, right: { label: `Mirror (${j}, ${i})`, value: mirror }, op: '==', verdict: 'Same, so keep going.' },
         message: `'${char}' matches. Keep going.` })
     }
   }
 
-  push({ phase: 'done', activeLine: 7, i: null, j: null, char: null, mirror: null, verdict: null,
+  push({ phase: 'done', activeLine: 7, i: null, j: null, char: null, mirror: null, verdict: null, compare: null,
+    why: result
+      ? `The loop stops here because every row has been checked, and every cell matched its mirror. The words form a valid word square.`
+      : `The loop stops here at the first failing cell, which is enough to decide. The words do not form a valid word square.`,
     message: result ? 'Done. Every cell matches its mirror: valid word square.' : 'Done. Not a valid word square.' })
   return { input: words, result, frames }
 }
