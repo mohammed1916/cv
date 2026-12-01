@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import DisjointSetView from '../../components/shared/DisjointSetView'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function SentenceSimilarityII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <DisjointSetView parent={step.parent} size={step.size} labels={run.labels} />
     {run.input.sentence1.length === run.input.sentence2.length && <RecordStateTable label="Sentence positions" columns={['position', 'word 1', 'word 2']}
       rows={run.input.sentence1.map((a, i) => ({ position: i, 'word 1': a, 'word 2': run.input.sentence2[i] }))} activeRow={step.i} />}
