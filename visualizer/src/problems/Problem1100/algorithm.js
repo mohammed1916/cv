@@ -49,12 +49,13 @@ function lineOf(lines, key) {
   if (index < 0) throw new Error(`Missing line: ${key}`)
   return index + 1
 }
-const frame = (phase, step, message, snapshot) => ({
+const frame = (phase, step, message, snapshot, narration = {}) => ({
   phase,
   activeLine: lineOf(CODE_TEXT.split('\n'), STEP[step][0]),
   pythonLine: lineOf(PY, STEP[step][1]),
   message,
   snapshot,
+  ...narration,
 })
 
 export const phases = [
@@ -92,26 +93,30 @@ export function buildTrace(input) {
   let left = 0
   let good = 0
   const snap = extra => ({ text, k, left, right: extra.right ?? -1, counts: Object.fromEntries(counts), good, ...extra })
-  const frames = [frame('start', 'start', `Empty window; we need size-${k} windows with ${k} distinct letters.`, snap({ right: -1 }))]
+  const frames = [frame('start', 'start', `Empty window; we need size-${k} windows with ${k} distinct letters.`, snap({ right: -1 }), { why: `We do this step and repeat it: add the next letter on the right, shrink from the left when the window is wider than ${k}, then check and count. This stops after the last letter. The window starts empty, with no letters counted yet.` })]
   for (let right = 0; right < text.length; right++) {
     const ch = text[right]
     counts.set(ch, (counts.get(ch) ?? 0) + 1)
-    frames.push(frame('grow', 'grow', `Add "${ch}" at position ${right}.`, snap({ right })))
+    frames.push(frame('grow', 'grow', `Add "${ch}" at position ${right}.`, snap({ right }), { why: `The window grows to the right. "${ch}" joins the counts, which now show ${counts.get(ch)} of "${ch}" in a window of ${right - left + 1} letters.` }))
     if (right - left + 1 > k) {
       const out = text[left]
       counts.set(out, counts.get(out) - 1)
       if (counts.get(out) === 0) counts.delete(out)
       left += 1
-      frames.push(frame('shrink', 'shrink', `The window is too wide; drop "${out}" from the left.`, snap({ right })))
+      frames.push(frame('shrink', 'shrink', `The window is too wide; drop "${out}" from the left.`, snap({ right }), { why: `The window now holds ${right - left + 2} letters, one more than k = ${k}. Dropping "${out}" from the left edge restores the size to ${right - left + 1}.`,
+        compare: { left: { label: 'Window size before', value: right - left + 2 }, right: { label: 'k', value: k }, op: '>', verdict: 'Too wide, so the left letter leaves.' } }))
     }
     const size = right - left + 1
     const qualifies = size === k && counts.size === k
-    frames.push(frame('check', 'check', size === k ? `Window ${text.slice(left, right + 1)} has ${counts.size} distinct letters${qualifies ? '' : ' (repeats present)'}.` : `Window has size ${size}; it is not yet k = ${k}.`, snap({ right, qualifies })))
+    frames.push(frame('check', 'check', size === k ? `Window ${text.slice(left, right + 1)} has ${counts.size} distinct letters${qualifies ? '' : ' (repeats present)'}.` : `Window has size ${size}; it is not yet k = ${k}.`, snap({ right, qualifies }), {
+      why: size === k ? `This window has size ${k}, and it has ${counts.size} distinct letters. ${qualifies ? 'Every letter is different, so it qualifies.' : 'A repeated letter makes the count smaller than k, so it does not qualify.'}` : `The window has size ${size}, which is below k = ${k}, so it cannot qualify yet.`,
+      compare: { left: { label: 'Distinct letters', value: counts.size }, right: { label: 'k', value: k }, op: size === k ? (qualifies ? '=' : '≠') : '<', verdict: qualifies ? 'The window is valid and is counted.' : 'Not counted; a letter repeats or the window is short.' } }))
     if (qualifies) {
       good += 1
-      frames.push(frame('record', 'record', `Count it: ${good} qualifying window${good === 1 ? '' : 's'} so far.`, snap({ right })))
+      frames.push(frame('record', 'record', `Count it: ${good} qualifying window${good === 1 ? '' : 's'} so far.`, snap({ right }), { why: `Add one to the count of qualifying windows, which is now ${good}.` }))
     }
   }
-  frames.push(frame('done', 'done', `Return ${good}.`, snap({ right: text.length - 1 })))
+  frames.push(frame('done', 'done', 'The loop stops here because the right edge has reached the last letter.', snap({ right: text.length - 1 }), { why: `No letters are left to add, so the scan is over. ${good} window${good === 1 ? '' : 's'} qualified.` }))
+  frames.push(frame('done', 'done', `Return ${good}.`, snap({ right: text.length - 1 }), { why: `The count of qualifying windows is ${good}, so return it.` }))
   return { input, result: good, frames }
 }
