@@ -28,34 +28,43 @@ export function buildTrace(s) {
   const starts = []
   let count = 0
   // Each frame copies the marks and start list, so earlier frames never show later marks.
-  const snap = (phase, activeLine, message, pointer = null) => frames.push({
+  const snap = (phase, activeLine, message, pointer = null, why = '', compare = null) => frames.push({
     phase,
     activeLine,
     message,
+    why,
+    compare,
     pointer,
     count,
     marks: [...marks],
     starts: [...starts],
   })
 
-  snap('init', 2, `s = "${s}" (length ${s.length}). Count = 0.`)
+  snap('init', 2, `s = "${s}" (length ${s.length}). Count = 0.`, null,
+    'We scan left to right and repeat: look at one character, and count it only if a segment starts there. This stops after the last character. Count starts at 0.')
   for (let i = 0; i < s.length; i++) {
     const ch = s[i]
     if (ch === ' ') {
       marks[i] = 'space'
-      snap('space', 4, `i=${i}: a space, which never starts a segment.`, i)
+      snap('space', 4, `i=${i}: a space, which never starts a segment.`, i,
+        'A space is a separator, so it cannot begin a segment. Skip it and keep the count the same.')
     } else if (i === 0 || s[i - 1] === ' ') {
       count++
       marks[i] = 'start'
       starts.push(i)
-      snap('segment', 5, `i=${i}: '${ch}' has a space or the string start on its left, so segment #${count} starts here.`, i)
+      snap('segment', 5, `i=${i}: '${ch}' has a space or the string start on its left, so segment #${count} starts here.`, i,
+        `The left neighbour ${i === 0 ? 'is the string start' : 'is a space'}, so this letter begins a new run. Count it.`,
+        { left: { label: 'Left character', value: i === 0 ? 'string start' : 'space' }, right: { label: 'Separator', value: 'space' }, op: '=', verdict: 'It is a separator or the start, so a new segment begins here.' })
     } else {
       marks[i] = 'inside'
-      snap('inside', 4, `i=${i}: '${ch}' continues the segment that started earlier.`, i)
+      snap('inside', 4, `i=${i}: '${ch}' continues the segment that started earlier.`, i,
+        `The left neighbour is '${s[i - 1]}', not a space, so this character belongs to the run that already started. The count does not change.`,
+        { left: { label: 'Left neighbour', value: s[i - 1] }, right: { label: 'Space', value: 'space' }, op: '≠', verdict: 'Not a space, so it continues the current segment.' })
     }
   }
   const words = s.split(' ').filter(word => word.length > 0)
-  snap('done', 6, `Result: ${count} segment${count === 1 ? '' : 's'}.`)
+  snap('done', 6, `Result: ${count} segment${count === 1 ? '' : 's'}.`, null,
+    `The loop stops here because every character has been checked. The count ${count} is the number of segment starts.`)
   return { input: s, result: count, words, frames }
 }
 
