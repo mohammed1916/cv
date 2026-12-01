@@ -36,9 +36,11 @@ export function buildTrace({ nums, target }) {
   const frames = []
   const hits = []
   let count = 0
-  const push = fields => frames.push({ ...fields, count, hits: [...hits] })
+  const push = fields => frames.push({ why: '', compare: null, ...fields, count, hits: [...hits] })
 
-  push({ phase: 'start', activeLine: 2, i: 0, total: 0, signs: [], matched: null, message: `Try every sign pattern for ${nums.length} numbers, aiming for ${target}.` })
+  push({ phase: 'start', activeLine: 2, i: 0, total: 0, signs: [], matched: null,
+    why: `We do this step and repeat it until every number has a sign, then we check the total. Each number has two choices, + or -, so we try every pattern for ${nums.length} numbers and count the ones that reach ${target}.`,
+    message: `Try every sign pattern for ${nums.length} numbers, aiming for ${target}.` })
 
   function dfs(i, total, signs) {
     if (i === nums.length) {
@@ -48,6 +50,10 @@ export function buildTrace({ nums, target }) {
         hits.push(signs.join(''))
       }
       push({ phase: 'check', activeLine: 5, i, total, signs, matched,
+        why: matched
+          ? `The loop stops here because every number has a sign. The total ${total} equals the target ${target}, so this pattern is counted.`
+          : `The loop stops here because every number has a sign. The total ${total} differs from the target ${target}, so this pattern is not counted and the search backtracks.`,
+        compare: { left: { label: 'Total', value: total }, right: { label: 'Target', value: target }, op: matched ? '=' : '≠', verdict: matched ? 'Equal, so count it.' : 'Not equal, so skip it.' },
         message: matched ? `Total ${total} equals ${target}: count the pattern ${signs.join('')}.`
           : `Total ${total} is not ${target}: this pattern is not counted.` })
       return
@@ -55,17 +61,20 @@ export function buildTrace({ nums, target }) {
     const value = nums[i]
     const plusTotal = total + value
     push({ phase: 'choose', activeLine: 7, i, sign: '+', total: plusTotal, signs: [...signs, '+'], matched: null,
+      why: `Branch one for number ${i}: adding ${value} to the running total ${total} gives ${plusTotal}. The search follows this branch to the end before it tries the other sign.`,
       message: `Number ${i} is ${value}: choose +, total becomes ${plusTotal}.` })
     dfs(i + 1, plusTotal, [...signs, '+'])
 
     const minusTotal = total - value
     push({ phase: 'choose', activeLine: 8, i, sign: '-', total: minusTotal, signs: [...signs, '-'], matched: null,
+      why: `The + branch has finished, so the search backtracks to number ${i} and tries -. Subtracting ${value} from ${total} gives ${minusTotal}.`,
       message: `Number ${i} is ${value}: choose -, total becomes ${minusTotal}.` })
     dfs(i + 1, minusTotal, [...signs, '-'])
   }
 
   dfs(0, 0, [])
   push({ phase: 'done', activeLine: 10, i: nums.length, total: null, signs: [], matched: null,
+    why: `The search has tried every branch, so the recursion is finished. ${count} sign pattern${count === 1 ? '' : 's'} reached ${target}.`,
     message: `Done. ${count} sign pattern${count === 1 ? '' : 's'} reach ${target}.` })
   return { input: { nums, target }, result: count, frames }
 }
