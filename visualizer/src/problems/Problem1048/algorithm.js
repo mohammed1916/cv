@@ -32,18 +32,36 @@ export function buildTrace({ words }) {
   const unique = [...new Set(words)].sort((a, b) => a.length - b.length)
   const best = new Map()
   const snapshot = () => Object.fromEntries(best)
-  const frames = [{ phase: 'start', pythonLine: P('unique = sorted'), word: null, shorter: null, best: snapshot(), activeLine: L('const unique = '), message: 'Sort the unique words by length so that every shorter word is handled first.' }]
+  const frames = [{
+    phase: 'start', pythonLine: P('unique = sorted'), word: null, shorter: null, best: snapshot(), activeLine: L('const unique = '), message: 'Sort the unique words by length so that every shorter word is handled first.',
+    why: 'We process the words from shortest to longest and repeat one step for each word until the last word is handled. Sorting by length makes sure a word\'s predecessor already has its chain length when we reach the word.',
+    compare: null,
+  }]
   for (const word of unique) {
     best.set(word, 1)
-    frames.push({ phase: 'word', pythonLine: P('best[word] = 1'), word, shorter: null, best: snapshot(), activeLine: L('best.set(word, 1)'), message: `${word} starts a chain of length 1.` })
+    frames.push({
+      phase: 'word', pythonLine: P('best[word] = 1'), word, shorter: null, best: snapshot(), activeLine: L('best.set(word, 1)'), message: `${word} starts a chain of length 1.`,
+      why: `${word} starts with a chain of length 1, so it is never worse than itself. Its letters are next tried one at a time; any deletion that is not a known word is skipped.`,
+      compare: null,
+    })
     for (let i = 0; i < word.length; i++) {
       const shorter = word.slice(0, i) + word.slice(i + 1)
       if (!best.has(shorter)) continue
-      best.set(word, Math.max(best.get(word), best.get(shorter) + 1))
-      frames.push({ phase: 'predecessor', pythonLine: P('if shorter in best'), word, shorter, best: snapshot(), activeLine: L('if (best.has(shorter))'), message: `${shorter} is a predecessor of ${word}; the chain ending at ${word} is now ${best.get(word)}.` })
+      const before = best.get(word)
+      const via = best.get(shorter) + 1
+      best.set(word, Math.max(before, via))
+      frames.push({
+        phase: 'predecessor', pythonLine: P('if shorter in best'), word, shorter, best: snapshot(), activeLine: L('if (best.has(shorter))'), message: `${shorter} is a predecessor of ${word}; the chain ending at ${word} is now ${best.get(word)}.`,
+        why: `Deleting letter ${i + 1} of ${word} gives ${shorter}, which is in the list with chain ${via - 1}. Extending it gives ${via}, which is compared with the ${before} that ${word} already has.`,
+        compare: { left: { label: `Via ${shorter}`, value: via }, right: { label: `${word} so far`, value: before }, op: via > before ? '>' : '<=', verdict: via > before ? 'Longer, so the chain for this word grows.' : 'Not longer, so the chain stays.' },
+      })
     }
   }
   const result = Math.max(0, ...best.values())
-  frames.push({ phase: 'done', pythonLine: P('return max(best.values()'), word: null, shorter: null, best: snapshot(), activeLine: L('return Math.max'), message: `Longest chain: ${result}.` })
+  frames.push({
+    phase: 'done', pythonLine: P('return max(best.values()'), word: null, shorter: null, best: snapshot(), activeLine: L('return Math.max'), message: `Longest chain: ${result}.`,
+    why: `The loop stops here because every unique word has been processed. The longest chain stored in the map is ${result}.`,
+    compare: null,
+  })
   return { input: { words }, result, frames }
 }
