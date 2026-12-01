@@ -8,14 +8,14 @@ export function parseInput(text) {
 export function buildTrace(nums) {
   // Count every ordered pair (i, j) by the value of nums[i] & nums[j].
   const pairs = new Map()
-  const frames = [{ phase: 'start', activeLine: L('set pairs to an empty count'), pythonLine: 4, pairs: [], value: null, total: 0, message: 'Count the AND of every ordered pair first. A triple is zero when a pair’s AND has no bit in common with the third value.' }]
+  const frames = [{ phase: 'start', activeLine: L('set pairs to an empty count'), pythonLine: 4, pairs: [], value: null, total: 0, why: `There are ${nums.length} numbers, so there are ${nums.length * nums.length} ordered pairs. Counting each pair's AND once avoids checking every triple.`, message: 'Count the AND of every ordered pair first. A triple is zero when a pair’s AND has no bit in common with the third value.' }]
   for (const a of nums) {
     for (const b of nums) {
       const value = a & b
       pairs.set(value, (pairs.get(value) ?? 0) + 1)
     }
   }
-  frames.push({ phase: 'pairs', activeLine: L('add 1 to pairs[a & b]'), pythonLine: 7, pairs: [...pairs].map(([v, c]) => [v, c]), value: null, total: 0, message: `${pairs.size} distinct pair AND value(s) found.` })
+  frames.push({ phase: 'pairs', activeLine: L('add 1 to pairs[a & b]'), pythonLine: 7, pairs: [...pairs].map(([v, c]) => [v, c]), value: null, total: 0, why: `Each ordered pair is filed under its AND value. ${pairs.size} distinct values appeared, so the next step only needs to test those.`, message: `${pairs.size} distinct pair AND value(s) found.` })
   let total = 0
   for (const c of nums) {
     let added = 0
@@ -23,9 +23,9 @@ export function buildTrace(nums) {
       if ((value & c) === 0) added += count
     }
     total += added
-    frames.push({ phase: 'match', activeLine: L('if p & c is 0'), pythonLine: 11, pairs: [...pairs].map(([v, n]) => [v, n]), value: c, total, message: `The third value ${c} matches ${added} ordered pair(s) with AND zero; running total ${total}.` })
+    frames.push({ phase: 'match', activeLine: L('if p & c is 0'), pythonLine: 11, pairs: [...pairs].map(([v, n]) => [v, n]), value: c, total, why: `For the third value ${c}, each distinct pair AND p is tested with p & ${c}. A pair whose AND shares no bit with ${c} makes a zero triple, so its count is added to the total.`, message: `The third value ${c} matches ${added} ordered pair(s) with AND zero; running total ${total}.` })
   }
-  frames.push({ phase: 'done', activeLine: L('return total'), pythonLine: 13, pairs: [], value: null, total, message: `${total} triple(s) have AND equal to 0.` })
+  frames.push({ phase: 'done', activeLine: L('return total'), pythonLine: 13, pairs: [], value: null, total, why: `The loop stops here because every third value has been checked against the pair counts. The running total ${total} is the answer.`, message: `${total} triple(s) have AND equal to 0.` })
   return { input: nums, result: total, frames }
 }
 

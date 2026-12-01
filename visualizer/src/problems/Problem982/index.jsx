@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HashMapView from '../../components/shared/HashMapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
+  intuition: 'We count the AND of every pair once, then for each number add the pairs whose AND shares no bit with it, until every number has been used.',
   phases: [
     { id: 'start', label: 'Pairs', description: 'Count the AND of every ordered pair.' },
     { id: 'pairs', label: 'Pair counts', description: 'Group the pairs by their AND value.' },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function TriplesAndZero() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Pair AND values (value : count)" length={step.pairs.length}
       valueAt={i => `${step.pairs[i][0]} : ${step.pairs[i][1]}`} />
     <HashMapView maps={[{ name: 'pairs', isSet: false, keyLabel: 'pair AND', valueLabel: 'ordered pairs', entries: step.pairs }]} />
