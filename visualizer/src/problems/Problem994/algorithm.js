@@ -34,6 +34,8 @@ export function parseInput(text) {
 const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]]
 const cloneGrid = grid => grid.map(row => row.slice())
 
+const IDEA = 'We spread the rot one layer per minute and repeat until no fresh orange is left or the rot can spread no further.'
+
 export function buildTrace(input) {
   const grid = cloneGrid(input)
   const rows = grid.length
@@ -57,7 +59,7 @@ export function buildTrace(input) {
     queue: queue.map(cell => [...cell]),
   })
 
-  snap({ phase: 'init', activeLine: 3, message: 'Set up an empty queue and count the fresh oranges.' })
+  snap({ phase: 'init', activeLine: 3, why: `${IDEA} The queue starts empty, and no fresh orange has been counted yet.`, message: 'Set up an empty queue and count the fresh oranges.' })
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
@@ -65,16 +67,19 @@ export function buildTrace(input) {
       else if (grid[r][c] === 1) fresh++
     }
   }
-  snap({ phase: 'scan_done', activeLine: 7, message: `Scan complete: ${fresh} fresh, ${queue.length} rotten starting points.` })
+  snap({ phase: 'scan_done', activeLine: 7, why: 'Every rotten orange is a starting point, so each one is queued for minute one. Each fresh orange is counted, because the spread is complete only when that count reaches zero.', message: `Scan complete: ${fresh} fresh, ${queue.length} rotten starting points.` })
 
   while (queue.length > 0 && fresh > 0) {
     const layerSize = queue.length
     snap({ phase: 'minute_start', activeLine: 9, layerSize,
+      compare: { left: { label: 'Fresh left', value: fresh }, right: { label: 'Needed', value: 0 }, op: '>', verdict: 'Still fresh oranges, so another minute runs.' },
+      why: `Minute ${minutes + 1} starts. Only the ${layerSize} oranges queued now spread this minute; oranges that rot during this minute wait for the next one.`,
       message: `Minute ${minutes + 1}: process the ${layerSize} oranges rotten at the start of this minute.` })
 
     for (let i = 0; i < layerSize; i++) {
       const [r, c] = queue.shift()
       snap({ phase: 'pop', activeLine: 11, current: [r, c], layerSize,
+        why: `Dequeue (${r}, ${c}). This orange rots its four neighbours, one direction at a time.`,
         message: `Dequeue the rotten orange at (${r}, ${c}).` })
 
       for (const [dr, dc] of DIRS) {
@@ -84,24 +89,29 @@ export function buildTrace(input) {
         const valid = inBounds && grid[nr][nc] === 1
         const outcome = !inBounds ? 'outside the grid' : grid[nr][nc] === 1 ? 'fresh' : grid[nr][nc] === 2 ? 'already rotten' : 'empty'
         snap({ phase: 'check_neighbor', activeLine: 14, current: [r, c], neighbor: [nr, nc], inBounds, valid, layerSize,
+          compare: { left: { label: 'Neighbour value', value: inBounds ? grid[nr][nc] : 'outside' }, right: { label: 'Fresh value', value: 1 }, op: valid ? '==' : '!=', verdict: valid ? 'Fresh, so it rots this minute.' : 'Not fresh, so it is skipped.' },
+          why: `Look at the neighbour (${nr}, ${nc}). Only a fresh orange can rot, so anything else is left alone.`,
           message: `Neighbour (${nr}, ${nc}) is ${outcome}.` })
         if (valid) {
           grid[nr][nc] = 2
           fresh--
           queue.push([nr, nc])
           snap({ phase: 'rot_neighbor', activeLine: 15, current: [r, c], neighbor: [nr, nc], inBounds, valid, layerSize,
+            why: `The fresh orange at (${nr}, ${nc}) rots now and is queued, so it spreads in the next minute, not this one.`,
             message: `The fresh orange at (${nr}, ${nc}) rots and joins the next frontier.` })
         }
       }
     }
 
     minutes++
-    snap({ phase: 'minute_end', activeLine: 16, message: `Minute ${minutes} is over. ${fresh} fresh oranges remain.` })
+    snap({ phase: 'minute_end', activeLine: 16, why: `Minute ${minutes} is over: every orange that was rotten at its start has spread once. The counter rises, and the loop checks again.`, message: `Minute ${minutes} is over. ${fresh} fresh oranges remain.` })
   }
 
   const ok = fresh === 0
   const result = ok ? minutes : -1
-  snap({ phase: 'done', activeLine: 17, message: ok ? `All oranges rotted after ${minutes} minute(s).` : 'Some fresh oranges cannot be reached. Return -1.' })
+  snap({ phase: 'done', activeLine: 17,
+    compare: { left: { label: 'Fresh left', value: fresh }, right: { label: 'Allowed', value: 0 }, op: ok ? '==' : '!=', verdict: ok ? 'None left, so the answer is the minute count.' : 'Fresh oranges remain, so the answer is -1.' },
+    why: ok ? `The loop stops here because no fresh orange is left after ${minutes} minute(s). Return that count.` : `The loop stops here because the queue is empty while ${fresh} fresh orange(s) remain. They can never be reached, so return -1.`, message: ok ? `All oranges rotted after ${minutes} minute(s).` : 'Some fresh oranges cannot be reached. Return -1.' })
   return { input, result, frames }
 }
 
