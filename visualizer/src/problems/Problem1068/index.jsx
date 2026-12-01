@@ -1,8 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases, examples, complexity, inputLabel } from './algorithm'
 
 const definition = {
+  intuition: 'Look up each sale\'s product name once, then output the joined rows in sale order. The steps repeat for each sale until the sales run out.',
   question: "Report each sale's product name, year, and quantity from the sales table, joined to the product table.",
   approaches: [
     { name: "Join and group in SQL", intuition: "Look up each sale's product name in a map built from the product table and output the matched rows.", time: "O(n + m)", space: "O(m)" },
@@ -23,7 +24,7 @@ function Rows({ columns = [], rows = [] }) {
 }
 
 export default function KnowledgeDerivedSqlVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <ol aria-label="Query stages" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', listStyle: 'none', padding: 0, margin: '0 0 8px' }}>
       {[['FROM Sales', 'load'],
       ['JOIN Product', 'join'],

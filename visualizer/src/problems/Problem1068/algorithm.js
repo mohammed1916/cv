@@ -68,17 +68,17 @@ export function buildTrace(input) {
   const names = new Map(Product.map(row => [row.product_id, row.product_name]))
   const ordered = [...Sales].sort((a, b) => a.sale_id - b.sale_id)
   const frames = []
-  frames.push(frame('load', 'FROM Sales', 'def ', `Load ${Sales.length} sales records.`, ['sale_id', 'product_id', 'year', 'quantity', 'price'], Sales))
+  frames.push(frame('load', 'FROM Sales', 'def ', `Load ${Sales.length} sales records.`, ['sale_id', 'product_id', 'year', 'quantity', 'price'], Sales, { why: 'We repeat one step for each sale, in sale order, and stop when the sales run out. Each sale is paired with its product name from a lookup map.' }))
   const result = []
   for (const sale of ordered) {
     const name = names.get(sale.product_id)
     if (name === undefined) {
-      frames.push(frame('join', 'JOIN Product', 'joined =', `Sale ${sale.sale_id} has no matching product, so the inner join drops it.`, ['product_name', 'year', 'price'], result))
+      frames.push(frame('join', 'JOIN Product', 'joined =', `Sale ${sale.sale_id} has no matching product, so the inner join drops it.`, ['product_name', 'year', 'price'], result, { why: `The lookup for product ${sale.product_id} finds nothing, so the sale is dropped and the step moves to the next sale.`, compare: { left: { label: 'Matching products', value: 0 }, right: { label: 'Needed', value: 1 }, op: '<', verdict: 'Without a match the inner join keeps no row for this sale.' } }))
       continue
     }
     result.push({ product_name: name, year: sale.year, price: sale.price })
-    frames.push(frame('join', 'JOIN Product', 'joined =', `Sale ${sale.sale_id} pairs with ${name}.`, ['product_name', 'year', 'price'], result))
+    frames.push(frame('join', 'JOIN Product', 'joined =', `Sale ${sale.sale_id} pairs with ${name}.`, ['product_name', 'year', 'price'], result, { why: `The lookup for product ${sale.product_id} finds ${name}, so this sale joins and its row is kept.`, compare: { left: { label: 'Matching products', value: 1 }, right: { label: 'Needed', value: 1 }, op: '=', verdict: 'One match is found, so the row is kept.' } }))
   }
-  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} rows.`, ['product_name', 'year', 'price'], result))
+  frames.push(frame('done', 'ORDER BY', 'return', `Return ${result.length} rows.`, ['product_name', 'year', 'price'], result, { why: 'The sales loop stops here, because every sale has been joined or dropped. The kept rows are returned in sale order.' }))
   return { input, result, frames }
 }
