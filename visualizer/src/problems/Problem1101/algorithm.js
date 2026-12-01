@@ -51,12 +51,13 @@ function lineOf(lines, key) {
   if (index < 0) throw new Error(`Missing line: ${key}`)
   return index + 1
 }
-const frame = (phase, step, message, snapshot) => ({
+const frame = (phase, step, message, snapshot, narration = {}) => ({
   phase,
   activeLine: lineOf(CODE_TEXT.split('\n'), STEP[step][0]),
   pythonLine: lineOf(PY, STEP[step][1]),
   message,
   snapshot,
+  ...narration,
 })
 
 export const phases = [
@@ -110,25 +111,33 @@ export function buildTrace(input) {
     return [...members.values()]
   }
   const snap = extra => ({ n, groups, parent: [...parent], clusters: groupsOf(), ...extra })
-  const frames = [frame('start', 'start', `${n} people start in ${n} separate groups.`, snap())]
+  const frames = [frame('start', 'start', `${n} people start in ${n} separate groups.`, snap(), { why: `We do this step and repeat it, log by log in time order, until one group remains. Each log joins two groups or does nothing. Here all ${n} people are alone, so there are ${n} groups.` })]
   let result = -1
   for (const [time, a, b] of logs) {
     const ra = find(a)
     const rb = find(b)
-    frames.push(frame('inspect', 'find', `At time ${time}, person ${a} is in group ${ra} and person ${b} is in group ${rb}.`, snap({ time, a, b })))
+    frames.push(frame('inspect', 'find', `At time ${time}, person ${a} is in group ${ra} and person ${b} is in group ${rb}.`, snap({ time, a, b }), {
+      why: `The log at time ${time} links person ${a} and person ${b}. Their group roots are ${ra} and ${rb}; only different roots mean the groups must be joined.`,
+      compare: { left: { label: 'Group of person ' + a, value: ra }, right: { label: 'Group of person ' + b, value: rb }, op: ra !== rb ? '≠' : '=', verdict: ra !== rb ? 'Different groups, so they will merge.' : 'Same group already, so nothing changes.' } }))
     if (ra !== rb) {
       parent[ra] = rb
       groups -= 1
-      frames.push(frame('update', 'merge', `Merge the two groups. ${groups} group${groups === 1 ? '' : 's'} remain.`, snap({ time, a, b })))
+      frames.push(frame('update', 'merge', `Merge the two groups. ${groups} group${groups === 1 ? '' : 's'} remain.`, snap({ time, a, b }), {
+        why: `Group ${ra} is attached under group ${rb}, so the number of groups drops by one to ${groups}.` }))
     } else {
-      frames.push(frame('inspect', 'skip', `They are already together; this friendship changes nothing.`, snap({ time, a, b })))
+      frames.push(frame('inspect', 'skip', `They are already together; this friendship changes nothing.`, snap({ time, a, b }), {
+        why: `Persons ${a} and ${b} already share a group, so this log does not reduce the count of ${groups}.` }))
     }
     if (groups === 1) {
       result = time
-      frames.push(frame('done', 'done', `One group remains at time ${time}; that is the earliest answer.`, snap({ time })))
+      frames.push(frame('done', 'done', `One group remains at time ${time}; that is the earliest answer.`, snap({ time }), {
+        why: `The loop stops here because one group remains at time ${time}. Later logs cannot give an earlier answer, so the search is over.`,
+        compare: { left: { label: 'Groups', value: groups }, right: { label: 'Target', value: 1 }, op: '=', verdict: 'The loop returns this time immediately.' } }))
       return { input, result, frames }
     }
   }
-  frames.push(frame('done', 'none', 'Logs end with more than one group, so return -1.', snap()))
+  frames.push(frame('done', 'none', 'Logs end with more than one group, so return -1.', snap(), {
+    why: `Every log has been read and ${groups} groups remain, so no time connects everyone. The answer is -1.`,
+    compare: { left: { label: 'Groups', value: groups }, right: { label: 'Target', value: 1 }, op: '>', verdict: 'More than one group, so the answer is -1.' } }))
   return { input, result, frames }
 }
