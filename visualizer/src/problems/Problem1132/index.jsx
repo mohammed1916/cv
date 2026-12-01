@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import TableView from './TableView'
 import { buildTrace, parseInput, code, sql, python, phases, inputLabel, complexity, examples } from './algorithm'
 import { meta } from './meta'
 
 const definition = {
   question: "Compute the average daily percentage of reported spam posts that were removed.",
+  intuition: "We do this step and repeat it for each day until every reported spam post has been checked for removal, then average the daily percentages.",
   approaches: [
     { name: "Join and group in SQL", intuition: "Count distinct reported and removed posts per day, then average the daily percentages.", time: "O(n)", space: "O(n)" },
   ],
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function KnowledgeDerivedTableProblem() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <TableView run={run} step={step} />}
     renderReasoning={() => <>
       <p>{meta.description}</p>

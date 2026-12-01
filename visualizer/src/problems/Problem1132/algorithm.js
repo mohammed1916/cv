@@ -58,7 +58,7 @@ def reported_posts_ii(actions, removals):
 const pyLines = python.split('\n')
 const L = text => lineOf(sqlLines, text)
 const P = text => lineOf(pyLines, text)
-const frameAt = (phase, sqlText, pyText, message, columns, rows) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, columns, rows: snap(rows) })
+const frameAt = (phase, sqlText, pyText, message, columns, rows, why) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), why, compare: null, message, columns, rows: snap(rows) })
 
 export const phases = [
   { id: 'load', label: 'Load', description: 'Read the action and removal rows.' },
@@ -104,7 +104,8 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const { actions, removals } = input
-  const frames = [frameAt('load', 'WITH spam AS', 'def reported_posts_ii', `Load ${actions.length} action rows and ${removals.length} removals.`, ACTION_COLS, actions)]
+  const frames = [frameAt('load', 'WITH spam AS', 'def reported_posts_ii', `Load ${actions.length} action rows and ${removals.length} removals.`, ACTION_COLS, actions,
+    `The query reads every action row once and every removal row once, so the later steps have the full data to filter. There are ${actions.length} action rows and ${removals.length} removal rows.`)]
   const seen = new Set()
   const spam = []
   for (const row of actions) {
@@ -112,10 +113,12 @@ export function buildTrace(input) {
     const key = `${row.action_date}|${row.post_id}`
     if (!seen.has(key)) { seen.add(key); spam.push({ action_date: row.action_date, post_id: row.post_id }) }
   }
-  frames.push(frameAt('spam', 'AND extra = ', 'spam = actions', `${spam.length} distinct spam reports remain.`, ['action_date', 'post_id'], spam))
+  frames.push(frameAt('spam', 'AND extra = ', 'spam = actions', `${spam.length} distinct spam reports remain.`, ['action_date', 'post_id'], spam,
+    `Only rows with action = 'report' and extra = 'spam' are kept. Repeated reports of the same post on the same day count once, which leaves ${spam.length} distinct spam reports.`))
   const removed = new Set(removals.map(row => row.post_id))
   const flagged = spam.map(row => ({ ...row, removed: removed.has(row.post_id) ? 1 : 0 }))
-  frames.push(frameAt('flag', 'LEFT JOIN Removals', 'spam = spam.assign', 'A post counts as removed when any removal row names it.', ['action_date', 'post_id', 'removed'], flagged))
+  frames.push(frameAt('flag', 'LEFT JOIN Removals', 'spam = spam.assign', 'A post counts as removed when any removal row names it.', ['action_date', 'post_id', 'removed'], flagged,
+    `The left join looks up each reported post in the removals. ${flagged.filter(row => row.removed).length} of the ${flagged.length} reported posts have a removal row, so they get removed = 1.`))
   const days = new Map()
   for (const row of flagged) {
     const day = days.get(row.action_date) || { total: 0, gone: 0 }
@@ -124,11 +127,14 @@ export function buildTrace(input) {
     days.set(row.action_date, day)
   }
   const daily = [...days].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([action_date, day]) => ({ action_date, pct: (100 * day.gone) / day.total }))
-  frames.push(frameAt('daily', 'GROUP BY action_date', 'daily = spam', `${daily.length} days each get a removed percentage.`, ['action_date', 'pct'], daily))
+  frames.push(frameAt('daily', 'GROUP BY action_date', 'daily = spam', `${daily.length} days each get a removed percentage.`, ['action_date', 'pct'], daily,
+    `Grouping by day gives each day its own share: removed posts divided by reported posts, times 100. The group is repeated for each of the ${daily.length} days, one row per day.`))
   const mean = daily.length ? daily.reduce((sum, row) => sum + row.pct, 0) / daily.length : 0
   const average = Math.round(mean * 100) / 100
-  frames.push(frameAt('average', 'SELECT ROUND(AVG', 'average = round', 'Average the daily percentages and round to two decimals.', ['average_daily_percent'], [{ average_daily_percent: average }]))
+  frames.push(frameAt('average', 'SELECT ROUND(AVG', 'average = round', 'Average the daily percentages and round to two decimals.', ['average_daily_percent'], [{ average_daily_percent: average }],
+    `Each day counts equally, so the daily percentages are averaged and then rounded to two decimals. The average is ${average}.`))
   const result = [{ average_daily_percent: average }]
-  frames.push(frameAt('done', 'FROM daily', 'return pd', 'Output average_daily_percent.', ['average_daily_percent'], result))
+  frames.push(frameAt('done', 'FROM daily', 'return pd', 'Output average_daily_percent.', ['average_daily_percent'], result,
+    `The query stops here because there are no more days to group. The single row with ${average} is returned.`))
   return { input, result, frames }
 }
