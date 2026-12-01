@@ -54,40 +54,44 @@ export function buildTrace(arr) {
     ...fields,
   })
 
-  snap({ phase: 'init', activeLine: 2, message: 'Start: no rounds yet. Call dfs on the root.' })
+  snap({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it for each node until the whole tree is walked, so every node gets its round. Nothing is visited yet, so the list of rounds starts empty.', message: 'Start: no rounds yet. Call dfs on the root.' })
   if (!root) {
-    snap({ phase: 'done', activeLine: 12, message: 'Empty tree: return an empty list.' })
+    snap({ phase: 'done', activeLine: 12, why: 'The loop stops here at once because there are no nodes. The answer is an empty list of rounds.', message: 'Empty tree: return an empty list.' })
     return { input: arr, result: [], frames }
   }
 
   function dfs(node) {
     if (!node) {
-      snap({ phase: 'null', activeLine: 4, message: 'Missing child: return height 0.' })
+      snap({ phase: 'null', activeLine: 4, why: 'A missing child has no leaves below it, so its height is 0. A real leaf then gets round max(0, 0) = 0.', message: 'Missing child: return height 0.' })
       return 0
     }
-    snap({ phase: 'visit', activeLine: 3, current: node.id, message: `Visit node ${node.val}.` })
-    snap({ phase: 'recurse-left', activeLine: 5, current: node.id, message: `Recurse into the left child of ${node.val}.` })
+    snap({ phase: 'visit', activeLine: 3, current: node.id, why: 'The walk enters this node first. Its round depends on the rounds of its children, so the children must be handled before the node is placed.', message: `Visit node ${node.val}.` })
+    snap({ phase: 'recurse-left', activeLine: 5, current: node.id, why: `Node ${node.val} needs its left subtree's round before it can be placed, so the left side is walked first.`, message: `Recurse into the left child of ${node.val}.` })
     const hLeft = dfs(node.left)
-    snap({ phase: 'recurse-right', activeLine: 6, current: node.id, message: `Left result ${hLeft}. Recurse into the right child of ${node.val}.` })
+    snap({ phase: 'recurse-right', activeLine: 6, current: node.id, why: `The left side of ${node.val} returned height ${hLeft}. The right side must also finish, since the node waits for the taller of the two.`, message: `Left result ${hLeft}. Recurse into the right child of ${node.val}.` })
     const hRight = dfs(node.right)
     const h = Math.max(hLeft, hRight)
     heights[node.id] = h
     snap({ phase: 'compute-height', activeLine: 7, current: node.id, round: h,
+      why: `Node ${node.val} is removed only after its taller side is gone, so its round is the larger of the two side results.`,
+      compare: { left: { label: 'Left height', value: hLeft }, right: { label: 'Right height', value: hRight }, op: hLeft >= hRight ? '>=' : '<', verdict: hLeft >= hRight ? 'The left side is taller or equal, so it sets the round.' : 'The right side is taller, so it sets the round.' },
       message: `Node ${node.val}: round = max(${hLeft}, ${hRight}) = ${h}.` })
     if (h === groups.length) {
       groups.push([])
-      snap({ phase: 'collect', activeLine: 8, current: node.id, round: h, message: `Round ${h} starts as an empty list.` })
+      snap({ phase: 'collect', activeLine: 8, current: node.id, round: h, why: `Round ${h} does not exist yet. The list for it must be created before the node can be added.`,
+        compare: { left: { label: 'Round', value: h }, right: { label: 'Lists so far', value: h }, op: '=', verdict: 'The round equals the number of lists, so it is new and needs a list.' },
+        message: `Round ${h} starts as an empty list.` })
     }
     groups[h].push(node.val)
     visited.push(node.id)
-    snap({ phase: 'collect', activeLine: 9, current: node.id, round: h, message: `Add ${node.val} to round ${h}.` })
-    snap({ phase: 'return-height', activeLine: 10, current: node.id, round: h, message: `Return height ${h + 1} to the parent.` })
+    snap({ phase: 'collect', activeLine: 9, current: node.id, round: h, why: `Node ${node.val} has round ${h}, so its value joins that round's list.`, message: `Add ${node.val} to round ${h}.` })
+    snap({ phase: 'return-height', activeLine: 10, current: node.id, round: h, why: `Backtrack: this subtree is finished, so its height ${h + 1} goes back to the parent.`, message: `Return height ${h + 1} to the parent.` })
     return h + 1
   }
 
-  snap({ phase: 'visit', activeLine: 11, message: 'Call dfs(root).' })
+  snap({ phase: 'visit', activeLine: 11, why: 'Now the walk starts from the root. Every node is reached from here, so one call covers the whole tree.', message: 'Call dfs(root).' })
   dfs(root)
-  snap({ phase: 'done', activeLine: 12, message: `Done. ${groups.length} round(s) of leaves.` })
+  snap({ phase: 'done', activeLine: 12, why: `The walk stops here because dfs(root) has returned and every node is in a round. There are ${groups.length} round(s) in total.`, message: `Done. ${groups.length} round(s) of leaves.` })
   return { input: arr, result: groups, frames }
 }
 
