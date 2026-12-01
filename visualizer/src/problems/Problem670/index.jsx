@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Number (JSON integer)',
   url: 'https://leetcode.com/problems/maximum-swap/',
   complexity: 'O(n) time for n digits, with O(1) extra space for the ten last-position slots.',
+  intuition: 'We scan for a digit that has a larger digit later, swap once, and stop at the first position where that helps.',
   question: "Make a number as large as possible by swapping two of its digits once.",
   approaches: [
     { name: "Last occurrence swap", intuition: "Record the last index of each digit, then swap the first digit that has a larger digit later.", time: "O(d)", space: "O(1)" },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function MaximumSwap() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Digits" length={step.digits.length} active={step.i ?? -1} valueAt={i => step.digits[i]}
       roleAt={i => (i === step.i && i === step.j ? 'l = r' : i === step.i ? 'l' : i === step.j ? 'r' : '')} />
     <output aria-label="Current number">{step.phase === 'done' ? `Result ${step.result}` : `Digits ${step.digits.join('')}`}</output>
