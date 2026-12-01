@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -16,6 +16,7 @@ const definition = {
   inputLabel: 'Object {digits, n} (JSON)',
   url: 'https://leetcode.com/problems/numbers-at-most-n-given-digit-set/',
   complexity: 'O(k * d) time for k digits in n and d set digits, O(k) space.',
+  intuition: 'We do this step and repeat it digit by digit until a digit of n is missing from the set or every digit matches. Shorter numbers are always counted in full; for equal length, each smaller set digit at a position fixes a smaller prefix.',
   question: "Count the positive integers up to n that can be written using only a given set of digits.",
   approaches: [
     { name: "Digit counting by prefix", intuition: "Count all shorter numbers, then count same-length numbers digit by digit by choosing smaller digits at each position.", time: "O(d log n)", space: "O(1)" },
@@ -33,7 +34,7 @@ const definition = {
 }
 
 export default function NumbersAtMostN() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Digits of n" length={String(run.input.n).length} active={step.pos ?? -1} valueAt={i => String(run.input.n)[i]}
       roleAt={i => i < (step.pos ?? -1) ? 'matched' : ''} />
     <IndexedSequence label="Digit set" length={run.input.digits.length} valueAt={i => run.input.digits[i]}
