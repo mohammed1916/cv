@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,7 +25,7 @@ const definition = {
   ],
 }
 export default function TransformToChessboard() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     {run.input.map((row, i) => <IndexedSequence key={i} label={`Board row ${i}`} length={row.length} active={step.axis === 'row' ? step.index === i ? 0 : -1 : -1}
       valueAt={j => row[j]} roleAt={() => (step.axis === 'row' && step.kinds[i] ? `kind-${step.kinds[i]}` : '')} />)}
     {step.rows && <output aria-label="Row masks">Row masks: {step.rows.join('  ')}</output>}
