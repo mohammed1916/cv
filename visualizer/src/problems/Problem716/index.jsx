@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function MaxStack() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <StackLane title="Stack (bottom to top)" items={step.stack.map(String)} note={step.index === null ? undefined : `removing index ${step.index}`} />
     <output aria-label="Result">{step.result === null ? step.message : `Result: ${step.result}`}</output>
   </>} renderReasoning={() => <>

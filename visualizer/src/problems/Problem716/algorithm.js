@@ -53,36 +53,45 @@ const L = s => code.findIndex(c => c.text.includes(s)) + 1
 export function buildTrace(ops) {
   const stack = []
   const result = []
-  const frames = [{ phase: 'start', pythonLine: 2, activeLine: L('stack = empty list'), stack: [], index: null, result: null, message: 'An empty stack. popMax removes the largest value, and the most recent one if values tie.' }]
+  const frames = [{ phase: 'start', pythonLine: 2, activeLine: L('stack = empty list'), stack: [], index: null, result: null,
+    why: 'We do each operation in order and repeat until the list of operations runs out. The stack starts empty, so popMax and peekMax have nothing to read yet.',
+    message: 'An empty stack. popMax removes the largest value, and the most recent one if values tie.' }]
   for (const [kind, value] of ops) {
-    let out = null, index = null, activeLine, message
+    let out = null, index = null, activeLine, message, why
     if (kind === 'push') {
       stack.push(value)
       activeLine = L('append value to stack')
       message = `Push ${value}.`
+      why = `Push ${value} onto the top. The stack is now [${stack.join(', ')}], bottom to top.`
     } else if (kind === 'pop') {
       out = stack.pop()
       activeLine = L('remove and return the top value')
       message = `Pop ${out}.`
+      why = `Pop removes the top value ${out}, the most recent push still in the stack. The stack is now [${stack.join(', ')}].`
     } else if (kind === 'top') {
       out = stack.at(-1)
       activeLine = L('return the top value without removing it')
       message = `The top is ${out}.`
+      why = `Top reads the last element, ${out}, and leaves the stack unchanged.`
     } else if (kind === 'peekMax') {
       out = Math.max(...stack)
       activeLine = L('return the largest value in the stack')
       message = `The largest value is ${out}.`
+      why = `peekMax scans [${stack.join(', ')}] for the largest value, ${out}. It reads the stack but does not remove anything.`
     } else {
       const best = Math.max(...stack)
       index = stack.lastIndexOf(best)
       out = stack.splice(index, 1)[0]
       activeLine = L('take its most recent position')
       message = `Remove ${out}: the largest value, and the most recent one if values tie.`
+      why = `The largest value is ${best}. lastIndexOf finds its most recent copy at index ${index}, so that entry is removed and returned. The stack is now [${stack.join(', ')}].`
     }
     result.push(out)
-    frames.push({ phase: kind, pythonLine: { push: 7, pop: 10, top: 12, peekMax: 14, popMax: 18 }[kind], activeLine, stack: [...stack], index, result: out, message })
+    frames.push({ phase: kind, pythonLine: { push: 7, pop: 10, top: 12, peekMax: 14, popMax: 18 }[kind], activeLine, stack: [...stack], index, result: out, message, why })
   }
-  frames.push({ phase: 'done', pythonLine: 19, activeLine: L('return results'), stack: [...stack], index: null, result: null, message: `${result.length} operation(s) complete.` })
+  frames.push({ phase: 'done', pythonLine: 19, activeLine: L('return results'), stack: [...stack], index: null, result: null,
+    why: `The loop stops here because every operation has been read. The results list has ${result.length} entries, one for each operation.`,
+    message: `${result.length} operation(s) complete.` })
   return { input: ops, result, frames }
 }
 
