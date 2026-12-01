@@ -49,34 +49,34 @@ export function buildTrace({ refereeId, customers }) {
     result: [...result],
   })
 
-  push({ phase: 'init', index: -1, activeLine: 1, message: `Scan ${customers.length} Customer rows for referee_id IS NULL or ≠ ${refereeId}.` })
+  push({ phase: 'init', index: -1, activeLine: 1, why: 'A filter needs one test per row, and the row must be read before its predicate can be decided. Each row is visited once.', message: `Scan ${customers.length} Customer rows for referee_id IS NULL or ≠ ${refereeId}.` })
 
   customers.forEach((customer, index) => {
     const ref = customer.referee_id
     const refText = ref === null ? 'NULL' : String(ref)
     statuses[index] = 'current'
-    push({ phase: 'check_referee', index, activeLine: 2, message: `Row ${index + 1} "${customer.name}": referee_id = ${refText}.` })
+    push({ phase: 'check_referee', index, activeLine: 2, why: 'The predicate depends on referee_id, so the current row\'s referee_id is read before any test is made.', message: `Row ${index + 1} "${customer.name}": referee_id = ${refText}.` })
 
     if (ref === null) {
-      push({ phase: 'check_value', index, activeLine: 3, message: `"${customer.name}": referee_id IS NULL, so the first clause is true.` })
+      push({ phase: 'check_value', index, activeLine: 3, why: 'SQL never compares NULL with a value, so the IS NULL clause has to be tested on its own. A NULL referee keeps the row.', message: `"${customer.name}": referee_id IS NULL, so the first clause is true.` })
       statuses[index] = 'include'
       included.push(customer.name)
       result.push(customer.name)
-      push({ phase: 'include', index, activeLine: 3, message: `Include "${customer.name}".` })
+      push({ phase: 'include', index, activeLine: 3, why: 'The predicate is true, so this row joins the result before the scan moves to the next row.', message: `Include "${customer.name}".` })
     } else if (ref !== refereeId) {
-      push({ phase: 'check_value', index, activeLine: 3, message: `"${customer.name}": ${ref} ≠ ${refereeId}, so the predicate is true.` })
+      push({ phase: 'check_value', index, activeLine: 3, why: 'The inequality test is only meaningful for a known referee, so the row is compared with the target.', compare: { left: { label: 'referee_id', value: ref }, right: { label: 'target', value: refereeId }, op: '≠', verdict: 'Different, so the predicate is true.' }, message: `"${customer.name}": ${ref} ≠ ${refereeId}, so the predicate is true.` })
       statuses[index] = 'include'
       included.push(customer.name)
       result.push(customer.name)
-      push({ phase: 'include', index, activeLine: 3, message: `Include "${customer.name}".` })
+      push({ phase: 'include', index, activeLine: 3, why: 'The predicate is true, so this row joins the result before the scan moves to the next row.', message: `Include "${customer.name}".` })
     } else {
-      push({ phase: 'check_value', index, activeLine: 3, message: `"${customer.name}": ${ref} = ${refereeId}, so the predicate is false.` })
+      push({ phase: 'check_value', index, activeLine: 3, why: 'The referee equals the target, so the inequality is false and the row fails the filter.', compare: { left: { label: 'referee_id', value: ref }, right: { label: 'target', value: refereeId }, op: '=', verdict: 'Equal, so the row is excluded.' }, message: `"${customer.name}": ${ref} = ${refereeId}, so the predicate is false.` })
       statuses[index] = 'exclude'
-      push({ phase: 'exclude', index, activeLine: 3, message: `Exclude "${customer.name}".` })
+      push({ phase: 'exclude', index, activeLine: 3, why: 'The predicate is false, so nothing is added and the scan moves to the next row.', message: `Exclude "${customer.name}".` })
     }
   })
 
-  push({ phase: 'done', index: -1, activeLine: 1, message: `Done. ${result.length} customers are not referred by ${refereeId}.` })
+  push({ phase: 'done', index: -1, activeLine: 1, why: 'The scan has reached the last row, so the loop stops here. The names kept along the way are the answer.', message: `Done. ${result.length} customers are not referred by ${refereeId}.` })
   return { input: { refereeId, customers }, result: [...result], frames }
 }
 
