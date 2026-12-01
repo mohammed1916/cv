@@ -139,5 +139,20 @@ export function buildTrace(input) {
     .sort((a, b) => a.seller_id - b.seller_id)
   frames.push(frameAt('order', 'ORDER BY u.user_id', 'sort_values("seller_id")', 'Sort by seller id.', ['seller_id', 'second_item_fav_brand'], result))
   frames.push(frameAt('done', 'SELECT u.user_id', 'return merged', 'Output seller_id and second_item_fav_brand.', ['seller_id', 'second_item_fav_brand'], result))
+  // Narration for each frame, in the same order as the frames above.
+  const sample = compared.find(row => row.item_brand !== null)
+  const sameBrand = sample ? sample.item_brand === sample.favorite_brand : false
+  const compareOf = sample ? { left: { label: `Seller ${sample.seller_id}: second brand`, value: sample.item_brand }, right: { label: 'Favourite brand', value: sample.favorite_brand }, op: sameBrand ? '===' : '!==', verdict: sameBrand ? 'Same brand, so the answer is yes.' : 'Different brand, so the answer is no.' } : null
+  const why = [
+    `We do this step and repeat it until every seller has one output row. Start by loading every order, because each answer depends on a seller's sales.`,
+    `Attach each sold item's brand to its sale. Sorting by seller and then date lets each seller's sales run in time order.`,
+    `Number each seller's sales from 1, in date order. The first sale is 1 and the second is 2.`,
+    `Keep only the sales numbered 2. Sellers with one sale have no row here.`,
+    sample ? `Compare the second item's brand with the seller's favourite brand. For seller ${sample.seller_id} the brands are ${sameBrand ? 'equal' : 'different'}.` : `No seller has a second sale, so no brand comparison is made and every seller gets no.`,
+    `Sort the result by seller id.`,
+    `The loop stops here because every seller has been compared. The result has seller_id and second_item_fav_brand.`,
+  ]
+  frames.forEach((frame, index) => { frame.why = why[index] })
+  frames[4].compare = compareOf
   return { input, result, frames }
 }
