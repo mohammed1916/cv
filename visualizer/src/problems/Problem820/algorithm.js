@@ -32,18 +32,30 @@ export const python = PY_LINES.join('\n')
 // A word is needed only if no other word ends with it. Removing every proper suffix of each word leaves exactly those.
 export function buildTrace(words) {
   const kept = new Set(words)
-  const frames = [{ phase: 'start', word: null, kept: [...kept], removed: [], total: 0, activeLine: L('const kept = new Set'), pythonLine: P('kept = set'), message: 'Every distinct word starts as a reference.' }]
+  const frames = [{ phase: 'start', word: null, kept: [...kept], removed: [], total: 0, activeLine: L('const kept = new Set'), pythonLine: P('kept = set'),
+    why: `We check each word in turn and repeat until every word has been checked. Duplicates collapse in the set, so ${kept.size} distinct word${kept.size === 1 ? '' : 's'} start as candidates for a reference.`,
+    message: 'Every distinct word starts as a reference.' }]
   for (const w of words) {
     const removed = []
     for (let k = 1; k < w.length; k++) {
       const suffix = w.slice(k)
       if (kept.delete(suffix)) removed.push(suffix)
     }
+    const tried = w.length - 1
+    const found = removed.length
+      ? `"${w}" ends with ${removed.map(s => `"${s}"`).join(', ')}, and those are still in the set, so they are removed: "${w}" already encodes them.`
+      : `No proper suffix of "${w}" is still in the set, so nothing is removed.`
+    const stop = tried
+      ? `The inner loop stops here because all ${tried} proper suffix${tried === 1 ? '' : 'es'} of "${w}" have been tried.`
+      : `The inner loop has nothing to do for "${w}", because a one-letter word has no proper suffix.`
     frames.push({ phase: removed.length ? 'cover' : 'scan', word: w, kept: [...kept], removed, total: 0, activeLine: L('a proper suffix of w'), pythonLine: P('kept.discard'),
+      why: `${found} ${stop}`,
       message: removed.length ? `"${w}" covers ${removed.map(s => `"${s}"`).join(', ')}, which no longer need their own references.` : `"${w}" covers no other word.` })
   }
   let total = 0
   for (const w of kept) total += w.length + 1
-  frames.push({ phase: 'done', word: null, kept: [...kept], removed: [], total, result: total, activeLine: L('return total'), pythonLine: P('return sum'), message: `Kept ${kept.size} word${kept.size === 1 ? '' : 's'}; the encoding has length ${total}.` })
+  frames.push({ phase: 'done', word: null, kept: [...kept], removed: [], total, result: total, activeLine: L('return total'), pythonLine: P('return sum'),
+    why: `The loop stops here because every word has been checked. The ${kept.size} kept word${kept.size === 1 ? '' : 's'} each cost their letters plus one for the #, so the total is ${total}.`,
+    message: `Kept ${kept.size} word${kept.size === 1 ? '' : 's'}; the encoding has length ${total}.` })
   return { input: words, result: total, frames }
 }

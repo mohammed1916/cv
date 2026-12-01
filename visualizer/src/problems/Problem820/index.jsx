@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/short-encoding-of-words/',
   complexity: 'O(total length^2) for the suffix slices in this version; a trie gives O(total length).',
   question: "Return the length of the shortest reference string that encodes every word, where each word ends at a # marker in the reference.",
+  intuition: "We check each word's proper suffixes and remove them from the set, and repeat for every word until none are left to check.",
   approaches: [
     { name: "Remove suffix words", intuition: "A word is needed only if no other word ends with it; remove every proper suffix of each word from a set.", time: "O(total length^2) with substring checks", space: "O(total length)" },
     { name: "Reversed-word trie", intuition: "Insert reversed words into a trie and sum the lengths of the leaves.", time: "O(total length)", space: "O(total length)" },
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function ShortEncoding() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label="Words still needing a reference (kept)" columns={['word']}
       rows={step.kept.map(w => ({ word: w }))} activeRow={-1} />
     <p><strong>Just removed:</strong> {step.removed.length ? step.removed.join(', ') : 'nothing'}</p>
