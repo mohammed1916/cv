@@ -50,34 +50,51 @@ export function buildTrace({ s, p }) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Pattern "${p}" needs ${JSON.stringify(need)}.` })
+  push({ phase: 'init', activeLine: 2,
+    why: `We do this window step and repeat it for each text letter until the text ends. The window always has the pattern's length, so only the letters at its two edges change. The pattern "${p}" needs ${JSON.stringify(need)}.`,
+    message: `Pattern "${p}" needs ${JSON.stringify(need)}.` })
   if (m > s.length) {
-    push({ phase: 'init', activeLine: 3, message: 'The pattern is longer than the text, so no window fits.' })
-    push({ phase: 'complete', activeLine: 10, message: 'Done: no anagram starts.' })
+    push({ phase: 'init', activeLine: 3,
+      why: `The pattern has ${m} letters and the text has only ${s.length}, so no window fits. The loop stops before it starts.`,
+      message: 'The pattern is longer than the text, so no window fits.' })
+    push({ phase: 'complete', activeLine: 10,
+      why: 'No window can fit, so there are no anagram starts to return.',
+      message: 'Done: no anagram starts.' })
     return { input: { s, p }, result: [], frames }
   }
 
   for (let r = 0; r < s.length; r++) {
     const letter = s[r]
     window[letter] = (window[letter] ?? 0) + 1
-    push({ phase: 'expand', activeLine: 7, r, entering: letter, message: `Add '${letter}' at index ${r} to the window.` })
+    push({ phase: 'expand', activeLine: 7, r, entering: letter,
+      why: `The window grows on the right by "${letter}" at index ${r}. Its count in the window goes up to ${window[letter]}.`,
+      message: `Add '${letter}' at index ${r} to the window.` })
     if (r >= m) {
       const leaving = s[r - m]
       window[leaving] -= 1
       if (window[leaving] === 0) delete window[leaving]
-      push({ phase: 'shrink', activeLine: 8, r, leaving, message: `Window is too long: drop '${leaving}' from index ${r - m}.` })
+      push({ phase: 'shrink', activeLine: 8, r, leaving,
+        why: `The window is now longer than ${m}, so the left edge letter "${leaving}" at index ${r - m} leaves to keep the length at ${m}.`,
+        message: `Window is too long: drop '${leaving}' from index ${r - m}.` })
     }
     if (r >= m - 1) {
       const start = r - m + 1
       const matches = letters.every(l => (window[l] ?? 0) === (need[l] ?? 0)) && Object.keys(window).every(l => need[l] !== undefined)
       if (matches) result.push(start)
+      const inWindow = Object.values(window).reduce((sum, count) => sum + count, 0)
       push({ phase: matches ? 'match' : 'compare', activeLine: 9, r, start, matches,
+        compare: { left: { label: 'Window length', value: inWindow }, right: { label: 'Pattern length', value: m }, op: inWindow === m ? '=' : '≠', verdict: matches ? 'The letter counts also agree, so this window is an anagram.' : 'The counts still differ at some letter, so this window is not an anagram.' },
+        why: matches
+          ? `Window [${start}, ${r}] has every letter of "${p}" with the same count, so it is an anagram and its start ${start} is kept.`
+          : `Window [${start}, ${r}] has the right length, but at least one letter count differs from "${p}", so it is skipped.`,
         message: matches ? `Window [${start}, ${r}] matches the pattern counts: record ${start}.`
           : `Window [${start}, ${r}] has different letter counts.` })
     }
   }
 
-  push({ phase: 'complete', activeLine: 10, message: `Done: starts [${result.join(', ')}].` })
+  push({ phase: 'complete', activeLine: 10,
+    why: `The loop stops after the last text letter, since no further window exists. The recorded starts are returned: [${result.join(', ')}].`,
+    message: `Done: starts [${result.join(', ')}].` })
   return { input: { s, p }, result: [...result], frames }
 }
 
