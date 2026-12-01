@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,13 +14,14 @@ const definition = {
   url: 'https://leetcode.com/problems/race-car/',
   complexity: 'O(target log target) time, O(target) space. Each target tries O(log target) turn-around points.',
   question: "Starting at position 0 with speed 1, the car can accelerate or reverse; find the fewest instructions to reach a target position.",
+  intuition: "For each position we repeat the cheapest of two plans: land exactly on a 2^k - 1, or overshoot and reverse, or back off early. Each choice reuses a smaller position already solved.",
   approaches: [
     { name: "DP over positions", intuition: "Compute the fewest steps to reach each position exactly, and also by overshooting and reversing back, using the best back-off choice.", time: "O(t log t)", space: "O(t)" },
   ],
   examples: [{ label: 'Target 3', input: '3' }, { label: 'Target 6', input: '6' }, { label: 'Target 100', input: '100' }, { label: 'Smallest target', input: '1' }, { label: 'Power of two', input: '16' }, { label: 'Largest target', input: '2000' }, { label: 'Long run: target 1999', input: '1999' }],
 }
 export default function RaceCar() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="dp: fewest instructions to reach each position" length={run.input + 1} active={step.t}
       valueAt={i => i < step.filled ? run.dp[i] : '?'} roleAt={i => i < step.filled ? 'solved' : ''} />
     <output aria-label="Current candidate">Position {step.t}: best so far {step.best}{step.cand !== undefined ? ` (candidate ${step.cand})` : ''}</output>
