@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import { onesTutorial } from './tutorial'
@@ -53,7 +53,7 @@ const definition = {
 }
 
 export default function MaxConsecutiveOnesII() {
-  return <AlgorithmWorkspace definition={definition} tutorial={onesTutorial} narration="487" renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} tutorial={onesTutorial} narration="487" renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums" length={step.nums.length} valueAt={index => step.nums[index]} active={step.right}
       roleAt={index => step.right >= 0 && index >= step.left && index <= step.right ? 'in window' : ''} />
     <output aria-label="Window">{`Window [${step.left}, ${step.right}] · zeros ${step.zeros} · best ${step.best}`}</output>
