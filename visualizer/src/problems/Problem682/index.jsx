@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/baseball-game/',
   complexity: 'O(n) time and O(n) space for the record.',
   question: "Total the scores of a record after applying number, cancel, double and sum operations.",
+  intuition: 'We do this step and repeat it for each operation until none is left, so the total is the sum of the scores still on the record.',
   approaches: [
     { name: "Stack simulation", intuition: "Push each score, pop on cancel, and push derived scores from the top values.", time: "O(n)", space: "O(n)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function BaseballGame() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <StackLane title="Score record" items={step.stack.map(String)} dropped={step.dropped.map(String)}
       note={step.op ? `operation ${step.op}` : 'start'} />
     <output aria-label="Running total">{`Total so far: ${step.stack.reduce((a, b) => a + b, 0)}`}</output>
