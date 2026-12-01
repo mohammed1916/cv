@@ -28,6 +28,8 @@ export function buildTrace(s) {
   const best = new Array(26).fill(0)
   const snapshot = fields => ({ ...fields, s, best: [...best] })
   frames.push(snapshot({ phase: 'init', activeLine: 2, i: -1, run: 0, consecutive: null, letter: null,
+    why: `We do this step and repeat it until every letter of s has been read. Here the 26 best-run slots are all zero, because no run has been seen yet.`,
+    compare: null,
     message: 'Create 26 best-run slots, all zero.' }))
 
   let run = 0
@@ -36,21 +38,31 @@ export function buildTrace(s) {
     const show = i < VISUAL_CHARS
     const follows = i > 0 && (s.charCodeAt(i) - s.charCodeAt(i - 1) + 26) % 26 === 1
     if (show) frames.push(snapshot({ phase: 'scan', activeLine: 4, i, run, consecutive: null, letter: ch,
+      why: `Read index ${i}. The letter is '${ch}', and the loop will decide whether it extends the run before it.`,
+      compare: null,
       message: `Read s[${i}] = '${ch}'.` }))
     if (follows) run += 1
     else run = 1
     if (show) frames.push(snapshot({ phase: follows ? 'extend' : 'restart', activeLine: 5, i, run, consecutive: follows,
-      letter: ch, message: i === 0 ? `The first letter starts a run of 1.`
+      letter: ch,
+      why: i === 0 ? 'The first letter has no predecessor, so its run starts at length 1.'
+        : `Compare '${s[i - 1]}' with '${ch}': ${follows ? 'it is the next letter in the wrap order, so the run continues' : 'it is not the next letter, so a new run starts'}.`,
+      compare: i === 0 ? null : { left: { label: 'Previous letter', value: s[i - 1] }, right: { label: 'Current letter', value: ch }, op: follows ? '=' : '≠', verdict: follows ? 'The wrap order continues, so the run grows.' : 'The wrap order breaks, so the run restarts at 1.' },
+      message: i === 0 ? `The first letter starts a run of 1.`
         : follows ? `'${s[i - 1]}' then '${ch}' follows the wrap order, so the run grows to ${run}.`
           : `'${s[i - 1]}' then '${ch}' breaks the run, so it restarts at 1.` }))
     best[letterIndex(ch)] = Math.max(best[letterIndex(ch)], run)
     if (show) frames.push(snapshot({ phase: 'record', activeLine: 6, i, run, consecutive: follows, letter: ch,
+      why: `The run ending at '${ch}' has length ${run}. The slot for '${ch}' keeps the longer of its old best and this run.`,
+      compare: { left: { label: 'Current run', value: run }, right: { label: `Best for '${ch}'`, value: best[letterIndex(ch)] }, op: run === best[letterIndex(ch)] ? '=' : '<', verdict: run === best[letterIndex(ch)] ? 'It is the new best for this letter.' : 'Shorter than the stored best, so the best stays.' },
       message: `Best run for '${ch}' is now ${best[letterIndex(ch)]}.` }))
   }
 
   const result = best.reduce((sum, value) => sum + value, 0)
   const note = s.length > VISUAL_CHARS ? ` (visual limit: frames show the first ${VISUAL_CHARS} of ${s.length} letters)` : ''
   frames.push(snapshot({ phase: 'done', activeLine: 7, i: s.length, run, consecutive: null, letter: null, result,
+    why: `The loop stops here because every index from 0 to ${s.length - 1} has been read. Each letter's best run is final, so their sum is ${result}.`,
+    compare: null,
     message: `Sum of best runs = ${result} unique substrings.${note}` }))
   return { input: s, result, frames }
 }
