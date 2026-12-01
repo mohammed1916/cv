@@ -75,7 +75,8 @@ export function buildTrace(grid) {
   const n = grid.length
   const id = grid.map(row => row.map(() => -1))
   const size = []
-  const frames = [{ phase: 'label', cell: null, id: id.map(r => [...r]), size: [], best: 0, activeLine: L('const id = grid.map'), pythonLine: P('label = [[-1]'), message: 'First, label each island and measure its size.' }]
+  const frames = [{ phase: 'label', cell: null, id: id.map(r => [...r]), size: [], best: 0, activeLine: L('const id = grid.map'), pythonLine: P('label = [[-1]'), compare: null,
+    why: 'We do this step and repeat it until every island is labelled and every 0 cell has been tried as a flip. Here we start with no labels, so every island is still unknown.', message: 'First, label each island and measure its size.' }]
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
     if (grid[r][c] === 1 && id[r][c] === -1) {
       const label = size.length
@@ -91,11 +92,15 @@ export function buildTrace(grid) {
         }
       }
       size.push(count)
-      frames.push({ phase: 'label', cell: [r, c], id: id.map(row => [...row]), size: [...size], best: 0, activeLine: L('size.push(count)'), pythonLine: P('size.append(flood'), message: `Island ${label} starts at (${r}, ${c}) and has ${count} cell${count === 1 ? '' : 's'}.` })
+      frames.push({ phase: 'label', cell: [r, c], id: id.map(row => [...row]), size: [...size], best: 0, activeLine: L('size.push(count)'), pythonLine: P('size.append(flood'), compare: null,
+        why: `The flood fill stops here because no unlabelled land touches island ${label} anymore. Starting at (${r}, ${c}), it reached ${count} connected cell${count === 1 ? '' : 's'}.`,
+        message: `Island ${label} starts at (${r}, ${c}) and has ${count} cell${count === 1 ? '' : 's'}.` })
     }
   }
   let best = size.length ? Math.max(...size) : 0
-  frames.push({ phase: 'flip', cell: null, id: id.map(r => [...r]), size: [...size], best, activeLine: L('let best = size.length'), pythonLine: P('best = max(size)'), message: `Without a flip the largest island has ${best} cell${best === 1 ? '' : 's'}.` })
+  frames.push({ phase: 'flip', cell: null, id: id.map(r => [...r]), size: [...size], best, activeLine: L('let best = size.length'), pythonLine: P('best = max(size)'), compare: null,
+    why: `Labelling is complete, so every island has a size. Keeping every cell as it is gives the largest existing island, ${best}. Each 0 cell is then tried as a flip.`,
+    message: `Without a flip the largest island has ${best} cell${best === 1 ? '' : 's'}.` })
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
     if (grid[r][c] === 1) continue
     const seen = new Set()
@@ -105,10 +110,15 @@ export function buildTrace(grid) {
     }
     let total = 1
     for (const label of seen) total += size[label]
+    const bestBefore = best
     best = Math.max(best, total)
     frames.push({ phase: 'flip', cell: [r, c], id: id.map(row => [...row]), size: [...size], neighbours: [...seen], best, activeLine: L('for (const label of seen)'), pythonLine: P('best = max(best, 1 +'),
+      why: `Flipping (${r}, ${c}) turns this 0 into land. It touches ${seen.size} distinct island${seen.size === 1 ? '' : 's'}, which are counted once each, plus the flipped cell itself, giving ${total}.`,
+      compare: { left: { label: 'Flipped island size', value: total }, right: { label: 'Best so far', value: bestBefore }, op: total > bestBefore ? '>' : '<=', verdict: total > bestBefore ? 'This is the new best.' : 'Not larger, so the best stays.' },
       message: `Flipping (${r}, ${c}) joins ${seen.size} island${seen.size === 1 ? '' : 's'} into ${total} cells.` })
   }
-  frames.push({ phase: 'done', cell: null, id: id.map(r => [...r]), size: [...size], best, result: best, activeLine: L('return best'), pythonLine: P('return best'), message: `Largest island after at most one flip: ${best}.` })
+  frames.push({ phase: 'done', cell: null, id: id.map(r => [...r]), size: [...size], best, result: best, activeLine: L('return best'), pythonLine: P('return best'), compare: null,
+    why: 'The loop over cells stops here because every 0 cell has been tried as a flip. The best value seen is the answer.',
+    message: `Largest island after at most one flip: ${best}.` })
   return { input: grid, result: best, frames }
 }

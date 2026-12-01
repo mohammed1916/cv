@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   inputLabel: 'Grid (JSON array of 0/1 rows)',
   url: 'https://leetcode.com/problems/making-a-large-island/',
   complexity: 'O(n^2) time and O(n^2) space for n by n grids.',
+  intuition: "We do this step and repeat it until every 0 cell has been tried as a flip. Label each island once with its size, then score each flip by the islands it joins.",
   question: "Change at most one 0 cell to 1 so the largest possible island is formed; return that island's size.",
   approaches: [
     { name: "Label islands then merge", intuition: "Flood fill and label each island with its size; each 0 cell's value is 1 plus the distinct island sizes around it.", time: "O(n^2)", space: "O(n^2)" },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function LargeIsland() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid label="Islands (cell values; flipped cell highlighted)" matrix={run.input}
       activeCell={step.cell ? { row: step.cell[0], col: step.cell[1] } : null} />
     <table aria-label="Island labels"><tbody>
