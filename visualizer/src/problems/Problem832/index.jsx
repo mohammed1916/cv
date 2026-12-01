@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'Image (JSON array of 0/1 rows)',
   url: 'https://leetcode.com/problems/flipping-an-image/',
   complexity: 'O(n^2) time and O(1) extra space when the image is changed in place.',
+  intuition: 'We repeat the swap-and-invert step across each row until the pointers meet, then move to the next row.',
   question: "Flip an image horizontally and then invert each pixel.",
   approaches: [
     { name: "Two-pointer swap and invert", intuition: "Swap mirrored pixels from both ends of each row while inverting them.", time: "O(n^2)", space: "O(1) extra" },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function FlipImage() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid label="Image (current row being flipped)" matrix={step.grid}
       activeCell={step.cells && step.cells.length ? { row: step.row, col: step.cells[0] } : null}
       highlightedCells={(step.cells ?? []).map(c => ({ row: step.row, col: c }))} />
