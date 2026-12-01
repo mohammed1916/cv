@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/online-majority-element-in-subarray/',
   complexity: 'O(q * n) time for this counting visualization. The visualization caps input at 12 values and 6 queries.',
   question: "Answer queries that ask for the value occurring more than half of a range, or report that none exists.",
+  intuition: "We do this step and repeat it until every query has an answer. Each query counts its own range and reports the value that reaches the threshold, or -1.",
   approaches: [
     { name: "Count each query directly", intuition: "Count the value of interest inside the range and compare the count to the threshold.", time: "O(q x n)", space: "O(1)" },
     { name: "Boyer-Moore candidate with segment tree", intuition: "A segment tree merges candidate and count pairs so each range yields a single candidate to verify.", time: "O(log n) per query after preprocessing", space: "O(n)" },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function OnlineMajorityInSubarray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Array" length={run.input.arr.length} valueAt={i => run.input.arr[i]} active={-1}
       roleAt={i => (step.range && i >= step.range[0] && i <= step.range[1] ? 'in range' : '')} />
     <output aria-label="Answers">{`Answers so far: [${step.answers.join(', ')}]`}</output>
