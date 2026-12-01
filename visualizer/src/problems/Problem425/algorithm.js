@@ -60,7 +60,7 @@ export function buildTrace(words) {
     return { input: words, result: [], frames }
   }
 
-  push({ phase: 'init', activeLine: 5, message: `Start: ${words.length} words of length ${n}, empty square.` })
+  push({ phase: 'init', activeLine: 5, why: `The idea: fill the square one row at a time and repeat. Each new row must start with the letters the columns already force, so pick only words with that prefix. The row stage stops when the square is full, or when no word fits. Now the square is empty, so every word is still possible.`, compare: null, message: `Start: ${words.length} words of length ${n}, empty square.` })
 
   for (const word of words) {
     for (let end = 0; end <= n; end++) {
@@ -69,32 +69,38 @@ export function buildTrace(words) {
       index.get(key).push(word)
     }
   }
-  push({ phase: 'index', activeLine: 4, message: `Indexed ${index.size} prefixes across ${words.length} words.` })
+  push({ phase: 'index', activeLine: 4, why: `Looking up the prefix of each row is faster than scanning all words each time. Every prefix, including the empty one, is stored with the words that start with it.`, compare: null, message: `Indexed ${index.size} prefixes across ${words.length} words.` })
 
   function build(row) {
     if (row === n) {
       results.push([...square])
-      push({ phase: 'record', row, activeLine: 9, message: `Square complete: [${square.map(w => `"${w}"`).join(', ')}].` })
+      push({ phase: 'record', row, activeLine: 9, why: `The recursion stops here because row ${row} equals n=${n}: every row is placed, so this square is a valid answer and is copied into the results. Then the function returns to try other candidates.`, compare: { left: { label: 'Rows placed', value: row }, right: { label: 'n', value: n }, op: '=', verdict: 'Full square, so it is recorded.' }, message: `Square complete: [${square.map(w => `"${w}"`).join(', ')}].` })
       return
     }
     let prefix = ''
     for (let j = 0; j < row; j++) prefix += square[j][row]
     const candidates = index.get(prefix) ?? []
     push({ phase: 'choose', row, prefix, candidates, activeLine: 10,
+      why: `Row ${row} must start with "${prefix}" because the letters in column ${row} of the rows above spell that prefix. Only the words in the index with this prefix can go here.`,
+      compare: { left: { label: 'Candidates', value: candidates.length }, right: { label: 'Needed', value: 1 }, op: '>=', verdict: candidates.length ? 'At least one fits, so try each.' : 'None fits, so this branch stops.' },
       message: `Row ${row}: the column letters force prefix "${prefix}", so ${candidates.length} word(s) fit.` })
     for (const word of candidates) {
       square.push(word)
       push({ phase: 'place', row, prefix, candidates, candidate: word, activeLine: 12,
+        why: `Try "${word}" as row ${row}. The next row is explored with this choice, so every later row must work with it.`,
+        compare: null,
         message: `Place "${word}" as row ${row}.` })
       build(row + 1)
       square.pop()
       push({ phase: 'backtrack', row, prefix, candidates, candidate: word, activeLine: 14,
+        why: `The branch for "${word}" is finished, so the loop backtracks: row ${row} is removed and the next candidate is tried. This is the back step of the search.`,
+        compare: null,
         message: `Remove "${word}" from row ${row}; try the next candidate.` })
     }
   }
 
   build(0)
-  push({ phase: 'done', activeLine: 7, message: `Done. ${results.length} word square(s).` })
+  push({ phase: 'done', activeLine: 7, why: `The loop stops here because every candidate for row 0 has been tried, and every branch has either filled the square or backtracked. Found ${results.length} square(s).`, compare: null, message: `Done. ${results.length} word square(s).` })
   return { input: words, result: results.map(sq => [...sq]), frames }
 }
 
