@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function FindAnagramMappings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums1" length={run.nums1.length} active={step.i ?? -1} valueAt={i => run.nums1[i]}
       roleAt={i => (step.i !== null && i < step.i ? 'read' : '')} />
     <IndexedSequence label="nums2" length={run.nums2.length} active={step.index ?? -1} valueAt={i => run.nums2[i]}

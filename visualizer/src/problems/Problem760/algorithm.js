@@ -19,13 +19,13 @@ export function buildTrace(spec) {
     positions.get(v).push(i)
   })
   const mapping = []
-  const frames = [{ phase: 'index', activeLine: L('const positions = new Map()'), pythonLine: 2, i: null, value: null, index: null, mapping: [], message: 'Record where each value sits in nums2. A repeated value takes its positions in order.' }]
+  const frames = [{ phase: 'index', activeLine: L('const positions = new Map()'), pythonLine: 2, i: null, value: null, index: null, mapping: [], compare: null, why: 'We do this step and repeat it until every value of nums1 has its partner index in nums2. First, record every position of each value in nums2, in order, so repeated values keep a list of spots.', message: 'Record where each value sits in nums2. A repeated value takes its positions in order.' }]
   nums1.forEach((v, i) => {
     const index = positions.get(v).shift()
     mapping.push(index)
-    frames.push({ phase: 'map', activeLine: L('mapping.push(positions'), pythonLine: 7, i, value: v, index, mapping: [...mapping], message: `${v} at position ${i} of nums1 maps to index ${index} of nums2.` })
+    frames.push({ phase: 'map', activeLine: L('mapping.push(positions'), pythonLine: 7, i, value: v, index, mapping: [...mapping], compare: null, why: `Position ${i} of nums1 holds ${v}. ${v} has a list of positions in nums2, and its first unused one is ${index}, so ${index} is pushed and removed from the list for the next ${v}.`, message: `${v} at position ${i} of nums1 maps to index ${index} of nums2.` })
   })
-  frames.push({ phase: 'done', activeLine: L('return mapping'), pythonLine: 8, i: null, value: null, index: null, mapping: [...mapping], message: `The mapping is ${mapping.join(', ')}.` })
+  frames.push({ phase: 'done', activeLine: L('return mapping'), pythonLine: 8, i: null, value: null, index: null, mapping: [...mapping], compare: null, why: `The loop stops here because every position of nums1 has been mapped. The mapping is ${mapping.join(', ')}.`, message: `The mapping is ${mapping.join(', ')}.` })
   return { input: spec, nums1, nums2, result: mapping, frames }
 }
 
