@@ -41,37 +41,53 @@ export function buildTrace(input) {
     sides: [...sides], ordered: [...ordered], target, k: null, side: null, stick: null, activeLine: 2, ...fields,
   })
 
-  push({ phase: 'setup', message: `Total ${total}. ${total % 4 === 0 ? `Each side must be ${target}.` : 'Not divisible by four.'}` })
+  push({ phase: 'setup', compare: { left: { label: 'Total', value: total }, right: { label: 'Divisible by 4', value: total % 4 === 0 ? 'yes' : 'no' }, op: total % 4 === 0 ? '=' : '≠', verdict: total % 4 === 0 ? 'Each side must be the total divided by 4.' : 'Not divisible, so checks fail.' },
+    why: `We try to place the sticks and repeat that for each stick until all of them are on a side or a dead end is hit. First we check the total: ${total} sticks worth of length must split evenly into four sides.`,
+    message: `Total ${total}. ${total % 4 === 0 ? `Each side must be ${target}.` : 'Not divisible by four.'}` })
   if (total % 4 !== 0) {
-    push({ phase: 'reject', activeLine: 3, message: `${total} is not divisible by 4, so no square is possible.` })
-    push({ phase: 'done', activeLine: 16, message: 'Done: false.' })
+    push({ phase: 'reject', activeLine: 3, compare: { left: { label: 'Total mod 4', value: total % 4 }, right: { label: 'Required', value: 0 }, op: '≠', verdict: 'Four equal sides need the total to divide evenly.' },
+      why: `The loop stops here because ${total} leaves remainder ${total % 4} when divided by 4. Four equal sides cannot share that total, so no square is possible.`,
+      message: `${total} is not divisible by 4, so no square is possible.` })
+    push({ phase: 'done', activeLine: 16, compare: null, why: 'The loop stops here before any placement, because the total already rules out a square. The answer is false.', message: 'Done: false.' })
     return { input, result: false, frames }
   }
   const longest = Math.max(...input)
   if (longest > target) {
-    push({ phase: 'reject', activeLine: 5, message: `A stick of ${longest} is longer than one side (${target}).` })
-    push({ phase: 'done', activeLine: 16, message: 'Done: false.' })
+    push({ phase: 'reject', activeLine: 5, compare: { left: { label: 'Longest stick', value: longest }, right: { label: 'Side length', value: target }, op: '>', verdict: 'A stick longer than a side cannot fit on one side.' },
+      why: `The longest stick is ${longest}, but one side is only ${target}. The stick cannot fit on any side, so the search stops here.`,
+      message: `A stick of ${longest} is longer than one side (${target}).` })
+    push({ phase: 'done', activeLine: 16, compare: null, why: 'The loop stops here before any placement, because one stick is too long for a side. The answer is false.', message: 'Done: false.' })
     return { input, result: false, frames }
   }
   ordered = [...input].sort((a, b) => b - a)
-  push({ phase: 'sorted', activeLine: 6, message: `Sorted longest first: ${ordered.join(', ')}.` })
+  push({ phase: 'sorted', activeLine: 6, compare: null,
+    why: `Longest sticks go first, so a bad choice fails sooner. The order is ${ordered.join(', ')}, and each stick is placed in turn.`,
+    message: `Sorted longest first: ${ordered.join(', ')}.` })
 
   function place(k) {
     if (k === ordered.length) {
-      push({ phase: 'success', k, activeLine: 9, message: 'Every stick is placed and each side equals the target.' })
+      push({ phase: 'success', k, activeLine: 9, compare: { left: { label: 'Sticks placed', value: k }, right: { label: 'Sticks total', value: ordered.length }, op: '=', verdict: 'Every stick has a side, so the square is complete.' },
+        why: `The loop stops here because all ${ordered.length} sticks are placed. Each side has reached the target ${target}, so the sticks form a square.`,
+        message: 'Every stick is placed and each side equals the target.' })
       return true
     }
     const stick = ordered[k]
     for (let side = 0; side < 4; side++) {
       if (sides[side] + stick <= target) {
         sides[side] += stick
-        push({ phase: 'try', k, side, stick, activeLine: 12, message: `Put ${stick} on side ${side + 1}: ${sides[side]} of ${target}.` })
+        push({ phase: 'try', k, side, stick, activeLine: 12, compare: { left: { label: 'Side after adding', value: sides[side] }, right: { label: 'Target', value: target }, op: sides[side] === target ? '=' : '<', verdict: sides[side] === target ? 'The side is full.' : 'The side still has room.' },
+          why: `Stick ${stick} fits on side ${side + 1}, because the side plus ${stick} stays within ${target}. We place it and continue with the next stick.`,
+          message: `Put ${stick} on side ${side + 1}: ${sides[side]} of ${target}.` })
         if (place(k + 1)) return true
         sides[side] -= stick
-        push({ phase: 'undo', k, side, stick, activeLine: 14, message: `Dead end: remove ${stick} from side ${side + 1}.` })
+        push({ phase: 'undo', k, side, stick, activeLine: 14, compare: null,
+          why: `Placing ${stick} on side ${side + 1} led to a dead end, so the stick is removed. The next side is tried for the same stick.`,
+          message: `Dead end: remove ${stick} from side ${side + 1}.` })
       }
       if (sides[side] === 0) {
-        push({ phase: 'skip', k, side, stick, activeLine: 15, message: `Side ${side + 1} was empty and failed, so skip the other empty sides.` })
+        push({ phase: 'skip', k, side, stick, activeLine: 15, compare: { left: { label: 'Side length', value: sides[side] }, right: { label: 'Empty', value: 0 }, op: '=', verdict: 'An empty side already failed for this stick, so the loop stops here.' },
+          why: `The loop stops here because side ${side + 1} is empty and already failed for ${stick}. Every other empty side is identical, so trying them would fail the same way.`,
+          message: `Side ${side + 1} was empty and failed, so skip the other empty sides.` })
         break
       }
     }
@@ -79,7 +95,9 @@ export function buildTrace(input) {
   }
 
   const result = place(0)
-  push({ phase: 'done', activeLine: 17, message: result ? 'Done: true, the sticks form a square.' : 'Done: false, no assignment works.' })
+  push({ phase: 'done', activeLine: 17, compare: null,
+    why: result ? 'The loop stops here because a full placement was found, so the answer is true.' : 'The loop stops here because every placement was tried and none succeeded. The answer is false.',
+    message: result ? 'Done: true, the sticks form a square.' : 'Done: false, no assignment works.' })
   return { input, result, frames }
 }
 
