@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function SentenceSimilarity() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="First sentence" length={run.s1.length} active={step.index ?? -1} valueAt={i => run.s1[i]}
       roleAt={i => (step.index !== null && i < step.index ? 'read' : '')} />
     <IndexedSequence label="Second sentence" length={run.s2.length} active={step.index ?? -1} valueAt={i => run.s2[i]}
