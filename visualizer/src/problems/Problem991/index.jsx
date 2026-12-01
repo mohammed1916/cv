@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function Problem991() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { startValue, target } = run.input
     return <section aria-label="Undo chain from the target" style={{ display: 'grid', gap: 8 }}>
       <p style={{ margin: 0, color: 'var(--text)' }}>Start <strong>{startValue}</strong> · target <strong>{target}</strong></p>

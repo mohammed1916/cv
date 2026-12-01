@@ -42,6 +42,8 @@ export function parseInput(text) {
   return { startValue, target }
 }
 
+const IDEA = 'We undo one operation at a time, working back from the target, and repeat until the value is no larger than the start.'
+
 export function buildTrace({ startValue, target }) {
   let steps = 0
   let value = target
@@ -54,14 +56,23 @@ export function buildTrace({ startValue, target }) {
     else value = value / 2
     steps++
     chain.push(value)
-    frames.push({ phase: 'back', activeLine: L(op === 'add one' ? 'value += 1' : 'value = value / 2'), pythonLine: PY(op === 'add one' ? 'value += 1' : 'value //= 2'), before, after: value, op, steps, chain: [...chain], message: op === 'add one'
+    frames.push({ phase: 'back', activeLine: L(op === 'add one' ? 'value += 1' : 'value = value / 2'), pythonLine: PY(op === 'add one' ? 'value += 1' : 'value //= 2'), before, after: value, op, steps, chain: [...chain],
+      compare: { left: { label: 'Value mod 2', value: before % 2 }, right: { label: 'Odd when equal to', value: 1 }, op: op === 'add one' ? '==' : '!=', verdict: op === 'add one' ? 'Odd, so the last move was a subtraction.' : 'Even, so the last move was a doubling.' },
+      why: op === 'add one'
+        ? `${before} is still above the start, so the loop runs. ${before} is odd, so the last move must have been a subtraction; undoing it adds one, giving ${value}.`
+        : `${before} is still above the start, so the loop runs. ${before} is even, so the last move was a doubling; halving undoes it, giving ${value}.`,
+      message: op === 'add one'
       ? `${before} is odd, so it came from a subtraction. Undo it by adding one: ${value}.`
       : `${before} is even, so it came from a doubling. Undo it by halving: ${value}.` })
   }
   const gap = startValue - value
   frames.push({ phase: 'finish', activeLine: L('return steps +'), pythonLine: PY('return steps +'), before: value, after: value, op: 'subtract', steps, chain: [...chain], gap,
+    compare: { left: { label: 'Value', value }, right: { label: 'Start', value: startValue }, op: value <= startValue ? '<=' : '>', verdict: 'No longer above the start, so the loop stops here.' },
+    why: `The loop stops here because the value ${value} is no longer above the start ${startValue}. ${gap > 0 ? `The remaining gap of ${gap} is closed by subtracting one at a time.` : 'It landed exactly on the start, so no subtraction is needed.'}`,
     message: gap > 0 ? `The value ${value} is now below the start ${startValue}, so ${gap} subtraction(s) finish the job.` : `The value reached the start exactly, so no subtractions are needed.` })
   const result = steps + gap
-  frames.push({ phase: 'done', activeLine: L('return steps +'), pythonLine: PY('return steps +'), before: value, after: value, op: null, steps: result, chain: [...chain], gap, message: `The minimum is ${result} operation(s).` })
+  frames.push({ phase: 'done', activeLine: L('return steps +'), pythonLine: PY('return steps +'), before: value, after: value, op: null, steps: result, chain: [...chain], gap, compare: null,
+    why: `The answer adds the ${steps} halving or adding step(s) to the ${gap} final subtraction(s), so the minimum is ${result}.`, message: `The minimum is ${result} operation(s).` })
+  if (frames.length) frames[0].why = `${IDEA} ${frames[0].why}`
   return { input: { startValue, target }, result, frames }
 }
