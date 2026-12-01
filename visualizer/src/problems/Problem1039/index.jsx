@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/minimum-score-triangulation-of-polygon/',
   complexity: 'O(n^3) time and O(n^2) space. The visualization caps the polygon at 8 vertices.',
   question: "Triangulate a convex polygon whose vertices carry values, minimising the total of the triangle products.",
+  intuition: "We fill a table of shorter bases first and repeat, trying every apex, until the full polygon's cost is known.",
   approaches: [
     { name: "Interval DP over chords", intuition: "The edge between the first and last vertex belongs to one triangle with some middle vertex, which splits the polygon in two.", time: "O(n^3)", space: "O(n^2)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function MinimumScoreTriangulation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const n = run.input.values.length
     return <>
       <table aria-label="Best costs for each base">
