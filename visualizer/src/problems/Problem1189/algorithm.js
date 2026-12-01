@@ -21,11 +21,15 @@ export function buildTrace({ text }) {
   const supply = Object.fromEntries(LETTERS.map(letter => [letter, 0]))
   const snap = (extra = {}) => ({ text, need: NEED, supply: { ...supply }, ...extra })
 
-  frames.push({ phase: 'start', activeLine: 2, pythonLine: 2, message: 'One complete copy needs b, a, two l, two o and n. Only those five letters decide the answer.', snapshot: snap({ index: -1 }) })
+  frames.push({ phase: 'start', activeLine: 2, pythonLine: 2, why: 'A balloon needs b, a, two l, two o and n. Other letters cannot change the count, so the scan only tracks these five.', message: 'One complete copy needs b, a, two l, two o and n. Only those five letters decide the answer.', snapshot: snap({ index: -1 }) })
   for (let i = 0; i < text.length; i++) {
     const ch = text[i]
     if (ch in NEED) supply[ch] += 1
-    frames.push({ phase: 'count', activeLine: 5, pythonLine: 5, message: ch in NEED
+    frames.push({ phase: 'count', activeLine: 5, pythonLine: 5,
+      why: ch in NEED
+        ? `Position ${i} holds ${ch}, which a balloon uses. Its running supply becomes ${supply[ch]}.`
+        : `Position ${i} holds ${ch}, which is not in balloon, so it cannot add to any copy.`,
+      message: ch in NEED
       ? `Letter ${ch} at position ${i} is used by the pattern; its supply becomes ${supply[ch]}.`
       : `Letter ${ch} at position ${i} is not part of the pattern, so it is ignored.`, snapshot: snap({ index: i }) })
   }
@@ -34,9 +38,13 @@ export function buildTrace({ text }) {
   for (const letter of LETTERS) {
     const limit = Math.floor(supply[letter] / NEED[letter])
     copies = Math.min(copies, limit)
-    frames.push({ phase: 'limit', activeLine: 9, pythonLine: 9, message: `${letter}: ${supply[letter]} available, ${NEED[letter]} needed per copy, so at most ${limit} copies. The running answer is ${copies}.`, snapshot: snap({ letter, limit, copies }) })
+    frames.push({ phase: 'limit', activeLine: 9, pythonLine: 9,
+      why: `${letter} alone allows ${supply[letter]} / ${NEED[letter]} = ${limit} copies. The answer is the smallest such limit seen so far, which is ${copies}.`,
+      compare: { left: { label: `${letter} limit`, value: limit }, right: { label: 'running answer', value: copies }, op: '=', verdict: limit === copies ? 'This letter is the current limit.' : 'An earlier letter stays the limit.' },
+      message: `${letter}: ${supply[letter]} available, ${NEED[letter]} needed per copy, so at most ${limit} copies. The running answer is ${copies}.`, snapshot: snap({ letter, limit, copies }) })
   }
-  frames.push({ phase: 'done', activeLine: 11, pythonLine: 10, message: `The smallest limit is ${copies}, so that many complete copies can be formed.`, snapshot: snap({ copies }) })
+  frames.push({ phase: 'done', activeLine: 11, pythonLine: 10,
+    why: `The loop stops here because all five letters have been checked. The smallest limit, ${copies}, is the number of complete copies.`, message: `The smallest limit is ${copies}, so that many complete copies can be formed.`, snapshot: snap({ copies }) })
   return { input: { text }, result: copies, frames }
 }
 

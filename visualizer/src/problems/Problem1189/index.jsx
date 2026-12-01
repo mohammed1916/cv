@@ -2,7 +2,7 @@ import authoredExamples0 from '../../config/examples/collection--1189.js';
 
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence';
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm';
 
@@ -10,6 +10,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, pythonLineMap, phases,
   inputLabel: 'Text (JSON object)',
   complexity: 'O(n) time and O(1) extra space for the fixed five-letter pattern.',
+  intuition: "We count the letters and repeat the limit check for each letter until the scarcest one sets the count.",
   question: "Count how many copies of the word balloon can be formed from the letters of a string.",
   approaches: [
     { name: "Limiting letter", intuition: "Count the letters, divide the l and o counts by two, and take the minimum over the required letters.", time: "O(n)", space: "O(1)" },
@@ -20,7 +21,7 @@ const definition = {
 const NEED = { b: 1, a: 1, l: 2, o: 2, n: 1 };
 
 function MaximumBalloons() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot;
     return <>
       <IndexedSequence label="Characters in the text" length={run.input.text.length} active={s.index ?? -1}
