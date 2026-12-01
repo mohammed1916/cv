@@ -50,26 +50,30 @@ export function buildTrace(text) {
   let heap = [...sticks].sort((a, b) => a - b)
   let total = 0
   let joins = 0
-  const snap = (phase, activeLine, pythonLine, message, extra = {}) => frames.push({
-    phase, activeLine, pythonLine, message, snapshot: { heap: [...heap], pair: [], joined: null, total, joins, ...extra },
-  })
+  const snap = (phase, activeLine, pythonLine, message, extra = {}) => {
+    const { why = '', ...fields } = extra
+    frames.push({
+      phase, activeLine, pythonLine, message, why,
+      snapshot: { heap: [...heap], pair: [], joined: null, total, joins, ...fields },
+    })
+  }
 
-  snap('setup', L('const heap'), P('heap = list'), `There are ${sticks.length} sticks. Each join costs the sum of the two lengths joined.`)
-  snap('heapify', L('const heap'), P('heap = list'), `The smallest stick is ${heap[0]}, so it will be joined first.`)
-  snap('heapify', L('let total = 0'), P('total = 0'), 'The total cost starts at 0.')
+  snap('setup', L('const heap'), P('heap = list'), `There are ${sticks.length} sticks. Each join costs the sum of the two lengths joined.`, { why: `We do this step and repeat it until only one stick is left. With ${sticks.length} sticks, each join costs the sum of the two lengths joined.` })
+  snap('heapify', L('const heap'), P('heap = list'), `The smallest stick is ${heap[0]}, so it will be joined first.`, { why: `The heap keeps the shortest stick at the front. The smallest stick is ${heap[0]}, so it is the first one joined.` })
+  snap('heapify', L('let total = 0'), P('total = 0'), 'The total cost starts at 0.', { why: `The total starts at 0 and will grow by each join cost. ${heap.length} sticks are waiting to be joined.` })
 
   while (heap.length > 1) {
     heap.sort((a, b) => a - b)
     const [a, b] = heap.splice(0, 2)
-    snap('join', L('const a = heap.shift()'), P('a, b = heapq'), `Remove the smallest stick ${a}.`, { pair: [a] })
+    snap('join', L('const a = heap.shift()'), P('a, b = heapq'), `Remove the smallest stick ${a}.`, { pair: [a], why: `More than one stick remains, so the loop continues. The shortest stick ${a} is taken from the front first.` })
     const joined = a + b
     total += joined
     joins += 1
-    snap('join', L('total += a + b'), P('total += a + b'), `Join ${a} and ${b} for cost ${joined}. The running total is ${total}.`, { pair: [a, b], joined, total, joins })
+    snap('join', L('total += a + b'), P('total += a + b'), `Join ${a} and ${b} for cost ${joined}. The running total is ${total}.`, { pair: [a, b], joined, total, joins, why: `Joining ${a} and ${b} costs ${a} + ${b} = ${joined}. The running total becomes ${total}.` })
     heap.push(joined)
-    snap('join', L('heap.push(a + b)'), P('heapq.heappush'), `Put the new stick ${joined} back into the heap. ${heap.length} stick(s) remain.`, { pair: [], joined, total, joins })
+    snap('join', L('heap.push(a + b)'), P('heapq.heappush'), `Put the new stick ${joined} back into the heap. ${heap.length} stick(s) remain.`, { pair: [], joined, total, joins, why: `The new stick ${joined} goes back into the heap, so it can be joined again later. ${heap.length} stick(s) remain.` })
   }
 
-  snap('done', L('return total'), P('return total'), `One stick remains. The total cost is ${total}.`, { total, joins })
+  snap('done', L('return total'), P('return total'), `One stick remains. The total cost is ${total}.`, { total, joins, why: `The loop stops here because one stick remains, so no more joins are needed. The total cost of all ${joins} join(s) is ${total}.` })
   return { input: { sticks }, result: total, frames }
 }

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, pythonLineMap, phases, parseInput, buildTrace } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/minimum-cost-to-connect-sticks/description/',
   complexity: 'O(n log n) time and O(n) space for n sticks. The visualization caps the input at 24 sticks.',
   question: "Connect sticks of given lengths into one stick, paying the sum of the two lengths at each join, and minimise the total cost.",
+  intuition: "We join the two shortest sticks and repeat until only one stick is left.",
   approaches: [
     { name: "Min-heap of two smallest", intuition: "Repeatedly join the two shortest sticks using a min-heap, which is the optimal merge order.", time: "O(n log n)", space: "O(n)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 
 export default function MinimumCostToConnectSticksVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ step }) => {
         const snap = step.snapshot
