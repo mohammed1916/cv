@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import TableView from './TableView'
 import { buildTrace, parseInput, code, sql, python, phases, inputLabel, complexity, examples } from './algorithm'
 import { meta } from './meta'
 
 const definition = {
   question: "Find the authors who viewed their own articles.",
+  intuition: "Keep only the view rows where the author also made the view, then list each author once in id order.",
   approaches: [
     { name: "Join and group in SQL", intuition: "Keep view rows whose viewer equals the author, and take the distinct authors.", time: "O(n log n)", space: "O(n)" },
   ],
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function KnowledgeDerivedTableProblem() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <TableView run={run} step={step} />}
     renderReasoning={() => <>
       <p>{meta.description}</p>

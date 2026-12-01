@@ -71,13 +71,20 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const views = input.views
-  const frames = [frameAt('load', 'FROM Views', 'def article_views_i', `Load ${views.length} view rows.`, COLS, views)]
+  const frames = [{ ...frameAt('load', 'FROM Views', 'def article_views_i', `Load ${views.length} view rows.`, COLS, views),
+    why: `We read every view row and test each one on its own. The table has ${views.length} rows, and the question is only about rows where the author and the viewer are the same person.` }]
   const own = views.filter(row => row.author_id === row.viewer_id)
-  frames.push(frameAt('filter', 'WHERE author_id = viewer_id', 'own = views', `${own.length} views were made by the author themself.`, COLS, own))
+  frames.push({ ...frameAt('filter', 'WHERE author_id = viewer_id', 'own = views', `${own.length} views were made by the author themself.`, COLS, own),
+    why: `For each row the WHERE test compares author_id with viewer_id. ${own.length} of the ${views.length} rows pass, and the others are dropped because a reader other than the author saw them.`,
+    compare: { left: { label: 'Self views', value: own.length }, right: { label: 'All views', value: views.length }, op: '<=', verdict: 'Only the rows that pass the test continue to the next step.' } })
   const ids = [...new Set(own.map(row => row.author_id))].map(id => ({ id }))
-  frames.push(frameAt('distinct', 'SELECT DISTINCT author_id', 'ids = own', 'Keep one row for each author.', ['id'], ids))
+  frames.push({ ...frameAt('distinct', 'SELECT DISTINCT author_id', 'ids = own', 'Keep one row for each author.', ['id'], ids),
+    why: `An author with several self views would appear several times. DISTINCT keeps one row per author id, leaving ${ids.length} author${ids.length === 1 ? '' : 's'}.` })
   const result = [...ids].sort((a, b) => a.id - b.id)
-  frames.push(frameAt('order', 'ORDER BY id', 'return ids', 'Sort the ids ascending.', ['id'], result))
-  frames.push(frameAt('done', 'SELECT DISTINCT author_id', 'return ids.sort_values("id")', 'Output the author ids.', ['id'], result))
+  frames.push({ ...frameAt('order', 'ORDER BY id', 'return ids', 'Sort the ids ascending.', ['id'], result),
+    why: `ORDER BY puts the author ids in ascending order, so the answer is stable and easy to read. The smallest id here is ${result.length ? result[0].id : 'none'}.` })
+  // The loop-free query ends here: there is no break or backtrack, so this frame reports the final output.
+  frames.push({ ...frameAt('done', 'SELECT DISTINCT author_id', 'return ids.sort_values("id")', 'Output the author ids.', ['id'], result),
+    why: `The query stops here because every clause has run. The ${result.length} ids left are the answer, and nothing more is filtered.` })
   return { input, result, frames }
 }
