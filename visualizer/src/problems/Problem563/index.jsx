@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/binary-tree-tilt.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '563',
+  intuition: "We visit each node in post-order, and we repeat until the whole tree has been visited and every tilt is added.",
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Level-order array with null for missing nodes (JSON)',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function BinaryTreeTiltVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BinaryTreeTiltScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <BinaryTreeTiltScene run={run} step={step} />} />
 }
 
 export default withProblemStory(BinaryTreeTiltVisualizer, storyGuide);

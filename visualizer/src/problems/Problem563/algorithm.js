@@ -51,7 +51,7 @@ export function buildTrace(values) {
 
   function postOrder(index, stack) {
     if (!present(index)) {
-      push({ phase: 'null', activeLine: 4, stack: [...stack], message: 'Empty child: return sum 0, no tilt.' })
+      push({ phase: 'null', activeLine: 4, stack: [...stack], why: 'The recursion stops here because this child is empty. An empty subtree has sum 0 and no tilt, so we return 0 to the parent.', message: 'Empty child: return sum 0, no tilt.' })
       return 0
     }
     const value = values[index]
@@ -59,30 +59,37 @@ export function buildTrace(values) {
     const leftIndex = 2 * index + 1
     const rightIndex = 2 * index + 2
 
-    push({ phase: 'left', activeLine: 5, node: index, stack: here, message: `Node ${value} is not empty: recurse into its left child.` })
+    push({ phase: 'left', activeLine: 5, node: index, stack: here, why: `Node ${value} exists, so its tilt depends on both child sums. We go down the left side first and wait for its sum.`, message: `Node ${value} is not empty: recurse into its left child.` })
     const leftSum = postOrder(leftIndex, here)
 
-    push({ phase: 'right', activeLine: 6, node: index, stack: here, leftSum, message: `Node ${value}: left sum is ${leftSum}. Recurse into its right child.` })
+    push({ phase: 'right', activeLine: 6, node: index, stack: here, leftSum, why: `The left subtree of ${value} sums to ${leftSum}. Now we go down the right side to get the right sum.`, message: `Node ${value}: left sum is ${leftSum}. Recurse into its right child.` })
     const rightSum = postOrder(rightIndex, here)
 
     const tilt = Math.abs(leftSum - rightSum)
-    push({ phase: 'tilt', activeLine: 7, node: index, stack: here, leftSum, rightSum, tilt, message: `Node ${value}: tilt = |${leftSum} - ${rightSum}| = ${tilt}.` })
+    push({ phase: 'tilt', activeLine: 7, node: index, stack: here, leftSum, rightSum, tilt,
+      why: `Both child sums are known, so we measure how far node ${value} leans. The tilt is the absolute gap between ${leftSum} and ${rightSum}.`,
+      compare: { left: { label: 'Left sum', value: leftSum }, right: { label: 'Right sum', value: rightSum }, op: leftSum >= rightSum ? '>=' : '<', verdict: `The tilt is |${leftSum} - ${rightSum}| = ${tilt}.` },
+      message: `Node ${value}: tilt = |${leftSum} - ${rightSum}| = ${tilt}.` })
 
     const before = total
     total += tilt
     tilts[index] = tilt
-    push({ phase: 'accumulate', activeLine: 8, node: index, stack: here, leftSum, rightSum, tilt, message: `Accumulate: total = ${before} + ${tilt} = ${total}.` })
+    push({ phase: 'accumulate', activeLine: 8, node: index, stack: here, leftSum, rightSum, tilt,
+      why: `The tilt of node ${value} is added to the running total, which was ${before} and becomes ${total}.`, compare: null,
+      message: `Accumulate: total = ${before} + ${tilt} = ${total}.` })
 
     const subtreeSum = value + leftSum + rightSum
     sums[index] = subtreeSum
-    push({ phase: 'return', activeLine: 9, node: index, stack: here, leftSum, rightSum, tilt, message: `Return ${value} + ${leftSum} + ${rightSum} = ${subtreeSum} to the parent.` })
+    push({ phase: 'return', activeLine: 9, node: index, stack: here, leftSum, rightSum, tilt,
+      why: `We backtrack from node ${value} to its parent. The subtree sum passed up is ${value} + ${leftSum} + ${rightSum} = ${subtreeSum}.`, compare: null,
+      message: `Return ${value} + ${leftSum} + ${rightSum} = ${subtreeSum} to the parent.` })
     return subtreeSum
   }
 
-  push({ phase: 'init', activeLine: 2, message: 'Start with total = 0.' })
-  push({ phase: 'start', activeLine: 10, node: n > 0 ? 0 : null, message: n > 0 ? 'Call postOrder on the root.' : 'Empty tree: call postOrder on null.' })
+  push({ phase: 'init', activeLine: 2, why: 'We start with no tilt counted, so the running total is 0.', message: 'Start with total = 0.' })
+  push({ phase: 'start', activeLine: 10, node: n > 0 ? 0 : null, why: n > 0 ? 'The helper is called on the root, and the recursion will visit every node once in post-order.' : 'The tree is empty, so the helper is called on null and returns 0.', message: n > 0 ? 'Call postOrder on the root.' : 'Empty tree: call postOrder on null.' })
   postOrder(0, [])
-  push({ phase: 'done', activeLine: 11, message: `Done: total tilt = ${total}.` })
+  push({ phase: 'done', activeLine: 11, why: `The loop stops here because every node has been visited and no subtree is left. The total tilt is ${total}.`, message: `Done: total tilt = ${total}.` })
   return { input: values, result: total, frames }
 }
 
