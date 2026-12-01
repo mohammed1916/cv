@@ -1,0 +1,21 @@
+/* These selectors target known annotation roles only, never arbitrary SVG text. */
+[data-v2-indices="hidden"] .algorithm-sequence__index,
+[data-v2-indices="hidden"] .pointer-rail-index,
+[data-v2-indices="hidden"] .matrix-grid__coordinate,
+[data-v2-indices="hidden"] .matrix-grid__flat,
+[data-v2-indices="hidden"] .algorithm-grid__cells>button>small,
+[data-v2-indices="hidden"] .linked-list-lane__node>small{display:none}
+[data-v2-indices="hidden"] .matrix-grid__axis-label{visibility:hidden}
+[data-v2-indices="inside"] .matrix-grid__meta{order:-1}
+[data-v2-overlays="false"] .pointer-rail-tags,
+[data-v2-overlays="false"] .pointer-rail-boundary,
+[data-v2-overlays="false"] .algorithm-sequence__role,
+[data-v2-overlays="false"] .linked-list-lane__pointers{visibility:hidden}
+[data-v2-overlays="false"].grid-ray-overlay{visibility:hidden}
+[data-v2-weights="false"] .wgraph-view__weight{display:none}
+[data-v2-motion="off"] .algorithm-sequence__cell{transition:none!important}
+[data-component-v2="IndexedSequence"] .algorithm-sequence__slot{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:54px;flex:0 0 auto;text-align:center}
+[data-component-v2="IndexedSequence"] .algorithm-sequence__index{font:11px ui-monospace,monospace;color:var(--text-muted,#64748b)}
+[data-component-v2="IndexedSequence"] .algorithm-sequence__role{font-size:11px;min-height:1.3em}
+[data-component-v2="IndexedSequence"] .algorithm-sequence__cell{min-width:0;width:100%}
+[data-component-v2="RecordStateTable"] nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}

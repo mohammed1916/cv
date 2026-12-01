@@ -1,0 +1,564 @@
+[
+  {
+    "family": "IndexedSequence",
+    "default": true,
+    "exports": [],
+    "components": [
+      "IndexedSequence"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/IndexedSequence.jsx"
+  },
+  {
+    "family": "RecordStateTable",
+    "default": true,
+    "exports": [],
+    "components": [
+      "RecordStateTable"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 2,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/RecordStateTable.jsx"
+  },
+  {
+    "family": "MatrixGrid",
+    "default": true,
+    "exports": [],
+    "components": [
+      "MatrixGrid",
+      "MatrixRow"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 1,
+    "source": "src/components/component_v2/adopted/MatrixGrid.jsx"
+  },
+  {
+    "family": "AnswerRangeBar",
+    "default": true,
+    "exports": [],
+    "components": [
+      "AnswerRangeBar"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/AnswerRangeBar.jsx"
+  },
+  {
+    "family": "BinaryTreeLane",
+    "default": true,
+    "exports": [],
+    "components": [
+      "BinaryTreeLane"
+    ],
+    "geometryTransitions": 4,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/BinaryTreeLane.jsx"
+  },
+  {
+    "family": "GraphTraversalView",
+    "default": true,
+    "exports": [
+      "GRAPH_VIEW_MAX_NODES",
+      "GRID_VIEW_MAX_SIDE"
+    ],
+    "components": [
+      "GraphTraversalView"
+    ],
+    "geometryTransitions": 4,
+    "layoutTransitions": 4,
+    "existingMotionNodes": 2,
+    "source": "src/components/component_v2/adopted/GraphTraversalView.jsx"
+  },
+  {
+    "family": "PointerRail",
+    "default": true,
+    "exports": [],
+    "components": [
+      "PointerRail"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 2,
+    "source": "src/components/component_v2/adopted/PointerRail.jsx"
+  },
+  {
+    "family": "HashMapView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "HashMapView"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 3,
+    "existingMotionNodes": 1,
+    "source": "src/components/component_v2/adopted/HashMapView.jsx"
+  },
+  {
+    "family": "IntervalView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "IntervalView"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 5,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/IntervalView.jsx"
+  },
+  {
+    "family": "HeapView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "HeapView"
+    ],
+    "geometryTransitions": 3,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/HeapView.jsx"
+  },
+  {
+    "family": "FrequencyCountTable",
+    "default": true,
+    "exports": [],
+    "components": [
+      "FrequencyCountTable"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/FrequencyCountTable.jsx"
+  },
+  {
+    "family": "RecurrenceGrid",
+    "default": true,
+    "exports": [],
+    "components": [
+      "RecurrenceGrid"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 2,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/RecurrenceGrid.jsx"
+  },
+  {
+    "family": "DPDependencyView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "DPDependencyView"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 4,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/DPDependencyView.jsx"
+  },
+  {
+    "family": "DistanceMatrixView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "DistanceMatrixView"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/DistanceMatrixView.jsx"
+  },
+  {
+    "family": "WeightedGraphView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "WeightedGraphView"
+    ],
+    "geometryTransitions": 5,
+    "layoutTransitions": 5,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/WeightedGraphView.jsx"
+  },
+  {
+    "family": "DisjointSetView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "DisjointSetView"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/DisjointSetView.jsx"
+  },
+  {
+    "family": "StackOperationView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "StackOperationView"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/StackOperationView.jsx"
+  },
+  {
+    "family": "SegtreeView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "SegtreeView"
+    ],
+    "geometryTransitions": 6,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/SegtreeView.jsx"
+  },
+  {
+    "family": "GridBoard",
+    "default": true,
+    "exports": [],
+    "components": [
+      "GridBoard"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/GridBoard.jsx"
+  },
+  {
+    "family": "PagedGrid",
+    "default": true,
+    "exports": [],
+    "components": [
+      "PagedGrid"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/PagedGrid.jsx"
+  },
+  {
+    "family": "FenwickView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "FenwickView"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 2,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/FenwickView.jsx"
+  },
+  {
+    "family": "FrequencyComparison",
+    "default": true,
+    "exports": [],
+    "components": [
+      "FrequencyComparison"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 3,
+    "source": "src/components/component_v2/adopted/FrequencyComparison.jsx"
+  },
+  {
+    "family": "GridRayOverlay",
+    "default": true,
+    "exports": [],
+    "components": [
+      "GridRayOverlay"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 1,
+    "source": "src/components/component_v2/adopted/GridRayOverlay.jsx"
+  },
+  {
+    "family": "LinkedListGraph",
+    "default": true,
+    "exports": [],
+    "components": [
+      "LinkedListGraph"
+    ],
+    "geometryTransitions": 8,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/LinkedListGraph.jsx"
+  },
+  {
+    "family": "TrieStateDiagram",
+    "default": true,
+    "exports": [],
+    "components": [
+      "TrieStateDiagram"
+    ],
+    "geometryTransitions": 5,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/TrieStateDiagram.jsx"
+  },
+  {
+    "family": "StackqView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "Chip",
+      "StackqView"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 2,
+    "existingMotionNodes": 1,
+    "source": "src/components/component_v2/adopted/StackqView.jsx"
+  },
+  {
+    "family": "TreeWalkView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "TreeWalkView"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/TreeWalkView.jsx"
+  },
+  {
+    "family": "TrieView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "TrieView"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 2,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/TrieView.jsx"
+  },
+  {
+    "family": "CoordinatePlane",
+    "default": true,
+    "exports": [],
+    "components": [
+      "CoordinatePlane"
+    ],
+    "geometryTransitions": 7,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/CoordinatePlane.jsx"
+  },
+  {
+    "family": "LinkedListLane",
+    "default": true,
+    "exports": [],
+    "components": [
+      "LinkedListLane"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 2,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/LinkedListLane.jsx"
+  },
+  {
+    "family": "RootedTreeDiagram",
+    "default": true,
+    "exports": [],
+    "components": [
+      "RootedTreeDiagram"
+    ],
+    "geometryTransitions": 3,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/RootedTreeDiagram.jsx"
+  },
+  {
+    "family": "BinaryTreeView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "BinaryTreeView"
+    ],
+    "geometryTransitions": 4,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/BinaryTreeView.jsx"
+  },
+  {
+    "family": "TreeTraversalView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "TreeTraversalView"
+    ],
+    "geometryTransitions": 3,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/TreeTraversalView.jsx"
+  },
+  {
+    "family": "PointerStateBand",
+    "default": true,
+    "exports": [],
+    "components": [
+      "PointerStateBand"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/PointerStateBand.jsx"
+  },
+  {
+    "family": "PrefixChain",
+    "default": true,
+    "exports": [
+      "prefixChainModel"
+    ],
+    "components": [
+      "PrefixChain"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 1,
+    "source": "src/components/component_v2/adopted/PrefixChain.jsx"
+  },
+  {
+    "family": "SubsequencePath",
+    "default": true,
+    "exports": [],
+    "components": [
+      "SubsequencePath"
+    ],
+    "geometryTransitions": 5,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/SubsequencePath.jsx"
+  },
+  {
+    "family": "CharacterComparison",
+    "default": true,
+    "exports": [],
+    "components": [
+      "CharacterComparison"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/CharacterComparison.jsx"
+  },
+  {
+    "family": "FlatIndexBounds",
+    "default": true,
+    "exports": [],
+    "components": [
+      "FlatIndexBounds"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 2,
+    "source": "src/components/component_v2/adopted/FlatIndexBounds.jsx"
+  },
+  {
+    "family": "StateTransitionDiagram",
+    "default": true,
+    "exports": [],
+    "components": [
+      "StateTransitionDiagram"
+    ],
+    "geometryTransitions": 7,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/StateTransitionDiagram.jsx"
+  },
+  {
+    "family": "AlgorithmStatePrimitives",
+    "default": false,
+    "exports": [
+      "StackLane",
+      "BitmaskLane",
+      "DPTable",
+      "GraphFrontierLane"
+    ],
+    "components": [
+      "StackLane",
+      "BitmaskLane",
+      "DPTable",
+      "GraphFrontierLane"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 3,
+    "source": "src/components/component_v2/adopted/AlgorithmStatePrimitives.jsx"
+  },
+  {
+    "family": "TreeDiagram",
+    "default": true,
+    "exports": [],
+    "components": [
+      "TreeDiagram"
+    ],
+    "geometryTransitions": 1,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/TreeDiagram.jsx"
+  },
+  {
+    "family": "ListPointerView",
+    "default": true,
+    "exports": [],
+    "components": [
+      "ListPointerView"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 4,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/ListPointerView.jsx"
+  },
+  {
+    "family": "HeapTreeView",
+    "default": true,
+    "exports": [
+      "MAX_LEVELS"
+    ],
+    "components": [
+      "HeapTreeView"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 1,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/HeapTreeView.jsx"
+  },
+  {
+    "family": "RecursiveCallTree",
+    "default": true,
+    "exports": [],
+    "components": [
+      "TreeNode",
+      "RecursiveCallTree"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 2,
+    "existingMotionNodes": 2,
+    "source": "src/components/component_v2/adopted/RecursiveCallTree.jsx"
+  },
+  {
+    "family": "CompareStrip",
+    "default": true,
+    "exports": [
+      "STEP_TWEEN",
+      "compareSentence"
+    ],
+    "components": [
+      "TweenValue",
+      "CompareStrip"
+    ],
+    "geometryTransitions": 0,
+    "layoutTransitions": 0,
+    "existingMotionNodes": 0,
+    "source": "src/components/component_v2/adopted/CompareStrip.jsx"
+  }
+]

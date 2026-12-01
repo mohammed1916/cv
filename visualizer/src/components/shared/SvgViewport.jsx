@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import './SvgViewport.css'
 import { useOptionalChatContext } from '../../context/ChatContext'
 
@@ -27,11 +27,12 @@ export default function SvgViewport({
   minScale = 0.4,
   maxScale = 4,
   className = '',
+  viewAttributes = {},
   children,
 }) {
   const [scale, setScale] = useState(1)
   const scaleRef = useRef(scale)
-  scaleRef.current = scale
+  useLayoutEffect(() => { scaleRef.current = scale }, [scale])
   const selecting = useOptionalChatContext()?.selectMode ?? false
   const [offset, setOffset] = useState({ x: 0, y: 0 })
   // Mirrored in state purely so the grabbing cursor re-renders; the ref holds
@@ -81,7 +82,7 @@ export default function SvgViewport({
 
     host.addEventListener('wheel', onWheel, { passive: false })
     return () => host.removeEventListener('wheel', onWheel)
-  }, [clampScale])
+  }, [clampScale, minScale, maxScale])
 
   const onPointerDown = (e) => {
     // Left button only; keeps right-click/context menu and Lumino's own
@@ -120,7 +121,7 @@ export default function SvgViewport({
   const PAN_STEP = 40
 
   return (
-    <div className={`svg-viewport ${className}`}>
+    <div {...viewAttributes} className={`svg-viewport ${className}`}>
       <div className="svg-viewport-toolbar">
         <div className="svg-viewport-group">
           <button type="button" className="svg-viewport-btn" onClick={() => zoomBy(1.25)} title="Zoom in" aria-label="Zoom in">+</button>

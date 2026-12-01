@@ -1,0 +1,1161 @@
+[
+  {
+    "number": "82",
+    "title": "Remove Duplicates from Sorted List II",
+    "expected": [
+      "DPDependencyView",
+      "DisjointSetView",
+      "FenwickView",
+      "GraphTraversalView",
+      "HashMapView",
+      "HeapView",
+      "IndexedSequence",
+      "IntervalView",
+      "PointerStateBand",
+      "RecordStateTable",
+      "RootedTreeDiagram",
+      "SegtreeView",
+      "StackqView",
+      "TrieStateDiagram",
+      "TrieView",
+      "WeightedGraphView"
+    ]
+  },
+  {
+    "number": "108",
+    "title": "Convert Sorted Array to Binary Search Tree",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "109",
+    "title": "Convert Sorted List to Binary Search Tree",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "255",
+    "title": "Verify Preorder Sequence in Binary Search Tree",
+    "expected": [
+      "DPDependencyView",
+      "DisjointSetView",
+      "FenwickView",
+      "GraphTraversalView",
+      "HashMapView",
+      "HeapView",
+      "IndexedSequence",
+      "IntervalView",
+      "PointerStateBand",
+      "RecordStateTable",
+      "RootedTreeDiagram",
+      "SegtreeView",
+      "StackqView",
+      "TrieStateDiagram",
+      "TrieView",
+      "WeightedGraphView"
+    ]
+  },
+  {
+    "number": "381",
+    "title": "Insert Delete GetRandom O(1) - Duplicates allowed",
+    "expected": [
+      "DPDependencyView",
+      "DisjointSetView",
+      "FenwickView",
+      "GraphTraversalView",
+      "HashMapView",
+      "HeapView",
+      "IndexedSequence",
+      "IntervalView",
+      "PointerStateBand",
+      "RecordStateTable",
+      "RootedTreeDiagram",
+      "SegtreeView",
+      "StackqView",
+      "TrieStateDiagram",
+      "TrieView",
+      "WeightedGraphView"
+    ]
+  },
+  {
+    "number": "655",
+    "title": "Print Binary Tree",
+    "expected": [
+      "MatrixGrid",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "657",
+    "title": "Robot Return to Origin",
+    "expected": [
+      "MatrixGrid",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "661",
+    "title": "Image Smoother",
+    "expected": [
+      "MatrixGrid",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "644",
+    "title": "Maximum Average Subarray II",
+    "expected": [
+      "AnswerRangeBar",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "668",
+    "title": "Kth Smallest Number in Multiplication Table",
+    "expected": [
+      "AnswerRangeBar",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "678",
+    "title": "Valid Parenthesis String",
+    "expected": [
+      "AnswerRangeBar",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "637",
+    "title": "Average of Levels in Binary Tree",
+    "expected": [
+      "BinaryTreeLane",
+      "PointerStateBand",
+      "RecordStateTable"
+    ]
+  },
+  {
+    "number": "652",
+    "title": "Find Duplicate Subtrees",
+    "expected": [
+      "BinaryTreeLane",
+      "PointerStateBand",
+      "RecordStateTable"
+    ]
+  },
+  {
+    "number": "654",
+    "title": "Maximum Binary Tree",
+    "expected": [
+      "BinaryTreeLane",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "11",
+    "title": "Container With Most Water",
+    "expected": [
+      "PointerRail",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "14",
+    "title": "Longest Common Prefix",
+    "expected": [
+      "PointerRail",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "15",
+    "title": "3Sum",
+    "expected": [
+      "PointerRail",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1076",
+    "title": "Project Employees II",
+    "expected": [
+      "FrequencyCountTable",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1107",
+    "title": "New Users Daily Count",
+    "expected": [
+      "FrequencyCountTable",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1121",
+    "title": "Divide Array Into Increasing Sequences",
+    "expected": [
+      "FrequencyCountTable",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1388",
+    "title": "Pizza With 3n Slices",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand",
+      "RecurrenceGrid"
+    ]
+  },
+  {
+    "number": "1483",
+    "title": "Kth Ancestor of a Tree Node",
+    "expected": [
+      "PointerStateBand",
+      "RecurrenceGrid"
+    ]
+  },
+  {
+    "number": "2552",
+    "title": "Count Increasing Quadruplets",
+    "expected": [
+      "PointerStateBand",
+      "RecurrenceGrid"
+    ]
+  },
+  {
+    "number": "1334",
+    "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+    "expected": [
+      "DistanceMatrixView",
+      "MatrixGrid",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1368",
+    "title": "Minimum Cost to Make at Least One Valid Path in a Grid",
+    "expected": [
+      "DistanceMatrixView",
+      "IndexedSequence",
+      "MatrixGrid",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1462",
+    "title": "Course Schedule IV",
+    "expected": [
+      "DistanceMatrixView",
+      "MatrixGrid",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "20",
+    "title": "Valid Parentheses",
+    "expected": [
+      "PointerStateBand",
+      "StackOperationView",
+      "StackqView"
+    ]
+  },
+  {
+    "number": "84",
+    "title": "Largest Rectangle in Histogram",
+    "expected": [
+      "PointerStateBand",
+      "StackOperationView",
+      "StackqView"
+    ]
+  },
+  {
+    "number": "150",
+    "title": "Evaluate Reverse Polish Notation",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand",
+      "StackOperationView",
+      "StackqView"
+    ]
+  },
+  {
+    "number": "62",
+    "title": "Unique Paths",
+    "expected": [
+      "GridBoard",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "63",
+    "title": "Unique Paths II",
+    "expected": [
+      "GridBoard",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "64",
+    "title": "Minimum Path Sum",
+    "expected": [
+      "GridBoard",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "749",
+    "title": "Contain Virus",
+    "expected": [
+      "AlgorithmStatePrimitives",
+      "PagedGrid",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "807",
+    "title": "Max Increase to Keep City Skyline",
+    "expected": [
+      "IndexedSequence",
+      "PagedGrid",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "864",
+    "title": "Shortest Path to Get All Keys",
+    "expected": [
+      "AlgorithmStatePrimitives",
+      "PagedGrid",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2404",
+    "title": "Most Frequent Even Element",
+    "expected": [
+      "FrequencyComparison",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2423",
+    "title": "Remove Letter To Equalize Frequency",
+    "expected": [
+      "FrequencyComparison",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3085",
+    "title": "Minimum Deletions to Make String K-Special",
+    "expected": [
+      "FrequencyComparison",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "51",
+    "title": "N-Queens",
+    "expected": [
+      "GridRayOverlay",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "61",
+    "title": "Rotate List",
+    "expected": [
+      "LinkedListGraph",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "142",
+    "title": "Linked List Cycle II",
+    "expected": [
+      "LinkedListGraph",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "606",
+    "title": "Construct String from Binary Tree",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand",
+      "TreeWalkView"
+    ]
+  },
+  {
+    "number": "617",
+    "title": "Merge Two Binary Trees",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand",
+      "TreeWalkView"
+    ]
+  },
+  {
+    "number": "623",
+    "title": "Add One Row to Tree",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand",
+      "TreeWalkView"
+    ]
+  },
+  {
+    "number": "963",
+    "title": "Minimum Area Rectangle II",
+    "expected": [
+      "CoordinatePlane",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1232",
+    "title": "Check If It Is a Straight Line",
+    "expected": [
+      "CoordinatePlane",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1266",
+    "title": "Minimum Time Visiting All Points",
+    "expected": [
+      "CoordinatePlane",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "127",
+    "title": "Word Ladder",
+    "expected": [
+      "LinkedListLane",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "708",
+    "title": "Insert into a Sorted Circular Linked List",
+    "expected": [
+      "LinkedListLane",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "817",
+    "title": "Linked List Components",
+    "expected": [
+      "LinkedListLane",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "834",
+    "title": "Sum of Distances in Tree",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand",
+      "RootedTreeDiagram"
+    ]
+  },
+  {
+    "number": "1519",
+    "title": "Number of Nodes in the Sub-Tree With the Same Label",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand",
+      "RootedTreeDiagram"
+    ]
+  },
+  {
+    "number": "1719",
+    "title": "Number Of Ways To Reconstruct A Tree",
+    "expected": [
+      "PointerStateBand",
+      "RootedTreeDiagram"
+    ]
+  },
+  {
+    "number": "297",
+    "title": "Serialize and Deserialize Binary Tree",
+    "expected": [
+      "BinaryTreeView",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "298",
+    "title": "Binary Tree Longest Consecutive Sequence",
+    "expected": [
+      "BinaryTreeView",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "449",
+    "title": "Serialize and Deserialize BST",
+    "expected": [
+      "BinaryTreeView",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "144",
+    "title": "Binary Tree Preorder Traversal",
+    "expected": [
+      "PointerStateBand",
+      "TreeTraversalView"
+    ]
+  },
+  {
+    "number": "145",
+    "title": "Binary Tree Postorder Traversal",
+    "expected": [
+      "PointerStateBand",
+      "TreeTraversalView"
+    ]
+  },
+  {
+    "number": "1352",
+    "title": "Product of the Last K Numbers",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand",
+      "PrefixChain"
+    ]
+  },
+  {
+    "number": "3915",
+    "title": "Maximum Sum of Alternating Subsequence With Distance at Least K",
+    "expected": [
+      "FenwickView",
+      "IndexedSequence",
+      "PointerStateBand",
+      "SubsequencePath"
+    ]
+  },
+  {
+    "number": "125",
+    "title": "Valid Palindrome",
+    "expected": [
+      "CharacterComparison",
+      "PointerRail",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "132",
+    "title": "Palindrome Partitioning II",
+    "expected": [
+      "CharacterComparison",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1524",
+    "title": "Number of Sub-arrays With Odd Sum",
+    "expected": [
+      "FrequencyCountTable",
+      "IndexedSequence",
+      "PointerStateBand",
+      "RecordStateTable",
+      "StateTransitionDiagram"
+    ]
+  },
+  {
+    "number": "303",
+    "title": "Range Sum Query - Immutable",
+    "expected": [
+      "PointerRail",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "600",
+    "title": "Non-negative Integers without Consecutive Ones",
+    "expected": [
+      "DPDependencyView",
+      "DisjointSetView",
+      "FenwickView",
+      "GraphTraversalView",
+      "HashMapView",
+      "HeapView",
+      "IndexedSequence",
+      "IntervalView",
+      "PointerStateBand",
+      "RecordStateTable",
+      "RootedTreeDiagram",
+      "SegtreeView",
+      "StackqView",
+      "TrieStateDiagram",
+      "TrieView",
+      "WeightedGraphView"
+    ]
+  },
+  {
+    "number": "687",
+    "title": "Longest Univalue Path",
+    "expected": [
+      "BinaryTreeLane",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "732",
+    "title": "My Calendar III",
+    "expected": [
+      "IntervalView",
+      "PointerStateBand",
+      "SegtreeView"
+    ]
+  },
+  {
+    "number": "774",
+    "title": "Minimize Max Distance to Gas Station",
+    "expected": [
+      "AnswerRangeBar",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "856",
+    "title": "Score of Parentheses",
+    "expected": [
+      "PointerStateBand",
+      "RecordStateTable"
+    ]
+  },
+  {
+    "number": "896",
+    "title": "Monotonic Array",
+    "expected": [
+      "DPDependencyView",
+      "DisjointSetView",
+      "FenwickView",
+      "GraphTraversalView",
+      "HashMapView",
+      "HeapView",
+      "IndexedSequence",
+      "IntervalView",
+      "PointerStateBand",
+      "RecordStateTable",
+      "RootedTreeDiagram",
+      "SegtreeView",
+      "StackqView",
+      "TrieStateDiagram",
+      "TrieView",
+      "WeightedGraphView"
+    ]
+  },
+  {
+    "number": "934",
+    "title": "Shortest Bridge",
+    "expected": [
+      "AlgorithmStatePrimitives",
+      "GraphTraversalView",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "979",
+    "title": "Distribute Coins in Binary Tree",
+    "expected": [
+      "BinaryTreeLane",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1051",
+    "title": "Height Checker",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1114",
+    "title": "Print in Order",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1168",
+    "title": "Optimize Water Distribution in a Village",
+    "expected": [
+      "GraphTraversalView",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1289",
+    "title": "Minimum Falling Path Sum II",
+    "expected": [
+      "MatrixGrid",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1345",
+    "title": "Jump Game IV",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1394",
+    "title": "Find Lucky Integer in an Array",
+    "expected": [
+      "AlgorithmStatePrimitives",
+      "IndexedSequence",
+      "PointerStateBand",
+      "RecordStateTable"
+    ]
+  },
+  {
+    "number": "1481",
+    "title": "Least Number of Unique Integers after K Removals",
+    "expected": [
+      "AlgorithmStatePrimitives",
+      "IndexedSequence",
+      "PointerStateBand",
+      "RecordStateTable"
+    ]
+  },
+  {
+    "number": "1586",
+    "title": "Binary Search Tree Iterator II",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1671",
+    "title": "Minimum Number of Removals to Make Mountain Array",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1745",
+    "title": "Palindrome Partitioning IV",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "1791",
+    "title": "Find Center of Star Graph",
+    "expected": [
+      "DPDependencyView",
+      "DisjointSetView",
+      "FenwickView",
+      "GraphTraversalView",
+      "HashMapView",
+      "HeapView",
+      "IndexedSequence",
+      "IntervalView",
+      "PointerStateBand",
+      "RecordStateTable",
+      "RootedTreeDiagram",
+      "SegtreeView",
+      "StackqView",
+      "TrieStateDiagram",
+      "TrieView",
+      "WeightedGraphView"
+    ]
+  },
+  {
+    "number": "1837",
+    "title": "Sum of Digits in Base K",
+    "expected": [
+      "DPDependencyView",
+      "DisjointSetView",
+      "FenwickView",
+      "GraphTraversalView",
+      "HashMapView",
+      "HeapView",
+      "IndexedSequence",
+      "IntervalView",
+      "PointerStateBand",
+      "RecordStateTable",
+      "RootedTreeDiagram",
+      "SegtreeView",
+      "StackqView",
+      "TrieStateDiagram",
+      "TrieView",
+      "WeightedGraphView"
+    ]
+  },
+  {
+    "number": "1880",
+    "title": "Check if Word Equals Summation of Two Words",
+    "expected": [
+      "DPDependencyView",
+      "DisjointSetView",
+      "FenwickView",
+      "GraphTraversalView",
+      "HashMapView",
+      "HeapView",
+      "IndexedSequence",
+      "IntervalView",
+      "PointerStateBand",
+      "RecordStateTable",
+      "RootedTreeDiagram",
+      "SegtreeView",
+      "StackqView",
+      "TrieStateDiagram",
+      "TrieView",
+      "WeightedGraphView"
+    ]
+  },
+  {
+    "number": "1952",
+    "title": "Three Divisors",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2053",
+    "title": "Kth Distinct String in an Array",
+    "expected": [
+      "DPDependencyView",
+      "DisjointSetView",
+      "FenwickView",
+      "GraphTraversalView",
+      "HashMapView",
+      "HeapView",
+      "IndexedSequence",
+      "IntervalView",
+      "PointerStateBand",
+      "RecordStateTable",
+      "RootedTreeDiagram",
+      "SegtreeView",
+      "StackqView",
+      "TrieStateDiagram",
+      "TrieView",
+      "WeightedGraphView"
+    ]
+  },
+  {
+    "number": "2095",
+    "title": "Delete the Middle Node of a Linked List",
+    "expected": [
+      "DPDependencyView",
+      "DisjointSetView",
+      "FenwickView",
+      "GraphTraversalView",
+      "HashMapView",
+      "HeapView",
+      "IndexedSequence",
+      "IntervalView",
+      "PointerStateBand",
+      "RecordStateTable",
+      "RootedTreeDiagram",
+      "SegtreeView",
+      "StackqView",
+      "TrieStateDiagram",
+      "TrieView",
+      "WeightedGraphView"
+    ]
+  },
+  {
+    "number": "2137",
+    "title": "Pour Water Between Buckets to Make Water Levels Equal",
+    "expected": [
+      "DPDependencyView",
+      "DisjointSetView",
+      "FenwickView",
+      "GraphTraversalView",
+      "HashMapView",
+      "HeapView",
+      "IndexedSequence",
+      "IntervalView",
+      "PointerStateBand",
+      "RecordStateTable",
+      "RootedTreeDiagram",
+      "SegtreeView",
+      "StackqView",
+      "TrieStateDiagram",
+      "TrieView",
+      "WeightedGraphView"
+    ]
+  },
+  {
+    "number": "2203",
+    "title": "Minimum Weighted Subgraph With the Required Paths",
+    "expected": [
+      "PointerStateBand",
+      "RecordStateTable"
+    ]
+  },
+  {
+    "number": "2265",
+    "title": "Count Nodes Equal to Average of Subtree",
+    "expected": [
+      "BinaryTreeLane",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2315",
+    "title": "Count Asterisks",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2366",
+    "title": "Minimum Replacements to Sort the Array",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2411",
+    "title": "Smallest Subarrays With Maximum Bitwise OR",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2455",
+    "title": "Average Value of Even Numbers That Are Divisible by Three",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2509",
+    "title": "Cycle Length Queries in a Tree",
+    "expected": [
+      "BinaryTreeLane",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2558",
+    "title": "Take Gifts From the Richest Pile",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2598",
+    "title": "Smallest Missing Non-negative Integer After Operations",
+    "expected": [
+      "HashMapView",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2657",
+    "title": "Find the Prefix Common Array of Two Arrays",
+    "expected": [
+      "HashMapView",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2730",
+    "title": "Find the Longest Semi-Repetitive Substring",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2789",
+    "title": "Largest Element in an Array after Merge Operations",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2843",
+    "title": "  Count Symmetric Integers",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2899",
+    "title": "Last Visited Integers",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "2948",
+    "title": "Make Lexicographically Smallest Array by Swapping Elements",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3006",
+    "title": "Find Beautiful Indices in the Given Array I",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3067",
+    "title": "Count Pairs of Connectable Servers in a Weighted Tree Network",
+    "expected": [
+      "GraphTraversalView",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3122",
+    "title": "Minimum Number of Operations to Satisfy Conditions",
+    "expected": [
+      "PointerStateBand",
+      "RecurrenceGrid"
+    ]
+  },
+  {
+    "number": "3176",
+    "title": "Find the Maximum Length of a Good Subsequence I",
+    "expected": [
+      "AlgorithmStatePrimitives",
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3231",
+    "title": "Minimum Number of Increasing Subsequence to Be Removed",
+    "expected": [
+      "AnswerRangeBar",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3282",
+    "title": "Reach End of Array With Max Score",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3333",
+    "title": "Find the Original Typed String II",
+    "expected": [
+      "PointerStateBand",
+      "RecurrenceGrid"
+    ]
+  },
+  {
+    "number": "3392",
+    "title": "Count Subarrays of Length Three With a Condition",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3443",
+    "title": "Maximum Manhattan Distance After K Changes",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3492",
+    "title": "Maximum Containers on a Ship",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3548",
+    "title": "Equal Sum Grid Partition II",
+    "expected": [
+      "MatrixGrid",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3598",
+    "title": "Longest Common Prefix Between Adjacent Strings After Removals",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3655",
+    "title": "XOR After Range Multiplication Queries II",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3704",
+    "title": "Count No-Zero Pairs That Sum to N",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3750",
+    "title": "Minimum Number of Flips to Reverse Binary String",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  },
+  {
+    "number": "3796",
+    "title": "Find Maximum Value in a Constrained Sequence",
+    "expected": [
+      "IndexedSequence",
+      "PointerStateBand"
+    ]
+  }
+]

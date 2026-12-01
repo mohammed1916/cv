@@ -1,3 +1,6 @@
+import { ADAPTERS, resolveAdapterId } from '../component_v2/adapters/registry.js'
+import { SupportingVisuals } from '../component_v2/SupportingVisuals.jsx'
+import { VisualizationProvider, VisualizationSettings, GoalFirst } from '../component_v2/Settings.jsx'
 import AdaptiveStage from './adaptive/AdaptiveStage';
 import { MODE_OPTIONS } from './tutorialModes';
 import {buildAdaptiveSequence} from './adaptive/planner.js';
@@ -37,10 +40,11 @@ const PANELS = [
 const TUTORIAL_PANELS = [{ id: 'visual', title: 'Algorithm state' }, { id: 'input', title: 'Input & examples', dockMode: 'split-right', ratio: .3 }];
 
 // Problems own validation, execution states, and views. This owns only the shell.
-export default function AlgorithmWorkspace({ definition, renderVisual, renderReasoning, tutorial, visuals, narration }) {
+function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, tutorial, visuals, narration }) {
   const [draft, setDraft] = useState(definition.examples[0].input)
   const [run, setRun] = useState(() => definition.build(definition.parse(definition.examples[0].input)))
   const [error, setError] = useState('')
+  const [runVersion,setRunVersion] = useState(0)
   const [panelDivs, setPanelDivs] = useState(null)
   const [tutorialDivs, setTutorialDivs] = useState(null)
   const [tutorialMode, setTutorialMode] = useState('off')
@@ -148,16 +152,20 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
     playback.setStepIndex(0)
     try {
       setRun(definition.build(definition.parse(text)))
+      setRunVersion(version=>version+1)
       setError('')
     } catch (failure) {
       setRun(null)
       setError(failure.message)
     }
   }
+  const adapterId = resolveAdapterId(definition)
+  const shownAdaptiveStep = adaptive && beat?.kind === 'reason' && run?.frames[frameIndex - 1] ? run.frames[frameIndex - 1] : step
+  const withGoal = (content, shownStep = step) => <GoalFirst goal={definition.goal} question={definition.question}>{content}<SupportingVisuals key={adapterId} problem={adapterId} runKey={runVersion} run={run} step={shownStep} frameIndex={shownStep === step ? frameIndex : frameIndex - 1} /></GoalFirst>
   const views = { notes: <ProblemNotes panel /> }
   if (run) Object.assign(views, {
-    visual: adaptive ? <AdaptiveStage visuals={visuals} definition={definition} run={run} step={step}
-      previousStep={run.frames[frameIndex-1]} mode={tutorialMode} beat={beat} /> : renderVisual({ run, step }),
+    visual: withGoal(adaptive ? <AdaptiveStage visuals={visuals} definition={definition} run={run} step={step}
+      previousStep={run.frames[frameIndex-1]} mode={tutorialMode} beat={beat} /> : renderVisual({ run, step }), adaptive ? shownAdaptiveStep : step),
     code: <AlgorithmCodePanel key={definition.number} definition={definition} step={step} input={draft} />,
   })
   const inputPanel = <form className="algorithm-workspace__input" onSubmit={event => { event.preventDefault(); execute(draft) }}>
@@ -169,7 +177,7 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
   </form>
   // The directed view shows the visual itself; the explanation lives in the Why it works panel.
   const tutorialViews = adaptive ? {} : { input: inputPanel, visual: run && beat
-    ? renderVisual({run,step})
+    ? withGoal(renderVisual({run,step}))
     : <p role="status">Open Input & examples below to enter valid input.</p> }
   const controls = <div className="algorithm-workspace__playback">
     {run && <>
@@ -224,6 +232,7 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
         <button type="button" className="algorithm-workspace__exit-guided" aria-label="Exit Guided Walkthrough and stop playback" title="Exit Guided Walkthrough"
           onClick={() => { changeMode('off'); requestAnimationFrame(() => document.querySelector('.algorithm-workspace button[data-mode="off"]')?.focus()) }}>×</button>
       </div>}
+      <VisualizationSettings supportedControls={ADAPTERS[adapterId]?.controls ?? []} />
       {supportsTutorial && !(narrow && directed) && <LearningModeSwitch label="Learning mode" className="tutorial-mode-switch" value={tutorialMode === 'off' ? 'off' : 'steps'} onChange={changeMode}
         options={MODE_OPTIONS} />}
       {supportsTutorial && !narrow && <button type="button" className="panel-layout-toggle" aria-pressed={floatingOn}
@@ -241,7 +250,7 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
     {narrow ? <div className="algorithm-workspace__stack">
       {(directed ? ['visual'] : ['notes', 'input', 'visual', 'code']).map(id => {
         const content = id === 'input' ? inputPanel : directed && id === 'visual' && run
-          ? <><div className="algorithm-workspace__player-scene">{renderVisual ? renderVisual({ run, step: beat?.kind === 'reason' && run.frames[frameIndex - 1] ? run.frames[frameIndex - 1] : step }) : views.visual}</div>
+          ? <><div className="algorithm-workspace__player-scene">{renderVisual ? withGoal(renderVisual({ run, step: beat?.kind === 'reason' && run.frames[frameIndex - 1] ? run.frames[frameIndex - 1] : step }), beat?.kind === 'reason' && run.frames[frameIndex - 1] ? run.frames[frameIndex - 1] : step) : views.visual}</div>
             <p className="algorithm-workspace__player-caption" role="status">{beat?.kind === 'reason' ? beat.lesson.reason : step.message}</p></>
           : views[id]
         const title = PANELS.find(panel => panel.id === id)?.title || id
@@ -273,4 +282,8 @@ export default function AlgorithmWorkspace({ definition, renderVisual, renderRea
       defaultSize={{ width: Math.min(360, window.innerWidth - 16), height: 150 }}
       defaultPosition={{ x: Math.max(8, window.innerWidth - Math.min(360, window.innerWidth - 16) - 16), y: 96 }}>{whyPanel}</FloatingPanel>, document.body) : railWhy ? null : <div className="algorithm-workspace__tools">{whyPanel}</div>}
   </div>
+}
+
+export default function AlgorithmWorkspace(props) {
+  return <VisualizationProvider><AlgorithmWorkspaceContent {...props} /></VisualizationProvider>
 }

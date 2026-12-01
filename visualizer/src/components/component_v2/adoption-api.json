@@ -1,0 +1,674 @@
+{
+  "IndexedSequence": [
+    {
+      "name": "IndexedSequence",
+      "default": true,
+      "props": [
+        "label",
+        "length",
+        "valueAt",
+        "active",
+        "roleAt",
+        "indexOffset",
+        "lift"
+      ]
+    }
+  ],
+  "RecordStateTable": [
+    {
+      "name": "RecordStateTable",
+      "default": true,
+      "props": [
+        "label",
+        "columns",
+        "rows",
+        "activeRow"
+      ]
+    }
+  ],
+  "MatrixGrid": [
+    {
+      "name": "MatrixGrid",
+      "default": true,
+      "props": [
+        "matrix",
+        "label",
+        "activeCell",
+        "foundCell",
+        "activeFlatIndex",
+        "rangeStart",
+        "rangeEnd",
+        "highlightedCells",
+        "dimmedCells",
+        "showCoordinates",
+        "showFlatIndices",
+        "showRowLabels",
+        "showColumnLabels",
+        "cellWidth",
+        "cellHeight",
+        "tone",
+        "className"
+      ]
+    }
+  ],
+  "AnswerRangeBar": [
+    {
+      "name": "AnswerRangeBar",
+      "default": true,
+      "props": [
+        "title",
+        "min",
+        "max",
+        "low",
+        "high",
+        "probe",
+        "verdict"
+      ]
+    }
+  ],
+  "BinaryTreeLane": [
+    {
+      "name": "BinaryTreeLane",
+      "default": true,
+      "props": [
+        "title",
+        "root",
+        "roles",
+        "tags",
+        "note"
+      ]
+    }
+  ],
+  "GraphTraversalView": [
+    {
+      "name": "GraphTraversalView",
+      "default": true,
+      "props": [
+        "title",
+        "n",
+        "edges",
+        "directed",
+        "reversed",
+        "labels",
+        "labelOf",
+        "current",
+        "neighbour",
+        "visited",
+        "frontier",
+        "prevFrontier",
+        "frontierKind",
+        "frontierTitle",
+        "focusNodes",
+        "done",
+        "tags",
+        "groups",
+        "grid",
+        "notes",
+        "showFrontier",
+        "legend"
+      ]
+    }
+  ],
+  "PointerRail": [
+    {
+      "name": "PointerRail",
+      "default": true,
+      "props": [
+        "title",
+        "values",
+        "pointers",
+        "range",
+        "partition",
+        "highlight",
+        "roleAt",
+        "marks",
+        "cellWidth",
+        "scrollable",
+        "terminator",
+        "lift",
+        "note"
+      ]
+    }
+  ],
+  "HashMapView": [
+    {
+      "name": "HashMapView",
+      "default": true,
+      "props": [
+        "maps",
+        "ops",
+        "skipped"
+      ]
+    }
+  ],
+  "IntervalView": [
+    {
+      "name": "IntervalView",
+      "default": true,
+      "props": [
+        "title",
+        "intervals",
+        "marker",
+        "markerLabel",
+        "events",
+        "closed",
+        "note"
+      ]
+    }
+  ],
+  "HeapView": [
+    {
+      "name": "HeapView",
+      "default": true,
+      "props": [
+        "items",
+        "ops",
+        "order",
+        "title",
+        "compare"
+      ]
+    }
+  ],
+  "FrequencyCountTable": [
+    {
+      "name": "FrequencyCountTable",
+      "default": true,
+      "props": [
+        "title",
+        "entries",
+        "active",
+        "emptyText"
+      ]
+    }
+  ],
+  "RecurrenceGrid": [
+    {
+      "name": "RecurrenceGrid",
+      "default": true,
+      "props": [
+        "rowLabels",
+        "columnLabels",
+        "row",
+        "column",
+        "valueAt",
+        "roleAt",
+        "label"
+      ]
+    }
+  ],
+  "DPDependencyView": [
+    {
+      "name": "DPDependencyView",
+      "default": true,
+      "props": [
+        "title",
+        "labels",
+        "focusCells",
+        "...spec"
+      ]
+    }
+  ],
+  "DistanceMatrixView": [
+    {
+      "name": "DistanceMatrixView",
+      "default": true,
+      "props": [
+        "label",
+        "matrix",
+        "activeCell",
+        "highlightedCells",
+        "queueLabel",
+        "queue"
+      ]
+    }
+  ],
+  "WeightedGraphView": [
+    {
+      "name": "WeightedGraphView",
+      "default": true,
+      "props": [
+        "labels",
+        "edges",
+        "directed",
+        "dist",
+        "before",
+        "settled",
+        "active",
+        "pq",
+        "pqLabel",
+        "edgeStates",
+        "ops",
+        "chosen",
+        "rejected",
+        "total",
+        "title"
+      ]
+    }
+  ],
+  "DisjointSetView": [
+    {
+      "name": "DisjointSetView",
+      "default": true,
+      "props": [
+        "parent",
+        "size",
+        "labels",
+        "ops"
+      ]
+    }
+  ],
+  "StackOperationView": [
+    {
+      "name": "StackOperationView",
+      "default": true,
+      "props": [
+        "label",
+        "items",
+        "popped",
+        "stackq",
+        "emptyText"
+      ]
+    }
+  ],
+  "SegtreeView": [
+    {
+      "name": "SegtreeView",
+      "default": true,
+      "props": [
+        "n",
+        "nodes",
+        "ops",
+        "title",
+        "coords",
+        "note"
+      ]
+    }
+  ],
+  "GridBoard": [
+    {
+      "name": "GridBoard",
+      "default": true,
+      "props": [
+        "rows",
+        "cols",
+        "cellAt",
+        "label"
+      ]
+    }
+  ],
+  "PagedGrid": [
+    {
+      "name": "PagedGrid",
+      "default": true,
+      "props": [
+        "rows",
+        "columns",
+        "cellAt",
+        "label"
+      ]
+    }
+  ],
+  "FenwickView": [
+    {
+      "name": "FenwickView",
+      "default": true,
+      "props": [
+        "tree",
+        "ops",
+        "title",
+        "mode"
+      ]
+    }
+  ],
+  "FrequencyComparison": [
+    {
+      "name": "FrequencyComparison",
+      "default": true,
+      "props": [
+        "leftTitle",
+        "rightTitle",
+        "left",
+        "right",
+        "leftTone",
+        "showZero",
+        "emptyText"
+      ]
+    }
+  ],
+  "GridRayOverlay": [
+    {
+      "name": "GridRayOverlay",
+      "default": true,
+      "props": [
+        "gridSize",
+        "rays",
+        "className"
+      ]
+    }
+  ],
+  "LinkedListGraph": [
+    {
+      "name": "LinkedListGraph",
+      "default": true,
+      "props": [
+        "nodes",
+        "pointers",
+        "highlightedIds",
+        "cycleStart",
+        "label",
+        "tone",
+        "emptyText",
+        "className",
+        "onSwap",
+        "onHighlight"
+      ]
+    }
+  ],
+  "TrieStateDiagram": [
+    {
+      "name": "TrieStateDiagram",
+      "default": true,
+      "props": [
+        "nodes",
+        "activeNode"
+      ]
+    }
+  ],
+  "StackqView": [
+    {
+      "name": "StackqView",
+      "default": true,
+      "props": [
+        "lanes",
+        "ops"
+      ]
+    }
+  ],
+  "TreeWalkView": [
+    {
+      "name": "TreeWalkView",
+      "default": true,
+      "props": null
+    }
+  ],
+  "TrieView": [
+    {
+      "name": "TrieView",
+      "default": true,
+      "props": [
+        "word",
+        "ops",
+        "title"
+      ]
+    }
+  ],
+  "CoordinatePlane": [
+    {
+      "name": "CoordinatePlane",
+      "default": true,
+      "props": [
+        "title",
+        "points",
+        "rects",
+        "wedge"
+      ]
+    }
+  ],
+  "LinkedListLane": [
+    {
+      "name": "LinkedListLane",
+      "default": true,
+      "props": [
+        "title",
+        "nodes",
+        "pointers",
+        "roles",
+        "cycleTo",
+        "note"
+      ]
+    }
+  ],
+  "RootedTreeDiagram": [
+    {
+      "name": "RootedTreeDiagram",
+      "default": true,
+      "props": [
+        "root",
+        "roles",
+        "title"
+      ]
+    }
+  ],
+  "BinaryTreeView": [
+    {
+      "name": "BinaryTreeView",
+      "default": true,
+      "props": [
+        "root",
+        "states",
+        "labels",
+        "label"
+      ]
+    }
+  ],
+  "TreeTraversalView": [
+    {
+      "name": "TreeTraversalView",
+      "default": true,
+      "props": [
+        "root",
+        "markers",
+        "label"
+      ]
+    }
+  ],
+  "PointerStateBand": [
+    {
+      "name": "PointerStateBand",
+      "default": true,
+      "props": [
+        "step"
+      ]
+    }
+  ],
+  "PrefixChain": [
+    {
+      "name": "prefixChainModel",
+      "default": false,
+      "props": null
+    },
+    {
+      "name": "PrefixChain",
+      "default": true,
+      "props": [
+        "values",
+        "query",
+        "title"
+      ]
+    }
+  ],
+  "SubsequencePath": [
+    {
+      "name": "SubsequencePath",
+      "default": true,
+      "props": [
+        "values",
+        "indices",
+        "minGap"
+      ]
+    }
+  ],
+  "CharacterComparison": [
+    {
+      "name": "CharacterComparison",
+      "default": true,
+      "props": [
+        "leftIndexLabel",
+        "leftChar",
+        "leftTag",
+        "rightIndexLabel",
+        "rightChar",
+        "rightTag",
+        "isMatch",
+        "ariaLabel"
+      ]
+    }
+  ],
+  "FlatIndexBounds": [
+    {
+      "name": "FlatIndexBounds",
+      "default": true,
+      "props": [
+        "length",
+        "lo",
+        "hi",
+        "mid",
+        "values",
+        "label",
+        "loLabel",
+        "midLabel",
+        "hiLabel",
+        "showValues",
+        "showIndices",
+        "eliminatedStart",
+        "eliminatedEnd",
+        "className"
+      ]
+    }
+  ],
+  "StateTransitionDiagram": [
+    {
+      "name": "StateTransitionDiagram",
+      "default": true,
+      "props": [
+        "nodes",
+        "edges",
+        "width",
+        "height",
+        "title"
+      ]
+    }
+  ],
+  "AlgorithmStatePrimitives": [
+    {
+      "name": "StackLane",
+      "default": false,
+      "props": [
+        "title",
+        "items",
+        "dropped",
+        "note"
+      ]
+    },
+    {
+      "name": "BitmaskLane",
+      "default": false,
+      "props": [
+        "title",
+        "entries",
+        "active",
+        "pair",
+        "overlap"
+      ]
+    },
+    {
+      "name": "DPTable",
+      "default": false,
+      "props": [
+        "title",
+        "values",
+        "activeCell",
+        "relatedCells",
+        "rowLabels",
+        "columnLabels"
+      ]
+    },
+    {
+      "name": "GraphFrontierLane",
+      "default": false,
+      "props": [
+        "title",
+        "nodes",
+        "edges",
+        "activeNode",
+        "visited",
+        "embedded"
+      ]
+    }
+  ],
+  "TreeDiagram": [
+    {
+      "name": "TreeDiagram",
+      "default": true,
+      "props": [
+        "positions",
+        "edges",
+        "nodes",
+        "activeIds",
+        "visitedIds",
+        "queueIds",
+        "labelForNode",
+        "onNodeSelect"
+      ]
+    }
+  ],
+  "ListPointerView": [
+    {
+      "name": "ListPointerView",
+      "default": true,
+      "props": [
+        "title",
+        "nodes",
+        "pointers",
+        "highlightedIds",
+        "detached",
+        "rewrites",
+        "doubly"
+      ]
+    }
+  ],
+  "HeapTreeView": [
+    {
+      "name": "HeapTreeView",
+      "default": true,
+      "props": [
+        "values",
+        "markFor"
+      ]
+    }
+  ],
+  "RecursiveCallTree": [
+    {
+      "name": "RecursiveCallTree",
+      "default": true,
+      "props": [
+        "nodes",
+        "activeNodeId",
+        "getTitle",
+        "getSubtitle",
+        "getState",
+        "getReturnValue",
+        "emptyLabel"
+      ]
+    }
+  ],
+  "CompareStrip": [
+    {
+      "name": "compareSentence",
+      "default": false,
+      "props": [
+        "left",
+        "right",
+        "op",
+        "verdict"
+      ]
+    },
+    {
+      "name": "CompareStrip",
+      "default": true,
+      "props": [
+        "compare"
+      ]
+    }
+  ]
+}
