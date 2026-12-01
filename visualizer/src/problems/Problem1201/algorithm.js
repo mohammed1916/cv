@@ -18,15 +18,17 @@ export function buildTrace({ n, a, b, c }) {
   // Counts the numbers from 1 to x divisible by a, b or c.
   const foundUpTo = x => Math.floor(x / a) + Math.floor(x / b) + Math.floor(x / c) - Math.floor(x / ab) - Math.floor(x / ac) - Math.floor(x / bc) + Math.floor(x / abc)
   let low = 1, high = n * Math.min(a, b, c)
-  const frames = [{ phase: 'start', activeLine: L('let low = 1'), pythonLine: PY('low = 1'), low, high, mid: null, found: null, message: `The answer is at most ${n} times the smallest divisor, ${high}.` }]
+  const frames = [{ phase: 'start', activeLine: L('let low = 1'), pythonLine: PY('low = 1'), low, high, mid: null, found: null, why: `The answer is a number somewhere from ${low} to ${high}. The count of qualifying numbers rises as the bound rises, so we can binary search the bound for the first one that reaches ${n}.`, compare: null, message: `The answer is at most ${n} times the smallest divisor, ${high}.` }]
   while (low < high) {
     const mid = Math.floor((low + high) / 2)
     const found = foundUpTo(mid)
     if (found >= n) high = mid
     else low = mid + 1
-    frames.push({ phase: 'probe', activeLine: L('if (found >= n)'), pythonLine: PY('if found_up_to(mid) >= n'), low, high, mid, found, message: `${found} numbers up to ${mid} are divisible by a, b or c; need ${n}.` })
+    frames.push({ phase: 'probe', activeLine: L('if (found >= n)'), pythonLine: PY('if found_up_to(mid) >= n'), low, high, mid, found,
+      why: found >= n ? `Up to ${mid} there are already ${found} qualifying numbers, enough for ${n}. The answer is at most ${mid}, so the upper bound moves down to ${mid}.` : `Up to ${mid} there are only ${found} qualifying numbers, short of ${n}. The answer must be larger, so the lower bound moves up past ${mid}.`,
+      compare: { left: { label: 'Count up to mid', value: found }, right: { label: 'Needed', value: n }, op: found >= n ? '≥' : '<', verdict: found >= n ? 'Enough, so search lower.' : 'Not enough, so search higher.' }, message: `${found} numbers up to ${mid} are divisible by a, b or c; need ${n}.` })
   }
-  frames.push({ phase: 'done', activeLine: L('return low'), pythonLine: PY('return low'), low, high, mid: null, found: null, message: `The ${n}th such number is ${low}.` })
+  frames.push({ phase: 'done', activeLine: L('return low'), pythonLine: PY('return low'), low, high, mid: null, found: null, why: `The loop stops here because low and high have met at ${low}. That is the smallest number with at least ${n} qualifying values up to it, so it is the answer.`, compare: null, message: `The ${n}th such number is ${low}.` })
   return { input: { n, a, b, c }, result: low, frames }
 }
 

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/ugly-number-iii/',
   complexity: 'O(log(n * min)) probes, each with constant-time inclusion-exclusion. The visualization caps each value at 20.',
   question: "Find the n-th positive integer divisible by at least one of three given numbers.",
+  intuition: "We test a middle bound and repeat, halving the range, until low and high meet.",
   approaches: [
     { name: "Binary search with inclusion-exclusion", intuition: "Count multiples up to a guess with inclusion-exclusion over pairs and the triple, then binary search.", time: "O(log(n x min))", space: "O(1)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function UglyNumberThree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { n, a, b, c } = run.input
     const max = n * Math.min(a, b, c)
     return <>
