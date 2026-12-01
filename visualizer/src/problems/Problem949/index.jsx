@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function LargestTime() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Ordering as H H : M M" length={4} valueAt={i => step.perm[i]} roleAt={() => step.phase === 'invalid' ? 'dropped' : step.phase === 'better' ? 'match' : ''} />
     <RecordStateTable label="Current ordering read as HH:MM" columns={['hours', 'minutes', 'valid time']} rows={[(() => {
       const [h1, h2, m1, m2] = step.perm
