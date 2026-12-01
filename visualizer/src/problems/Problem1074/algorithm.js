@@ -26,7 +26,8 @@ const L = s => code.findIndex(c => c.text.includes(s)) + 1
 export function buildTrace({ matrix, target }) {
   const rows = matrix.length, cols = matrix[0].length
   let count = 0
-  const frames = [{ phase: 'start', pythonLine: 4, activeLine: L('set count to 0'), top: -1, bottom: -1, columnSums: [], found: 0, count, message: `Find submatrices whose sum is ${target}. Fix a pair of rows; the columns between them become one array of column sums.` }]
+  const frames = [{ phase: 'start', pythonLine: 4, activeLine: L('set count to 0'), top: -1, bottom: -1, columnSums: [], found: 0, count, message: `Find submatrices whose sum is ${target}. Fix a pair of rows; the columns between them become one array of column sums.`,
+    why: `We do this step and repeat it until every pair of top and bottom rows has been tried. Fixing two rows turns the grid into one array of column sums, so the count is set to 0 before the search starts.` }]
   for (let top = 0; top < rows; top++) {
     const columnSums = new Array(cols).fill(0)
     for (let bottom = top; bottom < rows; bottom++) {
@@ -40,10 +41,14 @@ export function buildTrace({ matrix, target }) {
         seen.set(running, (seen.get(running) ?? 0) + 1)
       }
       count += found
-      frames.push({ phase: 'band', pythonLine: 14, activeLine: L('found = number of subarrays'), top, bottom, columnSums: [...columnSums], found, count, message: `Rows ${top} to ${bottom} give column sums [${columnSums.join(', ')}]. ${found} subarray(s) add to ${target}, so the count is now ${count}.` })
+      const exits = bottom === rows - 1
+      const newTop = bottom === top
+      frames.push({ phase: 'band', pythonLine: 14, activeLine: L('found = number of subarrays'), top, bottom, columnSums: [...columnSums], found, count, message: `Rows ${top} to ${bottom} give column sums [${columnSums.join(', ')}]. ${found} subarray(s) add to ${target}, so the count is now ${count}.`,
+        why: `${newTop ? `A new top row ${top} starts, so the column sums reset to zero before adding row ${bottom}. ` : ''}Adding row ${bottom} gives column sums [${columnSums.join(', ')}]. Prefix sums find ${found} run${found === 1 ? '' : 's'} of columns that add to ${target}, so the count is ${count}.${exits ? ` The bottom loop stops here for top row ${top}, and the top loop moves to the next row.` : ''}` })
     }
   }
-  frames.push({ phase: 'done', pythonLine: 16, activeLine: L('return count'), top: -1, bottom: -1, columnSums: [], found: 0, count, message: `Total submatrices with sum ${target}: ${count}.` })
+  frames.push({ phase: 'done', pythonLine: 16, activeLine: L('return count'), top: -1, bottom: -1, columnSums: [], found: 0, count, message: `Total submatrices with sum ${target}: ${count}.`,
+    why: `The loop stops here because every top row has been paired with every bottom row at or below it. The total count of submatrices with sum ${target} is ${count}.` })
   return { input: { matrix, target }, result: count, frames }
 }
 

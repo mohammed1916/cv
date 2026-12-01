@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/',
   complexity: 'O(rows^2 * cols) time and O(cols) extra space. The visualization caps input at 6 by 6 with values from -9 to 9.',
   question: "Count submatrices whose sum equals a target value.",
+  intuition: "We do this step and repeat it until every pair of top and bottom rows has been tried. Collapse the band into column sums and count the runs that hit the target.",
   approaches: [
     { name: "Row pair compression with prefix counts", intuition: "Fix top and bottom rows, collapse columns to a sum array, and count subarrays hitting the target with a map of prefix sums.", time: "O(rows^2 * cols)", space: "O(cols)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function SubmatricesSumToTarget() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const highlighted = []
     if (step.top >= 0) for (let r = step.top; r <= step.bottom; r++) for (let c = 0; c < run.input.matrix[0].length; c++) highlighted.push({ row: r, col: c })
     return <>
