@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function PreviousPermutationWithOneSwap() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { arr, i, j, k, swapped } = step.snapshot
     const role = idx => {
       if (swapped && (idx === swapped[0] || idx === swapped[1])) return 'swapped'
