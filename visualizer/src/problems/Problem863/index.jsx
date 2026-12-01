@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -32,7 +32,7 @@ const definition = {
 }
 
 export default function DistanceK() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     const tags = {}
     if (step.phase === 'parent') for (const id of step.parentDone ?? []) roles[id] = 'visited'
