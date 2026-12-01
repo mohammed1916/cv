@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { colourName } from '../../components/shared/graphTraversalModel'
@@ -18,6 +18,7 @@ const definition = {
   url: 'https://leetcode.com/problems/possible-bipartition/',
   complexity: 'O(n + m) time and space for BFS colouring.',
   question: "Decide whether people can be split into two groups so that no two people who dislike each other share a group.",
+  intuition: 'We colour one person, pass the opposite colour across each dislike, and repeat until everyone is coloured or a clash appears.',
   approaches: [
     { name: "BFS two-colouring", intuition: "Colour each person and give dislikers the opposite colour; a clash means the split is impossible.", time: "O(V + E)", space: "O(V + E)" },
   ],
@@ -33,7 +34,7 @@ const definition = {
 }
 
 export default function PossibleBipartition() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const { n, dislikes } = run.input
       return <>
