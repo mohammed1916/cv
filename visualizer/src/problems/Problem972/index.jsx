@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -7,6 +7,8 @@ const definition = {
     { id: 'compare', label: 'Compare', description: 'Two fractions are equal when their cross products match.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
+  question: 'Decide whether two decimal strings, some with a repeating part, stand for the same rational number.',
+  intuition: 'We turn each number into an exact fraction, then repeat the comparison by cross multiplying until both fractions are checked against each other.',
   inputLabel: 'Two numbers (JSON strings)',
   url: 'https://leetcode.com/problems/equal-rational-numbers/',
   complexity: 'O(1) big-integer arithmetic on the digit lengths.',
@@ -49,7 +51,7 @@ function Parts({ label, text }) {
 }
 
 export default function EqualRationalNumbers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <Parts label="s" text={run.input.s} />
     <Parts label="t" text={run.input.t} />
     <output aria-label="Fraction" style={{ display: 'block', color: 'var(--text)', marginTop: 8 }}>

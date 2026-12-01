@@ -30,11 +30,15 @@ export function buildTrace(spec) {
   const frames = []
   const fs = [spec.s, spec.t].map(s => {
     const f = toFraction(s)
-    frames.push({ phase: 'convert', activeLine: L('return the fraction'), pythonLine: s.includes('(') ? 9 : 8, text: s, num: f.num.toString(), den: f.den.toString(), equal: null, message: `${s} = ${f.num} / ${f.den}.` })
+    const why = s.includes('(')
+      ? `${s} has a repeating part, so its fraction is the whole part plus the repeating block over a denominator of 9s, shifted by the non-repeating digits. That gives ${f.num} / ${f.den}.`
+      : `${s} has no repeating part, so the digits after the point over a power of ten give the fraction. That gives ${f.num} / ${f.den}.`
+    frames.push({ phase: 'convert', activeLine: L('return the fraction'), pythonLine: s.includes('(') ? 9 : 8, text: s, num: f.num.toString(), den: f.den.toString(), equal: null, why, compare: null, message: `${s} = ${f.num} / ${f.den}.` })
     return f
   })
   const equal = fs[0].num * fs[1].den === fs[1].num * fs[0].den
-  frames.push({ phase: 'compare', activeLine: L('return whether a.num'), pythonLine: 14, text: null, num: null, den: null, equal, message: `Cross-multiply: ${fs[0].num} × ${fs[1].den} ${equal ? '=' : '≠'} ${fs[1].num} × ${fs[0].den}.` })
+  const compare = { left: { label: 'a.num × b.den', value: (fs[0].num * fs[1].den).toString() }, right: { label: 'b.num × a.den', value: (fs[1].num * fs[0].den).toString() }, op: equal ? '=' : '≠', verdict: equal ? 'Equal cross products, so the numbers are equal.' : 'Different cross products, so the numbers differ.' }
+  frames.push({ phase: 'compare', activeLine: L('return whether a.num'), pythonLine: 14, text: null, num: null, den: null, equal, why: `The check stops here and returns ${equal}. Cross multiplying compares the two fractions exactly, without any division or rounding.`, compare, message: `Cross-multiply: ${fs[0].num} × ${fs[1].den} ${equal ? '=' : '≠'} ${fs[1].num} × ${fs[0].den}.` })
   return { input: spec, result: equal, frames }
 }
 
