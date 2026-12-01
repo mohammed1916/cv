@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/find-in-mountain-array/',
   complexity: 'O(log n) time and O(1) extra space. The mountain is read through index access only.',
   question: "Find the smallest index of a target in a mountain array, reading the array only through index queries.",
+  intuition: "We find the peak by halving the range, then binary search each slope for the target. The loop repeats until the range is empty or the target is found.",
   approaches: [
     { name: "Binary search peak, then both sides", intuition: "Find the peak with binary search, then search the ascending side and the descending side for the target.", time: "O(log n)", space: "O(1)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function MountainSearch() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const inRange = index => step.lo >= 0 && index >= step.lo && index <= step.hi
     return <>
       <IndexedSequence label="Mountain (l and r bound the current binary search)" length={run.input.mountain.length} active={step.mid}
