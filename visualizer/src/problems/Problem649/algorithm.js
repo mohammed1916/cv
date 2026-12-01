@@ -10,17 +10,24 @@ export function buildTrace(senate) {
   const n = senate.length
   const radiant = [], dire = []
   ;[...senate].forEach((c, i) => (c === 'R' ? radiant : dire).push(i))
-  const frames = [{ phase: 'start', senate, radiant: [...radiant], dire: [...dire], banned: null, activeLine: L('const radiant = []'), pythonLine: P('radiant = deque('), message: 'Queue every senator by seat order in one queue per party.' }]
+  const frames = [{ phase: 'start', senate, radiant: [...radiant], dire: [...dire], banned: null, activeLine: L('const radiant = []'), pythonLine: P('radiant = deque('), message: 'Queue every senator by seat order in one queue per party.',
+    why: `We do this step and repeat it until one party has no senators left. Each party queues its seats in order: Radiant has ${radiant.length} seats and Dire has ${dire.length}. The front of each queue acts next.`, compare: null }]
   while (radiant.length && dire.length) {
     const r = radiant.shift()
     const d = dire.shift()
     const winner = r < d ? 'R' : 'D'
     if (r < d) radiant.push(r + n)
     else dire.push(d + n)
-    frames.push({ phase: 'round', senate, radiant: [...radiant], dire: [...dire], banned: winner === 'R' ? d : r, acting: winner === 'R' ? r : d, activeLine: L('if (r < d)'), pythonLine: P('if r < d'), message: `Seat ${r} (R) and seat ${d} (D) face off; ${winner === 'R' ? 'the Radiant seat bans the Dire seat' : 'the Dire seat bans the Radiant seat'}.` })
+    const survivor = winner === 'R' ? r + n : d + n
+    frames.push({ phase: 'round', senate, radiant: [...radiant], dire: [...dire], banned: winner === 'R' ? d : r, acting: winner === 'R' ? r : d, activeLine: L('if (r < d)'), pythonLine: P('if r < d'),
+      message: `Seat ${r} (R) and seat ${d} (D) face off; ${winner === 'R' ? 'the Radiant seat bans the Dire seat' : 'the Dire seat bans the Radiant seat'}.`,
+      why: `The front senators are at seats ${r} (Radiant) and ${d} (Dire). The earlier seat, ${Math.min(r, d)}, acts first and bans the other party's senator. The survivor goes to the back of its queue with turn ${survivor}, so it votes again later.`,
+      compare: { left: { label: 'Radiant seat', value: r }, right: { label: 'Dire seat', value: d }, op: r < d ? '<' : '>', verdict: winner === 'R' ? 'Radiant is earlier, so it bans Dire.' : 'Dire is earlier, so it bans Radiant.' } })
   }
   const result = radiant.length ? 'Radiant' : 'Dire'
-  frames.push({ phase: 'done', senate, radiant: [...radiant], dire: [...dire], banned: null, result, activeLine: L("'Radiant' : 'Dire'"), pythonLine: P("return 'Radiant'"), message: `${result} wins: the other party has no senators left.` })
+  frames.push({ phase: 'done', senate, radiant: [...radiant], dire: [...dire], banned: null, result, activeLine: L("'Radiant' : 'Dire'"), pythonLine: P("return 'Radiant'"),
+    message: `${result} wins: the other party has no senators left.`,
+    why: `The loop stops here because ${result === 'Radiant' ? 'the Dire queue' : 'the Radiant queue'} is empty. ${result} still has senators, so ${result} wins.`, compare: null })
   return { input: senate, result, frames }
 }
 

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/dota2-senate/',
   complexity: 'O(n) time and O(n) space: every round removes one senator, so there are at most n − 1 rounds.',
   question: "Decide which party wins a senate vote in which senators ban opponents in turn.",
+  intuition: 'We do this step and repeat it until one party has no senators left.',
   approaches: [
     { name: "Two queues of turns", intuition: "Keep queues of radiant and dire turn indices; the earlier turn bans the next opponent and rejoins later.", time: "O(n)", space: "O(n)" },
   ],
@@ -29,7 +30,7 @@ const definition = {
 }
 
 export default function DotaSenate() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Senate in seat order" length={run.input.length} active={-1}
       valueAt={i => run.input[i]}
       roleAt={i => (step.banned === i ? 'banned' : step.acting === i ? 'acting' : '')} />
