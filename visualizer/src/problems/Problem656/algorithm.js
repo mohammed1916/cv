@@ -13,15 +13,15 @@ export function buildTrace(spec) {
   const n = coins.length
   // cost[i]: cheapest total coins from index i to the last index; INF when blocked or unreachable.
   const cost = Array(n).fill(INF)
-  const frames = [{ phase: 'start', pythonLine: P('for i in range(n - 1'), activeLine: L('for (let i = n - 1'), index: null, cost: [...cost], path: [], message: `Work backwards from the last index. A blocked coin (-1) can never be visited.` }]
+  const frames = [{ phase: 'start', pythonLine: P('for i in range(n - 1'), activeLine: L('for (let i = n - 1'), index: null, cost: [...cost], path: [], why: 'Each cheapest total depends only on coins further along, so the work starts at the last index.', message: `Work backwards from the last index. A blocked coin (-1) can never be visited.` }]
   for (let i = n - 1; i >= 0; i--) {
     if (coins[i] === -1) {
-      frames.push({ phase: 'fill', pythonLine: P('if coins[i] == -1'), activeLine: L('if (coins[i] === -1) continue'), index: i, cost: [...cost], path: [], message: `Index ${i + 1} is blocked: it has no cost.` })
+      frames.push({ phase: 'fill', pythonLine: P('if coins[i] == -1'), activeLine: L('if (coins[i] === -1) continue'), index: i, cost: [...cost], path: [], why: 'A blocked coin (-1) can never be landed on, so it has no cost and is skipped.', message: `Index ${i + 1} is blocked: it has no cost.` })
       continue
     }
     if (i === n - 1) cost[i] = coins[i]
     else cost[i] = coins[i] + Math.min(...cost.slice(i + 1, Math.min(n, i + maxJump + 1)))
-    frames.push({ phase: 'fill', pythonLine: i === n - 1 ? P('if i == n - 1') : P('cost[i] = coins[i] + min'), activeLine: i === n - 1 ? L('if (i === n - 1) cost[i]') : L('else cost[i] = coins[i]'), index: i, cost: [...cost], path: [], message: cost[i] === INF ? `No way to finish from index ${i + 1}.` : `Cheapest total from index ${i + 1} is ${cost[i]}: its coin plus the best reachable continuation.` })
+    frames.push({ phase: 'fill', pythonLine: i === n - 1 ? P('if i == n - 1') : P('cost[i] = coins[i] + min'), activeLine: i === n - 1 ? L('if (i === n - 1) cost[i]') : L('else cost[i] = coins[i]'), index: i, cost: [...cost], path: [], why: cost[i] === INF ? 'Every index this coin could jump to is blocked or unreachable, so no finish exists from here.' : i === n - 1 ? 'The last index has nothing after it, so its cost is just its own coin.' : `Its own coin is ${coins[i]}; the cheapest of the next reachable indices adds ${cost[i] - coins[i]}.`, message: cost[i] === INF ? `No way to finish from index ${i + 1}.` : `Cheapest total from index ${i + 1} is ${cost[i]}: its coin plus the best reachable continuation.` })
   }
   const path = []
   if (cost[0] !== INF) {
@@ -33,11 +33,11 @@ export function buildTrace(spec) {
       while (cost[next] !== cost[i] - coins[i]) next++
       i = next
       path.push(i)
-      frames.push({ phase: 'walk', pythonLine: P('i = next(j for'), activeLine: L('let next = i + 1'), index: i, cost: [...cost], path: [...path], message: `Step to index ${i + 1}: the earliest index that keeps the cheapest total ${cost[i]}.` })
+      frames.push({ phase: 'walk', pythonLine: P('i = next(j for'), activeLine: L('let next = i + 1'), index: i, cost: [...cost], path: [...path], compare: { left: { label: `cost at index ${i + 1}`, value: cost[i] }, right: { label: `needed from index ${path[path.length - 2] + 1}`, value: cost[path[path.length - 2]] - coins[path[path.length - 2]] }, op: '=', verdict: 'match: this earliest jump keeps the cheapest total' }, why: 'Only jumps that keep the cheapest total are optimal, and taking the earliest one keeps the path lexicographically smallest.', message: `Step to index ${i + 1}: the earliest index that keeps the cheapest total ${cost[i]}.` })
     }
   }
   const result = path.map(i => i + 1)
-  frames.push({ phase: 'done', pythonLine: result.length ? P('return [j + 1') : P('if cost[0] == INF'), activeLine: result.length ? L('return path.map') : L('if (cost[0] === Infinity)'), index: null, cost: [...cost], path: [...path], message: result.length ? `Cheapest path with the smallest indices: ${result.join(' → ')}.` : 'No path reaches the last index.' })
+  frames.push({ phase: 'done', pythonLine: result.length ? P('return [j + 1') : P('if cost[0] == INF'), activeLine: result.length ? L('return path.map') : L('if (cost[0] === Infinity)'), index: null, cost: [...cost], path: [...path], why: result.length ? 'The walk reached the last index, so the path is complete. Indices are printed one-based.' : 'Index 1 stayed unreachable, so there is no path to report.', message: result.length ? `Cheapest path with the smallest indices: ${result.join(' → ')}.` : 'No path reaches the last index.' })
   return { input: spec, coins, result, frames }
 }
 

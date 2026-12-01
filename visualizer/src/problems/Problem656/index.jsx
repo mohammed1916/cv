@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import DPDependencyView from '../../components/shared/DPDependencyView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'Coins and maximum jump (JSON)',
   url: 'https://leetcode.com/problems/coin-path/',
   complexity: 'O(n * maxJump) time and O(n) space. The visualization caps input at 30 coins.',
+  intuition: 'We fill each cheapest cost backwards, then repeat the earliest cheapest jump until we reach the last index.',
   question: "Find the cheapest path from the first to the last index using jumps of at most a given length, with the lexicographically smallest path among ties.",
   approaches: [
     { name: "Backward cost DP then forward walk", intuition: "Compute the cheapest cost from each index going backward, then walk forward taking the earliest index among equal costs.", time: "O(nB)", space: "O(n)" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function CoinPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const n = run.coins.length
     const maxJump = run.input.maxJump
     const filling = step.index !== null && step.index >= 0 && run.coins[step.index] !== -1 && step.phase === 'fill'
