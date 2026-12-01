@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
@@ -11,6 +11,7 @@ const definition = {
   url: 'https://leetcode.com/problems/n-repeated-element-in-size-2n-array/',
   complexity: 'O(n) time for the scan and O(n) space for the tally.',
   question: "In an array of length 2n that contains n + 1 distinct values, one value repeats n times; return it.",
+  intuition: "We tally values one at a time, and repeat until a tally reaches half the length; that value is the answer.",
   approaches: [
     { name: "Count until a repeat", intuition: "Scan with a set and return the first value seen twice.", time: "O(n)", space: "O(n)" },
   ],
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function Problem961() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Input array" length={run.input.nums.length} active={step.index}
       valueAt={index => run.input.nums[index]}
       roleAt={index => (index < step.index ? 'read' : index === step.index ? 'current' : '')} />

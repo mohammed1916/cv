@@ -61,6 +61,10 @@ export function buildTrace({ nums }) {
       index, value, seen, half, tally: [...tally.entries()], answer: done ? value : null,
       message: done ? `${value} has now been seen ${seen} times, which is half of ${nums.length}. It is the answer.`
         : `Read ${value} at index ${index}: its tally is ${seen}.`,
+      why: done
+        ? `The loop stops here because ${value} has now been seen ${seen} times, which is exactly half of ${nums.length}. Only the repeated value can reach half, so it is the answer.`
+        : `We read each value in turn and repeat until one tally reaches half the length. ${value} at index ${index} brings its count to ${seen}, which is still short of ${half}.`,
+      compare: { left: { label: `Tally of ${value}`, value: seen }, right: { label: 'Half the length', value: half }, op: done ? '==' : '<', verdict: done ? 'Equal, so the loop stops and returns this value.' : 'Not yet half, so keep reading.' },
     })
     if (done) answer = value
     return done
