@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -13,6 +13,7 @@ const definition = {
   inputLabel: 'a and b (JSON object of two arrays)',
   url: 'https://leetcode.com/problems/minimum-swaps-to-make-sequences-increasing/',
   complexity: 'O(n) time and O(1) extra space.',
+  intuition: 'We do this step and repeat it until every position has its keep and swap cost.'
   question: "Given two arrays of equal length, find the fewest swaps at the same index needed to make both strictly increasing.",
   approaches: [
     { name: "Two-state DP", intuition: "For each index track the cheapest count when the pair is kept as given and when it is swapped, and build each state from the previous one.", time: "O(n)", space: "O(1)" },
@@ -24,7 +25,7 @@ const definition = {
 }
 
 export default function MinSwapIncreasing() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="a" length={run.input.a.length} valueAt={k => run.input.a[k]} active={step.i ?? -1} />
     <IndexedSequence label="b" length={run.input.b.length} valueAt={k => run.input.b[k]} active={step.i ?? -1} />
     <RecordStateTable label="Pairs and the cost of each choice" columns={['i', 'a[i]', 'b[i]', 'keep', 'swap']}
