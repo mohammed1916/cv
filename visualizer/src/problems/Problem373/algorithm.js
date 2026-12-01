@@ -60,6 +60,8 @@ export function buildTrace({ nums1, nums2, k }) {
     phase,
     activeLine,
     message,
+    why: '',
+    compare: null,
     k,
     heap: [...heap].sort(byCandidate).map(entry => ({ ...entry })),
     result: result.map(pair => [...pair]),
@@ -72,41 +74,83 @@ export function buildTrace({ nums1, nums2, k }) {
   })
 
   if (nums1.length === 0 || nums2.length === 0) {
-    snap('init', 2, 'One array is empty, so there are no pairs.')
-    snap('done', 10, 'Done: 0 pairs.', { finished: true })
+    snap('init', 2, 'One array is empty, so there are no pairs.', {
+      why: 'We do this step and repeat it, taking the smallest pair each time, until k pairs are found or no candidates remain. Here one array is empty, so no pair can be formed at all.',
+    })
+    snap('done', 10, 'Done: 0 pairs.', {
+      finished: true,
+      why: 'The loop stops here before it starts, because one array is empty and there is no pair to take. The answer is an empty list.',
+    })
     return { input: { nums1: [...nums1], nums2: [...nums2], k }, result: [], frames }
   }
 
-  snap('init', 2, `nums1=[${nums1}], nums2=[${nums2}], k=${k}. Each nums1 row starts at its smallest partner, nums2[0].`)
+  snap('init', 2, `nums1=[${nums1}], nums2=[${nums2}], k=${k}. Each nums1 row starts at its smallest partner, nums2[0].`, {
+    why: `We do this step and repeat it, taking the smallest remaining pair each time, until ${k} pairs are found or no candidates remain. Every nums1 row starts at column 0, because nums2 is sorted and nums2[0] is the smallest partner for each row.`,
+  })
 
   const seedCount = Math.min(k, nums1.length)
   for (let i = 0; i < seedCount; i++) {
     heap.push({ sum: nums1[i] + nums2[0], i, j: 0 })
-    snap('seed', 3, `Seed row ${i}: nums1[${i}] + nums2[0] = ${nums1[i]} + ${nums2[0]} = ${nums1[i] + nums2[0]}.`, { highlightI: i, highlightJ: 0 })
+    snap('seed', 3, `Seed row ${i}: nums1[${i}] + nums2[0] = ${nums1[i]} + ${nums2[0]} = ${nums1[i] + nums2[0]}.`, {
+      highlightI: i,
+      highlightJ: 0,
+      why: `Seed row ${i} with its smallest pair, nums1[${i}] + nums2[0] = ${nums1[i] + nums2[0]}. Each row enters the heap once, so the heap can compare the row fronts against each other.`,
+    })
   }
-  snap('heapify', 4, `Heap holds ${heap.length} candidate(s).`)
+  snap('heapify', 4, `Heap holds ${heap.length} candidate(s).`, {
+    why: `The heap holds ${heap.length} candidate${heap.length === 1 ? '' : 's'}, one per seeded row. Heap order puts the smallest sum on top, so the next pop is the smallest pair among these rows.`,
+  })
 
   while (heap.length > 0 && result.length < k) {
     heap.sort(byCandidate)
     const top = heap.shift()
-    snap('pop', 7, `Pop smallest sum ${top.sum} at row ${top.i}, column ${top.j}.`, { highlightI: top.i, highlightJ: top.j, popped: { ...top } })
+    const next = heap[0]
+    snap('pop', 7, `Pop smallest sum ${top.sum} at row ${top.i}, column ${top.j}.`, {
+      highlightI: top.i,
+      highlightJ: top.j,
+      popped: { ...top },
+      why: `Pop the smallest candidate, sum ${top.sum} at row ${top.i}, column ${top.j}. Every pair not yet in the heap is at least as large, because each row only moves forward through the sorted nums2.`,
+      compare: next
+        ? { left: { label: 'Popped sum', value: top.sum }, right: { label: 'Next in heap', value: next.sum }, op: '<=', verdict: 'The popped sum is no larger than the next candidate, so it is the correct next pair.' }
+        : null,
+    })
 
     result.push([nums1[top.i], nums2[top.j]])
     emitted.push([top.i, top.j])
-    snap('emit', 8, `Emit pair #${result.length}: [${nums1[top.i]}, ${nums2[top.j]}].`, { highlightI: top.i, highlightJ: top.j, popped: { ...top } })
+    snap('emit', 8, `Emit pair #${result.length}: [${nums1[top.i]}, ${nums2[top.j]}].`, {
+      highlightI: top.i,
+      highlightJ: top.j,
+      popped: { ...top },
+      why: `Pair #${result.length} is [${nums1[top.i]}, ${nums2[top.j]}]. ${result.length >= k ? `That is pair ${k} of ${k}, so the loop has enough pairs.` : `${k - result.length} more pair${k - result.length === 1 ? ' is' : 's are'} still needed.`}`,
+    })
 
     if (result.length >= k) break
 
     if (top.j + 1 < nums2.length) {
       const nextJ = top.j + 1
       heap.push({ sum: nums1[top.i] + nums2[nextJ], i: top.i, j: nextJ })
-      snap('push', 9, `Advance row ${top.i}: push nums1[${top.i}] + nums2[${nextJ}] = ${nums1[top.i] + nums2[nextJ]}.`, { highlightI: top.i, highlightJ: nextJ, popped: { ...top } })
+      snap('push', 9, `Advance row ${top.i}: push nums1[${top.i}] + nums2[${nextJ}] = ${nums1[top.i] + nums2[nextJ]}.`, {
+        highlightI: top.i,
+        highlightJ: nextJ,
+        popped: { ...top },
+        why: `Row ${top.i} moves one column right: the next pair nums1[${top.i}] + nums2[${nextJ}] = ${nums1[top.i] + nums2[nextJ]} joins the heap. Only this row advances, so no pair is queued twice.`,
+      })
     } else {
-      snap('push', 9, `Row ${top.i} has no column ${top.j + 1}, so nothing is pushed.`, { highlightI: top.i, popped: { ...top } })
+      snap('push', 9, `Row ${top.i} has no column ${top.j + 1}, so nothing is pushed.`, {
+        highlightI: top.i,
+        popped: { ...top },
+        why: `Row ${top.i} is already at the last column of nums2, so it has no next pair to queue.`,
+      })
     }
   }
 
-  snap('done', 10, `Done: ${result.length} pair(s) returned.`, { finished: true })
+  const stoppedByK = result.length >= k
+  snap('done', 10, `Done: ${result.length} pair(s) returned.`, {
+    finished: true,
+    why: stoppedByK
+      ? `The loop stops here because ${k} pairs have been emitted. The heap still holds candidates, but none of them is needed.`
+      : 'The loop stops here because the heap is empty: every row has been used up, so there are no more pairs to take.',
+  })
   return { input: { nums1: [...nums1], nums2: [...nums2], k }, result: result.map(pair => [...pair]), frames }
 }
 
