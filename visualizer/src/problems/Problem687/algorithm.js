@@ -14,7 +14,7 @@ export function buildTrace(values) {
   let best = 0
   let bestId = null
   const arms = new Map()
-  const frames = [{ phase: 'start', node: null, arms: {}, best, activeLine: L('let best = 0'), pythonLine: P('best = 0'), message: 'Find, for each node, the longest run of equal values going down.' }]
+  const frames = [{ phase: 'start', node: null, arms: {}, best, activeLine: L('let best = 0'), pythonLine: P('best = 0'), compare: null, why: 'We visit every node after its children, so each node knows its two arms. An arm only grows when the child has the same value as its parent. Before any node is visited, the best path is 0 edges.', message: 'Find, for each node, the longest run of equal values going down.' }]
   const arm = node => {
     if (!node) return 0
     const left = arm(node.left)
@@ -22,13 +22,19 @@ export function buildTrace(values) {
     const fromLeft = node.left && node.left.value === node.value ? left + 1 : 0
     const fromRight = node.right && node.right.value === node.value ? right + 1 : 0
     const through = fromLeft + fromRight
+    const prevBest = best
     if (through > best) { best = through; bestId = node.id }
     arms.set(node.id, Math.max(fromLeft, fromRight))
-    frames.push({ phase: 'node', node: node.id, arms: Object.fromEntries(arms), best, through, activeLine: L('const fromLeft'), pythonLine: P('from_left ='), message: `Node ${node.value}: arms ${fromLeft} and ${fromRight}, path through it ${through} edge(s).` })
+    const leftNote = node.left ? (fromLeft ? `the left child ${node.left.value} matches, so that arm is ${fromLeft}` : `the left child ${node.left.value} differs, so that arm is 0`) : 'there is no left child, so that arm is 0'
+    const rightNote = node.right ? (fromRight ? `the right child ${node.right.value} matches, so that arm is ${fromRight}` : `the right child ${node.right.value} differs, so that arm is 0`) : 'there is no right child, so that arm is 0'
+    frames.push({ phase: 'node', node: node.id, arms: Object.fromEntries(arms), best, through, activeLine: L('const fromLeft'), pythonLine: P('from_left ='),
+      why: `At node ${node.value}, ${leftNote}, and ${rightNote}. Joining both arms gives a path of ${through} edge(s) through this node. The node returns ${Math.max(fromLeft, fromRight)} to its parent, because a parent can only extend one side.`,
+      compare: { left: { label: 'Path through node', value: through }, right: { label: 'Best before', value: prevBest }, op: through > prevBest ? '>' : '<=', verdict: through > prevBest ? 'Longer, so it becomes the best path.' : 'Not longer, so the best stays.' },
+      message: `Node ${node.value}: arms ${fromLeft} and ${fromRight}, path through it ${through} edge(s).` })
     return Math.max(fromLeft, fromRight)
   }
   arm(root)
-  frames.push({ phase: 'done', node: bestId, arms: Object.fromEntries(arms), best, result: best, activeLine: L('return best'), pythonLine: P('return best'), message: `Longest univalue path: ${best} edge(s).` })
+  frames.push({ phase: 'done', node: bestId, arms: Object.fromEntries(arms), best, result: best, activeLine: L('return best'), pythonLine: P('return best'), compare: null, why: `The recursion stops here because the root has returned, so every node has been visited and no path is left to check. The longest univalue path is ${best} edge(s).`, message: `Longest univalue path: ${best} edge(s).` })
   return { input: values, root, result: best, frames }
 }
 

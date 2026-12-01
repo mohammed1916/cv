@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -12,6 +12,7 @@ const definition = {
   url: 'https://leetcode.com/problems/longest-univalue-path/',
   complexity: 'O(n) time and O(h) recursion space.',
   question: "Find the longest path in a tree where every node has the same value.",
+  intuition: "We visit each node after its children and repeat, joining matching arms, until the root is done and the best path is known.",
   approaches: [
     { name: "DFS returning arm lengths", intuition: "Each node returns its longest same-value arm, and joins two arms to form a path through it.", time: "O(n)", space: "O(h)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function LongestUnivaluePath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const tags = {}
     Object.entries(step.arms).forEach(([id, length]) => { tags[id] = `arm ${length}` })
     const roles = {}
