@@ -67,28 +67,28 @@ export function buildTrace({ length, updates }) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Create a difference array of ${length + 1} zeros.` })
+  push({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it for each update, then once for each index, so every value is final. The extra cell at the end catches the stop mark of an update that reaches the last index.', message: `Create a difference array of ${length + 1} zeros.` })
 
   updates.forEach((update, index) => {
     const [start, end, inc] = update
-    push({ phase: 'update', activeLine: 3, currentUpdate: update, message: `Update ${index}: add ${inc} to indices ${start} through ${end}.` })
+    push({ phase: 'update', activeLine: 3, currentUpdate: update, why: `Update ${index} adds ${inc} to every index from ${start} to ${end}. Writing two marks is cheaper than adding to each index.`, message: `Update ${index}: add ${inc} to indices ${start} through ${end}.` })
     diff[start] += inc
-    push({ phase: 'mark-start', activeLine: 4, currentUpdate: update, mark: start, message: `diff[${start}] += ${inc}, now ${diff[start]}.` })
+    push({ phase: 'mark-start', activeLine: 4, currentUpdate: update, mark: start, why: `The start mark makes every value from index ${start} onward rise by ${inc}, which is the first half of the update.`, message: `diff[${start}] += ${inc}, now ${diff[start]}.` })
     diff[end + 1] -= inc
-    push({ phase: 'mark-end', activeLine: 5, currentUpdate: update, mark: end + 1, message: `diff[${end + 1}] −= ${inc}, now ${diff[end + 1]}.` })
+    push({ phase: 'mark-end', activeLine: 5, currentUpdate: update, mark: end + 1, why: `The end mark at ${end + 1} cancels the rise after index ${end}, so only indices ${start} through ${end} keep the increase.`, message: `diff[${end + 1}] −= ${inc}, now ${diff[end + 1]}.` })
   })
 
   const result = new Array(length).fill(null)
-  push({ phase: 'prefix', activeLine: 6, running: 0, message: 'Start the running sum at 0.' })
+  push({ phase: 'prefix', activeLine: 6, running: 0, why: 'The updates are all marked, so we now turn the difference marks into values. A running sum from the left recovers each final value.', message: 'Start the running sum at 0.' })
   let running = 0
   for (let i = 0; i < length; i++) {
     running += diff[i]
-    push({ phase: 'accumulate', activeLine: 8, cursor: i, running, result: [...result], message: `running += diff[${i}], so running = ${running}.` })
+    push({ phase: 'accumulate', activeLine: 8, cursor: i, running, result: [...result], why: `Adding diff[${i}] to the running sum gives the total change up to index ${i}, which is that index's final value.`, message: `running += diff[${i}], so running = ${running}.` })
     result[i] = running
-    push({ phase: 'emit', activeLine: 9, cursor: i, running, result: [...result], message: `Value at index ${i} is ${running}.` })
+    push({ phase: 'emit', activeLine: 9, cursor: i, running, result: [...result], why: `Index ${i} now holds ${running}, so it is written into the result. The loop moves on to the next index.`, message: `Value at index ${i} is ${running}.` })
   }
 
-  push({ phase: 'done', activeLine: 10, result: [...result], message: `Return [${result.join(', ')}].` })
+  push({ phase: 'done', activeLine: 10, result: [...result], why: 'The loop stops here because every index from 0 to length minus 1 has its value. The result is returned.', message: `Return [${result.join(', ')}].` })
   return { input: { length, updates }, result: [...result], frames }
 }
 
