@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -11,6 +11,7 @@ const definition = {
     { id: 'done', label: 'Verdict', description: 'Return whether one swap works.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
+  intuition: 'We do this step and repeat it for each position until the strings are compared or a third difference appears. Exactly two differing positions that cross-match can be fixed by one swap.',
   inputLabel: 's and goal (JSON object)',
   url: 'https://leetcode.com/problems/buddy-strings/',
   complexity: 'O(n) time and O(n) space for the letter set.',
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function BuddyStrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`s (differing positions marked)`} length={run.input.s.length} active={step.i ?? -1}
       valueAt={i => run.input.s[i]}
       roleAt={i => (step.diff.includes(i) ? 'differs' : '')} />
