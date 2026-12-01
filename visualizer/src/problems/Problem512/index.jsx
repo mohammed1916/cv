@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/game-play-analysis-ii.js';
@@ -16,6 +16,7 @@ const definition = {
   inputLabel: 'activity (JSON array of rows)',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.activity) })),
   complexity: 'SQL: one window pass over the rows, O(n log n) with a sort per partition. This emulation groups in O(n) and sorts each group.',
+  intuition: 'We repeat one step for each player: sort that player rows by date and keep the device of the first. The loop stops when every player has a kept row.',
   question: 'For each player, report the device used in that player’s earliest activity row. The device must come from the same row as the earliest date.',
   approaches: [
     { name: 'Window function (row number 1 per player)', intuition: 'Number each player’s rows by date and keep the device of the row numbered 1.', time: 'O(n log n)', space: 'O(n)' },
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function GamePlayAnalysisIIVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <GamePlayAnalysisIIScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <GamePlayAnalysisIIScene run={run} step={step} />} />
 }
 
 export default withProblemStory(GamePlayAnalysisIIVisualizer, storyGuide);
