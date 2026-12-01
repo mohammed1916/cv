@@ -24,10 +24,10 @@ export function buildTrace(board) {
   const queue = [1]
   let head = 0
   const snap = () => ({ dist: dist.slice(1), queue: queue.slice(head) })
-  const frames = [{ phase: 'start', pythonLine: 13, activeLine: L('Set dist[1] to 0'), cur: 1, discovered: [], ...snap(), message: `Flatten the ${n}x${n} board into squares 1..${total} (rows alternate direction). Square 1 is at distance 0; BFS explores one dice roll per level.` }]
+  const frames = [{ phase: 'start', pythonLine: 13, activeLine: L('Set dist[1] to 0'), cur: 1, discovered: [], ...snap(), why: 'We do this step and repeat it, square by square, until the queue is empty. Squares are visited in order of dice moves, so the first time a square is found is its fewest moves.', message: `Flatten the ${n}x${n} board into squares 1..${total} (rows alternate direction). Square 1 is at distance 0; BFS explores one dice roll per level.` }]
   while (head < queue.length) {
     const cur = queue[head++]
-    frames.push({ phase: 'pop', pythonLine: 16, activeLine: L('take the front square'), cur, discovered: [], ...snap(), message: `Take square ${cur} (distance ${dist[cur]}) from the queue.` })
+    frames.push({ phase: 'pop', pythonLine: 16, activeLine: L('take the front square'), cur, discovered: [], ...snap(), why: `Square ${cur} is at the front of the queue. It was added when it was first reached, so ${dist[cur]} moves is the fewest it can take. Its rolls are explored next.`, message: `Take square ${cur} (distance ${dist[cur]}) from the queue.` })
     const discovered = []
     const notes = []
     for (let nxt = cur + 1; nxt <= Math.min(cur + 6, total); nxt++) {
@@ -40,10 +40,11 @@ export function buildTrace(board) {
         notes.push(`roll to ${nxt}${jump} reaches new square ${dest}`)
       } else notes.push(`roll to ${nxt}${jump} lands on ${dest}, already seen`)
     }
-    frames.push({ phase: 'expand', pythonLine: 19, activeLine: L('if dist[dest] is -1'), cur, discovered, ...snap(), message: `From ${cur}: ${notes.join('; ')}.` })
+    frames.push({ phase: 'expand', pythonLine: 19, activeLine: L('if dist[dest] is -1'), cur, discovered, ...snap(), why: `From square ${cur}, rolls of 1 to 6 reach squares ${cur + 1} to ${Math.min(cur + 6, total)}. A roll is new only if its destination has no distance yet; new squares get ${dist[cur] + 1} moves: ${discovered.length ? discovered.join(', ') : 'none this time'}.`, compare: { left: { label: 'New squares', value: discovered.length }, right: { label: 'Rolls tried', value: Math.min(cur + 6, total) - cur }, op: '<=', verdict: 'Only the unseen destinations join the queue; the rest are skipped.' }, message: `From ${cur}: ${notes.join('; ')}.` })
   }
+  frames.push({ phase: 'done', pythonLine: 15, activeLine: L('while the queue is not empty'), cur: total, discovered: [], ...snap(), why: `The loop stops here because the queue is empty: every reachable square has been taken from it and expanded. Any square still at -1 cannot be reached.`, compare: { left: { label: 'Queue front', value: head }, right: { label: 'Queue length', value: queue.length }, op: '>=', verdict: 'Nothing is left to dequeue, so the loop ends.' }, message: 'The queue is empty.' })
   const result = dist[total]
-  frames.push({ phase: 'done', pythonLine: 22, activeLine: L('return dist[n*n]'), cur: total, discovered: [], ...snap(), message: result === -1 ? 'The last square was never reached: return -1.' : `Square ${total} is reached in ${result} moves.` })
+  frames.push({ phase: 'done', pythonLine: 22, activeLine: L('return dist[n*n]'), cur: total, discovered: [], ...snap(), why: result === -1 ? `The last square ${total} still has distance -1, so no sequence of rolls reaches it. The answer is -1.` : `BFS reached the last square ${total} first with ${result} moves. Breadth-first order makes that the fewest.`, message: result === -1 ? 'The last square was never reached: return -1.' : `Square ${total} is reached in ${result} moves.` })
   return { input: board, cells, result, frames }
 }
 export const code = `Flatten the board into squares 1 to n*n, where rows alternate direction and square 1 is the bottom-left cell

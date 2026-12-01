@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   inputLabel: 'Board (JSON 2D array)',
   url: 'https://leetcode.com/problems/snakes-and-ladders/',
   complexity: 'O(n^2) time and space: each square is enqueued once and tries 6 rolls. Boards are capped at 20 x 20.',
+  intuition: 'We do this step and repeat it for each square taken from the queue until the queue is empty. Each square spreads to the six squares a dice roll can reach, and a snake or ladder moves the landing square for free.',
   question: "On a boustrophedon board with snakes and ladders, find the fewest dice moves from square 1 to the last square.",
   approaches: [
     { name: "BFS over squares", intuition: "Map each square index to its board cell, apply any snake or ladder, and run breadth-first search with dice rolls of 1 to 6.", time: "O(n^2)", space: "O(n^2)" },
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function SnakesAndLadders() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Squares: snake/ladder destination (· = plain)" length={run.cells.length - 1} indexOffset={1} active={step.cur - 1}
       valueAt={i => run.cells[i + 1] === -1 ? '·' : run.cells[i + 1]} roleAt={i => step.discovered.includes(i + 1) ? 'found' : run.cells[i + 1] === -1 ? '' : run.cells[i + 1] > i + 1 ? 'ladder' : 'snake'} />
     <IndexedSequence label="Distance (moves) per square" length={step.dist.length - 1} indexOffset={1} active={step.cur - 1}
