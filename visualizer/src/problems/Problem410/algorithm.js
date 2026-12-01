@@ -55,10 +55,14 @@ export function buildTrace({ nums, k }) {
     k,
     feasible,
     segments: segments.map(segment => ({ ...segment })),
+    why: null,
+    compare: null,
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Search bounds from ${lo} (largest value) to ${hi} (total sum).` })
+  push({ phase: 'init', activeLine: 2, message: `Search bounds from ${lo} (largest value) to ${hi} (total sum).`,
+    why: `We try a bound, split the array greedily, and repeat, halving the range each time, until lo and hi meet. The answer must be at least ${lo}, the largest single value, and at most ${hi}, the total.`,
+    compare: { left: { label: 'Low bound', value: lo }, right: { label: 'High bound', value: hi }, op: lo < hi ? '<' : '==', verdict: lo < hi ? 'A range remains, so keep searching.' : 'The range is already closed.' } })
 
   while (lo < hi) {
     mid = lo + Math.floor((hi - lo) / 2)
@@ -67,34 +71,45 @@ export function buildTrace({ nums, k }) {
     current = 0
     parts = 1
     segments = [{ from: 0, to: 0 }]
-    push({ phase: 'check', activeLine: 4, message: `Try bound ${mid}. Start the first part.` })
+    push({ phase: 'check', activeLine: 4, message: `Try bound ${mid}. Start the first part.`,
+      why: `The midpoint ${mid} of [${lo}, ${hi}] is a candidate for the largest part sum. We test it by filling parts greedily from the left.` })
 
     nums.forEach((value, position) => {
+      const before = current
       index = position
       if (current + value <= mid) {
         current += value
         segments[segments.length - 1].to = position + 1
-        push({ phase: 'place', activeLine: 7, message: `${value} joins the current part (sum ${current} ≤ ${mid}).` })
+        push({ phase: 'place', activeLine: 7, message: `${value} joins the current part (sum ${current} ≤ ${mid}).`,
+          why: `Adding ${value} to the current part gives ${current}, which stays within the bound ${mid}. No new part is needed for this value.`,
+          compare: { left: { label: 'Part sum', value: current }, right: { label: 'Bound', value: mid }, op: '<=', verdict: 'Within the bound, so the value joins.' } })
       } else {
         parts += 1
         current = value
         segments.push({ from: position, to: position + 1 })
-        push({ phase: 'cut', activeLine: 8, message: `${value} would exceed ${mid}, so part ${parts} starts here.` })
+        push({ phase: 'cut', activeLine: 8, message: `${value} would exceed ${mid}, so part ${parts} starts here.`,
+          why: `Adding ${value} to the sum ${before} would reach ${before + value}, which is over the bound ${mid}. So the current part closes, and part ${parts} starts with ${value}.`,
+          compare: { left: { label: 'Sum if added', value: before + value }, right: { label: 'Bound', value: mid }, op: '>', verdict: 'Over the bound, so a new part starts.' } })
       }
     })
 
     if (parts <= k) {
       feasible = true
       hi = mid
-      push({ phase: 'feasible', activeLine: 9, message: `${parts} part${parts === 1 ? '' : 's'} ≤ ${k}, so ${mid} is feasible. Set hi = ${mid}.` })
+      push({ phase: 'feasible', activeLine: 9, message: `${parts} part${parts === 1 ? '' : 's'} ≤ ${k}, so ${mid} is feasible. Set hi = ${mid}.`,
+        why: `${parts} part${parts === 1 ? '' : 's'} is enough, and the limit is ${k}. So ${mid} works, and a smaller bound might too, so we search lower by setting hi = ${mid}.`,
+        compare: { left: { label: 'Parts needed', value: parts }, right: { label: 'Allowed parts k', value: k }, op: '<=', verdict: 'Within the limit, so the bound is feasible.' } })
     } else {
       feasible = false
       lo = mid + 1
-      push({ phase: 'infeasible', activeLine: 10, message: `${parts} parts > ${k}, so ${mid} is too small. Set lo = ${mid + 1}.` })
+      push({ phase: 'infeasible', activeLine: 10, message: `${parts} parts > ${k}, so ${mid} is too small. Set lo = ${mid + 1}.`,
+        why: `${parts} parts is more than ${k}, so the bound ${mid} is too small. Every bound up to ${mid} would fail too, so we search higher by setting lo = ${mid + 1}.`,
+        compare: { left: { label: 'Parts needed', value: parts }, right: { label: 'Allowed parts k', value: k }, op: '>', verdict: 'Too many parts, so the bound is too small.' } })
     }
   }
 
-  push({ phase: 'done', activeLine: 11, message: `The search closed at ${lo}: the smallest feasible largest sum.` })
+  push({ phase: 'done', activeLine: 11, message: `The search closed at ${lo}: the smallest feasible largest sum.`,
+    why: `The loop stops here because lo has caught up with hi, so the range is a single value. That value, ${lo}, is the smallest bound that splits the array into at most ${k} parts.` })
   return { input: { nums, k }, result: lo, frames }
 }
 
