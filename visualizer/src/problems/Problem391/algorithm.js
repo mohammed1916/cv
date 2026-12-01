@@ -51,11 +51,11 @@ export function buildTrace(rectangles) {
   })
 
   if (rectangles.length === 0) {
-    push({ phase: 'done', activeLine: 2, result: false, message: 'No rectangles, so they cannot cover anything. Return false.' })
+    push({ phase: 'done', activeLine: 2, result: false, why: 'The list is empty, so there is no tile to cover anything. The check stops here and returns false.', message: 'No rectangles, so they cannot cover anything. Return false.' })
     return { input: rectangles, result: false, frames }
   }
 
-  push({ phase: 'init', activeLine: 2, message: `${rectangles.length} rectangle(s). None is empty.` })
+  push({ phase: 'init', activeLine: 2, why: `We do this step and repeat it for each rectangle, adding its area and toggling its corners, then compare the totals. There are ${rectangles.length} rectangle(s), so the list is not empty.`, message: `${rectangles.length} rectangle(s). None is empty.` })
 
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
   for (const [x1, y1, x2, y2] of rectangles) {
@@ -64,7 +64,7 @@ export function buildTrace(rectangles) {
   }
   box = { minX, minY, maxX, maxY }
   expected = (maxX - minX) * (maxY - minY)
-  push({ phase: 'bounds', activeLine: 3, message: `Bounding box: x ${minX}..${maxX}, y ${minY}..${maxY}, area ${expected}.` })
+  push({ phase: 'bounds', activeLine: 3, why: `The smallest box holding every rectangle runs x ${minX}..${maxX} and y ${minY}..${maxY}. Its area ${expected} is the target the tiles must fill exactly.`, message: `Bounding box: x ${minX}..${maxX}, y ${minY}..${maxY}, area ${expected}.` })
 
   const toggle = (x, y) => {
     const key = `${x},${y}`
@@ -76,11 +76,14 @@ export function buildTrace(rectangles) {
   rectangles.forEach((rect, index) => {
     const [x1, y1, x2, y2] = rect
     areaSum += (x2 - x1) * (y2 - y1)
-    push({ phase: 'area', activeLine: 6, index, rect, message: `Rectangle ${index + 1} adds area ${(x2 - x1) * (y2 - y1)}; total ${areaSum}.` })
+    push({ phase: 'area', activeLine: 6, index, rect, why: `Rectangle ${index + 1} has width ${x2 - x1} and height ${y2 - y1}, so its area is ${(x2 - x1) * (y2 - y1)}. The running total becomes ${areaSum}.`, message: `Rectangle ${index + 1} adds area ${(x2 - x1) * (y2 - y1)}; total ${areaSum}.` })
     for (const [x, y] of [[x1, y1], [x2, y1], [x1, y2], [x2, y2]]) {
       const added = toggle(x, y)
       if (explicit) {
         push({ phase: 'corner', activeLine: 8, index, rect, corner: [x, y], added,
+          why: added
+            ? `Corner (${x}, ${y}) is not in the set yet, so it is added. A corner seen once so far may be an outer corner.`
+            : `Corner (${x}, ${y}) is already in the set, so this second copy cancels it. That is what an interior shared corner does.`,
           message: `Corner (${x}, ${y}) ${added ? 'added' : 'removed'}; ${corners.size} corner(s) left.` })
       }
     }
@@ -88,15 +91,19 @@ export function buildTrace(rectangles) {
 
   const areaOk = areaSum === expected
   push({ phase: areaOk ? 'check_area' : 'done', activeLine: 9, result: areaOk ? null : false,
+    compare: { left: { label: 'Total tile area', value: areaSum }, right: { label: 'Box area', value: expected }, op: areaOk ? '===' : '!==', verdict: areaOk ? 'Equal, so the tiles fill the box with no gap in area.' : 'Different, so there is a gap or an overlap.' },
+    why: areaOk ? `The tiles total ${areaSum}, exactly the box area ${expected}, so the area test passes.` : `The tiles total ${areaSum} but the box is ${expected}. The check stops here because a gap or overlap already rules out an exact cover.`,
     message: areaOk ? `Total area ${areaSum} equals the box area ${expected}.` : `Total area ${areaSum} differs from the box area ${expected}. Return false.` })
   if (!areaOk) return { input: rectangles, result: false, frames }
 
   const outer = [[minX, minY], [maxX, minY], [minX, maxY], [maxX, maxY]]
   const cornersOk = corners.size === 4 && outer.every(([x, y]) => corners.has(`${x},${y}`))
   push({ phase: cornersOk ? 'check_corners' : 'done', activeLine: 10, result: cornersOk ? null : false,
+    compare: { left: { label: 'Corners left', value: corners.size }, right: { label: 'Box corners', value: 4 }, op: cornersOk ? '===' : '!==', verdict: cornersOk ? 'Exactly four, and they are the box corners.' : 'Not the four box corners, so the check fails.' },
+    why: cornersOk ? `${corners.size} corners remain and they are exactly the four box corners, so no interior corner is left over.` : `${corners.size} corner(s) remain. The check stops here because an interior corner left in the set means a gap or overlap.`,
     message: cornersOk ? 'Exactly the four box corners remain, so no gap or overlap.' : `${corners.size} corner(s) remain; a gap or overlap exists. Return false.` })
   result = cornersOk
-  push({ phase: 'done', activeLine: 11, result, message: result ? 'The rectangles cover the box exactly. Return true.' : 'Return false.' })
+  push({ phase: 'done', activeLine: 11, result, why: result ? 'Both tests passed, so the loop over rectangles has finished with an exact cover. Return true.' : 'The corner test failed, so the rectangles do not cover the box exactly. Return false.', message: result ? 'The rectangles cover the box exactly. Return true.' : 'Return false.' })
   return { input: rectangles, result, frames }
 }
 
