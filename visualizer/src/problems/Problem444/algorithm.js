@@ -48,10 +48,12 @@ export function buildTrace({ org, seqs }) {
   let queue = []
   let pos = 0
   let verdict = null
-  const push = (phase, activeLine, message) => frames.push({
+  const push = (phase, activeLine, message, why, compare = null) => frames.push({
     phase,
     activeLine,
     message,
+    why,
+    compare,
     org: [...org],
     pos,
     queue: [...queue],
@@ -59,17 +61,22 @@ export function buildTrace({ org, seqs }) {
     edges: [...successors].flatMap(([a, list]) => list.map(b => [a, b])),
     verdict,
   })
-  const finish = (phase, activeLine, message, result) => {
+  const finish = (phase, activeLine, message, why, result) => {
     verdict = result
-    push(phase, activeLine, message)
+    push(phase, activeLine, message, why)
     return { input: { org, seqs }, result, frames }
   }
 
-  push('init', 1, `Check whether [${org.join(', ')}] is the only reconstruction.`)
+  push('init', 1, `Check whether [${org.join(', ')}] is the only reconstruction.`,
+    `We do this step and repeat it for each adjacent pair in the sequences, then place nodes one at a time. The check passes only if there is exactly one available node at every step and it matches org. Here we check [${org.join(', ')}].`)
   const nodes = new Set(seqs.flat())
-  push('check_nodes', 3, `Values in sequences: ${nodes.size}; org length: ${org.length}.`)
+  const countsMatch = nodes.size === org.length
+  push('check_nodes', 3, `Values in sequences: ${nodes.size}; org length: ${org.length}.`,
+    countsMatch ? `The sequences use ${nodes.size} distinct values, the same count as org. Next we check that each org value appears in them.` : `The sequences use ${nodes.size} distinct values, but org has ${org.length}. The counts differ, so org cannot be the unique answer.`,
+    { left: { label: 'Values in sequences', value: nodes.size }, right: { label: 'org length', value: org.length }, op: '=', verdict: countsMatch ? 'Same count.' : 'Different count: not unique.' })
   if (nodes.size !== org.length || org.some(v => !nodes.has(v))) {
-    return finish('reject', 3, 'A value of org is missing from the sequences, or the counts differ: not unique.', false)
+    return finish('reject', 3, 'A value of org is missing from the sequences, or the counts differ: not unique.',
+      `The loop stops here before it starts, because the check failed. ${countsMatch ? 'An org value is absent from every sequence.' : 'The value counts do not match.'} Without every value in the sequences, no unique order can be proven.`, false)
   }
 
   for (const v of nodes) { successors.set(v, []); indegree.set(v, 0) }
@@ -80,24 +87,32 @@ export function buildTrace({ org, seqs }) {
       if (!successors.get(a).includes(b)) {
         successors.get(a).push(b)
         indegree.set(b, indegree.get(b) + 1)
-        push('add_edge', 6, `Constraint ${a} before ${b}.`)
+        push('add_edge', 6, `Constraint ${a} before ${b}.`,
+          `Adjacent pair ${a}, ${b} in a sequence means ${a} must come before ${b}. Record that edge and count one more unmet predecessor for ${b}.`)
       }
     }
   }
 
   queue = [...nodes].filter(v => indegree.get(v) === 0).sort((a, b) => a - b)
-  push('start_queue', 7, `Available nodes: [${queue.join(', ')}].`)
+  push('start_queue', 7, `Available nodes: [${queue.join(', ')}].`,
+    `A node is available when no constraint says something must come before it. The available nodes right now are [${queue.join(', ')}].`)
   while (queue.length > 0) {
     if (queue.length !== 1) {
-      return finish('reject', 9, `${queue.length} nodes are available [${queue.join(', ')}]: more than one order fits.`, false)
+      return finish('reject', 9, `${queue.length} nodes are available [${queue.join(', ')}]: more than one order fits.`,
+        `The loop stops here because ${queue.length} nodes are available at once, [${queue.join(', ')}]. Either could come next, so org is not the only valid order.`, false)
     }
-    push('check_unique', 9, `Exactly one available node: ${queue[0]}.`)
+    push('check_unique', 9, `Exactly one available node: ${queue[0]}.`,
+      `Exactly one node is available, ${queue[0]}, so the next position has a single valid choice. Keep going.`,
+      { left: { label: 'Available nodes', value: queue.length }, right: { label: 'Allowed', value: 1 }, op: '=', verdict: 'One choice: the order is forced here.' })
     const v = queue.shift()
-    push('take', 10, `Place ${v} next.`)
+    push('take', 10, `Place ${v} next.`, `Take ${v} as the next value in the order. It is the only one that could go here.`)
     if (org[pos] !== v) {
-      return finish('reject', 11, `org[${pos}] is ${org[pos]}, but the constraints place ${v} here.`, false)
+      return finish('reject', 11, `org[${pos}] is ${org[pos]}, but the constraints place ${v} here.`,
+        `The loop stops here because org[${pos}] is ${org[pos]}, while the constraints force ${v} at this position. The order differs from org, so org is not the reconstruction.`, false)
     }
-    push('match', 11, `org[${pos}] = ${v}: matches.`)
+    push('match', 11, `org[${pos}] = ${v}: matches.`,
+      `Compare org[${pos}] = ${org[pos]} with the placed value ${v}. They match, so this position agrees with org.`,
+      { left: { label: `org[${pos}]`, value: org[pos] }, right: { label: 'Placed value', value: v }, op: '=', verdict: 'Match: continue.' })
     pos += 1
     for (const w of successors.get(v)) {
       indegree.set(w, indegree.get(w) - 1)
@@ -105,7 +120,11 @@ export function buildTrace({ org, seqs }) {
     }
   }
   const ok = pos === org.length
-  return finish(ok ? 'done' : 'reject', 13, ok ? 'Every value placed in org order with one choice at each step: unique.' : 'A cycle blocks some values: not unique.', ok)
+  return finish(ok ? 'done' : 'reject', 13, ok ? 'Every value placed in org order with one choice at each step: unique.' : 'A cycle blocks some values: not unique.',
+    ok
+      ? `The loop stops here because no node is left to place. All ${org.length} values were placed, each with exactly one choice and in org order, so org is the only shortest supersequence.`
+      : `The loop stops here because no node is available, yet only ${pos} of ${org.length} values are placed. The remaining values wait on each other in a cycle, so no order is forced.`,
+    ok)
 }
 
 export const code = [
