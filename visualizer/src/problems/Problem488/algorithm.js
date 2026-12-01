@@ -77,6 +77,7 @@ export function buildTrace({ board, hand }) {
     let run = findRun(current)
     while (run) {
       push({ phase: 'collapse', activeLine: 10, row: current, balls, position, color, removed: run,
+        why: `A run of ${run.end - run.start} equal balls must clear. Balls beside it may join into a new run, so the collapse repeats until no run of three is left.`,
         message: `Run "${current.slice(run.start, run.end)}" has ${run.end - run.start} balls: remove it.` })
       current = current.slice(0, run.start) + current.slice(run.end)
       run = findRun(current)
@@ -86,14 +87,17 @@ export function buildTrace({ board, hand }) {
 
   function solve(row, balls) {
     push({ phase: 'state', activeLine: 3, row, balls,
+      why: `solve("${row}", "${balls}") asks for the fewest shots that clear this row with this hand. Each shot uses one ball, so the recursion has to end.`,
       message: `solve("${row}", "${balls}"): fewest insertions that clear this row.` })
 
     if (row === '') {
-      push({ phase: 'base', activeLine: 4, row, balls, value: 0, message: 'The row is empty: no more shots needed (0).' })
+      push({ phase: 'base', activeLine: 4, row, balls, value: 0,
+      why: 'The row is empty, so the loop of shots stops here: no more insertions are needed and this branch returns 0.', message: 'The row is empty: no more shots needed (0).' })
       return 0
     }
     if (balls === '') {
       push({ phase: 'base', activeLine: 5, row, balls, value: -1,
+        why: `The hand is empty while ${row.length} ball${row.length === 1 ? '' : 's'} remain, so this branch stops and returns -1 to its caller.`,
         message: 'The hand is empty but the row still has balls: this state cannot be cleared (-1).' })
       return -1
     }
@@ -102,6 +106,7 @@ export function buildTrace({ board, hand }) {
     if (memo.has(key)) {
       const cached = memo.get(key)
       push({ phase: 'memo', activeLine: 6, row, balls, value: cached,
+        why: `This row and hand were already solved, so the stored count ${cached} is reused and the recursion stops here.`,
         message: `Already solved "${row}" with hand "${balls}": ${cached}.` })
       return cached
     }
@@ -111,6 +116,7 @@ export function buildTrace({ board, hand }) {
       for (const color of distinctColors(balls)) {
         const inserted = row.slice(0, position) + color + row.slice(position)
         push({ phase: 'choose', activeLine: 9, row: inserted, balls, position, color, best: best === Infinity ? null : best,
+          why: `Every gap and every color in the hand is tried. This shot puts ${color} into gap ${position}, and the next frames show what collapses.`,
           message: `Insert ${color} into gap ${position}: "${inserted}".` })
         const after = collapse(inserted, balls, position, color)
         const rest = balls.replace(color, '')
@@ -119,6 +125,8 @@ export function buildTrace({ board, hand }) {
         path.pop()
         if (child !== -1) best = Math.min(best, child + 1)
         push({ phase: 'record', activeLine: 12, row: after, balls: rest, position, color, value: child,
+          why: child === -1 ? 'The collapse loop stops here because no run of three is left, and this row with the rest of the hand cannot be cleared.' : `The collapse loop stops here because no run of three is left. The rest of the game costs ${child}, so this shot costs ${child + 1}.`,
+          compare: child === -1 || best === Infinity ? null : { left: { label: 'This shot total', value: child + 1 }, right: { label: 'Best so far', value: best }, op: child + 1 > best ? '>' : '=', verdict: child + 1 > best ? 'Worse than the best, so the best stays.' : 'Ties or becomes the best.' },
           best: best === Infinity ? null : best,
           message: child === -1
             ? `"${after}" cannot be cleared after this insertion.`
@@ -129,14 +137,17 @@ export function buildTrace({ board, hand }) {
     const result = best === Infinity ? -1 : best
     memo.set(key, result)
     push({ phase: 'store', activeLine: 13, row, balls, value: result, best: result,
+      why: `Every gap and color has been tried, so ${result} is the minimum for this row and hand. The recursion backtracks and the count returns to the caller.`,
       message: `Store ${result} for "${row}" with hand "${balls}".` })
     return result
   }
 
   push({ phase: 'init', activeLine: 1, row: board, balls: sortedHand,
+    why: 'We try every hand ball at every gap, collapse the row, and repeat with one ball less in hand until the row is cleared or the hand runs out. Here the board and the sorted hand are read first.',
     message: `Start with board "${board}" and hand "${sortedHand}" (sorted).` })
   const result = solve(board, sortedHand)
   push({ phase: 'done', activeLine: 15, row: board, balls: sortedHand, value: result, best: result, done: true,
+    why: 'The loop stops here: the top-level call has returned, so the answer is final. It is -1 when no insertion order clears the board.',
     message: result === -1 ? 'No sequence of insertions clears the board: return -1.' : `Fewest shots: ${result}.` })
 
   return { input: { board, hand }, result, frames }
