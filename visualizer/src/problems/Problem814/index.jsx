@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/binary-tree-pruning/',
   complexity: 'O(n) time and O(h) recursion space.',
   question: "Remove every subtree of a binary tree that contains no node with value 1.",
+  intuition: "We prune children first and repeat up the tree until no subtree without a 1 is left.",
   approaches: [
     { name: "Post-order pruning", intuition: "Prune the children first; a node with value 0 and no remaining children is removed.", time: "O(n)", space: "O(h) recursion" },
   ],
@@ -30,7 +31,7 @@ const definition = {
   ],
 }
 export default function BinaryTreePruning() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <BinaryTreeLane title="Tree (red = pruned)" root={run.display} roles={step.roles} tags={step.tags} />
     <IndexedSequence label="Current tree (level order)" length={step.treeShape.length} active={-1} valueAt={i => step.treeShape[i] === null ? 'null' : step.treeShape[i]} />
   </>} renderReasoning={({ step }) => <>
