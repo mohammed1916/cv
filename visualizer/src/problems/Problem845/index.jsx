@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
   ],
 }
 export default function LongestMountain() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="arr" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => (step.up[i] && step.down[i] ? 'peak' : '')} />
     <IndexedSequence label="up (climb steps ending here)" length={run.input.length} active={step.index} valueAt={i => step.up[i]} />
     <IndexedSequence label="down (descent steps starting here)" length={run.input.length} active={step.index} valueAt={i => step.down[i]} />
