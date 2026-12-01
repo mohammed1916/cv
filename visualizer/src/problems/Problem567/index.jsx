@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/permutation-in-string.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '567',
+  intuition: "We slide a window of s1's length across s2, and we repeat until a window matches or the end of s2 is reached.",
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Object with s1 and s2 (JSON, lowercase letters)',
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function PermutationInStringVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PermutationInStringScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <PermutationInStringScene run={run} step={step} />} />
 }
 
 export default withProblemStory(PermutationInStringVisualizer, storyGuide);

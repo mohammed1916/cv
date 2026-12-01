@@ -50,39 +50,54 @@ export function buildTrace({ s1, s2 }) {
   })
   const need = countLetters(s1)
 
+  // The comparison: how many letters have different counts in the window and in s1.
+  const compareCounts = (window, have) => ({
+    left: { label: `Letters off in "${window}"`, value: mismatchCount(have, need) },
+    right: { label: 'Allowed off', value: 0 },
+    op: mismatchCount(have, need) === 0 ? '=' : '≠',
+    verdict: mismatchCount(have, need) === 0 ? 'Every letter count matches, so this window is a permutation of s1.' : 'Some counts differ, so keep sliding.',
+  })
+
   if (k > s2.length) {
-    push({ phase: 'reject', activeLine: 2, need: withoutZeros(need), message: `|s1| = ${k} is longer than |s2| = ${s2.length}, so no window can match.` })
-    push({ phase: 'done', activeLine: 10, found: false, message: 'Done: false.' })
+    push({ phase: 'reject', activeLine: 2, need: withoutZeros(need), why: `s1 has ${k} letters and s2 has only ${s2.length}. The loop never starts, so the function stops here with false.`, message: `|s1| = ${k} is longer than |s2| = ${s2.length}, so no window can match.` })
+    push({ phase: 'done', activeLine: 10, found: false, why: 'The function stops here with false because no window of s2 can be as long as s1.', message: 'Done: false.' })
     return { input: { s1, s2 }, result: false, frames }
   }
 
   const have = countLetters(s2.slice(0, k))
-  push({ phase: 'initialize', activeLine: 3, window: [0, 0], need: withoutZeros(need), have: {}, message: `need = letter counts of s1 = "${s1}".` })
-  push({ phase: 'initialize', activeLine: 4, window: [0, k], need: withoutZeros(need), have: withoutZeros(have), message: `have = counts of the first window "${s2.slice(0, k)}".` })
+  push({ phase: 'initialize', activeLine: 3, window: [0, 0], need: withoutZeros(need), have: {}, why: `We record how many of each letter s1 needs. This target stays fixed while the window moves.`, message: `need = letter counts of s1 = "${s1}".` })
+  push({ phase: 'initialize', activeLine: 4, window: [0, k], need: withoutZeros(need), have: withoutZeros(have), why: `The first window of length ${k} is "${s2.slice(0, k)}". We count its letters so we can compare them with the target.`, message: `have = counts of the first window "${s2.slice(0, k)}".` })
   if (matches(have, need)) {
-    push({ phase: 'match', activeLine: 5, window: [0, k], need: withoutZeros(need), have: withoutZeros(have), found: true, matchStart: 0, message: 'have = need at the first window: true.' })
-    push({ phase: 'done', activeLine: 10, window: [0, k], found: true, matchStart: 0, need: withoutZeros(need), have: withoutZeros(have), message: 'Done: true.' })
+    push({ phase: 'match', activeLine: 5, window: [0, k], need: withoutZeros(need), have: withoutZeros(have), found: true, matchStart: 0, why: `The first window "${s2.slice(0, k)}" already has the same letter counts as s1, so it is a permutation and we can stop.`, compare: compareCounts(s2.slice(0, k), have), message: 'have = need at the first window: true.' })
+    push({ phase: 'done', activeLine: 10, window: [0, k], found: true, matchStart: 0, need: withoutZeros(need), have: withoutZeros(have), why: 'The loop stops here because the first window already matched. The answer is true.', message: 'Done: true.' })
     return { input: { s1, s2 }, result: true, frames }
   }
-  push({ phase: 'check', activeLine: 5, window: [0, k], need: withoutZeros(need), have: withoutZeros(have), message: 'have ≠ need, so slide the window.' })
+  push({ phase: 'check', activeLine: 5, window: [0, k], need: withoutZeros(need), have: withoutZeros(have), why: `The first window "${s2.slice(0, k)}" does not match yet, so we slide it one step to the right.`, compare: compareCounts(s2.slice(0, k), have), message: 'have ≠ need, so slide the window.' })
 
   for (let i = k; i < s2.length; i++) {
     const entering = s2[i]
     const leaving = s2[i - k]
     const lo = i - k
     have[entering] = (have[entering] ?? 0) + 1
-    push({ phase: 'expand', activeLine: 7, window: [lo, i + 1], enter: i, leave: null, need: withoutZeros(need), have: withoutZeros(have), message: `Add '${entering}' from index ${i}.` })
+    push({ phase: 'expand', activeLine: 7, window: [lo, i + 1], enter: i, leave: null, need: withoutZeros(need), have: withoutZeros(have), why: `The window grows on the right: '${entering}' at index ${i} joins the counts, so that letter now appears ${have[entering]} time${have[entering] === 1 ? '' : 's'} in the window.`, message: `Add '${entering}' from index ${i}.` })
     have[leaving] -= 1
-    push({ phase: 'shrink', activeLine: 8, window: [lo + 1, i + 1], enter: i, leave: i - k, need: withoutZeros(need), have: withoutZeros(have), message: `Remove '${leaving}' from index ${i - k}: the window is now "${s2.slice(lo + 1, i + 1)}".` })
+    push({ phase: 'shrink', activeLine: 8, window: [lo + 1, i + 1], enter: i, leave: i - k, need: withoutZeros(need), have: withoutZeros(have), why: `The window must keep length ${k}, so '${leaving}' at index ${i - k} leaves from the left. The new window is "${s2.slice(lo + 1, i + 1)}".`, message: `Remove '${leaving}' from index ${i - k}: the window is now "${s2.slice(lo + 1, i + 1)}".` })
     if (matches(have, need)) {
-      push({ phase: 'match', activeLine: 9, window: [lo + 1, i + 1], enter: i, leave: i - k, need: withoutZeros(need), have: withoutZeros(have), found: true, matchStart: lo + 1, message: `have = need for "${s2.slice(lo + 1, i + 1)}": true.` })
-      push({ phase: 'done', activeLine: 10, window: [lo + 1, i + 1], found: true, matchStart: lo + 1, need: withoutZeros(need), have: withoutZeros(have), message: 'Done: true.' })
+      push({ phase: 'match', activeLine: 9, window: [lo + 1, i + 1], enter: i, leave: i - k, need: withoutZeros(need), have: withoutZeros(have), found: true, matchStart: lo + 1, why: `The window "${s2.slice(lo + 1, i + 1)}" has exactly the letter counts of s1, so it is a permutation of s1.`, compare: compareCounts(s2.slice(lo + 1, i + 1), have), message: `have = need for "${s2.slice(lo + 1, i + 1)}": true.` })
+      push({ phase: 'done', activeLine: 10, window: [lo + 1, i + 1], found: true, matchStart: lo + 1, need: withoutZeros(need), have: withoutZeros(have), why: `The loop stops here because a window matched at index ${lo + 1}. The answer is true.`, message: 'Done: true.' })
       return { input: { s1, s2 }, result: true, frames }
     }
-    push({ phase: 'check', activeLine: 9, window: [lo + 1, i + 1], enter: i, leave: i - k, need: withoutZeros(need), have: withoutZeros(have), message: `have ≠ need for "${s2.slice(lo + 1, i + 1)}".` })
+    push({ phase: 'check', activeLine: 9, window: [lo + 1, i + 1], enter: i, leave: i - k, need: withoutZeros(need), have: withoutZeros(have), why: `The window "${s2.slice(lo + 1, i + 1)}" still has different letter counts from s1, so the search continues.`, compare: compareCounts(s2.slice(lo + 1, i + 1), have), message: `have ≠ need for "${s2.slice(lo + 1, i + 1)}".` })
   }
-  push({ phase: 'done', activeLine: 10, window: null, found: false, need: withoutZeros(need), have: withoutZeros(have), message: 'Done: no window is a permutation of s1, so false.' })
+  push({ phase: 'done', activeLine: 10, window: null, found: false, need: withoutZeros(need), have: withoutZeros(have), why: 'The loop stops here because every window has been checked and none matched. The answer is false.', message: 'Done: no window is a permutation of s1, so false.' })
   return { input: { s1, s2 }, result: false, frames }
+}
+
+function mismatchCount(have, need) {
+  const keys = new Set([...Object.keys(have), ...Object.keys(need)])
+  let count = 0
+  for (const key of keys) if ((have[key] ?? 0) !== (need[key] ?? 0)) count++
+  return count
 }
 
 function matches(have, need) {
