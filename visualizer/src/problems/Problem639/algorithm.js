@@ -11,7 +11,7 @@ export function buildTrace(s) {
   const n = s.length
   const ways = Array(n + 1).fill(0)
   ways[0] = 1
-  const frames = [{ phase: 'start', index: 0, ways: [...ways], chars: [...s], activeLine: L('let before = 0'), pythonLine: P('before, previous = 0, 1'), message: 'The empty prefix has exactly one decoding.' }]
+  const frames = [{ phase: 'start', index: 0, ways: [...ways], chars: [...s], activeLine: L('let before = 0'), pythonLine: P('before, previous = 0, 1'), why: 'We repeat over the characters from left to right. Each prefix count is built from the prefix one character shorter, plus the prefix two characters shorter when the last two characters form a valid pair. The loop stops after the last character. Here the empty prefix has exactly one decoding.', message: 'The empty prefix has exactly one decoding.' }]
   const single = c => (c === '*' ? 9 : c === '0' ? 0 : 1)
   const pair = (a, b) => {
     if (a === '*' && b === '*') return 15
@@ -24,10 +24,10 @@ export function buildTrace(s) {
     const two = i >= 2 ? pair(s[i - 2], s[i - 1]) : 0
     const current = (single(s[i - 1]) * ways[i - 1] + two * (i >= 2 ? ways[i - 2] : 0)) % MOD
     ways[i] = current
-    frames.push({ phase: 'extend', index: i, ways: [...ways], chars: [...s], one: single(s[i - 1]), two, activeLine: L('const current'), pythonLine: P('current = (single'), message: `Prefix length ${i}: ${single(s[i - 1])} one-character reading(s) and ${two} two-character reading(s) give ${current}.` })
+    frames.push({ phase: 'extend', index: i, ways: [...ways], chars: [...s], one: single(s[i - 1]), two, activeLine: L('const current'), pythonLine: P('current = (single'), why: `Character ${i} is "${s[i - 1]}". Read alone it gives ${single(s[i - 1])} way${single(s[i - 1]) === 1 ? '' : 's'}; read as a pair with the character before it, it gives ${two}. So the count is ${single(s[i - 1])} × ${ways[i - 1]}${i >= 2 ? ` + ${two} × ${ways[i - 2]}` : ''} = ${current}.`, message: `Prefix length ${i}: ${single(s[i - 1])} one-character reading(s) and ${two} two-character reading(s) give ${current}.` })
   }
   const result = ways[n]
-  frames.push({ phase: 'done', index: n, ways: [...ways], chars: [...s], result, activeLine: L('return previous'), pythonLine: P('return previous'), message: `Total decodings modulo 1e9+7: ${result}.` })
+  frames.push({ phase: 'done', index: n, ways: [...ways], chars: [...s], result, activeLine: L('return previous'), pythonLine: P('return previous'), why: `The loop stops here because character ${n} was the last one. The count for the whole string is ${result}, taken modulo 1000000007.`, message: `Total decodings modulo 1e9+7: ${result}.` })
   return { input: s, result, ways, frames }
 }
 
