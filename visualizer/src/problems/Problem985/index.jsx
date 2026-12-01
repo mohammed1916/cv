@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
@@ -11,6 +11,7 @@ const definition = {
   url: 'https://leetcode.com/problems/sum-of-even-numbers-after-queries/',
   complexity: 'O(n + q) time: one pass to start the total, then constant work for each query.',
   question: "Apply a list of additions to an array and report the sum of even values after each addition.",
+  intuition: "We update the running even total and repeat for each query until every query is answered.",
   approaches: [
     { name: "Running even total", intuition: "Remove the old value from the running even sum if it was even, add the new value if it is even, and report the total.", time: "O(q)", space: "O(1)" },
   ],
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function Problem985() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const rows = run.input.queries.map(([value, index], q) => ({
       query: q + 1, add: value, index, answer: step.answer[q] ?? '',
     }))

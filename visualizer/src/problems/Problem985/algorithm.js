@@ -56,7 +56,9 @@ export function buildTrace({ nums, queries }) {
   const values = [...nums]
   let evenSum = values.reduce((sum, x) => (x % 2 === 0 ? sum + x : sum), 0)
   const answer = []
-  const frames = [{ phase: 'start', activeLine: L('let evenSum'), pythonLine: PY('even_sum = sum'), index: null, values: [...values], evenSum, answer: [], message: `Before any query, the even values add up to ${evenSum}.` }]
+  const frames = [{ phase: 'start', activeLine: L('let evenSum'), pythonLine: PY('even_sum = sum'), index: null, values: [...values], evenSum, answer: [], compare: null,
+    why: `We keep one running even total and repeat the same update for each query until all of them are answered. Before any query, the even values in [${values.join(', ')}] add up to ${evenSum}.`,
+    message: `Before any query, the even values add up to ${evenSum}.` }]
   for (const [value, index] of queries) {
     const old = values[index]
     const removed = old % 2 === 0 ? old : 0
@@ -65,9 +67,14 @@ export function buildTrace({ nums, queries }) {
     const added = values[index] % 2 === 0 ? values[index] : 0
     if (values[index] % 2 === 0) evenSum += values[index]
     answer.push(evenSum)
+    const newValue = values[index]
+    const newIsEven = newValue % 2 === 0
     frames.push({ phase: 'query', activeLine: L('answer.push(evenSum)'), pythonLine: PY('answer.append(even_sum)'), index, values: [...values], old, next: old + value, removed, added, evenSum, answer: [...answer],
+      compare: { left: { label: 'New remainder', value: newValue % 2 }, right: { label: 'Even remainder', value: 0 }, op: newIsEven ? '=' : '≠', verdict: newIsEven ? 'The new value is even, so it joins the total.' : 'The new value is odd, so it adds nothing.' },
+      why: `Query ${answer.length} changes index ${index} from ${old} to ${newValue}. ${old % 2 === 0 ? `${old} was even, so it leaves the total.` : `${old} was odd, so nothing leaves the total.`} ${newIsEven ? `${newValue} is even, so it joins the total.` : `${newValue} is odd, so nothing joins the total.`}`,
       message: `Add ${value} to index ${index}: ${old} becomes ${old + value}. Remove ${removed} and add ${added} from the even total, which is now ${evenSum}.` })
   }
-  frames.push({ phase: 'query', activeLine: L('return answer'), pythonLine: PY('return answer'), index: null, values: [...values], evenSum, answer: [...answer], message: `All ${queries.length} queries are answered.` })
+  frames.push({ phase: 'query', activeLine: L('return answer'), pythonLine: PY('return answer'), index: null, values: [...values], evenSum, answer: [...answer], compare: null,
+    why: `The loop stops here because all ${queries.length} queries have been applied, so the answer list is complete.`, message: `All ${queries.length} queries are answered.` })
   return { input: { nums, queries }, result: answer, frames }
 }
