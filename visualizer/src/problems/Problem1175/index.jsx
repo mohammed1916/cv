@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
@@ -12,6 +12,7 @@ const definition = {
   url: 'https://leetcode.com/problems/prime-arrangements/',
   complexity: 'Trial division tests each number up to its square root, about O(n√n) in total. The two factorials take O(n) multiplications.',
   question: "Count the ways to arrange prime-numbered and other positions so that prime positions are filled by primes.",
+  intuition: "We count the primes, then multiply the two factorial group counts, and we stop once the product is reduced modulo 1,000,000,007.",
   approaches: [
     { name: "Count primes then factorials", intuition: "Count the primes up to n, then multiply the factorials of the prime and non-prime counts modulo a prime.", time: "O(n sqrt n)", space: "O(1)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function PrimeArrangements() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { n, x, primeCount, primeSlots, otherSlots, answer, marks } = step.snapshot
     const known = new Map(marks.map(mark => [mark.x, mark.prime]))
     const values = Array.from({ length: n }, (_, i) => i + 1)
