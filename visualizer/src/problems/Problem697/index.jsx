@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -12,6 +12,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Array (JSON array of integers from 0 to 49,999)',
   url: 'https://leetcode.com/problems/degree-of-an-array/',
   complexity: 'O(n) time and O(d) space for the d distinct values.',
+  intuition: "We do this step and repeat it until every index is recorded, then we read off the shortest span among the most frequent values.",
   question: "Find the shortest contiguous slice that has the same degree as the whole array.",
   approaches: [
     { name: "First and last index map", intuition: "Record the first and last position of each value and count frequencies to pick the shortest slice.", time: "O(n)", space: "O(n)" },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function DegreeOfArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Array" length={run.input.length} active={step.index ?? -1} valueAt={i => run.input[i]}
       roleAt={i => (step.index !== null && i === step.index ? 'now' : '')} />
     <RecordStateTable label="Count, first and last index" columns={['value', 'count', 'first', 'last']}

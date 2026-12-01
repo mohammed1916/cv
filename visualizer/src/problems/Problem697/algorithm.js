@@ -8,18 +8,18 @@ export function parseInput(text) {
 // occurrence is the answer: the subarray that holds all copies of one value.
 export function buildTrace(nums) {
   const info = new Map()
-  const frames = [{ phase: 'start', index: null, info: [], degree: null, best: null, activeLine: L('const info = new Map()'), pythonLine: P('info = {}'), message: 'Record the count, first index and last index of every value.' }]
+  const frames = [{ phase: 'start', index: null, info: [], degree: null, best: null, activeLine: L('const info = new Map()'), pythonLine: P('info = {}'), why: 'Before reading any value the table is empty. Each new index will update one row: its count rises and its last index moves forward.', message: 'Record the count, first index and last index of every value.' }]
   nums.forEach((v, i) => {
     const entry = info.get(v)
     if (entry) { entry.count++; entry.last = i } else info.set(v, { value: v, count: 1, first: i, last: i })
-    frames.push({ phase: 'record', index: i, info: [...info.values()].map(e => ({ ...e })), degree: null, best: null, activeLine: L('info.set(v'), pythonLine: P('info[v]'), message: `Index ${i} holds ${v}: its count is now ${info.get(v).count}.` })
+    frames.push({ phase: 'record', index: i, info: [...info.values()].map(e => ({ ...e })), degree: null, best: null, activeLine: L('info.set(v'), pythonLine: P('info[v]'), why: info.get(v).count === 1 ? `Value ${v} is new, so its first and last index are both ${i}.` : `Value ${v} was seen before, so its count rises to ${info.get(v).count} and its last index moves to ${i}.`, message: `Index ${i} holds ${v}: its count is now ${info.get(v).count}.` })
   })
   const degree = Math.max(...[...info.values()].map(e => e.count))
   let best = Infinity
   for (const e of info.values()) {
     if (e.count === degree) best = Math.min(best, e.last - e.first + 1)
   }
-  frames.push({ phase: 'done', index: null, info: [...info.values()].map(e => ({ ...e })), degree, best, result: best, activeLine: L('return best'), pythonLine: P('return best'), message: `Degree ${degree}; shortest span ${best}.` })
+  frames.push({ phase: 'done', index: null, info: [...info.values()].map(e => ({ ...e })), degree, best, result: best, activeLine: L('return best'), pythonLine: P('return best'), why: `The loop stops here because every index has been recorded. The highest count is the degree ${degree}, and the shortest span among values with that count is ${best}.`, message: `Degree ${degree}; shortest span ${best}.` })
   return { input: nums, result: best, frames }
 }
 
