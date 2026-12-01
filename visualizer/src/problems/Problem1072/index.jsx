@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/flip-columns-for-maximum-number-of-equal-rows/',
   complexity: 'O(m^2 * n) time for an m by n matrix. The visualization caps the matrix at 6 by 6.',
   question: "Flip some columns of a binary matrix to make as many rows equal as possible, and return that count.",
+  intuition: "We do this step and repeat it until every row has been tried as the pattern. Count the rows equal to it or to its complement, and keep the largest count.",
   approaches: [
     { name: "Group rows by pattern", intuition: "Rows that are equal or complementary can be made identical by one column choice; count the largest group.", time: "O(m^2 * n)", space: "O(m * n)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function FlipColumnsEqualRows() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const cells = step.matched.flatMap(r => run.input[r].map((_, col) => ({ row: r, col })))
     return <>
       <MatrixGrid matrix={run.input} label="Matrix" highlightedCells={cells} />
