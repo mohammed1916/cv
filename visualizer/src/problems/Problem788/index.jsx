@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Integer n (JSON)',
   url: 'https://leetcode.com/problems/rotated-digits/',
   complexity: 'O(n log n) time, O(n) for the visualization status array.',
+  intuition: 'We do this step and repeat it for each number from 1 to n, checking its digits, until every number has been checked.',
   question: "Count integers from 1 to n that are good: every digit rotates to a valid digit and the rotated number differs from the original.",
   approaches: [
     { name: "Digit status check", intuition: "Classify each digit as rotates-to-itself, rotates-to-another, or invalid, and test every number.", time: "O(n log n)", space: "O(n) status table" },
@@ -25,7 +26,7 @@ const definition = {
   ],
 }
 export default function RotatedDigits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Numbers 1..n (status after check)" length={run.input} indexOffset={1} active={step.x ? step.x - 1 : -1} valueAt={i => i + 1} roleAt={i => i + 1 <= step.x ? run.status[i] : ''} />
     <IndexedSequence label="Digits of current number" length={Math.max(step.digits.length, 1)} valueAt={i => step.digits[i] ?? ' '} roleAt={i => '347'.includes(step.digits[i]) ? 'invalid' : '2569'.includes(step.digits[i] ?? 'x') ? 'changes' : ''} />
     <output aria-label="Good count">Good numbers so far: {step.count}</output>
