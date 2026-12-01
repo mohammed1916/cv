@@ -15,7 +15,8 @@ export function buildTrace(points) {
   const present = new Set(points.map(key))
   let best = Infinity
   let bestCorner = null
-  const frames = [{ phase: 'start', activeLine: L('set best to none'), pythonLine: 5, corner: null, arms: null, area: null, best: null, message: 'A rectangle has a right angle at each corner. Try each point as the corner, with two perpendicular arms.' }]
+  const frames = [{ phase: 'start', activeLine: L('set best to none'), pythonLine: 5, corner: null, arms: null, area: null, best: null, message: 'A rectangle has a right angle at each corner. Try each point as the corner, with two perpendicular arms.',
+    why: `We try each of the ${points.length} points as a corner and repeat for every pair of arms. Nothing is found yet, so the best area is none.` }]
   for (const p1 of points) {
     for (const p0 of points) {
       for (const p2 of points) {
@@ -25,16 +26,20 @@ export function buildTrace(points) {
         const fourth = [p0[0] + p2[0] - p1[0], p0[1] + p2[1] - p1[1]]
         if (!present.has(key(fourth))) continue
         const area = Math.sqrt((a[0] ** 2 + a[1] ** 2) * (b[0] ** 2 + b[1] ** 2))
+        const bestBefore = best
         if (area < best) {
           best = area
           bestCorner = p1
         }
-        frames.push({ phase: 'rectangle', activeLine: L('set area to'), pythonLine: 19, corner: p1, arms: [p0, p2], area, best, message: `Corner ${key(p1)} with arms to ${key(p0)} and ${key(p2)} closes at ${key(fourth)}: area ${area.toFixed(3)}.` })
+        frames.push({ phase: 'rectangle', activeLine: L('set area to'), pythonLine: 19, corner: p1, arms: [p0, p2], area, best, message: `Corner ${key(p1)} with arms to ${key(p0)} and ${key(p2)} closes at ${key(fourth)}: area ${area.toFixed(3)}.`,
+          why: `The arms from ${key(p1)} are perpendicular, and the fourth corner ${key(fourth)} is one of the points, so these three points and the fourth make a rectangle with area ${area.toFixed(3)}.`,
+          compare: { left: { label: 'Area found', value: area.toFixed(3) }, right: { label: 'Best before', value: bestBefore === Infinity ? 'none' : bestBefore.toFixed(3) }, op: area < bestBefore ? '<' : '>=', verdict: area < bestBefore ? 'Smaller, so it becomes the best.' : 'Not smaller, so the best stays.' } })
       }
     }
   }
   const result = best === Infinity ? 0 : best
-  frames.push({ phase: 'done', activeLine: L('return best, or 0'), pythonLine: 20, corner: bestCorner, arms: null, area: null, best: result, message: result ? `Smallest rectangle area: ${result.toFixed(5)}.` : 'No rectangle exists.' })
+  frames.push({ phase: 'done', activeLine: L('return best, or 0'), pythonLine: 20, corner: bestCorner, arms: null, area: null, best: result, message: result ? `Smallest rectangle area: ${result.toFixed(5)}.` : 'No rectangle exists.',
+    why: `The loop stops here because every corner and every pair of arms has been checked. ${result ? `The smallest rectangle has area ${result.toFixed(5)}.` : 'No rectangle was found, so the answer is 0.'}` })
   return { input: points, result, frames }
 }
 

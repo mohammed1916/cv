@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -14,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/minimum-area-rectangle-ii/',
   complexity: 'O(n^3) time with a set lookup. The visualization caps input at 12 points.',
   question: "Find the minimum area of any rectangle, at any rotation, whose corners are among the given points.",
+  intuition: "We try each point as a corner with two perpendicular arms, and repeat over every pair until the fourth corner is present; the smallest such rectangle is the answer.",
   approaches: [
     { name: "Shared midpoint and diagonal length", intuition: "Two diagonals of a rectangle share a midpoint and have equal length; group point pairs by these and check the perpendicular corners.", time: "O(n^2)", space: "O(n^2)" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function MinimumAreaRectangleII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Points" length={run.input.length} valueAt={i => run.input[i].join(', ')} />
     <CoordinatePlane title="Corner (active), arms (kept) and closing corner (excluded)" points={[
       ...run.input.map(([x, y]) => ({ x, y, role: '' })),
