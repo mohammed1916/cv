@@ -66,6 +66,7 @@ export function buildTrace(input) {
 
   frames.push({
     phase: 'start', activeLine: L('const diff'), pythonLine: P('diff = [0]'),
+    why: `Each flight needs a slot that will hold its change, so ${n + 2} zero slots are made: one per flight plus two spare slots at the edges. The spare slot after flight ${n} lets a booking that ends on the last flight still have a removal slot.`,
     message: `There are ${n} flights. Make ${n + 2} difference slots, one for each flight plus two spare slots at the edges.`,
     snapshot: snap(0, []),
   })
@@ -75,6 +76,7 @@ export function buildTrace(input) {
     diff[last + 1] -= seats
     frames.push({
       phase: 'inspect', activeLine: L('diff[first] += seats'), pythonLine: P('diff[first] += seats'),
+      why: `Booking ${index + 1} is handled once, and the loop moves on after it. Only its two ends change: slot ${first} gains ${seats} seats, and slot ${last + 1} loses them, so the running total will carry the seats across flights ${first} to ${last}.`,
       message: `Booking ${index + 1} covers flights ${first} to ${last} with ${seats} seats. Add the seats at slot ${first} and subtract them at slot ${last + 1}.`,
       snapshot: snap(0, [first, last + 1]),
     })
@@ -86,6 +88,7 @@ export function buildTrace(input) {
     totals.push(total)
     frames.push({
       phase: 'update', activeLine: L('total += diff[flight]'), pythonLine: P('total += diff[flight]'),
+      why: `The loop is at flight ${flight} of ${n}, and it repeats until flight ${n}. The total before this flight was ${total - diff[flight]}; adding slot ${flight} (${diff[flight]}) gives ${total}.`,
       message: `Flight ${flight}: the running total picks up slot ${flight}, giving ${total} reserved seats.`,
       snapshot: snap(flight, [flight]),
     })
@@ -93,6 +96,7 @@ export function buildTrace(input) {
 
   frames.push({
     phase: 'done', activeLine: L('return totals'), pythonLine: P('return totals'),
+    why: `The loop stops here because flight ${n} was the last flight, so no more totals are added. Every flight already has its total, and those are returned.`,
     message: `Return the totals for flights 1 to ${n}: ${totals.join(', ')}.`,
     snapshot: snap(n, []),
   })

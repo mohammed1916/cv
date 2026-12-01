@@ -1,9 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples, complexity, inputLabel } from './algorithm'
 
 const definition = {
+  intuition: "We record each booking at its two ends and repeat the running total across the flights until the last one.",
   question: "Given range bookings that add seats to flights, return the total seats booked on each flight.",
   approaches: [
     { name: "Difference array with prefix sum", intuition: "Add seats at each range start and subtract them after the end, then accumulate.", time: "O(bookings + n)", space: "O(n)" },
@@ -13,7 +14,7 @@ const definition = {
 }
 
 export default function CorporateFlightBookingsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Difference slots" length={run.input.n + 2}
       valueAt={index => step.snapshot.diff[index]}
       roleAt={index => step.snapshot.focus.includes(index) ? 'changed' : ''}
