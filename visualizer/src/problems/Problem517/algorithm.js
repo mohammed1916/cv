@@ -43,17 +43,17 @@ export function buildTrace(machines) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: `Read ${n} machine${n === 1 ? '' : 's'} holding ${total} dress${total === 1 ? '' : 'es'} in total.` })
+  push({ phase: 'init', activeLine: 2, why: `The ${n} machines hold ${total} dress(es) together. Only that total and the machine count decide whether a balance is possible.`, message: `Read ${n} machine${n === 1 ? '' : 's'} holding ${total} dress${total === 1 ? '' : 'es'} in total.` })
 
   if (total % n !== 0) {
-    push({ phase: 'check', activeLine: 3, message: `${total} is not divisible by ${n}, so the machines cannot all end with the same count.` })
-    push({ phase: 'done', activeLine: 3, message: 'Done. The answer is -1, because the return happens on the divisibility check.' })
+    push({ phase: 'check', activeLine: 3, why: `${total} is not divisible by ${n}, so no common count exists. The function returns -1 here and the loop never starts.`, message: `${total} is not divisible by ${n}, so the machines cannot all end with the same count.` })
+    push({ phase: 'done', activeLine: 3, why: 'The stop happens at the divisibility check: the answer -1 is returned before any machine is processed.', message: 'Done. The answer is -1, because the return happens on the divisibility check.' })
     return { input: machines, result: -1, frames }
   }
 
-  push({ phase: 'check', activeLine: 3, message: `${total} divides evenly by ${n}, so every machine can end with the same count.` })
+  push({ phase: 'check', activeLine: 3, why: `${total} divides evenly by ${n}, so every machine can end with the same count of ${total / n}.`, message: `${total} divides evenly by ${n}, so every machine can end with the same count.` })
   const avg = total / n
-  push({ phase: 'setup', activeLine: 4, avg, message: `Target per machine avg = ${total} / ${n} = ${avg}. Start ops = 0 and prefix = 0.` })
+  push({ phase: 'setup', activeLine: 4, avg, why: `Each machine must end with the average ${avg}. The running prefix and the answer start at 0 before the loop scans the machines.`, message:`Target per machine avg = ${total} / ${n} = ${avg}. Start ops = 0 and prefix = 0.` })
 
   let ops = 0
   let prefix = 0
@@ -61,18 +61,24 @@ export function buildTrace(machines) {
   machines.forEach((value, i) => {
     const diff = value - avg
     push({ phase: 'machine', activeLine: 6, avg, i, diff, prefix, ops, balance: [...balance],
+      why: `Machine ${i} holds ${value}, so it is ${diff} above (positive) or below (negative) the average ${avg}.`,
       message: `Machine ${i} holds ${value}: diff = ${value} - ${avg} = ${diff}.` })
     prefix += diff
     balance.push(prefix)
     push({ phase: 'machine', activeLine: 7, avg, i, diff, prefix, ops, balance: [...balance],
+      why: `Add the difference to the running balance: ${prefix} dresses must cross the boundary after machine ${i} in total.`,
       message: `prefix = ${prefix}: net dresses that must cross the boundary after machine ${i}.` })
+    const previousOps = ops
     ops = Math.max(ops, Math.abs(prefix), diff)
     push({ phase: 'machine', activeLine: 8, avg, i, diff, prefix, ops, balance: [...balance],
+      compare: { left: { label: '|prefix|', value: Math.abs(prefix) }, right: { label: 'diff', value: diff }, op: 'max', verdict: `The larger of these, with the earlier best ${previousOps}, becomes ops = ${ops}.` },
+      why: `Keep the largest requirement seen so far. Here the boundary flow |${prefix}| and this machine's surplus ${diff} are compared with ${previousOps}; the largest is ${ops}.`,
       message: `ops = max(ops, |${prefix}|, ${diff}) = ${ops}.` })
   })
 
   push({ phase: 'done', activeLine: 9, avg, i: n, diff: null, prefix, ops, balance: [...balance],
-    message: `Done. Minimum operations: ${ops}.` })
+    why: `The loop stops here because every machine has been scanned. The largest required flow ${ops} is the minimum number of operations.`,
+    message:`Done. Minimum operations: ${ops}.` })
   return { input: machines, result: ops, frames }
 }
 
