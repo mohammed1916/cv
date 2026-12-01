@@ -46,7 +46,7 @@ def reformat_department(department):
 const pyLines = python.split('\n')
 const L = text => lineOf(sqlLines, text)
 const P = text => lineOf(pyLines, text)
-const frameAt = (phase, sqlText, pyText, message, columns, rows) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, columns, rows: snap(rows) })
+const frameAt = (phase, sqlText, pyText, message, columns, rows, why) => ({ phase, activeLine: L(sqlText), pythonLine: P(pyText), message, why, columns, rows: snap(rows) })
 
 export const phases = [
   { id: 'load', label: 'Load', description: 'Read the department rows.' },
@@ -82,7 +82,8 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const department = input.department
-  const frames = [frameAt('load', 'FROM Department', 'def reformat_department', `Load ${department.length} monthly rows.`, COLS, department)]
+  const frames = [frameAt('load', 'FROM Department', 'def reformat_department', `Load ${department.length} monthly rows.`, COLS, department,
+    `The table is still long: one row per department and month. The query has to turn those rows into one row per department.`)]
   const ids = [...new Set(department.map(row => row.id))].sort((a, b) => a - b)
   const wide = ids.map(id => {
     const row = { id }
@@ -92,9 +93,12 @@ export function buildTrace(input) {
     }
     return row
   })
-  frames.push(frameAt('pivot', 'MAX(CASE WHEN month', 'wide = department.pivot', `Build ${wide.length} rows; missing months are NULL.`, ['id', ...MONTH_COLS], wide))
+  frames.push(frameAt('pivot', 'MAX(CASE WHEN month', 'wide = department.pivot', `Build ${wide.length} rows; missing months are NULL.`, ['id', ...MONTH_COLS], wide,
+    `Each MAX(CASE WHEN month = ...) keeps the one revenue value that matches its month. A department with no row for that month gets NULL in that column.`))
   const result = [...wide].sort((a, b) => a.id - b.id)
-  frames.push(frameAt('order', 'ORDER BY id', 'sort_values("id")', 'Sort by department id.', ['id', ...MONTH_COLS], result))
-  frames.push(frameAt('done', 'SELECT id,', 'return wide', 'Output one row per department.', ['id', ...MONTH_COLS], result))
+  frames.push(frameAt('order', 'ORDER BY id', 'sort_values("id")', 'Sort by department id.', ['id', ...MONTH_COLS], result,
+    `ORDER BY id fixes the output order. The ids are already unique after GROUP BY id, so sorting only arranges the rows.`))
+  frames.push(frameAt('done', 'SELECT id,', 'return wide', 'Output one row per department.', ['id', ...MONTH_COLS], result,
+    `The query has no more steps: every department has one row with twelve month columns, so the result is returned.`))
   return { input, result, frames }
 }

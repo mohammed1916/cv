@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import TableView from './TableView'
 import { buildTrace, parseInput, code, sql, python, phases, inputLabel, complexity, examples } from './algorithm'
 import { meta } from './meta'
@@ -13,6 +13,7 @@ const definition = {
   python,
   inputLabel,
   complexity,
+  intuition: "We reshape each department into one revenue column per month and repeat for each department until every row is output.",
   question: "Reshape a department table so that each department has one revenue column for every month.",
   approaches: [
     { name: "Conditional aggregation", intuition: "For each department, sum the revenue in a month-specific column with a CASE expression.", time: "O(n)", space: "O(d)" },
@@ -21,7 +22,7 @@ const definition = {
 }
 
 export default function KnowledgeDerivedTableProblem() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <TableView run={run} step={step} />}
     renderReasoning={() => <>
       <p>{meta.description}</p>
