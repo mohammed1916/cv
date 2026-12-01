@@ -1,10 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Object with an integer n (JSON)',
+  intuition: 'We do this step and repeat it for each digit until every digit has been raised to the digit count and added, then the total is compared with n.',
   url: 'https://leetcode.com/problems/armstrong-number/',
   complexity: 'O(d) time for d digits and O(d) extra space for the digits. The visualization accepts n up to 100000000.',
   question: "Decide whether a number equals the sum of its digits raised to the number of digits.",
@@ -23,7 +24,7 @@ const definition = {
 }
 
 export default function ArmstrongNumber() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { digits, k, total, n, current } = step.snapshot
     const pointers = current === null || current === undefined ? {} : { digit: current }
     return <>

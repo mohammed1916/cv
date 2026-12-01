@@ -47,10 +47,14 @@ export function buildTrace(input) {
   const k = digits.length
   const frames = [{
     phase: 'start', activeLine: 1, pythonLine: P('def is_armstrong'),
+    why: `We do this step and repeat it for each digit until every digit has been raised to the digit count and added, then we compare the total with ${n}.`,
+    compare: null,
     message: `Check whether ${n} equals the sum of its digits raised to the digit count.`,
     snapshot: { n, digits, k, total: 0, current: null },
   }, {
     phase: 'split', activeLine: 3, pythonLine: P('k = len(digits)'),
+    why: `${n} has ${k} digit${k === 1 ? '' : 's'}. The power is the digit count, so every digit will be raised to ${k}.`,
+    compare: null,
     message: `${n} has ${k} digit${k === 1 ? '' : 's'}, so each digit is raised to the power ${k}.`,
     snapshot: { n, digits, k, total: 0, current: null },
   }]
@@ -60,6 +64,8 @@ export function buildTrace(input) {
     total += term
     frames.push({
       phase: 'power', activeLine: 6, pythonLine: P('total += int(d)'),
+      why: `Digit ${d} is number ${index + 1} of ${k}. Raising it to the power ${k} gives ${term}, which is added to the running total. ${index === k - 1 ? 'That was the last digit.' : 'The loop moves on to the next digit.'}`,
+      compare: null,
       message: `Digit ${d} contributes ${d}^${k} = ${term}. The total is now ${total}.`,
       snapshot: { n, digits, k, total, current: index },
     })
@@ -67,6 +73,8 @@ export function buildTrace(input) {
   const isArmstrong = total === n
   frames.push({
     phase: 'done', activeLine: 8, pythonLine: P('return total == n'),
+    why: `The loop stops here because every digit has been added. The total ${total} is compared with ${n}, and they ${isArmstrong ? 'match' : 'differ'}.`,
+    compare: { left: { label: 'Total', value: total }, right: { label: 'n', value: n }, op: isArmstrong ? '==' : '!=', verdict: isArmstrong ? 'Equal, so n is an Armstrong number.' : 'Not equal, so n is not an Armstrong number.' },
     message: isArmstrong ? `The total ${total} equals ${n}, so it is an Armstrong number.` : `The total ${total} differs from ${n}, so it is not an Armstrong number.`,
     snapshot: { n, digits, k, total, current: null },
   })
