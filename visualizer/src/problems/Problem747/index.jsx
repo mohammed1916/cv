@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -15,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/largest-number-at-least-twice-of-others/',
   complexity: 'O(n) time and O(1) extra space.',
   question: "Return the index of the largest number if it is at least twice every other number.",
+  intuition: "Track the largest and second largest in one pass; if the largest is at least twice the second, it is at least twice every other value.",
   approaches: [
     { name: "Track the top two", intuition: "Find the largest and second largest values in one pass and compare them.", time: "O(n)", space: "O(1)" },
   ],
@@ -30,7 +31,7 @@ const definition = {
 }
 
 export default function LargestAtLeastTwice() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums (largest and second largest marked)" length={run.input.length} active={step.i}
       valueAt={i => run.input[i]}
       roleAt={i => (i === step.best ? 'largest' : step.second !== null && run.input[i] === step.second && i <= step.i ? 'second' : '')} />
