@@ -46,12 +46,14 @@ export function buildTrace(words) {
     round, prefix: [...prefix], values: [...values], groups: [], raised: [], ...fields,
   })
 
-  push({ phase: 'init', activeLine: 2, message: 'Start: every word has a prefix length of 1.' })
+  push({ phase: 'init', activeLine: 2, message: 'Start: every word has a prefix length of 1.',
+    why: 'We do this step and repeat it, lengthening clashing prefixes, until no two words share an abbreviation. Every word starts with a one-letter prefix.' })
 
   for (;;) {
     round += 1
     values = words.map((word, index) => abbreviate(word, prefix[index]))
-    push({ phase: 'abbreviate', activeLine: 4, message: `Round ${round}: abbreviate each word with its current prefix length.` })
+    push({ phase: 'abbreviate', activeLine: 4, message: `Round ${round}: abbreviate each word with its current prefix length.`,
+      why: `Round ${round}: ${words.map((word, index) => `${word} uses prefix ${prefix[index]}`).join(', ')}. A word stays whole when its abbreviation would not be shorter.` })
 
     const byValue = new Map()
     values.forEach((value, index) => {
@@ -59,20 +61,28 @@ export function buildTrace(words) {
       byValue.get(value).push(index)
     })
     const clashing = [...byValue.values()].filter(group => group.length > 1)
+    const compare = clashing.length
+      ? { left: { label: words[clashing[0][0]], value: values[clashing[0][0]] }, right: { label: words[clashing[0][1]], value: values[clashing[0][1]] }, op: '=', verdict: 'Same abbreviation, so these words clash.' }
+      : undefined
     push({
-      phase: 'group', activeLine: 5, groups: clashing,
+      phase: 'group', activeLine: 5, groups: clashing, compare,
       message: clashing.length
         ? `Clash: ${clashing.map(group => group.map(index => words[index]).join(' and ')).join('; ')} share an abbreviation.`
         : 'No two words share an abbreviation.',
+      why: clashing.length
+        ? 'Words with the same abbreviation cannot be told apart, so every word in a clash needs a longer prefix in the next round.'
+        : 'The loop stops here because no two words share an abbreviation. Every abbreviation is unique, so the search ends.',
     })
     if (clashing.length === 0) break
 
     const raised = clashing.flat().sort((a, b) => a - b)
     raised.forEach(index => { prefix[index] += 1 })
-    push({ phase: 'extend', activeLine: 7, groups: clashing, raised, message: `Lengthen the prefix of ${raised.map(index => words[index]).join(', ')} by one letter.` })
+    push({ phase: 'extend', activeLine: 7, groups: clashing, raised, message: `Lengthen the prefix of ${raised.map(index => words[index]).join(', ')} by one letter.`,
+      why: `Only the words in a clash, ${raised.map(index => words[index]).join(', ')}, get one more prefix letter. Words outside a clash keep their current prefix.` })
   }
 
-  push({ phase: 'done', activeLine: 9, message: 'Done. Every abbreviation is unique.' })
+  push({ phase: 'done', activeLine: 9, message: 'Done. Every abbreviation is unique.',
+    why: 'The loop stops here: no clashes remain, so every abbreviation is unique and they are returned in the original order.' })
   return { input: words, result: [...values], frames }
 }
 
