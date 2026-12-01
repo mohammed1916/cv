@@ -58,10 +58,12 @@ export function buildTrace({ nums, k }) {
     prefixes.push(remainder)
     frames.push({
       phase: 'scan', activeLine: L('answer += count[remainder]'), pythonLine: PY('answer += count[remainder]'),
-      index, value: x, remainder, added, answer, count: [...count], prefixes: [...prefixes],
+      index, value: x, remainder, added, answer, count: [...count], prefixes: [...prefixes], compare: null,
+      why: `We repeat this step for each value. Adding ${x} moves the running remainder to ${remainder} (negative values are wrapped into 0 to ${k - 1}). ${added} earlier prefix${added === 1 ? ' has' : 'es have'} that remainder, so ${added} subarray${added === 1 ? ' ends' : 's end'} here, and this prefix is counted for later steps.`,
       message: `Prefix after ${index + 1} value${index ? 's' : ''} has remainder ${remainder}. ${added} earlier prefix${added === 1 ? '' : 'es'} share it, so ${added} new subarray${added === 1 ? '' : 's'} end here.`,
     })
   }
-  frames.push({ phase: 'done', activeLine: L('return answer'), pythonLine: PY('return answer'), index: null, value: null, remainder: null, added: 0, answer, count: [...count], prefixes: [...prefixes], message: `${answer} subarrays have a sum divisible by ${k}.` })
+  frames.push({ phase: 'done', activeLine: L('return answer'), pythonLine: PY('return answer'), index: null, value: null, remainder: null, added: 0, answer, count: [...count], prefixes: [...prefixes], compare: null,
+    why: `The loop stops here because every value has been read. The answer is the sum of the new subarrays counted at each step, which is ${answer}.`, message: `${answer} subarrays have a sum divisible by ${k}.` })
   return { input: { nums, k }, result: answer, frames }
 }

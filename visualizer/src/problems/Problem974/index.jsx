@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -10,6 +10,7 @@ const definition = {
   url: 'https://leetcode.com/problems/subarray-sums-divisible-by-k/',
   complexity: 'O(n) time: one pass over the values, with one bucket per remainder. O(k) space.',
   question: "Count the non-empty subarrays whose sum is divisible by k.",
+  intuition: "We track the remainder of the running sum after each value, and repeat, adding how many earlier prefixes had the same remainder, until every value is read.",
   approaches: [
     { name: "Prefix remainder counts", intuition: "Two prefix sums give a divisible subarray when they have the same remainder mod k, so count the remainders seen so far.", time: "O(n)", space: "O(k)" },
   ],
@@ -26,7 +27,7 @@ const definition = {
 }
 
 export default function Problem974() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const k = run.input.k
     const last = step.index ?? -1
     return <>
