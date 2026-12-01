@@ -27,34 +27,44 @@ export function buildTrace(input) {
   let oddPermit = false
   let evenPermit = false
 
-  const snapshot = (phase, activeLine, message, current, pythonLine) => {
-    frames.push({ phase, activeLine, message, current, zeroPermit, oddPermit, evenPermit, printedCount: tokens.length, result: null, pythonLine })
+  const snapshot = (phase, activeLine, message, current, pythonLine, why, compare = null) => {
+    frames.push({ phase, activeLine, message, why, compare, current, zeroPermit, oddPermit, evenPermit, printedCount: tokens.length, result: null, pythonLine })
   }
 
-  snapshot("start", START_LINE, "Start the zero, odd and even threads.", null, P('t.start()'))
+  snapshot("start", START_LINE, "Start the zero, odd and even threads.", null, P('t.start()'),
+    `We repeat this step until all numbers from 1 to ${n} are printed. Zero goes first, so every number is preceded by a 0, and the odd and even threads wait for the zero thread to release them.`)
   for (let i = 1; i <= n; i++) {
     zeroPermit = false
-    snapshot("zero", 3, `Round ${i}: zero acquires its permit.`, "zero", P('zero_sem.acquire()'))
+    snapshot("zero", 3, `Round ${i}: zero acquires its permit.`, "zero", P('zero_sem.acquire()'),
+      `Round ${i} of ${n}: zero takes its permit, so zeroPermit is now taken. No other thread may print until zero has printed its 0 and released a number thread.`)
     tokens.push("0")
-    snapshot("zero", 4, 'Zero prints "0".', "zero", P('out.append("0")'))
+    snapshot("zero", 4, 'Zero prints "0".', "zero", P('out.append("0")'),
+      `Zero prints a 0 before number ${i}. The next step depends on whether ${i} is odd or even.`,
+      { left: { label: "i % 2", value: i % 2 }, right: { label: "Odd test", value: 1 }, op: i % 2 === 1 ? "==" : "!=", verdict: i % 2 === 1 ? "Odd, so the odd thread gets the release." : "Even, so the even thread gets the release." })
     const isOdd = i % 2 === 1
     if (isOdd) {
       oddPermit = true
-      snapshot("odd", 7, `Odd acquires its permit for ${i}.`, "odd", P('odd_sem.acquire()'))
+      snapshot("odd", 7, `Odd acquires its permit for ${i}.`, "odd", P('odd_sem.acquire()'),
+        `Odd was released for ${i}, which is odd, so oddPermit is available and the odd thread may print ${i}.`)
       oddPermit = false
       tokens.push(String(i))
-      snapshot("odd", 8, `Odd prints ${i} and releases zero.`, "odd", P('out.append(str(k))'))
+      snapshot("odd", 8, `Odd prints ${i} and releases zero.`, "odd", P('out.append(str(k))'),
+        `Odd prints ${i} and releases zero. That gives zeroPermit back, so the next round can print the next 0.`)
     } else {
       evenPermit = true
-      snapshot("even", 11, `Even acquires its permit for ${i}.`, "even", P('even_sem.acquire()'))
+      snapshot("even", 11, `Even acquires its permit for ${i}.`, "even", P('even_sem.acquire()'),
+        `Even was released for ${i}, which is even, so evenPermit is available and the even thread may print ${i}.`)
       evenPermit = false
       tokens.push(String(i))
-      snapshot("even", 12, `Even prints ${i} and releases zero.`, "even", P('even_sem.acquire()') + 1)
+      snapshot("even", 12, `Even prints ${i} and releases zero.`, "even", P('even_sem.acquire()') + 1,
+        `Even prints ${i} and releases zero. That gives zeroPermit back, so the next round can print the next 0.`)
     }
     zeroPermit = true
   }
   const result = tokens.join("")
-  snapshot("done", RETURN_LINE, `Return "${result}".`, null, P('return "".join(out)'))
+  snapshot("done", RETURN_LINE, `Return "${result}".`, null, P('return "".join(out)'),
+    `The loop stops here because all ${n} numbers have been handled, so zero has no more turns. The joined output is "${result}".`,
+    { left: { label: "Rounds done", value: n }, right: { label: "Total numbers", value: n }, op: "==", verdict: "Every number is printed, so the loop exits." })
   frames[frames.length - 1].result = result
   return { input, result, frames, tokens }
 }
