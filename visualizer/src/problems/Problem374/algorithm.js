@@ -42,6 +42,8 @@ export function buildTrace({ n, pick }) {
     phase,
     activeLine,
     message,
+    why: '',
+    compare: null,
     n,
     left,
     right,
@@ -52,32 +54,56 @@ export function buildTrace({ n, pick }) {
     ...extra,
   })
 
-  snap('init', 2, `Range [1, ${n}] for the picked number.`)
+  snap('init', 2, `Range [1, ${n}] for the picked number.`, {
+    why: `We do this step and repeat it, halving the range, until the guess matches the pick or the range is empty. The pick is somewhere in [1, ${n}], so that is the range we start with.`,
+  })
 
   let result = -1
   while (left <= right) {
-    snap('check', 3, `left (${left}) <= right (${right}), so the range is not empty.`)
+    snap('check', 3, `left (${left}) <= right (${right}), so the range is not empty.`, {
+      why: `The range [${left}, ${right}] still holds ${right - left + 1} candidate${right - left + 1 === 1 ? '' : 's'}, so the loop continues.`,
+      compare: { left: { label: 'left', value: left }, right: { label: 'right', value: right }, op: '<=', verdict: 'The range is not empty, so search again.' },
+    })
     mid = left + Math.floor((right - left) / 2)
-    snap('calc', 4, `mid = ${left} + floor((${right} - ${left}) / 2) = ${mid}.`)
+    snap('calc', 4, `mid = ${left} + floor((${right} - ${left}) / 2) = ${mid}.`, {
+      why: `The middle guess is ${mid}. Computing it as left + (right - left) / 2 avoids overflow when left and right are large.`,
+    })
     response = pick > mid ? 1 : pick < mid ? -1 : 0
     calls += 1
-    snap('call', 5, `guess(${mid}) is called (call ${calls}).`)
+    snap('call', 5, `guess(${mid}) is called (call ${calls}).`, {
+      why: `Ask the oracle about ${mid}. Its answer says whether the pick is below, above or equal to ${mid}. This is call ${calls}.`,
+    })
 
     if (response === 0) {
       result = mid
-      snap('found', 6, `guess(${mid}) = 0, so ${mid} is the picked number.`, { found: true })
+      snap('found', 6, `guess(${mid}) = 0, so ${mid} is the picked number.`, {
+        found: true,
+        why: `The loop stops here because guess(${mid}) returned 0, so ${mid} is the picked number. No more guesses are needed.`,
+        compare: { left: { label: 'guess(mid)', value: response }, right: { label: 'Match', value: 0 }, op: '=', verdict: 'Exact match, so the search ends.' },
+      })
       break
     }
     if (response < 0) {
       right = mid - 1
-      snap('lower', 8, `guess(${mid}) = -1, so the pick is below ${mid}. right = ${right}.`)
+      snap('lower', 8, `guess(${mid}) = -1, so the pick is below ${mid}. right = ${right}.`, {
+        why: `guess(${mid}) returned -1, so the pick is below ${mid}. Setting right to ${right} discards ${mid} and everything above it.`,
+        compare: { left: { label: 'guess(mid)', value: response }, right: { label: 'Match', value: 0 }, op: '<', verdict: 'Too high: the pick is below the guess.' },
+      })
     } else {
       left = mid + 1
-      snap('higher', 9, `guess(${mid}) = 1, so the pick is above ${mid}. left = ${left}.`)
+      snap('higher', 9, `guess(${mid}) = 1, so the pick is above ${mid}. left = ${left}.`, {
+        why: `guess(${mid}) returned 1, so the pick is above ${mid}. Setting left to ${left} discards ${mid} and everything below it.`,
+        compare: { left: { label: 'guess(mid)', value: response }, right: { label: 'Match', value: 0 }, op: '>', verdict: 'Too low: the pick is above the guess.' },
+      })
     }
   }
 
-  snap('done', result === -1 ? 9 : 6, result === -1 ? 'Range is empty: no answer (not reachable for valid input).' : `Return ${result}.`, { found: result !== -1 })
+  snap('done', result === -1 ? 9 : 6, result === -1 ? 'Range is empty: no answer (not reachable for valid input).' : `Return ${result}.`, {
+    found: result !== -1,
+    why: result === -1
+      ? 'The loop stops here because left has passed right, so the range is empty. This cannot happen for a valid pick.'
+      : `The loop stops here because the pick was found in ${calls} guess call${calls === 1 ? '' : 's'}. Return ${result}.`,
+  })
   return { input: { n, pick }, result, frames }
 }
 
