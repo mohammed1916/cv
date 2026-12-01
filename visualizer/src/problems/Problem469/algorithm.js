@@ -42,6 +42,8 @@ export function buildTrace(points) {
   let expected = null
 
   frames.push(snapshot({ phase: 'start', activeLine: 2, vertex: null, cross: null, expected: null, result: null,
+    why: `We do this step and repeat it at every vertex until the whole boundary has been walked. Each vertex gives one turn, and all real turns must point the same way. Here there are ${n} vertices and no turn sign is set yet.`,
+    compare: null,
     message: `Read ${n} vertices in boundary order. The turn sign is not set yet.` }))
 
   for (let i = 0; i < n; i++) {
@@ -51,28 +53,41 @@ export function buildTrace(points) {
     const [x2, y2] = points[(i + 2) % n]
     const cross = (x1 - x0) * (y2 - y1) - (y1 - y0) * (x2 - x1)
     frames.push(snapshot({ phase: 'vertex', activeLine: 4, vertex: v, prev: i, next: (i + 2) % n, cross, expected,
-      result: null, message: `Turn at vertex ${v}: cross product ${cross}.` }))
+      result: null,
+      why: `At vertex ${v}, the two edges meeting there give a cross product of ${cross}. The sign of this value is the direction of the turn.`,
+      compare: { left: { label: 'Cross product', value: cross }, right: { label: 'Zero', value: 0 }, op: cross === 0 ? '=' : '≠', verdict: cross === 0 ? 'Zero means the edges are straight, so this is not a turn.' : 'Non-zero, so this vertex is a real turn.' },
+      message: `Turn at vertex ${v}: cross product ${cross}.` }))
     if (cross === 0) {
       frames.push(snapshot({ phase: 'skip', activeLine: 5, vertex: v, cross, expected, result: null,
+        why: `The cross product at vertex ${v} is 0, so the two edges are collinear. Skipping it keeps straight edges from breaking convexity.`,
+        compare: null,
         message: `Vertex ${v} is collinear with its neighbours, so it is not a turn.` }))
       continue
     }
     if (expected === null) {
       expected = sign(cross)
       frames.push(snapshot({ phase: 'set', activeLine: 6, vertex: v, cross, expected, result: null,
+        why: `This is the first real turn, with cross product ${cross}. Its sign ${expected > 0 ? '+' : '-'} becomes the direction every later turn must match.`,
+        compare: null,
         message: `The first turn fixes the sign to ${expected > 0 ? '+' : '-'}.` }))
       continue
     }
     if (sign(cross) !== expected) {
       frames.push(snapshot({ phase: 'mismatch', activeLine: 7, vertex: v, cross, expected, result: false,
+        why: `The check stops here because vertex ${v} turns ${sign(cross) > 0 ? 'left' : 'right'} while the earlier turns went the other way. A convex polygon turns one way only, so the answer is false.`,
+        compare: { left: { label: 'Turn sign', value: sign(cross) > 0 ? '+' : '-' }, right: { label: 'Expected sign', value: expected > 0 ? '+' : '-' }, op: '≠', verdict: 'Opposite turn, so the polygon is not convex.' },
         message: `Vertex ${v} turns the other way, so the polygon is not convex.` }))
       return { input: points, result: false, frames }
     }
     frames.push(snapshot({ phase: 'match', activeLine: 7, vertex: v, cross, expected, result: null,
+      why: `The turn at vertex ${v} has the sign ${sign(cross) > 0 ? '+' : '-'}, which matches the expected sign. This vertex does not break convexity, so the loop moves on.`,
+      compare: { left: { label: 'Turn sign', value: sign(cross) > 0 ? '+' : '-' }, right: { label: 'Expected sign', value: expected > 0 ? '+' : '-' }, op: '=', verdict: 'Same direction, so this vertex is fine.' },
       message: `Vertex ${v} turns with the same sign.` }))
   }
 
   frames.push(snapshot({ phase: 'done', activeLine: 8, vertex: null, cross: null, expected, result: true,
+    why: `The loop stops here because every vertex has been checked and no turn went the other way. The polygon is convex.`,
+    compare: null,
     message: 'Every non-zero turn matched, so the polygon is convex.' }))
   return { input: points, result: true, frames }
 }
