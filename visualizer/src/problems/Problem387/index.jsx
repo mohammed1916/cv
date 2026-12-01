@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--387.js';
@@ -17,13 +17,14 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: example.s })),
   complexity: 'Time is O(n): one pass to count and one pass to scan. Space is O(k), where k is the number of distinct letters (at most 26).',
   question: 'Return the index of the first letter that appears exactly once in the string, or -1 if none does.',
+  intuition: 'We do this step and repeat it until we find a letter with count 1 or run out of letters: count everything first, then scan from the left.',
   approaches: [
     { name: 'Count, then scan', intuition: 'Record how often each letter occurs, then return the first index whose letter has count 1.', time: 'O(n)', space: 'O(k)' },
   ],
 }
 
 function FirstUniqueCharVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <FirstUniqueCharScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <FirstUniqueCharScene run={run} step={step} />} />
 }
 
 export default withProblemStory(FirstUniqueCharVisualizer, storyGuide);
