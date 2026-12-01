@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import PagedGrid from '../../components/shared/PagedGrid'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -34,7 +34,7 @@ const COLORS = ['#94a3b8', '#dc2626', '#475569']
 const NAMES = ['healthy', 'infected', 'contained']
 
 export default function ContainVirus() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <PagedGrid label="Grid" rows={step.grid.length} columns={step.grid[0].length} cellAt={(r, c) => {
       const v = step.grid[r][c], id = step.regionOf ? step.regionOf[r][c] : -1
       const reg = id >= 0 ? step.regions[id] : null

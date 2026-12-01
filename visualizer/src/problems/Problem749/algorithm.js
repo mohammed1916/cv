@@ -71,7 +71,7 @@ export function buildTrace(input) {
   const grid = input.map(r => [...r])
   const m = grid.length, n = grid[0].length
   const snap = () => grid.map(r => [...r])
-  const frames = [{ phase: 'start', activeLine: L('function containVirus'), pythonLine: 22, grid: snap(), regionOf: null, regions: [], chosen: -1, total: 0, day: 0, message: 'Cells: 0 healthy, 1 infected, 2 contained (walled). Each day only the most threatening region is walled.' }]
+  const frames = [{ phase: 'start', activeLine: L('function containVirus'), pythonLine: 22, grid: snap(), regionOf: null, regions: [], chosen: -1, total: 0, day: 0, why: 'We do this step and repeat it, day by day, until no infected region is left. Each day we wall off only the region that threatens the most healthy cells, and the rest spread. Here nothing is walled yet, so the total is zero.', message: 'Cells: 0 healthy, 1 infected, 2 contained (walled). Each day only the most threatening region is walled.' }]
   let total = 0, day = 0
   const explore = (r, c, seen) => {
     const stack = [[r, c]]; seen.add(r * n + c)
@@ -95,25 +95,31 @@ export function buildTrace(input) {
     regions.forEach((reg, id) => reg.cells.forEach(([x, y]) => { regionOf[x][y] = id }))
     const summary = regions.map((reg, id) => ({ id, size: reg.cells.length, threatened: reg.threatened.size, walls: reg.walls }))
     if (!regions.length) {
-      frames.push({ phase: 'done', activeLine: L('return total'), pythonLine: 31, grid: snap(), regionOf, regions: summary, chosen: -1, total, day, message: `No infected region is left active. Total walls: ${total}.` })
+      frames.push({ phase: 'done', activeLine: L('return total'), pythonLine: 31, grid: snap(), regionOf, regions: summary, chosen: -1, total, day, why: `The loop stops here because no infected region is left, so there is nothing more to contain. Total walls: ${total}.`, message: `No infected region is left active. Total walls: ${total}.` })
       return { input, result: total, frames }
     }
     frames.push({ phase: 'scan', activeLine: L('regions.append'), pythonLine: 29, grid: snap(), regionOf, regions: summary, chosen: -1, total, day,
+      why: `Day ${day}: a flood fill from each unseen infected cell finds ${regions.length} separate region${regions.length === 1 ? '' : 's'}. Each one is measured by the healthy cells it threatens and the walls needed to seal it.`,
       message: `Day ${day}: ${regions.length} infected region${regions.length === 1 ? '' : 's'}. Each lists the healthy cells it threatens and the walls needed to seal it.` })
     let worst = 0
     regions.forEach((reg, i) => { if (reg.threatened.size > regions[worst].threatened.size) worst = i })
     if (!regions[worst].threatened.size) {
-      frames.push({ phase: 'done', activeLine: L('threatens no healthy cell'), pythonLine: 37, grid: snap(), regionOf, regions: summary, chosen: -1, total, day, message: `No region threatens any healthy cell, so nothing more can spread. Total walls: ${total}.` })
+      frames.push({ phase: 'done', activeLine: L('threatens no healthy cell'), pythonLine: 37, grid: snap(), regionOf, regions: summary, chosen: -1, total, day, why: `The loop stops here because the most threatening region threatens 0 healthy cells, so no infection can spread further and no more walls help. Total walls: ${total}.`, message: `No region threatens any healthy cell, so nothing more can spread. Total walls: ${total}.` })
       return { input, result: total, frames }
     }
+    const runnerUp = Math.max(0, ...regions.filter((_, i) => i !== worst).map(reg => reg.threatened.size))
     frames.push({ phase: 'choose', activeLine: L('worst = region'), pythonLine: 38, grid: snap(), regionOf, regions: summary, chosen: worst, total, day,
+      compare: { left: { label: `Region ${worst} threatens`, value: regions[worst].threatened.size }, right: { label: 'Next largest threat', value: runnerUp }, op: '>=', verdict: 'Ties go to the first region found, so this one is quarantined.' },
+      why: `Region ${worst} threatens ${regions[worst].threatened.size} healthy cells, and no other region threatens more. Quarantining it saves the most cells, so it is chosen.`,
       message: `Region ${worst} threatens the most cells (${regions[worst].threatened.size}); it is the one to quarantine.` })
     total += regions[worst].walls
     regions[worst].cells.forEach(([x, y]) => { grid[x][y] = 2 })
     frames.push({ phase: 'wall', activeLine: L('total += walls'), pythonLine: 41, grid: snap(), regionOf, regions: summary, chosen: worst, total, day,
+      why: `Each wall sits on one border between a cell of region ${worst} and a healthy cell it threatens. Each such border needs its own wall, so the region costs ${regions[worst].walls} walls. Its cells become contained so they never spread again.`,
       message: `Build ${regions[worst].walls} walls around region ${worst} (one per infected-healthy border). Its cells become contained (2). Total walls: ${total}.` })
     regions.forEach((reg, i) => { if (i !== worst) reg.threatened.forEach(k => { grid[Math.floor(k / n)][k % n] = 1 }) })
     frames.push({ phase: 'spread', activeLine: L('set each healthy cell it threatens'), pythonLine: 45, grid: snap(), regionOf, regions: summary, chosen: -1, total, day,
+      why: 'The other regions are not contained, so each one infects the healthy cells it threatens. Then the loop repeats with the next day, and it stops once no infected region is left.',
       message: `Overnight the other regions infect every cell they threatened.` })
   }
 }
