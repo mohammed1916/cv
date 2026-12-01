@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -14,6 +14,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Email or phone (JSON string)',
   url: 'https://leetcode.com/problems/masking-personal-information/',
   complexity: 'O(n) time and space for a string of n characters.',
+  intuition: 'We check the format once, then repeat only the masking rule for that format until the masked string is built, and return it.',
   question: "Mask personal information in an email address or a phone number following the given formatting rules.",
   approaches: [
     { name: "Branch on the format", intuition: "An email keeps its first and last letters of the name with masked letters in between; a phone number keeps only its last four digits and gets a masked prefix.", time: "O(n)", space: "O(n)" },
@@ -29,7 +30,7 @@ const definition = {
   ],
 }
 export default function MaskingPersonalInformation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Original" length={run.input.length} valueAt={i => run.input[i]} roleAt={i => run.input[i] === '@' ? 'at sign' : ''} />
     {step.partial && <IndexedSequence label="Working string" length={step.partial.length} valueAt={i => step.partial[i]} roleAt={i => step.partial[i] === '*' ? 'hidden' : ''} />}
     <output aria-label="Masked output">{step.phase === 'done' ? `Result: ${run.result}` : 'Result pending'}</output>
