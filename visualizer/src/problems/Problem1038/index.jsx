@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/binary-search-tree-to-greater-sum-tree/',
   complexity: 'O(n) time and O(h) recursion space. The visualization caps input at 10 nodes.',
   question: "Replace each node value in a binary search tree with the sum of all values greater than or equal to it.",
+  intuition: "We visit nodes from largest to smallest, add each value to a running sum, and repeat until every node is done.",
   approaches: [
     { name: "Reverse in-order running sum", intuition: "Visit nodes from largest to smallest, keep a running total, and write it into each node.", time: "O(n)", space: "O(h)" },
   ],
@@ -27,7 +28,7 @@ const definition = {
 }
 
 export default function GreaterSumTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <BinaryTreeLane title="Input tree" root={run.root} roles={step.node === null ? {} : { [step.node]: 'active' }} />
     <output aria-label="Running sum">{`Running sum ${step.running}${step.original === null ? '' : `, node ${step.original} stores ${step.running}`}`}</output>
   </>} renderReasoning={({ step }) => <>
