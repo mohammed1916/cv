@@ -20,25 +20,31 @@ export function buildTrace(nums) {
   const PL = (text, key) => python.split('\n').findIndex(l => l.includes(key)) + 1
   let best = Math.min(n, 2)
   const copyTable = () => table.map(m => Array.from(m, ([diff, len]) => ({ diff, len })))
-  const push = (phase, activeLine, message, extra = {}, pythonKey = '') => frames.push({
-    phase, activeLine, pythonLine: PL(null, pythonKey), message,
+  const push = (phase, activeLine, message, extra = {}, pythonKey = '', why = '', compare = null) => frames.push({
+    phase, activeLine, pythonLine: PL(null, pythonKey), message, why, compare,
     snapshot: { table: copyTable(), best, ...extra },
   })
 
-  push('start', 3, `The list has ${n} value${n === 1 ? '' : 's'}. Single values are chains of length 1; the best starts at ${best}.`, { i: -1, j: -1 }, 'best = min')
+  push('start', 3, `The list has ${n} value${n === 1 ? '' : 's'}. Single values are chains of length 1; the best starts at ${best}.`, { i: -1, j: -1 }, 'best = min',
+    `We pair each end with every earlier index and repeat until every pair is checked. A chain of two values always has a common difference, so with ${n} value${n === 1 ? '' : 's'} the best starts at ${best}, and longer chains are found one pair at a time.`)
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < i; j++) {
       const diff = nums[i] - nums[j]
       const before = table[j].get(diff) ?? 1
-      push('inspect', 7, `Pair ends at ${i} (value ${nums[i]}) with earlier index ${j} (value ${nums[j]}): difference ${diff}.`, { i, j, diff, before }, 'd = nums[i] - nums[j]')
+      push('inspect', 7, `Pair ends at ${i} (value ${nums[i]}) with earlier index ${j} (value ${nums[j]}): difference ${diff}.`, { i, j, diff, before }, 'd = nums[i] - nums[j]',
+        `The pair ${nums[j]} at ${j} and ${nums[i]} at ${i} has common difference ${diff}. Index ${j} already holds a chain of length ${before} that ends with difference ${diff}, so this value can extend it.`)
       const len = before + 1
       const previous = table[i].get(diff) ?? 0
+      const bestBefore = best
       table[i].set(diff, Math.max(previous, len))
       best = Math.max(best, table[i].get(diff))
-      push('update', 9, `Chain length ${before} at ${j} plus this value gives ${len} at ${i} for difference ${diff}. Best is now ${best}.`, { i, j, diff, before, len }, 'table[i][d] = max')
+      push('update', 9, `Chain length ${before} at ${j} plus this value gives ${len} at ${i} for difference ${diff}. Best is now ${best}.`, { i, j, diff, before, len }, 'table[i][d] = max',
+        `Extending the chain at ${j} by ${nums[i]} gives length ${len} at ${i} for difference ${diff}. It is compared with the best so far, ${bestBefore}, and the larger value is kept.`,
+        { left: { label: 'Chain length here', value: len }, right: { label: 'Best before', value: bestBefore }, op: len > bestBefore ? '>' : '<=', verdict: len > bestBefore ? 'Longer, so the best grows.' : 'Not longer, so the best stays.' })
     }
   }
-  frames.push({ phase: 'done', activeLine: 13, pythonLine: PL(null, 'return best'), message: `No longer chain exists, so the answer is ${best}.`, snapshot: { table: copyTable(), best, i: -1, j: -1 } })
+  frames.push({ phase: 'done', activeLine: 13, pythonLine: PL(null, 'return best'), message: `No longer chain exists, so the answer is ${best}.`, snapshot: { table: copyTable(), best, i: -1, j: -1 },
+    why: `The loop stops here because every end index has been paired with every earlier index. No pair is left to check, so the longest chain found anywhere is ${best}.`, compare: null })
   return { input: nums, result: best, frames }
 }
 

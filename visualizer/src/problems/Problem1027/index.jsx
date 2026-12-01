@@ -1,6 +1,6 @@
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
 
@@ -10,6 +10,7 @@ const definition = {
   url: 'https://leetcode.com/problems/longest-arithmetic-subsequence/',
   complexity: 'O(n²) pairs with a map per index: O(n²) time and space in this trace.',
   question: "Find the length of the longest subsequence whose consecutive gaps are all equal.",
+  intuition: "We pair each end index with every earlier index and repeat until all pairs are checked. Each pair extends the best chain that already uses the same gap.",
   approaches: [
     { name: "DP over last index and difference", intuition: "For each index and each earlier index, store the best length ending there for the gap between them.", time: "O(n^2)", space: "O(n^2)" },
   ],
@@ -25,7 +26,7 @@ const definition = {
 }
 
 function LongestArithmetic() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     return <>
       <IndexedSequence label="Numbers" length={run.input.length} valueAt={k => run.input[k]} active={s.i} roleAt={k => (k === s.j ? 'j' : '')} />
