@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/coin-change-2.js';
@@ -15,6 +15,7 @@ const definition = {
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Amount and coins (JSON object, e.g. {"amount":24,"coins":[2,3,7]})',
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify({ amount: example.amount, coins: example.coins }) })),
+  intuition: 'Build the count one denomination at a time. Each amount gains the ways that end with the new coin, so every multiset is counted once.',
   complexity: 'Time is O(n × amount) for n coins. Space is O(amount) for the table.',
   question: 'Given coin denominations and an amount, count the distinct combinations of coins that add up to the amount. Each denomination may be used any number of times, and the order of coins does not matter.',
   approaches: [
@@ -24,7 +25,7 @@ const definition = {
 }
 
 function CoinChange2Visualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <CoinChange2Scene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <CoinChange2Scene run={run} step={step} />} />
 }
 
 export default withProblemStory(CoinChange2Visualizer, storyGuide);

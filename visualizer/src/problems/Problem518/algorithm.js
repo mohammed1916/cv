@@ -33,24 +33,34 @@ export function parseInput(text) {
 export function buildTrace({ amount, coins }) {
   const frames = []
   const dp = new Array(amount + 1).fill(0)
-  const push = fields => frames.push({ coinIndex: -1, coin: null, a: -1, dp: [...dp], ...fields })
+  const push = fields => frames.push({ coinIndex: -1, coin: null, a: -1, dp: [...dp], why: '', compare: null, ...fields })
 
-  push({ phase: 'init', activeLine: 2, message: `Create dp[0..${amount}] filled with zeros.` })
+  push({ phase: 'init', activeLine: 2, why: `We fill a table for every amount from 0 to ${amount}, then repeat one step per coin until the coins run out. Every entry starts at zero because no combination has been counted yet.`,
+    message: `Create dp[0..${amount}] filled with zeros.` })
   dp[0] = 1
-  push({ phase: 'init', activeLine: 3, message: 'dp[0] = 1: exactly one way (use no coins) makes amount 0.' })
+  push({ phase: 'init', activeLine: 3, why: 'The empty selection is the one way to make amount 0, so dp[0] starts at 1. Later amounts add to it.',
+    message: 'dp[0] = 1: exactly one way (use no coins) makes amount 0.' })
 
   coins.forEach((coin, coinIndex) => {
-    push({ phase: 'coin', activeLine: 4, coin, coinIndex, message: `Process coin ${coin}. Every amount from ${coin} up can use it.` })
+    push({ phase: 'coin', activeLine: 4, coin, coinIndex, why: `Coin ${coin} is the next denomination. Any amount from ${coin} upward can now end with one more ${coin}, so this coin updates the table once from left to right.`,
+      message: `Process coin ${coin}. Every amount from ${coin} up can use it.` })
     for (let a = coin; a <= amount; a++) {
       const before = dp[a]
       const added = dp[a - coin]
       dp[a] += added
       push({ phase: 'combine', activeLine: 6, coin, coinIndex, a,
+        why: `Amount ${a} can end with a ${coin}. The ways to make ${a - coin} already include the coins before this one, so adding dp[${a - coin}] = ${added} counts the new combinations for ${a}.`,
+        compare: { left: { label: 'Amount', value: a }, right: { label: 'Coin', value: coin }, op: '>=', verdict: `${a} is at least ${coin}, so this coin fits and the update runs.` },
         message: `dp[${a}] = ${before} + dp[${a - coin}] = ${before} + ${added} = ${dp[a]}.` })
     }
+    push({ phase: 'combine', activeLine: 5, coin, coinIndex, a: amount,
+      why: `The loop stops here because the next amount would pass ${amount}. Coin ${coin} is finished, so the table moves on to the next denomination.`,
+      compare: { left: { label: 'Next amount', value: amount + 1 }, right: { label: 'Target', value: amount }, op: '>', verdict: 'Past the target, so the inner loop stops.' },
+      message: `Coin ${coin} is finished. The inner loop stops after amount ${amount}.` })
   })
 
   push({ phase: 'done', activeLine: 7, coin: null, coinIndex: coins.length, a: amount,
+    why: `The loop stops here because all ${coins.length} coin${coins.length === 1 ? '' : 's'} have been processed. dp[${amount}] now counts every combination that makes ${amount}.`,
     message: `Done. ${dp[amount]} combination${dp[amount] === 1 ? '' : 's'} make ${amount}.` })
   return { input: { amount, coins }, result: dp[amount], frames }
 }
