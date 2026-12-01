@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import LetterMapView from './LetterMapView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -13,6 +13,7 @@ const definition = {
   url: 'https://leetcode.com/problems/string-transforms-into-another-string/',
   complexity: 'O(n) time and O(1) extra space beyond the 26-letter alphabet for strings of length n. The visualization caps each string at 12 letters; the official bounds were not verified.',
   question: "Decide whether str1 can be turned into str2 by repeatedly replacing every copy of one letter with another letter.",
+  intuition: "We check each position in turn, keep one fixed target for every letter, and repeat until a letter needs two targets or every position is read, then check for a spare letter.",
   approaches: [
     { name: "Consistent letter mapping", intuition: "Each letter of str1 must always become the same letter of str2, and a spare unused letter is needed to break cycles.", time: "O(n)", space: "O(1) beyond the alphabet" },
   ],
@@ -28,7 +29,7 @@ const definition = {
 
 export default function StringTransformsIntoAnotherString() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <LetterMapView run={run} step={step} />}
       renderReasoning={({ run, step }) => (
