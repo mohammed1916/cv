@@ -51,7 +51,7 @@ export function buildTrace(matrix) {
     tables: { h: copy(h), v: copy(v), d: copy(d), ad: copy(ad) },
   })
 
-  snap({ phase: 'initialize', activeLine: 3, cell: null, value: null, direction: null, runs: null,
+  snap({ phase: 'initialize', activeLine: 3, cell: null, value: null, direction: null, runs: null, why: `We create four ${m} × ${n} tables, one per direction, all zero. Each table will hold the length of the line that ends at each cell.`, compare: null,
     message: `Create four ${m} × ${n} tables of zeros.` })
 
   for (let i = 0; i < m; i++) {
@@ -59,36 +59,47 @@ export function buildTrace(matrix) {
       const value = matrix[i][j]
       if (value === 0) {
         snap({ phase: 'scanning', activeLine: 7, cell: [i, j], value, direction: null, runs: null,
+          why: `Cell [${i},${j}] holds 0, so no line of ones can pass through it. Its tables stay 0 and we move on.`, compare: null,
           message: `Cell [${i},${j}] is 0: every line through it stops here, so skip it.` })
         continue
       }
       snap({ phase: 'scanning', activeLine: 7, cell: [i, j], value, direction: null, runs: null,
+        why: `Cell [${i},${j}] holds 1, so it can extend a line. We check each of the four directions from it, starting with the left neighbour.`, compare: null,
         message: `Cell [${i},${j}] is 1: extend the four lines that end here.` })
 
       h[i][j] = 1 + (j > 0 ? h[i][j - 1] : 0)
       snap({ phase: 'horizontal', activeLine: 8, cell: [i, j], value, direction: 'horizontal', runs: { horizontal: h[i][j] },
+        why: `The horizontal run counts the ones to the left, including this cell. The left neighbour's run is ${j > 0 ? h[i][j - 1] : 0}, so the run here is ${h[i][j]}.`, compare: null,
         message: `Horizontal run at [${i},${j}] is ${h[i][j]}.` })
 
       v[i][j] = 1 + (i > 0 ? v[i - 1][j] : 0)
       snap({ phase: 'vertical', activeLine: 9, cell: [i, j], value, direction: 'vertical', runs: { vertical: v[i][j] },
+        why: `The vertical run counts the ones above. The upper neighbour's run is ${i > 0 ? v[i - 1][j] : 0}, so the run here is ${v[i][j]}.`, compare: null,
         message: `Vertical run at [${i},${j}] is ${v[i][j]}.` })
 
       d[i][j] = 1 + (i > 0 && j > 0 ? d[i - 1][j - 1] : 0)
       snap({ phase: 'diagonal', activeLine: 10, cell: [i, j], value, direction: 'diagonal', runs: { diagonal: d[i][j] },
+        why: `The diagonal run follows the top-left neighbour. That run is ${i > 0 && j > 0 ? d[i - 1][j - 1] : 0}, so the diagonal here is ${d[i][j]}.`, compare: null,
         message: `Diagonal run at [${i},${j}] is ${d[i][j]}.` })
 
       ad[i][j] = 1 + (i > 0 && j < n - 1 ? ad[i - 1][j + 1] : 0)
       snap({ phase: 'diagonal', activeLine: 11, cell: [i, j], value, direction: 'anti-diagonal', runs: { antiDiagonal: ad[i][j] },
+        why: `The anti-diagonal run follows the top-right neighbour. That run is ${i > 0 && j < n - 1 ? ad[i - 1][j + 1] : 0}, so the anti-diagonal here is ${ad[i][j]}.`, compare: null,
         message: `Anti-diagonal run at [${i},${j}] is ${ad[i][j]}.` })
 
+      const prevBest = best
+      const longestHere = Math.max(h[i][j], v[i][j], d[i][j], ad[i][j])
       best = Math.max(best, h[i][j], v[i][j], d[i][j], ad[i][j])
       snap({ phase: 'update_max', activeLine: 12, cell: [i, j], value, direction: null,
         runs: { horizontal: h[i][j], vertical: v[i][j], diagonal: d[i][j], antiDiagonal: ad[i][j] },
+        why: `We compare the longest of the four runs at [${i},${j}] with the best seen so far. Only a longer line replaces the best.`,
+        compare: { left: { label: 'Longest run here', value: longestHere }, right: { label: 'Best before', value: prevBest }, op: longestHere > prevBest ? '>' : '<=', verdict: longestHere > prevBest ? 'Longer, so it becomes the new best.' : 'Not longer, so the best stays.' },
         message: `Best is now ${best}.` })
     }
   }
 
   snap({ phase: 'done', activeLine: 13, cell: null, value: null, direction: null, runs: null, result: best,
+    why: `The loop stops here because every cell has been scanned. The longest line of consecutive ones found is ${best}.`, compare: null,
     message: `Done: the longest line of consecutive ones is ${best}.` })
   return { input: matrix, result: best, frames }
 }

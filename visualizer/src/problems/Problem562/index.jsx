@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-line.js';
@@ -11,6 +11,7 @@ const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap
 const definition = {
   ...algorithm,
   number: '562',
+  intuition: "We scan each cell and extend four line runs from it, and we repeat this until every cell has been scanned.",
   parse: parseInput,
   build: matrix => assertWorkspaceRun(algorithm, buildTrace(matrix)),
   inputLabel: 'JSON 2D array of 0 and 1 values',
@@ -23,7 +24,7 @@ const definition = {
 }
 
 function LongestLineVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LongestLineScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <LongestLineScene run={run} step={step} />} />
 }
 
 export default withProblemStory(LongestLineVisualizer, storyGuide);
