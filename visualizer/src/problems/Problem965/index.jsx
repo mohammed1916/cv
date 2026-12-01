@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -9,6 +9,7 @@ const definition = {
   url: 'https://leetcode.com/problems/univalued-binary-tree/',
   complexity: 'O(n) time: each node is visited at most once. O(h) space for the stack, where h is the height.',
   question: "Decide whether every node in a binary tree has the same value.",
+  intuition: "We compare each node with the root value and repeat until every node is checked or one node differs.",
   approaches: [
     { name: "Tree walk comparing to the root", intuition: "Walk the tree and compare each value with the root's value, stopping at the first difference.", time: "O(n)", space: "O(h)" },
   ],
@@ -62,7 +63,7 @@ function TreeArray({ tree, current, checked, mismatch }) {
 }
 
 export default function Problem965() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <TreeArray tree={run.input.tree} current={step.current ?? -1} checked={step.checked} mismatch={step.mismatch ?? -1} />
     <p style={{ margin: 0, color: 'var(--text)' }}>Target value from the root: <strong>{step.target}</strong>. Small numbers above each node are positions in the level-order list.</p>
     <p style={{ margin: 0, color: 'var(--text-muted)' }}>Checked nodes are shaded. The node in blue is being compared now.</p>

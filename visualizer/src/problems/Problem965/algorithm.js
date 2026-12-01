@@ -56,13 +56,13 @@ export function buildTrace({ tree }) {
   while (stack.length > 0) {
     const i = stack.pop()
     const matches = tree[i] === target
-    frames.push({ phase: 'check', activeLine: L('const i = stack.pop()'), pythonLine: PY('i = stack.pop()'), current: i, checked: [...checked], mismatch: matches ? null : i, target, message: matches ? `Position ${i} holds ${tree[i]}, the same as the root.` : `Position ${i} holds ${tree[i]}, which differs from the root value ${target}. The search stops.` })
+    frames.push({ phase: 'check', why: matches ? `Position ${i} holds ${tree[i]}, the same as the root ${target}. Its children are pushed, so the walk keeps going.` : `Position ${i} holds ${tree[i]}, which differs from the root ${target}. The loop stops here because one mismatch already decides the answer.`, compare: { left: { label: 'Node value', value: tree[i] }, right: { label: 'Root value', value: target }, op: matches ? '=' : '≠', verdict: matches ? 'Equal, so the node is fine.' : 'Different, so the search stops.' }, activeLine: L('const i = stack.pop()'), pythonLine: PY('i = stack.pop()'), current: i, checked: [...checked], mismatch: matches ? null : i, target, message: matches ? `Position ${i} holds ${tree[i]}, the same as the root.` : `Position ${i} holds ${tree[i]}, which differs from the root value ${target}. The search stops.` })
     if (!matches) { answer = false; break }
     checked.push(i)
     for (const child of [2 * i + 1, 2 * i + 2]) {
       if (child < tree.length && tree[child] !== null) stack.push(child)
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return true'), pythonLine: PY('return True'), current: null, checked: [...checked], mismatch: null, target, message: answer ? 'Every node holds the root value, so the tree is univalued.' : 'A node differs from the root, so the tree is not univalued.' })
+  frames.push({ phase: 'done', why: answer ? 'The loop stops here because the stack is empty. Every node visited matched the root, so the tree is univalued.' : 'The loop stopped at the earlier mismatch, so the answer is false and no further nodes are checked.', activeLine: L('return true'), pythonLine: PY('return True'), current: null, checked: [...checked], mismatch: null, target, message: answer ? 'Every node holds the root value, so the tree is univalued.' : 'A node differs from the root, so the tree is not univalued.' })
   return { input: { tree }, result: answer, frames }
 }
