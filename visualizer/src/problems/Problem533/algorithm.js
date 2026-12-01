@@ -55,7 +55,7 @@ export function buildTrace({ picture, N }) {
     ...fields,
   })
 
-  push({ phase: 'init', activeLine: 1, message: `Find black pixels whose row and column each hold exactly ${N} black pixels, with identical rows in their column.` })
+  push({ phase: 'init', activeLine: 1, why: 'We check each black pixel and repeat until every cell has been scanned. This first frame only fixes the target N and the empty counts.', message: `Find black pixels whose row and column each hold exactly ${N} black pixels, with identical rows in their column.` })
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
@@ -65,31 +65,34 @@ export function buildTrace({ picture, N }) {
       }
     }
   }
-  push({ phase: 'count', activeLine: 2, message: `Counted black pixels: row counts ${rowCount.join(', ')}; column counts ${colCount.join(', ')}.` })
-  push({ phase: 'keys', activeLine: 3, message: 'Each row is kept as text, so identical rows can be compared directly.' })
+  push({ phase: 'count', activeLine: 2, why: `A black cell adds one to its row and one to its column. The totals are rows ${rowCount.join(', ')} and columns ${colCount.join(', ')}, and every later test compares against them.`, message: `Counted black pixels: row counts ${rowCount.join(', ')}; column counts ${colCount.join(', ')}.` })
+  push({ phase: 'keys', activeLine: 3, why: `Two rows can match only if their text matches exactly, so row 0 becomes "${rowKeys[0]}" and the other rows are joined the same way.`, message: 'Each row is kept as text, so identical rows can be compared directly.' })
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       if (picture[r][c] !== 'B') continue
-      push({ phase: 'scan', activeLine: 5, r, c, message: `Black pixel [${r}, ${c}].` })
+      push({ phase: 'scan', activeLine: 5, r, c, why: `We take black pixel [${r}, ${c}] in scan order. Only black cells can be lonely, so white cells are skipped without a frame.`, message: `Black pixel [${r}, ${c}].` })
       const countsMatch = rowCount[r] === N && colCount[c] === N
-      push({ phase: 'check', activeLine: 6, r, c, message: `Row ${r} has ${rowCount[r]} black, column ${c} has ${colCount[c]}; N = ${N}. ${countsMatch ? 'Both match.' : 'Not both equal to N, so it is not lonely.'}` })
+      push({ phase: 'check', activeLine: 6, r, c, why: `A lonely pixel needs its row and its column to each hold exactly N black cells. Row ${r} is compared with N first, then column ${c}.`,
+        compare: { left: { label: `Row ${r} black count`, value: rowCount[r] }, right: { label: 'N', value: N }, op: rowCount[r] === N ? '=' : '≠', verdict: rowCount[r] === N ? 'The row test passes, so the column is checked next.' : 'The row test fails, so this pixel is skipped.' }, message: `Row ${r} has ${rowCount[r]} black, column ${c} has ${colCount[c]}; N = ${N}. ${countsMatch ? 'Both match.' : 'Not both equal to N, so it is not lonely.'}` })
       if (!countsMatch) continue
       const matchRows = []
       for (let other = 0; other < rows; other++) {
         if (picture[other][c] === 'B') matchRows.push(other)
       }
       const identical = matchRows.every(other => rowKeys[other] === rowKeys[r])
-      push({ phase: 'identical', activeLine: 7, r, c, matchRows, identical, message: `Rows with a black pixel in column ${c}: ${matchRows.join(', ')}. ${identical ? 'All equal row ' + r + '.' : 'At least one differs from row ' + r + '.'}` })
+      push({ phase: 'identical', activeLine: 7, r, c, matchRows, identical,
+        why: `Every row with a black cell in column ${c} must equal row ${r} exactly. The rows ${matchRows.join(', ')} are checked against row ${r}'s text.`,
+        compare: { left: { label: 'Rows equal to row ' + r, value: matchRows.filter(other => rowKeys[other] === rowKeys[r]).length }, right: { label: 'Black rows in column ' + c, value: matchRows.length }, op: identical ? '=' : '≠', verdict: identical ? 'All match, so the pixel is lonely.' : 'At least one differs, so the pixel is not lonely.' }, message: `Rows with a black pixel in column ${c}: ${matchRows.join(', ')}. ${identical ? 'All equal row ' + r + '.' : 'At least one differs from row ' + r + '.'}` })
       if (identical) {
         lonelyCells.push([r, c])
-        push({ phase: 'lonely', activeLine: 7, r, c, matchRows, identical, message: `[${r}, ${c}] is lonely.` })
+        push({ phase: 'lonely', activeLine: 7, r, c, matchRows, identical, why: `Both tests passed for [${r}, ${c}], so it counts. The running lonely total is now ${lonelyCells.length}.`, message: `[${r}, ${c}] is lonely.` })
       }
     }
   }
 
   const result = lonelyCells.length
-  push({ phase: 'done', activeLine: 8, message: `Done. ${result} lonely pixel${result === 1 ? '' : 's'} for N = ${N}.` })
+  push({ phase: 'done', activeLine: 8, why: `The loop stops here because every cell has been scanned. The pixels that passed both tests give the answer ${result}.`, message: `Done. ${result} lonely pixel${result === 1 ? '' : 's'} for N = ${N}.` })
   return { input: { picture, N }, result, frames }
 }
 
