@@ -22,6 +22,23 @@
   --page-shell-padding: 1rem;
 }
 
+.utility-trailing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.utility-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+}
+
+.problem-utilities .utility-trailing {
+  gap: 6px;
+}
+
 .app-toolbar {
   position: fixed;
   top: 0.45rem;
@@ -137,9 +154,10 @@ body.chat-select-mode .trie-state svg g:hover {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  justify-content: center;
+  width: 32px;
   height: 32px;
-  padding: 0 0.55rem;
+  padding: 0;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -150,7 +168,6 @@ body.chat-select-mode .trie-state svg g:hover {
 
 .settings-summary-icon {
   color: var(--primary-l);
-  font-size: 0.95rem;
 }
 
 .settings-panel {
@@ -432,18 +449,20 @@ body.chat-select-mode .trie-state svg g:hover {
   flex-wrap: wrap;
 }
 
+/* Concentric corners (outer radius = inner radius + padding) so the selected button
+   stays inside the box even when the row wraps. */
 .track-switcher {
   display: inline-flex;
   flex-wrap: wrap;
   border: 1px solid var(--border);
   background: var(--surface2);
-  border-radius: 999px;
-  padding: 4px;
-  gap: 4px;
+  border-radius: 18px;
+  padding: 6px;
+  gap: 6px;
 }
 
 .track-btn {
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 0.45rem 0.85rem;
   font-size: 0.74rem;
   font-weight: 700;
@@ -455,6 +474,19 @@ body.chat-select-mode .trie-state svg g:hover {
   background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(99, 102, 241, 0.22));
   color: var(--text);
   box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.26) inset;
+}
+
+/* Narrow screens: two equal columns. */
+@media (max-width: 600px) {
+  .track-switcher {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .track-btn {
+    min-height: 40px;
+  }
 }
 
 .playground-launch-btn {
@@ -1201,23 +1233,118 @@ img.brand-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
+  width: 38px;
   padding: 0;
 }
 
-/* Compact navigation bar; on phones the title moves into the content and the header keeps the View button. */
-.problem-info-bar {
+/* Toolbar button padding must not squeeze the icon. */
+.access-toolbar-btn.access-toolbar-icon {
+  padding-inline: 0;
+}
+
+.access-toolbar-icon svg {
+  flex-shrink: 0;
+}
+
+/* Pro button: same height as the view menu button, same corners as settings. */
+button.access-toolbar-btn.pro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 6px;
+}
+
+/* Compact navigation bar: one floating capsule of equal, flat buttons. Depth comes
+   from the capsule alone. Corners are concentric (14px = 10px + 4px). */
+.problem-header .problem-info-bar {
+  flex: 0 0 auto;
   gap: 2px;
-  padding: 2px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 8px 24px -8px rgba(15, 23, 42, 0.22);
 }
 
-.problem-info-bar .problem-nav-button,
-.problem-info-bar .problem-info-toggle {
-  width: 28px;
-  height: 28px;
-  min-width: 28px;
+.problem-header .problem-info-bar :is(.problem-nav-button, .back-btn, .view-menu__summary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
   padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  box-shadow: none;
   line-height: 1;
+  transform: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.problem-header .problem-info-bar :is(.problem-nav-button:not(:disabled), .back-btn, .view-menu__summary):hover {
+  background: var(--surface2);
+  color: var(--primary);
+}
+
+.problem-header .problem-info-bar :is(.problem-nav-button:not(:disabled), .back-btn, .view-menu__summary):active {
+  background: var(--surface3);
+}
+
+.problem-header .problem-info-bar .view-menu[open] > .view-menu__summary {
+  background: var(--surface2);
+  color: var(--primary);
+}
+
+.problem-header .problem-info-bar :is(.problem-nav-button, .back-btn, .view-menu__summary):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.problem-header .problem-info-bar .problem-nav-button:disabled {
+  opacity: 0.35;
+}
+
+.problem-header .problem-info-bar svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* A hairline separates the previous / next pair from list and home. */
+.problem-header .problem-info-bar .problem-nav-arrows {
+  gap: 2px;
+  margin: 0 2px;
+  padding: 0 5px;
+  background:
+    linear-gradient(var(--border), var(--border)) left center / 1px 20px no-repeat,
+    linear-gradient(var(--border), var(--border)) right center / 1px 20px no-repeat;
+}
+
+.problem-header .problem-info-bar .problem-nav-button {
+  font-size: 22px;
+}
+
+:root[data-theme="dark"] .problem-header .problem-info-bar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* Larger touch targets on touch screens. */
+@media (pointer: coarse) {
+  .problem-header .problem-info-bar :is(.problem-nav-button, .back-btn, .view-menu__summary) {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    min-height: 42px;
+  }
 }
 
 /* Phone layout (max-width: 720px). One block, normal page flow: no sticky or sliding bars, no fixed heights. */

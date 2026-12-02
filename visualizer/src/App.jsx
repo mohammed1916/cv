@@ -1,4 +1,4 @@
-import DesktopSignIn from './access/DesktopSignIn';
+import DesktopSignIn, { desktopRequestId } from './access/DesktopSignIn';
 import ProblemNavigation from "./components/ProblemNavigation";
 import { ProblemNotesProvider } from "./components/ProblemNotes";
 import ViewMenu from './components/ViewMenu';
@@ -16,6 +16,7 @@ import React, {
   useDeferredValue,
   useEffect,
   useMemo,
+  useRef,
   useState,
   Component,
   Suspense,
@@ -429,9 +430,11 @@ function SettingsMenu({
 }) {
   return (
     <details className="settings-menu">
-      <summary className="settings-summary" aria-label="Open settings">
-        <span className="settings-summary-icon">⚙</span>
-        <span>Settings</span>
+      <summary className="settings-summary" aria-label="Settings and about" title="Settings and about">
+        <svg className="settings-summary-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5M12 8h.01" />
+        </svg>
       </summary>
       <div className="settings-panel">
         <div className="settings-panel-title">Navigation</div>
@@ -967,10 +970,13 @@ export default function App() {
     [navCatalog, catalogVersion],
   );
   const [dialog, setDialog] = useState(null);
-  // Pricing opens on each visit; closing it is enough.
+  // Pricing opens once per visit, after the account is known. Pro users and VS Code approval pages never see it.
+  const pricingShown = useRef(false);
   useEffect(() => {
-    if (!BETA_FREE_ACCESS) setDialog("plans");
-  }, []);
+    if (BETA_FREE_ACCESS || pricingShown.current || !access.accountReady) return;
+    pricingShown.current = true;
+    if (!access.pro && !desktopRequestId()) setDialog("plans");
+  }, [access.accountReady, access.pro]);
   const [tourStep, setTourStep] = useState(null);
   const [lockedTitle, setLockedTitle] = useState("");
   const [active, setActive] = useState(
@@ -1104,18 +1110,6 @@ export default function App() {
   const renderUtilityControls = ({ settings = true, theme = true } = {}) => (
     <>
       <button
-        type="button"
-        className="access-toolbar-btn access-toolbar-icon"
-        onClick={() => navigateTour(0)}
-        aria-label="Help and tutorial"
-        title="Help and tutorial"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" />
-          <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
-        </svg>
-      </button>
-      <button
         className="access-toolbar-btn pro"
         onClick={() => {
           setLockedTitle("");
@@ -1128,35 +1122,51 @@ export default function App() {
             ? (access.account?.trialActive ? "Free trial · Pro" : "Pro account")
             : `Get Pro · ${PLANS.monthly.display}/month`}
       </button>
-      {access.user ? (
-        <details className="account-menu">
-          <summary className="access-toolbar-btn account-avatar-btn" aria-label={`Account: ${access.user.displayName || access.user.email || "signed in"}`}>
-            <span className="account-initial" aria-hidden="true">
-              {String(access.user.displayName || access.user.email || "?").trim().charAt(0).toUpperCase() || "?"}
-            </span>
-          </summary>
-          <div className="account-menu-popover">
-            <p className="account-menu-name">{access.user.displayName || "Signed in"}</p>
-            {access.user.email && <p className="account-menu-email">{access.user.email}</p>}
-            <button type="button" onClick={access.logout} disabled={access.busy}>Sign out</button>
-          </div>
-        </details>
-      ) : (
+      {/* Grouped so they wrap together and stay right-aligned on narrow screens. */}
+      <div className="utility-trailing">
+        {access.user ? (
+          <details className="account-menu">
+            <summary className="access-toolbar-btn account-avatar-btn" aria-label={`Account: ${access.user.displayName || access.user.email || "signed in"}`}>
+              <span className="account-initial" aria-hidden="true">
+                {String(access.user.displayName || access.user.email || "?").trim().charAt(0).toUpperCase() || "?"}
+              </span>
+            </summary>
+            <div className="account-menu-popover">
+              <p className="account-menu-name">{access.user.displayName || "Signed in"}</p>
+              {access.user.email && <p className="account-menu-email">{access.user.email}</p>}
+              <button type="button" onClick={access.logout} disabled={access.busy}>Sign out</button>
+            </div>
+          </details>
+        ) : (
+          <button
+            className="access-toolbar-btn"
+            disabled={access.busy}
+            onClick={() => setDialog("account")}
+          >
+            Sign in
+          </button>
+        )}
+        <span className="utility-divider" aria-hidden="true" />
+        {theme && <ThemeToggle />}
         <button
-          className="access-toolbar-btn"
-          disabled={access.busy}
-          onClick={() => setDialog("account")}
+          type="button"
+          className="access-toolbar-btn access-toolbar-icon"
+          onClick={() => navigateTour(0)}
+          aria-label="Help and tutorial"
+          title="Help and tutorial"
         >
-          Sign in
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" />
+            <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
+          </svg>
         </button>
-      )}
-      {theme && <ThemeToggle />}
-      {settings && (
-        <SettingsMenu
-          navigationTransitionsEnabled={navigationTransitionsEnabled}
-          onToggleNavigationTransitions={setNavigationTransitionsEnabled}
-        />
-      )}
+        {settings && (
+          <SettingsMenu
+            navigationTransitionsEnabled={navigationTransitionsEnabled}
+            onToggleNavigationTransitions={setNavigationTransitionsEnabled}
+          />
+        )}
+      </div>
     </>
   );
   const utilityControls = renderUtilityControls();
@@ -1248,18 +1258,8 @@ export default function App() {
               className="app-toolbar marketing-nav"
               aria-label="Main navigation"
             >
-              <a
-                className="marketing-brand"
-                href="#"
-                aria-label="home"
-              >
-                <small>VISUALIZER Pro</small>
-              </a>
               <div className="marketing-nav-actions">
                 <ViewMenu layoutWidth={layoutWidth} onLayoutChange={setLayoutWidth} />
-                <button className="access-toolbar-btn" onClick={openPlayground}>
-                  Playground ↗
-                </button>
                 {utilityControls}
               </div>
             </nav>
@@ -1285,7 +1285,8 @@ export default function App() {
               pageContent
             )}
           </div>
-          {dialog && (
+          {/* While a VS Code approval is pending, no other dialog opens above it. */}
+          {dialog && !desktopRequestId() && (
             <AccessDialog
               glass={dialog === "account" && !access.user && BETA_FREE_ACCESS}
               title={

@@ -1,11 +1,9 @@
 .marketing-nav.app-toolbar { position: relative; inset: auto; display: flex; justify-content: space-between; flex-wrap: wrap; padding: 18px 28px; gap: 14px; border-bottom: 1px solid var(--border); background: var(--surface); pointer-events: auto; flex-shrink: 0; }
-.marketing-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 14px; font-weight: 800; letter-spacing: .1em; text-decoration: none; }
-.marketing-brand > span { color: var(--primary); font-size: 28px; }
-.marketing-brand small { color: var(--text-muted); font-size: 9px; padding-left: 10px; border-left: 1px solid var(--border); }
-.marketing-nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.marketing-nav-actions { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 8px; }
 .marketing-nav .access-toolbar-btn { padding: 10px 14px; border-color: transparent; font-size: 13px; background: transparent; }
+.marketing-nav .access-toolbar-btn.access-toolbar-icon { padding: 7px 0; }
 .marketing-nav .access-toolbar-btn:hover { background: var(--surface2); }
-.marketing-nav .access-toolbar-btn.pro { background: var(--primary); color: var(--primary-contrast, white); border-radius: 8px; }
+.marketing-nav .access-toolbar-btn.pro { background: var(--primary); color: var(--primary-contrast, white); padding: 0 20px; border-radius: 6px; }
 .welcome-hero { width: 100%; display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px 48px; padding: 64px 24px 32px; color: var(--text); border-bottom: 1px solid var(--border); margin-bottom: 28px; }
 .welcome-eyebrow { font: 11px monospace; letter-spacing: .14em; color: var(--text-muted); }
 .welcome-copy h1 { font-size: clamp(44px, 5.5vw, 82px); line-height: 1.04; letter-spacing: -.055em; font-weight: 750; margin: 24px 0; }
