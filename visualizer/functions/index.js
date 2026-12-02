@@ -9,6 +9,7 @@ import { getAuth } from 'firebase-admin/auth';
 import { NVIDIA_CHAT_URL, sanitizeChatRequest, upstreamBody, quotaFor, globalKey, QUOTAS, GLOBAL_DAILY_LIMIT, TOKEN_BUDGET, estimateTokens, tokenPeriod } from './chatProxy.js';
 import { PLANS, priceFor, status, entitlementEnd, trialStart, refundable } from './policy.js';
 import { sendMail } from './mailer.js';
+import { purchaseReceipt } from './receiptEmail.js';
 import { OTP_TTL_MS, OTP_RESEND_MS, OTP_MAX_ATTEMPTS, newCode, codeHash, hashesMatch, isEducationEmail } from './otp.js';
 initializeApp();
 const db = getFirestore();
@@ -17,7 +18,7 @@ const keySecret = defineSecret('RAZORPAY_KEY_SECRET');
 const webhookSecret = defineSecret('RAZORPAY_WEBHOOK_SECRET');
 const brevoApiKey = defineSecret('BREVO_API_KEY');
 const options = { region: 'asia-south1', maxInstances: 10 };
-const paymentOptions = { ...options, secrets: [keyId, keySecret] };
+const paymentOptions = { ...options, secrets: [keyId, keySecret, brevoApiKey] };
 function uid(request) {
   if (!request.auth || request.auth.token.firebase?.sign_in_provider !== 'google.com') throw new HttpsError('unauthenticated', 'Sign in with Google.');
   return request.auth.uid;
@@ -91,13 +92,26 @@ export const createProOrder = onCall(paymentOptions, async request => {
 });
 // Used by both verified checkout and signed webhooks. Duplicate deliveries do
 // not extend a plan twice. Payment metadata never determines a trusted price.
+// The receipt is returned only by the transaction that first activates the order, so
+// a repeated webhook or a retried verify never sends a second receipt.
+async function sendReceipt(receipt) {
+  try {
+    const user = await getAuth().getUser(receipt.uid);
+    if (!user.email) return;
+    const mail = purchaseReceipt({ ...receipt, name: user.displayName });
+    await sendMail({ to: user.email, subject: mail.subject, text: mail.text, html: mail.html }, brevoApiKey.value());
+  } catch (error) {
+    // Payment is already activated. A mail failure must not fail the payment, so log and move on.
+    console.error('Purchase receipt not sent', error.code || 'internal');
+  }
+}
 async function activate(payment, expectedUid) {
   if (!/^order_[a-zA-Z0-9]+$/.test(payment.order_id || '')) {
     if (!expectedUid) return { ignored: true };
     throw new HttpsError('invalid-argument', 'Invalid order.');
   }
   const orderRef = db.doc(`orders/${payment.order_id}`);
-  return db.runTransaction(async tx => {
+  const result = await db.runTransaction(async tx => {
     const order = (await tx.get(orderRef)).data();
     // The merchant may also receive payments through Razorpay.me or links.
     // Acknowledge those events without retrying or granting product access.
@@ -108,11 +122,15 @@ async function activate(payment, expectedUid) {
     if (order.status === 'paid') return { activated: true };
     const accountRef = db.doc(`accounts/${order.uid}`);
     const account = (await tx.get(accountRef)).data();
-    const expiresAt = entitlementEnd(status(account).expiresAt, PLANS[order.plan].days, Date.now());
+    const now = Date.now();
+    const expiresAt = entitlementEnd(status(account).expiresAt, PLANS[order.plan].days, now);
     tx.set(accountRef, { expiresAt }, { merge: true });
-    tx.update(orderRef, { status: 'paid', paymentId: payment.id, expiresAt, paidAt: Date.now() });
-    return { activated: true };
+    tx.update(orderRef, { status: 'paid', paymentId: payment.id, expiresAt, paidAt: now });
+    return { activated: true, receipt: { uid: order.uid, plan: order.plan, amount: order.amount, currency: order.currency, expiresAt, orderId: order.id || payment.order_id, paidAt: now } };
   });
+  const { receipt, ...response } = result;
+  if (receipt) await sendReceipt(receipt);
+  return response;
 }
 export const verifyProPayment = onCall(paymentOptions, async request => {
   const user = uid(request);
@@ -148,7 +166,7 @@ export const requestRefund = onCall(paymentOptions, async request => {
   }
   return { status: 'refund_requested' };
 });
-export const paymentWebhook = onRequest({ ...options, secrets: [webhookSecret, keyId, keySecret] }, async (req, res) => {
+export const paymentWebhook = onRequest({ ...options, secrets: [webhookSecret, keyId, keySecret, brevoApiKey] }, async (req, res) => {
   if (req.method !== 'POST') { res.sendStatus(405); return; }
   if (!validSignature(req.rawBody, req.get('x-razorpay-signature'), webhookSecret.value())) { res.sendStatus(401); return; }
   try {
