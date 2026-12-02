@@ -20,14 +20,16 @@ export function parseInput(text) {
 
 export function buildTrace({ root1, root2 }) {
   const t1 = treeFromLevelOrder(root1), t2 = treeFromLevelOrder(root2)
-  const frames = [{ phase: 'start', activeLine: L('set first to the inorder'), pythonLine: 34, which: 0, node: null, values: [], merged: [], message: 'Read each tree in order. In-order reading of a binary search tree gives a sorted list.' }]
+  const frames = [{ phase: 'start', activeLine: L('set first to the inorder'), pythonLine: 34, which: 0, node: null, values: [], merged: [], message: 'Read each tree in order. In-order reading of a binary search tree gives a sorted list.',
+    why: 'An in-order walk of a binary search tree reads values in sorted order, so each tree becomes a sorted list we can merge.', compare: null }]
   const inorder = (root, which) => {
     const out = []
     const visit = node => {
       if (!node) return
       visit(node.left)
       out.push(node.value)
-      frames.push({ phase: 'walk', activeLine: L('append its value'), pythonLine: 28, which, node: node.id, values: [...out], merged: [], message: `Tree ${which} appends ${node.value}.` })
+      frames.push({ phase: 'walk', activeLine: L('append its value'), pythonLine: 28, which, node: node.id, values: [...out], merged: [], message: `Tree ${which} appends ${node.value}.`,
+        why: 'Left subtree comes first, then the node, then the right subtree. The node is the next value in sorted order.', compare: null })
       visit(node.right)
     }
     visit(root)
@@ -37,13 +39,23 @@ export function buildTrace({ root1, root2 }) {
   const merged = []
   let i = 0, j = 0
   while (i < first.length && j < second.length) {
-    if (first[i] <= second[j]) merged.push(first[i++])
+    const front1 = first[i], front2 = second[j]
+    const takeFirst = front1 <= front2
+    if (takeFirst) merged.push(first[i++])
     else merged.push(second[j++])
-    frames.push({ phase: 'merge', activeLine: L('take the smaller front value'), pythonLine: 40, which: 0, node: null, values: [], merged: [...merged], message: `Take ${merged[merged.length - 1]} from the smaller front value.` })
+    frames.push({ phase: 'merge', activeLine: L('take the smaller front value'), pythonLine: 40, which: 0, node: null, values: [], merged: [...merged], message: `Take ${merged[merged.length - 1]} from the smaller front value.`,
+      why: 'The fronts of both lists are the smallest values not yet taken, so the smaller front is the next value of the merged answer.',
+      compare: { left: { label: 'Tree 1 front', value: front1 }, right: { label: 'Tree 2 front', value: front2 }, op: '<=',
+        verdict: takeFirst ? 'Tree 1 front is not larger, so it is taken.' : 'Tree 2 front is smaller, so it is taken.' } })
   }
+  const leftover = first.length - i + second.length - j
   merged.push(...first.slice(i), ...second.slice(j))
-  frames.push({ phase: 'merge', activeLine: L('append the remaining values'), pythonLine: 46, which: 0, node: null, values: [], merged: [...merged], message: 'Append the values left in the list that still has some.' })
-  frames.push({ phase: 'done', activeLine: L('return merged'), pythonLine: 48, which: 0, node: null, values: [], merged: [...merged], message: `All elements in order: ${merged.join(', ')}.` })
+  frames.push({ phase: 'merge', activeLine: L('append the remaining values'), pythonLine: 46, which: 0, node: null, values: [], merged: [...merged], message: 'Append the values left in the list that still has some.',
+    why: `One list is used up, and the other is already sorted, so its ${leftover} leftover value(s) can be appended as they are.`, compare: null })
+  frames.push({ phase: 'done', activeLine: L('return merged'), pythonLine: 48, which: 0, node: null, values: [], merged: [...merged], message: `All elements in order: ${merged.join(', ')}.`,
+    why: 'Every value from both trees has been placed in sorted order, so the merged list is the answer.',
+    compare: { left: { label: 'Merged length', value: merged.length }, right: { label: 'Total values', value: first.length + second.length }, op: '=',
+      verdict: 'Every value from both trees is in the merged list.' } })
   return { input: { root1, root2 }, root1: t1, root2: t2, result: merged, frames }
 }
 

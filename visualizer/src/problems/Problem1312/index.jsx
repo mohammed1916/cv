@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -19,17 +19,15 @@ const definition = {
     { name: "Longest common subsequence with reverse", intuition: "The letters that do not need insertion form a common subsequence with the reversed string.", time: "O(n^2)", space: "O(n^2)" },
   ],
   examples: [
-    { label: 'Mostly there', input: '{"s":"mbadm"}' },
-    { label: 'Already close', input: '{"s":"zzazz"}' },
+    { label: "Two different letters", input: "{\"s\":\"ab\"}" },
     { label: "Single letter", input: "{\"s\":\"a\"}" },
-    { label: "Already a palindrome", input: "{\"s\":\"racecar\"}" },
-    { label: "Longest allowed, all different", input: "{\"s\":\"abcdefghij\"}" },
-    { label: "Long run: ten random letters", input: "{\"s\":\"snddlujptp\"}" },
+    { label: "Already a palindrome", input: "{\"s\":\"level\"}" },
+    { label: "Long run: nine letters", input: "{\"s\":\"dacbdabca\"}" },
   ],
 }
 
 export default function PalindromeInsertions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <DPTable title="best[i][j]: insertions for substring i to j" values={step.table}
       rowLabels={run.input.s.split('')} columnLabels={run.input.s.split('')}
       activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />

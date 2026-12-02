@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -20,17 +20,15 @@ const definition = {
     { name: "Breadth-first with level state", intuition: "Queue each node with its parent and grandparent values and add as you go.", time: "O(n)", space: "O(w)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"values":[6,7,8,2,7,1,3,9,null,1,4,null,null,null,5]}' },
-    { label: 'Small tree', input: '{"values":[2,3,4,5,6,7,8]}' },
-    { label: "Single node", input: "{\"values\":[4]}" },
-    { label: "All values equal", input: "{\"values\":[2,2,2,2,2,2,2]}" },
-    { label: "Fifteen nodes at 100", input: "{\"values\":[100,100,100,100,100,100,100,100,100,100,100,100,100,100,100]}" },
-    { label: "Long run: fifteen random entries", input: "{\"values\":[8,88,77,36,9,28,12,41,50,null,58,16,21,36,15]}" },
+    { label: "Even grandparents", input: "{\"values\":[4,2,7,1,3,null,9,5,6]}" },
+    { label: "Odd grandparents", input: "{\"values\":[3,5,8,9,1,null,4]}" },
+    { label: "Full three levels, all 100", input: "{\"values\":[100,100,100,100,100,100,100]}" },
+    { label: "Long run: fifteen entries", input: "{\"values\":[10,20,31,6,7,null,12,null,null,5,14,null,null,9,8]}" },
   ],
 }
 
 export default function SumEvenGrandparent() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     for (const id of step.counted) roles[id] = 'match'
     if (step.node !== null) roles[step.node] = 'active'

@@ -62,7 +62,8 @@ export function buildTrace({ s, k }) {
   frames.push({
     phase: 'start', activeLine: L('const dp = Array.from'), pythonLine: P('dp = [[0]'),
     message: `A string of ${n} characters. Every single character needs zero deletions to be a palindrome. We fill longer intervals from shorter ones.`,
-    snapshot: snap({ i: null, j: null }),
+    why: 'A single character is already a palindrome, so the diagonal of the table holds zero. Longer intervals are built from these known values.',
+    compare: null, snapshot: snap({ i: null, j: null }),
   })
   for (let length = 2; length <= n; length++) {
     for (let i = 0; i + length <= n; i++) {
@@ -72,6 +73,8 @@ export function buildTrace({ s, k }) {
         frames.push({
           phase: 'match', activeLine: L('dp[i][j] = dp[i + 1][j - 1]'), pythonLine: P('dp[i][j] = dp[i + 1][j - 1]'),
           message: `"${s[i]}" matches "${s[j]}" at positions ${i} and ${j}. The cost stays ${dp[i][j]}, the cost of the inner part.`,
+          why: 'Equal end characters can both stay in one palindrome, so the cheapest plan for this interval is the cheapest plan for the interval inside them.',
+          compare: { left: { label: 'Left end', value: s[i] }, right: { label: 'Right end', value: s[j] }, op: '=', verdict: 'They match, so no extra deletion is needed.' },
           snapshot: snap({ i, j }),
         })
       } else {
@@ -81,6 +84,8 @@ export function buildTrace({ s, k }) {
         frames.push({
           phase: 'split', activeLine: L('dp[i][j] = 1 + Math.min'), pythonLine: P('dp[i][j] = 1 + min'),
           message: `"${s[i]}" and "${s[j]}" differ. Deleting the left end costs ${dropLeft}, deleting the right end costs ${dropRight}; the cheaper one plus 1 gives ${dp[i][j]}.`,
+          why: 'The ends differ, so one of them must be deleted. Each choice leaves a smaller interval whose cost is already in the table, and the cheaper choice is kept.',
+          compare: { left: { label: 'Delete left', value: dropLeft }, right: { label: 'Delete right', value: dropRight }, op: dropLeft <= dropRight ? '<=' : '>', verdict: dropLeft <= dropRight ? 'Deleting the left end is no worse.' : 'Deleting the right end is cheaper.' },
           snapshot: snap({ i, j }),
         })
       }
@@ -91,6 +96,8 @@ export function buildTrace({ s, k }) {
   frames.push({
     phase: 'done', activeLine: L('return dp[0][n - 1] <= k'), pythonLine: P('return dp[0][n - 1]'),
     message: `The whole string needs ${cost} deletion${cost === 1 ? '' : 's'}. With k = ${k}, the answer is ${result}.`,
+    why: 'The whole string is the last interval filled, so its table entry is the fewest deletions needed. Comparing it with k answers the question.',
+    compare: { left: { label: 'Deletions', value: cost }, right: { label: 'k', value: k }, op: cost <= k ? '<=' : '>', verdict: result ? 'Within the allowance, so the answer is true.' : 'Over the allowance, so the answer is false.' },
     snapshot: snap({ i: 0, j: n - 1, cost }),
   })
   return { input: { s, k }, result, frames }

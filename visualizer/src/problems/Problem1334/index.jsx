@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -19,8 +19,8 @@ const definition = {
     { name: "Dijkstra from each city", intuition: "Run shortest paths from each city and count the close neighbours.", time: "O(n m log n)", space: "O(n^2)" },
   ],
   examples: [
-    { label: 'city 3', input: '{"n":4,"edges":[[0,1,3],[1,2,1],[1,3,4],[2,3,1]],"threshold":4}' },
-    { label: 'city 0', input: '{"n":5,"edges":[[0,1,2],[0,4,8],[1,2,3],[1,4,2],[2,3,1],[3,4,1]],"threshold":2}' },
+    { label: 'Path, tie goes to city 3', input: '{"n":4,"edges":[[0,1,2],[1,2,5],[2,3,2]],"threshold":5}' },
+    { label: 'Triangle with a long side', input: '{"n":3,"edges":[[0,1,3],[1,2,3],[0,2,7]],"threshold":4}' },
     { label: "Two cities", input: "{\"n\":2,\"edges\":[[0,1,4]],\"threshold\":4}" },
     { label: "Tied counts pick the larger city", input: "{\"n\":3,\"edges\":[[0,1,2],[1,2,2]],\"threshold\":2}" },
     { label: "No roads", input: "{\"n\":3,\"edges\":[],\"threshold\":5}" },
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function CityNeighbours() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <DistanceMatrixView label="Shortest distance between each pair of cities" matrix={step.matrix} activeCell={step.target ? { row: step.target[0], col: step.target[1] } : null} highlightedCells={step.highlighted} queueLabel="Neighbour counts" queue={step.queue} />
     <output aria-label="Answer">{step.phase === 'done' ? `City: ${run.result}` : 'Working...'}</output>
   </>} renderReasoning={({ step }) => <>

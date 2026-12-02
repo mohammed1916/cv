@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
 
@@ -14,7 +14,7 @@ const definition = {
 }
 
 export default function XorRangeVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     return <>
       <IndexedSequence label="arr" length={run.input.arr.length} valueAt={i => run.input.arr[i]} active={-1}

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, sampleText } from './algorithm'
 
 const definition = {
@@ -46,7 +46,7 @@ function StageStrip({ phases, current }) {
 }
 
 export default function QueriesQualityAndPercentage() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <StageStrip phases={definition.phases} current={step.phase} />
     <CurrentTable table={step.table} />
   </>} renderReasoning={() => <>

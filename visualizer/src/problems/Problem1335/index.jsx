@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
 
@@ -14,7 +14,7 @@ const definition = {
 }
 
 export default function JobScheduleVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const s = step.snapshot
     return <>
       <DPTable title="dp[day][jobs finished] (rows are days, columns are jobs done)" values={s.table}

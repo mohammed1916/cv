@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
 
@@ -14,7 +14,7 @@ const definition = {
 }
 
 export default function StepsToZeroVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const s = step.snapshot
     return <>
       <StackLane title="Current value" items={[String(s.value)]} note={s.rule ? `last rule: ${s.rule}` : undefined} />

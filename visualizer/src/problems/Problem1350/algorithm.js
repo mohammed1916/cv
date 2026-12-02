@@ -36,12 +36,13 @@ export const phases = [
   { id: 'output', label: 'Result', description: 'Report the flagged students by id.' },
 ]
 
-const frame = (phase, sql, py, message, rows) => ({
+const frame = (phase, sql, py, message, rows, extra = {}) => ({
   phase,
   activeLine: sqlLine(sql),
   pythonLine: pyLine(py),
   message,
   rows: rows.map(row => ({ ...row })),
+  ...extra,
 })
 
 export function parseInput(text) {
@@ -67,18 +68,18 @@ export function buildTrace(input) {
   const verdicts = students.map(() => 'pending')
   const view = () => students.map((s, i) => ({ id: s.id, name: s.name, department_id: s.department_id === null ? 'NULL' : s.department_id, verdict: verdicts[i] }))
 
-  frames.push(frame('load', 'FROM Students s', 'known = set(departments', `Compare ${students.length} students with ${departments.length} departments.`, view()))
+  frames.push(frame('load', 'FROM Students s', 'known = set(departments', `Compare ${students.length} students with ${departments.length} departments.`, view(), { why: 'The check needs every department id available as a lookup list before any student row is judged.', compare: null }))
 
   students.forEach((s, i) => {
     if (s.department_id === null) {
       verdicts[i] = 'skipped (NULL)'
-      frames.push(frame('skip', 'WHERE s.department_id IS NOT NULL', 'flagged = students[students["department_id"].notna()]', `${s.name} has no department, so the row is skipped.`, view()))
+      frames.push(frame('skip', 'WHERE s.department_id IS NOT NULL', 'flagged = students[students["department_id"].notna()]', `${s.name} has no department, so the row is skipped.`, view(), { why: 'A NULL department_id points to nothing, so there is no reference to verify and the row is not flagged.', compare: null }))
     } else if (known.has(s.department_id)) {
       verdicts[i] = 'found'
-      frames.push(frame('check', 'AND NOT EXISTS', 'flagged = flagged[~flagged', `Department ${s.department_id} exists for ${s.name}.`, view()))
+      frames.push(frame('check', 'AND NOT EXISTS', 'flagged = flagged[~flagged', `Department ${s.department_id} exists for ${s.name}.`, view(), { why: `Department ${s.department_id} is in the departments list, so this student's reference is valid and the NOT EXISTS test fails.`, compare: null }))
     } else {
       verdicts[i] = 'missing'
-      frames.push(frame('flag', 'SELECT 1 FROM Departments d', 'flagged = flagged[~flagged', `Department ${s.department_id} is missing for ${s.name}: flag it.`, view()))
+      frames.push(frame('flag', 'SELECT 1 FROM Departments d', 'flagged = flagged[~flagged', `Department ${s.department_id} is missing for ${s.name}: flag it.`, view(), { why: `No department has id ${s.department_id}, so the reference is dangling and this student is reported as invalid.`, compare: null }))
     }
   })
 
@@ -86,6 +87,6 @@ export function buildTrace(input) {
     .filter((s, i) => verdicts[i] === 'missing')
     .map(s => ({ id: s.id, name: s.name }))
     .sort((a, b) => a.id - b.id)
-  frames.push(frame('output', 'ORDER BY s.id', 'return flagged[["id", "name"]]', `${result.length} invalid student${result.length === 1 ? '' : 's'}.`, result))
+  frames.push(frame('output', 'ORDER BY s.id', 'return flagged[["id", "name"]]', `${result.length} invalid student${result.length === 1 ? '' : 's'}.`, result, { why: 'Every student has been judged, so the flagged rows are sorted by id and returned as the answer.', compare: null }))
   return { input, result, frames }
 }

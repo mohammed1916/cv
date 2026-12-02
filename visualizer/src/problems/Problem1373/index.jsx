@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -18,8 +18,8 @@ const definition = {
     { name: "Post-order with bounds", intuition: "Each subtree reports its minimum, maximum and sum, and is valid if its children are.", time: "O(n)", space: "O(h)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"tree":[1,4,3,2,4,2,5,null,null,null,null,null,null,4,6]}' },
-    { label: 'Example 2', input: '{"tree":[4,3,null,1,2]}' },
+    { label: 'Mixed tree, best subtree sum 14', input: '{"tree":[10,5,15,1,8,null,7]}' },
+    { label: 'Whole tree is a search tree', input: '{"tree":[6,2,9]}' },
     { label: "Single node", input: "{\"tree\":[7]}" },
     { label: "Negative sums give zero", input: "{\"tree\":[-5,-9,-2]}" },
     { label: "Extremes at both limits", input: "{\"tree\":[0,-40,40,-40,null,-30,40]}" },
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function MaximumSumBst() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     Object.entries(step.marks).forEach(([id, label]) => { roles[id] = label.startsWith('BST') ? 'visited' : 'pruned' })
     if (step.node !== null) roles[step.node] = 'active'

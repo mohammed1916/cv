@@ -163,43 +163,70 @@ export function buildTrace({ root1, root2, target }) {
   const emit = (phase, codeText, pyText, message, extra = {}) => frames.push({
     phase, activeLine: L(codeText), pythonLine: P(pyText), message,
     first: first.slice(), second: second.slice(), walk: null, current: null, i: -1, j: -1, sum: null, pair: null,
+    why: null, compare: null,
     ...extra,
   })
 
-  emit('setup', 'first ← walk(root1)', 'first = []', `Two trees with ${inorderValues(root1).length} and ${inorderValues(root2).length} nodes.`)
+  emit('setup', 'first ← walk(root1)', 'first = []', `Two trees with ${inorderValues(root1).length} and ${inorderValues(root2).length} nodes.`, {
+    why: 'Both trees are flattened before any pair is tried, because the two pointer search only works on sorted lists.',
+  })
   function walk(node, out, which) {
     if (!node) return
     walk(node.left, out, which)
     out.push(node.value)
-    emit('collect', 'visit node', 'out.append(node.val)', `Visit ${node.value} and add it to the ${which} list.`, { walk: which, current: node.value })
+    emit('collect', 'visit node', 'out.append(node.val)', `Visit ${node.value} and add it to the ${which} list.`, {
+      walk: which, current: node.value,
+      why: 'An in-order walk finishes the left subtree before it visits a node, so each value is appended after every smaller value. The list grows in sorted order.',
+    })
     walk(node.right, out, which)
   }
   walk(buildTree(root1), first, 'first')
   walk(buildTree(root2), second, 'second')
-  emit('collect', 'first ← walk(root1)', 'walk(root2, second)', 'Both sorted lists are ready.', {})
+  emit('collect', 'first ← walk(root1)', 'walk(root2, second)', 'Both sorted lists are ready.', {
+    why: 'With both lists sorted, the smallest candidate sits at the front of the first list and the largest at the back of the second. The search can start from those ends.',
+  })
 
   let i = 0
   let j = second.length - 1
   let pair = null
-  emit('pair', 'i ← 0; j ← last index', 'i, j = 0, len(second) - 1', `Start at ${first[0]} in the first list and ${second[j]} in the second.`, { i, j })
+  emit('pair', 'i ← 0; j ← last index', 'i, j = 0, len(second) - 1', `Start at ${first[0]} in the first list and ${second[j]} in the second.`, {
+    i, j, why: 'Starting i at the smallest value and j at the largest gives the search both extremes. Each later move discards only values that cannot form the target.',
+  })
   while (i < first.length && j >= 0) {
     const total = first[i] + second[j]
-    emit('pair', 'sum ← first[i] + second[j]', 'total = first[i] + second[j]', `${first[i]} + ${second[j]} = ${total}; target is ${target}.`, { i, j, sum: total })
+    emit('pair', 'sum ← first[i] + second[j]', 'total = first[i] + second[j]', `${first[i]} + ${second[j]} = ${total}; target is ${target}.`, {
+      i, j, sum: total, why: 'The sum of the two current values is the only quantity that decides which pointer moves.',
+    })
     if (total === target) {
       pair = [first[i], second[j]]
-      emit('pair', 'IF sum equals target', 'if total == target', `${first[i]} and ${second[j]} sum to ${target}.`, { i, j, sum: total, pair })
+      emit('pair', 'IF sum equals target', 'if total == target', `${first[i]} and ${second[j]} sum to ${target}.`, {
+        i, j, sum: total, pair,
+        why: 'A sum equal to the target means these two values form a valid pair, so the search can stop with that answer.',
+        compare: { left: { label: 'Sum', value: total }, right: { label: 'Target', value: target }, op: '=', verdict: 'Equal, so a pair is found.' },
+      })
       break
     }
     if (total < target) {
-      emit('pair', 'IF sum < target', 'if total < target', `${total} is below ${target}, so move i up.`, { i, j, sum: total })
+      emit('pair', 'IF sum < target', 'if total < target', `${total} is below ${target}, so move i up.`, {
+        i, j, sum: total,
+        why: 'The first list is sorted, so the pointer at i holds the smallest value still in play. A larger sum needs a larger first value, so i moves up.',
+        compare: { left: { label: 'Sum', value: total }, right: { label: 'Target', value: target }, op: '<', verdict: 'Below the target, so i moves up.' },
+      })
       i += 1
     } else {
-      emit('pair', 'IF sum < target', 'else', `${total} is above ${target}, so move j down.`, { i, j, sum: total })
+      emit('pair', 'IF sum < target', 'else', `${total} is above ${target}, so move j down.`, {
+        i, j, sum: total,
+        why: 'A sum above the target needs a smaller value. The second list is sorted, so j moves down to the next smaller value.',
+        compare: { left: { label: 'Sum', value: total }, right: { label: 'Target', value: target }, op: '>', verdict: 'Above the target, so j moves down.' },
+      })
       j -= 1
     }
   }
   const result = pair !== null
   emit('done', result ? 'IF sum equals target' : 'RETURN false', result ? 'return True' : 'return False',
-    result ? 'A pair sums to the target.' : 'The pointers met without a pair.', { i, j, pair, result })
+    result ? 'A pair sums to the target.' : 'The pointers met without a pair.', {
+      i, j, pair, result,
+      why: result ? 'The pair found has the target sum, so the answer is true.' : 'Each move discarded only values that could not reach the target, so every candidate pair has been ruled out.',
+    })
   return { input: { root1, root2, target }, result, pair, frames }
 }

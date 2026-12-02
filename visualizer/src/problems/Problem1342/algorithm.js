@@ -6,8 +6,8 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Fourteen', input: '14' },
-  { label: 'Eight', input: '8' },
+  { label: 'Twelve', input: '12' },
+  { label: 'Twenty', input: '20' },
   { label: 'Zero', input: '0' },
     { label: "Single step", input: "1" },
     { label: "Power of two", input: "1024" },
@@ -29,22 +29,23 @@ export function buildTrace(num) {
   let x = num
   let steps = 0
   const snap = (extra = {}) => ({ value: x, steps, ...extra })
-  const frames = [{ phase: 'start', activeLine: L('let steps = 0'), pythonLine: P('steps = 0'), snapshot: snap(),
+  const frames = [{ why: 'The loop needs a step counter and a working copy of the number, so the count starts at zero and x holds the input.', compare: null, phase: 'start', activeLine: L('let steps = 0'), pythonLine: P('steps = 0'), snapshot: snap(),
     message: `Start at ${num} with 0 steps.` }]
   while (x > 0) {
+    const before = x
     if (x % 2 === 0) {
       x = x / 2
       steps++
-      frames.push({ phase: 'even', activeLine: L('if (x % 2 === 0)'), pythonLine: P('if x % 2 == 0'), snapshot: snap({ rule: 'halve' }),
+      frames.push({ why: 'An even number is divided by two exactly, which removes one bit and reaches zero faster than subtracting one at a time.', compare: { left: { label: 'Remainder of the value by 2', value: before % 2 }, right: { label: 'Even remainder', value: 0 }, op: '=', verdict: 'Equal to 0, so the value is halved.' }, phase: 'even', activeLine: L('if (x % 2 === 0)'), pythonLine: P('if x % 2 == 0'), snapshot: snap({ rule: 'halve' }),
         message: `Even, so halve: ${x * 2} becomes ${x} (step ${steps}).` })
     } else {
       x = x - 1
       steps++
-      frames.push({ phase: 'odd', activeLine: L('x = x - 1'), pythonLine: P('x -= 1'), snapshot: snap({ rule: 'subtract' }),
+      frames.push({ why: 'An odd number cannot be halved exactly, so one is removed first to make it even.', compare: { left: { label: 'Remainder of the value by 2', value: before % 2 }, right: { label: 'Even remainder', value: 0 }, op: '≠', verdict: 'Not 0, so the value is odd and one is subtracted.' }, phase: 'odd', activeLine: L('x = x - 1'), pythonLine: P('x -= 1'), snapshot: snap({ rule: 'subtract' }),
         message: `Odd, so subtract one: the value is now ${x} (step ${steps}).` })
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return steps'), pythonLine: P('return steps'), snapshot: snap({ value: 0, result: steps }),
+  frames.push({ why: 'The value has reached zero, so the number of steps taken is the answer.', compare: { left: { label: 'Value', value: x }, right: { label: 'Target', value: 0 }, op: '=', verdict: 'Reached zero, so the loop stops.' }, phase: 'done', activeLine: L('return steps'), pythonLine: P('return steps'), snapshot: snap({ value: 0, result: steps }),
     message: `Reached 0 in ${steps} step(s).`, result: steps })
   return { input: num, result: steps, frames }
 }

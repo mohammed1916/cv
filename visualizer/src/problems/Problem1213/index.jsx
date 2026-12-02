@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 
 const definition = {
@@ -14,7 +14,7 @@ const POINTER = ['i', 'j', 'k']
 const cell = { display: 'inline-grid', justifyItems: 'center', minWidth: 40, padding: '2px 6px', marginRight: 4, border: '1px solid var(--border)', borderRadius: 4, fontFamily: 'monospace' }
 
 export default function IntersectionOfThreeSortedArrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const arrays = [['a', run.input.a], ['b', run.input.b], ['c', run.input.c]]
     const { common, pos, low, moved = [] } = step.snapshot
     return <>

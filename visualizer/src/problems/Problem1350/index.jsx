@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -16,7 +16,8 @@ const definition = {
     { name: "Left join with null check", intuition: "Join and keep students with no matching department.", time: "O(s + d)", space: "O(s + d)" },
   ],
   examples: [
-    { label: 'Example', input: '{"departments":[{"id":1,"name":"Physics"},{"id":2,"name":"Biology"},{"id":3,"name":"History"}],"students":[{"id":10,"name":"Ivy","department_id":1},{"id":11,"name":"Jun","department_id":null},{"id":12,"name":"Kai","department_id":4},{"id":13,"name":"Lea","department_id":2},{"id":14,"name":"Max","department_id":9}]}' },
+    { label: 'One invalid id', input: '{"departments":[{"id":3,"name":"Music"},{"id":4,"name":"Drama"}],"students":[{"id":20,"name":"Ren","department_id":3},{"id":21,"name":"Sol","department_id":8}]}' },
+    { label: 'Null skipped, one invalid id', input: '{"departments":[{"id":5,"name":"Chess"}],"students":[{"id":30,"name":"Tia","department_id":null},{"id":31,"name":"Uma","department_id":5},{"id":32,"name":"Vic","department_id":6}]}' },
     { label: 'All valid', input: '{"departments":[{"id":1,"name":"Math"}],"students":[{"id":5,"name":"Ora","department_id":1}]}' },
     { label: "No students", input: "{\"departments\":[{\"id\":1,\"name\":\"Art\"}],\"students\":[]}" },
     { label: "Shared department", input: "{\"departments\":[{\"id\":1,\"name\":\"Art\"},{\"id\":2,\"name\":\"Law\"}],\"students\":[{\"id\":7,\"name\":\"Noa\",\"department_id\":2},{\"id\":8,\"name\":\"Oz\",\"department_id\":2}]}" },
@@ -35,7 +36,7 @@ function RowTable({ label, rows }) {
 }
 
 export default function StudentsWithInvalidDepartments() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <RowTable label="Current rows" rows={step.rows} />
     {step.phase === 'output' && <p>Invalid students: {step.rows.map(r => r.name).join(', ') || 'none'}</p>}
   </>} renderReasoning={() => <>

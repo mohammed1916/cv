@@ -16,24 +16,38 @@ export function buildTrace({ tree }) {
   const root = treeFromLevelOrder(tree)
   let best = 0
   const marks = {}
-  const frames = [{ phase: 'start', pythonLine: 26, activeLine: L('set best to 0'), node: null, marks: {}, best, message: 'An empty subtree is a BST with sum 0, so the answer is at least 0.' }]
+  const frames = [{ phase: 'start', pythonLine: 26, activeLine: L('set best to 0'), node: null, marks: {}, best, message: 'An empty subtree is a BST with sum 0, so the answer is at least 0.',
+    why: 'The answer must be at least zero, because an empty subtree counts as a BST with sum 0. Starting best at 0 covers that case.',
+    compare: null }]
   const walk = node => {
     if (!node) return EMPTY
     const left = walk(node.left)
     const right = walk(node.right)
     if (left.ok && right.ok && left.hi < node.value && node.value < right.lo) {
       const sum = left.sum + right.sum + node.value
+      const previousBest = best
       best = Math.max(best, sum)
       marks[node.id] = `BST sum ${sum}`
-      frames.push({ phase: 'bst', pythonLine: 35, activeLine: L('if both sides are BSTs'), node: node.id, marks: { ...marks }, best, message: `The subtree at ${node.value} is a BST with sum ${sum}. Best so far: ${best}.` })
+      frames.push({ phase: 'bst', pythonLine: 35, activeLine: L('if both sides are BSTs'), node: node.id, marks: { ...marks }, best, message: `The subtree at ${node.value} is a BST with sum ${sum}. Best so far: ${best}.`,
+        why: `Both children are valid BSTs and ${node.value} sits between the largest value on the left and the smallest on the right, so this whole subtree is a BST worth ${sum}.`,
+        compare: { left: { label: 'Subtree sum', value: sum }, right: { label: 'Best before', value: previousBest }, op: '>',
+          verdict: sum > previousBest ? 'The sum is larger, so it becomes the best.' : 'The sum is not larger, so the best stays.' } })
       return { ok: true, lo: Math.min(node.value, left.lo), hi: Math.max(node.value, right.hi), sum }
     }
     marks[node.id] = 'not a BST'
-    frames.push({ phase: 'reject', pythonLine: 37, activeLine: L('otherwise'), node: node.id, marks: { ...marks }, best, message: `The subtree at ${node.value} is not a BST, so no sum is taken from it.` })
+    // Name the ordering check that fails here, if one of the sides is a BST but the value does not fit.
+    const failing = !(left.ok && right.ok) ? null
+      : left.hi >= node.value ? { left: { label: 'Largest on left', value: left.hi }, right: { label: 'Node value', value: node.value }, op: '<', verdict: 'The left side is not below this value, so the order breaks.' }
+      : { left: { label: 'Node value', value: node.value }, right: { label: 'Smallest on right', value: right.lo }, op: '<', verdict: 'The right side is not above this value, so the order breaks.' }
+    frames.push({ phase: 'reject', pythonLine: 37, activeLine: L('otherwise'), node: node.id, marks: { ...marks }, best, message: `The subtree at ${node.value} is not a BST, so no sum is taken from it.`,
+      why: 'This subtree breaks the BST order or has a child that is not a BST, so none of its values can be counted toward a BST sum.',
+      compare: failing })
     return { ok: false, lo: 0, hi: 0, sum: 0 }
   }
   walk(root)
-  frames.push({ phase: 'done', pythonLine: 39, activeLine: L('return best'), node: null, marks: { ...marks }, best, message: `Largest BST subtree sum: ${best}.` })
+  frames.push({ phase: 'done', pythonLine: 39, activeLine: L('return best'), node: null, marks: { ...marks }, best, message: `Largest BST subtree sum: ${best}.`,
+    why: 'Every subtree has been checked, so best holds the largest BST sum found anywhere in the tree.',
+    compare: null })
   return { input: { tree }, root, result: best, frames }
 }
 

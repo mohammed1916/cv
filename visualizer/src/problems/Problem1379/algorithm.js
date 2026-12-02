@@ -18,12 +18,17 @@ export function parseInput(text) {
 export function buildTrace({ root, target }) {
   const original = treeFromLevelOrder(root)
   const clone = treeFromLevelOrder(root)
-  const frames = [{ phase: 'start', pythonLine: 35, activeLine: L('set the answer to the path'), active: null, path: '', message: `Search the original tree for ${target}, recording the path of left and right turns.` }]
+  const frames = [{ phase: 'start', pythonLine: 35, activeLine: L('set the answer to the path'), active: null, path: '', message: `Search the original tree for ${target}, recording the path of left and right turns.`,
+    why: 'The clone has exactly the same shape as the original, so only the original needs searching. The turns that reach the target there also reach its copy in the clone.', compare: null }]
   const search = (node, path) => {
     if (!node) return null
-    frames.push({ phase: 'visit', pythonLine: 28, activeLine: L('if this node has the target value'), active: node.id, path, message: `Visit ${node.value} at path ${path || 'root'}.` })
+    frames.push({ phase: 'visit', pythonLine: 28, activeLine: L('if this node has the target value'), active: node.id, path, message: `Visit ${node.value} at path ${path || 'root'}.`,
+      why: `Node ${node.value} sits at path ${path || 'root'}. Its value is compared with the target before either of its subtrees is searched.`,
+      compare: { left: { label: 'Node value', value: node.value }, right: { label: 'Target', value: target }, op: '=', verdict: node.value === target ? 'They match, so this node is the target.' : 'They differ, so the search goes into its subtrees.' } })
     if (node.value === target) {
-      frames.push({ phase: 'found', pythonLine: 29, activeLine: L('return path'), active: node.id, path, message: `Found ${target} at path ${path || 'root'}. The clone has the same path.` })
+      frames.push({ phase: 'found', pythonLine: 29, activeLine: L('return path'), active: node.id, path, message: `Found ${target} at path ${path || 'root'}. The clone has the same path.`,
+      why: `The value matches the target, so the turns recorded so far (${path || 'none'}) identify the node. The same turns in the clone reach its copy.`,
+      compare: { left: { label: 'Node value', value: node.value }, right: { label: 'Target', value: target }, op: '=', verdict: 'Equal, so the search stops with this path.' } })
       return path
     }
     const left = search(node.left, path + 'L')
@@ -36,7 +41,8 @@ export function buildTrace({ root, target }) {
     for (const turn of result) cur = turn === 'L' ? cur.left : cur.right
     return cur
   })()
-  frames.push({ phase: 'done', pythonLine: 35, activeLine: L('return the answer'), active: cloneNode.id, path: result, message: `Corresponding node in the clone: value ${cloneNode.value}, path ${result || 'root'}.` })
+  frames.push({ phase: 'done', pythonLine: 35, activeLine: L('return the answer'), active: cloneNode.id, path: result, message: `Corresponding node in the clone: value ${cloneNode.value}, path ${result || 'root'}.`,
+    why: 'Starting at the clone root and following the recorded turns lands on the node that corresponds to the target.', compare: null })
   return { input: { root, target }, display: original, result, frames }
 }
 

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
@@ -15,7 +15,7 @@ const definition = {
 }
 
 export default function LuckyNumbersVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const row = s.row === undefined ? [] : Array.from({ length: run.input.matrix[0].length }, (_, c) => ({ row: s.row, col: c }))
     const col = s.col === undefined ? [] : Array.from({ length: run.input.matrix.length }, (_, r) => ({ row: r, col: s.col }))

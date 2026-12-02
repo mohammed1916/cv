@@ -8,9 +8,9 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Not a palindrome', input: '{"s":"ababa"}' },
-  { label: 'Palindrome', input: '{"s":"abba"}' },
-  { label: 'Mixed letters', input: '{"s":"baabb"}' },
+  { label: 'Not a palindrome', input: '{"s":"abbab"}' },
+  { label: 'Palindrome', input: '{"s":"aabbaa"}' },
+  { label: 'Mixed letters', input: '{"s":"babba"}' },
     { label: "Single letter", input: "{\"s\":\"a\"}" },
     { label: "Alternating letters", input: "{\"s\":\"abab\"}" },
     { label: "Twenty letters, alternating", input: "{\"s\":\"abababababababababab\"}" },
@@ -30,26 +30,32 @@ export function buildTrace(input) {
   const n = s.length
   const snap = (l, r, extra = {}) => ({ s, l, r, ...extra })
   const frames = [{ phase: 'start', activeLine: L('if (s.length === 0)'), pythonLine: P('if not s'), snapshot: snap(0, n - 1),
-    message: `Check whether ${JSON.stringify(s)} reads the same both ways.` }]
+    message: `Check whether ${JSON.stringify(s)} reads the same both ways.`, why: 'Only two letters exist, so the answer depends on whether the whole string is a palindrome: one step if it is, two steps if not.', compare: null }]
   if (n === 0) {
-    frames.push({ phase: 'empty', activeLine: L('return 0'), pythonLine: P('return 0'), snapshot: snap(null, null), message: 'An empty string takes 0 steps.', result: 0 })
+    frames.push({ phase: 'empty', activeLine: L('return 0'), pythonLine: P('return 0'), snapshot: snap(null, null), message: 'An empty string takes 0 steps.', why: 'With no letters there is nothing to remove.', compare: null, result: 0 })
     return { input: s, result: 0, frames }
   }
   let l = 0, r = n - 1, palindrome = true
   while (l < r) {
     frames.push({ phase: 'compare', activeLine: L('while (l < r)'), pythonLine: P('while l < r'), snapshot: snap(l, r),
-      message: `Compare ${s[l]} at l = ${l} with ${s[r]} at r = ${r}.` })
+      message: `Compare ${s[l]} at l = ${l} with ${s[r]} at r = ${r}.`,
+      why: 'A palindrome must match at every mirrored pair, so the outermost remaining pair is checked first.',
+      compare: { left: { label: 's[l]', value: s[l] }, right: { label: 's[r]', value: s[r] }, op: '=', verdict: s[l] === s[r] ? 'They match, so move both pointers inward.' : 'They differ, so the string is not a palindrome.' } })
     if (s[l] !== s[r]) { palindrome = false; break }
     l++; r--
   }
   if (palindrome) {
     frames.push({ phase: 'palindrome', activeLine: L('return 1'), pythonLine: P('return 1'), snapshot: snap(null, null),
-      message: 'Every pair matches, so the whole string is a palindrome: one step.', result: 1 })
+      message: 'Every pair matches, so the whole string is a palindrome: one step.',
+      why: 'Removing the whole palindrome takes a single move, and no fewer moves are possible for a non-empty string.',
+      compare: { left: { label: 'l', value: l }, right: { label: 'r', value: r }, op: '>=', verdict: 'The pointers crossed, so every pair matched.' }, result: 1 })
     return { input: s, result: 1, frames }
   }
   frames.push({ phase: 'split', activeLine: L('return 2'), pythonLine: P('return 2'), snapshot: snap(null, null),
-    message: 'The pair did not match, so the string is not a palindrome. Remove all a letters, then all b letters: two steps.', result: 2 })
-  frames.push({ phase: 'done', activeLine: L('return 2'), pythonLine: P('return 2'), snapshot: snap(null, null), message: 'Return 2.', result: 2 })
+    message: 'The pair did not match, so the string is not a palindrome. Remove all a letters, then all b letters: two steps.',
+      why: 'Removing every a clears all a letters in one move, and removing every b clears the rest, so two moves always suffice.',
+      compare: { left: { label: 's[l]', value: s[l] }, right: { label: 's[r]', value: s[r] }, op: '≠', verdict: 'They differ, so the string is not a palindrome.' }, result: 2 })
+  frames.push({ phase: 'done', activeLine: L('return 2'), pythonLine: P('return 2'), snapshot: snap(null, null), message: 'Return 2.', why: 'Two moves are the most a two-letter string can need, and this string needs them.', compare: null, result: 2 })
   return { input: s, result: 2, frames }
 }
 

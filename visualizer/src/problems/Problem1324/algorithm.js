@@ -38,15 +38,23 @@ export function buildTrace(input) {
   const push = (phase, activeLine, message, extra = {}) =>
     frames.push({ phase, activeLine, message, words, result: [...result], ...extra })
 
-  push('split', 1, `Split s into ${words.length} words.`)
-  push('measure', 2, `The longest word has ${width} characters, so the answer has ${width} rows.`, { width })
+  push('split', 1, `Split s into ${words.length} words.`, {
+    why: 'The columns are built from whole words, so the sentence must first be cut at its single spaces.', compare: null })
+  push('measure', 2, `The longest word has ${width} characters, so the answer has ${width} rows.`, { width,
+    why: 'A column can only hold as many letters as the longest word, so the longest word sets the number of rows.', compare: null })
   for (let row = 0; row < width; row += 1) {
     const chars = words.map(word => (row < word.length ? word[row] : ' '))
     const raw = chars.join('')
-    push('row', 4, `Row ${row}: take character ${row} of each word; use a space where a word is shorter.`, { row, chars, raw })
+    push('row', 4, `Row ${row}: take character ${row} of each word; use a space where a word is shorter.`, { row, chars, raw,
+      why: `Row ${row} is the letter at index ${row} of every word that is long enough, with spaces filling the gaps.`,
+      compare: { left: { label: 'Row', value: row }, right: { label: 'Width', value: width }, op: '<',
+        verdict: row < width ? 'Row is still inside the longest word, so build it.' : 'Past the longest word, so the loop ends.' } })
     result.push(raw.replace(/ +$/, ''))
-    push('trim', 5, `Remove trailing spaces from row ${row} and add it to the answer.`, { row, chars, raw })
+    push('trim', 5, `Remove trailing spaces from row ${row} and add it to the answer.`, { row, chars, raw,
+      why: 'Trailing spaces only appear because a short word left a gap at the end of the row, and the problem asks for them to be removed.',
+      compare: null })
   }
-  push('done', 6, `Return the ${result.length} rows.`, { result: [...result] })
+  push('done', 6, `Return the ${result.length} rows.`, { result: [...result],
+    why: 'Every row has been built and trimmed, so the list of rows is the answer.', compare: null })
   return { input: { s }, result: [...result], frames }
 }

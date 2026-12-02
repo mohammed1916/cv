@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -18,7 +18,7 @@ const definition = {
     { name: "Insertion sort per diagonal", intuition: "Insert each value into its diagonal in order.", time: "O(mn min(m, n))", space: "O(mn)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"mat":[[3,3,1,1],[2,2,1,2],[1,1,1,2]]}' },
+    { label: 'Three by three', input: '{"mat":[[4,2,7],[3,8,1],[9,5,6]]}' },
     { label: 'Single row', input: '{"mat":[[5,2,9]]}' },
     { label: "Single cell", input: "{\"mat\":[[9]]}" },
     { label: "Equal values", input: "{\"mat\":[[5,5],[5,5]]}" },
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function SortDiagonally() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <MatrixGrid label="Matrix" matrix={step.mat} highlightedCells={step.cells.map(([row, col]) => ({ row, col }))} />
     <output aria-label="Diagonal status">{step.message}</output>
   </>} renderReasoning={() => <>

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -18,8 +18,8 @@ const definition = {
     { name: "Parallel depth-first", intuition: "Walk both trees together and return the clone when the original matches the target.", time: "O(n)", space: "O(h)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"root":[7,4,3,null,null,6,19],"target":3}' },
-    { label: 'Example 2', input: '{"root":[7],"target":7}' },
+    { label: 'Deep target on the left', input: '{"root":[4,2,6,1,3,null,8],"target":3}' },
+    { label: 'Right then left', input: '{"root":[5,null,9,8],"target":8}' },
     { label: "Single node", input: "{\"root\":[1],\"target\":1}" },
     { label: "Deep target in a clone", input: "{\"root\":[5,3,8,1,4,7,9,null,2],\"target\":2}" },
     { label: "Fifteen nodes", input: "{\"root\":[10,3,14,null,19,2,20,null,null,4,6,null,null,null,12],\"target\":12}" },
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function FindCorrespondingNode() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     if (step.active !== null) roles[step.active] = step.phase === 'found' || step.phase === 'done' ? 'match' : 'active'
     return <>

@@ -6,9 +6,9 @@ export const phases = [
 
 export const examples = [
   { label: 'Plain appends', input: '{"nums":[9,2,7,4],"index":[0,1,2,3]}' },
-  { label: 'Shifting inserts', input: '{"nums":[0,1,2,3,4],"index":[0,1,2,2,1]}' },
-  { label: 'Front inserts', input: '{"nums":[1,2,3,4,0],"index":[0,1,2,3,0]}' },
-  { label: 'Single value', input: '{"nums":[1],"index":[0]}' },
+  { label: 'Mixed inserts into the middle', input: '{"nums":[7,3,5,1],"index":[0,0,2,1]}' },
+  { label: 'Five values, front and middle', input: '{"nums":[8,2,6,0,5],"index":[0,1,1,0,3]}' },
+  { label: 'Insert between earlier values', input: '{"nums":[2,4,6,8],"index":[0,1,2,1]}' },
   { label: "Single insert", input: "{\"nums\":[5],\"index\":[0]}" },
   { label: "Equal values insert at front", input: "{\"nums\":[1,1,1],\"index\":[0,0,0]}" },
   { label: "Largest case, all at the front", input: "{\"nums\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29],\"index\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}" },
@@ -31,13 +31,23 @@ export function buildTrace({ nums, index }) {
   const target = []
   const snap = (extra = {}) => ({ target: [...target], ...extra })
   const frames = [{ phase: 'start', activeLine: L('const target = []'), pythonLine: P('target = []'), snapshot: snap(),
+    why: 'The target starts empty, so every value must be placed by its index as the insertions happen.',
+    compare: null,
     message: `Build the target array from ${nums.length} insertions.` }]
   for (let i = 0; i < nums.length; i++) {
+    const lengthBefore = target.length
     target.splice(index[i], 0, nums[i])
     frames.push({ phase: 'insert', activeLine: L('target.splice'), pythonLine: P('target.insert'), snapshot: snap({ at: index[i], value: nums[i] }),
+      why: index[i] === lengthBefore
+        ? `Index ${index[i]} is the end of the target, so ${nums[i]} is appended and nothing shifts.`
+        : `Index ${index[i]} sits before ${lengthBefore - index[i]} existing value(s), so those values move one place right to make room for ${nums[i]}.`,
+      compare: { left: { label: 'Insert position', value: index[i] }, right: { label: 'Length before insert', value: lengthBefore }, op: '<=',
+        verdict: index[i] <= lengthBefore ? 'The position is inside the target so far, so the insert is valid.' : 'The position is past the end, so the insert would fail.' },
       message: `Insert ${nums[i]} at position ${index[i]}; the target is now [${target.join(', ')}].` })
   }
   frames.push({ phase: 'done', activeLine: L('return target'), pythonLine: P('return target'), snapshot: snap({ result: [...target] }),
+    why: 'Every value has been inserted in order, so the array now holds the requested target.',
+    compare: null,
     message: `Return [${target.join(', ')}].`, result: target })
   return { input: { nums, index }, result: [...target], frames }
 }

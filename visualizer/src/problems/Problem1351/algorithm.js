@@ -6,8 +6,8 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Staircase', input: '[[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]]' },
-  { label: 'Positive grid', input: '[[3,2],[1,0]]' },
+  { label: 'Mixed rows with a negative tail', input: '[[2,1,-3],[0,-1,-4],[-4,-5,-6]]' },
+  { label: 'Two columns, negatives in lower rows', input: '[[5,4],[3,-1],[-2,-6]]' },
   { label: 'All negative', input: '[[-1,-2],[-3,-4]]' },
     { label: "Single cell", input: "[[5]]" },
     { label: "Equal values", input: "[[3,3],[3,3]]" },
@@ -36,21 +36,27 @@ export function buildTrace(grid) {
   let r = m - 1, c = 0, count = 0
   const snap = (extra = {}) => ({ grid, r, c, count, ...extra })
   const frames = [{ phase: 'start', activeLine: L('let r = m - 1'), pythonLine: P('r, c = m - 1'), snapshot: snap(),
-    message: 'Start at the bottom-left corner and move up or right.' }]
+    message: 'Start at the bottom-left corner and move up or right.',
+    why: 'Starting at the bottom-left lets each step decide between two moves: a negative means the row is finished, and a non-negative means the next column may still hold negatives.', compare: null }]
   while (r >= 0 && c < n) {
     if (grid[r][c] < 0) {
       count += n - c
       frames.push({ phase: 'neg', activeLine: L('count += n - c'), pythonLine: P('count += n - c'), snapshot: snap({ counted: n - c }),
-        message: `${grid[r][c]} at row ${r}, column ${c} is negative, so the ${n - c} cells to its right are negative too. Count ${count} so far.` })
+        message: `${grid[r][c]} at row ${r}, column ${c} is negative, so the ${n - c} cells to its right are negative too. Count ${count} so far.`,
+        why: 'Each row is sorted from largest to smallest, so a negative cell makes every cell to its right negative as well.',
+        compare: { left: { label: 'Cell value', value: grid[r][c] }, right: { label: 'Limit', value: 0 }, op: '<', verdict: 'Negative, so the rest of this row is counted and the pointer moves up.' } })
       r--
     } else {
       frames.push({ phase: 'nonneg', activeLine: L('c++'), pythonLine: P('c += 1'), snapshot: snap(),
-        message: `${grid[r][c]} at row ${r}, column ${c} is not negative, so move right.` })
+        message: `${grid[r][c]} at row ${r}, column ${c} is not negative, so move right.`,
+        why: 'A non-negative cell means the negatives in this row start further right, so the column pointer advances.',
+        compare: { left: { label: 'Cell value', value: grid[r][c] }, right: { label: 'Limit', value: 0 }, op: '>=', verdict: 'Not negative, so the pointer moves right.' } })
       c++
     }
   }
   frames.push({ phase: 'done', activeLine: L('return count'), pythonLine: P('return count'), snapshot: snap({ r: -1, c: -1 }),
-    message: `Return ${count}: every negative has been counted once.`, result: count })
+    message: `Return ${count}: every negative has been counted once.`, result: count,
+    why: 'The pointer has left the grid, so every negative cell has been counted exactly once.', compare: null })
   return { input: grid, result: count, frames }
 }
 

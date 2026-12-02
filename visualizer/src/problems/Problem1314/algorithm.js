@@ -6,12 +6,10 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Three by three, k = 1', input: '{"mat":[[1,2,3],[4,5,6],[7,8,9]],"k":1}' },
-  { label: 'Two by two, k = 2', input: '{"mat":[[1,2],[3,4]],"k":2}' },
-    { label: "Single cell", input: "{\"mat\":[[7]],\"k\":1}" },
-    { label: "Equal values", input: "{\"mat\":[[1,1],[1,1]],\"k\":3}" },
-    { label: "Eight by eight, all nines", input: "{\"mat\":[[9,9,9,9,9,9,9,9],[9,9,9,9,9,9,9,9],[9,9,9,9,9,9,9,9],[9,9,9,9,9,9,9,9],[9,9,9,9,9,9,9,9],[9,9,9,9,9,9,9,9],[9,9,9,9,9,9,9,9],[9,9,9,9,9,9,9,9]],\"k\":8}" },
-    { label: "Long run: eight by eight random", input: "{\"mat\":[[4,8,8,0,9,7,0,3],[4,9,6,5,0,2,8,6],[1,9,9,2,1,7,2,3],[7,2,1,8,3,3,5,0],[4,6,3,3,6,3,0,6],[0,0,5,6,5,9,5,2],[0,6,8,0,7,7,7,2],[3,6,0,0,2,0,1,1]],\"k\":5}" },
+  { label: "Two by three, k = 1", input: "{\"mat\":[[1,2,0],[3,4,5]],\"k\":1}" },
+  { label: "Single cell", input: "{\"mat\":[[6]],\"k\":3}" },
+  { label: "Equal values, k = 3", input: "{\"mat\":[[1,1],[1,1]],\"k\":3}" },
+  { label: "Four by three, k = 1", input: "{\"mat\":[[2,7,1],[4,3,9],[5,8,2],[0,6,1]],\"k\":1}" },
 ]
 
 export function parseInput(text) {
@@ -33,12 +31,16 @@ export function buildTrace({ mat, k }) {
   const answer = Array.from({ length: m }, () => Array(n).fill(null))
   const snap = (extra = {}) => ({ mat, P: P.map(row => [...row]), answer: answer.map(row => [...row]), k, ...extra })
   const frames = [{ phase: 'start', activeLine: L('const P = Array.from'), pythonLine: P0('P = [[0]'), snapshot: snap(),
+    why: 'The prefix table gets an extra zero row and column, so a block that starts at the top or left edge can still read its corner without a special case.',
+    compare: null,
     message: `Make a ${m + 1} by ${n + 1} table of zeros. Its first row and column stay 0.` }]
   for (let i = 0; i < m; i++) {
     for (let j = 0; j < n; j++) {
       P[i + 1][j + 1] = P[i][j + 1] + P[i + 1][j] - P[i][j] + mat[i][j]
     }
     frames.push({ phase: 'prefix', activeLine: L('P[i + 1][j + 1] ='), pythonLine: P0('P[i + 1][j + 1]'), snapshot: snap({ row: i }),
+      why: 'Each prefix cell adds the cell above and the cell to its left, removes the doubly counted corner, then adds its own matrix value. Each row depends only on the row above it.',
+      compare: null,
       message: `Row ${i} of the prefix table is filled. The bottom-right value ${P[i + 1][n]} is the sum of rows 0 to ${i}.` })
   }
   for (let i = 0; i < m; i++) {
@@ -48,10 +50,15 @@ export function buildTrace({ mat, k }) {
       const value = P[r2 + 1][c2 + 1] - P[r1][c2 + 1] - P[r2 + 1][c1] + P[r1][c1]
       answer[i][j] = value
       frames.push({ phase: 'block', activeLine: L('answer[i][j] ='), pythonLine: P0('answer[i][j]'), snapshot: snap({ cell: { row: i, col: j }, block: { r1, c1, r2, c2 }, value }),
+        why: 'The block is the prefix rectangle to the bottom-right corner, minus the strips above and left of it, plus the corner added back. The block is clipped where it would leave the matrix.',
+        compare: { left: { label: 'Row i minus k', value: i - k }, right: { label: 'First row', value: 0 }, op: '>=',
+          verdict: i - k >= 0 ? 'The block starts inside the matrix, so its top row is i minus k.' : 'The block would start above the matrix, so its top row is clipped to 0.' },
         message: `Cell (${i}, ${j}) uses rows ${r1} to ${r2} and columns ${c1} to ${c2}: sum ${value}.` })
     }
   }
   frames.push({ phase: 'done', activeLine: L('return answer'), pythonLine: P0('return answer'), snapshot: snap(),
+    why: 'Every cell has read its block with four prefix lookups, so the answer matrix is complete.',
+    compare: null,
     message: 'Every block sum is ready.', result: answer })
   return { input: { mat, k }, result: answer, frames }
 }

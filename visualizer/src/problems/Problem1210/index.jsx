@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -18,7 +18,7 @@ const definition = {
     { name: "Breadth-first over snake states", intuition: "Each state is the tail cell and orientation; search by fewest moves with rotation allowed.", time: "O(n^2)", space: "O(n^2)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"grid":[[0,0,0,0,0,1],[1,1,0,0,1,0],[0,0,1,0,1,0],[1,1,0,0,0,1],[1,1,1,0,0,1],[1,1,1,0,0,0]]}' },
+    { label: 'Scattered blocks, 4 by 4', input: '{"grid":[[0,0,0,1],[0,0,0,0],[0,1,0,0],[0,0,0,0]]}' },
     { label: 'Open board', input: '{"grid":[[0,0],[0,0]]}' },
     { label: 'Smallest open board', input: '{\"grid\":[[0,0],[0,0]]}' },
     { label: 'Blocked middle row forces a detour', input: '{\"grid\":[[0,0,0],[1,1,0],[0,0,0]]}' },
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function MinimumMovesWithRotations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { grid } = run.input
     const n = grid.length
     const view = { rows: n, cols: n, text: () => '', blocked: (r, c) => grid[r][c] === 1 }

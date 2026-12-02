@@ -8,8 +8,8 @@ export const phases = [
 export const inputLabel = 'Array of chip positions (JSON)'
 export const complexity = 'O(n) time and O(1) extra space. The visualizer caps the input at 20 chips with positions from 0 to 30.'
 export const examples = [
-  { label: 'Mixed parity', input: '[1,2,3]' },
-  { label: 'One odd chip', input: '[2,2,2,3]' },
+  { label: 'Mixed parity', input: '[2,5,4,8]' },
+  { label: 'Even chips are the minority', input: '[6,6,7,9,9]' },
   { label: 'Already together', input: '[4,4,4]' },
   { label: 'Single chip', input: '[5]' },
   { label: 'Equal positions', input: '[3,3,3]' },
@@ -59,14 +59,18 @@ export function buildTrace(positions) {
   frames.push({
     phase: 'count', activeLine: L('let even = 0'), pythonLine: P('even = odd = 0'),
     message: `There are ${positions.length} chips. Start both parity counts at zero.`,
-    snapshot: { even, odd, index: -1 },
+    why: 'Only parity matters for the cost, so two counters, one per parity, are enough. Both start empty and fill as each chip is read.',
+    compare: null, snapshot: { even, odd, index: -1 },
   })
   positions.forEach((p, index) => {
-    if (p % 2 === 0) even += 1
+    const isEven = p % 2 === 0
+    if (isEven) even += 1
     else odd += 1
     frames.push({
       phase: 'count', activeLine: L('if (p % 2 === 0)'), pythonLine: P('if p % 2 == 0'),
       message: `Chip at ${p} is ${p % 2 === 0 ? 'even' : 'odd'}, so the ${p % 2 === 0 ? 'even' : 'odd'} count becomes ${p % 2 === 0 ? even : odd}.`,
+      why: 'A move by two keeps a chip on its parity, so the position alone decides which group the chip joins.',
+      compare: { left: { label: 'Position mod 2', value: p % 2 }, right: { label: 'Even remainder', value: 0 }, op: isEven ? '==' : '!=', verdict: isEven ? 'Remainder 0, so the chip joins the even count.' : 'Remainder 1, so the chip joins the odd count.' },
       snapshot: { even, odd, index, position: p },
     })
   })
@@ -75,12 +79,15 @@ export function buildTrace(positions) {
   frames.push({
     phase: 'choose', activeLine: L('return Math.min'), pythonLine: P('return min(even, odd)'),
     message: `${target === 'even' ? 'Even' : 'Odd'} positions hold the larger group, so gather there. The ${cost} chip${cost === 1 ? '' : 's'} on the other parity pay 1 each.`,
+    why: 'Each chip on the other parity must pay 1 to change parity. Gathering on the larger group leaves the smaller group to pay, which is the cheaper total.',
+    compare: { left: { label: 'Even chips', value: even }, right: { label: 'Odd chips', value: odd }, op: even >= odd ? '>=' : '<', verdict: even >= odd ? 'Even is at least as large, so gather on even.' : 'Odd is larger, so gather on odd.' },
     snapshot: { even, odd, index: positions.length - 1, target, cost },
   })
   frames.push({
     phase: 'done', activeLine: L('return Math.min'), pythonLine: P('return min'),
     message: `Minimum cost: ${cost}.`,
-    snapshot: { even, odd, index: positions.length - 1, target, cost },
+    why: 'The larger group costs nothing to gather, and each chip of the smaller group pays 1. The minimum is therefore the size of the smaller group.',
+    compare: null, snapshot: { even, odd, index: positions.length - 1, target, cost },
   })
   return { input: positions, result: cost, frames }
 }

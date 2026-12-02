@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -18,8 +18,9 @@ const definition = {
     { name: "Divisor search", intuition: "Find the divisors up to the square root and stop when there are more than four.", time: "O(n sqrt(max))", space: "O(1)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"nums":[21,4,7]}' },
-    { label: 'Example 2', input: '{"nums":[21,21]}' },
+    { label: 'Two qualify, one has six divisors', input: '{"nums":[10,12,15]}' },
+    { label: 'No value has four divisors', input: '{"nums":[9,25,49,16]}' },
+    { label: '6 and 8 qualify, 1 does not', input: '{"nums":[6,8,1]}' },
     { label: "Single one", input: "{\"nums\":[1]}" },
     { label: "Equal values count twice", input: "{\"nums\":[6,6]}" },
     { label: "Largest value 10000", input: "{\"nums\":[10000]}" },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function FourDivisors() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Numbers" length={run.input.nums.length} valueAt={index => run.input.nums[index]} roleAt={index => (step.qualifies.includes(index) ? 'four divisors' : '')} active={step.index ?? -1} />
     <RecordStateTable label="Divisors of the current number" columns={['number', 'divisors', 'count', 'added']}
       activeRow={step.index ?? -1}

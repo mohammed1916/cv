@@ -20,9 +20,8 @@ function checkFrames(run) {
 test('1211 sample gives the hand-computed rows', () => {
   const run = buildTrace(parseInput(sampleText))
   assert.deepEqual(run.result, [
-    { query_name: 'Bird', quality: 1.5, poor_query_percentage: 0 },
-    { query_name: 'Cat', quality: 1, poor_query_percentage: 50 },
-    { query_name: 'Dog', quality: 2.17, poor_query_percentage: 33.33 },
+    { query_name: 'Fox', quality: 2, poor_query_percentage: 50 },
+    { query_name: 'Owl', quality: 1.75, poor_query_percentage: 33.33 },
   ])
   checkFrames(run)
 })

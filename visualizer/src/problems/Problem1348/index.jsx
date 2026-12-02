@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -19,7 +19,8 @@ const definition = {
     { name: "Sorted list with binary search", intuition: "Keep times in sorted order and binary search each bucket range.", time: "O(log n) per query", space: "O(n)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"ops":[["record","tweet",0],["record","tweet",60],["record","tweet",10],["query","minute","tweet",0,59],["query","minute","tweet",0,60]]}' },
+    { label: 'Two users across minute buckets', input: '{"ops":[["record","ann",5],["record","ben",70],["record","ann",130],["record","ann",61],["query","minute","ann",0,130],["query","hour","ben",0,130]]}' },
+    { label: 'Day queries around a record', input: '{"ops":[["record","zoe",200],["query","day","zoe",0,199],["query","day","zoe",100,200]]}' },
     { label: "Single record", input: "{\"ops\":[[\"record\",\"a\",0]]}" },
     { label: "Equal times stack up", input: "{\"ops\":[[\"record\",\"bo\",5],[\"record\",\"bo\",5],[\"query\",\"minute\",\"bo\",0,59]]}" },
     { label: "Largest time value", input: "{\"ops\":[[\"record\",\"cy\",200],[\"query\",\"day\",\"cy\",0,200]]}" },
@@ -28,7 +29,7 @@ const definition = {
 }
 
 export default function TweetCounts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <OperationLog title="Operations" ops={run.log} current={step.op ?? -1} />
     <output aria-label="Buckets">{step.bucket ? `Bucket ${step.bucket[0]} to ${step.bucket[1]}; counts so far ${JSON.stringify(step.counts)}` : `Counts: ${JSON.stringify(step.counts)}`}</output>
   </>} renderReasoning={() => <>

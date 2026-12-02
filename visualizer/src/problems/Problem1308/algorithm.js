@@ -27,8 +27,8 @@ function lookup(lines, fragment, label) {
 }
 const sqlLine = fragment => lookup(SQL_LINES, fragment, 'SQL')
 const pyLine = fragment => lookup(PY_LINES, fragment, 'Python')
-const frame = (phase, sqlFragment, pyFragment, message, rows) => ({
-  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows),
+const frame = (phase, sqlFragment, pyFragment, message, rows, why, compare = null) => ({
+  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows), why, compare,
 })
 
 export const sql = SQL
@@ -67,7 +67,8 @@ export function buildTrace(input) {
     const key = `${s.gender}|${s.day}`
     if (!daily.has(key)) daily.set(key, { gender: s.gender, day: s.day, points: 0 })
     daily.get(key).points += s.score_points
-    frames.push(frame('daily', 'GROUP BY gender, day', 'daily = scores.groupby', `${s.player_name} adds ${s.score_points} to ${s.gender} on ${s.day}.`, dailyRows()))
+    frames.push(frame('daily', 'GROUP BY gender, day', 'daily = scores.groupby', `${s.player_name} adds ${s.score_points} to ${s.gender} on ${s.day}.`, dailyRows(),
+      'Rows that share a gender and day belong to one group. Adding this row into that group makes the daily total exact before any running sum is taken.'))
   }
   const ordered = dailyRows().sort((a, b) => (a.gender < b.gender ? -1 : a.gender > b.gender ? 1 : 0) || (a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
   const running = new Map()
@@ -76,8 +77,10 @@ export function buildTrace(input) {
     const total = (running.get(d.gender) || 0) + d.points
     running.set(d.gender, total)
     result.push({ gender: d.gender, day: d.day, total })
-    frames.push(frame('running', 'SUM(points) OVER', 'daily["total"]', `${d.gender} on ${d.day}: running total ${total}.`, result))
+    frames.push(frame('running', 'SUM(points) OVER', 'daily["total"]', `${d.gender} on ${d.day}: running total ${total}.`, result,
+      'Sorting by gender and then day puts each gender’s dates in sequence, so this day’s points extend the total carried from that gender’s earlier date.'))
   }
-  frames.push(frame('done', 'ORDER BY gender, day', 'return daily', 'Totals sorted by gender then day.', result))
+  frames.push(frame('done', 'ORDER BY gender, day', 'return daily', 'Totals sorted by gender then day.', result,
+    'Every daily group now has its running total, so the only remaining step is to present the rows in gender and day order.'))
   return { input, result, frames }
 }

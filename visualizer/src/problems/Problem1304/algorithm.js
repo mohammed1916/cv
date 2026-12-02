@@ -26,19 +26,28 @@ export function buildTrace(n) {
   const answer = []
   const snap = (phaseIndex = null) => ({ answer: [...answer], sum: answer.reduce((a, b) => a + b, 0), target: n, phaseIndex })
   const frames = [{ phase: 'start', activeLine: L('const answer = []'), pythonLine: P('answer = []'), snapshot: snap(),
-    message: `We need ${n} distinct integers that add up to 0.` }]
+    message: `We need ${n} distinct integers that add up to 0.`,
+    why: 'Pairs of opposite numbers cancel, so the total can be zero without searching for values that happen to fit.', compare: null }]
   for (let i = 1; i <= Math.floor(n / 2); i++) {
+    const largestUsed = answer.length ? Math.max(...answer) : 0
     answer.push(i, -i)
     frames.push({ phase: 'pair', activeLine: L('answer.push(i, -i)'), pythonLine: P('answer.append(-i)'), snapshot: snap(i),
-      message: `Add the pair ${i} and ${-i}. Their sum is 0, and neither value has appeared before.` })
+      message: `Add the pair ${i} and ${-i}. Their sum is 0, and neither value has appeared before.`,
+      why: 'The pair i and -i adds zero to the total. Pairs grow in size, so no value repeats across pairs.',
+      compare: { left: { label: 'Pair size i', value: i }, right: { label: 'Largest used so far', value: largestUsed }, op: '>',
+        verdict: i > largestUsed ? 'Larger than every value used so far, so both new values are distinct.' : 'Not larger, so a value would repeat.' } })
   }
   if (n % 2 === 1) {
     answer.push(0)
     frames.push({ phase: 'zero', activeLine: L('answer.push(0)'), pythonLine: P('answer.append(0)'), snapshot: snap(),
-      message: 'n is odd, so add 0 to fill the last slot. Zero is distinct from every pair and adds nothing.' })
+      message: 'n is odd, so add 0 to fill the last slot. Zero is distinct from every pair and adds nothing.',
+      why: 'An odd n leaves one slot. Zero adds nothing to the sum and is not the value of any pair, so it fits.', compare: null })
   }
   frames.push({ phase: 'done', activeLine: L('return answer'), pythonLine: P('return answer'), snapshot: snap(),
-    message: `Return ${JSON.stringify(answer)}; it holds ${answer.length} values and sums to 0.`, result: answer })
+    message: `Return ${JSON.stringify(answer)}; it holds ${answer.length} values and sums to 0.`, result: answer,
+    why: 'Every slot is filled, so the list is complete when its length matches n.',
+    compare: { left: { label: 'Values in answer', value: answer.length }, right: { label: 'n', value: n }, op: '=',
+      verdict: answer.length === n ? 'The list has exactly n values.' : 'The list is short of n values.' } })
   return { input: n, result: answer, frames }
 }
 

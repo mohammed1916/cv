@@ -32,37 +32,49 @@ export function buildTrace({ arr, start }) {
   const queue = [start]
   const snap = (current, extra = {}) => ({ arr, current, queue: [...queue], seen: [...seen], ...extra })
   const frames = [{ phase: 'start', activeLine: L('const queue = [start]'), pythonLine: P('queue = deque'), snapshot: snap(null),
-    message: `Start at index ${start}, whose value is ${arr[start]}. Jumps may go left or right by that value.` }]
+    message: `Start at index ${start}, whose value is ${arr[start]}. Jumps may go left or right by that value.`,
+    why: 'Every reachable index comes from the start by a chain of jumps, so the search begins at the start index.', compare: null }]
   let result = false
   while (queue.length > 0) {
     const i = queue.shift()
     frames.push({ phase: 'pop', activeLine: L('const i = queue.shift()'), pythonLine: P('i = queue.popleft()'), snapshot: snap(i),
-      message: `Visit index ${i} (value ${arr[i]}).` })
+      message: `Visit index ${i} (value ${arr[i]}).`,
+      why: 'The queue hands out indices in the order they were found, so each reachable index is visited in breadth-first order.', compare: null })
     if (arr[i] === 0) {
       frames.push({ phase: 'found', activeLine: L('if (arr[i] === 0)'), pythonLine: P('if arr[i] == 0'), snapshot: snap(i, { found: true }),
-        message: `Index ${i} holds 0, so a zero is reachable.` })
+        message: `Index ${i} holds 0, so a zero is reachable.`,
+        why: 'The question asks whether any zero is reachable, so landing on a zero ends the search with true.',
+        compare: { left: { label: 'Value at index', value: arr[i] }, right: { label: 'Target value', value: 0 }, op: '=', verdict: 'Equal to 0, so the search succeeds.' } })
       result = true
       break
     }
     for (const next of [i + arr[i], i - arr[i]]) {
       if (next < 0 || next >= n) {
+        const bounds = next < 0
+          ? { left: { label: 'Landing index', value: next }, right: { label: 'Lowest index', value: 0 }, op: '>=', verdict: 'Below 0, so the jump leaves the array.' }
+          : { left: { label: 'Landing index', value: next }, right: { label: 'Array length', value: n }, op: '<', verdict: 'Past the end, so the jump leaves the array.' }
         frames.push({ phase: 'skip', activeLine: L('if (next >= 0'), pythonLine: P('if 0 <= next_index'), snapshot: snap(i, { outside: next }),
-          message: `Jump to ${next} would leave the array, so ignore it.` })
+          message: `Jump to ${next} would leave the array, so ignore it.`,
+          why: 'A landing spot outside the array is not an index, so this jump cannot be taken.', compare: bounds })
         continue
       }
       if (seen.has(next)) {
         frames.push({ phase: 'skip', activeLine: L('!seen.has(next)'), pythonLine: P('next_index not in seen'), snapshot: snap(i, { target: next }),
-          message: `Index ${next} is already queued or visited, so skip it.` })
+          message: `Index ${next} is already queued or visited, so skip it.`,
+          why: 'Each index is queued at most once. A landing spot seen before would only repeat work that is already queued.', compare: null })
         continue
       }
       seen.add(next)
       queue.push(next)
       frames.push({ phase: 'push', activeLine: L('queue.push(next)'), pythonLine: P('queue.append(next_index)'), snapshot: snap(i, { target: next }),
-        message: `Jump from ${i} to ${next}; queue it for a later visit.` })
+        message: `Jump from ${i} to ${next}; queue it for a later visit.`,
+        why: 'The landing index is inside the array and new, so it joins the queue to be checked for a zero later.',
+        compare: { left: { label: 'Landing index', value: next }, right: { label: 'Array length', value: n }, op: '<', verdict: 'Inside the array, so it is queued.' } })
     }
   }
   frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), snapshot: snap(null, { result }),
-    message: `Return ${result}.`, result })
+    message: `Return ${result}.`, result,
+    why: result ? 'A zero was reached, so the answer is true.' : 'The queue ran out without reaching a zero, so no reachable index holds 0.', compare: null })
   return { input: { arr, start }, result, frames }
 }
 

@@ -6,9 +6,9 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Three days, six jobs', input: '{"jobDifficulty":[6,5,4,3,2,1],"d":3}' },
-  { label: 'Equal days', input: '{"jobDifficulty":[9,9,9],"d":3}' },
-  { label: 'One day', input: '{"jobDifficulty":[1,2,3],"d":1}' },
+  { label: 'Four jobs, two days', input: '{"jobDifficulty":[3,1,4,2],"d":2}' },
+  { label: 'Equal peaks, three days', input: '{"jobDifficulty":[9,9,9,2],"d":3}' },
+  { label: 'One day takes the maximum', input: '{"jobDifficulty":[4,8,2],"d":1}' },
     { label: "Single job", input: "{\"jobDifficulty\":[7],\"d\":1}" },
     { label: "Equal difficulties", input: "{\"jobDifficulty\":[3,3,3,3],\"d\":2}" },
     { label: "One job per day, extremes", input: "{\"jobDifficulty\":[1,1000,0],\"d\":3}" },
@@ -27,18 +27,18 @@ export function parseInput(text) {
 export function buildTrace({ jobDifficulty, d }) {
   const n = jobDifficulty.length
   if (n < d) {
-    return { input: { jobDifficulty, d }, result: -1, frames: [{ phase: 'start', activeLine: L('if (n < d)'), pythonLine: P('if n < d'), snapshot: { table: [], day: 0 },
-      message: `There are ${n} jobs for ${d} days, so each day cannot get a job. Return -1.` }, { phase: 'done', activeLine: L('return -1'), pythonLine: P('return -1'), snapshot: { table: [], day: 0 }, message: 'Return -1.', result: -1 }] }
+    return { input: { jobDifficulty, d }, result: -1, frames: [{ why: 'There are fewer jobs than days, so no split can give every day at least one job.', compare: { left: { label: 'Jobs', value: n }, right: { label: 'Days', value: d }, op: '<', verdict: 'Too few jobs, so the answer is -1.' }, phase: 'start', activeLine: L('if (n < d)'), pythonLine: P('if n < d'), snapshot: { table: [], day: 0 },
+      message: `There are ${n} jobs for ${d} days, so each day cannot get a job. Return -1.` }, { why: 'The impossible case is detected before any table is built, so no DP work is needed.', compare: null, phase: 'done', activeLine: L('return -1'), pythonLine: P('return -1'), snapshot: { table: [], day: 0 }, message: 'Return -1.', result: -1 }] }
   }
   const INF = Infinity
   const table = Array.from({ length: d + 1 }, () => Array(n + 1).fill(INF))
   table[0][0] = 0
   const show = () => table.map(row => row.map(v => (v === INF ? '∞' : v)))
   const snap = (day, cell) => ({ table: show(), day, cell })
-  const frames = [{ phase: 'start', activeLine: L('const table = '), pythonLine: P('table = '), snapshot: snap(0, { row: 0, column: 0 }),
+  const frames = [{ why: 'The base case is zero jobs with zero days, which costs nothing. Every other cell starts unreachable until a split fills it.', compare: null, phase: 'start', activeLine: L('const table = '), pythonLine: P('table = '), snapshot: snap(0, { row: 0, column: 0 }),
     message: `Row 0, column 0 is 0: no jobs, no days. Fill ${d} rows for ${n} jobs.` }]
   for (let day = 1; day <= d; day++) {
-    frames.push({ phase: 'day', activeLine: L('for (let day = 1'), pythonLine: P('for day in range'), snapshot: snap(day, null),
+    frames.push({ why: 'Each day must finish at least one job, so row day only needs columns from day onward.', compare: null, phase: 'day', activeLine: L('for (let day = 1'), pythonLine: P('for day in range'), snapshot: snap(day, null),
       message: `Day ${day}: each cell needs at least ${day} job(s) in total.` })
     for (let i = day; i <= n; i++) {
       let hardest = 0
@@ -46,12 +46,12 @@ export function buildTrace({ jobDifficulty, d }) {
         hardest = Math.max(hardest, jobDifficulty[j])
         table[day][i] = Math.min(table[day][i], table[day - 1][j] + hardest)
       }
-      frames.push({ phase: 'cell', activeLine: L('table[day][i] = Math.min'), pythonLine: P('cur[i] = min'), snapshot: snap(day, { row: day, column: i }),
+      frames.push({ why: 'The cell tries every split point: earlier days finish the first j jobs, and this day finishes the rest at the cost of its hardest job.', compare: null, phase: 'cell', activeLine: L('table[day][i] = Math.min'), pythonLine: P('cur[i] = min'), snapshot: snap(day, { row: day, column: i }),
         message: `dp[${day}][${i}] = ${table[day][i] === INF ? 'unreachable' : table[day][i]}: the best split of the first ${i} jobs into ${day} day(s).` })
     }
   }
   const result = table[d][n]
-  frames.push({ phase: 'done', activeLine: L('return table[d][n]'), pythonLine: P('return prev[n]'), snapshot: snap(d, { row: d, column: n }),
+  frames.push({ why: 'The last cell covers every job with every day, so its value is the minimum total difficulty.', compare: null, phase: 'done', activeLine: L('return table[d][n]'), pythonLine: P('return prev[n]'), snapshot: snap(d, { row: d, column: n }),
     message: `Return ${result}, the minimum total difficulty.`, result })
   return { input: { jobDifficulty, d }, result, frames }
 }

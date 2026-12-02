@@ -1,8 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
-const base = '"watchedVideos":[["a","b"],["c"],["b","c"],["d"]],"friends":[[1,2],[0,3],[0,3],[1,2]],"id":0'
 
 const definition = {
   phases: [
@@ -21,17 +20,15 @@ const definition = {
     { name: "Set expansion per level", intuition: "Grow the frontier one level at a time with sets and count the videos of the final frontier.", time: "O(n + E + V log V)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Level 1', input: `{${base},"level":1}` },
-    { label: 'Level 2', input: `{${base},"level":2}` },
+    { label: "Friends of friends", input: "{\"watchedVideos\":[[\"mint\"],[\"lime\",\"mint\"],[\"plum\"],[\"lime\",\"fig\"],[\"fig\",\"kiwi\"]],\"friends\":[[1],[0,2,3],[1],[1,4],[3]],\"id\":0,\"level\":2}" },
+    { label: "Ties sorted by name", input: "{\"watchedVideos\":[[\"mint\"],[\"lime\",\"mint\"],[\"plum\"],[\"lime\",\"fig\"],[\"fig\",\"kiwi\"]],\"friends\":[[1],[0,2,3],[1],[1,4],[3]],\"id\":1,\"level\":1}" },
+    { label: "Three steps away", input: "{\"watchedVideos\":[[\"mint\"],[\"lime\",\"mint\"],[\"plum\"],[\"lime\",\"fig\"],[\"fig\",\"kiwi\"]],\"friends\":[[1],[0,2,3],[1],[1,4],[3]],\"id\":0,\"level\":3}" },
     { label: "Single person", input: "{\"watchedVideos\":[[\"alpha\"]],\"friends\":[[]],\"id\":0,\"level\":1}" },
-    { label: "Equal counts sort by name", input: "{\"watchedVideos\":[[\"x\"],[\"beta\"],[\"alpha\"]],\"friends\":[[1,2],[0],[0]],\"id\":0,\"level\":1}" },
-    { label: "Chain of eight, deepest level", input: "{\"watchedVideos\":[[\"alpha\"],[\"beta\",\"gamma\"],[\"alpha\"],[\"beta\",\"gamma\"],[\"alpha\"],[\"beta\",\"gamma\"],[\"alpha\"],[\"beta\",\"gamma\"]],\"friends\":[[1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6]],\"id\":0,\"level\":8}" },
-    { label: "Long run: eight people, random friends", input: "{\"watchedVideos\":[[\"gamma\"],[\"beta\",\"gamma\",\"alpha\"],[\"beta\"],[\"sigma\"],[\"alpha\"],[\"alpha\",\"beta\",\"gamma\"],[\"delta\",\"sigma\",\"gamma\"],[\"alpha\"]],\"friends\":[[1,2,4,5],[0,2,6,7],[0,1,7],[6],[0,5],[0,4,7],[1,3],[1,2,5]],\"id\":0,\"level\":3}" },
   ],
 }
 
 export default function WatchedVideos() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <GraphTraversalView title="Friend network (BFS)" n={run.input.friends.length} edges={run.edges}
       labels={run.input.friends.map((_, i) => `P${i}`)} current={step.current} visited={step.visited}
       done={step.done} frontier={step.frontier} frontierTitle="Queue" />

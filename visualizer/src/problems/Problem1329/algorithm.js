@@ -14,11 +14,14 @@ export function buildTrace(input) {
   const cols = mat[0].length
   const result = mat.map(row => [...row])
   const starts = [...Array.from({ length: cols }, (_, c) => [0, c]), ...Array.from({ length: rows - 1 }, (_, r) => [r + 1, 0])]
-  const frames = [{ phase: 'start', activeLine: L('for each diagonal'), pythonLine: 3, mat: result.map(r => [...r]), cells: [], message: 'Each diagonal is sorted on its own.' }]
+  const frames = [{ phase: 'start', activeLine: L('for each diagonal'), pythonLine: 3, mat: result.map(r => [...r]), cells: [], message: 'Each diagonal is sorted on its own.',
+    why: 'Values on one diagonal never move to another diagonal, so each diagonal can be sorted in turn without disturbing the rest.', compare: null }]
   for (const [sr, sc] of starts) {
     const cells = []
     for (let r = sr, c = sc; r < rows && c < cols; r++, c++) cells.push([r, c])
     const values = cells.map(([r, c]) => result[r][c])
+    const startValue = values[0]
+    const smallest = Math.min(...values)
     // Insertion sort keeps the swaps visible in the narration.
     for (let i = 1; i < values.length; i++) {
       for (let j = i; j > 0 && values[j - 1] > values[j]; j--) {
@@ -28,9 +31,11 @@ export function buildTrace(input) {
       }
     }
     cells.forEach(([r, c], i) => { result[r][c] = values[i] })
-    frames.push({ phase: 'diagonal', activeLine: L('sort those values'), pythonLine: 14, mat: result.map(row => [...row]), cells, message: `Diagonal from (${sr}, ${sc}) is now ${values.join(', ')}.` })
+    frames.push({ phase: 'diagonal', activeLine: L('sort those values'), pythonLine: 14, mat: result.map(row => [...row]), cells, message: `Diagonal from (${sr}, ${sc}) is now ${values.join(', ')}.`,
+      why: 'The diagonal starts at its first cell, so that cell must hold the smallest value of the diagonal once it is sorted.',
+      compare: { left: { label: 'Smallest on diagonal', value: smallest }, right: { label: 'Original start cell', value: startValue }, op: '=', verdict: smallest === startValue ? 'The start cell already holds the smallest value, so it stays.' : 'The smallest value was elsewhere on this diagonal and moves to the start.' } })
   }
-  frames.push({ phase: 'done', activeLine: L('return mat'), pythonLine: 15, mat: result.map(row => [...row]), cells: [], message: 'Every diagonal is sorted.' })
+  frames.push({ phase: 'done', activeLine: L('return mat'), pythonLine: 15, mat: result.map(row => [...row]), cells: [], message: 'Every diagonal is sorted.', why: 'Every diagonal starts in the top row or left column, so each one has been visited exactly once.', compare: null })
   return { input, result, frames }
 }
 

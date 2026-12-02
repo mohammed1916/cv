@@ -49,7 +49,7 @@ export function buildTrace({ numbers, target }) {
   const compareFor = (phase, snapshot) => {
     const { total, target: goal } = snapshot
     if (total === null || goal === undefined) return null
-    if (phase === 'equal-check' || phase === 'found') return { left: { label: 'Sum', value: total }, right: { label: 'Target', value: goal }, op: '==', verdict: total === goal ? 'Equal, so this is the answer.' : 'Not equal, so the size test decides which pointer moves.' }
+    if (phase === 'equal-check' || phase === 'found') return { left: { label: 'Sum', value: total }, right: { label: 'Target', value: goal }, op: '=', verdict: total === goal ? 'Equal, so this is the answer.' : 'Not equal, so the size test decides which pointer moves.' }
     if (phase === 'less-check') return { left: { label: 'Sum', value: total }, right: { label: 'Target', value: goal }, op: total < goal ? '<' : '>=', verdict: total < goal ? 'Smaller, so move left right.' : 'Not smaller, so move right left.' }
     return null
   }

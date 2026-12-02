@@ -26,8 +26,8 @@ function lookup(lines, fragment, label) {
 }
 const sqlLine = fragment => lookup(SQL_LINES, fragment, 'SQL')
 const pyLine = fragment => lookup(PY_LINES, fragment, 'Python')
-const frame = (phase, sqlFragment, pyFragment, message, rows) => ({
-  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows),
+const frame = (phase, sqlFragment, pyFragment, message, rows, why) => ({
+  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows), why, compare: null,
 })
 
 export const sql = SQL
@@ -63,13 +63,16 @@ export function buildTrace(input) {
   const frames = []
   const sizeRows = () => [...sizes.entries()].map(([team_id, team_size]) => ({ team_id, team_size }))
   for (const e of employee) sizes.set(e.team_id, (sizes.get(e.team_id) || 0) + 1)
-  frames.push(frame('count', 'COUNT(*) AS team_size', 'sizes = employee.groupby', 'Every team and its number of rows.', sizeRows()))
+  frames.push(frame('count', 'COUNT(*) AS team_size', 'sizes = employee.groupby', 'Every team and its number of rows.', sizeRows(),
+    'Each team is counted once here, so every later lookup reuses a stored count instead of recounting the team.'))
   const attached = []
   for (const e of [...employee].sort((a, b) => a.employee_id - b.employee_id)) {
     attached.push({ employee_id: e.employee_id, team_size: sizes.get(e.team_id) })
-    frames.push(frame('join', 'JOIN sizes s', 'out = employee.assign', `Employee ${e.employee_id} is on team ${e.team_id}, size ${sizes.get(e.team_id)}.`, attached))
+    frames.push(frame('join', 'JOIN sizes s', 'out = employee.assign', `Employee ${e.employee_id} is on team ${e.team_id}, size ${sizes.get(e.team_id)}.`, attached,
+      'The employee\'s team_id picks one stored count, so this row gets its team size with a single lookup.'))
   }
   const result = attached
-  frames.push(frame('done', 'ORDER BY e.employee_id', 'return out', 'Employees sorted by id.', result))
+  frames.push(frame('done', 'ORDER BY e.employee_id', 'return out', 'Employees sorted by id.', result,
+    'Every employee has its team size attached, so the query only needs to return them in employee_id order.'))
   return { input, result, frames }
 }

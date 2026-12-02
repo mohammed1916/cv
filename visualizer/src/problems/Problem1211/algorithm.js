@@ -50,19 +50,21 @@ export function parseInput(text) {
 export function buildTrace(input) {
   const rows = input.queries
   const frames = []
-  const push = (phase, sql, py, message, columns, tableRows) => frames.push({
+  const push = (phase, sql, py, message, columns, tableRows, why) => frames.push({
     phase,
     activeLine: lineOf(sqlLines, sql),
     pythonLine: lineOf(pythonLines, py),
     message,
     table: { columns, rows: tableRows },
+    why,
+    compare: null,
   })
 
-  push('load', 'FROM Queries', 'def queries_quality', `Load ${rows.length} query observations.`, COLUMNS_QUERIES, rows)
+  push('load', 'FROM Queries', 'def queries_quality', `Load ${rows.length} query observations.`, COLUMNS_QUERIES, rows, `Every observation is loaded first, so all ${rows.length} rows are visible before any row is filtered or grouped.`)
 
   const named = rows.filter(row => row.query_name !== null)
   const nulls = rows.length - named.length
-  push('filter', 'WHERE query_name IS NOT NULL', 'named = queries.dropna', `${nulls} row${nulls === 1 ? '' : 's'} without a query name ${nulls === 1 ? 'is' : 'are'} left out of every group.`, COLUMNS_QUERIES, named)
+  push('filter', 'WHERE query_name IS NOT NULL', 'named = queries.dropna', `${nulls} row${nulls === 1 ? '' : 's'} without a query name ${nulls === 1 ? 'is' : 'are'} left out of every group.`, COLUMNS_QUERIES, named, `${nulls} row${nulls === 1 ? '' : 's'} without a query name cannot form a group key, so ${nulls === 1 ? 'it is' : 'they are'} set aside before grouping.`)
 
   const groups = new Map()
   for (const row of named) {
@@ -81,24 +83,23 @@ export function buildTrace(input) {
       quality: Math.round((ratioSum * 100) / members.length) / 100,
       poor_query_percentage: percent(poor, members.length),
     })
-    push('group', 'GROUP BY query_name', 'grouped = named.groupby', `${name}: ${members.length} observation${members.length === 1 ? '' : 's'}, quality ${summary.at(-1).quality}, poor share ${summary.at(-1).poor_query_percentage} percent.`, COLUMNS_GROUPS, [...summary])
+    push('group', 'GROUP BY query_name', 'grouped = named.groupby', `${name}: ${members.length} observation${members.length === 1 ? '' : 's'}, quality ${summary.at(-1).quality}, poor share ${summary.at(-1).poor_query_percentage} percent.`, COLUMNS_GROUPS, [...summary], `${name} is the next group, so its ${members.length} observation(s) are averaged and counted here, and no other name's rows are used.`)
   }
 
-  push('order', 'ORDER BY query_name ASC', 'sort_values("query_name")', 'Sort the groups by query name.', COLUMNS_GROUPS, summary)
-  push('done', 'WHERE query_name IS NOT NULL', 'return grouped', 'The result rows are ready.', COLUMNS_GROUPS, summary)
+  push('order', 'ORDER BY query_name ASC', 'sort_values("query_name")', 'Sort the groups by query name.', COLUMNS_GROUPS, summary, 'Every group already has its quality and poor share, so sorting by name only fixes the order the result rows are reported in.')
+  push('done', 'WHERE query_name IS NOT NULL', 'return grouped', 'The result rows are ready.', COLUMNS_GROUPS, summary, 'Every group has its quality and poor share and the rows are sorted, so this table is the answer.')
 
   return { input, result: summary.map(({ query_name, quality, poor_query_percentage }) => ({ query_name, quality, poor_query_percentage })), frames }
 }
 
 export const sampleInput = {
   queries: [
-    { query_name: 'Dog', result: 'Beagle', position: 1, rating: 4 },
-    { query_name: 'Dog', result: 'Boxer', position: 2, rating: 1 },
-    { query_name: 'Dog', result: 'Terrier', position: 3, rating: 6 },
-    { query_name: 'Cat', result: 'Burmese', position: 1, rating: 1 },
-    { query_name: 'Cat', result: 'Abyssinian', position: 4, rating: 4 },
-    { query_name: 'Bird', result: 'Macaw', position: 2, rating: 3 },
-    { query_name: null, result: 'Unknown', position: 5, rating: 1 },
+    { query_name: 'Owl', result: 'Hoot', position: 2, rating: 5 },
+    { query_name: 'Owl', result: 'Barn', position: 1, rating: 2 },
+    { query_name: 'Owl', result: 'Tawny', position: 4, rating: 3 },
+    { query_name: 'Fox', result: 'Red', position: 3, rating: 0 },
+    { query_name: 'Fox', result: 'Arctic', position: 1, rating: 4 },
+    { query_name: null, result: 'Ghost', position: 2, rating: 1 },
   ],
 }
 

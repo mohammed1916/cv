@@ -7,9 +7,8 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Single lucky', input: '{"matrix":[[3,7,8],[9,11,13],[15,16,17]]}' },
-  { label: 'Corner value', input: '{"matrix":[[1,10,4,2],[9,3,8,7],[15,16,17,12]]}' },
-  { label: 'None', input: '{"matrix":[[7,8],[1,2]]}' },
+  { label: 'Two by two, lower-left value', input: '{"matrix":[[1,2],[3,4]]}' },
+  { label: 'Three by three, no lucky value', input: '{"matrix":[[7,8,1],[5,9,11],[2,4,6]]}' },
   { label: "Single cell", input: "{\"matrix\":[[5]]}" },
   { label: "One row, one lucky value", input: "{\"matrix\":[[3,1,2]]}" },
   { label: "Largest grid, values 1 to 64", input: "{\"matrix\":[[1,2,3,4,5,6,7,8],[9,10,11,12,13,14,15,16],[17,18,19,20,21,22,23,24],[25,26,27,28,29,30,31,32],[33,34,35,36,37,38,39,40],[41,42,43,44,45,46,47,48],[49,50,51,52,53,54,55,56],[57,58,59,60,61,62,63,64]]}" },
@@ -35,25 +34,33 @@ export function buildTrace({ matrix }) {
   const result = []
   const snap = (extra = {}) => ({ matrix, found: [...result], ...extra })
   const frames = [{ phase: 'start', activeLine: L('const result = []'), pythonLine: P('result = []'), snapshot: snap(),
-    message: 'Look at each row for its smallest value, then check that value against its column.' }]
+    message: 'Look at each row for its smallest value, then check that value against its column.',
+    why: 'A lucky number must pass two tests, a row minimum test and a column maximum test. Rows are read one at a time, so each row gives one candidate to check.', compare: null }]
   for (let r = 0; r < m; r++) {
     let minCol = 0
     for (let c = 1; c < n; c++) if (matrix[r][c] < matrix[r][minCol]) minCol = c
     const value = matrix[r][minCol]
     frames.push({ phase: 'rowmin', activeLine: L('let minCol = 0'), pythonLine: P('min_col = 0'), snapshot: snap({ row: r, col: minCol, value }),
-      message: `Row ${r}: the smallest value is ${value}, in column ${minCol}.` })
+      message: `Row ${r}: the smallest value is ${value}, in column ${minCol}.`,
+      why: `Row ${r} is scanned for its smallest value. Only that value can be lucky from this row, since any other value here has a smaller one beside it.`, compare: null })
+    const colTop = Math.max(...matrix.map(row => row[minCol]))
     let colMax = true
     for (let rr = 0; rr < m; rr++) if (matrix[rr][minCol] > value) colMax = false
     frames.push({ phase: 'colmax', activeLine: L('for (let rr = 0'), pythonLine: P('for rr in range'), snapshot: snap({ row: r, col: minCol, value, colMax }),
-      message: colMax ? `${value} is the largest in column ${minCol}, so it is lucky.` : `${value} has a bigger value below or above it in column ${minCol}, so it is not lucky.` })
+      message: colMax ? `${value} is the largest in column ${minCol}, so it is lucky.` : `${value} has a bigger value below or above it in column ${minCol}, so it is not lucky.`,
+      why: `The candidate ${value} must also be the largest in column ${minCol}, so every value in that column is compared with it.`,
+      compare: { left: { label: 'Candidate', value }, right: { label: 'Column largest', value: colTop }, op: '=', verdict: colMax ? 'They are equal, so the candidate is the column largest.' : 'The column has a larger value, so the candidate is not lucky.' } })
     if (colMax) {
       result.push(value)
       frames.push({ phase: 'lucky', activeLine: L('result.push(value)'), pythonLine: P('result.append'), snapshot: snap({ row: r, col: minCol, value, colMax: true }),
-        message: `${value} is lucky.` })
+        message: `${value} is lucky.`,
+        why: `${value} is the smallest in row ${r} and the largest in column ${minCol}, so it passes both tests.`,
+        compare: { left: { label: 'Candidate', value }, right: { label: 'Column largest', value: colTop }, op: '=', verdict: 'Equal, so it is recorded as lucky.' } })
     }
   }
   frames.push({ phase: 'done', activeLine: L('return result'), pythonLine: P('return result'), snapshot: snap({ result: [...result] }),
-    message: `Return [${result.join(', ')}].`, result })
+    message: `Return [${result.join(', ')}].`,
+    why: 'Every row has been checked, so the collected values are exactly the numbers that pass both tests.', compare: null, result })
   return { input: { matrix }, result, frames }
 }
 

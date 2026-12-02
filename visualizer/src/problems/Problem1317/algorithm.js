@@ -7,13 +7,10 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Zero in the tens', input: '{"n":1010}' },
-  { label: 'Small value', input: '{"n":11}' },
-  { label: 'Larger value', input: '{"n":3456}' },
-    { label: "Smallest n", input: "{\"n\":2}" },
-    { label: "Small power of two", input: "{\"n\":4}" },
-    { label: "Largest n", input: "{\"n\":10000}" },
-    { label: "Long run: generated n", input: "{\"n\":9079}" },
+  { label: "Zero in the complement", input: "{\"n\":101}" },
+  { label: "Small n", input: "{\"n\":4}" },
+  { label: "Largest n", input: "{\"n\":10000}" },
+  { label: "Long run: many zeros", input: "{\"n\":9079}" },
 ]
 
 export function parseInput(text) {
@@ -29,22 +26,27 @@ const hasZero = x => String(x).includes('0')
 
 export function buildTrace(n) {
   const frames = [{ phase: 'start', activeLine: L('for (let a = 1'), pythonLine: P('for a in range'), snapshot: { n, a: null, b: null },
+    why: 'Any split works as long as neither part has a zero digit, so the search can begin with the smallest first part and move up.', compare: null,
     message: `Find a + b = ${n} where neither a nor b contains the digit 0.` }]
   let answer = null
   for (let a = 1; a < n; a++) {
     const b = n - a
     frames.push({ phase: 'try', activeLine: L('const b = n - a'), pythonLine: P('b = n - a'), snapshot: { n, a, b },
+      why: 'Fixing a sets b to n minus a, so the two parts always add to n. Only the zero-digit test can reject the pair.', compare: { left: { label: 'a + b', value: a + b }, right: { label: 'n', value: n }, op: '=', verdict: 'The parts add to n, so only the zero-digit test is left to check.' },
       message: `Try a = ${a} and b = ${b}.` })
     if (!hasZero(a) && !hasZero(b)) {
       answer = [a, b]
       frames.push({ phase: 'accept', activeLine: L('return [a, b]'), pythonLine: P('return [a, b]'), snapshot: { n, a, b, ok: true },
+        why: 'Neither part contains the digit 0, so this split meets the rule and the search can stop.', compare: { left: { label: 'Parts with a zero digit', value: (hasZero(a) ? 1 : 0) + (hasZero(b) ? 1 : 0) }, right: { label: 'Allowed', value: 0 }, op: '=', verdict: 'No part has a zero digit, so the split is accepted.' },
         message: `${a} and ${b} have no 0 digit, so the split works.` })
       break
     }
     frames.push({ phase: 'reject', activeLine: L('if (!hasZero'), pythonLine: P('if "0" not in'), snapshot: { n, a, b, ok: false },
+      why: 'A zero digit in either part breaks the rule, so this split cannot be the answer and the next first part is tried.', compare: { left: { label: 'Parts with a zero digit', value: (hasZero(a) ? 1 : 0) + (hasZero(b) ? 1 : 0) }, right: { label: 'Allowed', value: 0 }, op: '=', verdict: 'A part has a zero digit, so this split is rejected.' },
       message: `${hasZero(a) ? `${a} contains 0` : `${b} contains 0`}, so try the next a.` })
   }
   frames.push({ phase: 'done', activeLine: L('return [a, b]'), pythonLine: P('return [a, b]'), snapshot: { n, a: answer?.[0] ?? null, b: answer?.[1] ?? null },
+    why: 'The first valid split has been found, so it is the answer.', compare: null,
     message: `Return [${answer.join(', ')}].`, result: answer })
   return { input: n, result: answer, frames }
 }

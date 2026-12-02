@@ -7,12 +7,12 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Leading six', input: '{"num":9669}' },
-  { label: 'Middle six', input: '{"num":9996}' },
-  { label: 'No six', input: '{"num":9999}' },
+  { label: 'Leading six', input: '{"num":6969}' },
+  { label: 'Middle six', input: '{"num":9966}' },
+  { label: 'No six', input: '{"num":999}' },
     { label: "Single digit", input: "{\"num\":6}" },
     { label: "Mixed six and nine", input: "{\"num\":9696}" },
-    { label: "Largest allowed value", input: "{\"num\":9999}" },
+    { label: "Two sixes, leftmost changed", input: "{\"num\":6996}" },
     { label: "Long run: four random digits", input: "{\"num\":9666}" },
 ]
 
@@ -30,25 +30,33 @@ export function buildTrace({ num }) {
   let changedAt = -1
   const snap = (index, extra = {}) => ({ digits: [...digits], index, changedAt, ...extra })
   const frames = [{ phase: 'start', activeLine: L('const digits = String'), pythonLine: P('digits = list'), snapshot: snap(-1),
-    message: `Read ${num} from the left. Changing the first 6 gives the largest possible value.` }]
+    message: `Read ${num} from the left. Changing the first 6 gives the largest possible value.`,
+    why: 'Digits further left carry larger place values, so the first 6 is the only change that can raise the number the most.', compare: null }]
   for (let i = 0; i < digits.length; i++) {
     frames.push({ phase: 'scan', activeLine: L('for (let i = 0'), pythonLine: P('for i in range'), snapshot: snap(i),
-      message: `Digit ${digits[i]} at position ${i}.` })
+      message: `Digit ${digits[i]} at position ${i}.`,
+      why: `Position ${i} is the next digit from the left, so it is checked against the digit 6.`,
+      compare: { left: { label: 'Digit', value: Number(digits[i]) }, right: { label: 'Target digit', value: 6 }, op: '=',
+        verdict: digits[i] === '6' ? 'It is a 6, so it becomes the one change.' : 'It is not a 6, so keep scanning.' } })
     if (digits[i] === '6') {
       digits[i] = '9'
       changedAt = i
       frames.push({ phase: 'change', activeLine: L("if (digits[i] === '6')"), pythonLine: P("if digits[i] == '6'"), snapshot: snap(i),
-        message: `The first 6 is at position ${i}; change it to 9.` })
+        message: `The first 6 is at position ${i}; change it to 9.`,
+        why: 'This is the leftmost 6, so raising it to 9 gives the largest result with the single allowed change.',
+        compare: null })
       break
     }
   }
   if (changedAt === -1) {
     frames.push({ phase: 'keep', activeLine: L('return Number(digits.join'), pythonLine: P('return int'), snapshot: snap(-1),
-      message: 'There is no 6, so the number is unchanged.' })
+      message: 'There is no 6, so the number is unchanged.',
+      why: 'The scan finished without a 6, so every digit is already 9 and no change can raise the number.', compare: null })
   }
   const result = Number(digits.join(''))
   frames.push({ phase: 'done', activeLine: L('return Number(digits.join'), pythonLine: P('return int'), snapshot: snap(-1),
-    message: `Return ${result}.`, result })
+    message: `Return ${result}.`, result,
+    why: 'The number has had at most one change, so the value built from the digits is the answer.', compare: null })
   return { input: { num }, result, frames }
 }
 

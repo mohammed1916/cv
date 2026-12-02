@@ -6,13 +6,10 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Mixed groups', input: '{"s":"10#11#12"}' },
-  { label: 'All singles', input: '{"s":"1326#"}' },
-  { label: 'Full alphabet', input: '{"s":"12345678910#11#12#13#14#15#16#17#18#19#20#21#22#23#24#25#26#"}' },
-    { label: "Single digit", input: "{\"s\":\"1\"}" },
-    { label: "Largest two-digit group", input: "{\"s\":\"26#\"}" },
-    { label: "Repeated group", input: "{\"s\":\"10#10#10#\"}" },
-    { label: "Long run: up to 60 characters", input: "{\"s\":\"18#14#616#9120#26#124#22#16#15#11#23#10#19#18#11#14#25#10#\"}" },
+  { label: "Mixed groups", input: "{\"s\":\"710#9\"}" },
+  { label: "All singles", input: "{\"s\":\"8125\"}" },
+  { label: "Single digit", input: "{\"s\":\"1\"}" },
+  { label: "Largest and smallest groups", input: "{\"s\":\"26#10#\"}" },
 ]
 
 export function parseInput(text) {
@@ -38,6 +35,7 @@ export function buildTrace(s) {
   let i = s.length - 1
   const snap = (index, group) => ({ s, index, group, letters: [...letters] })
   const frames = [{ phase: 'start', activeLine: L('const letters = []'), pythonLine: P('i = len(s) - 1'), snapshot: snap(i, null),
+    why: 'A # always closes a two-digit group that sits to its left, so reading from the right meets each # before the digits it claims.', compare: null,
     message: `Read ${JSON.stringify(s)} from right to left, collecting letters as we go.` }]
   while (i >= 0) {
     if (s[i] === '#') {
@@ -45,18 +43,23 @@ export function buildTrace(s) {
       const letter = String.fromCharCode(96 + code)
       letters.push(letter)
       frames.push({ phase: 'hash', activeLine: L("if (s[i] === '#')"), pythonLine: P("if s[i] == '#'"), snapshot: snap(i, { from: i - 2, to: i - 1, hash: i }),
+        why: `The # at ${i} closes the two digits ${s.slice(i - 2, i)}, so they decode together as one letter and the scan jumps three positions left.`,
+        compare: { left: { label: 'Two-digit group', value: code }, right: { label: 'Smallest group', value: 10 }, op: '>=', verdict: code >= 10 && code <= 26 ? 'It is in the 10 to 26 range, so it maps to a letter.' : 'It is outside the range, so the input is invalid.' },
         message: `The # at ${i} closes the group ${s.slice(i - 2, i)}, which means ${letter}.` })
       i -= 3
     } else {
       const letter = String.fromCharCode(96 + Number(s[i]))
       letters.push(letter)
       frames.push({ phase: 'single', activeLine: L('} else {'), pythonLine: P('chr(96 + int(s[i]))'), snapshot: snap(i, { from: i, to: i }),
+        why: 'A digit that does not end a # group stands alone, so it decodes by itself to one letter from a to i.',
+        compare: { left: { label: 'Digit', value: Number(s[i]) }, right: { label: 'Smallest letter digit', value: 1 }, op: '>=', verdict: Number(s[i]) >= 1 ? 'It is at least 1, so it maps to a letter.' : 'It is 0, which cannot stand alone.' },
         message: `The digit ${s[i]} at ${i} maps to ${letter}.` })
       i -= 1
     }
   }
   const result = letters.reverse().join('')
   frames.push({ phase: 'done', activeLine: L('return letters.reverse()'), pythonLine: P('return'), snapshot: snap(null, null),
+    why: 'Letters were collected from the right, so reversing them puts the letters back in the order they appear in s.', compare: null,
     message: `Reverse the collected letters to get "${result}".`, result })
   return { input: s, result, frames }
 }

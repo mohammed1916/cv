@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
 
@@ -15,7 +15,7 @@ const definition = {
 }
 
 export default function WeakestRowsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const rows = s.strength.map(r => ({ row: r.row, soldiers: r.soldiers, rank: s.sorted ? s.sorted.indexOf(r.row) + 1 : '' }))
     const picked = s.picked ?? []

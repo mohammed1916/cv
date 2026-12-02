@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -18,8 +18,8 @@ const definition = {
     { name: "Subtree sums", intuition: "Compute each subtree sum once, then the best cut uses the subtree that balances the total.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"tree":[1,2,3,4,5,6]}' },
-    { label: 'Example 2', input: '{"tree":[1,null,2,3,4,null,null,5,6]}' },
+    { label: 'Seven nodes, mixed', input: '{"tree":[8,3,10,1,6,null,14]}' },
+    { label: 'Five nodes, right branch', input: '{"tree":[5,1,4,null,null,3,6]}' },
     { label: "Two nodes", input: "{\"tree\":[1,2]}" },
     { label: "Equal values", input: "{\"tree\":[5,5,5]}" },
     { label: "Fifteen nodes, complete tree", input: "{\"tree\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}" },
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function MaximumProductSplittedTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     if (step.current !== null) roles[step.current] = 'active'
     const tags = {}

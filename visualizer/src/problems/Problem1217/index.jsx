@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 
 const definition = {
@@ -13,7 +13,7 @@ const definition = {
 const chip = { display: 'inline-flex', flexDirection: 'column', alignItems: 'center', width: 44, padding: '6px 0', borderRadius: 6, border: '1px solid var(--border)', fontFamily: 'monospace', marginRight: 6 }
 
 export default function MinimumCostToMoveChips() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { index, even, odd, target } = step.snapshot
     return <>
       <div aria-label="Chips" style={{ display: 'flex', flexWrap: 'wrap', marginBottom: 12 }}>

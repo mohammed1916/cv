@@ -10,7 +10,8 @@ export function parseInput(text) {
 export function buildTrace({ nums }) {
   let total = 0
   const qualifies = []
-  const frames = [{ phase: 'start', pythonLine: 2, activeLine: L('let total = 0'), index: -1, total, qualifies: [], message: 'Check each number for exactly four divisors.' }]
+  const frames = [{ phase: 'start', pythonLine: 2, activeLine: L('let total = 0'), index: -1, total, qualifies: [], message: 'Check each number for exactly four divisors.',
+    why: 'The running total must start at zero so that only the qualifying numbers contribute to it.', compare: null }]
   nums.forEach((value, index) => {
     const divisors = []
     for (let d = 1; d * d <= value; d++) {
@@ -24,9 +25,14 @@ export function buildTrace({ nums }) {
       total += divisors.reduce((acc, d) => acc + d, 0)
       qualifies.push(index)
     }
-    frames.push({ phase: 'number', divisors: [...divisors].sort((a, b) => a - b), pythonLine: ok ? 13 : 12, activeLine: L('if (divisors.length === 4)'), index, total, qualifies: qualifies.slice(), message: `${value} has ${divisors.length} divisors${ok ? ', so its divisor sum is added.' : ', so it is skipped.'}` })
+    frames.push({ phase: 'number', divisors: [...divisors].sort((a, b) => a - b), pythonLine: ok ? 13 : 12, activeLine: L('if (divisors.length === 4)'), index, total, qualifies: qualifies.slice(), message: `${value} has ${divisors.length} divisors${ok ? ', so its divisor sum is added.' : ', so it is skipped.'}`,
+      why: ok
+        ? `${value} has exactly four divisors, so its divisors (summing to ${divisors.reduce((acc, d) => acc + d, 0)}) join the total.`
+        : `${value} has ${divisors.length} divisor(s), which is not four, so the total is left unchanged.`,
+      compare: { left: { label: 'Divisor count', value: divisors.length }, right: { label: 'Required count', value: 4 }, op: '=', verdict: ok ? 'The counts match, so the divisor sum is added.' : 'The counts differ, so this number is skipped.' } })
   })
-  frames.push({ phase: 'done', pythonLine: 14, activeLine: L('return total'), index: -1, total, qualifies: qualifies.slice(), message: `The total is ${total}.` })
+  frames.push({ phase: 'done', pythonLine: 14, activeLine: L('return total'), index: -1, total, qualifies: qualifies.slice(), message: `The total is ${total}.`,
+    why: 'Every number has been checked, so the running total is the sum over all qualifying numbers.', compare: null })
   return { input: { nums }, result: total, qualifies, frames }
 }
 

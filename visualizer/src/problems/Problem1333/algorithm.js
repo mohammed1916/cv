@@ -1,7 +1,7 @@
 export const examples = [
-  { label: 'Vegan only', input: '{"restaurants":[[1,4,1,40,10],[2,8,0,50,5],[3,8,1,30,4],[4,10,0,10,3],[5,1,1,15,1]],"veganFriendly":1,"maxPrice":50,"maxDistance":10}' },
-  { label: 'Any', input: '{"restaurants":[[1,4,1,40,10],[2,8,0,50,5],[3,8,1,30,4],[4,10,0,10,3],[5,1,1,15,1]],"veganFriendly":0,"maxPrice":50,"maxDistance":10}' },
-  { label: 'Tight limits', input: '{"restaurants":[[1,4,1,40,10],[2,8,0,50,5],[3,8,1,30,4],[4,10,0,10,3],[5,1,1,15,1]],"veganFriendly":0,"maxPrice":30,"maxDistance":3}' },
+  { label: 'Vegan only', input: '{"restaurants":[[2,9,1,20,6],[7,6,0,25,2],[4,9,1,60,4],[9,3,1,10,11],[11,7,0,15,5]],"veganFriendly":1,"maxPrice":30,"maxDistance":10}' },
+  { label: 'Any', input: '{"restaurants":[[2,9,1,20,6],[7,6,0,25,2],[4,9,1,60,4],[9,3,1,10,11],[11,7,0,15,5]],"veganFriendly":0,"maxPrice":30,"maxDistance":10}' },
+  { label: 'Tight limits', input: '{"restaurants":[[2,9,1,20,6],[7,6,0,25,2],[4,9,1,60,4],[9,3,1,10,11],[11,7,0,15,5]],"veganFriendly":0,"maxPrice":15,"maxDistance":5}' },
     { label: "Single restaurant that fits", input: "{\"restaurants\":[[1,4,1,40,10]],\"veganFriendly\":1,\"maxPrice\":50,\"maxDistance\":10}" },
     { label: "Equal ratings", input: "{\"restaurants\":[[1,4,1,30,5],[2,4,1,20,5]],\"veganFriendly\":1,\"maxPrice\":50,\"maxDistance\":10}" },
     { label: "Nothing fits the price cap", input: "{\"restaurants\":[[3,5,1,100,4]],\"veganFriendly\":1,\"maxPrice\":50,\"maxDistance\":10}" },
@@ -54,24 +54,24 @@ export function buildTrace(input) {
   const frames = []
   const kept = []
   const statuses = []
-  frames.push({ phase: 'filter', activeLine: L('const kept = []'), pythonLine: P('kept = []'), message: 'Start with no kept restaurants.', i: -1, statuses: [], kept: [], order: [] })
+  frames.push({ why: 'Nothing has been checked yet, so the kept list starts empty and each restaurant must pass every filter to join it.', compare: null, phase: 'filter', activeLine: L('const kept = []'), pythonLine: P('kept = []'), message: 'Start with no kept restaurants.', i: -1, statuses: [], kept: [], order: [] })
   restaurants.forEach(([id, rating, vegan, price, distance], i) => {
-    frames.push({ phase: 'filter', activeLine: L('for (const [id'), pythonLine: P('for id_, rating'), message: `Check restaurant ${id}.`, i, statuses: [...statuses], kept: kept.map(k => k.id), order: [] })
+    frames.push({ why: 'Restaurants are checked in input order, one at a time, against the vegan, price and distance rules.', compare: null, phase: 'filter', activeLine: L('for (const [id'), pythonLine: P('for id_, rating'), message: `Check restaurant ${id}.`, i, statuses: [...statuses], kept: kept.map(k => k.id), order: [] })
     if (veganFriendly === 1 && vegan !== 1) {
       statuses.push('vegan')
-      frames.push({ phase: 'filter', activeLine: L('if (veganFriendly === 1'), pythonLine: P('if vegan_friendly == 1'), message: `Restaurant ${id} is not vegan-friendly; skip.`, i, statuses: [...statuses], kept: kept.map(k => k.id), order: [] })
+      frames.push({ why: 'The vegan rule applies only when veganFriendly is 1. A restaurant whose flag is not 1 fails it, so it cannot be kept.', compare: { left: { label: 'Vegan flag', value: vegan }, right: { label: 'Required flag', value: 1 }, op: '≠', verdict: 'Not vegan-friendly, so it is skipped.' }, phase: 'filter', activeLine: L('if (veganFriendly === 1'), pythonLine: P('if vegan_friendly == 1'), message: `Restaurant ${id} is not vegan-friendly; skip.`, i, statuses: [...statuses], kept: kept.map(k => k.id), order: [] })
     } else if (price > maxPrice || distance > maxDistance) {
       statuses.push('limits')
-      frames.push({ phase: 'filter', activeLine: L('if (price > maxPrice'), pythonLine: P('if price > max_price'), message: `Restaurant ${id} is over the price or distance limit; skip.`, i, statuses: [...statuses], kept: kept.map(k => k.id), order: [] })
+      frames.push({ why: 'A restaurant that is too expensive or too far fails a limit, so it is skipped. The first failing limit is shown.', compare: price > maxPrice ? { left: { label: 'Price', value: price }, right: { label: 'Max price', value: maxPrice }, op: '>', verdict: 'Too expensive, so it is skipped.' } : { left: { label: 'Distance', value: distance }, right: { label: 'Max distance', value: maxDistance }, op: '>', verdict: 'Too far, so it is skipped.' }, phase: 'filter', activeLine: L('if (price > maxPrice'), pythonLine: P('if price > max_price'), message: `Restaurant ${id} is over the price or distance limit; skip.`, i, statuses: [...statuses], kept: kept.map(k => k.id), order: [] })
     } else {
       statuses.push('kept')
       kept.push({ id, rating })
-      frames.push({ phase: 'filter', activeLine: L('kept.push'), pythonLine: P('kept.append'), message: `Keep restaurant ${id} with rating ${rating}.`, i, statuses: [...statuses], kept: kept.map(k => k.id), order: [] })
+      frames.push({ why: 'It passed the vegan, price and distance checks, so its rating is recorded for the final sort.', compare: { left: { label: 'Distance', value: distance }, right: { label: 'Max distance', value: maxDistance }, op: '<=', verdict: 'Within the distance limit, so it is kept.' }, phase: 'filter', activeLine: L('kept.push'), pythonLine: P('kept.append'), message: `Keep restaurant ${id} with rating ${rating}.`, i, statuses: [...statuses], kept: kept.map(k => k.id), order: [] })
     }
   })
   const sorted = [...kept].sort((a, b) => (b.rating - a.rating) || (b.id - a.id))
-  frames.push({ phase: 'sort', activeLine: L('kept.sort'), pythonLine: P('kept.sort(reverse=True)'), message: 'Sort by rating descending, then id descending.', i: -1, statuses: [...statuses], kept: kept.map(k => k.id), order: sorted.map(k => k.id) })
+  frames.push({ why: 'Only kept restaurants are ordered. Higher rating comes first, and equal ratings put the larger id first.', compare: null, phase: 'sort', activeLine: L('kept.sort'), pythonLine: P('kept.sort(reverse=True)'), message: 'Sort by rating descending, then id descending.', i: -1, statuses: [...statuses], kept: kept.map(k => k.id), order: sorted.map(k => k.id) })
   const result = sorted.map(k => k.id)
-  frames.push({ phase: 'done', activeLine: L('return kept'), pythonLine: P('return [id_'), message: `Return ${JSON.stringify(result)}.`, i: -1, statuses: [...statuses], kept: kept.map(k => k.id), order: result })
+  frames.push({ why: 'The sorted order is final, so the ids are returned in that order.', compare: null, phase: 'done', activeLine: L('return kept'), pythonLine: P('return [id_'), message: `Return ${JSON.stringify(result)}.`, i: -1, statuses: [...statuses], kept: kept.map(k => k.id), order: result })
   return { input, result, frames }
 }

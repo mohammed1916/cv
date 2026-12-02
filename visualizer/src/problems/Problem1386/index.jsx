@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -18,7 +18,7 @@ const definition = {
     { name: "Row bitmask", intuition: "Each row's reserved seats form a bitmask, and the best block choice is counted per row.", time: "O(n + r)", space: "O(r)" },
   ],
   examples: [
-    { label: 'Official', input: '{"n":3,"reserved_seats":[[1,2],[1,3],[1,8],[2,6],[3,1],[3,10]]}' },
+    { label: 'Two rows, one family each', input: '{"n":2,"reserved_seats":[[1,3],[2,8],[2,9]]}' },
     { label: 'Empty', input: '{"n":2,"reserved_seats":[]}' },
     { label: "One row, no reservations", input: "{\"n\":1,\"reserved_seats\":[]}" },
     { label: "Full row blocks a group", input: "{\"n\":1,\"reserved_seats\":[[1,3]]}" },
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function CinemaSeatAllocation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const rows = Array.from({ length: run.n }, (_, r) => Array.from({ length: 10 }, (_, s) => (
       (run.reserved_seats.some(([row, seat]) => row === r + 1 && seat === s + 1) ? 'X' : '·')
     )))

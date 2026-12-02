@@ -41,28 +41,35 @@ export function buildTrace(input) {
   const memo = new Map()
   const entries = []
   const snapshot = () => entries.map(e => ({ ...e }))
-  const frames = [{ phase: 'start', activeLine: L('const letters'), pythonLine: P('letters = [ord'), index: 1, other: -1, memo: [], message: 'The first letter goes on a free finger at no cost. The other finger is unused.' }]
+  const frames = [{ phase: 'start', activeLine: L('const letters'), pythonLine: P('letters = [ord'), index: 1, other: -1, memo: [], message: 'The first letter goes on a free finger at no cost. The other finger is unused.',
+    why: 'No finger has typed anything yet, so the first letter is typed by a free finger and costs nothing to reach.', compare: null }]
 
   const best = (i, other) => {
     if (i >= n) return 0
     const key = `${i}:${other}`
     if (memo.has(key)) {
       const value = memo.get(key)
-      frames.push({ phase: 'reuse', activeLine: L('if (memo.has'), pythonLine: P('if (i, other) in memo'), index: i, other, memo: snapshot(), message: `Typing from letter ${i} with the other finger on ${label(other)} is already known to cost ${value}.` })
+      frames.push({ phase: 'reuse', activeLine: L('if (memo.has'), pythonLine: P('if (i, other) in memo'), index: i, other, memo: snapshot(), message: `Typing from letter ${i} with the other finger on ${label(other)} is already known to cost ${value}.`,
+        why: `This state (letter ${i}, other finger on ${label(other)}) was reached by an earlier branch, so its stored cost is reused instead of recomputed.`, compare: null })
       return value
     }
     const previous = letters[i - 1]
-    frames.push({ phase: 'visit', activeLine: L('const previous'), pythonLine: P('previous = letters'), index: i, other, memo: snapshot(), message: `Letter ${i} is ${label(letters[i])}. The finger on ${label(previous)} or the other finger (${label(other)}) types it.` })
+    frames.push({ phase: 'visit', activeLine: L('const previous'), pythonLine: P('previous = letters'), index: i, other, memo: snapshot(), message: `Letter ${i} is ${label(letters[i])}. The finger on ${label(previous)} or the other finger (${label(other)}) types it.`,
+      why: `Letter ${i} must be typed by a finger, so the two options are priced: move the finger on ${label(previous)}, or move the other finger from ${label(other)}.`, compare: null })
     const one = dist(previous, letters[i]) + best(i + 1, other)
     const two = (other < 0 ? 0 : dist(other, letters[i])) + best(i + 1, previous)
     const value = Math.min(one, two)
     memo.set(key, value)
     entries.push({ index: i, other, value })
-    frames.push({ phase: 'store', activeLine: L('const value = Math.min'), pythonLine: P('memo[(i, other)] = min'), index: i, other, memo: snapshot(), message: `Best cost from letter ${i} is ${value}.` })
+    frames.push({ phase: 'store', activeLine: L('const value = Math.min'), pythonLine: P('memo[(i, other)] = min'), index: i, other, memo: snapshot(), message: `Best cost from letter ${i} is ${value}.`,
+      why: `Both fingers' options from letter ${i} are now priced, so the cheaper one is the best cost for this state and is saved for reuse.`,
+      compare: { left: { label: 'Move previous finger', value: one }, right: { label: 'Move other finger', value: two }, op: '<=',
+        verdict: one <= two ? 'Moving the finger on the previous letter is at least as cheap, so it is kept.' : 'Moving the other finger is cheaper, so it is kept.' } })
     return value
   }
 
   const result = best(1, -1)
-  frames.push({ phase: 'done', activeLine: L('return best(1, -1)'), pythonLine: P('return best(1, -1)'), index: null, other: -1, memo: snapshot(), message: `Minimum distance to type ${word}: ${result}.` })
+  frames.push({ phase: 'done', activeLine: L('return best(1, -1)'), pythonLine: P('return best(1, -1)'), index: null, other: -1, memo: snapshot(), message: `Minimum distance to type ${word}: ${result}.`,
+    why: 'Every letter has been placed under the cheapest finger choices, so the saved best cost from the start is the minimum total distance.', compare: null })
   return { input, result, frames }
 }

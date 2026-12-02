@@ -27,20 +27,26 @@ export function buildTrace({ words, result }) {
   const snap = extra => ({ letters, weight: { ...weight }, digit: { ...digit }, leading: [...leading], ...extra })
 
   frames.push({ phase: 'weigh', activeLine: L('weight[c] ='), pythonLine: P('weight[c] +='), snapshot: snap({ index: -1, sum: null }),
-    message: `Each letter gets a weight from place values: ${letters.map(c => `${c} ${weight[c]}`).join(', ')}. We need the weighted sum to be zero.` })
+    message: `Each letter gets a weight from place values: ${letters.map(c => `${c} ${weight[c]}`).join(', ')}. We need the weighted sum to be zero.`,
+    why: 'Place values turn the whole puzzle into one weighted sum, so each digit assignment can be tested with a single number.', compare: null })
 
   let answer = null
   function search(i) {
     if (i === letters.length) {
       const sum = letters.reduce((acc, c) => acc + weight[c] * digit[c], 0)
+      const checkCompare = { left: { label: 'Weighted sum', value: sum }, right: { label: 'Target', value: 0 }, op: '=' }
       if (sum === 0) {
         answer = { ...digit }
         frames.push({ phase: 'check', activeLine: L('return sum'), pythonLine: P('return sum'), snapshot: snap({ index: i, sum }),
-          message: `Every letter has a digit and the weighted sum is 0. This assignment works.` })
+          message: `Every letter has a digit and the weighted sum is 0. This assignment works.`,
+          why: 'The digits solve the puzzle exactly when the weighted sum is zero, so this sum is the test.',
+          compare: { ...checkCompare, verdict: 'Zero, so the digits work.' } })
         return true
       }
       frames.push({ phase: 'check', activeLine: L('return sum'), pythonLine: P('return sum'), snapshot: snap({ index: i, sum }),
-        message: `The weighted sum is ${sum}, not 0. This assignment fails, so we backtrack.` })
+        message: `The weighted sum is ${sum}, not 0. This assignment fails, so we backtrack.`,
+        why: 'The digits must make the weighted sum exactly zero. Any other total means this assignment is not a solution.',
+        compare: { ...checkCompare, verdict: 'Not zero, so this assignment fails.' } })
       return false
     }
     const c = letters[i]
@@ -48,12 +54,15 @@ export function buildTrace({ words, result }) {
       if (used.has(d)) continue
       if (d === 0 && leading.has(c)) {
         frames.push({ phase: 'assign', activeLine: L('skip it'), pythonLine: P('d == 0 and c in leading'), snapshot: snap({ index: i, sum: null }),
-          message: `${c} starts a word, so it cannot be 0. Skip that digit.` })
+          message: `${c} starts a word, so it cannot be 0. Skip that digit.`,
+          why: 'A word never starts with a zero digit, so a leading letter cannot take 0.',
+          compare: { left: { label: 'Digit tried', value: d }, right: { label: 'Lowest digit for a leading letter', value: 1 }, op: '>=', verdict: 'Below 1, so the digit is not allowed here.' } })
         continue
       }
       digit[c] = d; used.add(d)
       frames.push({ phase: 'assign', activeLine: L('digit[letter] = d'), pythonLine: P('digit[c] = d'), snapshot: snap({ index: i, sum: null }),
-        message: `Try ${d} for ${c}. Digits already used cannot repeat.` })
+        message: `Try ${d} for ${c}. Digits already used cannot repeat.`,
+        why: 'Each letter needs its own digit, so only unused digits are tried, and this one is free to test.', compare: null })
       if (search(i + 1)) return true
       used.delete(d); delete digit[c]
     }
@@ -62,7 +71,8 @@ export function buildTrace({ words, result }) {
 
   const ok = search(0)
   frames.push({ phase: 'done', activeLine: L('search(0)'), pythonLine: P('return search(0, frozenset())'), snapshot: snap({ index: letters.length, sum: null }),
-    message: ok ? 'An assignment exists, so the puzzle is solvable.' : 'Every assignment fails, so the puzzle is not solvable.' })
+    message: ok ? 'An assignment exists, so the puzzle is solvable.' : 'Every assignment fails, so the puzzle is not solvable.',
+    why: ok ? 'The search reached a full assignment with weighted sum zero, so the puzzle has a solution.' : 'Every digit choice was tried or ruled out, and none makes the weighted sum zero.', compare: null })
   return { input: { words, result }, result: ok, frames, answer }
 }
 

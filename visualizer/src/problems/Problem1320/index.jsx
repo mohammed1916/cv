@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -19,17 +19,15 @@ const definition = {
     { name: "Memoized two-finger DP", intuition: "State is the word position and the other finger's letter, and each step moves one finger.", time: "O(26 n^2)", space: "O(26 n)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"word":"CAKE"}' },
-    { label: 'Example 2', input: '{"word":"HAPPY"}' },
-    { label: "Single letter", input: "{\"word\":\"A\"}" },
-    { label: "Same letter twice", input: "{\"word\":\"LOOK\"}" },
+    { label: "Five letters", input: "{\"word\":\"SWIFT\"}" },
+    { label: "Single letter", input: "{\"word\":\"Q\"}" },
+    { label: "Repeated letter", input: "{\"word\":\"BOOK\"}" },
     { label: "Longest word, 30 letters", input: "{\"word\":\"ABCDEFGHIJKLMNOPQRSTUVWXYZABCD\"}" },
-    { label: "Long run: 30 random letters", input: "{\"word\":\"MMOATBNUKQYGZJMYIOIQWACJQOIQZO\"}" },
   ],
 }
 
 export default function TwoFingerTyping() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { word } = run.input
     return <>
       <IndexedSequence label="Word" length={word.length} valueAt={i => word[i]} active={step.index ?? -1}

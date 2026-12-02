@@ -83,36 +83,46 @@ export function buildTrace({ a, b, c }) {
   const snap = (extra = {}) => ({ pos: [...pos], heads: heads(), common: [...out], ...extra })
   frames.push({
     phase: 'start', activeLine: L('let i = 0'), pythonLine: P('i = j = k = 0'),
-    message: 'Each pointer starts at the first value of its array. Nothing is common yet.', snapshot: snap(),
+    message: 'Each pointer starts at the first value of its array. Nothing is common yet.',
+    why: 'All three pointers begin at index 0 because the first value of each sorted array is its smallest candidate. A shared value cannot lie before any pointer.',
+    compare: null, snapshot: snap(),
   })
   while (pos.every((p, i) => p < arrays[i][1].length)) {
     const current = heads()
+    const low = Math.min(...current)
+    const high = Math.max(...current)
     frames.push({
       phase: 'compare', activeLine: L('const x = a[i]'), pythonLine: P('x, y, z = a[i]'),
-      message: `Heads are a=${current[0]}, b=${current[1]}, c=${current[2]}.`, snapshot: snap(),
+      message: `Heads are a=${current[0]}, b=${current[1]}, c=${current[2]}.`,
+      why: 'A value is common only when all three heads are equal. Comparing the smallest head with the largest one tests exactly that.',
+      compare: { left: { label: 'Smallest head', value: low }, right: { label: 'Largest head', value: high }, op: low === high ? '==' : '!=', verdict: low === high ? 'All three heads match, so the value is common.' : 'The heads differ, so the smallest one cannot be common yet.' },
+      snapshot: snap(),
     })
-    if (current[0] === current[1] && current[1] === current[2]) {
+    if (low === high) {
       out.push(current[0])
       pos[0] += 1; pos[1] += 1; pos[2] += 1
       frames.push({
         phase: 'match', activeLine: L('out.push(x)'), pythonLine: P('out.append(x)'),
-        message: `All three heads are ${current[0]}, so it is common. Record it and move all three pointers on.`, snapshot: snap({ found: current[0] }),
+        message: `All three heads are ${current[0]}, so it is common. Record it and move all three pointers on.`,
+        why: 'Every array holds this value at its head, so it belongs to all three. Each array is strictly increasing, so any later common value must be larger than it.',
+        compare: null, snapshot: snap({ found: current[0] }),
       })
     } else {
-      const low = Math.min(...current)
       const moved = []
       current.forEach((value, i) => { if (value === low) { pos[i] += 1; moved.push(arrays[i][0]) } })
       frames.push({
         phase: 'advance', activeLine: L('const m = Math.min'), pythonLine: P('m = min(x, y, z)'),
         message: `The smallest head is ${low}. The other arrays are already past it, so it cannot appear later there. Advance ${moved.join(' and ')}.`,
-        snapshot: snap({ low, moved }),
+        why: 'Some head is larger than the smallest value, and that array is sorted, so it holds no copy of the smallest value ahead. The smallest value cannot be shared, so only the pointers sitting on it move.',
+        compare: null, snapshot: snap({ low, moved }),
       })
     }
   }
   frames.push({
     phase: 'done', activeLine: L('return out'), pythonLine: P('return out'),
     message: out.length ? `Common values: [${out.join(', ')}].` : 'One array ran out before any value was shared, so the output is empty.',
-    snapshot: snap({ end: true }),
+    why: 'One array has no values left, so no later value can appear in all three arrays. The recorded values are the full answer.',
+    compare: null, snapshot: snap({ end: true }),
   })
   return { input: { a, b, c }, result: out, frames }
 }

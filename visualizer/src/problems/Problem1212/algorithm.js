@@ -76,21 +76,23 @@ export function buildTrace(input) {
   const rows = teams.map(team => ({ team_id: team.team_id, team_name: team.team_name, num_points: 0 }))
   const byId = new Map(rows.map(row => [row.team_id, row]))
   const frames = []
-  const push = (phase, sqlFragment, pyFragment, message) => frames.push({
+  const push = (phase, sqlFragment, pyFragment, message, why, compare = null) => frames.push({
     phase, activeLine: at(SQL_LINES, sqlFragment), pythonLine: at(PY_LINES, pyFragment),
-    message, columns: COLUMNS, rows: copy(rows),
+    message, why, compare, columns: COLUMNS, rows: copy(rows),
   })
-  push('load', 'FROM Teams t', 'def team_scores', `Start ${rows.length} teams at zero points.`)
+  push('load', 'FROM Teams t', 'def team_scores', `Start ${rows.length} teams at zero points.`, 'Every team starts at zero, so a team with no matches keeps that zero when the totals are joined back onto the teams.')
   for (const match of matches) {
     const hostPts = pointsFor(match.host_goals - match.guest_goals)
     const guestPts = pointsFor(match.guest_goals - match.host_goals)
     byId.get(match.host_team).num_points += hostPts
     byId.get(match.guest_team).num_points += guestPts
-    push('award', 'SELECT host_team', 'host = pd.DataFrame', `Match ${match.match_id}: team ${match.host_team} gets ${hostPts}, team ${match.guest_team} gets ${guestPts}.`)
+    push('award', 'SELECT host_team', 'host = pd.DataFrame', `Match ${match.match_id}: team ${match.host_team} gets ${hostPts}, team ${match.guest_team} gets ${guestPts}.`,
+      `Match ${match.match_id} is decided by comparing its two goal totals, so the same comparison awards points to both sides.`,
+      { left: { label: 'Host goals', value: match.host_goals }, right: { label: 'Guest goals', value: match.guest_goals }, op: match.host_goals > match.guest_goals ? '>' : match.host_goals === match.guest_goals ? '==' : '<', verdict: `Host gets ${hostPts}, guest gets ${guestPts}.` })
   }
-  push('aggregate', 'GROUP BY t.team_id', 'groupby', 'Each team keeps its summed points; teams without matches stay at zero.')
+  push('aggregate', 'GROUP BY t.team_id', 'groupby', 'Each team keeps its summed points; teams without matches stay at zero.', 'A team can appear as host or guest in several matches, so its points from every appearance are summed here.')
   rows.sort((a, b) => b.num_points - a.num_points || a.team_id - b.team_id)
-  push('order', 'ORDER BY num_points', 'sort_values', 'Rank by points, highest first; equal points fall back to the smaller team id.')
-  push('done', 'SELECT t.team_id', 'return out', 'Report the standings.')
+  push('order', 'ORDER BY num_points', 'sort_values', 'Rank by points, highest first; equal points fall back to the smaller team id.', 'The totals are complete, so ranking by points and then by team id gives the required standings order.')
+  push('done', 'SELECT t.team_id', 'return out', 'Report the standings.', 'Every team is ranked and no team is missing, so the ordered rows are the result.')
   return { input, result: copy(rows), columns: COLUMNS, frames }
 }

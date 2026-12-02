@@ -8,13 +8,10 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Classic example', input: '{"a":2,"b":6,"c":5}' },
-  { label: 'Equal already', input: '{"a":4,"b":2,"c":7}' },
-  { label: 'Both ones need flips', input: '{"a":1,"b":2,"c":3}' },
-    { label: "All ones", input: "{\"a\":1,\"b\":1,\"c\":1}" },
-    { label: "Equal values", input: "{\"a\":6,\"b\":6,\"c\":6}" },
-    { label: "Largest values", input: "{\"a\":1000000000,\"b\":1000000000,\"c\":1000000000}" },
-    { label: "Long run: large random values", input: "{\"a\":472836607,\"b\":68321721,\"c\":965354052}" },
+  { label: "Two bits differ", input: "{\"a\":3,\"b\":5,\"c\":6}" },
+  { label: "Already equal", input: "{\"a\":5,\"b\":2,\"c\":7}" },
+  { label: "Both ones need flips", input: "{\"a\":6,\"b\":3,\"c\":1}" },
+  { label: "Long run: large values", input: "{\"a\":900000001,\"b\":123456789,\"c\":50505050}" },
 ]
 
 export function parseInput(text) {
@@ -26,12 +23,22 @@ export function parseInput(text) {
   return { a: data.a, b: data.b, c: data.c }
 }
 
+// Why each kind of bit position makes the flips it does.
+const WHY = {
+  both: 'c needs 0 here, and a and b both have a 1, so the OR would stay 1 unless both 1s are turned off.',
+  one: 'c needs 0 here and only one of a or b has a 1, so turning that single 1 off is the only flip needed.',
+  missing: 'c needs 1 here but neither a nor b supplies one, so turning a single 0 into a 1 fixes this position.',
+  match: 'The OR of a and b already equals c at this position, so changing it would only add flips.',
+}
+
 export function buildTrace({ a, b, c }) {
   let flips = 0
   const rows = []
   const snap = (bit, extra = {}) => ({ bit, rows: [...rows], flips, ...extra })
   const frames = [{ phase: 'start', activeLine: L('let flips = 0'), pythonLine: P('flips = 0'), snapshot: snap(null),
-    message: `Compare the bits of ${a}, ${b} and ${c} from the lowest position upward.` }]
+    message: `Compare the bits of ${a}, ${b} and ${c} from the lowest position upward.`,
+    why: 'Each bit position of a OR b only depends on the bits at that same position, so the scan can judge one position at a time.',
+    compare: null }]
   const bits = Math.max(a, b, c).toString(2).length
   for (let bit = 0; bit < bits; bit++) {
     const x = (a >> bit) & 1, y = (b >> bit) & 1, z = (c >> bit) & 1
@@ -40,12 +47,17 @@ export function buildTrace({ a, b, c }) {
     else if (z === 0 && (x === 1 || y === 1)) { phase = 'one'; add = 1; line = L('flips += 1'); py = P('flips += 1'); message = `Bit ${bit}: c is 0 and one of a or b is 1, so flip that bit (1 flip).` }
     else if (z === 1 && x === 0 && y === 0) { phase = 'missing'; add = 1; line = L('flips += 1'); py = P('flips += 1'); message = `Bit ${bit}: c is 1 but a and b are 0, so flip one bit (1 flip).` }
     else { phase = 'match'; line = L('if (z === 0'); py = P('if z == 0'); message = `Bit ${bit}: the bits already give c's value, so no flip.` }
+    const why = WHY[phase]
+    const compare = { left: { label: 'a OR b bit', value: x | y }, right: { label: 'c bit', value: z }, op: '=',
+      verdict: (x | y) === z ? 'They match at this position, so no flip is needed.' : 'They differ at this position, so flips are needed.' }
     flips += add
     rows.push({ bit, a: x, b: y, c: z, flips: add })
-    frames.push({ phase, activeLine: line, pythonLine: py, snapshot: snap(bit, { x, y, z, add }), message })
+    frames.push({ phase, activeLine: line, pythonLine: py, snapshot: snap(bit, { x, y, z, add }), message, why, compare })
   }
   frames.push({ phase: 'done', activeLine: L('return flips'), pythonLine: P('return flips'), snapshot: snap(null),
-    message: `Return ${flips}.`, result: flips })
+    message: `Return ${flips}.`, result: flips,
+    why: 'Every bit position has been compared, so the running total is the fewest flips that make the OR equal c.',
+    compare: null })
   return { input: { a, b, c }, result: flips, frames }
 }
 

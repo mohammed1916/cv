@@ -83,39 +83,68 @@ export function buildTrace({ low, high }) {
   const frames = []
   const emit = (phase, codeText, pyText, message, extra = {}) => frames.push({
     phase, activeLine: L(codeText), pythonLine: P(pyText), message,
-    seed: null, queue: [], current: null, pushed: [], result: result.slice(), ...extra,
+    seed: null, queue: [], current: null, pushed: [], result: result.slice(), why: null, compare: null, ...extra,
   })
 
-  emit('setup', 'result ← empty list', 'result = []', `Find stepping numbers from ${low} to ${high}.`)
+  emit('setup', 'result ← empty list', 'result = []', `Find stepping numbers from ${low} to ${high}.`, {
+    why: 'Matches are collected one at a time while the walks run, so the result starts empty and is sorted at the end.',
+  })
   if (low === 0) {
     result.push(0)
-    emit('setup', 'IF low is 0', 'if low == 0', '0 is a single digit, so it qualifies.')
+    emit('setup', 'IF low is 0', 'if low == 0', '0 is a single digit, so it qualifies.', {
+      why: 'Zero has no neighbouring digit to walk through, but as a one-digit number it qualifies whenever the range includes it.',
+      compare: { left: { label: 'low', value: low }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Equal, so 0 is added to the result.' },
+    })
   }
   for (let seed = 1; seed <= 9; seed += 1) {
     const queue = [seed]
-    emit('seed', 'FOR seed from 1 to 9', 'for seed in range(1, 10)', `Start a walk at digit ${seed}.`, { seed, queue: queue.slice() })
+    emit('seed', 'FOR seed from 1 to 9', 'for seed in range(1, 10)', `Start a walk at digit ${seed}.`, {
+      seed, queue: queue.slice(),
+      why: 'Every stepping number has a leading digit from 1 to 9, so one walk from each of those digits reaches all of them.',
+    })
     while (queue.length) {
       const x = queue.shift()
-      emit('visit', 'x ← pop front', 'x = queue.popleft()', `Take ${x} from the front of the queue.`, { seed, queue: queue.slice(), current: x })
+      emit('visit', 'x ← pop front', 'x = queue.popleft()', `Take ${x} from the front of the queue.`, {
+        seed, queue: queue.slice(), current: x,
+        why: 'The queue returns numbers in the order they were added, so each walk grows one digit at a time without skipping any branch.',
+      })
       if (x > high) {
-        emit('visit', 'IF x > high', 'if x > high', `${x} is above ${high}; its extensions only grow, so skip it.`, { seed, queue: queue.slice(), current: x })
+        emit('visit', 'IF x > high', 'if x > high', `${x} is above ${high}; its extensions only grow, so skip it.`, {
+          seed, queue: queue.slice(), current: x,
+          why: 'Appending a digit multiplies the value by ten, so every extension of a number above high is also above high. The walk can stop here.',
+          compare: { left: { label: 'Walk value', value: x }, right: { label: 'high', value: high }, op: '>', verdict: 'Above high, so this walk stops.' },
+        })
         continue
       }
       if (x >= low) {
         result.push(x)
-        emit('accept', 'IF x ≥ low', 'if x >= low', `${x} is inside the range; report it.`, { seed, queue: queue.slice(), current: x })
+        emit('accept', 'IF x ≥ low', 'if x >= low', `${x} is inside the range; report it.`, {
+          seed, queue: queue.slice(), current: x,
+          why: 'Every value on a walk is already a stepping number, so the range check is the only test left before reporting it.',
+          compare: { left: { label: 'Walk value', value: x }, right: { label: 'low', value: low }, op: '>=', verdict: 'At least low, so it is reported.' },
+        })
       } else {
-        emit('visit', 'IF x ≥ low', 'if x >= low', `${x} is below ${low}; keep walking without reporting it.`, { seed, queue: queue.slice(), current: x })
+        emit('visit', 'IF x ≥ low', 'if x >= low', `${x} is below ${low}; keep walking without reporting it.`, {
+          seed, queue: queue.slice(), current: x,
+          why: 'A value below low is not reported, but its extensions can still reach the range, so the walk continues.',
+          compare: { left: { label: 'Walk value', value: x }, right: { label: 'low', value: low }, op: '<', verdict: 'Below low, so it is not reported but still extends.' },
+        })
       }
       const d = x % 10
       const pushed = []
       if (d > 0 && x * 10 + d - 1 <= high) pushed.push(x * 10 + d - 1)
       if (d < 9 && x * 10 + d + 1 <= high) pushed.push(x * 10 + d + 1)
       for (const next of pushed) queue.push(next)
-      emit('extend', 'd ← last digit of x', 'd = x % 10', `Last digit ${d}; neighbours ${d - 1} and ${d + 1} are allowed where they exist.`, { seed, queue: queue.slice(), current: x, pushed })
+      emit('extend', 'd ← last digit of x', 'd = x % 10', `Last digit ${d}; neighbours ${d - 1} and ${d + 1} are allowed where they exist.`, {
+        seed, queue: queue.slice(), current: x, pushed,
+        why: 'A stepping number changes its last digit by exactly one, so only the neighbours of the last digit can extend it. Extensions above high are dropped.',
+      })
     }
   }
   result.sort((a, b) => a - b)
-  emit('done', 'sort result ascending', 'return sorted(result)', `${result.length} stepping number${result.length === 1 ? '' : 's'} in the range.`, { result: result.slice() })
+  emit('done', 'sort result ascending', 'return sorted(result)', `${result.length} stepping number${result.length === 1 ? '' : 's'} in the range.`, {
+    result: result.slice(),
+    why: 'The walks start from different leading digits, so the values arrive in mixed order. Sorting gives the ascending list the problem asks for.',
+  })
   return { input: { low, high }, result: result.slice(), frames }
 }

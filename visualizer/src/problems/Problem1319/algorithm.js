@@ -7,14 +7,10 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Two groups', input: '{"n":4,"links":[[0,1],[0,2],[1,2]]}' },
-  { label: 'Not enough cables', input: '{"n":6,"links":[[0,1],[0,2],[0,3],[1,2]]}' },
-  { label: 'Connected already', input: '{"n":5,"links":[[0,1],[1,2],[2,3],[3,4]]}' },
-    { label: "Single computer", input: "{\"n\":1,\"links\":[]}" },
-    { label: "Three isolated computers", input: "{\"n\":3,\"links\":[]}" },
-    { label: "Two equal pairs", input: "{\"n\":4,\"links\":[[0,1],[2,3]]}" },
-    { label: "Ring of twelve", input: "{\"n\":12,\"links\":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,0]]}" },
-    { label: "Long run: twelve computers", input: "{\"n\":12,\"links\":[[3,5],[10,6],[8,7],[5,10],[1,11],[3,2],[8,11],[0,10],[0,11],[1,5],[3,4],[7,2],[1,10],[8,5]]}" },
+  { label: "Spare cable joins two groups", input: "{\"n\":5,\"links\":[[0,1],[1,2],[0,2],[3,4]]}" },
+  { label: "Not enough cables", input: "{\"n\":6,\"links\":[[0,1],[2,3],[4,5]]}" },
+  { label: "Already connected", input: "{\"n\":4,\"links\":[[0,3],[3,2],[2,1]]}" },
+  { label: "Long run: seven computers", input: "{\"n\":7,\"links\":[[0,1],[0,2],[0,3],[0,4],[5,6],[1,2]]}" },
 ]
 
 export function parseInput(text) {
@@ -39,27 +35,41 @@ export function buildTrace({ n, links }) {
   let groups = n
   const snap = (extra = {}) => ({ n, roots: parent.map((_, i) => find(i)), groups, ...extra })
   const frames = [{ phase: 'start', activeLine: L('const parent = Array.from'), pythonLine: P('parent = list'), snapshot: snap(),
-    message: `${n} computers start as ${n} separate groups. We have ${links.length} cables; ${links.length < n - 1 ? 'fewer than n - 1, so the answer is -1.' : 'enough to try.'}` }]
+    message: `${n} computers start as ${n} separate groups. We have ${links.length} cables; ${links.length < n - 1 ? 'fewer than n - 1, so the answer is -1.' : 'enough to try.'}`,
+    why: 'Joining k separate groups takes at least k - 1 cables, so the cable count has to reach n - 1 before connecting is possible.',
+    compare: { left: { label: 'Cables', value: links.length }, right: { label: 'Cables needed (n - 1)', value: n - 1 }, op: '>=',
+      verdict: links.length >= n - 1 ? 'Enough cables, so the groups can be checked.' : 'Too few cables, so the answer is -1.' } }]
   if (links.length < n - 1) {
-    frames.push({ phase: 'done', activeLine: L('return -1'), pythonLine: P('return -1'), snapshot: snap(), message: 'Return -1: not enough cables.', result: -1 })
+    frames.push({ phase: 'done', activeLine: L('return -1'), pythonLine: P('return -1'), snapshot: snap(), message: 'Return -1: not enough cables.', result: -1,
+      why: 'With fewer than n - 1 cables, some computer can never be reached, so no number of moves can connect the network.',
+      compare: null })
     return { input: { n, links }, result: -1, frames }
   }
   for (const [a, b] of links) {
     const ra = find(a), rb = find(b)
     frames.push({ phase: 'cable', activeLine: L('for (const [a, b] of links)'), pythonLine: P('for a, b in links'), snapshot: snap({ a, b }),
-      message: `Cable ${a}-${b}.` })
+      message: `Cable ${a}-${b}.`,
+      why: `Cable ${a}-${b} is read next. Its two ends decide whether it links two groups or repeats a connection.`,
+      compare: { left: { label: `Group of ${a}`, value: ra }, right: { label: `Group of ${b}`, value: rb }, op: '≠',
+        verdict: ra !== rb ? 'Different groups, so this cable joins them.' : 'Same group, so this cable is spare.' } })
     if (ra !== rb) {
       parent[ra] = rb
       groups--
       frames.push({ phase: 'merge', activeLine: L('parent[ra] = rb'), pythonLine: P('parent[ra] = rb'), snapshot: snap({ a, b }),
-        message: `${a} and ${b} were in different groups, so join them. ${groups} group(s) remain.` })
+        message: `${a} and ${b} were in different groups, so join them. ${groups} group(s) remain.`,
+        why: 'Joining two separate groups with this cable removes one group from the count of groups that still need linking.',
+        compare: null })
     } else {
       frames.push({ phase: 'redundant', activeLine: L('if (ra !== rb)'), pythonLine: P('if ra != rb'), snapshot: snap({ a, b }),
-        message: `${a} and ${b} are already connected, so this cable is spare.` })
+        message: `${a} and ${b} are already connected, so this cable is spare.`,
+        why: 'Both computers already reach each other through earlier cables, so this cable does not change the number of groups.',
+        compare: null })
     }
   }
   frames.push({ phase: 'done', activeLine: L('return groups - 1'), pythonLine: P('return groups - 1'), snapshot: snap(),
-    message: `${groups} group(s) remain, so ${groups - 1} cable(s) must move.`, result: groups - 1 })
+    message: `${groups} group(s) remain, so ${groups - 1} cable(s) must move.`, result: groups - 1,
+    why: 'Each remaining group needs one spare cable to attach it, so the moves equal the groups left minus one.',
+    compare: null })
   return { input: { n, links }, result: groups - 1, frames }
 }
 

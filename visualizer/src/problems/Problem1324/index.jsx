@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 
@@ -23,8 +23,8 @@ const definition = {
     { name: "Column buckets", intuition: "Place the letters of each word into columns, padding shorter rows with spaces.", time: "O(total letters)", space: "O(total letters)" },
   ],
   examples: [
-    { label: "A BRIGHT TEA", input: '{"s":"A BRIGHT TEA"}' },
-    { label: "LATE NIGHT WALK", input: '{"s":"LATE NIGHT WALK"}' },
+    { label: "Three words", input: '{"s":"CAT AND DOG"}' },
+    { label: "Uneven word lengths", input: '{"s":"GO TO SCHOOL"}' },
     { label: "Single word", input: "{\"s\":\"HI\"}" },
     { label: "Equal-length words", input: "{\"s\":\"ONE TWO\"}" },
     { label: "One word of 200 letters", input: "{\"s\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}" },
@@ -34,7 +34,7 @@ const definition = {
 
 export default function PrintWordsVerticallyWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ step }) => <>
         <IndexedSequence label={step.row === undefined ? "Words" : `Characters for row ${step.row}`}

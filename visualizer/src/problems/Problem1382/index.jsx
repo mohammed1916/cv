@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -19,8 +19,8 @@ const definition = {
     { name: "Rebuild from sorted values", intuition: "Read the values in order, then build the tree from the middle outward.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"root":[1,null,2,null,3,null,4]}' },
-    { label: 'Already balanced', input: '{"root":[2,1,3]}' },
+    { label: 'Left-leaning chain of four', input: '{"root":[8,6,null,5,null,4]}' },
+    { label: 'Right then left zigzag', input: '{"root":[1,null,3,2]}' },
     { label: "Single node", input: "{\"root\":[1]}" },
     { label: "Ten nodes at the top of the range", input: "{\"root\":[50,40,null,30,45,20,35,42,48,null,null,null,null,null,null,47,49]}" },
     { label: "Long run: ten nodes", input: "{\"root\":[29,4,45,null,27,38,48,23,null,36,null,null,null,12,null,null,null,null,14]}" },
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function BalanceBst() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <BinaryTreeLane title="Input tree" root={run.root} roles={{}} />
     <IndexedSequence label="Sorted values" length={run.values.length} valueAt={i => run.values[i]} active={step.mid}
       roleAt={i => (step.mid >= 0 && i >= step.low && i <= step.high ? 'range' : '')} />
