@@ -1,0 +1,12 @@
+import {build} from 'vite';import react from '@vitejs/plugin-react';import {createServer} from 'node:http';import {readFile,mkdtemp} from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import assert from 'node:assert/strict';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');const out=await mkdtemp(path.join(os.tmpdir(),'desktop-approval-test-'));
+await build({configFile:false,plugins:[{name:'mock-approval',enforce:'pre',resolveId(source,importer){if(source==='./firebase'&&importer?.endsWith('/DesktopSignIn.jsx'))return '\0approval-api';},load(id){if(id==='\0approval-api')return `export async function accessCall(name,data){window.calls.push({name,data});if(window.failApproval)throw new Error('Code mismatch');return {approved:true};}`;}},react()],build:{outDir:out,rollupOptions:{input:path.resolve('tests/desktop-access/approval.jsx'),output:{entryFileNames:'approval.js'}}}});
+const server=createServer(async(req,res)=>{if(req.url.startsWith('/approval.js')){res.setHeader('Content-Type','application/javascript');res.end(await readFile(path.join(out,'approval.js')));}else{res.setHeader('Content-Type','text/html');res.end('<div id="root"></div><script type="module" src="/approval.js"></script>');}});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const browser=await chromium.launch();const page=await browser.newPage();
+try{
+ await page.goto(`http://127.0.0.1:${server.address().port}/?desktopSignIn=${'a'.repeat(64)}`);await page.getByRole('button',{name:'Sign in with Google'}).click();assert.equal(await page.evaluate(()=>window.calls.length),0);
+ const approve=page.getByRole('button',{name:'Approve VS Code sign-in'});assert.equal(await approve.isDisabled(),true);
+ await page.getByLabel('Code from VS Code').fill('deadbeef');await page.evaluate(()=>window.failApproval=true);await approve.click();await page.getByRole('alert').filter({hasText:'Code mismatch'}).waitFor();
+ await page.evaluate(()=>window.failApproval=false);await approve.click();await page.getByText('Approved. Return to VS Code to finish. You can close this page.').waitFor();
+ assert.deepEqual(await page.evaluate(()=>window.calls[1]),{name:'desktopApproveSignIn',data:{id:'a'.repeat(64),code:'DEADBEEF'}});
+ console.log('PASS explicit browser sign-in, no automatic approval, code validation, rejection and approval.');
+}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

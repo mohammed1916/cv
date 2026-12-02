@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { status, entitlementEnd, PLANS, PRICES, priceFor, trialStart, TRIAL_MS, refundable, REFUND_WINDOW_MS } from './policy.js';
-import { isFreeProblem, accessLabel, PRICES as UI_PRICES, PLANS as UI_PLANS } from '../src/access/policy.js';
+import { isFreeProblem, accessLabel, setEducationTier, isEducationEmail, PRICES as UI_PRICES, PLANS as UI_PLANS } from '../src/access/policy.js';
 const UI_PLAN_DAYS = Object.fromEntries(Object.keys(UI_PLANS).map(key => [key, UI_PLANS[key].days]));
 const now = Date.parse('2026-09-10T10:00:00Z');
 test('entitlements expire and renewal extends only the remaining period', () => {
@@ -21,14 +21,30 @@ test('UI prices match trusted backend amounts in every currency', () => {
   assert.equal(priceFor('monthly', 'EUR'), null);
 });
 
-test('free: Basics, Easy and the curated Medium list; other Medium and Hard need Pro; unavailable entries show Coming soon', () => {
+test('normal accounts: only the first 15 NeetCode problems are free; edu accounts keep the Basics, Easy and Medium list', () => {
   const hard = { implemented: true, difficulty: 'Hard', number: '42', tags: [] };
+  const easy = { implemented: true, difficulty: 'Easy', number: '20', tags: [] };
+  setEducationTier(false);
+  assert.equal(isFreeProblem({ ...hard, number: '1' }), true);
+  assert.equal(isFreeProblem({ ...hard, number: '217' }), true);
+  assert.equal(isFreeProblem(easy), false);
+  assert.equal(isFreeProblem({ ...hard, number: '2' }), false);
+  setEducationTier(true);
   assert.equal(isFreeProblem(hard), false);
   assert.equal(isFreeProblem({ ...hard, tags: ['Basics'] }), true);
-  assert.equal(isFreeProblem({ ...hard, difficulty: 'Easy' }), true);
+  assert.equal(isFreeProblem(easy), true);
   assert.equal(isFreeProblem({ ...hard, difficulty: 'Medium', number: '2' }), true);
   assert.equal(isFreeProblem({ ...hard, difficulty: 'Medium', number: '4' }), false);
   assert.equal(accessLabel({ ...hard, implemented: false }, false, true), 'Coming soon');
+  setEducationTier(false);
+});
+
+test('education emails: verified .edu, .edu.xx and .ac.xx domains only', () => {
+  assert.equal(isEducationEmail('student@college.edu'), true);
+  assert.equal(isEducationEmail('student@uni.edu.au'), true);
+  assert.equal(isEducationEmail('student@uni.ac.uk'), true);
+  assert.equal(isEducationEmail('someone@gmail.com'), false);
+  assert.equal(isEducationEmail('someone@edu-tools.com'), false);
 });
 
 test('trial lasts exactly 72 hours and cannot be restarted or granted after paid access', () => {

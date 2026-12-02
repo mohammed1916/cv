@@ -34,9 +34,19 @@ export const PLANS = { monthly: planFor('monthly', 'USD'), annual: planFor('annu
 // A useful sample of the next step after Easy: arrays, windows, lists, trees,
 // graphs, backtracking and dynamic programming. Basics always remain free.
 export const FREE_MEDIUM = new Set(['2', '3', '11', '15', '33', '49', '53', '56', '62', '78', '98', '102', '198', '200', '238', '2333']);
-// Free tier: Basics, Easy, and the curated Medium list. Everything else needs Pro.
+// Education tier: a signed-in account with a verified education email (.edu, .edu.xx, .ac.xx) keeps the
+// full free list above. Every other signed-in account gets only the first 15 NeetCode 150 problems free.
+export const NEETCODE_FREE_NUMBERS = new Set(['217', '242', '1', '49', '347', '271', '238', '36', '128', '125', '167', '15', '11', '42', '121']);
+export const NEETCODE_FREE_COUNT = NEETCODE_FREE_NUMBERS.size;
+let educationTier = false;
+export function setEducationTier(on) { educationTier = Boolean(on); }
+export function isEducationEmail(email) {
+  return /\.(edu|ac)(\.[a-z]{2})?$/i.test(String(email || '').split('@').pop() || '');
+}
+// Free access for the current account: edu accounts get the Basics/Easy/Medium list, other accounts get the NeetCode 15.
 export function isFreeProblem(problem) {
   if (!problem) return false;
+  if (!educationTier) return NEETCODE_FREE_NUMBERS.has(String(problem.number));
   if ((problem.tags || []).includes('Basics')) return true;
   if (problem.difficulty === 'Easy') return true;
   return FREE_MEDIUM.has(String(problem.number));

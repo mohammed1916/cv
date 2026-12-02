@@ -2,7 +2,7 @@ import { trackEvent } from '../analytics/client';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { accessCall, backendEnabled, checkoutEnabled } from './firebase';
-import { PLANS, PRICES, FREE_MEDIUM, BETA_FREE_ACCESS, CATALOG_COUNTS, planFor, formatPrice, defaultCurrency } from './policy';
+import { PLANS, PRICES, BETA_FREE_ACCESS, CATALOG_COUNTS, NEETCODE_FREE_COUNT, planFor, formatPrice, defaultCurrency } from './policy';
 import { VenomButton } from '../components/ui/venom-button';
 import './access.css';
 import './PlansToggle.css';
@@ -260,6 +260,11 @@ export function Plans({ access, reason }) {
   const [message, setMessage] = useState('');
   const [cycle, setCycle] = useState('monthly');
   const [currency, setCurrency] = useState(defaultCurrency);
+  const [eduEmail, setEduEmail] = useState('');
+  const [eduCode, setEduCode] = useState('');
+  const [eduSent, setEduSent] = useState(false);
+  const [eduBusy, setEduBusy] = useState(false);
+  const [eduMessage, setEduMessage] = useState('');
 
   const selected = planFor(cycle, currency);
 
@@ -360,6 +365,16 @@ export function Plans({ access, reason }) {
           : reason || 'Learn the foundations free. Go further with Pro.'}
       </p>
 
+      {!BETA_FREE_ACCESS && !access.user && (
+        <GoogleSignIn access={access} />
+      )}
+
+      {!BETA_FREE_ACCESS && access.user && (
+        <button onClick={access.refresh}>Refresh access</button>
+      )}
+
+      <p role="status">{message || access.error}</p>
+
       <div className="plan-grid">
         {/* FREE PLAN */}
         <section className="plan-card">
@@ -369,10 +384,7 @@ export function Plans({ access, reason }) {
 
           <ul className="plan-checks">
             <li>
-              {PLAN_CHECK}All {counts.free.toLocaleString('en-US')} free visualizers (Basics, Easy and the selected Medium), after Google sign-in
-            </li>
-            <li>
-              {PLAN_CHECK}{FREE_MEDIUM.size} selected Medium problems
+              {PLAN_CHECK}{NEETCODE_FREE_COUNT} NeetCode problems free with Google sign-in
             </li>
             <li>
               {PLAN_CHECK}Guided tour in Help &amp; tutorial
@@ -387,7 +399,7 @@ export function Plans({ access, reason }) {
               {PLAN_CROSS}Code playground (Pro only)
             </li>
             <li className="plan-unavailable">
-              {PLAN_CROSS}{counts.pro.toLocaleString('en-US')} more visualizers, including the rest of Medium and all Hard problems (Pro only)
+              {PLAN_CROSS}{(counts.total - NEETCODE_FREE_COUNT).toLocaleString('en-US')} more visualizers, including the rest of NeetCode, Medium and all Hard problems (Pro only)
             </li>
             <li className="plan-unavailable">
               {PLAN_CROSS}Kimi K3.1 Pro assistant with its monthly chat and token budget (Pro only)
@@ -402,6 +414,85 @@ export function Plans({ access, reason }) {
         </section>
 
         {/* PRO PLAN */}
+        {/* EDUCATION PLAN */}
+        <section className="plan-card plan-edu">
+          <span className="access-eyebrow">EDUCATION</span>
+
+          <h3>Free with a .edu email</h3>
+
+          {access.account?.eduVerifiedEmail ? (
+            <p role="status"><strong>Verified:</strong> {access.account.eduVerifiedEmail}</p>
+          ) : (
+            <div className="edu-verify">
+              <form
+                onSubmit={async (event) => {
+                  event.preventDefault();
+                  setEduBusy(true); setEduMessage('');
+                  try {
+                    await accessCall('requestEduCode', { email: eduEmail });
+                    setEduSent(true);
+                    setEduMessage('Code sent. Check your school inbox, and the spam folder.');
+                  } catch (error) { setEduMessage(error.message || 'Could not send the code.'); }
+                  finally { setEduBusy(false); }
+                }}
+              >
+                <label>
+                  School email
+                  <input type="email" required value={eduEmail} onChange={(e) => setEduEmail(e.target.value)} placeholder="you@university.edu" disabled={eduBusy} />
+                </label>
+                <button type="submit" disabled={!access.user || eduBusy || !eduEmail}>{eduSent ? 'Send a new code' : 'Send code'}</button>
+              </form>
+              {eduSent && (
+                <form
+                  onSubmit={async (event) => {
+                    event.preventDefault();
+                    setEduBusy(true); setEduMessage('');
+                    try {
+                      const result = await accessCall('verifyEduCode', { code: eduCode });
+                      if (result.verified) { setEduMessage('Verified. Education access is on.'); await access.refresh(); }
+                      else setEduMessage(`That code is not right. ${result.attemptsLeft} attempts left.`);
+                    } catch (error) { setEduMessage(error.message || 'Could not verify the code.'); }
+                    finally { setEduBusy(false); }
+                  }}
+                >
+                  <label>
+                    6-digit code
+                    <input inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" required value={eduCode} onChange={(e) => setEduCode(e.target.value.replace(/\D/g, ''))} disabled={eduBusy} />
+                  </label>
+                  <button type="submit" disabled={eduBusy || eduCode.length !== 6}>Verify</button>
+                </form>
+              )}
+              {!access.user && <p className="access-notice">Sign in with Google first, then request the code.</p>}
+              {eduMessage && <p role="status">{eduMessage}</p>}
+            </div>
+          )}
+
+          <ul className="plan-checks">
+            <li>
+              {PLAN_CHECK}All {counts.free.toLocaleString('en-US')} free visualizers: Basics, Easy and selected Medium
+            </li>
+            <li>
+              {PLAN_CHECK}Guided tour in Help &amp; tutorial
+            </li>
+            <li>
+              {PLAN_CHECK}AI assistant on the hosted model: 3 chats a day
+            </li>
+            <li>
+              {PLAN_CHECK}AI assistant with your own Ollama Local, Ollama Cloud or Gemini key
+            </li>
+            <li className="plan-unavailable">
+              {PLAN_CROSS}Code playground (Pro only)
+            </li>
+            <li className="plan-unavailable">
+              {PLAN_CROSS}The rest of the visualizers (Pro only)
+            </li>
+          </ul>
+
+          <small>
+            Sign in with Google using a verified .edu (or .ac) address. Other accounts get the {NEETCODE_FREE_COUNT} free NeetCode problems instead.
+          </small>
+        </section>
+
         <section className="plan-card plan-pro">
           <span className="access-eyebrow">VISUALIZER PRO</span>
 
@@ -643,8 +734,8 @@ export function Plans({ access, reason }) {
               {access.pro && access.account?.paid && access.account?.paidExpiresAt
                 ? <>Pro access until <strong>{new Date(access.account.paidExpiresAt).toLocaleString()}</strong>.</>
                 : <>{selected.label.startsWith('month') || selected.label.startsWith('year')
-                    ? <>This plan lasts {selected.label.includes('365') ? '365' : '30'} days from the moment payment is confirmed. The exact end date and time appear here once Pro is active.</>
-                    : <>Lifetime access has no end date.</>}</>}
+                  ? <>This plan lasts {selected.label.includes('365') ? '365' : '30'} days from the moment payment is confirmed. The exact end date and time appear here once Pro is active.</>
+                  : <>Lifetime access has no end date.</>}</>}
             </p>
           )}
 
@@ -673,16 +764,6 @@ export function Plans({ access, reason }) {
           )}
         </section>
       </div>
-
-      {!BETA_FREE_ACCESS && !access.user && (
-        <GoogleSignIn access={access} />
-      )}
-
-      {!BETA_FREE_ACCESS && access.user && (
-        <button onClick={access.refresh}>Refresh access</button>
-      )}
-
-      <p role="status">{message || access.error}</p>
     </>
   );
 }

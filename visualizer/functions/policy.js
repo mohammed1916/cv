@@ -27,6 +27,7 @@ export function status(data = {}, now = Date.now()) {
     trialEndsAt,
     trialActive,
     trialAvailable: data.trialStartedAt == null && !paidExpiresAt && !trialEndsAt,
+    eduVerified: Boolean(data.eduVerifiedEmail),
   };
 }
 export function trialStart(data = {}, now = Date.now()) {

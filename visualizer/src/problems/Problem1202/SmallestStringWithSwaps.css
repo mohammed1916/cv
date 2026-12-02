@@ -1,0 +1,19 @@
+/* Group table for the swap components: one row per group, members on the left and sorted letters written back. */
+.sw-groups { display: grid; gap: 8px; margin: 12px 0; }
+.sw-groups h4 { margin: 0 0 4px; font-size: 12px; }
+.sw-group {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  padding: 8px 10px; border: 1px solid var(--border, #2d2c42); border-radius: 10px;
+  background: var(--surface2, #151428); font-size: 12px;
+}
+.sw-group--active { border-color: var(--primary, #a78bfa); box-shadow: 0 0 0 2px var(--primary-glow, rgba(167, 139, 250, 0.25)); }
+.sw-group-root { color: var(--text-muted, #9493ab); font-weight: 600; }
+.sw-members { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.sw-members code {
+  padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border, #2d2c42);
+  background: var(--surface, #0f172a); color: var(--text, #e8e7f2);
+}
+.sw-arrow { color: var(--text-muted, #9493ab); }
+.sw-sorted { font-family: ui-monospace, Menlo, monospace; font-weight: 700; color: var(--primary, #a78bfa); }
+.sw-positions { color: var(--text-muted, #9493ab); }
+.sw-result { margin: 0; font-size: 12px; }

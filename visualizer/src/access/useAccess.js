@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth, googleSignIn, accessCall, backendEnabled } from "./firebase";
 import { createAccountCache } from './accountCache';
-import { BETA_FREE_ACCESS, hasProAccess } from "./policy";
+import { BETA_FREE_ACCESS, hasProAccess, setEducationTier } from "./policy";
 
 const accountCache = createAccountCache({
   load: async uid => {
@@ -43,6 +43,7 @@ export function useAccess() {
   useEffect(
     () =>
       onAuthStateChanged(auth, (next) => {
+        setEducationTier(false);
         setUser(next);
         setAccount(null);
         setAccountReady(!next);
@@ -50,6 +51,8 @@ export function useAccess() {
       }),
     [],
   );
+  // Education access follows the server-verified account (a code was confirmed), never the email domain alone.
+  useEffect(() => { setEducationTier(Boolean(account?.eduVerifiedEmail)); }, [account]);
   const refresh = useCallback(async (force = true) => {
     if (BETA_FREE_ACCESS || !user || !backendEnabled) return;
     try {

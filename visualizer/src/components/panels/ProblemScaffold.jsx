@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import PlaybackControls from '../PlaybackControls'
 import { usePlaybackState } from '../../hooks/usePlaybackState'
@@ -12,6 +12,35 @@ import {
 } from '../scaffold/ScaffoldVisualPrimitives'
 import '../scaffold/ScaffoldVisualPrimitives.css'
 import './ProblemScaffold.css'
+
+// Shown after a short wait so visitors know this is a generic preview, and can refresh if the real visual should load.
+function RefreshHint() {
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const timer = setTimeout(() => setVisible(true), 3000)
+    return () => clearTimeout(timer)
+  }, [])
+  if (!visible) return null
+  return (
+    <motion.div
+      className="scaffold-refresh"
+      role="status"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+    >
+      <p>
+        This is a generic preview, not this problem's own visual. If the real visualizer should be here, refresh the page.
+      </p>
+      <button
+        type="button"
+        className="scaffold-refresh-btn"
+        onClick={() => window.location.reload()}
+      >
+        <span aria-hidden="true">↻</span> Refresh this page
+      </button>
+    </motion.div>
+  )
+}
 
 function ScaffoldPanel({ title, hint, variant, children }) {
   return (
@@ -163,6 +192,8 @@ export default function ProblemScaffold({ problem }) {
           </div>
         </ScaffoldPanel>
       </div>
+
+      <RefreshHint />
 
       <div className="scaffold-dock">
         <PlaybackControls

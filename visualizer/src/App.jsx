@@ -1,3 +1,4 @@
+import DesktopSignIn from './access/DesktopSignIn';
 import ProblemNavigation from "./components/ProblemNavigation";
 import { ProblemNotesProvider } from "./components/ProblemNotes";
 import ViewMenu from './components/ViewMenu';
@@ -1237,6 +1238,7 @@ export default function App() {
 
   return (
     <ThemeProvider>
+      <DesktopSignIn access={access}/>
       <ZoomProvider>
         <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} onSelect={selectProblem} pro={access.pro} />
         <div className={`app layout-${layoutWidth}`}>

@@ -1,0 +1,87 @@
+{
+  "name": "visualizer-vscode",
+  "displayName": "Visualizer \u2014 Algorithms & Playground",
+  "description": "LeetCode visualizations and a code playground using the shared Visualizer React components.",
+  "version": "0.2.0",
+  "publisher": "visualizer-local",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Education",
+    "Visualization"
+  ],
+  "main": "./src/extension.cjs",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Browse bundled examples; running editor code and AI requests require a trusted workspace."
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "visualizer.open",
+        "title": "Visualizer: Open Visualizers"
+      },
+      {
+        "command": "visualizer.runEditor",
+        "title": "Visualizer: Run Active Code in Playground"
+      },
+      {
+        "command": "visualizer.newExample",
+        "title": "Visualizer: New Playground Example"
+      },
+      {
+        "command": "visualizer.ask",
+        "title": "Visualizer: Ask AI About Active Code"
+      },
+      {
+        "command": "visualizer.signIn",
+        "title": "Visualizer: Sign In"
+      },
+      {
+        "command": "visualizer.signOut",
+        "title": "Visualizer: Sign Out"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "visualizer.runEditor",
+          "when": "editorLangId == javascript || editorLangId == python",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Visualizer",
+      "properties": {
+        "visualizer.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "scope": "machine",
+          "description": "Local Python executable path (no shell arguments)."
+        },
+        "visualizer.ollamaUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434",
+          "scope": "machine",
+          "description": "Loopback Ollama service on the extension host. Cloud models are excluded."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:e2e": "node tests/webview.e2e.mjs",
+    "vscode:prepublish": "npm run build",
+    "package": "npx @vscode/vsce package --no-dependencies --allow-missing-repository"
+  }
+}

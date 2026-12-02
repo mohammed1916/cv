@@ -1,0 +1,8 @@
+webview/**
+scripts/**
+tests/**
+.vscode/**
+node_modules/**
+**/._*
+*.vsix
+WORK_LOG.md

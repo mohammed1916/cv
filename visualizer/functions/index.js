@@ -1,3 +1,4 @@
+import { desktopHandlers } from './desktopAccess.js';
 import { Buffer } from 'node:buffer';
 import { initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
@@ -7,11 +8,14 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { getAuth } from 'firebase-admin/auth';
 import { NVIDIA_CHAT_URL, sanitizeChatRequest, upstreamBody, quotaFor, globalKey, QUOTAS, GLOBAL_DAILY_LIMIT, TOKEN_BUDGET, estimateTokens, tokenPeriod } from './chatProxy.js';
 import { PLANS, priceFor, status, entitlementEnd, trialStart, refundable } from './policy.js';
+import { sendMail } from './mailer.js';
+import { OTP_TTL_MS, OTP_RESEND_MS, OTP_MAX_ATTEMPTS, newCode, codeHash, hashesMatch, isEducationEmail } from './otp.js';
 initializeApp();
 const db = getFirestore();
 const keyId = defineSecret('RAZORPAY_KEY_ID');
 const keySecret = defineSecret('RAZORPAY_KEY_SECRET');
 const webhookSecret = defineSecret('RAZORPAY_WEBHOOK_SECRET');
+const gmailAppPassword = defineSecret('GMAIL_APP_PASSWORD');
 const options = { region: 'asia-south1', maxInstances: 10 };
 const paymentOptions = { ...options, secrets: [keyId, keySecret] };
 function uid(request) {
@@ -301,4 +305,56 @@ export const chatStream = onRequest({ ...options, secrets: [nvidiaKey], cors: fa
   res.set('Access-Control-Expose-Headers', 'X-Chat-Tier, X-Chat-Remaining, X-Chat-Tokens-Used, X-Chat-Tokens-Budget, X-Chat-Percent-Left');
   for await (const chunk of upstream.body) res.write(chunk);
   res.end();
+});
+
+// Desktop authentication is isolated from the website's Google-only callable guard.
+const desktop = desktopHandlers({ db, auth: getAuth(), fail: (code,message) => new HttpsError(code,message), accountPro });
+export const desktopBeginSignIn = onCall(options, desktop.begin);
+export const desktopApproveSignIn = onCall(options, desktop.approve);
+export const desktopPollSignIn = onCall(options, desktop.poll);
+export const desktopAccountStatus = onCall(options, desktop.status);
+
+// Education verification: a six-digit code is emailed to a .edu or .ac address and must be typed back.
+const mailOptions = { ...options, secrets: [gmailAppPassword] };
+export const requestEduCode = onCall(mailOptions, async request => {
+  const userId = uid(request);
+  const email = String(request.data?.email || '').trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !isEducationEmail(email)) {
+    throw new HttpsError('invalid-argument', 'Use a school address ending in .edu, or .ac with a country code.');
+  }
+  const ref = db.doc(`eduVerifications/${userId}`);
+  const code = newCode();
+  const now = Date.now();
+  await db.runTransaction(async tx => {
+    const data = (await tx.get(ref)).data() || {};
+    if (data.lastSentAt && now - data.lastSentAt < OTP_RESEND_MS) {
+      throw new HttpsError('resource-exhausted', 'Wait a minute before asking for another code.');
+    }
+    tx.set(ref, { email, codeHash: codeHash(userId, code), expiresAt: now + OTP_TTL_MS, attempts: 0, lastSentAt: now });
+  });
+  await sendMail({
+    to: email,
+    subject: 'Your Visualizer Pro verification code',
+    text: `Your verification code is ${code}. It expires in 10 minutes. If you did not ask for it, you can ignore this email.`,
+  }, gmailAppPassword.value());
+  return { sent: true, expiresInSeconds: OTP_TTL_MS / 1000 };
+});
+
+export const verifyEduCode = onCall(options, async request => {
+  const userId = uid(request);
+  const code = String(request.data?.code || '').replace(/\s/g, '');
+  const ref = db.doc(`eduVerifications/${userId}`);
+  return db.runTransaction(async tx => {
+    const data = (await tx.get(ref)).data();
+    if (!data) throw new HttpsError('failed-precondition', 'Ask for a code first.');
+    if (data.expiresAt < Date.now()) throw new HttpsError('deadline-exceeded', 'That code has expired. Ask for a new one.');
+    if ((data.attempts || 0) >= OTP_MAX_ATTEMPTS) throw new HttpsError('resource-exhausted', 'Too many attempts. Ask for a new code.');
+    if (!hashesMatch(data.codeHash, codeHash(userId, code))) {
+      tx.update(ref, { attempts: (data.attempts || 0) + 1 });
+      return { verified: false, attemptsLeft: OTP_MAX_ATTEMPTS - (data.attempts || 0) - 1 };
+    }
+    tx.delete(ref);
+    tx.set(db.doc(`accounts/${userId}`), { eduVerifiedEmail: data.email, eduVerifiedAt: Date.now() }, { merge: true });
+    return { verified: true, email: data.email };
+  });
 });
