@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -16,7 +16,7 @@ const definition = {
 }
 
 export default function LuckyIntegerVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const arr = run.input.arr
     return <>

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function BurgerCounts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { halves, jumbo, small, ok } = step.snapshot
     return <>
       <p>Tomato equation: 4x + 2y = {run.input.tomatoSlices}</p>

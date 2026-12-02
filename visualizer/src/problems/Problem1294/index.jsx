@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 
 const definition = {
@@ -23,7 +23,7 @@ function RowTable({ rows }) {
 }
 
 export default function WeatherTypeInEachCountry() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <h3>Readings and labels</h3>
     <RowTable rows={step.rows} />
   </>} renderReasoning={() => <>

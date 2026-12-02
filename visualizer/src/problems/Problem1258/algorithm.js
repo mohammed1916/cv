@@ -95,6 +95,12 @@ function unite(parent, a, b) {
   if (ra !== rb) parent.set(ra < rb ? rb : ra, ra < rb ? ra : rb)
 }
 
+// Read-only root lookup: unlike find, it does not add unseen words to the map.
+function rootOf(parent, x) {
+  while (parent.has(x) && parent.get(x) !== x) x = parent.get(x)
+  return x
+}
+
 function groupsOf(parent) {
   const groups = new Map()
   for (const word of parent.keys()) {
@@ -141,31 +147,44 @@ export function buildTrace({ synonyms, text }) {
     phase, activeLine: L(codeText), pythonLine: P(pyText), message,
     groups: groupsOf(parent), options: [], depth: -1, chosen: [], optionIndex: -1, emitted: [], result: null, ...extra,
   })
-  emit('setup', 'parent ← each word is its own group', 'parent = {}', `${synonyms.length} synonym pair${synonyms.length === 1 ? '' : 's'} and ${words.length} word${words.length === 1 ? '' : 's'}.`)
+  emit('setup', 'parent ← each word is its own group', 'parent = {}', `${synonyms.length} synonym pair${synonyms.length === 1 ? '' : 's'} and ${words.length} word${words.length === 1 ? '' : 's'}.`, {
+    why: 'Each word starts in a group of its own, so no two words are linked until a synonym pair is read.', compare: null,
+  })
   for (const [a, b] of synonyms) {
+    const ra = rootOf(parent, a)
+    const rb = rootOf(parent, b)
     unite(parent, a, b)
-    emit('group', 'union(a, b)', 'ra, rb = find(a), find(b)', `${a} and ${b} now share a group.`)
+    emit('group', 'union(a, b)', 'ra, rb = find(a), find(b)', `${a} and ${b} now share a group.`, {
+      why: 'Synonymy is transitive, so a pair joins the group of each word to one shared group.',
+      compare: { left: { label: 'Root of a', value: ra }, right: { label: 'Root of b', value: rb }, op: ra === rb ? '=' : '≠',
+        verdict: ra === rb ? 'Both words already share a group, so nothing changes.' : 'The roots differ, so the two groups merge.' },
+    })
   }
   const options = optionsFor(text, parent)
-  emit('options', 'FOR each word, options ← every member of its group', 'options.append(sorted(members))', `Options per word: ${options.map(list => `{${list.join(', ')}}`).join(' ')}.`, { options })
+  emit('options', 'FOR each word, options ← every member of its group', 'options.append(sorted(members))', `Options per word: ${options.map(list => `{${list.join(', ')}}`).join(' ')}.`, {
+    options, why: 'Each word may stand for any member of its group, so its options are the whole group, including the word itself.', compare: null,
+  })
   const results = new Set()
   const chosen = []
   function choose(index) {
     if (index === words.length) {
       const sentence = chosen.join(' ')
       results.add(sentence)
-      emit('emit', 'IF index = length of words THEN add join(chosen) to results', 'results.add(" ".join(chosen))', `Sentence built: "${sentence}".`, { options, depth: index, chosen: chosen.slice(), emitted: [...results] })
+      emit('emit', 'IF index = length of words THEN add join(chosen) to results', 'results.add(" ".join(chosen))', `Sentence built: "${sentence}".`, { options, depth: index, chosen: chosen.slice(), emitted: [...results],
+        why: 'Every position is filled, so the chosen words form one complete sentence. The set drops repeats from other branches.', compare: null })
       return
     }
     for (const option of options[index]) {
       chosen.push(option)
-      emit('choose', 'FOR each option in options[index]', 'for option in options[index]', `Position ${index} takes ${option}.`, { options, depth: index, chosen: chosen.slice(), optionIndex: options[index].indexOf(option), emitted: [...results] })
+      emit('choose', 'FOR each option in options[index]', 'for option in options[index]', `Position ${index} takes ${option}.`, { options, depth: index, chosen: chosen.slice(), optionIndex: options[index].indexOf(option), emitted: [...results],
+        why: 'The recursion tries each option for this position in turn, so each branch extends the sentence by one word.', compare: null })
       choose(index + 1)
       chosen.pop()
     }
   }
   choose(0)
   const sorted = [...results].sort()
-  emit('done', 'RETURN results sorted ascending', 'return sorted(results)', `${sorted.length} distinct sentence${sorted.length === 1 ? '' : 's'}.`, { options, emitted: sorted, result: sorted })
+  emit('done', 'RETURN results sorted ascending', 'return sorted(results)', `${sorted.length} distinct sentence${sorted.length === 1 ? '' : 's'}.`, { options, emitted: sorted, result: sorted,
+    why: 'Every branch has been explored, so sorting the distinct sentences gives the required output order.', compare: null })
   return { input: { synonyms, text }, result: sorted, frames }
 }

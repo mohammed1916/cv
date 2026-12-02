@@ -5,9 +5,9 @@ import { treeFromLevelOrder } from '../../components/shared/treeLayout.js'
 
 const solve = arr => buildTrace(arr).result
 
-test('1302 official examples', () => {
-  assert.equal(solve([1, 2, 3, 4, 5, null, 6, 7, null, null, null, null, 8]), 15)
-  assert.equal(solve([6, 7, 8, 2, 7, 1, 3, 9, null, 1, 4, null, null, null, 5]), 19)
+test('1302 authored worked examples', () => {
+  assert.equal(solve([3, 5, 8, 2, null, 6, 1, null, null, 4]), 4)
+  assert.equal(solve([1, 2, 3, 4, null, null, 5]), 9)
 })
 
 test('1302 a single root and a value outside 1 to 100', () => {

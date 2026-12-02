@@ -45,22 +45,31 @@ export function buildTrace(nums) {
   const freq = new Map()
   let best = 0
   let top = 0
-  const frames = [{ phase: 'start', index: -1, best, top, counts: {}, ok: null, activeLine: L('const count'), pythonLine: P('count = {}'), message: 'Walk the prefixes from left to right and track how often each value appears.' }]
+  const frames = [{ phase: 'start', index: -1, best, top, counts: {}, ok: null, activeLine: L('const count'), pythonLine: P('count = {}'), message: 'Walk the prefixes from left to right and track how often each value appears.',
+    why: 'Both tables start empty, so no value has a count and no prefix has been tested yet.', compare: null }]
   nums.forEach((v, i) => {
     const before = count.get(v) ?? 0
     if (before > 0) {
       freq.set(before, freq.get(before) - 1)
       if (freq.get(before) === 0) freq.delete(before)
     }
+    const topBefore = top
     count.set(v, before + 1)
     freq.set(before + 1, (freq.get(before + 1) ?? 0) + 1)
     top = Math.max(top, before + 1)
     const counts = Object.fromEntries(count)
-    frames.push({ phase: 'add', index: i, best, top, counts, ok: null, activeLine: L('count.set(v'), pythonLine: P('count[v] = before + 1'), message: `Add ${v}; it now appears ${before + 1} time${before === 0 ? '' : 's'}.` })
+    frames.push({ phase: 'add', index: i, best, top, counts, ok: null, activeLine: L('count.set(v'), pythonLine: P('count[v] = before + 1'), message: `Add ${v}; it now appears ${before + 1} time${before === 0 ? '' : 's'}.`,
+      why: `Value ${v} gains one occurrence, so its old frequency bucket gives up one value and the bucket for ${before + 1} gains one.`,
+      compare: { left: { label: `Count of ${v}`, value: before + 1 }, right: { label: 'Largest count before', value: topBefore }, op: '>', verdict: before + 1 > topBefore ? `${v} now has the largest count, so it leads the prefix.` : `${v} does not exceed the largest count, so the top stays the same.` } })
     const ok = fair(top, i + 1, freq)
     if (ok) best = i + 1
-    frames.push({ phase: 'check', index: i, best, top, counts, ok, activeLine: L('if top === 1') || L('if (top === 1'), pythonLine: ok ? P('best = size') : P('if top == 1'), message: ok ? `Prefix of length ${i + 1} stays fair after one removal, so best is ${best}.` : `Prefix of length ${i + 1} cannot be made fair with one removal.` })
+    frames.push({ phase: 'check', index: i, best, top, counts, ok, activeLine: L('if top === 1') || L('if (top === 1'), pythonLine: ok ? P('best = size') : P('if top == 1'), message: ok ? `Prefix of length ${i + 1} stays fair after one removal, so best is ${best}.` : `Prefix of length ${i + 1} cannot be made fair with one removal.`,
+      why: ok ? `The prefix of length ${i + 1} passes one of the three removal cases, so it is a fair candidate for the best length.` : `No removal case fits this prefix, so the best length stays at ${best}.`,
+      compare: top === 1
+        ? { left: { label: 'Largest count', value: top }, right: { label: 'Count if all unique', value: 1 }, op: '=', verdict: 'Every value is unique, so removing any one keeps the prefix fair.' }
+        : { left: { label: 'Total at largest count', value: (freq.get(top) ?? 0) * top }, right: { label: 'Prefix length minus one', value: i }, op: '=', verdict: ok ? 'The counts fit after removing one element.' : 'The counts do not fit after removing one element.' } })
   })
-  frames.push({ phase: 'done', index: nums.length - 1, best, top, counts: Object.fromEntries(count), ok: null, activeLine: L('return best'), pythonLine: P('return best'), message: `Longest fair prefix: ${best}.` })
+  frames.push({ phase: 'done', index: nums.length - 1, best, top, counts: Object.fromEntries(count), ok: null, activeLine: L('return best'), pythonLine: P('return best'), message: `Longest fair prefix: ${best}.`,
+    why: 'Every prefix has been checked, so the last one that passed is the longest fair prefix.', compare: null })
   return { input: nums, result: best, frames }
 }

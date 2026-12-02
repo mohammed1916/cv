@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -22,7 +22,7 @@ const definition = {
 }
 
 export default function SplitBalancedStrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { s } = run.input
     const { index, balance, pieces, piece } = step.snapshot
     const start = index - piece.length + 1

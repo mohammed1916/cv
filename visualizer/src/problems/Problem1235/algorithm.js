@@ -22,7 +22,7 @@ export function buildTrace(input) {
   const jobs = startTime.map((start, i) => ({ start, end: endTime[i], profit: profit[i] })).sort((a, b) => a.end - b.end)
   const n = jobs.length
   const best = [0]
-  const frames = [{ phase: 'start', activeLine: L('jobs.sort('), pythonLine: PY('jobs = sorted'), k: 0, p: null, take: null, skip: null, best: [0], message: 'Sort the jobs by end time. best[k] is the most profit from the first k jobs.' }]
+  const frames = [{ phase: 'start', activeLine: L('jobs.sort('), pythonLine: PY('jobs = sorted'), k: 0, p: null, take: null, skip: null, best: [0], message: 'Sort the jobs by end time. best[k] is the most profit from the first k jobs.', why: 'Jobs are handled in end-time order, so every job that could come before a given job is already decided when that job is reached.', compare: null }]
   for (let k = 1; k <= n; k++) {
     const job = jobs[k - 1]
     let p = 0
@@ -30,9 +30,12 @@ export function buildTrace(input) {
     const take = job.profit + best[p]
     const skip = best[k - 1]
     best[k] = Math.max(take, skip)
-    frames.push({ phase: 'job', activeLine: L('best[k] = Math.max'), pythonLine: PY('best[k] = max'), k, p, take, skip, best: best.slice(), jobs: jobs.slice(0, k), message: `Job ${k} (${job.start} to ${job.end}, profit ${job.profit}): ${p} earlier jobs end by its start. Take ${take}, skip ${skip}, keep ${best[k]}.` })
+    frames.push({ phase: 'job', activeLine: L('best[k] = Math.max'), pythonLine: PY('best[k] = max'), k, p, take, skip, best: best.slice(), jobs: jobs.slice(0, k), message: `Job ${k} (${job.start} to ${job.end}, profit ${job.profit}): ${p} earlier jobs end by its start. Take ${take}, skip ${skip}, keep ${best[k]}.`,
+    why: 'Skipping job k keeps the best of the first k-1 jobs. Taking it adds its profit to the best among the p jobs that finish before it starts.',
+    compare: { left: { label: 'Take', value: take }, right: { label: 'Skip', value: skip }, op: take >= skip ? '>=' : '<',
+      verdict: take >= skip ? 'Taking job k is at least as good, so it is kept.' : 'Skipping job k is better, so the skip value is kept.' } })
   }
-  frames.push({ phase: 'done', activeLine: L('return best[n]'), pythonLine: PY('return best[n]'), k: n, p: null, take: null, skip: null, best: best.slice(), message: `Maximum profit: ${best[n]}.` })
+  frames.push({ phase: 'done', activeLine: L('return best[n]'), pythonLine: PY('return best[n]'), k: n, p: null, take: null, skip: null, best: best.slice(), message: `Maximum profit: ${best[n]}.`, why: 'Every job has been decided, so the last entry of best is the maximum profit.', compare: null })
   return { input, jobs, result: best[n], frames }
 }
 

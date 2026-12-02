@@ -27,14 +27,20 @@ export function buildTrace(input) {
   const { radius, cx, cy, left, bottom, right, top } = input
   const snap = (extra = {}) => ({ radius, cx, cy, left, bottom, right, top, ...extra })
   const frames = [{ phase: 'start', activeLine: L('const nx ='), pythonLine: P('nx = min'), snapshot: snap(),
+    why: 'Overlap depends only on the rectangle point closest to the centre, so the search starts from the centre and the rectangle bounds.',
+    compare: null,
     message: `Circle centre (${cx}, ${cy}), radius ${radius}; rectangle x ${left} to ${right}, y ${bottom} to ${top}.` }]
   const nx = Math.min(Math.max(cx, left), right)
   const ny = Math.min(Math.max(cy, bottom), top)
   const dist2 = (nx - cx) ** 2 + (ny - cy) ** 2
   frames.push({ phase: 'clamp', activeLine: L('const nx ='), pythonLine: P('nx = min'), snapshot: snap({ nx, ny, dist2 }),
+    why: 'Clamping each coordinate to the rectangle range gives the nearest point. Squared distances avoid a square root and compare directly with the squared radius.',
+    compare: null,
     message: `The nearest rectangle point is (${nx}, ${ny}), at squared distance ${dist2} from the centre; the squared radius is ${radius * radius}.` })
   const result = dist2 <= radius * radius
   frames.push({ phase: 'done', activeLine: L('return dist2 <='), pythonLine: P('return dist2 <='), snapshot: snap({ nx, ny, dist2, result }),
+    why: 'The nearest point is the closest the rectangle gets to the centre. If even that point is outside the radius, no other point can be inside it.',
+    compare: { left: { label: 'Squared distance', value: dist2 }, right: { label: 'Squared radius', value: radius * radius }, op: '<=', verdict: result ? 'Within the radius, so they overlap.' : 'Beyond the radius, so they do not overlap.' },
     message: `${result ? 'The circle reaches the rectangle.' : 'The circle does not reach the rectangle.'} Return ${result}.`, result })
   return { input, result, frames }
 }

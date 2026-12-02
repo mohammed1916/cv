@@ -5,9 +5,9 @@ import { buildTrace, parseInput } from './algorithm.js'
 const solve = input => buildTrace(parseInput(JSON.stringify(input))).result
 
 test('1298 worked examples', () => {
-  assert.equal(solve({ status: [1, 0, 1, 0], candies: [7, 5, 4, 100], keys: [[], [], [1], []], containedBoxes: [[1, 2], [3], [], []], initialBoxes: [0] }), 16)
-  assert.equal(solve({ status: [1, 0, 0, 0, 0, 0], candies: [1, 1, 1, 1, 1, 1], keys: [[1, 2, 3, 4, 5], [], [], [], [], []], containedBoxes: [[1, 2, 3, 4, 5], [], [], [], [], []], initialBoxes: [0] }), 6)
-  assert.equal(solve({ status: [1, 1, 1], candies: [100, 1, 100], keys: [[], [0, 2], []], containedBoxes: [[], [], []], initialBoxes: [1] }), 1)
+  assert.equal(solve({ status: [1, 0, 1, 0], candies: [3, 8, 6, 2], keys: [[1], [], [], []], containedBoxes: [[1, 3], [], [], []], initialBoxes: [0] }), 11)
+  assert.equal(solve({ status: [1, 0, 0, 0], candies: [2, 4, 6, 9], keys: [[1], [2], [3], []], containedBoxes: [[1], [2], [3], []], initialBoxes: [0] }), 21)
+  assert.equal(solve({ status: [0, 1, 0], candies: [4, 10, 7], keys: [[], [0], []], containedBoxes: [[], [0], []], initialBoxes: [1] }), 14)
 })
 
 // Independent oracle: repeat full passes over the boxes until nothing new opens.

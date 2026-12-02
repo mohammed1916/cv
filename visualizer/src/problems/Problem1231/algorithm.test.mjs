@@ -39,14 +39,14 @@ function oracle(sweetness, k) {
   return best
 }
 
-test('the nine-bar example with five cuts gives 6', () => {
-  const run = buildTrace(parseInput('{"sweetness":[1,2,3,4,5,6,7,8,9],"k":5}'))
-  assert.equal(run.result, 6)
+test('six bars with three cuts give a minimum piece of 4', () => {
+  const run = buildTrace(parseInput('{"sweetness":[6,2,9,4,7,3],"k":3}'))
+  assert.equal(run.result, 4)
   assertFrameInvariants(run)
 })
 
-test('the four-bar example with two cuts gives 7', () => {
-  assert.equal(solve('{"sweetness":[5,6,7,8],"k":2}'), 7)
+test('four bars with one cut give a minimum piece of 13', () => {
+  assert.equal(solve('{"sweetness":[4,9,6,11],"k":1}'), 13)
 })
 
 test('zero cuts keep the whole total as the single piece', () => {

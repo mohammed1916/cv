@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -9,7 +9,7 @@ const definition = {
     { id: 'probe', label: 'Probe', description: 'Test the middle divisor against the threshold.' },
     { id: 'done', label: 'Complete', description: 'Report the smallest divisor that fits.' },
   ],
-  parse: parseInput, build: buildTrace, code, python,
+  number: '1283', parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'JSON object with nums and threshold',
   url: 'https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/',
   complexity: 'O(n log max) time. The visualization caps input at 8 values.',
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function SmallestDivisor() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Values" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={-1}
       roleAt={() => ''} />
     <AnswerRangeBar title="Divisor search" min={1} max={Math.max(...run.input.nums)} low={step.low} high={step.high} probe={step.mid}

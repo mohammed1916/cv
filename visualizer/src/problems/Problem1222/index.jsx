@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function QueensAttackKing() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { queens, king } = run.input
     const { cell, direction, found } = step.snapshot
     const isQueen = (r, c) => queens.some(([qr, qc]) => qr === r && qc === c)

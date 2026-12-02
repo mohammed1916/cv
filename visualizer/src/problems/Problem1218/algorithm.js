@@ -61,6 +61,8 @@ export function buildTrace({ arr, difference }) {
   frames.push({
     phase: 'start', activeLine: L('const best = new Map()'), pythonLine: P('best = {}'),
     message: `The difference is ${difference}. The map starts empty, so no chain has been recorded.`,
+    why: 'Before any value is read, the map is empty, so every chain must begin from nothing.',
+    compare: null,
     snapshot: snap({ x: null }),
   })
   arr.forEach((x, index) => {
@@ -71,20 +73,28 @@ export function buildTrace({ arr, difference }) {
       message: best.has(predecessor)
         ? `For x = ${x}, the predecessor ${predecessor} already ends a chain of length ${before}, so this chain is ${before + 1}.`
         : `For x = ${x}, the predecessor ${predecessor} has not appeared before, so the chain starts here with length 1.`,
+      why: `A subsequence with difference ${difference} that ends at ${x} must have ${predecessor} just before it, so only that entry of the map is needed.`,
+      compare: null,
       snapshot: snap({ x, index, predecessor }),
     })
     const length = before + 1
+    const previousAnswer = answer
     best.set(x, length)
     answer = Math.max(answer, length)
     frames.push({
       phase: 'record', activeLine: L('best.set(x, length)'), pythonLine: P('best[x] = length'),
       message: `Record ${length} for value ${x}. The best chain so far is ${answer}.`,
+      why: `The chain ending at ${x} is now stored, so later values that need ${x} as their predecessor can extend it.`,
+      compare: { left: { label: 'Chain length', value: length }, right: { label: 'Best so far', value: previousAnswer }, op: '>',
+        verdict: length > previousAnswer ? 'It is longer, so it becomes the best chain.' : 'It is not longer, so the best chain stays the same.' },
       snapshot: snap({ x, index, predecessor, recorded: length }),
     })
   })
   frames.push({
     phase: 'done', activeLine: L('return answer'), pythonLine: P('return answer'),
     message: `The longest chain has length ${answer}.`,
+    why: 'Every value has been processed, and the best chain was recorded as each one was read.',
+    compare: null,
     snapshot: snap({ x: null }),
   })
   return { input: { arr, difference }, result: answer, frames }

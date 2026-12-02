@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -19,8 +19,8 @@ const definition = {
     { name: "Two pointers on the oracle", intuition: "Start from one corner and move the pointers based on the oracle's comparison.", time: "O(z)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Sum, z = 5', input: '{"z":5,"operation":"sum"}' },
-    { label: 'Product, z = 5', input: '{"z":5,"operation":"product"}' },
+    { label: 'Sum, z = 7', input: '{"z":7,"operation":"sum"}' },
+    { label: 'Product, z = 12', input: '{"z":12,"operation":"product"}' },
     { label: 'Smallest z, sum', input: '{\"z\":1,\"operation\":\"sum\"}' },
     { label: 'Largest z, product', input: '{\"z\":100,\"operation\":\"product\"}' },
     { label: 'Long run: largest z, sum', input: '{\"z\":100,\"operation\":\"sum\"}' },
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function PositiveSolutions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const z = run.input.z
     const roleAt = i => {
       const value = i + 1

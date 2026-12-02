@@ -4,10 +4,10 @@ import { buildTrace, parseInput } from './algorithm.js'
 
 const solve = input => buildTrace(parseInput(JSON.stringify(input))).result
 
-test('1283 official examples', () => {
-  assert.equal(solve({ nums: [1, 2, 5, 9], threshold: 6 }), 5)
-  assert.equal(solve({ nums: [44, 22, 33, 11, 1], threshold: 5 }), 44)
-  assert.equal(solve({ nums: [2, 3, 5, 7, 11], threshold: 11 }), 3)
+test('1283 authored examples', () => {
+  assert.equal(solve({ nums: [4, 9, 15, 22], threshold: 8 }), 8)
+  assert.equal(solve({ nums: [4, 4, 4], threshold: 3 }), 4)
+  assert.equal(solve({ nums: [6, 10], threshold: 3 }), 6)
 })
 
 test('1283 rejects a threshold below the array length', () => {

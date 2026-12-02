@@ -15,8 +15,8 @@ function bruteForce(bits) {
   return steps
 }
 
-test('sample "1101" (13) takes 6 steps', () => {
-  assert.equal(solve('1101'), 6)
+test('authored sample "10110" (22) takes 7 steps', () => {
+  assert.equal(solve('10110'), 7)
 })
 
 test('small cases: "1" needs 0, "10" needs 1, "11" needs 3, "110" needs 4', () => {

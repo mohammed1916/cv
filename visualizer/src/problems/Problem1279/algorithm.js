@@ -54,16 +54,21 @@ export function parseInput(text) {
 export function buildTrace({ arrivals }) {
   let green = 1
   const log = []
-  const frames = [{ phase: 'start', pythonLine: PL('green = 1'), activeLine: L('let green = 1'), state: { green, log: [], car: null }, message: 'Road A (roadId 1) starts with the green light.' }]
+  const frames = [{ phase: 'start', pythonLine: PL('green = 1'), activeLine: L('let green = 1'), state: { green, log: [], car: null }, message: 'Road A (roadId 1) starts with the green light.', why: 'The light has a known state before the first car arrives, so each car can be checked against it.', compare: null }]
   for (const [car, road, direction] of arrivals) {
     if (road !== green) {
+      const was = green
       green = road
       log.push(`light turns green on road ${road}`)
-      frames.push({ phase: 'switch', pythonLine: PL('green = road'), activeLine: L('green = road'), state: { green, log: [...log], car: { id: car, road, direction } }, message: `Car ${car} waits on red, so road ${road} turns green first.` })
+      frames.push({ phase: 'switch', pythonLine: PL('green = road'), activeLine: L('green = road'), state: { green, log: [...log], car: { id: car, road, direction } }, message: `Car ${car} waits on red, so road ${road} turns green first.`,
+        why: 'A car may cross only on a green road, and only one road can be green at a time. So the light must move to this car\'s road before the car is logged.',
+        compare: { left: { label: 'Green road', value: was }, right: { label: 'Car road', value: road }, op: '≠', verdict: 'They differ, so the light switches to the car road first.' } })
     }
     log.push(`car ${car} crosses on road ${road} in direction ${direction}`)
-    frames.push({ phase: 'cross', pythonLine: PL('log.append(f"car'), activeLine: L('log.push(`car'), state: { green, log: [...log], car: { id: car, road, direction } }, message: `Car ${car} crosses in direction ${direction} while road ${road} is green.` })
+    frames.push({ phase: 'cross', pythonLine: PL('log.append(f"car'), activeLine: L('log.push(`car'), state: { green, log: [...log], car: { id: car, road, direction } }, message: `Car ${car} crosses in direction ${direction} while road ${road} is green.`,
+      why: 'The car is on the green road, so it can pass without waiting, and the event is recorded in arrival order.',
+      compare: { left: { label: 'Car road', value: road }, right: { label: 'Green road', value: green }, op: '=', verdict: 'They match, so the car crosses now.' } })
   }
-  frames.push({ phase: 'done', pythonLine: PL('return log'), activeLine: L('return log'), state: { green, log: [...log], car: null }, message: 'Every car has crossed.' })
+  frames.push({ phase: 'done', pythonLine: PL('return log'), activeLine: L('return log'), state: { green, log: [...log], car: null }, message: 'Every car has crossed.', why: 'All arrivals have been handled, so the log is the complete order of crossings and light changes.', compare: null })
   return { input: { arrivals }, result: log, frames }
 }

@@ -10,12 +10,12 @@ export function parseInput(text) {
 export function buildTrace(input) {
   const head = input.head
   let value = 0
-  const frames = [{ phase: 'start', activeLine: L('set value to 0'), pythonLine: 2, k: -1, value, message: 'Start with value 0 at the head.' }]
+  const frames = [{ phase: 'start', why: 'The binary numeral is read from its most significant bit, so the running value starts at 0 before any bit is placed.', compare: null, activeLine: L('set value to 0'), pythonLine: 2, k: -1, value, message: 'Start with value 0 at the head.' }]
   head.forEach((bit, k) => {
     value = value * 2 + bit
-    frames.push({ phase: 'bit', activeLine: L('set value to 2 times'), pythonLine: 4, k, value, message: `Bit ${bit} at node ${k}: value becomes ${value}.` })
+    frames.push({ phase: 'bit', why: `Doubling the value shifts the bits read so far one place left. Adding bit ${bit} then fills the lowest place with the value of node ${k}.`, compare: null, activeLine: L('set value to 2 times'), pythonLine: 4, k, value, message: `Bit ${bit} at node ${k}: value becomes ${value}.` })
   })
-  frames.push({ phase: 'done', activeLine: L('return value'), pythonLine: 5, k: head.length, value, message: `The binary number is ${value}.` })
+  frames.push({ phase: 'done', why: 'Every node has been read, so no further bit can change the value. It is the full binary number.', compare: null, activeLine: L('return value'), pythonLine: 5, k: head.length, value, message: `The binary number is ${value}.` })
   return { input, result: value, frames }
 }
 

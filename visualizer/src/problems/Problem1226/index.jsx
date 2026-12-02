@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 const SIZE = 280
@@ -45,7 +45,7 @@ const definition = {
 }
 
 export default function TheDiningPhilosophers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const n = run.input.n
     const holders = holdersOf(step.state, n)
     const eating = new Set(holders.filter(h => h !== null))

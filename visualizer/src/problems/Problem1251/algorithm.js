@@ -80,15 +80,15 @@ export function buildTrace(input) {
   const products = [...new Set(prices.map(range => range.product_id))].sort((a, b) => a - b)
   const frames = []
   const priced = []
-  const push = (phase, sqlFragment, pyFragment, message, rows, columns) => frames.push({
+  const push = (phase, sqlFragment, pyFragment, message, rows, columns, extra = {}) => frames.push({
     phase, activeLine: at(SQL_LINES, sqlFragment), pythonLine: at(PY_LINES, pyFragment),
-    message, columns, rows: copy(rows),
+    message, columns, rows: copy(rows), ...extra,
   })
-  push('load', 'FROM (SELECT DISTINCT product_id', 'def average_selling_price', `${products.length} products to report.`, products.map(id => ({ product_id: id })), PRODUCT_COLUMNS)
+  push('load', 'FROM (SELECT DISTINCT product_id', 'def average_selling_price', `${products.length} products to report.`, products.map(id => ({ product_id: id })), PRODUCT_COLUMNS, { why: 'The result has one line per product, so the product list is fixed before any sale is priced.', compare: null })
   for (const sale of sales) {
     const range = prices.find(entry => entry.product_id === sale.product_id && inRange(sale.purchase_date, entry))
     priced.push({ product_id: sale.product_id, purchase_date: sale.purchase_date, units: sale.units, price: range.price, revenue: range.price * sale.units })
-    push('match', 'AND u.purchase_date BETWEEN', 'm = m[(m.purchase', `${sale.purchase_date} falls in a range priced ${range.price}; ${sale.units} units bring ${range.price * sale.units}.`, priced, SALE_COLUMNS)
+    push('match', 'AND u.purchase_date BETWEEN', 'm = m[(m.purchase', `${sale.purchase_date} falls in a range priced ${range.price}; ${sale.units} units bring ${range.price * sale.units}.`, priced, SALE_COLUMNS, { why: 'A sale is priced by the one range whose dates contain its purchase date. Its revenue is that price times the units sold.', compare: { left: { label: 'Purchase date', value: sale.purchase_date }, right: { label: 'Range start', value: range.start_date }, op: '>=', verdict: 'It is on or after the range start and on or before its end, so this range applies.' } })
   }
   const summary = products.map(id => {
     const mine = priced.filter(row => row.product_id === id)
@@ -96,7 +96,7 @@ export function buildTrace(input) {
     const revenue = mine.reduce((sum, row) => sum + row.revenue, 0)
     return { product_id: id, average_price: units ? Math.round((revenue / units) * 100) / 100 : 0 }
   })
-  push('group', 'GROUP BY pr.product_id', 'avg = (g.revenue', 'Divide revenue by units for each product; no sales means zero.', summary, RESULT_COLUMNS)
-  push('done', 'ORDER BY pr.product_id', 'return out.sort_values', 'Report each product with its weighted average price.', summary, RESULT_COLUMNS)
+  push('group', 'GROUP BY pr.product_id', 'avg = (g.revenue', 'Divide revenue by units for each product; no sales means zero.', summary, RESULT_COLUMNS, { why: 'Dividing total revenue by total units weights each price by how much was sold at it. Averaging the prices would ignore volume.', compare: null })
+  push('done', 'ORDER BY pr.product_id', 'return out.sort_values', 'Report each product with its weighted average price.', summary, RESULT_COLUMNS, { why: 'Rounding happens last, after the division, so each product shows its average to two decimals.', compare: null })
   return { input, result: copy(summary), columns: RESULT_COLUMNS, frames }
 }

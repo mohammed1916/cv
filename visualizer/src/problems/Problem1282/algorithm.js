@@ -25,22 +25,22 @@ export function buildTrace(groupSizes) {
     buckets: [...open].map(([s, members]) => ({ size: s, members: [...members] })),
     groups: groups.map(g => [...g]),
   })
-  const frames = [{ phase: 'start', activeLine: L('const open = new Map()'), pythonLine: P('open_buckets = {}'), snapshot: snap(null, null, false), message: `Read ${groupSizes.length} people. Each person must join a bucket for their own size.` }]
+  const frames = [{ phase: 'start', activeLine: L('const open = new Map()'), pythonLine: P('open_buckets = {}'), snapshot: snap(null, null, false), message: `Read ${groupSizes.length} people. Each person must join a bucket for their own size.`, why: 'No person has been placed yet, so every bucket starts empty and no group is finished.', compare: null }]
   groupSizes.forEach((size, person) => {
-    frames.push({ phase: 'read', activeLine: L('for (let person = 0'), pythonLine: P('for person, size'), snapshot: snap(person, size, false), message: `Person ${person} requires a group of ${size}.` })
+    frames.push({ phase: 'read', activeLine: L('for (let person = 0'), pythonLine: P('for person, size'), snapshot: snap(person, size, false), message: `Person ${person} requires a group of ${size}.`, why: `Person ${person} can only join a bucket for size ${size}, so that size decides where the person goes.`, compare: null })
     if (!open.has(size)) {
       open.set(size, [])
-      frames.push({ phase: 'create', activeLine: L('if (!open.has(size))'), pythonLine: P('if size not in'), snapshot: snap(person, size, false), message: `No bucket for size ${size} is open, so create an empty one.` })
+      frames.push({ phase: 'create', activeLine: L('if (!open.has(size))'), pythonLine: P('if size not in'), snapshot: snap(person, size, false), message: `No bucket for size ${size} is open, so create an empty one.`, why: `No bucket of size ${size} is open, so this person needs a new empty bucket to join.`, compare: { left: { label: 'Members so far', value: 0 }, right: { label: 'Group size', value: size }, op: '<', verdict: 'The new bucket is not full, so it stays open.' } })
     }
     open.get(size).push(person)
-    frames.push({ phase: 'add', activeLine: L('open.get(size).push(person)'), pythonLine: P('append(person)'), snapshot: snap(person, size, false), message: `Person ${person} joins the size-${size} bucket, which now holds ${open.get(size).length} of ${size}.` })
+    frames.push({ phase: 'add', activeLine: L('open.get(size).push(person)'), pythonLine: P('append(person)'), snapshot: snap(person, size, false), message: `Person ${person} joins the size-${size} bucket, which now holds ${open.get(size).length} of ${size}.`, why: `Person ${person} is one more member of the size-${size} bucket, so the bucket count goes up by one.`, compare: { left: { label: 'Members so far', value: open.get(size).length }, right: { label: 'Group size', value: size }, op: open.get(size).length === size ? '=' : '<', verdict: open.get(size).length === size ? 'The bucket is full, so it becomes a group.' : 'The bucket is not full yet, so it stays open.' } })
     if (open.get(size).length === size) {
       groups.push([...open.get(size)])
       open.delete(size)
-      frames.push({ phase: 'emit', activeLine: L('groups.push([...open'), pythonLine: P('groups.append'), snapshot: snap(person, size, true), message: `The bucket is full, so it is finished as a group and the size-${size} bucket is cleared.` })
+      frames.push({ phase: 'emit', activeLine: L('groups.push([...open'), pythonLine: P('groups.append'), snapshot: snap(person, size, true), message: `The bucket is full, so it is finished as a group and the size-${size} bucket is cleared.`, why: `The bucket has exactly ${size} members, so these people form one complete group and the bucket is cleared for the next group of that size.`, compare: { left: { label: 'Members', value: size }, right: { label: 'Group size', value: size }, op: '=', verdict: 'Full, so the group is emitted.' } })
     }
   })
-  frames.push({ phase: 'done', activeLine: L('return groups'), pythonLine: P('return groups'), snapshot: snap(null, null, false), message: `All people are placed. Return ${groups.length} groups.` })
+  frames.push({ phase: 'done', activeLine: L('return groups'), pythonLine: P('return groups'), snapshot: snap(null, null, false), message: `All people are placed. Return ${groups.length} groups.`, why: 'Every person is in a bucket that was emitted as a full group, so the finished groups cover everyone exactly once.', compare: null })
   return { input: groupSizes, result: groups, frames }
 }
 

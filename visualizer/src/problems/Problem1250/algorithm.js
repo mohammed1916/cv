@@ -65,27 +65,27 @@ export function buildTrace(nums) {
     phase, activeLine: CODE_LINE(key), pythonLine: PY_LINE(pyKey), message, nums, g, ...extra,
   })
 
-  push('start', 'let g = 0', 'g = 0', `The running gcd starts at 0. A good array needs its gcd to be exactly 1.`)
+  push('start', 'let g = 0', 'g = 0', `The running gcd starts at 0. A good array needs its gcd to be exactly 1.`, { why: 'Zero is the identity for gcd, so the first value alone sets the running result. The target is exactly 1.', compare: null })
   for (let index = 0; index < nums.length; index++) {
     const x = nums[index]
     let a = g
     let b = x
-    push('inspect', 'g = gcd(g, x)', 'g = gcd(g, x)', `Fold in value ${x}: compute gcd(${a}, ${b}).`, { index, a, b })
+    push('inspect', 'g = gcd(g, x)', 'g = gcd(g, x)', `Fold in value ${x}: compute gcd(${a}, ${b}).`, { index, a, b, why: 'The gcd of the whole array equals the gcd of the running value and the next value. Folding one value at a time gives the same result with less work.', compare: null })
     while (b !== 0) {
       const remainder = a % b
       a = b
       b = remainder
-      push('update', '[a, b] = [b, a % b]', 'g = gcd(g, x)', `Euclid step: the pair becomes (${a}, ${b}). ${b === 0 ? 'The remainder is zero, so the last nonzero value is the gcd.' : `The remainder ${b} carries forward.`}`, { index, a, b })
+      push('update', '[a, b] = [b, a % b]', 'g = gcd(g, x)', `Euclid step: the pair becomes (${a}, ${b}). ${b === 0 ? 'The remainder is zero, so the last nonzero value is the gcd.' : `The remainder ${b} carries forward.`}`, { index, a, b, why: 'Each Euclid step keeps the gcd of the pair and shrinks the numbers, so the loop ends after a few steps.', compare: { left: { label: 'Remainder', value: b }, right: { label: 'Zero', value: 0 }, op: b === 0 ? '=' : '≠', verdict: b === 0 ? 'The remainder is zero, so the loop ends.' : 'The remainder is not zero, so the step repeats.' } })
     }
     g = a
     const reached = g === 1
-    push('inspect', 'if (g === 1)', 'if g == 1', `The running gcd is now ${g}. ${reached ? 'It reached 1, so a combination of the values can sum to 1.' : 'It is not 1 yet, so the next value is folded in.'}`, { index, a: g, b: null, reached })
+    push('inspect', 'if (g === 1)', 'if g == 1', `The running gcd is now ${g}. ${reached ? 'It reached 1, so a combination of the values can sum to 1.' : 'It is not 1 yet, so the next value is folded in.'}`, { index, a: g, b: null, reached, why: 'Integer weights can combine the values into 1 exactly when their gcd is 1, so reaching 1 settles the question.', compare: { left: { label: 'Running gcd', value: g }, right: { label: 'Target', value: 1 }, op: '=', verdict: reached ? 'The gcd is 1, so the array is good and the scan stops.' : 'The gcd is not 1 yet, so the next value is folded in.' } })
     if (reached) {
-      push('done', 'return true', 'return True', `The running gcd reached 1 after value ${index + 1}, so the array is good.`, { index, result: true })
+      push('done', 'return true', 'return True', `The running gcd reached 1 after value ${index + 1}, so the array is good.`, { index, result: true, why: 'With a running gcd of 1, integer weights exist that sum to 1, which is the definition of a good array.', compare: null })
       return { input: nums, result: true, frames }
     }
   }
 
-  push('done', 'return false', 'return False', `The gcd of all values is ${g}, not 1, so no integer combination sums to 1.`, { index: nums.length, result: false })
+  push('done', 'return false', 'return False', `The gcd of all values is ${g}, not 1, so no integer combination sums to 1.`, { index: nums.length, result: false, why: 'Every integer combination of the values is a multiple of their gcd. The scan finished without reaching 1, so none of them can sum to 1.', compare: { left: { label: 'Final gcd', value: g }, right: { label: 'Target', value: 1 }, op: '≠', verdict: 'The gcd is not 1, so the array is not good.' } })
   return { input: nums, result: false, frames }
 }

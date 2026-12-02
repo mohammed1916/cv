@@ -70,27 +70,36 @@ export function buildTrace(arr) {
   const n = arr.length
   const emit = (phase, codeText, pyText, message, extra = {}) => frames.push({
     phase, activeLine: L(codeText), pythonLine: P(pyText), message,
-    arr: arr.slice(), step: null, lo: -1, hi: -1, mid: -1, expected: null, missing: null, ...extra,
+    arr: arr.slice(), step: null, lo: -1, hi: -1, mid: -1, expected: null, missing: null,
+    why: null, compare: null, ...extra,
   })
 
-  emit('setup', 'n ← length of arr', 'n = len(arr)', `${n} values remain, so the full progression has ${n + 1} terms.`)
+  emit('setup', 'n ← length of arr', 'n = len(arr)', `${n} values remain, so the full progression has ${n + 1} terms.`,
+    { why: 'The missing term cannot be located until we know how far apart the terms are, and that depends on how many gaps the full progression has.' })
   const step = (arr[n - 1] - arr[0]) / n
-  emit('step', 'step ← (arr[n-1] - arr[0]) / n', 'step = (arr[-1] - arr[0]) // n', `Common difference ${step} from the endpoints ${arr[0]} and ${arr[n - 1]}.`, { step })
+  emit('step', 'step ← (arr[n-1] - arr[0]) / n', 'step = (arr[-1] - arr[0]) // n', `Common difference ${step} from the endpoints ${arr[0]} and ${arr[n - 1]}.`,
+    { step, why: 'The endpoints are never removed, and they are n steps apart in the full progression, so their span divided by n gives the common difference.' })
   let lo = 1
   let hi = n - 1
-  emit('match', 'lo ← 1; hi ← n - 1', 'lo, hi = 1, n - 1', `Search indices ${lo} to ${hi} for the first index that breaks the pattern.`, { step, lo, hi })
+  emit('match', 'lo ← 1; hi ← n - 1', 'lo, hi = 1, n - 1', `Search indices ${lo} to ${hi} for the first index that breaks the pattern.`,
+    { step, lo, hi, why: 'The removed term sits strictly between the endpoints, so only indices 1 to n - 1 can break the pattern.' })
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2)
     const expected = arr[0] + mid * step
     if (arr[mid] === expected) {
-      emit('match', 'IF arr[mid] equals arr[0] + mid * step', 'if arr[mid] == arr[0] + mid * step', `Index ${mid} holds ${arr[mid]}, which matches ${expected}; the gap is later.`, { step, lo, hi, mid, expected })
+      emit('match', 'IF arr[mid] equals arr[0] + mid * step', 'if arr[mid] == arr[0] + mid * step', `Index ${mid} holds ${arr[mid]}, which matches ${expected}; the gap is later.`,
+        { step, lo, hi, mid, expected, why: 'Before the gap every term sits exactly on the progression, so a match at mid means the removed term comes after it.',
+          compare: { left: { label: `arr[${mid}]`, value: arr[mid] }, right: { label: 'Expected', value: expected }, op: '=', verdict: 'They match, so the gap is later and lo moves past mid.' } })
       lo = mid + 1
     } else {
-      emit('gap', 'ELSE hi ← mid', 'hi = mid', `Index ${mid} holds ${arr[mid]} but should be ${expected}; the gap is at or before it.`, { step, lo, hi, mid, expected })
+      emit('gap', 'ELSE hi ← mid', 'hi = mid', `Index ${mid} holds ${arr[mid]} but should be ${expected}; the gap is at or before it.`,
+        { step, lo, hi, mid, expected, why: 'After the gap every term is one step off the progression, so a mismatch at mid means the removed term is at or before mid.',
+          compare: { left: { label: `arr[${mid}]`, value: arr[mid] }, right: { label: 'Expected', value: expected }, op: '≠', verdict: 'They differ, so the gap is at or before mid and hi moves to mid.' } })
       hi = mid
     }
   }
   const missing = arr[0] + lo * step
-  emit('done', 'RETURN arr[0] + lo * step', 'return arr[0] + lo * step', `The missing term is ${missing}.`, { step, lo, hi, missing })
+  emit('done', 'RETURN arr[0] + lo * step', 'return arr[0] + lo * step', `The missing term is ${missing}.`,
+    { step, lo, hi, missing, why: 'The search has narrowed to one index, and that index is the first place the progression is off, so its expected value is the missing term.' })
   return { input: arr, result: missing, frames }
 }

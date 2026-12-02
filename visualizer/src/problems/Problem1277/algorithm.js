@@ -22,25 +22,25 @@ export function buildTrace({ matrix }) {
   const cols = matrix[0].length
   const dp = Array.from({ length: rows }, () => Array(cols).fill(0))
   const snap = (i, j, extra) => ({ dp: dp.map(r => [...r]), i, j, ...extra })
-  const frames = [{ phase: 'start', activeLine: L('const dp = Array'), pythonLine: P('dp = '), snapshot: snap(null, null, {}), message: `A ${rows} by ${cols} table of zeros. dp[i][j] will hold the side of the largest all-ones square whose bottom-right corner is at (i, j).` }]
+  const frames = [{ phase: 'start', activeLine: L('const dp = Array'), pythonLine: P('dp = '), snapshot: snap(null, null, {}), message: `A ${rows} by ${cols} table of zeros. dp[i][j] will hold the side of the largest all-ones square whose bottom-right corner is at (i, j).`, why: 'Squares are counted by their bottom-right corner, so one table entry per cell is enough to count every square exactly once.', compare: null }]
   let total = 0
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < cols; j++) {
       if (matrix[i][j] === 0) {
-        frames.push({ phase: 'cell', activeLine: L('if (matrix[i][j] === 0)'), pythonLine: P('if matrix[i][j] == 0'), snapshot: snap(i, j, { value: 0 }), message: `Cell (${i}, ${j}) is 0, so no square ends there.` })
+        frames.push({ phase: 'cell', activeLine: L('if (matrix[i][j] === 0)'), pythonLine: P('if matrix[i][j] == 0'), snapshot: snap(i, j, { value: 0 }), message: `Cell (${i}, ${j}) is 0, so no square ends there.`, why: 'A square needs every cell inside it to be 1, and a 0 at the corner rules out any square ending here.', compare: { left: { label: 'Cell value', value: 0 }, right: { label: 'One', value: 1 }, op: '≠', verdict: 'Not one, so the table entry stays 0.' } })
       } else if (i === 0 || j === 0) {
         dp[i][j] = 1
-        frames.push({ phase: 'extend', activeLine: L('else if (i === 0'), pythonLine: P('elif i == 0'), snapshot: snap(i, j, { value: 1 }), message: `Cell (${i}, ${j}) is 1 on the top row or left column, so the largest square there is 1.` })
+        frames.push({ phase: 'extend', activeLine: L('else if (i === 0'), pythonLine: P('elif i == 0'), snapshot: snap(i, j, { value: 1 }), message: `Cell (${i}, ${j}) is 1 on the top row or left column, so the largest square there is 1.`, why: 'On the top row or left column no larger square can fit above or to the left, so the only square ending here is the cell itself.', compare: { left: { label: 'Smaller of row and column index', value: Math.min(i, j) }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'An index is zero, so the cell is on an edge and its square size is 1.' } })
       } else {
         const up = dp[i - 1][j], left = dp[i][j - 1], diag = dp[i - 1][j - 1]
         dp[i][j] = 1 + Math.min(up, left, diag)
-        frames.push({ phase: 'extend', activeLine: L('1 + Math.min'), pythonLine: P('1 + min'), snapshot: snap(i, j, { value: 1, up, left, diag }), message: `Cell (${i}, ${j}) is 1. Neighbours up ${up}, left ${left}, diagonal ${diag}, so dp = 1 + ${Math.min(up, left, diag)} = ${dp[i][j]}.` })
+        frames.push({ phase: 'extend', activeLine: L('1 + Math.min'), pythonLine: P('1 + min'), snapshot: snap(i, j, { value: 1, up, left, diag }), message: `Cell (${i}, ${j}) is 1. Neighbours up ${up}, left ${left}, diagonal ${diag}, so dp = 1 + ${Math.min(up, left, diag)} = ${dp[i][j]}.`, why: 'A larger square with this corner needs the square sizes above, left and diagonally above-left to be large enough, so the smallest of the three limits the growth.', compare: { left: { label: 'Smallest neighbour', value: Math.min(up, left, diag) }, right: { label: 'Largest neighbour', value: Math.max(up, left, diag) }, op: Math.min(up, left, diag) === Math.max(up, left, diag) ? '=' : '<', verdict: 'The smallest neighbour caps the square size, so it sets the table entry.' } })
       }
       total += dp[i][j]
-      frames.push({ phase: 'add', activeLine: L('total += dp'), pythonLine: P('total +='), snapshot: snap(i, j, { total }), message: `Add ${dp[i][j]} from (${i}, ${j}); the running total is ${total}.` })
+      frames.push({ phase: 'add', activeLine: L('total += dp'), pythonLine: P('total +='), snapshot: snap(i, j, { total }), message: `Add ${dp[i][j]} from (${i}, ${j}); the running total is ${total}.`, why: 'Each square counted at this cell ends here, so adding its table entry to the running total counts those squares once.', compare: null })
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return total'), pythonLine: P('return total'), snapshot: snap(null, null, { total }), message: `Return ${total}, the number of all-ones square submatrices.` })
+  frames.push({ phase: 'done', activeLine: L('return total'), pythonLine: P('return total'), snapshot: snap(null, null, { total }), message: `Return ${total}, the number of all-ones square submatrices.`, why: 'Every cell has been visited and its squares added, so the running total is the number of all-ones squares.', compare: null })
   return { input: { matrix }, result: total, frames }
 }
 

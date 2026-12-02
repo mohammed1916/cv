@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BarCutView from './BarCutView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -13,8 +13,8 @@ const definition = {
     { name: "Binary search on answer", intuition: "Test a guessed minimum by greedily cutting pieces that reach it.", time: "O(n log S)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Nine bars', input: '{"sweetness":[1,2,3,4,5,6,7,8,9],"k":5}' },
-    { label: 'Four bars', input: '{"sweetness":[5,6,7,8],"k":2}' },
+    { label: 'Six bars, three cuts', input: '{"sweetness":[6,2,9,4,7,3],"k":3}' },
+    { label: 'Four bars, one cut', input: '{"sweetness":[4,9,6,11],"k":1}' },
     { label: 'No cuts', input: '{"sweetness":[4,1],"k":0}' },
     { label: 'Single bar, no cuts', input: '{\"sweetness\":[7],\"k\":0}' },
     { label: 'Equal bars', input: '{\"sweetness\":[3,3,3,3],\"k\":1}' },
@@ -25,7 +25,7 @@ const definition = {
 
 export default function Problem1231DivideChocolate() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <BarCutView run={run} step={step} />}
       renderReasoning={() => (

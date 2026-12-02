@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -20,12 +20,12 @@ const definition = {
   ],
   examples: [
     {
-      label: 'Example 1',
-      input: JSON.stringify({ words: ['dog', 'cat', 'dad', 'good'], letters: ['a', 'a', 'c', 'd', 'd', 'd', 'g', 'o', 'o'], score: [1, 0, 9, 5, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }),
+      label: 'Tea and tan share a t',
+      input: JSON.stringify({ words: ['tea', 'eat', 'tan'], letters: ['t', 'e', 'a', 'a', 'n', 'x'], score: [2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0] }),
     },
     {
-      label: 'Example 2',
-      input: JSON.stringify({ words: ['xxxz', 'ax', 'bx', 'cx'], letters: ['z', 'a', 'b', 'c', 'x', 'x', 'x'], score: [4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 10] }),
+      label: 'Two pairs share a b',
+      input: JSON.stringify({ words: ['ab', 'bc', 'ca'], letters: ['a', 'b', 'b', 'c'], score: [1, 2, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }),
     },
     { label: 'Single word', input: '{"words":["a"],"letters":["a"],"score":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}' },
     { label: 'Equal scores', input: '{"words":["ab","ba"],"letters":["a","b"],"score":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}' },
@@ -35,7 +35,7 @@ const definition = {
 }
 
 export default function WordScore() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Words" length={run.input.words.length} active={step.index < run.input.words.length ? step.index : -1}
       valueAt={index => run.input.words[index]}
       roleAt={index => (step.chosen.includes(index) ? 'chosen' : index < step.index ? 'skipped' : '')} />

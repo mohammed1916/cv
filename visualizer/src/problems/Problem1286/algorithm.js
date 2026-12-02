@@ -41,25 +41,42 @@ export function buildTrace(input) {
   const positions = Array.from({ length: k }, (_, i) => i)
   const out = []
   const frames = []
-  const snap = (phase, activeLine, pythonLine, message, moved = -1) => frames.push({
-    phase, activeLine, pythonLine, positions: [...positions], out: [...out], moved, message,
+  const snap = (phase, activeLine, pythonLine, message, moved = -1, extra = {}) => frames.push({
+    phase, activeLine, pythonLine, positions: [...positions], out: [...out], moved, message, ...extra,
   })
 
-  snap('start', L('const positions'), P('positions = list(range(k))'), 'Start at the first combination, the first k positions.')
+  snap('start', L('const positions'), P('positions = list(range(k))'), 'Start at the first combination, the first k positions.', -1, {
+    why: 'The iterator begins at the smallest combination, which takes the first k letters in sorted order.', compare: null,
+  })
   for (;;) {
     out.push(positions.map(p => characters[p]).join(''))
-    snap('emit', L('out.push'), P('out.append('), `next() yields ${out[out.length - 1]}.`)
+    snap('emit', L('out.push'), P('out.append('), `next() yields ${out[out.length - 1]}.`, -1, {
+      why: 'next() returns the letters at the current positions, so the caller gets this combination before the positions move on.', compare: null,
+    })
     let i = k - 1
     while (i >= 0 && positions[i] === n - k + i) i--
-    snap('advance', L('while (i >= 0'), P('while i >= 0 and positions[i]'), i < 0 ? 'No position can move right.' : `Position ${i} can still move right.`)
+    snap('advance', L('while (i >= 0'), P('while i >= 0 and positions[i]'), i < 0 ? 'No position can move right.' : `Position ${i} can still move right.`, -1, {
+      why: i < 0
+        ? 'Every position is already at its last allowed index, so no later combination exists.'
+        : 'The rightmost position that still has room is the one that advances next. Positions to its right are full, so they are skipped.',
+      compare: i < 0
+        ? { left: { label: 'Position index', value: i }, right: { label: 'First index', value: 0 }, op: '<', verdict: 'No position is left to move, so hasNext() is false.' }
+        : { left: { label: `Position ${i} value`, value: positions[i] }, right: { label: 'Last allowed value', value: n - k + i }, op: '<', verdict: 'It is below its last allowed value, so it can move right.' },
+    })
     if (i < 0) {
-      snap('advance', L('if (i < 0) break'), P('if i < 0:'), 'hasNext() is now false, so the sequence is finished.')
+      snap('advance', L('if (i < 0) break'), P('if i < 0:'), 'hasNext() is now false, so the sequence is finished.', -1, {
+        why: 'No position can move, so the combination just yielded was the last one.', compare: null,
+      })
       break
     }
     positions[i]++
     for (let j = i + 1; j < k; j++) positions[j] = positions[j - 1] + 1
-    snap('advance', L('positions[i]++'), P('positions[i] += 1'), `Move position ${i} to ${positions[i]}; later positions follow it.`, i)
+    snap('advance', L('positions[i]++'), P('positions[i] += 1'), `Move position ${i} to ${positions[i]}; later positions follow it.`, i, {
+      why: 'Advancing one position gives the next combination in order. The positions after it reset to the closest letters so the set stays strictly increasing.', compare: null,
+    })
   }
-  snap('done', L('return out'), P('return out'), `${out.length} combinations in order.`)
+  snap('done', L('return out'), P('return out'), `${out.length} combinations in order.`, -1, {
+    why: 'The iterator has produced every combination of the requested length, in sorted order.', compare: null,
+  })
   return { input, characters, result: out, frames }
 }

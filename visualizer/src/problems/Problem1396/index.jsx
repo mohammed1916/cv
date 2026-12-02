@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import HashMapView from '../../components/shared/HashMapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -19,7 +19,7 @@ const definition = {
     { name: "Hash maps of totals", intuition: "Store open trips per customer and total times per station pair.", time: "O(1) per operation", space: "O(n)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"operations":[["checkIn",45,"Leyton",3],["checkIn",32,"Paradise",8],["checkIn",27,"Leyton",10],["checkOut",45,"Waterloo",15],["checkOut",27,"Waterloo",20],["checkOut",32,"Cambridge",22],["getAverageTime","Paradise","Cambridge"],["getAverageTime","Leyton","Waterloo"],["checkIn",10,"Leyton",24],["getAverageTime","Leyton","Waterloo"],["checkOut",10,"Waterloo",38],["getAverageTime","Leyton","Waterloo"]]}' },
+    { label: 'Three trips, two routes', input: '{"operations":[["checkIn",5,"Oak",2],["checkIn",8,"Pine",4],["checkOut",5,"Elm",10],["checkIn",9,"Oak",11],["checkOut",8,"Elm",12],["checkOut",9,"Pine",20],["getAverageTime","Oak","Elm"],["getAverageTime","Pine","Elm"]]}' },
     { label: 'Two trips', input: '{"operations":[["checkIn",1,"Ab",1],["checkOut",1,"Cd",5],["checkIn",2,"Ab",6],["checkOut",2,"Cd",8],["getAverageTime","Ab","Cd"]]}' },
     { label: "One trip and a query", input: "{\"operations\":[[\"checkIn\",7,\"Alpha\",1],[\"checkOut\",7,\"Beta\",9],[\"getAverageTime\",\"Alpha\",\"Beta\"]]}" },
     { label: "Same route twice, equal times", input: "{\"operations\":[[\"checkIn\",1,\"Alpha\",0],[\"checkOut\",1,\"Beta\",4],[\"checkIn\",2,\"Alpha\",5],[\"checkOut\",2,\"Beta\",9],[\"getAverageTime\",\"Alpha\",\"Beta\"]]}" },
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function UndergroundSystem() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <HashMapView maps={step.maps} ops={step.ops} />
     <output aria-label="Latest answer">{step.result === null ? 'No average yet' : `Average: ${step.result}`}</output>
   </>} renderReasoning={() => <>

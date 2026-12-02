@@ -90,18 +90,33 @@ export function buildTrace(values) {
     values: values.slice(), walked: index, stack: stack.map(entry => entry.index), current: null, popped: null,
     printed: printed.slice(), ...extra,
   })
-  emit('setup', 'stack ← empty list', 'stack = []', `A list of ${values.length} node${values.length === 1 ? '' : 's'}, read only.`)
+  emit('setup', 'stack ← empty list', 'stack = []', `A list of ${values.length} node${values.length === 1 ? '' : 's'}, read only.`, {
+    why: 'The list cannot be reversed in place or read by field, so a stack built by one forward walk is the only way to reach the last node first.',
+    compare: null,
+  })
   while (node !== null) {
     stack.push({ index, node })
-    emit('walk', 'push node onto stack', 'stack.append(node)', `Push node ${index} (value ${values[index]}).`, { current: index, walked: index + 1 })
+    emit('walk', 'push node onto stack', 'stack.append(node)', `Push node ${index} (value ${values[index]}).`, {
+      current: index, walked: index + 1,
+      why: 'The node is pushed before moving on, so it will be printed after every node that comes later in the list.',
+      compare: { left: { label: 'Pushed so far', value: index + 1 }, right: { label: 'Nodes in list', value: values.length }, op: '<=', verdict: index + 1 < values.length ? 'More nodes follow, so the walk continues.' : 'This is the last node, so the walk ends after it.' },
+    })
     node = node.getNext()
     index += 1
   }
   while (stack.length) {
     const { index: popped, node: target } = stack.pop()
     target.printValue()
-    emit('pop', 'node ← pop from stack; node.printValue()', 'stack.pop().printValue()', `Pop node ${popped} and print ${values[popped]}.`, { popped, walked: values.length })
+    emit('pop', 'node ← pop from stack; node.printValue()', 'stack.pop().printValue()', `Pop node ${popped} and print ${values[popped]}.`, {
+      popped, walked: values.length,
+      why: 'The stack top is the node furthest along the list that has not printed yet, so popping it prints the values in reverse order.',
+      compare: { left: { label: 'Nodes still stacked', value: stack.length }, right: { label: 'Empty stack', value: 0 }, op: '>', verdict: stack.length > 0 ? 'Nodes remain on the stack, so the loop pops again.' : 'The stack is empty, so the loop ends.' },
+    })
   }
-  emit('done', 'WHILE stack is not empty', 'while stack:', `All ${values.length} node${values.length === 1 ? '' : 's'} printed in reverse.`, { walked: values.length })
+  emit('done', 'WHILE stack is not empty', 'while stack:', `All ${values.length} node${values.length === 1 ? '' : 's'} printed in reverse.`, {
+    walked: values.length,
+    why: 'Each node was pushed once and popped once, so every value has printed exactly once in reverse order.',
+    compare: { left: { label: 'Printed', value: printed.length }, right: { label: 'Nodes in list', value: values.length }, op: '=', verdict: 'Every node has printed once.' },
+  })
   return { input: values.slice(), result: printed.slice(), frames }
 }

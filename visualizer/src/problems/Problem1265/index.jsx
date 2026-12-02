@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import ChainStackView from './ChainStackView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,7 +24,7 @@ const definition = {
 
 export default function Problem1265PrintImmutableLinkedListInReverse() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <ChainStackView run={run} step={step} />}
       renderReasoning={() => (

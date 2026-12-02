@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 
@@ -14,7 +14,7 @@ const definition = {
 const cell = { width: 46, height: 46, boxSizing: 'border-box', display: 'grid', placeItems: 'center', border: '1px solid var(--border)', borderRadius: 4, fontFamily: 'monospace' }
 
 export default function PathWithMaximumGold() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const usedKeys = new Set(step.snapshot.used.map(([r, c]) => `${r},${c}`))
     const current = step.snapshot.cell
     const isCurrent = (r, c) => current && current[0] === r && current[1] === c

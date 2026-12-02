@@ -4,10 +4,10 @@ import { buildTrace, parseInput } from './algorithm.js'
 
 const solve = board => buildTrace(parseInput(JSON.stringify({ board }))).result
 
-test('1301 official examples', () => {
-  assert.deepEqual(solve(['E23', '2X2', '12S']), [7, 1])
-  assert.deepEqual(solve(['E12', '1X1', '21S']), [4, 2])
-  assert.deepEqual(solve(['E11', 'XXX', '11S']), [0, 0])
+test('1301 authored worked examples', () => {
+  assert.deepEqual(solve(['E50', 'XX6', '27S']), [11, 2])
+  assert.deepEqual(solve(['E47', '1X6', '38S']), [17, 1])
+  assert.deepEqual(solve(['E99', 'XXX', '99S']), [0, 0])
 })
 
 test('1301 equal routes add their path counts', () => {

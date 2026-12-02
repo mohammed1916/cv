@@ -15,20 +15,28 @@ export function buildTrace({ n, events }) {
   const eating = new Set()
   const log = []
   const forksLabel = () => holder.map((h, f) => `fork ${f}: ${h === null ? 'free' : `held by ${h}`}`)
-  const frames = [{ phase: 'start', pythonLine: PL('holding = [None]'), activeLine: L('const holding'), state: forksLabel(), message: 'All forks are on the table.' }]
+  const frames = [{ phase: 'start', pythonLine: PL('holding = [None]'), activeLine: L('const holding'), state: forksLabel(), message: 'All forks are on the table.',
+    why: 'Every fork starts on the table, so no philosopher holds a neighbour fork and nobody has to wait yet.', compare: null }]
   for (const [kind, p] of events) {
     const right = (p + 1) % n
     if (kind === 'hungry') {
       const [first, second] = [p, right].sort((a, b) => a - b)
+      // Counted before any fork changes hands, so the comparison reflects the state the decision used.
+      const freeForks = [first, second].filter(f => holder[f] === null).length
+      const forkCompare = { left: { label: 'Free forks', value: freeForks }, right: { label: 'Forks needed', value: 2 }, op: '=' }
       if (holder[first] === null && holder[second] === null) {
         holder[first] = p
         holder[second] = p
         eating.add(p)
         log.push(`${p} eats`)
-        frames.push({ phase: 'eat', pythonLine: PL('holding[first] = holding[second] = p'), activeLine: L('if (holding[first]'), state: forksLabel(), message: `${p} takes forks ${first} and ${second} in order, then eats.` })
+        frames.push({ phase: 'eat', pythonLine: PL('holding[first] = holding[second] = p'), activeLine: L('if (holding[first]'), state: forksLabel(), message: `${p} takes forks ${first} and ${second} in order, then eats.`,
+          why: `Both neighbouring forks are free, and taking the lower numbered fork ${first} first keeps the order that prevents a circular wait.`,
+          compare: { ...forkCompare, verdict: 'Both forks are free, so the philosopher can take them and eat.' } })
       } else {
         log.push(`${p} waits`)
-        frames.push({ phase: 'wait', pythonLine: PL('log.append(f"{p} waits")'), activeLine: L('log.push(`${p} waits`)'), state: forksLabel(), message: `${p} waits: a neighbouring fork is taken.` })
+        frames.push({ phase: 'wait', pythonLine: PL('log.append(f"{p} waits")'), activeLine: L('log.push(`${p} waits`)'), state: forksLabel(), message: `${p} waits: a neighbouring fork is taken.`,
+          why: `Fork ${holder[first] === null ? second : first} is held by someone else, so ${p} cannot take both forks and must wait.`,
+          compare: { ...forkCompare, verdict: 'A neighbouring fork is taken, so the philosopher waits.' } })
       }
     } else {
       if (!eating.has(p)) throw new Error(`Philosopher ${p} is not eating, so there is nothing to finish.`)
@@ -36,10 +44,12 @@ export function buildTrace({ n, events }) {
       holder[right] = null
       eating.delete(p)
       log.push(`${p} thinks`)
-      frames.push({ phase: 'finish', pythonLine: PL('holding[p] = holding[right] = None'), activeLine: L('holding[p] = holding[right]'), state: forksLabel(), message: `${p} puts both forks down.` })
+      frames.push({ phase: 'finish', pythonLine: PL('holding[p] = holding[right] = None'), activeLine: L('holding[p] = holding[right]'), state: forksLabel(), message: `${p} puts both forks down.`,
+        why: `${p} is done eating, so both neighbouring forks ${p} and ${right} return to the table for the people beside ${p}.`, compare: null })
     }
   }
-  frames.push({ phase: 'done', pythonLine: PL('return log'), activeLine: L('return log'), state: forksLabel(), message: 'The event list is finished.' })
+  frames.push({ phase: 'done', pythonLine: PL('return log'), activeLine: L('return log'), state: forksLabel(), message: 'The event list is finished.',
+    why: 'Every event has been applied, so the log records each eat, wait and think in order.', compare: null })
   return { input: { n, events }, result: log, frames }
 }
 

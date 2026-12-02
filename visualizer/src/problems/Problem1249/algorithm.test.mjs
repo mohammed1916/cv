@@ -39,8 +39,8 @@ function checkFrames(trace) {
 test('samples give valid strings with the minimum number of removals', () => {
   const mixed = buildTrace(parseInput(examples[0].input))
   checkFrames(mixed)
-  assert.equal(mixed.result, 'ab(c)d')
-  assert.equal(buildTrace(parseInput(examples[1].input)).result, '')
+  assert.equal(mixed.result, 'xy(z)w')
+  assert.equal(buildTrace(parseInput(examples[1].input)).result, 'ab')
   assert.equal(buildTrace(parseInput(examples[2].input)).result, '(a(b)c)')
 })
 

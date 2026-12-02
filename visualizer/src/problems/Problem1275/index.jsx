@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -12,9 +12,9 @@ const definition = {
     { name: "Check lines through the last move", intuition: "After each move, check only the row, column and diagonals through that cell.", time: "O(1) per move", space: "O(1)" },
   ],
   examples: [
-    { label: 'Diagonal win', input: '{"moves":[[0,0],[2,0],[1,1],[2,1],[2,2]]}' },
+    { label: 'Anti-diagonal win for B', input: '{"moves":[[0,0],[0,2],[0,1],[1,1],[2,2],[2,0]]}' },
     { label: 'Column win for B', input: '{"moves":[[0,0],[0,1],[2,2],[1,1],[2,0],[2,1]]}' },
-    { label: 'Still pending', input: '{"moves":[[0,0],[1,1]]}' },
+    { label: 'Still pending', input: '{"moves":[[1,0],[0,2],[2,1]]}' },
     { label: 'Single move', input: '{"moves":[[1,1]]}' },
     { label: 'Row win for A', input: '{"moves":[[0,0],[1,0],[0,1],[1,1],[0,2]]}' },
     { label: 'Long run: full board, draw', input: '{"moves":[[0,0],[0,1],[0,2],[1,1],[1,0],[1,2],[2,1],[2,0],[2,2]]}' },
@@ -22,7 +22,7 @@ const definition = {
 }
 
 export default function TicTacToeWinner() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { board, move, lines, winner } = step.snapshot
     const lineSet = new Set(lines)
     return <>

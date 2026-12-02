@@ -24,9 +24,9 @@ function maxLength(a, b, c) {
 
 function hasTriple(s) { return /(.)\1\1/.test(s) }
 
-test('sample {a: 2, b: 2, c: 1} gives length 5 with no triple', () => {
-  const result = solve({ a: 2, b: 2, c: 1 })
-  assert.equal(result.length, 5)
+test('authored budgets {a: 3, b: 1, c: 2} give length 6 with no triple', () => {
+  const result = solve({ a: 3, b: 1, c: 2 })
+  assert.equal(result.length, 6)
   assert.ok(!hasTriple(result))
 })
 

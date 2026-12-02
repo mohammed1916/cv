@@ -28,8 +28,8 @@ function lookup(lines, fragment, label) {
 }
 const sqlLine = fragment => lookup(SQL_LINES, fragment, 'SQL')
 const pyLine = fragment => lookup(PY_LINES, fragment, 'Python')
-const frame = (phase, sqlFragment, pyFragment, message, rows) => ({
-  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows),
+const frame = (phase, sqlFragment, pyFragment, message, rows, extra = {}) => ({
+  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows), ...extra,
 })
 
 export const sql = SQL
@@ -55,18 +55,30 @@ export function parseInput(text) {
 
 export function buildTrace(input) {
   const ids = [...input.logs].sort((a, b) => a - b)
-  const frames = [frame('number', 'FROM Logs', 'ordered = logs.sort_values', 'Ids sorted in increasing order.', ids.map(log_id => ({ log_id })))]
+  const frames = [frame('number', 'FROM Logs', 'ordered = logs.sort_values', 'Ids sorted in increasing order.', ids.map(log_id => ({ log_id })),
+    { why: 'Sorting puts consecutive ids next to each other, so every run can be read off in one pass.', compare: null })]
   const runs = []
   for (const id of ids) {
     const run = runs.at(-1)
     if (run && id === run.end_id + 1) {
+      const expected = run.end_id + 1
       run.end_id = id
-      frames.push(frame('extend', 'log_id - ROW_NUMBER', 'ordered["grp"] =', `${id} is one more than ${id - 1}, so the run grows.`, runs))
+      frames.push(frame('extend', 'log_id - ROW_NUMBER', 'ordered["grp"] =', `${id} is one more than ${id - 1}, so the run grows.`, runs, {
+        why: 'The id is exactly one above the current run end, so it belongs to the same unbroken block and the end moves up.',
+        compare: { left: { label: 'Id', value: id }, right: { label: 'Run end + 1', value: expected }, op: '=', verdict: 'They match, so the run grows.' },
+      }))
     } else {
+      const expected = run ? run.end_id + 1 : null
       runs.push({ start_id: id, end_id: id })
-      frames.push(frame('start', 'ROW_NUMBER() OVER', 'gap = ', `${id} does not follow the previous id, so a new run starts.`, runs))
+      frames.push(frame('start', 'ROW_NUMBER() OVER', 'gap = ', `${id} does not follow the previous id, so a new run starts.`, runs, {
+        why: run ? 'The id is not the next value after the current run, so a gap exists and this id opens a new run.' : 'The first id in sorted order opens the first run.',
+        compare: run ? { left: { label: 'Id', value: id }, right: { label: 'Run end + 1', value: expected }, op: '≠', verdict: 'They differ, so a new run starts.' } : null,
+      }))
     }
   }
-  frames.push(frame('done', 'GROUP BY grp', 'return out', 'Runs listed by start id.', runs))
+  frames.push(frame('done', 'GROUP BY grp', 'return out', 'Runs listed by start id.', runs, {
+    why: 'Every id now sits in a run, so the start and end of each group is the result table.',
+    compare: null,
+  }))
   return { input, result: runs, frames }
 }

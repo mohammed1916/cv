@@ -13,25 +13,35 @@ export function buildTrace({ tree, targets }) {
   const root = treeFromLevelOrder(tree)
   const tags = {}
   const values = new Set()
-  const frames = [{ phase: 'start', activeLine: L('set the root value to zero'), pythonLine: P('stack = [(top, 0)]'), node: null, tags: {}, found: null, results: [], message: 'Every value is contaminated. Recover them from positions, starting at 0 for the root.' }]
+  const frames = [{ phase: 'start', activeLine: L('set the root value to zero'), pythonLine: P('stack = [(top, 0)]'), node: null, tags: {}, found: null, results: [], message: 'Every value is contaminated. Recover them from positions, starting at 0 for the root.',
+    why: 'The values are contaminated, so none can be read directly. The root has a fixed position, so its value is set to 0 and the others follow from it.', compare: null }]
   const stack = root ? [{ node: root, value: 0, side: null }] : []
   while (stack.length) {
     const { node, value, side } = stack.pop()
     tags[node.id] = String(value)
     values.add(value)
     const line = side === null ? 'set the root value to zero' : side === 'left' ? 'give the left child' : 'give the right child'
-    frames.push({ phase: 'recover', activeLine: L(line), pythonLine: P('values.add(value)'), node: node.id, tags: { ...tags }, found: null, results: [], message: `This position is worth ${value}.` })
+    frames.push({ phase: 'recover', activeLine: L(line), pythonLine: P('values.add(value)'), node: node.id, tags: { ...tags }, found: null, results: [], message: `This position is worth ${value}.`,
+      why: 'A child’s value comes from its parent’s value and its side, so every node is worth a fixed amount set by its position.', compare: null })
     if (node.left) stack.push({ node: node.left, value: 2 * value + 1, side: 'left' })
     if (node.right) stack.push({ node: node.right, value: 2 * value + 2, side: 'right' })
   }
-  frames.push({ phase: 'collect', activeLine: L('collect every recovered value'), pythonLine: P('while stack:'), node: null, tags: { ...tags }, found: null, results: [], message: `Recovered values: ${[...values].sort((a, b) => a - b).join(', ')}.` })
+  frames.push({ phase: 'collect', activeLine: L('collect every recovered value'), pythonLine: P('while stack:'), node: null, tags: { ...tags }, found: null, results: [], message: `Recovered values: ${[...values].sort((a, b) => a - b).join(', ')}.`,
+    why: 'A set keeps the recovered values, so each target check becomes a single membership test.',
+    compare: { left: { label: 'Recovered values', value: values.size }, right: { label: 'Nodes in tree', value: tree.filter(v => v !== null).length },
+      op: values.size === tree.filter(v => v !== null).length ? '=' : '≠',
+      verdict: values.size === tree.filter(v => v !== null).length ? 'Every node has its own position value, so no two nodes collide.' : 'Some positions share a value.' } })
   const results = []
   for (const t of targets) {
     const found = values.has(t)
     results.push(found)
-    frames.push({ phase: 'find', activeLine: L('for each target, record'), pythonLine: P('return [t in values'), node: null, tags: { ...tags }, found, target: t, results: [...results], message: `${t} ${found ? 'is' : 'is not'} in the recovered tree.` })
+    frames.push({ phase: 'find', activeLine: L('for each target, record'), pythonLine: P('return [t in values'), node: null, tags: { ...tags }, found, target: t, results: [...results], message: `${t} ${found ? 'is' : 'is not'} in the recovered tree.`,
+      why: 'The target is checked against the recovered values, so the answer depends only on whether some position produced it.',
+      compare: { left: { label: 'Target', value: t }, right: { label: 'Largest recovered value', value: Math.max(...values) },
+        op: t <= Math.max(...values) ? '<=' : '>', verdict: found ? 'The target is one of the recovered values.' : 'The target is not one of the recovered values.' } })
   }
-  frames.push({ phase: 'done', activeLine: L('return the list of answers'), pythonLine: P('return [t in values'), node: null, tags: { ...tags }, found: null, results: [...results], result: results, message: `Answers: [${results.join(', ')}].` })
+  frames.push({ phase: 'done', activeLine: L('return the list of answers'), pythonLine: P('return [t in values'), node: null, tags: { ...tags }, found: null, results: [...results], result: results, message: `Answers: [${results.join(', ')}].`,
+    why: 'Every target has been checked, so the list of answers is complete and follows the order of the targets.', compare: null })
   return { input: { tree, targets }, root, result: results, frames }
 }
 

@@ -69,16 +69,22 @@ export function buildTrace(input) {
     const key = `${row.sub_id}|${row.parent_id}`
     if (!seenRows.has(key)) { seenRows.add(key); distinct.push(row) }
   }
-  const push = (phase, sqlFragment, pyFragment, message, rows, columns) => frames.push({
+  const push = (phase, sqlFragment, pyFragment, message, rows, columns, extra = {}) => frames.push({
     phase, activeLine: at(SQL_LINES, sqlFragment), pythonLine: at(PY_LINES, pyFragment),
-    message, columns, rows: copy(rows),
+    message, columns, rows: copy(rows), why: extra.why ?? null, compare: extra.compare ?? null,
   })
-  push('load', 'SELECT DISTINCT sub_id, parent_id', 'rows = submissions.drop_duplicates()', `${submissions.length} rows read; ${distinct.length} remain after removing exact duplicates.`, distinct, ROW_COLUMNS)
+  push('load', 'SELECT DISTINCT sub_id, parent_id', 'rows = submissions.drop_duplicates()', `${submissions.length} rows read; ${distinct.length} remain after removing exact duplicates.`, distinct, ROW_COLUMNS, {
+    why: 'Submissions can repeat the same row, and a repeated reply must not be counted twice. Removing exact duplicates first keeps every later count honest.',
+  })
 
   const posts = distinct.filter(row => row.parent_id === null).map(row => ({ post_id: row.sub_id, number_of_comments: 0 }))
   posts.sort((a, b) => a.post_id - b.post_id)
-  push('posts', 'SELECT DISTINCT sub_id AS post_id', 'posts = rows[', `${posts.length} posts found; each starts at zero comments.`, posts, POST_COLUMNS)
+  push('posts', 'SELECT DISTINCT sub_id AS post_id', 'posts = rows[', `${posts.length} posts found; each starts at zero comments.`, posts, POST_COLUMNS, {
+    why: 'A post is a row with no parent. Each post starts at zero, so a post with no replies still appears in the result.',
+    compare: { left: { label: 'Posts', value: posts.length }, right: { label: 'Distinct rows', value: distinct.length }, op: '<=', verdict: 'Posts are a subset of the distinct rows.' },
+  })
 
+  const totalReplies = new Set(distinct.filter(row => row.parent_id !== null).map(row => row.sub_id)).size
   const counted = new Set()
   for (const row of distinct) {
     if (row.parent_id === null) continue
@@ -86,9 +92,14 @@ export function buildTrace(input) {
     if (!post || counted.has(row.sub_id)) continue
     counted.add(row.sub_id)
     post.number_of_comments += 1
-    push('count', 'SELECT DISTINCT sub_id, parent_id', 'replies = rows[', `Reply ${row.sub_id} is counted for post ${post.post_id}.`, posts, POST_COLUMNS)
+    push('count', 'SELECT DISTINCT sub_id, parent_id', 'replies = rows[', `Reply ${row.sub_id} is counted for post ${post.post_id}.`, posts, POST_COLUMNS, {
+      why: `Reply ${row.sub_id} points at post ${post.post_id} through parent_id, so it adds one to that post's count, and only once.`,
+      compare: { left: { label: 'Replies counted', value: counted.size }, right: { label: 'Distinct replies', value: totalReplies }, op: '<=', verdict: counted.size === totalReplies ? 'Every distinct reply is now counted.' : 'More distinct replies are still to count.' },
+    })
   }
 
-  push('done', 'ORDER BY p.post_id', 'return posts.sort_values', 'Report every post with its distinct comment count.', posts, POST_COLUMNS)
+  push('done', 'ORDER BY p.post_id', 'return posts.sort_values', 'Report every post with its distinct comment count.', posts, POST_COLUMNS, {
+    why: 'Every distinct reply has been matched to its post, so the counts are final and can be listed in post id order.',
+  })
   return { input, result: copy(posts), columns: POST_COLUMNS, frames }
 }

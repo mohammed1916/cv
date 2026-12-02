@@ -28,21 +28,33 @@ export function buildTrace(arr) {
   const snap = (index, current, filled) => ({ index, current, best: best ?? -1, filled: [...filled] })
   const filled = Array(arr.length).fill(false)
   const frames = [{ phase: 'start', activeLine: L('let best = null'), pythonLine: P('best = None'), snapshot: snap(null, null, filled),
-    message: `Walk from the right end of ${arr.length} values. Nothing lies to the right of the last value, so it becomes -1.` }]
+    message: `Walk from the right end of ${arr.length} values. Nothing lies to the right of the last value, so it becomes -1.`,
+    why: 'The last position has nothing to its right, so the scan starts there with no running maximum yet.',
+    compare: null }]
   for (let i = arr.length - 1; i >= 0; i--) {
     const current = arr[i]
     frames.push({ phase: 'scan', activeLine: L('for (let i = arr.length - 1'), pythonLine: P('for i in range'), snapshot: snap(i, current, filled),
-      message: `Position ${i} holds ${current}. The greatest value to its right so far is ${best ?? -1}.` })
+      message: `Position ${i} holds ${current}. The greatest value to its right so far is ${best ?? -1}.`,
+      why: 'Scanning right to left means the running maximum already covers every value to the right of this position.',
+      compare: null })
     out[i] = best ?? -1
     filled[i] = true
     frames.push({ phase: 'set', activeLine: L('out[i] = best'), pythonLine: P('out[i] = -1'), snapshot: snap(i, current, filled),
-      message: `Write ${best ?? -1} into position ${i}.` })
+      message: `Write ${best ?? -1} into position ${i}.`,
+      why: 'The greatest value strictly to the right is the answer for this position, so it is written before the current value is added to the maximum.',
+      compare: null })
+    const previousBest = best
     best = best === null ? current : Math.max(best, current)
     frames.push({ phase: 'update', activeLine: L('best = best === null'), pythonLine: P('best = current if'), snapshot: snap(i, current, filled),
-      message: `${current} becomes the running maximum for the positions to the left, so best is now ${best}.` })
+      message: `${current} becomes the running maximum for the positions to the left, so best is now ${best}.`,
+      why: 'The current value now lies to the right of every position still to the left, so it may raise the running maximum.',
+      compare: previousBest === null ? null : { left: { label: 'Current value', value: current }, right: { label: 'Best so far', value: previousBest }, op: '>',
+        verdict: current > previousBest ? 'It is larger, so it becomes the new running maximum.' : 'It is not larger, so the running maximum stays.' } })
   }
   frames.push({ phase: 'done', activeLine: L('return out'), pythonLine: P('return out'), snapshot: snap(null, null, filled),
-    message: `Return ${JSON.stringify(out)}.`, result: out })
+    message: `Return ${JSON.stringify(out)}.`, result: out,
+    why: 'Every position has been replaced, so the completed copy is the answer.',
+    compare: null })
   return { input: arr, result: out, frames }
 }
 

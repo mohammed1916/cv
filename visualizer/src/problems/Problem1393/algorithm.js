@@ -73,25 +73,25 @@ export function parseInput(text) {
 
 export function buildTrace({ Stocks }) {
   const frames = []
-  const push = (phase, sqlKey, pyKey, message, caption, columns, rows) => frames.push({
-    phase, activeLine: L(sqlKey), pythonLine: P(pyKey), message,
+  const push = (phase, sqlKey, pyKey, message, caption, columns, rows, why) => frames.push({
+    phase, activeLine: L(sqlKey), pythonLine: P(pyKey), message, why, compare: null,
     view: { caption, columns, rows: rows.map(row => ({ ...row })) },
   })
-  push('load', 'FROM Stocks', 'def capital_gain_loss', `Read ${Stocks.length} trade records.`, 'Stocks', ['stock_name', 'operation', 'price'], Stocks)
+  push('load', 'FROM Stocks', 'def capital_gain_loss', `Read ${Stocks.length} trade records.`, 'Stocks', ['stock_name', 'operation', 'price'], Stocks, 'Each stock total is built from its trades, so every buy and sell record is read first.')
   const signed = Stocks.map(row => ({
     stock_name: row.stock_name,
     operation: row.operation,
     price: row.price,
     signed: row.operation === 'Sell' ? row.price : -row.price,
   }))
-  push('sign', "SUM(CASE WHEN", 'signed = stocks', 'Give each sell a plus sign and each buy a minus sign.', 'Signed prices', ['stock_name', 'operation', 'price', 'signed'], signed)
+  push('sign', "SUM(CASE WHEN", 'signed = stocks', 'Give each sell a plus sign and each buy a minus sign.', 'Signed prices', ['stock_name', 'operation', 'price', 'signed'], signed, 'A sell brings money in and a buy spends it, so each record needs a signed amount before the amounts are added together.')
   const names = [...new Set(Stocks.map(row => row.stock_name))].sort()
   const totals = names.map(name => ({
     stock_name: name,
     capital_gain_loss: signed.filter(row => row.stock_name === name).reduce((sum, row) => sum + row.signed, 0),
   }))
-  push('group', 'GROUP BY stock_name', 'totals = signed.groupby', 'Add the signed prices for each stock.', 'Totals', ['stock_name', 'capital_gain_loss'], totals)
+  push('group', 'GROUP BY stock_name', 'totals = signed.groupby', 'Add the signed prices for each stock.', 'Totals', ['stock_name', 'capital_gain_loss'], totals, 'Adding the signed amounts that share a stock name gives the net result for that stock across all of its trades.')
   const result = totals
-  push('done', 'ORDER BY stock_name', 'return totals', `Return ${result.length} rows.`, 'Result', ['stock_name', 'capital_gain_loss'], result)
+  push('done', 'ORDER BY stock_name', 'return totals', `Return ${result.length} rows.`, 'Result', ['stock_name', 'capital_gain_loss'], result, 'The query orders its output by stock name, so the totals are returned in that order.')
   return { input: { Stocks }, result, frames }
 }

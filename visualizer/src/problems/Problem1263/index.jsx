@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function BoxTarget() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <table aria-label="Board" className="box-board"><tbody>
       {run.input.map((row, r) => <tr key={r}>{[...row].map((ch, c) => {
         const isBox = step.box[0] === r && step.box[1] === c

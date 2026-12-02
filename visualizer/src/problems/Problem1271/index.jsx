@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import HexTableView from './HexTableView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -13,8 +13,8 @@ const definition = {
     { name: "Hex conversion and check", intuition: "Convert to hexadecimal, map 0 to O and 1 to I, and reject any other digit.", time: "O(log num)", space: "O(log num)" },
   ],
   examples: [
-    { label: 'Hexspeak', input: '"257"' },
-    { label: 'Error', input: '"3"' },
+    { label: 'Hexspeak', input: '"4096"' },
+    { label: 'Error', input: '"100"' },
     { label: 'Letters kept', input: '"171"' },
     { label: 'Single digit', input: '"1"' },
     { label: 'Repeated digits', input: '"1111111"' },
@@ -25,7 +25,7 @@ const definition = {
 
 export default function Problem1271Hexspeak() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <HexTableView run={run} step={step} />}
       renderReasoning={() => (

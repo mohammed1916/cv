@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import ChoiceColumnsView from './ChoiceColumnsView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -13,7 +13,7 @@ const definition = {
     { name: "Union-find and combinations", intuition: "Group synonyms with union-find, then enumerate every choice of one word per position.", time: "O(p + S x n)", space: "O(p + S x n)" },
   ],
   examples: [
-    { label: 'Two groups', input: '{"synonyms":[["happy","joy"],["sad","sorrow"],["joy","cheerful"]],"text":"I am happy today but was sad"}' },
+    { label: 'Two groups', input: '{"synonyms":[["cold","chilly"],["chilly","frosty"],["warm","hot"]],"text":"the cold room is warm"}' },
     { label: 'One pair', input: '{"synonyms":[["big","large"]],"text":"big house"}' },
     { label: 'No synonyms', input: '{"synonyms":[],"text":"plain text"}' },
     { label: 'Single word', input: '{"synonyms":[],"text":"hello"}' },
@@ -24,7 +24,7 @@ const definition = {
 
 export default function Problem1258SynonymousSentences() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <ChoiceColumnsView run={run} step={step} />}
       renderReasoning={() => (

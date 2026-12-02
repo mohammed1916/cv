@@ -1,5 +1,5 @@
 import IndexedSequence from '../../components/shared/IndexedSequence'
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function DigitProductAndSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { digits, index, digit, product, total } = step.snapshot
     return <>
       <IndexedSequence label="Digits of n, read left to right" length={digits.length} active={index}

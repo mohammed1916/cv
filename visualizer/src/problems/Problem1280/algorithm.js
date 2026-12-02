@@ -28,8 +28,8 @@ function lookup(lines, fragment, label) {
 }
 const sqlLine = fragment => lookup(SQL_LINES, fragment, 'SQL')
 const pyLine = fragment => lookup(PY_LINES, fragment, 'Python')
-const frame = (phase, sqlFragment, pyFragment, message, rows) => ({
-  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows),
+const frame = (phase, sqlFragment, pyFragment, message, rows, why) => ({
+  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, why, compare: null, rows: snap(rows),
 })
 
 export const sql = SQL
@@ -82,12 +82,12 @@ export function buildTrace(input) {
       grid.push({ student_id: s.student_id, student_name: s.student_name, subject_name: subject, attended_exams: 0 })
     }
   }
-  const frames = [frame('cross', 'CROSS JOIN', 'grid = students.merge', `Every student meets every subject: ${grid.length} pairs start at zero.`, grid)]
+  const frames = [frame('cross', 'CROSS JOIN', 'grid = students.merge', `Every student meets every subject: ${grid.length} pairs start at zero.`, grid, 'The cross join creates every student and subject pair first, so a pair with no exam rows still gets a row with a zero count.')]
   for (const e of input.exams) {
     const row = grid[index.get(`${e.student_id}|${e.subject_name}`)]
     row.attended_exams += 1
-    frames.push(frame('count', 'LEFT JOIN Examinations', 'counts = exams.groupby', `Attendance for student ${e.student_id} in ${e.subject_name} goes up.`, grid))
+    frames.push(frame('count', 'LEFT JOIN Examinations', 'counts = exams.groupby', `Attendance for student ${e.student_id} in ${e.subject_name} goes up.`, grid, `This exam row matches exactly one pair, so that pair's count rises by one. Other pairs keep their counts.`))
   }
-  frames.push(frame('done', 'ORDER BY s.student_id', 'return result', 'Every pair listed, zero counts included.', grid))
+  frames.push(frame('done', 'ORDER BY s.student_id', 'return result', 'Every pair listed, zero counts included.', grid, 'Every exam row has been counted, so the grid is final. Sorting by student and then subject gives the required output order.'))
   return { input, result: grid, frames }
 }

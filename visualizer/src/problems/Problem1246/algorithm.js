@@ -78,7 +78,7 @@ export function buildTrace(arr) {
     phase, activeLine: L(codeText), pythonLine: P(pyText), message,
     i: -1, j: -1, single: null, pairs: [], best: null, table: snapshot(), answer: null, ...extra,
   })
-  emit('setup', 'n ← length of arr', 'n = len(arr)', `${n} values; every range [i..j] gets its own cost.`)
+  emit('setup', 'n ← length of arr', 'n = len(arr)', `${n} values; every range [i..j] gets its own cost.`, { why: 'A range can only be priced from smaller ranges inside it, so the table is prepared first and filled in order of range length.', compare: null })
   // Mirror of get() for the table so that empty ranges read as 0.
   const readCost = (a, b) => (a <= b ? dp[a][b] : 0)
   for (let length = 1; length <= n; length += 1) {
@@ -86,21 +86,25 @@ export function buildTrace(arr) {
       const j = i + length - 1
       const single = 1 + readCost(i + 1, j)
       let best = single
-      emit('cell', 'best ← 1 + dp(i+1, j)', 'best = 1 + get(i + 1, j)', `Range [${i}..${j}]: remove arr[${i}] alone for ${single}.`, { i, j, single, best, table: snapshot() })
+      emit('cell', 'best ← 1 + dp(i+1, j)', 'best = 1 + get(i + 1, j)', `Range [${i}..${j}]: remove arr[${i}] alone for ${single}.`, { i, j, single, best, table: snapshot(), why: `Removing arr[${i}] by itself always works, so its cost is the first candidate for range [${i}..${j}].`, compare: null })
       const pairs = []
       for (let k = i + 1; k <= j; k += 1) {
         if (arr[k] !== arr[i]) continue
         const middle = k === i + 1 ? 1 : readCost(i + 1, k - 1)
         const cost = middle + readCost(k + 1, j)
         pairs.push({ k, cost })
-        emit('pair', 'IF arr[k] = arr[i] THEN best', 'if arr[k] == arr[i]', `arr[${k}] equals arr[${i}]; clear the middle, then pair them for ${cost}.`, { i, j, single, best, pairs: pairs.slice(), table: snapshot() })
+        emit('pair', 'IF arr[k] = arr[i] THEN best', 'if arr[k] == arr[i]', `arr[${k}] equals arr[${i}]; clear the middle, then pair them for ${cost}.`, { i, j, single, best, pairs: pairs.slice(), table: snapshot(),
+          why: `arr[${k}] matches arr[${i}], so the two can leave in one move together once the stretch between them is cleared.`,
+          compare: { left: { label: 'Pair cost', value: cost }, right: { label: 'Best so far', value: best }, op: '<', verdict: cost < best ? 'Cheaper than the best so far, so it becomes the best.' : 'Not cheaper, so the best stays.' } })
         best = Math.min(best, cost)
       }
       dp[i][j] = best
-      emit('store', 'dp[i][j] ← best', 'dp[i][j] = best', `Range [${i}..${j}] costs ${best}.`, { i, j, single, best, pairs: pairs.slice(), table: snapshot() })
+      emit('store', 'dp[i][j] ← best', 'dp[i][j] = best', `Range [${i}..${j}] costs ${best}.`, { i, j, single, best, pairs: pairs.slice(), table: snapshot(),
+        why: `Range [${i}..${j}] keeps its cheapest option, because any longer range that contains it reads this entry.`,
+        compare: { left: { label: 'Best for range', value: best }, right: { label: 'Single-move cost', value: single }, op: '<=', verdict: best < single ? 'A pair option beats removing arr[' + i + '] alone.' : 'Removing arr[' + i + '] alone is already as cheap as any pair.' } })
     }
   }
   const answer = n ? dp[0][n - 1] : 0
-  emit('done', 'RETURN dp(0, n-1)', 'return dp[0][n - 1]', `The whole array clears in ${answer} move${answer === 1 ? '' : 's'}.`, { i: 0, j: n - 1, answer, table: snapshot() })
+  emit('done', 'RETURN dp(0, n-1)', 'return dp[0][n - 1]', `The whole array clears in ${answer} move${answer === 1 ? '' : 's'}.`, { i: 0, j: n - 1, answer, table: snapshot(), why: 'Every smaller range is filled, so the entry for the whole array is the fewest moves for the full input.', compare: null })
   return { input: arr.slice(), result: answer, frames }
 }

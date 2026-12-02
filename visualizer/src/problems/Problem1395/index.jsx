@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
@@ -20,9 +20,9 @@ const definition = {
     { name: "Middle soldier counting", intuition: "Fix the middle soldier and count smaller and larger ratings on each side.", time: "O(n^2)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Mixed', input: '{"rating":[2,5,3,4,1]}' },
-    { label: 'No team', input: '{"rating":[2,1,3]}' },
-    { label: 'Increasing', input: '{"rating":[1,2,3,4]}' },
+    { label: 'Mixed', input: '{"rating":[6,3,8,1,5]}' },
+    { label: 'No team', input: '{"rating":[4,9,7]}' },
+    { label: 'Increasing', input: '{"rating":[5,6,8,9]}' },
     { label: "Three ratings", input: "{\"rating\":[1,2,3]}" },
     { label: "Descending run", input: "{\"rating\":[9,7,5,3,1]}" },
     { label: "Largest ratings", input: "{\"rating\":[100000,1,99999,2,99998]}" },
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function CountNumberOfTeams() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Ratings" length={run.input.rating.length} valueAt={i => run.input.rating[i]}
       active={step.j ?? -1} roleAt={i => (step.j === null || step.j === undefined ? '' : i < step.j ? 'left' : i > step.j ? 'right' : 'middle')} />
     <RecordStateTable label="Counts around each middle soldier" columns={['middle j', 'rating', 'left smaller', 'left larger', 'right smaller', 'right larger', 'teams']}

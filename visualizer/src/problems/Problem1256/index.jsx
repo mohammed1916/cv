@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryCodeView from './BinaryCodeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,7 +24,7 @@ const definition = {
 
 export default function Problem1256EncodeNumber() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <BinaryCodeView run={run} step={step} />}
       renderReasoning={() => (

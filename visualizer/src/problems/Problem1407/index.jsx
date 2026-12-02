@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -65,7 +65,7 @@ function StageTable({ run, step, phases }) {
 }
 
 export default function TravellerTotals() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <StageTable caption={step.message} columns={step.columns} rows={step.rows} previous={run.frames[Math.max(0, run.frames.indexOf(step) - 1)].rows} phaseId={step.phase} />
   </>} renderReasoning={() => <>
     <p>A left join keeps every user, so a user without rides still appears. Summing a missing distance would give null, so coalesce turns it into zero.</p>

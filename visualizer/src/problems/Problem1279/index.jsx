@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function TrafficLightControlledIntersection() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { green, log, car } = step.state
     return <>
       <div aria-label="Light state" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>

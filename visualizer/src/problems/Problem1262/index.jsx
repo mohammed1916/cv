@@ -1,5 +1,5 @@
 import IndexedSequence from '../../components/shared/IndexedSequence'
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -13,9 +13,9 @@ const definition = {
     { name: "Remainder DP", intuition: "Track the best sum for each remainder modulo three as elements are added.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Mixed', input: '[3,6,5,1,8]' },
-    { label: 'Single', input: '[4]' },
-    { label: 'Equal', input: '[2,2,2]' },
+    { label: 'Mixed', input: '[7,2,5,10,8]' },
+    { label: 'Single', input: '[6]' },
+    { label: 'Equal', input: '[5,5,5,5]' },
     { label: 'Boundary values', input: '[1,99,50,99]' },
     { label: 'Descending run', input: '[9,7,5,3,1]' },
     { label: 'Long run: 12 values', input: '[68,30,62,82,27,75,77,54,33,83,22,48]' },
@@ -25,7 +25,7 @@ const definition = {
 const SLOT_NAMES = ['remainder 0', 'remainder 1', 'remainder 2']
 
 export default function GreatestSumDivisibleByThree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { nums, best, index, x } = step.snapshot
     return <>
       <IndexedSequence label="Numbers read left to right" length={nums.length} active={index}

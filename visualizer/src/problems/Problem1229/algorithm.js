@@ -84,9 +84,10 @@ export function buildTrace({ slots1, slots2, duration }) {
   const frames = []
   const emit = (phase, codeText, pyText, message, extra = {}) => frames.push({
     phase, activeLine: L(codeText), pythonLine: P(pyText), message,
-    i: -1, j: -1, start: null, end: null, meeting: null, moved: null, ...extra,
+    i: -1, j: -1, start: null, end: null, meeting: null, moved: null, why: null, compare: null, ...extra,
   })
-  emit('setup', 'sort slots1 and slots2 by start', 'slots1 = sorted(slots1)', `Two lists with ${slots1.length} and ${slots2.length} slots; the meeting needs ${duration} minutes.`)
+  emit('setup', 'sort slots1 and slots2 by start', 'slots1 = sorted(slots1)', `Two lists with ${slots1.length} and ${slots2.length} slots; the meeting needs ${duration} minutes.`,
+    { why: 'Sorting by start time means the slot that can begin earliest is always at the front, so the first overlap found is the earliest one.' })
   let i = 0
   let j = 0
   let meeting = null
@@ -94,20 +95,28 @@ export function buildTrace({ slots1, slots2, duration }) {
     const start = Math.max(slots1[i][0], slots2[j][0])
     const end = Math.min(slots1[i][1], slots2[j][1])
     emit('overlap', 'start ← max(slots1[i].start, slots2[j].start)', 'start = max(slots1[i][0], slots2[j][0])',
-      `Pair ${JSON.stringify(slots1[i])} and ${JSON.stringify(slots2[j])} overlaps from ${start} to ${end}.`, { i, j, start, end })
+      `Pair ${JSON.stringify(slots1[i])} and ${JSON.stringify(slots2[j])} overlaps from ${start} to ${end}.`,
+      { i, j, start, end, why: 'Both people can only meet inside the stretch where their current slots overlap, which runs from the later start to the earlier end.' })
     if (end - start >= duration) {
       meeting = [start, start + duration]
-      emit('found', 'IF end - start ≥ duration', 'if end - start >= duration', `The overlap is ${end - start} long, so the meeting is ${meeting[0]} to ${meeting[1]}.`, { i, j, start, end, meeting })
+      emit('found', 'IF end - start ≥ duration', 'if end - start >= duration', `The overlap is ${end - start} long, so the meeting is ${meeting[0]} to ${meeting[1]}.`,
+        { i, j, start, end, meeting, why: 'The meeting needs a full block of the duration inside the overlap, so the overlap length decides whether this pair works.',
+          compare: { left: { label: 'Overlap length', value: end - start }, right: { label: 'Duration', value: duration }, op: '>=', verdict: 'The overlap is long enough, so the earliest meeting starts at the overlap start.' } })
       break
     }
     const endsFirst = slots1[i][1] < slots2[j][1] ? 'first' : 'second'
     emit('advance', 'IF slots1[i].end < slots2[j].end', 'if slots1[i][1] < slots2[j][1]',
-      `The overlap is ${Math.max(0, end - start)} long, too short. The ${endsFirst === 'first' ? 'first' : 'second'} slot ends first, so advance it.`, { i, j, start, end, moved: endsFirst })
+      `The overlap is ${Math.max(0, end - start)} long, too short. The ${endsFirst === 'first' ? 'first' : 'second'} slot ends first, so advance it.`,
+      { i, j, start, end, moved: endsFirst,
+        why: 'The slot that ends first cannot overlap any later slot in the other list, so it is no longer useful and can be dropped.',
+        compare: { left: { label: `slots1[${i}] end`, value: slots1[i][1] }, right: { label: `slots2[${j}] end`, value: slots2[j][1] }, op: '<',
+          verdict: endsFirst === 'first' ? 'The first slot ends earlier, so advance the first list.' : 'The second slot ends first or together, so advance the second list.' } })
     if (endsFirst === 'first') i += 1
     else j += 1
   }
   emit('done', meeting ? 'RETURN [start, start + duration]' : 'RETURN empty list',
     meeting ? 'return [start, start + duration]' : 'return []',
-    meeting ? `Earliest meeting: ${meeting[0]} to ${meeting[1]}.` : 'No pair of slots holds the duration.', { meeting })
+    meeting ? `Earliest meeting: ${meeting[0]} to ${meeting[1]}.` : 'No pair of slots holds the duration.',
+    { meeting, why: meeting ? 'The first pair with a long enough overlap gives the earliest meeting, because no earlier overlap was skipped.' : 'Every pair that could overlap was checked, and none held the full duration.' })
   return { input: { slots1, slots2, duration }, result: meeting ?? [], frames }
 }

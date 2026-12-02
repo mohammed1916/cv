@@ -20,14 +20,16 @@ export function buildTrace(grid) {
   const dist = new Map([[key(box0, player0), 0]])
   // 0-1 BFS: walking goes to the front of the deque, pushing goes to the back.
   const queue = [{ cost: 0, box: box0, player: player0 }]
-  const frames = [{ pythonLine: 19, phase: 'start', activeLine: L('const dist = new Map'), box: box0, player: player0, cost: 0, message: 'The player starts beside the box. Walking costs 0 and each push costs 1.' }]
+  const frames = [{ pythonLine: 19, phase: 'start', activeLine: L('const dist = new Map'), box: box0, player: player0, cost: 0, message: 'The player starts beside the box. Walking costs 0 and each push costs 1.', why: 'The start state has the box in its original cell and zero pushes, so it is the first entry in the deque.', compare: null }]
   let answer = -1
   let last = { box: box0, player: player0 }
   while (queue.length) {
     const { cost, box, player } = queue.shift()
     if (dist.get(key(box, player)) !== cost) continue
     if (same(box, target)) { answer = cost; last = { box, player }; break }
-    frames.push({ pythonLine: 27, phase: 'explore', activeLine: L('for (const [dr, dc] of'), box, player, cost, message: `Box at ${box}, player at ${player}, cost ${cost}.` })
+    frames.push({ pythonLine: 27, phase: 'explore', activeLine: L('for (const [dr, dc] of'), box, player, cost, message: `Box at ${box}, player at ${player}, cost ${cost}.`,
+      why: 'This state was popped from the front of the deque, so its push count is final. Its neighbours are the only ways to reach a cheaper or equal state.',
+      compare: { left: { label: 'Box cell', value: `${box[0]},${box[1]}` }, right: { label: 'Target cell', value: `${target[0]},${target[1]}` }, op: '≠', verdict: 'The box is not on the target, so the search expands this state.' } })
     for (const [dr, dc] of DIRS) {
       const step = [player[0] + dr, player[1] + dc]
       if (!open(step)) continue
@@ -42,7 +44,9 @@ export function buildTrace(grid) {
       }
     }
   }
-  frames.push({ pythonLine: answer === -1 ? 41 : 26, phase: 'done', activeLine: L('return -1'), box: last.box, player: last.player, cost: answer, message: answer === -1 ? 'The box can never reach the target.' : `The box reaches the target after ${answer} push(es).` })
+  frames.push({ pythonLine: answer === -1 ? 41 : 26, phase: 'done', activeLine: L('return -1'), box: last.box, player: last.player, cost: answer, message: answer === -1 ? 'The box can never reach the target.' : `The box reaches the target after ${answer} push(es).`,
+    why: answer === -1 ? 'The queue is empty, so every reachable push state has been expanded and none put the box on the target.' : 'The first popped state with the box on the target has the fewest pushes, because the deque pops in push order.',
+    compare: { left: { label: 'Box cell', value: `${last.box[0]},${last.box[1]}` }, right: { label: 'Target cell', value: `${target[0]},${target[1]}` }, op: answer === -1 ? '≠' : '=', verdict: answer === -1 ? 'The box never lands on the target.' : `The box lands on the target after ${answer} push(es).` } })
   return { input: grid, result: answer, frames }
 }
 

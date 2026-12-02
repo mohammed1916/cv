@@ -44,21 +44,46 @@ export function buildTrace(input) {
   const push = (phase, activeLine, index, message, extra = {}) =>
     frames.push({ phase, activeLine, message, ordered, index, kept: [...kept], ...extra })
 
-  push('sort', 2, -1, `Sorted ${ordered.length} paths so each parent comes right before its sub-folders.`)
+  push('sort', 2, -1, `Sorted ${ordered.length} paths so each parent comes right before its sub-folders.`, {
+    why: 'Sorting puts each folder directly before its sub-folders, so one pass can test every path against only the last folder kept.',
+    compare: null,
+  })
   ordered.forEach((path, index) => {
-    push('scan', 4, index, `Visit ${path}.`)
+    push('scan', 4, index, `Visit ${path}.`, {
+      why: 'Paths are visited in sorted order, so a folder is always seen before any path that lies inside it.',
+      compare: null,
+    })
     const parent = kept.length ? kept[kept.length - 1] : null
     const covered = parent !== null && path.startsWith(parent + '/')
     push('check', 6, index,
       covered ? `${path} starts with ${parent}/, so it is a sub-folder and is removed.`
         : parent === null ? `No folder is kept yet, so ${path} is kept.`
           : `${path} is not under ${parent}, so it is kept.`,
-      { covered })
+      {
+        covered,
+        why: parent === null
+          ? 'Nothing has been kept yet, so there is no parent folder that could cover this path.'
+          : `A path is covered only when it begins with the last kept folder followed by a slash.`,
+        compare: parent === null ? null : {
+          left: { label: 'Start of path', value: path.slice(0, parent.length + 1) },
+          right: { label: 'Kept folder + "/"', value: parent + '/' },
+          op: '=',
+          verdict: covered ? 'They match, so this path is a sub-folder.' : 'They differ, so this path is not inside the kept folder.',
+        },
+      })
     if (!covered) {
       kept.push(path)
-      push('keep', 6, index, `Keep ${path}.`, { covered: false })
+      push('keep', 6, index, `Keep ${path}.`, {
+        covered: false,
+        why: 'The path is not inside the last kept folder, so no kept folder covers it and it joins the answer.',
+        compare: null,
+      })
     }
   })
-  push('done', 8, -1, `Return the ${kept.length} top-level folders.`, { result: [...kept] })
+  push('done', 8, -1, `Return the ${kept.length} top-level folders.`, {
+    result: [...kept],
+    why: 'Every path has been checked, so the kept list holds exactly the folders that are not inside another folder.',
+    compare: null,
+  })
   return { input: { folder }, result: [...kept], frames }
 }

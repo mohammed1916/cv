@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -37,7 +37,7 @@ function StoneRow({ values, start, take }) {
 }
 
 export default function StoneGameIII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { values, start, take, best, option, winner } = step.snapshot
     const n = values.length
     // Each start depends on the next one to three cells of the table (the table has one extra cell for the empty suffix).

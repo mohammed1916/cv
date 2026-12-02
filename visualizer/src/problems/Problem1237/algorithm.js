@@ -14,23 +14,31 @@ export function buildTrace(input) {
   const frames = []
   let x = 1
   let y = z
-  frames.push({ phase: 'start', activeLine: L('let x = 1'), pythonLine: PY('x = 1'), x, y, value: null, pairs: [], message: `Start with x = 1 and y = ${z}.` })
+  frames.push({ phase: 'start', activeLine: L('let x = 1'), pythonLine: PY('x = 1'), x, y, value: null, pairs: [], message: `Start with x = 1 and y = ${z}.`,
+    why: 'The function grows as either input grows, so starting with the smallest x and the largest y puts the search at a corner where each comparison rules out a whole row or column.', compare: null })
   while (x <= z && y >= 1) {
     const value = apply(x, y)
     if (value === z) {
       pairs.push([x, y])
-      frames.push({ phase: 'found', activeLine: L('pairs.push'), pythonLine: PY('pairs.append'), x, y, value, pairs: pairs.map(p => [...p]), message: `f(${x}, ${y}) = ${value} equals z, so (${x}, ${y}) is a solution.` })
+      frames.push({ phase: 'found', activeLine: L('pairs.push'), pythonLine: PY('pairs.append'), x, y, value, pairs: pairs.map(p => [...p]), message: `f(${x}, ${y}) = ${value} equals z, so (${x}, ${y}) is a solution.`,
+        why: 'The oracle returned exactly z, so this pair is a solution and is recorded before both pointers move inward.',
+        compare: { left: { label: `f(${x}, ${y})`, value }, right: { label: 'z', value: z }, op: '=', verdict: 'It matches, so the pair is recorded.' } })
       x++
       y--
     } else if (value < z) {
-      frames.push({ phase: 'low', activeLine: L('} else if (value < z)'), pythonLine: PY('x += 1', 1), x, y, value, pairs: pairs.map(p => [...p]), message: `f(${x}, ${y}) = ${value} is below z, so x moves up.` })
+      frames.push({ phase: 'low', activeLine: L('} else if (value < z)'), pythonLine: PY('x += 1', 1), x, y, value, pairs: pairs.map(p => [...p]), message: `f(${x}, ${y}) = ${value} is below z, so x moves up.`,
+        why: 'The function is increasing in x, so a value below z means every smaller x with this y is also too small. x must move up.',
+        compare: { left: { label: `f(${x}, ${y})`, value }, right: { label: 'z', value: z }, op: '<', verdict: 'It is below z, so x moves up.' } })
       x++
     } else {
-      frames.push({ phase: 'high', activeLine: L('} else {'), pythonLine: PY('y -= 1', 1), x, y, value, pairs: pairs.map(p => [...p]), message: `f(${x}, ${y}) = ${value} is above z, so y moves down.` })
+      frames.push({ phase: 'high', activeLine: L('} else {'), pythonLine: PY('y -= 1', 1), x, y, value, pairs: pairs.map(p => [...p]), message: `f(${x}, ${y}) = ${value} is above z, so y moves down.`,
+        why: 'The function is increasing in y, so a value above z means every larger y with this x is also too large. y must move down.',
+        compare: { left: { label: `f(${x}, ${y})`, value }, right: { label: 'z', value: z }, op: '>', verdict: 'It is above z, so y moves down.' } })
       y--
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return pairs'), pythonLine: PY('return pairs'), x, y, value: null, pairs: pairs.map(p => [...p]), message: `Found ${pairs.length} solution pair(s).` })
+  frames.push({ phase: 'done', activeLine: L('return pairs'), pythonLine: PY('return pairs'), x, y, value: null, pairs: pairs.map(p => [...p]), message: `Found ${pairs.length} solution pair(s).`,
+    why: 'The pointers have crossed the search range, so every pair that satisfies the equation has been recorded.', compare: null })
   return { input, result: pairs, frames }
 }
 

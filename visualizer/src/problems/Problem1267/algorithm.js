@@ -92,6 +92,8 @@ export function buildTrace(input) {
     previousSum = null,
     runningSum = null,
     message,
+    why = null,
+    compare = null,
   }) {
     frames.push({
       phase,
@@ -111,11 +113,15 @@ export function buildTrace(input) {
       cols,
       total,
       message,
+      why,
+      compare,
     });
   }
 
   pushFrame({
     phase: 'start',
+    why: 'Nothing is counted yet. The grid is read only to learn its size and which cells hold servers.',
+    compare: null,
     stage: 'input',
     activeLine: 1,
     pythonLine: 1,
@@ -125,6 +131,8 @@ export function buildTrace(input) {
 
   pushFrame({
     phase: 'dimensions',
+    why: 'Both count arrays need their lengths before any cell is read, so the grid size comes first.',
+    compare: null,
     stage: 'dimensions',
     activeLine: L('determine rows and columns'),
     pythonLine: P('rows, cols ='),
@@ -137,6 +145,8 @@ export function buildTrace(input) {
 
     pushFrame({
       phase: 'row-begin',
+    why: 'Each row summary starts from zero, so the sum can only hold servers from this row.',
+    compare: null,
       stage: 'rows',
       activeLine: L('count the servers in each row'),
       pythonLine: P('row_count ='),
@@ -155,6 +165,8 @@ export function buildTrace(input) {
 
       pushFrame({
         phase: 'row-scan',
+    why: 'Adding the cell to the running sum builds row_count for this row one cell at a time.',
+    compare: null,
         stage: 'rows',
         activeLine: L('count the servers in each row'),
         pythonLine: P('row_count ='),
@@ -174,6 +186,8 @@ export function buildTrace(input) {
 
     pushFrame({
       phase: 'row-commit',
+    why: 'The finished sum is stored, so the final pass can read this row count without scanning the row again.',
+    compare: null,
       stage: 'rows',
       activeLine: L('count the servers in each row'),
       pythonLine: P('row_count ='),
@@ -191,6 +205,8 @@ export function buildTrace(input) {
 
     pushFrame({
       phase: 'col-begin',
+    why: 'Each column summary starts from zero, so the sum can only hold servers from this column.',
+    compare: null,
       stage: 'columns',
       activeLine: L('count the servers in each column'),
       pythonLine: P('col_count ='),
@@ -209,6 +225,8 @@ export function buildTrace(input) {
 
       pushFrame({
         phase: 'col-scan',
+    why: 'Adding the cell to the running sum builds col_count for this column one cell at a time.',
+    compare: null,
         stage: 'columns',
         activeLine: L('count the servers in each column'),
         pythonLine: P('col_count ='),
@@ -228,6 +246,8 @@ export function buildTrace(input) {
 
     pushFrame({
       phase: 'col-commit',
+    why: 'The finished sum is stored, so the final pass can read this column count without scanning the column again.',
+    compare: null,
       stage: 'columns',
       activeLine: L('count the servers in each column'),
       pythonLine: P('col_count ='),
@@ -241,6 +261,8 @@ export function buildTrace(input) {
 
   pushFrame({
     phase: 'initialize',
+    why: 'Both summaries are complete, so the final pass needs only lookups and a running total.',
+    compare: null,
     stage: 'initialize',
     activeLine: L('set total to 0'),
     pythonLine: P('total = 0'),
@@ -255,6 +277,8 @@ export function buildTrace(input) {
 
       pushFrame({
         phase: 'inspect',
+        why: 'Every cell is visited once. Only a cell holding a server can add to the answer, so the value is checked first.',
+        compare: { left: { label: 'Cell value', value: grid[r][c] }, right: { label: 'Server value', value: 1 }, op: '=', verdict: isServer ? 'The value is 1, so this cell holds a server and its counts are checked.' : 'The value is 0, so this cell holds no server and is skipped.' },
         stage: 'check',
         activeLine: L('for each cell in the grid'),
         pythonLine: P('for c in range(cols)'),
@@ -271,6 +295,8 @@ export function buildTrace(input) {
 
       pushFrame({
         phase: 'compare',
+        why: 'A server communicates when another server shares its row or its column. The stored counts answer that without rescanning.',
+        compare: { left: { label: `row_count[${r}]`, value: rowCount[r] }, right: { label: 'Threshold', value: 1 }, op: '>', verdict: `${sharesRow ? 'Its row has another server' : 'Its row has no other server'}, and ${sharesColumn ? 'its column does too' : 'its column has none'}.` },
         stage: 'check',
         activeLine: L('if the cell holds a server'),
         pythonLine: P('if grid[r][c] == 1'),
@@ -288,6 +314,8 @@ export function buildTrace(input) {
 
         pushFrame({
           phase: 'count',
+        why: 'The check found at least one other server in the same row or column, so this server communicates.',
+        compare: null,
           stage: 'check',
           activeLine: L('add one to total'),
           pythonLine: P('total += 1'),
@@ -299,6 +327,8 @@ export function buildTrace(input) {
       } else {
         pushFrame({
           phase: 'skip',
+          why: 'Both its row and its column hold only this server, so it cannot communicate with any other server.',
+          compare: null,
           stage: 'check',
           activeLine: L('if the cell holds a server'),
           pythonLine: P('if grid[r][c] == 1'),
@@ -313,6 +343,8 @@ export function buildTrace(input) {
 
   pushFrame({
     phase: 'done',
+    why: 'Every cell has been checked, so the total is the number of servers with a partner in their row or column.',
+    compare: { left: { label: 'Counted servers', value: total }, right: { label: 'All servers', value: grid.flat().filter((v) => v === 1).length }, op: '<=', verdict: 'A count can never exceed the number of servers in the grid.' },
     stage: 'done',
     activeLine: L('return total'),
     pythonLine: P('return total'),

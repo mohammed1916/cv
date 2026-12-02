@@ -4,10 +4,10 @@ import { buildTrace, parseInput } from './algorithm.js'
 
 const solve = (s, k) => buildTrace(parseInput(JSON.stringify({ s, k }))).result
 
-test('1278 official examples', () => {
-  assert.equal(solve('abc', 2), 1)
-  assert.equal(solve('aabbc', 3), 0)
-  assert.equal(solve('leetcode', 8), 0)
+test('1278 authored examples', () => {
+  assert.equal(solve('abcdb', 2), 1)
+  assert.equal(solve('abba', 1), 0)
+  assert.equal(solve('abcdeca', 7), 0)
 })
 
 test('1278 a single part changes the mismatched pairs', () => {

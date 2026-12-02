@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import ProgressionGapView from './ProgressionGapView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -13,8 +13,8 @@ const definition = {
     { name: "Binary search on the progression", intuition: "Compare each middle value with its expected value to find where the sequence breaks.", time: "O(log n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Gap after 7', input: '[5,7,11,13]' },
-    { label: 'Decreasing', input: '[15,13,11,7]' },
+    { label: 'Gap after 8', input: '[2,5,8,14,17]' },
+    { label: 'Decreasing', input: '[20,16,12,4,0]' },
     { label: 'Constant', input: '[4,4,4]' },
     { label: 'Smallest valid array', input: '[1,3]' },
     { label: 'Large common difference', input: '[1000,3000,4000]' },
@@ -24,7 +24,7 @@ const definition = {
 
 export default function Problem1228MissingNumberInProgression() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <ProgressionGapView run={run} step={step} />}
       renderReasoning={() => (

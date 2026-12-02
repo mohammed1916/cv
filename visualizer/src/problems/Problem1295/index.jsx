@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -12,8 +12,8 @@ const definition = {
     { name: "Digit count", intuition: "Count the digits of each number and test whether the count is even.", time: "O(n x d)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Mixed lengths', input: '[12,345,2,6,7896]' },
-    { label: 'Four-digit heavy', input: '[555,901,482,1771]' },
+    { label: 'Mixed lengths', input: '[3,141,59,2653,58]' },
+    { label: 'Two, four and one digit', input: '[10,2000,31,8]' },
     { label: 'Growing lengths', input: '[1,22,333,4444,55555,66666]' },
     { label: 'Single value', input: '[1]' },
     { label: 'Equal values', input: '[7,7,7]' },
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function EvenDigitCount() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { index, value, digits, verdict, count, digitCounts } = step.snapshot
     return <>
       <div role="img" aria-label="Numbers and their digit counts" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

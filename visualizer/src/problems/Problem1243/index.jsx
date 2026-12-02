@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RoundTableView from './RoundTableView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -14,7 +14,7 @@ const definition = {
   ],
   examples: [
     { label: 'Settles fast', input: '[6,2,3,4,1]' },
-    { label: 'Several rounds', input: '[1,6,3,4,3,5]' },
+    { label: 'Several rounds', input: '[9,4,7,2,6,3]' },
     { label: 'Already stable', input: '[1,2,3,4,5]' },
     { label: 'Single value', input: '[7]' },
     { label: 'Equal values', input: '[5,5,5]' },
@@ -25,7 +25,7 @@ const definition = {
 
 export default function Problem1243ArrayTransformation() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <RoundTableView run={run} step={step} />}
       renderReasoning={() => (

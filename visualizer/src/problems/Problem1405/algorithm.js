@@ -15,6 +15,13 @@ export function parseInput(text) {
   return { a: counts.a, b: counts.b, c: counts.c }
 }
 
+// Consecutive copies of letter at the end of s.
+function trailingRun(s, letter) {
+  let n = 0
+  while (n < s.length && s[s.length - 1 - n] === letter) n++
+  return n
+}
+
 export function buildTrace({ a, b, c }) {
   const remaining = { a, b, c }
   let result = ''
@@ -22,12 +29,16 @@ export function buildTrace({ a, b, c }) {
   const frames = [{
     phase: 'start', activeLine: L('remaining = {'), pythonLine: PY('remaining = {'), snapshot: snap(),
     message: `Budgets a=${a}, b=${b}, c=${c}. Build the string one letter at a time, never allowing three equal letters in a row.`,
+    why: 'Only the letter budgets limit the string, and the three-in-a-row rule is the only other constraint, so the budgets are the starting facts.',
+    compare: null,
   }]
   for (;;) {
     const order = ['a', 'b', 'c'].sort((x, y) => remaining[y] - remaining[x])
     frames.push({
       phase: 'choose', activeLine: L('const order'), pythonLine: PY('sorted('), snapshot: snap({ order }),
       message: `Try letters in order of remaining copies: ${order.map(l => `${l}×${remaining[l]}`).join(', ')}.`,
+      why: 'Trying the letter with the most copies left first keeps the largest pool available, so a letter is not forced into a run later.',
+      compare: null,
     })
     let added = false
     for (const letter of order) {
@@ -37,6 +48,8 @@ export function buildTrace({ a, b, c }) {
         frames.push({
           phase: 'skip', activeLine: L('endsWith(letter'), pythonLine: PY('result[-2:]'), snapshot: snap({ order, candidate: letter }),
           message: `${letter} would make three in a row after "${result.slice(-2)}", so it is skipped.`,
+          why: `Two ${letter}s already end the string, so one more would make three equal letters in a row, which the rule forbids.`,
+          compare: { left: { label: `Trailing ${letter}s`, value: trailingRun(result, letter) }, right: { label: 'Limit', value: 2 }, op: '>=', verdict: 'The run has reached 2, so this letter is skipped.' },
         })
         continue
       }
@@ -46,6 +59,8 @@ export function buildTrace({ a, b, c }) {
       frames.push({
         phase: 'add', activeLine: L('result += letter'), pythonLine: PY('result += letter'), snapshot: snap({ order, candidate: letter }),
         message: `Append ${letter}. The string is now "${result}" with ${remaining[letter]} ${letter} left.`,
+        why: `${letter} has copies left and does not form a third equal letter, so it is the first allowed choice and it goes on the end.`,
+        compare: { left: { label: `${letter} left before`, value: remaining[letter] + 1 }, right: { label: 'Needed', value: 1 }, op: '>=', verdict: 'At least one copy was available, so it can be used.' },
       })
       break
     }
@@ -54,6 +69,8 @@ export function buildTrace({ a, b, c }) {
   frames.push({
     phase: 'done', activeLine: L('return result'), pythonLine: PY('return result'), snapshot: snap(),
     message: `No letter can be added. The longest string has length ${result.length}: "${result}".`,
+    why: 'Every letter with copies left would make three in a row, so the loop stops and the string built so far is the longest.',
+    compare: null,
   })
   return { input: { a, b, c }, result, frames }
 }

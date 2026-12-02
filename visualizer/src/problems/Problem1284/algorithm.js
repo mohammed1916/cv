@@ -22,19 +22,24 @@ export function buildTrace(mat) {
   }
   const dist = new Map([[start, 0]])
   const queue = [start]
-  const frames = [{ phase: 'start', activeLine: L('encode the matrix'), pythonLine: P('start = 0'), mask: start, flips: 0, message: `Encode the matrix as bits. The start state is ${start}.` }]
+  const frames = [{ phase: 'start', activeLine: L('encode the matrix'), pythonLine: P('start = 0'), mask: start, flips: 0, message: `Encode the matrix as bits. The start state is ${start}.`,
+    why: 'Each cell becomes one bit, so the whole matrix is a single number. A flip is then a XOR with a fixed toggle mask, and the state can be stored and compared directly.', compare: null }]
   let answer = -1
   for (let head = 0; head < queue.length; head++) {
     const mask = queue[head]
     const flips = dist.get(mask)
     if (mask === 0) { answer = flips; break }
-    frames.push({ phase: 'explore', activeLine: L('for each cell'), pythonLine: P('for t in toggles'), mask, flips, message: `State ${mask} is reached with ${flips} flip(s).` })
+    frames.push({ phase: 'explore', activeLine: L('for each cell'), pythonLine: P('for t in toggles'), mask, flips, message: `State ${mask} is reached with ${flips} flip(s).`,
+      why: 'Breadth-first search expands states in order of flip count, so this state is reached by the fewest flips. Its neighbours are one more flip away.',
+      compare: { left: { label: 'Mask', value: mask }, right: { label: 'Zero mask', value: 0 }, op: '≠', verdict: 'It is not the zero matrix, so its flips are tried.' } })
     for (const t of toggles) {
       const next = mask ^ t
       if (!dist.has(next)) { dist.set(next, flips + 1); queue.push(next) }
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return -1'), pythonLine: P(answer === -1 ? 'return -1' : 'return dist[mask]'), mask: answer === -1 ? start : 0, flips: answer, message: answer === -1 ? 'No sequence of flips clears the matrix.' : `The all zero matrix needs ${answer} flip(s).` })
+  frames.push({ phase: 'done', activeLine: L('return -1'), pythonLine: P(answer === -1 ? 'return -1' : 'return dist[mask]'), mask: answer === -1 ? start : 0, flips: answer, message: answer === -1 ? 'No sequence of flips clears the matrix.' : `The all zero matrix needs ${answer} flip(s).`,
+    why: answer === -1 ? 'The queue ran out before any state reached zero, so no combination of flips clears the matrix.' : 'The first time the zero mask leaves the queue, breadth-first order guarantees it used the fewest flips.',
+    compare: answer === -1 ? null : { left: { label: 'Mask', value: 0 }, right: { label: 'Zero mask', value: 0 }, op: '=', verdict: 'The matrix is clear, so the search stops.' } })
   return { input: mat, result: answer, frames }
 }
 

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -22,7 +22,7 @@ const definition = {
 }
 
 export default function GroupThePeople() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { person, size, buckets, groups, emitted } = step.snapshot
     return <>
       <div role="img" aria-label="People with required group sizes" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

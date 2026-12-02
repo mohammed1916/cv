@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RangeTableView from './RangeTableView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -14,7 +14,7 @@ const definition = {
   ],
   examples: [
     { label: 'Whole palindrome', input: '[1,2,3,2,1]' },
-    { label: 'Pair it up', input: '[1,3,4,1,5]' },
+    { label: 'Pair it up', input: '[2,6,9,2,4]' },
     { label: 'Single value', input: '[7]' },
     { label: 'One value, no pairs', input: '[5]' },
     { label: 'Equal values', input: '[3,3,3]' },
@@ -25,7 +25,7 @@ const definition = {
 
 export default function Problem1246PalindromeRemoval() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <RangeTableView run={run} step={step} />}
       renderReasoning={() => (

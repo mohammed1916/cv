@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 
@@ -33,7 +33,7 @@ const definition = {
 
 export default function RemoveSubfoldersWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ step }) => <IndexedSequence label="Sorted folder paths" length={step.ordered.length}
         active={step.index}

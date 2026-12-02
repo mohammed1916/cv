@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
 const cell = { border: '1px solid currentColor', padding: '4px 8px', textAlign: 'left' }
@@ -68,7 +68,7 @@ function ReportTree({ employees, reached }) {
 const BOSS_ID = 1
 
 export default function AllPeopleReportToTheGivenManager() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <StageStrip phases={phases} current={step.phase} />
     <ReportTree employees={run.input.employees} reached={step.rows.map(r => r.employee_id)} />
     <RowTable label={`Working rows (${step.phase})`} columns={step.columns} rows={step.rows} />

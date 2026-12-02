@@ -43,9 +43,15 @@ function lookup(lines, fragment, label) {
 }
 const sqlLine = fragment => lookup(SQL_LINES, fragment, 'SQL')
 const pyLine = fragment => lookup(PY_LINES, fragment, 'Python')
-const frame = (phase, sqlFragment, pyFragment, message, rows) => ({
-  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows),
+const frame = (phase, sqlFragment, pyFragment, message, rows, why, compare = null) => ({
+  phase, activeLine: sqlLine(sqlFragment), pythonLine: pyLine(pyFragment), message, rows: snap(rows), why, compare,
 })
+// The label rule checks the cold limit first, then the hot limit; the compare mirrors the rule that fired.
+function labelCompare(average) {
+  if (average <= 15) return { left: { label: 'Average', value: average }, right: { label: 'Cold limit', value: 15 }, op: '<=', verdict: 'At or below 15, so the label is Cold.' }
+  if (average >= 25) return { left: { label: 'Average', value: average }, right: { label: 'Hot limit', value: 25 }, op: '>=', verdict: 'At or above 25, so the label is Hot.' }
+  return { left: { label: 'Average', value: average }, right: { label: 'Hot limit', value: 25 }, op: '<', verdict: 'Above 15 and below 25, so the label is Warm.' }
+}
 
 export const sql = SQL
 export const python = PY
@@ -100,7 +106,7 @@ export function buildTrace(input) {
   for (const w of weather) {
     const inNovember = w.day >= '2019-11-01' && w.day <= '2019-11-30'
     if (inNovember) kept.push(w)
-    frames.push(frame('filter', 'WHERE day BETWEEN', 'nov = weather[', inNovember ? `${w.day} is in November: keep ${w.weather_state}.` : `${w.day} is outside November: skip it.`, kept))
+    frames.push(frame('filter', 'WHERE day BETWEEN', 'nov = weather[', inNovember ? `${w.day} is in November: keep ${w.weather_state}.` : `${w.day} is outside November: skip it.`, kept, 'A reading counts only when its day falls between November 1 and November 30, so the filter checks the date before anything is averaged.'))
   }
   const sums = new Map()
   for (const w of kept) {
@@ -112,12 +118,12 @@ export function buildTrace(input) {
   const averages = [...sums.entries()]
     .map(([id, s]) => ({ country_id: id, country_name: names.get(id), avg_state: Math.round((s.sum / s.count) * 100) / 100 }))
     .sort((a, b) => (a.country_name < b.country_name ? -1 : a.country_name > b.country_name ? 1 : 0))
-  frames.push(frame('average', 'AVG(weather_state)', 'averages = nov', 'Average the kept readings for each country that has any.', averages))
+  frames.push(frame('average', 'AVG(weather_state)', 'averages = nov', 'Average the kept readings for each country that has any.', averages, 'Each country gets one average over only its kept readings, so a country with no November readings has no average and is left out.'))
   const result = []
   for (const a of averages) {
     result.push({ country_name: a.country_name, weather_type: label(a.avg_state) })
-    frames.push(frame('classify', 'CASE WHEN', 'averages["weather_type"]', `${a.country_name} averages ${a.avg_state}: ${label(a.avg_state)}.`, result))
+    frames.push(frame('classify', 'CASE WHEN', 'averages["weather_type"]', `${a.country_name} averages ${a.avg_state}: ${label(a.avg_state)}.`, result, 'The label depends on where the average sits against the two limits, so the average is compared with the limit that decides it.', labelCompare(a.avg_state)))
   }
-  frames.push(frame('done', 'ORDER BY c.country_name', 'return out', 'Countries listed by name.', result))
+  frames.push(frame('done', 'ORDER BY c.country_name', 'return out', 'Countries listed by name.', result, 'Every country with a November reading now has its label, so the rows are returned in name order as the query asks.'))
   return { input, result, frames }
 }

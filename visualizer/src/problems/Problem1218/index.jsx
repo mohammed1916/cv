@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 
 const definition = {
@@ -13,7 +13,7 @@ const definition = {
 const box = { display: 'inline-block', minWidth: 46, padding: '4px 8px', marginRight: 6, marginBottom: 6, border: '1px solid var(--border)', borderRadius: 6, fontFamily: 'monospace', textAlign: 'center' }
 
 export default function LongestArithmeticSubsequence() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { best, x, predecessor, index, recorded } = step.snapshot
     return <>
       <div aria-label="Input array" style={{ marginBottom: 12 }}>

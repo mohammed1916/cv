@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import { meta } from './meta'
 
@@ -52,7 +52,7 @@ function StageTable({ run, step, phases }) {
 }
 
 export default function AlgorithmPage() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <StageTable run={run} step={step} phases={definition.phases} />}
     renderReasoning={() => reasoning.map(text => <p key={text}>{text}</p>)} />
 }

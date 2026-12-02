@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function ClosedIslands() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { grid, reach, focus } = step.snapshot
     return <>
       <div aria-label="Grid" style={{ display: 'inline-grid', gridTemplateColumns: `repeat(${grid[0].length}, 34px)`, gap: 3, fontFamily: 'monospace' }}>

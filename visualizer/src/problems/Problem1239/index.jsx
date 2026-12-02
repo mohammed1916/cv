@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 
@@ -30,7 +30,7 @@ function ChoiceView({ step }) {
 }
 
 export default function UniqueConcatenationVisual() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ step }) => <ChoiceView step={step} />}
     renderReasoning={() => <p>Each word is either skipped or taken. Taking is allowed only when the word has no repeated letter and none of its letters are already used, so the search tracks the letters chosen so far.</p>} />
 }

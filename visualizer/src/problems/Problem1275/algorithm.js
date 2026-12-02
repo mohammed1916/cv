@@ -38,22 +38,30 @@ function winnerAt(board, r, c) {
 export function buildTrace({ moves }) {
   const board = Array.from({ length: 3 }, () => Array(3).fill(''))
   const copy = () => board.map(row => [...row])
-  const frames = [{ phase: 'start', activeLine: L('const board = [[null'), pythonLine: P('board = '), snapshot: { board: copy(), move: null, lines: [], winner: null }, message: 'The board is empty. Player A makes the first move.' }]
+  // Marks of the mover on each line through the new cell (row, column, and any diagonal the cell lies on).
+  const lineCounts = (r, c, player) => {
+    const counts = [board[r].filter(v => v === player).length, board.filter(line => line[c] === player).length]
+    if (r === c) counts.push([0, 1, 2].filter(k => board[k][k] === player).length)
+    if (r + c === 2) counts.push([0, 1, 2].filter(k => board[k][2 - k] === player).length)
+    return counts
+  }
+  const frames = [{ phase: 'start', activeLine: L('const board = [[null'), pythonLine: P('board = '), snapshot: { board: copy(), move: null, lines: [], winner: null }, message: 'The board is empty. Player A makes the first move.', why: 'Every result depends on the marks placed so far, so the game starts from an empty board with A to move.', compare: null }]
   let result = null
   for (let i = 0; i < moves.length; i++) {
     const [r, c] = moves[i]
     const player = i % 2 === 0 ? 'A' : 'B'
     board[r][c] = player
-    frames.push({ phase: 'place', activeLine: L('board[row][col] = player'), pythonLine: P('board[row][col] ='), snapshot: { board: copy(), move: [r, c], lines: [], winner: null }, message: `Move ${i + 1}: ${player} takes row ${r}, column ${c}.` })
+    frames.push({ phase: 'place', activeLine: L('board[row][col] = player'), pythonLine: P('board[row][col] ='), snapshot: { board: copy(), move: [r, c], lines: [], winner: null }, message: `Move ${i + 1}: ${player} takes row ${r}, column ${c}.`, why: 'The move marks one cell for the current player. Its lines are the only ones whose status can change.', compare: null })
     const lines = [`row ${r}`, `column ${c}`]
     if (r === c) lines.push('main diagonal')
     if (r + c === 2) lines.push('anti-diagonal')
     const winner = winnerAt(board, r, c)
-    frames.push({ phase: 'check', activeLine: L('if (won) return player'), pythonLine: P('if wins('), snapshot: { board: copy(), move: [r, c], lines, winner }, message: winner ? `${lines.join(', ')} is complete for ${winner}.` : `${lines.join(', ')} is not complete, so play continues.` })
+    const most = Math.max(...lineCounts(r, c, player))
+    frames.push({ phase: 'check', activeLine: L('if (won) return player'), pythonLine: P('if wins('), snapshot: { board: copy(), move: [r, c], lines, winner }, message: winner ? `${lines.join(', ')} is complete for ${winner}.` : `${lines.join(', ')} is not complete, so play continues.`, why: 'A win needs a full line, and only lines through the newest mark can have just become complete. Counting the mover marks on them shows whether one is full.', compare: { left: { label: 'Most marks on a checked line', value: most }, right: { label: 'Marks needed to win', value: 3 }, op: winner ? '=' : '<', verdict: winner ? `${winner} holds a full line and wins.` : 'No checked line is full, so play continues.' } })
     if (winner) { result = winner; break }
   }
   if (!result) result = moves.length === 9 ? 'Draw' : 'Pending'
-  frames.push({ phase: 'done', activeLine: L('return moves.length'), pythonLine: P("return 'Draw'"), snapshot: { board: copy(), move: null, lines: [], winner: result }, message: result === 'Draw' ? 'All nine cells are filled and no line is complete, so the game is a draw.' : result === 'Pending' ? 'Cells remain and no line is complete, so the game is still pending.' : `${result} completed a line and wins.` })
+  frames.push({ phase: 'done', activeLine: L('return moves.length'), pythonLine: P("return 'Draw'"), snapshot: { board: copy(), move: null, lines: [], winner: result }, why: result === 'Draw' || result === 'Pending' ? 'No player has completed a line, so the result depends only on whether every cell is filled.' : 'The loop stopped at the winning move, so that player is the result.', compare: result === 'Draw' || result === 'Pending' ? { left: { label: 'Moves played', value: moves.length }, right: { label: 'Cells on the board', value: 9 }, op: moves.length === 9 ? '=' : '<', verdict: moves.length === 9 ? 'The board is full, so the game is a draw.' : 'Empty cells remain, so the game is pending.' } : null, message: result === 'Draw' ? 'All nine cells are filled and no line is complete, so the game is a draw.' : result === 'Pending' ? 'Cells remain and no line is complete, so the game is still pending.' : `${result} completed a line and wins.` })
   return { input: { moves }, result, frames }
 }
 

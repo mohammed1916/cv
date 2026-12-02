@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -17,7 +17,7 @@ const definition = {
   ],
   examples: [
     { label: 'Four jobs, one long', input: '{"startTime":[1,2,6,8],"endTime":[3,7,10,12],"profit":[20,40,15,60]}' },
-    { label: 'Chain', input: '{"startTime":[1,1,1],"endTime":[2,3,4],"profit":[5,6,4]}' },
+    { label: 'Chain', input: '{"startTime":[2,5,5],"endTime":[4,6,9],"profit":[7,3,9]}' },
     { label: 'Single job', input: '{\"startTime\":[0],\"endTime\":[5],\"profit\":[10]}' },
     { label: 'Identical jobs with equal profit', input: '{\"startTime\":[1,1],\"endTime\":[4,4],\"profit\":[5,5]}' },
     { label: 'Back-to-back jobs both fit', input: '{\"startTime\":[0,3],\"endTime\":[3,6],\"profit\":[4,4]}' },
@@ -26,7 +26,7 @@ const definition = {
 }
 
 export default function JobScheduling() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <table aria-label="Jobs sorted by end time">
       <thead><tr><th>Job</th><th>Start</th><th>End</th><th>Profit</th><th>best[k]</th><th>role</th></tr></thead>
       <tbody>{run.jobs.map((job, i) => {

@@ -21,11 +21,13 @@ export function buildTrace(nums) {
   const snap = (extra = {}) => ({ nums, best: show(best), ...extra })
   const frames = [{
     phase: 'start', activeLine: L('let best = [0, -Infinity'), pythonLine: P('best = [0, NEG, NEG]'), snapshot: snap({ index: -1 }),
+    why: 'Before any number is read, the only reachable selection is the empty one, with sum 0 and remainder 0.', compare: null,
     message: `Remainder 0 starts at sum 0. Remainders 1 and 2 are empty for now. We read ${nums.length} numbers.`,
   }]
 
   nums.forEach((x, index) => {
     const next = best.slice()
+    const before0 = best[0]
     for (let r = 0; r < 3; r++) {
       if (best[r] === NONE) continue
       const nr = (r + x) % 3
@@ -35,12 +37,16 @@ export function buildTrace(nums) {
     frames.push({
       phase: 'take', activeLine: L('best = next'), pythonLine: P('best = nxt'),
       snapshot: snap({ index, x, next: show(best) }),
+      why: `Number ${x} can be added to any selection, which moves that sum to remainder (r + ${x}) mod 3. Remainder 0 is the one the answer needs, so it is compared before and after.`,
+      compare: { left: { label: 'Remainder 0 before', value: before0 }, right: { label: 'Remainder 0 after', value: best[0] },
+        op: best[0] > before0 ? '<' : '=', verdict: best[0] > before0 ? 'Taking this number raises the remainder 0 sum, so the larger sum is kept.' : 'Remainder 0 is unchanged, so the earlier sum stays.' },
       message: `Number ${x} (remainder ${x % 3}). Best sums by remainder are now ${show(best).map(v => (v === null ? 'none' : v)).join(', ')} for remainders 0, 1 and 2.`,
     })
   })
 
   frames.push({
     phase: 'done', activeLine: L('return best[0]'), pythonLine: P('return best[0]'), snapshot: snap({ index: nums.length, answer: best[0] }),
+    why: 'Every number has been considered, and a sum is divisible by three exactly when its remainder is 0, so best[0] is the answer.', compare: null,
     message: `Return ${best[0]}, the best sum whose remainder mod 3 is 0.`,
   })
   return { input: nums, result: best[0], frames }

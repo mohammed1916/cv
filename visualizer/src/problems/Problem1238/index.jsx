@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -18,8 +18,8 @@ const definition = {
     { name: "Gray code", intuition: "Use the binary-reflected Gray code, rotated to start at the given value.", time: "O(2^n)", space: "O(2^n)" },
   ],
   examples: [
-    { label: 'Two bits', input: '{"n":2,"start":3}' },
-    { label: 'Three bits', input: '{"n":3,"start":2}' },
+    { label: 'Two bits', input: '{"n":2,"start":1}' },
+    { label: 'Three bits', input: '{"n":3,"start":6}' },
     { label: 'Single bit', input: '{\"n\":1,\"start\":0}' },
     { label: 'Start in the middle', input: '{\"n\":3,\"start\":5}' },
     { label: 'Long run: six bits', input: '{\"n\":6,\"start\":42}' },
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function CircularPermutationBinary() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Circular order" length={run.result.length} valueAt={index => step.answer[index] ?? '-'}
       active={step.index} roleAt={index => (step.answer[index] !== undefined ? 'set' : '')} />
     <output aria-label="Current step">{step.gray !== null

@@ -117,6 +117,8 @@ export function buildTrace(grid) {
     frames.push({
       phase: 'extend', activeLine: L('used.add('), pythonLine: P('seen.add'),
       message: `Enter (${r},${c}) with ${grid[r][c]} gold and mark it as used on this path.`,
+      why: `The path has to be marked at (${r},${c}) so that no later step on this same path can return to it.`,
+      compare: null,
       snapshot: snap({ cell: [r, c] }),
     })
     let best = 0
@@ -137,6 +139,9 @@ export function buildTrace(grid) {
       frames.push({
         phase: 'extend', activeLine: L('best = Math.max(best, explore'), pythonLine: P('if 0 <= nr'),
         message: `Neighbour (${nr},${nc}) has gold and is unused, so the path may continue there.`,
+        why: `Only a neighbour with gold above zero and no mark on this path can add to the total, so it is the only one explored from here.`,
+        compare: { left: { label: 'Gold in neighbour', value: grid[nr][nc] }, right: { label: 'Gold needed', value: 0 }, op: '>',
+          verdict: 'Positive gold and unused, so the path continues.' },
         snapshot: snap({ cell: [r, c], next: [nr, nc] }),
       })
       best = Math.max(best, explore(nr, nc, nodeId, name, before + grid[r][c]))
@@ -147,6 +152,9 @@ export function buildTrace(grid) {
     frames.push({
       phase: 'backtrack', activeLine: L('used.delete('), pythonLine: P('seen.remove'),
       message: `The best path from (${r},${c}) collects ${pathTotal}. Unmark it so other paths can pass through.`,
+      why: `Returning from (${r},${c}) releases the cell, because another path may need to pass through it later.`,
+      compare: { left: { label: 'Path total from here', value: pathTotal }, right: { label: 'Best so far', value: answer }, op: '>',
+        verdict: pathTotal > answer ? 'This path beats the best total found so far.' : 'This path does not beat the best total found so far.' },
       snapshot: snap({ cell: [r, c], value: pathTotal }),
     })
     return pathTotal
@@ -159,6 +167,8 @@ export function buildTrace(grid) {
       frames.push({
         phase: 'start', activeLine: L('if (grid[r][c] > 0)'), pythonLine: P('for r in range(rows)'),
         message: `Start a path at (${r},${c}), which holds ${grid[r][c]} gold.`,
+        why: `Any cell with gold may begin the best path, so (${r},${c}) is tried as the first cell with nothing collected yet.`,
+        compare: null,
         snapshot: snap({ cell: [r, c] }),
       })
       answer = Math.max(answer, explore(r, c, null, 'start', 0))
@@ -168,6 +178,8 @@ export function buildTrace(grid) {
   frames.push({
     phase: 'done', activeLine: L('return answer'), pythonLine: P('return answer'),
     message: answer ? `The largest total over all starting cells is ${answer}.` : 'The grid has no gold, so the answer is 0.',
+    why: 'Every starting cell has been explored, so the largest total seen across all of them is the answer.',
+    compare: null,
     snapshot: snap({ cell: null }),
   })
   return { input: grid, result: answer, frames }

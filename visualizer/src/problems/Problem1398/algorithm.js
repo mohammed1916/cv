@@ -35,8 +35,9 @@ def a_and_b_not_c(customers, orders):
 
 const S = text => lineIn(sql, text)
 const P = text => lineIn(python, text)
-const frame = (phase, sqlText, pyText, message, caption, rows) => ({
+const frame = (phase, sqlText, pyText, message, caption, rows, teach = {}) => ({
   phase, activeLine: S(sqlText), pythonLine: P(pyText), message, caption, rows: rows.map(row => ({ ...row })),
+  why: teach.why ?? null, compare: teach.compare ?? null,
 })
 
 export function parseInput(text) {
@@ -66,7 +67,8 @@ export function buildTrace(input) {
   const names = new Map(Customers.map(row => [row.customer_id, row.customer_name]))
   const frames = []
   frames.push(frame('load', 'FROM Customers c', 'def a_and_b_not_c',
-    `Start with ${Orders.length} orders. A product repeated by one customer does not change the answer.`, 'Orders', Orders))
+    `Start with ${Orders.length} orders. A product repeated by one customer does not change the answer.`, 'Orders', Orders,
+    { why: 'The query can only judge a customer from the products on their order rows, so every order row is the starting material.' }))
 
   const flags = new Map()
   const flagRows = () => [...flags.values()].map(entry => ({ customer_id: entry.customer_id, A: entry.A, B: entry.B, C: entry.C }))
@@ -75,19 +77,24 @@ export function buildTrace(input) {
     if (order.product_name === 'A' || order.product_name === 'B' || order.product_name === 'C') entry[order.product_name] = 'yes'
     flags.set(order.customer_id, entry)
     frames.push(frame('scan', 'JOIN Orders', 'bought = ',
-      `Order ${order.order_id} by customer ${order.customer_id} records ${order.product_name}.`, 'Products bought so far', flagRows()))
+      `Order ${order.order_id} by customer ${order.customer_id} records ${order.product_name}.`, 'Products bought so far', flagRows(),
+      { why: 'Each order row sets one yes flag for its customer. A repeat of the same product changes nothing, so the flag only needs to be set once.' }))
   }
 
   const qualifies = [...flags.values()].map(entry => ({ ...entry, qualifies: entry.A === 'yes' && entry.B === 'yes' && entry.C === 'no' ? 'yes' : 'no' }))
   frames.push(frame('filter', 'HAVING', 'ok = ',
-    'Each customer is checked against the three HAVING conditions.', 'Qualification check', qualifies))
+    'Each customer is checked against the three HAVING conditions.', 'Qualification check', qualifies,
+    { why: 'HAVING keeps a customer only when both A and B are bought and C is never bought. Any missing flag removes the customer.' }))
 
   const kept = qualifies.filter(row => row.qualifies === 'yes')
   const named = kept.map(row => ({ customer_id: row.customer_id, customer_name: names.get(row.customer_id) }))
-  frames.push(frame('join', 'FROM Customers c', 'keep = ', 'Look up the names of the qualifying customers.', 'Qualifying customers', named))
+  frames.push(frame('join', 'FROM Customers c', 'keep = ', 'Look up the names of the qualifying customers.', 'Qualifying customers', named,
+    { why: 'The filter works on ids, so the names are only attached after a customer has passed the check.' }))
 
   const sorted = [...named].sort((a, b) => a.customer_id - b.customer_id)
-  frames.push(frame('order', 'ORDER BY c.customer_id', 'sort_values', 'Sort by customer id.', 'Sorted rows', sorted))
-  frames.push(frame('done', 'SELECT c.customer_id', 'return keep', 'The output has customer_id and customer_name.', 'Result', sorted))
+  frames.push(frame('order', 'ORDER BY c.customer_id', 'sort_values', 'Sort by customer id.', 'Sorted rows', sorted,
+    { why: 'ORDER BY fixes the output order, so the rows are sorted by customer id after the filter has finished.' }))
+  frames.push(frame('done', 'SELECT c.customer_id', 'return keep', 'The output has customer_id and customer_name.', 'Result', sorted,
+    { why: 'Every clause has been applied, so the sorted rows with their two columns are the result.' }))
   return { input, result: sorted, frames }
 }

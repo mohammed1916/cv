@@ -26,12 +26,16 @@ export function buildTrace({ n }) {
   frames.push({
     phase: 'start', activeLine: L('let counts = {'), pythonLine: P('counts = {v: 1'),
     message: 'Length 1: each vowel alone is one string, so every ending count is 1.',
+    why: 'A string of length one is just its vowel, so each ending starts with exactly one string.',
+    compare: null,
     snapshot: { length: 1, counts: [...counts], history: history.map(r => [...r]) },
   })
   for (let length = 2; length <= n; length++) {
     frames.push({
       phase: 'inspect', activeLine: L('for (let step'), pythonLine: P('for _ in range'),
       message: `Read the row for length ${length - 1}: a=${counts[0]}, e=${counts[1]}, i=${counts[2]}, o=${counts[3]}, u=${counts[4]}.`,
+      why: `Every string of length ${length} is a string of length ${length - 1} plus one more vowel, so the next row is built from this row.`,
+      compare: null,
       snapshot: { length: length - 1, counts: [...counts], history: history.map(r => [...r]) },
     })
     const next = VOWELS.split('').map(v => [...PREDECESSORS[v]].reduce((sum, p) => sum + counts[VOWELS.indexOf(p)], 0) % MOD)
@@ -40,6 +44,8 @@ export function buildTrace({ n }) {
     frames.push({
       phase: 'update', activeLine: L('next[v] ='), pythonLine: P('counts = {v: sum'),
       message: `Length ${length}: each ending vowel sums only the allowed predecessors from the previous row. New row: [${counts.join(', ')}].`,
+      why: 'Only the vowels listed as allowed predecessors can come before an ending vowel, so only their counts are added to it.',
+      compare: null,
       snapshot: { length, counts: [...counts], history: history.map(r => [...r]) },
     })
   }
@@ -47,6 +53,8 @@ export function buildTrace({ n }) {
   frames.push({
     phase: 'done', activeLine: L('return Object.values'), pythonLine: P('return sum'),
     message: `Add the five counts for length ${n}: ${result}.`,
+    why: `The answer counts every valid string of length ${n}, and those strings are grouped by their final vowel, so the five counts are added together.`,
+    compare: null,
     snapshot: { length: n, counts: [...counts], total: result, history: history.map(r => [...r]) },
   })
   return { input: { n }, result, frames }

@@ -59,19 +59,26 @@ export function buildTrace(num) {
     x: null, bits: [], bit: null, ordered: null, result: null, ...extra,
   })
   let x = num + 1
-  emit('setup', 'x ← num + 1', 'x = num + 1', `${num} + 1 = ${x}.`, { x })
+  emit('setup', 'x ← num + 1', 'x = num + 1', `${num} + 1 = ${x}.`, { x,
+    why: 'The code is read from num + 1, so the binary digits that get encoded come from that shifted value.', compare: null })
   const bits = []
   while (x > 0) {
+    const xBefore = x
     const bit = x % 2
     bits.push(String(bit))
     x = Math.floor(x / 2)
-    emit('divide', 'append x mod 2 to bits', 'bits.append(str(x % 2))', `Lowest bit ${bit}; ${x} is left.`, { x, bits: bits.slice(), bit })
+    emit('divide', 'append x mod 2 to bits', 'bits.append(str(x % 2))', `Lowest bit ${bit}; ${x} is left.`, { x, bits: bits.slice(), bit,
+      why: 'Bits come off the bottom one at a time, so the loop keeps going while a positive value remains.',
+      compare: { left: { label: 'x before this bit', value: xBefore }, right: { label: 'Zero', value: 0 }, op: '>', verdict: 'x is still positive, so another bit is read.' } })
   }
   bits.reverse()
-  emit('reverse', 'reverse bits so the most significant bit comes first', 'bits.reverse()', `Reading the bits from the top gives ${bits.join('')}.`, { bits: bits.slice(), ordered: bits.join('') })
+  emit('reverse', 'reverse bits so the most significant bit comes first', 'bits.reverse()', `Reading the bits from the top gives ${bits.join('')}.`, { bits: bits.slice(), ordered: bits.join(''),
+    why: 'The bits were collected lowest first, so reversing them gives the usual written binary form with the leading one at the front.', compare: null })
   const result = bits.slice(1).join('')
-  emit('drop', 'RETURN bits without its first digit, as text', 'return "".join(bits[1:])', `Drop the leading one: the code is "${result}".`, { bits: bits.slice(), ordered: bits.join(''), result })
-  emit('done', 'RETURN bits without its first digit, as text', 'return "".join(bits[1:])', `encode(${num}) = "${result}".`, { bits: bits.slice(), ordered: bits.join(''), result })
+  emit('drop', 'RETURN bits without its first digit, as text', 'return "".join(bits[1:])', `Drop the leading one: the code is "${result}".`, { bits: bits.slice(), ordered: bits.join(''), result,
+    why: 'The leading digit of num + 1 is always one, and the code leaves it out, so only the digits after it are kept.', compare: null })
+  emit('done', 'RETURN bits without its first digit, as text', 'return "".join(bits[1:])', `encode(${num}) = "${result}".`, { bits: bits.slice(), ordered: bits.join(''), result,
+    why: 'The remaining digits are the code for num, so they are returned as text.', compare: null })
   return { input: num, result, frames }
 }
 

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import GraphTraversalView from "../../components/shared/GraphTraversalView";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 
@@ -27,18 +27,17 @@ const definition = {
   ],
   examples: [
     {
-      label: "Keys unlock later boxes",
+      label: "Key found inside a box",
       input: JSON.stringify({
-        status: [1, 0, 1, 0], candies: [7, 5, 4, 100], keys: [[], [], [1], []],
-        containedBoxes: [[1, 2], [3], [], []], initialBoxes: [0],
+        status: [1, 0, 1, 0], candies: [3, 8, 6, 2], keys: [[1], [], [], []],
+        containedBoxes: [[1, 3], [], [], []], initialBoxes: [0],
       }),
     },
     {
-      label: "Chain of keys",
+      label: "Chain of keys and boxes",
       input: JSON.stringify({
-        status: [1, 0, 0, 0, 0, 0], candies: [1, 1, 1, 1, 1, 1],
-        keys: [[1, 2, 3, 4, 5], [], [], [], [], []],
-        containedBoxes: [[1, 2, 3, 4, 5], [], [], [], [], []], initialBoxes: [0],
+        status: [1, 0, 0, 0], candies: [2, 4, 6, 9], keys: [[1], [2], [3], []],
+        containedBoxes: [[1], [2], [3], []], initialBoxes: [0],
       }),
     },
     { label: 'Single locked box', input: '{"status":[0],"candies":[5],"keys":[[]],"containedBoxes":[[]],"initialBoxes":[]}' },
@@ -49,7 +48,7 @@ const definition = {
 
 export default function MaxCandiesWorkspace() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => {
         const { containedBoxes } = run.input;

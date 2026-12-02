@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -18,12 +18,12 @@ const definition = {
     { label: 'Single point', input: '[[5,5]]' },
     { label: 'Shared start', input: '[[1,2],[1,3],[1,4]]' },
     { label: 'Largest range', input: '[[0,100],[0,50],[50,100]]' },
-    { label: 'Long run: 30 intervals', input: '[[6,9],[9,29],[18,76],[21,53],[23,53],[29,31],[31,76],[32,72],[33,42],[34,82],[36,97],[39,71],[43,97],[48,74],[48,85],[48,96],[58,62],[59,66],[61,67],[71,79],[76,82],[76,85],[82,86],[87,92],[89,91],[89,98],[92,93],[92,98],[92,100],[95,100]]' },
+    { label: 'Long run: 12 intervals', input: '[[1,3],[1,6],[2,4],[5,9],[7,10],[8,8],[12,20],[14,18],[15,16],[21,30],[25,40],[31,35]]' },
   ],
 }
 
 export default function CoveredIntervals() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { order, current, maxEnd, kept, covered } = step.snapshot
     const width = 100 / 101
     return <>

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -18,7 +18,7 @@ const definition = {
   ],
   examples: [
     { label: 'Mixed column sums', input: '{"upper":4,"lower":3,"colsum":[1,2,1,2,0,1]}' },
-    { label: 'Example 2', input: '{"upper":2,"lower":3,"colsum":[2,1,1,1]}' },
+    { label: 'Double column and singles', input: '{"upper":3,"lower":2,"colsum":[1,2,0,1,1]}' },
     { label: 'Single empty column', input: '{"upper":0,"lower":0,"colsum":[0]}' },
     { label: 'No solution', input: '{"upper":1,"lower":0,"colsum":[2]}' },
     { label: 'Ones split evenly', input: '{"upper":2,"lower":2,"colsum":[1,1,1,1]}' },
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function ReconstructTwoRowMatrix() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Column sums" length={run.input.colsum.length} valueAt={index => run.input.colsum[index]} active={step.index} roleAt={index => step.placed[index]} />
     <output aria-label="Remaining ones">{`Ones still needed: top ${step.up}, bottom ${step.low}`}</output>
   </>} renderReasoning={() => <>

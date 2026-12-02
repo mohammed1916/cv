@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function NumberOfShipsInARectangle() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { size, ships } = run.input
     const rect = step.rect ?? null
     const inRect = (r, c) => rect !== null && r >= rect[0] && r <= rect[2] && c >= rect[1] && c <= rect[3]

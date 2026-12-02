@@ -32,34 +32,39 @@ export function buildTrace({ nums, k }) {
   const rows = () => [...count.keys()].sort((a, b) => a - b).map(v => ({ value: v, count: count.get(v) }))
   const scene = (extra = {}) => ({ sorted, remaining: rows(), groupStart: null, groupEnd: null, current: null, ...extra })
   frames.push({ phase: 'start', activeLine: L('if (nums.length % k'), pythonLine: P('if len(nums) % k'), snapshot: scene(),
+    why: 'Groups of k must use every value exactly once, so the total count has to divide evenly into groups before any grouping is attempted.', compare: { left: { label: 'Length mod k', value: nums.length % k }, right: { label: 'Zero', value: 0 }, op: '=', verdict: nums.length % k === 0 ? 'Remainder zero, so grouping can be tried.' : 'Remainder left over, so the answer is false.' },
     message: `${nums.length} values must split into groups of ${k}. ${nums.length % k === 0 ? 'The length divides evenly, so keep going.' : 'The length does not divide evenly, so the answer is false.'}` })
   if (nums.length % k !== 0) {
-    frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), snapshot: scene(), message: 'Return false.', result: false })
+    frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), snapshot: scene(), why: 'The leftover values cannot form whole groups of k, so no grouping exists and the answer is false.', compare: null, message: 'Return false.', result: false })
     return { input: { nums, k }, result: false, frames }
   }
   for (const x of nums) count.set(x, (count.get(x) || 0) + 1)
   frames.push({ phase: 'count', activeLine: L('for (const x of nums)'), pythonLine: P('count = Counter'), snapshot: scene(),
+    why: 'Counting copies first tells the greedy step how many copies of each value still need a run.', compare: null,
     message: `Counted ${count.size} distinct values. Groups will be taken starting from the smallest value.` })
   const keys = [...count.keys()].sort((a, b) => a - b)
   for (const start of keys) {
     const need = count.get(start)
     if (need === 0) continue
     frames.push({ phase: 'group', activeLine: L('for (const start of keys)'), pythonLine: P('for start in sorted'), snapshot: scene({ groupStart: start, groupEnd: start + k - 1, current: start }),
+      why: 'The smallest value still left cannot continue an earlier run, so it must start a new run of k consecutive values that takes its copies.', compare: { left: { label: 'Copies of start left', value: need }, right: { label: 'Zero', value: 0 }, op: '>', verdict: 'Copies remain, so a run must start here.' },
       message: `${start} is the smallest value left, with ${need} cop${need === 1 ? 'y' : 'ies'}. Each needs a run ${start} to ${start + k - 1}.` })
     for (let v = start; v < start + k; v++) {
       const left = count.get(v) || 0
       if (left < need) {
         frames.push({ phase: 'fail', activeLine: L('if (left < need)'), pythonLine: P('if count[v] < need'), snapshot: scene({ groupStart: start, groupEnd: start + k - 1, current: v }),
+          why: 'Each value in the run must supply as many copies as the run needs. A value with fewer copies than that breaks the run, so no grouping can exist.', compare: { left: { label: 'Copies of v left', value: left }, right: { label: 'Copies needed', value: need }, op: '<', verdict: 'Too few copies, so the array cannot be divided.' },
           message: `${v} has ${left} cop${left === 1 ? 'y' : 'ies'} left but the run needs ${need}. The array cannot be divided, so return false.`, verdict: false })
-        frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), snapshot: scene(), message: 'Return false.', result: false })
+        frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), snapshot: scene(), why: 'A run could not be completed, so this array cannot be split into groups of k consecutive values.', compare: null, message: 'Return false.', result: false })
         return { input: { nums, k }, result: false, frames }
       }
       count.set(v, left - need)
       frames.push({ phase: 'take', activeLine: L('count.set(v'), pythonLine: P('count[v] -= need'), snapshot: scene({ groupStart: start, groupEnd: start + k - 1, current: v }),
+        why: 'The value has enough copies for this run, so they are taken now. The count is checked before the subtraction, so the comparison uses the copies left before the take.', compare: { left: { label: 'Copies of v left', value: left }, right: { label: 'Copies needed', value: need }, op: '>=', verdict: 'Enough copies, so the run takes them.' },
         message: `Take ${need} cop${need === 1 ? 'y' : 'ies'} of ${v}; ${left - need} remain.` })
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return true'), pythonLine: P('return True'), snapshot: scene(), message: 'Every value was placed in a run of consecutive numbers. Return true.', result: true })
+  frames.push({ phase: 'done', activeLine: L('return true'), pythonLine: P('return True'), snapshot: scene(), why: 'Every copy has been assigned to a run of k consecutive values, so the array can be divided.', compare: null, message: 'Every value was placed in a run of consecutive numbers. Return true.', result: true })
   return { input: { nums, k }, result: true, frames }
 }
 

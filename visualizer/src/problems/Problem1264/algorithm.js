@@ -69,11 +69,12 @@ export function parseInput(text) {
 export function buildTrace(input) {
   const { friendship, likes } = input
   const frames = []
-  const push = (phase, sqlFragment, pyFragment, message, rows, columns) => frames.push({
+  const push = (phase, sqlFragment, pyFragment, message, rows, columns, why) => frames.push({
     phase, activeLine: at(SQL_LINES, sqlFragment), pythonLine: at(PY_LINES, pyFragment),
-    message, columns, rows: copy(rows),
+    message, columns, rows: copy(rows), why, compare: null,
   })
-  push('load', 'FROM Friendship WHERE user1_id', 'def page_recommendations', `${friendship.length} friendship rows are read in both directions.`, [], FRIEND_COLUMNS)
+  push('load', 'FROM Friendship WHERE user1_id', 'def page_recommendations', `${friendship.length} friendship rows are read in both directions.`, [], FRIEND_COLUMNS,
+    'A friendship is stored once, with user 1 on either side, so reading only one column would miss some friends.')
 
   const friendIds = new Set()
   for (const pair of friendship) {
@@ -81,17 +82,21 @@ export function buildTrace(input) {
     if (pair.user2_id === USER) friendIds.add(pair.user1_id)
   }
   const friends = [...friendIds].sort((a, b) => a - b).map(id => ({ friend_id: id }))
-  push('friends', 'UNION', 'friends = set(pairs)', `User ${USER} has ${friends.length} direct friends.`, friends, FRIEND_COLUMNS)
+  push('friends', 'UNION', 'friends = set(pairs)', `User ${USER} has ${friends.length} direct friends.`, friends, FRIEND_COLUMNS,
+    'Each pair that contains user 1 contributes the other user as a direct friend. Friends of friends are not included.')
 
   const mineIds = new Set(likes.filter(like => like.user_id === USER).map(like => like.page_id))
   const mine = [...mineIds].sort((a, b) => a - b).map(id => ({ page_id: id }))
-  push('mine', 'WHERE l.page_id NOT IN', 'mine = set(', `User ${USER} already likes ${mine.length} pages; these are excluded.`, mine, PAGE_COLUMNS)
+  push('mine', 'WHERE l.page_id NOT IN', 'mine = set(', `User ${USER} already likes ${mine.length} pages; these are excluded.`, mine, PAGE_COLUMNS,
+    'A page user 1 already likes can never be recommended, so these pages are collected before any candidate is kept.')
 
   const candidates = [...new Set(likes.filter(like => friendIds.has(like.user_id) && !mineIds.has(like.page_id)).map(like => like.page_id))]
     .sort((a, b) => a - b)
     .map(id => ({ recommended_page: id }))
-  push('pages', 'JOIN Likes l', 'pages = likes', `${candidates.length} distinct candidate pages come from friends.`, candidates, RESULT_COLUMNS)
+  push('pages', 'JOIN Likes l', 'pages = likes', `${candidates.length} distinct candidate pages come from friends.`, candidates, RESULT_COLUMNS,
+    'A candidate must be liked by a direct friend and must not be in the set of pages user 1 already likes. Duplicates collapse to one row.')
 
-  push('done', 'ORDER BY recommended_page', 'return out', 'Report each recommended page once, in ascending order.', candidates, RESULT_COLUMNS)
+  push('done', 'ORDER BY recommended_page', 'return out', 'Report each recommended page once, in ascending order.', candidates, RESULT_COLUMNS,
+    'The candidate rows are already unique, so sorting them gives the final order the query asks for.')
   return { input, result: copy(candidates), columns: RESULT_COLUMNS, frames }
 }

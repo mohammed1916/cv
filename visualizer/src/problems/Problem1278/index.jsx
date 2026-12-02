@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -19,8 +19,8 @@ const definition = {
     { name: "Cost table and layered DP", intuition: "Compute the change cost of every substring, then build the best split over the number of parts.", time: "O(n^3 + k x n^2)", space: "O(n^2)" },
   ],
   examples: [
-    { label: 'Three parts', input: '{"s":"abc","k":2}' },
-    { label: 'Already split', input: '{"s":"aabbc","k":3}' },
+    { label: 'Three parts', input: '{"s":"abcdb","k":2}' },
+    { label: 'Already split', input: '{"s":"abbaz","k":2}' },
     { label: 'Single letter', input: '{"s":"a","k":1}' },
     { label: 'Repeated letters', input: '{"s":"aaaa","k":2}' },
     { label: 'Largest length', input: '{"s":"abcdefgh","k":8}' },
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function PalindromePartition() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     {step.table && <DPTable title="best[parts][prefix]: changes for the first letters" values={step.table}
       rowLabels={step.table.map((_, p) => p)} columnLabels={step.table[0].map((_, e) => e)}
       activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />}

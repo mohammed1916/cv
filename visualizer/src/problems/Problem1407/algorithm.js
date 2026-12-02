@@ -54,8 +54,8 @@ export function parseInput(text) {
   }
 }
 
-const frame = (phase, activeLine, pythonLine, message, columns, rows) => ({
-  phase, activeLine, pythonLine, message, columns, rows: rows.map(row => ({ ...row })),
+const frame = (phase, activeLine, pythonLine, message, columns, rows, { why, compare }) => ({
+  phase, activeLine, pythonLine, message, columns, rows: rows.map(row => ({ ...row })), why, compare,
 })
 
 const byTotalThenName = (a, b) => (b.travelled_distance - a.travelled_distance) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
@@ -63,7 +63,10 @@ const byTotalThenName = (a, b) => (b.travelled_distance - a.travelled_distance) 
 export function buildTrace({ users, rides }) {
   const frames = []
   frames.push(frame('load', L('from Users u'), P('def top_travellers'),
-    'Load the Users table.', ['id', 'name'], users))
+    'Load the Users table.', ['id', 'name'], users, {
+    why: 'Every later step starts from this table, and each user is a candidate row for the final answer, even one that has no rides.',
+    compare: null,
+  }))
 
   const joined = []
   for (const u of users) {
@@ -72,21 +75,33 @@ export function buildTrace({ users, rides }) {
     for (const r of mine) joined.push({ name: u.name, distance: r.distance })
   }
   frames.push(frame('join', L('left join Rides'), P('users = users.assign'),
-    'Attach each ride to its user. A user with no rides keeps one row with a null distance.', ['name', 'distance'], joined))
+    'Attach each ride to its user. A user with no rides keeps one row with a null distance.', ['name', 'distance'], joined, {
+    why: 'A left join keeps every user, so a user with no rides still needs a row. That row has no distance, so it carries null.',
+    compare: null,
+  }))
 
   const totals = users.map(u => ({
     name: u.name,
     travelled_distance: rides.filter(r => r.user_id === u.id).reduce((sum, r) => sum + r.distance, 0),
   }))
   frames.push(frame('group', L('group by u.id'), P('totals = rides'),
-    'Sum each user\'s distance. Missing rides count as zero through coalesce.', ['name', 'travelled_distance'], totals))
+    'Sum each user\'s distance. Missing rides count as zero through coalesce.', ['name', 'travelled_distance'], totals, {
+    why: 'Summing the ride distances per user gives each total. Coalesce turns a missing total into zero, so users without rides still appear.',
+    compare: null,
+  }))
 
   const ordered = [...totals].sort(byTotalThenName)
   frames.push(frame('order', L('order by travelled_distance'), P('ranked = users.sort_values'),
-    'Sort by total distance from largest to smallest, breaking ties by name.', ['name', 'travelled_distance'], ordered))
+    'Sort by total distance from largest to smallest, breaking ties by name.', ['name', 'travelled_distance'], ordered, {
+    why: 'The ranking asks for the largest total first. The name breaks ties, so equal totals always appear in the same order.',
+    compare: ordered.length < 2 ? null : { left: { label: ordered[0].name, value: ordered[0].travelled_distance }, right: { label: ordered[1].name, value: ordered[1].travelled_distance }, op: '>=', verdict: 'The first total is at least the second, so the first row stays on top.' },
+  }))
 
   frames.push(frame('output', L('select u.name'), P('return ranked'),
-    'Result: name and travelled_distance for every user.', ['name', 'travelled_distance'], ordered))
+    'Result: name and travelled_distance for every user.', ['name', 'travelled_distance'], ordered, {
+    why: 'The sorted rows already hold the final names and totals, so the output selects those two columns.',
+    compare: null,
+  }))
 
   return { input: { users, rides }, result: ordered.map(row => ({ ...row })), frames }
 }

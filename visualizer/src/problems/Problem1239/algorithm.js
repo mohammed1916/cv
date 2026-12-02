@@ -14,7 +14,7 @@ export const examples = [
   { label: 'Repeats', input: '["aa","bb"]' },
   { label: 'Single word', input: '[\"a\"]' },
   { label: 'Duplicate words', input: '[\"abc\",\"abc\"]' },
-  { label: 'Longest allowed word', input: '[\"abcdefghijklmnopqrstuvwxyz\"]' },
+  { label: 'Longest allowed word', input: '["zyxwvutsrqponmlkjihgfedcb"]' },
   { label: 'Long run: ten words', input: '[\"renda\",\"tutz\",\"yex\",\"mdi\",\"uxvc\",\"roaw\",\"jfxsix\",\"qdcuix\",\"jbzs\",\"glmk\"]' },
 ]
 
@@ -75,33 +75,46 @@ export function buildTrace(words) {
     phase, activeLine: CODE_LINE(key), pythonLine: PY_LINE(pyKey), message, words, best, bestChoice: [...bestChoice], ...state,
   })
 
-  push('start', 'best = 0', 'best = 0', `Start with no words chosen. There are ${words.length} words to decide one by one.`, { index: -1, chosen: [], used: '', length: 0, verdict: null })
+  push('start', 'best = 0', 'best = 0', `Start with no words chosen. There are ${words.length} words to decide one by one.`, { index: -1, chosen: [], used: '', length: 0, verdict: null,
+    why: 'Nothing is chosen yet, so the best total is zero and every word still needs a take-or-skip decision.', compare: null })
 
   const explore = (i, used, chosen, length) => {
     if (i === words.length) {
+      const choiceText = chosen.length ? chosen.map(j => words[j]).join(' + ') : '(nothing)'
       if (length > best) {
+        const previousBest = best
         best = length
         bestChoice = [...chosen]
-        push('update', 'best = Math.max', 'best = max(best, length)', `Complete choice ${chosen.length ? chosen.map(j => words[j]).join(' + ') : '(nothing)'} has length ${length}. New best.`, { index: i, chosen: [...chosen], used: [...used].sort().join(''), length, verdict: 'leaf' })
+        push('update', 'best = Math.max', 'best = max(best, length)', `Complete choice ${choiceText} has length ${length}. New best.`, { index: i, chosen: [...chosen], used: [...used].sort().join(''), length, verdict: 'leaf',
+          why: 'A finished choice is a candidate answer. It replaces the best only when its total length is larger.',
+          compare: { left: { label: 'Choice length', value: length }, right: { label: 'Best so far', value: previousBest }, op: '>', verdict: 'It is longer, so it becomes the best.' } })
       } else {
-        push('inspect', 'if (i === words.length)', 'if i == len(words)', `Complete choice ${chosen.length ? chosen.map(j => words[j]).join(' + ') : '(nothing)'} has length ${length}, which does not beat ${best}.`, { index: i, chosen: [...chosen], used: [...used].sort().join(''), length, verdict: 'leaf' })
+        push('inspect', 'if (i === words.length)', 'if i == len(words)', `Complete choice ${choiceText} has length ${length}, which does not beat ${best}.`, { index: i, chosen: [...chosen], used: [...used].sort().join(''), length, verdict: 'leaf',
+          why: 'A finished choice is a candidate answer. It replaces the best only when its total length is larger.',
+          compare: { left: { label: 'Choice length', value: length }, right: { label: 'Best so far', value: best }, op: '<=', verdict: 'It does not beat the best, so the best stays.' } })
       }
       return
     }
     explore(i + 1, used, chosen, length)
-    push('inspect', 'explore(i + 1, used, length)', 'skip this word', `Skip word ${i} (${words[i]}). The letters used stay as they are: ${[...used].sort().join('') || 'none'}.`, { index: i, chosen: [...chosen], used: [...used].sort().join(''), length, verdict: 'skip' })
+    push('inspect', 'explore(i + 1, used, length)', 'skip this word', `Skip word ${i} (${words[i]}). The letters used stay as they are: ${[...used].sort().join('') || 'none'}.`, { index: i, chosen: [...chosen], used: [...used].sort().join(''), length, verdict: 'skip',
+      why: `Skipping word ${i} leaves the letters used unchanged, so the search also explores every choice that leaves this word out.`, compare: null })
 
     const word = words[i]
     const letters = new Set(word)
     const repeats = letters.size < word.length
     const clashes = [...letters].some(c => used.has(c))
-    push('inspect', 'if (letters.size < words[i].length', 'if len(letters)', `Word ${word}: ${repeats ? 'it repeats a letter inside itself' : clashes ? 'it shares a letter with the chosen letters' : 'it is internally unique and disjoint from the chosen letters'}, so taking it is ${repeats || clashes ? 'illegal' : 'legal'}.`, { index: i, chosen: [...chosen], used: [...used].sort().join(''), length, verdict: repeats || clashes ? 'blocked' : 'free' })
+    const conflicts = (word.length - letters.size) + [...letters].filter(c => used.has(c)).length
+    push('inspect', 'if (letters.size < words[i].length', 'if len(letters)', `Word ${word}: ${repeats ? 'it repeats a letter inside itself' : clashes ? 'it shares a letter with the chosen letters' : 'it is internally unique and disjoint from the chosen letters'}, so taking it is ${repeats || clashes ? 'illegal' : 'legal'}.`, { index: i, chosen: [...chosen], used: [...used].sort().join(''), length, verdict: repeats || clashes ? 'blocked' : 'free',
+      why: 'Taking a word needs no repeated letter inside it and no shared letter with the words already chosen. Counting those conflicts shows whether the take is allowed.',
+      compare: { left: { label: 'Conflicting letters', value: conflicts }, right: { label: 'Allowed', value: 0 }, op: '=', verdict: conflicts === 0 ? 'No conflicts, so the word can be taken.' : 'Some letters conflict, so the word cannot be taken.' } })
     if (repeats || clashes) return
     const nextUsed = new Set([...used, ...letters])
     explore(i + 1, nextUsed, [...chosen, i], length + word.length)
   }
 
   explore(0, new Set(), [], 0)
-  push('done', 'return best', 'return best', `The longest concatenation with unique letters has length ${best}.`, { index: words.length, chosen: [...bestChoice], used: bestChoice.map(j => words[j]).join('').split('').sort().join(''), length: best, verdict: 'result' })
+  push('done', 'return best', 'return best', `The longest concatenation with unique letters has length ${best}.`, { index: words.length, chosen: [...bestChoice], used: bestChoice.map(j => words[j]).join('').split('').sort().join(''), length: best, verdict: 'result',
+    why: 'Every word has been decided, so the best choice recorded is the longest legal concatenation.',
+    compare: { left: { label: 'Best length', value: best }, right: { label: 'Letters in best choice', value: bestChoice.reduce((sum, j) => sum + words[j].length, 0) }, op: '=', verdict: 'The recorded length matches the letters in the best choice.' } })
   return { input: words, result: best, frames }
 }

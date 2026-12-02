@@ -5,8 +5,8 @@ import { buildTrace, parseInput, phases } from './algorithm.js'
 const solve = nums => buildTrace(parseInput(JSON.stringify(nums))).result
 
 test('1295 sample arrays count the even-digit values', () => {
-  assert.equal(solve([12, 345, 2, 6, 7896]), 2)
-  assert.equal(solve([555, 901, 482, 1771]), 1)
+  assert.equal(solve([3, 141, 59, 2653, 58]), 3)
+  assert.equal(solve([10, 2000, 31, 8]), 3)
   assert.equal(solve([1, 22, 333, 4444, 55555, 66666]), 2)
 })
 

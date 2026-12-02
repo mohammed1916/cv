@@ -77,22 +77,31 @@ export function buildTrace(input) {
   const dropped = all.length - events.length
   const frames = []
   const runs = []
-  const push = (phase, sqlFragment, pyFragment, message, rows, columns) => frames.push({
+  const push = (phase, sqlFragment, pyFragment, message, rows, columns, why, compare = null) => frames.push({
     phase, activeLine: at(SQL_LINES, sqlFragment), pythonLine: at(PY_LINES, pyFragment),
-    message, columns, rows: copy(rows),
+    message, columns, rows: copy(rows), why, compare,
   })
-  push('load', 'FROM Failed WHERE', 'def contiguous_dates', `Keep ${events.length} rows from 2019${dropped ? `; ${dropped} outside 2019 are dropped` : ''}.`, events, EVENT_COLUMNS)
+  push('load', 'FROM Failed WHERE', 'def contiguous_dates', `Keep ${events.length} rows from 2019${dropped ? `; ${dropped} outside 2019 are dropped` : ''}.`, events, EVENT_COLUMNS,
+    'Only 2019 outcomes belong to this report, so rows from other years are removed before any run is measured.')
   for (const event of events) {
     const current = runs.at(-1)
+    // The gap is measured before the open run is changed, so the comparison reflects the state the decision used.
+    const gap = current ? dayNumber(event.day) - dayNumber(current.end_date) : null
+    const gapCompare = gap === null ? null : { left: { label: 'Days after the open run ends', value: gap }, right: { label: 'Days for a continuing run', value: 1 }, op: '=' }
     if (current && current.period_state === event.state && dayNumber(event.day) === dayNumber(current.end_date) + 1) {
       current.end_date = event.day
-      push('extend', 'ROW_NUMBER()', 'events["rn"] = ', `${event.day} continues the ${event.state} run.`, runs, RUN_COLUMNS)
+      push('extend', 'ROW_NUMBER()', 'events["rn"] = ', `${event.day} continues the ${event.state} run.`, runs, RUN_COLUMNS,
+        `The row has the same state as the open run and falls on the next day, so the run stretches to include it.`,
+        { ...gapCompare, verdict: 'It is the next day and the same state, so the run continues.' })
     } else {
       runs.push({ period_state: event.state, start_date: event.day, end_date: event.day })
-      push('start', 'ROW_NUMBER()', 'events["rn"] = ', `${event.day} starts a ${event.state} run.`, runs, RUN_COLUMNS)
+      push('start', 'ROW_NUMBER()', 'events["rn"] = ', `${event.day} starts a ${event.state} run.`, runs, RUN_COLUMNS,
+        current ? 'Either the state changed or a day is missing, so the open run cannot include this row and a new run begins.' : 'There is no open run yet, so this first row starts the first run.',
+        gapCompare && { ...gapCompare, verdict: 'The state changed or a day is missing, so a new run starts.' })
     }
   }
   runs.sort((a, b) => (a.start_date < b.start_date ? -1 : a.start_date > b.start_date ? 1 : 0))
-  push('done', 'ORDER BY start_date', 'return runs.sort_values', 'Each run is one row: its state, first day and last day.', runs, RUN_COLUMNS)
+  push('done', 'ORDER BY start_date', 'return runs.sort_values', 'Each run is one row: its state, first day and last day.', runs, RUN_COLUMNS,
+    'Every row has joined a run, so sorting the runs by first day gives the report order.')
   return { input, result: copy(runs), columns: RUN_COLUMNS, frames }
 }

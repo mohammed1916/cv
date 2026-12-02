@@ -1,8 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 
 const definition = {
-  phases, parse: parseInput, build: buildTrace, code, sql, python,
+  number: '1285', phases, parse: parseInput, build: buildTrace, code, sql, python,
   inputLabel: 'Log ids as JSON',
   url: 'https://leetcode.com/problems/find-the-start-and-end-number-of-continuous-ranges/',
   complexity: 'Walkthrough: one sort, then one pass that either extends or closes the current run.',
@@ -23,7 +23,7 @@ function RowTable({ rows }) {
 }
 
 export default function FindTheStartAndEndNumberOfContinuousRanges() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <h3>Ids and runs</h3>
     <RowTable rows={step.rows} />
   </>} renderReasoning={() => <>

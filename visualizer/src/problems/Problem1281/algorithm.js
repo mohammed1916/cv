@@ -19,16 +19,16 @@ export function buildTrace({ n }) {
   let product = 1
   let total = 0
   const snap = (index, digit) => ({ n, digits, index, digit, product, total })
-  const frames = [{ phase: 'start', activeLine: L('let product = 1'), pythonLine: P('product, total'), snapshot: snap(null, null), message: `Start with product 1 and sum 0 for the digits of ${n}.` }]
+  const frames = [{ phase: 'start', activeLine: L('let product = 1'), pythonLine: P('product, total'), snapshot: snap(null, null), message: `Start with product 1 and sum 0 for the digits of ${n}.`, why: 'Multiplying by nothing leaves a value unchanged, so the product starts at 1. The sum starts at 0 because no digit has been added yet.', compare: null }]
   digits.forEach((digit, index) => {
-    frames.push({ phase: 'digit', activeLine: L('for (const ch of String(n))'), pythonLine: P('for ch in'), snapshot: snap(index, digit), message: `Read digit ${digit} at position ${index + 1}.` })
+    frames.push({ phase: 'digit', activeLine: L('for (const ch of String(n))'), pythonLine: P('for ch in'), snapshot: snap(index, digit), message: `Read digit ${digit} at position ${index + 1}.`, why: `Digit ${digit} is needed for both the product and the sum, so it is taken from the number once and used for both.`, compare: null })
     product *= digit
-    frames.push({ phase: 'multiply', activeLine: L('product *= digit'), pythonLine: P('product *='), snapshot: snap(index, digit), message: `Product becomes ${product}.` })
+    frames.push({ phase: 'multiply', activeLine: L('product *= digit'), pythonLine: P('product *='), snapshot: snap(index, digit), message: `Product becomes ${product}.`, why: `Multiplying by ${digit} extends the product of every digit read so far, so the product now covers this digit too.`, compare: null })
     total += digit
-    frames.push({ phase: 'add', activeLine: L('total += digit'), pythonLine: P('total +='), snapshot: snap(index, digit), message: `Sum becomes ${total}.` })
+    frames.push({ phase: 'add', activeLine: L('total += digit'), pythonLine: P('total +='), snapshot: snap(index, digit), message: `Sum becomes ${total}.`, why: `Adding ${digit} extends the running sum of digits, which is subtracted from the product at the end.`, compare: null })
   })
   const result = product - total
-  frames.push({ phase: 'done', activeLine: L('return product - total'), pythonLine: P('return product'), snapshot: snap(null, null), message: `${product} - ${total} = ${result}.` })
+  frames.push({ phase: 'done', activeLine: L('return product - total'), pythonLine: P('return product'), snapshot: snap(null, null), message: `${product} - ${total} = ${result}.`, why: 'Every digit has been folded into both accumulators, so the required difference is product minus sum.', compare: { left: { label: 'Product', value: product }, right: { label: 'Sum', value: total }, op: product >= total ? '>=' : '<', verdict: product >= total ? 'The product is not smaller, so the result is not negative.' : 'The sum is larger, so the result is negative.' } })
   return { input: { n }, result, frames }
 }
 

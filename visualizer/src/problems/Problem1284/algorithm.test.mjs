@@ -4,10 +4,11 @@ import { buildTrace, parseInput } from './algorithm.js'
 
 const solve = mat => buildTrace(mat).result
 
-test('1284 official examples', () => {
-  assert.equal(solve([[0, 0], [0, 1]]), 3)
-  assert.equal(solve([[0]]), 0)
-  assert.equal(solve([[1, 0, 0], [1, 0, 1], [1, 0, 0]]), 6)
+test('1284 authored examples', () => {
+  assert.equal(solve([[1, 0], [0, 0]]), 3)
+  assert.equal(solve([[0, 0], [0, 0]]), 0)
+  assert.equal(solve([[0, 1, 0], [1, 1, 1], [0, 1, 0]]), 1)
+  assert.equal(solve([[1, 0, 1], [0, 1, 0], [1, 1, 1]]), 5)
 })
 
 test('1284 rejects a value other than 0 or 1 and a matrix that is too large', () => {

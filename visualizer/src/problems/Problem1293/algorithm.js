@@ -18,7 +18,7 @@ export function buildTrace(input) {
   const dist = new Map([[key(0, 0, 0), 0]])
   const queue = [{ r: 0, c: 0, used: 0 }]
   const reached = [[0, 0]]
-  const frames = [{ phase: 'start', activeLine: L('start a queue with the top left cell'), pythonLine: 5, current: null, frontier: [[0, 0]], visited: [[0, 0]], steps: 0, message: `Start at the top left with 0 of ${k} removals used.` }]
+  const frames = [{ phase: 'start', activeLine: L('start a queue with the top left cell'), pythonLine: 5, current: null, frontier: [[0, 0]], visited: [[0, 0]], steps: 0, why: 'A breadth-first search needs a first state, and the only known position at the start is the top left cell with nothing removed yet.', compare: null, message: `Start at the top left with 0 of ${k} removals used.` }]
   let answer = -1
   let head = 0
   while (head < queue.length) {
@@ -26,10 +26,10 @@ export function buildTrace(input) {
     const steps = dist.get(key(here.r, here.c, here.used))
     if (here.r === m - 1 && here.c === n - 1) {
       answer = steps
-      frames.push({ phase: 'found', activeLine: L('if this state is the bottom right cell'), pythonLine: 10, current: [here.r, here.c], frontier: queue.slice(head).map(s => [s.r, s.c]), visited: [...reached], steps, message: `Reached the bottom right cell in ${steps} step(s) with ${here.used} removal(s).` })
+      frames.push({ phase: 'found', activeLine: L('if this state is the bottom right cell'), pythonLine: 10, current: [here.r, here.c], frontier: queue.slice(head).map(s => [s.r, s.c]), visited: [...reached], steps, why: 'Reaching the target cell is the goal. Because states leave the queue in step order, this is the first arrival and so the shortest one.', compare: { left: { label: 'Removals used', value: here.used }, right: { label: 'Budget k', value: k }, op: '<=', verdict: 'Within the budget, so this route is valid.' }, message: `Reached the bottom right cell in ${steps} step(s) with ${here.used} removal(s).` })
       break
     }
-    frames.push({ phase: 'pop', activeLine: L('take the next state'), pythonLine: 8, current: [here.r, here.c], frontier: queue.slice(head).map(s => [s.r, s.c]), visited: [...reached], steps, message: `At (${here.r}, ${here.c}) after ${steps} step(s), with ${here.used} removal(s) used.` })
+    frames.push({ phase: 'pop', activeLine: L('take the next state'), pythonLine: 8, current: [here.r, here.c], frontier: queue.slice(head).map(s => [s.r, s.c]), visited: [...reached], steps, why: 'The search expands the oldest queued state first, so a cell is first reached in the fewest steps possible; its neighbours are the next candidates.', compare: null, message: `At ${here.r}, ${here.c}) after ${steps} step(s), with ${here.used} removal(s) used.` })
     for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nr = here.r + dr
       const nc = here.c + dc
@@ -43,8 +43,8 @@ export function buildTrace(input) {
       }
     }
   }
-  if (answer === -1) frames.push({ phase: 'done', activeLine: L('the queue empties'), pythonLine: 20, current: null, frontier: [], visited: [...reached], steps: null, message: 'No route reaches the bottom right cell within the removal budget: -1.' })
-  else frames.push({ phase: 'done', activeLine: L('return the steps'), pythonLine: 11, current: null, frontier: [], visited: [...reached], steps: answer, message: `Shortest route: ${answer} step(s).` })
+  if (answer === -1) frames.push({ phase: 'done', activeLine: L('the queue empties'), pythonLine: 20, current: null, frontier: [], visited: [...reached], steps: null, why: 'The queue is empty, so every state within the removal budget has been tried and none reached the bottom right cell.', compare: null, message: 'No route reaches the bottom right cell within the removal budget: -1.' })
+  else frames.push({ phase: 'done', activeLine: L('return the steps'), pythonLine: 11, current: null, frontier: [], visited: [...reached], steps: answer, why: 'The step count stored when the target was first reached is the shortest route, so it is returned.', compare: null, message: `Shortest route: ${answer} step(s).` })
   return { input, result: answer, frames }
 }
 

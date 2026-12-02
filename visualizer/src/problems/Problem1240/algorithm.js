@@ -10,7 +10,8 @@ export function buildTrace({ n, m }) {
   const grid = Array.from({ length: n }, () => Array(m).fill(0))
   let best = n * m
   let placed = 0
-  const frames = [{ phase: 'start', activeLine: L('set best to n times m'), pythonLine: P('best = n * m'), grid: copy(grid), placed, best, message: `Start with ${best} unit squares as the best tiling.` }]
+  const frames = [{ phase: 'start', activeLine: L('set best to n times m'), pythonLine: P('best = n * m'), grid: copy(grid), placed, best, message: `Start with ${best} unit squares as the best tiling.`,
+    why: 'Filling every cell with a unit square always works, so that count is a valid starting best for the search to beat.', compare: null }]
   const fits = (r, c, s) => {
     if (r + s > n || c + s > m) return false
     for (let i = r; i < r + s; i++) for (let j = c; j < c + s; j++) if (grid[i][j] !== 0) return false
@@ -24,8 +25,11 @@ export function buildTrace({ n, m }) {
     for (let r = 0; r < n && cell === null; r++) for (let c = 0; c < m && cell === null; c++) if (grid[r][c] === 0) cell = [r, c]
     if (cell === null) {
       if (placed < best) {
+        const previousBest = best
         best = placed
-        frames.push({ phase: 'improve', activeLine: L('set best to the count'), pythonLine: P('best = min(best, placed)'), grid: copy(grid), placed, best, message: `Every cell is covered with ${placed} squares, a new best.` })
+        frames.push({ phase: 'improve', activeLine: L('set best to the count'), pythonLine: P('best = min(best, placed)'), grid: copy(grid), placed, best, message: `Every cell is covered with ${placed} squares, a new best.`,
+          why: 'A full covering with fewer squares than the best so far is a better tiling, so the best count drops to it.',
+          compare: { left: { label: 'Squares placed', value: placed }, right: { label: 'Previous best', value: previousBest }, op: '<', verdict: 'Fewer squares, so this tiling becomes the new best.' } })
       }
       return
     }
@@ -36,14 +40,18 @@ export function buildTrace({ n, m }) {
       if (placed + 1 >= best) continue
       placed++
       fill(r, c, s, placed)
-      frames.push({ phase: 'place', activeLine: L('place the square and add one'), pythonLine: P('fill(r, c, s, placed)'), grid: copy(grid), placed, best, message: `Place a ${s}x${s} square with its corner at row ${r}, column ${c}.` })
+      frames.push({ phase: 'place', activeLine: L('place the square and add one'), pythonLine: P('fill(r, c, s, placed)'), grid: copy(grid), placed, best, message: `Place a ${s}x${s} square with its corner at row ${r}, column ${c}.`,
+        why: `The cell at row ${r}, column ${c} is the first empty one, so some square must cover it. This tries a ${s}x${s} square there.`,
+        compare: { left: { label: 'Squares placed', value: placed }, right: { label: 'Best so far', value: best }, op: '<', verdict: 'Still below the best, so this branch may lead to a better tiling.' } })
       search()
       fill(r, c, s, 0)
       placed--
     }
   }
   search()
-  frames.push({ phase: 'done', activeLine: L('return best'), pythonLine: P('return best'), grid: copy(grid), placed, best, message: `Fewest squares: ${best}.` })
+  frames.push({ phase: 'done', activeLine: L('return best'), pythonLine: P('return best'), grid: copy(grid), placed, best, message: `Fewest squares: ${best}.`,
+    why: 'Every size choice has been searched or pruned, so the best count recorded is the fewest squares for this rectangle.',
+    compare: { left: { label: 'Fewest squares', value: best }, right: { label: 'Unit squares', value: n * m }, op: '<=', verdict: 'Never more than the all-unit tiling.' } })
   return { input: { n, m }, result: best, frames }
 }
 

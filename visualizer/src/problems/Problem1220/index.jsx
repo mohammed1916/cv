@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -26,7 +26,7 @@ const VOWELS = ['a', 'e', 'i', 'o', 'u']
 const BEFORE = { a: 'e i u', e: 'a i', i: 'e o', o: 'i', u: 'i o' }
 
 export default function CountVowelsPermutation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { length, counts, history = [] } = step.snapshot
     return <div aria-label="Vowel count table" style={{ display: 'grid', gap: 10, justifyItems: 'start' }}>
       <table aria-label="Strings by length and last vowel" style={{ borderCollapse: 'collapse', fontFamily: 'monospace' }}>

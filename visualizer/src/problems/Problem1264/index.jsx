@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
 const cell = { border: '1px solid currentColor', padding: '4px 8px', textAlign: 'left' }
@@ -44,7 +44,7 @@ function StageStrip({ phases, current }) {
 }
 
 export default function PageRecommendations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <StageStrip phases={phases} current={step.phase} />
     <RowTable label={`Working rows (${step.phase})`} columns={step.columns} rows={step.rows} />
     {step.phase === 'done' && <RowTable label="Result" columns={run.columns} rows={run.result} />}

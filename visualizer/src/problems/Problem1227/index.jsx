@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -12,8 +12,8 @@ const definition = {
   ],
   examples: [
     { label: 'Many passengers', input: '{"n":72}' },
-    { label: 'One passenger', input: '{"n":1}' },
-    { label: 'Two passengers', input: '{"n":2}' },
+    { label: 'Eight passengers', input: '{"n":8}' },
+    { label: 'Eleven passengers', input: '{"n":11}' },
     { label: 'Large count', input: '{"n":9999}' },
     { label: 'Three passengers', input: '{\"n\":3}' },
     { label: 'Long run: 100000 passengers', input: '{\"n\":100000}' },
@@ -29,7 +29,7 @@ function seatsToDraw(n) {
 }
 
 export default function AirplaneSeatProbability() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { n, seat1, middle, seatN, running } = step.snapshot
     const rows = [['Seat 1', seat1], ['Middle seats', middle], ['Seat n', seatN]]
     return <div style={{ display: 'grid', gap: 10 }}>

@@ -24,23 +24,23 @@ export function buildTrace({ mat, threshold }) {
   const rect = (r1, c1, r2, c2) => P[r2 + 1][c2 + 1] - P[r1][c2 + 1] - P[r2 + 1][c1] + P[r1][c1]
   let best = 0
   const snap = (cell, side, sum, fits) => ({ m, n, threshold, cell, side, sum, fits, best, prefix: P.map(r => [...r]) })
-  const frames = [{ phase: 'start', activeLine: L('set best to 0'), pythonLine: P_('best = 0'), snapshot: snap(null, null, null, null), message: `Find the largest square whose sum is at most ${threshold}.` }]
-  frames.push({ phase: 'prefix', activeLine: L('build prefix sums'), pythonLine: P_('prefix[i + 1][j + 1]'), snapshot: snap(null, null, null, null), message: 'Each prefix entry sums the rectangle from the top-left corner to that point.' })
+  const frames = [{ phase: 'start', why: 'No corner has been tested, so the best side is 0. A single cell whose value is within the threshold would already raise it to 1.', compare: null, activeLine: L('set best to 0'), pythonLine: P_('best = 0'), snapshot: snap(null, null, null, null), message: `Find the largest square whose sum is at most ${threshold}.` }]
+  frames.push({ phase: 'prefix', why: 'Prefix sums are built once, so any square sum later costs four lookups instead of re-adding its cells.', compare: null, activeLine: L('build prefix sums'), pythonLine: P_('prefix[i + 1][j + 1]'), snapshot: snap(null, null, null, null), message: 'Each prefix entry sums the rectangle from the top-left corner to that point.' })
   for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) {
-    frames.push({ phase: 'cell', activeLine: L('for each cell'), pythonLine: P_('for i in range(m)'), snapshot: snap([i, j], null, null, null), message: `Bottom-right corner at row ${i}, column ${j}. Largest possible side here is ${Math.min(i, j) + 1}.` })
+    frames.push({ phase: 'cell', why: `A square whose bottom-right corner is here can reach side ${Math.min(i, j) + 1} at most, since it must stay inside the matrix. Only sides above ${best} can improve the answer.`, compare: { left: { label: 'Largest possible side', value: Math.min(i, j) + 1 }, right: { label: 'Best so far', value: best }, op: '>', verdict: Math.min(i, j) + 1 > best ? 'There is room for a larger side here.' : 'No larger side fits at this corner.' }, activeLine: L('for each cell'), pythonLine: P_('for i in range(m)'), snapshot: snap([i, j], null, null, null), message: `Bottom-right corner at row ${i}, column ${j}. Largest possible side here is ${Math.min(i, j) + 1}.` })
     let candidate = best + 1
     while (candidate <= Math.min(i, j) + 1) {
       const sum = rect(i - candidate + 1, j - candidate + 1, i, j)
       if (sum > threshold) {
-        frames.push({ phase: 'test', activeLine: L('if the square of side'), pythonLine: P_('if rect_sum'), snapshot: snap([i, j], candidate, sum, false), message: `Side ${candidate} sums to ${sum}, above ${threshold}. Larger squares here cannot fit either.` })
+        frames.push({ phase: 'test', why: `Side ${candidate} is the next size worth trying here, and its sum ${sum} comes from four prefix lookups. Values are never negative, so a larger square at this corner cannot sum to less.`, compare: { left: { label: 'Square sum', value: sum }, right: { label: 'Threshold', value: threshold }, op: '<=', verdict: 'Above the threshold, so this size fails and the search at this corner stops.' }, activeLine: L('if the square of side'), pythonLine: P_('if rect_sum'), snapshot: snap([i, j], candidate, sum, false), message: `Side ${candidate} sums to ${sum}, above ${threshold}. Larger squares here cannot fit either.` })
         break
       }
       best = candidate
-      frames.push({ phase: 'grow', activeLine: L('set best = candidate'), pythonLine: P_('best = candidate'), snapshot: snap([i, j], candidate, sum, true), message: `Side ${candidate} sums to ${sum}, within ${threshold}. Best side is now ${best}.` })
+      frames.push({ phase: 'grow', why: `Side ${candidate} at this corner sums to ${sum}, within the threshold, so a square of this size fits and the best side grows to ${candidate}.`, compare: { left: { label: 'Square sum', value: sum }, right: { label: 'Threshold', value: threshold }, op: '<=', verdict: 'Within the threshold, so the best side grows.' }, activeLine: L('set best = candidate'), pythonLine: P_('best = candidate'), snapshot: snap([i, j], candidate, sum, true), message: `Side ${candidate} sums to ${sum}, within ${threshold}. Best side is now ${best}.` })
       candidate++
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return best'), pythonLine: P_('return best'), snapshot: snap(null, null, null, null), message: `Largest side that fits: ${best}.` })
+  frames.push({ phase: 'done', why: 'Every corner has been tried, so the largest side that passed its threshold test is the final answer.', compare: null, activeLine: L('return best'), pythonLine: P_('return best'), snapshot: snap(null, null, null, null), message: `Largest side that fits: ${best}.` })
   return { input: { mat, threshold }, result: best, frames }
 }
 

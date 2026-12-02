@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -17,8 +17,8 @@ const definition = {
     { name: "DP over position", intuition: "Track the number of ways to be at each position after each step.", time: "O(steps x arr_len)", space: "O(arr_len)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"steps":3,"arr_len":2}' },
-    { label: 'Example 2', input: '{"steps":4,"arr_len":2}' },
+    { label: 'Five steps, three cells', input: '{"steps":5,"arr_len":3}' },
+    { label: 'Six steps, four cells', input: '{"steps":6,"arr_len":4}' },
     { label: 'Single position', input: '{"steps":1,"arr_len":1}' },
     { label: 'Steps equal length', input: '{"steps":2,"arr_len":2}' },
     { label: 'Largest arr_len', input: '{"steps":5,"arr_len":12}' },
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function StayInSamePlace() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <DPTable title="Ways by step (rows) and index (columns)" values={step.table}
       activeCell={step.position >= 0 ? { row: step.step, column: step.position } : null} />
     <output aria-label="Result">{step.total === null ? `Steps so far: ${step.step} of ${run.input.steps}` : `Answer: ${step.total}`}</output>

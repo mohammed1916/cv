@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -17,16 +17,16 @@ const definition = {
     { name: "Shift and add", intuition: "Shift the running value left and add each bit as you walk the list.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"head":[1,0,1]}' },
-    { label: 'Example 2', input: '{"head":[0]}' },
+    { label: 'Five bits', input: '{"head":[1,1,0,0,1]}' },
+    { label: 'Leading zero', input: '{"head":[0,1,1]}' },
     { label: 'Single one', input: '{"head":[1]}' },
     { label: 'Equal bits', input: '{"head":[1,1,1,1]}' },
-    { label: 'Long run: 20 bits', input: '{"head":[1,1,1,1,0,1,0,1,0,1,0,1,1,0,1,0,1,0,1,0]}' },
+    { label: 'Long run: 20 bits', input: '{"head":[1,0,0,1,1,0,1,0,0,0,1,1,1,0,0,1,0,1,1,0]}' },
   ],
 }
 
 export default function BinaryListToInteger() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const nodes = run.input.head.map((value, id) => ({ id, value }))
     const roles = {}
     if (step.k >= 0 && step.k < nodes.length) roles[step.k] = 'active'

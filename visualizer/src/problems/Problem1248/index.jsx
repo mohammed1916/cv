@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 
@@ -35,7 +35,7 @@ function ParityView({ step }) {
 }
 
 export default function NiceSubarraysVisual() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ step }) => <ParityView step={step} />}
     renderReasoning={() => <p>Only parity matters, so each value becomes 1 for odd or 0 for even. A subarray has exactly k odd numbers when two prefix odd-counts differ by k, so earlier prefixes are counted in a table.</p>} />
 }

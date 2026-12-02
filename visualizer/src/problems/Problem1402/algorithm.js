@@ -22,10 +22,14 @@ export function buildTrace(satisfaction) {
   const snap = (index, extra = {}) => ({ sorted, index, running, total, kept: [...kept], ...extra })
   const frames = [{
     phase: 'start', activeLine: L('total = 0'), pythonLine: PY('total = 0'), snapshot: snap(null),
+    why: 'Cooking nothing is always allowed and gives 0, so the best total starts at 0 and must be beaten by any kept set.',
+    compare: null,
     message: `Dishes ${satisfaction.join(', ')}. Choosing none gives 0, so the best total starts at 0.`,
   }]
   frames.push({
     phase: 'sort', activeLine: L('sort'), pythonLine: PY('sorted('), snapshot: snap(null),
+    why: 'Dishes cooked later are multiplied by more time units, so the highest values belong at the end. Sorting first lets the walk take the best prefix.',
+    compare: null,
     message: `Sorted from highest to lowest: ${sorted.join(', ')}. The chosen dishes are always a prefix of this list.`,
   })
   for (let i = 0; i < sorted.length; i++) {
@@ -33,6 +37,8 @@ export function buildTrace(satisfaction) {
     if (running < 0) {
       frames.push({
         phase: 'stop', activeLine: L('running < 0'), pythonLine: PY('if running < 0'), snapshot: snap(i),
+        why: 'A negative running sum means the dishes kept so far already lower the total. Every later dish is smaller, so none of them can help.',
+        compare: { left: { label: 'Running sum', value: running }, right: { label: 'Zero', value: 0 }, op: '<', verdict: 'Negative, so this dish and the rest are left out.' },
         message: `Adding ${sorted[i]} makes the running sum ${running}. A negative running sum lowers the total, so this dish and the rest are left out.`,
       })
       break
@@ -41,11 +47,15 @@ export function buildTrace(satisfaction) {
     total += running
     frames.push({
       phase: 'add', activeLine: L('total += running'), pythonLine: PY('total += running'), snapshot: snap(i),
+      why: 'The running sum is the total time units that this prefix contributes. While it stays non-negative, adding it cannot lower the total.',
+      compare: { left: { label: 'Running sum', value: running }, right: { label: 'Zero', value: 0 }, op: '>=', verdict: 'Not negative, so this dish is kept and the total grows.' },
       message: `Keep ${sorted[i]}. The running sum is ${running}, so the total grows by ${running} to ${total}.`,
     })
   }
   frames.push({
     phase: 'done', activeLine: L('return total'), pythonLine: PY('return total'), snapshot: snap(null),
+    why: 'The walk either kept every dish or stopped at the first negative running sum, so the total seen is the best prefix.',
+    compare: null,
     message: `Best total ${total}. Cook the chosen dishes in ascending satisfaction: ${[...kept].reverse().join(', ') || 'none'}.`,
   })
   return { input: satisfaction, result: total, frames }

@@ -30,12 +30,16 @@ export function buildTrace({ queens, king }) {
   frames.push({
     phase: 'start', activeLine: L('for (const [dr'), pythonLine: P('for dr, dc'),
     message: `The king sits at (${king[0]},${king[1]}). There are ${queens.length} queens; we walk eight rays outward from the king.`,
+    why: 'A queen can attack the king only along a row, column or diagonal, so walking the eight rays from the king covers every possible attacker.',
+    compare: null,
     snapshot: { king, direction: null, cell: null, found: [] },
   })
   for (const [dr, dc] of DIRECTIONS) {
     frames.push({
       phase: 'ray', activeLine: L('let r = king[0]'), pythonLine: P('r, c = king'),
       message: `Ray (${dr},${dc}): start from the king and step outward.`,
+      why: `Each ray moves by the step (${dr},${dc}), so it covers one of the eight directions from the king.`,
+      compare: null,
       snapshot: { king, direction: [dr, dc], cell: null, found: [...found] },
     })
     let r = king[0] + dr
@@ -46,6 +50,8 @@ export function buildTrace({ queens, king }) {
         frames.push({
           phase: 'hit', activeLine: L('found.push'), pythonLine: P('append'),
           message: `The first queen on this ray is at (${r},${c}). It can attack the king, and queens beyond it are blocked.`,
+          why: `A queen on this ray stops the search, because any queen farther along is hidden behind it.`,
+          compare: null,
           snapshot: { king, direction: [dr, dc], cell: [r, c], found: [...found] },
         })
         break
@@ -53,6 +59,9 @@ export function buildTrace({ queens, king }) {
       frames.push({
         phase: 'step', activeLine: L('while (r >= 0'), pythonLine: P('while 0 <= r'),
         message: `Square (${r},${c}) is empty, so the ray continues.`,
+        why: 'An empty square does not block the ray, so the search moves one more square outward.',
+        compare: { left: { label: 'Row', value: r }, right: { label: 'Board size', value: 8 }, op: '<',
+          verdict: 'The square is still on the board, so the ray keeps walking.' },
         snapshot: { king, direction: [dr, dc], cell: [r, c], found: [...found] },
       })
       r += dr
@@ -62,6 +71,8 @@ export function buildTrace({ queens, king }) {
   frames.push({
     phase: 'done', activeLine: L('return found'), pythonLine: P('return found'),
     message: `${found.length} queen(s) can attack the king.`,
+    why: 'All eight rays have been walked, so every queen that is the first on its ray has been collected.',
+    compare: null,
     snapshot: { king, direction: null, cell: null, found: [...found] },
   })
   return { input: { queens, king }, result: found, frames }

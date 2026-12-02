@@ -30,7 +30,7 @@ export function buildTrace(input) {
   const letters = 'abcdefghijklmnopqrstuvwxyz'
   const liveRows = map => [...map].map(([key, count]) => { const [state, low, high] = key.split('|').map(Number); return { matched: state, tightLow: low ? 'yes' : 'no', tightHigh: high ? 'yes' : 'no', ways: count } })
   let ways = new Map([['0|1|1', 1]])
-  const frames = [{ phase: 'start', activeLine: L('const fail'), pythonLine: 15, position: null, states: ways.size, live: liveRows(ways), fail, total: null, message: `Track how much of "${evil}" is matched, and whether the prefix still equals s1 or s2.` }]
+  const frames = [{ phase: 'start', why: 'The failure table lets a partial match of evil fall back to the longest shorter prefix after a mismatch, so no position is rescanned.', compare: null, activeLine: L('const fail'), pythonLine: 15, position: null, states: ways.size, live: liveRows(ways), fail, total: null, message: `Track how much of "${evil}" is matched, and whether the prefix still equals s1 or s2.` }]
   for (let i = 0; i < n; i++) {
     const next = new Map()
     for (const [key, count] of ways) {
@@ -45,11 +45,11 @@ export function buildTrace(input) {
       }
     }
     ways = next
-    frames.push({ phase: 'position', activeLine: L('for (let i = 0; i < n'), pythonLine: 26, position: i, states: ways.size, live: liveRows(ways), fail, total: null, message: `After position ${i + 1}: ${ways.size} live states.` })
+    frames.push({ phase: 'position', why: `Position ${i + 1} tries every letter the bounds allow for the states still tight to s1 or s2, and a state that completes evil is dropped.`, compare: null, activeLine: L('for (let i = 0; i < n'), pythonLine: 26, position: i, states: ways.size, live: liveRows(ways), fail, total: null, message: `After position ${i + 1}: ${ways.size} live states.` })
   }
   let total = 0
   for (const count of ways.values()) total = (total + count) % MOD
-  frames.push({ phase: 'done', activeLine: L('return total'), pythonLine: 37, position: null, states: ways.size, live: liveRows(ways), fail, total, message: `Good strings: ${total}.` })
+  frames.push({ phase: 'done', why: 'Every position has been placed, so the surviving states hold exactly the good strings, and their counts add up to the answer.', compare: null, activeLine: L('return total'), pythonLine: 37, position: null, states: ways.size, live: liveRows(ways), fail, total, message: `Good strings: ${total}.` })
   return { input, result: total, frames }
 }
 

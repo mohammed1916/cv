@@ -36,31 +36,45 @@ export function buildTrace({ board }) {
   score[n - 1][n - 1] = 0
   ways[n - 1][n - 1] = 1
   const view = () => score.map(row => row.map(v => (v === null ? '·' : v)))
-  const frames = [{ phase: 'start', activeLine: L('set score to unreached'), pythonLine: 6, row: n - 1, col: n - 1, table: view(), message: 'Start at S with score 0 and one path. Paths move up, left, or up-left.' }]
+  const frames = [{ phase: 'start', activeLine: L('set score to unreached'), pythonLine: 6, row: n - 1, col: n - 1, table: view(), message: 'Start at S with score 0 and one path. Paths move up, left, or up-left.',
+    why: 'Scores are built outward from S, because each cell depends only on the cells that can step into it from the direction of S.',
+    compare: null }]
   for (let r = n - 1; r >= 0; r--) {
     for (let c = n - 1; c >= 0; c--) {
       if (r === n - 1 && c === n - 1) continue
       if (board[r][c] === 'X') {
-        frames.push({ phase: 'blocked', activeLine: L('skip the start and obstacles'), pythonLine: 10, row: r, col: c, table: view(), message: `Cell (${r}, ${c}) is an obstacle, so no path enters it.` })
+        frames.push({ phase: 'blocked', activeLine: L('skip the start and obstacles'), pythonLine: 10, row: r, col: c, table: view(), message: `Cell (${r}, ${c}) is an obstacle, so no path enters it.`,
+          why: 'An obstacle cannot be entered, so it never receives a score and passes no paths along.',
+          compare: null })
         continue
       }
       let best = null
       let count = 0
+      let reached = 0
       for (const [pr, pc] of [[r + 1, c], [r, c + 1], [r + 1, c + 1]]) {
         if (pr >= n || pc >= n || score[pr][pc] === null) continue
+        reached += 1
         if (best === null || score[pr][pc] > best) { best = score[pr][pc]; count = ways[pr][pc] } else if (score[pr][pc] === best) count = (count + ways[pr][pc]) % MOD
       }
       if (best === null) {
-        frames.push({ phase: 'cell', activeLine: L('if none is reached'), pythonLine: 21, row: r, col: c, table: view(), message: `Cell (${r}, ${c}) cannot be reached from S.` })
+        frames.push({ phase: 'cell', activeLine: L('if none is reached'), pythonLine: 21, row: r, col: c, table: view(), message: `Cell (${r}, ${c}) cannot be reached from S.`,
+          why: 'Every cell that could step into this one is unreached, so no path from S arrives here.',
+          compare: { left: { label: 'Reached predecessors', value: reached }, right: { label: 'Needed', value: 1 }, op: '<',
+            verdict: 'No predecessor is reached, so this cell stays unreached.' } })
         continue
       }
       score[r][c] = best + digitValue(board[r][c])
       ways[r][c] = count
-      frames.push({ phase: 'cell', activeLine: L('take the largest score'), pythonLine: 23, row: r, col: c, table: view(), message: `Cell (${r}, ${c}): best score ${score[r][c]} with ${count} path(s).` })
+      frames.push({ phase: 'cell', activeLine: L('take the largest score'), pythonLine: 23, row: r, col: c, table: view(), message: `Cell (${r}, ${c}): best score ${score[r][c]} with ${count} path(s).`,
+        why: 'The best score here comes from the reached predecessor with the highest score, plus this cell\'s digit, and paths that tie that score are added together.',
+        compare: { left: { label: 'Reached predecessors', value: reached }, right: { label: 'Needed', value: 1 }, op: '>=',
+          verdict: 'At least one predecessor is reached, so this cell takes the best of them.' } })
     }
   }
   const result = score[0][0] === null ? [0, 0] : [score[0][0], ways[0][0] % MOD]
-  frames.push({ phase: 'done', activeLine: L('return [score'), pythonLine: score[0][0] === null ? 26 : 27, row: 0, col: 0, table: view(), message: `Maximum score ${result[0]} with ${result[1]} path(s).` })
+  frames.push({ phase: 'done', activeLine: L('return [score'), pythonLine: score[0][0] === null ? 26 : 27, row: 0, col: 0, table: view(), message: `Maximum score ${result[0]} with ${result[1]} path(s).`,
+    why: 'E is the top-left cell, so its stored score and path count answer the question. If E was never reached, no path exists and the answer is [0, 0].',
+    compare: null })
   return { input: { board }, board, result, frames }
 }
 

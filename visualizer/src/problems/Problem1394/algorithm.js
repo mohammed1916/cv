@@ -7,9 +7,9 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Two lucky values', input: '{"arr":[2,2,3,4]}' },
-  { label: 'None lucky', input: '{"arr":[2,2,2,3,3]}' },
-  { label: 'Repeated values', input: '{"arr":[1,2,2,3,3,3]}' },
+  { label: 'Two lucky values', input: '{"arr":[1,2,2,5,5,5]}' },
+  { label: 'None lucky', input: '{"arr":[5,5,7,7,7,9]}' },
+  { label: 'Repeated values', input: '{"arr":[1,1,4,4,4,4,6,6,6,6,6,6]}' },
   { label: "Single one", input: "{\"arr\":[1]}" },
   { label: "Largest value repeated", input: "{\"arr\":[500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500]}" },
   { label: "Equal counts, none lucky", input: "{\"arr\":[3,3,7,7,9]}" },
@@ -29,24 +29,28 @@ export function buildTrace({ arr }) {
   let best = -1
   const rows = () => [...count.entries()].sort((a, b) => a[0] - b[0]).map(([value, n]) => ({ value, count: n, lucky: n === value ? 'yes' : '' }))
   const snap = (extra = {}) => ({ counts: rows(), best, ...extra })
-  const frames = [{ phase: 'start', activeLine: L('const count = new Map()'), pythonLine: P('count = Counter'), snapshot: snap(),
+  const frames = [{ phase: 'start', why: 'Frequencies must be known before any value can be judged, so the whole array is counted first.', compare: null, activeLine: L('const count = new Map()'), pythonLine: P('count = Counter'), snapshot: snap(),
     message: `Count the values in ${arr.length} entries, then find the largest value whose count equals itself.` }]
   for (const v of arr) {
     count.set(v, (count.get(v) || 0) + 1)
-    frames.push({ phase: 'count', activeLine: L('count.set(v'), pythonLine: P('count = Counter'), snapshot: snap({ current: v }),
+    frames.push({ phase: 'count', why: 'Each occurrence raises the count of its value, and that final count is what gets compared with the value later.', compare: null, activeLine: L('count.set(v'), pythonLine: P('count = Counter'), snapshot: snap({ current: v }),
       message: `${v} seen; it now has ${count.get(v)} copies.` })
   }
   for (const [value, n] of [...count.entries()].sort((a, b) => a[0] - b[0])) {
     if (n === value) {
       best = Math.max(best, value)
-      frames.push({ phase: 'lucky', activeLine: L('if (n === value)'), pythonLine: P('if n == value'), snapshot: snap({ current: value }),
+      frames.push({ phase: 'lucky', why: 'The count is final after the counting pass, and it equals the value, so this value qualifies and may raise the best answer.',
+        compare: { left: { label: 'count', value: n }, right: { label: 'value', value }, op: '=', verdict: 'Equal, so the value is lucky.' },
+        activeLine: L('if (n === value)'), pythonLine: P('if n == value'), snapshot: snap({ current: value }),
         message: `${value} appears ${n} time(s), so it is lucky; the best is now ${best}.` })
     } else {
-      frames.push({ phase: 'skip', activeLine: L('if (n === value)'), pythonLine: P('if n == value'), snapshot: snap({ current: value }),
+      frames.push({ phase: 'skip', why: 'A value is lucky only when its count equals the value, so this mismatch rules it out.',
+        compare: { left: { label: 'count', value: n }, right: { label: 'value', value }, op: '≠', verdict: 'Not equal, so the value is not lucky.' },
+        activeLine: L('if (n === value)'), pythonLine: P('if n == value'), snapshot: snap({ current: value }),
         message: `${value} appears ${n} time(s), not ${value}, so it is not lucky.` })
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return best'), pythonLine: P('return best'), snapshot: snap({ result: best }),
+  frames.push({ phase: 'done', why: 'Every distinct value has been judged, so the largest lucky value found is the answer.', compare: null, activeLine: L('return best'), pythonLine: P('return best'), snapshot: snap({ result: best }),
     message: `Return ${best}.`, result: best })
   return { input: { arr }, result: best, frames }
 }

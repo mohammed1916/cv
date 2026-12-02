@@ -23,10 +23,14 @@ export function buildTrace(nums) {
   const frames = [{
     phase: 'start', activeLine: L('const total'), pythonLine: PY('total = sum'), snapshot: snap(null),
     message: `The array sums to ${total}. Nothing is taken yet, so the chosen sum is 0 and the rest is ${total}.`,
+    why: `The answer must be a group whose sum beats the sum of the values left out, and the whole array sums to ${total}. Nothing is chosen yet, so we start from an empty group.`,
+    compare: null,
   }]
   frames.push({
     phase: 'sort', activeLine: L('sort('), pythonLine: PY('for value in'), snapshot: snap(null),
     message: `Largest first: ${sorted.join(', ')}. Taking the largest values gives the biggest chosen sum for each group size.`,
+    why: 'For any group size, the largest values give the biggest possible sum, so sorting first lets us build the strongest group one value at a time.',
+    compare: null,
   })
   for (let i = 0; i < sorted.length; i++) {
     taken.push(sorted[i])
@@ -34,23 +38,31 @@ export function buildTrace(nums) {
     frames.push({
       phase: 'take', activeLine: L('taken.push'), pythonLine: PY('taken.append'), snapshot: snap(i),
       message: `Take ${sorted[i]}. The chosen sum is now ${chosen}.`,
+      why: `${sorted[i]} is the largest value not yet taken, so adding it raises the chosen sum as much as one more value can.`,
+      compare: null,
     })
     const rest = total - chosen
     if (chosen > rest) {
       frames.push({
         phase: 'check', activeLine: L('break'), pythonLine: PY('if chosen'), snapshot: snap(i),
         message: `Chosen ${chosen} is greater than the rest ${rest}, so this shortest group is complete.`,
+        why: 'Once the chosen sum beats the sum of the rest, no smaller group can do that with these largest values, so this group is the answer.',
+        compare: { left: { label: 'Chosen sum', value: chosen }, right: { label: 'Rest sum', value: rest }, op: '>', verdict: 'Chosen is larger, so the loop stops.' },
       })
       break
     }
     frames.push({
       phase: 'check', activeLine: L('break'), pythonLine: PY('if chosen'), snapshot: snap(i),
       message: `Chosen ${chosen} does not yet beat the rest ${rest}. Keep taking.`,
+      why: 'A group that does not yet beat the rest is too weak, so a larger group is needed and the next largest value must be taken.',
+      compare: { left: { label: 'Chosen sum', value: chosen }, right: { label: 'Rest sum', value: rest }, op: '>', verdict: 'Not larger, so keep taking.' },
     })
   }
   frames.push({
     phase: 'done', activeLine: L('return taken'), pythonLine: PY('return taken'), snapshot: snap(null),
     message: `Answer: [${taken.join(', ')}]. Its sum is ${chosen}, larger than the other ${total - chosen}.`,
+    why: 'The loop has stopped with a group that beats the rest, and it was built from the largest values first, so it is the shortest such group.',
+    compare: null,
   })
   return { input: nums, result: taken, frames }
 }

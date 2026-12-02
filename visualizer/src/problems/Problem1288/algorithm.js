@@ -24,20 +24,20 @@ export function buildTrace(intervals) {
     order: items.map(it => ({ start: it.start, end: it.end, index: it.index })),
     current, maxEnd, kept: [...kept], covered,
   })
-  const frames = [{ phase: 'start', activeLine: L('set count to 0'), pythonLine: P('count = 0'), snapshot: snap(null, null), message: `${intervals.length} distinct intervals. Sorting first lets each one be checked against earlier ones only.` }]
-  frames.push({ phase: 'sort', activeLine: L('sort intervals by'), pythonLine: P('intervals.sort'), snapshot: snap(null, null), message: 'Sorted by start ascending, and longer intervals first when starts tie.' })
+  const frames = [{ phase: 'start', why: 'Nothing has been kept and no furthest end exists yet, so the sweep begins with an empty state.', compare: null, activeLine: L('set count to 0'), pythonLine: P('count = 0'), snapshot: snap(null, null), message: `${intervals.length} distinct intervals. Sorting first lets each one be checked against earlier ones only.` }]
+  frames.push({ phase: 'sort', why: 'Sorting by start lets every interval meet the intervals that could cover it first. Equal starts put the longer interval first, so it can cover the shorter one.', compare: null, activeLine: L('sort intervals by'), pythonLine: P('intervals.sort'), snapshot: snap(null, null), message: 'Sorted by start ascending, and longer intervals first when starts tie.' })
   for (const it of items) {
-    frames.push({ phase: 'compare', activeLine: L('if max_end exists'), pythonLine: P('end <= max_end'), snapshot: snap(it.index, null), message: `Interval [${it.start}, ${it.end}] is compared with the furthest end ${maxEnd === null ? 'none yet' : maxEnd}.` })
+    frames.push({ phase: 'compare', why: maxEnd === null ? `Nothing has been kept yet, so no earlier interval can cover [${it.start}, ${it.end}].` : `It starts no earlier than any kept interval, so only its end can be covered. Its end ${it.end} is checked against the furthest kept end ${maxEnd}.`, compare: maxEnd === null ? null : { left: { label: 'Interval end', value: it.end }, right: { label: 'Furthest kept end', value: maxEnd }, op: '<=', verdict: it.end <= maxEnd ? 'The end does not pass it, so the interval is covered.' : 'The end passes it, so the interval is kept.' }, activeLine: L('if max_end exists'), pythonLine: P('end <= max_end'), snapshot: snap(it.index, null), message: `Interval [${it.start}, ${it.end}] is compared with the furthest end ${maxEnd === null ? 'none yet' : maxEnd}.` })
     if (maxEnd !== null && it.end <= maxEnd) {
-      frames.push({ phase: 'covered', activeLine: L('skip it'), pythonLine: P('continue'), snapshot: snap(it.index, true), message: `[${it.start}, ${it.end}] ends by ${maxEnd}, so an earlier interval covers it.` })
+      frames.push({ phase: 'covered', why: `Its end ${it.end} does not pass ${maxEnd}, and its start is no earlier than that kept interval's start, so the kept interval already contains it.`, compare: null, activeLine: L('skip it'), pythonLine: P('continue'), snapshot: snap(it.index, true), message: `[${it.start}, ${it.end}] ends by ${maxEnd}, so an earlier interval covers it.` })
     } else {
       kept.push(it.index)
       maxEnd = it.end
-      frames.push({ phase: 'keep', activeLine: L('count = count + 1'), pythonLine: P('count += 1'), snapshot: snap(it.index, false), message: `[${it.start}, ${it.end}] reaches past the earlier ends, so it is kept. Furthest end is now ${maxEnd}.` })
+      frames.push({ phase: 'keep', why: maxEnd === null ? 'Nothing is kept yet, so nothing can cover this interval.' : `Its end ${it.end} passes every earlier end, so no kept interval contains it. It is counted and becomes the new furthest end.`, compare: null, activeLine: L('count = count + 1'), pythonLine: P('count += 1'), snapshot: snap(it.index, false), message: `[${it.start}, ${it.end}] reaches past the earlier ends, so it is kept. Furthest end is now ${maxEnd}.` })
     }
   }
   const result = kept.length
-  frames.push({ phase: 'done', activeLine: L('return count'), pythonLine: P('return count'), snapshot: snap(null, null), message: `${result} intervals are not covered by another interval.` })
+  frames.push({ phase: 'done', why: 'Every interval has been either kept or covered, so the kept count is the answer.', compare: null, activeLine: L('return count'), pythonLine: P('return count'), snapshot: snap(null, null), message: `${result} intervals are not covered by another interval.` })
   return { input: intervals, result, frames }
 }
 

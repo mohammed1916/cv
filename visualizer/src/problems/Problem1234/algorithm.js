@@ -14,7 +14,7 @@ export const examples = [
   { label: 'Balanced', input: 'QWERRWEQ' },
   { label: 'Heavy Q', input: 'QQQQWWEE' },
   { label: 'All Q', input: 'QQQQQQQQ' },
-  { label: 'Shortest valid string', input: 'QWER' },
+  { label: 'One letter over target', input: 'QEEEWRRW' },
   { label: 'Only one letter repeated', input: 'QQQQWWWW' },
   { label: 'Largest allowed length, one letter', input: 'QQQQQQQQQQQQQQQQQQQQQQQQ' },
   { label: 'Long run: 24 letters', input: 'EQEWRWQQWWERQWREEQRRWQWE' },
@@ -83,14 +83,28 @@ export function buildTrace(s) {
   let best = n
   let left = 0
   const fits = () => LETTERS.every(c => outside[c] <= k)
+  const worst = () => Math.max(...LETTERS.map(c => outside[c]))
+  // The strip states its operator literally, so the operator is chosen from the real comparison.
+  const fitCompare = () => ({
+    left: { label: 'Largest outside count', value: worst() },
+    right: { label: 'Target k', value: k },
+    op: fits() ? '<=' : '>',
+    verdict: fits() ? 'Every outside count is within the target, so the window can shrink.' : 'Some letter has too many outside, so the window must grow.',
+  })
   const push = (phase, key, pyKey, message, window = null, extra = {}) => frames.push({
     phase, activeLine: CODE_LINE(key), pythonLine: PY_LINE(pyKey), message,
     text: s, k, window, outside: { ...outside }, best: extra.best ?? null, valid: fits(), result: extra.result ?? null,
+    why: extra.why, compare: extra.compare ?? null,
   })
 
-  push('start', 'const outside = {', 'Counter(s)', `Length ${n} gives a target of ${k} for each letter. Counts: ${LETTERS.map(c => `${c} ${outside[c]}`).join(', ')}.`)
+  push('start', 'const outside = {', 'Counter(s)', `Length ${n} gives a target of ${k} for each letter. Counts: ${LETTERS.map(c => `${c} ${outside[c]}`).join(', ')}.`, null, {
+    why: 'The target is one quarter of the length for each letter. Counting the letters tells us how many of each are over that target.',
+    compare: null,
+  })
   if (fits()) {
-    frames.push({ phase: 'done', activeLine: CODE_LINE('return 0'), pythonLine: PY_LINE('return 0'), message: 'Every letter already has at most the target count, so no replacement is needed.', text: s, k, window: null, outside: { ...outside }, best: 0, valid: true, result: 0 })
+    frames.push({ phase: 'done', activeLine: CODE_LINE('return 0'), pythonLine: PY_LINE('return 0'), message: 'Every letter already has at most the target count, so no replacement is needed.', text: s, k, window: null, outside: { ...outside }, best: 0, valid: true, result: 0,
+      why: 'No letter is over the target, so an empty replacement already balances the string.',
+      compare: { left: { label: 'Largest count', value: worst() }, right: { label: 'Target k', value: k }, op: '<=', verdict: 'Every count is within the target, so the answer is 0.' } })
     return { input: s, result: 0, frames }
   }
 
@@ -98,17 +112,27 @@ export function buildTrace(s) {
     outside[s[right]] -= 1
     push('inspect', 'outside[s[right]] -= 1', 'outside[s[right]] -= 1',
       `Position ${right} (${s[right]}) moves inside the window, so it leaves the outside counts. ${fits() ? 'Every outside count is within the target.' : 'Some letter still has too many outside, so the window must grow.'}`,
-      [left, right], { best })
+      [left, right], { best,
+        why: `Position ${right} joins the candidate replacement window, so its letter no longer counts as outside.`,
+        compare: fitCompare() })
     while (fits()) {
       const length = right - left + 1
+      const previousBest = best
       best = Math.min(best, length)
-      push('update', 'best = Math.min', 'best = min', `Window ${left}–${right} (length ${length}) is valid: its replacement can supply every excess letter. Best so far is ${best}.`, [left, right], { best })
+      push('update', 'best = Math.min', 'best = min', `Window ${left}–${right} (length ${length}) is valid: its replacement can supply every excess letter. Best so far is ${best}.`, [left, right], { best,
+        why: 'A valid window is a candidate replacement, and only a shorter candidate can improve the answer.',
+        compare: { left: { label: 'Window length', value: length }, right: { label: 'Best so far', value: previousBest }, op: length < previousBest ? '<' : '>=',
+          verdict: length < previousBest ? 'It is shorter, so it becomes the best.' : 'It is not shorter, so the best stays.' } })
       outside[s[left]] += 1
       left += 1
-      push('inspect', 'left += 1', 'left += 1', `Position ${left - 1} (${s[left - 1]}) returns to the outside counts. ${fits() ? 'The window is still valid, so it can shrink further.' : 'The window is no longer valid, so the right edge moves next.'}`, left <= right ? [left, right] : null, { best })
+      push('inspect', 'left += 1', 'left += 1', `Position ${left - 1} (${s[left - 1]}) returns to the outside counts. ${fits() ? 'The window is still valid, so it can shrink further.' : 'The window is no longer valid, so the right edge moves next.'}`, left <= right ? [left, right] : null, { best,
+        why: `Position ${left - 1} leaves the window, so its letter counts as outside again and may break the balance.`,
+        compare: fitCompare() })
     }
   }
 
-  frames.push({ phase: 'done', activeLine: CODE_LINE('return best'), pythonLine: PY_LINE('return best'), message: `The shortest valid replacement has length ${best}.`, text: s, k, window: null, outside: { ...outside }, best, valid: true, result: best })
+  frames.push({ phase: 'done', activeLine: CODE_LINE('return best'), pythonLine: PY_LINE('return best'), message: `The shortest valid replacement has length ${best}.`, text: s, k, window: null, outside: { ...outside }, best, valid: true, result: best,
+    why: 'Every right edge has been tried, so the shortest valid window found is the shortest replacement.',
+    compare: null })
   return { input: s, result: best, frames }
 }

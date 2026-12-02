@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -24,7 +24,7 @@ const definition = {
 const FACES = [1, 2, 3, 4, 5, 6]
 
 export default function DiceRollSimulation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { runs, length, total } = step.snapshot
     const width = Math.max(...runs.map(row => row.length - 1))
     return <div aria-label="Run lengths" style={{ display: 'grid', gap: 4, fontFamily: 'monospace', overflowX: 'auto' }}>

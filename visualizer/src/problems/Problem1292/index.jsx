@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import PrefixLookupView from './PrefixLookupView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -13,18 +13,18 @@ const definition = {
     { name: "Prefix sums and side search", intuition: "Use prefix sums to test square sums in constant time while growing the side.", time: "O(m x n)", space: "O(m x n)" },
   ],
   examples: [
-    { label: 'Growing block', input: '{"mat":[[1,1,3],[1,2,4],[2,2,2]],"threshold":6}' },
+    { label: 'Block of twos', input: '{"mat":[[2,2,1],[2,2,1],[1,1,1]],"threshold":8}' },
     { label: 'Nothing fits', input: '{"mat":[[2,2],[2,2]],"threshold":1}' },
     { label: 'Zeros', input: '{"mat":[[0,0,0],[0,0,0]],"threshold":0}' },
     { label: 'Single cell', input: '{"mat":[[5]],"threshold":5}' },
     { label: 'Exact threshold', input: '{"mat":[[1,1],[1,1]],"threshold":4}' },
-    { label: 'Largest matrix', input: '{"mat":[[14,3,13,4,1,8,18,15],[8,10,16,10,10,5,20,12],[8,3,15,17,20,0,18,14],[8,8,14,6,8,4,12,5],[11,3,10,5,17,2,17,19],[19,14,3,19,0,15,7,10],[10,4,0,6,10,11,5,18],[8,12,0,7,20,8,8,14]],"threshold":200}' },
-    { label: 'Long run: 8 by 8, threshold 60', input: '{"mat":[[9,13,18,2,5,11,16,0],[7,20,10,18,19,4,0,10],[17,8,7,19,20,10,8,16],[3,16,20,10,5,15,1,17],[20,4,17,19,10,2,3,3],[18,20,16,9,13,0,12,7],[17,17,3,8,19,16,4,17],[0,0,13,10,11,4,8,5]],"threshold":60}' },
+    { label: 'Largest matrix', input: '{"mat":[[3,7,12,0,5,9,18,2],[6,11,4,15,1,8,13,10],[2,19,7,3,16,5,0,9],[14,1,8,6,11,20,4,7],[9,5,17,2,10,3,12,16],[4,18,6,13,0,15,8,1],[11,3,10,19,7,2,14,5],[8,12,9,4,17,6,3,13]],"threshold":120}' },
+    { label: 'Long run: 8 by 8, threshold 60', input: '{"mat":[[1,4,2,6,3,5,0,7],[8,2,9,1,4,0,6,3],[5,7,3,8,2,9,1,4],[0,6,4,2,7,3,8,5],[9,1,5,6,0,4,2,7],[3,8,0,7,5,1,9,2],[6,2,7,4,8,0,3,9],[4,9,1,5,2,6,7,0]],"threshold":60}' },
   ],
 }
 
 export default function SquareThreshold() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { cell, side, sum, fits, best, threshold, prefix } = step.snapshot
     return <>
       <PrefixLookupView prefix={prefix} cell={cell} side={side} />

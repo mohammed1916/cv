@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function TilingFewestSquares() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <MatrixGrid matrix={step.grid} label="Tiling (numbers are square ids, 0 is empty)" cellWidth={40} cellHeight={40} />
     <output aria-label="Count">{`Squares placed: ${step.placed}; best so far: ${step.best}`}</output>
   </>} renderReasoning={() => <>

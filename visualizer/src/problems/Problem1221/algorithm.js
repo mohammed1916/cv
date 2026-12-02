@@ -26,6 +26,8 @@ export function buildTrace({ s }) {
   frames.push({
     phase: 'start', activeLine: L('let balance = 0'), pythonLine: P('balance = 0'),
     message: 'Start with balance 0 and no pieces. Each L raises the balance and each R lowers it.',
+    why: 'Before any letter is read, the balance is zero and no piece has been closed.',
+    compare: null,
     snapshot: { index: -1, balance, pieces, piece: '' },
   })
   for (let i = 0; i < s.length; i++) {
@@ -33,6 +35,9 @@ export function buildTrace({ s }) {
     frames.push({
       phase: 'scan', activeLine: L('balance += ch'), pythonLine: P('balance +='),
       message: `Letter ${i + 1} is ${s[i]}, so the balance becomes ${balance}.`,
+      why: `Each L adds one to the balance and each R takes one away, so the balance shows how many opened sections are still unmatched.`,
+      compare: { left: { label: 'Balance', value: balance }, right: { label: 'Zero', value: 0 }, op: '=',
+        verdict: balance === 0 ? 'The balance is zero, so the current piece closes here.' : 'The balance is not zero, so the current piece stays open.' },
       snapshot: { index: i, balance, pieces, piece: s.slice(start, i + 1) },
     })
     if (balance === 0) {
@@ -40,6 +45,8 @@ export function buildTrace({ s }) {
       frames.push({
         phase: 'cut', activeLine: L('pieces += 1'), pythonLine: P('pieces += 1'),
         message: `The balance returned to 0 after letter ${i + 1}, so ${s.slice(start, i + 1)} is a balanced piece. Pieces so far: ${pieces}.`,
+        why: 'A zero balance means the section since the last cut has equal L and R, so it is a complete balanced piece and cutting here cannot block a later cut.',
+        compare: null,
         snapshot: { index: i, balance, pieces, piece: s.slice(start, i + 1) },
       })
       start = i + 1
@@ -48,6 +55,8 @@ export function buildTrace({ s }) {
   frames.push({
     phase: 'done', activeLine: L('return pieces'), pythonLine: P('return pieces'),
     message: `The string splits into ${pieces} balanced pieces.`,
+    why: 'Every letter has been read, and each zero balance was counted as a cut, so the count is the largest number of pieces.',
+    compare: null,
     snapshot: { index: s.length - 1, balance, pieces, piece: '' },
   })
   return { input: { s }, result: pieces, frames }

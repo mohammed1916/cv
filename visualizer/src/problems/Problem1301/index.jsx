@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -18,8 +18,8 @@ const definition = {
     { name: "Grid DP with counts", intuition: "Keep the best score and path count for each cell from its three predecessors.", time: "O(n^2)", space: "O(n^2)" },
   ],
   examples: [
-    { label: 'Official', input: '{"board":["E23","2X2","12S"]}' },
-    { label: 'Blocked', input: '{"board":["E11","XXX","11S"]}' },
+    { label: 'Two routes with one obstacle', input: '{"board":["E50","XX6","27S"]}' },
+    { label: 'Mixed digits', input: '{"board":["E47","1X6","38S"]}' },
     { label: 'Two by two', input: '{"board":["E1","1S"]}' },
     { label: 'Blocked centre', input: '{"board":["E99","X9X","99S"]}' },
     { label: 'Largest board', input: '{"board":["E0556","417X1","9X290","35X81","5356S"]}' },
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function PathsWithMaxScore() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid matrix={run.board.map(row => [...row])} label="Board" activeCell={{ row: step.row, col: step.col }} />
     <MatrixGrid matrix={step.table} label="Best score from S (· = not reached)" activeCell={{ row: step.row, col: step.col }} />
     <output aria-label="Status">{step.message}</output>

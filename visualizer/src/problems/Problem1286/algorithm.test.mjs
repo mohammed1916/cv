@@ -4,8 +4,8 @@ import { buildTrace, parseInput } from './algorithm.js'
 
 const solve = input => buildTrace(parseInput(JSON.stringify(input))).result
 
-test('1286 official example', () => {
-  assert.deepEqual(solve({ characters: 'abc', combination_length: 2 }), ['ab', 'ac', 'bc'])
+test('1286 authored example', () => {
+  assert.deepEqual(solve({ characters: 'mnp', combination_length: 2 }), ['mn', 'mp', 'np'])
 })
 
 test('1286 a full-length combination yields only the whole string', () => {

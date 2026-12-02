@@ -30,7 +30,7 @@ export function buildTrace({ m, n, indices }) {
   const cols = Array(n).fill(0)
   const snap = (extra = {}) => ({ rows: [...rows], cols: [...cols], m, n, ...extra })
   const frames = [{
-    phase: 'start', activeLine: L('const rows = Array(m)'), pythonLine: P('rows = [0] * m'), snapshot: snap(),
+    phase: 'start', activeLine: L('const rows = Array(m)'), pythonLine: P('rows = [0] * m'), snapshot: snap(), why: 'Each operation touches a whole row and a whole column, so every cell depends only on how often its row and column were hit. Two counters are enough.', compare: null,
     message: `A ${m} by ${n} matrix starts at zero. We will apply ${indices.length} operations using one counter per row and per column.`,
   }]
 
@@ -39,7 +39,7 @@ export function buildTrace({ m, n, indices }) {
     cols[c] += 1
     frames.push({
       phase: 'apply', activeLine: L('rows[r] += 1'), pythonLine: P('rows[r] += 1'),
-      snapshot: snap({ applied: i + 1, focus: [r, c] }),
+      snapshot: snap({ applied: i + 1, focus: [r, c] }), why: 'Adding one to a row and one to a column flips the parity of every cell in that row and column. Only the counter parity matters later, so the matrix itself is never built.', compare: null,
       message: `Operation ${i + 1} adds one to row ${r} and column ${c}. Row ${r} now holds ${rows[r]} and column ${c} now holds ${cols[c]}.`,
     })
   })
@@ -51,13 +51,13 @@ export function buildTrace({ m, n, indices }) {
     count += inRow
     frames.push({
       phase: 'scan', activeLine: L('if ((rows[r] + cols[c])'), pythonLine: P('if (rows[r] + cols[c])'),
-      snapshot: snap({ scanRow: r, rowOdd: inRow, count }),
+      snapshot: snap({ scanRow: r, rowOdd: inRow, count }), why: 'A cell is odd when its row counter and column counter have different parity. For this row we count the columns whose parity differs from it.', compare: { left: { label: 'Odd cells in row', value: inRow }, right: { label: 'Columns in row', value: n }, op: '<=', verdict: 'A row cannot hold more odd cells than it has columns, so the count is valid.' },
       message: `Row ${r} has counter ${rows[r]}. Its cells are odd where the column counter has the opposite parity, so this row contributes ${inRow}. Running total ${count}.`,
     })
   }
 
   frames.push({
-    phase: 'done', activeLine: L('return count'), pythonLine: P('return count'), snapshot: snap({ count }),
+    phase: 'done', activeLine: L('return count'), pythonLine: P('return count'), snapshot: snap({ count }), why: 'Every row has been scanned, so the running total covers each cell exactly once.', compare: null,
     message: `Return ${count}: the number of odd cells after every operation.`,
   })
   return { input: { m, n, indices }, result: count, frames }

@@ -32,6 +32,8 @@ export function buildTrace(grid) {
   const frames = [{
     phase: 'start', activeLine: L('const reach = Array.from'), pythonLine: P('reach = [[False]'), snapshot: snap(),
     message: `A ${m} by ${n} grid. Land is 0 and water is 1. A closed island is land that never reaches the outer edge.`,
+    why: 'Nothing is marked yet, so every land cell still has to be classified as edge-connected or enclosed.',
+    compare: null,
   }]
 
   // Flood one land component from (sr, sc). Returns whether it reaches the edge.
@@ -48,6 +50,10 @@ export function buildTrace(grid) {
         message: phase === 'border'
           ? `Land cell (${r}, ${c}) is reachable from the edge, so it cannot be enclosed.`
           : `Flood cell (${r}, ${c}). ${touches ? 'This island already reaches the edge, so it will not count.' : 'Nothing so far touches the edge.'}`,
+        why: phase === 'border'
+          ? 'A land cell on the outer ring, or connected to one, can walk off the grid, so it can never be enclosed.'
+          : 'This land cell was not reached from the edge, so its island may be enclosed. Flooding it finds the whole island and whether it touches the edge.',
+        compare: null,
       })
       for (const [dr, dc] of STEPS) {
         const nr = r + dr
@@ -63,6 +69,8 @@ export function buildTrace(grid) {
   frames.push({
     phase: 'border', activeLine: L('if ((r === 0 || r === m - 1'), pythonLine: P('if (r in (0, m - 1)'), snapshot: snap(),
     message: 'Sweep the outer ring. Each land cell found there starts a flood that marks everything it can reach.',
+    why: 'Land on the border is safe from enclosure, so marking it first means the interior check only has to look at what is left.',
+    compare: null,
   })
   for (let r = 0; r < m; r++) {
     for (let c = 0; c < n; c++) {
@@ -82,6 +90,11 @@ export function buildTrace(grid) {
         message: touches
           ? `The island from (${r}, ${c}) reaches the edge, so it is not counted.`
           : `The island from (${r}, ${c}) never reaches the edge. It is enclosed, so the count is ${count}.`,
+        why: 'Only islands that never touch the edge are enclosed, so the flood result decides whether this island is counted.',
+        compare: {
+          left: { label: 'Island touches edge', value: touches ? 1 : 0 }, right: { label: 'Needed to count', value: 0 }, op: '=',
+          verdict: touches ? 'It touches the edge, so it is not counted.' : 'It never touches the edge, so it is counted.',
+        },
       })
     }
   }
@@ -89,6 +102,8 @@ export function buildTrace(grid) {
   frames.push({
     phase: 'done', activeLine: L('return count'), pythonLine: P('return count'), snapshot: snap({ count }),
     message: `Return ${count}: the number of enclosed land islands.`,
+    why: 'Every land cell has been either marked from the edge or counted as an enclosed island, so the count is complete.',
+    compare: null,
   })
   return { input: grid, result: count, frames }
 }

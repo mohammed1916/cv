@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -12,7 +12,7 @@ const definition = {
     { name: "Right-to-left carry scan", intuition: "Scan the bits from the right, tracking a carry.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Mixed bits', input: '"1101"' },
+    { label: 'Mixed bits', input: '"10110"' },
     { label: 'Two digits', input: '"11"' },
     { label: 'Power of two', input: '"1000"' },
     { label: "Single one", input: "\"1\"" },
@@ -25,7 +25,7 @@ const definition = {
 const cell = { minWidth: 40, padding: 12, textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text)' }
 
 export default function ReduceBinaryToOne() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { bits, index, value, carry, steps } = step.snapshot
     return <>
       <div role="img" aria-label="Binary digits, least significant on the right" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

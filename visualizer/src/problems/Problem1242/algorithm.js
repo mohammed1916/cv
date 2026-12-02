@@ -17,22 +17,31 @@ export function buildTrace({ start, links }) {
   const seen = new Set([start])
   const queue = [start]
   const order = []
-  const frames = [{ phase: 'start', pythonLine: PL('visited = {start}'), activeLine: L('const seen = new Set'), state: [`host ${h}`], message: `Crawl only ${h}.` }]
+  const frames = [{ phase: 'start', pythonLine: PL('visited = {start}'), activeLine: L('const seen = new Set'), state: [`host ${h}`], message: `Crawl only ${h}.`,
+    why: 'Only pages on the start host are crawled, so the host is fixed once and every link is checked against it.', compare: null }]
   while (queue.length) {
     const page = queue.shift()
     order.push(page)
-    frames.push({ phase: 'visit', pythonLine: PL('order.append(page)'), activeLine: L('const page = queue.shift()'), state: [...order], message: `Visit ${page}.` })
+    frames.push({ phase: 'visit', pythonLine: PL('order.append(page)'), activeLine: L('const page = queue.shift()'), state: [...order], message: `Visit ${page}.`,
+      why: `${page} is the oldest queued page, so breadth-first order visits it next and records it in the result.`, compare: null })
     for (const nxt of links[page] || []) {
-      if (host(nxt) === h && !seen.has(nxt)) {
+      const linkHost = host(nxt)
+      if (linkHost === h && !seen.has(nxt)) {
         seen.add(nxt)
         queue.push(nxt)
-        frames.push({ phase: 'queue', pythonLine: PL('queue.append(nxt)'), activeLine: L('if (hostname(nxt) === h'), state: [...order, `queued ${nxt}`], message: `${nxt} is on this host and new, so queue it.` })
+        frames.push({ phase: 'queue', pythonLine: PL('queue.append(nxt)'), activeLine: L('if (hostname(nxt) === h'), state: [...order, `queued ${nxt}`], message: `${nxt} is on this host and new, so queue it.`,
+          why: `${nxt} is on the crawl host and has not been seen, so it is marked seen now and queued, so no later link can queue it again.`,
+          compare: { left: { label: 'Link host', value: linkHost }, right: { label: 'Crawl host', value: h }, op: '=', verdict: 'Same host and not seen yet, so queue it.' } })
       } else {
-        frames.push({ phase: 'skip', pythonLine: PL('if nxt.split'), activeLine: L('if (hostname(nxt) === h'), state: [...order], message: `${nxt} is skipped: other host or already seen.` })
+        frames.push({ phase: 'skip', pythonLine: PL('if nxt.split'), activeLine: L('if (hostname(nxt) === h'), state: [...order], message: `${nxt} is skipped: other host or already seen.`,
+          why: linkHost === h ? `${nxt} is on the crawl host but was already seen, so queuing it again would repeat a page.` : `${nxt} is on another host, which this crawl never fetches.`,
+          compare: { left: { label: 'Link host', value: linkHost }, right: { label: 'Crawl host', value: h }, op: '=', verdict: linkHost === h ? 'Same host but already seen, so skip.' : 'Different host, so skip.' } })
       }
     }
   }
-  frames.push({ phase: 'done', pythonLine: PL('return order'), activeLine: L('return order'), state: [...order], message: `${order.length} pages were visited.` })
+  frames.push({ phase: 'done', pythonLine: PL('return order'), activeLine: L('return order'), state: [...order], message: `${order.length} pages were visited.`,
+    why: 'The queue is empty, so every reachable page on this host has been visited once, and the visit order is the answer.',
+    compare: { left: { label: 'Pages visited', value: order.length }, right: { label: 'Pages seen', value: seen.size }, op: '=', verdict: 'Every seen page was visited.' } })
   return { input: { start, links }, result: order, frames }
 }
 

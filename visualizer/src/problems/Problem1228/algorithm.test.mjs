@@ -30,14 +30,14 @@ function oracle(arr) {
   return arr[0]
 }
 
-test('the first example finds 9 between 7 and 11', () => {
-  const run = buildTrace(parseInput('[5,7,11,13]'))
-  assert.equal(run.result, 9)
+test('a gap after 8 is found between 8 and 14', () => {
+  const run = buildTrace(parseInput('[2,5,8,14,17]'))
+  assert.equal(run.result, 11)
   assertFrameInvariants(run)
 })
 
 test('a decreasing progression works with a negative step', () => {
-  assert.equal(solve('[15,13,11,7]'), 9)
+  assert.equal(solve('[20,16,12,4,0]'), 8)
 })
 
 test('a constant progression returns its repeated value', () => {

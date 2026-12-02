@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -12,8 +12,8 @@ const definition = {
     { name: "Greedy by remaining counts", intuition: "Each step add the letter with the most remaining count that does not break the rule.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Balanced', input: '{"a": 2, "b": 2, "c": 1}' },
-    { label: 'One dominant', input: '{"a": 1, "b": 1, "c": 7}' },
+    { label: 'Balanced', input: '{"a": 3, "b": 1, "c": 2}' },
+    { label: 'One dominant', input: '{"a": 1, "b": 2, "c": 6}' },
     { label: 'Single letter', input: '{"a": 0, "b": 0, "c": 4}' },
     { label: "One letter", input: "{\"a\":1,\"b\":0,\"c\":0}" },
     { label: "Two equal kinds", input: "{\"a\":5,\"b\":0,\"c\":5}" },
@@ -43,7 +43,7 @@ function Budgets({ start, remaining, order = [], candidate = null }) {
 }
 
 export default function LongestHappyString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { result, remaining, order, candidate } = step.snapshot
     const letters = [...result]
     return <>

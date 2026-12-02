@@ -58,26 +58,26 @@ export function buildTrace(input) {
   let total = 0;
   const PY_OF = { 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 10: 9 };
   const frame = (activeLine, phase, message, extra = {}) => frames.push({
-    activeLine, pythonLine: PY_OF[activeLine], phase, message, rating: [...rating], total, j: null, counts: null, contribution: 0, ...extra,
+    activeLine, pythonLine: PY_OF[activeLine], phase, message, rating: [...rating], total, j: null, counts: null, contribution: 0, why: null, compare: null, ...extra,
   });
 
-  frame(2, "init", "Start with zero teams.");
+  frame(2, "init", "Start with zero teams.", { why: "Every team has a middle soldier, so the total is built up one middle at a time, starting from zero." });
   for (let j = 0; j < n; j++) {
-    frame(3, "scan", `Use soldier ${j} (rating ${rating[j]}) as the middle of the team.`, { j });
+    frame(3, "scan", `Use soldier ${j} (rating ${rating[j]}) as the middle of the team.`, { j, why: "Soldier j can be the middle of a team only when one soldier before it and one after it fit the same ordering, so each soldier is tried once as the middle." });
     const counts = { leftLess: 0, leftGreater: 0, rightLess: 0, rightGreater: 0 };
     for (let i = 0; i < j; i++) if (rating[i] < rating[j]) counts.leftLess++;
-    frame(4, "count", `Left side: ${counts.leftLess} soldier(s) with a smaller rating.`, { j, counts: { ...counts } });
+    frame(4, "count", `Left side: ${counts.leftLess} soldier(s) with a smaller rating.`, { j, counts: { ...counts }, why: "A left soldier with a smaller rating can be the first member of an increasing team whose middle is j." });
     for (let i = 0; i < j; i++) if (rating[i] > rating[j]) counts.leftGreater++;
-    frame(5, "count", `Left side: ${counts.leftGreater} soldier(s) with a larger rating.`, { j, counts: { ...counts } });
+    frame(5, "count", `Left side: ${counts.leftGreater} soldier(s) with a larger rating.`, { j, counts: { ...counts }, why: "A left soldier with a larger rating can be the first member of a decreasing team whose middle is j." });
     for (let k = j + 1; k < n; k++) if (rating[k] < rating[j]) counts.rightLess++;
-    frame(6, "count", `Right side: ${counts.rightLess} soldier(s) with a smaller rating.`, { j, counts: { ...counts } });
+    frame(6, "count", `Right side: ${counts.rightLess} soldier(s) with a smaller rating.`, { j, counts: { ...counts }, why: "A right soldier with a smaller rating can be the last member of a decreasing team whose middle is j." });
     for (let k = j + 1; k < n; k++) if (rating[k] > rating[j]) counts.rightGreater++;
-    frame(7, "count", `Right side: ${counts.rightGreater} soldier(s) with a larger rating.`, { j, counts: { ...counts } });
+    frame(7, "count", `Right side: ${counts.rightGreater} soldier(s) with a larger rating.`, { j, counts: { ...counts }, why: "A right soldier with a larger rating can be the last member of an increasing team whose middle is j." });
     const contribution = counts.leftLess * counts.rightGreater + counts.leftGreater * counts.rightLess;
     total += contribution;
-    frame(8, "add", `Teams centred on ${j}: ${counts.leftLess}×${counts.rightGreater} increasing + ${counts.leftGreater}×${counts.rightLess} decreasing = ${contribution}.`, { j, counts: { ...counts }, contribution });
+    frame(8, "add", `Teams centred on ${j}: ${counts.leftLess}×${counts.rightGreater} increasing + ${counts.leftGreater}×${counts.rightLess} decreasing = ${contribution}.`, { j, counts: { ...counts }, contribution, why: "Each increasing team pairs a left-smaller soldier with a right-larger one, and each decreasing team pairs a left-larger with a right-smaller one, so the two products count every team centred on j." });
   }
-  frame(10, "done", `Return ${total} teams.`, { result: total });
+  frame(10, "done", `Return ${total} teams.`, { result: total, why: "Every middle has been tried, so the running total counts every increasing and decreasing team." });
 
   return { input: { rating }, result: total, frames };
 }

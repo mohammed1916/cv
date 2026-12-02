@@ -19,29 +19,55 @@ const cappedSum = (arr, cap) => arr.reduce((sum, v) => sum + Math.min(v, cap), 0
 
 export function buildTrace({ arr, target }) {
   const frames = []
-  const frame = (phase, line, message, snapshot, pyLine = line) => frames.push({ phase, activeLine: L(line), pythonLine: P(pyLine), snapshot, message })
+  const frame = (phase, line, message, snapshot, pyLine = line, extra = {}) => frames.push({ phase, activeLine: L(line), pythonLine: P(pyLine), snapshot, message, ...extra })
   let low = 0
   let high = Math.max(...arr)
   const base = { arr: [...arr], target, low, high, mid: null, midSum: null, belowSum: null, lowSum: null }
-  frame('start', 'high = max(arr)', `Caps range from ${low} to ${high}. The target is ${target}.`, { ...base }, 'max(arr)')
+  frame('start', 'high = max(arr)', `Caps range from ${low} to ${high}. The target is ${target}.`, { ...base }, 'max(arr)', {
+    why: 'Capped sums never fall as the cap rises, so the answer lies somewhere between 0 and the largest value and can be narrowed by halving.',
+    compare: null,
+  })
   while (low < high) {
     const mid = Math.floor((low + high) / 2)
     const midSum = cappedSum(arr, mid)
-    frame('probe', 'mid = (low + high)', `Try cap ${mid}: the capped sum is ${midSum}.`, { ...base, low, high, mid, midSum })
+    frame('probe', 'mid = (low + high)', `Try cap ${mid}: the capped sum is ${midSum}.`, { ...base, low, high, mid, midSum }, undefined, {
+      why: 'Halving the range needs one probe in the middle, so the capped sum at that cap decides which half to keep.',
+      compare: null,
+    })
     if (midSum < target) {
       low = mid + 1
-      frame('narrow', 'low = mid + 1', `${midSum} is short of ${target}, so the cap must be larger. Search above ${mid}.`, { ...base, low, high, mid, midSum })
+      frame('narrow', 'low = mid + 1', `${midSum} is short of ${target}, so the cap must be larger. Search above ${mid}.`, { ...base, low, high, mid, midSum }, undefined, {
+        why: 'A cap at mid leaves the sum short of the target, and a larger cap never lowers the sum, so caps at or below mid cannot be the answer.',
+        compare: { left: { label: 'Capped sum', value: midSum }, right: { label: 'Target', value: target }, op: '<',
+          verdict: 'The sum is short, so the cap must rise.' },
+      })
     } else {
       high = mid
-      frame('narrow', 'high = mid', `${midSum} reaches ${target}, so the answer is at most ${mid}.`, { ...base, low, high, mid, midSum })
+      frame('narrow', 'high = mid', `${midSum} reaches ${target}, so the answer is at most ${mid}.`, { ...base, low, high, mid, midSum }, undefined, {
+        why: 'A cap at mid already reaches the target, so a smaller cap might still do, and the upper part of the range can be dropped.',
+        compare: { left: { label: 'Capped sum', value: midSum }, right: { label: 'Target', value: target }, op: '>=',
+          verdict: 'The sum reaches the target, so the answer is at this cap or below.' },
+      })
     }
   }
   const lowSum = cappedSum(arr, low)
   const belowSum = low > 0 ? cappedSum(arr, low - 1) : null
   const useBelow = low > 0 && Math.abs(belowSum - target) <= Math.abs(lowSum - target)
-  frame('compare', 'if low > 0 and', `Cap ${low} gives sum ${lowSum}; cap ${low - 1} gives ${belowSum ?? 'no cap'}. Distances ${Math.abs(lowSum - target)} and ${belowSum === null ? '—' : Math.abs(belowSum - target)}.`, { ...base, low, high, lowSum, belowSum })
+  const compareNeighbours = low > 0 ? {
+    left: { label: 'Distance at cap below', value: Math.abs(belowSum - target) },
+    right: { label: 'Distance at low', value: Math.abs(lowSum - target) },
+    op: useBelow ? '<=' : '>',
+    verdict: useBelow ? 'The cap below is at least as close, and ties go to the smaller cap.' : 'The cap at low is closer, so it is the answer.',
+  } : null
+  frame('compare', 'if low > 0 and', `Cap ${low} gives sum ${lowSum}; cap ${low - 1} gives ${belowSum ?? 'no cap'}. Distances ${Math.abs(lowSum - target)} and ${belowSum === null ? '—' : Math.abs(belowSum - target)}.`, { ...base, low, high, lowSum, belowSum }, undefined, {
+    why: 'The first cap that reaches the target and the cap just below it are the only candidates, so their distances to the target decide the answer.',
+    compare: compareNeighbours,
+  })
   const result = useBelow ? low - 1 : low
-  frame('done', useBelow ? 'return low - 1' : '# nearest', `The best cap is ${result}.`, { ...base, low, high, lowSum, belowSum, result }, useBelow ? 'return low - 1' : '# nearest')
+  frame('done', useBelow ? 'return low - 1' : '# nearest', `The best cap is ${result}.`, { ...base, low, high, lowSum, belowSum, result }, useBelow ? 'return low - 1' : '# nearest', {
+    why: 'The closer of the two candidates has been chosen, so no other cap can be nearer to the target.',
+    compare: null,
+  })
   return { input: { arr: [...arr], target }, result, frames }
 }
 

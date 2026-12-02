@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -35,7 +35,7 @@ function Table({ rows, label, highlight }) {
 }
 
 export default function Shift2DGrid() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const { source, result, index, target, complete } = step.snapshot
     const n = source[0].length
     const at = i => (i === undefined || i < 0 ? null : [Math.floor(i / n), i % n])

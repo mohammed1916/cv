@@ -35,6 +35,9 @@ export function buildTrace({ grid, k }) {
   })
   const frames = [{
     phase: 'start', activeLine: L('k = k % total'), pythonLine: P('k %= total'), snapshot: snap(),
+    why: 'A full lap of total cells returns every value to where it started, so only the remainder of k after dividing by total moves anything.',
+    compare: { left: { label: 'Shift k', value: k }, right: { label: 'Cell count', value: total }, op: k >= total ? '>=' : '<',
+      verdict: k >= total ? 'The shift wraps at least once, so the reduced shift is used.' : 'The shift is less than one lap, so it stays as given.' },
     message: `${total} cells, so shifting by ${k} is the same as shifting by ${kEff}. Each value moves forward ${kEff} flat positions, wrapping from the last cell to the first.`,
   }]
 
@@ -44,12 +47,16 @@ export function buildTrace({ grid, k }) {
     frames.push({
       phase: 'place', activeLine: L('const target = (index + k) % total'), pythonLine: P('target = (index + k) % total'),
       snapshot: snap({ index, target, value: flat[index], filled: index + 1 }),
+      why: 'Flattening lets one formula move each value by the same shift, and the row and column come back from the new flat index.',
+      compare: { left: { label: 'Index plus shift', value: index + kEff }, right: { label: 'Cell count', value: total }, op: index + kEff >= total ? '>=' : '<',
+        verdict: index + kEff >= total ? 'It passes the last cell, so the value wraps to the start.' : 'It stays before the end, so no wrap is needed.' },
       message: `Value ${flat[index]} at flat position ${index} (row ${Math.floor(index / n)}, column ${index % n}) moves to position ${target} (row ${Math.floor(target / n)}, column ${target % n}).`,
     })
   }
 
   frames.push({
     phase: 'done', activeLine: L('return result'), pythonLine: P('return result'), snapshot: snap({ complete: true }),
+    why: 'Every flat position has been written exactly once, so the filled table is the complete shifted grid.', compare: null,
     message: 'Every cell is filled exactly once, so the table is the shifted grid.',
   })
   return { input: { grid, k }, result, frames }

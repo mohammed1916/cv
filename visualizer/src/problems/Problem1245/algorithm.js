@@ -110,23 +110,23 @@ export function buildTrace({ n, edges }) {
     wave: null, source: null, dist: Array(n).fill(-1), current: null, far: null, path: [], ...extra,
   })
 
-  emit('setup', 'adj ← adjacency lists built from edges', 'adj = [[] for _ in range(n)]', `Tree with ${n} node${n === 1 ? '' : 's'} and ${edges.length} edge${edges.length === 1 ? '' : 's'}.`)
+  emit('setup', 'adj ← adjacency lists built from edges', 'adj = [[] for _ in range(n)]', `Tree with ${n} node${n === 1 ? '' : 's'} and ${edges.length} edge${edges.length === 1 ? '' : 's'}.`, { why: 'A search can only move along edges it knows about, so each edge is stored in the lists of both of its ends.', compare: null })
 
   function bfs(source, wave) {
     const dist = Array(n).fill(-1)
     const parent = Array(n).fill(-1)
     dist[source] = 0
     const queue = [source]
-    emit(wave, 'dist ← -1 for every node; dist[source] ← 0', 'dist[source] = 0', `Start the ${wave === 'first' ? 'first' : 'second'} sweep at node ${source}.`, { wave, source, dist: dist.slice() })
+    emit(wave, 'dist ← -1 for every node; dist[source] ← 0', 'dist[source] = 0', `Start the ${wave === 'first' ? 'first' : 'second'} sweep at node ${source}.`, { wave, source, dist: dist.slice(), why: 'A breadth-first sweep labels nodes in order of their edge distance from the source, so the last label tells how far the tree reaches from there.', compare: null })
     while (queue.length) {
       const v = queue.shift()
-      emit(wave, 'v ← pop front of queue', 'v = queue.popleft()', `Expand node ${v} at distance ${dist[v]}.`, { wave, source, dist: dist.slice(), current: v })
+      emit(wave, 'v ← pop front of queue', 'v = queue.popleft()', `Expand node ${v} at distance ${dist[v]}.`, { wave, source, dist: dist.slice(), current: v, why: `Node ${v} is the next one in the queue, so its neighbours are checked for new nodes before anything further away.`, compare: null })
       for (const w of adj[v]) {
         if (dist[w] === -1) {
           dist[w] = dist[v] + 1
           parent[w] = v
           queue.push(w)
-          emit(wave, 'IF dist[w] = -1 THEN dist[w] ← dist[v] + 1; parent[w] ← v; push w', 'if dist[w] == -1', `Node ${w} is new at distance ${dist[w]}.`, { wave, source, dist: dist.slice(), current: w })
+          emit(wave, 'IF dist[w] = -1 THEN dist[w] ← dist[v] + 1; parent[w] ← v; push w', 'if dist[w] == -1', `Node ${w} is new at distance ${dist[w]}.`, { wave, source, dist: dist.slice(), current: w, why: `Node ${w} has not been labelled yet, so this sweep reaches it through node ${v} and records one more edge.`, compare: { left: { label: 'Label of node ' + w + ' before', value: -1 }, right: { label: 'Unvisited marker', value: -1 }, op: '=', verdict: `Still unvisited, so node ${w} takes distance ${dist[w]}.` } })
         }
       }
     }
@@ -143,6 +143,6 @@ export function buildTrace({ n, edges }) {
   const path = []
   for (let v = endB; v !== -1; v = second.parent[v]) path.push(v)
   emit('done', 'RETURN dist[endB]', 'return dist[end_b]', `Longest path: ${diameter} edge${diameter === 1 ? '' : 's'} from ${endA} to ${endB}.`,
-    { wave: 'second', source: endA, dist: second.dist.slice(), far: endB, path, result: diameter })
+    { wave: 'second', source: endA, dist: second.dist.slice(), far: endB, path, result: diameter, why: 'The second sweep started at one end of a longest path, so its farthest node is the other end and its distance is the diameter.', compare: null })
   return { input: { n, edges }, result: diameter, frames }
 }

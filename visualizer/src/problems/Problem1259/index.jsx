@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import CircleSplitView from './CircleSplitView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -13,8 +13,8 @@ const definition = {
     { name: "Interval DP with Catalan split", intuition: "Person 0 shakes hands with one partner, which splits the rest into two independent sides.", time: "O(n^2)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Four people', input: '4' },
-    { label: 'Six people', input: '6' },
+    { label: 'Ten people', input: '10' },
+    { label: 'Twelve people', input: '12' },
     { label: 'Two people', input: '2' },
     { label: 'Largest even group', input: '20' },
     { label: 'Eight people', input: '8' },
@@ -24,7 +24,7 @@ const definition = {
 
 export default function Problem1259HandshakesThatDontCross() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <CircleSplitView run={run} step={step} />}
       renderReasoning={() => (

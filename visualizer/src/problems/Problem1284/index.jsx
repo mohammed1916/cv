@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -7,7 +7,7 @@ const definition = {
     { id: 'explore', label: 'Flip', description: 'Each flip XORs a toggle mask into the state.' },
     { id: 'done', label: 'Zero', description: 'Stop at the first all zero state.' },
   ],
-  parse: parseInput, build: buildTrace, code, python,
+  number: '1284', parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Matrix rows (JSON array of 1 to 3 arrays of 0 or 1)',
   url: 'https://leetcode.com/problems/minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix/',
   complexity: 'O(2^(m*n) * m*n) time and space in the worst case. The visualization caps the matrix at 3 by 3.',
@@ -17,8 +17,8 @@ const definition = {
   ],
   examples: [
     { label: 'Three by three board', input: '[[1,1,0],[0,1,1],[1,0,0]]' },
-    { label: 'Already zero', input: '[[0]]' },
-    { label: 'Example 3', input: '[[1,0,0],[1,0,1],[1,0,0]]' },
+    { label: 'Already zero', input: '[[0,0],[0,0]]' },
+    { label: 'Plus shape clears in one flip', input: '[[0,1,0],[1,1,1],[0,1,0]]' },
     { label: 'Single one', input: '[[1]]' },
     { label: 'Full ones', input: '[[1,1,1],[1,1,1],[1,1,1]]' },
     { label: 'Long run: 3 by 3 pattern', input: '[[1,0,1],[0,1,0],[1,1,1]]' },
@@ -26,7 +26,7 @@ const definition = {
 }
 
 export default function BinaryFlips() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const n = run.input[0].length
     return <>
       <table aria-label="Current matrix" className="flip-matrix"><tbody>

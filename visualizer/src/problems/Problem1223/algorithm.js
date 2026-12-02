@@ -27,6 +27,8 @@ export function buildTrace({ n, rollMax }) {
   frames.push({
     phase: 'start', activeLine: L('let runs = rollMax'), pythonLine: P('runs = ['),
     message: 'After one roll every face has one sequence, a run of length one.',
+    why: 'With one roll there is no earlier face to continue, so each of the six faces starts its own run of length one.',
+    compare: null,
     snapshot: { length: 1, runs: copyRuns(runs), total: 6 },
   })
   for (let length = 2; length <= n; length++) {
@@ -34,6 +36,8 @@ export function buildTrace({ n, rollMax }) {
     frames.push({
       phase: 'inspect', activeLine: L('const total = runs.flat()'), pythonLine: P('total = sum'),
       message: `Read the ${length - 1}-roll sequences: ${total} in all, counting every face and run length.`,
+      why: 'Every sequence of the previous length can be extended by one roll, so the total of all of them is the starting pool for the next length.',
+      compare: null,
       snapshot: { length: length - 1, runs: copyRuns(runs), total },
     })
     runs = runs.map((row, f) => {
@@ -46,6 +50,8 @@ export function buildTrace({ n, rollMax }) {
     frames.push({
       phase: 'update', activeLine: L('next[1] = '), pythonLine: P('row[1] ='),
       message: `Length ${length}: face runs of length one take every sequence that ends in another face. Longer runs shift up, up to each face's limit.`,
+      why: 'A switch to face f is any sequence ending elsewhere, so subtracting the sequences that already end in f from the total gives its new run of one. A repeat only shifts a run up while that face limit allows it.',
+      compare: null,
       snapshot: { length, runs: copyRuns(runs), total: runs.reduce((sum, row) => row.reduce((s, c) => (s + c) % MOD, sum), 0) },
     })
   }
@@ -53,6 +59,8 @@ export function buildTrace({ n, rollMax }) {
   frames.push({
     phase: 'done', activeLine: L('return runs.flat()'), pythonLine: P('return sum(map'),
     message: `Total sequences of length ${n}: ${result}.`,
+    why: 'All n rolls have been counted face by face and run by run, so the sum over every row is the answer.',
+    compare: null,
     snapshot: { length: n, runs: copyRuns(runs), total: result },
   })
   return { input: { n, rollMax }, result, frames }
