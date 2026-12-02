@@ -1,0 +1,4 @@
+[submodule "visualizer-vscode"]
+	path = visualizer-vscode
+	url = https://github.com/mohammed1916/visualizer-vscode.git
+	branch = main
