@@ -24,7 +24,7 @@ const definition = {
 }
 
 function DecodeWaysVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <DecodeWaysScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <DecodeWaysScene run={run} step={step} />} />
 }
 
 export default withProblemStory(DecodeWaysVisualizer, storyGuide);

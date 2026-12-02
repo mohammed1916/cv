@@ -13,7 +13,7 @@ const definition = {
   inputLabel: 'a and b (JSON object of two arrays)',
   url: 'https://leetcode.com/problems/minimum-swaps-to-make-sequences-increasing/',
   complexity: 'O(n) time and O(1) extra space.',
-  intuition: 'We do this step and repeat it until every position has its keep and swap cost.'
+  intuition: 'We do this step and repeat it until every position has its keep and swap cost.',
   question: "Given two arrays of equal length, find the fewest swaps at the same index needed to make both strictly increasing.",
   approaches: [
     { name: "Two-state DP", intuition: "For each index track the cheapest count when the pair is kept as given and when it is swapped, and build each state from the previous one.", time: "O(n)", space: "O(1)" },

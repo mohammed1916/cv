@@ -12,7 +12,7 @@ const definition = {
   inputLabel: 'Color (JSON string "#rrggbb")',
   url: 'https://leetcode.com/problems/similar-rgb-color/',
   complexity: 'O(1) time: each channel has only 16 candidates.',
-  intuition: 'We do this step and repeat it until all three channels have a digit.'
+  intuition: 'We do this step and repeat it until all three channels have a digit.',
   question: "Given a colour #RRGGBB, find the most similar shorthand colour #XYXYXY, minimising the squared distance.",
   approaches: [
     { name: "Nearest shorthand per channel", intuition: "Each shorthand channel is a multiple of 17, so round each channel to the nearest multiple of 17 independently.", time: "O(1)", space: "O(1)" },

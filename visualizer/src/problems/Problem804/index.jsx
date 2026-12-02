@@ -14,7 +14,7 @@ const definition = {
   inputLabel: 'Words (JSON array of lowercase words)',
   url: 'https://leetcode.com/problems/unique-morse-code-words/',
   complexity: 'O(total letters) time and O(total length) space.',
-  intuition: 'We do this step and repeat it until every word has been converted and added to the set.'
+  intuition: 'We do this step and repeat it until every word has been converted and added to the set.',
   question: "Count the distinct Morse code transformations among a list of words.",
   approaches: [
     { name: "Set of encoded strings", intuition: "Replace each letter with its Morse code, join the codes, and count distinct results with a set.", time: "O(total length)", space: "O(total length)" },

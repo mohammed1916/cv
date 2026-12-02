@@ -17,7 +17,7 @@ const definition = {
   examples: authoredExamples.map(example => ({ label: example.label, input: JSON.stringify(example.nums) })),
   complexity: 'Time is O(n log n) for the sort. Space is O(n) for the sorted copy. The step-by-step trace shows up to 24 values; the Python solution has no such limit.',
   question: 'Given an integer array, return the fewest unit moves that make every element equal, where one move changes one element by 1.',
-  intuition: 'We sort, take the median, and repeat: measure each value's distance to the median and add it to the total, until every value is counted.',
+  intuition: 'We sort, take the median, and repeat: measure each value\'s distance to the median and add it to the total, until every value is counted.',
   approaches: [
     { name: 'Sort and move to the median', intuition: 'Total distance is smallest at a median, so sort, take the middle value and add each distance to it.', time: 'O(n log n)', space: 'O(n)' },
   ],

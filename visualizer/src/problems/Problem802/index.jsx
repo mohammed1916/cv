@@ -18,7 +18,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python, inputLabel: 'Adjacency list graph (JSON)',
   url: 'https://leetcode.com/problems/find-eventual-safe-states/',
   complexity: 'O(V + E) time and space with the reversed-graph topological peel.',
-  intuition: 'We do this step and repeat it until the queue is empty, peeling off nodes whose out-degree reaches zero.'
+  intuition: 'We do this step and repeat it until the queue is empty, peeling off nodes whose out-degree reaches zero.',
   question: "Return the nodes from which every walk leads to a terminal node, sorted in increasing order.",
   approaches: [
     { name: "Reverse graph and peel", intuition: "Nodes with no outgoing edges are safe; removing safe nodes from the reverse graph frees their predecessors whose remaining out-degree hits zero.", time: "O(V + E)", space: "O(V + E)" },
