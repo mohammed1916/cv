@@ -54,18 +54,18 @@ export function buildTrace(values) {
     const right = 2 * i + 2
     if (exists(left) && values[left] !== values[i]) {
       status[i] = 'mixed'
-      push({ phase: 'mismatch', node: i, activeLine: 8, why: `The check stops here, because the left child ${values[left]} differs from node ${i} (${values[i]}). This subtree is not univalue, so it returns false.`, compare: { left: { label: 'Left child', value: values[left] }, right: { label: 'Node', value: values[i] }, op: '!=', verdict: 'Different, so the subtree is not univalue.' }, message:`Left child ${values[left]} differs from node ${i} (${values[i]}), so it is not univalue.` })
+      push({ phase: 'mismatch', node: i, activeLine: 8, why: `The check stops here, because the left child ${values[left]} differs from node ${i} (${values[i]}). This subtree is not univalue, so it returns false.`, compare: { left: { label: 'Left child', value: values[left] }, right: { label: 'Node', value: values[i] }, op: '≠', verdict: 'Different, so the subtree is not univalue.' }, message:`Left child ${values[left]} differs from node ${i} (${values[i]}), so it is not univalue.` })
       return false
     }
     if (exists(right) && values[right] !== values[i]) {
       status[i] = 'mixed'
-      push({ phase: 'mismatch', node: i, activeLine: 9, why: `The check stops here, because the right child ${values[right]} differs from node ${i} (${values[i]}). This subtree is not univalue, so it returns false.`, compare: { left: { label: 'Right child', value: values[right] }, right: { label: 'Node', value: values[i] }, op: '!=', verdict: 'Different, so the subtree is not univalue.' }, message:`Right child ${values[right]} differs from node ${i} (${values[i]}), so it is not univalue.` })
+      push({ phase: 'mismatch', node: i, activeLine: 9, why: `The check stops here, because the right child ${values[right]} differs from node ${i} (${values[i]}). This subtree is not univalue, so it returns false.`, compare: { left: { label: 'Right child', value: values[right] }, right: { label: 'Node', value: values[i] }, op: '≠', verdict: 'Different, so the subtree is not univalue.' }, message:`Right child ${values[right]} differs from node ${i} (${values[i]}), so it is not univalue.` })
       return false
     }
     status[i] = 'uni'
     count += 1
     const compared = exists(left) ? left : exists(right) ? right : null
-    const compare = compared === null ? null : { left: { label: compared === left ? 'Left child' : 'Right child', value: values[compared] }, right: { label: 'Node', value: values[i] }, op: '==', verdict: 'Same value, so this child does not break the subtree.' }
+    const compare = compared === null ? null : { left: { label: compared === left ? 'Left child' : 'Right child', value: values[compared] }, right: { label: 'Node', value: values[i] }, op: '=', verdict: 'Same value, so this child does not break the subtree.' }
     push({ phase: 'count', node: i, activeLine: 10, why: `Both child subtrees are univalue and every child matches node ${i}. The subtree is univalue, so the count rises to ${count}.`, compare, message:`Subtree at node ${i} is univalue (${values[i]}). Count is now ${count}.` })
     return true
   }

@@ -37,12 +37,12 @@ export const pythonLineMap = { 1: 6, 2: 5, 3: 16, 4: 8, 5: 9, 6: 10, 7: 12, 8: 1
 
 export const examples = [
   {
-    label: "Every 3rd",
-    input: '{"n":3,"discount":50,"products":[1,2,3,4,5,6,7],"prices":[100,200,300,400,300,200,100],"orders":[{"product":[1,2],"amount":[1,1]},{"product":[3],"amount":[2]},{"product":[1,7],"amount":[3,2]},{"product":[4],"amount":[1]},{"product":[2,5],"amount":[2,1]},{"product":[6],"amount":[3]}]}',
+    label: "Every 4th, 25 off",
+    input: '{"n":4,"discount":25,"products":[3,8,9],"prices":[120,80,60],"orders":[{"product":[3],"amount":[2]},{"product":[8,9],"amount":[1,3]},{"product":[9],"amount":[2]},{"product":[3,8],"amount":[1,1]}]}',
   },
   {
-    label: "Every 2nd, 20 off",
-    input: '{"n":2,"discount":20,"products":[1,2],"prices":[500,250],"orders":[{"product":[1],"amount":[1]},{"product":[2],"amount":[4]},{"product":[1,2],"amount":[2,2]}]}',
+    label: "Discount on the third bill",
+    input: '{"n":3,"discount":40,"products":[5,6],"prices":[700,10],"orders":[{"product":[5],"amount":[1]},{"product":[6],"amount":[4]},{"product":[5,6],"amount":[1,2]}]}',
   },
     { label: "Every order discounted", input: "{\"n\":1,\"discount\":10,\"products\":[1],\"prices\":[100],\"orders\":[{\"product\":[1],\"amount\":[1]}]}" },
     { label: "Equal prices", input: "{\"n\":2,\"discount\":50,\"products\":[1,2],\"prices\":[200,200],\"orders\":[{\"product\":[1,2],\"amount\":[1,1]},{\"product\":[2],\"amount\":[1]}]}" },
@@ -87,24 +87,24 @@ export function buildTrace(input) {
   const frames = [];
   const bills = [];
   let count = 0;
-  frames.push({ phase: "setup", activeLine: 1, message: "Store the price of every product.", k: -1, count, subtotal: null, bills: [] });
-  frames.push({ phase: "setup", activeLine: 2, message: "Start the customer counter at 0.", k: -1, count, subtotal: null, bills: [] });
+  frames.push({ phase: "setup", activeLine: 1, message: "Store the price of every product.", why: "Each order refers to products by id, so the price lookup has to exist before any bill can be totalled.", compare: null, k: -1, count, subtotal: null, bills: [] });
+  frames.push({ phase: "setup", activeLine: 2, message: "Start the customer counter at 0.", why: "The every-nth rule depends on how many customers have checked out, so the counter must begin at zero before the first order.", compare: null, k: -1, count, subtotal: null, bills: [] });
   orders.forEach((order, k) => {
-    frames.push({ phase: "bill", activeLine: 3, message: `Customer ${k + 1} checks out.`, k, count, subtotal: null, bills: [...bills] });
+    frames.push({ phase: "bill", activeLine: 3, message: `Customer ${k + 1} checks out.`, why: "Orders are processed in arrival order, so this customer is the next one to be checked against the every-nth rule.", compare: null, k, count, subtotal: null, bills: [...bills] });
     count += 1;
-    frames.push({ phase: "bill", activeLine: 4, message: `Customer count is now ${count}.`, k, count, subtotal: null, bills: [...bills] });
+    frames.push({ phase: "bill", activeLine: 4, message: `Customer count is now ${count}.`, why: "The counter includes the customer who just arrived, so the discount test below uses this updated count.", compare: null, k, count, subtotal: null, bills: [...bills] });
     let subtotal = 0;
     order.product.forEach((p, j) => { subtotal += price.get(p) * order.amount[j]; });
-    frames.push({ phase: "bill", activeLine: 5, message: `Subtotal before discount is ${subtotal}.`, k, count, subtotal, bills: [...bills] });
+    frames.push({ phase: "bill", activeLine: 5, message: `Subtotal before discount is ${subtotal}.`, why: "Each line adds its product price times the ordered amount. The discount is applied only after this subtotal is complete.", compare: null, k, count, subtotal, bills: [...bills] });
     if (count % n === 0) {
       subtotal = subtotal * (100 - discount) / 100;
-      frames.push({ phase: "bill", activeLine: 6, message: `Customer ${count} is every ${n}th; ${discount}% off gives ${subtotal}.`, k, count, subtotal, bills: [...bills] });
+      frames.push({ phase: "bill", activeLine: 6, message: `Customer ${count} is every ${n}th; ${discount}% off gives ${subtotal}.`, why: "The customer number is a multiple of n, so the discount percentage is taken off the subtotal.", compare: { left: { label: "Customer count mod n", value: count % n }, right: { label: "Zero", value: 0 }, op: "===", verdict: "The remainder is zero, so this customer gets the discount." }, k, count, subtotal, bills: [...bills] });
     } else {
-      frames.push({ phase: "bill", activeLine: 6, message: `No discount for customer ${count}.`, k, count, subtotal, bills: [...bills] });
+      frames.push({ phase: "bill", activeLine: 6, message: `No discount for customer ${count}.`, why: "The customer number is not a multiple of n, so the subtotal is billed as it stands.", compare: { left: { label: "Customer count mod n", value: count % n }, right: { label: "Zero", value: 0 }, op: "===", verdict: "The remainder is not zero, so no discount applies." }, k, count, subtotal, bills: [...bills] });
     }
     bills.push(subtotal);
-    frames.push({ phase: "bill", activeLine: 7, message: `Bill for customer ${k + 1} is ${subtotal}.`, k, count, subtotal, bills: [...bills] });
+    frames.push({ phase: "bill", activeLine: 7, message: `Bill for customer ${k + 1} is ${subtotal}.`, why: "The final amount for this customer is stored, so the bills list stays in the same order as the orders.", compare: null, k, count, subtotal, bills: [...bills] });
   });
-  frames.push({ phase: "done", activeLine: 9, message: "All bills are computed.", k: -1, count, subtotal: null, bills: [...bills] });
+  frames.push({ phase: "done", activeLine: 9, message: "All bills are computed.", why: "Every order has been billed once, so the collected list is the answer.", compare: null, k: -1, count, subtotal: null, bills: [...bills] });
   return { input, result: bills, frames };
 }

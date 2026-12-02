@@ -58,7 +58,7 @@ export function buildTrace({ s, t }) {
   const LOOP_WHY = 'We do this step and repeat it for every position, until either a position contradicts an earlier pair or every position has been checked in both directions.'
   snap('init', 1, `Check whether "${s}" and "${t}" are isomorphic.`, { why: LOOP_WHY })
   if (s.length !== t.length) {
-    const compare = { left: { label: 'Length of s', value: s.length }, right: { label: 'Length of t', value: t.length }, op: '!=', verdict: 'Different lengths, so the answer is false.' }
+    const compare = { left: { label: 'Length of s', value: s.length }, right: { label: 'Length of t', value: t.length }, op: '≠', verdict: 'Different lengths, so the answer is false.' }
     snap('length', 2, `Lengths ${s.length} and ${t.length} differ, so the answer is false.`, { compare, why: 'Replacing one letter with one letter never changes the length, so unequal lengths cannot be isomorphic.' })
     return finish(false, 2, 'Not isomorphic: the lengths differ.', { why: 'The check stops here because the lengths differ. No one-to-one replacement can turn a string into one of a different length.' })
   }

@@ -49,7 +49,7 @@ function compareFor(frame, haystack, needle, n, m) {
     const same = haystack[i + j] === needle[j]
     return { left: { label: `haystack[${i + j}]`, value: haystack[i + j] }, right: { label: `needle[${j}]`, value: needle[j] }, op: same ? '===' : '!==', verdict: same ? 'The characters match.' : 'The characters differ.' }
   }
-  if (phase === 'match') return { left: { label: 'Matched characters', value: matched }, right: { label: 'Needle length', value: m }, op: '===', verdict: 'Every character matched.' }
+  if (phase === 'match') return { left: { label: 'Matched characters', value: matched }, right: { label: 'Needle length', value: m }, op: '=', verdict: 'Every character matched.' }
   return null
 }
 

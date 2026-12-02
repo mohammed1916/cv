@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -15,7 +15,7 @@ const definition = {
     { name: "Count then compare", intuition: "Count participants per activity, then exclude the activities at the minimum and maximum.", time: "O(f + a)", space: "O(a)" },
   ],
   examples: [
-    { label: 'Example', input: '{"activities":[{"id":1,"name":"Chess"},{"id":2,"name":"Tennis"},{"id":3,"name":"Golf"},{"id":4,"name":"Rowing"},{"id":5,"name":"Swim"},{"id":6,"name":"Yoga"}],"friends":[{"id":1,"name":"Ann","activity":1},{"id":2,"name":"Bo","activity":1},{"id":3,"name":"Cy","activity":1},{"id":4,"name":"Di","activity":2},{"id":5,"name":"Ed","activity":2},{"id":6,"name":"Fay","activity":3},{"id":7,"name":"Gus","activity":3},{"id":8,"name":"Hal","activity":3},{"id":9,"name":"Ira","activity":5},{"id":10,"name":"Jo","activity":5},{"id":11,"name":"Kim","activity":6}]}' },
+    { label: 'Middle counts kept', input: '{"activities":[{"id":1,"name":"Archery"},{"id":2,"name":"Bridge"},{"id":3,"name":"Climb"},{"id":4,"name":"Dance"}],"friends":[{"id":1,"name":"Ana","activity":1},{"id":2,"name":"Ben","activity":1},{"id":3,"name":"Cal","activity":1},{"id":4,"name":"Dee","activity":2},{"id":5,"name":"Eli","activity":3},{"id":6,"name":"Fia","activity":3},{"id":7,"name":"Gil","activity":4},{"id":8,"name":"Hana","activity":4},{"id":9,"name":"Ivo","activity":4},{"id":10,"name":"Juno","activity":4},{"id":11,"name":"Kai","activity":4}]}' },
     { label: 'All tied', input: '{"activities":[{"id":1,"name":"Chess"},{"id":2,"name":"Golf"}],"friends":[{"id":1,"name":"Ann","activity":1},{"id":2,"name":"Bo","activity":2}]}' },
     { label: "One activity", input: "{\"activities\":[{\"id\":1,\"name\":\"Chess\"}],\"friends\":[{\"id\":1,\"name\":\"Ann\",\"activity\":1}]}" },
     { label: "No friends", input: "{\"activities\":[{\"id\":1,\"name\":\"Chess\"},{\"id\":2,\"name\":\"Golf\"}],\"friends\":[]}" },
@@ -34,7 +34,7 @@ function RowTable({ label, rows }) {
 }
 
 export default function ActivityParticipants() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <RowTable label="Current rows" rows={step.rows} />
     {step.phase === 'output' && <p>Kept activities: {step.rows.map(r => r.activity).join(', ') || 'none'}</p>}
   </>} renderReasoning={() => <>

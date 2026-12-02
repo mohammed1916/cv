@@ -26,7 +26,7 @@ export function buildTrace({ s1, s2 }) {
       }
       let i = 0
       while (cur[i] === s2[i]) i++
-      frames.push({ pythonLine: 13, phase: 'mismatch', activeLine: 8, why: `Index ${i} is the first place "${cur}" and "${s2}" differ. Only a swap that puts "${s2[i]}" at index ${i} can make progress, so only those swaps are tried.`, compare: { left: { label: `cur[${i}]`, value: cur[i] }, right: { label: `s2[${i}]`, value: s2[i] }, op: '!=', verdict: 'Different, so index ' + i + ' must be fixed.' }, message: `First mismatch is index ${i}: need "${s2[i]}" there but have "${cur[i]}". Only swaps that fix this index are worth trying.`, cur, next: null, i, j: -1, steps, queue: snap(), queueSize: queue.length, seenSize: seen.size })
+      frames.push({ pythonLine: 13, phase: 'mismatch', activeLine: 8, why: `Index ${i} is the first place "${cur}" and "${s2}" differ. Only a swap that puts "${s2[i]}" at index ${i} can make progress, so only those swaps are tried.`, compare: { left: { label: `cur[${i}]`, value: cur[i] }, right: { label: `s2[${i}]`, value: s2[i] }, op: '≠', verdict: 'Different, so index ' + i + ' must be fixed.' }, message: `First mismatch is index ${i}: need "${s2[i]}" there but have "${cur[i]}". Only swaps that fix this index are worth trying.`, cur, next: null, i, j: -1, steps, queue: snap(), queueSize: queue.length, seenSize: seen.size })
       for (let j = i + 1; j < cur.length; j++) {
         if (cur[j] === s2[i] && cur[j] !== s2[j]) {
           const next = cur.slice(0, i) + cur[j] + cur.slice(i + 1, j) + cur[i] + cur.slice(j + 1)

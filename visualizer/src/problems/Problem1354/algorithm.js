@@ -40,14 +40,14 @@ export function buildTrace({ target }) {
   if (values.length === 1) {
     result = values[0] === 1
     exitKey = result ? ['return true', 'return True'] : ['return false', 'return False']
-    frames.push({ phase: 'single', pythonLine: P('if len(target) == 1'), activeLine: L('if (target.length === 1)'), values: [...values], picked: 0, message: 'A single value can only come from a start of [1].' })
+    frames.push({ phase: 'single', pythonLine: P('if len(target) == 1'), activeLine: L('if (target.length === 1)'), values: [...values], picked: 0, message: 'A single value can only come from a start of [1].', why: 'With one value there is nothing to undo, so the array is reachable only when that value is exactly 1.', compare: { left: { label: 'Value', value: values[0] }, right: { label: 'Required', value: 1 }, op: '=', verdict: values[0] === 1 ? 'It is 1, so the array is reachable.' : 'It is not 1, so the array is not reachable.' } })
   } else {
     for (;;) {
       let at = 0
       for (let i = 1; i < values.length; i++) if (values[i] > values[at]) at = i
       const x = values[at]
       const rest = total - x
-      frames.push({ phase: 'undo', pythonLine: P('x = -heapq'), activeLine: L('const x = -heap'), values: [...values], picked: at, message: `Largest ${x}; the other values sum to ${rest}.` })
+      frames.push({ phase: 'undo', pythonLine: P('x = -heapq'), activeLine: L('const x = -heap'), values: [...values], picked: at, message: `Largest ${x}; the other values sum to ${rest}.`, why: 'The last operation must have produced the largest value, so undoing starts by taking it out and checking what the rest of the array could have been.', compare: { left: { label: 'Largest', value: x }, right: { label: 'Sum of others', value: rest }, op: '<=', verdict: x <= rest ? 'The largest is not bigger than the rest, so this path cannot be undone further.' : 'The largest is bigger than the rest, so it can be reduced modulo the rest.' } })
       if (x === 1 || rest === 1) { result = true; exitKey = ['return true', 'return True']; break }
       if (x <= rest) { result = false; exitKey = ['return false', 'return False']; break }
       const next = x % rest
@@ -56,6 +56,6 @@ export function buildTrace({ target }) {
       total = rest + next
     }
   }
-  frames.push({ phase: 'done', pythonLine: P(exitKey[1]), activeLine: L(exitKey[0]), values: [...values], picked: -1, message: `Answer: ${result}.` })
+  frames.push({ phase: 'done', pythonLine: P(exitKey[1]), activeLine: L(exitKey[0]), values: [...values], picked: -1, message: `Answer: ${result}.`, why: 'The undo loop has reached a value that decides the answer, so the result is final.', compare: null })
   return { input: { target }, result, frames }
 }

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import IntervalView from '../../components/shared/IntervalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -18,8 +18,8 @@ const definition = {
     { name: "Greedy with min-heap", intuition: "Each day take the event that ends soonest among those open.", time: "O(n log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"events":[[1,2],[2,3],[3,4]]}' },
-    { label: 'Example 2', input: '{"events":[[1,2],[2,2],[3,4],[3,4]]}' },
+    { label: 'Staggered starts', input: '{"events":[[2,5],[1,3],[4,4],[6,6]]}' },
+    { label: 'Two events on one day', input: '{"events":[[1,4],[2,2],[2,2],[4,5]]}' },
     { label: "Single day", input: "{\"events\":[[5,5]]}" },
     { label: "Equal events", input: "{\"events\":[[1,3],[1,3]]}" },
     { label: "Eight events across the month", input: "{\"events\":[[1,30],[1,30],[30,30],[1,1],[15,16],[2,29],[29,30],[3,4]]}" },
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function MaxEvents() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const sorted = run.input.events.map((e, i) => i).sort((a, b) => run.input.events[a][0] - run.input.events[b][0] || run.input.events[a][1] - run.input.events[b][1])
     return <>
       <IndexedSequence label="Events in start-day order" length={sorted.length} valueAt={i => JSON.stringify(run.input.events[sorted[i]])} active={sorted.indexOf(step.index)} roleAt={i => (step.attendedIdx.includes(sorted[i]) ? 'attended' : '')} />

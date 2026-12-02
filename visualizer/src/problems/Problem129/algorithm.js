@@ -390,8 +390,8 @@ const withMessages = frames => frames.map(frame => ({ ...frame, message: frame.m
 
 // Frames that test a condition get a compare object; the leaf test checks the child count against zero.
 const compareFor = frame => {
-  if (frame.phase === 'null') return { left: { label: 'Node', value: 'None' }, right: { label: 'Empty', value: 'None' }, op: '==', verdict: 'Yes, so return 0.' }
-  if (frame.phase === 'leaf') return { left: { label: 'Children', value: 0 }, right: { label: 'Count', value: 0 }, op: '==', verdict: 'No children, so this is a leaf.' }
+  if (frame.phase === 'null') return { left: { label: 'Node', value: 'None' }, right: { label: 'Empty', value: 'None' }, op: '=', verdict: 'Yes, so return 0.' }
+  if (frame.phase === 'leaf') return { left: { label: 'Children', value: 0 }, right: { label: 'Count', value: 0 }, op: '=', verdict: 'No children, so this is a leaf.' }
   return null
 }
 const withWhy = frames => frames.map(frame => ({ ...frame, compare: compareFor(frame) }))

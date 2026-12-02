@@ -30,15 +30,15 @@ export function buildTrace(arr) {
   const counts = new Map()
   for (const v of arr) counts.set(v, (counts.get(v) ?? 0) + 1)
   const order = [...counts].sort((a, b) => b[1] - a[1])
-  const frames = [{ phase: 'count', activeLine: L('const counts'), pythonLine: P('counts = Counter'), value: null, chosen: [], removed: 0, message: `Count the values. The most frequent value appears ${order[0][1]} times.` }]
+  const frames = [{ why: 'Each value needs its number of copies before any choice, because the value with the most copies removes the most entries in one pick.', compare: null, phase: 'count', activeLine: L('const counts'), pythonLine: P('counts = Counter'), value: null, chosen: [], removed: 0, message: `Count the values. The most frequent value appears ${order[0][1]} times.` }]
   let removed = 0
   const chosen = []
   for (const [value, count] of order) {
     if (removed * 2 >= arr.length) break
     removed += count
     chosen.push(value)
-    frames.push({ phase: 'pick', activeLine: L('removed += count'), pythonLine: P('removed += count'), value, chosen: [...chosen], removed, message: `Remove every ${value} (${count} copies): ${removed} of ${arr.length} entries are gone.` })
+    frames.push({ why: 'Removing a value takes out all of its copies, so taking the most frequent remaining value gives the largest drop for one choice.', compare: { left: { label: 'Removed so far', value: removed }, right: { label: 'Half of the entries', value: arr.length / 2 }, op: '>=', verdict: removed >= arr.length / 2 ? 'At least half is gone, so the loop stops before the next value.' : 'Still under half, so another value must be removed.' }, phase: 'pick', activeLine: L('removed += count'), pythonLine: P('removed += count'), value, chosen: [...chosen], removed, message: `Remove every ${value} (${count} copies): ${removed} of ${arr.length} entries are gone.` })
   }
-  frames.push({ phase: 'done', activeLine: L('return chosen'), pythonLine: P('return chosen'), value: null, chosen: [...chosen], removed, message: `Smallest set size: ${chosen.length}.` })
+  frames.push({ why: 'Half of the entries are gone, so the number of values chosen is the smallest set size.', compare: null, phase: 'done', activeLine: L('return chosen'), pythonLine: P('return chosen'), value: null, chosen: [...chosen], removed, message: `Smallest set size: ${chosen.length}.` })
   return { input: arr, result: chosen.length, frames }
 }

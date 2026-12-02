@@ -39,7 +39,7 @@ const frame = (phase, pseudoKey, pyKey, message, snapshot, why, compare = null) 
 const loopCompare = (value, verdict) => ({
   left: { label: 'Value', value },
   right: { label: 'Zero', value: 0 },
-  op: '!=',
+  op: '≠',
   verdict,
 })
 
@@ -76,7 +76,7 @@ export function buildTrace({ n }) {
   let value = n
   if (value === 0) {
     frames.push(frame('start', 'if n == 0', 'if n == 0', 'The value is zero, so the one-digit answer is 0.', { n, digits: [] },
-      'Zero is already its own base-negative-two form, so the loop that divides would do nothing and is skipped.', { left: { label: 'Value', value: n }, right: { label: 'Zero', value: 0 }, op: '==', verdict: 'Equal, so the answer is "0".' }))
+      'Zero is already its own base-negative-two form, so the loop that divides would do nothing and is skipped.', { left: { label: 'Value', value: n }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Equal, so the answer is "0".' }))
     frames.push(frame('done', 'return digits reversed', 'return "".join', 'Result: 0.', { n, digits: [], result: '0' },
       'The zero case returns its single digit directly.', null))
     return { input: { n }, result: '0', frames }

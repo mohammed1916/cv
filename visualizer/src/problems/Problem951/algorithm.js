@@ -29,7 +29,7 @@ export function buildTrace({ root1, root2 }) {
     if (!a || !b || a.value !== b.value) {
       frames.push({ phase: 'base', activeLine: L('if only one is empty'), pythonLine: 29, ...ids, stack: [...stack], verdict: false,
         why: !a || !b ? 'One side is empty and the other is not, so this pair can never match under any flip. The recursion stops here and backtracks.' : `The values differ, so no flip can make these roots equal. The recursion stops here and backtracks.`,
-        compare: a && b ? { left: { label: 'A value', value: a.value }, right: { label: 'B value', value: b.value }, op: '!=', verdict: 'Different, so this pair fails.' } : null,
+        compare: a && b ? { left: { label: 'A value', value: a.value }, right: { label: 'B value', value: b.value }, op: '≠', verdict: 'Different, so this pair fails.' } : null,
         message: !a || !b ? 'Exactly one side is empty: not equivalent.' : `Values differ (${a.value} vs ${b.value}): not equivalent.` })
       return false
     }

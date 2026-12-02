@@ -43,14 +43,14 @@ export function buildTrace({ first, second }) {
   const a = dayNumber(first), b = dayNumber(second)
   const snap = (extra = {}) => ({ first: first.text, second: second.text, ...extra })
   const frames = [{ phase: 'start', activeLine: L('const dayCount ='), pythonLine: P('def day_number'), snapshot: snap(),
-    message: `Compare ${first.text} with ${second.text} by counting days from 1900-01-01.` }]
+    message: `Compare ${first.text} with ${second.text} by counting days from 1900-01-01.`, why: 'Both dates must be measured from one shared start, so their difference does not depend on any calendar gap between them.', compare: null }]
   frames.push({ phase: 'first', activeLine: L('const a ='), pythonLine: P('a = day_number'), snapshot: snap({ a }),
-    message: `${first.text} is day ${a} counted from 1900-01-01.` })
+    message: `${first.text} is day ${a} counted from 1900-01-01.`, why: 'The first date is turned into one running day count by adding its full years, full months and days.', compare: null })
   frames.push({ phase: 'second', activeLine: L('const b ='), pythonLine: P('b = day_number'), snapshot: snap({ a, b }),
-    message: `${second.text} is day ${b} counted from the same start.` })
+    message: `${second.text} is day ${b} counted from the same start.`, why: 'The second date uses the same method, so both counts share one origin and can be subtracted.', compare: null })
   const result = Math.abs(a - b)
   frames.push({ phase: 'done', activeLine: L('return Math.abs'), pythonLine: P('return abs'), snapshot: snap({ a, b, result }),
-    message: `The dates are ${result} day(s) apart.`, result })
+    message: `The dates are ${result} day(s) apart.`, why: 'Subtracting two day counts from the same origin gives the gap. Comparing them shows which subtraction keeps the result positive.', compare: { left: { label: 'First day count', value: a }, right: { label: 'Second day count', value: b }, op: '>=', verdict: a >= b ? 'The first date is later, so the gap is first minus second.' : 'The second date is later, so the gap is second minus first.' }, result })
   return { input: { first, second }, result, frames }
 }
 

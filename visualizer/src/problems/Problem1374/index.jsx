@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function OddCountString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Output (target length ${run.input.n})`} length={step.snapshot.out.length}
       valueAt={i => step.snapshot.out[i]} active={step.snapshot.out.length - 1} roleAt={i => (step.snapshot.out[i] === 'b' ? 'single' : '')} />
     <RecordStateTable label="Letters so far" columns={['letter', 'count', 'parity']}

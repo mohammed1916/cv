@@ -16,7 +16,7 @@ export function buildTrace({ nums, k }) {
   const returnedIds = []
   const frames = [{ phase: 'start', index: null, sums: Array(k).fill(0), target: null, bucket: null, activeLine: L('const total = '), pythonLine: P('total = sum('), why: `Total ${total} must divide into ${k} buckets with the same sum. Placing the largest numbers first makes dead ends show up early.`, message: 'Split the numbers into k buckets with equal sums.', nodeId: 0, treeCount: tree.length, returnedIds: [] }]
   if (total % k !== 0) {
-    frames.push({ phase: 'done', index: null, sums: Array(k).fill(0), target: null, bucket: null, result: false, activeLine: L('if (total % k'), pythonLine: P('if total % k'), why: `The loop stops before any search because ${total} mod ${k} is ${total % k}, not 0, so equal buckets are impossible.`, compare: { left: { label: 'Total mod k', value: total % k }, right: { label: 'Needed', value: 0 }, op: '!=', verdict: 'Not equal, so return false.' }, message: `Total ${total} does not split into ${k} equal parts.`, nodeId: 0, treeCount: tree.length, returnedIds: [] })
+    frames.push({ phase: 'done', index: null, sums: Array(k).fill(0), target: null, bucket: null, result: false, activeLine: L('if (total % k'), pythonLine: P('if total % k'), why: `The loop stops before any search because ${total} mod ${k} is ${total % k}, not 0, so equal buckets are impossible.`, compare: { left: { label: 'Total mod k', value: total % k }, right: { label: 'Needed', value: 0 }, op: '≠', verdict: 'Not equal, so return false.' }, message: `Total ${total} does not split into ${k} equal parts.`, nodeId: 0, treeCount: tree.length, returnedIds: [] })
     return { input: { nums, k }, result: false, frames, tree }
   }
   const target = total / k

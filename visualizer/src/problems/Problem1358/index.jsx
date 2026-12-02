@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, phases, code, python } from './algorithm'
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function SubstringsWithAllThreeLetters() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ step }) => {
       const { s, index, last, total, added } = step.snapshot
       const earliest = Math.min(last.a, last.b, last.c)

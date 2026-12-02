@@ -91,7 +91,7 @@ export function buildTrace(buildings) {
     const last = result[result.length - 1]
     if (!last || last[1] !== top) {
       result.push([x, top])
-      emit({ phase: 'emit', activeLine: 12, x, top, compare: { left: { label: 'Last key height', value: last ? last[1] : 0 }, right: { label: 'Tallest now', value: top }, op: '!=', verdict: 'Different, so the outline bends here and (x, height) is recorded.' }, why: last ? `The tallest is ${top} and the last key point was ${last[1]}, so the skyline changes at x=${x}.` : `This is the first height change, so the first key point is (${x}, ${top}).`, message: `Height changed to ${top} at x=${x}: key point (${x}, ${top}).` })
+      emit({ phase: 'emit', activeLine: 12, x, top, compare: { left: { label: 'Last key height', value: last ? last[1] : 0 }, right: { label: 'Tallest now', value: top }, op: '≠', verdict: 'Different, so the outline bends here and (x, height) is recorded.' }, why: last ? `The tallest is ${top} and the last key point was ${last[1]}, so the skyline changes at x=${x}.` : `This is the first height change, so the first key point is (${x}, ${top}).`, message: `Height changed to ${top} at x=${x}: key point (${x}, ${top}).` })
     } else {
       emit({ phase: 'skip', activeLine: 12, x, top, compare: { left: { label: 'Last key height', value: last ? last[1] : 0 }, right: { label: 'Tallest now', value: top }, op: '=', verdict: 'Same, so the outline stays level and nothing is recorded.' }, why: `The tallest is still ${top}, the same as the last key point, so the outline does not bend at x=${x}.`, message: `Height stays ${top} at x=${x}: no key point.` })
     }

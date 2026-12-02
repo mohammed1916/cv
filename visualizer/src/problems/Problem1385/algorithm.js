@@ -82,12 +82,16 @@ export function buildTrace(input) {
     other = null,
     gap = null,
     close = null,
-    event = null
+    event = null,
+    why = null,
+    compare = null
   }) => {
     frames.push({
       phase,
       activeLine,
       message,
+      why,
+      compare,
       snapshot: {
         arr1: [...arr1],
         arr2: [...arr2],
@@ -110,6 +114,8 @@ export function buildTrace(input) {
     phase: 'start',
     activeLine: LINE.start,
     event: 'start',
+    why: 'A value of arr1 counts only if no value of arr2 sits within d of it, so every candidate has to be checked against the whole of arr2.',
+    compare: null,
     message:
       `Count arr1 values farther than ${d} ` +
       'from every value in arr2.'
@@ -123,6 +129,8 @@ export function buildTrace(input) {
       activeLine: LINE.outer,
       index: i,
       event: 'candidate',
+      why: `arr1[${i}] is the value under test. It is rejected by the first arr2 value that lies within ${d} of it, so the scan stops there.`,
+      compare: null,
       message:
         `Select arr1[${i}] = ${arr1[i]}. ` +
         'Begin scanning arr2.'
@@ -149,6 +157,9 @@ export function buildTrace(input) {
         gap,
         close: tooClose ? j : null,
         event: tooClose ? 'boundary' : 'safe',
+        why: 'Only the gap between the two values decides whether arr2 blocks the candidate. A gap at most d blocks it; a larger gap clears this one value only.',
+        compare: { left: { label: '|arr1 - arr2|', value: gap }, right: { label: 'Distance d', value: d }, op: '<=',
+          verdict: tooClose ? 'The gap is within d, so this value blocks the candidate.' : 'The gap is larger than d, so this value does not block it.' },
         message:
           `|${arr1[i]} − ${arr2[j]}| = ${gap}. ` +
           (tooClose
@@ -168,6 +179,9 @@ export function buildTrace(input) {
           gap,
           close: j,
           event: 'rejected',
+          why: 'One blocker is enough to disqualify the candidate, so the rest of arr2 does not need to be checked for it.',
+          compare: { left: { label: '|arr1 - arr2|', value: gap }, right: { label: 'Distance d', value: d }, op: '<=',
+            verdict: 'Within d, so the candidate is rejected.' },
           message:
             `Reject ${arr1[i]} because ${arr2[j]} ` +
             `is within distance ${d}.`
@@ -187,6 +201,9 @@ export function buildTrace(input) {
         index: i,
         gap: nearest[i],
         event: 'accepted',
+        why: 'The whole of arr2 was scanned without a blocker, so the candidate is counted. Its closest arr2 value is still farther than d.',
+        compare: { left: { label: 'Nearest gap', value: nearest[i] }, right: { label: 'Distance d', value: d }, op: '>',
+          verdict: 'The nearest gap is above d, so the candidate counts.' },
         message:
           `Accept ${arr1[i]}. Every blocker is farther ` +
           `than ${d}. Count = ${count}.`
@@ -198,6 +215,8 @@ export function buildTrace(input) {
     phase: 'done',
     activeLine: LINE.done,
     event: 'done',
+    why: 'Every candidate has a verdict, and the count of accepted values is the answer.',
+    compare: null,
     message:
       `Complete! ${count} candidates qualify.`
   })

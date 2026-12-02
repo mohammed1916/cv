@@ -76,18 +76,36 @@ export function buildTrace({ s, t, maxCost }) {
   const snap = (right, extra = {}) => ({
     cost: [...cost], left, right, spent, best, maxCost, window: right >= 0 ? [left, right] : [], ...extra,
   })
-  frames.push({ phase: 'start', activeLine: 2, message: `Each position costs its character distance. The budget is ${maxCost}.`, snapshot: snap(-1) })
+  const budget = (used) => ({
+    left: { label: 'Spent', value: used }, right: { label: 'Budget', value: maxCost }, op: '<=',
+  })
+  frames.push({ phase: 'start', activeLine: 2, message: `Each position costs its character distance. The budget is ${maxCost}.`,
+    why: 'Every position has a fixed cost before the window moves, so the window only has to track a running total of those costs.',
+    compare: null, snapshot: snap(-1) })
   for (let right = 0; right < n; right++) {
     spent += cost[right]
-    frames.push({ phase: 'inspect', activeLine: 7, message: `Include position ${right} (cost ${cost[right]}). Spent ${spent} of ${maxCost}.`, snapshot: snap(right) })
+    frames.push({ phase: 'inspect', activeLine: 7, message: `Include position ${right} (cost ${cost[right]}). Spent ${spent} of ${maxCost}.`,
+      why: 'Extending the window to the right adds one position. Its cost joins the total that must stay within the budget.',
+      compare: { ...budget(spent), verdict: spent <= maxCost ? 'Still within budget, so the window stays as it is.' : 'Over budget, so shrink from the left.' },
+      snapshot: snap(right) })
     while (spent > maxCost) {
       spent -= cost[left]
       left += 1
-      frames.push({ phase: 'update', activeLine: 9, message: `Over budget: drop position ${left - 1} (cost ${cost[left - 1]}). Spent ${spent}.`, snapshot: snap(right) })
+      frames.push({ phase: 'update', activeLine: 9, message: `Over budget: drop position ${left - 1} (cost ${cost[left - 1]}). Spent ${spent}.`,
+        why: 'Costs are never negative, so removing a position from the left can only lower the total. Dropping from the left is the only way back within budget.',
+        compare: { ...budget(spent), verdict: spent <= maxCost ? 'Within budget now, so the loop stops.' : 'Still over budget, so drop another position.' },
+        snapshot: snap(right) })
     }
+    const previousBest = best
     best = Math.max(best, right - left + 1)
-    frames.push({ phase: 'update', activeLine: 12, message: `Window ${left} to ${right} has length ${right - left + 1}. Best is ${best}.`, snapshot: snap(right) })
+    frames.push({ phase: 'update', activeLine: 12, message: `Window ${left} to ${right} has length ${right - left + 1}. Best is ${best}.`,
+      why: 'A window that fits the budget is a candidate answer. We keep the longest one seen so far.',
+      compare: { left: { label: 'Window length', value: right - left + 1 }, right: { label: 'Best so far', value: previousBest }, op: '>',
+        verdict: right - left + 1 > previousBest ? 'It is longer, so it becomes the best.' : 'It is not longer, so the best stays.' },
+      snapshot: snap(right) })
   }
-  frames.push({ phase: 'done', activeLine: 14, message: `Return ${best}.`, snapshot: snap(n - 1) })
+  frames.push({ phase: 'done', activeLine: 14, message: `Return ${best}.`,
+    why: 'Every position has been processed, so the longest window seen is the answer.',
+    compare: null, snapshot: snap(n - 1) })
   return { input: { s, t, maxCost }, result: best, frames }
 }

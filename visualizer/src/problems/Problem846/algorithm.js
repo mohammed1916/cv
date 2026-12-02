@@ -16,7 +16,7 @@ export function buildTrace({ hand, groupSize }) {
   if (hand.length % groupSize) {
     push('start', 2, `${hand.length} cards cannot be split into groups of ${groupSize} (remainder ${hand.length % groupSize}): return False.`, { pythonLine: 4,
       why: `We do this step and repeat it, taking the smallest remaining card each time, until every card sits in a straight or one straight cannot be finished. The first check is the length: ${hand.length} cards in groups of ${groupSize} leaves a remainder of ${hand.length % groupSize}.`,
-      compare: { left: { label: 'Remainder', value: hand.length % groupSize }, right: { label: 'Needed', value: 0 }, op: '!=', verdict: 'Whole groups are impossible, so the answer is False.' } })
+      compare: { left: { label: 'Remainder', value: hand.length % groupSize }, right: { label: 'Needed', value: 0 }, op: '≠', verdict: 'Whole groups are impossible, so the answer is False.' } })
     push('done', 2, 'Result: False.', { pythonLine: 5,
       why: `The loop stops here before it starts because the cards cannot be split into whole groups of ${groupSize}.` })
     return { input: { hand, groupSize }, keys, result: false, frames }
@@ -27,7 +27,7 @@ export function buildTrace({ hand, groupSize }) {
     const c = count.get(card)
     if (c === 0) { push('skip', 6, `Card ${card} has no copies left (they were used by earlier groups): move on.`, { card, pythonLine: 9,
       why: `Card ${card} has 0 copies left because earlier straights used them all. Nothing starts with it, so we move on to the next card.`,
-      compare: { left: { label: `Copies of ${card}`, value: c }, right: { label: 'Copies needed', value: 0 }, op: '===', verdict: 'Nothing left to start a straight, so skip.' } }); continue }
+      compare: { left: { label: `Copies of ${card}`, value: c }, right: { label: 'Copies needed', value: 0 }, op: '=', verdict: 'Nothing left to start a straight, so skip.' } }); continue }
     push('run', 7, `The smallest remaining card is ${card} with ${c} cop${c === 1 ? 'y' : 'ies'}. Each must start a straight ${card}..${card + groupSize - 1}, so build ${c} such group${c === 1 ? '' : 's'} at once.`, { pythonLine: 10, card, run: c,
       why: `The smallest card still left is ${card}, so it must begin a straight. There ${c === 1 ? 'is' : 'are'} ${c} cop${c === 1 ? 'y' : 'ies'}, so ${c} straight${c === 1 ? '' : 's'} ${card}..${card + groupSize - 1} must start here together.`,
       compare: { left: { label: `Copies of ${card}`, value: c }, right: { label: 'Copies needed', value: 1 }, op: '>', verdict: 'At least one copy, so a straight must start here.' } })

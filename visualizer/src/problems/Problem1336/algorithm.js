@@ -96,16 +96,16 @@ export function parseInput(text) {
 
 export function buildTrace({ Visits, Transactions }) {
   const frames = []
-  const push = (phase, sqlKey, pyKey, message, caption, columns, rows) => frames.push({
-    phase, activeLine: L(sqlKey), pythonLine: P(pyKey), message,
+  const push = (phase, sqlKey, pyKey, message, caption, columns, rows, why, compare = null) => frames.push({
+    phase, activeLine: L(sqlKey), pythonLine: P(pyKey), message, why, compare,
     view: { caption, columns, rows: rows.map(row => ({ ...row })) },
   })
-  push('load', 'FROM Visits', 'def transactions_per_visit', `Read ${Visits.length} visits and ${Transactions.length} transactions.`, 'Visits', ['user_id', 'visit_date'], Visits)
+  push('load', 'FROM Visits', 'def transactions_per_visit', `Read ${Visits.length} visits and ${Transactions.length} transactions.`, 'Visits', ['user_id', 'visit_date'], Visits, 'The left join keeps every visit. Matches are the same user on the same date, and a visit with none still counts toward zero.', null)
   const perVisit = []
   for (const visit of Visits) {
     const transactions_count = Transactions.filter(t => t.user_id === visit.user_id && t.transaction_date === visit.visit_date).length
     perVisit.push({ user_id: visit.user_id, visit_date: visit.visit_date, transactions_count })
-    push('count', 'COUNT(t.amount)', 'per_visit = merged', `Visit by user ${visit.user_id} on ${visit.visit_date} has ${transactions_count} transaction(s).`, 'Per visit', ['user_id', 'visit_date', 'transactions_count'], perVisit)
+    push('count', 'COUNT(t.amount)', 'per_visit = merged', `Visit by user ${visit.user_id} on ${visit.visit_date} has ${transactions_count} transaction(s).`, 'Per visit', ['user_id', 'visit_date', 'transactions_count'], perVisit, 'Each visit is matched only by its own user and date, so this count is the number of same-day transactions for that visit.', { left: { label: 'Matching transactions', value: transactions_count }, right: { label: 'Minimum for a bucket', value: 0 }, op: '>', verdict: transactions_count > 0 ? 'It has matches, so it lands in the bucket for its count.' : 'No matches, so it lands in the zero bucket.' })
   }
   const top = Math.max(...perVisit.map(row => row.transactions_count))
   const buckets = []
@@ -113,8 +113,8 @@ export function buildTrace({ Visits, Transactions }) {
     const visits_count = perVisit.filter(row => row.transactions_count === count).length
     buckets.push({ transactions_count: count, visits_count })
   }
-  push('histogram', 'UNION ALL', 'buckets = pd.DataFrame', `Build buckets 0 to ${top}; empty buckets stay at zero.`, 'Histogram', ['transactions_count', 'visits_count'], buckets)
+  push('histogram', 'UNION ALL', 'buckets = pd.DataFrame', `Build buckets 0 to ${top}; empty buckets stay at zero.`, 'Histogram', ['transactions_count', 'visits_count'], buckets, 'Buckets are generated from zero up to the largest count, so a count nobody reached still appears with zero visits.', null)
   const result = buckets
-  push('done', 'ORDER BY b.transactions_count', 'return hist', `Return ${result.length} buckets.`, 'Result', ['transactions_count', 'visits_count'], result)
+  push('done', 'ORDER BY b.transactions_count', 'return hist', `Return ${result.length} buckets.`, 'Result', ['transactions_count', 'visits_count'], result, 'The buckets are already in count order, so this table is the query result.', null)
   return { input: { Visits, Transactions }, result, frames }
 }

@@ -26,28 +26,30 @@ export function buildTrace({ arr, k, threshold }) {
   const windows = arr.length - k + 1
   let sum = 0
   let count = 0
-  frames.push({ phase: 'start', ...at('target = k'), message: `Each window needs a sum of at least ${k} × ${threshold} = ${target}. There are ${windows} windows of length ${k}.`, snapshot: { arr, k, start: null, sum: null, target, count } })
+  frames.push({ phase: 'start', ...at('target = k'), message: `Each window needs a sum of at least ${k} × ${threshold} = ${target}. There are ${windows} windows of length ${k}.`, why: 'An average of at least the threshold is a sum of at least k times the threshold, so the test is rewritten as one integer comparison with no division.', compare: null, snapshot: { arr, k, start: null, sum: null, target, count } })
 
   for (let start = 0; start < windows; start++) {
     if (start === 0) {
       for (let i = 0; i < k; i++) sum += arr[i]
-      frames.push({ phase: 'window', ...at('window = sum', 'window = sum'), message: `The first window covers values ${arr.slice(0, k).join(', ')} with sum ${sum}.`, snapshot: { arr, k, start, sum, target, count } })
+      frames.push({ phase: 'window', ...at('window = sum', 'window = sum'), message: `The first window covers values ${arr.slice(0, k).join(', ')} with sum ${sum}.`, why: 'The first window has no earlier window to build on, so its sum is computed once by adding its k values.', compare: null, snapshot: { arr, k, start, sum, target, count } })
     } else {
       const out = arr[start - 1]
       const incoming = arr[start + k - 1]
       sum = sum - out + incoming
-      frames.push({ phase: 'slide', ...at('slide', 'window +='), message: `Slide right: drop ${out} and add ${incoming}. The window now starts at index ${start} with sum ${sum}.`, snapshot: { arr, k, start, sum, target, count, out, incoming } })
+      frames.push({ phase: 'slide', ...at('slide', 'window +='), message: `Slide right: drop ${out} and add ${incoming}. The window now starts at index ${start} with sum ${sum}.`, why: 'Moving the window one place changes only two values: the one leaving on the left and the one entering on the right.', compare: null, snapshot: { arr, k, start, sum, target, count, out, incoming } })
     }
     const ok = sum >= target
     if (ok) count += 1
     frames.push({
       phase: 'check', ...at('if window >= target', 'if window >= target'),
       message: ok ? `Sum ${sum} reaches ${target}, so this window counts. Total ${count}.` : `Sum ${sum} is below ${target}, so this window does not count.`,
+      why: 'The window counts only when its sum reaches k times the threshold, so the sum is compared with the target.',
+      compare: { left: { label: 'Window sum', value: sum }, right: { label: 'Target', value: target }, op: '>=', verdict: ok ? 'The sum reaches the target, so this window counts.' : 'The sum is below the target, so this window does not count.' },
       snapshot: { arr, k, start, sum, target, count, ok },
     })
   }
 
-  frames.push({ phase: 'done', ...at('return count'), message: `${count} of the ${windows} windows have an average of at least ${threshold}.`, snapshot: { arr, k, start: null, sum, target, count, result: count } })
+  frames.push({ phase: 'done', ...at('return count'), message: `${count} of the ${windows} windows have an average of at least ${threshold}.`, why: 'Every window start has been checked, so the running count is the number of qualifying windows.', compare: null, snapshot: { arr, k, start: null, sum, target, count, result: count } })
   return { input: { arr, k, threshold }, result: count, frames }
 }
 

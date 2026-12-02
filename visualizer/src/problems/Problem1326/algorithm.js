@@ -38,20 +38,29 @@ export function buildTrace(input) {
   let farthest = 0
   let taps = 0
   let k = 0
-  const frames = [{ phase: 'start', activeLine: L('let covered = 0'), pythonLine: P('covered = farthest'), covered, taps, farthest, message: 'Nothing is watered yet. The garden runs from 0 to n.' }]
+  const frames = [{ phase: 'start', activeLine: L('let covered = 0'), pythonLine: P('covered = farthest'), covered, taps, farthest, message: 'Nothing is watered yet. The garden runs from 0 to n.',
+    why: 'Nothing is covered yet, so the walk starts at point 0 and must push the covered point to n.',
+    compare: { left: { label: 'Covered', value: covered }, right: { label: 'Garden length', value: n }, op: '<', verdict: 'Not fully watered, so the loop runs.' } }]
   while (covered < n) {
     while (k < spans.length && spans[k].left <= covered) {
       farthest = Math.max(farthest, spans[k].right)
       k += 1
     }
     if (farthest <= covered) {
-      frames.push({ phase: 'stuck', activeLine: L('if (farthest <= covered)'), pythonLine: P('return -1'), covered, taps, farthest, message: `No tap reaches past ${covered}, so the garden cannot be watered.` })
+      frames.push({ phase: 'stuck', activeLine: L('if (farthest <= covered)'), pythonLine: P('return -1'), covered, taps, farthest, message: `No tap reaches past ${covered}, so the garden cannot be watered.`,
+        why: `Every tap starting at or before ${covered} ends at or before ${covered}, so no step can move the covered point forward.`,
+        compare: { left: { label: 'Farthest reach', value: farthest }, right: { label: 'Covered', value: covered }, op: '<=', verdict: 'Nothing reaches further, so the answer is -1.' } })
       return { input, result: -1, frames }
     }
+    const previousCovered = covered
     taps += 1
     covered = farthest
-    frames.push({ phase: 'open', activeLine: L('taps++'), pythonLine: P('taps += 1'), covered, taps, farthest, message: `Open another tap; the watered range now reaches ${covered}.` })
+    frames.push({ phase: 'open', activeLine: L('taps++'), pythonLine: P('taps += 1'), covered, taps, farthest, message: `Open another tap; the watered range now reaches ${covered}.`,
+      why: `The farthest reach from the taps seen so far is ${farthest}, so opening that tap extends the watered range as far as possible.`,
+      compare: { left: { label: 'Farthest reach', value: farthest }, right: { label: 'Previous covered', value: previousCovered }, op: '>', verdict: 'It reaches past the old covered point, so the covered point moves forward.' } })
   }
-  frames.push({ phase: 'done', activeLine: L('return taps'), pythonLine: P('return taps'), covered, taps, farthest, message: `Fewest taps: ${taps}.` })
+  frames.push({ phase: 'done', activeLine: L('return taps'), pythonLine: P('return taps'), covered, taps, farthest, message: `Fewest taps: ${taps}.`,
+    why: 'The covered point has reached the end of the garden using the fewest taps the greedy choice allows.',
+    compare: { left: { label: 'Covered', value: covered }, right: { label: 'Garden length', value: n }, op: '>=', verdict: 'The whole garden is watered, so the tap count is the answer.' } })
   return { input, result: taps, frames }
 }

@@ -135,9 +135,9 @@ export function buildTrace(values) {
   // Each comparison checks two values the code reads; null for frames that compare nothing.
   const compareFor = fields => {
     const i = fields.index
-    if (fields.phase === 'skip-used') return { left: { label: `used[${i}]`, value: true }, right: { label: 'Unused', value: false }, op: '===', verdict: 'It is already used, so skip it.' }
-    if (fields.phase === 'skip-copy') return { left: { label: `used[${i - 1}]`, value: used[i - 1] }, right: { label: 'Needed to skip', value: false }, op: '===', verdict: 'The earlier equal copy is unused, so skip this one.' }
-    if (fields.phase === 'record') return { left: { label: 'Path length', value: path.length }, right: { label: 'Values to place', value: n }, op: '===', verdict: 'The path is complete.' }
+    if (fields.phase === 'skip-used') return { left: { label: `used[${i}]`, value: true }, right: { label: 'Unused', value: false }, op: '=', verdict: 'It is already used, so skip it.' }
+    if (fields.phase === 'skip-copy') return { left: { label: `used[${i - 1}]`, value: used[i - 1] }, right: { label: 'Needed to skip', value: false }, op: '=', verdict: 'The earlier equal copy is unused, so skip this one.' }
+    if (fields.phase === 'record') return { left: { label: 'Path length', value: path.length }, right: { label: 'Values to place', value: n }, op: '=', verdict: 'The path is complete.' }
     return null
   }
   const push = fields => frames.push({ ...fields, path: [...path], used: [...used], found: result.length, why: whyFor(fields), compare: compareFor(fields) })

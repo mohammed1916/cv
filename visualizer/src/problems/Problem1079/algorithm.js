@@ -47,7 +47,7 @@ export function buildTrace(input) {
       counts.set(letter, counts.get(letter) - 1)
       word.push(letter)
       total++
-      frames.push({ phase: 'use', pythonLine: P('total += 1'), activeLine: L('total++'), letter, word: word.join(''), total, message: `Use ${letter}: "${word.join('')}" is one more sequence.`, why: `We repeat this step for each letter that still has tiles. Using ${letter} makes "${word.join('')}" a new sequence, so the total rises to ${total}, and the build continues from it.`, compare: { left: { label: `Tiles of ${letter} before`, value: counts.get(letter) + 1 }, right: { label: 'Zero', value: 0 }, op: '!==', verdict: 'Not zero, so this letter can be used.' } })
+      frames.push({ phase: 'use', pythonLine: P('total += 1'), activeLine: L('total++'), letter, word: word.join(''), total, message: `Use ${letter}: "${word.join('')}" is one more sequence.`, why: `We repeat this step for each letter that still has tiles. Using ${letter} makes "${word.join('')}" a new sequence, so the total rises to ${total}, and the build continues from it.`, compare: { left: { label: `Tiles of ${letter} before`, value: counts.get(letter) + 1 }, right: { label: 'Zero', value: 0 }, op: '≠', verdict: 'Not zero, so this letter can be used.' } })
       build()
       word.pop()
       counts.set(letter, counts.get(letter) + 1)

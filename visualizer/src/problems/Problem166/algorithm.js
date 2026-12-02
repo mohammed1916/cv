@@ -46,7 +46,7 @@ export function buildTrace({ numerator, denominator }) {
 
   push({ phase: 'init', activeLine: 1, message: `Divide ${numerator} by ${denominator}.`, why: 'We divide, then repeat the next-digit step until the remainder is 0 or a remainder comes back. Here we read the numerator and denominator first.' })
   if (numerator === 0) {
-    push({ phase: 'done', activeLine: 2, result: '0', message: 'The numerator is 0, so the answer is "0".', why: 'Zero divided by anything is zero, so the answer is returned at once.', compare: { left: { label: 'Numerator', value: numerator }, right: { label: 'Zero', value: 0 }, op: '===', verdict: 'Zero, so the answer is "0".' } })
+    push({ phase: 'done', activeLine: 2, result: '0', message: 'The numerator is 0, so the answer is "0".', why: 'Zero divided by anything is zero, so the answer is returned at once.', compare: { left: { label: 'Numerator', value: numerator }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Zero, so the answer is "0".' } })
     return { input: { numerator, denominator }, result: '0', frames }
   }
 
@@ -60,12 +60,12 @@ export function buildTrace({ numerator, denominator }) {
 
   remainder = num % den
   if (remainder === 0) {
-    push({ phase: 'done', activeLine: 7, result: text, message: `Remainder 0: the answer is exact, "${text}".`, why: 'No remainder is left, so the division is exact and needs no fraction digits.', compare: { left: { label: 'Remainder', value: 0 }, right: { label: 'Zero', value: 0 }, op: '===', verdict: 'Zero, so the answer is exact.' } })
+    push({ phase: 'done', activeLine: 7, result: text, message: `Remainder 0: the answer is exact, "${text}".`, why: 'No remainder is left, so the division is exact and needs no fraction digits.', compare: { left: { label: 'Remainder', value: 0 }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Zero, so the answer is exact.' } })
     return { input: { numerator, denominator }, result: text, frames }
   }
 
   text += '.'
-  push({ phase: 'dot', activeLine: 8, message: `Remainder ${remainder}: start the fraction after the dot.`, why: 'A nonzero remainder means the fraction has digits, so a dot is added.', compare: { left: { label: 'Remainder', value: remainder }, right: { label: 'Zero', value: 0 }, op: '!==', verdict: 'Nonzero, so the fraction continues.' } })
+  push({ phase: 'dot', activeLine: 8, message: `Remainder ${remainder}: start the fraction after the dot.`, why: 'A nonzero remainder means the fraction has digits, so a dot is added.', compare: { left: { label: 'Remainder', value: remainder }, right: { label: 'Zero', value: 0 }, op: '≠', verdict: 'Nonzero, so the fraction continues.' } })
 
   while (remainder !== 0) {
     const repeatAt = seenList.find(entry => entry.remainder === remainder)
@@ -85,7 +85,7 @@ export function buildTrace({ numerator, denominator }) {
     remainder %= den
     push({ phase: 'digit', activeLine: 15, remainder, digit, message: `Multiply by 10: digit ${digit}, remainder ${remainder}.`, why: `Multiplying the old remainder by 10 and dividing by ${den} gives digit ${digit} and remainder ${remainder}.`, compare: { left: { label: 'Remainder', value: remainder }, right: { label: 'Divisor', value: den }, op: '<', verdict: 'The remainder is always below the divisor.' } })
   }
-  push({ phase: 'done', activeLine: 17, result: text, message: `Remainder 0: the answer is "${text}".`, why: `The loop stops here because the remainder reached 0, so the expansion terminates at "${text}".`, compare: { left: { label: 'Remainder', value: 0 }, right: { label: 'Zero', value: 0 }, op: '===', verdict: 'Zero, so the loop ends.' } })
+  push({ phase: 'done', activeLine: 17, result: text, message: `Remainder 0: the answer is "${text}".`, why: `The loop stops here because the remainder reached 0, so the expansion terminates at "${text}".`, compare: { left: { label: 'Remainder', value: 0 }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Zero, so the loop ends.' } })
   return { input: { numerator, denominator }, result: text, frames }
 }
 

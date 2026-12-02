@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecurrenceGrid from '../../components/shared/RecurrenceGrid'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function PizzaWith3nSlices() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const pass = step.snapshot.pass
     const dropped = pass === 'Without the last slice' ? run.input.slices.length - 1 : pass === 'Without the first slice' ? 0 : -1
     return <>

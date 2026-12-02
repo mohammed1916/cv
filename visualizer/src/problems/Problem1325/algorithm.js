@@ -31,18 +31,26 @@ export function buildTrace({ root, target }) {
   const display = treeFromLevelOrder(root)
   const work = treeFromLevelOrder(root)
   const pruned = []
-  const frames = [{ phase: 'start', activeLine: L('tree after deleting every leaf'), pythonLine: 50, active: null, pruned: [], message: `Remove leaves that hold ${target}, working from the bottom up.` }]
+  const frames = [{ phase: 'start', activeLine: L('tree after deleting every leaf'), pythonLine: 50, active: null, pruned: [], message: `Remove leaves that hold ${target}, working from the bottom up.`,
+    why: `Only leaves can be removed directly, so the walk starts at the bottom and checks every node against ${target} after its children are settled.`, compare: null }]
   const prune = node => {
     if (!node) return null
     node.left = prune(node.left)
     node.right = prune(node.right)
-    const gone = !node.left && !node.right && node.value === target
+    const leaf = !node.left && !node.right
+    const gone = leaf && node.value === target
     if (gone) pruned.push(node.id)
-    frames.push({ phase: gone ? 'remove' : 'visit', activeLine: L('if this node is a leaf whose value is target'), pythonLine: gone ? 48 : 49, active: node.id, pruned: [...pruned], message: gone ? `Leaf ${node.value} matches ${target} and is removed.` : `Node ${node.value} stays.` })
+    frames.push({ phase: gone ? 'remove' : 'visit', activeLine: L('if this node is a leaf whose value is target'), pythonLine: gone ? 48 : 49, active: node.id, pruned: [...pruned], message: gone ? `Leaf ${node.value} matches ${target} and is removed.` : `Node ${node.value} stays.`,
+      why: leaf
+        ? `Its children are already decided and it has none left, so it is a leaf; it is removed only if its value ${node.value} equals ${target}.`
+        : `It still has a child after the children were checked, so it is not a leaf and cannot be removed yet.`,
+      compare: { left: { label: 'Node value', value: node.value }, right: { label: 'Target', value: target }, op: '=',
+        verdict: gone ? 'Leaf with the target value, so it is removed.' : (leaf ? 'Leaf with a different value, so it stays.' : 'Not a leaf, so it stays regardless of its value.') } })
     return gone ? null : node
   }
   const result = serialize(prune(work))
-  frames.push({ phase: 'done', activeLine: L('return the tree'), pythonLine: 39, active: null, pruned: [...pruned], message: `Remaining tree in level order: ${JSON.stringify(result)}.` })
+  frames.push({ phase: 'done', activeLine: L('return the tree'), pythonLine: 39, active: null, pruned: [...pruned], message: `Remaining tree in level order: ${JSON.stringify(result)}.`,
+    why: 'Every node has been checked bottom-up, so the remaining nodes form the answer tree.', compare: null })
   return { input: { root, target }, display, result, frames }
 }
 

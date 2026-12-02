@@ -24,7 +24,7 @@ export function buildTrace({ tops, bottoms }) {
     for (let i = 0; i < n; i++) {
       if (tops[i] !== target && bottoms[i] !== target) {
         blocked = true
-        frames.push({ phase: 'scan', why: `The loop stops here because domino ${i} shows ${tops[i]} and ${bottoms[i]}, neither of which is ${target}, so this candidate cannot work.`, compare: { left: { label: `Top at ${i}`, value: tops[i] }, right: { label: 'Target', value: target }, op: '!=', verdict: 'Top misses too, so this target fails.' }, activeLine: L('blocked = true'),pythonLine: P('blocked = True'), message: `Domino ${i} shows ${tops[i]} and ${bottoms[i]}, so ${target} cannot appear on it. This target is impossible.`, state: { target, index: i, topMoves, bottomMoves, best: shown(), blocked, candidates } })
+        frames.push({ phase: 'scan', why: `The loop stops here because domino ${i} shows ${tops[i]} and ${bottoms[i]}, neither of which is ${target}, so this candidate cannot work.`, compare: { left: { label: `Top at ${i}`, value: tops[i] }, right: { label: 'Target', value: target }, op: '≠', verdict: 'Top misses too, so this target fails.' }, activeLine: L('blocked = true'),pythonLine: P('blocked = True'), message: `Domino ${i} shows ${tops[i]} and ${bottoms[i]}, so ${target} cannot appear on it. This target is impossible.`, state: { target, index: i, topMoves, bottomMoves, best: shown(), blocked, candidates } })
         break
       }
       if (tops[i] !== target) topMoves++

@@ -67,7 +67,7 @@ export function buildTrace(s) {
       push({ phase: 'odd', activeLine: 8, current: char, count, pairs,
         message: `'${char}' is odd, so one copy is left over for the centre.`,
         why: `${count} is odd, so one copy of '${char}' has no partner. That single copy may sit in the centre, and only one centre is ever used.`,
-        compare: { left: { label: 'Count mod 2', value: count % 2 }, right: { label: 'Zero', value: 0 }, op: '!=', verdict: 'Odd, so a centre candidate exists.' } })
+        compare: { left: { label: 'Count mod 2', value: count % 2 }, right: { label: 'Zero', value: 0 }, op: '≠', verdict: 'Odd, so a centre candidate exists.' } })
     }
   }
 

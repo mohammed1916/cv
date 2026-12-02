@@ -29,7 +29,7 @@ export function buildTrace({ s, words }) {
       results[wi] = false
       push('reject', L('skip w'), `"${w}" has ${W.length} runs (${enc}) but the target has ${S.length}: the letter order differs, so it cannot match.`, { word: wi, wordRuns: W, pythonLine: 15,
         why: `The word has ${W.length} runs but the target has ${S.length}. Stretching only lengthens runs, so the run count must match. This word is skipped and does not count.`,
-        compare: { left: { label: 'Word runs', value: W.length }, right: { label: 'Target runs', value: S.length }, op: '!=', verdict: 'Different run counts, so skip the word.' } })
+        compare: { left: { label: 'Word runs', value: W.length }, right: { label: 'Target runs', value: S.length }, op: '≠', verdict: 'Different run counts, so skip the word.' } })
       return
     }
     push('word', L('let W be'), `Encode "${w}": ${enc}. Same number of runs as the target, so compare pair by pair.`, { word: wi, wordRuns: W, pythonLine: 13,

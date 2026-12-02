@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, pythonLineMap, examples } from './algorithm'
@@ -21,7 +21,7 @@ const definition = {
 }
 
 export default function ApplyDiscountEveryNOrders() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="Customers in order" length={run.input.orders.length} active={step.k}
         valueAt={i => (step.bills[i] !== undefined ? step.bills[i] : '...')}

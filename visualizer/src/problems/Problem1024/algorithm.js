@@ -53,7 +53,7 @@ export function buildTrace(input) {
         phase: 'stuck', pythonLine: P('return -1'), activeLine: L('if (reach === covered)'), viaIndex: -1, covered, used, picked: [...picked],
         message: `No clip starts at or before ${covered} and reaches past it, so the range cannot be covered.`,
         why: `The furthest reach is still ${reach}, the same as the covered prefix ${covered}. No clip starts inside the prefix and goes past it, so the covered prefix can never grow.`,
-        compare: { left: { label: 'Furthest reach', value: reach }, right: { label: 'Covered', value: covered }, op: '==', verdict: 'Equal, so no clip extends the prefix and the answer is -1.' },
+        compare: { left: { label: 'Furthest reach', value: reach }, right: { label: 'Covered', value: covered }, op: '=', verdict: 'Equal, so no clip extends the prefix and the answer is -1.' },
       })
       return { input, result: -1, frames }
     }

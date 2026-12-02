@@ -36,7 +36,7 @@ export function buildTrace({ weights, days }) {
     }
   }
 
-  frames.push({ phase: 'done', activeLine: L('return lo'), pythonLine: P('return lo'), message: `The bounds meet at ${lo}, the least feasible capacity.`, why: `The loop stops here because lo and hi are both ${lo}; every smaller capacity was ruled out, so ${lo} is the least feasible capacity.`, compare: { left: { label: 'Lower bound', value: lo }, right: { label: 'Upper bound', value: hi }, op: '==', verdict: 'The bounds meet, so the search stops.' }, state:{ lo, hi, mid: null, loads: packDays(weights, lo), needed: null, feasible: null } })
+  frames.push({ phase: 'done', activeLine: L('return lo'), pythonLine: P('return lo'), message: `The bounds meet at ${lo}, the least feasible capacity.`, why: `The loop stops here because lo and hi are both ${lo}; every smaller capacity was ruled out, so ${lo} is the least feasible capacity.`, compare: { left: { label: 'Lower bound', value: lo }, right: { label: 'Upper bound', value: hi }, op: '=', verdict: 'The bounds meet, so the search stops.' }, state:{ lo, hi, mid: null, loads: packDays(weights, lo), needed: null, feasible: null } })
   return { input: { weights, days }, result: lo, frames }
 }
 

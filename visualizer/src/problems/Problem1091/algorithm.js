@@ -36,7 +36,7 @@ export function buildTrace(input) {
     if (r === n - 1 && c === n - 1) {
       answer = dist[r][c]
       frames.push({ phase: 'found', pythonLine: 13, activeLine: L('return its distance'), current: [r, c], frontier: queue.slice(head), visited: [...reached],
-        compare: { left: { label: 'Current cell', value: `(${r}, ${c})` }, right: { label: 'Bottom right', value: `(${n - 1}, ${n - 1})` }, op: '==', verdict: 'It is the target, so the search stops and returns its distance.' },
+        compare: { left: { label: 'Current cell', value: `(${r}, ${c})` }, right: { label: 'Bottom right', value: `(${n - 1}, ${n - 1})` }, op: '=', verdict: 'It is the target, so the search stops and returns its distance.' },
         why: `The loop stops here because the cell (${r}, ${c}) is the bottom right cell. BFS takes cells in distance order, so this first arrival has the shortest distance, ${answer}.`,
         message: `Reached the bottom right cell at distance ${answer}.` })
       break

@@ -30,6 +30,8 @@ export function buildTrace({ s, t }) {
   const rows = () => [...count.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([letter, n]) => ({ letter, n }))
   const snap = (extra = {}) => ({ counts: rows(), ...extra })
   const frames = [{ phase: 'start', activeLine: L('const count = new Map()'), pythonLine: P('count = Counter'), snapshot: snap({ s, t }),
+    why: 'Only the letter counts matter here, because a changed letter in s can supply one missing letter that t needs.',
+    compare: null,
     message: `Count the letters of ${s}, then see which letters of ${t} are missing.` }]
   const diff = new Map(count)
   for (const ch of t) {
@@ -38,12 +40,17 @@ export function buildTrace({ s, t }) {
   let steps = 0
   for (const [ch, v] of [...diff.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
     if (v < 0) {
+      const inS = count.get(ch) || 0
+      const inT = inS - v
       steps += -v
       frames.push({ phase: 'extra', activeLine: L('if (v < 0)'), pythonLine: P('if d < 0'), snapshot: snap({ letter: ch, extra: -v }),
+        why: `${ch} appears ${inT} time(s) in t but only ${inS} in s, so that many letters of s must be changed to ${ch}.`,
+        compare: { left: { label: `${ch} in s`, value: inS }, right: { label: `${ch} in t`, value: inT }, op: '<', verdict: `t needs ${-v} more ${ch}, so ${-v} change(s) are added.` },
         message: `t has ${-v} more ${ch} than s, so ${-v} change(s) are needed.` })
     }
   }
   frames.push({ phase: 'done', activeLine: L('return steps'), pythonLine: P('return steps'), snapshot: snap({ steps }),
+    why: 'Each missing letter needs exactly one change, so the sum of all shortfalls is the fewest changes.', compare: null,
     message: `Return ${steps}: that many letters of s must change.`, result: steps })
   return { input: { s, t }, result: steps, frames }
 }

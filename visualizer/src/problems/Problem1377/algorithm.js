@@ -34,10 +34,14 @@ export function buildTrace(input) {
   prob[1] = 1
   depth[1] = 0
   const queue = [1]
-  const frames = [{ phase: 'start', pythonLine: 9, activeLine: L('set prob[1] to 1'), vertex: 1, prob: [...prob], message: 'The frog starts at vertex 1 with probability 1.' }]
+  const frames = [{ phase: 'start', pythonLine: 9, activeLine: L('set prob[1] to 1'), vertex: 1, prob: [...prob], message: 'The frog starts at vertex 1 with probability 1.',
+    why: 'The frog is at vertex 1 before any move, so that vertex holds all the probability and every other vertex starts at 0.',
+    compare: null }]
   for (let head = 0; head < queue.length; head++) {
     const v = queue[head]
-    frames.push({ phase: 'visit', pythonLine: 12, activeLine: L('take vertex v'), vertex: v, prob: [...prob], message: `The frog reaches vertex ${v} at time ${depth[v]} with probability ${prob[v].toFixed(4)}.` })
+    frames.push({ phase: 'visit', pythonLine: 12, activeLine: L('take vertex v'), vertex: v, prob: [...prob], message: `The frog reaches vertex ${v} at time ${depth[v]} with probability ${prob[v].toFixed(4)}.`,
+      why: `Vertex ${v} is at depth ${depth[v]}. ${v === 1 ? 'It is the start, so its probability is already 1.' : 'Its probability is final because its parent split its share before v was queued.'}`,
+      compare: null })
     const children = adj[v].filter(u => u !== parent[v])
     for (const u of children) {
       parent[u] = v
@@ -46,14 +50,21 @@ export function buildTrace(input) {
       queue.push(u)
     }
     if (children.length > 0) {
-      frames.push({ phase: 'split', pythonLine: 17, activeLine: L('each child gets'), vertex: v, prob: [...prob], message: `Vertex ${v} splits its probability over ${children.length} unvisited child(ren).` })
+      frames.push({ phase: 'split', pythonLine: 17, activeLine: L('each child gets'), vertex: v, prob: [...prob], message: `Vertex ${v} splits its probability over ${children.length} unvisited child(ren).`,
+        why: `A frog leaving ${v} is equally likely to take any unvisited branch, so each of the ${children.length} children receives an equal share.`,
+        compare: null })
     }
   }
   const hasChildren = adj[target].some(u => u !== parent[target])
   const counted = depth[target] === t || (depth[target] < t && !hasChildren)
   const result = counted ? prob[target] : 0
-  frames.push({ phase: 'check', pythonLine: 20, activeLine: L('if depth[target]'), vertex: target, prob: [...prob], message: `Vertex ${target} is reached at time ${depth[target]}, and the question asks about time ${t}.` })
-  frames.push({ phase: 'done', pythonLine: counted ? 21 : 22, activeLine: L(counted ? 'return prob[target]' : 'return 0'), vertex: target, prob: [...prob], message: `Probability at ${target}: ${result.toFixed(6)}.` })
+  frames.push({ phase: 'check', pythonLine: 20, activeLine: L('if depth[target]'), vertex: target, prob: [...prob], message: `Vertex ${target} is reached at time ${depth[target]}, and the question asks about time ${t}.`,
+    why: `The target only counts at time ${t}, or earlier when the frog has no children left to jump to. Its arrival time decides which case applies.`,
+    compare: { left: { label: 'Arrival time at target', value: depth[target] }, right: { label: 'Time t', value: t }, op: '=',
+      verdict: depth[target] === t ? 'The frog is there at time t, so the probability counts.' : depth[target] < t && !hasChildren ? 'It arrived early and has no children, so the frog stays and the probability counts.' : depth[target] < t ? 'It arrived early but can still move on, so it does not count.' : 'It arrived after time t, so the answer is 0.' } })
+  frames.push({ phase: 'done', pythonLine: counted ? 21 : 22, activeLine: L(counted ? 'return prob[target]' : 'return 0'), vertex: target, prob: [...prob], message: `Probability at ${target}: ${result.toFixed(6)}.`,
+    why: counted ? `The target passes the time check, so its accumulated probability ${result.toFixed(6)} is the answer.` : 'The target fails the time check, so the frog cannot be counted there at time t and the answer is 0.',
+    compare: null })
   return { input, n, edges, t, target, result, frames }
 }
 

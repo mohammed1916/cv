@@ -85,9 +85,9 @@ export function buildTrace({ s, numRows }) {
     if (f.phase === 'turn') {
       const atTop = f.row === 0
       f.compare = atTop
-        ? { left: { label: 'Current row', value: f.row }, right: { label: 'Top row', value: 0 }, op: '==', verdict: 'At the top, so the direction is down.' }
+        ? { left: { label: 'Current row', value: f.row }, right: { label: 'Top row', value: 0 }, op: '=', verdict: 'At the top, so the direction is down.' }
         : f.row === numRows - 1
-          ? { left: { label: 'Current row', value: f.row }, right: { label: 'Bottom row', value: numRows - 1 }, op: '==', verdict: 'At the bottom, so the direction turns up.' }
+          ? { left: { label: 'Current row', value: f.row }, right: { label: 'Bottom row', value: numRows - 1 }, op: '=', verdict: 'At the bottom, so the direction turns up.' }
           : { left: { label: 'Current row', value: f.row }, right: { label: 'Bottom row', value: numRows - 1 }, op: '<', verdict: 'Between the edges, so the direction stays.' }
     }
   }

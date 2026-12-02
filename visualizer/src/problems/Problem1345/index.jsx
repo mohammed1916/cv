@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function JumpGameIV() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Array" length={run.input.arr.length} valueAt={i => run.input.arr[i]} active={step.current ?? -1}
       roleAt={i => (step.frontier.includes(i) ? 'frontier' : step.visited.includes(i) ? 'visited' : '')} />
     <output aria-label="Jumps">{`Jumps so far: ${step.jumps ?? 'not yet'}`}</output>

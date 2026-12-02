@@ -22,13 +22,13 @@ export function buildTrace({ n }) {
   const values = Array(n + 1).fill('–')
   let ways = 1
   values[0] = 1
-  const frames = [{ phase: 'start', pythonLine: 3, k: 0, dp: [...values], activeLine: L('set ways to 1'), message: 'With no orders there is exactly one (empty) valid sequence.' }]
+  const frames = [{ phase: 'start', pythonLine: 3, k: 0, dp: [...values], activeLine: L('set ways to 1'), message: 'With no orders there is exactly one (empty) valid sequence.', why: 'Counting starts from zero orders, where the only arrangement is the empty sequence. Every later count is built from this base.', compare: null }]
   for (let k = 1; k <= n; k++) {
     ways = (ways * k * (2 * k - 1)) % MOD
     values[k] = ways
-    frames.push({ phase: 'order', pythonLine: 5, k, dp: [...values], activeLine: L('multiply ways by'), message: `Order ${k}: the pickup has ${2 * k - 1} gaps and the delivery has ${k * (2 * k - 1)} placements in total, so the count becomes ${ways}.` })
+    frames.push({ phase: 'order', pythonLine: 5, k, dp: [...values], activeLine: L('multiply ways by'), message: `Order ${k}: the pickup has ${2 * k - 1} gaps and the delivery has ${k * (2 * k - 1)} placements in total, so the count becomes ${ways}.`, why: 'Order k can be placed into any valid sequence of k - 1 orders. Its pickup has 2k - 1 gaps, and its delivery adds k(2k - 1) placements in total, so the count is multiplied by that.', compare: null })
   }
-  frames.push({ phase: 'done', pythonLine: 6, k: n, dp: [...values], activeLine: L('return ways'), result: ways, message: `There are ${ways} valid pickup and delivery orders for ${n} orders.` })
+  frames.push({ phase: 'done', pythonLine: 6, k: n, dp: [...values], activeLine: L('return ways'), result: ways, message: `There are ${ways} valid pickup and delivery orders for ${n} orders.`, why: 'All n orders have been added, so the stored product is the count for the full set of orders.', compare: null })
   return { input: { n }, result: ways, frames }
 }
 

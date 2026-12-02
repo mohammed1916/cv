@@ -50,7 +50,7 @@ export function buildTrace({ grid, hits }) {
     if (g[r][c] !== 1) {
       push('skip', L('set res[i] to 0'), `Hit ${i} at (${r}, ${c}) was an empty cell, so nothing fell: res[${i}] = 0.`, { cell: [r, c], hitIndex: i, pythonLine: 35,
         why: `The continue skips hit ${i} early. Cell (${r}, ${c}) is ${g[r][c]} after restoring, not 1, so no brick is there and nothing could fall.`,
-        compare: { left: { label: `Value at (${r}, ${c})`, value: g[r][c] }, right: { label: 'Brick value', value: 1 }, op: '!=', verdict: 'Not a brick, so res is 0.' } })
+        compare: { left: { label: `Value at (${r}, ${c})`, value: g[r][c] }, right: { label: 'Brick value', value: 1 }, op: '≠', verdict: 'Not a brick, so res is 0.' } })
       continue
     }
     const before = size[find(top)]

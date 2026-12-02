@@ -29,23 +29,34 @@ export function buildTrace(values) {
   const seen = []
   const snap = (index, extra = {}) => ({ index, seen: [...seen], ...extra })
   const frames = [{ phase: 'start', activeLine: L('const seen = new Set()'), pythonLine: P('seen = set()'), snapshot: snap(-1),
+    why: 'A pair can only be completed by a value that came earlier, so the scan keeps a record of the values it has already passed.',
+    compare: null,
     message: 'Scan the values from left to right; each value is checked against those already seen.' }]
   let found = false
   for (let i = 0; i < values.length && !found; i++) {
     const x = values[i]
+    const matches = (seen.includes(2 * x) ? 1 : 0) + (x % 2 === 0 && seen.includes(x / 2) ? 1 : 0)
     frames.push({ phase: 'check', activeLine: L('for (const x of arr)'), pythonLine: P('for x in arr'), snapshot: snap(i, { x }),
+      why: 'Only two earlier values can pair with x: its double, or its half when x is even. Both are looked up in the seen values.',
+      compare: { left: { label: 'Matches in seen', value: matches }, right: { label: 'Needed', value: 1 }, op: '>=', verdict: matches >= 1 ? 'A match exists, so a pair is found.' : 'No match yet, so x is remembered.' },
       message: `Check ${x}: is ${2 * x} seen (its double), or ${x % 2 === 0 ? `${x / 2} (its half)` : 'no half exists because it is odd'}?` })
-    if (seen.includes(2 * x) || (x % 2 === 0 && seen.includes(x / 2))) {
+    if (matches > 0) {
       found = true
       frames.push({ phase: 'found', activeLine: L('return true'), pythonLine: P('return True'), snapshot: snap(i, { x, found: true }),
+        why: 'The earlier match is either double or half of x, so one of the two values is exactly double the other.',
+        compare: { left: { label: 'Matches in seen', value: matches }, right: { label: 'Needed', value: 1 }, op: '>=', verdict: 'The count reaches one, so the answer is true.' },
         message: `${x} pairs with an earlier value, so one value is double the other.` })
     } else {
       seen.push(x)
       frames.push({ phase: 'remember', activeLine: L('seen.add(x)'), pythonLine: P('seen.add(x)'), snapshot: snap(i, { x }),
+        why: 'With no earlier partner, x is added to the seen values so that a later value can match it.',
+        compare: { left: { label: 'Matches in seen', value: matches }, right: { label: 'Needed', value: 1 }, op: '<', verdict: 'No match, so x joins the seen values.' },
         message: `No pair for ${x}; remember it.` })
     }
   }
   if (!found) frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), snapshot: snap(-1, { found }),
+    why: 'Every value was checked against the earlier ones without a match, so no value is double another.',
+    compare: { left: { label: 'Pairs found', value: 0 }, right: { label: 'Needed', value: 1 }, op: '<', verdict: 'No pair exists, so the answer is false.' },
     message: 'No pair exists. Return false.', result: found })
   return { input: values, result: found, frames }
 }

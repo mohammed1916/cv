@@ -39,8 +39,8 @@ def trusted_contacts(customers, contacts, invoices):
 
 const S = text => lineIn(sql, text)
 const P = text => lineIn(python, text)
-const frame = (phase, sqlText, pyText, message, caption, rows) => ({
-  phase, activeLine: S(sqlText), pythonLine: P(pyText), message, caption, rows: rows.map(row => ({ ...row })),
+const frame = (phase, sqlText, pyText, message, caption, rows, why, compare = null) => ({
+  phase, activeLine: S(sqlText), pythonLine: P(pyText), message, caption, rows: rows.map(row => ({ ...row })), why, compare,
 })
 
 export function parseInput(text) {
@@ -75,7 +75,8 @@ export function buildTrace(input) {
   const names = new Map(customers.map(row => [row.customer_id, row.customer_name]))
   const frames = []
   frames.push(frame('load', 'FROM Invoices i', 'def trusted_contacts',
-    `Start with ${invoices.length} invoices. Each one points at a customer id.`, 'Invoices', invoices))
+    `Start with ${invoices.length} invoices. Each one points at a customer id.`, 'Invoices', invoices,
+    'The query starts from Invoices, so every invoice row is carried through to the output even when its customer has no contacts.'))
 
   contacts.forEach((contact, index) => {
     const trusted = emails.has(contact.contact_email)
@@ -86,7 +87,8 @@ export function buildTrace(input) {
     })
     frames.push(frame('trust', 'IN (SELECT email', "contacts['trusted']",
       `${contact.contact_email} ${trusted ? 'belongs' : 'does not belong'} to a registered customer.`,
-      'Contacts with trusted flag', rows))
+      'Contacts with trusted flag', rows,
+      'The subquery asks whether this contact email appears among the customer emails, so each contact is tested on its own row.'))
   })
 
   const stats = new Map()
@@ -98,7 +100,8 @@ export function buildTrace(input) {
   }
   const statRows = [...stats.values()].sort((a, b) => a.user_id - b.user_id)
   frames.push(frame('group', 'FROM Contacts GROUP BY', 'groupby',
-    'Count contacts and trusted contacts per user. Customers without contacts do not appear here yet.', 'Per user totals', statRows))
+    'Count contacts and trusted contacts per user. Customers without contacts do not appear here yet.', 'Per user totals', statRows,
+    'The grouped totals must exist before they can be attached to invoices, so each user id gets one row of counts.'))
 
   const joined = invoices.map(invoice => {
     const stat = stats.get(invoice.user_id) || { contacts_cnt: 0, trusted_contacts_cnt: 0 }
@@ -111,11 +114,14 @@ export function buildTrace(input) {
     }
   })
   frames.push(frame('join', 'LEFT JOIN contact_stats', 'invoices.merge(customers',
-    'Attach the customer name and totals. A customer with no contacts keeps 0 for both counts.', 'Joined invoices', joined))
+    'Attach the customer name and totals. A customer with no contacts keeps 0 for both counts.', 'Joined invoices', joined,
+    'A LEFT JOIN keeps every invoice. When a customer has no matching totals row, the missing counts fall back to 0.'))
 
   const result = [...joined].sort((a, b) => a.invoice_id - b.invoice_id)
-  frames.push(frame('order', 'ORDER BY i.invoice_id', 'sort_values', 'Sort the rows by invoice id.', 'Sorted rows', result))
+  frames.push(frame('order', 'ORDER BY i.invoice_id', 'sort_values', 'Sort the rows by invoice id.', 'Sorted rows', result,
+    'The problem asks for the rows in invoice id order, so the joined rows are sorted by that key only.'))
   frames.push(frame('done', 'SELECT i.invoice_id', 'return out',
-    'The output has invoice_id, customer_name, price, contacts_cnt and trusted_contacts_cnt.', 'Result', result))
+    'The output has invoice_id, customer_name, price, contacts_cnt and trusted_contacts_cnt.', 'Result', result,
+    'Every column has now been computed, so the five requested columns form the answer.'))
   return { input, result, frames }
 }

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function MaximumPerformance() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Speeds (team members marked)" length={run.input.speed.length} valueAt={i => run.input.speed[i]}
       active={step.current} roleAt={i => (step.team.includes(i) ? 'in team' : i === step.removed ? 'removed' : '')} />
     <RecordStateTable label="Engineers visited from highest efficiency" columns={['engineer', 'speed', 'efficiency', 'in team']}

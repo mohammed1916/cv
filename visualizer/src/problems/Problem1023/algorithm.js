@@ -99,7 +99,7 @@ export function buildTrace({ queries, pattern }) {
       const readCompare = {
         left: { label: 'Query letter', value: ch },
         right: { label: 'Pattern letter', value: expected },
-        op: '==',
+        op: '=',
         verdict: ch === expected ? 'Equal, so this letter matches the next pattern letter.'
           : (isCapital(ch) ? 'Not equal, and it is a capital, so this query fails.' : 'Not equal, and it is lowercase, so it can be skipped.'),
       }
@@ -131,7 +131,7 @@ export function buildTrace({ queries, pattern }) {
       scannedAll ? {
         left: { label: 'Pattern letters matched', value: j },
         right: { label: 'Pattern length', value: pattern.length },
-        op: '==',
+        op: '=',
         verdict: `${j} ${j === pattern.length ? 'equals' : 'does not equal'} ${pattern.length}, so the query is ${verdict ? 'a match' : 'not a match'}.`,
       } : null))
   })

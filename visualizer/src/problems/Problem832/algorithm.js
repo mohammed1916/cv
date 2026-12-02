@@ -62,7 +62,7 @@ export function buildTrace(image) {
     }
     if (i === j) {
       row[i] = 1 - row[i]
-      frames.push({ phase: 'middle', row: r, cells: [i], grid: grid.map(x => [...x]), why: `The while loop stops here because the pointers met at ${i}: an odd row has one centre cell left, and it is inverted alone.`, compare: { left: { label: 'left pointer i', value: i }, right: { label: 'right pointer j', value: j }, op: '==', verdict: 'Same cell: invert it alone' }, activeLine: L('the middle cell is inverted'), pythonLine: P('row[i] = 1 - row[i]'), message: `Row ${r}: the middle cell ${i} is inverted alone.` })
+      frames.push({ phase: 'middle', row: r, cells: [i], grid: grid.map(x => [...x]), why: `The while loop stops here because the pointers met at ${i}: an odd row has one centre cell left, and it is inverted alone.`, compare: { left: { label: 'left pointer i', value: i }, right: { label: 'right pointer j', value: j }, op: '=', verdict: 'Same cell: invert it alone' }, activeLine: L('the middle cell is inverted'), pythonLine: P('row[i] = 1 - row[i]'), message: `Row ${r}: the middle cell ${i} is inverted alone.` })
     }
   }
   frames.push({ phase: 'done', row: n - 1, cells: [], grid: grid.map(r => [...r]), result: grid, why: 'The loop for rows stops here because every row has been reversed and inverted, so the grid is the answer.', activeLine: L('return image'), pythonLine: P('return image'), message: 'Every row is flipped and inverted.' })

@@ -45,12 +45,12 @@ export function buildTrace({ word1, word2 }) {
       const b = word2[j - 1]
       if (a === b) {
         dp[i][j] = dp[i - 1][j - 1]
-        push({ phase: 'match', i, j, activeLine: 8, neighbors: { diagonal: dp[i - 1][j - 1] }, why: 'Equal last characters need no edit, so the diagonal cost carries over.', compare: { left: { label: `word1[${i - 1}]`, value: a }, right: { label: `word2[${j - 1}]`, value: b }, op: '===', verdict: 'Equal, so no operation is needed.' },
+        push({ phase: 'match', i, j, activeLine: 8, neighbors: { diagonal: dp[i - 1][j - 1] }, why: 'Equal last characters need no edit, so the diagonal cost carries over.', compare: { left: { label: `word1[${i - 1}]`, value: a }, right: { label: `word2[${j - 1}]`, value: b }, op: '=', verdict: 'Equal, so no operation is needed.' },
           message: `word1[${i - 1}] = '${a}' equals word2[${j - 1}] = '${b}': dp = diagonal ${dp[i - 1][j - 1]}.` })
       } else {
         const neighbors = { delete: dp[i - 1][j], insert: dp[i][j - 1], replace: dp[i - 1][j - 1] }
         dp[i][j] = 1 + Math.min(neighbors.delete, neighbors.insert, neighbors.replace)
-        push({ phase: 'mismatch', i, j, activeLine: 9, neighbors, why: `'${a}' and '${b}' differ, so one edit is needed; the cheapest neighbour is ${Math.min(neighbors.delete, neighbors.insert, neighbors.replace)}.`, compare: { left: { label: `word1[${i - 1}]`, value: a }, right: { label: `word2[${j - 1}]`, value: b }, op: '!==', verdict: 'Different, so pay one operation and take the cheapest neighbour.' },
+        push({ phase: 'mismatch', i, j, activeLine: 9, neighbors, why: `'${a}' and '${b}' differ, so one edit is needed; the cheapest neighbour is ${Math.min(neighbors.delete, neighbors.insert, neighbors.replace)}.`, compare: { left: { label: `word1[${i - 1}]`, value: a }, right: { label: `word2[${j - 1}]`, value: b }, op: '≠', verdict: 'Different, so pay one operation and take the cheapest neighbour.' },
           message: `'${a}' ≠ '${b}': 1 + min(delete ${neighbors.delete}, insert ${neighbors.insert}, replace ${neighbors.replace}) = ${dp[i][j]}.` })
       }
     }

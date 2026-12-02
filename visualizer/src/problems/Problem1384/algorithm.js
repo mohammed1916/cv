@@ -41,8 +41,8 @@ def yearly_sales(product, sales):
 
 const S = text => lineIn(sql, text)
 const P = text => lineIn(python, text)
-const frame = (phase, sqlText, pyText, message, caption, rows) => ({
-  phase, activeLine: S(sqlText), pythonLine: P(pyText), message, caption, rows: rows.map(row => ({ ...row })),
+const frame = (phase, sqlText, pyText, message, caption, rows, why = null, compare = null) => ({
+  phase, activeLine: S(sqlText), pythonLine: P(pyText), message, caption, rows: rows.map(row => ({ ...row })), why, compare,
 })
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
@@ -81,7 +81,8 @@ export function buildTrace(input) {
   const names = new Map(Product.map(row => [row.product_id, row.product_name]))
   const frames = []
   frames.push(frame('load', 'FROM Sales', 'def yearly_sales',
-    `Start with ${Sales.length} sales periods. Each one covers an inclusive range of days.`, 'Sales periods', Sales))
+    `Start with ${Sales.length} sales periods. Each one covers an inclusive range of days.`, 'Sales periods', Sales,
+    'The query needs one row per product per day, and each sales period is the only source of those days. So the periods come first.', null))
 
   const days = []
   for (const sale of Sales) {
@@ -92,7 +93,10 @@ export function buildTrace(input) {
     days.push(...own)
     frames.push(frame('expand', 'day + INTERVAL', 'pd.date_range',
       `${sale.period_start} to ${sale.period_end} contributes ${own.length} day${own.length === 1 ? '' : 's'} at ${sale.average_daily_sales} each.`,
-      'Day rows so far', days))
+      'Day rows so far', days,
+      `Stepping one calendar day at a time from ${sale.period_start} to ${sale.period_end} gives each day its own row, which is the only way the year can be read off each day.`,
+      { left: { label: 'Days in period', value: own.length }, right: { label: 'Day cap', value: 60 }, op: '<=',
+        verdict: own.length <= 60 ? 'Within the cap, so every day of this period is expanded.' : 'Over the cap, so the input is rejected.' }))
   }
 
   const groups = new Map()
@@ -105,15 +109,19 @@ export function buildTrace(input) {
   }
   const grouped = [...groups.values()]
   frames.push(frame('group', 'GROUP BY p.product_id', 'groupby',
-    'Each product and year becomes one row. Leap years need no special case because every real day is counted.', 'Totals by product and year', grouped))
+    'Each product and year becomes one row. Leap years need no special case because every real day is counted.', 'Totals by product and year', grouped,
+    'Grouping by product and calendar year adds up the day amounts. Each day was already counted once, so the totals need no extra adjustment.', null))
 
   const joined = grouped.map(row => ({ ...row, product_name: names.get(row.product_id) }))
     .map(({ product_id, product_name, report_year, total_amount }) => ({ product_id, product_name, report_year, total_amount }))
   frames.push(frame('join', 'JOIN Product', 'out.merge(product',
-    'Attach the product name from the Product table.', 'Named totals', joined))
+    'Attach the product name from the Product table.', 'Named totals', joined,
+    'The totals hold only product ids, so the name is looked up by id. A product with no sales has no totals and so does not appear.', null))
 
   const sorted = [...joined].sort((a, b) => a.product_id - b.product_id || a.report_year - b.report_year)
-  frames.push(frame('order', 'ORDER BY p.product_id', 'sort_values', 'Sort by product id, then report year.', 'Sorted rows', sorted))
-  frames.push(frame('done', 'SELECT p.product_id', 'return out[', 'The output has product_id, product_name, report_year and total_amount.', 'Result', sorted))
+  frames.push(frame('order', 'ORDER BY p.product_id', 'sort_values', 'Sort by product id, then report year.', 'Sorted rows', sorted,
+    'The query asks for a fixed order, so rows are sorted by product id and then by year. Grouping alone does not guarantee that order.', null))
+  frames.push(frame('done', 'SELECT p.product_id', 'return out[', 'The output has product_id, product_name, report_year and total_amount.', 'Result', sorted,
+    'Only the four requested columns are returned, so the intermediate day rows are dropped.', null))
   return { input, result: sorted, frames }
 }

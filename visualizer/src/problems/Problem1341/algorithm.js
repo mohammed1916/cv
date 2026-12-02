@@ -44,12 +44,14 @@ export const phases = [
   { id: 'output', label: 'Result', description: 'One row for the user and one for the movie.' },
 ]
 
-const frame = (phase, sql, py, message, rows) => ({
+const frame = (phase, sql, py, message, rows, why = null, compare = null) => ({
   phase,
   activeLine: sqlLine(sql),
   pythonLine: pyLine(py),
   message,
   rows: rows.map(row => ({ ...row })),
+  why,
+  compare,
 })
 
 const isDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
@@ -72,20 +74,27 @@ export function parseInput(text) {
 export function buildTrace(input) {
   const { movies, users, ratings } = input
   const frames = []
-  frames.push(frame('load', 'FROM MovieRating r JOIN Users', 'merged = ratings.merge(users', `Start from ${ratings.length} ratings.`, ratings))
+  frames.push(frame('load', 'FROM MovieRating r JOIN Users', 'merged = ratings.merge(users', `Start from ${ratings.length} ratings.`, ratings,
+    'The report needs each rating joined to its user and movie, so every row carries names and titles before anything is grouped.', null))
 
   const perUser = []
   for (const u of users) {
     const n = ratings.filter(r => r.user_id === u.user_id).length
     if (n === 0) continue
     perUser.push({ name: u.name, movies: n })
-    frames.push(frame('count', 'GROUP BY u.user_id', 'counts = merged.groupby', `${u.name} rated ${n} movie${n === 1 ? '' : 's'}.`, perUser))
+    frames.push(frame('count', 'GROUP BY u.user_id', 'counts = merged.groupby', `${u.name} rated ${n} movie${n === 1 ? '' : 's'}.`, perUser,
+    `Grouping by user counts ${u.name}'s ratings, and that count decides who gave the most.`,
+    { left: { label: 'Ratings by this user', value: n }, right: { label: 'Most so far', value: Math.max(0, ...perUser.slice(0, -1).map(p => p.movies)) }, op: '>', verdict: n > Math.max(0, ...perUser.slice(0, -1).map(p => p.movies)) ? 'More than any earlier user, so this user leads for now.' : 'Not more than the leader so far.' }))
   }
   const sortedUsers = [...perUser].sort((a, b) => b.movies - a.movies || byText(a.name, b.name))
-  frames.push(frame('pick-user', 'ORDER BY COUNT(*) DESC', 'top_user = counts.sort_values', `Most ratings: ${sortedUsers[0].name}. Ties go to the smaller name.`, sortedUsers))
+  frames.push(frame('pick-user', 'ORDER BY COUNT(*) DESC', 'top_user = counts.sort_values', `Most ratings: ${sortedUsers[0].name}. Ties go to the smaller name.`, sortedUsers,
+    'Sorting by count from highest to lowest puts the most active user first; equal counts fall back to the name.',
+    sortedUsers.length ? { left: { label: 'Top user ratings', value: sortedUsers[0].movies }, right: { label: 'Next user ratings', value: sortedUsers[1]?.movies ?? 0 }, op: '>=', verdict: sortedUsers.length > 1 && sortedUsers[0].movies === sortedUsers[1].movies ? 'Tied on count, so the smaller name is chosen.' : 'The top user has the most ratings.' } : null))
 
   const feb = ratings.filter(r => r.created_at >= '2020-02-01' && r.created_at < '2020-03-01')
-  frames.push(frame('filter', 'WHERE r.created_at', 'feb = ratings[', `${feb.length} ratings fall in February 2020.`, feb))
+  frames.push(frame('filter', 'WHERE r.created_at', 'feb = ratings[', `${feb.length} ratings fall in February 2020.`, feb,
+    'Only ratings dated in February 2020 feed the movie averages, so the other dates are dropped before grouping.',
+    { left: { label: 'February ratings', value: feb.length }, right: { label: 'All ratings', value: ratings.length }, op: '<=', verdict: 'February is a subset of all ratings, so this filter only removes rows.' }))
 
   const perMovie = []
   for (const m of movies) {
@@ -93,14 +102,18 @@ export function buildTrace(input) {
     if (rs.length === 0) continue
     const exact = rs.reduce((sum, r) => sum + r.rating, 0) / rs.length
     perMovie.push({ title: m.title, average: Math.round(exact * 100) / 100, exact })
-    frames.push(frame('average', 'GROUP BY m.movie_id', 'averages = feb.merge', `${m.title} averages ${(Math.round(exact * 100) / 100).toFixed(2)} in February.`, perMovie))
+    frames.push(frame('average', 'GROUP BY m.movie_id', 'averages = feb.merge', `${m.title} averages ${(Math.round(exact * 100) / 100).toFixed(2)} in February.`, perMovie,
+    `${m.title} is averaged only over its February ratings, which are ${rs.length} in number.`, null))
   }
   const sortedMovies = [...perMovie].sort((a, b) => b.exact - a.exact || byText(a.title, b.title))
-  frames.push(frame('pick-movie', 'ORDER BY AVG(r.rating) DESC', 'top_movie = averages.sort_values', sortedMovies.length ? `Best February average: ${sortedMovies[0].title}.` : 'No February ratings, so no movie row.', sortedMovies))
+  frames.push(frame('pick-movie', 'ORDER BY AVG(r.rating) DESC', 'top_movie = averages.sort_values', sortedMovies.length ? `Best February average: ${sortedMovies[0].title}.` : 'No February ratings, so no movie row.', sortedMovies,
+    'Sorting by average from highest to lowest picks the best February movie; equal averages fall back to the title.',
+    sortedMovies.length > 1 ? { left: { label: 'Top average', value: sortedMovies[0].average }, right: { label: 'Next average', value: sortedMovies[1].average }, op: '>=', verdict: sortedMovies[0].average === sortedMovies[1].average ? 'Tied on average, so the smaller title is chosen.' : 'The top average is higher.' } : null))
 
   const result = []
   if (sortedUsers.length) result.push({ results: sortedUsers[0].name })
   if (sortedMovies.length) result.push({ results: sortedMovies[0].title })
-  frames.push(frame('output', 'UNION ALL', 'return pd.DataFrame', 'Report the top user, then the top movie.', result))
+  frames.push(frame('output', 'UNION ALL', 'return pd.DataFrame', 'Report the top user, then the top movie.', result,
+    'The answer is one row for the top user and one for the top movie, stacked together with UNION ALL.', null))
   return { input, result, frames }
 }

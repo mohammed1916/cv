@@ -98,44 +98,59 @@ export function buildTrace(input) {
   const frames = [];
   const stack = [];
   const path = [];
-  const frame = (phase, activeLine, message, node, k, ok = null) =>
-    frames.push({ phase, activeLine, message, node, k, stack: [...stack], path: [...path], ok });
+  const frame = (phase, activeLine, message, node, k, ok = null, why = null, compare = null) =>
+    frames.push({ phase, activeLine, message, node, k, stack: [...stack], path: [...path], ok, why, compare });
 
   function matches(id, k) {
     if (k === head.length) {
-      frame("match", 3, `The whole list is matched on this path.`, id === -1 ? null : id, k, true);
+      frame("match", 3, `The whole list is matched on this path.`, id === -1 ? null : id, k, true,
+        'Every list value has been matched in order along this path, so a downward path with the full list exists.',
+        { left: { label: 'Matched values', value: k }, right: { label: 'List length', value: head.length }, op: '=', verdict: 'All list values are matched.' });
       return true;
     }
     if (id === -1 || nodes[id].val !== head[k]) {
       const why = id === -1 ? "Null node" : `Node ${id} (value ${nodes[id].val})`;
-      frame("match", 4, `${why} does not match head[${k}] = ${head[k]}.`, id === -1 ? null : id, k, false);
+      frame("match", 4, `${why} does not match head[${k}] = ${head[k]}.`, id === -1 ? null : id, k, false,
+        'A list value must equal the node value at this position, or this path cannot continue the list.',
+        { left: { label: 'Node value', value: id === -1 ? 'null' : nodes[id].val }, right: { label: 'List value', value: head[k] }, op: '≠',
+          verdict: 'The values differ, so this start does not match.' });
       return false;
     }
     path.push(id);
-    frame("match", 5, `Node ${id} matches head[${k}] = ${head[k]}; try its children.`, id, k);
+    frame("match", 5, `Node ${id} matches head[${k}] = ${head[k]}; try its children.`, id, k, null,
+      'The node value equals the list value, so the next list value must come from one of its children.',
+      { left: { label: 'Node value', value: nodes[id].val }, right: { label: 'List value', value: head[k] }, op: '=',
+        verdict: 'The values match, so the search continues into the children.' });
     const hit = matches(nodes[id].left, k + 1) || matches(nodes[id].right, k + 1);
     if (!hit) path.pop();
     return hit;
   }
 
-  frame("scan", 1, "Start the search over the tree.", null, null);
+  frame("scan", 1, "Start the search over the tree.", null, null, null,
+    'A downward path can begin at any node, so the search has to try every node as a possible start.');
   stack.push(0);
-  frame("scan", 7, "Put the root on the stack.", null, null);
+  frame("scan", 7, "Put the root on the stack.", null, null, null,
+    'A stack holds the start nodes still to try. The root is the first candidate for where the list may begin.');
   let found = false;
   while (stack.length && !found) {
     const id = stack.pop();
-    frame("scan", 9, `Pop node ${id}.`, id, null);
+    frame("scan", 9, `Pop node ${id}.`, id, null, null,
+      'Taking the top of the stack gives the next node to try as the start of the list.');
     if (matches(id, 0)) {
       found = true;
-      frame("scan", 11, `A downward path from node ${id} matches; the answer is true.`, id, 0, true);
+      frame("scan", 11, `A downward path from node ${id} matches; the answer is true.`, id, 0, true,
+        'A full match has been found, so no further start needs to be checked.');
       break;
     }
-    frame("scan", 11, `No match starts at node ${id}.`, id, 0, false);
+    frame("scan", 11, `No match starts at node ${id}.`, id, 0, false,
+      'Matching from this node failed, so this node cannot be the start and the search must try other nodes.');
     const { left, right } = nodes[id];
     if (right !== -1) stack.push(right);
     if (left !== -1) stack.push(left);
-    frame("scan", 12, `Push the children of node ${id}.`, id, null);
+    frame("scan", 12, `Push the children of node ${id}.`, id, null, null,
+      'The children are pushed so they are tried later. Right is pushed first so the left child is popped first.');
   }
-  frame("done", 14, found ? "Some node starts a matching downward path." : "No node starts a matching downward path.", null, null, found);
+  frame("done", 14, found ? "Some node starts a matching downward path." : "No node starts a matching downward path.", null, null, found,
+    'Every start node on the stack has been tried or the search has already succeeded, so the answer is settled.');
   return { input, result: found, frames };
 }

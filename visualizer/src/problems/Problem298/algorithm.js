@@ -47,14 +47,14 @@ export function buildTrace(values) {
       if (child.val === node.val + 1) {
         frames.push(snap({ phase: 'extend', activeLine: 6, current: childPath, parent: path, length: length + 1,
           why: `${child.val} is one more than ${node.val}, so the chain continues and the run grows from ${length} to ${length + 1}.`,
-          compare: { left: { label: 'Child value', value: child.val }, right: { label: 'Parent + 1', value: node.val + 1 }, op: '==',
+          compare: { left: { label: 'Child value', value: child.val }, right: { label: 'Parent + 1', value: node.val + 1 }, op: '=',
             verdict: 'Equal, so the run extends.' },
           message: `${child.val} is ${node.val} + 1, so the run grows to ${length + 1}.` }))
         dfs(child, childPath, length + 1)
       } else {
         frames.push(snap({ phase: 'restart', activeLine: 7, current: childPath, parent: path, length: 1,
           why: `${child.val} is not ${node.val} + 1, so the chain breaks at this edge. The run for this child starts over at 1.`,
-          compare: { left: { label: 'Child value', value: child.val }, right: { label: 'Parent + 1', value: node.val + 1 }, op: '!=',
+          compare: { left: { label: 'Child value', value: child.val }, right: { label: 'Parent + 1', value: node.val + 1 }, op: '≠',
             verdict: 'Not equal, so the run restarts at 1.' },
           message: `${child.val} is not ${node.val} + 1, so its run restarts at 1.` }))
         dfs(child, childPath, 1)

@@ -132,7 +132,7 @@ function compareFor(op, state) {
   const base = {
     left: { label: `Video ${op[1]}`, value: exists ? 'present' : 'missing' },
     right: { label: 'Required', value: 'present' },
-    op: '==',
+    op: '=',
     verdict: exists ? 'The video exists, so the operation applies.' : 'The video is missing, so the operation does nothing.',
   }
   if (op[0] === 'watch' && exists) {

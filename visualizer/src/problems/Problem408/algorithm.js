@@ -94,20 +94,20 @@ export function buildTrace({ word, abbr }) {
       if (word[i] !== abbr[j]) {
         return finish(false, 11, `word[${i}] = '${word[i]}' does not match abbr[${j}] = '${abbr[j]}'.`,
           'A letter in the abbreviation stands for the word letter at the same position. These two differ, so the abbreviation does not describe the word.',
-          { left: { label: `word[${i}]`, value: word[i] }, right: { label: `abbr[${j}]`, value: abbr[j] }, op: '!=', verdict: 'Different letters, so the abbreviation is invalid.' })
+          { left: { label: `word[${i}]`, value: word[i] }, right: { label: `abbr[${j}]`, value: abbr[j] }, op: '≠', verdict: 'Different letters, so the abbreviation is invalid.' })
       }
       matched += abbr[j]
       i += 1
       j += 1
       push({ phase: 'match', activeLine: 10, message: `Letters agree at '${matched.at(-1)}'. Advance both pointers.`,
         why: `The abbreviation letter "${abbr[j - 1]}" stands for itself, so it must equal word[${i - 1}]. They agree, so both pointers move on.`,
-        compare: { left: { label: 'Word letter', value: word[i - 1] }, right: { label: 'Abbreviation letter', value: abbr[j - 1] }, op: '==', verdict: 'Equal, so both pointers advance.' } })
+        compare: { left: { label: 'Word letter', value: word[i - 1] }, right: { label: 'Abbreviation letter', value: abbr[j - 1] }, op: '=', verdict: 'Equal, so both pointers advance.' } })
     }
   }
 
   if (i === word.length) return finish(true, 12, 'Both pointers reached the end together. Valid.',
     'The loop stops here because the abbreviation is used up. The word pointer is also at the end, so every position was covered exactly once.',
-    { left: { label: 'Word pointer', value: i }, right: { label: 'Word length', value: word.length }, op: '==', verdict: 'Both ended together, so the abbreviation is valid.' })
+    { left: { label: 'Word pointer', value: i }, right: { label: 'Word length', value: word.length }, op: '=', verdict: 'Both ended together, so the abbreviation is valid.' })
   return finish(false, 12, `The abbreviation is used up at word index ${i}, but the word has ${word.length} letters.`,
     'The loop stops here because the abbreviation is used up. The word still has letters left, so some positions were never covered.',
     { left: { label: 'Word pointer', value: i }, right: { label: 'Word length', value: word.length }, op: '<', verdict: 'Word letters are left over, so the abbreviation is invalid.' })

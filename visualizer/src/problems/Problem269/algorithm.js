@@ -84,7 +84,7 @@ export function buildTrace(words) {
         edges.push([left, right])
         frames.push(snap({ phase: 'edge', activeLine: 5, current: left,
           why: `"${first}" and "${second}" first differ at position ${position}, where ${left} meets ${right}. That fixes ${left} before ${right}, so we add the edge ${left} → ${right}.`,
-          compare: { left: { label: 'Letter in first word', value: left }, right: { label: 'Letter in second word', value: right }, op: '!=', verdict: 'They differ, so this position decides the order and the scan of this pair stops.' },
+          compare: { left: { label: 'Letter in first word', value: left }, right: { label: 'Letter in second word', value: right }, op: '≠', verdict: 'They differ, so this position decides the order and the scan of this pair stops.' },
           message: `"${first}" vs "${second}": ${left} must come before ${right}.` }))
       }
       break

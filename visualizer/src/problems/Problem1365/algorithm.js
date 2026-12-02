@@ -46,6 +46,8 @@ export function buildTrace(nums) {
   const snap = (extra = {}) => ({ nums, ordered, answer: [...answer], ...extra })
 
   frames.push({
+    why: 'Sorting a copy puts every value in its rank order, so the number of smaller values before a value is its count of smaller values.',
+    compare: null,
     phase: 'sort', activeLine: L('const ordered'), pythonLine: P('ordered = sorted'),
     message: `Sorted copy: ${ordered.join(', ')}. In this order, the first place a value appears is the number of smaller values before it.`,
     snapshot: snap(),
@@ -55,12 +57,17 @@ export function buildTrace(nums) {
     while (ordered[j] < value) j += 1
     answer.push(j)
     frames.push({
+      why: 'The walk moves right while the sorted value is smaller than the current value. The first value that is not smaller marks how many smaller values there are.',
+      compare: { left: { label: 'Sorted value at stop', value: ordered[j] }, right: { label: 'Current value', value }, op: '>=',
+        verdict: 'The sorted value is not smaller, so the walk stops and its position is the count.' },
       phase: 'scan', activeLine: L('while (ordered[j] < value)'), pythonLine: P('for v in nums'),
       message: `Position ${index} holds ${value}. Walking the sorted copy stops at position ${j}, where the value is no longer smaller, so ${j} value${j === 1 ? '' : 's'} are smaller.`,
       snapshot: snap({ index, value, pointer: j }),
     })
   })
   frames.push({
+    why: 'Every position now has its count, so the answer is read back in the original order of the input.',
+    compare: null,
     phase: 'done', activeLine: L('return answer'), pythonLine: P('return [ordered'),
     message: `Return ${answer.join(', ')}, one count for each position in the original order.`,
     snapshot: snap(),

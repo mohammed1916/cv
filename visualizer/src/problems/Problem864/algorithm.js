@@ -55,7 +55,7 @@ export function buildTrace(grid) {
         let nmask = mask
         if (ch >= 'a' && ch <= 'f') nmask |= 1 << (ch.charCodeAt(0) - 97)
         if (ch >= 'A' && ch <= 'F' && !((mask >> (ch.charCodeAt(0) - 65)) & 1)) {
-          f('blocked', L('a lock whose key is not held'), `Lock ${ch} at (${nr}, ${nc}) needs key ${ch.toLowerCase()}, which we do not hold. Skip.`, { r, c, mask, steps, popped: pops.length - 1, queueSize: rest, tr: nr, tc: nc, pythonLine: 35, why: `Lock ${ch} needs key ${ch.toLowerCase()}. Its bit is not set in the mask, so this door cannot be passed yet.`, compare: { left: { label: `Key bit ${ch.toLowerCase()} held`, value: 0 }, right: { label: 'Required', value: 1 }, op: '!=', verdict: 'The bit is missing, so the lock blocks this move.' } })
+          f('blocked', L('a lock whose key is not held'), `Lock ${ch} at (${nr}, ${nc}) needs key ${ch.toLowerCase()}, which we do not hold. Skip.`, { r, c, mask, steps, popped: pops.length - 1, queueSize: rest, tr: nr, tc: nc, pythonLine: 35, why: `Lock ${ch} needs key ${ch.toLowerCase()}. Its bit is not set in the mask, so this door cannot be passed yet.`, compare: { left: { label: `Key bit ${ch.toLowerCase()} held`, value: 0 }, right: { label: 'Required', value: 1 }, op: '≠', verdict: 'The bit is missing, so the lock blocks this move.' } })
           continue
         }
         const key = `${nr},${nc},${nmask}`

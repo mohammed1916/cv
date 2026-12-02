@@ -91,7 +91,7 @@ export function buildTrace(input) {
     k -= 1
     at('duplicate', P('while arr[k - 1]'), L('while (arr[k - 1]'), `arr[${k}] also holds ${arr[j]}. Keep moving to its leftmost copy.`, { i, j, k }, {
       why: `The partner value ${arr[j]} repeats to its left. Using the leftmost copy keeps the larger value as far left as possible, so the arrangement is as large as it can be.`,
-      compare: { left: { label: `arr[${k}]`, value: arr[k] }, right: { label: 'Partner value', value: arr[j] }, op: '==', verdict: 'Equal, so this copy belongs to the run. Check the position to its left.' },
+      compare: { left: { label: `arr[${k}]`, value: arr[k] }, right: { label: 'Partner value', value: arr[j] }, op: '=', verdict: 'Equal, so this copy belongs to the run. Check the position to its left.' },
     })
   }
   at('duplicate', P('k = j'), L('let k = j'), `Use the leftmost copy of ${arr[j]}, at position ${k}.`, { i, j, k }, {

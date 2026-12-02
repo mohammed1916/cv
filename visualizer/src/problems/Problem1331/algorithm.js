@@ -18,18 +18,20 @@ export function buildTrace({ arr }) {
   const rank = new Map()
   const pairs = () => [...rank].map(([value, r]) => ({ value, rank: r }))
   const snap = (extra = {}) => ({ ordered: [...ordered], pairs: pairs(), ...extra })
-  const frames = [{ phase: 'start', activeLine: L('ordered = sorted'), pythonLine: P('ordered = sorted'), snapshot: snap(), message: `Values ${arr.join(', ') || '(none)'}. Equal values will share a rank.` }]
-  frames.push({ phase: 'sort', activeLine: L('ordered = sorted'), pythonLine: P('ordered = sorted'), snapshot: snap(), message: `Distinct values in ascending order: ${ordered.join(', ') || 'none'}.` })
+  const frames = [{ phase: 'start', activeLine: L('ordered = sorted'), pythonLine: P('ordered = sorted'), snapshot: snap(), message: `Values ${arr.join(', ') || '(none)'}. Equal values will share a rank.`, why: 'Equal values must receive the same rank, so the ranking is built from the distinct values only.', compare: null }]
+  frames.push({ phase: 'sort', activeLine: L('ordered = sorted'), pythonLine: P('ordered = sorted'), snapshot: snap(), message: `Distinct values in ascending order: ${ordered.join(', ') || 'none'}.`, why: 'Ranks follow ascending order, so the distinct values must be sorted before any rank is given.', compare: null })
   ordered.forEach((value, index) => {
     rank.set(value, index + 1)
-    frames.push({ phase: 'assign', activeLine: L('rank[ordered[r - 1]] = r'), pythonLine: P('rank = {'), snapshot: snap({ current: value }), message: `${value} is the ${index + 1}-th smallest distinct value, so its rank is ${index + 1}.` })
+    frames.push({ phase: 'assign', activeLine: L('rank[ordered[r - 1]] = r'), pythonLine: P('rank = {'), snapshot: snap({ current: value }), message: `${value} is the ${index + 1}-th smallest distinct value, so its rank is ${index + 1}.`,
+      why: 'Walking the sorted distinct values in order gives each one the next rank after all the smaller values.',
+      compare: index === 0 ? null : { left: { label: 'Distinct value', value }, right: { label: 'Previous distinct value', value: ordered[index - 1] }, op: '>', verdict: 'Sorted order makes it larger, so it takes the next rank.' } })
   })
   const output = []
   for (const value of arr) {
     output.push(rank.get(value))
-    frames.push({ phase: 'map', activeLine: L('output the rank'), pythonLine: P('return [rank'), snapshot: snap({ current: value, output: [...output] }), message: `${value} maps to rank ${rank.get(value)}.` })
+    frames.push({ phase: 'map', activeLine: L('output the rank'), pythonLine: P('return [rank'), snapshot: snap({ current: value, output: [...output] }), message: `${value} maps to rank ${rank.get(value)}.`, why: 'Each original value is looked up in the rank table, so repeated values receive the same rank.', compare: null })
   }
-  frames.push({ phase: 'done', activeLine: L('return the ranks'), pythonLine: P('return [rank'), snapshot: snap({ output: [...output] }), message: `Result: [${output.join(', ')}].` })
+  frames.push({ phase: 'done', activeLine: L('return the ranks'), pythonLine: P('return [rank'), snapshot: snap({ output: [...output] }), message: `Result: [${output.join(', ')}].`, why: 'Every position has been mapped to its rank, so the output keeps the original order.', compare: null })
   return { input: { arr }, result: output, frames }
 }
 

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,7 +26,7 @@ const definition = {
 }
 
 export default function PickupDelivery() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
     <DPTable title="ways[k]: valid sequences for k orders" values={[step.dp]} rowLabels={['ways']}
       columnLabels={step.dp.map((_, k) => k)}
       activeCell={step.phase === 'order' ? { row: 0, column: step.k } : null} />

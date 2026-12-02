@@ -70,7 +70,7 @@ export function buildTrace(num) {
       return
     }
     words.push(group.text)
-    push({ phase: 'append', groupIndex, activeLine: 7, why: `The ${group.name || 'ones'} group is ${group.value}, which is not zero, so it is spelled as "${group.text}" and added to the words.`, compare: { left: { label: `${group.name || 'Ones'} group`, value: group.value }, right: { label: 'Zero', value: 0 }, op: '!=', verdict: 'Not zero, so this group is spoken.' }, message: `Append "${group.text}".` })
+    push({ phase: 'append', groupIndex, activeLine: 7, why: `The ${group.name || 'ones'} group is ${group.value}, which is not zero, so it is spelled as "${group.text}" and added to the words.`, compare: { left: { label: `${group.name || 'Ones'} group`, value: group.value }, right: { label: 'Zero', value: 0 }, op: '≠', verdict: 'Not zero, so this group is spoken.' }, message: `Append "${group.text}".` })
   })
 
   const result = words.join(' ')

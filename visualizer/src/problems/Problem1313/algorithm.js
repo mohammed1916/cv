@@ -28,19 +28,29 @@ export function buildTrace(nums) {
   const out = []
   const snap = (pair, extra = {}) => ({ nums, pair, out: [...out], ...extra })
   const frames = [{ phase: 'start', activeLine: L('const out = []'), pythonLine: P('out = []'), snapshot: snap(null),
+    why: 'The output starts empty, because nothing has been expanded until the first pair is read.',
+    compare: null,
     message: `Read ${nums.length / 2} pairs from the list, left to right.` }]
   for (let i = 0; i < nums.length; i += 2) {
     const freq = nums[i]
     const val = nums[i + 1]
     frames.push({ phase: 'pair', activeLine: L('const freq = nums[i]'), pythonLine: P('freq = nums[i]'), snapshot: snap(i, { freq, val }),
+      why: 'The first number of the pair is the frequency, so it sets how many copies of the second number the output needs.',
+      compare: null,
       message: `Pair ${i / 2 + 1}: frequency ${freq}, value ${val}.` })
     for (let k = 0; k < freq; k++) {
       out.push(val)
-      frames.push({ phase: 'emit', activeLine: L('out.push(val)'), pythonLine: P('out.append(val)'), snapshot: snap(i, { freq, val, copy: k + 1 }),
-        message: `Append ${val} (copy ${k + 1} of ${freq}).` })
+      const copies = k + 1
+      frames.push({ phase: 'emit', activeLine: L('out.push(val)'), pythonLine: P('out.append(val)'), snapshot: snap(i, { freq, val, copy: copies }),
+        why: 'Each copy is one push of the value, so the inner loop repeats until the pair has written as many copies as its frequency.',
+        compare: { left: { label: 'Copies written', value: copies }, right: { label: 'Frequency', value: freq }, op: '<=',
+          verdict: copies < freq ? 'Fewer copies than the frequency, so the loop writes another.' : 'All copies are written, so the next pair is read.' },
+        message: `Append ${val} (copy ${copies} of ${freq}).` })
     }
   }
   frames.push({ phase: 'done', activeLine: L('return out'), pythonLine: P('return out'), snapshot: snap(null),
+    why: 'Every pair has been read in order, so the output holds every expanded value in its final order.',
+    compare: null,
     message: `Return the ${out.length}-value list.`, result: out })
   return { input: nums, result: out, frames }
 }

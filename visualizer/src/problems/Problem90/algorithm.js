@@ -95,7 +95,7 @@ export function buildTrace(input) {
     for (let i = start; i < nums.length; i++) {
       if (i > start && nums[i] === nums[i - 1]) {
         const prunedId = addNode({ parentId: nodeId, decision: 'pruned', choice: `skip ${nums[i]}`, subset: path, pruneReason: `same value as nums[${i - 1}] at this level` })
-        pushFrame({ phase: 'skip', why: `nums[${i}]=${nums[i]} equals nums[${i - 1}]=${nums[i - 1]} at this level, so choosing it would repeat a subset already produced.`, activeLine: 8, activeIndex: i, path: [...path], skipping: true, compare: { left: { label: `Value at ${i}`, value: nums[i] }, right: { label: `Value at ${i - 1}`, value: nums[i - 1] }, op: '===', verdict: 'Equal to its left neighbour, so skip it.' }, message: `Skip nums[${i}]=${nums[i]}: it equals nums[${i - 1}] at this level.` }, prunedId)
+        pushFrame({ phase: 'skip', why: `nums[${i}]=${nums[i]} equals nums[${i - 1}]=${nums[i - 1]} at this level, so choosing it would repeat a subset already produced.`, activeLine: 8, activeIndex: i, path: [...path], skipping: true, compare: { left: { label: `Value at ${i}`, value: nums[i] }, right: { label: `Value at ${i - 1}`, value: nums[i - 1] }, op: '=', verdict: 'Equal to its left neighbour, so skip it.' }, message: `Skip nums[${i}]=${nums[i]}: it equals nums[${i - 1}] at this level.` }, prunedId)
         continue
       }
 

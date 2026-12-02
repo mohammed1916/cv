@@ -67,7 +67,7 @@ export function buildTrace(nums) {
         ? `The loop stops here because ${nums[i + 1]} is not ${end + 1}, so the run ends at ${end}. The range "${text}" is written out.`
         : `The loop stops here because ${end} is the last value, so the run ends and "${text}" is written out.`,
       hasNext
-        ? { left: { label: 'Next value', value: nums[i + 1] }, right: { label: 'Last value + 1', value: end + 1 }, op: '!=', verdict: 'Not equal, so the run stops here.' }
+        ? { left: { label: 'Next value', value: nums[i + 1] }, right: { label: 'Last value + 1', value: end + 1 }, op: '≠', verdict: 'Not equal, so the run stops here.' }
         : null)
     i++
   }

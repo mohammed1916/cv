@@ -88,15 +88,19 @@ export function parseInput(text) {
 
 export function buildTrace({ Customer }) {
   const frames = []
-  const push = (phase, sqlKey, pyKey, message, caption, columns, rows) => frames.push({
+  // extra carries the optional why and compare fields for the step.
+  const push = (phase, sqlKey, pyKey, message, caption, columns, rows, extra = {}) => frames.push({
     phase, activeLine: L(sqlKey), pythonLine: P(pyKey), message,
     view: { caption, columns, rows: rows.map(row => ({ ...row })) },
+    why: null, compare: null, ...extra,
   })
-  push('load', 'FROM Customer', 'def restaurant_growth', `Read ${Customer.length} payment rows.`, 'Customer', COLUMNS, Customer)
+  push('load', 'FROM Customer', 'def restaurant_growth', `Read ${Customer.length} payment rows.`, 'Customer', COLUMNS, Customer, {
+    why: 'Every payment has to be read before any total can be formed, because the rolling sum starts from the raw rows.' })
   const totals = new Map()
   for (const row of Customer) totals.set(row.visited_on, (totals.get(row.visited_on) ?? 0) + row.amount)
   const daily = [...totals.keys()].sort().map(visited_on => ({ visited_on, day_amount: totals.get(visited_on) }))
-  push('group', 'GROUP BY visited_on', 'groupby(', `Sum the payments into ${daily.length} dates.`, 'daily', ['visited_on', 'day_amount'], daily)
+  push('group', 'GROUP BY visited_on', 'groupby(', `Sum the payments into ${daily.length} dates.`, 'daily', ['visited_on', 'day_amount'], daily, {
+    why: 'Several payments can share a date, and the window counts dates, so each date must first be a single row holding its day total.' })
   const rolling = []
   const result = []
   const resultColumns = ['visited_on', 'amount', 'average_amount']
@@ -105,12 +109,17 @@ export function buildTrace({ Customer }) {
     const amount = windowRows.reduce((sum, row) => sum + row.day_amount, 0)
     const row = { ...day, amount, days_seen: windowRows.length }
     rolling.push(row)
-    push('window', 'SUM(day_amount) OVER', 'rolling(7).sum()', `${day.visited_on}: the window holds ${row.days_seen} day(s) with total ${amount}.`, 'rolling', ['visited_on', 'day_amount', 'amount', 'days_seen'], rolling)
+    push('window', 'SUM(day_amount) OVER', 'rolling(7).sum()', `${day.visited_on}: the window holds ${row.days_seen} day(s) with total ${amount}.`, 'rolling', ['visited_on', 'day_amount', 'amount', 'days_seen'], rolling, {
+      why: `The window for ${day.visited_on} gathers this date and up to six earlier dates, so its total is the seven-day amount ending here.` })
     if (row.days_seen === 7) result.push({ visited_on: day.visited_on, amount, average_amount: Number((amount / 7).toFixed(2)) })
     push('filter', 'WHERE days_seen', 'full = daily', row.days_seen === 7
       ? `${day.visited_on} has seven days, so it stays.`
-      : `${day.visited_on} has only ${row.days_seen} day(s), so it is dropped.`, 'Kept so far', resultColumns, result)
+      : `${day.visited_on} has only ${row.days_seen} day(s), so it is dropped.`, 'Kept so far', resultColumns, result, {
+      why: `The WHERE clause keeps only dates with a full seven-day window, so a short window near the start is excluded.`,
+      compare: { left: { label: 'Days in window', value: row.days_seen }, right: { label: 'Days needed', value: 7 }, op: '=',
+        verdict: row.days_seen === 7 ? 'A full window, so the date is kept.' : 'A short window, so the date is dropped.' } })
   })
-  push('done', 'ORDER BY visited_on', 'return full', `Return ${result.length} row(s).`, 'Result', resultColumns, result)
+  push('done', 'ORDER BY visited_on', 'return full', `Return ${result.length} row(s).`, 'Result', resultColumns, result, {
+    why: 'Every date has been checked against the full-window rule, so the kept rows are the query result.' })
   return { input: { Customer }, result, frames }
 }

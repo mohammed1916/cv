@@ -57,6 +57,8 @@ export function buildTrace({ s }) {
     frames.push({
       phase: 'update', activeLine: L('last[s[i]] = i'), pythonLine: P('last[ch] = i'),
       message: `Position ${i} holds ${s[i]}, so its latest position is ${i}. ${earliest >= 0 ? '' : 'Not every letter has appeared yet, so no substring ends here.'}`,
+      why: 'Recording this letter at position i may move the earliest of the three latest positions. That earliest position sets how many substrings can end here.',
+      compare: { left: { label: 'Earliest latest position', value: earliest }, right: { label: 'Threshold', value: 0 }, op: '>=', verdict: earliest >= 0 ? 'Every letter has appeared, so substrings can end here.' : 'A letter is still missing, so no substring ends here yet.' },
       snapshot: snap(i),
     })
     if (earliest >= 0) {
@@ -64,6 +66,8 @@ export function buildTrace({ s }) {
       frames.push({
         phase: 'count', activeLine: L('total += 1 + earliest'), pythonLine: P('total += 1 + min'),
         message: `All three letters are present. Starts 0 through ${earliest} each give a valid substring ending at ${i}, which is ${earliest + 1} new substrings.`,
+        why: 'Every start from 0 through the earliest latest position makes a substring that holds all three letters and ends here. Those starts are the new substrings to add.',
+        compare: null,
         snapshot: snap(i, { added: earliest + 1 }),
       })
     }
@@ -71,6 +75,8 @@ export function buildTrace({ s }) {
   frames.push({
     phase: 'done', activeLine: L('return total'), pythonLine: P('return total'),
     message: `Every end position has been counted, so the total is ${total}.`,
+    why: 'Each end position has added its valid substrings, so the running total covers every substring that contains all three letters.',
+    compare: null,
     snapshot: snap(s.length - 1),
   })
   return { input: { s }, result: total, frames }

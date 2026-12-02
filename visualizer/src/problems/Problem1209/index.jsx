@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 
 const definition = {
@@ -13,7 +13,7 @@ const definition = {
 const chip = { display: 'inline-flex', alignItems: 'center', padding: '4px 8px', border: '1px solid var(--border)', borderRadius: 6, fontFamily: 'monospace', marginRight: 6 }
 
 export default function RemoveAdjacentDuplicatesII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { s, k } = run.input
     const at = step.snapshot.index
     return <>

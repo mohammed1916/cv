@@ -43,7 +43,7 @@ export function buildTrace(input) {
   const memo = new Map()
   const entries = []
   const snapshot = () => entries.map(e => ({ ...e }))
-  const frames = [{ phase: 'start', activeLine: L('let result = 0'), pythonLine: P('result = 0'), index: null, targets: [], memo: [], message: 'Find the longest chain of jumps from every starting index.' }]
+  const frames = [{ why: 'Every index could be a starting point, and the best chain from one index depends on the chains of the indices it can jump to, so answers are saved as we go.', compare: null, phase: 'start', activeLine: L('let result = 0'), pythonLine: P('result = 0'), index: null, targets: [], memo: [], message: 'Find the longest chain of jumps from every starting index.' }]
 
   // Indices reachable in one jump: at most d steps away, all values strictly below arr[i] on the way and at the target.
   const targetsOf = i => {
@@ -61,18 +61,18 @@ export function buildTrace(input) {
   const chain = i => {
     if (memo.has(i)) {
       const value = memo.get(i)
-      frames.push({ phase: 'reuse', activeLine: L('if (memo.has(i))'), pythonLine: P('if i in memo'), index: i, targets: [], memo: snapshot(), message: `Index ${i} already has a chain of ${value}.` })
+      frames.push({ why: 'This index was already solved, so its saved chain length is reused instead of exploring its jumps again.', compare: null, phase: 'reuse', activeLine: L('if (memo.has(i))'), pythonLine: P('if i in memo'), index: i, targets: [], memo: snapshot(), message: `Index ${i} already has a chain of ${value}.` })
       return value
     }
     let best = 1
     const targets = targetsOf(i)
-    frames.push({ phase: 'visit', activeLine: L('let best = 1'), pythonLine: P('best = 1'), index: i, targets, memo: snapshot(), message: `From index ${i} (value ${arr[i]}) the jumps reach ${targets.length ? targets.join(', ') : 'nothing'}.` })
+    frames.push({ why: 'A jump only reaches a neighbour within d steps while the values stay strictly lower, so these are the only places the chain can continue.', compare: null, phase: 'visit', activeLine: L('let best = 1'), pythonLine: P('best = 1'), index: i, targets, memo: snapshot(), message: `From index ${i} (value ${arr[i]}) the jumps reach ${targets.length ? targets.join(', ') : 'nothing'}.` })
     for (const j of targets) {
       best = Math.max(best, 1 + chain(j))
     }
     memo.set(i, best)
     entries.push({ index: i, value: best })
-    frames.push({ phase: 'store', activeLine: L('memo.set(i, best)'), pythonLine: P('memo[i] = best'), index: i, targets: [], memo: snapshot(), message: `Chain from index ${i} is ${best}.` })
+    frames.push({ why: 'The longest chain from this index is now known, so it is saved for later starts that reach this index.', compare: null, phase: 'store', activeLine: L('memo.set(i, best)'), pythonLine: P('memo[i] = best'), index: i, targets: [], memo: snapshot(), message: `Chain from index ${i} is ${best}.` })
     return best
   }
 
@@ -80,6 +80,6 @@ export function buildTrace(input) {
   for (let i = 0; i < n; i++) {
     result = Math.max(result, chain(i))
   }
-  frames.push({ phase: 'done', activeLine: L('return result'), pythonLine: P('return result'), index: null, targets: [], memo: snapshot(), message: `Most indices visited in one walk: ${result}.` })
+  frames.push({ why: 'Each index has a saved chain length, so the largest one is the most indices a single walk can visit.', compare: null, phase: 'done', activeLine: L('return result'), pythonLine: P('return result'), index: null, targets: [], memo: snapshot(), message: `Most indices visited in one walk: ${result}.` })
   return { input, result, frames }
 }

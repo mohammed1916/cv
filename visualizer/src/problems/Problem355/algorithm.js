@@ -85,12 +85,12 @@ export function buildTrace(ops) {
         following.get(a).add(b)
         push({ phase: 'follow', activeLine: 9, opIndex,
           why: `The follower and followee differ, so ${a} may follow ${b}. ${b} is added to ${a}'s follow set.`,
-          compare: { left: { label: 'Follower', value: a }, right: { label: 'Followee', value: b }, op: '!=', verdict: 'The ids differ, so the follow is stored.' },
+          compare: { left: { label: 'Follower', value: a }, right: { label: 'Followee', value: b }, op: '≠', verdict: 'The ids differ, so the follow is stored.' },
           message: `User ${a} follows ${b}.` })
       } else {
         push({ phase: 'follow', activeLine: 9, opIndex,
           why: `The follower and followee are both ${a}, so the follow is ignored. A user cannot follow themselves.`,
-          compare: { left: { label: 'Follower', value: a }, right: { label: 'Followee', value: b }, op: '==', verdict: 'The ids match, so nothing is stored.' },
+          compare: { left: { label: 'Follower', value: a }, right: { label: 'Followee', value: b }, op: '=', verdict: 'The ids match, so nothing is stored.' },
           message: `User ${a} cannot follow self: ignored.` })
       }
     } else if (op.name === 'unfollow') {

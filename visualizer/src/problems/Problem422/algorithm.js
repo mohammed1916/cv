@@ -62,14 +62,14 @@ export function buildTrace(words) {
       if (char !== mirror) {
         push({ phase: 'mismatch', activeLine: 6, i, j, char, mirror, verdict: 'differ',
           why: `The loop stops here because '${char}' at (${i}, ${j}) differs from its mirror '${mirror}' at (${j}, ${i}). One mismatch is enough to rule out a word square, so the answer is false.`,
-          compare: { left: { label: `(${i}, ${j})`, value: char }, right: { label: `Mirror (${j}, ${i})`, value: mirror }, op: '!=', verdict: 'Different, so not a word square.' },
+          compare: { left: { label: `(${i}, ${j})`, value: char }, right: { label: `Mirror (${j}, ${i})`, value: mirror }, op: '≠', verdict: 'Different, so not a word square.' },
           message: `'${char}' differs from '${mirror}'. Not a word square.` })
         result = false
         break rows
       }
       push({ phase: 'match', activeLine: 6, i, j, char, mirror, verdict: 'same',
         why: `'${char}' at (${i}, ${j}) equals its mirror '${mirror}' at (${j}, ${i}), so this pair is consistent. The loop moves to the next cell of row ${i}.`,
-        compare: { left: { label: `(${i}, ${j})`, value: char }, right: { label: `Mirror (${j}, ${i})`, value: mirror }, op: '==', verdict: 'Same, so keep going.' },
+        compare: { left: { label: `(${i}, ${j})`, value: char }, right: { label: `Mirror (${j}, ${i})`, value: mirror }, op: '=', verdict: 'Same, so keep going.' },
         message: `'${char}' matches. Keep going.` })
     }
   }

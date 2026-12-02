@@ -95,11 +95,11 @@ export function buildTrace(input) {
   const snap = () => [...cnt];
   digits.forEach((d, i) => {
     cnt[d] += 1;
-    frames.push({ phase: "count", activeLine: L('cnt[d] += 1'), pythonLine: 4, message: `Count digit ${d}.`, focus: d, cnt: snap(), removed: [], result: null, rem: null });
+    frames.push({ why: "Each digit is tallied so the answer can be rebuilt from counts. Digits are never reordered in place.", compare: null, phase: "count", activeLine: L('cnt[d] += 1'), pythonLine: 4, message: `Count digit ${d}.`, focus: d, cnt: snap(), removed: [], result: null, rem: null });
   });
   const total = digits.reduce((s, d) => s + d, 0);
   const rem = total % 3;
-  frames.push({ phase: "count", activeLine: L('const rem'), pythonLine: 5, message: `Digit sum is ${total}, so the remainder mod 3 is ${rem}.`, focus: null, cnt: snap(), removed: [], result: null, rem });
+  frames.push({ why: "A number is divisible by three exactly when its digit sum is, so the remainder of that sum decides what to drop.", compare: { left: { label: "Remainder", value: rem }, right: { label: "Target", value: 0 }, op: "!=", verdict: rem === 0 ? "Remainder is 0, so every digit can stay." : "Remainder is not 0, so some digits must be dropped." }, phase: "count", activeLine: L('const rem'), pythonLine: 5, message: `Digit sum is ${total}, so the remainder mod 3 is ${rem}.`, focus: null, cnt: snap(), removed: [], result: null, rem });
   let fail = false;
   const drop = (mod, k) => {
     for (let d = 0; d < 10; d++) {
@@ -113,31 +113,31 @@ export function buildTrace(input) {
     return k;
   };
   if (rem === 1) {
-    frames.push({ phase: "drop", activeLine: L('if (rem === 1'), pythonLine: 13, message: "Remainder 1: drop one smallest digit with mod 1, else two smallest with mod 2.", focus: null, cnt: snap(), removed: [], result: null, rem });
+    frames.push({ why: "A remainder of 1 is fixed by removing one digit that is 1 mod 3, or two digits that are 2 mod 3, choosing the smallest.", compare: { left: { label: "Remainder", value: rem }, right: { label: "Case", value: 1 }, op: "==", verdict: "Remainder is 1, so the mod-1 branch runs." }, phase: "drop", activeLine: L('if (rem === 1'), pythonLine: 13, message: "Remainder 1: drop one smallest digit with mod 1, else two smallest with mod 2.", focus: null, cnt: snap(), removed: [], result: null, rem });
     if (drop(1, 1) !== 0) {
       if (drop(2, 2) !== 0) fail = true;
     }
   } else if (rem === 2) {
-    frames.push({ phase: "drop", activeLine: L('if (rem === 2'), pythonLine: 17, message: "Remainder 2: drop one smallest digit with mod 2, else two smallest with mod 1.", focus: null, cnt: snap(), removed: [], result: null, rem });
+    frames.push({ why: "A remainder of 2 is fixed by removing one digit that is 2 mod 3, or two digits that are 1 mod 3, choosing the smallest.", compare: { left: { label: "Remainder", value: rem }, right: { label: "Case", value: 2 }, op: "==", verdict: "Remainder is 2, so the mod-2 branch runs." }, phase: "drop", activeLine: L('if (rem === 2'), pythonLine: 17, message: "Remainder 2: drop one smallest digit with mod 2, else two smallest with mod 1.", focus: null, cnt: snap(), removed: [], result: null, rem });
     if (drop(2, 1) !== 0) {
       if (drop(1, 2) !== 0) fail = true;
     }
   }
   if (fail) {
-    frames.push({ phase: "done", activeLine: L("if (rem === 1"), pythonLine: 16, message: "Not enough digits to fix the remainder; the answer is empty.", focus: null, cnt: snap(), removed: [...removed], result: "", rem });
+    frames.push({ why: "The digits that remain cannot fix the remainder, so no multiple of three can be built and the answer is empty.", compare: null, phase: "done", activeLine: L("if (rem === 1"), pythonLine: 16, message: "Not enough digits to fix the remainder; the answer is empty.", focus: null, cnt: snap(), removed: [...removed], result: "", rem });
     return { input, result: "", frames };
   }
   if (rem !== 0) {
-    frames.push({ phase: "drop", activeLine: L('const drop'), pythonLine: 9, message: `Dropped ${JSON.stringify(removed)}.`, focus: null, cnt: snap(), removed: [...removed], result: null, rem });
+    frames.push({ why: "The removed digits are the ones that fixed the remainder. Keeping the rest keeps the largest possible number.", compare: null, phase: "drop", activeLine: L('const drop'), pythonLine: 9, message: `Dropped ${JSON.stringify(removed)}.`, focus: null, cnt: snap(), removed: [...removed], result: null, rem });
   }
   let result = "";
   for (let d = 9; d >= 0; d--) result += String(d).repeat(cnt[d]);
-  frames.push({ phase: "build", activeLine: L('let result'), pythonLine: 24, message: `Built ${result === "" ? "nothing" : result} from the counts.`, focus: null, cnt: snap(), removed: [...removed], result: null, rem });
+  frames.push({ why: "Writing digits from 9 down to 0 gives the largest arrangement of the kept digits.", compare: null, phase: "build", activeLine: L('let result'), pythonLine: 24, message: `Built ${result === "" ? "nothing" : result} from the counts.`, focus: null, cnt: snap(), removed: [...removed], result: null, rem });
   if (result === "") {
     result = "";
   } else if (result[0] === "0") {
     result = "0";
   }
-  frames.push({ phase: "done", activeLine: L("return result[0]"), pythonLine: 29, message: `Return "${result}".`, focus: null, cnt: snap(), removed: [...removed], result, rem });
+  frames.push({ why: "Only zeros were available, so a leading zero would be wrong. Collapsing to a single zero keeps the answer as the number zero.", compare: null, phase: "done", activeLine: L("return result[0]"), pythonLine: 29, message: `Return "${result}".`, focus: null, cnt: snap(), removed: [...removed], result, rem });
   return { input, result, frames };
 }

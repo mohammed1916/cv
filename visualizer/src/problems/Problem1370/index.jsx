@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
@@ -14,7 +14,7 @@ const definition = {
   ],
   examples: [
     { label: 'Short', input: '{"s":"aab"}' },
-    { label: 'Four each', input: '{"s":"aaaabbbbcccc"}' },
+    { label: 'Four each', input: '{"s":"gggghhhhiiii"}' },
     { label: 'Mixed', input: '{"s":"zzyxa"}' },
     { label: "Single letter", input: "{\"s\":\"a\"}" },
     { label: "Equal counts take turns", input: "{\"s\":\"abcabc\"}" },
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function IncreasingDecreasingString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Output so far" length={step.snapshot.out.length} valueAt={i => step.snapshot.out[i]}
       active={step.snapshot.out.length - 1} roleAt={() => ''} />
     <FrequencyCountTable title="Copies left" entries={Object.entries(step.snapshot.remaining)} />

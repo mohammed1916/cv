@@ -57,7 +57,7 @@ export function buildTrace(n) {
     if (row) removed = eliminateRow(row, left).removed
     if (moved) head += step
     push({ phase: 'eliminate', activeLine: 4, round, moved, removed,
-      compare: left ? null : { left: { label: 'Remaining is odd', value: remaining % 2 }, right: { label: 'Odd flag', value: 1 }, op: '===', verdict: remaining % 2 === 1 ? 'Odd, so the last number is removed and the head moves.' : 'Even, so the head stays.' },
+      compare: left ? null : { left: { label: 'Remaining is odd', value: remaining % 2 }, right: { label: 'Odd flag', value: 1 }, op: '=', verdict: remaining % 2 === 1 ? 'Odd, so the last number is removed and the head moves.' : 'Even, so the head stays.' },
       why: moved
         ? (left ? `Removing from the left always takes the head number, so the head moves forward by ${step} to ${head}.` : `${remaining} is odd, so the right-hand removal takes the head too, and the head moves by ${step} to ${head}.`)
         : `${remaining} is even, so the right-hand removal skips the head, which stays at ${head}.`,

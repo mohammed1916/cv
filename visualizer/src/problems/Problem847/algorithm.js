@@ -28,7 +28,7 @@ export function buildTrace(graph) {
     if (mask === full) {
       push('found', 7, `State mask ${bits(mask, n)} has every node visited after ${dist} edge${dist === 1 ? '' : 's'}. BFS reaches states in order of distance, so ${dist} is the minimum.`, { pythonLine: 11, mask, node, dist,
         why: `The loop stops here because this state has all ${n} nodes visited, which is the full mask. The queue hands out states in order of distance, so ${dist} edge${dist === 1 ? '' : 's'} is the shortest possible.`,
-        compare: { left: { label: 'Visited nodes', value: visited }, right: { label: 'All nodes', value: n }, op: '==', verdict: 'Every node is visited, so this walk is complete.' } })
+        compare: { left: { label: 'Visited nodes', value: visited }, right: { label: 'All nodes', value: n }, op: '=', verdict: 'Every node is visited, so this walk is complete.' } })
       push('done', 7, `Shortest path length: ${dist}.`, { pythonLine: 11, mask, node, dist,
         why: `The search stops here with a shortest path of ${dist} edge${dist === 1 ? '' : 's'}. No later state can be shorter, so there is no backtracking to do.` })
       return { input: graph.map(r => [...r]), result: dist, frames }

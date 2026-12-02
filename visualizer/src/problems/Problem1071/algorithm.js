@@ -57,7 +57,7 @@ export function buildTrace({ first, second }) {
   if (joinedFirst !== joinedSecond) {
     push('check', 'first + second !== second + first', `"${joinedFirst}" differs from "${joinedSecond}", so no shared repeating base exists.`, 'if first + second', {
       why: `The two joined orders differ, so the strings cannot be built from one repeating block. The comparison fails at this step.`,
-      compare: { left: { label: 'first + second', value: joinedFirst }, right: { label: 'second + first', value: joinedSecond }, op: '!==', verdict: 'Different, so no shared base exists.' },
+      compare: { left: { label: 'first + second', value: joinedFirst }, right: { label: 'second + first', value: joinedSecond }, op: '≠', verdict: 'Different, so no shared base exists.' },
     })
     push('done', 'return ""', 'Return the empty string.', 'return ""', {
       why: `The check stops here before Euclid starts, because no base exists. The answer is the empty string.`,
@@ -66,7 +66,7 @@ export function buildTrace({ first, second }) {
   }
   push('check', 'first + second !== second + first', `Both orders give "${joinedFirst}", so a shared base exists.`, 'if first + second', {
     why: `The two joined orders match, so both strings are built from one common block. Euclid can now find the largest such block.`,
-    compare: { left: { label: 'first + second', value: joinedFirst }, right: { label: 'second + first', value: joinedSecond }, op: '===', verdict: 'Equal, so a shared base exists.' },
+    compare: { left: { label: 'first + second', value: joinedFirst }, right: { label: 'second + first', value: joinedSecond }, op: '=', verdict: 'Equal, so a shared base exists.' },
   })
 
   push('euclid', 'let a = first.length', `Start with lengths ${a} and ${b}.`, 'a, b = len(first)', {

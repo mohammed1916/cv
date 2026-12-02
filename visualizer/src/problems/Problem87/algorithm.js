@@ -71,7 +71,7 @@ export function buildTrace({ s1, s2 }) {
       memo.set(key, false)
       push({ phase: 'char_check', activeLine: 4, a, b, depth, result: false,
         why: `Sorting "${a}" gives "${sortedA}" and sorting "${b}" gives "${sortedB}". Those letters differ, so "${b}" cannot be built from "${a}" by any split.`,
-        compare: { left: { label: `Sorted "${a}"`, value: sortedA }, right: { label: `Sorted "${b}"`, value: sortedB }, op: '!=', verdict: 'Different letters, so no split can help.' },
+        compare: { left: { label: `Sorted "${a}"`, value: sortedA }, right: { label: `Sorted "${b}"`, value: sortedB }, op: '≠', verdict: 'Different letters, so no split can help.' },
         message: `Letters differ: sorted "${a}" is "${sortedA}", sorted "${b}" is "${sortedB}", so false.` })
       return false
     }

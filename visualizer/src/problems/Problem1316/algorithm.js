@@ -46,14 +46,14 @@ export function buildTrace(text) {
   }
   const hashAt = (i, len) => (pref[i + len] - ((pref[i] * pw[len]) % MOD) + MOD) % MOD
   const seen = new Set()
-  const frames = [{ phase: 'start', activeLine: L('const pref = [0]'), pythonLine: P('seen = set()'), len: 0, start: -1, count: 0, message: 'Start with no echoes found.' }]
+  const frames = [{ phase: 'start', activeLine: L('const pref = [0]'), pythonLine: P('seen = set()'), len: 0, start: -1, count: 0, why: 'No echo has been found yet, so the set starts empty and the count is zero.', compare: null, message: 'Start with no echoes found.' }]
   for (let len = 1; len <= Math.floor(n / 2); len++) {
     for (let i = 0; i + 2 * len <= n; i++) {
       const sameHash = hashAt(i, len) === hashAt(i + len, len)
       if (sameHash && text.slice(i, i + len) === text.slice(i + len, i + 2 * len)) seen.add(text.slice(i, i + len))
     }
-    frames.push({ phase: 'length', activeLine: L('for (let len = 1'), pythonLine: P('for length in range'), len, start: -1, count: seen.size, message: `Half-length ${len}: ${seen.size} distinct echoes so far.` })
+    frames.push({ phase: 'length', activeLine: L('for (let len = 1'), pythonLine: P('for length in range'), len, start: -1, count: seen.size, why: 'An echo of this half-length is two equal blocks in a row, so every start is tested only while both blocks fit in the text.', compare: { left: { label: 'Two halves needed', value: 2 * len }, right: { label: 'Text length', value: n }, op: '<=', verdict: 'Both halves fit inside the text, so this half-length is checked.' }, message: `Half-length ${len}: ${seen.size} distinct echoes so far.` })
   }
-  frames.push({ phase: 'done', activeLine: L('return seen.size'), pythonLine: P('return len(seen)'), len: Math.floor(n / 2), start: -1, count: seen.size, message: `Distinct echo substrings: ${seen.size}.` })
+  frames.push({ phase: 'done', activeLine: L('return seen.size'), pythonLine: P('return len(seen)'), len: Math.floor(n / 2), start: -1, count: seen.size, why: 'Every half-length up to half the text has been checked, so the set holds each distinct echo exactly once.', compare: null, message: `Distinct echo substrings: ${seen.size}.` })
   return { input: text, result: seen.size, frames }
 }

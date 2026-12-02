@@ -64,7 +64,7 @@ export function parseInput(text) {
 const divisibleCompare = remainder => ({
   left: { label: 'Remainder', value: remainder },
   right: { label: 'Zero', value: 0 },
-  op: '==',
+  op: '=',
   verdict: remainder === 0 ? 'Equal, so this prefix is divisible by 5.' : 'Not equal, so this prefix is not divisible by 5.',
 })
 

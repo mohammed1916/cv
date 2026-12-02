@@ -46,6 +46,8 @@ export function buildTrace(values) {
   frames.push({
     phase: 'count', activeLine: L('const ones = new Map'), pythonLine: P('ones = {v'),
     message: `Start with ${values.length} values. The bit count decides the first sort key, so count the one bits of each value.`,
+    why: 'The sort key is the number of one bits, so every value needs its count before any ordering can happen.',
+    compare: null,
     snapshot: snap(),
   })
   for (const v of values) {
@@ -54,6 +56,8 @@ export function buildTrace(values) {
     frames.push({
       phase: 'count', activeLine: L('ones.set(v'), pythonLine: P('bin(v).count'),
       message: `${v} is ${v.toString(2)} in binary, with ${k} one bit${k === 1 ? '' : 's'}.`,
+      why: `Writing ${v} in binary shows its one bits directly, and that count is what the sort will compare for ${v}.`,
+      compare: null,
       snapshot: snap({ focus: v }),
     })
   }
@@ -61,11 +65,15 @@ export function buildTrace(values) {
   frames.push({
     phase: 'sort', activeLine: L('return [...values].sort'), pythonLine: P('return sorted'),
     message: `Sort by bit count, then by value. Values with equal bit counts appear in increasing order.`,
+    why: 'Values are ordered by their one-bit counts first. Ties on the count are broken by the numeric value, so equal counts come out in increasing order.',
+    compare: null,
     snapshot: snap({ ordered }),
   })
   frames.push({
     phase: 'done', activeLine: L('return [...values].sort'), pythonLine: P('return sorted'),
     message: `Return ${ordered.join(', ')}.`,
+    why: 'Every value has been placed by its bit count and then by its value, so the sorted list is the answer.',
+    compare: null,
     snapshot: snap({ ordered }),
   })
   return { input: values, result: ordered, frames }

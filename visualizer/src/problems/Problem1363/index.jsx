@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, pythonLineMap, examples } from './algorithm'
 
@@ -21,7 +21,7 @@ const definition = {
 }
 
 export default function LargestMultipleOfThree() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ step }) => <>
       <RecordStateTable label="Digit counts by remainder class" columns={['digit', 'mod 3', 'count left', 'status']}
         activeRow={step.focus ?? -1}

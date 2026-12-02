@@ -36,11 +36,11 @@ export function buildTrace(s) {
     const letter = s[index]
     push({ phase: 'search', activeLine: 4, index, letter, why: `The scan checks index ${index}, letter '${letter}'. Its total count is ${counts[letter]}, so we test whether it is exactly 1.`, message: `Check index ${index}, letter '${letter}'.` })
     if (counts[letter] === 1) {
-      push({ phase: 'found', activeLine: 5, index, letter, result: index, compare: { left: { label: `Count of '${letter}'`, value: counts[letter] }, right: { label: 'Unique needs', value: 1 }, op: '===', verdict: 'Equal, so this is the first unique letter.' }, why: `'${letter}' has count ${counts[letter]}, which equals 1. Nothing earlier was unique, so index ${index} is the answer and the loop stops here.`, message: `'${letter}' appears once, so return index ${index}.` })
+      push({ phase: 'found', activeLine: 5, index, letter, result: index, compare: { left: { label: `Count of '${letter}'`, value: counts[letter] }, right: { label: 'Unique needs', value: 1 }, op: '=', verdict: 'Equal, so this is the first unique letter.' }, why: `'${letter}' has count ${counts[letter]}, which equals 1. Nothing earlier was unique, so index ${index} is the answer and the loop stops here.`, message: `'${letter}' appears once, so return index ${index}.` })
       push({ phase: 'complete', activeLine: 5, index, letter, result: index, why: `The loop stops here at index ${index} because the first unique letter was found. Earlier letters were all checked and repeated.`, message: `Return ${index}.` })
       return { input: s, result: index, frames }
     }
-    push({ phase: 'search', activeLine: 5, index, letter, compare: { left: { label: `Count of '${letter}'`, value: counts[letter] }, right: { label: 'Unique needs', value: 1 }, op: '!==', verdict: 'Not equal, so this letter repeats. Keep going.' }, why: `'${letter}' has count ${counts[letter]}, not 1, so index ${index} is not unique. The scan backtracks to the next index to the right.`, message: `'${letter}' has count ${counts[letter]}: not unique, keep going.` })
+    push({ phase: 'search', activeLine: 5, index, letter, compare: { left: { label: `Count of '${letter}'`, value: counts[letter] }, right: { label: 'Unique needs', value: 1 }, op: '≠', verdict: 'Not equal, so this letter repeats. Keep going.' }, why: `'${letter}' has count ${counts[letter]}, not 1, so index ${index} is not unique. The scan backtracks to the next index to the right.`, message: `'${letter}' has count ${counts[letter]}: not unique, keep going.` })
   }
 
   push({ phase: 'complete', activeLine: 6, result: -1, why: 'The scan reached the end without a count of 1. The loop stops here because every letter repeats, so the answer is -1.', message: 'Every letter repeats: return -1.' })

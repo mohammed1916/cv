@@ -64,16 +64,31 @@ export function buildTrace(input) {
   const bits = Array(n).fill(0);
   let count = 0;
   let highest = 0;
-  frames.push({ phase: "scan", activeLine: 2, pythonLine: 2, message: "Start with count 0 and highest 0.", i: 0, highest, count, bits: [...bits], aligned: false });
+  frames.push({ phase: "scan", activeLine: 2, pythonLine: 2, message: "Start with count 0 and highest 0.",
+    why: "No position has been flipped yet, so the running maximum starts at 0 and no step has been counted.",
+    compare: null, i: 0, highest, count, bits: [...bits], aligned: false });
   for (let i = 1; i <= n; i++) {
     bits[flips[i - 1] - 1] = 1;
-    frames.push({ phase: "scan", activeLine: 4, pythonLine: 4, message: `Step ${i}: flip position ${flips[i - 1]}.`, i, highest, count, bits: [...bits], aligned: false });
+    frames.push({ phase: "scan", activeLine: 4, pythonLine: 4, message: `Step ${i}: flip position ${flips[i - 1]}.`,
+      why: `Step ${i} turns on bit ${flips[i - 1]}. The prefix check only needs the largest position flipped so far, so the bit is recorded first.`,
+      compare: null, i, highest, count, bits: [...bits], aligned: false });
+    const prevHighest = highest;
     highest = Math.max(highest, flips[i - 1]);
-    frames.push({ phase: "scan", activeLine: 5, pythonLine: 5, message: `Highest flipped position is ${highest}.`, i, highest, count, bits: [...bits], aligned: false });
+    frames.push({ phase: "scan", activeLine: 5, pythonLine: 5, message: `Highest flipped position is ${highest}.`,
+      why: `The first ${i} bits form a prefix of ones only if no flipped position lies beyond ${i}, so the running maximum tracks the largest flipped position.`,
+      compare: { left: { label: "Flipped position", value: flips[i - 1] }, right: { label: "Highest before", value: prevHighest }, op: ">",
+        verdict: flips[i - 1] > prevHighest ? "It raises the highest." : "The highest stays the same." },
+      i, highest, count, bits: [...bits], aligned: false });
     const aligned = highest === i;
     if (aligned) count += 1;
-    frames.push({ phase: "scan", activeLine: 6, pythonLine: 6, message: aligned ? `Highest ${highest} equals step ${i}, so the string is prefix-aligned; count is ${count}.` : `Highest ${highest} is not ${i}; not aligned.`, i, highest, count, bits: [...bits], aligned });
+    frames.push({ phase: "scan", activeLine: 6, pythonLine: 6, message: aligned ? `Highest ${highest} equals step ${i}, so the string is prefix-aligned; count is ${count}.` : `Highest ${highest} is not ${i}; not aligned.`,
+      why: aligned ? `After ${i} steps the largest flipped position is ${i}, so exactly positions 1 to ${i} are on and the bits form a prefix of ones.` : `A flipped position beyond ${i} exists, so the first ${i} bits are not all ones yet.`,
+      compare: { left: { label: "Highest", value: highest }, right: { label: "Step", value: i }, op: "===",
+        verdict: aligned ? "They match, so this step is prefix-aligned." : "They differ, so this step is not aligned." },
+      i, highest, count, bits: [...bits], aligned });
   }
-  frames.push({ phase: "done", activeLine: 8, pythonLine: 8, message: `Prefix-aligned after ${count} steps.`, i: n, highest, count, bits: [...bits], aligned: false });
+  frames.push({ phase: "done", activeLine: 8, pythonLine: 8, message: `Prefix-aligned after ${count} steps.`,
+    why: "Every step has been checked, so count is the number of steps that left a prefix of ones.",
+    compare: null, i: n, highest, count, bits: [...bits], aligned: false });
   return { input, result: count, frames };
 }

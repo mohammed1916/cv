@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import TreeDiagram from '../../components/shared/TreeDiagram'
 import { buildTrace, parseInput, code, python, pythonLineMap, examples, flattenTree } from './algorithm'
@@ -39,7 +39,7 @@ const definition = {
 }
 
 export default function LinkedListInBinaryTree() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const { positions, nodes, edges } = layout(run.input.root)
       return <>

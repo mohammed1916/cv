@@ -53,7 +53,7 @@ export function buildTrace(nums) {
 
   for (let i = 0; i <= n - 3; i++) {
     if (i > 0 && sorted[i] === sorted[i - 1]) {
-      snapshot({ phase: 'skip_i', activeLine: 5, why: `nums[${i}] = ${sorted[i]} repeats the previous first value, so every triple it could start is already recorded.`, compare: { left: { label: 'nums[i]', value: sorted[i] }, right: { label: 'nums[i-1]', value: sorted[i - 1] }, op: '===', verdict: 'Equal to the previous first value, so skip it.' }, i, message: `nums[${i}] = ${sorted[i]} equals nums[${i - 1}], so this first value is skipped.` })
+      snapshot({ phase: 'skip_i', activeLine: 5, why: `nums[${i}] = ${sorted[i]} repeats the previous first value, so every triple it could start is already recorded.`, compare: { left: { label: 'nums[i]', value: sorted[i] }, right: { label: 'nums[i-1]', value: sorted[i - 1] }, op: '=', verdict: 'Equal to the previous first value, so skip it.' }, i, message: `nums[${i}] = ${sorted[i]} equals nums[${i - 1}], so this first value is skipped.` })
       continue
     }
     let l = i + 1
@@ -62,16 +62,16 @@ export function buildTrace(nums) {
 
     while (l < r) {
       const s = sorted[i] + sorted[l] + sorted[r]
-      snapshot({ phase: 'calc', activeLine: 8, why: `${sorted[i]} + ${sorted[l]} + ${sorted[r]} = ${s}, and that total is compared with zero.`, compare: { left: { label: 'Sum', value: s }, right: { label: 'Zero', value: 0 }, op: '===', verdict: s === 0 ? 'Zero, so record the triple.' : s < 0 ? 'Negative, so move l right.' : 'Positive, so move r left.' }, i, l, r, sum: s, message: `${sorted[i]} + ${sorted[l]} + ${sorted[r]} = ${s}.` })
+      snapshot({ phase: 'calc', activeLine: 8, why: `${sorted[i]} + ${sorted[l]} + ${sorted[r]} = ${s}, and that total is compared with zero.`, compare: { left: { label: 'Sum', value: s }, right: { label: 'Zero', value: 0 }, op: '=', verdict: s === 0 ? 'Zero, so record the triple.' : s < 0 ? 'Negative, so move l right.' : 'Positive, so move r left.' }, i, l, r, sum: s, message: `${sorted[i]} + ${sorted[l]} + ${sorted[r]} = ${s}.` })
 
       if (s === 0) {
         result.push([sorted[i], sorted[l], sorted[r]])
-        snapshot({ phase: 'found', activeLine: 10, why: `The triple [${sorted[i]}, ${sorted[l]}, ${sorted[r]}] sums to zero, so it is a valid answer and is recorded.`, compare: { left: { label: 'Sum', value: s }, right: { label: 'Zero', value: 0 }, op: '===', verdict: 'Zero, so the triple is recorded.' }, i, l, r, sum: s, message: `Sum is 0: triple [${sorted[i]}, ${sorted[l]}, ${sorted[r]}] recorded. Total ${result.length}.` })
+        snapshot({ phase: 'found', activeLine: 10, why: `The triple [${sorted[i]}, ${sorted[l]}, ${sorted[r]}] sums to zero, so it is a valid answer and is recorded.`, compare: { left: { label: 'Sum', value: s }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Zero, so the triple is recorded.' }, i, l, r, sum: s, message: `Sum is 0: triple [${sorted[i]}, ${sorted[l]}, ${sorted[r]}] recorded. Total ${result.length}.` })
         l++
         snapshot({ phase: 'move_l', activeLine: 11, why: `Moving l to ${l} stops the same pair from being used again with ${sorted[i]}.`, compare: null, i, l, r, sum: s, message: `Move l right to ${l} so the same pair is not used again.` })
         while (l < r && sorted[l] === sorted[l - 1]) {
           l++
-          snapshot({ phase: 'skip_l', activeLine: 12, why: `nums[${l - 1}] = ${sorted[l - 1]} was just used, so the equal value at ${l - 1} is skipped to reach ${l}.`, compare: { left: { label: 'nums[l]', value: sorted[l] }, right: { label: 'nums[l-1]', value: sorted[l - 1] }, op: '===', verdict: 'Equal to the value just used, so skip it.' }, i, l, r, sum: s, message: `nums[${l - 1}] equals the value just used, so l moves on to ${l}.` })
+          snapshot({ phase: 'skip_l', activeLine: 12, why: `nums[${l - 1}] = ${sorted[l - 1]} was just used, so the equal value at ${l - 1} is skipped to reach ${l}.`, compare: { left: { label: 'nums[l]', value: sorted[l] }, right: { label: 'nums[l-1]', value: sorted[l - 1] }, op: '=', verdict: 'Equal to the value just used, so skip it.' }, i, l, r, sum: s, message: `nums[${l - 1}] equals the value just used, so l moves on to ${l}.` })
         }
       } else if (s < 0) {
         l++

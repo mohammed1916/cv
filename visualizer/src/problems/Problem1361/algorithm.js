@@ -32,7 +32,7 @@ export function buildTrace({ n, leftChild, rightChild }) {
   const parents = Array(n).fill(0)
   const snap = (extra = {}) => ({ n, leftChild, rightChild, parents: [...parents], ...extra })
   const frames = [{ phase: 'start', activeLine: L('const parents = Array'), pythonLine: P('parents = [0]'), snapshot: snap(),
-    message: `${n} nodes; a valid tree has exactly one root and no node with two parents.` }]
+    message: `${n} nodes; a valid tree has exactly one root and no node with two parents.`, why: 'Before any counting, the rules to check are fixed: no node may have two parents, and exactly one node may have none.', compare: null }]
   let ok = true
   for (let v = 0; v < n && ok; v++) {
     for (const child of [leftChild[v], rightChild[v]]) {
@@ -41,19 +41,19 @@ export function buildTrace({ n, leftChild, rightChild }) {
       if (parents[child] > 1) ok = false
     }
     frames.push({ phase: 'indegree', activeLine: L('parents[child]++'), pythonLine: P('parents[child] += 1'), snapshot: snap({ current: v }),
-      message: `Node ${v} lists children ${[leftChild[v], rightChild[v]].filter(c => c !== -1).join(' and ') || 'none'}.` })
+      message: `Node ${v} lists children ${[leftChild[v], rightChild[v]].filter(c => c !== -1).join(' and ') || 'none'}.`, why: 'Each listed child gains one parent from node v. A parent count above 1 breaks the tree rule, so the highest count so far is checked.', compare: { left: { label: 'Highest parent count', value: Math.max(...parents) }, right: { label: 'Allowed parents', value: 1 }, op: '<=', verdict: ok ? 'No node has two parents yet.' : 'A node has two parents, so the answer is false.' } })
     if (!ok) {
       frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), snapshot: snap({ current: v }),
-        message: 'A node has two parents, so these nodes cannot form one tree.', result: false })
+        message: 'A node has two parents, so these nodes cannot form one tree.', why: 'A binary tree allows each node exactly one parent. The count above shows the violation, so no walk is needed.', compare: { left: { label: 'Highest parent count', value: Math.max(...parents) }, right: { label: 'Allowed parents', value: 1 }, op: '>', verdict: 'Above the limit, so the answer is false.' }, result: false })
       return { input: { n, leftChild, rightChild }, result: false, frames }
     }
   }
   const roots = parents.map((p, i) => (p === 0 ? i : -1)).filter(i => i !== -1)
   frames.push({ phase: 'root', activeLine: L('const roots ='), pythonLine: P('roots ='), snapshot: snap({ roots }),
-    message: `Nodes without a parent: ${roots.length ? roots.join(', ') : 'none'}.` })
+    message: `Nodes without a parent: ${roots.length ? roots.join(', ') : 'none'}.`, why: 'A root is a node that no other node lists as a child. A valid tree needs exactly one, and the walk must start from it.', compare: { left: { label: 'Roots found', value: roots.length }, right: { label: 'Required roots', value: 1 }, op: '=', verdict: roots.length === 1 ? 'Exactly one root, so the walk can start.' : 'Not exactly one root, so the answer is false.' } })
   if (roots.length !== 1) {
     frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), snapshot: snap({ roots }),
-      message: `There must be exactly one root, but there are ${roots.length}.`, result: false })
+      message: `There must be exactly one root, but there are ${roots.length}.`, why: 'Zero roots means every node has a parent, which forces a cycle. Several roots means separate pieces. Either way the nodes are not one tree.', compare: { left: { label: 'Roots found', value: roots.length }, right: { label: 'Required roots', value: 1 }, op: '≠', verdict: 'Not exactly one root, so the answer is false.' }, result: false })
     return { input: { n, leftChild, rightChild }, result: false, frames }
   }
   const seen = new Set()
@@ -64,12 +64,12 @@ export function buildTrace({ n, leftChild, rightChild }) {
     if (seen.has(v)) { result = false; break }
     seen.add(v)
     frames.push({ phase: 'walk', activeLine: L('const v = stack.pop()'), pythonLine: P('v = stack.pop()'), snapshot: snap({ current: v, seen: [...seen] }),
-      message: `Visit node ${v}; ${seen.size} of ${n} reached so far.` })
+      message: `Visit node ${v}; ${seen.size} of ${n} reached so far.`, why: 'The walk visits each child once from its parent. Recording each visit lets the walk notice a node reached twice and count the nodes reached.', compare: null })
     for (const child of [leftChild[v], rightChild[v]]) if (child !== -1) stack.push(child)
   }
   result = result && seen.size === n
   frames.push({ phase: 'done', activeLine: L('return seen.size'), pythonLine: P('return len(seen)'), snapshot: snap({ seen: [...seen] }),
-    message: `${seen.size} of ${n} nodes are reachable from the root; ${result ? 'so they form one tree.' : 'so some node is left out or repeated.'}`, result })
+    message: `${seen.size} of ${n} nodes are reachable from the root; ${result ? 'so they form one tree.' : 'so some node is left out or repeated.'}`, why: 'The walk has ended, so the reached count is final. The nodes form one tree only when that count equals n.', compare: { left: { label: 'Nodes reached', value: seen.size }, right: { label: 'Total nodes', value: n }, op: '=', verdict: result ? 'Every node is reached exactly once.' : 'Some node is missing or was reached twice.' }, result })
   return { input: { n, leftChild, rightChild }, result, frames }
 }
 

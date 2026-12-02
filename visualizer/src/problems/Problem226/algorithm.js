@@ -94,7 +94,7 @@ export function buildTrace(values) {
     if (id === null) {
       snap('visit', 2, 'Empty subtree: return null.', null, {
         why: 'This is the stop case: there is no node here, so there is nothing to swap. The call returns null at once.',
-        compare: { left: { label: 'Node', value: 'null' }, right: { label: 'Null check', value: 'null' }, op: '===', verdict: 'They match, so the call stops here.' },
+        compare: { left: { label: 'Node', value: 'null' }, right: { label: 'Null check', value: 'null' }, op: '=', verdict: 'They match, so the call stops here.' },
       })
       return
     }
@@ -102,7 +102,7 @@ export function buildTrace(values) {
     path.push(id)
     snap('visit', 2, `Visit node ${node.val}; it is not null, so continue.`, id, {
       why: `Node ${node.val} is not null, so it has a subtree to mirror. Only a real node has children that can be swapped.`,
-      compare: { left: { label: 'Node', value: node.val }, right: { label: 'Null check', value: 'null' }, op: '!==', verdict: 'Not null, so the call goes on to the swap.' },
+      compare: { left: { label: 'Node', value: node.val }, right: { label: 'Null check', value: 'null' }, op: '≠', verdict: 'Not null, so the call goes on to the swap.' },
     })
     const oldLeft = label(node.left)
     const oldRight = label(node.right)

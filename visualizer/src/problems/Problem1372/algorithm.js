@@ -22,7 +22,7 @@ export function buildTrace({ tree }) {
   const root = treeFromLevelOrder(tree)
   let best = 0
   const runs = {}
-  const frames = [{ phase: 'start', pythonLine: 26, activeLine: L('set best to zero'), current: null, runs: {}, best: 0, message: 'Start with a best length of 0; a single node has no edges.' }]
+  const frames = [{ phase: 'start', pythonLine: 26, activeLine: L('set best to zero'), current: null, runs: {}, best: 0, why: 'With no node measured yet, the best zigzag is zero edges, which is correct until some node has a child to step to.', compare: null, message: 'Start with a best length of 0; a single node has no edges.' }]
   const walk = node => {
     if (!node) return null
     const leftInfo = walk(node.left)
@@ -30,12 +30,13 @@ export function buildTrace({ tree }) {
     const leftRun = leftInfo ? 1 + leftInfo.rightRun : 0
     const rightRun = rightInfo ? 1 + rightInfo.leftRun : 0
     runs[node.id] = { leftRun, rightRun }
+    const bestBefore = best
     best = Math.max(best, leftRun, rightRun)
-    frames.push({ phase: 'measure', pythonLine: 36, activeLine: L('set leftRun of v'), current: node.id, runs: { ...runs }, best, message: `Node ${node.value}: a zigzag starting left has ${leftRun} edges, starting right has ${rightRun}.` })
+    frames.push({ phase: 'measure', pythonLine: 36, activeLine: L('set leftRun of v'), current: node.id, runs: { ...runs }, best, why: 'The zigzag through this node can start with a left step or a right step. Each run reuses the opposite run of the child it enters, so children must be measured first.', compare: { left: { label: 'Longest run here', value: Math.max(leftRun, rightRun) }, right: { label: 'Best before', value: bestBefore }, op: '>', verdict: Math.max(leftRun, rightRun) > bestBefore ? 'Longer than the best so far, so it becomes the best.' : 'Not longer, so the best stays.' }, message: `Node ${node.value}: a zigzag starting left has ${leftRun} edges, starting right has ${rightRun}.` })
     return { leftRun, rightRun }
   }
   walk(root)
-  frames.push({ phase: 'done', pythonLine: 40, activeLine: L('return best'), current: null, runs: { ...runs }, best, message: `Longest zigzag path: ${best} edges.` })
+  frames.push({ phase: 'done', pythonLine: 40, activeLine: L('return best'), current: null, runs: { ...runs }, best, why: 'Every node has been measured from the bottom up, so the largest run recorded anywhere is the longest zigzag.', compare: null, message: `Longest zigzag path: ${best} edges.` })
   return { input: { tree }, root, result: best, frames }
 }
 

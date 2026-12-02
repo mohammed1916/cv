@@ -86,27 +86,34 @@ export function parseInput(text) {
 
 export function buildTrace({ Ads }) {
   const frames = []
-  const push = (phase, sqlKey, pyKey, message, caption, columns, rows) => frames.push({
+  // extra carries the optional why and compare fields for the step.
+  const push = (phase, sqlKey, pyKey, message, caption, columns, rows, extra = {}) => frames.push({
     phase, activeLine: L(sqlKey), pythonLine: P(pyKey), message,
     view: { caption, columns, rows: rows.map(row => ({ ...row })) },
+    why: null, compare: null, ...extra,
   })
-  push('load', 'FROM Ads', 'def ads_performance', `Read ${Ads.length} action rows.`, 'Ads', ACTION_COLUMNS, Ads)
+  push('load', 'FROM Ads', 'def ads_performance', `Read ${Ads.length} action rows.`, 'Ads', ACTION_COLUMNS, Ads, {
+    why: 'Each action row is one user event on one ad, so every count has to come from these raw rows.' })
   const ids = [...new Set(Ads.map(row => row.ad_id))].sort((a, b) => a - b)
   const counts = ids.map(ad_id => ({
     ad_id,
     clicked: Ads.filter(row => row.ad_id === ad_id && row.action === 'Clicked').length,
     viewed: Ads.filter(row => row.ad_id === ad_id && row.action === 'Viewed').length,
   }))
-  push('group', 'GROUP BY ad_id', 'groupby("ad_id"', `Count clicks and views for ${ids.length} ads.`, 'counts', ['ad_id', 'clicked', 'viewed'], counts)
+  push('group', 'GROUP BY ad_id', 'groupby("ad_id"', `Count clicks and views for ${ids.length} ads.`, 'counts', ['ad_id', 'clicked', 'viewed'], counts, {
+    why: 'The rate is per ad, so the clicks and views of each ad are collected into one row before any division happens.' })
   const rated = counts.map(row => {
     const total = row.clicked + row.viewed
     const ctr = total === 0 ? 0 : Number((100 * row.clicked / total).toFixed(2))
     return { ...row, ctr }
   })
-  push('ctr', 'ROUND(CASE', 'totals["ctr"] =', 'Divide clicks by clicks plus views, using zero when both are missing.', 'rated', ['ad_id', 'clicked', 'viewed', 'ctr'], rated)
+  push('ctr', 'ROUND(CASE', 'totals["ctr"] =', 'Divide clicks by clicks plus views, using zero when both are missing.', 'rated', ['ad_id', 'clicked', 'viewed', 'ctr'], rated, {
+    why: 'Clicks divided by the number of clicks plus views is the click-through rate. An ad with no clicks or views would divide by zero, so its rate is set to 0.' })
   const ordered = [...rated].sort((a, b) => b.ctr - a.ctr || a.ad_id - b.ad_id)
-  push('order', 'ORDER BY ctr', 'sort_values', 'Sort by rate descending, then ad id ascending.', 'ordered', ['ad_id', 'clicked', 'viewed', 'ctr'], ordered)
+  push('order', 'ORDER BY ctr', 'sort_values', 'Sort by rate descending, then ad id ascending.', 'ordered', ['ad_id', 'clicked', 'viewed', 'ctr'], ordered, {
+    why: 'The result must list the highest rate first, and the ad id breaks any tie in rate so the order is fixed.' })
   const result = ordered.map(({ ad_id, ctr }) => ({ ad_id, ctr }))
-  push('done', 'ORDER BY ctr', 'return totals', `Return ${result.length} rows.`, 'Result', ['ad_id', 'ctr'], result)
+  push('done', 'ORDER BY ctr', 'return totals', `Return ${result.length} rows.`, 'Result', ['ad_id', 'ctr'], result, {
+    why: 'The ordered rows already hold every ad with its rate, so dropping the clicks and views columns gives the query result.' })
   return { input: { Ads }, result, frames }
 }

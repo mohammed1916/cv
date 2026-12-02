@@ -32,14 +32,21 @@ export function buildTrace({ hour, minute }) {
   const angle = Math.min(direct, 360 - direct)
   const snap = (extra = {}) => ({ hour, minute, hourHand, minuteHand, ...extra })
   const frames = [{ phase: 'start', activeLine: L('const hourHand'), pythonLine: P('hour_hand ='), snapshot: snap(),
+    why: 'The hands are placed by their angle from twelve, so the clock time has to become an hour number and a minute number first.', compare: null,
     message: `The time is ${hour}:${String(minute).padStart(2, '0')}.` }]
   frames.push({ phase: 'hour', activeLine: L('const hourHand'), pythonLine: P('hour_hand ='), snapshot: snap(),
+    why: 'The hour hand moves 30 degrees per hour and also drifts half a degree per minute, so the minutes shift its angle too.', compare: null,
     message: `The hour hand sits at ${hourHand} degrees from twelve.` })
   frames.push({ phase: 'minute', activeLine: L('const minuteHand'), pythonLine: P('minute_hand ='), snapshot: snap(),
+    why: 'The minute hand moves 6 degrees for each minute and does not depend on the hour.', compare: null,
     message: `The minute hand sits at ${minuteHand} degrees.` })
   frames.push({ phase: 'gap', activeLine: L('const direct'), pythonLine: P('direct ='), snapshot: snap({ direct }),
+    why: 'Subtracting the two angles gives the direct gap, which can be more than half the dial, so the other way round may be shorter.',
+    compare: { left: { label: 'Direct gap', value: direct }, right: { label: 'Half dial', value: 180 }, op: '<=', verdict: direct <= 180 ? 'The direct gap is already the smaller angle.' : 'The other way round is smaller, so the answer is 360 minus the gap.' },
     message: `The direct gap is ${direct} degrees; the other way round is ${360 - direct}.` })
   frames.push({ phase: 'done', activeLine: L('return Math.min'), pythonLine: P('return angle'), snapshot: snap({ angle, result: angle }),
+    why: 'The answer is the smaller of the two ways round the dial, so the direct gap and its complement are compared.',
+    compare: { left: { label: 'Direct gap', value: direct }, right: { label: 'Other way', value: 360 - direct }, op: '<=', verdict: `The smaller angle is ${angle} degrees.` },
     message: `Return the smaller angle, ${angle} degrees.`, result: angle })
   return { input: { hour, minute }, result: angle, frames }
 }

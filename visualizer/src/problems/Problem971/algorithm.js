@@ -24,17 +24,17 @@ export function buildTrace(spec) {
     if (!node || impossible) return
     if (node.value !== voyage[position]) {
       impossible = true
-      frames.push({ phase: 'fail', activeLine: L('return false'), pythonLine: 33, node: node.id, position, flipped: [...flipped], why: `The loop stops here because ${node.value} is at this point in the walk, but the voyage expects ${voyage[position]}. Flipping children only swaps subtrees, so no flip can repair this mismatch.`, compare: { left: { label: 'Node value', value: node.value }, right: { label: 'Voyage expects', value: voyage[position] }, op: '!=', verdict: 'Not equal, so the voyage cannot be matched.' }, message: `Expected ${voyage[position]} at position ${position}, found ${node.value}. No flips can fix this.` })
+      frames.push({ phase: 'fail', activeLine: L('return false'), pythonLine: 33, node: node.id, position, flipped: [...flipped], why: `The loop stops here because ${node.value} is at this point in the walk, but the voyage expects ${voyage[position]}. Flipping children only swaps subtrees, so no flip can repair this mismatch.`, compare: { left: { label: 'Node value', value: node.value }, right: { label: 'Voyage expects', value: voyage[position] }, op: '≠', verdict: 'Not equal, so the voyage cannot be matched.' }, message: `Expected ${voyage[position]} at position ${position}, found ${node.value}. No flips can fix this.` })
       return
     }
     position++
     if (node.left && node.left.value !== voyage[position]) {
       flipped.push(node.value)
-      frames.push({ phase: 'flip', activeLine: L('append node.value to res'), pythonLine: 36, node: node.id, position, flipped: [...flipped], why: `${node.value}'s left child is ${node.left.value}, but the voyage expects ${voyage[position]} next. Swapping the children puts the right subtree first, so the flip is the only way to keep the order. We backtrack from here into the right subtree, then the left.`, compare: { left: { label: 'Left child', value: node.left.value }, right: { label: 'Voyage expects', value: voyage[position] }, op: '!=', verdict: 'Not the next value, so flip node ' + node.value + '.' }, message: `${node.value}'s left child is not next in the voyage, so visit its right subtree first.` })
+      frames.push({ phase: 'flip', activeLine: L('append node.value to res'), pythonLine: 36, node: node.id, position, flipped: [...flipped], why: `${node.value}'s left child is ${node.left.value}, but the voyage expects ${voyage[position]} next. Swapping the children puts the right subtree first, so the flip is the only way to keep the order. We backtrack from here into the right subtree, then the left.`, compare: { left: { label: 'Left child', value: node.left.value }, right: { label: 'Voyage expects', value: voyage[position] }, op: '≠', verdict: 'Not the next value, so flip node ' + node.value + '.' }, message: `${node.value}'s left child is not next in the voyage, so visit its right subtree first.` })
       visit(node.right)
       visit(node.left)
     } else {
-      frames.push({ phase: 'visit', activeLine: L('dfs(left) and then dfs(right)'), pythonLine: 38, node: node.id, position, flipped: [...flipped], why: `${node.value} is the next value in the voyage, so it matches. Its left child is missing or already next, so the walk keeps the order and goes left, then right.`, compare: { left: { label: 'Node value', value: node.value }, right: { label: 'Voyage value', value: voyage[position - 1] }, op: '==', verdict: 'Equal, so the node matches.' }, message: `${node.value} matches the voyage.` })
+      frames.push({ phase: 'visit', activeLine: L('dfs(left) and then dfs(right)'), pythonLine: 38, node: node.id, position, flipped: [...flipped], why: `${node.value} is the next value in the voyage, so it matches. Its left child is missing or already next, so the walk keeps the order and goes left, then right.`, compare: { left: { label: 'Node value', value: node.value }, right: { label: 'Voyage value', value: voyage[position - 1] }, op: '=', verdict: 'Equal, so the node matches.' }, message: `${node.value} matches the voyage.` })
       visit(node.left)
       visit(node.right)
     }

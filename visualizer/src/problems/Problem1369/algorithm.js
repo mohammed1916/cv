@@ -36,8 +36,8 @@ def second_recent(df):
 
 const S = text => lineIn(sql, text)
 const P = text => lineIn(python, text)
-const frame = (phase, sqlText, pyText, message, caption, rows) => ({
-  phase, activeLine: S(sqlText), pythonLine: P(pyText), message, caption, rows: rows.map(row => ({ ...row })),
+const frame = (phase, sqlText, pyText, message, caption, rows, why) => ({
+  phase, activeLine: S(sqlText), pythonLine: P(pyText), message, caption, rows: rows.map(row => ({ ...row })), why, compare: null,
 })
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
@@ -73,15 +73,15 @@ export function buildTrace(input) {
   })
   const frames = []
   frames.push(frame('load', 'FROM UserActivity', 'def second_recent',
-    `Start with ${rows.length} activities. Only the original four columns matter for the answer.`, 'UserActivity', rows))
+    `Start with ${rows.length} activities. Only the original four columns matter for the answer.`, 'UserActivity', rows, 'The answer depends on each user’s start dates, so every activity row is the starting pool before any ranking.'))
   frames.push(frame('rank', 'ROW_NUMBER()', "df['recency'] =",
-    'Within each user, the latest start date gets recency 1. total counts that user’s activities.', 'Ranked by start date', ranked))
+    'Within each user, the latest start date gets recency 1. total counts that user’s activities.', 'Ranked by start date', ranked, 'Ranking by start date inside each user’s group gives each row its place from the newest, and total shows whether that user has a second row at all.'))
   const kept = ranked.filter(row => row.recency === 2 || row.total === 1)
   frames.push(frame('keep', 'WHERE recency', 'keep = ',
-    'Keep recency 2, plus any user who has only one activity.', 'Kept rows', kept))
+    'Keep recency 2, plus any user who has only one activity.', 'Kept rows', kept, 'Recency 2 is the second most recent activity. A user with total 1 has no second row, so the rule keeps their single row instead.'))
   const sorted = [...kept].sort((a, b) => a.username.localeCompare(b.username))
-  frames.push(frame('order', 'ORDER BY username', 'sort_values', 'Sort the kept rows by username.', 'Sorted rows', sorted))
+  frames.push(frame('order', 'ORDER BY username', 'sort_values', 'Sort the kept rows by username.', 'Sorted rows', sorted, 'The output must be ordered by username, so the filtered rows are sorted after the filter, not before it.'))
   const result = sorted.map(({ username, activity, startDate, endDate }) => ({ username, activity, startDate, endDate }))
-  frames.push(frame('done', 'FROM ranked', 'return keep', 'The output keeps only the original four columns.', 'Result', result))
+  frames.push(frame('done', 'FROM ranked', 'return keep', 'The output keeps only the original four columns.', 'Result', result, 'Only the four requested columns leave the query; the helper recency and total values are dropped.'))
   return { input, result, frames }
 }

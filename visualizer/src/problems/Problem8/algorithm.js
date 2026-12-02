@@ -77,14 +77,14 @@ function getCodeHighlight(step) {
 // Each comparison checks two values the code really uses; null when a frame compares nothing.
 function compareFor(base) {
   const signed = BigInt(base.unsignedValue) * BigInt(base.sign)
-  if (base.phase === 'whitespace') return { left: { label: 'Current character', value: base.currentChar }, right: { label: 'Space', value: ' ' }, op: '===', verdict: 'It is a space, so skip it.' }
+  if (base.phase === 'whitespace') return { left: { label: 'Current character', value: base.currentChar }, right: { label: 'Space', value: ' ' }, op: '=', verdict: 'It is a space, so skip it.' }
   if (base.phase === 'sign') return { left: { label: 'Current character', value: base.currentChar }, right: { label: 'Sign characters', value: '+ or -' }, op: 'in', verdict: 'It is a sign, so record it and move on.' }
   if (base.phase === 'digit') return { left: { label: 'Current character', value: base.currentChar }, right: { label: 'Digit range', value: '0 to 9' }, op: 'in', verdict: 'It is a digit, so add it to the number.' }
   if (base.phase === 'clamp-min') return { left: { label: 'Signed value', value: signed.toString() }, right: { label: 'INT_MIN', value: String(INT_MIN) }, op: '<', verdict: 'Too small, so use INT_MIN.' }
   if (base.phase === 'clamp-max') return { left: { label: 'Signed value', value: signed.toString() }, right: { label: 'INT_MAX', value: String(INT_MAX) }, op: '>', verdict: 'Too large, so use INT_MAX.' }
   if (base.phase === 'final') {
     const same = BigInt(base.result) === signed
-    return { left: { label: 'Signed value', value: signed.toString() }, right: { label: 'Returned value', value: String(base.result) }, op: '===', verdict: same ? 'Nothing was clamped.' : 'The value was clamped.' }
+    return { left: { label: 'Signed value', value: signed.toString() }, right: { label: 'Returned value', value: String(base.result) }, op: '=', verdict: same ? 'Nothing was clamped.' : 'The value was clamped.' }
   }
   return null
 }

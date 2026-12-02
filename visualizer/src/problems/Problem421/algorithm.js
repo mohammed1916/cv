@@ -58,7 +58,7 @@ export function buildTrace(nums) {
     const target = candidate / 2 ** bit // candidate >> bit, as an exact integer
     push({ phase: 'try', activeLine: 5, bit, prefixCount: firstOf.size, candidate, witness: null,
       why: `Setting bit ${bit} gives the candidate ${candidate} = ${best} + 2^${bit}. For two prefixes to XOR to this candidate, their prefix XOR must equal ${target}, which is the candidate shifted right by ${bit}.`,
-      compare: { left: { label: 'Candidate shifted', value: target }, right: { label: 'Prefix XOR needed', value: target }, op: '==', verdict: 'Look for two prefixes whose XOR is this target.' },
+      compare: { left: { label: 'Candidate shifted', value: target }, right: { label: 'Prefix XOR needed', value: target }, op: '=', verdict: 'Look for two prefixes whose XOR is this target.' },
       message: `Candidate ${candidate} needs two prefixes whose XOR is ${target}.` })
 
     let witness = null

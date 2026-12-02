@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
 
@@ -29,7 +29,7 @@ function Dial({ hourHand, minuteHand }) {
 }
 
 export default function ClockAngleVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
     const s = step.snapshot
     return <>
       <Dial hourHand={s.hourHand} minuteHand={s.minuteHand} />

@@ -114,7 +114,7 @@ export function buildTrace(input) {
         dp[i][j] = 1 + dp[i + 1][j + 1]
         frame('fill', 'if (str1[i] === str2[j]) dp', 'if str1[i] == str2[j]', [i, j], '', `${str1[i]} matches ${str2[j]}, so the cell is one plus the diagonal, ${dp[i][j]}.`,
           `The letters ${str1[i]} and ${str2[j]} match, so one supersequence letter covers both. The cell takes one plus the diagonal, which is ${dp[i + 1][j + 1]} plus one.`,
-          { left: { label: 'str1 letter', value: str1[i] }, right: { label: 'str2 letter', value: str2[j] }, op: '==', verdict: 'They match, so the diagonal is used.' })
+          { left: { label: 'str1 letter', value: str1[i] }, right: { label: 'str2 letter', value: str2[j] }, op: '=', verdict: 'They match, so the diagonal is used.' })
       } else {
         dp[i][j] = 1 + Math.min(dp[i + 1][j], dp[i][j + 1])
         frame('fill', 'else dp[i][j] = 1 + Math.min', 'dp[i][j] = 1 + min', [i, j], '', `${str1[i]} and ${str2[j]} differ, so take one character plus the smaller neighbour, ${dp[i][j]}.`,
@@ -134,20 +134,20 @@ export function buildTrace(input) {
       j++
       frame('walk', 'if (i === n)', 'if i == n', [i, j - 1], answer, `str1 is used up, so emit ${str2[j - 1]} from str2.`,
         `The str1 position has reached its end, so the rest of str2 must be copied. This step emits ${str2[j - 1]}.`,
-        { left: { label: 'str1 position', value: n }, right: { label: 'Length of str1', value: n }, op: '==', verdict: 'str1 is used up, so the str2 letters are emitted.' })
+        { left: { label: 'str1 position', value: n }, right: { label: 'Length of str1', value: n }, op: '=', verdict: 'str1 is used up, so the str2 letters are emitted.' })
     } else if (j === m) {
       answer += str1[i]
       i++
       frame('walk', 'else if (j === m)', 'elif j == m', [i - 1, j], answer, `str2 is used up, so emit ${str1[i - 1]} from str1.`,
         `The str2 position has reached its end, so the rest of str1 must be copied. This step emits ${str1[i - 1]}.`,
-        { left: { label: 'str2 position', value: m }, right: { label: 'Length of str2', value: m }, op: '==', verdict: 'str2 is used up, so the str1 letters are emitted.' })
+        { left: { label: 'str2 position', value: m }, right: { label: 'Length of str2', value: m }, op: '=', verdict: 'str2 is used up, so the str1 letters are emitted.' })
     } else if (str1[i] === str2[j]) {
       answer += str1[i]
       i++
       j++
       frame('walk', 'else if (str1[i] === str2[j])', 'elif str1[i] == str2[j]', [i - 1, j - 1], answer, `Both strings share ${str1[i - 1]}, so emit it once.`,
         `${str1[i - 1]} is the same letter in both strings, so one copy serves both. Emitting it once keeps the answer short.`,
-        { left: { label: 'str1 letter', value: str1[i - 1] }, right: { label: 'str2 letter', value: str2[j - 1] }, op: '==', verdict: 'They match, so one letter is emitted and both walks advance.' })
+        { left: { label: 'str1 letter', value: str1[i - 1] }, right: { label: 'str2 letter', value: str2[j - 1] }, op: '=', verdict: 'They match, so one letter is emitted and both walks advance.' })
     } else if (dp[i + 1][j] <= dp[i][j + 1]) {
       answer += str1[i]
       i++

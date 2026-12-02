@@ -15,10 +15,13 @@ export function buildTrace({ n, speed, efficiency, k }) {
   const team = []
   let total = 0
   let best = 0
-  const frames = [{ phase: 'start', pythonLine: 8, activeLine: L('let best = 0'), current: -1, team: [], removed: -1, total, best, message: 'Engineers are visited from the highest efficiency down.' }]
+  const frames = [{ phase: 'start', pythonLine: 8, activeLine: L('let best = 0'), current: -1, team: [], removed: -1, total, best,
+    why: 'Engineers are visited from highest efficiency, so each newcomer is the least efficient member seen so far. That newcomer sets the multiplier for every team it joins.',
+    compare: null, message: 'Engineers are visited from the highest efficiency down.' }]
   for (const i of order) {
     team.push(i)
     total += speed[i]
+    const sizeBefore = team.length
     let removed = -1
     if (team.length > k) {
       let at = 0
@@ -28,10 +31,17 @@ export function buildTrace({ n, speed, efficiency, k }) {
       team.splice(at, 1)
     }
     best = Math.max(best, total * efficiency[i])
-    frames.push({ phase: 'consider', pythonLine: removed !== -1 ? 13 : 10, activeLine: L('team.push'), current: i, team: [...team], removed, total, best, message: `Engineer ${i} (efficiency ${efficiency[i]}) joins. Team speed sum ${total}, best ${best}.` })
+    const why = removed !== -1
+      ? `Engineer ${i} brings the team to ${sizeBefore} members, one more than k. Dropping the slowest member keeps the speed sum as large as possible for this efficiency.`
+      : `Engineer ${i} keeps the team within k, so nobody leaves and the current speed sum is a candidate at efficiency ${efficiency[i]}.`
+    const compare = { left: { label: 'Team size', value: sizeBefore }, right: { label: 'Team limit k', value: k }, op: '>',
+      verdict: removed !== -1 ? 'Too many members, so the slowest one leaves.' : 'Within the limit, so nobody leaves.' }
+    frames.push({ phase: 'consider', pythonLine: removed !== -1 ? 13 : 10, activeLine: L('team.push'), current: i, team: [...team], removed, total, best, why, compare, message: `Engineer ${i} (efficiency ${efficiency[i]}) joins. Team speed sum ${total}, best ${best}.` })
   }
   const result = best % MOD
-  frames.push({ phase: 'done', pythonLine: 15, activeLine: L('return best % MOD'), current: -1, team: [...team], removed: -1, total, best, message: `Maximum performance: ${result}.` })
+  frames.push({ phase: 'done', pythonLine: 15, activeLine: L('return best % MOD'), current: -1, team: [...team], removed: -1, total, best,
+    why: 'Every engineer has been considered, so the largest product of speed sum and efficiency is the best performance. The modulo only shrinks the printed number.',
+    compare: null, message: `Maximum performance: ${result}.` })
   return { input: { n, speed, efficiency, k }, order, result, frames }
 }
 

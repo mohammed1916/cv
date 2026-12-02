@@ -53,7 +53,7 @@ export function buildTrace(s) {
       push({
         phase: 'check_parts', activeLine: 4, start,
         why: `Four octets are chosen. The next index is ${start}, and the string has ${s.length} digits, so we check whether they match.`,
-        compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '===', verdict: start === s.length ? 'Index is at the end, so this may be an address.' : 'Index is not at the end, so it is not an address.' },
+        compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '=', verdict: start === s.length ? 'Index is at the end, so this may be an address.' : 'Index is not at the end, so it is not an address.' },
         message: `Four octets chosen. Is index ${start} the end of "${s}"?`,
       })
       if (start === s.length) {
@@ -62,14 +62,14 @@ export function buildTrace(s) {
         push({
           phase: 'valid_ip', activeLine: 5, start,
           why: `Index ${start} equals the length ${s.length}, so the four octets use every digit. Record "${address}".`,
-          compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '===', verdict: 'Equal, so every digit is used.' },
+          compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '=', verdict: 'Equal, so every digit is used.' },
           message: `Every digit is used. Record "${address}".`,
         })
       } else {
         push({
           phase: 'extra_chars', activeLine: 5, start,
           why: `Index ${start} is not ${s.length}, so ${s.length - start} digit(s) are left over. This path cannot be an address.`,
-          compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '!==', verdict: 'Not equal, so digits remain.' },
+          compare: { left: { label: 'start', value: start }, right: { label: 'length', value: s.length }, op: '≠', verdict: 'Not equal, so digits remain.' },
           message: `Digits remain after four octets, so this path is not an address.`,
         })
       }

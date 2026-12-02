@@ -26,11 +26,13 @@ export function buildTrace(input) {
   const frames = []
   frames.push({
     phase: 'start', activeLine: LINE.start,
+    why: 'Nothing is placed yet. The sweeps need to know how many copies of each letter exist, so the counts come next.', compare: null,
     message: `Read ${s.length} letters. The output alternates an increasing sweep and a decreasing sweep.`,
     snapshot: { out: '', remaining: remaining(), direction: null },
   })
   frames.push({
     phase: 'inspect', activeLine: LINE.count,
+    why: 'Each sweep spends one copy per letter, and the output length equals the total of these counts, so the counts drive the loop.', compare: null,
     message: `Counts: ${Object.entries(remaining()).map(([c, n]) => `${c}×${n}`).join(', ')}.`,
     snapshot: { out: '', remaining: remaining(), direction: null },
   })
@@ -39,10 +41,13 @@ export function buildTrace(input) {
       const order = Array.from({ length: 26 }, (_, i) => (direction === 'up' ? i : 25 - i))
       for (const i of order) {
         if (count[i] === 0) continue
+        const before = count[i]
         out.push(letter(i))
         count[i] -= 1
         frames.push({
           phase: 'update', activeLine: LINE[direction],
+          why: direction === 'up' ? 'The increasing sweep walks the alphabet upward from a and takes the first letter that still has copies, so the output steps up in order.' : 'The decreasing sweep walks from z downward and takes the first letter that still has copies, so the output steps back down.',
+          compare: { left: { label: 'Copies before', value: before }, right: { label: 'Copies needed', value: 0 }, op: '>', verdict: 'Above zero, so one copy of this letter goes into the output.' },
           message: `${direction === 'up' ? 'Increasing' : 'Decreasing'} sweep takes ${letter(i)}; ${count[i]} copies of it remain.`,
           snapshot: { out: out.join(''), remaining: remaining(), direction },
         })
@@ -52,6 +57,7 @@ export function buildTrace(input) {
   const result = out.join('')
   frames.push({
     phase: 'done', activeLine: LINE.done,
+    why: 'Every copy has been placed, so the output holds each letter the right number of times and the string can be returned.', compare: null,
     message: `All ${s.length} letters are placed. Return ${result}.`,
     snapshot: { out: result, remaining: {}, direction: null },
   })

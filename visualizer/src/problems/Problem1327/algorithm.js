@@ -83,21 +83,29 @@ export function parseInput(text) {
 
 export function buildTrace({ Products, Orders }) {
   const frames = []
-  const push = (phase, sqlKey, pyKey, message, caption, columns, rows) => frames.push({
-    phase, activeLine: L(sqlKey), pythonLine: P(pyKey), message,
+  const push = (phase, sqlKey, pyKey, message, caption, columns, rows, extra = {}) => frames.push({
+    phase, activeLine: L(sqlKey), pythonLine: P(pyKey), message, ...extra,
     view: { caption, columns, rows: rows.map(row => ({ ...row })) },
   })
-  push('load', 'FROM Products', 'def products_in_period', `Read ${Products.length} products.`, 'Products', ['product_id', 'product_name', 'product_category'], Products)
+  push('load', 'FROM Products', 'def products_in_period', `Read ${Products.length} products.`, 'Products', ['product_id', 'product_name', 'product_category'], Products,
+    { why: 'The query names Products first, so its rows are the starting table that the orders will be joined onto.', compare: null })
   const feb = Orders.filter(row => row.order_date >= '2020-02-01' && row.order_date < '2020-03-01')
-  push('period', "WHERE o.order_date", 'feb = orders', `${feb.length} of ${Orders.length} orders fall in February 2020.`, 'February orders', ['product_id', 'order_date', 'unit'], feb)
+  push('period', "WHERE o.order_date", 'feb = orders', `${feb.length} of ${Orders.length} orders fall in February 2020.`, 'February orders', ['product_id', 'order_date', 'unit'], feb,
+    { why: 'The WHERE clause runs before grouping, so orders outside February 2020 must be dropped before any unit is added.', compare: null })
   const totals = Products.map(product => {
     const unit = feb.filter(row => row.product_id === product.product_id).reduce((sum, row) => sum + row.unit, 0)
     return { product_id: product.product_id, product_name: product.product_name, unit }
   })
-  push('group', 'GROUP BY p.product_id', 'totals = joined.groupby', 'Add the February units for each product.', 'Totals', ['product_name', 'unit'], totals)
+  push('group', 'GROUP BY p.product_id', 'totals = joined.groupby', 'Add the February units for each product.', 'Totals', ['product_name', 'unit'], totals,
+    { why: 'Grouping collapses each product\'s February orders into one total, because the threshold applies to totals and not to single orders.', compare: null })
   const kept = totals.filter(row => row.unit >= 100)
-  push('having', 'HAVING SUM', 'kept = totals', `Keep ${kept.length} product(s) with at least 100 units.`, 'Above the threshold', ['product_name', 'unit'], kept)
+  const largest = Math.max(0, ...totals.map(row => row.unit))
+  push('having', 'HAVING SUM', 'kept = totals', `Keep ${kept.length} product(s) with at least 100 units.`, 'Above the threshold', ['product_name', 'unit'], kept,
+    { why: 'The HAVING clause tests each group total against 100, so a product passes only when its February sum reaches that line.',
+      compare: { left: { label: 'Largest total', value: largest }, right: { label: 'Threshold', value: 100 }, op: '>=',
+        verdict: largest >= 100 ? 'At least one total reaches the threshold, so that product is kept.' : 'No total reaches the threshold, so no row is kept.' } })
   const result = [...kept].sort((a, b) => (a.product_name < b.product_name ? -1 : 1)).map(({ product_name, unit }) => ({ product_name, unit }))
-  push('done', 'ORDER BY p.product_name', 'return kept', `Return ${result.length} rows sorted by name.`, 'Result', ['product_name', 'unit'], result)
+  push('done', 'ORDER BY p.product_name', 'return kept', `Return ${result.length} rows sorted by name.`, 'Result', ['product_name', 'unit'], result,
+    { why: 'ORDER BY runs last, so the kept groups are only sorted for display after the filters have decided which rows remain.', compare: null })
   return { input: { Products, Orders }, result, frames }
 }

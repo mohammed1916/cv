@@ -49,7 +49,7 @@ export function buildTrace({ x, n }) {
       : fields.activeLine === 5
       ? { left: { label: 'Remaining exponent', value: remaining }, right: { label: 'Zero', value: 0 }, op: '>', verdict: remaining > 0 ? 'Above zero, so keep reading bits.' : 'Not above zero, so stop.' }
       : fields.activeLine === 6 && fields.bit !== null
-        ? { left: { label: 'Lowest bit', value: fields.bit }, right: { label: 'One', value: 1 }, op: '==', verdict: fields.bit === 1 ? 'Equal, so multiply in the power.' : 'Not equal, so skip the multiply.' }
+        ? { left: { label: 'Lowest bit', value: fields.bit }, right: { label: 'One', value: 1 }, op: '=', verdict: fields.bit === 1 ? 'Equal, so multiply in the power.' : 'Not equal, so skip the multiply.' }
         : null,
   })
 

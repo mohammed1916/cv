@@ -45,25 +45,25 @@ export function buildTrace(n) {
       answer.push(label)
       push({ i, rem3, rem5, label, phase: 'fizzbuzz', activeLine: 4, message: `${i} is divisible by 15, so add "FizzBuzz".`,
         why: `${i} is divisible by both 3 and 5, so it is a multiple of 15. The combined label is checked first, so this number gets "FizzBuzz" and not "Fizz" or "Buzz" alone.`,
-        compare: { left: { label: 'Remainder mod 3', value: rem3 }, right: { label: 'Remainder mod 5', value: rem5 }, op: '==', verdict: 'Both zero, so the combined label wins.' } })
+        compare: { left: { label: 'Remainder mod 3', value: rem3 }, right: { label: 'Remainder mod 5', value: rem5 }, op: '=', verdict: 'Both zero, so the combined label wins.' } })
     } else if (rem3 === 0) {
       label = 'Fizz'
       answer.push(label)
       push({ i, rem3, rem5, label, phase: 'fizz', activeLine: 5, message: `${i} is divisible by 3, so add "Fizz".`,
         why: `${i} is divisible by 3 but not by 5 (remainder ${rem5} mod 5), so only the Fizz label applies.`,
-        compare: { left: { label: `${i} mod 3`, value: rem3 }, right: { label: 'Zero', value: 0 }, op: '==', verdict: 'Divisible by 3, so Fizz.' } })
+        compare: { left: { label: `${i} mod 3`, value: rem3 }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Divisible by 3, so Fizz.' } })
     } else if (rem5 === 0) {
       label = 'Buzz'
       answer.push(label)
       push({ i, rem3, rem5, label, phase: 'buzz', activeLine: 6, message: `${i} is divisible by 5, so add "Buzz".`,
         why: `${i} is divisible by 5 but not by 3 (remainder ${rem3} mod 3), so only the Buzz label applies.`,
-        compare: { left: { label: `${i} mod 5`, value: rem5 }, right: { label: 'Zero', value: 0 }, op: '==', verdict: 'Divisible by 5, so Buzz.' } })
+        compare: { left: { label: `${i} mod 5`, value: rem5 }, right: { label: 'Zero', value: 0 }, op: '=', verdict: 'Divisible by 5, so Buzz.' } })
     } else {
       label = String(i)
       answer.push(label)
       push({ i, rem3, rem5, label, phase: 'number', activeLine: 7, message: `${i} has no shared divisor here, so add "${label}".`,
         why: `${i} is divisible by neither 3 nor 5 (remainders ${rem3} and ${rem5}), so the number itself is the label.`,
-        compare: { left: { label: `${i} mod 3`, value: rem3 }, right: { label: 'Zero', value: 0 }, op: '!=', verdict: 'Not divisible by 3, and not by 5 either.' } })
+        compare: { left: { label: `${i} mod 3`, value: rem3 }, right: { label: 'Zero', value: 0 }, op: '≠', verdict: 'Not divisible by 3, and not by 5 either.' } })
     }
   }
 

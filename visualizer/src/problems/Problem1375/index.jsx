@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, pythonLineMap, examples } from './algorithm'
@@ -20,7 +20,7 @@ const definition = {
 }
 
 export default function NumberOfTimesBinaryStringIsPrefixAligned() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="flips" length={run.input.flips.length} valueAt={i => run.input.flips[i]} active={step.i - 1}
         roleAt={i => (i < step.i ? 'flipped' : '')} />

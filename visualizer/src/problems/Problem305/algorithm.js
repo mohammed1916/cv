@@ -75,7 +75,7 @@ export function buildTrace({ m, n, positions }) {
       answer.push(count)
       snap('duplicate', 4, `(${row}, ${col}) is already land: the count stays ${count}.`, [row, col], null,
         `(${row}, ${col}) is already land, so this operation changes nothing. The loop skips the rest of it and records ${count} again.`,
-        { left: { label: 'Cell state', value: 'land' }, right: { label: 'Needed to add', value: 'water' }, op: '!=', verdict: 'Not water, so skip this operation.' })
+        { left: { label: 'Cell state', value: 'land' }, right: { label: 'Needed to add', value: 'water' }, op: '≠', verdict: 'Not water, so skip this operation.' })
       return
     }
     land.add(id)
@@ -98,7 +98,7 @@ export function buildTrace({ m, n, positions }) {
       count -= 1
       snap('merge', 7, `Join (${nr}, ${nc}) to (${row}, ${col}): two islands become one; count is ${count}.`, [row, col], [nr, nc],
         `Neighbour (${nr}, ${nc}) is land in a different island. Joining the two makes one island from two, so the count drops by one to ${count}.`,
-        { left: { label: 'Island of new cell', value: a }, right: { label: 'Island of neighbour', value: b }, op: '!=', verdict: 'Different islands, so they merge and the count falls by one.' })
+        { left: { label: 'Island of new cell', value: a }, right: { label: 'Island of neighbour', value: b }, op: '≠', verdict: 'Different islands, so they merge and the count falls by one.' })
     }
     answer.push(count)
     snap('record', 8, `Operation ${index + 1} records ${count} island${count === 1 ? '' : 's'}.`, [row, col], null,

@@ -43,6 +43,7 @@ export function buildTrace(input) {
 
   frames.push({
     phase: 'start', activeLine: LINE.start, pythonLine: PY.start,
+    why: 'Before any letter is read, no vowel has been toggled, so the zero mask is the reference that every later prefix is compared against.', compare: null,
     message: 'The empty prefix has parity mask 00000 and is recorded at length 0.',
     snapshot: { mask, maskText: maskText(mask), prefix: 0, best, bestRange: null, seen: 1 },
   })
@@ -53,6 +54,7 @@ export function buildTrace(input) {
     if (bit >= 0) mask ^= 1 << bit
     frames.push({
       phase: 'inspect', activeLine: LINE.toggle, pythonLine: PY.toggle,
+      why: 'Only vowels flip a parity bit. A consonant keeps the previous mask, so only vowels can make two prefixes differ.', compare: null,
       message: bit >= 0
         ? `Prefix ${i} adds vowel ${ch}, flipping its parity bit. Mask is now ${maskText(mask)}.`
         : `Prefix ${i} adds consonant ${ch}. The parity mask stays ${maskText(mask)}.`,
@@ -61,9 +63,12 @@ export function buildTrace(input) {
     if (first.has(mask)) {
       const start = first.get(mask)
       const length = i - start
+      const bestBefore = best
       if (length > best) { best = length; bestRange = [start, i] }
       frames.push({
         phase: 'update', activeLine: LINE.match, pythonLine: PY.match,
+        why: 'A repeated mask means the letters between the earlier prefix and this one contain each vowel an even number of times, so this gap is a candidate.',
+        compare: { left: { label: 'Gap length', value: length }, right: { label: 'Best so far', value: bestBefore }, op: '>', verdict: length > bestBefore ? 'Longer than the best so far, so it becomes the best.' : 'Not longer, so the best stays.' },
         message: `This mask was seen at prefix ${start}, so the substring s[${start}..${i - 1}] (length ${length}) has every vowel an even number of times.${length === best ? ' It is the longest so far.' : ''}`,
         snapshot: { mask, maskText: maskText(mask), prefix: i, best, bestRange, seen: first.size, match: start, window: [start, i] },
       })
@@ -71,6 +76,7 @@ export function buildTrace(input) {
       first.set(mask, i)
       frames.push({
         phase: 'update', activeLine: LINE.store, pythonLine: PY.store,
+        why: 'This mask has no earlier prefix to pair with, so this prefix is saved; a later match with it would give the longest gap.', compare: null,
         message: `Mask ${maskText(mask)} is new. Remember prefix ${i} for it, because a later match gives the longest gap.`,
         snapshot: { mask, maskText: maskText(mask), prefix: i, best, bestRange, seen: first.size, match: null },
       })
@@ -79,6 +85,7 @@ export function buildTrace(input) {
 
   frames.push({
     phase: 'done', activeLine: LINE.done, pythonLine: PY.done,
+    why: 'Every prefix has been compared with the saved masks, so the longest matching gap found is the answer.', compare: null,
     message: best === 0 ? 'No substring has every vowel an even number of times, so the answer is 0.' : `The longest substring with all vowel counts even has length ${best}.`,
     snapshot: { mask, maskText: maskText(mask), prefix: s.length, best, bestRange, seen: first.size },
   })

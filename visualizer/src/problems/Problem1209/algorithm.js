@@ -61,26 +61,36 @@ export function buildTrace({ s, k }) {
   frames.push({
     phase: 'read', activeLine: L('const stack'), pythonLine: P('stack = []'),
     message: `Start with an empty stack. A run is removed as soon as it reaches ${k} equal characters.`,
+    why: 'A run is a block of equal characters still on the stack. Only the top run can grow, so a stack tracks every run in order.',
+    compare: null,
     snapshot: snap({ index: -1 }),
   })
   for (let i = 0; i < s.length; i++) {
     const ch = s[i]
     frames.push({
       phase: 'read', activeLine: L('for (const ch'), pythonLine: P('for ch in s'),
-      message: `Read "${ch}" at position ${i}.`, snapshot: snap({ index: i }),
+      message: `Read "${ch}" at position ${i}.`,
+      why: 'Each character is compared only with the top run, because an equal character can only extend the run it touches.',
+      compare: null, snapshot: snap({ index: i }),
     })
     const top = stack[stack.length - 1]
     if (top && top[0] === ch) {
       top[1] += 1
       frames.push({
         phase: 'push', activeLine: L('top[1] += 1'), pythonLine: P('stack[-1][1] += 1'),
-        message: `The top run is also "${ch}", so it grows to ${top[1]}.`, snapshot: snap({ index: i }),
+        message: `The top run is also "${ch}", so it grows to ${top[1]}.`,
+        why: 'The character matches the top run, so the run count goes up. The count decides when that run must be removed.',
+        compare: { left: { label: 'Run length', value: top[1] }, right: { label: 'k', value: k }, op: '=', verdict: top[1] === k ? 'It reached k, so it is removed.' : 'It is still shorter than k, so it stays.' },
+        snapshot: snap({ index: i }),
       })
     } else {
       stack.push([ch, 1])
       frames.push({
         phase: 'push', activeLine: L('stack.push([ch, 1])'), pythonLine: P('stack.append'),
-        message: `"${ch}" does not match the top run, so it starts a new run of length 1.`, snapshot: snap({ index: i }),
+        message: `"${ch}" does not match the top run, so it starts a new run of length 1.`,
+        why: 'A different character cannot join the top run, so it starts its own run.',
+        compare: { left: { label: 'Run length', value: 1 }, right: { label: 'k', value: k }, op: '=', verdict: k === 1 ? 'k is 1, so it is removed at once.' : 'It is shorter than k, so it stays.' },
+        snapshot: snap({ index: i }),
       })
     }
     const current = stack[stack.length - 1]
@@ -89,6 +99,8 @@ export function buildTrace({ s, k }) {
       frames.push({
         phase: 'remove', activeLine: L('stack.pop()'), pythonLine: P('stack.pop()'),
         message: `The run of "${current[0]}" reached ${k}, so it is removed. The run beneath it now meets whatever comes next.`,
+        why: 'Reaching k equal characters removes the run. The run beneath it may now meet the next character, so the stack is checked again as we read on.',
+        compare: { left: { label: 'Run length', value: current[1] }, right: { label: 'k', value: k }, op: '=', verdict: 'Removed.' },
         snapshot: snap({ index: i, removed: current[0] }),
       })
     }
@@ -97,6 +109,8 @@ export function buildTrace({ s, k }) {
   frames.push({
     phase: 'done', activeLine: L('return stack.map'), pythonLine: P('return "".join'),
     message: result ? `The surviving runs, in order, give "${result}".` : 'Every character was removed, so the answer is the empty string.',
+    why: 'All characters have been read, so the runs left on the stack are the answer.',
+    compare: null,
     snapshot: snap({ index: s.length }),
   })
   return { input: { s, k }, result, frames }

@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -38,7 +38,7 @@ function PairRectangle({ pair }) {
 }
 
 export default function ClosestDivisors() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <RecordStateTable label="Targets and their factor pairs" columns={['target', 'square root', 'pair', 'gap']}
       activeRow={run.targets.findIndex(t => t === step.target)}
       rows={run.targets.map((t, i) => ({

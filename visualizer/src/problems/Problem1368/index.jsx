@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -21,9 +21,9 @@ const definition = {
     { name: "Dijkstra", intuition: "Use a priority queue on the same cost graph.", time: "O(mn log(mn))", space: "O(mn)" },
   ],
   examples: [
-    { label: 'cost 3', input: '[[1,1,1,1],[2,2,2,2],[1,1,1,1],[2,2,2,2]]' },
-    { label: 'cost 0', input: '[[1,1,3],[3,2,2],[1,1,4]]' },
-    { label: 'cost 1', input: '[[1,2],[4,3]]' },
+    { label: 'cost 0', input: '[[1,3],[2,4]]' },
+    { label: 'cost 1', input: '[[1,4],[1,1]]' },
+    { label: 'cost 2', input: '[[2,2],[2,2]]' },
     { label: "Single cell", input: "[[1]]" },
     { label: "Equal arrows tie", input: "[[1,1],[1,1]]" },
     { label: "Largest grid, all up", input: "[[4,4,4,4,4,4],[4,4,4,4,4,4],[4,4,4,4,4,4],[4,4,4,4,4,4],[4,4,4,4,4,4],[4,4,4,4,4,4]]" },
@@ -32,7 +32,7 @@ const definition = {
 }
 
 export default function MinCostValidPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Arrows (row-major; 1 right, 2 left, 3 down, 4 up)" length={run.input.length * run.input[0].length} valueAt={i => ARROWS[run.input[Math.floor(i / run.input[0].length)][i % run.input[0].length]]} active={step.cell ? step.cell[0] * run.input[0].length + step.cell[1] : -1} />
     <DistanceMatrixView label="Cheapest cost so far to each cell" matrix={step.matrix} activeCell={step.cell ? { row: step.cell[0], col: step.cell[1] } : null} queueLabel="Deque (front to back)" queue={step.queue} />
     <output aria-label="Answer">{step.phase === 'done' ? `Minimum cost: ${run.result}` : 'Searching...'}</output>

@@ -27,7 +27,7 @@ export function buildTrace(values) {
   let result
   if (total % 2 !== 0) {
     result = false
-    frames.push({ phase: 'check', node: null, sum: total, sums: sums.map(s => ({ ...s })), target: null, result, compare: { left: { label: 'Total mod 2', value: total % 2 }, right: { label: 'Needed for a cut', value: 0 }, op: '!=', verdict: 'Odd, so the check stops here and returns false.' }, activeLine: L('if (total % 2'), pythonLine: P('if total % 2'), why: `The loop stops here because the total ${total} is odd. Two equal halves need an even total, so no cut can work and we return false without looking at any subtree.`, message: `Total ${total} is odd, so no cut can split it evenly.` })
+    frames.push({ phase: 'check', node: null, sum: total, sums: sums.map(s => ({ ...s })), target: null, result, compare: { left: { label: 'Total mod 2', value: total % 2 }, right: { label: 'Needed for a cut', value: 0 }, op: '≠', verdict: 'Odd, so the check stops here and returns false.' }, activeLine: L('if (total % 2'), pythonLine: P('if total % 2'), why: `The loop stops here because the total ${total} is odd. Two equal halves need an even total, so no cut can work and we return false without looking at any subtree.`, message: `Total ${total} is odd, so no cut can split it evenly.` })
   } else {
     const target = total / 2
     const candidates = sums.filter(s => s.id !== rootId)

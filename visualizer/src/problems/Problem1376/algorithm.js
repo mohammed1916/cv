@@ -26,16 +26,24 @@ export function buildTrace({ n, headID, manager, informTime }) {
   manager.forEach((m, i) => { if (m !== -1) { children[m].push(i); edges.push([m, i]) } })
   let answer = 0
   const heard = new Map()
-  const frames = [{ phase: 'start', pythonLine: 6, activeLine: L('set answer to zero'), node: null, heard: {}, answer: 0, message: `Employee ${headID} is the head and starts the news at minute 0.` }]
+  const frames = [{ phase: 'start', pythonLine: 6, activeLine: L('set answer to zero'), node: null, heard: {}, answer: 0, message: `Employee ${headID} is the head and starts the news at minute 0.`,
+    why: 'The head is the source of the news, so it hears at minute 0. Nobody else has heard yet, and the answer starts at 0.',
+    compare: null }]
   const spread = (employee, time) => {
     heard.set(employee, time)
+    const previousAnswer = answer
     const raised = time > answer
     if (raised) answer = time
-    frames.push({ phase: 'spread', pythonLine: raised ? 11 : 10, activeLine: L('if time is greater'), node: employee, heard: Object.fromEntries(heard), answer, message: `Employee ${employee} hears the news at minute ${time}.` })
+    frames.push({ phase: 'spread', pythonLine: raised ? 11 : 10, activeLine: L('if time is greater'), node: employee, heard: Object.fromEntries(heard), answer, message: `Employee ${employee} hears the news at minute ${time}.`,
+      why: `Employee ${employee} hears when the manager hears plus the manager's inform time. Its hearing time is compared with the latest one so far, since the answer is the last moment anyone hears.`,
+      compare: { left: { label: 'Hearing time', value: time }, right: { label: 'Answer so far', value: previousAnswer }, op: '>',
+        verdict: raised ? 'It is later, so it becomes the new answer.' : 'It is not later, so the answer stays the same.' } })
     for (const report of children[employee]) spread(report, time + informTime[employee])
   }
   spread(headID, 0)
-  frames.push({ phase: 'done', pythonLine: 16, activeLine: L('return answer'), node: null, heard: Object.fromEntries(heard), answer, message: `Everyone is informed after ${answer} minute(s).` })
+  frames.push({ phase: 'done', pythonLine: 16, activeLine: L('return answer'), node: null, heard: Object.fromEntries(heard), answer, message: `Everyone is informed after ${answer} minute(s).`,
+    why: 'Every employee has been reached by the recursion, so the largest hearing time recorded is the moment the last person is informed.',
+    compare: null })
   return { input: { n, headID, manager, informTime }, result: answer, frames, edges }
 }
 

@@ -41,15 +41,18 @@ export function buildTrace({ grid }) {
   const queue = [[0, 0]]
   const snap = (extra = {}) => ({ grid, queue: queue.map(([r, c]) => `${r},${c}`), seen: [...seen], ...extra })
   const frames = [{ phase: 'start', activeLine: L('const queue = [[0, 0]]'), pythonLine: P('queue = deque'), snapshot: snap({ cell: [0, 0] }),
+    why: 'The top-left cell is where the path must begin, so it is the only cell queued before the search expands.', compare: null,
     message: 'Start at the top-left cell and explore connected streets breadth-first.' }]
   let result = false
   while (queue.length) {
     const [r, c] = queue.shift()
     frames.push({ phase: 'pop', activeLine: L('const [r, c] = queue.shift()'), pythonLine: P('r, c = queue.popleft()'), snapshot: snap({ cell: [r, c] }),
+      why: `The street at (${r}, ${c}) is type ${grid[r][c]}, so only the directions it opens to can lead anywhere from this cell.`, compare: null,
       message: `Visit (${r}, ${c}), a street of type ${grid[r][c]}.` })
     if (r === m - 1 && c === n - 1) {
       result = true
       frames.push({ phase: 'found', activeLine: L('if (r === m - 1'), pythonLine: P('if r == m - 1'), snapshot: snap({ cell: [r, c] }),
+        why: 'The path has reached the destination through streets that each connect to the next, so the answer is already known to be true.', compare: null,
         message: 'The bottom-right cell is reached through connected streets.' })
       break
     }
@@ -61,14 +64,25 @@ export function buildTrace({ grid }) {
         seen.add(`${nr},${nc}`)
         queue.push([nr, nc])
         frames.push({ phase: 'move', activeLine: L('seen.add(nr'), pythonLine: P('seen.add((nr'), snapshot: snap({ cell: [r, c], next: [nr, nc] }),
+          why: `The street at (${r}, ${c}) opens toward (${nr}, ${nc}), and that neighbour opens back, so the two streets join and the neighbour is queued.`, compare: null,
           message: `Move from (${r}, ${c}) to (${nr}, ${nc}); both streets connect.` })
       } else {
         frames.push({ phase: 'blocked', activeLine: L('if (nr < 0'), pythonLine: P('if nr < 0'), snapshot: snap({ cell: [r, c], next: [nr, nc] }),
+          why: !inside
+            ? `Heading toward (${nr}, ${nc}) would leave the grid, so there is no cell to enter in that direction.`
+            : seen.has(`${nr},${nc}`)
+              ? `(${nr}, ${nc}) is already queued, so entering it again would add nothing new.`
+              : `The street at (${r}, ${c}) points toward (${nr}, ${nc}), but that street does not open back, so the two would not connect.`,
+          compare: null,
           message: `(${r}, ${c}) cannot move to (${nr}, ${nc}): ${!inside ? 'outside the grid' : seen.has(`${nr},${nc}`) ? 'already seen' : 'the next street does not connect back'}.` })
       }
     }
   }
   frames.push({ phase: 'done', activeLine: L('return false'), pythonLine: P('return False'), snapshot: snap({ result }),
+    why: result
+      ? 'The destination was reached, so a valid street path exists from top-left to bottom-right.'
+      : 'The queue ran out before the destination was reached, so every connected street has been explored and none leads there.',
+    compare: null,
     message: `Return ${result}.`, result })
   return { input: { grid }, result, frames }
 }

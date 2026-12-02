@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -17,8 +17,8 @@ const definition = {
     { name: "Depth-first with direction", intuition: "Carry the last direction taken and extend the zigzag when it alternates.", time: "O(n)", space: "O(h)" },
   ],
   examples: [
-    { label: 'Example 1', input: '{"tree":[1,null,1,1,1,null,null,1,1,null,1]}' },
-    { label: 'Example 2', input: '{"tree":[1,1,1,null,1,null,null,1,1,null,1]}' },
+    { label: 'Zigzag of two edges', input: '{"tree":[1,2,3,null,null,4,5]}' },
+    { label: 'Staircase, four edges', input: '{"tree":[1,2,null,null,3,4,null,null,5]}' },
     { label: "Single root", input: "{\"tree\":[0]}" },
     { label: "Both sides tie at one", input: "{\"tree\":[1,2,3]}" },
     { label: "Full fifteen nodes", input: "{\"tree\":[0,1,2,3,4,5,6,7,8,9,0,1,2,3,4]}" },
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function LongestZigZagPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     if (step.current !== null) roles[step.current] = 'active'
     const tags = {}

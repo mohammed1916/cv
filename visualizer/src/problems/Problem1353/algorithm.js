@@ -42,7 +42,7 @@ export function buildTrace(input) {
   let next = 0
   let attended = 0
   const attendedIdx = []
-  const frames = [{ phase: 'start', pythonLine: P('evs = sorted'), activeLine: L('const evs'), day, index: -1, attended, attendedIdx: [], message: 'Sort the events by start day. Walk through the days in order.' }]
+  const frames = [{ phase: 'start', pythonLine: P('evs = sorted'), activeLine: L('const evs'), day, index: -1, attended, attendedIdx: [], message: 'Sort the events by start day. Walk through the days in order.', why: 'Events are only reachable on or after their start day, so sorting by start day lets the walk pick them up in the order they open.', compare: null }]
   while (next < order.length || waiting.length > 0) {
     if (waiting.length === 0) day = Math.max(day, ev[order[next]][0])
     while (next < order.length && ev[order[next]][0] <= day) {
@@ -55,10 +55,10 @@ export function buildTrace(input) {
       const pick = waiting.shift()
       attended += 1
       attendedIdx.push(pick)
-      frames.push({ phase: 'attend', pythonLine: P('if heap:'), activeLine: L('if (heap.length > 0)'), day, index: pick, attended, attendedIdx: [...attendedIdx], message: `Day ${day}: attend event ${pick} ${JSON.stringify(ev[pick])}, which ends soonest.` })
+      frames.push({ phase: 'attend', pythonLine: P('if heap:'), activeLine: L('if (heap.length > 0)'), day, index: pick, attended, attendedIdx: [...attendedIdx], message: `Day ${day}: attend event ${pick} ${JSON.stringify(ev[pick])}, which ends soonest.`, why: 'Among the events still open today, this one ends soonest, so taking it keeps the later days free for events that end later.', compare: { left: { label: 'End day', value: ev[pick][1] }, right: { label: 'Today', value: day }, op: '>=', verdict: 'It still ends on or after today, so it can be attended.' } })
     }
     day += 1
   }
-  frames.push({ phase: 'done', pythonLine: P('return count'), activeLine: L('return count'), day, index: -1, attended, attendedIdx: [...attendedIdx], message: `Maximum events attended: ${attended}.` })
+  frames.push({ phase: 'done', pythonLine: P('return count'), activeLine: L('return count'), day, index: -1, attended, attendedIdx: [...attendedIdx], message: `Maximum events attended: ${attended}.`, why: 'Every day that has an open event has been handled, so the count of attended events is the maximum.', compare: null })
   return { input, result: attended, frames }
 }

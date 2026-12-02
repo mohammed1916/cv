@@ -73,18 +73,21 @@ export function parseInput(text) {
 
 export function buildTrace({ Employees, EmployeeUNI }) {
   const frames = []
-  const push = (phase, sqlKey, pyKey, message, caption, columns, rows) => frames.push({
-    phase, activeLine: L(sqlKey), pythonLine: P(pyKey), message,
+  const push = (phase, sqlKey, pyKey, message, caption, columns, rows, why) => frames.push({
+    phase, activeLine: L(sqlKey), pythonLine: P(pyKey), message, why, compare: null,
     view: { caption, columns, rows: rows.map(row => ({ ...row })) },
   })
-  push('load', 'FROM Employees', 'def replace_ids', `Read ${Employees.length} employees.`, 'Employees', ['id', 'name'], Employees)
+  push('load', 'FROM Employees', 'def replace_ids', `Read ${Employees.length} employees.`, 'Employees', ['id', 'name'], Employees,
+    'The query starts from Employees, so every employee row is a candidate for the output before any mapping is looked at.')
   const lookup = new Map(EmployeeUNI.map(row => [row.id, row.unique_id]))
   const joined = Employees.map(employee => ({
     unique_id: lookup.has(employee.id) ? lookup.get(employee.id) : null,
     name: employee.name,
   }))
-  push('lookup', 'LEFT JOIN EmployeeUNI', 'joined = employees.merge', 'Attach each identifier, or leave it empty when no mapping exists.', 'Joined', ['unique_id', 'name'], joined)
+  push('lookup', 'LEFT JOIN EmployeeUNI', 'joined = employees.merge', 'Attach each identifier, or leave it empty when no mapping exists.', 'Joined', ['unique_id', 'name'], joined,
+    'The left join looks up each employee id in the mapping table. An employee with no mapping still stays in the result, with an empty identifier.')
   const result = joined
-  push('done', 'SELECT u.unique_id', 'return joined', `Return ${result.length} rows.`, 'Result', ['unique_id', 'name'], result)
+  push('done', 'SELECT u.unique_id', 'return joined', `Return ${result.length} rows.`, 'Result', ['unique_id', 'name'], result,
+    'Every employee has been joined, so the selected columns of the joined rows are the answer.')
   return { input: { Employees, EmployeeUNI }, result, frames }
 }
