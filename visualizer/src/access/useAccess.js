@@ -52,7 +52,7 @@ export function useAccess() {
     [],
   );
   // Education access follows the server-verified account (a code was confirmed), never the email domain alone.
-  useEffect(() => { setEducationTier(Boolean(account?.eduVerifiedEmail)); }, [account]);
+  useEffect(() => { setEducationTier(Boolean(account?.eduVerified)); }, [account]);
   const refresh = useCallback(async (force = true) => {
     if (BETA_FREE_ACCESS || !user || !backendEnabled) return;
     try {

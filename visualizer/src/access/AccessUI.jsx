@@ -370,10 +370,25 @@ export function Plans({ access, reason }) {
       )}
 
       {!BETA_FREE_ACCESS && access.user && (
-        <button onClick={access.refresh}>Refresh access</button>
+        <button className="access-refresh" onClick={access.refresh}>Refresh access</button>
       )}
 
       <p role="status">{message || access.error}</p>
+
+      {access.user && (
+        <p className="plan-current">
+          <strong>Current plan:</strong>{' '}
+          {access.pro && access.account?.paid && access.account?.paidExpiresAt
+            ? <>Pro until {new Date(access.account.paidExpiresAt).toLocaleDateString()}</>
+            : access.pro && access.account?.trialActive && access.account?.trialEndsAt
+              ? <>Pro trial until {new Date(access.account.trialEndsAt).toLocaleString()}</>
+              : access.pro
+                ? 'Pro'
+                : access.account?.eduVerified
+                  ? 'Education (verified school email)'
+                  : 'Free'}
+        </p>
+      )}
 
       <div className="plan-grid">
         {/* FREE PLAN */}
@@ -420,8 +435,8 @@ export function Plans({ access, reason }) {
 
           <h3>Free with a .edu email</h3>
 
-          {access.account?.eduVerifiedEmail ? (
-            <p role="status"><strong>Verified:</strong> {access.account.eduVerifiedEmail}</p>
+          {access.account?.eduVerified ? (
+            <p role="status"><strong>Verified:</strong> your school email is confirmed.</p>
           ) : (
             <div className="edu-verify">
               <form
@@ -624,31 +639,22 @@ export function Plans({ access, reason }) {
             </AnimatePresence>
           </div>
 
-          <ul className="plan-checks">
-            <li>{PLAN_CHECK}Everything in Free</li>
-            <li>{PLAN_CHECK}Unlimited code playground time</li>
-            <li>
-              {PLAN_CHECK}All {counts.total.toLocaleString('en-US')} visualizers, including {counts.pro.toLocaleString('en-US')} Pro-only problems
-            </li>
-            <li>
-              {PLAN_CHECK}Kimi K3.1 Pro assistant on every problem: 80 chats and 640,000 tokens a month
-            </li>
-            <li>
-              {PLAN_CHECK}New visualizers included during beta
-            </li>
-          </ul>
-
           {BETA_FREE_ACCESS ? (
             <p role="status">
               <strong>Beta stage: no payment required.</strong> Sign in for
               free access to every Pro problem during beta. Free problems and
               the code playground remain open without sign-in.
             </p>
-          ) : (
+          ) : !access.user || access.account?.trialAvailable ? (
             <p>
               Try Pro free for 3 days. No card required and no automatic charge.
             </p>
-          )}
+          ) : access.account?.trialEndsAt && !access.account?.trialActive ? (
+            <p>
+              You have already used your free 3-day trial (ended{' '}
+              {new Date(access.account.trialEndsAt).toLocaleString()}).
+            </p>
+          ) : null}
 
           {access.account?.trialActive && access.pro && (
             <p role="status">
@@ -677,6 +683,20 @@ export function Plans({ access, reason }) {
                   : 'Sign in to start your free trial'}
               </VenomButton>
             )}
+
+          <ul className="plan-checks">
+            <li>{PLAN_CHECK}Everything in Free</li>
+            <li>{PLAN_CHECK}Unlimited code playground time</li>
+            <li>
+              {PLAN_CHECK}All {counts.total.toLocaleString('en-US')} visualizers, including {counts.pro.toLocaleString('en-US')} Pro-only problems
+            </li>
+            <li>
+              {PLAN_CHECK}Kimi K3.1 Pro assistant on every problem: 80 chats and 640,000 tokens a month
+            </li>
+            <li>
+              {PLAN_CHECK}New visualizers included during beta
+            </li>
+          </ul>
 
           {access.account?.trialEndsAt && !access.pro ? (
             <p>
@@ -783,7 +803,7 @@ export function PlaygroundGate({ access, onPlans, children }) {
       <p>{checking ? 'Loading your saved access.' : 'Your Pro account unlocks the full playground, with no daily timer or device restrictions. An active Pro trial also includes full access.'}</p>
       {!checking && !access.user && <GoogleSignIn access={access} />}
       {!checking && <button className="access-primary" onClick={onPlans}>See Pro plans</button>}
-      {!checking && access.user && <button onClick={access.refresh}>Refresh access</button>}
+      {!checking && access.user && <button className="access-refresh" onClick={access.refresh}>Refresh access</button>}
       {access.error && <p role="alert">{access.error}</p>}
     </div>}
   </div>;

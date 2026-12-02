@@ -1316,7 +1316,7 @@ export default function App() {
                       <button onClick={access.logout}>Sign out</button>
                       <UpdatesToggle access={access} />
                       <RefundRequest access={access} />
-                      {!BETA_FREE_ACCESS && <button onClick={access.refresh}>Refresh access</button>}
+                      {!BETA_FREE_ACCESS && <button className="access-refresh" onClick={access.refresh}>Refresh access</button>}
                     </>
                   ) : (
                     <>
