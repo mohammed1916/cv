@@ -15,7 +15,7 @@ const db = getFirestore();
 const keyId = defineSecret('RAZORPAY_KEY_ID');
 const keySecret = defineSecret('RAZORPAY_KEY_SECRET');
 const webhookSecret = defineSecret('RAZORPAY_WEBHOOK_SECRET');
-const gmailAppPassword = defineSecret('GMAIL_APP_PASSWORD');
+const brevoApiKey = defineSecret('BREVO_API_KEY');
 const options = { region: 'asia-south1', maxInstances: 10 };
 const paymentOptions = { ...options, secrets: [keyId, keySecret] };
 function uid(request) {
@@ -315,7 +315,7 @@ export const desktopPollSignIn = onCall(options, desktop.poll);
 export const desktopAccountStatus = onCall(options, desktop.status);
 
 // Education verification: a six-digit code is emailed to a .edu or .ac address and must be typed back.
-const mailOptions = { ...options, secrets: [gmailAppPassword] };
+const mailOptions = { ...options, secrets: [brevoApiKey] };
 export const requestEduCode = onCall(mailOptions, async request => {
   const userId = uid(request);
   const email = String(request.data?.email || '').trim().toLowerCase();
@@ -336,7 +336,7 @@ export const requestEduCode = onCall(mailOptions, async request => {
     to: email,
     subject: 'Your Visualizer Pro verification code',
     text: `Your verification code is ${code}. It expires in 10 minutes. If you did not ask for it, you can ignore this email.`,
-  }, gmailAppPassword.value());
+  }, brevoApiKey.value());
   return { sent: true, expiresInSeconds: OTP_TTL_MS / 1000 };
 });
 
