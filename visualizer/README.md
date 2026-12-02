@@ -10,14 +10,14 @@ only `dist`; these documents are not hosted.
 
 The Playground exposes six native [WebMCP](https://webmachinelearning.github.io/webmcp/) tools through `document.modelContext.registerTool(...)`. A browser agent can understand and operate the live application through structured actions instead of guessing at buttons or editor coordinates:
 
-| Tool | What the person and agent can do together |
-|---|---|
-| `visualizer_get_workspace` | Inspect run state, discovered variables, mappings, and bounded source/input chunks. |
-| `visualizer_run` | Run only the code and inputs the person has accepted in the isolated worker. |
-| `visualizer_get_frame` | Read the current operation and a compact semantic snapshot of visible structures. |
-| `visualizer_control_playback` | Play, pause, step, rewind, jump to a frame, or change timeline speed. |
-| `visualizer_configure_visuals` | Map traced variables to arrays, grids, graphs, trees, scalars, and pointer highlights. |
-| `visualizer_propose_python` | Stage complete code/input changes as a red/green diff; nothing changes until the person accepts. |
+| Tool                           | What the person and agent can do together                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `visualizer_get_workspace`     | Inspect run state, discovered variables, mappings, and bounded source/input chunks.              |
+| `visualizer_run`               | Run only the code and inputs the person has accepted in the isolated worker.                     |
+| `visualizer_get_frame`         | Read the current operation and a compact semantic snapshot of visible structures.                |
+| `visualizer_control_playback`  | Play, pause, step, rewind, jump to a frame, or change timeline speed.                            |
+| `visualizer_configure_visuals` | Map traced variables to arrays, grids, graphs, trees, scalars, and pointer highlights.           |
+| `visualizer_propose_python`    | Stage complete code/input changes as a red/green diff; nothing changes until the person accepts. |
 
 This creates a review-gated workflow: the agent can diagnose and propose, while the person keeps control over code and inputs. Read-only results containing user code or runtime values are marked as untrusted content, outputs are bounded, tool inputs use strict JSON Schemas, and registrations are removed automatically when the Playground unmounts.
 
@@ -65,31 +65,31 @@ Problems whose visualizer renders a 2D `dp[i][j]`-style table (rows/cols = strin
 
 Rollout order below is by Problem ID ascending — this is the traversal order for adding comparison-ray visualization to the remaining problems, one at a time with approval before moving to the next. Status column tracks progress; update it as each is completed.
 
-| Order | Problem | Visualizer file | Table meaning | Ray status |
-|---|---|---|---|---|
-| 1 | Problem5 – Longest Palindromic Substring | `Problem5/PalindromeVisualizer.jsx` | rows/cols = substring start/end indices; dp[i][j] = is-palindrome | **Done** (ray from dp[i+1][j-1] to dp[i][j], green/red by result; ∅=T badge for length-2 steps) |
-| 2 | Problem10 – Regular Expression Matching | `Problem10/RegularExpressionMatchingVisualizer.jsx` | rows = text index, cols = pattern index; dp[i][j] = match bool | **Done** (diagonal ray for char/dot; simultaneous zero-occurrence + multi-occurrence rays for `*`, color by outcome) |
-| 3 | Problem44 – Wildcard Matching | `Problem44/WildcardMatchingVisualizer.jsx` | rows = string index, cols = pattern index; dp[i][j] = match bool | Missing |
-| 4 | Problem62 – Unique Paths | `Problem62/UniquePathsVisualizer.jsx` | rows/cols = grid position; dp[r][c] = path count | **Done** (above/left/curr arrows) |
-| 5 | Problem63 – Unique Paths II | `Problem63/UniquePathsIIVisualizer.jsx` | same as above, with obstacles | Missing |
-| 6 | Problem64 – Minimum Path Sum | `Problem64/MinimumPathSumVisualizer.jsx` | rows/cols = grid position; dp[r][c] = min path sum | **Done** (above/left/curr arrows) |
-| 7 | Problem72 – Edit Distance | `Problem72/EditDistanceVisualizer.jsx` | rows = word1 prefix i, cols = word2 prefix j; dp[i][j] = min edits | Missing |
-| 8 | Problem87 – Scramble String | `Problem87/ScrambleStringVisualizer.jsx` | 3D memo (i, j, len) | Missing |
-| 9 | Problem97 – Interleaving String | `Problem97/InterleavingStringVisualizer.jsx` | rows/cols = prefixes of s1/s2; dp[i][j] = can-interleave bool | Missing |
-| 10 | Problem115 – Distinct Subsequences | `Problem115/DistinctSubsequencesVisualizer.jsx` | rows = t index, cols = s index; dp[i][j] = count | Missing |
-| 11 | Problem120 – Triangle | `Problem120/TriangleVisualizer.jsx` | triangular DP; row = level, col = position | Missing |
-| 12 | Problem132 – Palindrome Partitioning II | `Problem132/PalindromePartitioningIIVisualizer.jsx` | 2D palindrome-check table + 1D cut-count array | Missing |
-| 13 | Problem139 – Word Break | `Problem139/WordBreakVisualizer.jsx` | 1D table (string position → breakable bool) | Missing |
-| 14 | Problem140 – Word Break II | `Problem140/WordBreakIIVisualizer.jsx` | 1D memo (position → list of sentences) | Missing |
-| 15 | Problem174 – Dungeon Game | `Problem174/DungeonGameVisualizer.jsx` | rows/cols = grid position; dp[r][c] = min health needed | Missing |
-| 16 | Problem221 – Maximal Square | `Problem221/MaximalSquareVisualizer.jsx` | rows/cols = matrix position; dp[i][j] = largest square side | Missing |
-| 17 | Problem312 – Burst Balloons | `Problem312/BurstBalloonsVisualizer.jsx` | rows/cols = interval bounds (left, right); dp[i][j] = max coins | Missing |
-| 18 | Problem322 – Coin Change | `Problem322/CoinChangeVisualizer.jsx` | 1D table (amount → min coins) | Missing |
-| 19 | Problem329 – Longest Increasing Path in Matrix | `Problem329/LongestIncreasingPathVisualizer.jsx` | rows/cols = matrix position; dp = longest path from cell | Missing |
-| 20 | Problem516 – Longest Palindromic Subsequence | `Problem516/LongestPalindromicSubsequenceVisualizer.jsx` | rows/cols = substring start/end indices; dp[i][j] = LPS length | Missing |
-| 21 | Problem568 – Palindrome Subsequence variant | `Problem568/PalindromeSubsequenceVisualizer.jsx` | rows/cols = substring bounds | Missing |
-| 22 | Problem583 – Delete Operation for Two Strings | `Problem583/DeleteOperationVisualizer.jsx` | rows/cols = prefixes of word1/word2 | Missing |
-| 23 | Problem1143 – Longest Common Subsequence | `Problem1143/LCSVisualizer.jsx` | rows/cols = prefixes of the two strings; dp[i][j] = LCS length | Missing (step data already tracks dp[i-1][j-1]/dp[i-1][j]/dp[i][j-1]) |
+| Order | Problem                                        | Visualizer file                                          | Table meaning                                                      | Ray status                                                                                                           |
+| ----- | ---------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| 1     | Problem5 – Longest Palindromic Substring       | `Problem5/PalindromeVisualizer.jsx`                      | rows/cols = substring start/end indices; dp[i][j] = is-palindrome  | **Done** (ray from dp[i+1][j-1] to dp[i][j], green/red by result; ∅=T badge for length-2 steps)                      |
+| 2     | Problem10 – Regular Expression Matching        | `Problem10/RegularExpressionMatchingVisualizer.jsx`      | rows = text index, cols = pattern index; dp[i][j] = match bool     | **Done** (diagonal ray for char/dot; simultaneous zero-occurrence + multi-occurrence rays for `*`, color by outcome) |
+| 3     | Problem44 – Wildcard Matching                  | `Problem44/WildcardMatchingVisualizer.jsx`               | rows = string index, cols = pattern index; dp[i][j] = match bool   | Missing                                                                                                              |
+| 4     | Problem62 – Unique Paths                       | `Problem62/UniquePathsVisualizer.jsx`                    | rows/cols = grid position; dp[r][c] = path count                   | **Done** (above/left/curr arrows)                                                                                    |
+| 5     | Problem63 – Unique Paths II                    | `Problem63/UniquePathsIIVisualizer.jsx`                  | same as above, with obstacles                                      | Missing                                                                                                              |
+| 6     | Problem64 – Minimum Path Sum                   | `Problem64/MinimumPathSumVisualizer.jsx`                 | rows/cols = grid position; dp[r][c] = min path sum                 | **Done** (above/left/curr arrows)                                                                                    |
+| 7     | Problem72 – Edit Distance                      | `Problem72/EditDistanceVisualizer.jsx`                   | rows = word1 prefix i, cols = word2 prefix j; dp[i][j] = min edits | Missing                                                                                                              |
+| 8     | Problem87 – Scramble String                    | `Problem87/ScrambleStringVisualizer.jsx`                 | 3D memo (i, j, len)                                                | Missing                                                                                                              |
+| 9     | Problem97 – Interleaving String                | `Problem97/InterleavingStringVisualizer.jsx`             | rows/cols = prefixes of s1/s2; dp[i][j] = can-interleave bool      | Missing                                                                                                              |
+| 10    | Problem115 – Distinct Subsequences             | `Problem115/DistinctSubsequencesVisualizer.jsx`          | rows = t index, cols = s index; dp[i][j] = count                   | Missing                                                                                                              |
+| 11    | Problem120 – Triangle                          | `Problem120/TriangleVisualizer.jsx`                      | triangular DP; row = level, col = position                         | Missing                                                                                                              |
+| 12    | Problem132 – Palindrome Partitioning II        | `Problem132/PalindromePartitioningIIVisualizer.jsx`      | 2D palindrome-check table + 1D cut-count array                     | Missing                                                                                                              |
+| 13    | Problem139 – Word Break                        | `Problem139/WordBreakVisualizer.jsx`                     | 1D table (string position → breakable bool)                        | Missing                                                                                                              |
+| 14    | Problem140 – Word Break II                     | `Problem140/WordBreakIIVisualizer.jsx`                   | 1D memo (position → list of sentences)                             | Missing                                                                                                              |
+| 15    | Problem174 – Dungeon Game                      | `Problem174/DungeonGameVisualizer.jsx`                   | rows/cols = grid position; dp[r][c] = min health needed            | Missing                                                                                                              |
+| 16    | Problem221 – Maximal Square                    | `Problem221/MaximalSquareVisualizer.jsx`                 | rows/cols = matrix position; dp[i][j] = largest square side        | Missing                                                                                                              |
+| 17    | Problem312 – Burst Balloons                    | `Problem312/BurstBalloonsVisualizer.jsx`                 | rows/cols = interval bounds (left, right); dp[i][j] = max coins    | Missing                                                                                                              |
+| 18    | Problem322 – Coin Change                       | `Problem322/CoinChangeVisualizer.jsx`                    | 1D table (amount → min coins)                                      | Missing                                                                                                              |
+| 19    | Problem329 – Longest Increasing Path in Matrix | `Problem329/LongestIncreasingPathVisualizer.jsx`         | rows/cols = matrix position; dp = longest path from cell           | Missing                                                                                                              |
+| 20    | Problem516 – Longest Palindromic Subsequence   | `Problem516/LongestPalindromicSubsequenceVisualizer.jsx` | rows/cols = substring start/end indices; dp[i][j] = LPS length     | Missing                                                                                                              |
+| 21    | Problem568 – Palindrome Subsequence variant    | `Problem568/PalindromeSubsequenceVisualizer.jsx`         | rows/cols = substring bounds                                       | Missing                                                                                                              |
+| 22    | Problem583 – Delete Operation for Two Strings  | `Problem583/DeleteOperationVisualizer.jsx`               | rows/cols = prefixes of word1/word2                                | Missing                                                                                                              |
+| 23    | Problem1143 – Longest Common Subsequence       | `Problem1143/LCSVisualizer.jsx`                          | rows/cols = prefixes of the two strings; dp[i][j] = LCS length     | Missing (step data already tracks dp[i-1][j-1]/dp[i-1][j]/dp[i][j-1])                                                |
 
 **Shared modules for the comparison ray**: `src/hooks/useGridRayOverlay.js` (grid + cell-center measurement via `data-cell="row-col"` attributes, real DOM `getBoundingClientRect()` — no cell-size math, so it's correct for any grid layout/gaps/headers) and `src/components/shared/GridRayOverlay.jsx` (SVG overlay rendering animated lines from a `rays` array of `{key, from, to, color, strokeWidth?}`). N-Queens (Problem51, attacker rays) and Problem5/Problem10 above all use these — extend the ray descriptor shape (not the hook/component signatures) for new needs unless a structurally new capability (curved paths, labels, arrowheads) is required.
 
@@ -106,11 +106,11 @@ This is a local Firebase CLI deployment hook, not a scheduled cloud policy; cons
 
 Pro is sold as three plans, priced in two currencies. Visitors in India see rupees by default; everyone else sees dollars. A USD/INR switch on the pricing screen lets anyone change it.
 
-| Plan | INR | USD (matched at 92.96 INR per USD) |
-|---|---|---|
-| Monthly (30 days) | 199 | 2.14 |
-| Yearly (365 days) | 1,499 | 16.13 |
-| Lifetime (one time) | 4,999 | 53.78 |
+| Plan                | INR   | USD (matched at 92.96 INR per USD) |
+| ------------------- | ----- | ---------------------------------- |
+| Monthly (30 days)   | 199   | 2.14                               |
+| Yearly (365 days)   | 1,499 | 16.13                              |
+| Lifetime (one time) | 4,999 | 53.78                              |
 
 Prices are defined in two places that must stay in step: `functions/policy.js` (charged by the server) and `src/access/policy.js` (displayed to the visitor). The USD figures are the rupee prices divided by the rate, so update both files together if the rate changes.
 
@@ -152,19 +152,119 @@ document per submission to the Firestore `feedback` collection.
 
 Each document has these fields:
 
-| Field           | Type    | Meaning                                                        |
-| --------------- | ------- | -------------------------------------------------------------- |
-| `uid`           | string  | Firebase Auth user id of the sender                            |
-| `email`         | string  | Google account email, for follow-up contact                    |
-| `emailVerified` | boolean | Whether Google verified that email address                     |
-| `name`          | string  | Google display name                                            |
-| `rating`        | string  | One of `terrible`, `bad`, `okay`, `good`, `amazing`            |
+| Field           | Type    | Meaning                                                                                    |
+| --------------- | ------- | ------------------------------------------------------------------------------------------ |
+| `uid`           | string  | Firebase Auth user id of the sender                                                        |
+| `email`         | string  | Google account email, for follow-up contact                                                |
+| `emailVerified` | boolean | Whether Google verified that email address                                                 |
+| `name`          | string  | Google display name                                                                        |
+| `rating`        | string  | One of `terrible`, `bad`, `okay`, `good`, `amazing`                                        |
 | `categories`    | array   | Zero or more of `bug`, `ui`, `ux`, `pricing`, `loading`, `animation`, `support`, `payment` |
-| `message`       | string  | Optional free text, up to 2000 characters                      |
-| `page`          | string  | Where the user was: e.g. `Problem 1: Two Sum` or `Home page`   |
-| `createdAt`     | number  | Submission time, milliseconds since the Unix epoch             |
+| `message`       | string  | Optional free text, up to 2000 characters                                                  |
+| `page`          | string  | Where the user was: e.g. `Problem 1: Two Sum` or `Home page`                               |
+| `createdAt`     | number  | Submission time, milliseconds since the Unix epoch                                         |
 
 Access rules: `firestore.rules` denies all direct client reads and writes, so
 only the Cloud Function (Admin SDK) writes these documents. To read them, use
 the Firebase console or an Admin SDK script. Contact users by `email`, and
 only when `emailVerified` is true if you need a verified address.
+
+
+# Cloud functions logs
+
+✔  firestore: released rules firestore.rules to cloud.firestore
+i  functions: ensuring 209065055325-compute@developer.gserviceaccount.com access to secret GMAIL_APP_PASSWORD.
+✔  secretmanager: Granted roles/secretmanager.secretAccessor on projects/teemtreat-visualizer/secrets/GMAIL_APP_PASSWORD to 209065055325-compute@developer.gserviceaccount.com
+✔  functions: ensured 209065055325-compute@developer.gserviceaccount.com access to GMAIL_APP_PASSWORD.
+i  functions: creating Node.js 22 (2nd Gen) function desktopAccountStatus(asia-south1)...
+i  functions: creating Node.js 22 (2nd Gen) function desktopApproveSignIn(asia-south1)...
+i  functions: creating Node.js 22 (2nd Gen) function desktopBeginSignIn(asia-south1)...
+i  functions: creating Node.js 22 (2nd Gen) function desktopPollSignIn(asia-south1)...
+i  functions: creating Node.js 22 (2nd Gen) function requestEduCode(asia-south1)...
+i  functions: creating Node.js 22 (2nd Gen) function verifyEduCode(asia-south1)...
+i  functions: updating Node.js 22 (2nd Gen) function accountStatus(asia-south1)...
+i  functions: updating Node.js 22 (2nd Gen) function chatStream(asia-south1)...
+i  functions: updating Node.js 22 (2nd Gen) function createProOrder(asia-south1)...
+i  functions: updating Node.js 22 (2nd Gen) function paymentWebhook(asia-south1)...
+i  functions: updating Node.js 22 (2nd Gen) function playgroundLease(asia-south1)...
+i  functions: updating Node.js 22 (2nd Gen) function requestRefund(asia-south1)...
+i  functions: updating Node.js 22 (2nd Gen) function setUpdatesSubscription(asia-south1)...
+i  functions: updating Node.js 22 (2nd Gen) function startProTrial(asia-south1)...
+i  functions: updating Node.js 22 (2nd Gen) function submitFeedback(asia-south1)...
+i  functions: updating Node.js 22 (2nd Gen) function updatesSubscription(asia-south1)...
+i  functions: updating Node.js 22 (2nd Gen) function verifyProPayment(asia-south1)...
+✔  functions[desktopAccountStatus(asia-south1)] Successful create operation.
+
+
+---
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 50.64s
+✔  hosting: Finished running predeploy script.
+i  firestore: ensuring required API firestore.googleapis.com is enabled...
+i  firestore: ensuring required API firestore.googleapis.com is enabled...
+i  cloud.firestore: checking firestore.rules for compilation errors...
+✔  cloud.firestore: rules file firestore.rules compiled successfully
+i  functions: preparing codebase default for deployment
+i  functions: ensuring required API cloudfunctions.googleapis.com is enabled...
+i  functions: ensuring required API cloudbuild.googleapis.com is enabled...
+i  artifactregistry: ensuring required API artifactregistry.googleapis.com is enabled...
+⚠  functions: package.json indicates an outdated version of firebase-functions. Please upgrade using npm install --save firebase-functions@latest in your functions directory.
+i  functions: Loading and analyzing source code for codebase default to determine what to deploy
+Serving at port 8393
+
+i  extensions: ensuring required API firebaseextensions.googleapis.com is enabled...
+i  functions: preparing functions directory for uploading...
+i  functions: packaged /Volumes/S/Development/a/competitive_programming_visualisations/visualizer/functions (85.4 KB) for uploading
+i  functions: ensuring required API run.googleapis.com is enabled...
+i  functions: ensuring required API eventarc.googleapis.com is enabled...
+i  functions: ensuring required API pubsub.googleapis.com is enabled...
+i  functions: ensuring required API storage.googleapis.com is enabled...
+i  functions: generating the service identity for pubsub.googleapis.com...
+i  functions: generating the service identity for eventarc.googleapis.com...
+i  functions: ensuring required API secretmanager.googleapis.com is enabled...
+i  firestore: latest version of firestore.rules already up to date, skipping upload...
+i  firestore: deploying indexes...
+i  hosting[teemtreat-visualizer]: beginning deploy...
+i  hosting[teemtreat-visualizer]: found 9574 files in dist
+✔  hosting[teemtreat-visualizer]: file upload complete
+Enabling auth providers: Google sign-in...
+✔  Auth providers enabled: Google sign-in
+✔  firestore: released rules firestore.rules to cloud.firestore
+i  functions: Skipping the deploy of unchanged functions.
+✔  functions[accountStatus(asia-south1)] Skipped (No changes detected)
+✔  functions[chatStream(asia-south1)] Skipped (No changes detected)
+✔  functions[createProOrder(asia-south1)] Skipped (No changes detected)
+✔  functions[desktopAccountStatus(asia-south1)] Skipped (No changes detected)
+✔  functions[desktopApproveSignIn(asia-south1)] Skipped (No changes detected)
+✔  functions[desktopBeginSignIn(asia-south1)] Skipped (No changes detected)
+✔  functions[desktopPollSignIn(asia-south1)] Skipped (No changes detected)
+✔  functions[paymentWebhook(asia-south1)] Skipped (No changes detected)
+✔  functions[playgroundLease(asia-south1)] Skipped (No changes detected)
+✔  functions[requestEduCode(asia-south1)] Skipped (No changes detected)
+✔  functions[requestRefund(asia-south1)] Skipped (No changes detected)
+✔  functions[setUpdatesSubscription(asia-south1)] Skipped (No changes detected)
+✔  functions[startProTrial(asia-south1)] Skipped (No changes detected)
+✔  functions[submitFeedback(asia-south1)] Skipped (No changes detected)
+✔  functions[updatesSubscription(asia-south1)] Skipped (No changes detected)
+✔  functions[verifyEduCode(asia-south1)] Skipped (No changes detected)
+✔  functions[verifyProPayment(asia-south1)] Skipped (No changes detected)
+i  hosting[teemtreat-visualizer]: finalizing version...
+✔  hosting[teemtreat-visualizer]: version finalized
+i  hosting[teemtreat-visualizer]: releasing new version...
+✔  hosting[teemtreat-visualizer]: release complete
+Running command: python3 "$PROJECT_DIR/scripts/prune-old-secret-versions.py" --project "$GCLOUD_PROJECT" --apply
+RAZORPAY_KEY_ID: 0 older retained version(s); newest preserved.
+RAZORPAY_KEY_SECRET: 0 older retained version(s); newest preserved.
+RAZORPAY_WEBHOOK_SECRET: 0 older retained version(s); newest preserved.
+Already latest-only. No changes required.
+✔  functions: Finished running postdeploy script.
+
+✔  Deploy complete!
+
+Project Console: https://console.firebase.google.com/project/teemtreat-visualizer/overview
+Hosting URL: https://teemtreat-visualizer.web.app
