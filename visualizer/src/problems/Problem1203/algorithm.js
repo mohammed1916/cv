@@ -12,117 +12,119 @@ export function parseInput(text) {
   return { n, m, group, before_items: before }
 }
 
-// Each line of JavaScript is paired with the Python line on the same row.
-const LINES = [
-  ['function sortItems(n, m, group, beforeItems) {', 'def sort_items(n, m, group, before_items):'],
-  ['  const groups = group.map((g, i) => (g === -1 ? m + i : g))', '    groups = [g if g != -1 else m + i for i, g in enumerate(group)]'],
-  ['  const itemEdges = [], groupEdges = []', '    item_edges, group_edges = [], []'],
-  ['  for (let i = 0; i < n; i++) {', '    for i in range(n):'],
-  ['    for (const j of beforeItems[i]) {', '        for j in before_items[i]:'],
-  ['      itemEdges.push([j, i])', '            item_edges.append((j, i))'],
-  ['      if (groups[j] !== groups[i]) groupEdges.push([groups[j], groups[i]])', '            if groups[j] != groups[i]: group_edges.append((groups[j], groups[i]))'],
-  ['    }', ''],
-  ['  }', ''],
-  ['  const topo = (count, edges) => {', '    def topo(count, edges):'],
-  ['    const adj = Array.from({ length: count }, () => [])', '        adj = [[] for _ in range(count)]'],
-  ['    const indeg = Array(count).fill(0)', '        indeg = [0] * count'],
-  ['    for (const [a, b] of edges) {', '        for a, b in edges:'],
-  ['      adj[a].push(b); indeg[b]++', '            adj[a].append(b); indeg[b] += 1'],
-  ['    }', ''],
-  ['    const ready = []; for (let v = 0; v < count; v++) if (indeg[v] === 0) ready.push(v)', '        ready = [v for v in range(count) if indeg[v] == 0]'],
-  ['    const order = []', '        order = []'],
-  ['    while (ready.length) {', '        while ready:'],
-  ['      ready.sort((x, y) => x - y)', '            ready.sort()'],
-  ['      const v = ready.shift()', '            v = ready.pop(0)'],
-  ['      order.push(v)', '            order.append(v)'],
-  ['      for (const w of adj[v]) {', '            for w in adj[v]:'],
-  ['        indeg[w]--', '                indeg[w] -= 1'],
-  ['        if (indeg[w] === 0) ready.push(w)', '                if indeg[w] == 0: ready.append(w)'],
-  ['      }', ''],
-  ['    }', ''],
-  ['    return order.length === count ? order : null', '        return order if len(order) == count else None'],
-  ['  }', ''],
-  ['  const groupOrder = topo(m + n, groupEdges)', '    group_order = topo(m + n, group_edges)'],
-  ['  if (!groupOrder) return []', '    if group_order is None: return []'],
-  ['  const itemOrder = topo(n, itemEdges)', '    item_order = topo(n, item_edges)'],
-  ['  if (!itemOrder) return []', '    if item_order is None: return []'],
-  ['  const result = []', '    result = []'],
-  ['  for (const g of groupOrder) {', '    for g in group_order:'],
-  ['    for (const item of itemOrder) {', '        for item in item_order:'],
-  ['      if (groups[item] === g) result.push(item)', '            if groups[item] == g: result.append(item)'],
-  ['    }', ''],
-  ['  }', ''],
-  ['  return result', '    return result'],
-  ['}', ''],
-]
-const codeLines = LINES.map(([js]) => js)
-export const code = codeLines.map((text, index) => ({ line: index + 1, text }))
-const L = s => codeLines.findIndex(c => c.includes(s)) + 1
-export const python = LINES.map(([, py]) => py).join('\n')
-const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
+// The displayed solution is the Python below. Each frame names the line it executes.
+export const python = `class Solution:
+    def sortItems(self, n: int, m: int, group: list[int], beforeItems: list[list[int]]) -> list[int]:
+        def toposort(before):  # before[v]: everything that must come before v
+            after = [[] for _ in before]  # after[u]: everything that waits for u
+            for v, earlier in enumerate(before):
+                for u in earlier:
+                    after[u].append(v)
+            need = list(map(len, before))  # need[v]: how many v still waits for
+            ready = [v for v, count in enumerate(need) if not count]
+            for u in ready:  # the list grows while we walk it
+                for v in after[u]:
+                    need[v] -= 1
+                    if not need[v]:
+                        ready.append(v)
+            return ready if len(ready) == len(before) else []  # a cycle leaves somebody waiting
 
+        group = [g if g >= 0 else m + i for i, g in enumerate(group)]  # an item without a group is its own group
+        before_groups = [[] for _ in range(m + n)]  # the groups that must come before each group
+        for i, g in enumerate(group):
+            before_groups[g] += [group[j] for j in beforeItems[i] if group[j] != g]
+
+        items, groups = toposort(beforeItems), toposort(before_groups)
+        rank = {g: r for r, g in enumerate(groups)}
+        return sorted(items, key=lambda i: rank[group[i]]) if items and groups else []`
+
+export const code = python.split('\n').map((text, index) => ({ line: index + 1, text }))
+const P = marker => python.split('\n').findIndex(line => line.includes(marker)) + 1
+
+// Mirrors the Python above step for step. Each frame records the stage, the queue state and the answer so far.
 export function buildTrace(input) {
-  const { n, m, group, before_items: before } = input
-  const groups = group.map((g, i) => (g === -1 ? m + i : g))
+  const { n, m, group: rawGroup, before_items: beforeItems } = input
   const frames = []
-  let list = []
-  const snap = (phase, activeLine, pythonLine, message, item = null, why = '', compare = null) => frames.push({ phase, activeLine, pythonLine, item, groups, list: [...list], message, why, compare })
-  const topo = (phase, count, edges, activeLine, pythonLine, label) => {
-    const adj = Array.from({ length: count }, () => [])
-    const indeg = Array(count).fill(0)
-    for (const [from, to] of edges) { adj[from].push(to); indeg[to]++ }
-    const ready = []
-    for (let v = 0; v < count; v++) if (indeg[v] === 0) ready.push(v)
-    const sorted = []
-    while (ready.length) {
-      ready.sort((x, y) => x - y)
-      const v = ready.shift()
-      sorted.push(v)
-      frames.push({ phase, activeLine, pythonLine, item: null, groups, list: [...sorted], message: `${label} ${v} has no unmet dependencies, so it comes next.`,
-        why: `${label} ${v} has no unmet dependencies (its count of waiting prerequisites is 0), so it is safe to place next. Removing it lowers the count for every ${label.toLowerCase()} that depends on it.`, compare: null })
-      for (const w of adj[v]) { indeg[w]--; if (indeg[w] === 0) ready.push(w) }
-    }
-    const complete = sorted.length === count
-    frames.push({ phase, activeLine, pythonLine, item: null, groups, list: [...sorted],
-      message: complete ? `All ${count} ${label.toLowerCase()}s are sorted.` : `Only ${sorted.length} of ${count} ${label.toLowerCase()}s could be sorted.`,
-      why: complete
-        ? `The loop stops here because no ${label.toLowerCase()} is left with unmet prerequisites, and every one has been placed. This order respects every dependency.`
-        : `The loop stops here because no ${label.toLowerCase()} is left with unmet prerequisites, yet some are still waiting. Those waiting ones depend on each other in a cycle.`,
-      compare: { left: { label: 'Sorted', value: sorted.length }, right: { label: 'Total', value: count }, op: complete ? '=' : '≠', verdict: complete ? 'All placed, so this order is valid.' : 'Some are stuck, so no valid order exists.' } })
-    return complete ? sorted : null
-  }
-  const fail = (activeLine, pythonLine, message, why) => { snap('fail', activeLine, pythonLine, message, null, why); return { input, groups, result: [], frames } }
+  const group = rawGroup.map((g, i) => (g >= 0 ? g : m + i))
+  let answer = []
+  const emit = (kind, marker, message, why, extra = {}) => frames.push({
+    kind, pythonLine: P(marker), message, why, group, answer: [...answer], stage: null, ...extra,
+  })
 
-  snap('start', L('function sortItems'), P('def sort_items'), 'Start with an empty answer.', null,
-    `We sort the groups first, then the items inside each group, and repeat the placement of each group until every item is out. Nothing has been placed yet, so the answer starts empty.`)
-  snap('assign', L('const groups = group.map'), P('groups = [g if'), `Items with no group get private group ids ${m} to ${m + n - 1}, after the real groups.`, null,
-    `Each item with group -1 gets its own private group id, so two loose items never share a group. Real group ids stay exactly as given, which keeps every group's items together.`)
+  emit('start', 'def sortItems', 'Start with an empty answer.',
+    `The answer is built in two layers. First the groups are put in order, then the items inside that group order. Nothing is placed yet.`)
+
+  emit('assign', 'group = [g if g', 'Give every loose item its own private group.',
+    `An item with group -1 cannot share a group, so it becomes group ${m} onward. Groups ${m} to ${m + n - 1} hold these loose items; real group ids are kept as given.`)
+
+  const toposort = (stage, before) => {
+    const count = before.length
+    const after = Array.from({ length: count }, () => [])
+    before.forEach((earlier, v) => earlier.forEach(u => after[u].push(v)))
+    const need = before.map(list => list.length)
+    const ready = []
+    for (let v = 0; v < count; v++) if (need[v] === 0) ready.push(v)
+    emit(stage, 'need = list(map(len', `${stage === 'items' ? 'Items' : 'Groups'} with nothing to wait for start the queue: ${ready.length ? ready.join(', ') : 'none'}.`,
+      `need[v] counts the prerequisites still unplaced for v. Any v at zero can be placed now, so the queue starts with those.`, { stage, need: [...need], ready: [...ready], edges: stage === 'items' ? itemEdges : groupEdges })
+    for (let k = 0; k < ready.length; k++) {
+      const u = ready[k]
+      emit(stage, 'for u in ready', `Visit ${u}. Placing it releases whoever was waiting only for it.`,
+        `${stage === 'items' ? 'Item' : 'Group'} ${u} is next in the queue, so its outgoing arrows are followed to lower the counts of the waiting nodes.`, { stage, need: [...need], ready: ready.slice(0, k + 1), current: u })
+      for (const v of after[u]) {
+        need[v] -= 1
+        if (need[v] === 0) {
+          ready.push(v)
+          emit(stage, 'ready.append(v)', `${v} now has nothing left to wait for, so it joins the queue.`,
+            `The last prerequisite of ${v} was ${u}. Its count dropped to zero, so ${v} is appended and will be visited later in this pass.`, { stage, need: [...need], ready: [...ready], current: u, released: v })
+        }
+      }
+    }
+    const complete = ready.length === count
+    emit(stage, 'return ready if', complete ? `All ${count} ${stage} are in order.` : `Only ${ready.length} of ${count} ${stage} could be placed.`,
+      complete ? 'Every node was placed, so this order respects every arrow.' : 'Some nodes still wait for each other around a cycle, so no order exists.',
+      { stage, need: [...need], ready: [...ready], cycle: !complete })
+    return complete ? ready : []
+  }
+
   const itemEdges = []
   const groupEdges = []
   for (let i = 0; i < n; i++) {
-    for (const j of before[i]) {
+    for (const j of beforeItems[i]) {
       itemEdges.push([j, i])
-      if (groups[j] !== groups[i]) groupEdges.push([groups[j], groups[i]])
     }
   }
-  snap('graph', L('itemEdges.push'), P('item_edges.append'), `${itemEdges.length} item dependencies and ${groupEdges.length} cross-group dependencies found.`, null,
-    `Each item's prerequisites become item edges, and a prerequisite in another group also becomes a group edge. This turns the rules into two graphs: ${itemEdges.length} item edges and ${groupEdges.length} group edges.`)
-  const groupOrder = topo('groups', m + n, groupEdges, L('const v = ready.shift()'), P('v = ready.pop(0)'), 'Group')
-  if (!groupOrder) return fail(L('if (!groupOrder)'), P('if group_order is None'), 'The groups depend on each other in a cycle, so no order exists. Return empty.',
-    'The group loop stopped with groups still waiting, so the groups form a cycle. No group order can satisfy every dependency, and the answer is empty.')
-  const itemOrder = topo('items', n, itemEdges, L('const v = ready.shift()'), P('v = ready.pop(0)'), 'Item')
-  if (!itemOrder) return fail(L('if (!itemOrder)'), P('if item_order is None'), 'The items depend on each other in a cycle, so no order exists. Return empty.',
-    'The item loop stopped with items still waiting, so the items form a cycle. No item order can satisfy every dependency, and the answer is empty.')
-  for (const g of groupOrder) {
-    for (const item of itemOrder) {
-      if (groups[item] !== g) continue
-      list.push(item)
-      snap('emit', L('if (groups[item] === g)'), P('if groups[item] == g'), `Group ${g} contributes item ${item}.`, item,
-        `We walk the sorted groups in order. Item ${item} belongs to group ${groups[item]}, which matches the group ${g} being emitted, so it is appended now. Items keep their sorted order inside the group.`,
-        { left: { label: 'Item group', value: groups[item] }, right: { label: 'Current group', value: g }, op: '=', verdict: 'Same group, so this item is appended.' })
+  const beforeGroups = Array.from({ length: m + n }, () => [])
+  for (let i = 0; i < n; i++) {
+    const g = group[i]
+    for (const j of beforeItems[i]) {
+      if (group[j] !== g) { beforeGroups[g].push(group[j]); groupEdges.push([group[j], g]) }
     }
   }
-  snap('done', L('return result'), P('return result'), list.length ? `Answer: [${list.join(', ')}].` : 'Answer: empty.', null,
-    `The loops stop here because every group in order and every item in order has been visited. ${list.length ? `The answer lists each group's items together, giving [${list.join(', ')}].` : 'No valid order exists, so the answer is empty.'}`)
-  return { input, groups, result: list, frames }
+  emit('graph', 'before_groups[g] +=', `${itemEdges.length} item arrows and ${groupEdges.length} group arrows.`,
+    'Every item arrow j to i says j comes first. An arrow between items of different groups also becomes a group arrow, so whole groups can be ordered.',
+    { edges: itemEdges, groupEdges })
+
+  const items = toposort('items', beforeItems)
+  const groups = toposort('groups', beforeGroups)
+  const rank = {}
+  groups.forEach((g, r) => { rank[g] = r })
+  emit('rank', 'rank = {g: r', groups.length ? `Group order: ${groups.join(', ')}.` : 'No group order exists.',
+    'Each group gets its position in the group order. Every item will take the position of its group.', { ranks: { ...rank } })
+
+  if (!items.length || !groups.length) {
+    emit('fail', 'return sorted(items', 'A cycle means no valid order exists, so the answer is empty.',
+      'One of the two sorts could not place every node, so no line can satisfy both rules. The answer is [].')
+    return { input, groups: group, result: [], frames }
+  }
+
+  const sorted = [...items].sort((a, b) => rank[group[a]] - rank[group[b]])
+  for (const item of sorted) {
+    answer.push(item)
+    emit('merge', 'return sorted(items', `Item ${item} joins group ${group[item]}, which sits at rank ${rank[group[item]]}.`,
+      `Sorting by group rank keeps each group contiguous. The sort is stable, so items inside the group keep the order the item sort gave them, which already respects their dependencies.`,
+      { item, ranks: { ...rank } })
+  }
+  emit('done', 'return sorted(items', `Answer: [${answer.join(', ')}].`,
+    'Every item is placed. Every arrow points forward, and each group forms one run.', { item: null, ranks: { ...rank } })
+  return { input, groups: group, result: answer, frames }
 }

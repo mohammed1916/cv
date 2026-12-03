@@ -25,15 +25,9 @@ const PYTHON_SOURCE = `def minimumChanges(s: str, k: int) -> int:
                 # The inner substring has blocks - 2 blocks.
                 changes = two_back[left + d] if blocks >= 4 else 0
 
-                # Compare corresponding characters in the outer blocks.
+                # Only the outermost pair of each residue is new. The inner pairs are already in changes.
                 for offset in range(d):
-                    i = left + offset
-                    j = right - d + offset
-
-                    while i < j:
-                        changes += s[i] != s[j]
-                        i += d
-                        j -= d
+                    changes += s[left + offset] != s[right - d + offset]
 
                 # Store this divisor's cost for the substring.
                 current[left] = changes
@@ -80,6 +74,9 @@ const PYTHON_SOURCE = `def minimumChanges(s: str, k: int) -> int:
 
     return previous[n]
 `;
+
+// 1-based line of the first PYTHON_SOURCE line containing the marker.
+const sourceLine = marker => PYTHON_SOURCE.split('\n').findIndex(line => line.includes(marker)) + 1;
 
 export const python = PYTHON_SOURCE;
 
@@ -193,11 +190,28 @@ export function buildTrace({ s, k }) {
     Array.from(buffer);
 
 
-  // Python line (in PYTHON_SOURCE, counted from 1) that each phase executes, so the code panel can highlight it.
-  const PYTHON_LINE = { setup: 2, divisor: 12, blocks: 17, recurrence: 21, offset: 28, store: 38, rotate: 46, dpSetup: 52, dpPieces: 57, dpEnd: 64, dpCandidate: 68, dpStore: 76, dpSkip: 73, result: 80 };
+  // Each phase's Python line (counted from 1), found from the source so edits to PYTHON_SOURCE cannot drift.
+  const PYTHON_LINE = {
+    setup: sourceLine('width = n + 1'),
+    divisor: sourceLine('for d in range(1, n // 2 + 1)'),
+    blocks: sourceLine('for blocks in range(2'),
+    recurrence: sourceLine('changes = two_back'),
+    offset: sourceLine('for offset in range(d)'),
+    store: sourceLine('current[left] = changes'),
+    rotate: sourceLine('two_back, one_back, current = one_back'),
+    dpSetup: sourceLine('INF = n + 1'),
+    dpPieces: sourceLine('min_start = 2 * (pieces - 1)'),
+    dpEnd: sourceLine('for end in range(2 * pieces, width)'),
+    dpCandidate: sourceLine('candidate = ('),
+    dpSkip: sourceLine('candidate = ('),
+    dpStore: sourceLine('current[end] = best'),
+    result: sourceLine('return previous[n]')
+  };
+  // A frame's kind decides what reason-first explains once. Offset frames split into start, pair and end.
   const emit = (phase, message, extra = {}) => {
     frames.push({
       phase,
+      kind: extra.kind ?? phase,
       message,
       pythonLine: PYTHON_LINE[phase],
       ...extra
@@ -338,8 +352,9 @@ export function buildTrace({ s, k }) {
 
           emit(
             "offset",
-            `Offset ${offset}: compare the characters at positions left + offset = ${i} and right - d + offset = ${j}. Move inward by d after every comparison.`,
+            `Offset ${offset}: the outermost pair of this residue class is s[${i}] and s[${j}]. Its inner pairs are already counted in the inner cost.`,
             {
+              kind: 'offset-start',
               d,
               blocks,
               left,
@@ -363,7 +378,7 @@ export function buildTrace({ s, k }) {
             }
           );
 
-          while (i < j) {
+          if (i < j) {
             const leftChar = s[i];
             const rightChar = s[j];
 
@@ -379,6 +394,7 @@ export function buildTrace({ s, k }) {
                 ? `Pair ${pairIndex + 1}, offset ${offset}: s[${i}] = "${leftChar}" differs from s[${j}] = "${rightChar}". Add one change. Running total = ${changes}.`
                 : `Pair ${pairIndex + 1}, offset ${offset}: s[${i}] = "${leftChar}" matches s[${j}] = "${rightChar}". No change needed. Running total = ${changes}.`,
               {
+                kind: 'pair',
                 d,
                 blocks,
                 left,
@@ -402,15 +418,13 @@ export function buildTrace({ s, k }) {
               }
             );
 
-            i += d;
-            j -= d;
-            pairIndex++;
           }
 
           emit(
             "offset",
             `Finished offset ${offset}. The next offset compares a different residue class modulo d.`,
             {
+              kind: 'offset-end',
               d,
               blocks,
               left,

@@ -640,20 +640,6 @@ export default function MinimumChangesVisualizer({ run, step }) {
 
     return (
         <div className="mc-visualizer">
-            <div className="mc-input-badge">
-                    <span>INPUT</span>
-                    <strong>{s}</strong>
-                    <small>k = {k}</small>
-                </div>
-
-            <div className="mc-step-message">
-                <div className="mc-step-indicator">
-                    <span className="mc-live-dot" />
-                    CURRENT OPERATION
-                </div>
-                <p>{step.message}</p>
-            </div>
-
             <Section
                 title="Input string"
                 subtitle="Every character has a stable zero-based index."

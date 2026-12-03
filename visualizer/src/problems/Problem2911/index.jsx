@@ -2,7 +2,10 @@
 import React from "react";
 
 import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import { useTutorialScene } from "../../components/shared/TutorialScene";
 import MinimumChangesVisualizer from "./MinimumChangesVisualizer";
+import SemiPalindromeScene from "./SemiPalindromeScene";
+import { semiPalindromeTutorial } from "./tutorial";
 
 import {
   code,
@@ -10,6 +13,13 @@ import {
   parseInput,
   buildTrace
 } from "./algorithm";
+
+// Directed teaching shows only the focused substring or DP cell. The complete matrix stays in the full view.
+function MinimumChangesBody({ run, step }) {
+  const scene = useTutorialScene();
+  if (scene) return <SemiPalindromeScene focus={scene.focus} />;
+  return <MinimumChangesVisualizer run={run} step={step} />;
+}
 
 const definition = {
   number: "2911",
@@ -59,6 +69,11 @@ const definition = {
       id: "dpPieces",
       label: "Parts",
       description: "Calculate legal minimum start and end boundaries."
+    },
+    {
+      id: "dpEnd",
+      label: "Ends",
+      description: "Choose each prefix length this row has to cover."
     },
     {
       id: "dpCandidate",
@@ -133,9 +148,10 @@ export default function Problem2911() {
   return (
     <AlgorithmWorkspace
       definition={definition}
+      tutorial={semiPalindromeTutorial}
 
       renderVisual={({ run, step }) => (
-        <MinimumChangesVisualizer
+        <MinimumChangesBody
           run={run}
           step={step}
         />
