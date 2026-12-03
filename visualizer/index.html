@@ -28,6 +28,14 @@
   <meta name="twitter:description" content="Stop memorizing algorithms. Start understanding them visually." />
   <meta name="twitter:image" content="https://visualizer.pro/og-image-v2.jpg" />
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+
+    .audiowide-regular {
+      font-family: "Audiowide", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+
     /* Instant boot splash: pure CSS, painted before the JS bundle loads.
          React replaces #root contents on mount, which removes it. */
     html,
@@ -69,7 +77,7 @@
       display: block;
       white-space: nowrap;
       text-align: center;
-      font-family: "Avenir Next", "Futura", "Helvetica Neue", Arial, sans-serif;
+      font-family: "Audiowide", sans-serif;
       font-weight: 400;
       font-size: min(5.5vw, 15vh);
       line-height: 1.1;
@@ -104,19 +112,6 @@
       100% {
         background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 0% 50%, 100% 50%, 0 0;
       }
-    }
-
-    .boot-subtitle {
-      display: block;
-      text-align: center;
-      margin-top: .35em;
-      font-family: "Avenir Next", "Futura", "Helvetica Neue", Arial, sans-serif;
-      font-size: min(2.1vw, 6vh);
-      letter-spacing: .6em;
-      padding-left: .6em;
-      box-sizing: border-box;
-      color: #7dd3fc;
-      text-shadow: 0 0 2px rgba(56, 189, 248, .6);
     }
 
     /* Sparks fly outward from the title. */
@@ -194,10 +189,6 @@
         font-size: calc(min(5.5vw, 15vh) * 1.33);
       }
 
-      .boot-subtitle {
-        font-size: calc(min(2.1vw, 6vh) * 1.33);
-      }
-
       .boot-phrases {
         font-size: calc(min(1.1vw, 2vh) * 1.33);
       }
@@ -226,8 +217,7 @@
 <body>
   <div id="root">
     <div class="boot-splash" role="status" aria-label="Loading Visualizer Pro">
-      <span class="boot-title">VISUALIZER</span>
-      <span class="boot-subtitle">PRO</span>
+      <span class="boot-title audiowide-regular">VISUALIZER PRO</span>
       <span class="boot-phrases" aria-hidden="true">
         <span class="boot-phrase" style="--p:0s">Warming up the visualizer…</span>
         <span class="boot-phrase" style="--p:2s">Loading problems and their stories…</span>
