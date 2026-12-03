@@ -1110,7 +1110,7 @@ export default function App() {
   const renderUtilityControls = ({ settings = true, theme = true } = {}) => (
     <>
       <button
-        className="access-toolbar-btn pro"
+        className="access-toolbar-btn pro" data-dev-pro={access.debugPro || undefined}
         onClick={() => {
           setLockedTitle("");
           setDialog("plans");

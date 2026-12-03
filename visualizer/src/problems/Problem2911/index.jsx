@@ -1,5 +1,7 @@
 
 import React from "react";
+import storyguide from "./storyguide.json";
+import LearningScenes, { getLearningSteps } from "./LearningScenes";
 
 import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
 import { useTutorialScene } from "../../components/shared/TutorialScene";
@@ -149,6 +151,9 @@ export default function Problem2911() {
     <AlgorithmWorkspace
       definition={definition}
       tutorial={semiPalindromeTutorial}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
 
       renderVisual={({ run, step }) => (
         <MinimumChangesBody

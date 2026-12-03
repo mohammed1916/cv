@@ -1,0 +1,141 @@
+{
+  "number": "2911",
+  "title": "Minimum Changes to Make K Semi-palindromes",
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input output"
+          },
+          {
+            "id": "expected-transformation",
+            "title": "Expected transformation"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "partition-count",
+            "title": "Partition count"
+          },
+          {
+            "id": "minimum-length",
+            "title": "Minimum length"
+          },
+          {
+            "id": "semi-palindrome-definition",
+            "title": "Semi palindrome definition"
+          },
+          {
+            "id": "replacement-rules",
+            "title": "Replacement rules"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "residue-grouping",
+            "title": "Residue grouping"
+          },
+          {
+            "id": "mirrored-pairs",
+            "title": "Mirrored pairs"
+          },
+          {
+            "id": "divisor-selection",
+            "title": "Divisor selection"
+          },
+          {
+            "id": "repeated-inner-work",
+            "title": "Repeated inner work"
+          },
+          {
+            "id": "repeated-prefix-work",
+            "title": "Repeated prefix work"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force",
+            "title": "Brute force"
+          },
+          {
+            "id": "memoized-recursion",
+            "title": "Memoized recursion"
+          },
+          {
+            "id": "cost-precomputation",
+            "title": "Cost precomputation"
+          },
+          {
+            "id": "rolling-recurrence",
+            "title": "Rolling recurrence"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "compare-approaches",
+            "title": "Compare approaches"
+          },
+          {
+            "id": "selected-strategy",
+            "title": "Selected strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "cost-module",
+            "title": "Cost module"
+          },
+          {
+            "id": "partition-module",
+            "title": "Partition module"
+          },
+          {
+            "id": "result-module",
+            "title": "Result module"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
+}

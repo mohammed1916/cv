@@ -2,6 +2,9 @@ import { ADAPTERS, resolveAdapterId } from '../component_v2/adapters/registry.js
 import { SupportingVisuals } from '../component_v2/SupportingVisuals.jsx'
 import { VisualizationProvider, VisualizationSettings, GoalFirst } from '../component_v2/Settings.jsx'
 import AdaptiveStage from './adaptive/AdaptiveStage';
+import GuidedLearningJourney from './GuidedLearningJourney';
+import ChapterTimeline from './ChapterTimeline';
+import { TutorialContext } from './TutorialScene';
 import { MODE_OPTIONS } from './tutorialModes';
 import {buildAdaptiveSequence} from './adaptive/planner.js';
 import { buildTutorialSequence, tutorialPosition } from './tutorialSequence.js';
@@ -40,7 +43,7 @@ const PANELS = [
 const TUTORIAL_PANELS = [{ id: 'visual', title: 'Algorithm state' }, { id: 'input', title: 'Input & examples', dockMode: 'split-right', ratio: .3 }];
 
 // Problems own validation, execution states, and views. This owns only the shell.
-function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, tutorial, visuals, narration }) {
+function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, tutorial, visuals, narration, storyguide, renderLearningScene, getLearningSteps }) {
   const [draft, setDraft] = useState(definition.examples[0].input)
   const [run, setRun] = useState(() => definition.build(definition.parse(definition.examples[0].input)))
   const [error, setError] = useState('')
@@ -68,12 +71,12 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
   }, [])
   // Narration: pre-recorded clips per fixed preset. Clips drive the advance; a missing clip uses the normal timing.
   const [presetIndex, setPresetIndex] = useState(() => definition.examples.findIndex(example => example.input === definition.examples[0].input))
-  const [narrationOn, setNarrationOn] = useState(false)
+  const [narrationOn, setNarrationOn] = useState(!!storyguide)
   const [narrating, setNarrating] = useState(false)
   const adaptive = !!visuals
   const supportsTutorial = adaptive || !!tutorial
   const directed = supportsTutorial && tutorialMode !== 'off'
-  const narrated = !!narration && narrationOn && directed && presetIndex >= 0
+  const narrated = (!!narration || !!storyguide) && narrationOn && directed && (!!storyguide || presetIndex >= 0)
   // Step-by-step always includes the reason beats, so the spoken and written reasons are never skipped.
   const sequenceMode = tutorialMode === 'steps' ? 'why' : tutorialMode
   const sequence = useMemo(() => adaptive ? buildAdaptiveSequence(run, tutorial, sequenceMode) : buildTutorialSequence(run, tutorial, sequenceMode), [run, tutorial, sequenceMode, adaptive])
@@ -155,7 +158,7 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
       setRunVersion(version=>version+1)
       setError('')
     } catch (failure) {
-      setRun(null)
+      if (!storyguide) setRun(null)
       setError(failure.message)
     }
   }
@@ -188,10 +191,14 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
         speed={playback.speed} speedMin={directed ? 1000 : 80} speedMax={directed ? 5000 : 1400} speedStep={directed ? 100 : 60} onSpeedChange={event => playback.setSpeed(Number(event.target.value))}
         activeStep={position} totalSteps={total} />
     </>}
-    <label>Timeline <input aria-label="Algorithm timeline" type="range" min={0} max={Math.max(0, total - 1)}
-      value={position} disabled={!run} onChange={event => seek(Number(event.target.value))} /></label>
-    {narration && directed && <label className="algorithm-workspace__narration" style={{marginInlineStart: 16, paddingInlineStart: 12, borderInlineStart: '1px solid var(--border)'}}>
-      <input type="checkbox" checked={narrationOn} disabled={presetIndex < 0}
+    {storyguide && directed ? <ChapterTimeline steps={sequence.map(item => ({
+      chapter: definition.phases.find(phase => phase.id === run?.frames[item.frameIndex]?.phase)?.label || 'Execution',
+      title: `${item.scene?.title || item.lesson?.title || 'Execution'} · ${item.kind === 'reason' ? 'Why' : item.kind === 'code' ? 'Code' : 'Effect'}`,
+      narration: narrationLine(item, null),
+    }))} index={position} onSeek={seek} /> : <label>Timeline <input aria-label="Algorithm timeline" type="range" min={0} max={Math.max(0, total - 1)}
+      value={position} disabled={!run} onChange={event => seek(Number(event.target.value))} /></label>}
+    {(narration || storyguide) && directed && <label className="algorithm-workspace__narration" style={{marginInlineStart: 16, paddingInlineStart: 12, borderInlineStart: '1px solid var(--border)'}}>
+      <input type="checkbox" checked={narrationOn} disabled={!storyguide && presetIndex < 0}
         onChange={event => {
           const on = event.target.checked
           if (on) unlockAudio()
@@ -201,7 +208,7 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
           setNarrating(on && wasPlaying)
           playback.setIsPlaying(!on && wasPlaying)
         }} />
-      Narration{presetIndex < 0 ? ' (fixed examples only)' : ''}
+      Narration{!storyguide && presetIndex < 0 ? ' (fixed examples only)' : ''}
     </label>}
     <span>{run ? `${position + 1} / ${total} ${directed ? 'scenes' : 'frames'}` : 'No valid input'}</span>
   </div>
@@ -225,6 +232,11 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
     rail.why === side && !narrow && <RailTab key="why" title="Why it works" icon={BULB_ICON}
       onFloat={() => setRail(current => ({ ...current, why: null }))}>{whyPanel}</RailTab>,
   ]
+  if (directed && storyguide?.guidedTutorial && renderLearningScene && run) return <GuidedLearningJourney
+    key={`${definition.number}:${runVersion}`} getSteps={getLearningSteps} run={run} inputPanel={inputPanel} narrationOn={narrationOn} onNarrationChange={setNarrationOn} number={definition.number} guide={storyguide.guidedTutorial} renderScene={renderLearningScene}
+    onLeaveStage={() => { setNarrating(false); playback.setIsPlaying(false) }} onExit={() => changeMode('off')}
+    controls={controls} walkthrough={<><details><summary>Walkthrough input</summary>{inputPanel}</details>
+      {run ? <div className="guided-learning__walkthrough"><div><TutorialContext.Provider value={beat?.scene ?? null}>{renderVisual({ run, step })}</TutorialContext.Provider><p role="status">{beat?.kind === 'reason' ? (beat.scene?.reason ?? beat.lesson?.reason) : step.message}</p><details><summary>Full matrices and buffers</summary>{renderVisual({ run, step })}</details></div>{views.code}</div> : <p role="status">Enter valid input to begin.</p>}</>} />
   return <div className={`algorithm-workspace ${directed ? 'algorithm-workspace--tutorial' : ''}`}>
     <div className="algorithm-workspace__tabs">
       {narrow && directed && <div className="algorithm-workspace__player-header">

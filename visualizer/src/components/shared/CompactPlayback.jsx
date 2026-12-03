@@ -13,6 +13,7 @@ export default function CompactPlayback({
   stepIndex,
   total,
   onSeek,
+  hideTimeline = false,
 }) {
   const max = Math.max(0, total - 1);
   const value = Math.min(Math.max(stepIndex, 0), max);
@@ -31,7 +32,7 @@ export default function CompactPlayback({
       <button type="button" className="pc-btn pc-btn-ghost compact-btn" onClick={onNext} disabled={nextDisabled} aria-label="Next step" title="Next step">
         <svg {...icon}><polygon points="6,5 6,19 15,12" /><rect x="16.5" y="5" width="2.5" height="14" /></svg>
       </button>
-      <input
+      {!hideTimeline && <input
         type="range"
         className="compact-timeline"
         min={0}
@@ -41,7 +42,7 @@ export default function CompactPlayback({
         disabled={total <= 0}
         onChange={(event) => onSeek(Number(event.target.value))}
         aria-label="Step timeline"
-      />
+      />}
     </div>
   );
 }

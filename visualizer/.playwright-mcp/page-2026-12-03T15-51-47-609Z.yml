@@ -1,0 +1,323 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - button "Open prerequisite map. Drag right or press Enter." [ref=e3]:
+      - generic [ref=e4]: Prerequisite map
+      - generic [aria-hidden] [ref=e5]: ❯
+    - generic [ref=e6]:
+      - complementary "Analytics preferences" [ref=e7]:
+        - generic [ref=e8]:
+          - strong [ref=e9]: Optional analytics
+          - paragraph [ref=e10]:
+            - text: Help improve the visualizer with usage statistics. No code or chat content is sent.
+            - link "Privacy policy" [ref=e11] [cursor=pointer]:
+              - /url: /privacy.html
+        - generic [ref=e12]:
+          - button "No thanks" [ref=e13] [cursor=pointer]
+          - button "Allow analytics" [ref=e14] [cursor=pointer]
+      - navigation "Main navigation" [ref=e15]:
+        - generic [ref=e16]:
+          - group [ref=e17]:
+            - generic "Settings" [ref=e18] [cursor=pointer]
+          - button "Pro · DEV" [ref=e22] [cursor=pointer]
+          - generic [ref=e23]:
+            - button "Sign in" [ref=e24] [cursor=pointer]
+            - button "Switch to light theme" [pressed] [ref=e27] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e28]: ☀
+              - generic [ref=e29]: Light
+            - button "Help and tutorial" [ref=e30] [cursor=pointer]
+            - group [ref=e34]:
+              - generic "Settings and about" [ref=e35] [cursor=pointer]
+      - generic [ref=e40]:
+        - region "Make algorithms click." [ref=e41]:
+          - generic [ref=e42]:
+            - text: Visualizer Pro / LEARN BY SEEING
+            - heading [level=1] [ref=e43]:
+              - text: Make algorithms
+              - emphasis [ref=e44]: click.
+            - paragraph [ref=e45]: See the code. Follow the data. Build the intuition.Explore problems step by step in a workspace that moves with you.
+            - generic [ref=e46]:
+              - button "Explore N-Queens ↗" [ref=e47] [cursor=pointer]
+              - button [ref=e48] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e49]: ▶
+                - generic [ref=e50]:
+                  - text: Take the guided tour
+                  - generic [aria-hidden]: Take the guided tour
+            - generic [ref=e51]: Free Basics & Easy problems · Python & JavaScript playground
+          - generic [ref=e52]:
+            - generic [ref=e53]:
+              - generic [ref=e54]: N-QUEENS / EXECUTION PREVIEW
+              - button "Pause preview animation" [ref=e56] [cursor=pointer]: Pause
+            - 'img "N-Queens on a 4 by 4 board: place a queen, mark the squares it attacks, then reach the solution with queens at columns 2, 4, 1 and 3." [ref=e57]':
+              - generic [ref=e59]: n = 4 · place one queen per row
+              - generic [ref=e62]: ♛
+              - generic [ref=e93]: "Row 1: try column 2."
+              - generic [ref=e94]: Backtrack when a row has no safe column.
+              - generic [ref=e95]: queen at (1, 2) · 0 conflicts
+            - generic [ref=e96]:
+              - text: "01"
+              - strong [ref=e97]: for
+              - text: "col in row:"
+              - strong [ref=e98]: if
+              - text: "safe: place queen02"
+              - strong [ref=e99]: if
+              - text: "row == n:"
+              - strong [ref=e100]: return
+              - text: board
+          - complementary [ref=e101]:
+            - generic [ref=e102]:
+              - strong [ref=e103]: First time here? Start with a quick tour.
+              - paragraph [ref=e104]: Learn to step through code, arrange panels, and run your own examples.
+            - button "Start here →" [ref=e105] [cursor=pointer]
+            - button "Dismiss first visit guide" [ref=e106] [cursor=pointer]: ×
+          - generic [ref=e107]:
+            - generic [ref=e108]:
+              - text: 01 /
+              - strong [ref=e109]: Watch each step
+            - generic [ref=e110]:
+              - text: 02 /
+              - strong [ref=e111]: Arrange your workspace
+            - button [ref=e112] [cursor=pointer]:
+              - text: 03 /
+              - strong [ref=e113]: Try your own code ↗
+        - banner [ref=e114]:
+          - heading "Try any LeetCode problem" [level=2] [ref=e115]
+          - generic [ref=e116]:
+            - generic [ref=e118]:
+              - heading "Explore the problem library" [level=2] [ref=e119]
+              - paragraph [ref=e120]: LeetCode and interview patterns
+            - tablist "Problem tracks" [ref=e121]:
+              - button "Blind 75" [ref=e122] [cursor=pointer]
+              - button "NeetCode 150" [ref=e123] [cursor=pointer]
+              - button "LeetCode Track" [ref=e124] [cursor=pointer]
+              - button "Basics Track" [ref=e125] [cursor=pointer]
+            - button "Create Visualizer" [ref=e126] [cursor=pointer]
+          - generic [ref=e127]:
+            - generic [ref=e128]: "Total catalog: 4073"
+            - generic [ref=e129]: "Implemented: 20"
+            - generic [ref=e130]: "Visible: 4073"
+          - generic [ref=e131]:
+            - textbox "Search by number, title, slug, or tag" [ref=e132]
+            - generic [ref=e133]:
+              - generic [ref=e134]: Difficulty
+              - combobox "Difficulty" [ref=e135]:
+                - option "Any difficulty" [selected]
+                - option "Easy"
+                - option "Medium"
+                - option "Hard"
+            - generic [ref=e136]:
+              - generic [ref=e137]: Implementation
+              - combobox "Implementation" [ref=e138]:
+                - option "All problems" [selected]
+                - option "Visualized"
+                - option "Catalogue only"
+          - generic [ref=e139]:
+            - button "All" [ref=e140] [cursor=pointer]
+            - button "Array" [ref=e141] [cursor=pointer]
+            - button "BFS" [ref=e142] [cursor=pointer]
+            - button "Backtracking" [ref=e143] [cursor=pointer]
+            - button "Binary Search" [ref=e144] [cursor=pointer]
+            - button "Bit Manipulation" [ref=e145] [cursor=pointer]
+            - button "DFS" [ref=e146] [cursor=pointer]
+            - button "DP" [ref=e147] [cursor=pointer]
+            - button "Design" [ref=e148] [cursor=pointer]
+            - button "Dynamic Programming" [ref=e149] [cursor=pointer]
+            - button "General" [ref=e150] [cursor=pointer]
+            - button "Graph" [ref=e151] [cursor=pointer]
+            - button "Greedy" [ref=e152] [cursor=pointer]
+            - button "Hash Table" [ref=e153] [cursor=pointer]
+            - button "Heap" [ref=e154] [cursor=pointer]
+            - button "Linked List" [ref=e155] [cursor=pointer]
+            - button "Math" [ref=e156] [cursor=pointer]
+            - button "Matrix" [ref=e157] [cursor=pointer]
+            - button "Prefix Sum" [ref=e158] [cursor=pointer]
+            - button "Recursion" [ref=e159] [cursor=pointer]
+            - button "Stack" [ref=e160] [cursor=pointer]
+            - button "String" [ref=e161] [cursor=pointer]
+            - button "Tree" [ref=e162] [cursor=pointer]
+            - button "Two Pointers" [ref=e163] [cursor=pointer]
+            - button "Union Find" [ref=e164] [cursor=pointer]
+        - main [ref=e165]:
+          - generic [ref=e166]:
+            - 'button "Easy Free #1 Two Sum Array Hash Table →" [ref=e167] [cursor=pointer]':
+              - generic [ref=e168]:
+                - generic [ref=e169]: Easy
+                - generic [ref=e170]: Free
+                - generic [ref=e171]: "#1"
+              - heading "Two Sum" [level=2] [ref=e172]
+              - paragraph
+              - generic [ref=e173]:
+                - generic [ref=e174]:
+                  - generic [ref=e175]: Array
+                  - generic [ref=e176]: Hash Table
+                - generic [ref=e177]: →
+            - 'button "Medium Coming soon #2 Add Two Numbers Visualizer not yet implemented. Math Not implemented yet" [ref=e178] [cursor=pointer]':
+              - generic [ref=e179]:
+                - generic [ref=e180]: Medium
+                - generic [ref=e181]: Coming soon
+                - generic [ref=e182]: "#2"
+              - heading "Add Two Numbers" [level=2] [ref=e183]
+              - paragraph [ref=e184]: Visualizer not yet implemented.
+              - generic [ref=e185]:
+                - generic [ref=e186]: Math
+                - generic [ref=e188]: Not implemented yet
+            - 'button "Medium Coming soon #3 Longest Substring Without Repeating Characters Visualizer not yet implemented. Dynamic Programming Tree String Not implemented yet" [ref=e189] [cursor=pointer]':
+              - generic [ref=e190]:
+                - generic [ref=e191]: Medium
+                - generic [ref=e192]: Coming soon
+                - generic [ref=e193]: "#3"
+              - heading "Longest Substring Without Repeating Characters" [level=2] [ref=e194]
+              - paragraph [ref=e195]: Visualizer not yet implemented.
+              - generic [ref=e196]:
+                - generic [ref=e197]:
+                  - generic [ref=e198]: Dynamic Programming
+                  - generic [ref=e199]: Tree
+                  - generic [ref=e200]: String
+                - generic [ref=e201]: Not implemented yet
+          - generic [ref=e202]:
+            - 'button "Hard Coming soon #4 Median of Two Sorted Arrays Visualizer not yet implemented. Array Heap Binary Search Bit Manipulation Not implemented yet" [ref=e203] [cursor=pointer]':
+              - generic [ref=e204]:
+                - generic [ref=e205]: Hard
+                - generic [ref=e206]: Coming soon
+                - generic [ref=e207]: "#4"
+              - heading "Median of Two Sorted Arrays" [level=2] [ref=e208]
+              - paragraph [ref=e209]: Visualizer not yet implemented.
+              - generic [ref=e210]:
+                - generic [ref=e211]:
+                  - generic [ref=e212]: Array
+                  - generic [ref=e213]: Heap
+                  - generic [ref=e214]: Binary Search
+                  - generic [ref=e215]: Bit Manipulation
+                - generic [ref=e216]: Not implemented yet
+            - 'button "Medium Coming soon #5 Longest Palindromic Substring Visualizer not yet implemented. Dynamic Programming Tree String Not implemented yet" [ref=e217] [cursor=pointer]':
+              - generic [ref=e218]:
+                - generic [ref=e219]: Medium
+                - generic [ref=e220]: Coming soon
+                - generic [ref=e221]: "#5"
+              - heading "Longest Palindromic Substring" [level=2] [ref=e222]
+              - paragraph [ref=e223]: Visualizer not yet implemented.
+              - generic [ref=e224]:
+                - generic [ref=e225]:
+                  - generic [ref=e226]: Dynamic Programming
+                  - generic [ref=e227]: Tree
+                  - generic [ref=e228]: String
+                - generic [ref=e229]: Not implemented yet
+            - 'button "Medium Coming soon #6 Zigzag Conversion Visualizer not yet implemented. String Not implemented yet" [ref=e230] [cursor=pointer]':
+              - generic [ref=e231]:
+                - generic [ref=e232]: Medium
+                - generic [ref=e233]: Coming soon
+                - generic [ref=e234]: "#6"
+              - heading "Zigzag Conversion" [level=2] [ref=e235]
+              - paragraph [ref=e236]: Visualizer not yet implemented.
+              - generic [ref=e237]:
+                - generic [ref=e238]: String
+                - generic [ref=e240]: Not implemented yet
+          - generic [ref=e241]:
+            - 'button "Medium Coming soon #7 Reverse Integer Visualizer not yet implemented. Math Not implemented yet" [ref=e242] [cursor=pointer]':
+              - generic [ref=e243]:
+                - generic [ref=e244]: Medium
+                - generic [ref=e245]: Coming soon
+                - generic [ref=e246]: "#7"
+              - heading "Reverse Integer" [level=2] [ref=e247]
+              - paragraph [ref=e248]: Visualizer not yet implemented.
+              - generic [ref=e249]:
+                - generic [ref=e250]: Math
+                - generic [ref=e252]: Not implemented yet
+            - 'button "Medium Coming soon #8 String to Integer (atoi) Visualizer not yet implemented. String Math Not implemented yet" [ref=e253] [cursor=pointer]':
+              - generic [ref=e254]:
+                - generic [ref=e255]: Medium
+                - generic [ref=e256]: Coming soon
+                - generic [ref=e257]: "#8"
+              - heading "String to Integer (atoi)" [level=2] [ref=e258]
+              - paragraph [ref=e259]: Visualizer not yet implemented.
+              - generic [ref=e260]:
+                - generic [ref=e261]:
+                  - generic [ref=e262]: String
+                  - generic [ref=e263]: Math
+                - generic [ref=e264]: Not implemented yet
+            - 'button "Easy Coming soon #9 Palindrome Number Visualizer not yet implemented. Dynamic Programming String Math Not implemented yet" [ref=e265] [cursor=pointer]':
+              - generic [ref=e266]:
+                - generic [ref=e267]: Easy
+                - generic [ref=e268]: Coming soon
+                - generic [ref=e269]: "#9"
+              - heading "Palindrome Number" [level=2] [ref=e270]
+              - paragraph [ref=e271]: Visualizer not yet implemented.
+              - generic [ref=e272]:
+                - generic [ref=e273]:
+                  - generic [ref=e274]: Dynamic Programming
+                  - generic [ref=e275]: String
+                  - generic [ref=e276]: Math
+                - generic [ref=e277]: Not implemented yet
+          - generic [ref=e278]:
+            - 'button "Hard Coming soon #10 Regular Expression Matching Visualizer not yet implemented. General Not implemented yet" [ref=e279] [cursor=pointer]':
+              - generic [ref=e280]:
+                - generic [ref=e281]: Hard
+                - generic [ref=e282]: Coming soon
+                - generic [ref=e283]: "#10"
+              - heading "Regular Expression Matching" [level=2] [ref=e284]
+              - paragraph [ref=e285]: Visualizer not yet implemented.
+              - generic [ref=e286]:
+                - generic [ref=e287]: General
+                - generic [ref=e289]: Not implemented yet
+            - 'button "Medium Free #11 Container With Most Water Array Two Pointers Greedy →" [ref=e290] [cursor=pointer]':
+              - generic [ref=e291]:
+                - generic [ref=e292]: Medium
+                - generic [ref=e293]: Free
+                - generic [ref=e294]: "#11"
+              - heading "Container With Most Water" [level=2] [ref=e295]
+              - paragraph
+              - generic [ref=e296]:
+                - generic [ref=e297]:
+                  - generic [ref=e298]: Array
+                  - generic [ref=e299]: Two Pointers
+                  - generic [ref=e300]: Greedy
+                - generic [ref=e301]: →
+            - 'button "Medium Coming soon #12 Integer to Roman Visualizer not yet implemented. String Math Not implemented yet" [ref=e302] [cursor=pointer]':
+              - generic [ref=e303]:
+                - generic [ref=e304]: Medium
+                - generic [ref=e305]: Coming soon
+                - generic [ref=e306]: "#12"
+              - heading "Integer to Roman" [level=2] [ref=e307]
+              - paragraph [ref=e308]: Visualizer not yet implemented.
+              - generic [ref=e309]:
+                - generic [ref=e310]:
+                  - generic [ref=e311]: String
+                  - generic [ref=e312]: Math
+                - generic [ref=e313]: Not implemented yet
+          - generic [ref=e314]:
+            - 'button "Easy Coming soon #13 Roman to Integer Visualizer not yet implemented. String Math Not implemented yet" [ref=e315] [cursor=pointer]':
+              - generic [ref=e316]:
+                - generic [ref=e317]: Easy
+                - generic [ref=e318]: Coming soon
+                - generic [ref=e319]: "#13"
+              - heading "Roman to Integer" [level=2] [ref=e320]
+              - paragraph [ref=e321]: Visualizer not yet implemented.
+              - generic [ref=e322]:
+                - generic [ref=e323]:
+                  - generic [ref=e324]: String
+                  - generic [ref=e325]: Math
+                - generic [ref=e326]: Not implemented yet
+            - 'button "Easy Coming soon #14 Longest Common Prefix Visualizer not yet implemented. Dynamic Programming Array Not implemented yet" [ref=e327] [cursor=pointer]':
+              - generic [ref=e328]:
+                - generic [ref=e329]: Easy
+                - generic [ref=e330]: Coming soon
+                - generic [ref=e331]: "#14"
+              - heading "Longest Common Prefix" [level=2] [ref=e332]
+              - paragraph [ref=e333]: Visualizer not yet implemented.
+              - generic [ref=e334]:
+                - generic [ref=e335]:
+                  - generic [ref=e336]: Dynamic Programming
+                  - generic [ref=e337]: Array
+                - generic [ref=e338]: Not implemented yet
+            - 'button "Medium Free #15 3Sum Array Two Pointers →" [ref=e339] [cursor=pointer]':
+              - generic [ref=e340]:
+                - generic [ref=e341]: Medium
+                - generic [ref=e342]: Free
+                - generic [ref=e343]: "#15"
+              - heading "3Sum" [level=2] [ref=e344]
+              - paragraph
+              - generic [ref=e345]:
+                - generic [ref=e346]:
+                  - generic [ref=e347]: Array
+                  - generic [ref=e348]: Two Pointers
+                - generic [ref=e349]: →
+  - button "Ask AI" [ref=e350] [cursor=pointer]

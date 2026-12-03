@@ -1492,3 +1492,4 @@ button.access-toolbar-btn.pro {
   .problem-page:has(.algorithm-workspace) .problem-title-mobile { display: none; }
   .algorithm-workspace:not(.algorithm-workspace--tutorial) > .algorithm-workspace__mobile-playback { bottom: 44px; }
 }
+button.access-toolbar-btn.pro[data-dev-pro=true] { color:#fff; background:#45358a; border:1px solid #8e80d4; }
