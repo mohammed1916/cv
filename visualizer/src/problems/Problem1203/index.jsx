@@ -1,5 +1,7 @@
 import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyguide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   phases: [
@@ -101,7 +103,7 @@ function ArrowsSummary({ run, step }) {
 }
 
 export default function SortItemsByGroups() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <div style={{ display: 'grid', gap: 12 }}>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <div style={{ display: 'grid', gap: 12 }}>
     <LineView run={run} step={step} />
     <StageLists step={step} />
     <ArrowsSummary run={run} step={step} />

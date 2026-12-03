@@ -1,0 +1,117 @@
+{
+  "number": 1203,
+  "title": "Sort Items by Groups Respecting Dependencies",
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-order",
+            "title": "Expected order"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "group-rule",
+            "title": "Groups stay together"
+          },
+          {
+            "id": "arrow-rule",
+            "title": "Arrows point forward"
+          },
+          {
+            "id": "cycle-rule",
+            "title": "Cycles have no answer"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "two-layers",
+            "title": "Two layers"
+          },
+          {
+            "id": "stable-merge",
+            "title": "Stable merge"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "single-sort",
+            "title": "One sort over all items"
+          },
+          {
+            "id": "two-sorts",
+            "title": "Two sorts and a merge"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "group-ids",
+            "title": "Give loose items groups"
+          },
+          {
+            "id": "item-sort",
+            "title": "Sort items"
+          },
+          {
+            "id": "group-sort",
+            "title": "Sort groups"
+          },
+          {
+            "id": "merge",
+            "title": "Merge by group rank"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
+}

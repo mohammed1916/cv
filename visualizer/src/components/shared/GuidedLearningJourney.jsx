@@ -26,17 +26,19 @@ function StageIcon({ id }) {
 // Stacked accordion: each later item sits above the earlier ones (higher z-index) and casts a shadow upward onto them.
 function StackAccordion({ items }) {
   return <div className="guided-stack">{items.map((item, i) => <details key={item.id} className="guided-stack__item" style={{ '--stack': i + 1 }} open={item.open}>
-    <summary>{item.title}</summary><div className="guided-stack__body">{item.content}</div>
+    <summary>{item.title}</summary><div className={`guided-stack__body${item.scroll ? ' guided-stack__body--scroll' : ''}`}>{item.content}</div>
   </details>)}</div>;
 }
 
 // A story owns its scenes; the application owns navigation, progress and playback.
-export default function GuidedLearningJourney({ number, guide, renderScene, walkthrough, controls, onLeaveStage, onExit, getSteps, run, inputPanel, narrationOn, onNarrationChange }) {
+export default function GuidedLearningJourney({ number, guide, renderScene, walkthrough, playback, timeline, onNarrationToggle, onLeaveStage, onExit, getSteps, run, inputPanel, narrationOn, onNarrationChange }) {
+  const toggleNarration = on => (onNarrationToggle ? onNarrationToggle(on) : onNarrationChange(on));
   const key = `guided-learning:v1:${number}`;
   const [progress, setProgress] = useState(() => {
     try { return guide.navigation?.rememberProgress ? JSON.parse(localStorage.getItem(key)) || {} : {}; } catch { return {}; }
   });
   const [playing, setPlaying] = useState(false);
+  const [playbackOpen, setPlaybackOpen] = useState(true);
   const stages = guide.stages;
   const stageIndex = Math.max(0, stages.findIndex(stage => stage.id === progress.stage));
   const stage = stages[stageIndex];
@@ -86,12 +88,20 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
         <span className="guided-learning__label">{item.label || item.title}</span>
       </button>;
     })}</nav>
-    <StackAccordion items={[{ id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, content: inputPanel }]} />
     <h2>{stage.title}</h2>
+    <StackAccordion items={[
+      { id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, content: inputPanel },
+      { id: 'timeline', title: 'Timeline', open: true, content: <div className="guided-timeline-scroll">{execution ? timeline : <ChapterTimeline showChapters={false} steps={steps} index={index} onSeek={seek} />}</div> },
+      ...(execution ? [{ id: 'execution', title: 'Complete execution', open: true, content: walkthrough }] : []),
+    ]} />
     {!execution && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
-    <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? walkthrough : renderScene({ stage, scene: current.scene, index, beat: current, run })}</div>
+    <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : renderScene({ stage, scene: current.scene, index, beat: current, run })}</div>
     {!execution && <div className="guided-learning__caption" role="status"><strong>{current?.title}</strong><p>{spoken}</p></div>}
-    <div className="guided-learning__controls">{execution ? controls : <><button onClick={() => seek(0)}>↻ Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}>‹ Back</button><button aria-pressed={playing} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? 'Ⅱ Pause' : index === count - 1 ? '↻ Replay' : '▶ Play'}</button><button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next ›</button></div><span>Learning step {index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => onNarrationChange(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button><ChapterTimeline showChapters={false} steps={steps} index={index} onSeek={seek} /></>}</div>
+    {execution && !playbackOpen ? <footer className="local-dock-restore"><button type="button" className="local-dock-shelf" aria-expanded={false} onClick={() => setPlaybackOpen(true)}>▴ Playback</button></footer>
+    : execution ? <div className="guided-float" data-open={playbackOpen} aria-label="Walkthrough playback">
+      <div className="guided-float__head"><strong>Playback</strong><button type="button" onClick={() => setPlaybackOpen(false)} aria-expanded={true}>Collapse to dock</button></div>
+      {playbackOpen && <div className="guided-float__body">{playback}<button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></div>}
+    </div> :<div className="guided-learning__controls">{<><button onClick={() => seek(0)}>↻ Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}>‹ Back</button><button aria-pressed={playing} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? 'Ⅱ Pause' : index === count - 1 ? '↻ Replay' : '▶ Play'}</button><button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next ›</button></div><span>Learning step {index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></>}</div>}
     <footer><button disabled={stageIndex === 0} onClick={() => jump(stageIndex - 1)}>← Previous stage</button><button disabled={stageIndex === stages.length - 1} onClick={() => jump(stageIndex + 1)}>Next stage →</button></footer>
   </section>;
 }

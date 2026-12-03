@@ -51,7 +51,8 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
   const [runVersion,setRunVersion] = useState(0)
   const [panelDivs, setPanelDivs] = useState(null)
   const [tutorialDivs, setTutorialDivs] = useState(null)
-  const [tutorialMode, setTutorialMode] = useState('off')
+  // Problems with a story guide open in Guided Walkthrough; everything else keeps the Interactive Lab default.
+  const [tutorialMode, setTutorialMode] = useState(storyguide?.guidedTutorial && (tutorial || visuals) ? 'steps' : 'off')
   // Floating or docked is remembered per learning mode: Lab floats by default, Guided docks by default,
   // and each mode's own toggle changes only that mode.
   const [floatingByMode, setFloatingByMode] = useState({ off: true, steps: false })
@@ -183,8 +184,17 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
   const tutorialViews = adaptive ? {} : { input: inputPanel, visual: run && beat
     ? withGoal(renderVisual({run,step}))
     : <p role="status">Open Input & examples below to enter valid input.</p> }
-  const controls = <div className="algorithm-workspace__playback">
-    {run && <>
+  // Narration switch shared by the workspace checkbox and the guided view's pill. Keeps playback running across the switch.
+  function toggleNarration(on) {
+    if (on) unlockAudio()
+    const wasPlaying = narrating || playback.isPlaying
+    setNarrationOn(on)
+    setNarrating(on && wasPlaying)
+    playback.setIsPlaying(!on && wasPlaying)
+  }
+  // part: 'all' for the normal controls, 'playback' for the buttons alone, 'timeline' for the scrubber alone.
+  const renderControls = part => <div className={part === 'timeline' ? 'guided-timeline' : 'algorithm-workspace__playback'}>
+    {part !== 'timeline' && run && <>
       <PlaybackControls onReset={() => seek(0)} onPrev={() => seek(Math.max(0, playback.stepIndex - 1))}
         onNext={() => seek(Math.min(total - 1, position + 1))}
         onPlayToggle={togglePlay} isPlaying={narrated ? narrating : playback.isPlaying} isDone={narrated ? position >= total - 1 : playback.isDone}
@@ -192,13 +202,13 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
         speed={playback.speed} speedMin={directed ? 1000 : 80} speedMax={directed ? 5000 : 1400} speedStep={directed ? 100 : 60} onSpeedChange={event => playback.setSpeed(Number(event.target.value))}
         activeStep={position} totalSteps={total} />
     </>}
-    {storyguide && directed ? <ChapterTimeline steps={sequence.map(item => ({
+    {part !== 'playback' && (storyguide && directed ? <ChapterTimeline steps={sequence.map(item => ({
       chapter: definition.phases.find(phase => phase.id === run?.frames[item.frameIndex]?.phase)?.label || 'Execution',
       title: `${item.scene?.title || item.lesson?.title || 'Execution'} · ${item.kind === 'reason' ? 'Why' : item.kind === 'code' ? 'Code' : 'Effect'}`,
       narration: narrationLine(item, null),
     }))} index={position} onSeek={seek} /> : <label>Timeline <input aria-label="Algorithm timeline" type="range" min={0} max={Math.max(0, total - 1)}
-      value={position} disabled={!run} onChange={event => seek(Number(event.target.value))} /></label>}
-    {(narration || storyguide) && directed && <label className="algorithm-workspace__narration" style={{marginInlineStart: 16, paddingInlineStart: 12, borderInlineStart: '1px solid var(--border)'}}>
+      value={position} disabled={!run} onChange={event => seek(Number(event.target.value))} /></label>)}
+    {part === 'all' && (narration || storyguide) && directed && <label className="algorithm-workspace__narration" style={{marginInlineStart: 16, paddingInlineStart: 12, borderInlineStart: '1px solid var(--border)'}}>
       <input type="checkbox" checked={narrationOn} disabled={!storyguide && presetIndex < 0}
         onChange={event => {
           const on = event.target.checked
@@ -211,8 +221,11 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
         }} />
       Narration{!storyguide && presetIndex < 0 ? ' (fixed examples only)' : ''}
     </label>}
-    <span>{run ? `${position + 1} / ${total} ${directed ? 'scenes' : 'frames'}` : 'No valid input'}</span>
+    {part !== 'timeline' && <span>{run ? `${position + 1} / ${total} ${directed ? 'scenes' : 'frames'}` : 'No valid input'}</span>}
   </div>
+  const controls = renderControls('all')
+  const playbackControls = renderControls('playback')
+  const timelineControls = renderControls('timeline')
   const whyPanel = run && <section className="algorithm-workspace__why" aria-label="Why it works and current state">
     {!directed && <nav className="algorithm-workspace__phases" aria-label="Algorithm states">
       {definition.phases.map(phase => <button type="button" key={phase.id}
@@ -236,7 +249,7 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
   if (directed && storyguide?.guidedTutorial && renderLearningScene && run) return <GuidedLearningJourney
     key={`${definition.number}:${runVersion}`} getSteps={getLearningSteps} run={run} inputPanel={inputPanel} narrationOn={narrationOn} onNarrationChange={setNarrationOn} number={definition.number} guide={storyguide.guidedTutorial} renderScene={renderLearningScene}
     onLeaveStage={() => { setNarrating(false); playback.setIsPlaying(false) }} onExit={() => changeMode('off')}
-    controls={controls} walkthrough={<><details><summary>Walkthrough input</summary>{inputPanel}</details>
+    controls={controls} playback={playbackControls} timeline={timelineControls} onNarrationToggle={toggleNarration} walkthrough={<>
       {run ? <div className="guided-learning__walkthrough"><div><TutorialContext.Provider value={beat?.scene ?? null}>{renderVisual({ run, step })}</TutorialContext.Provider><p role="status">{beat?.kind === 'reason' ? (beat.scene?.reason ?? beat.lesson?.reason) : step.message}</p><details><summary>Full matrices and buffers</summary>{renderVisual({ run, step })}</details></div>{views.code}</div> : <p role="status">Enter valid input to begin.</p>}</>} />
   return <div className={`algorithm-workspace ${directed ? 'algorithm-workspace--tutorial' : ''}`}>
     <div className="algorithm-workspace__tabs">

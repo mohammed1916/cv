@@ -1,110 +1,886 @@
-.guided-learning { color: var(--text); padding: clamp(6px, 1.5vw, 16px); width: 100%; min-width: 0; box-sizing: border-box; }
-.guided-learning header,.guided-learning footer { display:flex; justify-content:space-between; gap:12px; align-items:center; }
-.guided-learning header > span { color:var(--text-dim); }
-.guided-learning header > span strong { color:var(--text); }
-.guided-learning button { color:var(--text); background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; cursor:pointer; }
-.guided-learning button:disabled { opacity:.45; cursor:default; }
-.guided-learning button:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
-.guided-learning [aria-current="step"] { border-color:var(--primary); background:color-mix(in srgb,var(--primary) 18%,var(--surface2)); }
-.guided-learning__scenes { display:flex; flex-wrap:wrap; gap:8px; }
-.guided-learning__scene { padding:8px 0; }
-.guided-learning__controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px; border-block:1px solid var(--border); padding:14px 0; margin-bottom:16px; }
-.guided-learning__controls .compact-playback { flex:1; min-width:200px; }
-.guided-learning__pieces { display:flex; flex-wrap:wrap; gap:14px; margin:20px 0; align-items:center; }
-.guided-learning__piece { border:1px solid var(--primary); padding:14px; border-radius:12px; display:grid; gap:8px; }
-.guided-learning__letters { display:flex; flex-wrap:wrap; gap:5px; }
-.guided-learning__letters b { background:var(--surface2); border:1px solid var(--border); padding:10px; font-family:monospace; font-size:22px; }
-.guided-learning pre { overflow:auto; padding:16px; background:var(--surface2); max-width:100%; }
-.guided-learning__walkthrough { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:20px; }
-.guided-learning__walkthrough > * { min-width:0; }
-@media(max-width:768px) { .guided-learning__walkthrough { grid-template-columns:1fr; } }
-.chapter-timeline { width:100%; min-width:0; }
-.chapter-timeline__track { position:relative; padding:12px 0; }
-.chapter-timeline__track input { width:100%; margin:0; }
-.chapter-timeline__preview { position:absolute; bottom:100%; transform:translateX(-50%); width:280px; max-width:75vw; padding:12px; border:1px solid var(--border); background:var(--surface2); color:var(--text); border-radius:10px; box-shadow:0 8px 30px #0005; display:grid; gap:6px; z-index:20; pointer-events:none; }
-.chapter-timeline__preview { left:clamp(140px, var(--preview-position, 50%), calc(100% - 140px)) !important; }
-.chapter-timeline__marks { position:absolute; inset:12px 0; pointer-events:none; }
-.chapter-timeline__marks i { position:absolute; height:12px; border-left:2px solid var(--text-dim); top:4px; }
-.chapter-timeline__chapters { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; }
-.chapter-timeline__chapters button { white-space:nowrap; font-size:12px; padding:5px 9px; }
-.guided-learning__caption { border-left:3px solid var(--primary); padding:12px 16px; line-height:1.6; background:var(--surface2); }
+.guided-learning {
+  color: var(--text);
+  padding: clamp(6px, 1.5vw, 16px);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
 
-.guided-learning { max-width:1440px; margin-inline:auto; padding-bottom:calc(100px + env(safe-area-inset-bottom)); height:100%; min-height:0; overflow-y:auto; overscroll-behavior:contain; box-sizing:border-box; }
-.guided-learning__chain { top:0; }
+.guided-learning header,
+.guided-learning footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.guided-learning header>span {
+  color: var(--text-dim);
+}
+
+.guided-learning header>span strong {
+  color: var(--text);
+}
+
+.guided-learning button {
+  color: var(--text);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.guided-learning button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.guided-learning button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.guided-learning [aria-current="step"] {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 18%, var(--surface2));
+}
+
+.guided-learning__scenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guided-learning__scene {
+  padding: 8px 0;
+}
+
+.guided-learning__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  border-block: 1px solid var(--border);
+  padding: 14px 0;
+  margin-bottom: 16px;
+}
+
+.guided-learning__controls .compact-playback {
+  flex: 1;
+  min-width: 200px;
+}
+
+.guided-learning__pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 20px 0;
+  align-items: center;
+}
+
+.guided-learning__piece {
+  border: 1px solid var(--primary);
+  padding: 14px;
+  border-radius: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.guided-learning__letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.guided-learning__letters b {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 10px;
+  font-family: monospace;
+  font-size: 22px;
+}
+
+.guided-learning pre {
+  overflow: auto;
+  padding: 16px;
+  background: var(--surface2);
+  max-width: 100%;
+}
+
+.guided-learning__walkthrough {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.guided-learning__walkthrough>* {
+  min-width: 0;
+}
+
+@media(max-width:768px) {
+  .guided-learning__walkthrough {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chapter-timeline {
+  width: 100%;
+  min-width: 0;
+}
+
+.chapter-timeline__track {
+  position: relative;
+  padding: 12px 0;
+}
+
+.chapter-timeline__track input {
+  width: 100%;
+  margin: 0;
+}
+
+.chapter-timeline__preview {
+  position: absolute;
+  bottom: 100%;
+  transform: translateX(-50%);
+  width: 280px;
+  max-width: 75vw;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  border-radius: 10px;
+  box-shadow: 0 8px 30px #0005;
+  display: grid;
+  gap: 6px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.chapter-timeline__preview {
+  left: clamp(140px, var(--preview-position, 50%), calc(100% - 140px)) !important;
+}
+
+.chapter-timeline__marks {
+  position: absolute;
+  inset: 12px 0;
+  pointer-events: none;
+}
+
+.chapter-timeline__marks i {
+  position: absolute;
+  height: 12px;
+  border-left: 2px solid var(--text-dim);
+  top: 4px;
+}
+
+.chapter-timeline__chapters {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.chapter-timeline__chapters button {
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 5px 9px;
+}
+
+.guided-learning__caption {
+  border-left: 3px solid var(--primary);
+  padding: 12px 16px;
+  line-height: 1.6;
+  background: var(--surface2);
+}
+
+.guided-learning {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+}
+
+.guided-learning__chain {
+  top: 0;
+}
+
 /* Stage stepper: dots joined by connectors. Done stages carry a check; the connector after a done stage is lit. */
-.guided-learning__chain { display:flex; align-items:flex-start; overflow-x:auto; padding:6px 0 4px; position:sticky; top:0; z-index:2; background:var(--surface); }
-.guided-learning .guided-learning__step { flex:1 1 0; min-width:76px; position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; padding:0 2px; background:none; border:0; border-radius:0; }
-.guided-learning .guided-learning__step::after { content:''; position:absolute; top:17px; left:50%; width:100%; height:2px; background:var(--border); z-index:0; }
-.guided-learning .guided-learning__step[data-state=done]::after { background:var(--primary); }
-.guided-learning .guided-learning__step:last-child::after { display:none; }
-.guided-learning__dot { position:relative; z-index:1; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-family:monospace; font-size:13px; font-weight:700; color:var(--text-dim); background:var(--surface2); border:1.5px solid var(--border); }
-.guided-learning__step[data-state=done] .guided-learning__dot { color:var(--primary); border-color:var(--primary); }
-.guided-learning__step[data-state=current] .guided-learning__dot { color:#fff; background:var(--primary); border-color:var(--primary); box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 25%,transparent); }
-.guided-learning__label { font-size:.8rem; color:var(--text-dim); white-space:nowrap; padding:3px 8px; border:1px solid var(--border); border-radius:4px; background:var(--surface2); }
-.guided-learning__step[data-state=current] .guided-learning__label { color:var(--primary); font-weight:700; border-color:var(--primary); }
-.guided-learning__step[data-state=done] .guided-learning__label { color:var(--text); }
-.guided-learning__step:disabled { opacity:1; }
-.guided-learning__step:disabled .guided-learning__dot { opacity:.45; }
+.guided-learning__chain {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding: 6px 0 4px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+}
+
+.guided-learning .guided-learning__step {
+  flex: 1 1 0;
+  min-width: 76px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 2px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.guided-learning .guided-learning__step::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.guided-learning .guided-learning__step[data-state=done]::after {
+  background: var(--primary);
+}
+
+.guided-learning .guided-learning__step:last-child::after {
+  display: none;
+}
+
+.guided-learning__dot {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dim);
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+}
+
+.guided-learning__step[data-state=done] .guided-learning__dot {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.guided-learning__step[data-state=current] .guided-learning__dot {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.guided-learning__label {
+  font-size: .8rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface2);
+}
+
+.guided-learning__step[data-state=current] .guided-learning__label {
+  color: var(--primary);
+  font-weight: 700;
+  border-color: var(--primary);
+}
+
+.guided-learning__step[data-state=done] .guided-learning__label {
+  color: var(--text);
+}
+
+.guided-learning__step:disabled {
+  opacity: 1;
+}
+
+.guided-learning__step:disabled .guided-learning__dot {
+  opacity: .45;
+}
+
 @media(min-width:769px) {
-  .guided-learning .guided-learning__step::after { top:12px; }
-  .guided-learning__dot { width:26px; height:26px; font-size:11px; }
-  .guided-learning__dot svg { width:18px; height:18px; }
-  .guided-learning__label { font-size:.75rem; }
+  .guided-learning .guided-learning__step::after {
+    top: 12px;
+  }
+
+  .guided-learning__dot {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+  }
+
+  .guided-learning__dot svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .guided-learning__label {
+    font-size: .75rem;
+  }
 }
 
 /* Stacked accordion: later items overlap earlier ones and their shadow falls upward onto them. */
-.guided-stack { display:grid; margin:20px 0 8px; }
-.guided-stack__item { position:relative; z-index:var(--stack); background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:0 -6px 14px -6px rgb(0 0 0 / .5); }
-.guided-stack__item + .guided-stack__item { margin-top:-10px; }
-.guided-stack__item summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 12px; font-size:.85rem; font-weight:600; color:var(--text-dim); }
-.guided-stack__item summary::-webkit-details-marker { display:none; }
-.guided-stack__item summary::after { content:''; flex:0 0 auto; width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); transition:transform .15s; margin-inline-end:4px; }
-.guided-stack__item[open] summary::after { transform:rotate(-135deg); }
-.guided-stack__item summary:hover { color:var(--text); }
-.guided-stack__item[open] summary { color:var(--text); border-bottom:1px solid var(--border); }
-.guided-stack__body { padding:6px 8px; }
+.guided-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 20px 0 8px;
+  min-width: 0;
+}
+
+.guided-stack__item {
+  position: relative;
+  z-index: var(--stack);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 -6px 14px -6px rgb(0 0 0 / .5);
+}
+
+.guided-stack__item+.guided-stack__item {
+  margin-top: -10px;
+}
+
+.guided-stack__item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.guided-stack__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.guided-stack__item summary::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .15s;
+  margin-inline-end: 4px;
+}
+
+.guided-stack__item[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.guided-stack__item summary:hover {
+  color: var(--text);
+}
+
+.guided-stack__item[open] summary {
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+.guided-stack__body {
+  padding: 6px 8px;
+}
 
 /* Input panel inside the guided view: label and textarea use the least space. */
-.guided-learning .algorithm-workspace__input { padding:0; border:0; background:none; gap:6px; align-items:flex-end; }
-.guided-learning .algorithm-workspace__input label { flex:1 1 220px; gap:2px; font-size:.85rem; }
-.guided-learning .algorithm-workspace__input textarea { height:3.4em; min-height:0; padding:4px 8px; }
-.guided-learning .algorithm-workspace__input button { padding:6px 10px; }
-.guided-learning .algorithm-workspace__examples { gap:4px; }
-
-.guided-learning__scene[data-execution=false] { margin-block:8px; padding:clamp(10px,2vw,24px); border:1px solid var(--border); border-radius:16px; background:radial-gradient(ellipse at center,color-mix(in srgb,var(--primary) 9%,var(--surface)),var(--surface)); display:grid; align-content:center; justify-items:center; text-align:center; min-width:0; }
-.guided-learning__scene[data-execution=false] > * { max-width:100%; min-width:0; }
-.guided-learning__scene pre { text-align:left; box-sizing:border-box; }
-.guided-learning__pieces,.guided-learning__letters { justify-content:center; }
-.guided-learning__controls { margin-top:8px; padding:8px 0; margin-bottom:8px; }
-.guided-transport { display:inline-flex; gap:5px; align-items:center; }
-.guided-transport button { min-height:42px; font-weight:650; }
-.guided-transport button[aria-pressed] { background:#493b90; color:white; min-width:88px; }
-.guided-learning footer { justify-content:center; flex-wrap:wrap; margin-inline-end:min(15vw,120px); }
-.chapter-timeline__marks { inset: auto 8px 1px; height:6px; }
-.chapter-timeline__marks i { top:0; width:5px; height:5px; border:0; border-radius:50%; background:var(--text-dim); transform:translateX(-50%); }
-.chapter-timeline__marks i[data-reached=true] { background:var(--primary); }
-@media(max-width:600px) { .guided-learning footer {justify-content:flex-start;margin-inline-end:0;padding-right:68px;} }
-@media(prefers-reduced-motion:no-preference) {
-  .guided-learning__scene { animation:guided-reveal .22s ease-out both; }
-  .guided-learning button { transition:background-color .15s,transform .15s; }
-  .guided-learning button:active:not(:disabled) { transform:translateY(1px); }
-  @keyframes guided-reveal { from { opacity:.4; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+.guided-learning .algorithm-workspace__input {
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: 6px;
+  align-items: flex-end;
 }
-.transform { display:grid; gap:12px; text-align:left; width:100%; }
-.transform__row { display:grid; gap:6px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface2); }
-.transform__row > small { color:var(--text-dim); }
-.transform__pair { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.transform__pair > span { width:52px; font-size:.75rem; color:var(--text-dim); }
-.transform__line { display:flex; gap:4px; flex-wrap:wrap; }
-.transform__line b { font-family:monospace; font-size:18px; min-width:28px; text-align:center; padding:4px 6px; border:1px solid var(--border); border-radius:6px; background:var(--surface); }
-.transform__line b.is-changed { border-color:#f59e0b; background:color-mix(in srgb,#f59e0b 25%,var(--surface)); color:var(--text); font-weight:700; }
-.transform > output { font-weight:700; }
-.guided-narration { display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:8px 16px; font-weight:650; border:1.5px solid var(--border); background:var(--surface2); color:var(--text-dim); }
-.guided-narration[aria-pressed=true] { border-color:var(--primary); background:color-mix(in srgb,var(--primary) 22%,var(--surface2)); color:var(--text); }
+
+.guided-learning .algorithm-workspace__input label {
+  flex: 1 1 220px;
+  gap: 2px;
+  font-size: .85rem;
+}
+
+.guided-learning .algorithm-workspace__input textarea {
+  height: 3.4em;
+  min-height: 0;
+  padding: 4px 8px;
+}
+
+.guided-learning .algorithm-workspace__input button {
+  padding: 6px 10px;
+}
+
+.guided-learning .algorithm-workspace__examples {
+  gap: 4px;
+}
+
+.guided-learning__scene[data-execution=false] {
+  margin-block: 8px;
+  padding: clamp(10px, 2vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--primary) 9%, var(--surface)), var(--surface));
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.guided-learning__scene[data-execution=false]>* {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.guided-learning__scene pre {
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.guided-learning__pieces,
+.guided-learning__letters {
+  justify-content: center;
+}
+
+.guided-learning__controls {
+  margin-top: 8px;
+  padding: 8px 0;
+  margin-bottom: 8px;
+}
+
+.guided-transport {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.guided-transport button {
+  min-height: 42px;
+  font-weight: 650;
+}
+
+.guided-transport button[aria-pressed] {
+  background: #493b90;
+  color: white;
+  min-width: 88px;
+}
+
+.guided-learning footer {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-inline-end: min(15vw, 120px);
+}
+
+.chapter-timeline__marks {
+  inset: auto 8px 1px;
+  height: 6px;
+}
+
+.chapter-timeline__marks i {
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text-dim);
+  transform: translateX(-50%);
+}
+
+.chapter-timeline__marks i[data-reached=true] {
+  background: var(--primary);
+}
+
+@media(max-width:600px) {
+  .guided-learning footer {
+    justify-content: flex-start;
+    margin-inline-end: 0;
+    padding-right: 68px;
+  }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .guided-learning__scene {
+    animation: guided-reveal .22s ease-out both;
+  }
+
+  .guided-learning button {
+    transition: background-color .15s, transform .15s;
+  }
+
+  .guided-learning button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  @keyframes guided-reveal {
+    from {
+      opacity: .4;
+      transform: translateY(5px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+.transform {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+}
+
+.transform__row {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface2);
+}
+
+.transform__row>small {
+  color: var(--text-dim);
+}
+
+.transform__pair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.transform__pair>span {
+  width: 52px;
+  font-size: .75rem;
+  color: var(--text-dim);
+}
+
+.transform__line {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.transform__line b {
+  font-family: monospace;
+  font-size: 18px;
+  min-width: 28px;
+  text-align: center;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.transform__line b.is-changed {
+  border-color: #f59e0b;
+  background: color-mix(in srgb, #f59e0b 25%, var(--surface));
+  color: var(--text);
+  font-weight: 700;
+}
+
+.transform>output {
+  font-weight: 700;
+}
+
+.guided-narration {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 650;
+  border: 1.5px solid var(--border);
+  background: var(--surface2);
+  color: var(--text-dim);
+}
+
+.guided-narration[aria-pressed=true] {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 22%, var(--surface2));
+  color: var(--text);
+}
 
 /* Bold, easy-to-grab scrollbar for the guided view. */
-.guided-learning { scrollbar-width:auto; scrollbar-color:color-mix(in srgb,var(--primary) 85%,#fff) var(--surface2); }
-.guided-learning::-webkit-scrollbar { width:14px; }
-.guided-learning::-webkit-scrollbar-track { background:var(--surface2); border-left:1px solid var(--border); }
-.guided-learning::-webkit-scrollbar-thumb { background:color-mix(in srgb,var(--primary) 85%,#fff); border:3px solid var(--surface2); border-radius:999px; }
-.guided-learning::-webkit-scrollbar-thumb:hover { background:var(--primary); }
+.guided-learning {
+  scrollbar-width: auto;
+  scrollbar-color: color-mix(in srgb, var(--primary) 85%, #fff) var(--surface2);
+}
+
+.guided-learning::-webkit-scrollbar {
+  width: 14px;
+}
+
+.guided-learning::-webkit-scrollbar-track {
+  background: var(--surface2);
+  border-left: 1px solid var(--border);
+}
+
+.guided-learning::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 85%, #fff);
+  border: 3px solid var(--surface2);
+  border-radius: 999px;
+}
+
+.guided-learning::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+.guided-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .85rem;
+}
+
+.guided-table th,
+.guided-table td {
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  text-align: left;
+}
+
+/* Timeline in the transport row: chapter segments, a gliding fill and thumb, the current chapter named above. */
+.guided-learning__controls .chapter-timeline {
+  flex: 1 1 260px;
+  min-width: 200px;
+}
+
+.guided-learning__controls>.chapter-timeline {
+  flex: 1 0 100%;
+}
+
+.chapter-timeline__now {
+  font-size: .8rem;
+  color: var(--text-dim);
+  margin-bottom: 2px;
+}
+
+.chapter-timeline__now strong {
+  color: var(--text);
+}
+
+.chapter-timeline__track {
+  position: relative;
+  padding: 8px 0;
+}
+
+.chapter-timeline__track input[type=range] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chapter-timeline__track:focus-within .chapter-timeline__bar {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.chapter-timeline__bar {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+}
+
+.chapter-timeline__segment {
+  flex: 1 1 0;
+  min-width: 0;
+  background: color-mix(in srgb, var(--border) 70%, transparent);
+  transition: background-color .3s;
+}
+
+.chapter-timeline__segment[data-tone="1"] {
+  background: color-mix(in srgb, var(--border) 45%, transparent);
+}
+
+.chapter-timeline__segment[data-current=true] {
+  background: color-mix(in srgb, var(--primary) 40%, var(--surface2));
+}
+
+.chapter-timeline__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 70%, #fff), var(--primary));
+  transition: width .35s ease;
+}
+
+.chapter-timeline__thumb {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--primary);
+  transform: translate(-50%, -50%);
+  transition: left .35s ease;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
+  pointer-events: none;
+}
+
+/* Walkthrough playback panel: floats at the bottom of the guided view, collapses to its header, scrolls sideways. */
+.guided-float {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 -8px 24px -10px rgb(0 0 0 / .55);
+}
+
+.guided-float__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid transparent;
+}
+
+.guided-float[data-open=true] .guided-float__head {
+  border-bottom-color: var(--border);
+}
+
+.guided-float__head strong {
+  font-size: .85rem;
+}
+
+.guided-float__head button {
+  padding: 4px 10px;
+  font-size: .8rem;
+}
+
+/* Wraps instead of scrolling sideways: a scroll box would clip the timeline's step preview, which sits above the bar. */
+.guided-float__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+}
+
+.guided-float__body>* {
+  flex: 0 0 auto;
+}
+
+.guided-float__body .chapter-timeline {
+  flex: 1 0 320px;
+  min-width: 320px;
+}
+
+.guided-float__body .guided-transport {
+  flex: 0 0 auto;
+}
+
+.guided-learning .local-dock-restore {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: flex-start;
+  padding: 6px 0;
+  margin-top: 8px;
+  background: var(--surface);
+}
+
+.guided-learning .local-dock-shelf {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface2);
+  color: var(--text);
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guided-timeline {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Timeline in the accordion scrolls sideways. Its step preview opens below the track, inside the reserved space. */
+.guided-stack__item,
+.guided-stack__body {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Space for the step preview sits above the bar, so the horizontal scrollbar stays right under the tags. */
+.guided-timeline-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 12px 20px;
+  margin-bottom: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--primary) 80%, #fff) var(--surface2);
+}
+
+.guided-timeline-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.guided-timeline-scroll::-webkit-scrollbar-track {
+  background: var(--surface2);
+  border-radius: 999px;
+}
+
+.guided-timeline-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 80%, #fff);
+  border-radius: 999px;
+}
+
+.guided-timeline-scroll .chapter-timeline__preview {
+  display: none;
+}
+
+/* One width for bar and tags: the timeline takes the width of its widest row, never less than 1200px. */
+.guided-timeline-scroll .chapter-timeline {
+  width: max-content;
+  min-width: 1200px;
+}
+
+.guided-timeline-scroll .chapter-timeline__track {
+  width: 100%;
+}
+
+.guided-timeline-scroll .chapter-timeline__chapters {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Chapter tags scroll with the bar: no separate scroll strip, so both move together. */
+.guided-timeline-scroll .chapter-timeline__chapters {
+  overflow: visible;
+  flex-wrap: nowrap;
+  padding-bottom: 0;
+}
