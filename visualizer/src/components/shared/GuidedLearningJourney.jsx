@@ -3,6 +3,27 @@ import ChapterTimeline from './ChapterTimeline';
 import { speakScene } from './narrationSpeech';
 import './GuidedLearningJourney.css';
 
+// Line icons drawn in-house (24×24 grid, currentColor stroke), one per stage id.
+const STAGE_ICON_PATHS = {
+  problem: <><path d="M2 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z" /><path d="M22 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z" /></>,
+  requirements: <><path d="M10 6h11M10 12h11M10 18h11" /><path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17" /></>,
+  intuition: <><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.4 1 2.3V16h6v-.2c0-.9.3-1.7 1-2.3A6 6 0 0 0 12 3z" /></>,
+  alternatives: <><circle cx="6" cy="5" r="2" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="8" r="2" /><path d="M6 7v10M18 10c0 5-12 3-12 7" /></>,
+  selection: <><circle cx="12" cy="12" r="9" /><path d="M8 12l3 3 5-6" /></>,
+  implementation: <><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></>,
+  walkthrough: <><circle cx="12" cy="12" r="9" /><path d="M10 8.5l5.5 3.5-5.5 3.5z" /></>,
+};
+function StageIcon({ id }) {
+  return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{STAGE_ICON_PATHS[id]}</svg>;
+}
+
+// Stacked accordion: each later item sits above the earlier ones (higher z-index) and casts a shadow upward onto them.
+function StackAccordion({ items }) {
+  return <div className="guided-stack">{items.map((item, i) => <details key={item.id} className="guided-stack__item" style={{ '--stack': i + 1 }} open={item.open}>
+    <summary>{item.title}</summary><div className="guided-stack__body">{item.content}</div>
+  </details>)}</div>;
+}
+
 // A story owns its scenes; the application owns navigation, progress and playback.
 export default function GuidedLearningJourney({ number, guide, renderScene, walkthrough, controls, onLeaveStage, onExit, getSteps, run, inputPanel, narrationOn, onNarrationChange }) {
   const key = `guided-learning:v1:${number}`;
@@ -51,9 +72,15 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     return () => { clearTimeout(timer); stop?.(); };
   }, [playing, execution, index, count, stage.id, spoken, narrationOn]);
   return <section className="guided-learning" aria-label="Guided learning">
-    <header><div><strong>Guided learning</strong><p>Stage {stageIndex + 1} of {stages.length}</p></div><button onClick={onExit}>Interactive mode</button></header>
-    <nav className="guided-learning__chain" aria-label="Learning stages">{stages.map((item, i) => <button key={item.id} aria-current={i === stageIndex ? 'step' : undefined} onClick={() => jump(i)} disabled={guide.navigation?.allowStageJump === false && i > stageIndex + 1}><small>{i + 1}</small>{item.label || item.title}</button>)}</nav>
-    <details><summary>Learning input · {run?.input?.s ?? "Current example"}</summary>{inputPanel}</details>
+    <header><span><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><button onClick={onExit}>Interactive mode</button></header>
+    <nav className="guided-learning__chain" aria-label="Learning stages">{stages.map((item, i) => {
+      const state = i < stageIndex ? 'done' : i === stageIndex ? 'current' : 'todo';
+      return <button key={item.id} className="guided-learning__step" data-state={state} aria-current={i === stageIndex ? 'step' : undefined} onClick={() => jump(i)} disabled={guide.navigation?.allowStageJump === false && i > stageIndex + 1}>
+        <span className="guided-learning__dot" aria-hidden="true">{STAGE_ICON_PATHS[item.id] ? <StageIcon id={item.id} /> : i + 1}</span>
+        <span className="guided-learning__label">{item.label || item.title}</span>
+      </button>;
+    })}</nav>
+    <StackAccordion items={[{ id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, content: inputPanel }]} />
     <h2>{stage.title}</h2>
     {!execution && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
     <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? walkthrough : renderScene({ stage, scene: current.scene, index, beat: current, run })}</div>

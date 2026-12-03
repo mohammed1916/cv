@@ -3,6 +3,7 @@ import { SupportingVisuals } from '../component_v2/SupportingVisuals.jsx'
 import { VisualizationProvider, VisualizationSettings, GoalFirst } from '../component_v2/Settings.jsx'
 import AdaptiveStage from './adaptive/AdaptiveStage';
 import GuidedLearningJourney from './GuidedLearningJourney';
+import JsonInputField from './JsonInputField';
 import ChapterTimeline from './ChapterTimeline';
 import { TutorialContext } from './TutorialScene';
 import { MODE_OPTIONS } from './tutorialModes';
@@ -172,7 +173,7 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
     code: <AlgorithmCodePanel key={definition.number} definition={definition} step={step} input={draft} />,
   })
   const inputPanel = <form className="algorithm-workspace__input" onSubmit={event => { event.preventDefault(); execute(draft) }}>
-    <label>{definition.inputLabel}<textarea aria-label={definition.inputLabel} value={draft} onChange={event => setDraft(event.target.value)} rows={4} /></label>
+    <JsonInputField id="algorithm-input" title="Input parameters" helper={definition.inputLabel} value={draft} onChange={setDraft} fallback={definition.examples[0].input} />
     <button type="submit">Run input</button>
     <div className="algorithm-workspace__examples">{definition.examples.map(example =>
       <button type="button" key={example.label} onClick={() => execute(example.input)}>{example.label}</button>)}</div>
