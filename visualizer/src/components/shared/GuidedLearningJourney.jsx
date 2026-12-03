@@ -13,6 +13,12 @@ const STAGE_ICON_PATHS = {
   implementation: <><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></>,
   walkthrough: <><circle cx="12" cy="12" r="9" /><path d="M10 8.5l5.5 3.5-5.5 3.5z" /></>,
 };
+function SpeakerIcon({ on }) {
+  return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M11 5L6 9H2v6h4l5 4z" />
+    {on ? <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /> : <path d="M22 9l-6 6M16 9l6 6" />}
+  </svg>;
+}
 function StageIcon({ id }) {
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{STAGE_ICON_PATHS[id]}</svg>;
 }
@@ -85,7 +91,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     {!execution && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
     <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? walkthrough : renderScene({ stage, scene: current.scene, index, beat: current, run })}</div>
     {!execution && <div className="guided-learning__caption" role="status"><strong>{current?.title}</strong><p>{spoken}</p></div>}
-    <div className="guided-learning__controls">{execution ? controls : <><button onClick={() => seek(0)}>↻ Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}>‹ Back</button><button aria-pressed={playing} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? 'Ⅱ Pause' : index === count - 1 ? '↻ Replay' : '▶ Play'}</button><button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next ›</button></div><span>Learning step {index + 1} / {count}</span><label><input type="checkbox" checked={narrationOn} onChange={event => onNarrationChange(event.target.checked)} /> Narration</label><ChapterTimeline showChapters={false} steps={steps} index={index} onSeek={seek} /></>}</div>
+    <div className="guided-learning__controls">{execution ? controls : <><button onClick={() => seek(0)}>↻ Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}>‹ Back</button><button aria-pressed={playing} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? 'Ⅱ Pause' : index === count - 1 ? '↻ Replay' : '▶ Play'}</button><button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next ›</button></div><span>Learning step {index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => onNarrationChange(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button><ChapterTimeline showChapters={false} steps={steps} index={index} onSeek={seek} /></>}</div>
     <footer><button disabled={stageIndex === 0} onClick={() => jump(stageIndex - 1)}>← Previous stage</button><button disabled={stageIndex === stages.length - 1} onClick={() => jump(stageIndex + 1)}>Next stage →</button></footer>
   </section>;
 }

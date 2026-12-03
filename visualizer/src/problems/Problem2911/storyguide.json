@@ -41,6 +41,10 @@
             "title": "Semi palindrome definition"
           },
           {
+            "id": "why-replace",
+            "title": "Why replace characters?"
+          },
+          {
             "id": "replacement-rules",
             "title": "Replacement rules"
           }
