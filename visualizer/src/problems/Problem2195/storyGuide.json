@@ -27,5 +27,87 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "append-rule", "title": "Append only absent positive integers" },
+          { "id": "edge-before-smallest", "title": "Edge case: values lie before the smallest value" },
+          { "id": "edge-prefix", "title": "Edge case: a consecutive prefix" },
+          { "id": "edge-repeated", "title": "Edge case: repeated values" },
+          { "id": "edge-single-value", "title": "Edge case: one existing value" },
+          { "id": "edge-split-gap", "title": "Edge case: a gap only partly used" },
+          { "id": "edge-tail-after-max", "title": "Edge case: the tail after the largest value" },
+          { "id": "edge-partial-gap", "title": "Edge case: k smaller than the first gap" },
+          { "id": "edge-first-value-one", "title": "Edge case: existing values start at one" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "cheap-first", "title": "Cheap integers come first" },
+          { "id": "gap-runs", "title": "Each gap is a run of integers" },
+          { "id": "sum-run", "title": "Sum a run in one formula" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "scan-upward", "title": "Scan upward one integer at a time" },
+          { "id": "count-missing", "title": "Count missing values with binary search" },
+          { "id": "gap-walk", "title": "Walk the sorted gaps" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Choose a strategy",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Walk the gaps from the left" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implementation",
+        "title": "Build the algorithm",
+        "scenes": [
+          { "id": "impl-start", "title": "Sort the distinct values", "phase": "start" },
+          { "id": "impl-gap", "title": "Fill each gap from the left", "phase": "gap" },
+          { "id": "impl-tail", "title": "Take the tail after the largest value", "phase": "tail" },
+          { "id": "impl-done", "title": "Return the total", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Trace a full run",
+        "source": "algorithm-trace",
+        "scenes": [
+          { "id": "walkthrough", "title": "Full trace of the current input", "source": "algorithm-trace" }
+        ]
+      }
+    ]
   }
 }

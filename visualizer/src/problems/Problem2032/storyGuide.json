@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "values-rule", "title": "A value needs two arrays" },
+          { "id": "edge-copies-one-array", "title": "Edge case: copies in one array" },
+          { "id": "edge-all-three", "title": "Edge case: every array has the value" },
+          { "id": "edge-two-sources", "title": "Edge case: only two sources share a value" },
+          { "id": "edge-disjoint", "title": "Edge case: no shared value" },
+          { "id": "edge-boundary-values", "title": "Edge case: smallest and largest values" },
+          { "id": "edge-single-elements", "title": "Edge case: one element per array" },
+          { "id": "edge-empty-rejected", "title": "Edge case: an empty array" },
+          { "id": "edge-max-length", "title": "Edge case: the longest arrays" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "membership-per-array", "title": "Membership is per array" },
+          { "id": "distinct-first", "title": "Each value is decided once" },
+          { "id": "two-of-three-count", "title": "Count the arrays that contain a value" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-scan", "title": "Scan the arrays for every value" },
+          { "id": "bitmask-per-value", "title": "Record membership as bits" },
+          { "id": "membership-set", "title": "Test membership with sets" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build-sets", "title": "Build one set per array" },
+          { "id": "count-arrays", "title": "Count the arrays for each value" },
+          { "id": "return-answer", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

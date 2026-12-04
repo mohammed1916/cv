@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import FollowView from './FollowView'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import storyguide from './storyGuide.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -9,7 +11,7 @@ const definition = {
   build: buildTrace,
   code,
   python,
-  inputLabel: 'JSON with nums and key, e.g. {"nums":[1,100,200,1,100],"key":1}',
+  inputLabel: 'JSON with nums and key, e.g. {"nums":[3,7,3,7,7],"key":3}',
   url: 'https://leetcode.com/problems/most-frequent-number-following-key-in-an-array/',
   complexity: 'O(n) time and O(n) space for the follower counts. The visualization caps the array at 14 values.',
   question: "Return the value that most often follows a given key in an array.",
@@ -17,19 +19,22 @@ const definition = {
     { name: "Count adjacent pairs", intuition: "For each adjacent pair where the first value is the key, count the second value and return the most frequent.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Repeated follower', input: '{"nums":[1,100,200,1,100],"key":1}' },
-    { label: 'Run of key', input: '{"nums":[2,2,2,2,3],"key":2}' },
-    { label: 'Two followers', input: '{"nums":[1,2,3,1,3],"key":1}' },
-    { label: 'Equal values at both ends', input: '{"nums":[5,5],"key":5}' },
-    { label: 'Long run: 14 values', input: '{"nums":[17,42,17,9,42,17,88,9,42,17,3,88,9,42],"key":42}' },
-    { label: 'Largest values', input: '{"nums":[200,0,200,0,200,0,200,0,200,0,200,0,200,0],"key":0}' },
+    { label: 'Authored: tally of followers', input: '{"nums":[3,7,3,7,7],"key":3}' },
+    { label: 'Authored: key repeats', input: '{"nums":[4,4,4,9],"key":4}' },
+    { label: 'Authored: zero follows key', input: '{"nums":[5,0,5,0,6],"key":5}' },
+    { label: 'Authored: leader changes', input: '{"nums":[1,3,1,4,1,4,1,3,1,3],"key":1}' },
+    { label: 'Authored: non-adjacent followers', input: '{"nums":[2,8,8,2,9,2,9,9],"key":2}' },
+    { label: 'Authored: two values', input: '{"nums":[200,0],"key":200}' },
   ],
 }
 
 export default function Problem2190Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <FollowView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

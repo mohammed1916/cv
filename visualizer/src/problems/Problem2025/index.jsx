@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2025',
@@ -19,7 +21,10 @@ const definition = {
 }
 
 export default function MaximumWaysToPartition() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition}
+    storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
     const { nums, k, total, leftSums, change, count } = step.snapshot
     return <>
       <table aria-label="Pivot sums" style={{ borderCollapse: 'collapse', fontFamily: 'monospace', color: 'var(--text)' }}>

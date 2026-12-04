@@ -18,7 +18,11 @@
   "edgeCases": [
     "Unknown statements allow everyone to be good",
     "Two people accusing each other allow at most one good person",
-    "One person with no statement can be good"
+    "One person with no statement can be good",
+    "A bad person's statements are ignored",
+    "Everyone says good about everyone",
+    "Everyone says bad about everyone",
+    "The largest allowed size, six people"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +31,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "claim-rule", "title": "A good person tells the truth" },
+          { "id": "edge-no-statements", "title": "Edge case: no statements" },
+          { "id": "edge-two-people", "title": "Edge case: two people accuse each other" },
+          { "id": "edge-isolated-person", "title": "Edge case: one person with no statement" },
+          { "id": "edge-bad-claim-ignored", "title": "Edge case: a bad person's claim" },
+          { "id": "edge-speaker-binds", "title": "Edge case: a good speaker is checked" },
+          { "id": "edge-all-good-claims", "title": "Edge case: everyone says good" },
+          { "id": "edge-max-size", "title": "Edge case: largest size" },
+          { "id": "edge-all-accuse", "title": "Edge case: everyone says bad" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "speaker-binds", "title": "Only good speakers bind" },
+          { "id": "try-subsets", "title": "Try candidate good sets" },
+          { "id": "keep-largest", "title": "Keep the largest consistent set" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-subsets", "title": "Enumerate every subset" },
+          { "id": "backtrack-prune", "title": "Backtrack and prune" },
+          { "id": "greedy-add", "title": "Add people greedily" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "assume-subset", "title": "Assume a good set" },
+          { "id": "check-claims", "title": "Check the claims" },
+          { "id": "consistent", "title": "Consistent set" },
+          { "id": "contradiction", "title": "Contradiction" },
+          { "id": "result", "title": "Return the largest set" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

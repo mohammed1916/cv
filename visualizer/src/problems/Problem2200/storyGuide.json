@@ -2,23 +2,26 @@
   "number": "2200",
   "title": "Find All K-Distant Indices in an Array",
   "goal": "Return every index within distance k of some key occurrence.",
-  "strategy": "Each key occurrence covers an index interval. Since key positions arrive in order, append only the portion of each interval beyond the last covered index to avoid duplicates.",
+  "strategy": "Each key occurrence covers an index interval. Mark the interval around every key, then read the marked indices in order.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "mark",
     "done"
   ],
   "phasePurposes": {
-    "start": "Return every index within distance k of some key occurrence.",
-    "inspect": "Each key occurrence covers an index interval. Since key positions arrive in order, append only the portion of each interval beyond the last covered index to avoid duplicates.",
-    "update": "Each key occurrence covers an index interval. Since key positions arrive in order, append only the portion of each interval beyond the last covered index to avoid duplicates.",
-    "done": "Return every index within distance k of some key occurrence."
+    "start": "Nothing is marked yet.",
+    "mark": "A key at index j marks every index from j minus k to j plus k, clipped to the array.",
+    "done": "Read the marked flags from left to right to get the answer."
   },
   "edgeCases": [
-    "Radius zero returns exactly key positions",
-    "A large radius covers the entire array",
-    "No key occurrence covers any index"
+    "A single value that is the key",
+    "Radius zero returns exactly the key positions",
+    "A radius at least the array length covers everything",
+    "Blocks clipped at the array ends",
+    "Indices far from every key are excluded",
+    "Overlapping blocks do not repeat an index",
+    "A key missing from the array is rejected",
+    "An empty array is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +30,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-distance", "title": "Distance includes both ends" },
+          { "id": "edge-lone-value", "title": "Edge case: a single value" },
+          { "id": "edge-radius-zero", "title": "Edge case: radius zero" },
+          { "id": "edge-wide-radius", "title": "Edge case: a radius covering the array" },
+          { "id": "edge-clamped-ends", "title": "Edge case: blocks clipped at the ends" },
+          { "id": "edge-gap-outside", "title": "Edge case: indices far from every key" },
+          { "id": "edge-overlapping-windows", "title": "Edge case: overlapping blocks" },
+          { "id": "edge-key-absent", "title": "Edge case: key missing from the array" },
+          { "id": "edge-empty-rejected", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "key-vouches", "title": "Each key vouches for a block" },
+          { "id": "window-bounds", "title": "Blocks are clipped at the ends" },
+          { "id": "final-scan-sorted", "title": "A final scan gives sorted output" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-check", "title": "Check every index against every key" },
+          { "id": "nearest-key-distance", "title": "Track the nearest key for each index" },
+          { "id": "mark-windows", "title": "Mark the block around each key" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "init-marked", "title": "Start with no marks" },
+          { "id": "mark-key-windows", "title": "Mark the block around each key" },
+          { "id": "return-marked", "title": "Return the marked indices" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

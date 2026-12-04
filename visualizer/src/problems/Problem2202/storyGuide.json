@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-moves", "title": "Each move removes or restores" },
+          { "id": "edge-no-moves", "title": "Edge case: zero moves" },
+          { "id": "edge-single-odd", "title": "Edge case: one value, odd moves" },
+          { "id": "edge-single-even", "title": "Edge case: one value, even moves" },
+          { "id": "edge-one-move", "title": "Edge case: a single move" },
+          { "id": "edge-more-moves", "title": "Edge case: more moves than values" },
+          { "id": "edge-k-equals-length", "title": "Edge case: k equals the pile length" },
+          { "id": "edge-zero-value", "title": "Edge case: zero as the answer" },
+          { "id": "edge-empty", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-restore", "title": "Restores reach the first k-1 values" },
+          { "id": "intuition-exposed", "title": "Removing k values exposes index k" },
+          { "id": "intuition-singleton", "title": "A singleton alternates" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-simulate", "title": "Try every sequence of moves" },
+          { "id": "alt-track-states", "title": "Track reachable piles" },
+          { "id": "alt-case-analysis", "title": "Use the window and index k" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selected-formula", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "impl-start", "title": "Check the trivial cases", "phase": "start" },
+          { "id": "impl-scan", "title": "Scan the candidates", "phase": "scan" },
+          { "id": "impl-done", "title": "Return the best candidate", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

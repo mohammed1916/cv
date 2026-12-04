@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2024',
@@ -20,7 +22,8 @@ const definition = {
 }
 
 export default function MaximizeConfusion() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { answerKey, k, letter, l, r, flips, best, bestWindow, bestLetter } = step.snapshot
     return <>
       <IndexedSequence label={`Answer key, window for ${letter}`} length={answerKey.length} valueAt={i => answerKey[i]} active={r >= 0 ? r : 0}

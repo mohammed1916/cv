@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "cost-rule", "title": "Every third candy is free" },
+          { "id": "edge-single-candy", "title": "Edge case: a single candy" },
+          { "id": "edge-two-candies", "title": "Edge case: two candies are both paid" },
+          { "id": "edge-third-free", "title": "Edge case: the free candy is the cheapest" },
+          { "id": "edge-unsorted", "title": "Edge case: costs given out of order" },
+          { "id": "edge-remainder", "title": "Edge case: a leftover candy" },
+          { "id": "edge-equal-costs", "title": "Edge case: equal costs" },
+          { "id": "edge-repeated-groups", "title": "Edge case: several full groups" },
+          { "id": "edge-large-values", "title": "Edge case: one large cost" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "sort-first", "title": "Sort before grouping" },
+          { "id": "groups-of-three", "title": "Groups of three" },
+          { "id": "spend-discount-on-expensive", "title": "Spend the discount on expensive candy" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-groupings", "title": "Try every grouping" },
+          { "id": "cheapest-free", "title": "Free the cheapest candy first" },
+          { "id": "sort-and-stride", "title": "Sort, then skip every third" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "sort-costs", "title": "Sort the costs" },
+          { "id": "pay-candy", "title": "Pay for a candy" },
+          { "id": "free-candy", "title": "Make the third candy free" },
+          { "id": "return-total", "title": "Return the total paid" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

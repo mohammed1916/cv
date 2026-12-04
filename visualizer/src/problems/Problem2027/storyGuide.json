@@ -18,7 +18,12 @@
   "edgeCases": [
     "Already converted text needs no moves",
     "A final X uses a full segment shifted left",
-    "The smallest all-X string"
+    "The smallest all-X string",
+    "Two adjacent X characters share one window",
+    "A window also converts the O inside it",
+    "A lone X after a converted block",
+    "A long run of X",
+    "Alternating X and O still counts each uncovered X"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "convert-rule", "title": "One move converts three characters" },
+          { "id": "edge-already-converted", "title": "Edge case: already converted text" },
+          { "id": "edge-final-shifted", "title": "Edge case: a final X shifted left" },
+          { "id": "edge-smallest-all-x", "title": "Edge case: the smallest all-X string" },
+          { "id": "edge-adjacent-pair", "title": "Edge case: adjacent X characters" },
+          { "id": "edge-window-converts-o", "title": "Edge case: a window converts an O" },
+          { "id": "edge-lone-x-after-block", "title": "Edge case: a lone X after a block" },
+          { "id": "edge-long-run", "title": "Edge case: a long run of X" },
+          { "id": "edge-alternating", "title": "Edge case: alternating X and O" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "leftmost-x", "title": "The leftmost X is forced" },
+          { "id": "window-reach", "title": "Start the window at the X" },
+          { "id": "skip-covered", "title": "Skip what one move settled" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-window", "title": "Try every placement" },
+          { "id": "prefix-dp", "title": "Best answer for each prefix" },
+          { "id": "run-lengths", "title": "Count runs of X" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "init-moves", "title": "Start with zero moves" },
+          { "id": "convert-window", "title": "Convert the window at an X" },
+          { "id": "jump-past", "title": "Jump past the window" },
+          { "id": "return-moves", "title": "Return the move count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

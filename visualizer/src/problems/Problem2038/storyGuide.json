@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "removal-rule", "title": "A removal needs three equal neighbours" },
+          { "id": "edge-single-piece", "title": "Edge case: a single piece" },
+          { "id": "edge-runs-of-two", "title": "Edge case: runs of two" },
+          { "id": "edge-alternating", "title": "Edge case: alternating colours" },
+          { "id": "edge-bob-ahead", "title": "Edge case: Bob has more moves" },
+          { "id": "edge-long-run", "title": "Edge case: one long run" },
+          { "id": "edge-tie-max-length", "title": "Edge case: a tie at the maximum length" },
+          { "id": "edge-empty", "title": "Edge case: empty input is rejected" },
+          { "id": "edge-invalid-letter", "title": "Edge case: a letter other than A or B" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "run-owns-moves", "title": "A run gives its owner moves" },
+          { "id": "endpoints-stay", "title": "Endpoints are never removed" },
+          { "id": "independent-budgets", "title": "Each run is a separate budget" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "game-search", "title": "Search every game" },
+          { "id": "window-scan", "title": "Scan each window once" },
+          { "id": "run-lengths", "title": "Sum run budgets" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "count-moves", "title": "Start with zero moves for each player" },
+          { "id": "inspect-window", "title": "Inspect each window of three" },
+          { "id": "return-result", "title": "Return the winner" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

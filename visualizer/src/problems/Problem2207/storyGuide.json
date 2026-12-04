@@ -27,5 +27,86 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-insert-one", "title": "Insert exactly one letter" },
+          { "id": "edge-single-letter", "title": "Edge case: one letter of text" },
+          { "id": "edge-empty-text", "title": "Edge case: empty text is rejected" },
+          { "id": "edge-no-pattern-letters", "title": "Edge case: no pattern letters" },
+          { "id": "edge-same-letter-pattern", "title": "Edge case: a repeated letter pattern" },
+          { "id": "edge-only-first-letters", "title": "Edge case: only the first pattern letter" },
+          { "id": "edge-only-second-letters", "title": "Edge case: only the second pattern letter" },
+          { "id": "edge-tie-counts", "title": "Edge case: equal letter counts" },
+          { "id": "edge-longest-text", "title": "Edge case: the longest text" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-pairs-from-left", "title": "Pairs from left to right" },
+          { "id": "intuition-two-options", "title": "Two insertion options" },
+          { "id": "intuition-best-option", "title": "Keep the better option" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-try-every-insertion", "title": "Try every insertion" },
+          { "id": "alt-recount-each-option", "title": "Recount each option" },
+          { "id": "alt-one-pass-totals", "title": "Collect pairs and totals in one pass" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "impl-scan-start", "title": "Start the scan" },
+          { "id": "impl-scan-pair", "title": "Add pairs for each second letter" },
+          { "id": "impl-scan-record", "title": "Record each first letter" },
+          { "id": "impl-extra", "title": "Compare the two insertion options" },
+          { "id": "impl-result", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

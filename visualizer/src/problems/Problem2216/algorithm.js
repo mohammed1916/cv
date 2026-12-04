@@ -9,7 +9,7 @@ const MAX_VALUE = 5
 
 export function parseInput(text) {
   let nums
-  try { nums = JSON.parse(text) } catch { throw new Error('Use a JSON array of integers, e.g. [1,1,2,3,5].') }
+  try { nums = JSON.parse(text) } catch { throw new Error('Use a JSON array of integers, e.g. [2,5,2,5].') }
   if (!Array.isArray(nums) || nums.length < 1 || nums.length > MAX_LEN) throw new Error(`Use 1 to ${MAX_LEN} values. The visualization caps the length there.`)
   if (!nums.every(v => Number.isInteger(v) && v >= 0 && v <= MAX_VALUE)) throw new Error(`Each value is an integer from 0 to ${MAX_VALUE}.`)
   return { nums }

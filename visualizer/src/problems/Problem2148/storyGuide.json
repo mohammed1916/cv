@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "strict-rule",
+            "title": "Strictly between the bounds"
+          },
+          {
+            "id": "edge-single-element",
+            "title": "Edge case: one element"
+          },
+          {
+            "id": "edge-all-equal",
+            "title": "Edge case: all values equal"
+          },
+          {
+            "id": "edge-two-distinct",
+            "title": "Edge case: two distinct values"
+          },
+          {
+            "id": "edge-duplicate-extremes",
+            "title": "Edge case: repeated extremes"
+          },
+          {
+            "id": "edge-interior-copies",
+            "title": "Edge case: repeated interior values"
+          },
+          {
+            "id": "edge-negative-values",
+            "title": "Edge case: negative values"
+          },
+          {
+            "id": "edge-extreme-range",
+            "title": "Edge case: widest value range"
+          },
+          {
+            "id": "edge-empty-rejected",
+            "title": "Edge case: empty input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "extremes-are-boundaries",
+            "title": "The extremes are the boundaries"
+          },
+          {
+            "id": "interior-test",
+            "title": "One comparison per side"
+          },
+          {
+            "id": "equal-copies-of-extremes",
+            "title": "Copies of an extreme never qualify"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "pairwise-search",
+            "title": "Search each value for a smaller and larger partner"
+          },
+          {
+            "id": "sort-and-trim",
+            "title": "Sort, then trim the ends"
+          },
+          {
+            "id": "min-max-scan",
+            "title": "Find the bounds, then count"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "bounds-scan",
+            "title": "Find the smallest and largest values"
+          },
+          {
+            "id": "check-values",
+            "title": "Check each value against the bounds"
+          },
+          {
+            "id": "return-count",
+            "title": "Return the count"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

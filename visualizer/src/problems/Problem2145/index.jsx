@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2145',
@@ -18,20 +20,22 @@ const definition = {
     { name: "Range of prefix sums", intuition: "The hidden values are a starting value plus prefix sums of the differences, so the starting value must keep the whole sequence in range.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Span fits twice', input: '{"differences":[2,-1,3],"lower":0,"upper":6}' },
-    { label: 'Too wide', input: '{"differences":[5,5],"lower":0,"upper":4}' },
-    { label: 'One value fixed', input: '{"differences":[0],"lower":1,"upper":1}' },
-    { label: 'Span equals the window', input: '{"differences":[1,1],"lower":0,"upper":2}' },
-    { label: 'Window too narrow', input: '{"differences":[5,5],"lower":0,"upper":3}' },
-    { label: 'Largest differences', input: '{"differences":[100000,-100000],"lower":-500000,"upper":500000}' },
-    { label: 'Long run: 30 differences', input: '{"differences":[16,20,47,-16,-38,1,4,-49,41,-35,46,-6,41,-48,-45,39,45,-11,14,-22,-22,-35,30,20,-33,-22,-11,9,46,32],"lower":0,"upper":1000}' },
+    { label: 'Single step, exact fit', input: '{"differences":[7],"lower":0,"upper":7}' },
+    { label: 'Zero steps, one value', input: '{"differences":[0,0],"lower":5,"upper":5}' },
+    { label: 'Rising steps, span fits', input: '{"differences":[1,1],"lower":0,"upper":2}' },
+    { label: 'Span too wide', input: '{"differences":[2,3],"lower":0,"upper":4}' },
+    { label: 'Steps up and down', input: '{"differences":[3,-5,2],"lower":-4,"upper":4}' },
+    { label: 'Large values', input: '{"differences":[60000,-30000,-20000],"lower":-100000,"upper":100000}' },
   ],
 }
 
 export default function Problem2145Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ step }) => (
         <>
           <IndexedSequence label="Offsets from the first value (lowest and highest mark the span)" length={step.offsets.length} valueAt={i => step.offsets[i]} active={-1} roleAt={i => (step.offsets[i] === step.high ? 'highest' : step.offsets[i] === step.low ? 'lowest' : '')} />

@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "beam-rule", "title": "Beams join consecutive device rows" },
+          { "id": "edge-single-nonempty-row", "title": "Edge case: one device" },
+          { "id": "edge-no-devices", "title": "Edge case: no devices" },
+          { "id": "edge-gap-crossing", "title": "Edge case: beam across an empty row" },
+          { "id": "edge-empty-first-row", "title": "Edge case: empty first row" },
+          { "id": "edge-empty-last-row", "title": "Edge case: empty last row" },
+          { "id": "edge-adjacent-nonempty-rows", "title": "Edge case: adjacent device rows" },
+          { "id": "edge-many-devices", "title": "Edge case: several devices per row" },
+          { "id": "edge-equal-counts-across-gap", "title": "Edge case: equal counts across a gap" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "nonempty-chain", "title": "Only nonempty rows form the chain" },
+          { "id": "empty-rows-skipped", "title": "Empty rows are skipped" },
+          { "id": "product-per-pair", "title": "Each adjacent pair multiplies" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "all-row-pairs", "title": "Compare every pair of rows" },
+          { "id": "device-scan", "title": "Scan the next row for each device" },
+          { "id": "stored-list", "title": "Store every nonempty count first" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "count", "title": "Count the first nonempty row" },
+          { "id": "skip", "title": "Skip an empty row" },
+          { "id": "pair", "title": "Add beams for an adjacent pair" },
+          { "id": "done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

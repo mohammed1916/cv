@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "move-rule",
+            "title": "The move rule"
+          },
+          {
+            "id": "edge-one-cell",
+            "title": "Edge case: one-cell grid"
+          },
+          {
+            "id": "edge-top-boundary",
+            "title": "Edge case: first move leaves the top"
+          },
+          {
+            "id": "edge-short-loop",
+            "title": "Edge case: a later boundary move"
+          },
+          {
+            "id": "edge-corner-start",
+            "title": "Edge case: start in a corner"
+          },
+          {
+            "id": "edge-single-instruction",
+            "title": "Edge case: one instruction"
+          },
+          {
+            "id": "edge-return-to-start",
+            "title": "Edge case: return to the start"
+          },
+          {
+            "id": "edge-restart-each-suffix",
+            "title": "Edge case: each suffix restarts"
+          },
+          {
+            "id": "edge-empty-input",
+            "title": "Edge case: empty instructions"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "restart-per-suffix",
+            "title": "Restart for every suffix"
+          },
+          {
+            "id": "stop-at-boundary",
+            "title": "Stop at the boundary"
+          },
+          {
+            "id": "count-from-start",
+            "title": "Count the accepted moves"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "simulate-each-suffix",
+            "title": "Simulate each suffix"
+          },
+          {
+            "id": "whole-grid-search",
+            "title": "Track every reachable cell"
+          },
+          {
+            "id": "running-bounds",
+            "title": "Use running displacement bounds"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "pick-start",
+            "title": "Pick a starting instruction"
+          },
+          {
+            "id": "execute-step",
+            "title": "Execute an accepted move"
+          },
+          {
+            "id": "stop-edge",
+            "title": "Stop at the boundary"
+          },
+          {
+            "id": "result",
+            "title": "Return the answers"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

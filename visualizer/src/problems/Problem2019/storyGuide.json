@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "grading-rule", "title": "Points per answer" },
+          { "id": "edge-single-operation", "title": "Edge case: one operator" },
+          { "id": "edge-all-additions", "title": "Edge case: only additions" },
+          { "id": "edge-zero-product", "title": "Edge case: multiplication by zero" },
+          { "id": "edge-zero-answer", "title": "Edge case: a zero answer" },
+          { "id": "edge-repeated-answers", "title": "Edge case: repeated answers" },
+          { "id": "edge-mixed-grades", "title": "Edge case: all three grades" },
+          { "id": "edge-maximum-digits", "title": "Edge case: nine digits" },
+          { "id": "edge-invalid-input", "title": "Edge case: invalid input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "precedence-idea", "title": "Wrong orders give other values" },
+          { "id": "split-idea", "title": "Split at one operator" },
+          { "id": "reachable-set", "title": "Reachable values per run" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-groupings", "title": "Enumerate every grouping" },
+          { "id": "interval-dp", "title": "Interval DP" },
+          { "id": "memo-recursion", "title": "Top-down memoization" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Correct value" },
+          { "id": "orders", "title": "Other orders" },
+          { "id": "grade", "title": "Grade answers" },
+          { "id": "done", "title": "Result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

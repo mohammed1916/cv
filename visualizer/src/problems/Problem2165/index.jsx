@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2165',
@@ -28,8 +30,11 @@ const definition = {
 
 export default function Problem2165Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ step }) => (
         <IndexedSequence label="Digits of the rearranged number" length={step.digits.length} valueAt={i => step.digits[i]} active={step.lead ?? -1} roleAt={i => (i === step.lead ? 'lead' : '')} />
       )}

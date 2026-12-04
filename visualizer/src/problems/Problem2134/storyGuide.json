@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "circular-rule",
+            "title": "The array is a circle"
+          },
+          {
+            "id": "edge-no-ones",
+            "title": "Edge case: no ones"
+          },
+          {
+            "id": "edge-all-ones",
+            "title": "Edge case: all ones"
+          },
+          {
+            "id": "edge-single-element",
+            "title": "Edge case: a single value"
+          },
+          {
+            "id": "edge-already-grouped",
+            "title": "Edge case: already grouped"
+          },
+          {
+            "id": "edge-wraparound-group",
+            "title": "Edge case: wraparound group"
+          },
+          {
+            "id": "edge-ones-at-ends",
+            "title": "Edge case: ones at both ends"
+          },
+          {
+            "id": "edge-opposite-ones",
+            "title": "Edge case: opposite ones"
+          },
+          {
+            "id": "edge-seam-swap",
+            "title": "Edge case: a swap across the seam"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-window",
+            "title": "A window of length k"
+          },
+          {
+            "id": "intuition-slide",
+            "title": "Slide one step at a time"
+          },
+          {
+            "id": "intuition-count",
+            "title": "Swaps from the best window"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute",
+            "title": "Check every window directly"
+          },
+          {
+            "id": "alt-prefix",
+            "title": "Prefix sums over the doubled array"
+          },
+          {
+            "id": "alt-complement",
+            "title": "Minimise zeros in a window"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "window-size",
+            "title": "Window size"
+          },
+          {
+            "id": "first-window",
+            "title": "First window"
+          },
+          {
+            "id": "slide-window",
+            "title": "Slide the window"
+          },
+          {
+            "id": "result",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

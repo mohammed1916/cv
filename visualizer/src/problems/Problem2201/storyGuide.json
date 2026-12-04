@@ -18,7 +18,12 @@
   "edgeCases": [
     "One remaining covered cell prevents extraction",
     "A single-cell artifact needs one excavation",
-    "Digging elsewhere does not uncover the artifact"
+    "Digging elsewhere does not uncover the artifact",
+    "Duplicate excavation coordinates add no coverage",
+    "Artifacts can share a dug cell",
+    "An artifact on the edge can be fully dug",
+    "With no digs, nothing is extractable",
+    "Dug cells outside a rectangle do not help it"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-whole-rectangle", "title": "Every cell must be dug" },
+          { "id": "edge-one-cell-left", "title": "Edge case: one remaining covered cell" },
+          { "id": "edge-single-cell", "title": "Edge case: a single-cell artifact" },
+          { "id": "edge-elsewhere", "title": "Edge case: digging elsewhere" },
+          { "id": "edge-duplicates", "title": "Edge case: duplicate digs" },
+          { "id": "edge-shared", "title": "Edge case: a shared dug cell" },
+          { "id": "edge-full-row", "title": "Edge case: an artifact on the edge" },
+          { "id": "edge-no-digs", "title": "Edge case: no digs" },
+          { "id": "edge-near-miss", "title": "Edge case: dug cells outside a rectangle" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "store-dug-set", "title": "Store the dug cells" },
+          { "id": "count-per-artifact", "title": "Count each artifact on its own" },
+          { "id": "why-not-total", "title": "A total count is not enough" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "scan-rectangle", "title": "Scan each rectangle against the set" },
+          { "id": "prefix-sums", "title": "Use two-dimensional prefix sums" },
+          { "id": "total-count", "title": "Compare one total with all areas" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "dug-cells", "title": "Build the dug set", "phase": "start", "source": "algorithm-trace-filtered" },
+          { "id": "check-artifacts", "title": "Check each artifact", "phase": "check", "source": "algorithm-trace-filtered" },
+          { "id": "return-count", "title": "Return the count", "phase": "done", "source": "algorithm-trace-filtered" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

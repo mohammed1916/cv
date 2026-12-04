@@ -27,5 +27,158 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-collisions",
+            "title": "Escapes and collisions"
+          },
+          {
+            "id": "edge-single-car",
+            "title": "Edge case: one car"
+          },
+          {
+            "id": "edge-stationary-only",
+            "title": "Edge case: only stationary cars"
+          },
+          {
+            "id": "edge-leading-left",
+            "title": "Edge case: leading left cars"
+          },
+          {
+            "id": "edge-trailing-right",
+            "title": "Edge case: trailing right cars"
+          },
+          {
+            "id": "edge-stationary-barrier",
+            "title": "Edge case: a stationary barrier"
+          },
+          {
+            "id": "edge-meeting-cars",
+            "title": "Edge case: cars meet in the middle"
+          },
+          {
+            "id": "edge-empty",
+            "title": "Edge case: empty road"
+          },
+          {
+            "id": "edge-cap",
+            "title": "Edge case: the visualization cap"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-ends",
+            "title": "Escapes at the ends"
+          },
+          {
+            "id": "intuition-middle",
+            "title": "Collisions in the middle"
+          },
+          {
+            "id": "intuition-stationary",
+            "title": "Stationary cars"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-simulate",
+            "title": "Simulate every tick"
+          },
+          {
+            "id": "alt-count-cars",
+            "title": "Count cars in one pass"
+          },
+          {
+            "id": "alt-two-ends",
+            "title": "Trim both ends first"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-approach",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "leave-left",
+            "title": "Leading left cars leave",
+            "source": "algorithm-trace-filtered",
+            "phase": "left"
+          },
+          {
+            "id": "leave-right",
+            "title": "Trailing right cars leave",
+            "source": "algorithm-trace-filtered",
+            "phase": "right"
+          },
+          {
+            "id": "collide",
+            "title": "Count each moving car in the middle",
+            "source": "algorithm-trace-filtered",
+            "phase": "count"
+          },
+          {
+            "id": "result",
+            "title": "Return the collision count",
+            "source": "algorithm-trace-filtered",
+            "phase": "done"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

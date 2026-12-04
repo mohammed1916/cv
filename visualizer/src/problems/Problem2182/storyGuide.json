@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-limit",
+            "title": "The limit applies to runs"
+          },
+          {
+            "id": "edge-single-letter",
+            "title": "Edge case: one repeated letter"
+          },
+          {
+            "id": "edge-limit-one",
+            "title": "Edge case: limit one"
+          },
+          {
+            "id": "edge-exact-limit",
+            "title": "Edge case: run reaches the limit"
+          },
+          {
+            "id": "edge-no-separator",
+            "title": "Edge case: no separator left"
+          },
+          {
+            "id": "edge-separator-gap",
+            "title": "Edge case: skipped letters"
+          },
+          {
+            "id": "edge-large-limit",
+            "title": "Edge case: limit larger than counts"
+          },
+          {
+            "id": "edge-extreme-letters",
+            "title": "Edge case: largest and smallest letters"
+          },
+          {
+            "id": "edge-empty-rejected",
+            "title": "Edge case: empty string"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "greedy-largest-first",
+            "title": "Largest letter first"
+          },
+          {
+            "id": "run-budget",
+            "title": "A run has a budget"
+          },
+          {
+            "id": "separator-resets-run",
+            "title": "One smaller letter resets the run"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "enumerate-arrangements",
+            "title": "Try every arrangement"
+          },
+          {
+            "id": "sort-then-repair",
+            "title": "Sort, then repair runs"
+          },
+          {
+            "id": "one-letter-at-a-time",
+            "title": "Decide one position at a time"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "count-letters",
+            "title": "Count the letters"
+          },
+          {
+            "id": "write-run",
+            "title": "Write the largest run"
+          },
+          {
+            "id": "write-separator",
+            "title": "Write one separator"
+          },
+          {
+            "id": "return-result",
+            "title": "Return the string"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

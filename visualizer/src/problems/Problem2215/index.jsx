@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 import VennView from './VennView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -17,7 +19,7 @@ const definition = {
     { name: "Hash sets", intuition: "Put the values of each array in a set and take the values of one set that are not in the other.", time: "O(n + m)", space: "O(n + m)" },
   ],
   examples: [
-    { label: 'Partial overlap', input: '{"nums1":[1,2,3,3],"nums2":[1,4,6]}' },
+    { label: 'Mixed repeats', input: '{"nums1":[4,4,7,8],"nums2":[8,1,1]}' },
     { label: 'Same values', input: '{"nums1":[5,5],"nums2":[5]}' },
     { label: 'Disjoint', input: '{"nums1":[0,9],"nums2":[7]}' },
     { label: 'Smallest input', input: '{"nums1":[0],"nums2":[0]}' },
@@ -28,10 +30,12 @@ const definition = {
 
 export default function Problem2215Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <VennView run={run} step={step} />}
-      renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   )
 }

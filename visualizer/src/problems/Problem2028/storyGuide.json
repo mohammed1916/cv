@@ -18,7 +18,12 @@
   "edgeCases": [
     "The missing rolls must all be ones",
     "The missing rolls must all be sixes",
-    "Requested mean exceeds the missing-roll capacity"
+    "Requested mean exceeds the missing-roll capacity",
+    "Requested mean is below the minimum capacity of n",
+    "The missing sum leaves a remainder when split by n",
+    "A single missing die takes the whole missing sum",
+    "The missing rolls equal the mean",
+    "Only one observed roll is given"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "missing-sum-rule", "title": "The mean fixes the missing sum" },
+          { "id": "edge-all-ones", "title": "Edge case: all missing rolls are ones" },
+          { "id": "edge-all-sixes", "title": "Edge case: all missing rolls are sixes" },
+          { "id": "edge-mean-too-high", "title": "Edge case: mean exceeds capacity" },
+          { "id": "edge-mean-too-low", "title": "Edge case: mean below minimum" },
+          { "id": "edge-remainder", "title": "Edge case: a remainder to spread" },
+          { "id": "edge-single-die", "title": "Edge case: a single missing die" },
+          { "id": "edge-equal-to-mean", "title": "Edge case: missing rolls equal the mean" },
+          { "id": "edge-single-observed", "title": "Edge case: only one observed roll" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "mean-fixes-total", "title": "The mean fixes the total" },
+          { "id": "capacity-window", "title": "The reachable window" },
+          { "id": "even-split-idea", "title": "Share the sum as evenly as possible" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-faces", "title": "Try every combination of faces" },
+          { "id": "greedy-fill", "title": "Fill each die as high as possible" },
+          { "id": "start-from-ones", "title": "Start from ones and add the spare" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "compute-missing-sum", "title": "Compute the missing sum" },
+          { "id": "check-range", "title": "Check the reachable range" },
+          { "id": "split-evenly", "title": "Split the sum evenly" },
+          { "id": "result", "title": "Return the missing rolls" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,6 +1,8 @@
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2229',
@@ -20,17 +22,18 @@ const definition = {
     { name: "Set and range check", intuition: "The values must be distinct and their maximum minus minimum must equal the length minus one.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Consecutive', input: '{"nums":[4,2,5,3]}' },
-    { label: 'Gap', input: '{"nums":[7,9]}' },
-    { label: 'Repeat', input: '{"nums":[2,2,4]}' },
-    { label: 'Single value', input: '{"nums":[0]}' },
-    { label: 'Equal values', input: '{"nums":[9,9,9,9]}' },
-    { label: 'Long run: 14 values', input: '{"nums":[31,12,30,47,13,11,46,14,10,48,29,15,16,100]}' },
+    { label: 'Filled interval', input: '{"nums":[6,8,5,7]}' },
+    { label: 'Missing middle', input: '{"nums":[10,12,14,11]}' },
+    { label: 'Repeat inside span', input: '{"nums":[3,4,4,6]}' },
+    { label: 'Zero start', input: '{"nums":[0,2,1]}' },
+    { label: 'Single value', input: '{"nums":[6]}' },
+    { label: 'Long run: 14 values', input: '{"nums":[20,27,23,21,24,26,22,25,28,19,30,29,18,31]}' },
   ],
 }
 
 export default function CheckConsecutive() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <AlgorithmWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const nums = run.input.nums
     const lo = step.mi ?? nums.reduce((a, b) => Math.min(a, b), Infinity)
     const hi = step.mx ?? nums.reduce((a, b) => Math.max(a, b), -Infinity)

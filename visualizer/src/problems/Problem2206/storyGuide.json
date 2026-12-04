@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "pair-rule",
+            "title": "Pairs need equal values"
+          },
+          {
+            "id": "edge-smallest-pair",
+            "title": "Edge case: the smallest valid input"
+          },
+          {
+            "id": "edge-many-pairs-one-value",
+            "title": "Edge case: one value, several pairs"
+          },
+          {
+            "id": "edge-even-length-odd-count",
+            "title": "Edge case: even length, odd count"
+          },
+          {
+            "id": "edge-all-distinct",
+            "title": "Edge case: every value distinct"
+          },
+          {
+            "id": "edge-value-bounds",
+            "title": "Edge case: the smallest and largest values"
+          },
+          {
+            "id": "edge-two-odd-counts",
+            "title": "Edge case: two values with odd counts"
+          },
+          {
+            "id": "edge-maximum-length",
+            "title": "Edge case: the longest accepted array"
+          },
+          {
+            "id": "edge-odd-length-rejected",
+            "title": "Edge case: odd length is rejected"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "pairs-share-values",
+            "title": "Pairs never mix values"
+          },
+          {
+            "id": "count-then-parity",
+            "title": "Count first, then check parity"
+          },
+          {
+            "id": "leftover-blocks-pairing",
+            "title": "One leftover copy blocks everything"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "pairwise-scan",
+            "title": "Compare every two positions"
+          },
+          {
+            "id": "sort-and-pair",
+            "title": "Sort, then pair neighbours"
+          },
+          {
+            "id": "count-parity",
+            "title": "Count each value, then check parity"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "count-values",
+            "title": "Count each value",
+            "source": "algorithm-trace-filtered"
+          },
+          {
+            "id": "check-parity",
+            "title": "Check each count for parity",
+            "source": "algorithm-trace-filtered"
+          },
+          {
+            "id": "return-result",
+            "title": "Return the answer",
+            "source": "algorithm-trace-filtered"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

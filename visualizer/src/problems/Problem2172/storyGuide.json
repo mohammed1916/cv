@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "slot-capacity-rule",
+            "title": "Each slot takes at most two numbers"
+          },
+          {
+            "id": "edge-one-slot-pair",
+            "title": "Edge case: one slot, two numbers"
+          },
+          {
+            "id": "edge-spare-slots",
+            "title": "Edge case: spare slots"
+          },
+          {
+            "id": "edge-repeated-values",
+            "title": "Edge case: repeated values"
+          },
+          {
+            "id": "edge-zero-and",
+            "title": "Edge case: zero total"
+          },
+          {
+            "id": "edge-full-capacity",
+            "title": "Edge case: every unit filled"
+          },
+          {
+            "id": "edge-largest-values",
+            "title": "Edge case: largest values"
+          },
+          {
+            "id": "edge-single-number",
+            "title": "Edge case: one number"
+          },
+          {
+            "id": "edge-over-capacity",
+            "title": "Edge case: over capacity"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "split-slots",
+            "title": "Split slots into units"
+          },
+          {
+            "id": "mask-tracks-units",
+            "title": "A mask tracks filled units"
+          },
+          {
+            "id": "order-by-popcount",
+            "title": "Order by set bits"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force-assignments",
+            "title": "Try every assignment"
+          },
+          {
+            "id": "greedy-largest-and",
+            "title": "Place the best AND first"
+          },
+          {
+            "id": "bitmask-units",
+            "title": "Bitmask over units"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "units-setup",
+            "title": "Set up the units"
+          },
+          {
+            "id": "mask-transitions",
+            "title": "Fill each mask"
+          },
+          {
+            "id": "result-answer",
+            "title": "Return the best total"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

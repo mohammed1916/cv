@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "sign-rule", "title": "Alternate signs, keep each sign's order" },
+          { "id": "edge-alternating", "title": "Edge case: already alternating" },
+          { "id": "edge-negatives-first", "title": "Edge case: negatives come first" },
+          { "id": "edge-smallest", "title": "Edge case: smallest balanced input" },
+          { "id": "edge-large-values", "title": "Edge case: large magnitudes" },
+          { "id": "edge-repeated-magnitudes", "title": "Edge case: repeated magnitudes" },
+          { "id": "edge-long-run", "title": "Edge case: a run of one sign" },
+          { "id": "edge-order-kept", "title": "Edge case: order inside a sign group" },
+          { "id": "edge-ends-positive", "title": "Edge case: last value is positive" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "even-odd-slots", "title": "Positives and negatives have fixed slots" },
+          { "id": "pointers-keep-order", "title": "Two pointers keep encounter order" },
+          { "id": "one-pass", "title": "One pass is enough" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "two-lists", "title": "Collect two lists, then interleave" },
+          { "id": "stable-sort", "title": "Stable sort by sign" },
+          { "id": "swap-in-place", "title": "Swap values in place" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Set up the two write pointers" },
+          { "id": "positive", "title": "Place a positive value" },
+          { "id": "negative", "title": "Place a negative value" },
+          { "id": "done", "title": "Return the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

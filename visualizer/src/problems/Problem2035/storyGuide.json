@@ -18,7 +18,12 @@
   "edgeCases": [
     "Two values form two singleton groups",
     "Repeated equal values permit an exact balance",
-    "Odd total cannot be split into equal integer sums"
+    "Odd total cannot be split into equal integer sums",
+    "All zeros give difference zero",
+    "All negative values",
+    "One dominant value outweighs the rest",
+    "Mixed signs",
+    "Reordering the input does not change the answer"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "partition-rule",
+            "title": "Every value joins exactly one group"
+          },
+          {
+            "id": "edge-two-values",
+            "title": "Edge case: two values"
+          },
+          {
+            "id": "edge-equal-values",
+            "title": "Edge case: repeated equal values"
+          },
+          {
+            "id": "edge-odd-total",
+            "title": "Edge case: odd total"
+          },
+          {
+            "id": "edge-all-zero",
+            "title": "Edge case: all zeros"
+          },
+          {
+            "id": "edge-all-negative",
+            "title": "Edge case: all negative values"
+          },
+          {
+            "id": "edge-dominant-value",
+            "title": "Edge case: one dominant value"
+          },
+          {
+            "id": "edge-mixed-signs",
+            "title": "Edge case: mixed signs"
+          },
+          {
+            "id": "edge-order-independent",
+            "title": "Edge case: reordering the input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "split-halves",
+            "title": "Split into two halves"
+          },
+          {
+            "id": "sizes-matter",
+            "title": "Group sums by size"
+          },
+          {
+            "id": "closest-partner-idea",
+            "title": "Find the closest partner"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force-subsets",
+            "title": "Try every group of n values"
+          },
+          {
+            "id": "sorted-greedy",
+            "title": "Sort and alternate"
+          },
+          {
+            "id": "sum-table",
+            "title": "Table of reachable sums"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "build-halves",
+            "title": "Split the array into halves"
+          },
+          {
+            "id": "group-by-size",
+            "title": "Group subset sums by size"
+          },
+          {
+            "id": "closest-partner",
+            "title": "Pair with the closest right sum"
+          },
+          {
+            "id": "result",
+            "title": "Return the minimum difference"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

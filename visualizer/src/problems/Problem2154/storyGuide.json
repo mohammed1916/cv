@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "doubling-rule", "title": "Double while present" },
+          { "id": "edge-original-absent", "title": "Edge case: original is absent" },
+          { "id": "edge-single-value", "title": "Edge case: a single value" },
+          { "id": "edge-duplicates", "title": "Edge case: duplicates in the list" },
+          { "id": "edge-gap-in-chain", "title": "Edge case: the chain breaks at a gap" },
+          { "id": "edge-unused-values", "title": "Edge case: values never reached" },
+          { "id": "edge-long-chain", "title": "Edge case: a long chain" },
+          { "id": "edge-final-above-1000", "title": "Edge case: the final value exceeds 1000" },
+          { "id": "edge-maximum-bounds", "title": "Edge case: largest allowed values" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "membership-lookup", "title": "Membership, not order" },
+          { "id": "doubling-chain", "title": "A chain of doublings" },
+          { "id": "stop-at-gap", "title": "The first gap ends the chain" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "linear-scan", "title": "Scan the list for each step" },
+          { "id": "sorted-search", "title": "Sort, then binary search" },
+          { "id": "hash-set", "title": "Hash set membership" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build-set", "title": "Build the set of present values" },
+          { "id": "double-found", "title": "Double each found value" },
+          { "id": "stop-missing", "title": "Stop at the first missing value" },
+          { "id": "result", "title": "Return the final value" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

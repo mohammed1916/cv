@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "prefix-range-rule",
+            "title": "Offsets fix the span"
+          },
+          {
+            "id": "edge-single-step",
+            "title": "Edge case: one step"
+          },
+          {
+            "id": "edge-zero-steps",
+            "title": "Edge case: zero steps"
+          },
+          {
+            "id": "edge-all-positive",
+            "title": "Edge case: only rising steps"
+          },
+          {
+            "id": "edge-span-too-wide",
+            "title": "Edge case: span wider than the window"
+          },
+          {
+            "id": "edge-span-exact",
+            "title": "Edge case: span equals the window"
+          },
+          {
+            "id": "edge-point-window",
+            "title": "Edge case: lower equals upper"
+          },
+          {
+            "id": "edge-mixed-signs",
+            "title": "Edge case: steps up and down"
+          },
+          {
+            "id": "edge-large-values",
+            "title": "Edge case: large values"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "free-start",
+            "title": "The first value is a free start"
+          },
+          {
+            "id": "track-span",
+            "title": "Track the lowest and highest offset"
+          },
+          {
+            "id": "slide-window",
+            "title": "Slide the start inside the leftover room"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "try-every-start",
+            "title": "Try every starting value"
+          },
+          {
+            "id": "build-each-sequence",
+            "title": "Build each sequence and check it"
+          },
+          {
+            "id": "prefix-span-formula",
+            "title": "Prefix span and a formula"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "walk-offsets",
+            "title": "Walk the differences"
+          },
+          {
+            "id": "track-extent",
+            "title": "Track the extent"
+          },
+          {
+            "id": "count-starts",
+            "title": "Count the starting values"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

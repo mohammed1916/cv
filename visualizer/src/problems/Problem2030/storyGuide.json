@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "required-letter-rule",
+            "title": "The required letter must appear enough times"
+          },
+          {
+            "id": "edge-no-requirement",
+            "title": "Edge case: no copies required"
+          },
+          {
+            "id": "edge-whole-string",
+            "title": "Edge case: k equals the length of s"
+          },
+          {
+            "id": "edge-single-slot",
+            "title": "Edge case: k is one"
+          },
+          {
+            "id": "edge-all-slots-required",
+            "title": "Edge case: every slot is the letter"
+          },
+          {
+            "id": "edge-repeated-letters",
+            "title": "Edge case: a string of one repeated letter"
+          },
+          {
+            "id": "edge-late-required",
+            "title": "Edge case: the letter appears only late"
+          },
+          {
+            "id": "edge-required-exhausted",
+            "title": "Edge case: every copy of the letter is needed"
+          },
+          {
+            "id": "edge-skip-smallest",
+            "title": "Edge case: a small letter must be skipped"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "earliest-copy",
+            "title": "Take the earliest copy"
+          },
+          {
+            "id": "letters-in-order",
+            "title": "Fill the answer left to right"
+          },
+          {
+            "id": "reserve-slots",
+            "title": "Keep room for what is still required"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force-subsets",
+            "title": "Try every subset"
+          },
+          {
+            "id": "monotonic-stack",
+            "title": "Pop larger letters from a stack"
+          },
+          {
+            "id": "suffix-count-check",
+            "title": "Count the required letter after each position"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Set the targets"
+          },
+          {
+            "id": "position",
+            "title": "Choose the next position"
+          },
+          {
+            "id": "pick",
+            "title": "Pick the letter copy"
+          },
+          {
+            "id": "done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "merge-rule",
+            "title": "Each run becomes one node"
+          },
+          {
+            "id": "edge-single-node-run",
+            "title": "Edge case: one node per run"
+          },
+          {
+            "id": "edge-one-node-runs",
+            "title": "Edge case: single-node runs"
+          },
+          {
+            "id": "edge-sum-above-nine",
+            "title": "Edge case: a sum above nine"
+          },
+          {
+            "id": "edge-run-order",
+            "title": "Edge case: run order is kept"
+          },
+          {
+            "id": "edge-trailing-delimiter",
+            "title": "Edge case: the last zero closes a run"
+          },
+          {
+            "id": "edge-longest-list",
+            "title": "Edge case: the longest list"
+          },
+          {
+            "id": "edge-no-empty-runs",
+            "title": "Edge case: no empty runs"
+          },
+          {
+            "id": "edge-equal-sums",
+            "title": "Edge case: equal sums stay separate"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "delimiters",
+            "title": "Zeros mark the boundaries"
+          },
+          {
+            "id": "running-sum",
+            "title": "Carry one running sum"
+          },
+          {
+            "id": "emit-on-zero",
+            "title": "Emit when a zero arrives"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "collect-then-sum",
+            "title": "Collect each run, then sum it"
+          },
+          {
+            "id": "rebuild-list",
+            "title": "Rebuild a new list with a dummy head"
+          },
+          {
+            "id": "single-pass",
+            "title": "Single pass with a running sum"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "phase-start",
+            "title": "Set up the head and result"
+          },
+          {
+            "id": "phase-walk",
+            "title": "Walk the nodes and close each run"
+          },
+          {
+            "id": "phase-done",
+            "title": "Return the merged list"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import MappingView from './MappingView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { edgeExamples } from './learningSteps'
 
 const definition = {
   number: '2191',
@@ -17,19 +20,22 @@ const definition = {
     { name: "Mapped key with stable sort", intuition: "Compute each number's mapped value digit by digit and sort by that key.", time: "O(n * d + n log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Shuffled digits', input: '{"mapping":[8,3,4,0,2,1,3,5,7,6],"nums":[991,338,38]}' },
-    { label: 'Identity mapping', input: '{"mapping":[0,1,2,3,4,5,6,7,8,9],"nums":[789,456,123]}' },
-    { label: 'Ties keep order', input: '{"mapping":[0,0,0,0,0,0,0,0,0,0],"nums":[5,0,7]}' },
-    { label: 'Smallest input', input: '{"mapping":[1,2,3,4,5,6,7,8,9,0],"nums":[0]}' },
-    { label: 'Largest numbers', input: '{"mapping":[9,8,7,6,5,4,3,2,1,0],"nums":[99999,0,12345,90,9]}' },
-    { label: 'Long run: 8 numbers', input: '{"mapping":[3,1,4,1,5,9,2,6,5,3],"nums":[31415,92653,58979,32384,62643,38327,95028,84197]}' },
+    { label: 'Identity mapping', input: JSON.stringify(edgeExamples.identity) },
+    { label: 'Zero maps to one', input: JSON.stringify(edgeExamples.zeroDigit) },
+    { label: 'Equal mapped values', input: JSON.stringify(edgeExamples.equalMapped) },
+    { label: 'Repeated values', input: JSON.stringify(edgeExamples.repeated) },
+    { label: 'Leading mapped zero', input: JSON.stringify(edgeExamples.leadingZero) },
+    { label: 'Largest value', input: JSON.stringify(edgeExamples.single) },
   ],
 }
 
 export default function Problem2191Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <MappingView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

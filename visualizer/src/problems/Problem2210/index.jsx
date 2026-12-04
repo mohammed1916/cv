@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import ShapeView from './ShapeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2210',
@@ -17,19 +19,22 @@ const definition = {
     { name: "Compress runs then compare neighbours", intuition: "Drop repeated neighbours, then count each index whose value is greater or smaller than both of its neighbours.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Repeats collapse', input: '[2,4,1,1,6,5]' },
-    { label: 'Monotone runs', input: '[6,6,5,5,4,1]' },
-    { label: 'Single valley', input: '[3,1,1,3]' },
-    { label: 'Three equal values', input: '[5,5,5]' },
-    { label: 'Largest: 14 values', input: '[9,0,9,0,9,0,9,0,9,0,9,0,9,0]' },
-    { label: 'Long run: 14 values', input: '[4,7,2,8,1,6,3,9,0,5,7,2,8,4]' },
+    { label: 'Flat plateau', input: '[4,4,4,4]' },
+    { label: 'Monotone heights', input: '[1,3,3,6,8,8,9]' },
+    { label: 'One hill', input: '[2,2,5,5,3]' },
+    { label: 'One valley', input: '[9,9,1,1,1,6]' },
+    { label: 'Shortest input', input: '[5,1,5]' },
+    { label: 'Zigzag', input: '[0,9,9,1,6,6,0]' },
   ],
 }
 
 export default function Problem2210Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <ShapeView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

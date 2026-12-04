@@ -18,7 +18,12 @@
   "edgeCases": [
     "An all-legal train needs no removal",
     "An all-illegal train can be removed from an end",
-    "One isolated interior illegal car favors its individual removal"
+    "One isolated interior illegal car favors its individual removal",
+    "A single legal car needs no removal",
+    "A single illegal car at an end costs one",
+    "Illegal cars at both ends can each leave from their own end",
+    "An adjacent interior pair can be cheaper as a removed suffix",
+    "An illegal run at the start is cleared as a prefix"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "cost-rule", "title": "Removal costs" },
+          { "id": "edge-all-legal", "title": "Edge case: no illegal cars" },
+          { "id": "edge-all-illegal", "title": "Edge case: every car illegal" },
+          { "id": "edge-single-illegal", "title": "Edge case: one illegal car at an end" },
+          { "id": "edge-single-legal", "title": "Edge case: a single legal car" },
+          { "id": "edge-isolated-interior", "title": "Edge case: one interior illegal car" },
+          { "id": "edge-both-ends", "title": "Edge case: illegal cars at both ends" },
+          { "id": "edge-adjacent-pair", "title": "Edge case: an adjacent interior pair" },
+          { "id": "edge-illegal-run-start", "title": "Edge case: an illegal run at the start" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "left-prefix", "title": "Clearing from the left" },
+          { "id": "right-suffix", "title": "Clearing from the right" },
+          { "id": "split-point", "title": "Splitting the train" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "one-by-one", "title": "Remove every illegal car individually" },
+          { "id": "try-every-window", "title": "Try every removed prefix and suffix" },
+          { "id": "prefix-suffix-tables", "title": "Precompute both cost tables" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "setup", "title": "Set up the cost tables" },
+          { "id": "prefix", "title": "Fill the left table" },
+          { "id": "suffix", "title": "Fill the right table" },
+          { "id": "split", "title": "Try each split" },
+          { "id": "result", "title": "Return the minimum" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

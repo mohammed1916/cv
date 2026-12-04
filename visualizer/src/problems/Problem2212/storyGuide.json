@@ -27,5 +27,159 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "points-rule",
+            "title": "Points come only from sections Bob wins"
+          },
+          {
+            "id": "edge-one-arrow",
+            "title": "Edge case: one arrow"
+          },
+          {
+            "id": "edge-every-arrow-spent",
+            "title": "Edge case: every arrow is spent"
+          },
+          {
+            "id": "edge-equal-cost",
+            "title": "Edge case: equal prices"
+          },
+          {
+            "id": "edge-max-arrows",
+            "title": "Edge case: the largest budget"
+          },
+          {
+            "id": "edge-zero-arrow-sections",
+            "title": "Edge case: sections Alice skipped"
+          },
+          {
+            "id": "edge-unaffordable-top",
+            "title": "Edge case: a section that is too expensive"
+          },
+          {
+            "id": "edge-section-zero",
+            "title": "Edge case: arrows in section 0"
+          },
+          {
+            "id": "edge-bad-sum",
+            "title": "Edge case: arrows that do not add up"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "budget-table",
+            "title": "A table of best points per budget"
+          },
+          {
+            "id": "win-cost",
+            "title": "Winning costs one more than Alice"
+          },
+          {
+            "id": "leftover-zero",
+            "title": "Leftover arrows cost nothing"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-subsets",
+            "title": "Try every subset of sections"
+          },
+          {
+            "id": "greedy-ratio",
+            "title": "Greedy by points per arrow"
+          },
+          {
+            "id": "budget-dp",
+            "title": "Budget table over sections"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-knapsack",
+            "title": "Chosen strategy: 0/1 knapsack"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "budget",
+            "title": "Start with zero points",
+            "phase": "start",
+            "source": "algorithm-trace-filtered"
+          },
+          {
+            "id": "sections",
+            "title": "Decide each section",
+            "phase": "section",
+            "source": "algorithm-trace-filtered"
+          },
+          {
+            "id": "rebuild",
+            "title": "Rebuild Bob arrows",
+            "phase": "rebuild",
+            "source": "algorithm-trace-filtered"
+          },
+          {
+            "id": "result",
+            "title": "Return the points",
+            "phase": "done",
+            "source": "algorithm-trace-filtered"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

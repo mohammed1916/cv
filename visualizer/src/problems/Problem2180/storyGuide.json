@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "digit-sum-rule", "title": "Digit sum rule" },
+          { "id": "edge-smallest", "title": "Edge case: the smallest input" },
+          { "id": "edge-first-even", "title": "Edge case: the first even sum" },
+          { "id": "edge-zero-excluded", "title": "Edge case: zero is not counted" },
+          { "id": "edge-power-of-ten", "title": "Edge case: crossing a power of ten" },
+          { "id": "edge-two-digit-sum", "title": "Edge case: digits add, not the number" },
+          { "id": "edge-cap", "title": "Edge case: the largest allowed value" },
+          { "id": "edge-invalid-low", "title": "Edge case: below the range" },
+          { "id": "edge-invalid-high", "title": "Edge case: above the cap" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "digit-sum-first", "title": "Add the digits first" },
+          { "id": "parity-decides", "title": "Only parity matters" },
+          { "id": "blocks-of-ten", "title": "Blocks of ten" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "direct-walk", "title": "Walk every integer" },
+          { "id": "block-shortcut", "title": "Count whole blocks" },
+          { "id": "prefix-parity", "title": "Use the prefix parity" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start the count" },
+          { "id": "scan", "title": "Scan each integer" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "move-rule",
+            "title": "The two moves and working backward"
+          },
+          {
+            "id": "edge-target-one",
+            "title": "Edge case: target already one"
+          },
+          {
+            "id": "edge-no-doublings",
+            "title": "Edge case: no doublings"
+          },
+          {
+            "id": "edge-power-of-two",
+            "title": "Edge case: repeated halving"
+          },
+          {
+            "id": "edge-odd-start",
+            "title": "Edge case: odd target first"
+          },
+          {
+            "id": "edge-surplus-doublings",
+            "title": "Edge case: more doublings than needed"
+          },
+          {
+            "id": "edge-doublings-run-out",
+            "title": "Edge case: doublings run out midway"
+          },
+          {
+            "id": "edge-limit-reached",
+            "title": "Edge case: budget spent before the rest"
+          },
+          {
+            "id": "edge-large-target",
+            "title": "Edge case: very large target"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "work-backwards",
+            "title": "Start from the target"
+          },
+          {
+            "id": "halve-when-even",
+            "title": "Halve only when even"
+          },
+          {
+            "id": "increments-after-budget",
+            "title": "Increments once doublings are spent"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "forward-search",
+            "title": "Search every forward sequence"
+          },
+          {
+            "id": "forward-table",
+            "title": "Table over value and doublings"
+          },
+          {
+            "id": "backward-branching",
+            "title": "Branch on both backward moves"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "halve-step",
+            "title": "Undo a doubling"
+          },
+          {
+            "id": "decrement-step",
+            "title": "Undo an increment"
+          },
+          {
+            "id": "finish-step",
+            "title": "Count the remaining increments"
+          },
+          {
+            "id": "done-step",
+            "title": "Return the total"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

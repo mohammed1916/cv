@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2027',
@@ -8,7 +10,7 @@ const definition = {
   inputLabel: 'String of X and O (JSON)',
   url: 'https://leetcode.com/problems/minimum-moves-to-convert-string/',
   complexity: 'O(n) time: each move skips three positions.',
-  question: "Find the minimum number of moves to convert a string so that no three consecutive characters are 'X'.",
+  question: "Find the fewest moves that convert every X to O, where one move turns three consecutive characters into O.",
   approaches: [
     { name: "Greedy skip", intuition: "Scan from the left; when an X starts a block of three, convert it and skip the next two characters.", time: "O(n)", space: "O(1)" },
   ],
@@ -20,7 +22,9 @@ const definition = {
 }
 
 export default function MinimumMovesToConvertString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
     const { s, l, r, moves } = step.snapshot
     return <>
       <IndexedSequence label="Characters" length={s.length} valueAt={i => s[i]} active={r >= 0 ? r : l}

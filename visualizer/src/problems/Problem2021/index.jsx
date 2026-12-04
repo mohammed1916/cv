@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2021',
@@ -19,7 +21,8 @@ const definition = {
 }
 
 export default function BrightestPositionOnStreet() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { lights, points, point, brightness, best, answer } = step.snapshot
     const lo = Math.min(...lights.map(([p, r]) => p - r)), hi = Math.max(...lights.map(([p, r]) => p + r))
     const span = Math.max(1, hi - lo)

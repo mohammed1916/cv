@@ -1,5 +1,4 @@
 {
-  "number": "2178",
   "title": "Maximum Split of Positive Even Integers",
   "goal": "Split an even total into as many distinct positive even values as possible.",
   "strategy": "Choose the smallest unused even values while they fit. Any leftover even amount is smaller than the next candidate, so adding it to the last chosen value preserves distinctness without reducing the count.",
@@ -27,5 +26,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "number": "2178",
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "even-parts-rule", "title": "Every part is even and distinct" },
+          { "id": "edge-odd-total", "title": "Edge case: odd total" },
+          { "id": "edge-tiny-odd", "title": "Edge case: total of one" },
+          { "id": "edge-smallest-total", "title": "Edge case: total of two" },
+          { "id": "edge-single-part", "title": "Edge case: total of four" },
+          { "id": "edge-exact-sum", "title": "Edge case: exact consecutive evens" },
+          { "id": "edge-remainder", "title": "Edge case: leftover goes to last part" },
+          { "id": "edge-largest-total", "title": "Edge case: largest allowed total" },
+          { "id": "edge-rejected-zero", "title": "Edge case: zero is rejected" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "parity-first", "title": "Parity decides everything" },
+          { "id": "smallest-first", "title": "Use the smallest parts first" },
+          { "id": "leftover-stays-even", "title": "The leftover stays even" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-split", "title": "Try every split" },
+          { "id": "sum-table", "title": "Table of reachable sums" },
+          { "id": "greedy-smallest", "title": "Greedy smallest-first" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "check-parity", "title": "Check the parity" },
+          { "id": "take-parts", "title": "Take the next even part" },
+          { "id": "absorb-rest", "title": "Absorb the leftover" },
+          { "id": "return-result", "title": "Return the parts" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

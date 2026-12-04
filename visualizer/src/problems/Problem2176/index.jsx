@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import PairScanView from './PairScanView'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
 
 const definition = {
   number: '2176',
@@ -17,8 +19,8 @@ const definition = {
     { name: "Check every pair", intuition: "For each pair of indices i < j, test the equal values and the divisibility of i * j by k.", time: "O(n^2)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Repeats', input: '{"nums":[3,1,2,2,2,1,3],"k":2}' },
-    { label: 'No repeats', input: '{"nums":[1,2,3,4],"k":1}' },
+    { label: 'Repeats', input: '{"nums":[6,2,6,6,2],"k":3}' },
+    { label: 'No repeats', input: '{"nums":[8,1,5,9],"k":2}' },
     { label: 'Divisor check', input: '{"nums":[5,5,5],"k":2}' },
     { label: 'Single value', input: '{"nums":[4],"k":1}' },
     { label: 'Pair with index product zero', input: '{"nums":[2,2],"k":2}' },
@@ -30,8 +32,11 @@ const definition = {
 
 export default function Problem2176Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <PairScanView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

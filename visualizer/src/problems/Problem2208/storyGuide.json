@@ -27,5 +27,147 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "halve-rule",
+            "title": "One operation halves one value"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Edge case: single value"
+          },
+          {
+            "id": "edge-equal-values",
+            "title": "Edge case: equal values"
+          },
+          {
+            "id": "edge-dominant-value",
+            "title": "Edge case: one dominant value"
+          },
+          {
+            "id": "edge-exact-half",
+            "title": "Edge case: exact half reached"
+          },
+          {
+            "id": "edge-repeated-halving",
+            "title": "Edge case: same value halved twice"
+          },
+          {
+            "id": "edge-fractional-halves",
+            "title": "Edge case: fractional halves"
+          },
+          {
+            "id": "edge-size-cap",
+            "title": "Edge case: eight-value cap"
+          },
+          {
+            "id": "edge-out-of-range",
+            "title": "Edge case: rejected input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "two-passes",
+            "title": "Fix the target first"
+          },
+          {
+            "id": "greedy-idea",
+            "title": "Halve the largest value"
+          },
+          {
+            "id": "largest-first",
+            "title": "Keep the largest value on top"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "exhaustive-search",
+            "title": "Try every order"
+          },
+          {
+            "id": "input-order",
+            "title": "Halve in input order"
+          },
+          {
+            "id": "heap-largest",
+            "title": "Halve the largest with a heap"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "build-heap",
+            "title": "Build the max-heap"
+          },
+          {
+            "id": "halve-top",
+            "title": "Halve the top value"
+          },
+          {
+            "id": "return-ops",
+            "title": "Return the operation count"
+          }
+        ],
+        "source": "algorithm-trace-filtered"
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

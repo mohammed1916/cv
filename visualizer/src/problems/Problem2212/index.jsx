@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import SectionsView from './SectionsView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import { edgeExamples } from './learningSteps.js'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2212',
@@ -17,19 +20,22 @@ const definition = {
     { name: "Bitmask over sections", intuition: "Each section is either won or lost; try every subset of sections, spend the minimum arrows to win them, and keep the best total.", time: "O(2^12 * 12)", space: "O(12)" },
   ],
   examples: [
-    { label: 'Four arrows', input: '{"numArrows":4,"aliceArrows":[0,0,0,0,0,0,0,0,0,1,1,2]}' },
-    { label: 'Six arrows', input: '{"numArrows":6,"aliceArrows":[2,0,0,0,0,0,0,0,0,1,0,3]}' },
-    { label: 'Five arrows', input: '{"numArrows":5,"aliceArrows":[0,3,0,0,0,0,0,0,0,0,0,2]}' },
-    { label: 'Single arrow', input: '{"numArrows":1,"aliceArrows":[0,0,0,0,0,0,0,0,0,0,0,1]}' },
-    { label: 'Tie at two sections', input: '{"numArrows":4,"aliceArrows":[0,0,0,0,0,0,0,0,0,0,2,2]}' },
-    { label: 'Largest: twelve arrows', input: '{"numArrows":12,"aliceArrows":[1,1,1,1,1,1,1,1,1,1,1,1]}' },
+    { label: 'One arrow, top section unguarded', input: JSON.stringify(edgeExamples.oneArrow) },
+    { label: 'Six arrows, every one spent', input: JSON.stringify(edgeExamples.everySpent) },
+    { label: 'Two arrows, equal prices', input: JSON.stringify(edgeExamples.equalCost) },
+    { label: 'Twelve arrows, all in section 0', input: JSON.stringify(edgeExamples.allInZero) },
+    { label: 'Seven arrows, mixed counts', input: JSON.stringify(edgeExamples.mixed) },
+    { label: 'Three arrows, top section too dear', input: JSON.stringify(edgeExamples.unaffordableTop) },
   ],
 }
 
 export default function Problem2212Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <SectionsView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

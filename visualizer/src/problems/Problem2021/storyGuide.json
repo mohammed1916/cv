@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "lamp-rule",
+            "title": "Each lamp lights an inclusive range"
+          },
+          {
+            "id": "edge-single-lamp",
+            "title": "Edge case: one lamp"
+          },
+          {
+            "id": "edge-zero-range",
+            "title": "Edge case: zero range"
+          },
+          {
+            "id": "edge-equal-peaks",
+            "title": "Edge case: equal separated peaks"
+          },
+          {
+            "id": "edge-right-endpoint",
+            "title": "Edge case: right endpoint stays lit"
+          },
+          {
+            "id": "edge-negative-positions",
+            "title": "Edge case: negative positions"
+          },
+          {
+            "id": "edge-stacked-lamps",
+            "title": "Edge case: stacked lamps"
+          },
+          {
+            "id": "edge-touching-lamps",
+            "title": "Edge case: touching lamps"
+          },
+          {
+            "id": "edge-empty-input",
+            "title": "Edge case: empty input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "change-points",
+            "title": "Brightness changes only at events"
+          },
+          {
+            "id": "running-total",
+            "title": "A running total of changes"
+          },
+          {
+            "id": "leftmost-tie",
+            "title": "Keep the leftmost tie"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "every-integer-scan",
+            "title": "Check every integer"
+          },
+          {
+            "id": "per-lamp-scan",
+            "title": "Scan each lamp against the others"
+          },
+          {
+            "id": "endpoint-sweep",
+            "title": "Sweep the endpoint events"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "build-events",
+            "title": "Record the events"
+          },
+          {
+            "id": "sweep-brightness",
+            "title": "Sweep the brightness"
+          },
+          {
+            "id": "new-brightest",
+            "title": "Record a new brightest point"
+          },
+          {
+            "id": "return-answer",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -31,5 +31,88 @@
   "source": [
     "src/problems/Problem207/index.jsx",
     "src/problems/Problem207/CourseScheduleVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-prerequisites-first", "title": "Prerequisites come first" },
+          { "id": "edge-no-pairs", "title": "Edge case: no prerequisite pairs" },
+          { "id": "edge-self-loop", "title": "Edge case: a course needs itself" },
+          { "id": "edge-two-course-loop", "title": "Edge case: two courses need each other" },
+          { "id": "edge-chain", "title": "Edge case: a simple chain" },
+          { "id": "edge-shared-prerequisite", "title": "Edge case: a shared prerequisite" },
+          { "id": "edge-long-cycle", "title": "Edge case: a loop through every course" },
+          { "id": "edge-cycle-elsewhere", "title": "Edge case: a loop beside free courses" },
+          { "id": "edge-empty", "title": "Edge case: zero courses" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "visit-once", "title": "Visit each course once" },
+          { "id": "in-progress-loop", "title": "An in-progress course means a loop" },
+          { "id": "finish-after-prereqs", "title": "Finish after prerequisites" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-paths", "title": "Check every path" },
+          { "id": "kahn-peel", "title": "Peel off free courses" },
+          { "id": "dfs-three-states", "title": "Depth-first search with three states" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "init-question", "title": "Ask the question" },
+          { "id": "add-prerequisite", "title": "Add each prerequisite edge" },
+          { "id": "start-search", "title": "Start a search" },
+          { "id": "visit-course", "title": "Visit a course" },
+          { "id": "follow-prerequisite", "title": "Follow a prerequisite" },
+          { "id": "finish-course", "title": "Finish a course" },
+          { "id": "report-cycle", "title": "Report a cycle" },
+          { "id": "report-answer", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

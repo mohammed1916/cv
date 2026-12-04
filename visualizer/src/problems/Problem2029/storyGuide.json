@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "residue-rule",
+            "title": "Residues decide the game"
+          },
+          {
+            "id": "edge-single-stone",
+            "title": "Edge case: one stone"
+          },
+          {
+            "id": "edge-single-zero-stone",
+            "title": "Edge case: one zero-residue stone"
+          },
+          {
+            "id": "edge-no-zero-stones",
+            "title": "Edge case: no zero-residue stones"
+          },
+          {
+            "id": "edge-missing-residue",
+            "title": "Edge case: a missing residue"
+          },
+          {
+            "id": "edge-odd-gap-two",
+            "title": "Edge case: odd zeros, gap of two"
+          },
+          {
+            "id": "edge-odd-gap-three",
+            "title": "Edge case: odd zeros, gap of three"
+          },
+          {
+            "id": "edge-large-values",
+            "title": "Edge case: large values"
+          },
+          {
+            "id": "edge-repeated-residue",
+            "title": "Edge case: repeated residues"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-residues",
+            "title": "Replace values by residues"
+          },
+          {
+            "id": "intuition-zeros",
+            "title": "Why zero-residue stones matter"
+          },
+          {
+            "id": "intuition-gap",
+            "title": "Why the gap must exceed two"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute",
+            "title": "Search every game state"
+          },
+          {
+            "id": "alt-memo",
+            "title": "Memoize game states"
+          },
+          {
+            "id": "alt-counts",
+            "title": "Count residues once"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "count-residues",
+            "title": "Count the residues"
+          },
+          {
+            "id": "even-zeros-rule",
+            "title": "Even zero count"
+          },
+          {
+            "id": "odd-zeros-rule",
+            "title": "Odd zero count"
+          },
+          {
+            "id": "result",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

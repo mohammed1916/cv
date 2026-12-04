@@ -18,7 +18,12 @@
   "edgeCases": [
     "One bus must finish every requested trip",
     "The first completed trip comes from the fastest bus",
-    "Equal-duration buses complete trips simultaneously"
+    "Equal-duration buses complete trips simultaneously",
+    "A slow bus contributes nothing before its first trip",
+    "The first feasible time is the answer, not any feasible time",
+    "The upper bound fastest-time times trips is always feasible",
+    "Largest allowed buses, times and trips",
+    "A bus with time 1 sets the answer to the trip count"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "trip-rule", "title": "Trips per bus by a given time" },
+          { "id": "edge-single-bus", "title": "Edge case: one bus must finish every trip" },
+          { "id": "edge-fastest-first", "title": "Edge case: the first trip comes from the fastest bus" },
+          { "id": "edge-equal-buses", "title": "Edge case: equal buses finish together" },
+          { "id": "edge-slow-bus", "title": "Edge case: a slow bus contributes nothing early" },
+          { "id": "edge-first-feasible", "title": "Edge case: the first feasible time is the answer" },
+          { "id": "edge-upper-bound", "title": "Edge case: the upper bound is feasible" },
+          { "id": "edge-largest-input", "title": "Edge case: largest allowed input" },
+          { "id": "edge-unit-time", "title": "Edge case: a bus with time 1" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "monotone-feasibility", "title": "More time never completes fewer trips" },
+          { "id": "probe-counts", "title": "Probe a time and count trips" },
+          { "id": "answer-range", "title": "The answer lies in a known range" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "linear-scan-times", "title": "Scan every time from 1 upward" },
+          { "id": "simulate-trips-heap", "title": "Simulate trips with a min-heap" },
+          { "id": "binary-search-time", "title": "Binary search the time" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "set-range", "title": "Set the search range" },
+          { "id": "probe-time", "title": "Probe the middle time" },
+          { "id": "return-answer", "title": "Return the smallest feasible time" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

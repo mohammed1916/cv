@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "group-rule", "title": "Groups are consecutive blocks of k" },
+          { "id": "edge-exact-division", "title": "Edge case: exact division" },
+          { "id": "edge-group-size-one", "title": "Edge case: group size one" },
+          { "id": "edge-group-wider-than-string", "title": "Edge case: group wider than the string" },
+          { "id": "edge-last-group-padded", "title": "Edge case: short last group" },
+          { "id": "edge-single-letter", "title": "Edge case: single letter" },
+          { "id": "edge-repeated-letters", "title": "Edge case: repeated letters" },
+          { "id": "edge-fill-letter-in-input", "title": "Edge case: fill letter also in the input" },
+          { "id": "edge-whole-string-one-group", "title": "Edge case: whole string in one group" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "slice-by-step", "title": "Jump by k" },
+          { "id": "short-tail-only", "title": "Only the tail can be short" },
+          { "id": "fill-touches-tail", "title": "Fill touches only the tail" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "per-character-append", "title": "Append one character at a time" },
+          { "id": "manual-index-slices", "title": "Slice with manual indexes" },
+          { "id": "regex-chunks", "title": "Split with a pattern" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "cut-group", "title": "Cut a full group" },
+          { "id": "pad-group", "title": "Pad the short last group" },
+          { "id": "result", "title": "Return the groups" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

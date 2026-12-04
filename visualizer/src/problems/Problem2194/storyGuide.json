@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-column-major", "title": "Order: column by column" },
+          { "id": "edge-single-cell", "title": "Edge case: one cell" },
+          { "id": "edge-one-row", "title": "Edge case: one row" },
+          { "id": "edge-one-column", "title": "Edge case: one column" },
+          { "id": "edge-full-width", "title": "Edge case: widest range" },
+          { "id": "edge-last-row", "title": "Edge case: last row digit" },
+          { "id": "edge-square", "title": "Edge case: two by two block" },
+          { "id": "edge-reversed-corners", "title": "Edge case: reversed corners" },
+          { "id": "edge-bad-format", "title": "Edge case: malformed text" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "corners-decode", "title": "Read the corners" },
+          { "id": "two-loops", "title": "Loops follow the rectangle" },
+          { "id": "column-order", "title": "Why columns come outside" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "grid-filter", "title": "Filter a whole sheet" },
+          { "id": "row-major-sort", "title": "Walk rows, then sort" },
+          { "id": "offset-fill", "title": "Fill by offsets" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "trace-corners", "title": "Read the corners" },
+          { "id": "trace-walk", "title": "Walk the rectangle" },
+          { "id": "trace-done", "title": "Return the cells" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -17,8 +17,13 @@
   },
   "edgeCases": [
     "An all-black floor has no uncovered white cost",
-    "A long carpet can cover the entire floor",
-    "No carpet leaves every white tile visible"
+    "A carpet as long as the floor covers everything",
+    "No carpets leaves every white tile visible",
+    "A single white tile is covered by one carpet",
+    "Carpets may overlap",
+    "Spare carpets do not add coverage",
+    "A carpet longer than the floor is rejected",
+    "An empty floor is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "coverage-rule", "title": "Cover as many white tiles as possible" },
+          { "id": "edge-all-black", "title": "Edge case: an all-black floor" },
+          { "id": "edge-full-carpet", "title": "Edge case: a carpet as long as the floor" },
+          { "id": "edge-no-carpets", "title": "Edge case: no carpets" },
+          { "id": "edge-single-white", "title": "Edge case: one white tile" },
+          { "id": "edge-overlap", "title": "Edge case: carpets overlap" },
+          { "id": "edge-spare-carpets", "title": "Edge case: spare carpets" },
+          { "id": "edge-long-carpet", "title": "Edge case: carpet longer than the floor" },
+          { "id": "edge-empty-floor", "title": "Edge case: empty floor" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "tile-choice", "title": "Each tile is bare or the end of a carpet" },
+          { "id": "carpet-jump", "title": "A carpet ending here starts back its length" },
+          { "id": "overlap-allowed", "title": "Overlap never hurts" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-placements", "title": "Try every carpet placement" },
+          { "id": "track-last-carpet", "title": "Track where the last carpet ended" },
+          { "id": "prefix-dp", "title": "Prefix table over tiles and carpets" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "init-table", "title": "Start the empty table" },
+          { "id": "fill-rows", "title": "Fill each tile and carpet count" },
+          { "id": "read-result", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

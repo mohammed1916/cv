@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -18,7 +20,8 @@ const definition = {
 }
 
 export default function NetworkBecomesIdle() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { n, dist, patience, info, current, answer } = step.snapshot
     return <>
       <table aria-label="Servers and their timing" style={{ borderCollapse: 'collapse', fontFamily: 'monospace', color: 'var(--text)' }}>

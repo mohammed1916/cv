@@ -1,5 +1,4 @@
 {
-  "number": "2124",
   "title": "Check if All A's Appears Before All B's",
   "goal": "Check that no a appears after any b.",
   "strategy": "Once the scan enters the b suffix, another a violates the required order. A string containing only one letter type satisfies the rule.",
@@ -27,5 +26,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-a-before-b", "title": "Every a before every b" },
+          { "id": "edge-single-a", "title": "Edge case: one a" },
+          { "id": "edge-single-b", "title": "Edge case: one b" },
+          { "id": "edge-all-a", "title": "Edge case: only a letters" },
+          { "id": "edge-all-b", "title": "Edge case: only b letters" },
+          { "id": "edge-a-after-b", "title": "Edge case: an a after a b" },
+          { "id": "edge-b-then-a", "title": "Edge case: shortest failing string" },
+          { "id": "edge-ordered-mixed", "title": "Edge case: mixed and ordered" },
+          { "id": "edge-length-limit", "title": "Edge case: length limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-order-sweep", "title": "Read in order" },
+          { "id": "intuition-first-b-boundary", "title": "The first b is a boundary" },
+          { "id": "intuition-stop-at-violation", "title": "Stop at the first violation" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-last-a-first-b", "title": "Last a versus first b" },
+          { "id": "alt-sorted-copy", "title": "Compare with a sorted copy" },
+          { "id": "alt-pairwise-check", "title": "Check every pair" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "scan", "title": "Scan letters in order" },
+          { "id": "seen", "title": "Set the flag at a b" },
+          { "id": "fail", "title": "Return false on an a after a b" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

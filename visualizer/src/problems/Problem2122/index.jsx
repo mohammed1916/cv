@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2122',
@@ -18,15 +20,22 @@ const definition = {
     { name: "Try each candidate offset", intuition: "The smallest value must be a lower element, so try each remaining value as its partner, derive the offset, and check that the rest pairs up.", time: "O(n^2 log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Partner gap of 4', input: '[3,7,7,11]' },
-    { label: 'Small pair', input: '[1,3,3,5]' }, { label: "Smallest pair", input: "[1,1]" }, { label: "Equal values", input: "[5,5,5,5]" }, { label: "Extreme values", input: "[1000,1,1000,1,1000,1,1000,1,1000,1,1000,1,1000,1,1000,1,1000,1,1000,1]" }, { label: "Long run: 20 values", input: "[562,955,328,391,978,541,720,430,283,479,237,211,799,574,761,850,981,451,338,136]" },
+    { label: 'Failed first candidate', input: '[1,2,3,5,6,7]' },
+    { label: 'Repeated values', input: '[1,1,3,3]' },
+    { label: 'Unsorted input', input: '[9,3,7,5]' },
+    { label: 'Two observations', input: '[4,6]' },
+    { label: 'Odd gap skipped', input: '[1,2,3,4]' },
+    { label: 'Zero gap skipped', input: '[5,5,7,7]' },
   ],
 }
 
 export default function Problem2122Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ step }) => (
         <>
           <IndexedSequence label="Sorted numbers (l = lowest unused)" length={step.sorted.length} valueAt={i => step.sorted[i]} active={step.l} roleAt={i => (i === step.candidate ? 'candidate' : i === step.l ? 'l' : '')} />

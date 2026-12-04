@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "ranking-rule", "title": "Ranking order" },
+          { "id": "edge-single-location", "title": "Edge case: one location and one query" },
+          { "id": "edge-equal-scores", "title": "Edge case: equal scores" },
+          { "id": "edge-answer-shifts", "title": "Edge case: a returned name at a later rank" },
+          { "id": "edge-max-score", "title": "Edge case: largest score" },
+          { "id": "edge-min-score", "title": "Edge case: smallest score" },
+          { "id": "edge-adds-then-queries", "title": "Edge case: many adds before queries" },
+          { "id": "edge-unique-names", "title": "Edge case: a repeated name" },
+          { "id": "edge-query-without-location", "title": "Edge case: a query with no location" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "keep-sorted", "title": "Keep the ranking sorted" },
+          { "id": "binary-slot", "title": "Find the slot by binary search" },
+          { "id": "query-index", "title": "The i-th query reads the i-th entry" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "sort-per-query", "title": "Sort everything at each query" },
+          { "id": "heap-pop-restore", "title": "Pop from a heap and restore" },
+          { "id": "sorted-insertion", "title": "Insert in sorted order" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start with an empty ranking" },
+          { "id": "impl-search", "title": "Binary search for the slot" },
+          { "id": "impl-insert", "title": "Insert and shift lower ranks" },
+          { "id": "impl-get", "title": "Answer the i-th query" },
+          { "id": "impl-done", "title": "Return the answers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

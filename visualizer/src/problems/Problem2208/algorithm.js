@@ -7,7 +7,7 @@ const MAX_VALUE = 20
 
 export function parseInput(text) {
   let nums
-  try { nums = JSON.parse(text) } catch { throw new Error('Use a JSON array of positive integers, e.g. [5,19,8,1].') }
+  try { nums = JSON.parse(text) } catch { throw new Error('Use a JSON array of positive integers, e.g. [9,6,6].') }
   if (!Array.isArray(nums) || nums.length < 1 || nums.length > MAX_LEN) throw new Error(`Use 1 to ${MAX_LEN} values. The visualization caps the length there.`)
   if (!nums.every(v => Number.isInteger(v) && v >= 1 && v <= MAX_VALUE)) throw new Error(`Each value is an integer from 1 to ${MAX_VALUE}.`)
   return { nums }

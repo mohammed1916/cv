@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "paint-rule", "title": "Each day paints a half-open range" },
+          { "id": "edge-single-cell", "title": "Edge case: a one-cell range" },
+          { "id": "edge-repeat", "title": "Edge case: a repeated interval" },
+          { "id": "edge-touching", "title": "Edge case: touching intervals" },
+          { "id": "edge-nested", "title": "Edge case: a nested interval" },
+          { "id": "edge-partial", "title": "Edge case: partial overlap" },
+          { "id": "edge-gap", "title": "Edge case: a gap between days" },
+          { "id": "edge-full-range", "title": "Edge case: the full range on day one" },
+          { "id": "edge-last-cell", "title": "Edge case: the last cell" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "cells-once", "title": "Each cell is counted once" },
+          { "id": "mark-as-you-go", "title": "Mark cells as the day walks" },
+          { "id": "skip-painted", "title": "Skip painted runs" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-mark", "title": "Mark every cell in every day" },
+          { "id": "sort-and-merge", "title": "Sort and merge the intervals" },
+          { "id": "pointer-skip", "title": "Jump with next-unpainted pointers" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "day", "title": "Start a day" },
+          { "id": "paint", "title": "Paint an unpainted cell" },
+          { "id": "skip", "title": "Record the day's count" },
+          { "id": "done", "title": "Return the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

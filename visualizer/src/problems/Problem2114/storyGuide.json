@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "word-count-rule", "title": "Words are spaces plus one" },
+          { "id": "edge-one-word", "title": "Edge case: one word" },
+          { "id": "edge-ties", "title": "Edge case: equal word counts" },
+          { "id": "edge-later-max", "title": "Edge case: a later sentence wins" },
+          { "id": "edge-first-max", "title": "Edge case: first of equal maxima" },
+          { "id": "edge-max-length", "title": "Edge case: longest allowed sentence" },
+          { "id": "edge-many-sentences", "title": "Edge case: twelve sentences" },
+          { "id": "edge-spacing", "title": "Edge case: single spaces only" },
+          { "id": "edge-empty", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "spaces-are-gaps", "title": "Spaces separate words" },
+          { "id": "keep-best", "title": "Keep the best so far" },
+          { "id": "one-pass", "title": "One pass is enough" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "split-length", "title": "Split each sentence and count" },
+          { "id": "count-spaces", "title": "Count spaces without splitting" },
+          { "id": "regex-words", "title": "Match words with a pattern" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "implement-count", "title": "Count the words in a sentence" },
+          { "id": "implement-best", "title": "Keep the largest count" },
+          { "id": "implement-result", "title": "Return the largest count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import WindowMarkView from './WindowMarkView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import { getLearningSteps } from './learningSteps'
+import LearningScenes from './LearningScenes'
 
 const definition = {
   number: '2200',
@@ -9,7 +12,7 @@ const definition = {
   build: buildTrace,
   code,
   python,
-  inputLabel: 'JSON with nums, key and k, e.g. {"nums":[3,4,9,1,3,9,5],"key":9,"k":1}',
+  inputLabel: 'JSON with nums, key and k, e.g. {"nums":[7,2,7,0,0,2,1,7],"key":7,"k":2}',
   url: 'https://leetcode.com/problems/find-all-k-distant-indices-in-an-array/',
   complexity: 'O(n * k) time in this window walk, or O(n) with a sweep. The page caps the length at 14 and values at 9.',
   question: "Return every index within distance k of some index that holds a given key value, in increasing order.",
@@ -17,19 +20,22 @@ const definition = {
     { name: "Mark neighbourhoods around keys", intuition: "For each key position, mark every index within distance k, then collect the marked indices in order.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Two keys', input: '{"nums":[3,4,9,1,3,9,5],"key":9,"k":1}' },
-    { label: 'All equal', input: '{"nums":[2,2,2,2,2],"key":2,"k":0}' },
-    { label: 'Edge key', input: '{"nums":[1,0,0,0,0],"key":1,"k":1}' },
-    { label: 'Single value key', input: '{"nums":[5],"key":5,"k":0}' },
-    { label: 'Repeated key', input: '{"nums":[4,4,4,4],"key":4,"k":2}' },
-    { label: 'Long run: 14 values', input: '{"nums":[3,1,4,1,5,9,2,6,5,3,5,8,9,7],"key":5,"k":7}' },
+    { label: 'Sparse keys', input: '{"nums":[7,2,7,0,0,2,1,7],"key":7,"k":2}' },
+    { label: 'Constant run', input: '{"nums":[1,1,1,1],"key":1,"k":1}' },
+    { label: 'Key at both ends', input: '{"nums":[9,0,0,0,0,0,9],"key":9,"k":2}' },
+    { label: 'Wide mixed', input: '{"nums":[5,1,6,5,0,2,5,4,3,5],"key":5,"k":3}' },
+    { label: 'Single element', input: '{"nums":[4],"key":4,"k":0}' },
+    { label: 'Radius zero, repeats', input: '{"nums":[0,3,0,8,0,3],"key":3,"k":0}' },
   ],
 }
 
 export default function Problem2200Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <WindowMarkView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

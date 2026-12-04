@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "split-rule",
+            "title": "Score of a split"
+          },
+          {
+            "id": "edge-all-zeros",
+            "title": "Edge case: all zeros"
+          },
+          {
+            "id": "edge-all-ones",
+            "title": "Edge case: all ones"
+          },
+          {
+            "id": "edge-single-element",
+            "title": "Edge case: single element"
+          },
+          {
+            "id": "edge-tie-ends",
+            "title": "Edge case: tie at both ends"
+          },
+          {
+            "id": "edge-several-best",
+            "title": "Edge case: several best splits"
+          },
+          {
+            "id": "edge-longest-input",
+            "title": "Edge case: longest input"
+          },
+          {
+            "id": "edge-score-steps",
+            "title": "Edge case: score changes per step"
+          },
+          {
+            "id": "edge-empty-rejected",
+            "title": "Edge case: empty input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "running-score",
+            "title": "Score from the previous split"
+          },
+          {
+            "id": "one-element-moves",
+            "title": "One element moves left"
+          },
+          {
+            "id": "incremental-update",
+            "title": "Update instead of recount"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force-count",
+            "title": "Recount every split"
+          },
+          {
+            "id": "prefix-sums",
+            "title": "Precomputed prefix counts"
+          },
+          {
+            "id": "running-counts",
+            "title": "Running counts in one sweep"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start at split 0"
+          },
+          {
+            "id": "impl-score",
+            "title": "Score each split"
+          },
+          {
+            "id": "impl-move",
+            "title": "Move an element left"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the best splits"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

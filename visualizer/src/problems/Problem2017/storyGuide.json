@@ -27,5 +27,151 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Rules and edge cases",
+        "scenes": [
+          {
+            "id": "grid-rule",
+            "title": "The two-robot rule"
+          },
+          {
+            "id": "edge-min-width",
+            "title": "Edge case: two columns"
+          },
+          {
+            "id": "edge-max-width",
+            "title": "Edge case: twelve columns"
+          },
+          {
+            "id": "edge-max-values",
+            "title": "Edge case: 100-point cells"
+          },
+          {
+            "id": "edge-zero-points",
+            "title": "Edge case: all zero points"
+          },
+          {
+            "id": "edge-equal-rows",
+            "title": "Edge case: equal rows"
+          },
+          {
+            "id": "edge-switch-last",
+            "title": "Edge case: best switch at the end"
+          },
+          {
+            "id": "edge-switch-first",
+            "title": "Edge case: best switch at the start"
+          },
+          {
+            "id": "edge-large-top",
+            "title": "Edge case: large top suffix"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Build the idea",
+        "scenes": [
+          {
+            "id": "prefix-remainder",
+            "title": "Top remainder"
+          },
+          {
+            "id": "bottom-prefix",
+            "title": "Bottom skipped cells"
+          },
+          {
+            "id": "best-of-two",
+            "title": "Second robot takes the larger"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Other ways to solve it",
+        "scenes": [
+          {
+            "id": "try-every-column",
+            "title": "Try every column"
+          },
+          {
+            "id": "recompute-sums",
+            "title": "Recompute the sums"
+          },
+          {
+            "id": "min-over-candidates",
+            "title": "Keep all candidates"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Choose a strategy",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implementation",
+        "title": "Trace the code",
+        "scenes": [
+          {
+            "id": "build-totals",
+            "title": "Build the totals"
+          },
+          {
+            "id": "check-switch",
+            "title": "Check each switch column"
+          },
+          {
+            "id": "keep-best",
+            "title": "Keep the best candidate"
+          },
+          {
+            "id": "return-best",
+            "title": "Return the smallest total"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Full trace",
+        "source": "algorithm-trace",
+        "scenes": []
+      }
+    ]
   }
 }

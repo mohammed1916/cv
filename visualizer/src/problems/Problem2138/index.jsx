@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2138',
@@ -18,20 +20,22 @@ const definition = {
     { name: "Slice by step", intuition: "Cut the string every k characters and pad the final piece.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Padded last group', input: '{"s":"abcdefghij","k":3,"fill":"x"}' },
-    { label: 'Exact fit', input: '{"s":"nolog","k":5,"fill":"q"}' },
-    { label: 'Single letter', input: '{"s":"a","k":1,"fill":"z"}' },
-    { label: 'Group longer than the string', input: '{"s":"ab","k":5,"fill":"x"}' },
-    { label: 'Repeated letters, exact fit', input: '{"s":"aaaa","k":2,"fill":"b"}' },
-    { label: 'Largest string, one group', input: '{"s":"abcdefghijklmnopqrstuvwxyzabcdefghijklmn","k":40,"fill":"q"}' },
-    { label: 'Long run: 40 letters', input: '{"s":"mjruusqgqtnphrmsyakuzqtyjahyyzsxcpidmmzm","k":7,"fill":"x"}' },
+    { label: 'Last group padded', input: '{"s":"abcdexy","k":3,"fill":"x"}' },
+    { label: 'Exact fit', input: '{"s":"abcdef","k":3,"fill":"x"}' },
+    { label: 'Group size one', input: '{"s":"hello","k":1,"fill":"z"}' },
+    { label: 'Group wider than the string', input: '{"s":"m","k":4,"fill":"q"}' },
+    { label: 'Repeated letters', input: '{"s":"bbbbb","k":2,"fill":"c"}' },
+    { label: 'Longest input, padded tail', input: '{"s":"jqzkwvtmrbyhpxaelnsgdocufiqjzkwvtmrbyhpx","k":7,"fill":"x"}' },
   ],
 }
 
 export default function Problem2138Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => (
         <>
           <IndexedSequence label="String (l to r is the group being cut)" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.l >= 0 ? step.l : -1} roleAt={i => (step.l >= 0 && i >= step.l && i <= step.r ? 'group' : '')} />

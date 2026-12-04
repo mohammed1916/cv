@@ -5,14 +5,14 @@
   "strategy": "Pair the leftmost unsettled letter with its rightmost available match and bubble that match to the right boundary. If the letter has no partner, move it one step toward the center and retry.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "match",
+    "odd",
     "done"
   ],
   "phasePurposes": {
     "start": "Form a palindrome using the fewest adjacent swaps.",
-    "inspect": "Pair the leftmost unsettled letter with its rightmost available match and bubble that match to the right boundary. If the letter has no partner, move it one step toward the center and retry.",
-    "update": "Pair the leftmost unsettled letter with its rightmost available match and bubble that match to the right boundary. If the letter has no partner, move it one step toward the center and retry.",
+    "match": "Pair the leftmost unsettled letter with its rightmost available match and bubble that match to the right boundary.",
+    "odd": "If the letter has no partner, move it toward the center.",
     "done": "Form a palindrome using the fewest adjacent swaps."
   },
   "edgeCases": [
@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "palindrome-rule", "title": "A palindrome reads the same both ways" },
+          { "id": "edge-single-letter", "title": "Edge case: one letter" },
+          { "id": "edge-palindrome", "title": "Edge case: already a palindrome" },
+          { "id": "edge-repeated-letter", "title": "Edge case: one letter repeated" },
+          { "id": "edge-odd-at-boundary", "title": "Edge case: odd letter at the left end" },
+          { "id": "edge-odd-travels", "title": "Edge case: odd letter travels to the middle" },
+          { "id": "edge-adjacent-pair", "title": "Edge case: a pair that must cross" },
+          { "id": "edge-one-swap-match", "title": "Edge case: one swap fixes the match" },
+          { "id": "edge-letter-limit", "title": "Edge case: input length limit" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "outside-in", "title": "Work from the outside in" },
+          { "id": "match-from-right", "title": "Bring the match to the right end" },
+          { "id": "odd-letter-middle", "title": "The odd letter goes to the middle" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "exhaustive-search", "title": "Search every swap sequence" },
+          { "id": "target-palindrome", "title": "Pick a target palindrome first" },
+          { "id": "pair-by-letter-order", "title": "Pair letters in order of appearance" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "set-ends", "title": "Start with both ends" },
+          { "id": "bring-match", "title": "Bring the match to the right end" },
+          { "id": "odd-to-middle", "title": "Move the odd letter to the middle" },
+          { "id": "result", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

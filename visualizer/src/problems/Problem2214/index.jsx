@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import HealthView from './HealthView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2214',
@@ -9,7 +11,7 @@ const definition = {
   build: buildTrace,
   code,
   python,
-  inputLabel: 'JSON with damage and armor, e.g. {"damage":[2,7,4,3],"armor":4}',
+  inputLabel: 'JSON with damage and armor, e.g. {"damage":[6],"armor":4}',
   url: 'https://leetcode.com/problems/minimum-health-to-beat-game/',
   complexity: 'O(n) time and O(1) extra space. The page caps the game at 10 levels.',
   question: "Find the minimum starting health so the player survives every level, given one armor that blocks the largest hit once.",
@@ -17,19 +19,22 @@ const definition = {
     { name: "Put the armor on the largest hit", intuition: "Track the total damage and subtract the largest single hit, since the armor is best used on that level.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Armor on the big hit', input: '{"damage":[2,7,4,3],"armor":4}' },
-    { label: 'Armor beyond the hit', input: '{"damage":[2,5,3,4],"armor":7}' },
-    { label: 'Equal hits', input: '{"damage":[3,3,3],"armor":2}' },
-    { label: 'Single level', input: '{"damage":[9],"armor":1}' },
-    { label: 'Largest: ten levels', input: '{"damage":[20,20,20,20,20,20,20,20,20,20],"armor":25}' },
-    { label: 'Long run: ten levels', input: '{"damage":[4,11,7,2,18,9,5,13,6,12],"armor":15}' },
+    { label: 'Single level, partly absorbed', input: '{"damage":[6],"armor":4}' },
+    { label: 'Armor beyond every hit', input: '{"damage":[4,9,2,8],"armor":12}' },
+    { label: 'Armor below the largest hit', input: '{"damage":[5,1,6],"armor":2}' },
+    { label: 'Tied largest hits', input: '{"damage":[7,7],"armor":3}' },
+    { label: 'Fully blocked hit', input: '{"damage":[1],"armor":1}' },
+    { label: 'Ten levels, armor used once', input: '{"damage":[2,2,2,2,2,2,2,2,2,2],"armor":2}' },
   ],
 }
 
 export default function Problem2214Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <HealthView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

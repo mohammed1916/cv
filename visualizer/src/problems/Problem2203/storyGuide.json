@@ -27,5 +27,165 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "two-routes-rule",
+            "title": "Two routes, one destination"
+          },
+          {
+            "id": "edge-source-on-route",
+            "title": "Edge case: second source on the first route"
+          },
+          {
+            "id": "edge-unreachable-source",
+            "title": "Edge case: a source that cannot reach dest"
+          },
+          {
+            "id": "edge-dest-is-source",
+            "title": "Edge case: dest equals a source"
+          },
+          {
+            "id": "edge-same-sources",
+            "title": "Edge case: both sources are the same node"
+          },
+          {
+            "id": "edge-meet-at-dest",
+            "title": "Edge case: routes meet only at dest"
+          },
+          {
+            "id": "edge-shared-tail",
+            "title": "Edge case: shared tail after the merge"
+          },
+          {
+            "id": "edge-no-meeting-node",
+            "title": "Edge case: no node serves both sources"
+          },
+          {
+            "id": "edge-minimum-size",
+            "title": "Edge case: smallest allowed graph"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "merge-point",
+            "title": "Merge at one point"
+          },
+          {
+            "id": "three-legs",
+            "title": "Three legs per merge node"
+          },
+          {
+            "id": "reverse-graph",
+            "title": "Search backward from dest"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "all-subsets",
+            "title": "Try every edge subset"
+          },
+          {
+            "id": "pairs-of-routes",
+            "title": "Pair up routes"
+          },
+          {
+            "id": "all-pairs-table",
+            "title": "Shortest distances between all pairs"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "from1",
+            "title": "Shortest distances from src1",
+            "phase": "from1",
+            "source": "algorithm-trace-filtered"
+          },
+          {
+            "id": "from2",
+            "title": "Shortest distances from src2",
+            "phase": "from2",
+            "source": "algorithm-trace-filtered"
+          },
+          {
+            "id": "toDest",
+            "title": "Shortest distances to dest",
+            "phase": "toDest",
+            "source": "algorithm-trace-filtered"
+          },
+          {
+            "id": "meet",
+            "title": "Try each merge node",
+            "phase": "meet",
+            "source": "algorithm-trace-filtered"
+          },
+          {
+            "id": "done",
+            "title": "Return the cheapest total",
+            "phase": "done",
+            "source": "algorithm-trace-filtered"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

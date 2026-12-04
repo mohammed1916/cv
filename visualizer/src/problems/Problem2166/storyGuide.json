@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "logical-rule",
+            "title": "Logical bits and the flip flag"
+          },
+          {
+            "id": "edge-single-bit",
+            "title": "Edge case: a single bit"
+          },
+          {
+            "id": "edge-two-flips",
+            "title": "Edge case: two flips in a row"
+          },
+          {
+            "id": "edge-repeat-fix",
+            "title": "Edge case: repeated fix"
+          },
+          {
+            "id": "edge-unfix-zero",
+            "title": "Edge case: unfix on a zero bit"
+          },
+          {
+            "id": "edge-flip-empty",
+            "title": "Edge case: flip a fresh bitset"
+          },
+          {
+            "id": "edge-fix-after-flip",
+            "title": "Edge case: fix after flip"
+          },
+          {
+            "id": "edge-tostring-after-flip",
+            "title": "Edge case: toString after flip"
+          },
+          {
+            "id": "edge-fresh-queries",
+            "title": "Edge case: queries on a fresh bitset"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "store-with-flag",
+            "title": "Store bits relative to a flag"
+          },
+          {
+            "id": "cached-count",
+            "title": "Cache the count of ones"
+          },
+          {
+            "id": "flip-toggle",
+            "title": "Flip is one toggle"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "rewrite-on-flip",
+            "title": "Rewrite every bit on flip"
+          },
+          {
+            "id": "scan-on-query",
+            "title": "Scan the bits on each query"
+          },
+          {
+            "id": "two-copies",
+            "title": "Keep two copies of the bits"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "init-bits",
+            "title": "Start with empty bits"
+          },
+          {
+            "id": "apply-operation",
+            "title": "Apply each operation"
+          },
+          {
+            "id": "return-results",
+            "title": "Return the recorded results"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

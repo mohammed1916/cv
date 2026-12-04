@@ -18,7 +18,12 @@
   "edgeCases": [
     "Every vertex already lies on the cycle",
     "A triangle has one long attached branch",
-    "Several leaves can peel simultaneously"
+    "Several leaves can peel simultaneously",
+    "A triangle is the smallest valid graph",
+    "Two tails hang from different cycle vertices",
+    "A tail forks into two leaves",
+    "An edge count other than n is rejected",
+    "A disconnected graph is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "one-cycle-rule", "title": "One connected graph, one cycle" },
+          { "id": "edge-all-on-cycle", "title": "Edge case: every vertex on the cycle" },
+          { "id": "edge-long-branch", "title": "Edge case: a triangle with one long branch" },
+          { "id": "edge-simultaneous-leaves", "title": "Edge case: several leaves peel at once" },
+          { "id": "edge-minimum-triangle", "title": "Edge case: the smallest valid graph" },
+          { "id": "edge-two-tails", "title": "Edge case: two tails on different cycle vertices" },
+          { "id": "edge-forked-tail", "title": "Edge case: a tail that forks" },
+          { "id": "edge-wrong-edge-count", "title": "Edge case: an edge count other than n" },
+          { "id": "edge-disconnected", "title": "Edge case: a disconnected graph" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "leaves-never-cycle", "title": "Leaves are never on the cycle" },
+          { "id": "peel-to-cycle", "title": "Peel until only the cycle remains" },
+          { "id": "spread-from-cycle", "title": "Distances spread outward in layers" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "each-node-search", "title": "Search from every node" },
+          { "id": "edge-removal-test", "title": "Test every edge for the cycle" },
+          { "id": "peel-and-spread", "title": "Peel, then spread from the cycle" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "peel-leaves", "title": "Peel the leaves" },
+          { "id": "mark-cycle", "title": "Mark the surviving cycle" },
+          { "id": "spread-distances", "title": "Spread distances outward" },
+          { "id": "return-distances", "title": "Return the distances" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

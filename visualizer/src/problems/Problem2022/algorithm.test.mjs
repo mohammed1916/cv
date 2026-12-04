@@ -5,8 +5,8 @@ import { buildTrace, parseInput, code, python } from './algorithm.js'
 const solve = text => buildTrace(parseInput(text)).result
 
 test('examples', () => {
-  assert.deepEqual(solve('{"original":[1,2,3,4],"m":2,"n":2}'), [[1, 2], [3, 4]])
-  assert.deepEqual(solve('{"original":[1,2,3],"m":1,"n":3}'), [[1, 2, 3]])
+  assert.deepEqual(solve('{"original":[5,6,7,8],"m":2,"n":2}'), [[5, 6], [7, 8]])
+  assert.deepEqual(solve('{"original":[4,5,6],"m":1,"n":3}'), [[4, 5, 6]])
   assert.deepEqual(solve('{"original":[1,2],"m":1,"n":3}'), [])
 })
 

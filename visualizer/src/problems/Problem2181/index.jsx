@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import ListMergeView from './ListMergeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2181',
@@ -17,8 +19,8 @@ const definition = {
     { name: "Accumulate until the next zero", intuition: "Walk the list and add each value into a running total that becomes a new node at each zero.", time: "O(n)", space: "O(1) extra" },
   ],
   examples: [
-    { label: 'Two runs', input: '[0,3,1,0,4,5,2,0]' },
-    { label: 'Three runs', input: '[0,1,0,3,0,2,2,0]' },
+    { label: 'Two runs', input: '[0,2,6,0,1,3,0]' },
+    { label: 'Three runs', input: '[0,5,0,4,0,2,2,0]' },
     { label: 'Single value run', input: '[0,7,0]' },
     { label: 'Single run', input: '[0,5,0]' },
     { label: 'Equal runs', input: '[0,2,0,2,0]' },
@@ -29,8 +31,11 @@ const definition = {
 
 export default function Problem2181Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <ListMergeView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2158',
@@ -30,8 +32,11 @@ const definition = {
 
 export default function Problem2158Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => (
         <>
           <IndexedSequence label={`Cells 0 to 60 (painted = P; highlighted = today's range ${step.range ? `[${step.range[0]}, ${step.range[1]})` : ''})`} length={61} valueAt={i => (step.cells[i] ? 'P' : '·')} active={step.current ?? -1} roleAt={i => (step.range && i >= step.range[0] && i < step.range[1] ? 'today' : '')} />

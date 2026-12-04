@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "seam-rule",
+            "title": "Seams and adjacent rows"
+          },
+          {
+            "id": "edge-full-width-brick",
+            "title": "Edge case: a full-width brick"
+          },
+          {
+            "id": "edge-single-row",
+            "title": "Edge case: a single row"
+          },
+          {
+            "id": "edge-no-exact-fit",
+            "title": "Edge case: no exact fit"
+          },
+          {
+            "id": "edge-reused-brick",
+            "title": "Edge case: a reused brick"
+          },
+          {
+            "id": "edge-self-clash",
+            "title": "Edge case: a row clashes with itself"
+          },
+          {
+            "id": "edge-alternating-rows",
+            "title": "Edge case: alternating rows"
+          },
+          {
+            "id": "edge-brick-limit",
+            "title": "Edge case: brick limits"
+          },
+          {
+            "id": "edge-height-limit",
+            "title": "Edge case: height limit"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "row-patterns",
+            "title": "Rows are bricks that fill the width"
+          },
+          {
+            "id": "seam-conflict",
+            "title": "Conflicts are shared seams"
+          },
+          {
+            "id": "row-by-row",
+            "title": "Count row by row"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "enumerate-walls",
+            "title": "Enumerate every wall"
+          },
+          {
+            "id": "seam-bitmask",
+            "title": "Encode seams as bitmasks"
+          },
+          {
+            "id": "pairwise-dp",
+            "title": "Keep one count per layout"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "build-layouts",
+            "title": "List the row layouts"
+          },
+          {
+            "id": "stack-rows",
+            "title": "Stack compatible rows"
+          },
+          {
+            "id": "return-result",
+            "title": "Return the total"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

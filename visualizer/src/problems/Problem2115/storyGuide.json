@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-ingredients", "title": "A recipe needs every ingredient" },
+          { "id": "edge-single-recipe", "title": "Edge case: one recipe" },
+          { "id": "edge-cycle", "title": "Edge case: a dependency cycle" },
+          { "id": "edge-missing-branch", "title": "Edge case: a missing raw ingredient" },
+          { "id": "edge-one-supply-many", "title": "Edge case: one supply, several recipes" },
+          { "id": "edge-recipe-as-ingredient", "title": "Edge case: a recipe used as an ingredient" },
+          { "id": "edge-repeated-ingredient", "title": "Edge case: a repeated ingredient" },
+          { "id": "edge-unused-supply", "title": "Edge case: an unused supply" },
+          { "id": "edge-nothing-makeable", "title": "Edge case: nothing can be made" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "available-events", "title": "Ingredients as events" },
+          { "id": "unmet-count", "title": "Counting what is still missing" },
+          { "id": "reverse-links", "title": "Reverse links from ingredient to recipe" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "repeat-scan", "title": "Scan repeatedly until nothing changes" },
+          { "id": "depth-first", "title": "Ask each recipe recursively" },
+          { "id": "queue-counts", "title": "Queue with unmet counts" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build-map", "title": "Build the prerequisite map" },
+          { "id": "process-item", "title": "Process an item in stock" },
+          { "id": "unlock-recipe", "title": "Unlock a recipe" },
+          { "id": "return-result", "title": "Return the recipes made" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

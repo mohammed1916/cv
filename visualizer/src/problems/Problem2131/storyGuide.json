@@ -1,5 +1,4 @@
 {
-  "number": "2131",
   "title": "Longest Palindrome by Concatenating Two Letter Words",
   "goal": "Build the longest palindrome by arranging selected two-letter words.",
   "strategy": "A nonsymmetric word pairs with its reverse on the opposite side. Symmetric words pair with themselves, and at most one leftover symmetric word can occupy the center.",
@@ -20,6 +19,7 @@
     "Only one leftover symmetric word fits the center",
     "Repeated symmetric words form outer pairs plus a center"
   ],
+  "number": "2131",
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "pairs-rule", "title": "Words pair with their reverses" },
+          { "id": "edge-single-word", "title": "Edge case: a single symmetric word" },
+          { "id": "edge-unmatched", "title": "Edge case: unmatched nonsymmetric words" },
+          { "id": "edge-mirror-pair", "title": "Edge case: a mirror pair" },
+          { "id": "edge-limited-mirror", "title": "Edge case: pairs limited by the smaller side" },
+          { "id": "edge-lone-center", "title": "Edge case: one leftover word takes the center" },
+          { "id": "edge-two-odd-symmetric", "title": "Edge case: two odd symmetric words" },
+          { "id": "edge-repeated-symmetric", "title": "Edge case: repeated symmetric words" },
+          { "id": "edge-empty-input", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "mirror-idea", "title": "Mirror words face each other" },
+          { "id": "count-first", "title": "Count before pairing" },
+          { "id": "center-once", "title": "Only one center word" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-orders", "title": "Try every arrangement" },
+          { "id": "pairwise-search", "title": "Search each word for its mirror" },
+          { "id": "count-and-pair", "title": "Count, then pair by reverse" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "count", "title": "Count the words" },
+          { "id": "pair", "title": "Pair mirror words" },
+          { "id": "double", "title": "Pair doubled letters" },
+          { "id": "done", "title": "Return the length" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "section-rule", "title": "Every section holds two seats" },
+          { "id": "edge-no-seats", "title": "Edge case: no seats" },
+          { "id": "edge-single-seat", "title": "Edge case: one seat" },
+          { "id": "edge-odd-seats", "title": "Edge case: odd seat count" },
+          { "id": "edge-two-seats", "title": "Edge case: exactly two seats" },
+          { "id": "edge-adjacent-seats", "title": "Edge case: adjacent seats in a pair" },
+          { "id": "edge-plants-between", "title": "Edge case: many plants between pairs" },
+          { "id": "edge-one-place-gap", "title": "Edge case: a gap with one place" },
+          { "id": "edge-invalid-length", "title": "Edge case: input outside the letter limit" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "seat-pairs", "title": "Seats come in pairs" },
+          { "id": "gap-choices", "title": "Each gap is an independent choice" },
+          { "id": "product-of-gaps", "title": "Independent choices multiply" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-divider", "title": "Try every divider subset" },
+          { "id": "running-state", "title": "Track a running state per position" },
+          { "id": "gap-product", "title": "Multiply the gap counts" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "find-seats", "title": "Find the seats" },
+          { "id": "divider-gap", "title": "Multiply each divider gap" },
+          { "id": "return-result", "title": "Return the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

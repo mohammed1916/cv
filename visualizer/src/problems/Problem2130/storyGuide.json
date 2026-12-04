@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "twin-rule", "title": "Twins mirror each other" },
+          { "id": "edge-two-nodes", "title": "Edge case: two nodes" },
+          { "id": "edge-repeated-values", "title": "Edge case: repeated values" },
+          { "id": "edge-outermost-pair", "title": "Edge case: the outermost pair wins" },
+          { "id": "edge-inner-pair", "title": "Edge case: an inner pair wins" },
+          { "id": "edge-maximum-values", "title": "Edge case: maximum node values" },
+          { "id": "edge-all-minimum", "title": "Edge case: all nodes equal to one" },
+          { "id": "edge-odd-length", "title": "Edge case: odd length is rejected" },
+          { "id": "edge-longest-list", "title": "Edge case: the longest list" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-twins", "title": "Every node has exactly one twin" },
+          { "id": "intuition-ends", "title": "Work inward from both ends" },
+          { "id": "intuition-best-so-far", "title": "Keep the best sum seen" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-copy-array", "title": "Copy the values into an array" },
+          { "id": "alt-pairwise", "title": "Try every pair of nodes" },
+          { "id": "alt-reverse-half", "title": "Reverse the second half in place" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Place the two pointers" },
+          { "id": "pair", "title": "Add one twin pair" },
+          { "id": "move", "title": "Move both pointers inward" },
+          { "id": "done", "title": "Return the largest sum" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

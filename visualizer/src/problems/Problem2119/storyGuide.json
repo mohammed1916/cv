@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "reversal-rule", "title": "Reversing drops leading zeros" },
+          { "id": "edge-zero", "title": "Edge case: zero" },
+          { "id": "edge-single-digit", "title": "Edge case: a single nonzero digit" },
+          { "id": "edge-no-trailing-zero", "title": "Edge case: no trailing zero" },
+          { "id": "edge-trailing-zero-lost", "title": "Edge case: one trailing zero" },
+          { "id": "edge-internal-zeros", "title": "Edge case: internal zeros" },
+          { "id": "edge-trailing-zeros-run", "title": "Edge case: several trailing zeros" },
+          { "id": "edge-upper-bound", "title": "Edge case: the upper bound" },
+          { "id": "edge-two-digit-zero", "title": "Edge case: a two-digit number ending in zero" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "leading-zero-drop", "title": "Trailing zeros become leading zeros" },
+          { "id": "digits-survive", "title": "Other digits survive both passes" },
+          { "id": "compare-original", "title": "Compare with the original" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "full-simulation", "title": "Simulate both reversals with arithmetic" },
+          { "id": "string-reversal", "title": "Reverse the digit string" },
+          { "id": "trailing-zero-shortcut", "title": "Check only the last digit" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "reverse-once", "title": "First reversal" },
+          { "id": "reverse-twice", "title": "Second reversal" },
+          { "id": "compare-result", "title": "Compare with the original" },
+          { "id": "return-answer", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

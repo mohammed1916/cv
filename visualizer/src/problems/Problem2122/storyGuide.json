@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "pairing-rule", "title": "Each original value makes a lower and a higher observation" },
+          { "id": "edge-two-values", "title": "Edge case: only two observations" },
+          { "id": "edge-repeated", "title": "Edge case: repeated original values" },
+          { "id": "edge-failed-candidate", "title": "Edge case: a smaller even candidate fails" },
+          { "id": "edge-unsorted", "title": "Edge case: unsorted input" },
+          { "id": "edge-odd-gap", "title": "Edge case: odd gap is skipped" },
+          { "id": "edge-zero-gap", "title": "Edge case: zero gap is skipped" },
+          { "id": "edge-max-value", "title": "Edge case: values at the top of the range" },
+          { "id": "edge-empty", "title": "Edge case: empty input is rejected" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "lowest-is-lower", "title": "The smallest observation is a lower value" },
+          { "id": "gap-gives-k", "title": "The gap reveals k" },
+          { "id": "greedy-bottom", "title": "Pair from the bottom" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-matching", "title": "Try every matching" },
+          { "id": "try-every-k", "title": "Try every k in the value range" },
+          { "id": "sorted-halves", "title": "Pair the sorted halves" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "sort-list", "title": "Sort the observations" },
+          { "id": "try-partner", "title": "Try a partner for the smallest value" },
+          { "id": "pair-up", "title": "Pair the lowest unused value" },
+          { "id": "dead-end", "title": "Reject a candidate with a missing partner" },
+          { "id": "result", "title": "Return the recovered array" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

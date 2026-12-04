@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -17,20 +19,22 @@ const definition = {
     { name: "Letter bitmask and set lookup", intuition: "Store each word as a 26-bit letter mask; a target matches when removing one of its letters gives a start mask.", time: "O(n * 26 + m * 26)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Two obtained', input: '{"startWords":["abc","de"],"targetWords":["abcd","dea","xyz","be"]}' },
-    { label: 'Nothing matches', input: '{"startWords":["ab","cd"],"targetWords":["abe","xyz"]}' },
-    { label: 'Single word each', input: '{"startWords":["a"],"targetWords":["ab"]}' },
-    { label: 'Anagram starts give one target', input: '{"startWords":["ab","ba"],"targetWords":["abc","abd"]}' },
-    { label: 'Alphabet-long words', input: '{"startWords":["abcdefghijklmnopqrstuvwxy"],"targetWords":["abcdefghijklmnopqrstuvwxyz"]}' },
-    { label: 'Same length, nothing added', input: '{"startWords":["ab"],"targetWords":["ab"]}' },
-    { label: 'Long run: 12 start words', input: '{"startWords":["gvcz","lcd","lct","j","sh","sdi","rco","rujs","xquc","rz","ykrb","p"],"targetWords":["vrqa","mx","tdf","wbqiz","g","dgfj","drjwq","w","z","d","yxh","av"]}' },
+    { label: 'Single letter added', input: '{"startWords":["q"],"targetWords":["qz"]}' },
+    { label: 'Same length, nothing added', input: '{"startWords":["ba"],"targetWords":["ab"]}' },
+    { label: 'Two starts, one target', input: '{"startWords":["ab","ac"],"targetWords":["abc"]}' },
+    { label: 'Rearranged start', input: '{"startWords":["dca"],"targetWords":["abcd"]}' },
+    { label: 'Mixed targets', input: '{"startWords":["ab","cd"],"targetWords":["abc","cdb","ab","xyz"]}' },
+    { label: 'Full alphabet target', input: '{"startWords":["abcdefghijklmnopqrstuvwxy"],"targetWords":["abcdefghijklmnopqrstuvwxyz"]}' },
   ],
 }
 
 export default function Problem2135Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ step }) => (
         <>
           <RecordStateTable label="Target words: letter removed and outcome" columns={['target', 'removing', 'result']} rows={step.rows} activeRow={step.current} />

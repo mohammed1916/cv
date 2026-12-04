@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/StepModeWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/local--207.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import CourseScheduleScene from './CourseScheduleScene';
+import storyguide from './storyGuide.json';
+import LearningScenes, { getLearningSteps } from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -22,7 +24,13 @@ const definition = {
 }
 
 function CourseScheduleVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <CourseScheduleScene run={run} step={step} />} />
+  return <StepModeWorkspace
+    definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <CourseScheduleScene run={run} step={step} />}
+  />
 }
 
 export default CourseScheduleVisualizer;

@@ -50,7 +50,7 @@ export function buildTrace(nums) {
   let best = -Infinity
   const show = v => (v === -Infinity ? 'none' : v)
   const add = (phase, c, p, message, index) => frames.push({
-    phase, activeLine: C(c), pythonLine: P(p), message,
+    phase, kind: phase, activeLine: C(c), pythonLine: P(p), message,
     snapshot: { nums, index, plusEnd: show(plusEnd), minusEnd: show(minusEnd), best: show(best) },
   })
   add('start', 'let plusEnd', 'plus_end = float', 'No subarray has been started.', -1)
@@ -58,9 +58,10 @@ export function buildTrace(nums) {
     const nextPlus = Math.max(x, minusEnd + x)
     const nextMinus = plusEnd - x
     plusEnd = nextPlus
+    add('plus', 'const nextPlus', 'next_plus = max', `Value ${x} at index ${i} is added: best plus-ending sum ${show(plusEnd)}.`, i)
     minusEnd = nextMinus
     best = Math.max(best, plusEnd, minusEnd)
-    add('plus', 'const nextPlus', 'next_plus = max', `Value ${x} at index ${i}: best plus-ending sum ${show(plusEnd)}, minus-ending ${show(minusEnd)}.`, i)
+    add('minus', 'const nextMinus', 'next_minus = plus_end', `Value ${x} at index ${i} is subtracted: best minus-ending sum ${show(minusEnd)}, overall best ${show(best)}.`, i)
   })
   add('done', 'return best', 'return best', `Maximum alternating subarray sum: ${best}.`, nums.length - 1)
   return { input: nums, result: best, frames }

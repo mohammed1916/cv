@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "alternating-rule",
+            "title": "Signs alternate inside the subarray"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Edge case: a single value"
+          },
+          {
+            "id": "edge-nonempty-required",
+            "title": "Edge case: the subarray cannot be empty"
+          },
+          {
+            "id": "edge-zero-value",
+            "title": "Edge case: zero values"
+          },
+          {
+            "id": "edge-all-negative",
+            "title": "Edge case: all values negative"
+          },
+          {
+            "id": "edge-same-sign-neighbors",
+            "title": "Edge case: neighbours with the same sign"
+          },
+          {
+            "id": "edge-even-winner",
+            "title": "Edge case: even-length winner subtracts a negative"
+          },
+          {
+            "id": "edge-restart",
+            "title": "Edge case: a fresh start beats an extension"
+          },
+          {
+            "id": "edge-extreme-values",
+            "title": "Edge case: extreme values"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "two-states",
+            "title": "Two running states"
+          },
+          {
+            "id": "extend-or-restart",
+            "title": "Extend or restart"
+          },
+          {
+            "id": "sign-flip",
+            "title": "Flip the sign each step"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force-subarrays",
+            "title": "Score every subarray"
+          },
+          {
+            "id": "restart-per-start",
+            "title": "Restart from each start"
+          },
+          {
+            "id": "two-state-dp",
+            "title": "Carry two states forward"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Start with no subarray"
+          },
+          {
+            "id": "plus",
+            "title": "Update the plus-ending state"
+          },
+          {
+            "id": "minus",
+            "title": "Update the minus-ending state"
+          },
+          {
+            "id": "done",
+            "title": "Return the best sum"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,5 +1,4 @@
 {
-  "number": "2126",
   "title": "Destroying Asteroids",
   "goal": "Determine whether an asteroid can absorb every incoming asteroid.",
   "strategy": "Absorbing a smaller asteroid only increases mass, so process the smallest remaining one first. If even that one is too heavy, no other remaining choice can help.",
@@ -16,9 +15,14 @@
     "done": "Determine whether an asteroid can absorb every incoming asteroid."
   },
   "edgeCases": [
-    "Even the smallest arrival is too heavy",
-    "Equal mass can be absorbed",
-    "A later gap remains too large after small absorptions"
+    "Smallest asteroid too heavy",
+    "Equal mass absorbed",
+    "Single asteroid",
+    "Gap after absorptions",
+    "Unsorted input",
+    "Growing chain",
+    "Largest values",
+    "Empty input rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +31,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "number": "2126",
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "absorb-rule", "title": "Mass grows when an asteroid is absorbed" },
+          { "id": "edge-smallest-too-heavy", "title": "Edge case: smallest asteroid too heavy" },
+          { "id": "edge-equal-mass", "title": "Edge case: equal mass absorbed" },
+          { "id": "edge-single-asteroid", "title": "Edge case: single asteroid" },
+          { "id": "edge-gap-after-absorbs", "title": "Edge case: gap after absorptions" },
+          { "id": "edge-unsorted-input", "title": "Edge case: unsorted input" },
+          { "id": "edge-growing-chain", "title": "Edge case: growing chain" },
+          { "id": "edge-largest-values", "title": "Edge case: largest values" },
+          { "id": "edge-empty-input", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "mass-only-grows", "title": "Mass only grows" },
+          { "id": "smallest-first", "title": "Smallest first is safe" },
+          { "id": "first-failure-decides", "title": "One failure is enough" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-order", "title": "Try every order" },
+          { "id": "try-every-subset", "title": "Try every subset" },
+          { "id": "largest-first", "title": "Largest first" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "sort-asteroids", "title": "Sort the asteroids" },
+          { "id": "absorb-asteroid", "title": "Absorb each asteroid" },
+          { "id": "too-heavy", "title": "Stop when too heavy" },
+          { "id": "result", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

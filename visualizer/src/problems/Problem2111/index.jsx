@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { edgeExamples } from './learningSteps'
 
 const definition = {
   number: '2111',
@@ -16,17 +19,24 @@ const definition = {
   approaches: [
     { name: "Split by residue and longest non-decreasing subsequence", intuition: "Each residue class mod k must be non-decreasing; keep the longest non-decreasing run inside each class and change the rest.", time: "O(n log n)", space: "O(n)" },
   ],
+  // Authored teaching inputs only; none is copied from a problem statement.
   examples: [
-    { label: 'Two classes', input: '{"arr":[3,1,2,5,4,4],"k":2}' },
-    { label: 'Already sorted by class', input: '{"arr":[1,2,3,4],"k":2}' },
-    { label: 'Single class', input: '{"arr":[5,4,3,2,1],"k":1}' }, { label: "Single item", input: "{\"arr\":[7],\"k\":1}" }, { label: "Equal values", input: "{\"arr\":[2,2,2,2],\"k\":2}" }, { label: "Largest values", input: "{\"arr\":[50,1,50,1,50,1,50,1,50,1,50,1,50,1,50,1,50,1,50,1,50,1,50,1,50,1,50,1,50,1],\"k\":1}" }, { label: "Long run: 30 values", input: "{\"arr\":[17,50,44,43,34,12,49,3,50,43,4,30,35,10,35,30,32,16,24,9,7,25,3,27,41,38,17,5,31,50],\"k\":5}" },
+    { label: 'Single value', input: JSON.stringify({ arr: edgeExamples.single.arr, k: edgeExamples.single.k }) },
+    { label: 'k equals the length', input: JSON.stringify({ arr: edgeExamples.lengthEqualsK.arr, k: edgeExamples.lengthEqualsK.k }) },
+    { label: 'Already valid', input: JSON.stringify({ arr: edgeExamples.sorted.arr, k: edgeExamples.sorted.k }) },
+    { label: 'Equal values', input: JSON.stringify({ arr: edgeExamples.equal.arr, k: edgeExamples.equal.k }) },
+    { label: 'Descending with k = 1', input: JSON.stringify({ arr: edgeExamples.descending.arr, k: edgeExamples.descending.k }) },
+    { label: 'Two classes', input: JSON.stringify({ arr: edgeExamples.twoClasses.arr, k: edgeExamples.twoClasses.k }) },
   ],
 }
 
 export default function Problem2111Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => (
         <>
           <IndexedSequence label={`Array (class ${step.group >= 0 ? step.group : '–'} highlighted)`} length={run.input.arr.length} valueAt={i => run.input.arr[i]} active={-1} roleAt={i => step.marks[i] ?? ''} />

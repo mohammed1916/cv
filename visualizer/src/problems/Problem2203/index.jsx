@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import PathMeetView from './PathMeetView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps, edgeExamples } from './LearningScenes'
 
 const definition = {
   number: '2203',
@@ -17,19 +19,22 @@ const definition = {
     { name: "Three Dijkstra runs and a meeting node", intuition: "Run shortest paths from both sources and from the destination on the reversed graph, then try each node as the point where the two paths merge.", time: "O(E log V)", space: "O(V + E)" },
   ],
   examples: [
-    { label: 'Merge point', input: '{"n":4,"edges":[[0,1,2],[1,2,1],[0,2,4],[2,3,1],[1,3,5]],"src1":0,"src2":1,"dest":3}' },
-    { label: 'Unreachable', input: '{"n":3,"edges":[[0,1,1],[1,2,1]],"src1":0,"src2":2,"dest":1}' },
-    { label: 'Two sources into one', input: '{"n":3,"edges":[[0,2,3],[1,2,2]],"src1":0,"src2":1,"dest":2}' },
-    { label: 'Equal weights tie', input: '{"n":3,"edges":[[0,2,1],[1,2,1]],"src1":0,"src2":1,"dest":2}' },
-    { label: 'Largest weights', input: '{"n":7,"edges":[[0,1,9],[1,2,9],[2,3,9],[4,5,9],[5,6,9],[0,6,1],[1,6,2],[3,6,3],[6,4,1]],"src1":0,"src2":1,"dest":6}' },
-    { label: 'Long run: seven nodes', input: '{"n":7,"edges":[[0,3,2],[1,3,4],[3,4,1],[4,5,3],[4,6,2],[2,5,5],[6,5,1]],"src1":0,"src2":1,"dest":5}' },
+    { label: 'Second source on the route', input: JSON.stringify(edgeExamples.sharedSource) },
+    { label: 'Source cannot reach dest', input: JSON.stringify(edgeExamples.unreachable) },
+    { label: 'Dest is a source', input: JSON.stringify(edgeExamples.destIsSource) },
+    { label: 'Equal sources', input: JSON.stringify(edgeExamples.sameSources) },
+    { label: 'Meet only at dest', input: JSON.stringify(edgeExamples.meetAtDest) },
+    { label: 'Shared tail', input: JSON.stringify(edgeExamples.sharedTail) },
   ],
 }
 
 export default function Problem2203Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <PathMeetView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

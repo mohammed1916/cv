@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "What must hold",
+        "scenes": [
+          { "id": "matching-rule", "title": "One student per seat" },
+          { "id": "edge-one-student", "title": "Edge: one student" },
+          { "id": "edge-duplicate-positions", "title": "Edge: duplicate positions" },
+          { "id": "edge-already-seated", "title": "Edge: already seated" },
+          { "id": "edge-reversed-order", "title": "Edge: reversed order" },
+          { "id": "edge-stacked-students", "title": "Edge: stacked students" },
+          { "id": "edge-wide-spread", "title": "Edge: wide spread" },
+          { "id": "edge-input-order", "title": "Edge: input order" },
+          { "id": "edge-largest-coordinate", "title": "Edge: largest coordinate" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Why sorting works",
+        "scenes": [
+          { "id": "intuition-sorted-order", "title": "Sorted order" },
+          { "id": "intuition-uncrossing", "title": "Uncrossing walks" },
+          { "id": "intuition-rank-match", "title": "Matching ranks" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Other ways to assign",
+        "scenes": [
+          { "id": "alt-try-all", "title": "Try every assignment" },
+          { "id": "alt-greedy-nearest", "title": "Greedy nearest seat" },
+          { "id": "alt-min-cost-matching", "title": "General min-cost matching" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Choose the strategy",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Sort and match" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implementation",
+        "title": "Run the steps",
+        "scenes": [
+          { "id": "impl-start", "title": "Sort both lists" },
+          { "id": "impl-pair", "title": "Pair by rank" },
+          { "id": "impl-done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

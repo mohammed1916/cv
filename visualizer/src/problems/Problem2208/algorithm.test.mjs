@@ -5,10 +5,10 @@ import { buildTrace, parseInput, code, python } from './algorithm.js'
 const solve = nums => buildTrace(parseInput(JSON.stringify(nums))).result
 
 test('2208 worked examples', () => {
-  assert.equal(solve([5, 19, 8, 1]), 3)
-  assert.equal(solve([3, 8, 20]), 3)
-  assert.equal(solve([1]), 1)
-  assert.equal(solve([4, 4]), 2)
+  assert.equal(solve([9]), 1)
+  assert.equal(solve([6, 6]), 2)
+  assert.equal(solve([16, 2, 2]), 2)
+  assert.equal(solve([5, 5, 5]), 3)
 })
 
 test('2208 rejects invalid input', () => {
@@ -44,7 +44,7 @@ test('2208 small arrays match an exhaustive search', () => {
 
 test('2208 frames reference real pseudocode and python lines', () => {
   const pyCount = python.split('\n').length
-  for (const frame of buildTrace(parseInput('[5,19,8,1]')).frames) {
+  for (const frame of buildTrace(parseInput('[16,2,2]')).frames) {
     assert.ok(frame.activeLine >= 1 && frame.activeLine <= code.length)
     assert.ok(frame.pythonLine >= 1 && frame.pythonLine <= pyCount)
   }

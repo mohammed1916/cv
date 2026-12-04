@@ -18,7 +18,12 @@
   "edgeCases": [
     "Equal halves exclude self-pairing",
     "No pair can form the target",
-    "A single-character target has no nonempty split"
+    "A single-character target has no nonempty split",
+    "Repeated strings count at each distinct index",
+    "Order of the two pieces matters",
+    "A piece equal to the whole target does not pair alone",
+    "Leading zeros are ordinary characters",
+    "A split can use two pieces from the middle of the list"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "pair-rule",
+            "title": "Ordered pairs of distinct indices"
+          },
+          {
+            "id": "edge-equal-halves",
+            "title": "Edge case: equal halves exclude self-pairing"
+          },
+          {
+            "id": "edge-no-pair",
+            "title": "Edge case: no pair can form the target"
+          },
+          {
+            "id": "edge-single-character",
+            "title": "Edge case: single-character target"
+          },
+          {
+            "id": "edge-repeated-strings",
+            "title": "Edge case: repeated strings"
+          },
+          {
+            "id": "edge-order",
+            "title": "Edge case: order of the pieces"
+          },
+          {
+            "id": "edge-whole-piece",
+            "title": "Edge case: a piece equal to the target"
+          },
+          {
+            "id": "edge-leading-zeros",
+            "title": "Edge case: leading zeros"
+          },
+          {
+            "id": "edge-split-two",
+            "title": "Edge case: a split from the middle of the list"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-split",
+            "title": "Cut the target into two pieces"
+          },
+          {
+            "id": "intuition-join",
+            "title": "Decide each pair by one join"
+          },
+          {
+            "id": "intuition-distinct",
+            "title": "Distinct indices, not distinct strings"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-all-pairs",
+            "title": "Check every ordered pair"
+          },
+          {
+            "id": "alt-split-counts",
+            "title": "Count pieces at every split"
+          },
+          {
+            "id": "alt-length-prune",
+            "title": "Skip pairs by length"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "pairs-start",
+            "title": "Start the count"
+          },
+          {
+            "id": "concatenate-check",
+            "title": "Join and compare each pair"
+          },
+          {
+            "id": "return-result",
+            "title": "Return the count"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-gap", "title": "Each letter contributes its gap" },
+          { "id": "edge-anagram", "title": "Edge case: existing anagrams" },
+          { "id": "edge-disjoint", "title": "Edge case: disjoint letters" },
+          { "id": "edge-single-letter", "title": "Edge case: one letter each" },
+          { "id": "edge-subset", "title": "Edge case: one string inside the other" },
+          { "id": "edge-repeat-deficit", "title": "Edge case: a repeated-letter deficit" },
+          { "id": "edge-length-limit", "title": "Edge case: the longest input" },
+          { "id": "edge-empty", "title": "Edge case: empty input" },
+          { "id": "edge-unused-letters", "title": "Edge case: letters in neither string" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-counts", "title": "Only counts matter" },
+          { "id": "intuition-gap", "title": "A gap is a number of steps" },
+          { "id": "intuition-independent", "title": "Letters do not interfere" },
+          { "id": "intuition-either-side", "title": "Either side can take a step" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-search", "title": "Search over appended letters" },
+          { "id": "alt-sorted-merge", "title": "Sort and compare" },
+          { "id": "alt-count-array", "title": "Count array per letter" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build-counts", "title": "Count the letters" },
+          { "id": "compare-letters", "title": "Add each letter's gap" },
+          { "id": "return-steps", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

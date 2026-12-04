@@ -7,7 +7,7 @@ const MAX_ARTIFACTS = 5
 
 export function parseInput(text) {
   let spec
-  try { spec = JSON.parse(text) } catch { throw new Error('Use JSON like {"n":3,"artifacts":[[0,0,0,1]],"dig":[[0,0],[0,1]]}.') }
+  try { spec = JSON.parse(text) } catch { throw new Error('Use JSON like {"n":2,"artifacts":[[0,0,0,0]],"dig":[[0,0]]}.') }
   if (!spec || !Number.isInteger(spec.n) || !Array.isArray(spec.artifacts) || !Array.isArray(spec.dig)) throw new Error('Give n, artifacts and dig.')
   if (spec.n < 1 || spec.n > MAX_N) throw new Error(`n is from 1 to ${MAX_N} in this visualization.`)
   if (spec.artifacts.length < 1 || spec.artifacts.length > MAX_ARTIFACTS) throw new Error(`Use 1 to ${MAX_ARTIFACTS} artifacts.`)

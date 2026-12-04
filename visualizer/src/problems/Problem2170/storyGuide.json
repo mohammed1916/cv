@@ -16,9 +16,14 @@
     "done": "Change the fewest values so every even index shares one value and every odd index another."
   },
   "edgeCases": [
+    "A singleton needs no change",
     "An alternating array already satisfies both rules",
     "All equal values force one parity group to change",
-    "A singleton needs no change"
+    "Two equal values must still be separated",
+    "Ties inside a parity group are broken by the smaller value",
+    "Both parity groups peak on the same value",
+    "Boundary values 1 and 9 are ordinary keys",
+    "The longest allowed array, with one value everywhere"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "alternating-rule", "title": "Two parity groups, two values" },
+          { "id": "edge-singleton", "title": "Edge case: a singleton" },
+          { "id": "edge-alternating", "title": "Edge case: already alternating" },
+          { "id": "edge-all-equal", "title": "Edge case: all values equal" },
+          { "id": "edge-two-values", "title": "Edge case: two equal values" },
+          { "id": "edge-tie-breaks", "title": "Edge case: a tie inside a group" },
+          { "id": "edge-shared-mode", "title": "Edge case: both groups peak together" },
+          { "id": "edge-boundary-values", "title": "Edge case: values 1 and 9" },
+          { "id": "edge-max-length", "title": "Edge case: the longest array" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "two-classes", "title": "Split by position parity" },
+          { "id": "class-mode", "title": "Each class keeps its most common value" },
+          { "id": "distinct-pair", "title": "The two targets must differ" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-all-pairs", "title": "Try every pair of targets" },
+          { "id": "sort-each-class", "title": "Sort each class by frequency" },
+          { "id": "ignore-clash", "title": "Use only the top value of each class" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "split-parity", "title": "Split the positions" },
+          { "id": "count-classes", "title": "Count each class" },
+          { "id": "pick-modes", "title": "Pick the targets" },
+          { "id": "return-result", "title": "Return the changes" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

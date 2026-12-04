@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "qualify-rule", "title": "When a substring qualifies" },
+          { "id": "edge-single-digit", "title": "Edge case: one digit" },
+          { "id": "edge-zero-digit", "title": "Edge case: zero digits" },
+          { "id": "edge-repeated-digit", "title": "Edge case: one repeated digit" },
+          { "id": "edge-all-distinct", "title": "Edge case: all digits distinct" },
+          { "id": "edge-duplicate-text", "title": "Edge case: equal text at two positions" },
+          { "id": "edge-unequal-counts", "title": "Edge case: unequal counts" },
+          { "id": "edge-max-length", "title": "Edge case: longest allowed string" },
+          { "id": "edge-empty-input", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "prefix-difference", "title": "Window counts from prefix counts" },
+          { "id": "window-check", "title": "Checking one window" },
+          { "id": "dedupe-set", "title": "Counting distinct text once" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "direct-count", "title": "Count digits inside each window" },
+          { "id": "prefix-windows", "title": "Subtract prefix counts" },
+          { "id": "suffix-trie", "title": "Deduplicate with a suffix trie" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build-prefix", "title": "Build the prefix table" },
+          { "id": "scan-windows", "title": "Check each window" },
+          { "id": "return-result", "title": "Return the distinct count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

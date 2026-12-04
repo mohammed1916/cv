@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "flip-rule",
+            "title": "Flip rule: one letter per run"
+          },
+          {
+            "id": "edge-single-answer",
+            "title": "Edge case: one answer"
+          },
+          {
+            "id": "edge-uniform-input",
+            "title": "Edge case: already uniform"
+          },
+          {
+            "id": "edge-zero-budget",
+            "title": "Edge case: no flips allowed"
+          },
+          {
+            "id": "edge-budget-covers",
+            "title": "Edge case: budget covers the key"
+          },
+          {
+            "id": "edge-alternating",
+            "title": "Edge case: alternating answers"
+          },
+          {
+            "id": "edge-mixed-blocks",
+            "title": "Edge case: two blocks"
+          },
+          {
+            "id": "edge-tie-letters",
+            "title": "Edge case: both letters tie"
+          },
+          {
+            "id": "edge-empty-rejected",
+            "title": "Edge case: empty key rejected"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "minority-flips",
+            "title": "Minority answers are the flips"
+          },
+          {
+            "id": "grow-and-shrink",
+            "title": "Grow right, shrink left"
+          },
+          {
+            "id": "one-letter-at-a-time",
+            "title": "Solve each letter separately"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "every-window",
+            "title": "Try every window"
+          },
+          {
+            "id": "prefix-search",
+            "title": "Prefix counts with search"
+          },
+          {
+            "id": "max-count-window",
+            "title": "Single window with a max count"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "choose-letter",
+            "title": "Choose the target letter"
+          },
+          {
+            "id": "slide-window",
+            "title": "Slide the window"
+          },
+          {
+            "id": "return-best",
+            "title": "Return the longest run"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

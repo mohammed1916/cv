@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2148',
@@ -17,20 +19,23 @@ const definition = {
     { name: "Minimum and maximum check", intuition: "Find the minimum and maximum, then count the values strictly between them.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Two in the middle', input: '[11,7,2,15,7]' },
-    { label: 'All equal', input: '[5,5,5]' },
-    { label: 'Single value', input: '[4]' },
-    { label: 'Two distinct values', input: '[1,2]' },
-    { label: 'Repeated extremes', input: '[2,1,2,1,3]' },
-    { label: 'Extreme values', input: '[-100000,0,100000]' },
-    { label: 'Long run: 40 values', input: '[36560,41793,77990,21349,-11189,46400,-49429,-52847,-80744,-94935,-19448,-83987,-47535,82538,98455,-82985,51524,-260,-45544,-70202,-83846,83393,18576,-11011,-99163,-45183,82667,-94678,-97759,35726,96374,29912,22497,14597,-62230,36444,88839,-68515,62288,-17645]' },
+    { label: 'Two in the middle', input: '[3,8,1,8,5]' },
+    { label: 'All equal', input: '[6,6,6]' },
+    { label: 'Single value', input: '[9]' },
+    { label: 'Two distinct values', input: '[4,2,4]' },
+    { label: 'Repeated extremes', input: '[3,8,1,8,5,1,3]' },
+    { label: 'Negative mix', input: '[-7,0,5,-7,12]' },
+    { label: 'Long run: 40 values', input: '[-90,-53,-16,21,58,-86,-49,-12,25,62,-82,-45,-8,29,66,-78,-41,-4,33,70,-74,-37,0,37,74,-70,-33,4,41,78,-66,-29,8,45,82,-62,-25,12,49,86]' },
   ],
 }
 
 export default function Problem2148Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => (
         <>
           <IndexedSequence label={`Values (smallest ${step.low}, largest ${step.high})`} length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.i} roleAt={i => step.marks[i] === 'min' ? 'min' : step.marks[i] === 'max' ? 'max' : ''} />

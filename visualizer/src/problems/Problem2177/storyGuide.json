@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "divisibility-rule",
+            "title": "Three integers, one middle value"
+          },
+          {
+            "id": "edge-non-multiple",
+            "title": "Edge case: not a multiple of three"
+          },
+          {
+            "id": "edge-zero",
+            "title": "Edge case: zero has a negative neighbour"
+          },
+          {
+            "id": "edge-one",
+            "title": "Edge case: one"
+          },
+          {
+            "id": "edge-three",
+            "title": "Edge case: smallest multiple of three"
+          },
+          {
+            "id": "edge-large-multiple",
+            "title": "Edge case: large multiple of three"
+          },
+          {
+            "id": "edge-max-domain",
+            "title": "Edge case: largest visualized value"
+          },
+          {
+            "id": "edge-negative-input",
+            "title": "Edge case: negative input"
+          },
+          {
+            "id": "edge-non-integer-input",
+            "title": "Edge case: non-integer input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "middle-value",
+            "title": "The middle value carries the sum"
+          },
+          {
+            "id": "three-sum-identity",
+            "title": "Three neighbours add to three times the middle"
+          },
+          {
+            "id": "divisibility-check",
+            "title": "Divisibility decides existence"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "try-every-start",
+            "title": "Try every starting value"
+          },
+          {
+            "id": "middle-from-sum",
+            "title": "Compute the middle directly"
+          },
+          {
+            "id": "parity-shortcut",
+            "title": "Parity is not enough"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "check-divisible",
+            "title": "Check divisibility by three"
+          },
+          {
+            "id": "build-triple",
+            "title": "Build the middle and neighbours"
+          },
+          {
+            "id": "return-result",
+            "title": "Return the triple or an empty list"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

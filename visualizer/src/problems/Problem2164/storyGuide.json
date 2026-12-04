@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "parity-rule", "title": "Indices split by parity" },
+          { "id": "edge-single-value", "title": "Edge case: one value" },
+          { "id": "edge-two-values", "title": "Edge case: two values" },
+          { "id": "edge-duplicates", "title": "Edge case: duplicate values" },
+          { "id": "edge-ordered-groups", "title": "Edge case: groups already in order" },
+          { "id": "edge-reversed-groups", "title": "Edge case: groups in the wrong order" },
+          { "id": "edge-odd-length", "title": "Edge case: uneven group sizes" },
+          { "id": "edge-extremes", "title": "Edge case: smallest and largest values" },
+          { "id": "edge-length-limit", "title": "Edge case: the length limit" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "split-by-parity", "title": "Split by index parity" },
+          { "id": "sort-each-group", "title": "Sort each group alone" },
+          { "id": "descending-odd", "title": "Odd group runs descending" },
+          { "id": "merge-back", "title": "Place values back in order" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "bubble-within-parity", "title": "Bubble within each parity group" },
+          { "id": "counting-buckets", "title": "Count values into buckets" },
+          { "id": "sort-two-lists", "title": "Sort two lists and merge back" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "phase-collect", "title": "Collect the two parity groups" },
+          { "id": "phase-sort", "title": "Sort each group" },
+          { "id": "phase-place", "title": "Place values back by index" },
+          { "id": "phase-done", "title": "Return the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

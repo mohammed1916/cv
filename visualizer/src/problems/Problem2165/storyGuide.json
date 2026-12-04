@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rearrange-rule", "title": "Rearrange the digits, keep the sign" },
+          { "id": "edge-single-digit", "title": "Edge case: a single digit" },
+          { "id": "edge-zero", "title": "Edge case: zero" },
+          { "id": "edge-zero-inside", "title": "Edge case: zeros inside a positive number" },
+          { "id": "edge-negative", "title": "Edge case: a negative number" },
+          { "id": "edge-repeated-digits", "title": "Edge case: repeated digits" },
+          { "id": "edge-negative-zeros", "title": "Edge case: negative with zeros" },
+          { "id": "edge-all-equal", "title": "Edge case: all digits equal" },
+          { "id": "edge-largest-magnitude", "title": "Edge case: twelve digits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "smallest-lead", "title": "The leading digit decides most of the value" },
+          { "id": "sort-then-fix", "title": "Sort, then fix the leading digit" },
+          { "id": "negative-flip", "title": "For negatives, bigger magnitude is smaller" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-permutations", "title": "Try every arrangement" },
+          { "id": "bucket-digits", "title": "Count digits in ten buckets" },
+          { "id": "sort-and-move", "title": "Sort once and move one digit" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "sort-digits", "title": "Sort the digits" },
+          { "id": "choose-lead", "title": "Choose the lead digit" },
+          { "id": "negative-order", "title": "Negative order" },
+          { "id": "result", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "triple-rule",
+            "title": "A good triplet keeps its order"
+          },
+          {
+            "id": "edge-minimum-size",
+            "title": "Edge case: minimum size"
+          },
+          {
+            "id": "edge-identical-order",
+            "title": "Edge case: identical order"
+          },
+          {
+            "id": "edge-opposite-order",
+            "title": "Edge case: opposite order"
+          },
+          {
+            "id": "edge-single-triple",
+            "title": "Edge case: exactly one triplet"
+          },
+          {
+            "id": "edge-value-zero",
+            "title": "Edge case: zero is an ordinary value"
+          },
+          {
+            "id": "edge-mixed-order",
+            "title": "Edge case: mixed order"
+          },
+          {
+            "id": "edge-largest-size",
+            "title": "Edge case: largest size"
+          },
+          {
+            "id": "edge-invalid-input",
+            "title": "Edge case: invalid input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-middle",
+            "title": "Fix the middle value"
+          },
+          {
+            "id": "intuition-sides",
+            "title": "Count each side separately"
+          },
+          {
+            "id": "intuition-total",
+            "title": "Sum over middle values"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute",
+            "title": "Check every triple"
+          },
+          {
+            "id": "alt-middle-scan",
+            "title": "Fix the middle and scan"
+          },
+          {
+            "id": "alt-fenwick",
+            "title": "Fenwick tree over positions"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "positions",
+            "title": "Record positions"
+          },
+          {
+            "id": "middle-value",
+            "title": "Count each middle value"
+          },
+          {
+            "id": "result",
+            "title": "Return the total"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

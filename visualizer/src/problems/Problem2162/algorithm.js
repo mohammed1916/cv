@@ -80,6 +80,7 @@ export function buildTrace({ startAt, moveCost, pushCost, targetSeconds }) {
     const seconds = targetSeconds - minutes * 60
     if (seconds < 0 || seconds > 99) continue
     const digits = String(minutes * 100 + seconds)
+    frames.push({ phase: 'candidate', activeLine: L('const digits'), pythonLine: P('digits = str'), message: `${minutes}:${String(seconds).padStart(2, '0')} is one candidate; the display digits are ${digits}.`, rows: rows.map(r => ({ ...r })), best })
     let cost = 0
     let finger = startAt
     for (const ch of digits) {

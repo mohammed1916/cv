@@ -4,11 +4,12 @@ import { buildTrace, parseInput, code, python } from './algorithm.js'
 
 const solve = nums => buildTrace(parseInput(JSON.stringify(nums))).result
 
-test('2216 worked examples', () => {
-  assert.equal(solve([1, 1, 2, 3, 5]), 1)
-  assert.equal(solve([1, 1, 2, 2, 3, 3]), 2)
-  assert.equal(solve([1, 2, 3]), 1)
-  assert.equal(solve([4, 4, 4, 4]), 4)
+test('2216 authored examples', () => {
+  assert.equal(solve([2, 5, 2, 5]), 0)
+  assert.equal(solve([3, 3, 3, 4]), 2)
+  assert.equal(solve([4, 0, 1]), 1)
+  assert.equal(solve([4]), 1)
+  assert.equal(solve([5, 5, 5, 5, 5]), 5)
 })
 
 test('2216 rejects invalid input', () => {
@@ -44,7 +45,7 @@ test('2216 random arrays match a subsequence oracle', () => {
 
 test('2216 frames reference real pseudocode and python lines', () => {
   const pyCount = python.split('\n').length
-  for (const frame of buildTrace(parseInput('[1,1,2,3,5]')).frames) {
+  for (const frame of buildTrace(parseInput('[3,3,3,4]')).frames) {
     assert.ok(frame.activeLine >= 1 && frame.activeLine <= code.length)
     assert.ok(frame.pythonLine >= 1 && frame.pythonLine <= pyCount)
   }

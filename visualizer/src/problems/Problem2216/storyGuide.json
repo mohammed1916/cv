@@ -17,8 +17,13 @@
   },
   "edgeCases": [
     "An already beautiful even array needs no deletion",
+    "A run of three equal values loses the extra copies",
     "All equal values eventually leave no complete pair",
-    "One trailing unmatched value must be removed"
+    "A single value must be deleted",
+    "One trailing unmatched value must be removed",
+    "Zero is an ordinary value",
+    "An empty array is rejected before the trace runs",
+    "Values and length are capped by the visualization"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "keep-rule", "title": "Even length and unequal pairs" },
+          { "id": "edge-already-beautiful", "title": "Edge case: already beautiful" },
+          { "id": "edge-equal-run", "title": "Edge case: a run of equal values" },
+          { "id": "edge-all-equal", "title": "Edge case: all values equal" },
+          { "id": "edge-single-value", "title": "Edge case: a single value" },
+          { "id": "edge-trailing-unmatched", "title": "Edge case: trailing unmatched value" },
+          { "id": "edge-zero-values", "title": "Edge case: zero values" },
+          { "id": "edge-empty-rejected", "title": "Edge case: empty input" },
+          { "id": "edge-length-cap", "title": "Edge case: visualization limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "pair-opening", "title": "Open a pair" },
+          { "id": "discard-equal", "title": "Discard equal candidates" },
+          { "id": "trailing-leftover", "title": "The leftover value" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "subsequence-search", "title": "Try every subsequence" },
+          { "id": "pair-dp", "title": "Dynamic programming over prefixes" },
+          { "id": "greedy-keep", "title": "Greedy keep in one scan" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "scan-values", "title": "Scan and keep values", "source": "algorithm-trace-filtered" },
+          { "id": "parity-fix", "title": "Drop an unmatched last value", "source": "algorithm-trace-filtered" },
+          { "id": "return-result", "title": "Return the deletion count", "source": "algorithm-trace-filtered" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

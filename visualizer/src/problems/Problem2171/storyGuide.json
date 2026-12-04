@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "bag-rule", "title": "Every nonempty bag ends equal" },
+          { "id": "edge-single-bag", "title": "Edge case: a single bag" },
+          { "id": "edge-equal-bags", "title": "Edge case: equal bags" },
+          { "id": "edge-one-small-bag", "title": "Edge case: one small bag" },
+          { "id": "edge-huge-bag", "title": "Edge case: one huge bag" },
+          { "id": "edge-pair-equal", "title": "Edge case: pairs at two sizes" },
+          { "id": "edge-distinct-sizes", "title": "Edge case: all sizes distinct" },
+          { "id": "edge-cap-twelve", "title": "Edge case: twelve bags" },
+          { "id": "edge-empty-input", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "sorted-targets", "title": "Sorting makes sizes candidates" },
+          { "id": "total-and-kept", "title": "Cost is total minus kept beans" },
+          { "id": "try-every-size", "title": "Try every size as the target" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-value", "title": "Try every value from 1 to 20" },
+          { "id": "try-every-bag-size", "title": "Try each bag size, recounting each time" },
+          { "id": "sorted-suffix-scan", "title": "Sort once and scan the suffix" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "sort-beans", "title": "Sort the bags and total them" },
+          { "id": "try-target", "title": "Try each bag size as the target" },
+          { "id": "return-best", "title": "Return the smallest removal" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

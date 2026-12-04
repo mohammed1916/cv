@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "matrix-rule", "title": "A complete line holds every value" },
+          { "id": "edge-one-cell", "title": "Edge case: one cell" },
+          { "id": "edge-rows-pass-columns-fail", "title": "Edge case: rows pass, a column repeats" },
+          { "id": "edge-duplicate-in-row", "title": "Edge case: a repeat in a row" },
+          { "id": "edge-valid-latin", "title": "Edge case: a valid 3 by 3 square" },
+          { "id": "edge-late-failure", "title": "Edge case: failure on the last row" },
+          { "id": "edge-largest-size", "title": "Edge case: largest size" },
+          { "id": "edge-values-outside-range", "title": "Edge case: values outside 1 to n" },
+          { "id": "edge-non-square", "title": "Edge case: non-square input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "complete-set", "title": "Completeness is a set size" },
+          { "id": "size-test", "title": "Count instead of search" },
+          { "id": "early-stop", "title": "One failure settles it" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "sort-each-line", "title": "Sort each line" },
+          { "id": "seen-flags", "title": "Flag array per line" },
+          { "id": "brute-pairs", "title": "Compare every pair" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "row", "title": "Read each row" },
+          { "id": "column", "title": "Read each column" },
+          { "id": "fail", "title": "Return false on an incomplete line" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

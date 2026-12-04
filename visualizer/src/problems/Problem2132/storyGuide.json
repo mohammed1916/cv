@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "stamp-rule",
+            "title": "A stamp must sit on empty cells only"
+          },
+          {
+            "id": "edge-single-cell",
+            "title": "Edge case: one empty cell"
+          },
+          {
+            "id": "edge-unit-stamp",
+            "title": "Edge case: a unit stamp"
+          },
+          {
+            "id": "edge-isolated-cell",
+            "title": "Edge case: an isolated empty cell"
+          },
+          {
+            "id": "edge-thin-strip",
+            "title": "Edge case: a thin strip split by an obstacle"
+          },
+          {
+            "id": "edge-all-occupied",
+            "title": "Edge case: no empty cells"
+          },
+          {
+            "id": "edge-corner-blocked",
+            "title": "Edge case: a blocked corner"
+          },
+          {
+            "id": "edge-whole-grid-stamp",
+            "title": "Edge case: a stamp as large as the grid"
+          },
+          {
+            "id": "edge-overlap-shared",
+            "title": "Edge case: overlapping stamps"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "two-checks",
+            "title": "Two questions per position"
+          },
+          {
+            "id": "overlap-free",
+            "title": "Overlap needs no special care"
+          },
+          {
+            "id": "coverage-count",
+            "title": "Coverage as a running count"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-cell",
+            "title": "Search every stamp for each cell"
+          },
+          {
+            "id": "brute-rect",
+            "title": "Scan each stamp rectangle"
+          },
+          {
+            "id": "prefix-diff",
+            "title": "Prefix sums with a difference array"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "prefix-counts",
+            "title": "Occupied prefix sums"
+          },
+          {
+            "id": "place-stamps",
+            "title": "Mark legal stamps"
+          },
+          {
+            "id": "check-coverage",
+            "title": "Check coverage of empty cells"
+          },
+          {
+            "id": "return-result",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

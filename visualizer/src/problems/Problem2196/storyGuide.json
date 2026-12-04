@@ -16,9 +16,14 @@
     "done": "Construct the binary tree described by parent child and side triples."
   },
   "edgeCases": [
-    "One edge forms the smallest described tree",
+    "One description forms the smallest described tree",
+    "A left-only chain",
     "A right-only chain preserves null left positions",
-    "The root need not be the smallest or first parent"
+    "One parent with a left and a right child",
+    "The root need not be the first parent",
+    "The root need not be the smallest value",
+    "Values reach 15 and the largest value can be a leaf",
+    "Empty input is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "parent-rule", "title": "Each description attaches one child" },
+          { "id": "edge-one-description", "title": "Edge case: one description" },
+          { "id": "edge-left-chain", "title": "Edge case: left-only chain" },
+          { "id": "edge-right-chain", "title": "Edge case: right-only chain" },
+          { "id": "edge-both-children", "title": "Edge case: left and right child" },
+          { "id": "edge-root-not-first", "title": "Edge case: root is not the first parent" },
+          { "id": "edge-root-not-smallest", "title": "Edge case: root is not the smallest value" },
+          { "id": "edge-value-bounds", "title": "Edge case: largest value is a leaf" },
+          { "id": "edge-empty", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "side-slots", "title": "Each side is a slot" },
+          { "id": "root-by-absence", "title": "The root is the value never attached" },
+          { "id": "read-back-levels", "title": "Read the tree back from the root" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "scan-for-root", "title": "Scan the children for each parent" },
+          { "id": "indegree-count", "title": "Count incoming links" },
+          { "id": "node-map-child-set", "title": "Node map and child set" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "attach-links", "title": "Attach each child to its parent" },
+          { "id": "find-root", "title": "Find the parentless root" },
+          { "id": "return-tree", "title": "Return the root" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

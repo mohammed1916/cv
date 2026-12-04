@@ -18,7 +18,12 @@
   "edgeCases": [
     "Zero steps can harvest only the starting location",
     "All fruit lies on one side of the start",
-    "Every location is outside the travel budget"
+    "Every location is outside the travel budget",
+    "A single fruit location",
+    "The start position has no fruit on it",
+    "Fruit on both sides needs one turn",
+    "Both sides are equally far from the start",
+    "The budget covers the whole line"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "fruit-rule", "title": "Reaching a stretch costs a walk and a turn" },
+          { "id": "edge-zero-steps", "title": "Edge case: zero steps" },
+          { "id": "edge-single-location", "title": "Edge case: a single fruit location" },
+          { "id": "edge-one-side", "title": "Edge case: all fruit on one side" },
+          { "id": "edge-out-of-reach", "title": "Edge case: every location out of reach" },
+          { "id": "edge-turn-once", "title": "Edge case: fruit on both sides needs one turn" },
+          { "id": "edge-start-without-fruit", "title": "Edge case: no fruit at the start" },
+          { "id": "edge-same-distance", "title": "Edge case: both sides equally far" },
+          { "id": "edge-whole-line", "title": "Edge case: the budget covers the whole line" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "visited-stretch", "title": "Harvested fruit is a stretch" },
+          { "id": "cheapest-route", "title": "The cheapest route to a stretch" },
+          { "id": "moving-right-end", "title": "The affordable right end only moves forward" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "check-every-stretch", "title": "Check every pair of ends" },
+          { "id": "binary-search-right-end", "title": "Binary search the right end" },
+          { "id": "split-at-start", "title": "Split the stretch at the start" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "prefix-sums", "title": "Build the prefix sums" },
+          { "id": "extend-right", "title": "Extend the right end" },
+          { "id": "record-total", "title": "Record an affordable total" },
+          { "id": "drop-left", "title": "Drop the left end" },
+          { "id": "return-best", "title": "Return the best total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

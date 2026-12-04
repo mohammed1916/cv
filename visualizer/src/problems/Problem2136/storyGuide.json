@@ -18,7 +18,12 @@
   "edgeCases": [
     "One seed finishes after planting plus growth",
     "Equal growth durations permit any planting order",
-    "A short planting task can have the longest growth"
+    "A short planting task can have the longest growth",
+    "Growth can outlast the remaining planting",
+    "Two seeds can bloom on the same day",
+    "Identical seeds finish together",
+    "A long planting task can be planted last",
+    "Input limits: matched arrays of one to fifty per value"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "planting-rule",
+            "title": "Planting is one seed at a time"
+          },
+          {
+            "id": "edge-single-seed",
+            "title": "Edge case: one seed finishes after planting plus growth"
+          },
+          {
+            "id": "edge-equal-growth",
+            "title": "Edge case: equal growth permits any order"
+          },
+          {
+            "id": "edge-short-plant",
+            "title": "Edge case: a short plant can have the longest growth"
+          },
+          {
+            "id": "edge-growth-outlasts",
+            "title": "Edge case: growth outlasts the remaining planting"
+          },
+          {
+            "id": "edge-tie-finish",
+            "title": "Edge case: two seeds bloom on the same day"
+          },
+          {
+            "id": "edge-identical-seeds",
+            "title": "Edge case: identical seeds finish together"
+          },
+          {
+            "id": "edge-long-plant-last",
+            "title": "Edge case: a long planting task is planted last"
+          },
+          {
+            "id": "edge-input-limits",
+            "title": "Edge case: input limits"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "longest-growth-first",
+            "title": "Start the longest growth first"
+          },
+          {
+            "id": "overlap-growth",
+            "title": "Growth overlaps with planting"
+          },
+          {
+            "id": "track-latest-bloom",
+            "title": "Track the latest bloom"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "every-order",
+            "title": "Try every planting order"
+          },
+          {
+            "id": "shortest-plant-first",
+            "title": "Plant the shortest task first"
+          },
+          {
+            "id": "plant-as-given",
+            "title": "Plant in input order"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "sort-by-growth",
+            "title": "Sort by growth time"
+          },
+          {
+            "id": "plant-seed",
+            "title": "Plant each seed and track its bloom"
+          },
+          {
+            "id": "return-result",
+            "title": "Return the latest bloom"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

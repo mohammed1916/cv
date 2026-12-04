@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "span-rule", "title": "Range of a subarray" },
+          { "id": "edge-single-element", "title": "Edge case: single element" },
+          { "id": "edge-equal-values", "title": "Edge case: equal values" },
+          { "id": "edge-tied-extremes", "title": "Edge case: tied maximum" },
+          { "id": "edge-strictly-descending", "title": "Edge case: strictly descending" },
+          { "id": "edge-strictly-ascending", "title": "Edge case: strictly ascending" },
+          { "id": "edge-mixed-signs", "title": "Edge case: mixed signs" },
+          { "id": "edge-zero-and-negative", "title": "Edge case: zero and negative values" },
+          { "id": "edge-input-bounds", "title": "Edge case: input size and bounds" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "contribution-view", "title": "Split the sum into contributions" },
+          { "id": "span-boundaries", "title": "Boundaries decide the count" },
+          { "id": "max-and-min-passes", "title": "Two passes, same idea" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "check-every-subarray", "title": "Check every subarray" },
+          { "id": "running-max-min", "title": "Track running extremes" },
+          { "id": "monotonic-stacks", "title": "Monotonic stacks" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "max-pass", "title": "Sum of maxima" },
+          { "id": "min-pass", "title": "Sum of minima" },
+          { "id": "result", "title": "Return the difference" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

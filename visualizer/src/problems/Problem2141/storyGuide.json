@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "requirement-rule", "title": "Each pack powers at most one computer at a time" },
+          { "id": "edge-one-computer", "title": "Edge case: one computer" },
+          { "id": "edge-not-enough", "title": "Edge case: not enough energy" },
+          { "id": "edge-huge-battery", "title": "Edge case: a huge pack" },
+          { "id": "edge-exact-fit", "title": "Edge case: energy exactly matches the need" },
+          { "id": "edge-floor-bound", "title": "Edge case: the total bound is not reached" },
+          { "id": "edge-large-values", "title": "Edge case: large capacities" },
+          { "id": "edge-one-pack-per-computer", "title": "Edge case: one pack per computer" },
+          { "id": "edge-empty-input", "title": "Edge case: no packs" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-cap", "title": "Cap each pack at the target time" },
+          { "id": "intuition-monotone", "title": "Shorter targets are easier" },
+          { "id": "intuition-search", "title": "Search for the largest feasible time" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-no-cap", "title": "Divide the total energy by n" },
+          { "id": "alt-linear-scan", "title": "Try every target time" },
+          { "id": "alt-pairwise", "title": "Pair each computer with one pack" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "implement-range", "title": "Set the search range" },
+          { "id": "implement-probe", "title": "Test the middle time" },
+          { "id": "implement-feasible", "title": "Feasible: raise the lower bound" },
+          { "id": "implement-infeasible", "title": "Not feasible: lower the upper bound" },
+          { "id": "implement-done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

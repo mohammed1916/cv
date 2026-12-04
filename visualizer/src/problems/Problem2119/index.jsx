@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2119',
@@ -19,14 +21,17 @@ const definition = {
   examples: [
     { label: 'No trailing zero', input: '1234' },
     { label: 'Trailing zero lost', input: '4090' },
-    { label: 'Zero', input: '9009' }, { label: "Smallest number", input: "0" }, { label: "Largest allowed", input: "1000000" }, { label: "Trailing zeros", input: "700700" }, { label: "Long run: six digits", input: "987600" },
+    { label: 'Internal zeros', input: '9009' }, { label: "Smallest number", input: "0" }, { label: "Largest allowed", input: "1000000" }, { label: "Trailing zeros", input: "700700" }, { label: "Long run: six digits", input: "987600" },
   ],
 }
 
 export default function Problem2119Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ step }) => (
         <>
           <RecordStateTable label="Reversal stages" columns={['stage', 'input', 'output', 'digits read']} rows={[{ stage: 'original', input: step.stage === 'first' || step.stage === 'second' || step.stage === 'compare' || step.stage === 'done' ? step.input : '', output: '', 'digits read': '' }, { stage: 'reversed once', input: step.stage === 'second' || step.stage === 'compare' || step.stage === 'done' ? step.input : step.stage === 'first' ? step.input : '', output: step.stage === 'second' || step.stage === 'compare' || step.stage === 'done' ? step.input : step.output, 'digits read': step.steps.map(s => s.digit).join(' ') }]} />

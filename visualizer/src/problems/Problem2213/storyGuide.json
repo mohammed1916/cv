@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answers" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "update-rule", "title": "One change, then one answer" },
+          { "id": "edge-same-letter", "title": "Edge case: replacing a letter with itself" },
+          { "id": "edge-single-character", "title": "Edge case: a one-character string" },
+          { "id": "edge-join-runs", "title": "Edge case: a separator joins two runs" },
+          { "id": "edge-split-run", "title": "Edge case: a change splits a run" },
+          { "id": "edge-shrink-run", "title": "Edge case: the longest run shrinks" },
+          { "id": "edge-tie-runs", "title": "Edge case: two runs tie" },
+          { "id": "edge-repeated-index", "title": "Edge case: the same index changes twice" },
+          { "id": "edge-all-same", "title": "Edge case: a string of one letter" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "one-spot-changes", "title": "One change touches one spot" },
+          { "id": "runs-are-blocks", "title": "Runs are blocks of neighbours" },
+          { "id": "rescan-after-change", "title": "Rescan the runs after each change" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "check-every-substring", "title": "Check every substring" },
+          { "id": "full-rescan", "title": "Rescan the whole string" },
+          { "id": "segment-tree-nodes", "title": "Store run ends in segment tree nodes" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "update-query", "title": "Replace one character", "phase": "query", "source": "algorithm-trace-filtered" },
+          { "id": "scan-runs", "title": "Scan the runs", "phase": "scan", "source": "algorithm-trace-filtered" },
+          { "id": "collect-answer", "title": "Collect the answers", "phase": "done", "source": "algorithm-trace-filtered" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

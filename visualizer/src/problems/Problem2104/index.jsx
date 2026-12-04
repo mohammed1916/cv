@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2104',
@@ -26,8 +28,11 @@ const definition = {
 
 export default function Problem2104Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => (
         <>
           <IndexedSequence label="Array with the span boundaries" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={Object.keys(step.marks).map(Number).find(k => step.marks[k] === 'current') ?? -1} roleAt={i => step.marks[i] === 'current' ? 'current' : step.marks[i] === 'l' ? 'left l' : step.marks[i] === 'r' ? 'right r' : ''} />

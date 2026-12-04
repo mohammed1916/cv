@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edit-rule", "title": "The one-edit rule" },
+          { "id": "edge-single-word", "title": "Edge case: a single word" },
+          { "id": "edge-same-letters", "title": "Edge case: same letters in another order" },
+          { "id": "edge-replace-one", "title": "Edge case: a replaced letter" },
+          { "id": "edge-add-one", "title": "Edge case: an added or removed letter" },
+          { "id": "edge-separate", "title": "Edge case: unrelated letter sets" },
+          { "id": "edge-two-edits", "title": "Edge case: two edits apart" },
+          { "id": "edge-singleton-chain", "title": "Edge case: a chain of single letters" },
+          { "id": "edge-empty-rejected", "title": "Edge case: empty input is rejected" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-letter-sets", "title": "Words as letter sets" },
+          { "id": "intuition-one-edit-graph", "title": "Linked sets form a graph" },
+          { "id": "intuition-union-groups", "title": "Merging linked sets" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-pairwise", "title": "Compare every pair of words" },
+          { "id": "alt-neighbour-lookup", "title": "Look up one-edit neighbours" },
+          { "id": "alt-deleted-letter-key", "title": "Group by a deleted-letter key" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "letter-sets", "title": "Turn each word into letter bits" },
+          { "id": "link-neighbours", "title": "Link one-edit neighbours" },
+          { "id": "count-groups", "title": "Count the groups" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

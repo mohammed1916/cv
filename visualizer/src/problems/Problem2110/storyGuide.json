@@ -18,7 +18,12 @@
   "edgeCases": [
     "A fully smooth run contributes a triangular number",
     "Equal prices produce only singleton periods",
-    "One day is one period"
+    "One day is one period",
+    "A rise breaks the chain",
+    "A drop of two or more breaks the chain",
+    "A restart begins a new run at length one",
+    "Extreme prices cannot form a run unless they differ by exactly one",
+    "The input holds 1 to 40 prices"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "period-rule", "title": "What counts as a period" },
+          { "id": "edge-one-day", "title": "Edge case: one day" },
+          { "id": "edge-full-run", "title": "Edge case: a full smooth run" },
+          { "id": "edge-equal-prices", "title": "Edge case: equal prices" },
+          { "id": "edge-rise-breaks", "title": "Edge case: a rise" },
+          { "id": "edge-gap-two", "title": "Edge case: a drop of two" },
+          { "id": "edge-restart-run", "title": "Edge case: a restart" },
+          { "id": "edge-extreme-values", "title": "Edge case: extreme prices" },
+          { "id": "edge-input-bounds", "title": "Edge case: input length" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "run-length", "title": "Periods end on a day" },
+          { "id": "extend-or-restart", "title": "Extend or restart" },
+          { "id": "add-each-day", "title": "Add each day's run" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "check-every-period", "title": "Check every stretch" },
+          { "id": "extend-from-each-start", "title": "Extend from each start" },
+          { "id": "running-length", "title": "Carry one running length" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start the first run" },
+          { "id": "extend", "title": "Extend a run" },
+          { "id": "restart", "title": "Restart a run" },
+          { "id": "done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

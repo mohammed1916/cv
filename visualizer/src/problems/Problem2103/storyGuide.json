@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "colour-rule", "title": "A rod needs all three colours" },
+          { "id": "edge-single-ring", "title": "Edge case: a single ring" },
+          { "id": "edge-repeated-colour", "title": "Edge case: one colour repeated" },
+          { "id": "edge-any-order", "title": "Edge case: colours in any order" },
+          { "id": "edge-boundary-rods", "title": "Edge case: rods 0 and 9" },
+          { "id": "edge-colours-apart", "title": "Edge case: colours on different rods" },
+          { "id": "edge-two-colours-one-rod", "title": "Edge case: two colours on one rod" },
+          { "id": "edge-full-and-partial", "title": "Edge case: full and partial rods" },
+          { "id": "edge-empty", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "set-per-rod", "title": "Each rod remembers its colours" },
+          { "id": "repeats-do-nothing", "title": "Repeats change nothing" },
+          { "id": "full-check", "title": "Full means three colours" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "rescan-per-rod", "title": "Rescan the string for each rod" },
+          { "id": "three-bit-mask", "title": "Three presence bits per rod" },
+          { "id": "colour-set-per-rod", "title": "One set per rod, one pass" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "init-rods", "title": "Start with ten empty rods" },
+          { "id": "place-rings", "title": "Place each ring on its rod" },
+          { "id": "count-full-rods", "title": "Count the full rods" },
+          { "id": "return-answer", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -5,25 +5,110 @@
   "strategy": "The first character has exponent zero, so slide from right to left. Multiply the previous hash by power, add the new first letter, and remove the outgoing letter contribution at exponent k.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "roll",
+    "match",
     "done"
   ],
   "phasePurposes": {
-    "start": "Find the earliest length-k substring with the requested polynomial hash.",
-    "inspect": "The first character has exponent zero, so slide from right to left. Multiply the previous hash by power, add the new first letter, and remove the outgoing letter contribution at exponent k.",
-    "update": "The first character has exponent zero, so slide from right to left. Multiply the previous hash by power, add the new first letter, and remove the outgoing letter contribution at exponent k.",
-    "done": "Find the earliest length-k substring with the requested polynomial hash."
+    "start": "Hash the last window of length k directly, since it is the starting point of the right-to-left scan.",
+    "roll": "Remove the letter leaving on the right, add the letter entering on the left, and keep the hash reduced modulo the given modulus.",
+    "match": "This window has the target hash, so it becomes the current answer; a later match further left would replace it.",
+    "done": "The scan has reached index zero, so the recorded answer is the leftmost matching window."
   },
   "edgeCases": [
-    "A modulus of one makes every full window match",
-    "The entire string is the only full window",
-    "A matching internal window follows two nonmatching windows"
+    "A one-letter string whose only window is the whole string",
+    "k equal to the length of s, so the whole string is the only window",
+    "Power of one, where the hash is the plain sum of letter values",
+    "Modulo two, where many windows share the same hash value",
+    "Several matching windows, where the leftmost one must win",
+    "A match that appears only after two nonmatching windows",
+    "The letter z with value 26 and a wraparound through the modulus",
+    "A target hash of zero"
   ],
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
   ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "hash-rule", "title": "The hash of a window" },
+          { "id": "edge-single-letter", "title": "Edge case: one-letter string" },
+          { "id": "edge-whole-string", "title": "Edge case: k equals the length" },
+          { "id": "edge-power-one", "title": "Edge case: power of one" },
+          { "id": "edge-every-window-matches", "title": "Edge case: modulo two" },
+          { "id": "edge-leftmost-match", "title": "Edge case: several matches" },
+          { "id": "edge-middle-match", "title": "Edge case: match after misses" },
+          { "id": "edge-letter-wrap", "title": "Edge case: letter z and wraparound" },
+          { "id": "edge-zero-target", "title": "Edge case: target zero" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "scan-right-to-left", "title": "Scan from the right" },
+          { "id": "power-weights", "title": "Letters carry powers" },
+          { "id": "rolling-update", "title": "Update instead of recompute" },
+          { "id": "modular-reduction", "title": "Keep numbers small" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-windows", "title": "Hash every window from scratch" },
+          { "id": "store-all-hashes", "title": "Store every window hash" },
+          { "id": "roll-left-to-right", "title": "Scan from the left" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "phase-start", "title": "Hash the last window" },
+          { "id": "phase-roll", "title": "Roll one window left" },
+          { "id": "phase-match", "title": "Record a match" },
+          { "id": "phase-done", "title": "Return the leftmost match" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  },
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."

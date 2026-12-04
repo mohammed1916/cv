@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "half-rule", "title": "The first half decides the answer" },
+          { "id": "edge-even-length", "title": "Edge case: even length" },
+          { "id": "edge-odd-length", "title": "Edge case: odd length" },
+          { "id": "edge-one-digit", "title": "Edge case: one digit excludes zero" },
+          { "id": "edge-no-leading-zero", "title": "Edge case: no leading zero" },
+          { "id": "edge-first-query", "title": "Edge case: the first query" },
+          { "id": "edge-last-of-length", "title": "Edge case: the last palindrome of a length" },
+          { "id": "edge-overflow", "title": "Edge case: a rank that does not exist" },
+          { "id": "edge-max-length", "title": "Edge case: the longest length" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-half-count", "title": "Rank becomes a half" },
+          { "id": "intuition-mirror-build", "title": "Mirror the half" },
+          { "id": "intuition-digit-width", "title": "Check the digit width" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alternative-enumerate-all", "title": "List every palindrome" },
+          { "id": "alternative-try-halves", "title": "Walk the halves one by one" },
+          { "id": "alternative-direct-formula", "title": "Compute the half directly" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "impl-start", "title": "Fix the half width" },
+          { "id": "impl-query", "title": "Build each answer" },
+          { "id": "impl-done", "title": "Return the answers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "operation-rule",
+            "title": "The subtraction rule"
+          },
+          {
+            "id": "edge-zero-first",
+            "title": "Edge case: first value is zero"
+          },
+          {
+            "id": "edge-zero-second",
+            "title": "Edge case: second value is zero"
+          },
+          {
+            "id": "edge-both-zero",
+            "title": "Edge case: both values are zero"
+          },
+          {
+            "id": "edge-equal",
+            "title": "Edge case: equal values"
+          },
+          {
+            "id": "edge-divisor-run",
+            "title": "Edge case: a small value repeated many times"
+          },
+          {
+            "id": "edge-unit-step",
+            "title": "Edge case: a value of 1 against a large value"
+          },
+          {
+            "id": "edge-largest-value",
+            "title": "Edge case: the largest values"
+          },
+          {
+            "id": "edge-invalid-input",
+            "title": "Edge case: invalid input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "larger-minus-smaller",
+            "title": "Subtract the smaller from the larger"
+          },
+          {
+            "id": "repeat-until-zero",
+            "title": "Repeat until one value is zero"
+          },
+          {
+            "id": "run-of-subtractions",
+            "title": "Runs of the same subtraction"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "unit-simulation",
+            "title": "Simulate every operation"
+          },
+          {
+            "id": "division-batching",
+            "title": "Batch a run with one division"
+          },
+          {
+            "id": "recursive-remainder",
+            "title": "Repeat the division pattern"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Start with both values"
+          },
+          {
+            "id": "step",
+            "title": "Subtract the smaller value"
+          },
+          {
+            "id": "done",
+            "title": "Return the count"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

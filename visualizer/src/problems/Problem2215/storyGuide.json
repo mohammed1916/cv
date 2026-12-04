@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "membership-rule",
+            "title": "Only presence matters"
+          },
+          {
+            "id": "edge-identical",
+            "title": "Edge case: identical arrays"
+          },
+          {
+            "id": "edge-disjoint",
+            "title": "Edge case: disjoint arrays"
+          },
+          {
+            "id": "edge-subset",
+            "title": "Edge case: one array inside the other"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Edge case: one value each"
+          },
+          {
+            "id": "edge-repeats",
+            "title": "Edge case: repeated values"
+          },
+          {
+            "id": "edge-shared-values",
+            "title": "Edge case: shared values"
+          },
+          {
+            "id": "edge-boundary-values",
+            "title": "Edge case: smallest and largest values"
+          },
+          {
+            "id": "edge-output-order",
+            "title": "Edge case: output order"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "distinct-values",
+            "title": "Distinct values"
+          },
+          {
+            "id": "membership-check",
+            "title": "Membership check"
+          },
+          {
+            "id": "two-lists-mirror",
+            "title": "Two mirrored lists"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "nested-scan",
+            "title": "Compare every pair"
+          },
+          {
+            "id": "sorted-two-pointer",
+            "title": "Sort and walk together"
+          },
+          {
+            "id": "hash-sets",
+            "title": "Hash sets"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-approach",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "sets",
+            "title": "Collect distinct values"
+          },
+          {
+            "id": "compare",
+            "title": "Keep values found on one side"
+          },
+          {
+            "id": "done",
+            "title": "Return the two lists"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2105',
@@ -18,16 +20,22 @@ const definition = {
     { name: "Two pointers from both ends", intuition: "Walk Alice rightward and Bob leftward, refilling whenever the water in hand is too little, and when they meet let the fuller can water the plant.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Two refills', input: '{"plants":[2,2,3,3],"capacityA":5,"capacityB":5}' },
-    { label: 'Meeting plant', input: '{"plants":[2,3,5,4,1],"capacityA":5,"capacityB":6}' },
-    { label: 'Tight cans', input: '{"plants":[1,2,4,4,1],"capacityA":4,"capacityB":4}' }, { label: "Single plant", input: "{\"plants\":[1],\"capacityA\":1,\"capacityB\":1}" }, { label: "Capacity equals biggest plant", input: "{\"plants\":[4,4,4],\"capacityA\":4,\"capacityB\":4}" }, { label: "Largest plants", input: "{\"plants\":[50,1,50],\"capacityA\":100,\"capacityB\":50}" }, { label: "Long run: 40 plants", input: "{\"plants\":[10,28,8,18,49,17,11,10,10,35,9,40,5,14,6,42,23,48,1,28,44,43,24,30,50,31,3,33,15,41,21,41,18,9,4,32,4,7,25,10],\"capacityA\":50,\"capacityB\":100}" },
+    { label: 'Single plant', input: '{"plants":[4],"capacityA":4,"capacityB":4}' },
+    { label: 'Exact empties', input: '{"plants":[2,2,2,2],"capacityA":4,"capacityB":4}' },
+    { label: 'Middle uses fuller can', input: '{"plants":[2,3,2],"capacityA":5,"capacityB":3}' },
+    { label: 'Odd middle refill', input: '{"plants":[2,5,2],"capacityA":5,"capacityB":5}' },
+    { label: 'Both refill', input: '{"plants":[3,3,3,3],"capacityA":3,"capacityB":3}' },
+    { label: 'Long run', input: '{"plants":[10,28,8,18,49,17,11,10,10,35,9,40,5,14,6,42,23,48,1,28,44,43,24,30,50,31,3,33,15,41,21,41,18,9,4,32,4,7,25,10],"capacityA":50,"capacityB":100}' },
   ],
 }
 
 export default function Problem2105Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => (
         <>
           <IndexedSequence label="Plants (Alice from the left, Bob from the right)" length={run.input.plants.length} valueAt={i => run.input.plants[i]} active={step.l} roleAt={i => step.marks[i] ?? ''} />

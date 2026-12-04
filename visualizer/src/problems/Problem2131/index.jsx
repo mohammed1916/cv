@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -13,21 +15,27 @@ const definition = {
   inputLabel: 'Two-letter words as a JSON array',
   url: 'https://leetcode.com/problems/longest-palindrome-by-concatenating-two-letter-words/',
   complexity: 'O(n) time with a count per word; O(n) space.',
-  question: "Choose words from a list and place them to build the longest palindrome by concatenation.",
+  question: 'Choose words from a list and place them to build the longest palindrome by concatenation.',
   approaches: [
-    { name: "Pair matching with counts", intuition: "A word xy pairs with a copy of yx; count matched pairs in a map and add one centre word if one is left over.", time: "O(n)", space: "O(n)" },
+    { name: 'Pair matching with counts', intuition: 'A word xy pairs with a copy of yx; count matched pairs in a map and add one centre word if one is left over.', time: 'O(n)', space: 'O(n)' },
   ],
   examples: [
-    { label: 'Mirror pairs', input: '["ab","ba","ca","ac","zz"]' },
-    { label: 'Doubled letters', input: '["qq","qq","qq","rs"]' },
-    { label: 'Only middle', input: '["aa"]' }, { label: "Single word", input: "[\"ab\"]" }, { label: "Equal words", input: "[\"aa\",\"aa\"]" }, { label: "Largest list", input: "[\"aa\",\"bh\",\"co\",\"dv\",\"ec\",\"fj\",\"gq\",\"hx\",\"ie\",\"jl\",\"ks\",\"lz\",\"mg\",\"nn\",\"ou\",\"pb\",\"qi\",\"rp\",\"sw\",\"td\",\"uk\",\"vr\",\"wy\",\"xf\",\"ym\",\"zt\",\"aa\",\"bh\",\"co\",\"dv\",\"ec\",\"fj\",\"gq\",\"hx\",\"ie\",\"jl\",\"ks\",\"lz\",\"mg\",\"nn\"]" }, { label: "Long run: 40 words", input: "[\"tc\",\"xc\",\"bw\",\"wf\",\"zs\",\"cx\",\"sz\",\"qn\",\"gm\",\"bo\",\"bz\",\"qi\",\"we\",\"pn\",\"sp\",\"dk\",\"av\",\"vk\",\"uq\",\"em\",\"qs\",\"bw\",\"qb\",\"wj\",\"bc\",\"ix\",\"qr\",\"fl\",\"hj\",\"ur\",\"vi\",\"hy\",\"fw\",\"yd\",\"ex\",\"mw\",\"vd\",\"xy\",\"ui\",\"fv\"]" },
+    { label: 'Mirror pairs', input: '["ab","ba","cd"]' },
+    { label: 'Limited mirror', input: '["ab","ab","ba"]' },
+    { label: 'Repeated symmetric', input: '["bb","bb","bb","bb","bb"]' },
+    { label: 'Only a center word', input: '["aa"]' },
+    { label: 'Three symmetric words', input: '["aa","bb","cc"]' },
+    { label: 'Unmatched words', input: '["ab","cd"]' },
   ],
 }
 
 export default function Problem2131Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => (
         <>
           <IndexedSequence label="Input words; the word being doubled is current" length={run.input.words.length} active={run.input.words.indexOf(step.current)} valueAt={i => run.input.words[i]} roleAt={i => (run.input.words[i] === run.input.words[i].split('').reverse().join('') ? 'palindrome' : '')} />

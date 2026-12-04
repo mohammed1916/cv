@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "length-rule", "title": "The length rule" },
+          { "id": "edge-one-letter", "title": "Edge case: one-letter word" },
+          { "id": "edge-two-letters", "title": "Edge case: two-letter word" },
+          { "id": "edge-three-letters", "title": "Edge case: three-letter word" },
+          { "id": "edge-single-long-word", "title": "Edge case: a single long word" },
+          { "id": "edge-mixed-case", "title": "Edge case: mixed letters in a word" },
+          { "id": "edge-equal-length", "title": "Edge case: equal-length words" },
+          { "id": "edge-all-short", "title": "Edge case: only short words" },
+          { "id": "edge-longest", "title": "Edge case: the longest title" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "split-words", "title": "Words are independent" },
+          { "id": "length-decides", "title": "Length decides the rule" },
+          { "id": "rebuild-title", "title": "Rebuild in the same order" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "letter-scan", "title": "Scan letters and track word starts" },
+          { "id": "regex-replace", "title": "Replace each word with a pattern" },
+          { "id": "array-rebuild", "title": "Edit a character array by index" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "split", "title": "Split the title into words" },
+          { "id": "short", "title": "Lowercase a short word" },
+          { "id": "long", "title": "Capitalize a longer word" },
+          { "id": "done", "title": "Join the words" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

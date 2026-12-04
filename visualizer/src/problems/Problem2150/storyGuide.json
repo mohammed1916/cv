@@ -16,9 +16,14 @@
     "done": "Find values appearing once with neither neighboring integer present."
   },
   "edgeCases": [
-    "Every unique value is adjacent to another",
-    "Widely separated singleton values are all lonely",
-    "One isolated occurrence is lonely"
+    "A single value is lonely",
+    "Repeated values are never lonely",
+    "Adjacent distinct values block each other",
+    "A gap of two does not block",
+    "Zero and the top of the range",
+    "A value occurring three times is not lonely",
+    "A pair at the top of the range blocks itself",
+    "A mixed input with several outcomes"
   ],
   "checks": [],
   "inputRules": [
@@ -26,6 +31,85 @@
   ],
   "verification": {
     "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+    "reason": "Migration only: node test for the learning steps is the requested check; no build or browser run."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "lonely-rule", "title": "The lonely rule" },
+          { "id": "edge-single-value", "title": "Edge case: a single value" },
+          { "id": "edge-repeats", "title": "Edge case: repeated values" },
+          { "id": "edge-adjacent-pair", "title": "Edge case: adjacent values" },
+          { "id": "edge-gap-of-two", "title": "Edge case: a gap of two" },
+          { "id": "edge-zero-and-max", "title": "Edge case: zero and the top of the range" },
+          { "id": "edge-triple-occurrence", "title": "Edge case: three occurrences" },
+          { "id": "edge-top-of-range", "title": "Edge case: a pair at the top" },
+          { "id": "edge-mixed-run", "title": "Edge case: a mixed input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "occurrence-means-one", "title": "Occurrences decide first" },
+          { "id": "neighbours-are-values", "title": "Neighbours are values, not positions" },
+          { "id": "count-then-check", "title": "Count first, then check" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-scan", "title": "Compare every pair" },
+          { "id": "sorted-scan", "title": "Sort and scan neighbours" },
+          { "id": "count-map", "title": "Count map with lookups" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "count-values", "title": "Count each value" },
+          { "id": "check-neighbours", "title": "Check each distinct value" },
+          { "id": "record-lonely", "title": "Record a lonely value" },
+          { "id": "return-result", "title": "Return the lonely values" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

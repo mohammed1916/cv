@@ -18,7 +18,12 @@
   "edgeCases": [
     "Zero cooldown permits every positive reward",
     "A cooldown extending beyond the input still earns its points",
-    "One question is answered once"
+    "One question is answered once",
+    "A single question",
+    "Skipping a large question beats solving a small one",
+    "Solving forces a skip, and later questions stay reachable",
+    "Equal questions with large points",
+    "Totals beyond a single question's points"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "requirement-rule", "title": "Solve or skip each question" },
+          { "id": "edge-single-question", "title": "Edge case: a single question" },
+          { "id": "edge-zero-brainpower", "title": "Edge case: zero brainpower" },
+          { "id": "edge-brainpower-past-end", "title": "Edge case: brainpower past the end" },
+          { "id": "edge-skip-beats-solve", "title": "Edge case: skipping a large question" },
+          { "id": "edge-solve-beats-skip", "title": "Edge case: solving beats skipping" },
+          { "id": "edge-forced-skip-chain", "title": "Edge case: a forced skip chain" },
+          { "id": "edge-equal-questions", "title": "Edge case: equal questions" },
+          { "id": "edge-largest-points", "title": "Edge case: large totals" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-from-end", "title": "Decide from the end" },
+          { "id": "intuition-two-choices", "title": "Two choices per question" },
+          { "id": "intuition-reuse", "title": "Reuse later answers" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Try every subset" },
+          { "id": "alt-greedy-points", "title": "Take the most points first" },
+          { "id": "alt-forward-dp", "title": "Push values forward" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "base", "title": "Base case" },
+          { "id": "compute", "title": "Compare skip and solve" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

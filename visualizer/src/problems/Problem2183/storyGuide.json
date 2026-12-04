@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "pair-rule", "title": "A pair is two different positions" },
+          { "id": "edge-single-value", "title": "Edge case: one value, no partner" },
+          { "id": "edge-k-one", "title": "Edge case: k equal to one" },
+          { "id": "edge-prime-k", "title": "Edge case: prime k needs a multiple" },
+          { "id": "edge-repeated-values", "title": "Edge case: repeated values" },
+          { "id": "edge-no-pairs", "title": "Edge case: no pair qualifies" },
+          { "id": "edge-split-factors", "title": "Edge case: factors split across values" },
+          { "id": "edge-large-k", "title": "Edge case: larger k" },
+          { "id": "edge-every-multiple", "title": "Edge case: every value is a multiple" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "only-gcd-matters", "title": "Only the gcd with k matters" },
+          { "id": "pair-needs-factors", "title": "A pair needs enough factors of k" },
+          { "id": "positions-not-values", "title": "Positions, not distinct values" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-check", "title": "Check every pair directly" },
+          { "id": "gcd-buckets", "title": "Group values by gcd" },
+          { "id": "divisor-complement", "title": "Match complementary gcd groups" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "trace-start", "title": "Start with no pairs" },
+          { "id": "trace-pair", "title": "Test one pair" },
+          { "id": "trace-done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

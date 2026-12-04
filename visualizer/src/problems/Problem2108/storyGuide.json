@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "palindrome-rule", "title": "A palindrome reads the same both ways" },
+          { "id": "edge-one-letter-word", "title": "Edge case: a one-letter word" },
+          { "id": "edge-even-length", "title": "Edge case: even-length words" },
+          { "id": "edge-odd-center", "title": "Edge case: the middle letter of an odd word" },
+          { "id": "edge-first-pair-mismatch", "title": "Edge case: a mismatch on the first pair" },
+          { "id": "edge-late-mismatch", "title": "Edge case: a mismatch after matching pairs" },
+          { "id": "edge-no-palindrome", "title": "Edge case: no palindrome in the array" },
+          { "id": "edge-repeated-word", "title": "Edge case: repeated palindromes" },
+          { "id": "edge-empty-input", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "two-ends", "title": "Match letters from both ends" },
+          { "id": "stop-at-mismatch", "title": "One mismatch is enough" },
+          { "id": "first-in-order", "title": "The first hit in input order wins" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "reverse-copy", "title": "Build a reversed copy" },
+          { "id": "check-all-pairs", "title": "Check every pair without stopping" },
+          { "id": "check-every-word", "title": "Check every word before choosing" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "word", "title": "Take the next word" },
+          { "id": "compare", "title": "Compare the ends" },
+          { "id": "found", "title": "Return the palindrome" },
+          { "id": "reject", "title": "Reject a word" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

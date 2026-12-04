@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import PileView from './PileView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import { getLearningSteps } from './learningSteps'
+import storyguide from './storyGuide.json'
+import LearningScenes from './LearningScenes'
 
 const definition = {
   number: '2202',
@@ -17,19 +20,22 @@ const definition = {
     { name: "Case analysis on k", intuition: "Check whether the pile can be emptied and refilled, and compare the best element that can be exposed with the element left after k moves.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Mixed pile', input: '{"nums":[1,7,2],"k":3}' },
-    { label: 'Single value, even moves', input: '{"nums":[2],"k":2}' },
-    { label: 'No moves', input: '{"nums":[9,1,3],"k":0}' },
-    { label: 'Smallest pile', input: '{"nums":[0],"k":1}' },
-    { label: 'Equal values', input: '{"nums":[5,5,5],"k":4}' },
-    { label: 'Long run: ten values', input: '{"nums":[8,3,0,6,1,9,2,7,4,5],"k":12}' },
+    { label: 'Zero moves keeps the top', input: '{"nums":[7,3,5],"k":0}' },
+    { label: 'One value, odd moves', input: '{"nums":[4],"k":1}' },
+    { label: 'One value, even moves', input: '{"nums":[4],"k":2}' },
+    { label: 'One move exposes index 1', input: '{"nums":[3,8,6,2],"k":1}' },
+    { label: 'More moves than values', input: '{"nums":[6,1,9],"k":5}' },
+    { label: 'Zero on top, index k', input: '{"nums":[0,5,0,2],"k":3}' },
   ],
 }
 
 export default function Problem2202Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <PileView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

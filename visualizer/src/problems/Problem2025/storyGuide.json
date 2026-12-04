@@ -18,7 +18,12 @@
   "edgeCases": [
     "Keeping the original already maximizes balanced splits",
     "Two values have only one possible split",
-    "Replacement equal to an existing value changes nothing there"
+    "Replacement equal to an existing value changes nothing there",
+    "No split can be balanced, even after one change",
+    "Negative replacement value",
+    "All values are zero",
+    "Changing the first index only affects splits on its right",
+    "Changing the last index only affects splits on its left"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "change-rule", "title": "One change, then count splits" },
+          { "id": "edge-keep-original", "title": "Edge case: keeping the original is best" },
+          { "id": "edge-one-split", "title": "Edge case: two values, one split" },
+          { "id": "edge-no-balance", "title": "Edge case: no balanced split" },
+          { "id": "edge-same-value", "title": "Edge case: replacement equals a value" },
+          { "id": "edge-negative-k", "title": "Edge case: negative replacement" },
+          { "id": "edge-zero-run", "title": "Edge case: all zeros" },
+          { "id": "edge-first-index", "title": "Edge case: change at the first index" },
+          { "id": "edge-last-index", "title": "Edge case: change at the last index" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "pivot-balance", "title": "A split is balanced" },
+          { "id": "difference-view", "title": "Imbalance per split" },
+          { "id": "shift-rule", "title": "One change shifts the imbalances" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "recount-everything", "title": "Recount after every change" },
+          { "id": "scan-splits", "title": "Scan the splits for each change" },
+          { "id": "difference-map", "title": "Count matching imbalances with a map" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Total and split count" },
+          { "id": "nochange", "title": "Count without a change" },
+          { "id": "change", "title": "Try each single change" },
+          { "id": "done", "title": "Return the best count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

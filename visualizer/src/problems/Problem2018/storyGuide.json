@@ -1,5 +1,4 @@
 {
-  "number": "2018",
   "title": "Check if Word Can Be Placed In Crossword",
   "goal": "Check whether a word fits exactly in a horizontal or vertical crossword slot.",
   "strategy": "A valid slot is bounded by the board edge or blocked cells and has exactly the word length. Check both reading directions, allowing blanks and requiring existing letters to match.",
@@ -18,14 +17,98 @@
   "edgeCases": [
     "Only the reversed direction fits",
     "An open slot longer than the word is invalid",
-    "An existing letter conflicts with both directions"
+    "An existing letter conflicts with both directions",
+    "Blocked cells on both sides of a short run",
+    "The slot runs down a column",
+    "The whole line is the slot",
+    "A one-letter word",
+    "Input outside the stated limits is rejected"
   ],
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
   ],
+  "number": "2018",
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "slot-rule", "title": "A word fits one exact slot" },
+          { "id": "edge-reversed", "title": "Edge case: only the reversed direction fits" },
+          { "id": "edge-too-long", "title": "Edge case: a slot longer than the word" },
+          { "id": "edge-conflict", "title": "Edge case: an existing letter conflicts" },
+          { "id": "edge-blocked-ends", "title": "Edge case: blocked cells on both sides" },
+          { "id": "edge-vertical", "title": "Edge case: a slot down a column" },
+          { "id": "edge-full-line", "title": "Edge case: the whole line is the slot" },
+          { "id": "edge-one-letter", "title": "Edge case: a one-letter word" },
+          { "id": "edge-invalid-input", "title": "Edge case: input outside the limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "bounded-slot", "title": "Edges and blocked cells fix the slot" },
+          { "id": "both-directions", "title": "Read the word both ways" },
+          { "id": "letters-match", "title": "Filled cells must match" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-length-only", "title": "Compare only lengths" },
+          { "id": "alt-scan-cells", "title": "Try every start cell" },
+          { "id": "alt-split-runs", "title": "Split each line into runs" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "trace-start", "title": "Open runs" },
+          { "id": "trace-run", "title": "Test a run" },
+          { "id": "trace-done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

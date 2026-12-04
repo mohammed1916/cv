@@ -25,5 +25,87 @@
   "source": [
     "src/problems/Problem210/index.jsx",
     "src/problems/Problem210/Problem210Scene.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "prereq-rule", "title": "A course waits for its prerequisites" },
+          { "id": "edge-single-course", "title": "Edge case: one course" },
+          { "id": "edge-no-prerequisites", "title": "Edge case: no prerequisite pairs" },
+          { "id": "edge-linear-chain", "title": "Edge case: a linear chain" },
+          { "id": "edge-several-orders", "title": "Edge case: several valid orders" },
+          { "id": "edge-cycle", "title": "Edge case: a cycle blocks every course" },
+          { "id": "edge-partial-cycle", "title": "Edge case: a cycle blocks some courses" },
+          { "id": "edge-duplicate-pair", "title": "Edge case: a repeated pair" },
+          { "id": "edge-course-limit", "title": "Edge case: the course limit" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "blocked-course", "title": "A course with unfinished prerequisites is blocked" },
+          { "id": "zero-means-ready", "title": "A count of zero means ready" },
+          { "id": "order-or-cycle", "title": "Taken count decides the answer" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "repeated-scan", "title": "Rescan for a free course each round" },
+          { "id": "dfs-colouring", "title": "Depth-first search with three colours" },
+          { "id": "kahn-queue", "title": "Kahn's queue of ready courses" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "init-state", "title": "Start with empty lists and zero counts" },
+          { "id": "add-edge", "title": "Add each prerequisite arrow" },
+          { "id": "seed-queue", "title": "Queue the courses with no prerequisites" },
+          { "id": "take-course", "title": "Take the front course" },
+          { "id": "unlock-check", "title": "Unlock its dependents" },
+          { "id": "enqueue-ready", "title": "Enqueue a dependent that is ready" },
+          { "id": "return-answer", "title": "Return the order or an empty list" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

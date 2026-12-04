@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "length-and-balance-rule",
+            "title": "Locked and unlocked positions"
+          },
+          {
+            "id": "edge-odd-length",
+            "title": "Edge case: odd length"
+          },
+          {
+            "id": "edge-free-start",
+            "title": "Edge case: free positions fix a start"
+          },
+          {
+            "id": "edge-fixed-close-first",
+            "title": "Edge case: fixed close at the start"
+          },
+          {
+            "id": "edge-free-suffix",
+            "title": "Edge case: free positions fix a suffix"
+          },
+          {
+            "id": "edge-fixed-open-suffix",
+            "title": "Edge case: fixed opens at the end"
+          },
+          {
+            "id": "edge-locked-valid",
+            "title": "Edge case: fully locked valid string"
+          },
+          {
+            "id": "edge-all-free",
+            "title": "Edge case: every position free"
+          },
+          {
+            "id": "edge-free-cannot-fix-prefix",
+            "title": "Edge case: a later free cannot undo an early fixed close"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "balance-range",
+            "title": "Balance as a range"
+          },
+          {
+            "id": "clamp-low",
+            "title": "Clamp the lowest balance"
+          },
+          {
+            "id": "forward-reject",
+            "title": "Highest balance drops below zero"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "try-every-fill",
+            "title": "Try every fill-in"
+          },
+          {
+            "id": "two-pass-prefix-suffix",
+            "title": "Prefix and suffix passes"
+          },
+          {
+            "id": "balance-table",
+            "title": "Table of reachable balances"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy: track the range"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Odd length and the starting range"
+          },
+          {
+            "id": "impl-step",
+            "title": "Read each character"
+          },
+          {
+            "id": "impl-reject",
+            "title": "Return false on too many closes"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

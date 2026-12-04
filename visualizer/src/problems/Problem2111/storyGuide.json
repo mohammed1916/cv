@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "change-rule", "title": "Changes, classes and chains" },
+          { "id": "edge-single-element", "title": "Edge case: one element" },
+          { "id": "edge-k-equals-length", "title": "Edge case: k equals the length" },
+          { "id": "edge-already-sorted", "title": "Edge case: already valid" },
+          { "id": "edge-equal-values", "title": "Edge case: equal values" },
+          { "id": "edge-descending-one-chain", "title": "Edge case: descending with k = 1" },
+          { "id": "edge-one-kept-per-class", "title": "Edge case: one kept value per class" },
+          { "id": "edge-any-value-allowed", "title": "Edge case: any replacement value" },
+          { "id": "edge-ties-stay", "title": "Edge case: ties that stay" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "split-by-class", "title": "Classes are independent" },
+          { "id": "keep-chain", "title": "Keep the longest chain" },
+          { "id": "tails-search", "title": "Track the smallest tails" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-changes", "title": "Try every set of changes" },
+          { "id": "quadratic-chain", "title": "Quadratic longest chain" },
+          { "id": "tails-binary-search", "title": "Binary search on tails" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "implement-class", "title": "Start a residue class" },
+          { "id": "implement-search", "title": "Find the tail slot" },
+          { "id": "implement-place", "title": "Update the tails" },
+          { "id": "implement-done", "title": "Return the total changes" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

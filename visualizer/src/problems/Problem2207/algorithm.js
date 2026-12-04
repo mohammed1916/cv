@@ -62,16 +62,16 @@ export function buildTrace({ text, pattern }) {
   let pairs = 0
   const frames = []
   const push = (phase, index, activeLine, pythonLine, message, extra = {}) => frames.push({ phase, index, activeLine, pythonLine, message, text, pattern, seen0, pairs, ...extra })
-  push('scan', -1, L('p0 ← pattern'), P('p0, p1 = pattern'), `Count "${pattern}" as a subsequence of "${text}".`)
+  push('scan', -1, L('p0 ← pattern'), P('p0, p1 = pattern'), `Count "${pattern}" as a subsequence of "${text}".`, { kind: 'init', why: `Pairs are built left to right, so the scan starts with no "${p0}" seen and no pairs counted.` })
   for (let i = 0; i < text.length; i++) {
     const c = text[i]
-    if (c === p1) { pairs += seen0; push('scan', i, L('IF c = p1'), P('if c == p1'), `${c} at ${i} completes ${seen0} pair(s) with earlier ${p0}. Pairs ${pairs}.`, { added: seen0 }) }
-    if (c === p0) { seen0 += 1; push('scan', i, L('IF c = p0'), P('if c == p0'), `${c} at ${i}: ${seen0} ${p0} seen so far.`, { added: 0 }) }
+    if (c === p1) { pairs += seen0; push('scan', i, L('IF c = p1'), P('if c == p1'), `${c} at ${i} completes ${seen0} pair(s) with earlier ${p0}. Pairs ${pairs}.`, { added: seen0, kind: 'pair', why: `Each earlier "${p0}" can be paired with this "${p1}", so this position adds ${seen0} new pair(s).` }) }
+    if (c === p0) { seen0 += 1; push('scan', i, L('IF c = p0'), P('if c == p0'), `${c} at ${i}: ${seen0} ${p0} seen so far.`, { added: 0, kind: 'record', why: `This "${p0}" can start a pair with any later "${p1}", so the running count of "${p0}" goes up by one.` }) }
   }
   const total0 = text.split('').filter(c => c === p0).length
   const total1 = text.split('').filter(c => c === p1).length
-  push('extra', -1, L('total0 ← count'), P('total0 = text.count'), `The text has ${total0} ${p0} and ${total1} ${p1}. Adding the more common letter adds ${Math.max(total0, total1)} subsequences.`, { total0, total1 })
+  push('extra', -1, L('total0 ← count'), P('total0 = text.count'), `The text has ${total0} ${p0} and ${total1} ${p1}. Adding the more common letter adds ${Math.max(total0, total1)} subsequences.`, { total0, total1, kind: 'extra', why: `Inserting "${p0}" at the start pairs it with each existing "${p1}", and inserting "${p1}" at the end pairs it with each existing "${p0}". The better of the two is kept.` })
   const result = pairs + Math.max(total0, total1)
-  push('done', -1, L('RETURN pairs'), P('return pairs +'), `The maximum number of subsequences is ${result}.`, { result })
+  push('done', -1, L('RETURN pairs'), P('return pairs +'), `The maximum number of subsequences is ${result}.`, { result, kind: 'done', why: 'The answer is the pairs already in the text plus the best single insertion.' })
   return { input: { text, pattern }, result, frames }
 }

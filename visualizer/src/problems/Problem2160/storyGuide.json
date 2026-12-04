@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "digit-rule", "title": "Four digits, two numbers" },
+          { "id": "edge-two-zeros", "title": "Edge case: two zeros" },
+          { "id": "edge-three-zeros", "title": "Edge case: three zeros" },
+          { "id": "edge-one-zero", "title": "Edge case: one zero" },
+          { "id": "edge-repeated-digits", "title": "Edge case: repeated digits" },
+          { "id": "edge-all-equal", "title": "Edge case: all digits equal" },
+          { "id": "edge-no-zero", "title": "Edge case: no zero" },
+          { "id": "edge-largest-digits", "title": "Edge case: largest digits" },
+          { "id": "edge-leading-zero-result", "title": "Edge case: leading zero in a number" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "tens-matter-most", "title": "Tens digits weigh more" },
+          { "id": "sort-first", "title": "Sorting exposes the best pairing" },
+          { "id": "deal-alternately", "title": "Deal the digits alternately" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-split", "title": "Try every split" },
+          { "id": "greedy-by-position", "title": "Fill place values greedily" },
+          { "id": "sort-and-interleave", "title": "Sort and interleave" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "sort-digits", "title": "Sort the four digits" },
+          { "id": "deal-digits", "title": "Deal digits into two numbers" },
+          { "id": "return-sum", "title": "Return the sum" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

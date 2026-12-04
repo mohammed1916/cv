@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -18,19 +20,26 @@ const definition = {
     { name: "Simulate from each start", intuition: "From each starting index, run the remaining instructions in order until the next move would leave the grid.", time: "O(n^2)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Stops at the edge', input: '{"n":3,"startPos":[2,0],"s":"UULRD"}' },
-    { label: 'Stays inside', input: '{"n":2,"startPos":[1,0],"s":"RLRU"}' }, { label: "Single cell", input: "{\"n\":1,\"startPos\":[0,0],\"s\":\"L\"}" }, { label: "Return to start", input: "{\"n\":3,\"startPos\":[1,1],\"s\":\"LR\"}" }, { label: "Longest walk", input: "{\"n\":12,\"startPos\":[11,11],\"s\":\"RDRDRDRDRDRDRDRDRDRDRDRDRDRDRDRDRDRDRDRD\"}" }, { label: "Long run: 40 moves", input: "{\"n\":12,\"startPos\":[5,5],\"s\":\"ULRUUULDULDRUUURDRLULRRRURLLLRUDLDDRLUUR\"}" },
+    { label: 'Top edge', input: '{"n":3,"startPos":[0,1],"s":"UDRL"}' },
+    { label: 'Short loop', input: '{"n":2,"startPos":[1,0],"s":"RLRD"}' },
+    { label: 'Corner start', input: '{"n":2,"startPos":[0,0],"s":"RDLU"}' },
+    { label: 'Single instruction', input: '{"n":2,"startPos":[1,1],"s":"U"}' },
+    { label: 'Each suffix restarts', input: '{"n":3,"startPos":[0,2],"s":"LLD"}' },
+    { label: 'One-cell grid', input: '{"n":1,"startPos":[0,0],"s":"LRUD"}' },
   ],
 }
 
 export default function Problem2120Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => (
         <>
           <IndexedSequence label={`Instructions on a ${run.input.n} x ${run.input.n} grid (l = start, r = current)`} length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.k} roleAt={i => (i === step.start ? 'l start' : i === step.k ? 'r now' : '')} />
-          <RecordStateTable label="Robot position and answers" columns={['start', 'position', 'steps so far', 'answers'].slice(0, 4)} rows={[{ start: step.start >= 0 ? step.start : '–', position: `(${step.pos.join(', ')})`, 'steps so far': step.steps ?? '–', answers: step.answer.join(', ') }]} />
+          <RecordStateTable label="Robot position and answers" columns={['start', 'position', 'steps so far', 'answers']} rows={[{ start: step.start >= 0 ? step.start : '–', position: `(${step.pos.join(', ')})`, 'steps so far': step.steps ?? '–', answers: step.answer.join(', ') }]} />
         </>
       )}
       renderReasoning={({ step }) => <p>{step.message}</p>}

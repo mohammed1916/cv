@@ -18,7 +18,12 @@
   "edgeCases": [
     "A constant plateau has no two distinct neighboring heights",
     "Monotone heights have no hill or valley",
-    "One interior plateau is one hill"
+    "One interior plateau is one hill",
+    "One interior plateau can be one valley",
+    "The shortest legal input has a single interior position",
+    "Zero and nine are ordinary heights and collapse like any other value",
+    "The first and last positions never count",
+    "Equal neighbours collapse before any comparison"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,157 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "hill-valley-rule",
+            "title": "A hill or valley is a plateau"
+          },
+          {
+            "id": "edge-constant-plateau",
+            "title": "Edge case: a constant plateau"
+          },
+          {
+            "id": "edge-monotone",
+            "title": "Edge case: monotone heights"
+          },
+          {
+            "id": "edge-one-hill",
+            "title": "Edge case: one hill"
+          },
+          {
+            "id": "edge-one-valley",
+            "title": "Edge case: one valley"
+          },
+          {
+            "id": "edge-shortest-input",
+            "title": "Edge case: shortest input"
+          },
+          {
+            "id": "edge-extreme-values",
+            "title": "Edge case: zero and nine"
+          },
+          {
+            "id": "edge-ends-never-count",
+            "title": "Edge case: first and last positions"
+          },
+          {
+            "id": "edge-equal-neighbours",
+            "title": "Edge case: equal neighbours"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "compress-runs",
+            "title": "Collapse each run"
+          },
+          {
+            "id": "neighbour-triple",
+            "title": "Look at three heights"
+          },
+          {
+            "id": "strict-comparison",
+            "title": "Strict comparisons"
+          },
+          {
+            "id": "plateau-once",
+            "title": "Count each plateau once"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "raw-neighbours",
+            "title": "Compare raw neighbours"
+          },
+          {
+            "id": "nearest-different",
+            "title": "Search for the nearest different value"
+          },
+          {
+            "id": "compress-then-scan",
+            "title": "Compress, then scan once"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "compact",
+            "title": "Compact the array",
+            "phase": "compact",
+            "source": "algorithm-trace-filtered"
+          },
+          {
+            "id": "check",
+            "title": "Check each interior position",
+            "phase": "check",
+            "source": "algorithm-trace-filtered"
+          },
+          {
+            "id": "done",
+            "title": "Return the count",
+            "phase": "done",
+            "source": "algorithm-trace-filtered"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

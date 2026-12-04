@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "race-rule", "title": "Stints, tires and change charges" },
+          { "id": "edge-one-lap", "title": "Edge case: one lap needs no change" },
+          { "id": "edge-one-tire", "title": "Edge case: one tire type" },
+          { "id": "edge-equal-tires", "title": "Edge case: identical tires" },
+          { "id": "edge-tie-break", "title": "Edge case: tied stint times" },
+          { "id": "edge-cheap-change", "title": "Edge case: cheap changes" },
+          { "id": "edge-expensive-change", "title": "Edge case: expensive changes" },
+          { "id": "edge-mixed-tires", "title": "Edge case: tires that grow at different rates" },
+          { "id": "edge-six-laps", "title": "Edge case: the largest race" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "split-into-stints", "title": "Cut the race into stints" },
+          { "id": "fresh-tire-cost", "title": "Cheap short stints" },
+          { "id": "change-charge", "title": "Every change costs time" },
+          { "id": "lap-table-idea", "title": "Build the answer lap by lap" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-splits", "title": "Try every split" },
+          { "id": "one-tire-greedy", "title": "Stay on one tire until it slows" },
+          { "id": "dp-by-last-stint", "title": "Choose the last stint" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "stint-costs", "title": "Cheapest stint of each length" },
+          { "id": "lap-table", "title": "Fill the lap table" },
+          { "id": "result", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

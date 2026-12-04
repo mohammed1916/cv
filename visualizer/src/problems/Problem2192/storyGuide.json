@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "ancestor-rule", "title": "Ancestors are every reachable parent" },
+          { "id": "edge-no-edges", "title": "Edge case: no edges" },
+          { "id": "edge-single-node", "title": "Edge case: one node" },
+          { "id": "edge-chain", "title": "Edge case: a chain" },
+          { "id": "edge-diamond", "title": "Edge case: a diamond" },
+          { "id": "edge-merging-sources", "title": "Edge case: two sources, one child" },
+          { "id": "edge-sorted-output", "title": "Edge case: sorted output" },
+          { "id": "edge-largest-graph", "title": "Edge case: the largest graph" },
+          { "id": "edge-cycle-rejected", "title": "Edge case: a cycle" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "reach-backwards", "title": "Walk the edges backwards" },
+          { "id": "parents-first", "title": "Parents before children" },
+          { "id": "inherit-set", "title": "A child inherits its parents' sets" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-search", "title": "Search backwards from each node" },
+          { "id": "transitive-closure", "title": "Build a full reachability table" },
+          { "id": "forward-propagation", "title": "Push sets forward in order" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "sources", "title": "Find the sources" },
+          { "id": "propagate", "title": "Pass ancestors along edges" },
+          { "id": "result", "title": "Return the lists" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

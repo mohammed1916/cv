@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "space-rule", "title": "Each index gets one space" },
+          { "id": "edge-single-letter", "title": "Edge case: one letter" },
+          { "id": "edge-leading-space", "title": "Edge case: insertion at zero" },
+          { "id": "edge-last-letter", "title": "Edge case: insertion before the last letter" },
+          { "id": "edge-adjacent-spaces", "title": "Edge case: adjacent insertion indices" },
+          { "id": "edge-every-position", "title": "Edge case: a space at every index" },
+          { "id": "edge-one-gap", "title": "Edge case: a single gap in the middle" },
+          { "id": "edge-strict-order", "title": "Edge case: indices must increase" },
+          { "id": "edge-length-limits", "title": "Edge case: length limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "cuts-are-slices", "title": "Cuts split the string into slices" },
+          { "id": "original-indices", "title": "Indices refer to the original string" },
+          { "id": "join-once", "title": "Join the parts once" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "insert-in-place", "title": "Insert into the string repeatedly" },
+          { "id": "scan-letters", "title": "Scan letters and check a set" },
+          { "id": "slice-between-cuts", "title": "Slice between sorted cuts" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "copy-slice", "title": "Copy the slice before a cut" },
+          { "id": "insert-space", "title": "Insert the space at the cut" },
+          { "id": "copy-tail", "title": "Copy the tail" },
+          { "id": "return-result", "title": "Return the joined parts" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

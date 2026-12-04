@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "subarray-rule",
+            "title": "A subarray qualifies by strict majority"
+          },
+          {
+            "id": "edge-single-one",
+            "title": "Edge case: a single one"
+          },
+          {
+            "id": "edge-single-zero",
+            "title": "Edge case: a single zero"
+          },
+          {
+            "id": "edge-all-ones",
+            "title": "Edge case: all ones"
+          },
+          {
+            "id": "edge-all-zeros",
+            "title": "Edge case: all zeros"
+          },
+          {
+            "id": "edge-equal-balance",
+            "title": "Edge case: equal prefix balances"
+          },
+          {
+            "id": "edge-half-is-not-more",
+            "title": "Edge case: equal counts do not qualify"
+          },
+          {
+            "id": "edge-leading-zeros",
+            "title": "Edge case: leading zeros"
+          },
+          {
+            "id": "edge-empty",
+            "title": "Edge case: empty input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "balance-prefix",
+            "title": "Balances as prefix sums"
+          },
+          {
+            "id": "earlier-smaller",
+            "title": "Earlier smaller prefixes"
+          },
+          {
+            "id": "counting-pairs",
+            "title": "Counting the pairs"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "enumerate-subarrays",
+            "title": "Enumerate every subarray"
+          },
+          {
+            "id": "prefix-pairs",
+            "title": "Compare prefix pairs"
+          },
+          {
+            "id": "fenwick-balances",
+            "title": "Fenwick tree over balances"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "implement-start",
+            "title": "Start with balance 0"
+          },
+          {
+            "id": "implement-prefix",
+            "title": "Build the prefix balances"
+          },
+          {
+            "id": "implement-count",
+            "title": "Count smaller earlier prefixes"
+          },
+          {
+            "id": "implement-done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

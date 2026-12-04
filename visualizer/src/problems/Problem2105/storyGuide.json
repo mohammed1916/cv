@@ -16,9 +16,14 @@
     "done": "Water plants from both ends with the fewest required refills."
   },
   "edgeCases": [
-    "One middle plant uses the fuller initial can",
-    "Every plant exactly empties a can",
-    "An odd middle needs a final refill"
+    "One plant only",
+    "A plant exactly empties a can",
+    "Middle plant uses the fuller can",
+    "Odd middle needs a final refill",
+    "Tie on the middle plant",
+    "Capacity equals the largest plant",
+    "Both gardeners refill on the same step",
+    "Even length with no middle plant"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "refill-rule", "title": "A can refills only when short" },
+          { "id": "edge-single-plant", "title": "Edge case: one plant" },
+          { "id": "edge-exact-empty", "title": "Edge case: a plant exactly empties a can" },
+          { "id": "edge-middle-fuller", "title": "Edge case: middle plant uses the fuller can" },
+          { "id": "edge-odd-final-refill", "title": "Edge case: odd middle needs a final refill" },
+          { "id": "edge-tie-middle", "title": "Edge case: tie on the middle plant" },
+          { "id": "edge-capacity-equals-max", "title": "Edge case: capacity equals the largest plant" },
+          { "id": "edge-both-refill", "title": "Edge case: both gardeners refill on one step" },
+          { "id": "edge-even-length", "title": "Edge case: even length, no middle plant" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "two-ends-idea", "title": "Walk inward from both ends" },
+          { "id": "refill-when-short", "title": "Refill only when short" },
+          { "id": "middle-fuller", "title": "The last plant goes to the fuller can" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "one-gardener", "title": "One gardener is not enough" },
+          { "id": "prefix-splits", "title": "Precompute the split points" },
+          { "id": "two-pointers", "title": "Two pointers from both ends" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start-cans", "title": "Start with two full cans" },
+          { "id": "walk-inward", "title": "Water inward from both ends" },
+          { "id": "refill-short-can", "title": "Refill a short can" },
+          { "id": "meet-middle", "title": "Handle the meeting plant" },
+          { "id": "return-count", "title": "Return the refill count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

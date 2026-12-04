@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "pivot-rule", "title": "Three groups around the pivot" },
+          { "id": "edge-single-value", "title": "Edge case: one value" },
+          { "id": "edge-all-equal", "title": "Edge case: every value equals the pivot" },
+          { "id": "edge-no-value-equal", "title": "Edge case: no value equals the pivot" },
+          { "id": "edge-pivot-outside-range", "title": "Edge case: every value below the pivot" },
+          { "id": "edge-all-larger", "title": "Edge case: every value above the pivot" },
+          { "id": "edge-negative-pivot", "title": "Edge case: negative pivot" },
+          { "id": "edge-order-kept", "title": "Edge case: repeated values keep order" },
+          { "id": "edge-input-limits", "title": "Edge case: input limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "three-groups", "title": "One pass into three groups" },
+          { "id": "stable-order", "title": "Appending keeps order" },
+          { "id": "join-groups", "title": "Join the groups" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "sort-by-group", "title": "Stable sort by group rank" },
+          { "id": "three-filters", "title": "Three separate filters" },
+          { "id": "in-place-partition", "title": "In-place swapping" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "scan", "title": "Scan and place values" },
+          { "id": "group", "title": "Fill the smaller group" },
+          { "id": "done", "title": "Join the groups" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

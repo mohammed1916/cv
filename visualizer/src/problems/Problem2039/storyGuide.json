@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "timing-rule",
+            "title": "Replies and resends"
+          },
+          {
+            "id": "edge-boundary",
+            "title": "Edge case: reply lands on a resend boundary"
+          },
+          {
+            "id": "edge-large-patience",
+            "title": "Edge case: large patience, no resends"
+          },
+          {
+            "id": "edge-nearby-impatient",
+            "title": "Edge case: one nearby impatient server"
+          },
+          {
+            "id": "edge-two-servers",
+            "title": "Edge case: two servers"
+          },
+          {
+            "id": "edge-long-chain",
+            "title": "Edge case: a long chain"
+          },
+          {
+            "id": "edge-star",
+            "title": "Edge case: every server adjacent to the master"
+          },
+          {
+            "id": "edge-master-silent",
+            "title": "Edge case: the master never resends"
+          },
+          {
+            "id": "edge-mixed-patience",
+            "title": "Edge case: mixed patience at equal distance"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "hop-distance",
+            "title": "Distance sets the round trip"
+          },
+          {
+            "id": "last-send",
+            "title": "The last send before a reply"
+          },
+          {
+            "id": "idle-second",
+            "title": "The first idle second"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "simulate-seconds",
+            "title": "Simulate every second"
+          },
+          {
+            "id": "track-messages",
+            "title": "Track every message"
+          },
+          {
+            "id": "per-server-formula",
+            "title": "Compute one formula per server"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Distances from the master"
+          },
+          {
+            "id": "server",
+            "title": "Round trip per server"
+          },
+          {
+            "id": "last",
+            "title": "Last send and arrival"
+          },
+          {
+            "id": "done",
+            "title": "Return the idle second"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

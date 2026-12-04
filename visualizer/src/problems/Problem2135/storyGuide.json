@@ -1,5 +1,4 @@
 {
-  "number": "2135",
   "title": "Count Words Obtained After Adding a Letter",
   "goal": "Count target words obtainable by adding one letter and rearranging a start word.",
   "strategy": "With no repeated letter within a word, its character set is a bitmask. Remove one target letter at a time and check whether the remaining mask is a start-word mask.",
@@ -27,5 +26,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "word-rule", "title": "One added letter, then rearrange" },
+          { "id": "edge-single-letter", "title": "Edge case: one-letter start word" },
+          { "id": "edge-same-length", "title": "Edge case: same length, nothing added" },
+          { "id": "edge-no-shared-letter", "title": "Edge case: no shared letters" },
+          { "id": "edge-counted-once", "title": "Edge case: one target, two starts" },
+          { "id": "edge-letter-order", "title": "Edge case: letter order is irrelevant" },
+          { "id": "edge-mixed-batch", "title": "Edge case: several targets together" },
+          { "id": "edge-duplicate-starts", "title": "Edge case: a target counted once" },
+          { "id": "edge-full-alphabet", "title": "Edge case: a 26-letter target" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "letter-set", "title": "A word is a set of letters" },
+          { "id": "try-one-removal", "title": "Undo the added letter" },
+          { "id": "one-lookup", "title": "Check with one lookup" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-compare", "title": "Compare every start with every target" },
+          { "id": "sorted-string-keys", "title": "Sorted strings as keys" },
+          { "id": "mask-set-lookup", "title": "Bitmask set lookup" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "encode", "title": "Turn start words into masks" },
+          { "id": "try", "title": "Remove one letter from a target" },
+          { "id": "match", "title": "Count a matching target" },
+          { "id": "done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

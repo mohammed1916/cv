@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2108',
@@ -18,16 +20,22 @@ const definition = {
     { name: "Two-pointer palindrome check", intuition: "Test each word from the front with pointers that close in from both ends and stop at the first palindrome.", time: "O(total length)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Third word', input: '["abc","car","ada","racecar","cool"]' },
-    { label: 'None', input: '["abcd","xyz"]' },
-    { label: 'Single letter', input: '["ab","z","aa"]' }, { label: "Single word", input: "[\"a\"]" }, { label: "Repeated words", input: "[\"abc\",\"abc\"]" }, { label: "Longest words", input: "[\"abcdefghijkl\",\"abcdefghijkl\",\"abcdefghijkl\",\"abcdefghijkl\",\"abcdefghijkl\",\"abcdefghijkl\",\"abcdefghijkl\",\"abcdefghijkl\",\"abcdefghijkl\",\"abcdefghijkl\",\"abcdefghijkl\",\"abcdefghijkl\"]" }, { label: "Long run: 12 words", input: "[\"gapi\",\"pdctdsktks\",\"qgjnego\",\"erjlxbasivt\",\"aywz\",\"gpjjhisf\",\"fpktag\",\"cqpdhl\",\"oyjaucmxtb\",\"vkduiqwl\",\"yanlcuuxpn\",\"fxakxqulu\"]" },
+    { label: 'Single letter', input: '["q"]' },
+    { label: 'Even length', input: '["ab","abba","c"]' },
+    { label: 'Odd center', input: '["abcba"]' },
+    { label: 'Late mismatch', input: '["abcda","xyx"]' },
+    { label: 'None', input: '["ab","cd"]' },
+    { label: 'Repeated words', input: '["aa","aa"]' },
   ],
 }
 
 export default function Problem2108Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => (
         <>
           {step.word !== null && step.word !== undefined && (

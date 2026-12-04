@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "digit-rule", "title": "Each press has a push cost and a move cost" },
+          { "id": "edge-seconds-only", "title": "Edge case: seconds-only display" },
+          { "id": "edge-seconds-over-59", "title": "Edge case: seconds above 59" },
+          { "id": "edge-leading-zero", "title": "Edge case: leading zeros are not typed" },
+          { "id": "edge-repeated-digits", "title": "Edge case: repeated digits" },
+          { "id": "edge-minutes-only", "title": "Edge case: minutes with zero seconds" },
+          { "id": "edge-start-on-digit", "title": "Edge case: finger already on the first digit" },
+          { "id": "edge-smallest-target", "title": "Edge case: smallest target" },
+          { "id": "edge-largest-target", "title": "Edge case: largest target" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "digits-from-time", "title": "A time is just four digits" },
+          { "id": "finger-cost", "title": "Pressing costs a push and maybe a move" },
+          { "id": "many-pairs", "title": "Several minute and second pairs fit" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-all-minutes", "title": "Try every minute value" },
+          { "id": "try-all-strings", "title": "Try every digit string" },
+          { "id": "dp-over-digits", "title": "Dynamic programming over the digits" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "candidate-enumerate", "title": "Enumerate a candidate" },
+          { "id": "cost-price", "title": "Price the presses" },
+          { "id": "best-keep", "title": "Keep the cheapest" },
+          { "id": "done-result", "title": "Return the minimum" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

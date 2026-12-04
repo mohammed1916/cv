@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "prefix-rule",
+            "title": "A word counts when it starts with the prefix"
+          },
+          {
+            "id": "edge-prefix-longer",
+            "title": "Edge case: prefix longer than a word"
+          },
+          {
+            "id": "edge-exact-word",
+            "title": "Edge case: the word equals the prefix"
+          },
+          {
+            "id": "edge-internal-fragment",
+            "title": "Edge case: a fragment inside the word"
+          },
+          {
+            "id": "edge-duplicates",
+            "title": "Edge case: duplicate words"
+          },
+          {
+            "id": "edge-single-word",
+            "title": "Edge case: a single word"
+          },
+          {
+            "id": "edge-no-match",
+            "title": "Edge case: no word matches"
+          },
+          {
+            "id": "edge-all-match",
+            "title": "Edge case: every word matches"
+          },
+          {
+            "id": "edge-single-letter",
+            "title": "Edge case: a one-letter prefix"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "compare-from-left",
+            "title": "Compare from the left"
+          },
+          {
+            "id": "stop-at-mismatch",
+            "title": "Stop at the first mismatch"
+          },
+          {
+            "id": "count-every-hit",
+            "title": "Count every hit"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "slice-each-word",
+            "title": "Slice each word to the prefix length"
+          },
+          {
+            "id": "character-loop",
+            "title": "Compare character by character"
+          },
+          {
+            "id": "builtin-startswith",
+            "title": "Use a built-in prefix test"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "init-count",
+            "title": "Start the count at zero"
+          },
+          {
+            "id": "scan-words",
+            "title": "Check each word"
+          },
+          {
+            "id": "return-count",
+            "title": "Return the count"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

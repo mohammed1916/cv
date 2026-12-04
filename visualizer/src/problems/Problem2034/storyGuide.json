@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-correction", "title": "A correction replaces the price" },
+          { "id": "edge-single-update", "title": "Edge case: a single timestamp" },
+          { "id": "edge-replace-latest", "title": "Edge case: replacing the latest timestamp" },
+          { "id": "edge-older-correction", "title": "Edge case: correcting an older timestamp" },
+          { "id": "edge-equal-prices", "title": "Edge case: equal prices at distinct timestamps" },
+          { "id": "edge-out-of-order", "title": "Edge case: out-of-order timestamps" },
+          { "id": "edge-price-bounds", "title": "Edge case: price bounds" },
+          { "id": "edge-first-update", "title": "Edge case: a query before any update" },
+          { "id": "edge-same-price-overwrite", "title": "Edge case: overwriting with the same price" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-keyed-record", "title": "One record per timestamp" },
+          { "id": "intuition-latest", "title": "Current is the greatest timestamp" },
+          { "id": "intuition-extrema", "title": "Extremes follow the stored values" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-replay-log", "title": "Replay the update log" },
+          { "id": "alt-two-heaps", "title": "Two heaps with lazy deletion" },
+          { "id": "alt-ordered-map", "title": "Ordered map by timestamp" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start with an empty record" },
+          { "id": "impl-update", "title": "Update a price" },
+          { "id": "impl-query", "title": "Answer a query" },
+          { "id": "impl-done", "title": "Return the answers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

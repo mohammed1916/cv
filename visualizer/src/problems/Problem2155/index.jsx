@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2155',
@@ -17,10 +19,10 @@ const definition = {
     { name: "Running counts", intuition: "Walk the split index from left to right, updating the zero and one counts, and keep the splits with the best score.", time: "O(n)", space: "O(1) extra" },
   ],
   examples: [
-    { label: 'Two best divisions', input: '[0,0,1,0]' },
+    { label: 'Two best divisions', input: '[0,1,0,1]' },
     { label: 'All ones', input: '[1,1,1]' },
     { label: 'Single zero', input: '[0]' },
-    { label: 'Every division ties', input: '[0,1]' },
+    { label: 'Ties at both ends', input: '[1,0]' },
     { label: 'Largest input, all zeros', input: '[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]' },
     { label: 'Long run: 40 values', input: '[1,0,1,0,0,1,0,1,1,0,1,1,0,1,1,0,0,1,0,1,0,0,1,1,1,0,0,0,0,1,1,0,0,1,0,0,0,0,1,1]' },
   ],
@@ -28,8 +30,11 @@ const definition = {
 
 export default function Problem2155Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => (
         <>
           <IndexedSequence label={`Array (split after position ${step.split ?? '–'} is shown in the score)`} length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.split === null ? -1 : step.split - 1} roleAt={i => (step.split !== null && i < step.split ? 'left' : 'right')} />

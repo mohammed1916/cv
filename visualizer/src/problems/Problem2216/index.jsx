@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import KeptView from './KeptView'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import storyguide from './storyGuide.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -9,27 +11,30 @@ const definition = {
   build: buildTrace,
   code,
   python,
-  inputLabel: 'JSON array of integers, e.g. [1,1,2,3,5]',
+  inputLabel: 'JSON array of integers, e.g. [2,5,2,5,1]',
   url: 'https://leetcode.com/problems/minimum-deletions-to-make-array-beautiful/',
-  complexity: 'O(n) time and O(n) space for the kept list. The page caps the array at 14 values from 0 to 5.',
+  complexity: 'O(n) time and O(n) space for the kept list. The visualization caps the array at 14 values from 0 to 5.',
   question: "Find the fewest deletions needed to make an array beautiful: even length and no equal neighbours at even indices.",
   approaches: [
     { name: "Greedy keep", intuition: "Scan left to right, keeping a value only when it differs from the last kept value at an even position, and remove one more if the length is odd.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Leading pair', input: '[1,1,2,3,5]' },
-    { label: 'Two pairs', input: '[1,1,2,2,3,3]' },
-    { label: 'Odd leftover', input: '[1,2,3]' },
-    { label: 'Single zero', input: '[0]' },
-    { label: 'Equal values', input: '[4,4,4,4,4,4]' },
-    { label: 'Long run: 14 values', input: '[5,0,3,3,1,5,2,4,0,1,2,5,3,4]' },
+    { label: 'Pairs already fine', input: '[2,5,2,5]' },
+    { label: 'Run of three', input: '[3,3,3,4]' },
+    { label: 'Trailing value', input: '[4,0,1]' },
+    { label: 'Zero mix', input: '[0,0,5,0,5,5]' },
+    { label: 'Single value', input: '[4]' },
+    { label: 'All equal', input: '[5,5,5,5,5]' },
   ],
 }
 
 export default function Problem2216Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <KeptView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

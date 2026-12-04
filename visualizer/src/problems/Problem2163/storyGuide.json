@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-remove-third",
+            "title": "Remove exactly one third"
+          },
+          {
+            "id": "edge-single-group",
+            "title": "Edge case: one value per side"
+          },
+          {
+            "id": "edge-equal-values",
+            "title": "Edge case: all values equal"
+          },
+          {
+            "id": "edge-ascending",
+            "title": "Edge case: ascending values"
+          },
+          {
+            "id": "edge-descending",
+            "title": "Edge case: descending values"
+          },
+          {
+            "id": "edge-negative-and-zero",
+            "title": "Edge case: negative and zero values"
+          },
+          {
+            "id": "edge-wide-range",
+            "title": "Edge case: values at the range limits"
+          },
+          {
+            "id": "edge-tied-split",
+            "title": "Edge case: a tie at the boundary"
+          },
+          {
+            "id": "edge-bad-length",
+            "title": "Edge case: length not a multiple of three"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "split-point",
+            "title": "Choose a split point"
+          },
+          {
+            "id": "left-smallest",
+            "title": "Keep the smallest on the left"
+          },
+          {
+            "id": "right-largest",
+            "title": "Keep the largest on the right"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "all-removals",
+            "title": "Try every removal"
+          },
+          {
+            "id": "sort-each-split",
+            "title": "Sort at every split"
+          },
+          {
+            "id": "single-heap",
+            "title": "Use a single heap"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "prefix",
+            "title": "Build the left heap"
+          },
+          {
+            "id": "suffix",
+            "title": "Build the right heap"
+          },
+          {
+            "id": "split",
+            "title": "Compare every split"
+          },
+          {
+            "id": "done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import BagsView from './BagsView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2171',
@@ -17,20 +19,23 @@ const definition = {
     { name: "Sort and try each bag as the target", intuition: "Sort the bags; if the target is a bag's count, remove the smaller bags entirely and trim the larger ones to match.", time: "O(n log n)", space: "O(1) extra" },
   ],
   examples: [
-    { label: 'Four bags', input: '[4,1,6,5]' },
-    { label: 'Repeated size', input: '[2,10,3,2]' },
-    { label: 'Equal bags', input: '[3,3,3]' },
     { label: 'Single bag', input: '[7]' },
-    { label: 'Pairs of equal bags', input: '[2,2,9,9]' },
-    { label: 'Largest bags, twelve', input: '[20,1,20,1,20,1,20,1,20,1,20,1]' },
-    { label: 'Long run: 12 bags', input: '[7,3,7,10,17,2,7,4,13,16,15,1]' },
+    { label: 'Equal bags', input: '[3,3,3]' },
+    { label: 'One small bag', input: '[1,5,5]' },
+    { label: 'One huge bag', input: '[1,1,1,20]' },
+    { label: 'Pairs at two sizes', input: '[2,2,9,9]' },
+    { label: 'Distinct sizes', input: '[1,2,3,4]' },
+    { label: 'Twelve bags', input: '[1,1,1,1,1,1,1,1,1,1,1,20]' },
   ],
 }
 
 export default function Problem2171Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <BagsView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />

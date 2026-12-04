@@ -18,7 +18,12 @@
   "edgeCases": [
     "Identity mapping is ordinary stable numeric sorting",
     "Zero is mapped as one digit rather than an empty representation",
-    "Equal original values remain repeated occurrences"
+    "Equal mapped values keep their original order",
+    "Repeated original values remain repeated occurrences",
+    "Leading mapped zeros add no numeric weight",
+    "Mapped order can differ from the numeric order",
+    "A single number is already sorted",
+    "The largest allowed value maps digit by digit"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "mapping-rule", "title": "Every digit is replaced" },
+          { "id": "edge-identity", "title": "Edge case: identity mapping" },
+          { "id": "edge-zero-digit", "title": "Edge case: zero maps to one digit" },
+          { "id": "edge-equal-mapped", "title": "Edge case: equal mapped values" },
+          { "id": "edge-repeated", "title": "Edge case: repeated values" },
+          { "id": "edge-leading-zero", "title": "Edge case: leading mapped zeros" },
+          { "id": "edge-reordered", "title": "Edge case: order changes" },
+          { "id": "edge-single-number", "title": "Edge case: one number" },
+          { "id": "edge-largest", "title": "Edge case: largest value" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "sort-by-key", "title": "Sort by a mapped key" },
+          { "id": "ties-keep-place", "title": "Ties keep their place" },
+          { "id": "digit-by-digit", "title": "Map digit by digit" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "remap-in-comparator", "title": "Remap inside the comparator" },
+          { "id": "precomputed-keys", "title": "Precompute mapped keys" },
+          { "id": "bucket-by-value", "title": "Bucket by mapped value" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "map-digits", "title": "Map each number" },
+          { "id": "sort-order", "title": "Sort by mapped value" },
+          { "id": "return-result", "title": "Return the reordered list" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

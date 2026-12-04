@@ -18,7 +18,13 @@
   "edgeCases": [
     "Sharing none preserves every flavor",
     "Sharing the full array leaves no flavors",
-    "One repeated flavor survives any proper block"
+    "One repeated flavor survives any proper block",
+    "One candy in the row",
+    "All flavours distinct",
+    "Repeated flavour on both sides of the block",
+    "Smallest block (k = 1)",
+    "k larger than the row is rejected",
+    "Empty row is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +33,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "window-counts-rule", "title": "Remaining flavours are counted per flavour" },
+          { "id": "edge-single-candy", "title": "Edge case: one candy in the row" },
+          { "id": "edge-share-whole-row", "title": "Edge case: the block is the whole row" },
+          { "id": "edge-one-flavour-survives", "title": "Edge case: one flavour survives" },
+          { "id": "edge-all-distinct", "title": "Edge case: all flavours distinct" },
+          { "id": "edge-repeat-both-sides", "title": "Edge case: repeat on both sides" },
+          { "id": "edge-smallest-block", "title": "Edge case: smallest block" },
+          { "id": "edge-k-too-large", "title": "Edge case: k larger than the row" },
+          { "id": "edge-empty-row", "title": "Edge case: empty row" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "window-slides", "title": "The block slides one step at a time" },
+          { "id": "restore-left", "title": "Restore the candy that leaves the block" },
+          { "id": "positive-count", "title": "Count the flavours that still have candies" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-blocks", "title": "Recount for every block" },
+          { "id": "prefix-suffix-sets", "title": "Combine prefix and suffix flavour sets" },
+          { "id": "sliding-counts", "title": "Slide one block with counts" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "count-flavours", "title": "Count every flavour in the full row" },
+          { "id": "give-first-window", "title": "Give away the first block" },
+          { "id": "slide-window", "title": "Slide the block right" },
+          { "id": "return-result", "title": "Return the best count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

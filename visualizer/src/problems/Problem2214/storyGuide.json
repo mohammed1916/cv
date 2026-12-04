@@ -27,5 +27,147 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "absorb-rule",
+            "title": "Armor absorbs once, up to its size"
+          },
+          {
+            "id": "edge-single-level",
+            "title": "Edge case: one level"
+          },
+          {
+            "id": "edge-armor-beyond-hit",
+            "title": "Edge case: armor larger than every hit"
+          },
+          {
+            "id": "edge-armor-below-hit",
+            "title": "Edge case: armor smaller than the largest hit"
+          },
+          {
+            "id": "edge-tied-hits",
+            "title": "Edge case: tied largest hits"
+          },
+          {
+            "id": "edge-fully-blocked",
+            "title": "Edge case: a hit fully covered by armor"
+          },
+          {
+            "id": "edge-armor-once",
+            "title": "Edge case: armor is used only once"
+          },
+          {
+            "id": "edge-many-levels",
+            "title": "Edge case: many levels"
+          },
+          {
+            "id": "edge-minimum-health-positive",
+            "title": "Edge case: health must stay positive"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-health-positive",
+            "title": "Health must stay above zero"
+          },
+          {
+            "id": "intuition-spend-armor",
+            "title": "Spend the armor on the largest hit"
+          },
+          {
+            "id": "intuition-plus-one",
+            "title": "The plus-one margin"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-try-every-level",
+            "title": "Try the armor on every level"
+          },
+          {
+            "id": "alt-first-hit",
+            "title": "Armor on the first hit"
+          },
+          {
+            "id": "alt-sort-hits",
+            "title": "Sort the hits first"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "total-hits",
+            "title": "Add the total damage"
+          },
+          {
+            "id": "armor-absorb",
+            "title": "Armor absorbs the largest hit"
+          },
+          {
+            "id": "return-health",
+            "title": "Return the starting health"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

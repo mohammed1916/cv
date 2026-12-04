@@ -16,14 +16,100 @@
     "done": "Check whether distinct input values form one consecutive integer interval."
   },
   "edgeCases": [
-    "A duplicate hides a missing interior value",
+    "One value forms a consecutive singleton interval",
     "Distinct values with an interior gap fail the span test",
-    "One value forms a consecutive singleton interval"
+    "A duplicate hides a missing interior value",
+    "Zero is a valid value and input order does not matter",
+    "The largest allowed value is handled by the same span test",
+    "Two equal values are a repeat, not a span of two",
+    "Two distinct adjacent values form a consecutive pair",
+    "An empty array is rejected before any step runs"
   ],
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
   ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "distinct-span-rule", "title": "Two conditions, one interval" },
+          { "id": "edge-single-value", "title": "Edge case: one value" },
+          { "id": "edge-interior-gap", "title": "Edge case: an interior gap" },
+          { "id": "edge-duplicate-hides-gap", "title": "Edge case: a duplicate hides a gap" },
+          { "id": "edge-zero-start", "title": "Edge case: zero and unordered input" },
+          { "id": "edge-upper-bound", "title": "Edge case: the largest allowed value" },
+          { "id": "edge-repeated-value", "title": "Edge case: two equal values" },
+          { "id": "edge-two-adjacent", "title": "Edge case: two adjacent values" },
+          { "id": "edge-empty", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "span-from-count", "title": "The span predicts the count" },
+          { "id": "distinct-first", "title": "Span alone can be fooled" },
+          { "id": "seen-set-check", "title": "One pass, two summaries" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "sort-then-scan", "title": "Sort, then check neighbours" },
+          { "id": "compare-every-pair", "title": "Compare every pair" },
+          { "id": "bool-table-over-range", "title": "Flag every integer in range" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "setup-seen", "title": "Start with nothing seen", "phase": "setup" },
+          { "id": "scan-value", "title": "Read each value", "phase": "scan" },
+          { "id": "record-value", "title": "Record a new value", "phase": "add" },
+          { "id": "repeat-return", "title": "Return false on a repeat", "phase": "duplicate" },
+          { "id": "span-return", "title": "Compare the span", "phase": "span" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  },
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
