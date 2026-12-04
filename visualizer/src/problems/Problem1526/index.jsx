@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1526',
@@ -8,23 +10,22 @@ const definition = {
   url: 'https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/',
   complexity: 'O(n) time and O(1) extra space: one pass comparing each height with the one before it.',
   question: "Find the fewest increments of subarrays needed to build a target array from zeros.",
+  intuition: 'Every rise above the previous height needs new layers that start there. Drops cost nothing, because the layers already placed can stop earlier.',
   approaches: [
     { name: "Sum of rises", intuition: "The answer is the first value plus every positive step up between neighbours.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Mixed rises', input: '[3,1,2,5,1]' },
-    { label: 'Plateau', input: '[0,4,4,0,2]' },
-    { label: 'Rising', input: '[1,2,3]' },
-    { label: 'Single bar', input: '[7]' },
-    { label: 'Equal heights', input: '[4,4,4]' },
-    { label: 'Largest: 12 bars', input: '[50,0,50,0,50,0,50,0,50,0,50,0]' },
-    { label: 'All zero heights', input: '[0,0,0]' },
-    { label: 'Long run: 12 bars', input: '[2,36,4,37,1,0,41,42,17,1,22,43]' },
+    { label: 'Zero target', input: '[0,0,0,0]' },
+    { label: 'Plateau', input: '[2,2,2,2,2]' },
+    { label: 'Strict descent', input: '[6,5,4,3]' },
+    { label: 'Single bar', input: '[9]' },
+    { label: 'Valley refill', input: '[5,0,5]' },
+    { label: 'Spike and drop', input: '[1,7,0,7]' },
   ],
 }
 
 export default function MinIncrements() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { heights, index, previous } = step.snapshot
     const max = Math.max(1, ...heights)
     return <>

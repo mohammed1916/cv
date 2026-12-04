@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: meta.number,
@@ -13,14 +15,12 @@ const definition = {
     { name: "Set membership check", intuition: "Build a set of allowed letters, then check each word's letters against it.", time: "O(total length)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Mixed', input: '{"allowed":"ab","words":["ab","ba","aab","abc","ca"]}' },
-    { label: 'All allowed', input: '{"allowed":"xyz","words":["zyx","xyzz"]}' },
-    { label: 'None allowed', input: '{"allowed":"q","words":["ab","cd"]}' },
-    { label: 'One letter', input: '{"allowed":"a","words":["a"]}' },
-    { label: 'Equal words', input: '{"allowed":"ab","words":["ab","ab"]}' },
-    { label: 'Word uses a forbidden letter', input: '{"allowed":"a","words":["b"]}' },
-    { label: 'Long run: 12 words', input: '{"allowed":"abcdefgh","words":["ahgddbcd","bh","cdbagdf","gffgeghagb","fachdegff","aeaheag","gff","daaafeee","fdhga","gd","hehaeffg","fbgfbad"]}' },
-    { label: 'Largest alphabet', input: '{"allowed":"abcdefghijklmnopqrstuvwxyz","words":["cuajaebymt","byfgomslqp","wlgjxjggfg","jrhrytuftq","ihcdylpkyr","bdkgngfmrt","eskqhnbwcv","algkdlulwp","khsoysiarw","iyeclsnmma","qtrksewmek","qssodpclnz"]}' },
+    { label: 'Mixed', input: '{"allowed":"ta","words":["tat","sea","at","tt"]}' },
+    { label: 'Two letters', input: '{"allowed":"xz","words":["zzz","xzx","xy"]}' },
+    { label: 'Five words', input: '{"allowed":"bcd","words":["dcb","bcdd","bcda","cb","dd","bbc"]}' },
+    { label: 'One allowed letter', input: '{"allowed":"m","words":["m","mm","mma"]}' },
+    { label: 'None consistent', input: '{"allowed":"k","words":["lock","kiln"]}' },
+    { label: 'Every word qualifies', input: '{"allowed":"stop","words":["spot","pots","stoop"]}' },
   ],
 }
 
@@ -32,7 +32,7 @@ const letterTile = (state) => ({
 })
 
 export default function ConsistentStrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { allowed, word, wordIndex, charIndex, outcome, count } = step.snapshot
     return <>
       <div role="img" aria-label="Allowed letters" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 10 }}>

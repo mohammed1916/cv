@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1921',
@@ -16,18 +18,21 @@ const definition = {
     { name: "Arrival times then sort", intuition: "Compute each monster's arrival minute, sort, and stop at the first time that is not reachable in time.", time: "O(n log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'All eliminated', input: '{"dist":[1,3,4],"speed":[1,1,1]}' },
-    { label: 'Second monster too early', input: '{"dist":[1,1,2,3],"speed":[1,1,1,1]}' },
-    { label: 'Single monster', input: '{"dist":[5],"speed":[1]}' },
-    { label: 'Equal arrival times', input: '{"dist":[4,8],"speed":[2,4]}' },
-    { label: 'Largest values, eight monsters', input: '{"dist":[100,100,100,100,100,100,100,100],"speed":[1,1,1,1,1,1,1,1]}' },
-    { label: 'Long run: 8 monsters', input: '{"dist":[15,64,29,82,75,96,29,2],"speed":[27,80,13,38,47,52,85,6]}' },
+    { label: 'Tie at minute 1', input: '{"dist":[1,1],"speed":[1,1]}' },
+    { label: 'Arrival at a shot minute', input: '{"dist":[1,2,2],"speed":[1,1,1]}' },
+    { label: 'Single monster', input: '{"dist":[9],"speed":[2]}' },
+    { label: 'Fast and rounded arrivals', input: '{"dist":[5,9,3],"speed":[2,3,10]}' },
+    { label: 'Unsorted arrivals', input: '{"dist":[6,2,4],"speed":[1,1,1]}' },
+    { label: 'Eight monsters, all eliminated', input: '{"dist":[1,2,3,4,5,6,7,8],"speed":[1,1,1,1,1,1,1,1]}' },
   ],
 }
 
 export default function Problem1921Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <>
       <table aria-label="Arrival race" style={{ borderCollapse: 'collapse' }}>
         <thead><tr><th>Shot</th><th>Shot minute</th><th>Arrival minute</th><th>Outcome</th></tr></thead>

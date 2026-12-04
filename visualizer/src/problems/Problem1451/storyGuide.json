@@ -27,5 +27,86 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-single-word", "title": "One word" },
+          { "id": "edge-tied-lengths", "title": "Every length equal" },
+          { "id": "edge-tie-after-earlier", "title": "Tie with an earlier word" },
+          { "id": "edge-shortest-last", "title": "Shortest word last" },
+          { "id": "edge-already-ordered", "title": "Already ordered" },
+          { "id": "edge-reverse-ordered", "title": "Reverse ordered" },
+          { "id": "edge-repeated-values", "title": "Repeated words" },
+          { "id": "edge-mixed-case", "title": "Mixed capitals" },
+          { "id": "edge-largest-input", "title": "Largest sentence" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "why-length-only", "title": "Length is the only key" },
+          { "id": "why-sorted-prefix", "title": "A sorted prefix" },
+          { "id": "why-stable-ties", "title": "Why ties stay put" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-selection", "title": "Repeated minimum search" },
+          { "id": "alt-library-sort", "title": "Library stable sort" },
+          { "id": "alt-length-buckets", "title": "Length buckets" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "choice-insertion", "title": "Chosen: insertion" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "split", "title": "Split and lowercase" },
+          { "id": "pick", "title": "Pick a word" },
+          { "id": "compare", "title": "Compare lengths" },
+          { "id": "shift", "title": "Shift a longer word" },
+          { "id": "insert", "title": "Place the word" },
+          { "id": "capitalize", "title": "Capitalize the first word" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

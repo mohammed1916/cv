@@ -27,5 +27,154 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-count",
+            "title": "Count positions"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "single-value",
+            "title": "One value, no successor"
+          },
+          {
+            "id": "gap-of-two",
+            "title": "Two apart does not count"
+          },
+          {
+            "id": "full-chain",
+            "title": "A run of consecutive values"
+          },
+          {
+            "id": "repeated-value",
+            "title": "Repeated value with a successor"
+          },
+          {
+            "id": "duplicate-maximum",
+            "title": "Duplicate maximum"
+          },
+          {
+            "id": "zero-boundary",
+            "title": "Zero as the smallest value"
+          },
+          {
+            "id": "ninety-nine-boundary",
+            "title": "Largest allowed value"
+          },
+          {
+            "id": "unordered-input",
+            "title": "Order does not matter"
+          },
+          {
+            "id": "longest-input",
+            "title": "Longest allowed input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "set-first",
+            "title": "Build a set first"
+          },
+          {
+            "id": "successor-lookup",
+            "title": "Look at the whole list"
+          },
+          {
+            "id": "occurrence-count",
+            "title": "Count each occurrence"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute-force",
+            "title": "Brute force"
+          },
+          {
+            "id": "alt-sort-binary",
+            "title": "Sort and binary search"
+          },
+          {
+            "id": "alt-set-lookup",
+            "title": "Set lookup"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "choose-set",
+            "title": "Choose the set"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Build the set"
+          },
+          {
+            "id": "impl-check",
+            "title": "Check the successor"
+          },
+          {
+            "id": "impl-count",
+            "title": "Add to the count"
+          },
+          {
+            "id": "impl-skip",
+            "title": "Skip an occurrence"
+          },
+          {
+            "id": "impl-done",
+            "title": "Report the count"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

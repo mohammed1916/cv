@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const fmt = v => (Number.isFinite(v) ? v : v < 0 ? '-∞' : '∞')
 
@@ -14,6 +16,7 @@ const definition = {
   url: 'https://leetcode.com/problems/binary-searchable-numbers-in-an-unsorted-array/',
   complexity: 'O(n) time and O(n) space for the prefix maxima and suffix minima.',
   question: "Count the numbers in an unsorted array whose value would be found by a binary search from any starting pivot.",
+  intuition: "A value is searchable when everything to its left is smaller and everything to its right is larger. Prefix maxima and suffix minima check both sides in one sweep each.",
   approaches: [
     { name: "Prefix maximum and suffix minimum", intuition: "A value is searchable when everything to its left is smaller and everything to its right is larger.", time: "O(n)", space: "O(n)" },
   ],
@@ -27,8 +30,11 @@ const definition = {
 }
 
 export default function Problem1966Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const nums = run.input.nums
       return <table aria-label="Binary search checks" style={{ borderCollapse: 'collapse' }}>

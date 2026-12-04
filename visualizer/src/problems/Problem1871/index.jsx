@@ -1,12 +1,12 @@
 import authoredExamples0 from '../../config/examples/collection--1871.js';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence';
 import { useTutorialScene } from '../../components/shared/TutorialScene';
 import { definitions } from '../families/collectionStories/definitionGroups/broad.js';
-import withProblemStory from '../../components/shared/withProblemStory';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { jumpWindowTutorial } from './tutorial';
 import { jumpWindowDefinition } from './trace';
-import storyGuide from './storyGuide.json';
+import storyguide from './storyGuide.json';
+import LearningScenes, { getLearningSteps } from './LearningScenes';
 import './JumpWindow.css';
 
 const definition = jumpWindowDefinition(definitions[1871], authoredExamples0);
@@ -69,7 +69,9 @@ function JumpWindowView({ step }) {
 }
 
 function Visualizer() {
-  return <AlgorithmWorkspace definition={definition} tutorial={jumpWindowTutorial}
+  return <StepModeWorkspace definition={definition} tutorial={jumpWindowTutorial}
+    storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <JumpWindowView step={step} />}
     renderReasoning={() => <>
       <p>Position i can be reached from any earlier position j with minJump &lt;= i - j &lt;= maxJump. The legal window for i is therefore [i-maxJump, i-minJump].</p>
@@ -77,4 +79,4 @@ function Visualizer() {
       <p>A destination becomes reachable only when it is '0' and the window still contains a reachable position. A blocked '1' stays unreachable regardless of the count.</p>
     </>} />;
 }
-export default withProblemStory(Visualizer, storyGuide);
+export default Visualizer;

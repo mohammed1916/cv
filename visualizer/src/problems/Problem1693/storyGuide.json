@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "sales-table",
+            "title": "The sales table"
+          },
+          {
+            "id": "expected-output",
+            "title": "Expected output"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-one-output-row",
+            "title": "One row per group"
+          },
+          {
+            "id": "req-distinct-leads",
+            "title": "Distinct leads"
+          },
+          {
+            "id": "req-distinct-partners",
+            "title": "Distinct partners"
+          },
+          {
+            "id": "req-duplicate-rows",
+            "title": "Duplicate rows"
+          },
+          {
+            "id": "req-partner-many-leads",
+            "title": "One partner, many leads"
+          },
+          {
+            "id": "req-same-date-two-makes",
+            "title": "Two makes on one date"
+          },
+          {
+            "id": "req-same-make-two-dates",
+            "title": "One make on two dates"
+          },
+          {
+            "id": "req-empty-table",
+            "title": "Empty sales table"
+          },
+          {
+            "id": "req-independent-counts",
+            "title": "Counts are independent"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-bucket",
+            "title": "Buckets by date and make"
+          },
+          {
+            "id": "intuition-remember-once",
+            "title": "Remember each value once"
+          },
+          {
+            "id": "intuition-count-sets",
+            "title": "Read the set sizes"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-rescan",
+            "title": "Rescan per group"
+          },
+          {
+            "id": "alt-sort-runs",
+            "title": "Sort and count runs"
+          },
+          {
+            "id": "alt-sql-aggregate",
+            "title": "GROUP BY and COUNT DISTINCT"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-buckets-and-sets",
+            "title": "One pass with two sets per group"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "from",
+            "title": "Read a row"
+          },
+          {
+            "id": "group",
+            "title": "Start a group"
+          },
+          {
+            "id": "aggregate",
+            "title": "Add to the sets"
+          },
+          {
+            "id": "done",
+            "title": "Report the groups"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

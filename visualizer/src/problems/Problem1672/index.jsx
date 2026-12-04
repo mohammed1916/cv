@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyGuide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
+// Examples are authored for this page; none is copied from a problem statement. Each is distinct.
 const definition = {
   number: '1672',
   phases, parse: parseInput, build: buildTrace, code, python,
@@ -8,21 +11,22 @@ const definition = {
   url: 'https://leetcode.com/problems/richest-customer-wealth/',
   complexity: 'O(m * n) time for m customers with n bank balances each, and O(1) extra space beyond the running totals.',
   question: "Find the largest total balance held by a single customer across all their accounts.",
+  intuition: 'A customer is one row, so add each row once and keep the largest row total seen so far. Balances are never compared on their own.',
   approaches: [
     { name: "Sum each row", intuition: "Sum each customer's balances and keep the largest total.", time: "O(m * n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Sample A', input: '[[4,4],[10,1],[3,3,3]]' },
+    { label: 'Mixed banks', input: '[[4,4],[10,1],[3,3,3]]' },
     { label: 'Single bank', input: '[[5],[0,0],[9,2,2]]' },
     { label: 'One customer, one account', input: '[[5]]' },
     { label: 'Equal totals', input: '[[3,3],[2,4]]' },
     { label: 'Zero balances', input: '[[0]]' },
-    { label: 'Long run: 30 customers', input: '[[37,34,21,63,91],[68,8,57,86,60],[3,24,34,87,70],[69,78,2,26,5],[93,4,30,72,61],[68,52,25,91,5],[85,30,12,66,23],[48,66,48,100,88],[45,66,55,51,16],[65,76,45,62,3],[63,82,57,91,91],[14,60,96,24,60],[85,7,20,27,89],[53,100,60,88,23],[23,44,7,66,76],[59,32,43,10,13],[72,27,92,56,45],[88,27,78,59,65],[69,56,74,0,17],[84,32,21,95,34],[82,93,82,42,74],[87,66,41,72,14],[35,75,12,49,61],[21,95,21,55,91],[69,48,62,49,45],[77,15,87,57,65],[14,74,54,58,38],[61,22,10,38,26],[68,14,11,34,31],[61,80,60,48,100]]' },
+    { label: 'Four customers, richest last', input: '[[2,2,6],[9,1],[4,4,4,1],[0,30,2]]' },
   ],
 }
 
 export default function RichestCustomer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { row, totals = [], best, bestIndex } = step.snapshot
     return <>
       <table aria-label="Customer totals" style={{ fontFamily: 'monospace', borderCollapse: 'collapse' }}>

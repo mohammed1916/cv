@@ -27,5 +27,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-goal", "title": "What counts as smallest" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-letter-range", "title": "Letters are worth 1 to 26" },
+          { "id": "req-exact-sum", "title": "The sum must be exact" },
+          { "id": "req-lexicographic", "title": "Early letters matter most" },
+          { "id": "edge-min-budget", "title": "Edge: budget equals length" },
+          { "id": "edge-max-budget", "title": "Edge: budget at the maximum" },
+          { "id": "edge-single-position", "title": "Edge: a single position" },
+          { "id": "edge-near-minimum", "title": "Edge: one unit above the minimum" },
+          { "id": "edge-cap", "title": "Edge: the cap of 26" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-budget-per-position", "title": "Reserve one unit each" },
+          { "id": "intuition-back-first", "title": "Fill from the back" },
+          { "id": "intuition-cap-then-carry", "title": "Cap, then carry the rest" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-front-first", "title": "Largest value at the front" },
+          { "id": "alt-even-split", "title": "Split the budget evenly" },
+          { "id": "alt-enumerate", "title": "Enumerate strings in order" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-back-fill", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start with the budget" },
+          { "id": "impl-place", "title": "Place each letter" },
+          { "id": "impl-done", "title": "Read the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

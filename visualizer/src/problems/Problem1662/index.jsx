@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1662',
@@ -12,21 +14,19 @@ const definition = {
     { name: "Two cursors", intuition: "Walk both arrays with two pointers, comparing one character at a time.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Same text, different chunks', input: '{"word1":["xy","z"],"word2":["x","yz"]}' },
-    { label: 'Same length, different letter', input: '{"word1":["ab","c"],"word2":["ac","b"]}' },
-    { label: 'Longer second array', input: '{"word1":["ab"],"word2":["abc"]}' },
-    { label: 'One chunk each', input: '{"word1":["a"],"word2":["a"]}' },
-    { label: 'Same text, different splits', input: '{"word1":["xy","z"],"word2":["x","yz"]}' },
-    { label: 'No match', input: '{"word1":["a"],"word2":["b"]}' },
-    { label: 'Longest chunks, 24 letters', input: '{"word1":["abcdefgh","abcdefgh","abcdefgh"],"word2":["abcdefgh","abcdefgh","abcdefgh"]}' },
-    { label: 'Long run: 30 letters', input: '{"word1":["jshhs","bbgmx","ihdvp","cbshi","fksml","hknek"],"word2":["jshhsbbg","mxihdvpc","bshifksm","lhknek"]}' },
+    { label: "Same text, split differently", input: '{"word1":["mo","on"],"word2":["m","oon"]}' },
+    { label: "Cuts that do not line up", input: '{"word1":["sea","hut"],"word2":["seah","ut"]}' },
+    { label: "Same prefix, extra letters", input: '{"word1":["pine"],"word2":["pin","es"]}' },
+    { label: "One wrong middle letter", input: '{"word1":["cat","dog"],"word2":["cot","dog"]}' },
+    { label: "Single identical chunks", input: '{"word1":["red"],"word2":["red"]}' },
+    { label: "Wrong first letter", input: '{"word1":["lake"],"word2":["bake"]}' },
   ],
 }
 
 const cell = { padding: '4px 8px', border: '1px solid var(--border)', fontFamily: 'monospace', textAlign: 'center' }
 
 export default function ArrayStrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { left, right, matched, mismatch } = step.snapshot
     const { word1, word2 } = run.input
     const chunkView = (chunks, active, label) => <div>

@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "pizza-input", "title": "The pizza and the piece count" },
+          { "id": "output-rule", "title": "The count and the modulus" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "trivial-one-piece", "title": "One piece is the whole pizza" },
+          { "id": "single-cell", "title": "Smallest pizza" },
+          { "id": "too-few-apples", "title": "Not enough apples" },
+          { "id": "single-column", "title": "One column" },
+          { "id": "single-row", "title": "One row" },
+          { "id": "several-cuts-in-row", "title": "Several cuts in one row" },
+          { "id": "full-of-apples", "title": "Every cell has an apple" },
+          { "id": "maximum-pieces", "title": "Ten pieces in a row" },
+          { "id": "no-apples", "title": "An empty pizza is rejected" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "apples-decide", "title": "Every piece needs an apple" },
+          { "id": "corner-rectangles", "title": "The leftover is a corner rectangle" },
+          { "id": "layer-table", "title": "Fill the table one piece count at a time" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force", "title": "Try every cut sequence" },
+          { "id": "memo-free-recursion", "title": "Recursion repeats work" },
+          { "id": "prefix-table-dp", "title": "Table with prefix counts" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-prefix", "title": "Build apple prefix sums" },
+          { "id": "impl-base", "title": "Base layer: one piece" },
+          { "id": "impl-cell", "title": "Examine cuts for each cell" },
+          { "id": "impl-cut", "title": "Sum the valid cuts" },
+          { "id": "impl-done", "title": "Read the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

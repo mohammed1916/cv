@@ -27,5 +27,87 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-goal", "title": "The goal" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-no-equal-neighbours", "title": "No equal neighbours" },
+          { "id": "req-fixed-letters-kept", "title": "Fixed letters stay" },
+          { "id": "req-replacement-letters", "title": "Three letters are enough" },
+          { "id": "req-same-length", "title": "Same length" },
+          { "id": "req-every-mark-replaced", "title": "Every mark is replaced" },
+          { "id": "edge-all-marks", "title": "Edge: every position is a mark" },
+          { "id": "edge-no-marks", "title": "Edge: no marks" },
+          { "id": "edge-single-mark", "title": "Edge: a single mark" },
+          { "id": "edge-mark-run", "title": "Edge: a run of marks" },
+          { "id": "edge-same-letter-around", "title": "Edge: same letter on both sides" },
+          { "id": "edge-both-ends", "title": "Edge: marks at the ends" },
+          { "id": "edge-repeated-fixed", "title": "Edge: fixed letters already repeat" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-local-choice", "title": "Each mark has two neighbours" },
+          { "id": "intuition-left-to-right", "title": "Left to right" },
+          { "id": "intuition-open-right", "title": "The open right neighbour" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Try every combination" },
+          { "id": "alt-backtracking", "title": "Backtracking search" },
+          { "id": "alt-right-to-left", "title": "Scan from the right" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-left-greedy", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start" },
+          { "id": "impl-scan", "title": "Scan left to right" },
+          { "id": "impl-choose", "title": "Choose a letter" },
+          { "id": "impl-done", "title": "Complete" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

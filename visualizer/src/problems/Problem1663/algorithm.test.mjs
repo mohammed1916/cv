@@ -8,8 +8,9 @@ const valueOf = word => [...word].reduce((sum, ch) => sum + ch.charCodeAt(0) - 9
 test('1663 teaching cases return the expected strings', () => {
   assert.equal(solve(1, 26), 'z')
   assert.equal(solve(2, 2), 'aa')
-  assert.equal(solve(3, 27), 'aay')
-  assert.equal(solve(5, 73), 'aaszz')
+  assert.equal(solve(2, 3), 'ab')
+  assert.equal(solve(3, 60), 'hzz')
+  assert.equal(solve(5, 6), 'aaaab')
 })
 
 test('1663 rejects malformed input', () => {

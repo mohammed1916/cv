@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   phases,
@@ -12,18 +14,19 @@ const definition = {
   inputLabel: 'JSON string of the letters c, r, o, a and k (e.g. "ccrrooaakk")',
   url: 'https://leetcode.com/problems/minimum-number-of-frogs-croaking/',
   complexity: 'O(n) time and O(1) space: the state is five counters, one per stage of the croak.',
-  question: "Find the fewest frogs that could be croaking at the same time to produce the sounds given.",
+  question: 'Given a string of sound letters, find the fewest frogs that could have produced it, or -1 if no set of frogs can.',
   approaches: [
-    { name: "Stage counters", intuition: "Keep one counter per croak stage and track how many frogs are mid-sound.", time: "O(n)", space: "O(1)" },
+    { name: 'Brute force over splits', intuition: 'Try every way to split the letters into croaks.', time: 'exponential', space: 'O(n)' },
+    { name: 'Frog pool', intuition: 'Keep one record per frog and scan the pool for each letter.', time: 'O(n × frogs)', space: 'O(frogs)' },
+    { name: 'Stage counters', intuition: 'Keep one counter per waiting stage and track how many frogs are mid-sound.', time: 'O(n)', space: 'O(1)' },
   ],
   examples: [
-    { label: 'One frog', input: '"croak"' },
-    { label: 'Two overlapping', input: '"ccrrooaakk"' },
-    { label: 'Broken order', input: '"crrk"' },
-    { label: 'Single letter', input: '"c"' },
-    { label: 'Five letters from 1 frog', input: '"croak"' },
-    { label: 'Boundary: 500 letters', input: '"croakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroakcroak"' },
-    { label: 'Long run: 40 overlapping frogs', input: '"ccccccccccccccccccccccccccccccccccccccccrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrooooooooooooooooooooooooooooooooooooooooaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaakkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"' },
+    { label: 'One complete croak', input: JSON.stringify('croak') },
+    { label: 'Overlapping croaks', input: JSON.stringify('ccrrooaakk') },
+    { label: 'One frog reused', input: JSON.stringify('croakcroak') },
+    { label: 'Out of order', input: JSON.stringify('corak') },
+    { label: 'Unfinished croak', input: JSON.stringify('croakc') },
+    { label: 'Boundary: 500 letters', input: JSON.stringify('croak'.repeat(100)) },
   ],
 }
 
@@ -45,8 +48,11 @@ function FrogScene({ run, step }) {
 
 export default function FrogCroak() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <FrogScene run={run} step={step} />}
       renderReasoning={({ step }) => <p>{phases.find(p => p.id === step.phase)?.description}</p>}
     />

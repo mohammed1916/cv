@@ -5,20 +5,29 @@
   "strategy": "Rotations compose by adding signed offsets. Normalize once modulo the string length instead of moving characters after every instruction.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "operation",
+    "normalise",
+    "rotate",
     "done"
   ],
   "phasePurposes": {
-    "start": "Apply all left and right cyclic string shifts.",
-    "inspect": "Rotations compose by adding signed offsets. Normalize once modulo the string length instead of moving characters after every instruction.",
-    "update": "Rotations compose by adding signed offsets. Normalize once modulo the string length instead of moving characters after every instruction.",
-    "done": "Apply all left and right cyclic string shifts."
+    "start": "Begin with the original string and a net shift of zero.",
+    "operation": "A right shift adds its amount to the net shift; a left shift subtracts it.",
+    "normalise": "Reduce the net shift modulo the string length.",
+    "rotate": "Move the last characters of the net rotation to the front in a single rotation.",
+    "done": "The rotated string is the result of every operation."
   },
   "edgeCases": [
+    "One-letter string",
+    "Zero-amount operations",
     "Opposite shifts cancel exactly",
-    "Whole-length rotation changes nothing",
-    "Single-character string remains fixed"
+    "Only left shifts wrap through the remainder",
+    "Net shift equal to the length",
+    "Amount larger than the length",
+    "Repeated letters hide the rotation",
+    "Repeated operations add up",
+    "Order of operations does not matter",
+    "Longest allowed string"
   ],
   "checks": [],
   "inputRules": [
@@ -26,6 +35,87 @@
   ],
   "verification": {
     "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+    "reason": "Only the targeted node tests for the guided learning content were run."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-result", "title": "The expected result" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "single-character", "title": "One letter" },
+          { "id": "zero-amount", "title": "Zero amounts" },
+          { "id": "opposite-cancel", "title": "Opposite shifts cancel" },
+          { "id": "left-only-wrap", "title": "Only left shifts" },
+          { "id": "whole-length", "title": "Net equals the length" },
+          { "id": "past-length", "title": "Amount larger than the length" },
+          { "id": "repeated-letters", "title": "Repeated letters" },
+          { "id": "repeated-operations", "title": "Repeated operations" },
+          { "id": "order-free", "title": "Order does not matter" },
+          { "id": "longest-string", "title": "Longest string" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "rotations-add", "title": "Rotations add up" },
+          { "id": "modulo-once", "title": "Reduce once" },
+          { "id": "one-rotation", "title": "One rotation" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "character-steps", "title": "Move one letter at a time" },
+          { "id": "rotate-per-operation", "title": "Rotate after each operation" },
+          { "id": "follow-positions", "title": "Follow each position" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-net", "title": "Sum, then rotate once" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start-state", "title": "Start with zero" },
+          { "id": "add-operation", "title": "Add each operation" },
+          { "id": "reduce-net", "title": "Reduce the net shift" },
+          { "id": "rotate-once", "title": "Rotate once" },
+          { "id": "report-result", "title": "Report the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

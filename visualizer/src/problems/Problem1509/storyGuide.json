@@ -18,7 +18,14 @@
   "edgeCases": [
     "Four entries can become equal",
     "Already equal",
-    "Outliers at one end"
+    "Outliers at one end",
+    "Outliers at both ends",
+    "Value limits",
+    "Negative and positive values",
+    "Input order",
+    "Five values",
+    "Single value",
+    "Twenty values"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +34,86 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-goal", "title": "The goal" },
+          { "id": "problem-input-output", "title": "Input and output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-single-value", "title": "One value" },
+          { "id": "req-four-or-fewer", "title": "Four values or fewer" },
+          { "id": "req-five-values", "title": "Five values" },
+          { "id": "req-all-equal", "title": "All values equal" },
+          { "id": "req-outlier-high-end", "title": "Outlier at one end" },
+          { "id": "req-outliers-both-ends", "title": "Outliers at both ends" },
+          { "id": "req-value-limits", "title": "Value limits" },
+          { "id": "req-negatives-cross-zero", "title": "Negatives and positives" },
+          { "id": "req-input-order", "title": "Input order does not matter" },
+          { "id": "req-max-length", "title": "Twenty values" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-changes-are-free", "title": "Changes can be placed inside the range" },
+          { "id": "intuition-only-extremes", "title": "Only the extremes matter" },
+          { "id": "intuition-contiguous-window", "title": "The kept values form a window" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Try every triple of changes" },
+          { "id": "alt-greedy-peel", "title": "Peel the loosest end" },
+          { "id": "alt-all-end-counts", "title": "Try every pair of end removals" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-chosen", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-setup", "title": "Read the values" },
+          { "id": "impl-sort", "title": "Sort a copy" },
+          { "id": "impl-window", "title": "Try each window" },
+          { "id": "impl-best", "title": "Keep the narrowest" },
+          { "id": "impl-done", "title": "Report the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

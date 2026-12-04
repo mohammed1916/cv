@@ -17,8 +17,13 @@
   },
   "edgeCases": [
     "Missing middle phase",
+    "Missing first phase",
     "Reverse order prevents a complete subsequence",
-    "Long runs multiply independent choices"
+    "Minimal zero, one, two triple",
+    "Long runs multiply independent choices",
+    "Interleaved zeros and ones before the twos",
+    "Single value fills only one stage",
+    "Empty or out-of-range input is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-missing-middle", "title": "Edge case: missing middle phase" },
+          { "id": "edge-missing-first", "title": "Edge case: missing first phase" },
+          { "id": "edge-reverse-order", "title": "Edge case: reverse order" },
+          { "id": "edge-minimal-triple", "title": "Edge case: minimal triple" },
+          { "id": "edge-long-runs", "title": "Edge case: long runs" },
+          { "id": "edge-interleaved", "title": "Edge case: interleaved values" },
+          { "id": "edge-single-value", "title": "Edge case: single value" },
+          { "id": "edge-rejected-input", "title": "Edge case: rejected input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "stage-counters", "title": "Three counters" },
+          { "id": "extend-or-start", "title": "Use or skip each value" },
+          { "id": "count-not-list", "title": "Count, do not list" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-subsets", "title": "Check every subset" },
+          { "id": "dp-by-position", "title": "Table by position and stage" },
+          { "id": "three-counters", "title": "Three running counters" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "scan", "title": "Scan the values" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

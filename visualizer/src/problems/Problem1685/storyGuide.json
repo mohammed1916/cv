@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-input",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-sorted-input",
+            "title": "Sorted input"
+          },
+          {
+            "id": "req-self-zero",
+            "title": "A value and itself"
+          },
+          {
+            "id": "req-one-answer-per-index",
+            "title": "One answer per index"
+          },
+          {
+            "id": "req-absolute-gap",
+            "title": "Gap on a number line"
+          },
+          {
+            "id": "edge-one-value",
+            "title": "One value"
+          },
+          {
+            "id": "edge-all-equal",
+            "title": "All equal values"
+          },
+          {
+            "id": "edge-two-extremes",
+            "title": "Two extremes"
+          },
+          {
+            "id": "edge-negative-duplicates",
+            "title": "Negatives and duplicates"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-split",
+            "title": "Split at an index"
+          },
+          {
+            "id": "intuition-side-gaps",
+            "title": "Gap on each side"
+          },
+          {
+            "id": "intuition-running-sum",
+            "title": "Running sum"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-all-pairs",
+            "title": "Compare every pair"
+          },
+          {
+            "id": "alt-rescan-split",
+            "title": "Rescan each split"
+          },
+          {
+            "id": "alt-two-arrays",
+            "title": "Prefix and suffix arrays"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "sel-running-totals",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start the total"
+          },
+          {
+            "id": "impl-scan",
+            "title": "Split at an index"
+          },
+          {
+            "id": "impl-add",
+            "title": "Add the two gaps"
+          },
+          {
+            "id": "impl-move",
+            "title": "Move the running sum"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the answers"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

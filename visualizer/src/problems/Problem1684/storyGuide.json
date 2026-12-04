@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-verdicts", "title": "One verdict per word" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-allowed-set", "title": "The allowed letters form a set" },
+          { "id": "req-input-limits", "title": "Input limits" },
+          { "id": "edge-one-bad-letter", "title": "One bad letter disqualifies a word" },
+          { "id": "edge-repeated-letters", "title": "Repeated letters are fine" },
+          { "id": "edge-one-allowed-letter", "title": "One allowed letter" },
+          { "id": "edge-all-violate", "title": "All words violate the set" },
+          { "id": "edge-every-qualifies", "title": "Every word qualifies" },
+          { "id": "edge-early-stop", "title": "Stop at the first bad letter" },
+          { "id": "edge-duplicate-words", "title": "Duplicate words count twice" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-set-lookup", "title": "A set makes each check one lookup" },
+          { "id": "intuition-stop-early", "title": "One bad letter settles the word" },
+          { "id": "intuition-independent-words", "title": "Words are independent" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-scan-allowed", "title": "Scan the allowed string" },
+          { "id": "alt-bitmask", "title": "Bitmask of allowed letters" },
+          { "id": "alt-regex", "title": "Pattern match" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-set-early-exit", "title": "Set lookup with early exit" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "trace-start", "title": "Build the allowed set" },
+          { "id": "trace-letter", "title": "Check a letter" },
+          { "id": "trace-reject", "title": "Reject a word" },
+          { "id": "trace-accept", "title": "Count a word" },
+          { "id": "trace-done", "title": "Report the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -16,9 +16,15 @@
     "done": "Find the greatest rectangle area after full horizontal and vertical cake cuts."
   },
   "edgeCases": [
-    "Boundary gaps are the largest",
-    "Evenly spaced cuts create equal pieces",
-    "Large dimensions require exact modular area"
+    "No cuts",
+    "Smallest board with a cut",
+    "Widest gap at the edge",
+    "Widest gap in the middle",
+    "One direction uncut",
+    "Cuts out of order",
+    "Every line cut",
+    "Cut at the far end",
+    "Product needs the modulus"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +33,158 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-result",
+            "title": "The largest piece"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "no-cuts",
+            "title": "No cuts at all"
+          },
+          {
+            "id": "minimal-board",
+            "title": "Smallest board with a cut"
+          },
+          {
+            "id": "edge-gap-wins",
+            "title": "Widest gap at the edge"
+          },
+          {
+            "id": "interior-gap-wins",
+            "title": "Widest gap in the middle"
+          },
+          {
+            "id": "one-axis-uncut",
+            "title": "One direction has no cuts"
+          },
+          {
+            "id": "unsorted-cuts",
+            "title": "Cuts given out of order"
+          },
+          {
+            "id": "unit-pieces",
+            "title": "Every line cut"
+          },
+          {
+            "id": "far-edge-cut",
+            "title": "Cut at the far end"
+          },
+          {
+            "id": "modular-product",
+            "title": "Product needs the modulus"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "axes-separate",
+            "title": "The axes are independent"
+          },
+          {
+            "id": "edges-are-cuts",
+            "title": "The sides are boundaries"
+          },
+          {
+            "id": "sort-before-gap",
+            "title": "Sort before measuring"
+          },
+          {
+            "id": "gap-is-piece",
+            "title": "A gap is a piece width"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-pairs",
+            "title": "Try every pair of boundaries"
+          },
+          {
+            "id": "unit-marking",
+            "title": "Mark every unit line"
+          },
+          {
+            "id": "sorted-gap-scan",
+            "title": "Sort and scan gaps"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-approach",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "read-input",
+            "title": "Read the cake"
+          },
+          {
+            "id": "sort-points",
+            "title": "Sort the boundaries"
+          },
+          {
+            "id": "measure-gaps",
+            "title": "Measure the gaps"
+          },
+          {
+            "id": "multiply",
+            "title": "Multiply the widest gaps"
+          },
+          {
+            "id": "return-answer",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

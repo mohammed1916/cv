@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-contiguous",
+            "title": "One contiguous run"
+          },
+          {
+            "id": "req-remaining-divisible",
+            "title": "Remaining sum divisible by p"
+          },
+          {
+            "id": "req-shortest",
+            "title": "Shortest run wins"
+          },
+          {
+            "id": "req-proper",
+            "title": "The whole array is not allowed"
+          },
+          {
+            "id": "req-limits",
+            "title": "Visualizer limits"
+          },
+          {
+            "id": "edge-already-divisible",
+            "title": "Edge: already divisible"
+          },
+          {
+            "id": "edge-whole-only",
+            "title": "Edge: only the whole array works"
+          },
+          {
+            "id": "edge-one-element",
+            "title": "Edge: one element removed"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-prefix",
+            "title": "Prefix remainders"
+          },
+          {
+            "id": "intuition-need",
+            "title": "The needed remainder"
+          },
+          {
+            "id": "intuition-latest",
+            "title": "Latest index"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute-force",
+            "title": "Try every run"
+          },
+          {
+            "id": "alt-sliding-window",
+            "title": "Sliding window"
+          },
+          {
+            "id": "alt-first-index",
+            "title": "Keep the first index"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-prefix-map",
+            "title": "Prefix remainders in a map"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Total remainder"
+          },
+          {
+            "id": "impl-scan",
+            "title": "Scan prefixes"
+          },
+          {
+            "id": "impl-candidate",
+            "title": "Shorter removal"
+          },
+          {
+            "id": "impl-skip",
+            "title": "No match"
+          },
+          {
+            "id": "impl-done",
+            "title": "Report the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

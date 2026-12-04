@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { EDGE_EXAMPLES } from './learningSteps'
 
 const definition = {
   number: '1576',
@@ -8,18 +11,14 @@ const definition = {
   url: 'https://leetcode.com/problems/replace-all-s-to-avoid-consecutive-repeating-characters/',
   complexity: 'O(n) time: one left-to-right pass, and each ? checks at most two neighbours.',
   question: "Replace question marks so that no two neighbouring letters are equal.",
+  intuition: "Each ? only has to differ from its two neighbours, and two neighbours block at most two of a, b, c. So a valid letter always remains.",
   approaches: [
     { name: "Greedy left to right", intuition: "Replace each question mark with a letter that differs from its two neighbours.", time: "O(n)", space: "O(1)" },
   ],
-  examples: [
-    { label: 'Mixed', input: '"a?b??c"' },
-    { label: 'All marks', input: '"???"' },
-    { label: 'Between letters', input: '"ab?c?d"' },
-    { label: 'Single mark', input: '"?"' },
-    { label: 'Same letter around a mark', input: '"a?a"' },
-    { label: 'Largest: 20 characters', input: '"?a?b?c?d?e?f?g?h?i?j"' },
-    { label: 'Long run: 20 characters', input: '"bc?eded?cde??edbd??a"' },
-  ],
+  examples: Object.entries(EDGE_EXAMPLES).map(([id, input]) => ({
+    label: id.replace(/^edge-/, '').replace(/-/g, ' '),
+    input: JSON.stringify(input),
+  })),
 }
 
 const cell = (tone, active) => ({
@@ -30,7 +29,8 @@ const cell = (tone, active) => ({
 const REPLACED = 'color-mix(in srgb, var(--success) 28%, transparent)'
 
 export default function AvoidConsecutiveRepeats() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { index, chars } = step.snapshot
     const original = run.input
     const left = index !== null && index > 0 ? chars[index - 1] : null

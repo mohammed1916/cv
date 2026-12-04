@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "requirement-moves", "title": "Two kinds of move" },
+          { "id": "requirement-bits", "title": "Bits need single increments" },
+          { "id": "requirement-shared-doublings", "title": "Doublings are shared" },
+          { "id": "edge-all-zero", "title": "Edge: all zero" },
+          { "id": "edge-single-value", "title": "Edge: single value" },
+          { "id": "edge-powers-share", "title": "Edge: powers of two share shifts" },
+          { "id": "edge-equal-values", "title": "Edge: equal values" },
+          { "id": "edge-largest-decides", "title": "Edge: largest value decides doublings" },
+          { "id": "edge-mixed-bits", "title": "Edge: mixed bit counts" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "bits-are-steps", "title": "Bits are increments" },
+          { "id": "max-sets-doublings", "title": "The maximum sets doublings" },
+          { "id": "doubling-shares-work", "title": "One doubling serves all" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "naive-increments", "title": "Increment without doubling" },
+          { "id": "reverse-halving", "title": "Work backwards" },
+          { "id": "per-element-doublings", "title": "Doubling each element separately" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-bits-and-max", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start the count" },
+          { "id": "impl-count-bits", "title": "Count set bits" },
+          { "id": "impl-doublings", "title": "Count doublings" },
+          { "id": "impl-finish", "title": "Add the totals" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

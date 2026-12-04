@@ -20,7 +20,8 @@ export function buildTrace(n) {
   let aba = 6
   let abc = 6
   const frames = [{
-    phase: 'start', activeLine: L('let aba = 6'), pythonLine: P('aba = 6'),
+    kind: 'first-row', phase: 'start', activeLine: L('let aba = 6'), pythonLine: P('aba = 6'),
+    why: 'Every row starts with the same two category totals, so the trace begins by writing them down.',
     snapshot: { row: 1, aba, abc },
     message: 'Row 1 can be ABA in 6 ways (3 choices for the first color, 2 for the second) or ABC in 6 ways (every order of three colors).',
   }]
@@ -30,21 +31,24 @@ export function buildTrace(n) {
     const nextAba = rawAba % MOD
     const nextAbc = rawAbc % MOD
     frames.push({
-      phase: 'inspect', activeLine: L('const nextAba ='), pythonLine: P('next_aba ='),
-      snapshot: { row, aba, abc, nextAba, nextAbc },
+      kind: 'transition', phase: 'inspect', activeLine: L('const nextAba ='), pythonLine: P('next_aba ='),
+      why: 'Each category of the new row is built from the previous row’s totals, using how many compatible next rows each kind of previous row allows.',
+      snapshot: { row, aba, abc, nextAba, nextAbc, rawAba, rawAbc, wrapped: rawAba >= MOD || rawAbc >= MOD },
       message: `Row ${row}: new ABA rows = 3×${aba} + 2×${abc} = ${rawAba}; new ABC rows = 2×${aba} + 2×${abc} = ${rawAbc}.`,
     })
     aba = nextAba
     abc = nextAbc
     frames.push({
-      phase: 'update', activeLine: L('aba = nextAba'), pythonLine: P('aba, abc ='),
+      kind: 'carry', phase: 'update', activeLine: L('aba = nextAba'), pythonLine: P('aba, abc ='),
+      why: 'The new totals replace the old ones, so the next row only needs these two numbers.',
       snapshot: { row, aba, abc },
       message: `Row ${row} totals: ${aba} ABA-type and ${abc} ABC-type colorings ending in this row.`,
     })
   }
   const result = (aba + abc) % MOD
   frames.push({
-    phase: 'done', activeLine: L('return (aba'), pythonLine: P('return (aba'),
+    kind: 'done', phase: 'done', activeLine: L('return (aba'), pythonLine: P('return (aba'),
+    why: 'The answer counts colorings that end in either category, so the two totals are added.',
     snapshot: { row: n, aba, abc, total: result },
     message: `Total colorings for ${n} row${n === 1 ? '' : 's'}: ${result}.`,
   })

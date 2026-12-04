@@ -1,5 +1,4 @@
 {
-  "number": "1978",
   "title": "Employees Whose Manager Left the Company",
   "goal": "Find low-paid employees whose manager record has left the company.",
   "strategy": "Use the current employee-ID set to check manager existence. Qualify only salaries strictly below 30000 and non-null manager IDs that are absent from that set.",
@@ -17,7 +16,12 @@
   },
   "edgeCases": [
     "Exactly the salary threshold is excluded",
+    "Salary just below the threshold is included",
     "A null manager is not a departed manager",
+    "A manager still in the table is not departed, whatever they earn",
+    "An employee who is their own manager is not departed",
+    "Negative and zero salaries qualify",
+    "Several results are ordered by employee ID",
     "No employees means no result"
   ],
   "checks": [],
@@ -27,5 +31,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-threshold", "title": "Edge case: exactly the threshold" },
+          { "id": "edge-below-threshold", "title": "Edge case: just below the threshold" },
+          { "id": "edge-null-manager", "title": "Edge case: null manager" },
+          { "id": "edge-manager-present", "title": "Edge case: manager still present" },
+          { "id": "edge-self-manager", "title": "Edge case: own manager" },
+          { "id": "edge-negative-salary", "title": "Edge case: zero and negative salary" },
+          { "id": "edge-ordering", "title": "Edge case: result order" },
+          { "id": "edge-empty", "title": "Edge case: no employees" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "manager-lookup", "title": "Ask one question per row" },
+          { "id": "id-set", "title": "Collect the employee IDs" },
+          { "id": "filter-first", "title": "Filter before looking up" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "correlated-scan", "title": "Rescan the table for each row" },
+          { "id": "left-join-null", "title": "Left join and keep the gaps" },
+          { "id": "not-exists", "title": "Check that no matching ID exists" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "source", "title": "Read the rows" },
+          { "id": "filter", "title": "Filter salary and manager" },
+          { "id": "join", "title": "Check the manager is missing" },
+          { "id": "order", "title": "Sort the IDs" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

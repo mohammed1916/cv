@@ -27,5 +27,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-length", "title": "Same length" },
+          { "id": "req-permutation", "title": "Indices form a permutation" },
+          { "id": "req-destination", "title": "Indices are destinations" },
+          { "id": "req-letters", "title": "Lowercase letters only" },
+          { "id": "edge-identity", "title": "Identity order" },
+          { "id": "edge-reverse", "title": "Reverse placement" },
+          { "id": "edge-single", "title": "Single character" },
+          { "id": "edge-repeated", "title": "Repeated letters" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-slots", "title": "Slots name the answer" },
+          { "id": "intuition-ask-letter", "title": "Ask each letter" },
+          { "id": "intuition-one-pass", "title": "One pass" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-sort-pairs", "title": "Sort the pairs" },
+          { "id": "alt-search-slot", "title": "Search for each slot" },
+          { "id": "alt-direct-write", "title": "Direct write" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-direct-write", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Empty slots" },
+          { "id": "place", "title": "Move a letter" },
+          { "id": "done", "title": "Read out" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

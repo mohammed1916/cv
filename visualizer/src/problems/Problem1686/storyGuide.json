@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "winner-rule",
+            "title": "The winner"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "every-stone-taken",
+            "title": "Every stone is taken"
+          },
+          {
+            "id": "one-stone-per-turn",
+            "title": "One stone per turn"
+          },
+          {
+            "id": "score-own-value",
+            "title": "Score only your own values"
+          },
+          {
+            "id": "edge-single-stone",
+            "title": "Edge: one stone"
+          },
+          {
+            "id": "edge-identical-values",
+            "title": "Edge: identical values"
+          },
+          {
+            "id": "edge-combined-tie",
+            "title": "Edge: equal combined values"
+          },
+          {
+            "id": "edge-bob-second",
+            "title": "Edge: Bob wins as second mover"
+          },
+          {
+            "id": "edge-max-length",
+            "title": "Edge: sixteen stones"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "sum-priority",
+            "title": "Combined value ranks stones"
+          },
+          {
+            "id": "denial",
+            "title": "Taking also denies"
+          },
+          {
+            "id": "alternate-picks",
+            "title": "Alternate strongest picks"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "own-value-greedy",
+            "title": "Greedy by own value"
+          },
+          {
+            "id": "exhaustive-search",
+            "title": "Exhaustive search"
+          },
+          {
+            "id": "sorted-alternation",
+            "title": "Sort and alternate"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "total",
+            "title": "Combined values"
+          },
+          {
+            "id": "sort",
+            "title": "Rank stones"
+          },
+          {
+            "id": "take",
+            "title": "Take turns"
+          },
+          {
+            "id": "score",
+            "title": "Compare totals"
+          },
+          {
+            "id": "done",
+            "title": "Result"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -18,7 +18,12 @@
   "edgeCases": [
     "One project dominates all available separators",
     "A single project allows one week",
-    "The largest exactly fits between all other weeks"
+    "The largest exactly fits between all other weeks",
+    "The largest is one more than the rest plus one",
+    "Two projects tie for the largest",
+    "Every project has one milestone",
+    "No project dominates, so the answer is the total",
+    "The cap is rest plus rest plus one"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-dominant", "title": "Edge case: one project dominates" },
+          { "id": "edge-single-project", "title": "Edge case: a single project" },
+          { "id": "edge-exact-fit", "title": "Edge case: the largest exactly fits" },
+          { "id": "edge-just-over", "title": "Edge case: one over the fit" },
+          { "id": "edge-tie", "title": "Edge case: two tied for the largest" },
+          { "id": "edge-all-ones", "title": "Edge case: every project has one milestone" },
+          { "id": "edge-balanced-total", "title": "Edge case: no project dominates" },
+          { "id": "edge-capped-formula", "title": "Edge case: the cap in use" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-separators", "title": "The other projects separate" },
+          { "id": "intuition-cap", "title": "The cap on the largest" },
+          { "id": "intuition-fill", "title": "Filling every week" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Try every order" },
+          { "id": "alt-heap-simulation", "title": "Simulate week by week" },
+          { "id": "alt-add-everything", "title": "Add everything" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-formula", "title": "Chosen formula" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "measure", "title": "Measure the total and the largest" },
+          { "id": "decide", "title": "Compare the largest with the rest" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

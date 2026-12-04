@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "bit-string",
+            "title": "The growing string"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "edge-base",
+            "title": "Base level"
+          },
+          {
+            "id": "edge-center",
+            "title": "Center bit"
+          },
+          {
+            "id": "edge-last-position",
+            "title": "Last position"
+          },
+          {
+            "id": "edge-max-depth",
+            "title": "Largest depth"
+          },
+          {
+            "id": "req-left-half",
+            "title": "Left half unchanged"
+          },
+          {
+            "id": "req-right-half",
+            "title": "Right half mirrors"
+          },
+          {
+            "id": "req-flip-parity",
+            "title": "Flips only matter by parity"
+          },
+          {
+            "id": "req-single-bit",
+            "title": "One bit out"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "halving",
+            "title": "Halving the string"
+          },
+          {
+            "id": "mirror-idea",
+            "title": "Reverse and invert"
+          },
+          {
+            "id": "parity-idea",
+            "title": "Flags cancel in pairs"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "build-whole-string",
+            "title": "Build the whole string"
+          },
+          {
+            "id": "recurse-with-string",
+            "title": "Recurse with strings"
+          },
+          {
+            "id": "descend-with-parity",
+            "title": "Descend with a flag"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-descent",
+            "title": "Chosen descent"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Start"
+          },
+          {
+            "id": "descend",
+            "title": "Left half"
+          },
+          {
+            "id": "mirror",
+            "title": "Right half"
+          },
+          {
+            "id": "middle",
+            "title": "Center"
+          },
+          {
+            "id": "done",
+            "title": "Complete"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,27 +1,34 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
-import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
+import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes from './LearningScenes'
+import { getLearningSteps, EXAMPLES } from './learningSteps.js'
 
 const definition = {
   question: "Decide whether a walk of unit moves crosses its own path.",
+  intuition: 'Remember every position the walk has reached. The first move that lands on a remembered position is a crossing.',
   approaches: [
     { name: "Visited-position set", intuition: "Record each position and stop when a move lands on a recorded one.", time: "O(n)", space: "O(n)" },
   ],
-  number: '1496', phases, parse: parseInput, build: buildTrace, code, python, examples,
+  number: '1496', phases, parse: parseInput, build: buildTrace, code, python, examples: EXAMPLES,
   inputLabel: 'Object with a path string (JSON)',
   url: 'https://leetcode.com/problems/path-crossing/',
   complexity: 'O(n) time and O(n) space for the set of visited positions.',
 }
 
 export default function PathCrossingVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const s = step.snapshot
-    return <>
-      <StackLane title="Path so far" items={[...run.input.slice(0, s.visited.length - 1)].map((c, i) => `${i + 1}. ${c}`)} />
-      <StackLane title="Visited positions" items={s.visited.map(v => `(${v})`)} note={`now at (${s.x}, ${s.y})${s.crossed ? ' - crossing' : ''}`} />
-    </>
-  }} renderReasoning={({ step }) => <>
-    <p><strong>Remember every point:</strong> a set of visited coordinates answers "have we been here" in constant time per step.</p>
-    <p>{step.message}</p>
-  </>} />
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => {
+      const s = step.snapshot
+      return <>
+        <StackLane title="Path so far" items={[...run.input.slice(0, s.visited.length - 1)].map((c, i) => `${i + 1}. ${c}`)} />
+        <StackLane title="Visited positions" items={s.visited.map(v => `(${v})`)} note={`now at (${s.x}, ${s.y})${s.crossed ? ' - crossing' : ''}`} />
+      </>
+    }}
+    renderReasoning={({ step }) => <>
+      <p><strong>Remember every point:</strong> a set of visited coordinates answers "have we been here" in constant time per step.</p>
+      <p>{step.message}</p>
+    </>} />
 }

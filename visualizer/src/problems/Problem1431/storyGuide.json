@@ -23,5 +23,83 @@
   "checks": [],
   "inputRules": [
     "Inputs are validated against this algorithm’s domain and the documented visualization size limits."
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-flags", "title": "What a flag means" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-minimal-pair", "title": "Smallest list: two children" },
+          { "id": "edge-all-zero", "title": "Everyone holds zero" },
+          { "id": "edge-exact-tie", "title": "Extra lands exactly on the maximum" },
+          { "id": "edge-unique-max-no-extra", "title": "One maximum, no extra" },
+          { "id": "edge-repeated-max", "title": "Maximum appears twice" },
+          { "id": "edge-extra-covers-all", "title": "Extra covers every gap" },
+          { "id": "edge-boundary-values", "title": "Largest allowed values" },
+          { "id": "edge-one-short-gap", "title": "Extra closes a gap of one" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-one-target", "title": "One target for everyone" },
+          { "id": "intuition-add-first", "title": "Add the extra before comparing" },
+          { "id": "intuition-ties-count", "title": "Ties count as the most" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Brute force: rescan per child" },
+          { "id": "alt-sort-copy", "title": "Sort a copy" },
+          { "id": "alt-single-max", "title": "One maximum, one comparison each" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-chosen", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start with no flags" },
+          { "id": "impl-maximum", "title": "Find the bar" },
+          { "id": "impl-test", "title": "Test each child" },
+          { "id": "impl-done", "title": "Return the flags" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

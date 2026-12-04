@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "grid-and-answer", "title": "The grid and the answer" },
+          { "id": "what-counts", "title": "What counts" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "square-grid", "title": "Square grid" },
+          { "id": "one-cell", "title": "One cell" },
+          { "id": "even-no-centre", "title": "Even size, no centre" },
+          { "id": "odd-centre-once", "title": "Odd centre counted once" },
+          { "id": "off-diagonal-ignored", "title": "Off-diagonal values ignored" },
+          { "id": "negative-values", "title": "Negative values" },
+          { "id": "two-cells-per-row", "title": "Two cells per row" },
+          { "id": "largest-grid", "title": "Largest grid" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "two-diagonals", "title": "Two diagonals" },
+          { "id": "mirror-column", "title": "Mirror column" },
+          { "id": "row-pair", "title": "One pair per row" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "full-scan", "title": "Check every cell" },
+          { "id": "separate-sums", "title": "Two sums and a correction" },
+          { "id": "one-pass-rows", "title": "One pass over rows" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start the total" },
+          { "id": "primary", "title": "Main diagonal" },
+          { "id": "secondary", "title": "Anti-diagonal" },
+          { "id": "center", "title": "Shared centre" },
+          { "id": "done", "title": "Report the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

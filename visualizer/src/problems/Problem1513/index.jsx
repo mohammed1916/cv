@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1513',
@@ -12,17 +14,16 @@ const definition = {
     { name: "Block lengths", intuition: "Each run of ones of length L contributes L times L plus 1 over 2 substrings.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Two blocks', input: '0110111' },
-    { label: 'Single block', input: '111' },
-    { label: 'No ones', input: '0000' },
-    { label: 'One character', input: '1' },
-    { label: 'Alternating', input: '010101' },
-    { label: 'Long run: 120 characters', input: '011010001101111001101111010001101001100100001000010000101000001110100010010111100010010001101000101001011000001111010001' },
+    { label: 'Mixed runs', input: '1011' },
+    { label: 'Sparse ones', input: '0010100' },
+    { label: 'Three blocks', input: '11011100111110' },
+    { label: 'Ten ones', input: '1111111111' },
+    { label: 'Long mixed string', input: '1101111011110111110111111011111110111111101111111110' },
   ],
 }
 
 export default function OnesSubstrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { index, run: block, total } = step.snapshot
     const chars = [...run.input.s]
     const hasBlock = index !== null && index !== undefined && block > 0

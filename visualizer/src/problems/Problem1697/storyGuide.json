@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "problem-question",
+            "title": "The question per query"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "edge-equal-limit",
+            "title": "Equal length is not short enough"
+          },
+          {
+            "id": "edge-undirected",
+            "title": "Edges work both ways"
+          },
+          {
+            "id": "edge-query-order",
+            "title": "Answers keep query order"
+          },
+          {
+            "id": "edge-disconnected",
+            "title": "Two components never join"
+          },
+          {
+            "id": "edge-no-edges",
+            "title": "A limit can block every edge"
+          },
+          {
+            "id": "edge-same-node",
+            "title": "Same node is always connected"
+          },
+          {
+            "id": "edge-growing-set",
+            "title": "The usable set only grows"
+          },
+          {
+            "id": "edge-large-distance",
+            "title": "Large distances"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-sweep",
+            "title": "Sweep by limit"
+          },
+          {
+            "id": "intuition-components",
+            "title": "Components with union-find"
+          },
+          {
+            "id": "intuition-answer",
+            "title": "Answer by one comparison"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-search-per-query",
+            "title": "Search for each query"
+          },
+          {
+            "id": "alt-spanning-forest",
+            "title": "Spanning forest and path maximum"
+          },
+          {
+            "id": "alt-offline-sweep",
+            "title": "Offline sweep"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "select-offline-sweep",
+            "title": "Offline sweep chosen"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start alone"
+          },
+          {
+            "id": "impl-join",
+            "title": "Join eligible edges"
+          },
+          {
+            "id": "impl-answer",
+            "title": "Answer a query"
+          },
+          {
+            "id": "impl-done",
+            "title": "Report answers"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

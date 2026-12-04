@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import View from './View'
-import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples, complexity } from './algorithm.js'
+import { buildTrace, parseInput, code, python, pythonLineMap, phases, complexity } from './algorithm.js'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps, edgeExamples } from './LearningScenes'
 
 const definition = {
   number: '1708',
@@ -10,7 +12,7 @@ const definition = {
   python,
   pythonLineMap,
   phases,
-  examples,
+  examples: edgeExamples.map(({ label, input }) => ({ label, input })),
   complexity,
   inputLabel: 'Object with nums (distinct integers) and k (window length)',
   url: 'https://leetcode.com/problems/largest-subarray-length-k/',
@@ -21,8 +23,11 @@ const definition = {
 }
 
 export default function Problem1708Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <View run={run} step={step} />}
     renderReasoning={() => <>
       <p>Two subarrays of the same length are compared at their first difference. Because the values are distinct, the first element decides.</p>

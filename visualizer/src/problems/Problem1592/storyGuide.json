@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "goal",
+            "title": "The goal"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "single-word",
+            "title": "One word gets trailing spaces"
+          },
+          {
+            "id": "no-spaces",
+            "title": "No spaces to move"
+          },
+          {
+            "id": "leading-trailing",
+            "title": "Spaces at both ends count"
+          },
+          {
+            "id": "remainder-last",
+            "title": "Remainder follows the last word"
+          },
+          {
+            "id": "many-gaps",
+            "title": "Gaps are words minus one"
+          },
+          {
+            "id": "words-unchanged",
+            "title": "Words keep their order"
+          },
+          {
+            "id": "length-kept",
+            "title": "Length stays the same"
+          },
+          {
+            "id": "input-rules",
+            "title": "Input rules"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "count-first",
+            "title": "Count spaces first"
+          },
+          {
+            "id": "share-gaps",
+            "title": "Share by gaps"
+          },
+          {
+            "id": "remainder-end",
+            "title": "Remainder goes last"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "round-robin",
+            "title": "Hand out one at a time"
+          },
+          {
+            "id": "fractional-positions",
+            "title": "Fractional positions"
+          },
+          {
+            "id": "leftover-first-gap",
+            "title": "Leftover to first gap"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-approach",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "scan",
+            "title": "Scan the text"
+          },
+          {
+            "id": "share",
+            "title": "Share the spaces"
+          },
+          {
+            "id": "build",
+            "title": "Build the words"
+          },
+          {
+            "id": "done",
+            "title": "Result"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

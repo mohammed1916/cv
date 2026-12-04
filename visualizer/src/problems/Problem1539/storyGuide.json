@@ -18,7 +18,9 @@
   "edgeCases": [
     "Missing values before first entry",
     "Answer after final entry",
-    "Single entry gap"
+    "Single entry gap",
+    "Single entry",
+    "k larger than the gaps before the last entry"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +29,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "The answer is a missing value" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-strictly-increasing", "title": "Values strictly increase" },
+          { "id": "req-positive-values", "title": "Only positive integers count" },
+          { "id": "req-k-positive", "title": "k counts from one" },
+          { "id": "req-answer-may-pass-array", "title": "The answer may pass the last entry" },
+          { "id": "edge-before-first", "title": "Missing values before the first entry" },
+          { "id": "edge-after-last", "title": "Answer after the final entry" },
+          { "id": "edge-single-gap", "title": "Single entry gap" },
+          { "id": "edge-single-entry", "title": "Single entry" },
+          { "id": "edge-large-k", "title": "k larger than the gaps before the last entry" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-count-before", "title": "Count the gaps before each entry" },
+          { "id": "intuition-monotone", "title": "The count never shrinks" },
+          { "id": "intuition-boundary", "title": "Find the boundary" },
+          { "id": "intuition-answer-formula", "title": "Turn the boundary into the answer" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-enumerate", "title": "Count numbers one by one" },
+          { "id": "alt-linear-scan", "title": "Scan the entries" },
+          { "id": "alt-binary-search", "title": "Binary search the boundary" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-binary-search", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Set the window" },
+          { "id": "impl-inspect", "title": "Inspect the midpoint" },
+          { "id": "impl-update", "title": "Move the window" },
+          { "id": "impl-done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

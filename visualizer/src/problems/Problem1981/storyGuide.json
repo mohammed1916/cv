@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "one-choice-per-row", "title": "One choice per row" },
+          { "id": "distance-rule", "title": "Distance to the target" },
+          { "id": "start-empty", "title": "Start from zero" },
+          { "id": "reachable-only", "title": "Only reachable totals matter" },
+          { "id": "result-minimum", "title": "Return the minimum distance" },
+          { "id": "edge-all-above", "title": "Edge case: every total exceeds the target" },
+          { "id": "edge-all-below", "title": "Edge case: every total is below the target" },
+          { "id": "edge-duplicate-values", "title": "Edge case: duplicate row values" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "row-by-row", "title": "Grow the totals one row at a time" },
+          { "id": "merge-totals", "title": "Merge equal totals" },
+          { "id": "closest-last", "title": "Measure the distance at the end" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "all-choices", "title": "Try every combination" },
+          { "id": "reachable-set", "title": "Keep the reachable totals" },
+          { "id": "bitset", "title": "Track totals as bits" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start from zero" },
+          { "id": "row", "title": "Add each row" },
+          { "id": "closest", "title": "Find the closest total" },
+          { "id": "done", "title": "Return the distance" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,3 +1,4 @@
+import { edgeExamples } from './learningSteps.js'
 // Count pairs of substrings (one from each string, same length) that differ in exactly one position.
 const JS_LINES = [
   { text: 'let count = 0', py: 'count = 0' },
@@ -47,13 +48,8 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Two short words', input: '{"s":"abcd","t":"bacd"}' },
-  { label: 'Equal strings', input: '{"s":"aa","t":"aa"}' },
-  { label: 'Different letters', input: '{"s":"xyz","t":"pqr"}' },
-  { label: 'One letter each', input: '{"s":"a","t":"a"}' },
-  { label: 'Repeated letters', input: '{"s":"aaa","t":"aa"}' },
-  { label: 'Longest strings', input: '{"s":"abcdefgh","t":"hgfedcba"}' },
-  { label: 'Long run: 8 letters each', input: '{"s":"edadabba","t":"bbeeeacb"}' },
+  ...edgeExamples.map(({ label, input }) => ({ label, input })),
+  { label: 'Long mixed run', input: '{"s":"ecbbdcab","t":"bdaeeca"}' },
 ]
 
 export const complexity = 'O(n * m * min(n, m)) time for strings of lengths n and m. The visual caps each string at 8 characters.'

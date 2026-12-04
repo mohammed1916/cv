@@ -2,23 +2,28 @@
   "number": "1995",
   "title": "Count Special Quadruplets",
   "goal": "Count ordered index quadruplets with three earlier values summing to the fourth.",
-  "strategy": "Sweep the second index backward. Maintain counts of nums[d]-nums[c] for all eligible later pairs; every earlier nums[a]+nums[b] lookup then counts valid completions.",
+  "strategy": "Fix the last index d, then check every triple a < b < c before it. Each triple whose sum equals nums[d] is one quadruplet.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "target",
+    "match",
     "done"
   ],
   "phasePurposes": {
-    "start": "Count ordered index quadruplets with three earlier values summing to the fourth.",
-    "inspect": "Sweep the second index backward. Maintain counts of nums[d]-nums[c] for all eligible later pairs; every earlier nums[a]+nums[b] lookup then counts valid completions.",
-    "update": "Sweep the second index backward. Maintain counts of nums[d]-nums[c] for all eligible later pairs; every earlier nums[a]+nums[b] lookup then counts valid completions.",
-    "done": "Count ordered index quadruplets with three earlier values summing to the fourth."
+    "start": "Begin with no quadruplets counted.",
+    "target": "Fix the last index d and check every earlier triple against nums[d].",
+    "match": "A triple whose sum equals nums[d] adds one quadruplet.",
+    "done": "Return the number of matching index quadruplets."
   },
   "edgeCases": [
     "The smallest valid input has one candidate",
     "Repeated values count distinct index choices",
-    "No earlier triple reaches a later value"
+    "No earlier triple reaches a later value",
+    "A later index cannot supply an earlier term",
+    "One target can have several matching triples",
+    "Values at the bounds of the allowed range",
+    "Every value is equal",
+    "Input shorter than four values is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "order-rule", "title": "Ordered distinct indices" },
+          { "id": "edge-smallest-input", "title": "Edge case: the smallest valid input" },
+          { "id": "edge-repeated-values", "title": "Edge case: repeated values" },
+          { "id": "edge-no-earlier-triple", "title": "Edge case: no earlier triple reaches a later value" },
+          { "id": "edge-later-not-earlier", "title": "Edge case: a later index cannot supply an earlier term" },
+          { "id": "edge-many-triples", "title": "Edge case: several triples for one target" },
+          { "id": "edge-domain-bounds", "title": "Edge case: values at the bounds" },
+          { "id": "edge-all-equal", "title": "Edge case: every value equal" },
+          { "id": "edge-short-input", "title": "Edge case: input shorter than four values" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "fix-target", "title": "Fix the last index first" },
+          { "id": "ordered-triples", "title": "Count each triple once" },
+          { "id": "pair-sum-idea", "title": "Pair sums as a faster idea" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "four-loops", "title": "Four nested loops" },
+          { "id": "triples-per-target", "title": "Triples for each target" },
+          { "id": "pair-sum-table", "title": "Pair-sum table" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with zero" },
+          { "id": "target", "title": "Fix the target index" },
+          { "id": "match", "title": "Count a matching triple" },
+          { "id": "done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

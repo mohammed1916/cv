@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "grid-cells", "title": "Grid cells" },
+          { "id": "four-moves", "title": "Four-direction steps" },
+          { "id": "obstacles", "title": "Obstacles block the way" },
+          { "id": "nearest-food", "title": "Several food cells" },
+          { "id": "no-food-rule", "title": "No reachable food" },
+          { "id": "edge-adjacent-food", "title": "Edge case: adjacent food" },
+          { "id": "edge-enclosed-food", "title": "Edge case: food is enclosed" },
+          { "id": "edge-single-corridor", "title": "Edge case: only one open corridor" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-rings", "title": "Rings of equal distance" },
+          { "id": "intuition-queue", "title": "Queue keeps the rings in order" },
+          { "id": "intuition-first-food", "title": "The first food is the nearest" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-depth-first", "title": "Depth-first search" },
+          { "id": "alt-relaxation", "title": "Repeated relaxation" },
+          { "id": "alt-weighted", "title": "Weighted priority search" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start at the * cell" },
+          { "id": "visit", "title": "Take a cell and expand it" },
+          { "id": "found", "title": "Take the first food" },
+          { "id": "done", "title": "Return the distance" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

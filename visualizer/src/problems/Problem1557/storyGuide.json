@@ -5,20 +5,21 @@
   "strategy": "A zero-indegree vertex cannot be reached from any other start and is mandatory. In a DAG, every other vertex descends from at least one such source.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "count",
+    "collect",
     "done"
   ],
   "phasePurposes": {
     "start": "Find the smallest starting-vertex set reaching every vertex of a directed acyclic graph.",
-    "inspect": "A zero-indegree vertex cannot be reached from any other start and is mandatory. In a DAG, every other vertex descends from at least one such source.",
-    "update": "A zero-indegree vertex cannot be reached from any other start and is mandatory. In a DAG, every other vertex descends from at least one such source.",
+    "count": "Each directed edge adds one incoming arrow to its target vertex.",
+    "collect": "A zero-indegree vertex cannot be reached from any other start and is mandatory. In a DAG, every other vertex descends from at least one such source.",
     "done": "Find the smallest starting-vertex set reaching every vertex of a directed acyclic graph."
   },
   "edgeCases": [
     "All vertices isolated",
     "One chain source",
-    "Single vertex"
+    "Single vertex",
+    "Shared target"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +28,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input", "title": "Input graph" },
+          { "id": "problem-output", "title": "Output set" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-output-set", "title": "Answer is a set" },
+          { "id": "req-reach-all", "title": "Every vertex is reached" },
+          { "id": "req-no-self-loop", "title": "No self-loops" },
+          { "id": "req-acyclic", "title": "No cycles" },
+          { "id": "req-order-free", "title": "Edge order is irrelevant" },
+          { "id": "edge-isolated", "title": "Edge case: all isolated" },
+          { "id": "edge-single", "title": "Edge case: single vertex" },
+          { "id": "edge-chain", "title": "Edge case: one chain source" },
+          { "id": "edge-shared-target", "title": "Edge case: shared target" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-arrow", "title": "An arrow covers its target" },
+          { "id": "intuition-source", "title": "No arrow in means forced" },
+          { "id": "intuition-backwards", "title": "Walking backwards ends at a source" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Try every subset" },
+          { "id": "alt-reverse-walk", "title": "Walk backwards from each vertex" },
+          { "id": "alt-indegree-count", "title": "Count incoming arrows" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selected-indegree", "title": "Chosen: incoming-arrow count" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with zero counts" },
+          { "id": "count", "title": "Count arrows" },
+          { "id": "collect", "title": "Collect sources" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -16,9 +16,11 @@ test('1598 examples, code and python are well formed', () => {
 })
 
 test('1598 matches the expected answers', () => {
-  assert.equal(buildTrace(parseInput('["m1/","n2/","./","m3/","../","x9/","../","../"]')).result, 1)
-  assert.equal(buildTrace(parseInput('["a/","../","../","b/"]')).result, 1)
-  assert.equal(buildTrace(parseInput('["k1/","k2/","../","../","../"]')).result, 0)
+  assert.equal(buildTrace(parseInput('["docs/","img2/","../","logs/","./","../"]')).result, 1)
+  assert.equal(buildTrace(parseInput('["../","../","src/"]')).result, 1)
+  assert.equal(buildTrace(parseInput('["./","./","./"]')).result, 0)
+  assert.equal(buildTrace(parseInput('["a1/","b2/","c3/","../","../","../"]')).result, 0)
+  assert.equal(buildTrace(parseInput('["x/","../","../","y9/","./","z/"]')).result, 2)
 })
 
 test('1598 rejects invalid input', () => {

@@ -16,9 +16,14 @@
     "done": "Type a word on a circular alphabet with minimum movement and keypress time."
   },
   "edgeCases": [
+    "Pointer already on the first letter",
+    "Single letter",
     "Repeated letters need only keypresses",
-    "A wraparound step is shorter",
-    "Opposite alphabet positions tie"
+    "Wraparound step is shorter",
+    "Opposite alphabet positions tie",
+    "Longest allowed word",
+    "Uppercase letters are rejected",
+    "Empty input is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-start-at-a", "title": "Edge case: pointer already on the first letter" },
+          { "id": "edge-single-letter", "title": "Edge case: single letter" },
+          { "id": "edge-repeated-letters", "title": "Edge case: repeated letters" },
+          { "id": "edge-wrap-backward", "title": "Edge case: wraparound step" },
+          { "id": "edge-opposite-tie", "title": "Edge case: opposite letters tie" },
+          { "id": "edge-longest-word", "title": "Edge case: longest allowed word" },
+          { "id": "edge-uppercase-rejected", "title": "Edge case: uppercase letters" },
+          { "id": "edge-empty-rejected", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "pointer-state", "title": "The pointer carries over" },
+          { "id": "shorter-arc", "title": "Walk the shorter arc" },
+          { "id": "press-cost", "title": "Every letter costs one press" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "bfs-states", "title": "Search over pointer and progress" },
+          { "id": "fixed-direction", "title": "Always move clockwise" },
+          { "id": "precomputed-table", "title": "Precompute a distance table" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "move", "title": "Move and type" },
+          { "id": "done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

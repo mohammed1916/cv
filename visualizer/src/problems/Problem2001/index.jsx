@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2001',
@@ -13,12 +15,13 @@ const definition = {
   ],
   examples: [
     { label: 'Three pairs', input: '[[2,4],[1,2],[3,6],[5,7]]' },
-    { label: 'No match', input: '[[4,5],[7,8]]' },
+    { label: 'No match', input: '[[2,3],[3,2],[4,5]]' },
   ],
 }
 
 export default function NumberOfInterchangeableRectangles() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { rects, index, key, groups, pairs } = step.snapshot
     return <>
       <table aria-label="Rectangles and their ratio keys" style={{ borderCollapse: 'collapse', fontFamily: 'monospace', color: 'var(--text)' }}>

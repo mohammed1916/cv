@@ -1,10 +1,14 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import StateTransitionDiagram from '../../components/shared/StateTransitionDiagram'
 import './Visual1524.css'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+
+const LONG_RUN = JSON.stringify(Array.from({ length: 24 }, (_, i) => ((i * 7 + 3) % 20) + 1))
 
 const definition = {
   number: '1524',
@@ -17,18 +21,17 @@ const definition = {
     { name: "Prefix parity counts", intuition: "Count how many earlier prefixes have even and odd parity; each odd-parity prefix pairs with the even ones.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Small array', input: '[1,2,3]' },
-    { label: 'Even start', input: '[4,5,6,7]' },
-    { label: 'Mixed', input: '[2,2,1,8,3]' },
-    { label: 'Single value', input: '[7]' },
-    { label: 'Repeated values', input: '[3,3,3,3]' },
-    { label: 'Value limits', input: '[100,1,100,1]' },
-    { label: 'Long run: 100 values', input: '[4,59,47,82,17,9,83,57,67,12,48,4,32,78,9,85,100,51,75,12,79,31,84,18,94,38,3,58,4,10,84,92,9,70,64,64,26,48,83,70,86,77,72,67,40,82,22,40,78,28,97,37,85,62,72,74,80,87,15,28,44,82,55,31,62,16,29,98,27,85,35,35,43,35,36,66,4,3,88,7,83,99,8,86,32,13,81,67,98,65,59,81,50,11,68,22,7,20,68,2]' },
+    { label: 'Mixed run', input: '[4,7,2,9,6]' },
+    { label: 'Pair of values', input: '[8,5]' },
+    { label: 'Repeated odd values', input: '[9,9,9]' },
+    { label: 'Ends at the limit', input: '[5,100]' },
+    { label: 'Mostly even, one odd', input: '[2,4,6,1,8,10]' },
+    { label: 'Long run: 24 values', input: LONG_RUN },
   ],
 }
 
 export default function OddSumSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { index = -1, parity = 0, odd = 0, even = 0, total = 0, added = 0 } = step.snapshot ?? {}
     const arr = run.input.arr
     // prefix[k] is the parity of the sum of the first k values; prefix[0] is the empty prefix (even).
@@ -98,8 +101,9 @@ export default function OddSumSubarrays() {
         />
       </section>
     </>
-  }} renderReasoning={() => <>
+  }} renderReasoning={({ step }) => <>
     <p><strong>Prefix sums:</strong> a subarray has odd sum exactly when its two prefix sums have different parity.</p>
     <p><strong>Counting pairs:</strong> at each position, every earlier prefix with the opposite parity closes an odd-sum subarray.</p>
+    {step?.message && <p>{step.message}</p>}
   </>} />
 }

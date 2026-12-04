@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "goal",
+            "title": "What counts as an answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "single-number",
+            "title": "A single number"
+          },
+          {
+            "id": "all-negative",
+            "title": "Every value negative"
+          },
+          {
+            "id": "one-step-gap",
+            "title": "Gap of one"
+          },
+          {
+            "id": "full-window",
+            "title": "Gap as large as the list"
+          },
+          {
+            "id": "skip-negative",
+            "title": "A negative earlier chain"
+          },
+          {
+            "id": "expired-index",
+            "title": "An index too far back"
+          },
+          {
+            "id": "tied-values",
+            "title": "Repeated values"
+          },
+          {
+            "id": "extreme-values",
+            "title": "Largest length and magnitudes"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "chain-sums",
+            "title": "Extend a chain"
+          },
+          {
+            "id": "window-best",
+            "title": "Largest value in reach"
+          },
+          {
+            "id": "dominated-candidates",
+            "title": "Drop dominated candidates"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force",
+            "title": "Try every subset"
+          },
+          {
+            "id": "scan-previous-k",
+            "title": "Scan the previous k"
+          },
+          {
+            "id": "segment-tree",
+            "title": "Range maximum tree"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-deque",
+            "title": "Monotonic deque"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start-state",
+            "title": "Set up the table"
+          },
+          {
+            "id": "expire-window",
+            "title": "Drop far indices"
+          },
+          {
+            "id": "extend-sum",
+            "title": "Extend the sum"
+          },
+          {
+            "id": "keep-monotonic",
+            "title": "Keep the window monotonic"
+          },
+          {
+            "id": "complete",
+            "title": "Report the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

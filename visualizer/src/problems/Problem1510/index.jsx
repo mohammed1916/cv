@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import DPDependencyView from '../../components/shared/DPDependencyView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1510',
@@ -13,12 +15,11 @@ const definition = {
     { name: "Win table over stone counts", intuition: "Mark each count as winning if removing some square leaves a losing count.", time: "O(n sqrt n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Small', input: '2' },
-    { label: 'Four stones', input: '4' },
-    { label: 'Nine stones', input: '9' },
     { label: 'One stone', input: '1' },
-    { label: 'Three stones', input: '3' },
-    { label: 'Sixteen stones', input: '16' },
+    { label: 'Two stones', input: '2' },
+    { label: 'Ten stones', input: '10' },
+    { label: 'Square pile of sixteen', input: '16' },
+    { label: 'Square pile of twenty-five', input: '25' },
     { label: 'Long run: 60 stones', input: '60' },
   ],
 }
@@ -29,7 +30,7 @@ const STATE_STYLE = {
 }
 
 export default function StoneGameIV() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { stones, k, next, win } = step.snapshot
     const cells = Array.from({ length: run.input + 1 }, (_, i) => i)
     const values = cells.map(i => (i > stones ? null : win[i] ? 'W' : 'L'))

@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps, edgeExamples } from './LearningScenes'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -13,17 +15,12 @@ const definition = {
   ],
   examples: [
     { label: 'Sample A', input: '{"arr":[1,4,2,3],"k":2}' },
-    { label: 'Long streak', input: '{"arr":[5,1,3,2],"k":3}' },
-    { label: 'First duel', input: '{"arr":[2,9,4],"k":1}' },
-    { label: 'Two values', input: '{"arr":[5,9],"k":1}' },
-    { label: 'k equals length minus one', input: '{"arr":[3,7,11,15],"k":3}' },
-    { label: 'Largest values, k 10', input: '{"arr":[99,1,98,2,97,3,96,4,95,5,94,6],"k":10}' },
-    { label: 'Long run: 12 values', input: '{"arr":[30,18,8,93,99,50,97,37,58,22,6,14],"k":6}' },
+    ...Object.entries(edgeExamples).map(([id, input]) => ({ label: id, input: JSON.stringify(input) })),
   ],
 }
 
 export default function ArrayGameWinner() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { champion, wins, k, queue, challenger } = step.snapshot
     return <>
       <div role="img" aria-label="Champion and challenger" style={{ display: 'flex', gap: 16, alignItems: 'center' }}>

@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "input-range",
+            "title": "Input range"
+          },
+          {
+            "id": "one-loss-per-match",
+            "title": "One loss per match"
+          },
+          {
+            "id": "exact-count",
+            "title": "An exact count"
+          },
+          {
+            "id": "edge-one-team",
+            "title": "Edge: one team"
+          },
+          {
+            "id": "edge-two-teams",
+            "title": "Edge: two teams"
+          },
+          {
+            "id": "edge-odd-bye",
+            "title": "Edge: odd count and a bye"
+          },
+          {
+            "id": "edge-power-of-two",
+            "title": "Edge: power of two"
+          },
+          {
+            "id": "edge-max-teams",
+            "title": "Edge: 200 teams"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "losses-count",
+            "title": "Count the losers"
+          },
+          {
+            "id": "rounds-halve",
+            "title": "Rounds halve the field"
+          },
+          {
+            "id": "bye-carries",
+            "title": "A bye carries forward"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "round-simulation",
+            "title": "Round simulation"
+          },
+          {
+            "id": "one-team-at-a-time",
+            "title": "Remove one team at a time"
+          },
+          {
+            "id": "closed-form",
+            "title": "Closed form"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Teams enter"
+          },
+          {
+            "id": "round",
+            "title": "Play a round"
+          },
+          {
+            "id": "advance",
+            "title": "Advance winners"
+          },
+          {
+            "id": "done",
+            "title": "Total matches"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

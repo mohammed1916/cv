@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "casing-rule", "title": "Casing rule" },
+          { "id": "single-letter", "title": "Single-letter names" },
+          { "id": "already-normalized", "title": "Already normalized" },
+          { "id": "all-caps", "title": "All-capital names" },
+          { "id": "repeated-names", "title": "Repeated names" },
+          { "id": "out-of-order-ids", "title": "Out-of-order ids" },
+          { "id": "single-row", "title": "Single row" },
+          { "id": "unique-ids", "title": "Unique user ids" },
+          { "id": "letters-only", "title": "Letters only" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "per-row-rewrite", "title": "Each row stands alone" },
+          { "id": "sort-after-rewrite", "title": "Sort after rewrite" },
+          { "id": "ids-are-keys", "title": "user_id as the key" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "sort-first", "title": "Sort first" },
+          { "id": "map-by-id", "title": "Map by id" },
+          { "id": "regex-capitalise", "title": "Regular expression" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "phase-start", "title": "Start with an empty output" },
+          { "id": "phase-transform", "title": "Rewrite each name" },
+          { "id": "phase-order", "title": "Sort by user_id" },
+          { "id": "phase-done", "title": "Return the rows" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

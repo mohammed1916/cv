@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "goal", "title": "Maximise the units" },
+          { "id": "box-types", "title": "Box types" },
+          { "id": "truck-capacity", "title": "Capacity counts boxes" },
+          { "id": "edge-room-for-all", "title": "Edge: room for every box" },
+          { "id": "edge-one-slot", "title": "Edge: one truck slot" },
+          { "id": "edge-equal-units", "title": "Edge: equal units" },
+          { "id": "edge-single-type", "title": "Edge: one box type" },
+          { "id": "edge-partial-last", "title": "Edge: last type only partly fits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "slot-value", "title": "A slot is worth its box" },
+          { "id": "densest-first", "title": "Densest boxes first" },
+          { "id": "exchange-argument", "title": "Swapping never helps" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Try every split" },
+          { "id": "alt-sort-by-count", "title": "Sort by box count" },
+          { "id": "alt-dp", "title": "Dynamic programming over slots" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-greedy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "trace-sort", "title": "Sort by units per box" },
+          { "id": "trace-load", "title": "Load each type" },
+          { "id": "trace-full", "title": "Truck is full" },
+          { "id": "trace-done", "title": "Report the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

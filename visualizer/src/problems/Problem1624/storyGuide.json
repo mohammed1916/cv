@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "question",
+            "title": "The question"
+          },
+          {
+            "id": "answer-shape",
+            "title": "What the answer counts"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "input-domain",
+            "title": "Input domain"
+          },
+          {
+            "id": "letters-between",
+            "title": "Count the letters between"
+          },
+          {
+            "id": "endpoints-excluded",
+            "title": "Endpoints do not count"
+          },
+          {
+            "id": "no-repeat-edge",
+            "title": "Edge: no letter repeats"
+          },
+          {
+            "id": "adjacent-endpoints-edge",
+            "title": "Edge: adjacent endpoints"
+          },
+          {
+            "id": "whole-interior-edge",
+            "title": "Edge: endpoints bound everything"
+          },
+          {
+            "id": "earliest-copy",
+            "title": "Measure from the earliest copy"
+          },
+          {
+            "id": "best-across-letters",
+            "title": "Keep the best across letters"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "remember-first",
+            "title": "Remember the first copy"
+          },
+          {
+            "id": "measure-at-repeat",
+            "title": "Measure at each repeat"
+          },
+          {
+            "id": "why-earliest-is-widest",
+            "title": "Why the earliest copy wins"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "all-pairs",
+            "title": "Check every pair"
+          },
+          {
+            "id": "first-last-per-letter",
+            "title": "First and last per letter"
+          },
+          {
+            "id": "neighbour-copies-only",
+            "title": "Only neighbouring copies"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-first-map",
+            "title": "Chosen approach: one scan"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start the scan"
+          },
+          {
+            "id": "impl-first",
+            "title": "Store first sightings"
+          },
+          {
+            "id": "impl-gap",
+            "title": "Measure repeats"
+          },
+          {
+            "id": "impl-done",
+            "title": "Report the best gap"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

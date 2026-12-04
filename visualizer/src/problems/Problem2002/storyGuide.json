@@ -16,9 +16,14 @@
     "done": "Maximize the product of lengths of two disjoint palindromic subsequences."
   },
   "edgeCases": [
-    "Equal characters can be split into two long subsequences",
-    "Distinct letters restrict both lengths to one",
-    "Two positions form the smallest valid pair"
+    "Two different letters",
+    "Two equal letters",
+    "All letters equal",
+    "Palindrome subsequence skips letters",
+    "Positions are used at most once",
+    "All letters distinct",
+    "An empty side scores zero",
+    "Input length and alphabet limits"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-two-letters", "title": "Edge case: two different letters" },
+          { "id": "edge-repeat-pair", "title": "Edge case: two equal letters" },
+          { "id": "edge-all-equal", "title": "Edge case: all letters equal" },
+          { "id": "edge-non-contiguous", "title": "Edge case: letters skipped in a palindrome" },
+          { "id": "edge-disjoint", "title": "Edge case: positions used at most once" },
+          { "id": "edge-distinct", "title": "Edge case: all letters distinct" },
+          { "id": "edge-empty-side", "title": "Edge case: an empty side scores zero" },
+          { "id": "edge-input-limits", "title": "Edge case: input length and alphabet limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "two-sides", "title": "Every position picks a side" },
+          { "id": "palindrome-interval", "title": "Longest palindrome inside a side" },
+          { "id": "best-pair", "title": "Keep the best product" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "three-way-assignment", "title": "Assign each position to A, B or neither" },
+          { "id": "subset-best-inside", "title": "Best palindrome inside each subset" },
+          { "id": "greedy-first-pick", "title": "Take the longest palindrome first" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with a product of zero" },
+          { "id": "split", "title": "Split the positions" },
+          { "id": "measure", "title": "Measure and record a better split" },
+          { "id": "done", "title": "Return the best product" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

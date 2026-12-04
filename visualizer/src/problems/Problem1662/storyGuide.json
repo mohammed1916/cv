@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-boundaries",
+            "title": "Chunk edges do not matter"
+          },
+          {
+            "id": "req-order",
+            "title": "Chunk order matters"
+          },
+          {
+            "id": "edge-prefix-longer",
+            "title": "Same prefix, different length"
+          },
+          {
+            "id": "edge-middle-letter",
+            "title": "Different middle letter"
+          },
+          {
+            "id": "edge-single-chunk",
+            "title": "Single identical chunks"
+          },
+          {
+            "id": "edge-first-letter",
+            "title": "Different first letter"
+          },
+          {
+            "id": "edge-cross-boundary",
+            "title": "Cuts that do not line up"
+          },
+          {
+            "id": "edge-late-mismatch",
+            "title": "Mismatch near the end"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-stream",
+            "title": "Flatten into characters"
+          },
+          {
+            "id": "intuition-cursors",
+            "title": "Two cursors"
+          },
+          {
+            "id": "intuition-stop",
+            "title": "Stop early"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-join",
+            "title": "Join and compare"
+          },
+          {
+            "id": "alt-streams",
+            "title": "Character streams"
+          },
+          {
+            "id": "alt-cursors",
+            "title": "Two cursors, no copies"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-approach",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Read both arrays"
+          },
+          {
+            "id": "pull",
+            "title": "Pull next characters"
+          },
+          {
+            "id": "compare",
+            "title": "Compare characters"
+          },
+          {
+            "id": "done",
+            "title": "Decide"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

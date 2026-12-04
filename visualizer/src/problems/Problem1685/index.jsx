@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: meta.number,
@@ -19,7 +21,6 @@ const definition = {
     { label: 'Two values', input: '[-3,5]' },
     { label: 'Equal values', input: '[2,2,2,2]' },
     { label: 'Full range, 12 values', input: '[-100,-100,-50,-50,0,0,25,25,50,50,100,100]' },
-    { label: 'Long run: 12 values', input: '[-93,-81,-56,-55,-46,-22,-20,-15,-6,2,42,60]' },
   ],
 }
 
@@ -31,7 +32,7 @@ const tile = (state) => ({
 })
 
 export default function SumAbsoluteDifferences() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { index, value, before, after, below, above, answer, leftGap, rightGap, result } = step.snapshot
     return <>
       <p style={{ margin: '0 0 6px' }}>The array is sorted, so every value before the current index is no larger than it and every value after it is no smaller.</p>

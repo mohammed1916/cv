@@ -17,8 +17,13 @@
   },
   "edgeCases": [
     "Three employees leave one salary",
-    "Consecutive salaries",
-    "Unsorted extremes"
+    "All salaries equal",
+    "Repeated minimum",
+    "Repeated maximum",
+    "Extremes at the ends",
+    "Extremes in the middle",
+    "Both limits repeated",
+    "Largest list"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "The expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "one-of-each", "title": "One of each extreme" },
+          { "id": "edge-three-left", "title": "Three salaries leave one" },
+          { "id": "edge-all-equal", "title": "All salaries equal" },
+          { "id": "edge-repeated-minimum", "title": "Repeated minimum" },
+          { "id": "edge-repeated-maximum", "title": "Repeated maximum" },
+          { "id": "edge-extremes-at-ends", "title": "Extremes at the ends" },
+          { "id": "edge-extremes-in-middle", "title": "Extremes in the middle" },
+          { "id": "edge-value-limits", "title": "Both limits repeated" },
+          { "id": "edge-largest-list", "title": "Largest list" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-one-pass", "title": "Find extremes in the same scan" },
+          { "id": "intuition-subtract", "title": "Subtract instead of rebuilding" },
+          { "id": "intuition-divide", "title": "Divide by what remains" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "approach-sort", "title": "Sort and slice" },
+          { "id": "approach-two-scans", "title": "Two scans" },
+          { "id": "approach-filter-all", "title": "Filter every extreme" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-one-pass", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start-extremes", "title": "Start the trackers" },
+          { "id": "scan-salaries", "title": "Scan the salaries" },
+          { "id": "remove-and-average", "title": "Remove and average" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

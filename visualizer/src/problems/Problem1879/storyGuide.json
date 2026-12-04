@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "assignment-rule", "title": "Each value pairs once" },
+          { "id": "edge-single-pair", "title": "Edge case: one pair" },
+          { "id": "edge-identical-pair", "title": "Edge case: equal values give zero" },
+          { "id": "edge-duplicate-values", "title": "Edge case: duplicate values" },
+          { "id": "edge-tied-pairings", "title": "Edge case: tied pairings" },
+          { "id": "edge-pairing-choice", "title": "Edge case: the pairing changes the total" },
+          { "id": "edge-no-cost-yet", "title": "Edge case: a mask with no cost yet" },
+          { "id": "edge-large-values", "title": "Edge case: large values" },
+          { "id": "edge-full-mask", "title": "Edge case: the answer is the full mask" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "mask-state", "title": "The mask is the state" },
+          { "id": "one-cost-per-mask", "title": "One cost per mask" },
+          { "id": "bit-count-next", "title": "Bit count picks the next value" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-permutations", "title": "Try every permutation" },
+          { "id": "recursive-search", "title": "Recursive search" },
+          { "id": "mask-dp", "title": "Mask dynamic programming" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-mask-dp", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start from the empty mask" },
+          { "id": "inspect", "title": "Price one candidate pair" },
+          { "id": "update", "title": "Store the cheaper cost" },
+          { "id": "done", "title": "Return the full-mask cost" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

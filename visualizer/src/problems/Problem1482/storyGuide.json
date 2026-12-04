@@ -27,5 +27,166 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-input",
+            "title": "Garden, bouquets and output"
+          },
+          {
+            "id": "problem-answer",
+            "title": "What a ready flower means"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the edge cases",
+        "scenes": [
+          {
+            "id": "req-too-few-flowers",
+            "title": "Too few flowers"
+          },
+          {
+            "id": "req-single-flower",
+            "title": "A single flower"
+          },
+          {
+            "id": "req-minimum-day",
+            "title": "One flower per bouquet"
+          },
+          {
+            "id": "req-single-bouquet",
+            "title": "One bouquet of two"
+          },
+          {
+            "id": "req-exact-fit",
+            "title": "Every flower is used"
+          },
+          {
+            "id": "req-gap-breaks-run",
+            "title": "A late flower breaks a run"
+          },
+          {
+            "id": "req-no-reuse",
+            "title": "A flower is used once"
+          },
+          {
+            "id": "req-latest-bloom",
+            "title": "The last bloom is needed"
+          },
+          {
+            "id": "req-large-days",
+            "title": "Days up to one billion"
+          },
+          {
+            "id": "req-repeated-days",
+            "title": "Repeated bloom days"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "why-monotone",
+            "title": "Later days stay good"
+          },
+          {
+            "id": "why-greedy-runs",
+            "title": "Close the first bouquet"
+          },
+          {
+            "id": "why-search-range",
+            "title": "Halve the range"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-every-day",
+            "title": "Try every day"
+          },
+          {
+            "id": "alt-sorted-days",
+            "title": "Try only bloom days"
+          },
+          {
+            "id": "alt-window-check",
+            "title": "Check every window"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "selection-choice",
+            "title": "Binary search with a greedy test"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-read",
+            "title": "Read the goal"
+          },
+          {
+            "id": "impl-enough",
+            "title": "Enough flowers check"
+          },
+          {
+            "id": "impl-range",
+            "title": "Set the search range"
+          },
+          {
+            "id": "impl-test",
+            "title": "Test the middle day"
+          },
+          {
+            "id": "impl-feasible",
+            "title": "Keep the earlier half"
+          },
+          {
+            "id": "impl-infeasible",
+            "title": "Keep the later half"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the boundary"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

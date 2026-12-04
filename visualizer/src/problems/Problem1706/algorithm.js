@@ -48,12 +48,13 @@ export const phases = [
   { id: 'done', label: 'Result', description: 'Where each ball leaves the bottom, or -1 when it is stuck.' },
 ]
 
+// Six authored examples. The first four are the edge cases used by the guided story (see learningSteps.js).
 export const examples = [
-  { label: 'Ball escapes from the left', input: '[[1,1,1],[1,1,1]]' },
-  { label: 'Single column', input: '[[1],[-1]]' },
-  { label: 'Single cell', input: '[[1]]' },
+  { label: 'Single column, wall on the left', input: '[[-1],[1],[-1]]' },
+  { label: 'V shape traps both balls', input: '[[1,-1],[-1,1]]' },
+  { label: 'Wall on the right stops the last ball', input: '[[1,1,1]]' },
+  { label: 'Parallel slopes', input: '[[1,1,-1],[-1,1,1],[1,-1,-1]]' },
   { label: 'Mixed directions', input: '[[1,-1,1],[-1,1,-1]]' },
-  { label: 'Largest grid, all right', input: '[[1,1,1,1,1,1],[1,1,1,1,1,1],[1,1,1,1,1,1],[1,1,1,1,1,1],[1,1,1,1,1,1],[1,1,1,1,1,1]]' },
   { label: 'Long run: 6 by 6', input: '[[-1,1,-1,-1,1,1],[-1,-1,1,-1,-1,1],[1,-1,-1,-1,-1,1],[-1,1,-1,-1,-1,-1],[1,-1,1,1,1,1],[-1,-1,-1,-1,-1,-1]]' },
 ]
 

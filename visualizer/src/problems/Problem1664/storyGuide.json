@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-count",
+            "title": "Expected count"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-parity-shift",
+            "title": "Deletion flips parity"
+          },
+          {
+            "id": "req-prefix-suffix",
+            "title": "Left stays, right flips"
+          },
+          {
+            "id": "req-equal-sums",
+            "title": "Sums must match"
+          },
+          {
+            "id": "req-count-each-index",
+            "title": "Count indices, not values"
+          },
+          {
+            "id": "req-value-range",
+            "title": "Input limits"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Edge: one value"
+          },
+          {
+            "id": "edge-uniform-odd",
+            "title": "Edge: uniform odd length"
+          },
+          {
+            "id": "edge-no-fair",
+            "title": "Edge: no fair deletion"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-totals-once",
+            "title": "Totals once"
+          },
+          {
+            "id": "intuition-flip-right-side",
+            "title": "Flip the right side"
+          },
+          {
+            "id": "intuition-running-sums",
+            "title": "Running sums"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-rebuild-each-deletion",
+            "title": "Rebuild for each deletion"
+          },
+          {
+            "id": "alt-prefix-suffix-arrays",
+            "title": "Prefix and suffix arrays"
+          },
+          {
+            "id": "alt-neighbour-check",
+            "title": "Check only neighbours"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-running-totals",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Totals"
+          },
+          {
+            "id": "impl-scan",
+            "title": "Test each deletion"
+          },
+          {
+            "id": "impl-decide",
+            "title": "Fair check"
+          },
+          {
+            "id": "impl-done",
+            "title": "Count"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

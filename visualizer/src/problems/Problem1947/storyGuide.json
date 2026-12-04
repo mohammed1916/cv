@@ -1,5 +1,4 @@
 {
-  "number": "1947",
   "title": "Maximum Compatibility Score Sum",
   "goal": "Pair students and mentors to maximize agreement across answers.",
   "strategy": "A used-mentor bitmask determines the next student. Try each unused mentor and memoize the best remaining assignment score.",
@@ -20,6 +19,7 @@
     "One student and one mentor",
     "Perfect matches appear in reverse order"
   ],
+  "number": "1947",
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
@@ -27,5 +27,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "pairing-rule", "title": "Each student gets one mentor" },
+          { "id": "score-rule", "title": "How a pair is scored" },
+          { "id": "same-count-rule", "title": "Equal list lengths" },
+          { "id": "maximise-total", "title": "Maximize the total" },
+          { "id": "visualizer-limits", "title": "Visualization limits" },
+          { "id": "edge-equal-scores", "title": "Edge case: all pairings have equal scores" },
+          { "id": "edge-one-pair", "title": "Edge case: one student and one mentor" },
+          { "id": "edge-reverse-matches", "title": "Edge case: perfect matches in reverse order" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "try-every-mentor", "title": "Try each mentor in turn" },
+          { "id": "used-mask-idea", "title": "Track used mentors with a bitmask" },
+          { "id": "why-complete-pairings", "title": "Only complete pairings count" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-permutations", "title": "Score every permutation" },
+          { "id": "alt-bitmask-dp", "title": "Memoize by used mentors" },
+          { "id": "alt-greedy", "title": "Greedy best pair first" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "search", "title": "Try pairings" },
+          { "id": "done", "title": "Return the best total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

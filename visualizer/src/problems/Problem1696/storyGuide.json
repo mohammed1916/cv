@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "The expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "start-at-zero",
+            "title": "Start at index 0"
+          },
+          {
+            "id": "jump-range",
+            "title": "Jumps stay in range"
+          },
+          {
+            "id": "score-sums",
+            "title": "Scores add up"
+          },
+          {
+            "id": "must-end-last",
+            "title": "Finish at the last index"
+          },
+          {
+            "id": "window-one",
+            "title": "Edge: window of one"
+          },
+          {
+            "id": "window-full",
+            "title": "Edge: window covers the array"
+          },
+          {
+            "id": "single-cell",
+            "title": "Edge: one position"
+          },
+          {
+            "id": "all-negative",
+            "title": "Edge: all scores negative"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "dp-recurrence",
+            "title": "Best score per index"
+          },
+          {
+            "id": "window-max",
+            "title": "A sliding window maximum"
+          },
+          {
+            "id": "deque-front",
+            "title": "The front is the maximum"
+          },
+          {
+            "id": "deque-back",
+            "title": "Weaker candidates leave the back"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-scan",
+            "title": "Scan the window"
+          },
+          {
+            "id": "alt-heap",
+            "title": "Max-heap with expiry"
+          },
+          {
+            "id": "alt-deque",
+            "title": "Monotonic deque"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "choose-deque",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start the deque"
+          },
+          {
+            "id": "impl-pick",
+            "title": "Pick the window best"
+          },
+          {
+            "id": "impl-push",
+            "title": "Keep the deque ordered"
+          },
+          {
+            "id": "impl-done",
+            "title": "Report the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

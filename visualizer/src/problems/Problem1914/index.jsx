@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases, ringCells } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const LAYER_COLOURS = ['var(--primary)', 'var(--success)', 'var(--text-muted)']
 
@@ -18,18 +20,21 @@ const definition = {
     { name: "Peel rings and rotate by modulo", intuition: "Split the grid into concentric rings, then rotate each ring by k modulo its length.", time: "O(m n)", space: "O(m n)" },
   ],
   examples: [
-    { label: 'Two by two', input: '{"grid":[[1,2],[3,4]],"k":1}' },
-    { label: 'Four by four', input: '{"grid":[[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]],"k":1}' },
-    { label: 'Zero shifts', input: '{"grid":[[1,2],[3,4]],"k":0}' },
+    { label: 'Smallest ring', input: '{"grid":[[7,3],[9,5]],"k":1}' },
+    { label: 'Zero shift', input: '{"grid":[[2,8,6,4],[1,9,3,5]],"k":0}' },
+    { label: 'Full turn of the outer ring', input: '{"grid":[[2,8,6,4],[1,9,3,5]],"k":8}' },
+    { label: 'Very large k', input: '{"grid":[[2,8,6,4],[1,9,3,5]],"k":10}' },
+    { label: 'Nested rings', input: '{"grid":[[3,14,9,6],[12,1,16,8],[4,11,5,15],[10,2,13,7]],"k":1}' },
     { label: 'Equal values', input: '{"grid":[[5,5],[5,5]],"k":3}' },
-    { label: 'Tall grid with many shifts', input: '{"grid":[[1,2],[3,4],[5,6],[7,8],[9,10],[11,12]],"k":1000}' },
-    { label: 'Long run: 6 by 6 generated values', input: '{"grid":[[210,660,211,264,508,852],[509,911,612,623,311,19],[487,394,935,58,682,527],[160,361,681,930,288,214],[577,552,526,380,58,361],[137,86,105,489,363,879]],"k":250}' },
   ],
 }
 
 export default function Problem1914Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const m = run.input.grid.length, n = run.input.grid[0].length
       const ringOf = new Map()

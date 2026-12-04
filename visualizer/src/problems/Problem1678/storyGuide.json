@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-format", "title": "The command" },
+          { "id": "output-format", "title": "The answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "token-meanings", "title": "What each token means" },
+          { "id": "whole-tokens", "title": "Tokens are read whole" },
+          { "id": "order-kept", "title": "Order is kept" },
+          { "id": "one-pass", "title": "Each character is read once" },
+          { "id": "length-cap", "title": "Length limit" },
+          { "id": "edge-only-letters", "title": "Edge: only G tokens" },
+          { "id": "edge-only-pairs", "title": "Edge: only empty pairs" },
+          { "id": "edge-single-al", "title": "Edge: one al token" },
+          { "id": "edge-empty-rejected", "title": "Edge: empty command" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "idea-read-by-position", "title": "A cursor on the command" },
+          { "id": "idea-lookahead", "title": "Look ahead at an opening bracket" },
+          { "id": "idea-advance-by-length", "title": "Jump by token length" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-global-replace", "title": "Replace the tokens" },
+          { "id": "alt-token-map", "title": "Split, then look up" },
+          { "id": "alt-character-state", "title": "Character state machine" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-scan", "title": "Chosen approach: one scan" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "phase-start", "title": "Start at position 0" },
+          { "id": "phase-read", "title": "Read the token" },
+          { "id": "phase-emit", "title": "Emit and advance" },
+          { "id": "phase-done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

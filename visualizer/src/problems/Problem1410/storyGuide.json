@@ -26,6 +26,163 @@
   ],
   "verification": {
     "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+    "reason": "Requirements and tests for this migration are run with node --test only."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "entity-rule",
+            "title": "Six names, one character each"
+          },
+          {
+            "id": "edge-empty",
+            "title": "Edge case: empty text"
+          },
+          {
+            "id": "edge-minimal-text",
+            "title": "Edge case: a single character"
+          },
+          {
+            "id": "edge-whole-entity",
+            "title": "Edge case: the whole text is one entity"
+          },
+          {
+            "id": "edge-repeated-entities",
+            "title": "Edge case: repeated entities"
+          },
+          {
+            "id": "edge-decoded-ampersand",
+            "title": "Edge case: a decoded ampersand is not decoded again"
+          },
+          {
+            "id": "edge-unknown-entity",
+            "title": "Edge case: an unknown name"
+          },
+          {
+            "id": "edge-adjacent-ampersand",
+            "title": "Edge case: an ampersand before an entity"
+          },
+          {
+            "id": "edge-trailing-ampersand",
+            "title": "Edge case: a trailing ampersand"
+          },
+          {
+            "id": "edge-missing-semicolon",
+            "title": "Edge case: a missing semicolon"
+          },
+          {
+            "id": "edge-case-sensitive",
+            "title": "Edge case: uppercase names"
+          },
+          {
+            "id": "edge-length-limit",
+            "title": "Edge case: the longest allowed text"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "scan-once",
+            "title": "Read left to right, once"
+          },
+          {
+            "id": "why-check-before-copy",
+            "title": "Why check before copying"
+          },
+          {
+            "id": "why-no-rescan",
+            "title": "Why decoded text is not rescanned"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "chained-replace",
+            "title": "Chained replace, ampersand last"
+          },
+          {
+            "id": "regex-single-pass",
+            "title": "One regular expression"
+          },
+          {
+            "id": "brute-force-compare",
+            "title": "Brute-force comparison"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "read-once",
+            "title": "Start with empty output"
+          },
+          {
+            "id": "check-position",
+            "title": "Check each position"
+          },
+          {
+            "id": "emit-and-skip",
+            "title": "Emit and skip consumed characters"
+          },
+          {
+            "id": "return-output",
+            "title": "Return the output"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

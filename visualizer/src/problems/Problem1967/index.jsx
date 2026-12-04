@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1967',
@@ -25,8 +27,11 @@ const definition = {
 }
 
 export default function Problem1967Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <>
       <p style={{ fontFamily: 'monospace' }}>word: {run.input.word}</p>
       <ul aria-label="Patterns checked" style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 6 }}>

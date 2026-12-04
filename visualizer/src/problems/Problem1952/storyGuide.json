@@ -16,9 +16,14 @@
     "done": "Determine whether n has exactly three positive divisors."
   },
   "edgeCases": [
-    "A composite square has extra divisors",
+    "One has a single divisor",
+    "A prime has two divisors",
+    "The smallest prime square has three divisors",
     "A nonsquare near a prime square",
-    "One is not a prime square"
+    "A square of a composite has extra divisors",
+    "The largest prime square up to the limit",
+    "The upper bound of the visualization",
+    "Out-of-range input is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-one", "title": "Edge case: one has one divisor" },
+          { "id": "edge-prime", "title": "Edge case: a prime has two divisors" },
+          { "id": "edge-prime-square", "title": "Edge case: the smallest prime square" },
+          { "id": "edge-near-square", "title": "Edge case: a nonsquare near a prime square" },
+          { "id": "edge-composite-square", "title": "Edge case: a square of a composite" },
+          { "id": "edge-largest-prime-square", "title": "Edge case: the largest prime square" },
+          { "id": "edge-upper-bound", "title": "Edge case: the upper bound" },
+          { "id": "edge-out-of-range", "title": "Edge case: out-of-range input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "divisor-pairs", "title": "Divisors come in pairs" },
+          { "id": "square-root-bound", "title": "The square root is enough" },
+          { "id": "prime-square-shape", "title": "Why three means a prime square" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "full-scan", "title": "Test every candidate up to n" },
+          { "id": "square-root-scan", "title": "Stop at the square root" },
+          { "id": "prime-square-check", "title": "Check for a prime square" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "scan", "title": "Try each divisor" },
+          { "id": "done", "title": "Compare the count with three" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

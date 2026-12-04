@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1940',
@@ -16,17 +18,20 @@ const definition = {
     { name: "Count appearances", intuition: "Count how many arrays contain each value and keep values whose count equals the number of arrays.", time: "O(total)", space: "O(distinct)" },
   ],
   examples: [
-    { label: 'Three arrays', input: '[[1,3,4],[1,4,5],[1,4,6]]' },
-    { label: 'No overlap', input: '[[2,5],[3,6]]' },
-    { label: 'Single value', input: '[[7]]' },
-    { label: 'Identical arrays', input: '[[2,4],[2,4]]' },
-    { label: 'Long run: five arrays of eight', input: '[[4,5,7,11,12,13,15,16],[2,3,6,8,15,16,19,20],[2,3,6,7,8,11,13,14],[1,2,7,8,11,12,15,19],[1,2,3,12,14,21,28,30]]' },
+    { label: 'Shared middle values', input: '[[2,4,6,8],[4,6,9],[1,4,6,10]]' },
+    { label: 'No shared value', input: '[[2,5],[3,6],[1,4]]' },
+    { label: 'Single value', input: '[[5,9,12]]' },
+    { label: 'Identical arrays', input: '[[3,7,8],[3,7,8]]' },
+    { label: 'Long run: five arrays of five', input: '[[1,5,10,12,20,31,40,44],[2,6,10,11,20,22,33,50],[3,10,14,15,19,20,21,47],[4,8,9,10,16,20,27,35],[5,10,13,20,25,26,36,49]]' },
   ],
 }
 
 export default function Problem1940Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const values = [...new Set(run.input.arrays.flat())].sort((a, b) => a - b)
       return <>

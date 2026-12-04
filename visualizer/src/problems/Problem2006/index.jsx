@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2006',
@@ -19,18 +21,22 @@ const definition = {
 }
 
 export default function CountPairsWithDifferenceK() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
-    const { nums, index, k, counts, pairs, gained } = step.snapshot
-    return <>
-      <div aria-label="Values in order" style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-        {nums.map((v, i) => <span key={i} style={{
-          border: `${i === index ? 2 : 1}px solid ${i === index ? 'var(--primary)' : 'var(--border)'}`,
-          borderRadius: 4, padding: '2px 8px', fontFamily: 'monospace', color: 'var(--text)',
-          background: i < index ? 'var(--surface2)' : 'transparent',
-        }}>{v}</span>)}
-      </div>
-      <p>Current value <strong>{index >= 0 ? nums[index] : '-'}</strong> looks for <strong>{index >= 0 ? `${nums[index] - k} and ${nums[index] + k}` : '-'}</strong>; new pairs here: <strong>{gained}</strong>.</p>
-      <p>Counts seen: {counts.length ? counts.map(([v, c]) => `${v}×${c}`).join(' · ') : 'none'}. Total pairs: <strong>{pairs}</strong>.</p>
-    </>
-  }} renderReasoning={() => <p>For each value, only earlier values exactly k below or above it can form a pair, so a count table answers each lookup directly.</p>} />
+  return <StepModeWorkspace definition={definition} storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
+      const { nums, index, k, counts, pairs, gained } = step.snapshot
+      return <>
+        <div aria-label="Values in order" style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+          {nums.map((v, i) => <span key={i} style={{
+            border: `${i === index ? 2 : 1}px solid ${i === index ? 'var(--primary)' : 'var(--border)'}`,
+            borderRadius: 4, padding: '2px 8px', fontFamily: 'monospace', color: 'var(--text)',
+            background: i < index ? 'var(--surface2)' : 'transparent',
+          }}>{v}</span>)}
+        </div>
+        <p>Current value <strong>{index >= 0 ? nums[index] : '-'}</strong> looks for <strong>{index >= 0 ? `${nums[index] - k} and ${nums[index] + k}` : '-'}</strong>; new pairs here: <strong>{gained}</strong>.</p>
+        <p>Counts seen: {counts.length ? counts.map(([v, c]) => `${v}×${c}`).join(' · ') : 'none'}. Total pairs: <strong>{pairs}</strong>.</p>
+      </>
+    }}
+    renderReasoning={() => <p>For each value, only earlier values exactly k below or above it can form a pair, so a count table answers each lookup directly.</p>} />
 }

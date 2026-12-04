@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "stream-rule",
+            "title": "Read the stream in order"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Single value"
+          },
+          {
+            "id": "edge-full-stream",
+            "title": "Full stream, no gaps"
+          },
+          {
+            "id": "edge-first-skipped",
+            "title": "Skip at the start"
+          },
+          {
+            "id": "edge-long-gap",
+            "title": "One long gap"
+          },
+          {
+            "id": "edge-consecutive-values",
+            "title": "Consecutive targets"
+          },
+          {
+            "id": "edge-alternating-gaps",
+            "title": "Alternating gaps"
+          },
+          {
+            "id": "edge-stops-early",
+            "title": "Stream stops early"
+          },
+          {
+            "id": "edge-largest-n",
+            "title": "Largest n"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-in-order",
+            "title": "Stream order forces the choice"
+          },
+          {
+            "id": "intuition-keep-or-undo",
+            "title": "Undo only the top"
+          },
+          {
+            "id": "intuition-pointer",
+            "title": "One pointer is enough"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute-force",
+            "title": "Try every sequence"
+          },
+          {
+            "id": "alt-set-membership",
+            "title": "Set of wanted values"
+          },
+          {
+            "id": "alt-pointer-walk",
+            "title": "Pointer walk"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "choice",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-advance",
+            "title": "Next target value"
+          },
+          {
+            "id": "impl-skip",
+            "title": "Push and pop a skipped value"
+          },
+          {
+            "id": "impl-take",
+            "title": "Keep a target value"
+          },
+          {
+            "id": "impl-answer",
+            "title": "Return the operations"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

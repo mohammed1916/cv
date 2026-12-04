@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "problem-count-goal",
+            "title": "What is counted"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-count-distinct",
+            "title": "Count distinct, not occurrences"
+          },
+          {
+            "id": "req-nonempty",
+            "title": "Nonempty substrings only"
+          },
+          {
+            "id": "req-input-domain",
+            "title": "Lowercase letters within the visual cap"
+          },
+          {
+            "id": "edge-repeated-letter",
+            "title": "Edge: one letter repeated"
+          },
+          {
+            "id": "edge-all-distinct",
+            "title": "Edge: all letters distinct"
+          },
+          {
+            "id": "edge-single-letter",
+            "title": "Edge: single character"
+          },
+          {
+            "id": "edge-two-letters",
+            "title": "Edge: two letters, reversed"
+          },
+          {
+            "id": "edge-repeated-block",
+            "title": "Edge: a repeated block"
+          },
+          {
+            "id": "edge-overlapping-repeats",
+            "title": "Edge: overlapping repeats"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-prefixes",
+            "title": "Every substring is a prefix"
+          },
+          {
+            "id": "intuition-neighbours",
+            "title": "Neighbours share a prefix"
+          },
+          {
+            "id": "intuition-subtract-shared",
+            "title": "Subtract the shared part"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-set-of-substrings",
+            "title": "Collect every substring in a set"
+          },
+          {
+            "id": "alt-hash-windows",
+            "title": "Hash every window by length"
+          },
+          {
+            "id": "alt-sorted-suffixes",
+            "title": "Sort the suffixes"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-sorted-suffixes",
+            "title": "Chosen approach: sorted suffixes"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-sort",
+            "title": "Sort the suffixes"
+          },
+          {
+            "id": "impl-add",
+            "title": "Add new prefixes"
+          },
+          {
+            "id": "impl-done",
+            "title": "Report the total"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

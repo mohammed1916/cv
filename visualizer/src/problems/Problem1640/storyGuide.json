@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-expected-result", "title": "Expected result" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-distinct-values", "title": "Values identify pieces" },
+          { "id": "req-whole-pieces", "title": "Pieces stay whole" },
+          { "id": "req-every-piece-once", "title": "Every piece used once" },
+          { "id": "req-start-matches", "title": "Each position starts a piece" },
+          { "id": "edge-internal-order", "title": "Internal order cannot change" },
+          { "id": "edge-missing-value", "title": "Missing target value" },
+          { "id": "edge-single-piece", "title": "One whole matching piece" },
+          { "id": "edge-single-element", "title": "Single value" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-first-value", "title": "The first value decides" },
+          { "id": "intuition-walk", "title": "Walk left to right" },
+          { "id": "intuition-distinct", "title": "Why distinct values matter" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-permutations", "title": "Try every piece order" },
+          { "id": "alt-scan-each-piece", "title": "Search arr for each piece" },
+          { "id": "alt-position-sort", "title": "Sort pieces by position" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-index-by-first", "title": "Index by first value" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "index", "title": "Index the pieces" },
+          { "id": "match", "title": "Match a piece" },
+          { "id": "fail", "title": "No match" },
+          { "id": "done", "title": "Result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

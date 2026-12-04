@@ -27,5 +27,87 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "jump-rule", "title": "A jump covers a length band" },
+          { "id": "window-rule", "title": "The legal launch window" },
+          { "id": "edge-last-blocked", "title": "Edge case: the last position is blocked" },
+          { "id": "edge-empty-window", "title": "Edge case: the window is empty at first" },
+          { "id": "edge-fixed-distance", "title": "Edge case: minJump equals maxJump" },
+          { "id": "edge-expired-launch", "title": "Edge case: a launch expires from the window" },
+          { "id": "edge-two-cells", "title": "Edge case: the shortest string" },
+          { "id": "edge-no-open-landing", "title": "Edge case: every landing ahead is blocked" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "reachable-flags", "title": "One flag per index" },
+          { "id": "window-count", "title": "A count for the window" },
+          { "id": "decide-once", "title": "Decide each cell once" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "rescan-window", "title": "Rescan the window each time" },
+          { "id": "prefix-count", "title": "Prefix counts of reachable flags" },
+          { "id": "sliding-count", "title": "Slide one running count" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "init", "title": "Seed the first landing" },
+          { "id": "loop", "title": "Find the launch window" },
+          { "id": "enter_check", "title": "Test the new right edge" },
+          { "id": "enter", "title": "Count the entering launch" },
+          { "id": "leave_check", "title": "Test the old left edge" },
+          { "id": "leave", "title": "Drop the expired launch" },
+          { "id": "update", "title": "Decide this destination" },
+          { "id": "return", "title": "Return the final position" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

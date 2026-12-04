@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { sql, code, python, phases, inputLabel, complexity, examples, buildTrace, parseInput } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: meta.number,
@@ -40,7 +42,7 @@ function Rows({ columns = [], rows = [] }) {
 }
 
 export default function InvalidTweets() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
     <ol aria-label="Query clauses" style={{ listStyle: 'none', padding: 0, margin: '0 0 10px', display: 'flex', flexWrap: 'wrap', gap: 6 }}>
       {CLAUSES.map(clause => <li key={clause.line} aria-current={step.activeLine === clause.line ? 'step' : undefined} style={{
         fontFamily: 'monospace', padding: '4px 8px', borderRadius: 6,

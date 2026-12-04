@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "circular-forward", "title": "Forward window wraps" },
+          { "id": "circular-backward", "title": "Backward window wraps" },
+          { "id": "zero-shift", "title": "Zero shift" },
+          { "id": "single-value", "title": "Single value" },
+          { "id": "negative-values", "title": "Negative values" },
+          { "id": "full-ring", "title": "Full ring" },
+          { "id": "read-original", "title": "Read the original" },
+          { "id": "self-excluded", "title": "Window excludes itself" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "window-picture", "title": "The ring window" },
+          { "id": "modular-index", "title": "Modular positions" },
+          { "id": "independent-positions", "title": "Independent positions" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "direct-window", "title": "Sum each window" },
+          { "id": "in-place", "title": "Overwrite in place" },
+          { "id": "prefix-sums", "title": "Prefix sums" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-direct-window", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "prepare-output", "title": "Prepare the output" },
+          { "id": "choose-window", "title": "Choose a window" },
+          { "id": "write-sum", "title": "Write the sum" },
+          { "id": "return-result", "title": "Return the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

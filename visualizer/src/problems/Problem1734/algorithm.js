@@ -43,12 +43,12 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Five numbers', input: '[2,3,6,1]' },
-  { label: 'Three numbers', input: '[6,5]' },
-  { label: 'Smallest array', input: '[1,2]' },
-  { label: 'Repeated values', input: '[7,7,7,7]' },
-  { label: 'Largest values', input: '[31,31]' },
-  { label: 'Long run: 18 numbers', input: '[29,18,4,27,2,5,24,8,20,7,18,7,16,11,29,23,9,21]' },
+  { label: 'Shortest permutation', input: '[2,1]' },
+  { label: 'Largest first value', input: '[2,3]' },
+  { label: 'Equal odd-position values', input: '[3,1,7,1]' },
+  { label: 'Descending run', input: '[1,7,1,3]' },
+  { label: 'Mixed seven values', input: '[4,5,6,4,1,7]' },
+  { label: 'Largest allowed: 19 values', input: '[18,19,16,19,18,19,20,11,10,11,8,11,10,11,4,3,2,3]' },
 ]
 
 export const complexity = 'O(n) time and O(1) extra space for n numbers (n is odd).'

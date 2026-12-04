@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps, edgeExamples } from './LearningScenes'
 
 const definition = {
   number: '1574',
@@ -7,19 +9,12 @@ const definition = {
   inputLabel: 'Array of digits (JSON)',
   url: 'https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/',
   complexity: 'O(n) time and O(1) extra space: two pointers move only forward over the array.',
-  question: "Find the shortest subarray to remove so that the rest is non-decreasing.",
+  question: 'Remove one contiguous block so the values left behind are in non-decreasing order. Report the length of the shortest such block.',
+  intuition: 'Find the sorted run at the left end and the sorted run at the right end. Then join them with the smallest gap that keeps the order.',
   approaches: [
-    { name: "Two pointers from both ends", intuition: "Find the sorted prefix and suffix, then join them with the smallest valid gap.", time: "O(n)", space: "O(1)" },
+    { name: 'Two pointers from both ends', intuition: 'Find the sorted prefix and suffix, then join them with the smallest valid gap.', time: 'O(n)', space: 'O(1)' },
   ],
-  examples: [
-    { label: 'Two breaks', input: '[4,3,1,2,6,5,1,9]' },
-    { label: 'One gap', input: '[1,2,8,3,5]' },
-    { label: 'Already sorted', input: '[1,2,3]' },
-    { label: 'Single value', input: '[7]' },
-    { label: 'Equal values', input: '[5,5,5]' },
-    { label: 'Largest: 12 values', input: '[9,0,9,0,9,0,9,0,9,0,9,0]' },
-    { label: 'Long run: 12 values', input: '[4,5,2,7,3,6,4,8,3,4,4,4]' },
-  ],
+  examples: edgeExamples,
 }
 
 const tile = (tone, active) => ({
@@ -32,7 +27,9 @@ const SUFFIX = 'color-mix(in srgb, var(--accent, var(--primary)) 25%, transparen
 const REMOVED = 'var(--surface2)'
 
 export default function ShortestRemovalToSort() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => {
     const { l, r, i, j, ans } = step.snapshot
     const arr = run.input
     const n = arr.length

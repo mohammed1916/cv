@@ -27,5 +27,162 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "goal",
+            "title": "The goal"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "delete-exactly-one",
+            "title": "Exactly one deletion"
+          },
+          {
+            "id": "one-element-zero",
+            "title": "A single zero"
+          },
+          {
+            "id": "one-element-one",
+            "title": "A single one"
+          },
+          {
+            "id": "all-ones",
+            "title": "All ones"
+          },
+          {
+            "id": "all-zeros",
+            "title": "All zeros"
+          },
+          {
+            "id": "zero-at-start",
+            "title": "Zero at the start"
+          },
+          {
+            "id": "zero-at-end",
+            "title": "Zero at the end"
+          },
+          {
+            "id": "adjacent-zeros",
+            "title": "Adjacent zeros"
+          },
+          {
+            "id": "separated-zeros",
+            "title": "Zeros with ones between"
+          },
+          {
+            "id": "max-length",
+            "title": "Longest allowed input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "window-holds-one-zero",
+            "title": "Window with one zero"
+          },
+          {
+            "id": "length-minus-one",
+            "title": "Length minus one"
+          },
+          {
+            "id": "shrink-on-second-zero",
+            "title": "Shrink on a second zero"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force",
+            "title": "Try every deletion"
+          },
+          {
+            "id": "run-lengths",
+            "title": "Run lengths"
+          },
+          {
+            "id": "recount-window",
+            "title": "Recount the window"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-window",
+            "title": "Sliding window with one zero allowed"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "build-start",
+            "title": "Start the window"
+          },
+          {
+            "id": "build-extend",
+            "title": "Extend right"
+          },
+          {
+            "id": "build-zero",
+            "title": "Count a zero"
+          },
+          {
+            "id": "build-shrink",
+            "title": "Shrink left"
+          },
+          {
+            "id": "build-record",
+            "title": "Record the length"
+          },
+          {
+            "id": "build-done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

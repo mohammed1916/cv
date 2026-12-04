@@ -27,5 +27,162 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "goal",
+            "title": "The goal"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the edge cases",
+        "scenes": [
+          {
+            "id": "minimal-input",
+            "title": "Minimal input"
+          },
+          {
+            "id": "no-removals",
+            "title": "No removals"
+          },
+          {
+            "id": "remove-everything",
+            "title": "Remove everything"
+          },
+          {
+            "id": "partial-group",
+            "title": "Partial group"
+          },
+          {
+            "id": "exact-group",
+            "title": "Exact group"
+          },
+          {
+            "id": "equal-counts",
+            "title": "Equal counts"
+          },
+          {
+            "id": "all-distinct",
+            "title": "All distinct"
+          },
+          {
+            "id": "dominant-value",
+            "title": "Dominant value"
+          },
+          {
+            "id": "negative-and-zero",
+            "title": "Negative and zero"
+          },
+          {
+            "id": "largest-input",
+            "title": "Largest input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "why-count-first",
+            "title": "Counts set the price"
+          },
+          {
+            "id": "why-smallest-first",
+            "title": "Cheapest groups first"
+          },
+          {
+            "id": "why-stop-at-first-miss",
+            "title": "Stop at the first miss"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute-force",
+            "title": "Try every deletion set"
+          },
+          {
+            "id": "alt-min-heap",
+            "title": "Min-heap of groups"
+          },
+          {
+            "id": "alt-bucket-count",
+            "title": "Bucket by count"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "choose-sort-counts",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "setup",
+            "title": "Start the budget"
+          },
+          {
+            "id": "tally",
+            "title": "Tally the values"
+          },
+          {
+            "id": "sort-counts",
+            "title": "Sort the counts"
+          },
+          {
+            "id": "remove-group",
+            "title": "Remove a group"
+          },
+          {
+            "id": "stop-early",
+            "title": "Stop early"
+          },
+          {
+            "id": "return-count",
+            "title": "Return the count"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

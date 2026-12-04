@@ -16,16 +16,104 @@
     "done": "Count every all-one rectangular submatrix."
   },
   "edgeCases": [
-    "All zero cells",
-    "Single row of runs",
-    "Solid square"
+    "Single cell with a one",
+    "Single cell with a zero",
+    "All zeros",
+    "One row",
+    "One column",
+    "A zero splits a run",
+    "Tall column beside a short neighbour",
+    "Two by two block",
+    "Largest 6 by 6 grid"
   ],
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
   ],
   "verification": {
-    "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+    "status": "partial",
+    "reason": "Node tests cover the learning steps, edge answers and example inputs. No build or browser check was run for this migration."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "count-meaning", "title": "What is counted" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-contiguous", "title": "Contiguous blocks" },
+          { "id": "edge-single-cell", "title": "Single cell with a one" },
+          { "id": "edge-single-zero", "title": "Single cell with a zero" },
+          { "id": "edge-all-zeros", "title": "All zeros" },
+          { "id": "edge-single-row", "title": "One row" },
+          { "id": "edge-single-column", "title": "One column" },
+          { "id": "edge-zero-splits-run", "title": "A zero splits a run" },
+          { "id": "edge-tall-beside-short", "title": "Tall column beside a short neighbour" },
+          { "id": "edge-full-square", "title": "Two by two block" },
+          { "id": "edge-maximum-grid", "title": "Largest 6 by 6 grid" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "why-fix-bottom", "title": "Fix the bottom row" },
+          { "id": "why-heights", "title": "Heights summarise the column" },
+          { "id": "why-min-caps", "title": "The shortest column caps the span" },
+          { "id": "why-count-per-span", "title": "One span gives many rectangles" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Try every rectangle" },
+          { "id": "alt-row-pairs", "title": "Fix two rows" },
+          { "id": "alt-monotonic-stack", "title": "Monotonic stack per row" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-heights-sweep", "title": "Chosen approach: heights sweep" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-setup", "title": "Set up zero heights" },
+          { "id": "impl-heights", "title": "Grow heights by row" },
+          { "id": "impl-extend", "title": "Extend left from each right edge" },
+          { "id": "impl-count", "title": "Add rectangles to the total" },
+          { "id": "impl-done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

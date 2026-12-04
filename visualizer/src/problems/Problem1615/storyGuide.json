@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-goal", "title": "The goal" },
+          { "id": "problem-input-output", "title": "Input and output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-no-roads", "title": "No roads" },
+          { "id": "edge-single-road", "title": "Two cities, one road" },
+          { "id": "edge-shared-road", "title": "Triangle: shared road" },
+          { "id": "edge-disjoint-hubs", "title": "Disjoint roads" },
+          { "id": "edge-two-hubs", "title": "Two separate hubs" },
+          { "id": "edge-isolated-city", "title": "City with no roads" },
+          { "id": "req-one-road-per-pair", "title": "One road per pair" },
+          { "id": "req-pair-of-cities", "title": "Two different cities" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-degree", "title": "Degrees from roads" },
+          { "id": "intuition-pair-sum", "title": "Pair sum" },
+          { "id": "intuition-shared-once", "title": "Subtract the shared road" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-recount-touching", "title": "Recount per pair" },
+          { "id": "alt-top-two-degrees", "title": "Only the top degrees" },
+          { "id": "alt-adjacency-matrix", "title": "Adjacency matrix" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-pair-check", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start" },
+          { "id": "impl-count", "title": "Count roads" },
+          { "id": "impl-pair", "title": "Pair rank" },
+          { "id": "impl-direct", "title": "Shared road" },
+          { "id": "impl-best", "title": "Update best" },
+          { "id": "impl-done", "title": "Complete" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

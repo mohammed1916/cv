@@ -18,7 +18,12 @@
   "edgeCases": [
     "One ball",
     "Single-digit balls use separate boxes",
-    "Cross a hundred boundary"
+    "Two balls share a box",
+    "Cross a hundred boundary",
+    "Two-digit box numbers",
+    "Ties for the largest box",
+    "Top of the visual cap",
+    "Reversed limits are rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "box-rule", "title": "Each ball has one box" },
+          { "id": "edge-one-ball", "title": "Edge case: one ball" },
+          { "id": "edge-single-digits", "title": "Edge case: single-digit balls" },
+          { "id": "edge-shared-box", "title": "Edge case: two balls share a box" },
+          { "id": "edge-hundred", "title": "Edge case: crossing a hundred" },
+          { "id": "edge-two-digit-box", "title": "Edge case: two-digit box numbers" },
+          { "id": "edge-ties", "title": "Edge case: ties for the largest box" },
+          { "id": "edge-cap", "title": "Edge case: top of the visual cap" },
+          { "id": "edge-reversed", "title": "Edge case: reversed limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "digit-sum-box", "title": "A box is a digit sum" },
+          { "id": "count-then-max", "title": "Count per box, then take the largest" },
+          { "id": "few-boxes", "title": "Few boxes, many balls" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "map-counts", "title": "Count in a map keyed by box" },
+          { "id": "array-counts", "title": "Count in an array indexed by digit sum" },
+          { "id": "sort-sums", "title": "Sort the box numbers and read the longest run" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "box", "title": "Place a ball in its box" },
+          { "id": "count", "title": "Add one ball to the box" },
+          { "id": "done", "title": "Return the largest count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

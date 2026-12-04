@@ -18,7 +18,8 @@
   "edgeCases": [
     "Every student can eat",
     "Top sandwich blocks everyone",
-    "One matching student"
+    "One matching student",
+    "Single mismatch"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +28,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-count", "title": "Expected count" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-two-types", "title": "Two sandwich types" },
+          { "id": "req-queue-order", "title": "Queue order does not matter" },
+          { "id": "req-leave-on-match", "title": "Matching student leaves" },
+          { "id": "req-stop-when-no-taker", "title": "Stop when no one wants the top" },
+          { "id": "edge-all-eat", "title": "Edge: every student can eat" },
+          { "id": "edge-top-blocks", "title": "Edge: top sandwich blocks everyone" },
+          { "id": "edge-one-match", "title": "Edge: one matching student" },
+          { "id": "edge-single-mismatch", "title": "Edge: single mismatch" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-count", "title": "Count each type" },
+          { "id": "intuition-match-front", "title": "Serve against the counts" },
+          { "id": "intuition-stop-early", "title": "Stop at the first dead end" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-rotate-queue", "title": "Rotate the queue literally" },
+          { "id": "alt-scan-for-taker", "title": "Scan for a taker each time" },
+          { "id": "alt-pair-by-position", "title": "Pair by position" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-counts", "title": "Chosen approach: counts" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-count", "title": "Count the preferences" },
+          { "id": "impl-serve", "title": "Serve while a taker exists" },
+          { "id": "impl-stuck", "title": "Stop when the top is stuck" },
+          { "id": "impl-done", "title": "Report the waiting count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

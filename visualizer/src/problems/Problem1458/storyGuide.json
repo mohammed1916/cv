@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "What the answer means" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "single-pair", "title": "One value each" },
+          { "id": "all-negative", "title": "Every product negative" },
+          { "id": "zero-beats-negative", "title": "Zero beats a negative" },
+          { "id": "two-negatives", "title": "Two negatives make a positive" },
+          { "id": "positive-extension", "title": "A positive total extends" },
+          { "id": "negative-reset", "title": "A negative total restarts" },
+          { "id": "repeated-values", "title": "Repeated values" },
+          { "id": "unequal-lengths", "title": "Lists of unequal length" },
+          { "id": "extreme-values", "title": "Largest values" },
+          { "id": "skip-elements", "title": "Skipping inside both lists" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "prefix-table", "title": "Prefixes make smaller questions" },
+          { "id": "keep-or-restart", "title": "Why a negative total is dropped" },
+          { "id": "skip-or-pair", "title": "Skip or pair at each cell" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force", "title": "Brute force" },
+          { "id": "single-best-pair", "title": "Single best pair" },
+          { "id": "memoised-recursion", "title": "Memoised recursion" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-dp", "title": "Chosen table method" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "borders", "title": "Set the empty borders" },
+          { "id": "pair-check", "title": "Pair or skip" },
+          { "id": "store-best", "title": "Store the best value" },
+          { "id": "final-answer", "title": "Read the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

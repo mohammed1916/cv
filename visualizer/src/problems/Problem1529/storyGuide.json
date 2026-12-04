@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-goal", "title": "The goal" },
+          { "id": "problem-count", "title": "What is counted" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "bit-domain", "title": "Bits and positions" },
+          { "id": "start-all-zero", "title": "Start from zeros" },
+          { "id": "suffix-flip-meaning", "title": "What a suffix flip does" },
+          { "id": "edge-no-flips", "title": "Edge: no flips" },
+          { "id": "edge-one-flip-covers-all", "title": "Edge: one flip covers everything" },
+          { "id": "edge-flip-at-final", "title": "Edge: flip at the final position" },
+          { "id": "edge-alternating", "title": "Edge: alternating bits" },
+          { "id": "edge-single-bit", "title": "Edge: one bit" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "track-state", "title": "Track one shared state" },
+          { "id": "change-points", "title": "Change points" },
+          { "id": "minimal-count", "title": "Why counting changes is minimal" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "simulate-each-flip", "title": "Apply every flip literally" },
+          { "id": "try-all-flip-sets", "title": "Try every set of flips" },
+          { "id": "right-to-left-attempt", "title": "Scan from the right" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-scan", "title": "Chosen approach: one scan" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start the state" },
+          { "id": "impl-flip", "title": "Flip at a mismatch" },
+          { "id": "impl-match", "title": "Skip a match" },
+          { "id": "impl-done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

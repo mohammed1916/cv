@@ -27,7 +27,8 @@ test('1738 examples, code and python are well formed', () => {
 })
 
 test('1738 matches a direct rectangle XOR', () => {
-  assert.equal(buildTrace(parseInput(examples[0].input)).result, 3)
+  assert.equal(buildTrace(parseInput(examples[0].input)).result, 9)
+  assert.equal(buildTrace(parseInput(examples[3].input)).result, 2)
   let seed = 221
   const rnd = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n }
   for (let t = 0; t < 200; t++) {

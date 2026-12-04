@@ -18,7 +18,12 @@
   "edgeCases": [
     "One-bit range contains only one",
     "Two-bit range provides the first pair",
-    "Largest allowed bit width"
+    "Maximum value never moves",
+    "Zero exponent when there are no pairs",
+    "Pair count is 2^(p-1) minus one",
+    "Product reduced modulo 1000000007",
+    "Bit width above the visualization limit",
+    "Largest official bit width needs BigInt"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "range-rule", "title": "Values and swaps" },
+          { "id": "edge-one-bit", "title": "Edge case: one-bit range contains only one" },
+          { "id": "edge-first-pair", "title": "Edge case: two bits provide the first pair" },
+          { "id": "edge-top-fixed", "title": "Edge case: the maximum value never moves" },
+          { "id": "edge-zero-exponent", "title": "Edge case: zero exponent when there are no pairs" },
+          { "id": "edge-pair-count", "title": "Edge case: pair count is 2^(p-1) minus one" },
+          { "id": "edge-modulo", "title": "Edge case: product reduced modulo 1000000007" },
+          { "id": "edge-bit-limit", "title": "Edge case: bit width above the visualization limit" },
+          { "id": "edge-large-width", "title": "Edge case: largest official bit width needs BigInt" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "pair-complements", "title": "Each value has a complement partner" },
+          { "id": "swap-effect", "title": "Swaps keep the pair sum" },
+          { "id": "power-shortcut", "title": "Repeated factors form a power" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "exhaustive-search", "title": "Try every reachable array" },
+          { "id": "loop-multiply", "title": "Multiply pair by pair" },
+          { "id": "sort-and-pair", "title": "Sort and pair smallest with largest" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "pairs", "title": "Pair values with their complements" },
+          { "id": "power", "title": "Raise the shared factor to the pair count" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

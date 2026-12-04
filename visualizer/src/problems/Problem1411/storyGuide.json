@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "What is counted"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "adjacent-rule",
+            "title": "Neighbours must differ"
+          },
+          {
+            "id": "row-patterns",
+            "title": "Two kinds of row"
+          },
+          {
+            "id": "edge-one-row",
+            "title": "Edge case: one row"
+          },
+          {
+            "id": "edge-one-transition",
+            "title": "Edge case: two rows, one transition"
+          },
+          {
+            "id": "edge-first-wrap",
+            "title": "Edge case: the modulus first applies"
+          },
+          {
+            "id": "edge-max-rows",
+            "title": "Edge case: the largest input"
+          },
+          {
+            "id": "edge-zero-rows",
+            "title": "Edge case: zero rows"
+          },
+          {
+            "id": "edge-non-integer",
+            "title": "Edge case: not a whole number"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "pattern-carries",
+            "title": "The shape decides what follows"
+          },
+          {
+            "id": "transition-counts",
+            "title": "Count the followers of each shape"
+          },
+          {
+            "id": "two-totals",
+            "title": "Two totals are enough"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force-grid",
+            "title": "Brute force over the grid"
+          },
+          {
+            "id": "row-state-dp",
+            "title": "Twelve row states"
+          },
+          {
+            "id": "category-totals",
+            "title": "Two category totals"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "seed-first-row",
+            "title": "Seed the first row"
+          },
+          {
+            "id": "count-transitions",
+            "title": "Count the next row options"
+          },
+          {
+            "id": "carry-totals",
+            "title": "Carry the totals forward"
+          },
+          {
+            "id": "result",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

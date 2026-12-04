@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-goal", "title": "What is being scored" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-distinct-window", "title": "No repeated value" },
+          { "id": "req-contiguous", "title": "One unbroken run" },
+          { "id": "req-sum-score", "title": "The score is a sum" },
+          { "id": "req-positive-values", "title": "Positive values only" },
+          { "id": "req-repeat-shrinks", "title": "A repeat moves the left end" },
+          { "id": "edge-all-unique", "title": "Edge: all values unique" },
+          { "id": "edge-all-equal", "title": "Edge: all values equal" },
+          { "id": "edge-one-value", "title": "Edge: one value" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-window", "title": "A window of distinct values" },
+          { "id": "intuition-left-jump", "title": "Dropping the left end" },
+          { "id": "intuition-record-best", "title": "Recording the best window" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Check every start" },
+          { "id": "alt-last-index", "title": "Remember last positions" },
+          { "id": "alt-set-window", "title": "Set window" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-set-window", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Empty window" },
+          { "id": "impl-shrink", "title": "Shrink past a repeat" },
+          { "id": "impl-extend", "title": "Add the new value" },
+          { "id": "impl-record", "title": "Record the best sum" },
+          { "id": "impl-done", "title": "Report the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

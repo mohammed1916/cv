@@ -18,7 +18,13 @@
   "edgeCases": [
     "Shortest nontrivial odd permutation",
     "Consecutive five-value permutation",
-    "Descending five-value permutation"
+    "Descending five-value permutation",
+    "First value is one",
+    "First value is the largest",
+    "Equal odd-position values give a zero XOR",
+    "Largest allowed input (19 values)",
+    "Even-length encoded array is rejected",
+    "Encoded value outside 1 to 31 is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +33,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-shortest", "title": "Edge case: shortest permutation" },
+          { "id": "edge-first-one", "title": "Edge case: first value is one" },
+          { "id": "edge-first-largest", "title": "Edge case: first value is the largest" },
+          { "id": "edge-zero-odd-xor", "title": "Edge case: equal odd-position values" },
+          { "id": "edge-descending", "title": "Edge case: descending permutation" },
+          { "id": "edge-largest", "title": "Edge case: largest allowed input" },
+          { "id": "edge-even-length", "title": "Edge case: even-length encoded array" },
+          { "id": "edge-value-range", "title": "Edge case: value outside 1 to 31" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-xor-cancels", "title": "Equal values cancel" },
+          { "id": "intuition-odd-positions", "title": "Odd positions cover the rest" },
+          { "id": "intuition-total-first", "title": "The total gives the first value" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alternatives-try-each-start", "title": "Try every first value" },
+          { "id": "alternatives-decode-from-end", "title": "Decode from the other end" },
+          { "id": "alternatives-backtracking", "title": "Backtracking search" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "total", "title": "Total XOR of 1 to n" },
+          { "id": "odd", "title": "XOR the odd positions" },
+          { "id": "first", "title": "Recover the first value" },
+          { "id": "chain", "title": "Chain the rest" },
+          { "id": "done", "title": "Return the permutation" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes from './LearningScenes'
+import { getLearningSteps, edgeExamples } from './learningSteps.js'
 
 const definition = {
   number: '1619',
@@ -12,18 +15,17 @@ const definition = {
     { name: "Sort and trim", intuition: "Sort the values, drop both ends, and average the middle.", time: "O(n log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Twenty values', input: JSON.stringify({ arr: [4, 9, 1, 7, 3, 8, 2, 6, 5, 0, 100, 12, 11, 10, 13, 14, 15, 16, 17, 18] }) },
-    { label: 'Flat values', input: JSON.stringify({ arr: Array(20).fill(7) }) },
-    { label: 'Forty values', input: JSON.stringify({ arr: Array.from({ length: 40 }, (_, i) => (i * 37) % 101) }) },
-    { label: "Twenty values, all equal", input: "{\"arr\":[7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7]}" },
-    { label: "Forty values at both extremes", input: "{\"arr\":[0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000]}" },
-    { label: "Twenty values, one outlier each end", input: "{\"arr\":[0,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,1000]}" },
-    { label: "Long run: 40 values", input: "{\"arr\":[673,116,502,673,857,959,338,918,934,587,963,577,746,185,688,589,725,230,492,570,861,502,280,767,518,533,909,107,446,81,96,953,299,30,869,641,50,974,843,604]}" },
+    { label: 'Equal values', input: edgeExamples['edge-equal-values'] },
+    { label: 'Two outliers', input: edgeExamples['edge-two-outliers'] },
+    { label: 'Descending twenty', input: edgeExamples['edge-ordered-twenty'] },
+    { label: 'Forty values', input: edgeExamples['edge-forty-values'] },
+    { label: 'Mixed twenty', input: JSON.stringify({ arr: [12, 880, 45, 3, 301, 77, 640, 19, 500, 250, 8, 999, 61, 120, 430, 15, 700, 94, 288, 56] }) },
+    { label: 'Mixed forty', input: JSON.stringify({ arr: Array.from({ length: 40 }, (_, i) => (i * i * 7 + 3) % 997) }) },
   ],
 }
 
 export default function TrimmedMeanVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const snap = step.snapshot
     const values = snap.sorted ?? run.input.arr
     const n = values.length

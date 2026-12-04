@@ -410,3 +410,5 @@
     border-color: #fff;
   }
 }
+
+.ctp-highlight { background: color-mix(in srgb, #f59e0b 35%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }

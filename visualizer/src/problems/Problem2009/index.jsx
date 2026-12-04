@@ -1,14 +1,16 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import PointerRail from '../../components/shared/PointerRail'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
-  number: '2009',
-  phases, parse: parseInput, build: buildTrace, code, python,
+  number: '2009', phases, parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Integer array (JSON)',
   url: 'https://leetcode.com/problems/minimum-number-of-operations-to-make-array-continuous/',
   complexity: 'O(n log n) time for the sort and O(n) for the two-pointer window.',
   question: "Find the fewest operations that make an array continuous, where each value is replaced by another so the set is a consecutive run.",
+  intuition: 'Keep distinct values and slide a window of width n - 1 over them. Every distinct value inside the best window stays, and every other entry is replaced.',
   approaches: [
     { name: "Sort and sliding window", intuition: "Sort the distinct values and keep the largest window in which values fit a run of the array's length.", time: "O(n log n)", space: "O(n)" },
   ],
@@ -20,21 +22,24 @@ const definition = {
 }
 
 export default function MinimumOperationsContinuous() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
-    const { values, l, r, count, best, bestWindow, n } = step.snapshot
-    const pointers = l >= 0 ? [
-      { id: 'l', index: l, label: 'l' },
-      { id: 'r', index: r, label: 'r' },
-    ] : []
-    return <>
-      <PointerRail
-        title="Distinct sorted values with the window pointers"
-        values={values}
-        pointers={pointers}
-        range={l >= 0 ? { start: l, end: r } : null}
-      />
-      <p>Window length target <strong>n = {n}</strong>: values from <strong>{l >= 0 ? values[l] : '-'}</strong> to <strong>{r >= 0 ? values[r] : '-'}</strong> keep <strong>{count}</strong>.</p>
-      <p>Best so far: keep {n - best} values, replace <strong>{best}</strong>{bestWindow ? ` (window ${bestWindow[0]} to ${bestWindow[1]})` : ''}.</p>
-    </>
-  }} renderReasoning={() => <p>The final array is n consecutive integers. Keep the most distinct values that fit in a span of n, which a two-pointer window over the sorted distinct values finds.</p>} />
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
+      const { values, l, r, count, best, bestWindow, n } = step.snapshot
+      const pointers = l >= 0 ? [
+        { id: 'l', index: l, label: 'l' },
+        { id: 'r', index: r, label: 'r' },
+      ] : []
+      return <>
+        <PointerRail
+          title="Distinct sorted values with the window pointers"
+          values={values}
+          pointers={pointers}
+          range={l >= 0 ? { start: l, end: r } : null}
+        />
+        <p>Window length target <strong>n = {n}</strong>: values from <strong>{l >= 0 ? values[l] : '-'}</strong> to <strong>{r >= 0 ? values[r] : '-'}</strong> keep <strong>{count}</strong>.</p>
+        <p>Best so far: keep {n - best} values, replace <strong>{best}</strong>{bestWindow ? ` (window ${bestWindow[0]} to ${bestWindow[1]})` : ''}.</p>
+      </>
+    }}
+    renderReasoning={() => <p>The final array is n consecutive integers. Keep the most distinct values that fit in a span of n, which a two-pointer window over the sorted distinct values finds.</p>} />
 }

@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1437',
@@ -10,24 +13,22 @@ const definition = {
   code,
   python,
   pythonLineMap,
-  question: "Check whether every pair of ones has at least k zeros between them.",
+  question: 'Check whether every pair of neighbouring ones has at least k zeros between them.',
+  intuition: 'Keep the position of the latest one. Each new one is compared with it, and the zeros between them are counted by the index difference.',
   approaches: [
-    { name: "Track the last one", intuition: "Keep the position of the previous one and compare the gap.", time: "O(n)", space: "O(1)" },
+    { name: 'Track the last one', intuition: 'Keep the position of the previous one and compare the gap.', time: 'O(n)', space: 'O(1)' },
   ],
   examples: [
-    { label: 'Spaced', input: '{"nums":[1,0,0,0,1,0,0,1],"k":2}' },
-    { label: 'Too close', input: '{"nums":[1,0,1],"k":2}' },
-    { label: 'Adjacent', input: '{"nums":[0,1,1,0],"k":1}' },
-    { label: 'One empty slot', input: '{"nums":[1],"k":0}' },
-    { label: 'All ones, no gap', input: '{"nums":[1,1,1],"k":0}' },
-    { label: 'Alternating, largest k', input: '{"nums":[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],"k":30}' },
-    { label: 'Long run: 30 slots', input: '{"nums":[0,1,1,1,0,1,1,0,0,1,1,1,1,0,1,0,0,1,0,0,0,0,0,1,1,1,1,1,0,1],"k":3}' },
+    { label: 'Wide spacing', input: '{"nums":[1,0,0,1,0,0,0,1],"k":2}' },
+    { label: 'One gap short', input: '{"nums":[1,0,0,1,0,1],"k":2}' },
+    { label: 'Gap exactly k', input: '{"nums":[0,1,0,0,1,0],"k":2}' },
+    { label: 'Adjacent with k zero', input: '{"nums":[1,1,0,1],"k":0}' },
+    { label: 'Six ones, gap of four', input: '{"nums":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0],"k":4}' },
+    { label: 'Single one, large k', input: '{"nums":[0,0,1,0],"k":30}' },
   ],
   complexity: 'Time O(n) · Space O(1).',
   url: 'https://leetcode.com/problems/check-if-all-1s-are-at-least-length-k-places-away/',
 }
-
-import IndexedSequence from '../../components/shared/IndexedSequence'
 
 // The array with the previous 1 (last) and the current position (i) marked. The zeros between them are counted.
 function GapVisual({ run, step }) {
@@ -51,7 +52,10 @@ function GapVisual({ run, step }) {
 }
 
 export default function AllOnesAwayByK() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <GapVisual run={run} step={step} />}
     renderReasoning={() => <p>Only neighbouring 1s matter: if each consecutive pair has at least k zeros between them, every pair is fine.</p>} />
 }

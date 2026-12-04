@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "common-rule", "title": "Common friends need a friendship" },
+          { "id": "edge-boundary", "title": "Edge case: exactly three common friends" },
+          { "id": "edge-two-common", "title": "Edge case: two common friends" },
+          { "id": "edge-non-friend", "title": "Edge case: common friends without a friendship" },
+          { "id": "edge-lone-pair", "title": "Edge case: a friendship with no common friends" },
+          { "id": "edge-clique-four", "title": "Edge case: a group of four" },
+          { "id": "edge-clique-five", "title": "Edge case: a group of five" },
+          { "id": "edge-ordering", "title": "Edge case: output ordering" },
+          { "id": "edge-empty", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "store-both-ways", "title": "Store each friendship twice" },
+          { "id": "friend-sets", "title": "Intersect two friend sets" },
+          { "id": "only-friendships", "title": "Start from existing friendships" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "scan-users", "title": "Scan every user for each pair" },
+          { "id": "adjacency-matrix", "title": "Adjacency grid" },
+          { "id": "sql-self-join", "title": "Self-join in SQL" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "source", "title": "Both directions" },
+          { "id": "join", "title": "Common friends" },
+          { "id": "group", "title": "Filter" },
+          { "id": "order", "title": "Order" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

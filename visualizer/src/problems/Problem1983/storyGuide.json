@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "segment-rule", "title": "What an interval is" },
+          { "id": "balance-rule", "title": "Balance at a boundary" },
+          { "id": "edge-full-equal", "title": "Edge case: the full arrays have equal sums" },
+          { "id": "edge-no-match", "title": "Edge case: no nonempty interval can match" },
+          { "id": "edge-one-equal-position", "title": "Edge case: one equal position" },
+          { "id": "edge-single-element", "title": "Edge case: a single element" },
+          { "id": "edge-earliest-boundary", "title": "Edge case: the earliest boundary wins" },
+          { "id": "edge-length-limits", "title": "Edge case: length and value limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "running-balance", "title": "Track a running balance" },
+          { "id": "first-boundary", "title": "Keep the first boundary" },
+          { "id": "repeat-means-match", "title": "A repeat means a match" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise", "title": "Check every interval" },
+          { "id": "sliding-window", "title": "Try a sliding window" },
+          { "id": "all-boundaries", "title": "Store every boundary" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Record the empty prefix" },
+          { "id": "extend", "title": "Extend the running balance" },
+          { "id": "match", "title": "Measure a repeated balance" },
+          { "id": "done", "title": "Return the widest width" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

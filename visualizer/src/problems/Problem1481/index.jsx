@@ -1,22 +1,32 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
-import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
+import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   question: "Remove k items so that the number of distinct values left is as small as possible.",
   approaches: [
     { name: "Remove rarest values first", intuition: "Count each value, sort the counts, and delete whole groups from the smallest count up.", time: "O(n log n)", space: "O(n)" },
   ],
-  number: '1481', phases, parse: parseInput, build: buildTrace, code, python, examples,
+  number: '1481', phases, parse: parseInput, build: buildTrace, code, python,
+  examples: [
+    { label: 'Rare values go first', input: '{"arr":[5,5,5,9,9,4],"k":2}' },
+    { label: 'Ties among counts', input: '{"arr":[3,3,6,6,6,8,8],"k":3}' },
+    { label: 'Whole groups removed', input: '{"arr":[7,7,8,9,9,9],"k":3}' },
+    { label: 'Nothing removed', input: '{"arr":[1,2,3,3],"k":0}' },
+    { label: 'Single element', input: '{"arr":[-4],"k":1}' },
+    { label: 'Long run: 30 values', input: '{"arr":[2,9,4,4,7,2,9,1,6,4,2,8,1,7,9,4,6,3,2,5,8,1,4,9,6,2,7,3,4,8],"k":12}' },
+  ],
   inputLabel: 'Object with arr and k (JSON)',
   url: 'https://leetcode.com/problems/least-number-of-unique-integers-after-k-removals/',
   complexity: 'O(n log n) time for the sort of the distinct counts, and O(n) extra space.',
 }
 
 export default function LeastUniqueVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const arr = run.input.arr
     const rows = s.counts.map(r => ({ ...r, cheapest: s.sorted ? (s.sorted[0] === r.count ? 'next' : '') : '' }))

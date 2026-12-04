@@ -1,31 +1,115 @@
 {
   "number": "1990",
   "title": "Count the Number of Experiments",
-  "goal": "Count experiments for every platform and experiment-name combination.",
-  "strategy": "Initialize the full three-by-three category grid with zeros, then increment the observed category pair for each record. Empty categories remain visible in the output.",
+  "goal": "Count experiments for every platform and experiment-name combination, including combinations with no experiments.",
+  "strategy": "Build all nine platform and name combinations first, attach matching experiments with a left join, then count the matched ids in each combination. Empty combinations keep a count of 0.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "join",
+    "group",
     "done"
   ],
   "phasePurposes": {
-    "start": "Count experiments for every platform and experiment-name combination.",
-    "inspect": "Initialize the full three-by-three category grid with zeros, then increment the observed category pair for each record. Empty categories remain visible in the output.",
-    "update": "Initialize the full three-by-three category grid with zeros, then increment the observed category pair for each record. Empty categories remain visible in the output.",
-    "done": "Count experiments for every platform and experiment-name combination."
+    "start": "Build every platform and experiment-name combination, even those with no experiments.",
+    "join": "Attach the experiments that match each combination; unmatched combinations stay empty.",
+    "group": "Count the matched experiment ids per combination; empty groups count 0.",
+    "done": "Return all nine combinations with their counts."
   },
   "edgeCases": [
-    "Empty input still returns nine zero counts",
-    "All experiments belong to one category",
-    "Every category occurs exactly once"
+    "Empty table still returns nine zero counts",
+    "One experiment fills one cell and leaves eight zeros",
+    "Many experiments in one combination",
+    "Every combination occurs exactly once",
+    "Only one platform is used",
+    "The same name on two platforms counts separately",
+    "A category outside the listed values is rejected",
+    "A duplicate experiment id is rejected"
   ],
   "checks": [],
   "inputRules": [
+    "Rows are [experiment_id, platform, experiment_name]. Platform must be Android, IOS or Web; name must be Reading, Sports or Programming.",
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
   ],
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-empty", "title": "Edge case: empty table" },
+          { "id": "edge-single-row", "title": "Edge case: one experiment" },
+          { "id": "edge-same-cell", "title": "Edge case: many in one combination" },
+          { "id": "edge-every-combination", "title": "Edge case: every combination once" },
+          { "id": "edge-one-platform", "title": "Edge case: one platform only" },
+          { "id": "edge-same-name-two-platforms", "title": "Edge case: same name, two platforms" },
+          { "id": "edge-unknown-category", "title": "Edge case: unknown category" },
+          { "id": "edge-duplicate-id", "title": "Edge case: duplicate id" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "cross-first", "title": "Build every combination first" },
+          { "id": "left-join-keeps-empty", "title": "Empty combinations survive the join" },
+          { "id": "count-matched", "title": "Count the matched ids" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "filter-per-cell", "title": "Filter the rows for each cell" },
+          { "id": "conditional-sums", "title": "Conditional sums in one pass" },
+          { "id": "group-then-fill", "title": "Group first, then fill the gaps" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Build the nine combinations" },
+          { "id": "join", "title": "Attach the matching experiments" },
+          { "id": "group", "title": "Count each combination" },
+          { "id": "done", "title": "Return the nine rows" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "What true and false mean" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "one-bit-string", "title": "One character, one bit" },
+          { "id": "too-few-windows", "title": "Too few windows" },
+          { "id": "exact-window-count", "title": "Exactly enough windows" },
+          { "id": "single-bit-codes", "title": "Both single-bit codes" },
+          { "id": "early-exit", "title": "Stopping early" },
+          { "id": "repeated-windows", "title": "Repeated windows" },
+          { "id": "one-code-missing", "title": "One code missing" },
+          { "id": "maximum-k", "title": "Largest k" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "count-codes", "title": "Count the target" },
+          { "id": "sliding-windows", "title": "Visit every window" },
+          { "id": "distinct-set", "title": "Keep distinct codes" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-codes", "title": "Brute force over codes" },
+          { "id": "sliding-window-set", "title": "Sliding window set" },
+          { "id": "bit-table", "title": "Bit table" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "The choice" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Set the target" },
+          { "id": "impl-inspect", "title": "Read each window" },
+          { "id": "impl-update", "title": "Record each code" },
+          { "id": "impl-done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

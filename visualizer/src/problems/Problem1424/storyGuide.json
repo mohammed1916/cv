@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-order", "title": "Expected order" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "single-value", "title": "A single value" },
+          { "id": "single-row", "title": "A single row" },
+          { "id": "single-column", "title": "A single column" },
+          { "id": "bottom-first-in-diagonal", "title": "Bottom cell first" },
+          { "id": "short-row-above", "title": "Short row above a longer one" },
+          { "id": "long-late-row", "title": "A late long row" },
+          { "id": "repeated-values", "title": "Repeated values" },
+          { "id": "negative-values", "title": "Negative values" },
+          { "id": "fifty-rows", "title": "Fifty rows" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "diagonal-key", "title": "Row plus column names the diagonal" },
+          { "id": "bucket-then-read", "title": "Collect, then read" },
+          { "id": "bottom-first", "title": "Reverse each bucket" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-sort", "title": "Brute force: sort every cell" },
+          { "id": "diagonal-scan", "title": "Scan the bounding box" },
+          { "id": "bucket-by-diagonal", "title": "Buckets by diagonal" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "place-values", "title": "Place values in buckets" },
+          { "id": "next-diagonal", "title": "Visit the next diagonal" },
+          { "id": "read-diagonal", "title": "Read a diagonal upward" },
+          { "id": "finish", "title": "Return the output" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

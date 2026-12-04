@@ -18,7 +18,10 @@
   "edgeCases": [
     "Strictly increasing queue",
     "Strictly decreasing queue",
-    "No person to the right"
+    "No person to the right",
+    "Single person",
+    "Two people",
+    "Distinct heights"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +30,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "visibility-rule", "title": "Who a person can see" },
+          { "id": "blocking-rule", "title": "A taller person blocks the view" },
+          { "id": "edge-increasing", "title": "Edge case: strictly increasing queue" },
+          { "id": "edge-decreasing", "title": "Edge case: strictly decreasing queue" },
+          { "id": "edge-no-right", "title": "Edge case: no person to the right" },
+          { "id": "edge-single", "title": "Edge case: single person" },
+          { "id": "edge-two-people", "title": "Edge case: two people" },
+          { "id": "edge-distinct", "title": "Edge case: distinct heights" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "idea-scan-right", "title": "Scan from the right" },
+          { "id": "idea-stack", "title": "Keep the people who can still be seen" },
+          { "id": "idea-pop-count", "title": "Each popped person is counted once" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-pairwise", "title": "Check every pair" },
+          { "id": "alt-running-max", "title": "Walk right with a running maximum" },
+          { "id": "alt-next-taller", "title": "Jump to the next taller person" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "pop", "title": "Pop shorter people" },
+          { "id": "see", "title": "Count the nearest taller person" },
+          { "id": "done", "title": "Return the counts" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

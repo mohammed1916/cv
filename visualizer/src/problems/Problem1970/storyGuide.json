@@ -17,8 +17,13 @@
   },
   "edgeCases": [
     "An entire top row floods first",
+    "An entire bottom row floods",
     "A single column stays open late",
-    "Smallest two-by-two board"
+    "Smallest two-by-two board",
+    "A middle row floods",
+    "A wall splits the board",
+    "The answer equals the cell count",
+    "Duplicate cells are rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,138 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "edge-top-row",
+            "title": "Edge case: an entire top row floods"
+          },
+          {
+            "id": "edge-bottom-row",
+            "title": "Edge case: an entire bottom row floods"
+          },
+          {
+            "id": "edge-single-column",
+            "title": "Edge case: a single column stays open late"
+          },
+          {
+            "id": "edge-smallest",
+            "title": "Edge case: smallest two-by-two board"
+          },
+          {
+            "id": "edge-middle-row",
+            "title": "Edge case: a middle row floods"
+          },
+          {
+            "id": "edge-wall",
+            "title": "Edge case: a wall splits the board"
+          },
+          {
+            "id": "edge-cell-count",
+            "title": "Edge case: the answer equals the cell count"
+          },
+          {
+            "id": "edge-duplicate",
+            "title": "Edge case: duplicate cells are rejected"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "monotone",
+            "title": "Flooding only removes land"
+          },
+          {
+            "id": "probe-middle",
+            "title": "Probe the middle day"
+          },
+          {
+            "id": "bfs-check",
+            "title": "Check one day with a search"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "linear-scan",
+            "title": "Scan days from the end"
+          },
+          {
+            "id": "reverse-union-find",
+            "title": "Reopen cells with union-find"
+          },
+          {
+            "id": "gallop-search",
+            "title": "Gallop, then binary search"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "probe",
+            "title": "Probe a day"
+          },
+          {
+            "id": "done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

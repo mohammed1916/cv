@@ -27,5 +27,154 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-result",
+            "title": "Expected result"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "length-rule",
+            "title": "Length is 20 or 40"
+          },
+          {
+            "id": "value-rule",
+            "title": "Values are 0 to 1000"
+          },
+          {
+            "id": "five-percent-rule",
+            "title": "Five percent from each end"
+          },
+          {
+            "id": "positional-trim-rule",
+            "title": "Trim by position"
+          },
+          {
+            "id": "denominator-rule",
+            "title": "Divide by the kept count"
+          },
+          {
+            "id": "edge-equal-values",
+            "title": "Equal values"
+          },
+          {
+            "id": "edge-two-outliers",
+            "title": "Two outliers"
+          },
+          {
+            "id": "edge-ordered-twenty",
+            "title": "Descending twenty values"
+          },
+          {
+            "id": "edge-forty-values",
+            "title": "Forty values"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-tails",
+            "title": "Sorting exposes the tails"
+          },
+          {
+            "id": "intuition-positions",
+            "title": "Positions, not values"
+          },
+          {
+            "id": "intuition-mean-of-middle",
+            "title": "Mean of the middle"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-repeated-scan",
+            "title": "Repeated min and max scans"
+          },
+          {
+            "id": "alt-counting",
+            "title": "Counting by value"
+          },
+          {
+            "id": "alt-select",
+            "title": "Selection by rank"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Sort and slice"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Compute k"
+          },
+          {
+            "id": "impl-sort",
+            "title": "Sort"
+          },
+          {
+            "id": "impl-trim",
+            "title": "Trim both ends"
+          },
+          {
+            "id": "impl-sum",
+            "title": "Add the kept values"
+          },
+          {
+            "id": "impl-done",
+            "title": "Divide"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

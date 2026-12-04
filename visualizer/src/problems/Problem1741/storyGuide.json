@@ -1,31 +1,113 @@
 {
-  "number": "1741",
   "title": "Find Total Time Spent by Each Employee",
   "goal": "Sum employee visit durations separately for each day.",
   "strategy": "Each interval contributes out_time minus in_time. Grouping by both employee and day prevents unrelated visits from merging.",
   "phases": [
-    "start",
-    "inspect",
-    "update",
+    "from",
+    "group",
+    "sum",
     "done"
   ],
   "phasePurposes": {
-    "start": "Sum employee visit durations separately for each day.",
-    "inspect": "Each interval contributes out_time minus in_time. Grouping by both employee and day prevents unrelated visits from merging.",
-    "update": "Each interval contributes out_time minus in_time. Grouping by both employee and day prevents unrelated visits from merging.",
-    "done": "Sum employee visit durations separately for each day."
+    "from": "Read each entry and exit pair.",
+    "group": "Entries of one employee on one day share a group.",
+    "sum": "Each interval contributes out_time minus in_time. Grouping by both employee and day prevents unrelated visits from merging.",
+    "done": "One row per employee and day."
   },
   "edgeCases": [
     "Adjacent visits share a boundary without overlap",
     "One-minute visit",
+    "Same employee on two days",
+    "Two employees on the same day",
+    "Rows given out of time order",
+    "Gaps between visits are not counted",
+    "Full-day span",
     "No visit records"
   ],
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
   ],
+  "number": "1741",
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-adjacent-boundary", "title": "Edge case: adjacent visits" },
+          { "id": "edge-one-minute", "title": "Edge case: one-minute visit" },
+          { "id": "edge-same-employee-two-days", "title": "Edge case: same employee, two days" },
+          { "id": "edge-two-employees-one-day", "title": "Edge case: two employees, one day" },
+          { "id": "edge-unordered-rows", "title": "Edge case: rows out of order" },
+          { "id": "edge-gap-between-visits", "title": "Edge case: gaps between visits" },
+          { "id": "edge-full-day", "title": "Edge case: full-day span" },
+          { "id": "edge-no-records", "title": "Edge case: no visit records" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "group-key", "title": "A group is one employee on one day" },
+          { "id": "running-total", "title": "Add each stay to its group" },
+          { "id": "stays-add", "title": "Stays add up in any order" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "nested-scan", "title": "Scan all rows for each group" },
+          { "id": "sort-then-runs", "title": "Sort, then add each run" },
+          { "id": "one-pass-map", "title": "One pass with a map of totals" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "from", "title": "Read each entry" },
+          { "id": "sum", "title": "Add the stay to its group" },
+          { "id": "done", "title": "Return one row per group" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

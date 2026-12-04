@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1963',
@@ -16,17 +18,20 @@ const definition = {
     { name: "Count unmatched closers", intuition: "Scan with a count of open brackets; every unmatched closer needs one swap, and each swap fixes two.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'One swap', input: '][][' },
-    { label: 'Two swaps', input: ']]][[[' },
-    { label: 'Already balanced', input: '[]' },
-    { label: 'Smallest swap', input: '][' },
-    { label: 'Long run: 30 characters', input: '[[[[]]]][][][[[]]][]][[[]]]][[' },
+    { label: 'One swap', input: ']][[' },
+    { label: 'Three swaps', input: ']]]]][[[[[' },
+    { label: 'Already balanced', input: '[[]]' },
+    { label: 'One reversed pair', input: '[]][' },
+    { label: 'Long run: 22 characters', input: '[][[]]][[][]][][[[[]]]' },
   ],
 }
 
 export default function Problem1963Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <>
       <div aria-label="Brackets" style={{ display: 'flex', gap: 4 }}>
         {[...run.input.s].map((ch, i) => {

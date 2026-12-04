@@ -27,5 +27,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-count", "title": "What is counted" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "distinct-values", "title": "Four distinct values" },
+          { "id": "equal-products", "title": "Two equal products" },
+          { "id": "eight-orders", "title": "Eight orders per match" },
+          { "id": "unordered-pairs", "title": "Count each pair once" },
+          { "id": "edge-single-value", "title": "Edge: single value" },
+          { "id": "edge-no-match", "title": "Edge: no equal products" },
+          { "id": "edge-one-collision", "title": "Edge: one product collision" },
+          { "id": "edge-powers-of-two", "title": "Edge: several powers of two" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "product-buckets", "title": "Bucket pairs by product" },
+          { "id": "choose-two", "title": "Choose two pairs per bucket" },
+          { "id": "why-eight", "title": "Why the factor is eight" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "four-loops", "title": "Four nested loops" },
+          { "id": "pair-map", "title": "Pair map" },
+          { "id": "sorted-products", "title": "Sorted products" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-pair-map", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "pair", "title": "Pair products" },
+          { "id": "group", "title": "Count matching pairs" },
+          { "id": "done", "title": "Total the tuples" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

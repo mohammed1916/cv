@@ -26,7 +26,16 @@ function oracle(ops) {
 }
 
 test('examples', () => {
-  assert.deepEqual(solve('[["add",[3,10]],["add",[11,2]],["add",[3,2]],["count",[11,10]],["count",[14,8]],["add",[11,2]],["count",[11,10]]]'), [1, 0, 2])
+  assert.deepEqual(solve('[["add",[2,2]],["add",[2,2]],["add",[5,2]],["add",[5,5]],["count",[2,5]]]'), [2])
+  assert.deepEqual(solve('[["add",[1,1]],["add",[4,1]],["add",[1,4]],["count",[4,4]]]'), [1])
+})
+
+test('oracle agrees with the solver on authored inputs', () => {
+  const inputs = [
+    [['add', [2, 2]], ['add', [2, 2]], ['add', [5, 2]], ['add', [5, 5]], ['count', [2, 5]]],
+    [['add', [1, 1]], ['add', [4, 1]], ['add', [1, 4]], ['count', [4, 4]]],
+  ]
+  for (const ops of inputs) assert.deepEqual(buildTrace(ops).result, oracle(ops))
 })
 
 test('every frame maps to code and python', () => {

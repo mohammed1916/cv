@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "answer-meaning", "title": "What the total counts" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "no-exchange-possible", "title": "Too few bottles to trade" },
+          { "id": "minimal-input", "title": "Smallest possible input" },
+          { "id": "exact-first-exchange", "title": "Exactly one exchange" },
+          { "id": "exact-multiple", "title": "No leftover empties" },
+          { "id": "smallest-exchange-rate", "title": "Rate of two" },
+          { "id": "remainder-carried", "title": "Leftover empties carry over" },
+          { "id": "long-chain", "title": "Many rounds in a row" },
+          { "id": "maximum-exchange-rate", "title": "Largest exchange rate" },
+          { "id": "maximum-bottles", "title": "Largest bottle count" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "recycle-empties", "title": "Drunk bottles become empties" },
+          { "id": "group-trades", "title": "Trade in full groups" },
+          { "id": "keep-remainder", "title": "Keep the remainder" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-queue", "title": "Queue every empty" },
+          { "id": "recursive-rounds", "title": "Recurse on the empties" },
+          { "id": "closed-form", "title": "Closed-form formula" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-simulation", "title": "Chosen simulation" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Drink the full bottles" },
+          { "id": "impl-exchange", "title": "Exchange empties" },
+          { "id": "impl-drink", "title": "Drink new bottles" },
+          { "id": "impl-stop", "title": "Stop with too few empties" },
+          { "id": "impl-done", "title": "Report the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

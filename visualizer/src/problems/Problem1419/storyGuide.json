@@ -16,9 +16,13 @@
     "done": "Find the minimum simultaneous frogs explaining the sound sequence."
   },
   "edgeCases": [
-    "One frog can repeat sequentially",
-    "A sound arrives before its predecessor",
-    "An unfinished frog remains"
+    "A complete croak is a single frog",
+    "A single c or stray k is invalid",
+    "Repeated letters need one frog per stage",
+    "A frog is reused after it finishes",
+    "An out-of-order letter is invalid",
+    "An unfinished croak is invalid",
+    "The 500-letter limit"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +31,166 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "letter-order-rule",
+            "title": "Each croak has a fixed order"
+          },
+          {
+            "id": "frog-overlap-rule",
+            "title": "Overlapping croaks need more frogs"
+          },
+          {
+            "id": "edge-minimal-croak",
+            "title": "Edge case: one complete croak"
+          },
+          {
+            "id": "edge-single-letter",
+            "title": "Edge case: a single letter"
+          },
+          {
+            "id": "edge-stray-k",
+            "title": "Edge case: a k with no frog"
+          },
+          {
+            "id": "edge-reuse",
+            "title": "Edge case: one frog reused"
+          },
+          {
+            "id": "edge-out-of-order",
+            "title": "Edge case: a letter before its predecessor"
+          },
+          {
+            "id": "edge-unfinished",
+            "title": "Edge case: an unfinished croak"
+          },
+          {
+            "id": "edge-repeated-letters",
+            "title": "Edge case: repeated letters in lockstep"
+          },
+          {
+            "id": "edge-length-limit",
+            "title": "Edge case: the 500-letter limit"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "waiting-counters",
+            "title": "Count frogs by the stage they await"
+          },
+          {
+            "id": "peak-count",
+            "title": "The answer is the peak"
+          },
+          {
+            "id": "closing-check",
+            "title": "Every counter ends at zero"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute-force",
+            "title": "Brute force over splits"
+          },
+          {
+            "id": "alt-frog-pool",
+            "title": "Simulate a pool of frogs"
+          },
+          {
+            "id": "alt-stage-counters",
+            "title": "Four stage counters"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "read-letter",
+            "title": "Read each letter"
+          },
+          {
+            "id": "start-croak",
+            "title": "A c starts a croak"
+          },
+          {
+            "id": "advance-croak",
+            "title": "Advance a croak"
+          },
+          {
+            "id": "finish-croak",
+            "title": "A k finishes a croak"
+          },
+          {
+            "id": "count-frogs",
+            "title": "Count frogs mid-croak"
+          },
+          {
+            "id": "reject-invalid",
+            "title": "Reject an invalid letter"
+          },
+          {
+            "id": "return-result",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

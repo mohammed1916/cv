@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-result", "title": "Expected result" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-letters-only", "title": "Only letters take part" },
+          { "id": "req-opposite-case", "title": "Only opposite-case copies cancel" },
+          { "id": "req-adjacent-only", "title": "Only neighbours cancel" },
+          { "id": "req-cascade", "title": "Removals can cascade" },
+          { "id": "edge-entire-cancel", "title": "Edge: entire string cancels" },
+          { "id": "edge-same-case-survives", "title": "Edge: same case survives" },
+          { "id": "edge-single-character", "title": "Edge: single character" },
+          { "id": "edge-no-cancel", "title": "Edge: nothing cancels" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "stack-prefix", "title": "The stack holds the reduced prefix" },
+          { "id": "top-only", "title": "Only the top can cancel" },
+          { "id": "cascade-after-pop", "title": "A pop exposes the next letter" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-rescan", "title": "Rescan after each removal" },
+          { "id": "alt-pattern-rewrite", "title": "Rewrite until stable" },
+          { "id": "alt-single-stack", "title": "One pass with a stack" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-stack-scan", "title": "Chosen approach: one pass" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with an empty stack" },
+          { "id": "inspect", "title": "Compare with the top" },
+          { "id": "cancel", "title": "Cancel the pair" },
+          { "id": "push", "title": "Keep the letter" },
+          { "id": "done", "title": "Return the stack" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

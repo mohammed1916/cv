@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1616',
@@ -7,6 +9,7 @@ const definition = {
   inputLabel: 'Object with a and b, two equal-length lowercase strings (JSON)',
   url: 'https://leetcode.com/problems/split-two-strings-to-make-palindrome/',
   complexity: 'O(n) time and O(1) extra space per direction: two pointers move inward once, and the middle check scans at most n characters.',
+  intuition: 'Match mirrored characters from the outside inward. Once they disagree, the untouched middle must be a palindrome inside one of the original strings.',
   question: "Given two equal-length strings, decide whether cutting each one at a point and swapping the pieces can produce a palindrome.",
   approaches: [
     { name: "Match from both ends", intuition: "Compare mirrored characters inward; the leftover middle must already be a palindrome.", time: "O(n)", space: "O(1)" },
@@ -39,7 +42,7 @@ function Row({ name, text, i, j, segment }) {
 }
 
 export default function SplitPalindromeVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { x, y, i, j, segment, pass } = step.snapshot
     const a = run.input.a, b = run.input.b
     const xName = x === a ? 'a' : 'b'

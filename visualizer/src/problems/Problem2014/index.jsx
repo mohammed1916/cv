@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2014',
@@ -19,18 +21,21 @@ const definition = {
 }
 
 export default function LongestSubsequenceRepeatedKTimes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
-    const { s, k, letters, level, best } = step.snapshot
-    return <>
-      <p>Usable letters (appear at least {k} times in s): <strong>{letters.length ? letters.join(' ') : 'none'}</strong></p>
-      <div aria-label="Candidates at this level" style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-        {level.slice(0, 40).map((seq, i) => <span key={i} style={{
-          border: '1px solid var(--border)', borderRadius: 4, padding: '1px 6px', fontFamily: 'monospace', color: 'var(--text)',
-          background: seq === best ? 'var(--primary-glow)' : 'transparent',
-        }}>{seq || '(empty)'}</span>)}
-      </div>
-      {level.length > 40 && <p>{level.length - 40} more candidates are not drawn.</p>}
-      <p>Best so far: <strong>{best || '(none)'}</strong>. The source is {s.length} letters long.</p>
-    </>
-  }} renderReasoning={() => <p>If a sequence is repeated k times in s, so is every prefix of it. The search therefore grows valid sequences one letter at a time and keeps the last valid level.</p>} />
+  return <StepModeWorkspace definition={definition}
+    storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
+      const { s, k, letters, level, best } = step.snapshot
+      return <>
+        <p>Usable letters (appear at least {k} times in s): <strong>{letters.length ? letters.join(' ') : 'none'}</strong></p>
+        <div aria-label="Candidates at this level" style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+          {level.slice(0, 40).map((seq, i) => <span key={i} style={{
+            border: '1px solid var(--border)', borderRadius: 4, padding: '1px 6px', fontFamily: 'monospace', color: 'var(--text)',
+            background: seq === best ? 'var(--primary-glow)' : 'transparent',
+          }}>{seq || '(empty)'}</span>)}
+        </div>
+        {level.length > 40 && <p>{level.length - 40} more candidates are not drawn.</p>}
+        <p>Best so far: <strong>{best || '(none)'}</strong>. The source is {s.length} letters long.</p>
+      </>
+    }}
+    renderReasoning={() => <p>If a sequence is repeated k times in s, so is every prefix of it. The search therefore grows valid sequences one letter at a time and keeps the last valid level.</p>} />
 }

@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1990',
@@ -12,8 +14,8 @@ const definition = {
     { name: "Group and pivot", intuition: "Group experiments by platform and type, counting each combination.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Two platforms used', input: '[[4,"IOS","Programming"],[7,"Web","Reading"],[9,"IOS","Programming"]]' },
-    { label: 'One experiment', input: '[[1,"Android","Sports"]]' },
+    { label: 'Repeated cell', input: '[[11,"IOS","Reading"],[12,"IOS","Reading"],[13,"IOS","Reading"]]' },
+    { label: 'One experiment', input: '[[1,"Web","Sports"]]' },
     { label: 'Empty table', input: '[]' },
   ],
 }
@@ -22,7 +24,8 @@ const PLATFORMS = ['Android', 'IOS', 'Web']
 const NAMES = ['Reading', 'Sports', 'Programming']
 
 export default function CountTheNumberOfExperiments() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { rows, matched, counts } = step.snapshot
     const countAt = (p, n) => {
       const row = counts.find(([cp, cn]) => cp === p && cn === n)

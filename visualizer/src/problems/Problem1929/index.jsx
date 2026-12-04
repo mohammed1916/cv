@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1929',
@@ -13,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/concatenation-of-array/',
   complexity: 'O(n) time and O(n) space for the 2n output values.',
   question: "Build an array that is the given array followed by a second copy of itself.",
+  intuition: "Every position i has a twin at i + n. Filling both slots in one pass builds both halves with no overwrites.",
   approaches: [
     { name: "Concatenate", intuition: "Append the array to itself.", time: "O(n)", space: "O(n)" },
   ],
@@ -26,8 +29,11 @@ const definition = {
 }
 
 export default function Problem1929Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="Input nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
         active={step.i} roleAt={i => (i === step.i ? 'l' : '')} />

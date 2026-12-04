@@ -16,9 +16,15 @@
     "done": "Decide whether rearranging values can form an arithmetic progression."
   },
   "edgeCases": [
-    "Repeated constant progression",
-    "One inconsistent gap",
-    "Two values always work"
+    "Two values",
+    "Constant run",
+    "Repeated values that are not constant",
+    "Negative values",
+    "Value extremes",
+    "Mismatch at the first comparison",
+    "Mismatch at the last comparison",
+    "Maximum length",
+    "Shuffled input"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +33,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "The yes or no answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "two-values", "title": "Two values" },
+          { "id": "constant-run", "title": "All values equal" },
+          { "id": "repeats-break-progression", "title": "Repeats that are not constant" },
+          { "id": "negative-values", "title": "Negative values" },
+          { "id": "value-extremes", "title": "Value extremes" },
+          { "id": "early-mismatch", "title": "Mismatch at the first comparison" },
+          { "id": "late-mismatch", "title": "Mismatch at the last comparison" },
+          { "id": "maximum-length", "title": "Maximum length" },
+          { "id": "shuffled-input", "title": "Shuffled input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "sorted-order-is-forced", "title": "Sorting keeps the only useful order" },
+          { "id": "first-gap-sets-target", "title": "The first gap sets the target" },
+          { "id": "one-mismatch-decides", "title": "One mismatch decides" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-orders", "title": "Try every order" },
+          { "id": "min-max-set", "title": "Min, max and a set" },
+          { "id": "sort-then-gaps", "title": "Sort, then compare gaps" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "set-up", "title": "Start with the values" },
+          { "id": "sort-values", "title": "Sort the values" },
+          { "id": "compare-gaps", "title": "Compare the gaps" },
+          { "id": "report-answer", "title": "Report the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

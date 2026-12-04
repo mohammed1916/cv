@@ -23,7 +23,7 @@ function kruskal(points) {
 }
 
 test('own samples give hand-checked tree weights', () => {
-  assert.equal(solve([[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]), 20)
+  assert.equal(solve([[0, 0], [4, 1], [9, 0]]), 11)
   assert.equal(solve([[1, 1], [4, 1], [7, 1]]), 6)
   assert.equal(solve([[3, -2]]), 0)
 })

@@ -1,31 +1,119 @@
 {
   "number": "1487",
   "title": "Making File Names Unique",
-  "goal": "Assign distinct names using the smallest available numeric suffix when needed.",
-  "strategy": "Track all assigned names and the next suffix to try for each base. Existing names containing parentheses can occupy candidates too, so check full-name availability.",
+  "goal": "Give every requested file name a distinct final name, keeping the request order.",
+  "strategy": "Reserve each name as its request arrives. A repeated base name takes the smallest numbered suffix that is still free, and a counter per base name remembers where that search resumes.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "check",
+    "probe",
+    "assign",
     "done"
   ],
   "phasePurposes": {
-    "start": "Assign distinct names using the smallest available numeric suffix when needed.",
-    "inspect": "Track all assigned names and the next suffix to try for each base. Existing names containing parentheses can occupy candidates too, so check full-name availability.",
-    "update": "Track all assigned names and the next suffix to try for each base. Existing names containing parentheses can occupy candidates too, so check full-name availability.",
-    "done": "Assign distinct names using the smallest available numeric suffix when needed."
+    "start": "Nothing is reserved yet, and no suffix counters exist.",
+    "check": "Ask whether the requested name is already reserved.",
+    "probe": "Try the next numeric suffix while the candidate is taken.",
+    "assign": "Reserve the final name and remember where its suffix search resumes.",
+    "done": "Return one final name for every request, in order."
   },
   "edgeCases": [
-    "All distinct",
-    "Repeated suffixed base",
-    "One name"
+    "One name",
+    "Every name is new",
+    "First repeat",
+    "Repeats in a run",
+    "Bases count separately",
+    "One-letter names",
+    "Longest names",
+    "No clashes with suffixes",
+    "Twenty requests"
   ],
   "checks": [],
   "inputRules": [
-    "The input parser enforces the problem domain and explicit limits for an inspectable trace."
+    "The input is an object with a names list of 1 to 20 lowercase words, each 1 to 6 letters long."
   ],
   "verification": {
-    "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+    "status": "node-test",
+    "reason": "Checked with node --test on the learning-scene and solver test files only."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-io", "title": "Input and output" },
+          { "id": "problem-goal", "title": "What must hold" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-one-name", "title": "One name" },
+          { "id": "req-all-distinct", "title": "Every name is new" },
+          { "id": "req-first-repeat", "title": "First repeat" },
+          { "id": "req-repeat-run", "title": "Repeats in a run" },
+          { "id": "req-independent-bases", "title": "Bases count separately" },
+          { "id": "req-one-letter", "title": "One-letter names" },
+          { "id": "req-six-letters", "title": "Longest names" },
+          { "id": "req-no-parentheses", "title": "No clashes with suffixes" },
+          { "id": "req-twenty-requests", "title": "Twenty requests" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intu-in-order", "title": "Decide in request order" },
+          { "id": "intu-set-lookup", "title": "Check with a set" },
+          { "id": "intu-counter", "title": "Remember the next suffix" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute", "title": "Brute force over a list" },
+          { "id": "alt-restart", "title": "Set, restart each time" },
+          { "id": "alt-counter", "title": "Set with suffix counters" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "sel-choice", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start empty" },
+          { "id": "impl-check", "title": "Check a name" },
+          { "id": "impl-probe", "title": "Probe a suffix" },
+          { "id": "impl-assign", "title": "Reserve the answer" },
+          { "id": "impl-done", "title": "Return the list" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

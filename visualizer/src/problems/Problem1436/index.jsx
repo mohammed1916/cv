@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1436',
@@ -10,18 +12,18 @@ const definition = {
   code,
   python,
   pythonLineMap,
-  question: "Find the city that has no outgoing trip.",
+  question: 'Find the city that has no outgoing trip.',
+  intuition: 'A city that has a road leaving it cannot be the final stop. Mark every departure first, then the one arrival that was never marked is the answer.',
   approaches: [
-    { name: "Set difference", intuition: "Collect the departure cities and find the arrival city that is absent from that set.", time: "O(n)", space: "O(n)" },
+    { name: 'Set of departures', intuition: 'Collect the departure cities, then return the first arrival city missing from that set.', time: 'O(n)', space: 'O(n)' },
+    { name: 'Brute force scan', intuition: 'For each arrival, scan all roads to see whether that city departs somewhere.', time: 'O(n²)', space: 'O(1)' },
   ],
   examples: [
-    { label: 'Chain', input: '[["Lima","Oslo"],["Oslo","Quito"],["Quito","Rome"]]' },
-    { label: 'Shuffled', input: '[["A","B"],["C","A"],["B","D"]]' },
-    { label: 'Single', input: '[["Tokyo","Kyiv"]]' },
-    { label: 'One road', input: '[["Lima","Oslo"]]' },
-    { label: 'Roads given out of order', input: '[["Oslo","Quito"],["Lima","Oslo"]]' },
-    { label: 'Longest chain: 20 roads', input: '[["Town0","Town1"],["Town1","Town2"],["Town2","Town3"],["Town3","Town4"],["Town4","Town5"],["Town5","Town6"],["Town6","Town7"],["Town7","Town8"],["Town8","Town9"],["Town9","Town10"],["Town10","Town11"],["Town11","Town12"],["Town12","Town13"],["Town13","Town14"],["Town14","Town15"],["Town15","Town16"],["Town16","Town17"],["Town17","Town18"],["Town18","Town19"],["Town19","Town20"]]' },
-    { label: 'Long run: 20 roads, shuffled', input: '[["Town6","Town7"],["Town4","Town5"],["Town17","Town18"],["Town14","Town15"],["Town15","Town16"],["Town5","Town6"],["Town1","Town2"],["Town16","Town17"],["Town7","Town8"],["Town8","Town9"],["Town12","Town13"],["Town9","Town10"],["Town11","Town12"],["Town2","Town3"],["Town3","Town4"],["Town10","Town11"],["Town0","Town1"],["Town13","Town14"],["Town18","Town19"],["Town19","Town20"]]' },
+    { label: 'Shuffled chain', input: '[["Dakar","Lagos"],["Hanoi","Dakar"],["Lagos","Accra"]]' },
+    { label: 'Three-stop trip', input: '[["Hanoi","Kyoto"],["Kyoto","Porto"],["Porto","Quito"]]' },
+    { label: 'Single road', input: '[["Turin","Nairobi"]]' },
+    { label: 'Branching trips', input: '[["Turin","Osaka"],["Turin","Rimini"],["Osaka","Hilo"],["Rimini","Hilo"]]' },
+    { label: 'Twenty roads in a chain', input: '[["Stop0","Stop1"],["Stop1","Stop2"],["Stop2","Stop3"],["Stop3","Stop4"],["Stop4","Stop5"],["Stop5","Stop6"],["Stop6","Stop7"],["Stop7","Stop8"],["Stop8","Stop9"],["Stop9","Stop10"],["Stop10","Stop11"],["Stop11","Stop12"],["Stop12","Stop13"],["Stop13","Stop14"],["Stop14","Stop15"],["Stop15","Stop16"],["Stop16","Stop17"],["Stop17","Stop18"],["Stop18","Stop19"],["Stop19","Stop20"]]' },
   ],
   complexity: 'Time O(n) · Space O(n) for the set of departing cities.',
   url: 'https://leetcode.com/problems/destination-city/',
@@ -48,7 +50,9 @@ function DestinationVisual({ step }) {
 }
 
 export default function DestinationCity() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition} storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <DestinationVisual step={step} />}
     renderReasoning={({ step }) => <p>{step.snapshot.answer ? `Answer so far: ${step.snapshot.answer}.` : 'Each city that starts a road is marked; the first arrival city never marked is the answer.'}</p>} />
 }

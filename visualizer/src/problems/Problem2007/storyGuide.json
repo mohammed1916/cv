@@ -16,9 +16,12 @@
     "done": "Recover an array whose values and doubles form the supplied multiset."
   },
   "edgeCases": [
+    "Odd length cannot be a doubled array",
     "Zero must consume two separate occurrences",
     "A missing double invalidates the whole candidate",
-    "Odd length cannot be a doubled array"
+    "Duplicate values pair with duplicate doubles",
+    "Unsorted input is sorted before matching",
+    "The smallest unmatched value must be an original"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +30,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "pair-rule",
+            "title": "Each original needs its double"
+          },
+          {
+            "id": "smallest-rule",
+            "title": "The smallest value is an original"
+          },
+          {
+            "id": "edge-odd-length",
+            "title": "Edge case: odd length"
+          },
+          {
+            "id": "edge-zero-pair",
+            "title": "Edge case: zero needs two copies"
+          },
+          {
+            "id": "edge-missing-double",
+            "title": "Edge case: a missing double"
+          },
+          {
+            "id": "edge-duplicates",
+            "title": "Edge case: duplicate values"
+          },
+          {
+            "id": "edge-unsorted",
+            "title": "Edge case: unsorted input"
+          },
+          {
+            "id": "edge-smallest-first",
+            "title": "Edge case: chained doubles"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-count",
+            "title": "Count first"
+          },
+          {
+            "id": "intuition-smallest",
+            "title": "Work upward from the smallest"
+          },
+          {
+            "id": "intuition-pairing",
+            "title": "Each pair uses one value and its double"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-subsets",
+            "title": "Try every half as the originals"
+          },
+          {
+            "id": "alt-largest",
+            "title": "Start from the largest and halve"
+          },
+          {
+            "id": "alt-sorted",
+            "title": "Sort, then match from the smallest"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Parity check"
+          },
+          {
+            "id": "smallest",
+            "title": "Pick the smallest unmatched value"
+          },
+          {
+            "id": "match",
+            "title": "Match its double"
+          },
+          {
+            "id": "done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

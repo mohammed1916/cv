@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { EDGE_EXAMPLES, EDGE_LABELS } from './learningSteps.js'
 
 const definition = {
   number: '1550',
@@ -12,19 +15,11 @@ const definition = {
   approaches: [
     { name: "Scan run length", intuition: "Count consecutive odd values and stop at three.", time: "O(n)", space: "O(1)" },
   ],
-  examples: [
-    { label: 'Late run', input: '[2,6,4,1,3,5,7]' },
-    { label: 'Broken run', input: '[1,2,3,4,5]' },
-    { label: 'Negative odds', input: '[-3,-5,-7]' },
-    { label: 'Single value', input: '[5]' },
-    { label: 'Repeated values', input: '[3,3,3]' },
-    { label: 'Extremes: 20 items', input: '[20,-20,20,-20,20,-20,20,-20,20,-20,20,-20,20,-20,20,-20,20,-20,20,-20]' },
-    { label: 'Long run: 20 values', input: '[-9,11,-10,-7,2,13,16,16,-20,-17,-10,5,-11,9,0,-3,-8,-18,1,18]' },
-  ],
+  examples: Object.entries(EDGE_EXAMPLES).map(([key, values]) => ({ label: EDGE_LABELS[key], input: JSON.stringify(values) })),
 }
 
 export default function ThreeConsecutiveOdds() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const arr = run.input
     const { index, odd, run: length } = step.snapshot
     const l = length > 0 ? index - length + 1 : -1

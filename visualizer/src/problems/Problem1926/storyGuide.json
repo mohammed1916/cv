@@ -16,9 +16,14 @@
     "done": "Find the shortest path to an exit other than the entrance."
   },
   "edgeCases": [
-    "Boundary entrance does not count itself",
-    "No other open boundary cell",
-    "Only one open cell at the entrance"
+    "Entrance on the border is not an exit",
+    "Single open cell",
+    "Walled-in entrance",
+    "Several exits at the same distance",
+    "Wall detour",
+    "Dead-end branch",
+    "Diagonal cells are not neighbours",
+    "Walls on the border are not exits"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "exit-rule", "title": "What counts as an exit" },
+          { "id": "edge-entrance-border", "title": "Edge case: entrance on the border" },
+          { "id": "edge-single-cell", "title": "Edge case: single open cell" },
+          { "id": "edge-walled-in", "title": "Edge case: walled-in entrance" },
+          { "id": "edge-several-exits", "title": "Edge case: several exits at the same distance" },
+          { "id": "edge-wall-detour", "title": "Edge case: wall detour" },
+          { "id": "edge-dead-end", "title": "Edge case: dead-end branch" },
+          { "id": "edge-diagonal", "title": "Edge case: diagonal cells" },
+          { "id": "edge-border-walls", "title": "Edge case: walls on the border" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "wavefront", "title": "A wavefront of steps" },
+          { "id": "queue-order", "title": "Queue order keeps distances sorted" },
+          { "id": "border-check", "title": "Check exits when they are found" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "depth-first", "title": "Depth-first search" },
+          { "id": "relax-all", "title": "Repeat relaxation over all cells" },
+          { "id": "check-all-exits", "title": "Measure every cell, then take the minimum" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "expand", "title": "Expand the wavefront" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

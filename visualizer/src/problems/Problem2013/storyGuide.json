@@ -17,8 +17,13 @@
   },
   "edgeCases": [
     "A query corner need not be stored",
+    "Coordinates at the grid boundary (0 and 20) form squares like any others",
     "Three collinear points make no square",
-    "Counting an empty structure returns zero"
+    "Counting an empty structure returns zero",
+    "Duplicate points multiply the count",
+    "A diagonal partner whose other corner is missing gives zero",
+    "A query equal to a stored point still needs three other corners",
+    "A stored point in the query's row or column is not a diagonal partner"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-query-unstored", "title": "Edge case: query corner not stored" },
+          { "id": "edge-boundary", "title": "Edge case: grid boundary" },
+          { "id": "edge-collinear", "title": "Edge case: collinear points" },
+          { "id": "edge-empty", "title": "Edge case: empty structure" },
+          { "id": "edge-duplicates", "title": "Edge case: duplicate points" },
+          { "id": "edge-missing-corner", "title": "Edge case: missing corner" },
+          { "id": "edge-query-stored", "title": "Edge case: query on a stored point" },
+          { "id": "edge-same-line", "title": "Edge case: shared row or column" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "diagonal-partner", "title": "One diagonal partner fixes the square" },
+          { "id": "three-corners", "title": "Three stored corners" },
+          { "id": "multiply-counts", "title": "Multiply the counts" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "all-triples", "title": "Try every triple of points" },
+          { "id": "all-pairs", "title": "Try every pair with the query" },
+          { "id": "map-lookup", "title": "Look up the other corners in a map" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Empty store" },
+          { "id": "add", "title": "Add a point" },
+          { "id": "count", "title": "Count squares for a query" },
+          { "id": "done", "title": "Return the answers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

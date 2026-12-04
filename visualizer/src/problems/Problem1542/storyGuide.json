@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-task",
+            "title": "The task"
+          },
+          {
+            "id": "problem-answer",
+            "title": "The answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-digits-only",
+            "title": "Digits only, 1 to 40"
+          },
+          {
+            "id": "req-palindrome-rule",
+            "title": "One odd count allowed"
+          },
+          {
+            "id": "edge-single-digit",
+            "title": "Edge: one digit"
+          },
+          {
+            "id": "edge-repeated-digit",
+            "title": "Edge: repeated digit"
+          },
+          {
+            "id": "edge-all-distinct",
+            "title": "Edge: all distinct"
+          },
+          {
+            "id": "edge-leading-zero",
+            "title": "Edge: zeros and one odd"
+          },
+          {
+            "id": "edge-even-whole",
+            "title": "Edge: whole string, all even"
+          },
+          {
+            "id": "edge-one-odd-whole",
+            "title": "Edge: whole string, one odd"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-parity",
+            "title": "Parity mask"
+          },
+          {
+            "id": "intuition-difference",
+            "title": "Two prefixes give a piece"
+          },
+          {
+            "id": "intuition-earliest",
+            "title": "Keep the earliest index"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute-force",
+            "title": "Try every piece"
+          },
+          {
+            "id": "alt-sliding-window",
+            "title": "Sliding window"
+          },
+          {
+            "id": "alt-prefix-table",
+            "title": "Mask table lookups"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "select-prefix-table",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "phase-start",
+            "title": "Start"
+          },
+          {
+            "id": "phase-prefix",
+            "title": "Extend prefix"
+          },
+          {
+            "id": "phase-check",
+            "title": "Match masks"
+          },
+          {
+            "id": "phase-record",
+            "title": "Longer piece"
+          },
+          {
+            "id": "phase-done",
+            "title": "Complete"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

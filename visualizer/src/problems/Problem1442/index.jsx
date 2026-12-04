@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1442',
@@ -11,17 +13,19 @@ const definition = {
   python,
   pythonLineMap,
   question: "Count triples of indices where two arrays built from the XORs of ranges are equal.",
+  intuition: 'A split works when the XOR of the whole segment is zero, which means two prefix XOR values match. Every split between a matching pair counts.',
   approaches: [
-    { name: "Prefix XOR pairs", intuition: "Equal range XORs mean the prefix values match, which gives every valid triple.", time: "O(n^2)", space: "O(n)" },
+    { name: 'Brute force over triples', intuition: 'Try every triple and compare the two XOR parts directly.', time: 'O(n^3) with running XORs', space: 'O(1)' },
+    { name: 'Prefix XOR pairs', intuition: 'Equal prefix values mean the segment between them XORs to zero, which gives every valid triple.', time: 'O(n^2)', space: 'O(n)' },
+    { name: 'Grouped prefix values', intuition: 'Group prefix positions by value and sum their contributions in one pass.', time: 'O(n) with a hash map', space: 'O(n)' },
   ],
   examples: [
-    { label: 'Pairs', input: '[1,1]' },
-    { label: 'Mixed', input: '[2,3,3,2,1]' },
-    { label: 'Zeros', input: '[0,0,0,0]' },
-    { label: 'Single value', input: '[7]' },
-    { label: 'Equal values', input: '[4,4,4,4]' },
-    { label: 'Largest values allowed', input: '[255,0,255,255]' },
-    { label: 'Long run: 30 values', input: '[162,182,8,179,59,211,192,54,123,13,221,197,126,95,51,76,70,23,53,8,214,4,46,227,220,184,69,175,135,240]' },
+    { label: 'Mixed short', input: '[3,6,5,5,2]' },
+    { label: 'Repeated run', input: '[9,2,2,8,1,1]' },
+    { label: 'No match', input: '[12,7,12,9]' },
+    { label: 'Zero in the middle', input: '[5,0,5,6]' },
+    { label: 'Extremes', input: '[0,255,255,0,255]' },
+    { label: 'Paired runs', input: '[8,8,1,9,9,1,4]' },
   ],
   complexity: 'Time O(n²) with prefix XORs · Space O(n).',
   url: 'https://leetcode.com/problems/count-triplets-that-can-form-two-arrays-of-equal-xor/',
@@ -48,7 +52,10 @@ function XorVisual({ step }) {
 }
 
 export default function EqualXorTriplets() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <XorVisual step={step} />}
     renderReasoning={() => <p>A segment XORs to zero exactly when its two prefix XORs are equal. Every split point inside that segment gives a valid triple.</p>} />
 }

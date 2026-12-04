@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-count", "title": "Expected count" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "inclusive-ends", "title": "Both ends count" },
+          { "id": "single-odd", "title": "Single odd value" },
+          { "id": "single-even", "title": "Single even value" },
+          { "id": "even-low-odd-high", "title": "Even low, odd high" },
+          { "id": "odd-low-even-high", "title": "Odd low, even high" },
+          { "id": "starts-at-zero", "title": "Interval starts at zero" },
+          { "id": "count-not-list", "title": "Count, not a list" },
+          { "id": "huge-bounds", "title": "Huge bounds" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "prefix-count", "title": "Odds up to n" },
+          { "id": "subtract-prefix", "title": "Subtract the part before low" },
+          { "id": "parity-pattern", "title": "Parity alternates" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "scan-each-integer", "title": "Scan each integer" },
+          { "id": "first-last-odd", "title": "First and last odd" },
+          { "id": "prefix-difference", "title": "Prefix difference" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-prefix-difference", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Set the interval" },
+          { "id": "high", "title": "Count odds up to high" },
+          { "id": "low", "title": "Count odds below low" },
+          { "id": "difference", "title": "Subtract" },
+          { "id": "done", "title": "Report the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

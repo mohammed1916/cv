@@ -1,15 +1,18 @@
 import { useTutorialScene } from '../../components/shared/TutorialScene';
 import HeapView from '../../components/shared/HeapView';
 import TaskSchedulingView from '../../components/shared/TaskSchedulingView';
+import { serverQueueTutorial } from './tutorial';
 import './ServerQueueVisual.css';
 
 // Full mode keeps the complete scheduling view. Directed mode renders only the structures named by the current scene's focus.
-export default function ServerQueueVisual({ step }) {
+// The focus comes from the scene when one is supplied; step mode supplies a generic scene, so the focus rule is taken from the tutorial.
+export default function ServerQueueVisual({ run, step }) {
   const scene = useTutorialScene();
   const s = step.scheduling;
   const done = step.phase === 'done';
   if (!scene) return <TaskSchedulingView {...s} event={done ? 'All tasks assigned' : s.event} selected={done ? null : s.selected} />;
-  const focus = new Set(scene.focus || []);
+  const previousStep = run?.frames?.[run.frames.indexOf(step) - 1];
+  const focus = new Set(scene.focus || serverQueueTutorial({ step, previousStep }).focus);
   return <div className="sq-scene" aria-label="Focused server scheduling state">
     {focus.has('clock') && <ClockFocus s={s} />}
     {focus.has('idle') && <Pool s={s} which="idle" />}

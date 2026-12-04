@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1518',
@@ -12,13 +14,12 @@ const definition = {
     { name: "Exchange simulation", intuition: "Drink, count the empties and trade them in until fewer than the exchange rate remain.", time: "O(numBottles)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Sample A', input: '{"numBottles":9,"numExchange":3}' },
-    { label: 'Larger trade', input: '{"numBottles":15,"numExchange":4}' },
-    { label: 'Smallest trade', input: '{"numBottles":1,"numExchange":2}' },
-    { label: 'One bottle', input: '{"numBottles":1,"numExchange":5}' },
-    { label: 'Equal bottles and exchange', input: '{"numBottles":4,"numExchange":4}' },
-    { label: 'Maximum bottles', input: '{"numBottles":100,"numExchange":2}' },
-    { label: 'Long run: 97 bottles', input: '{"numBottles":97,"numExchange":7}' },
+    { label: 'Ten bottles, rate three', input: '{"numBottles":10,"numExchange":3}' },
+    { label: 'Seven bottles, rate two', input: '{"numBottles":7,"numExchange":2}' },
+    { label: 'One bottle, rate five', input: '{"numBottles":1,"numExchange":5}' },
+    { label: 'Equal bottles and rate', input: '{"numBottles":4,"numExchange":4}' },
+    { label: 'Sixteen bottles, rate four', input: '{"numBottles":16,"numExchange":4}' },
+    { label: 'Sixty bottles, rate five', input: '{"numBottles":60,"numExchange":5}' },
   ],
 }
 
@@ -30,18 +31,21 @@ function Tile({ label, value }) {
 }
 
 export default function WaterBottles() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
-    const { round, drunk, empty, fresh, numExchange } = step.snapshot
-    return <>
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        <Tile label="Round" value={round} />
-        <Tile label="Drunk so far" value={drunk} />
-        <Tile label="Empty bottles" value={empty} />
-        <Tile label={`Received (${numExchange} empties each)`} value={fresh} />
-      </div>
-    </>
-  }} renderReasoning={() => <>
-    <p><strong>Recycle the empties:</strong> every exchange returns one full bottle, and that bottle becomes one more empty after it is drunk.</p>
-    <p><strong>Keep the remainder:</strong> empties that cannot be traded stay in the count, so the next round starts from empty % numExchange plus the new bottles.</p>
-  </>} />
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
+      const { round, drunk, empty, fresh, numExchange } = step.snapshot
+      return <>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <Tile label="Round" value={round} />
+          <Tile label="Drunk so far" value={drunk} />
+          <Tile label="Empty bottles" value={empty} />
+          <Tile label={`Received (${numExchange} empties each)`} value={fresh} />
+        </div>
+      </>
+    }}
+    renderReasoning={() => <>
+      <p><strong>Recycle the empties:</strong> every exchange returns one full bottle, and that bottle becomes one more empty after it is drunk.</p>
+      <p><strong>Keep the remainder:</strong> empties that cannot be traded stay in the count, so the next round starts from empty % numExchange plus the new bottles.</p>
+    </>} />
 }

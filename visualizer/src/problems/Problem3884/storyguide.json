@@ -1,0 +1,113 @@
+{
+  "number": 3884,
+  "title": "First Matching Character From Both Ends",
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "mirror-view",
+            "title": "Mirror positions"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "first-match",
+            "title": "First match wins"
+          },
+          {
+            "id": "no-match",
+            "title": "No match gives -1"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "similar-problems",
+            "title": "Similar problems"
+          },
+          {
+            "id": "scan-from-left",
+            "title": "Scan from the left"
+          },
+          {
+            "id": "mirror-pairs",
+            "title": "Pair with the mirror"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "all-pairs",
+            "title": "Compare every pair"
+          },
+          {
+            "id": "mirror-scan",
+            "title": "One pass with mirrors"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "length-setup",
+            "title": "Measure the string"
+          },
+          {
+            "id": "scan-pairs",
+            "title": "Scan the pairs"
+          },
+          {
+            "id": "return-answer",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
+}

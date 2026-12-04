@@ -14,7 +14,7 @@ export function buildTrace({ s }) {
   for (let i = 0; i < n; i++) {
     const mirror = n - 1 - i
     const hit = s[i] === s[mirror]
-    frames.push({ pythonLine: hit ? 5 : 4, phase: hit ? 'found' : 'check', activeLine: L('if s[i] equals'), index: i, mirror, result: null,
+    frames.push({ pythonLine: hit ? 5 : 4, highlight: 's[n - 1 - i]', phase: hit ? 'found' : 'check', activeLine: L('if s[i] equals'), index: i, mirror, result: null,
       message: `Compare s[${i}] = ${s[i]} with s[${mirror}] = ${s[mirror]}${hit ? ', they match' : ', no match'}.` })
     if (hit) { result = i; break }
   }

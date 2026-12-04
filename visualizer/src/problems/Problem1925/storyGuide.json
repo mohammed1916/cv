@@ -1,8 +1,7 @@
 {
-  "number": "1925",
   "title": "Count Square Sum Triples",
-  "goal": "Count ordered positive integer triples satisfying a squared plus b squared equals c squared.",
-  "strategy": "Enumerate each unordered pair of distinct legs once. A perfect-square sum within the bound contributes both leg orders; equal positive legs cannot have an integer hypotenuse.",
+  "goal": "Count ordered pairs of positive integers up to n whose squares sum to a perfect square c squared with c at most n.",
+  "strategy": "Enumerate every pair of legs a and b within the bound. A pair counts when the sum of squares is a perfect square no larger than n squared.",
   "phases": [
     "start",
     "inspect",
@@ -10,15 +9,20 @@
     "done"
   ],
   "phasePurposes": {
-    "start": "Count ordered positive integer triples satisfying a squared plus b squared equals c squared.",
-    "inspect": "Enumerate each unordered pair of distinct legs once. A perfect-square sum within the bound contributes both leg orders; equal positive legs cannot have an integer hypotenuse.",
-    "update": "Enumerate each unordered pair of distinct legs once. A perfect-square sum within the bound contributes both leg orders; equal positive legs cannot have an integer hypotenuse.",
-    "done": "Count ordered positive integer triples satisfying a squared plus b squared equals c squared."
+    "start": "Count ordered pairs of positive integers up to n whose squares sum to a perfect square c squared with c at most n.",
+    "inspect": "Test every pair of legs a and b within the bound. A pair counts when the sum of squares is a perfect square no larger than n squared.",
+    "update": "Test every pair of legs a and b within the bound. A pair counts when the sum of squares is a perfect square no larger than n squared.",
+    "done": "Report the number of pairs that passed the test."
   },
   "edgeCases": [
-    "No positive triple fits",
-    "An exact hypotenuse reaches the boundary",
-    "Smallest allowed bound"
+    "Smallest bound gives no pair",
+    "Equal legs never form a triple",
+    "Hypotenuse just beyond the bound",
+    "Both orders of a pair are counted",
+    "Scaled triple beyond the bound",
+    "Scaled triple inside the bound",
+    "Input above the visualization cap",
+    "Input below the allowed range"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +31,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "number": "1925",
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "pair-rule", "title": "A pair must form a bounded square" },
+          { "id": "edge-smallest-bound", "title": "Edge case: smallest bound" },
+          { "id": "edge-equal-legs", "title": "Edge case: equal legs" },
+          { "id": "edge-hypotenuse-over-bound", "title": "Edge case: hypotenuse just beyond the bound" },
+          { "id": "edge-ordered-pairs", "title": "Edge case: both orders count" },
+          { "id": "edge-scaled-triple-out", "title": "Edge case: scaled triple beyond the bound" },
+          { "id": "edge-scaled-triple-in", "title": "Edge case: scaled triple inside the bound" },
+          { "id": "edge-input-above-cap", "title": "Edge case: input above the cap" },
+          { "id": "edge-input-below-range", "title": "Edge case: input below the range" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "square-idea", "title": "The sum must be a square" },
+          { "id": "bounded-search", "title": "A bound makes the search finite" },
+          { "id": "root-check", "title": "Check with an integer square root" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "triples-brute", "title": "Try every triple" },
+          { "id": "hypotenuse-first", "title": "Fix the hypotenuse first" },
+          { "id": "pairs-scan", "title": "Scan every pair of legs" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "scan", "title": "Scan pairs" },
+          { "id": "done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

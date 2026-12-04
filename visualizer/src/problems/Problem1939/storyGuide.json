@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-window-rule", "title": "The 24-hour window" },
+          { "id": "req-same-user", "title": "Only the same user pairs" },
+          { "id": "req-action-ignored", "title": "The action does not matter" },
+          { "id": "edge-exact-day", "title": "Edge case: exactly one day" },
+          { "id": "edge-one-second-over", "title": "Edge case: one second beyond a day" },
+          { "id": "edge-no-requests", "title": "Edge case: no confirmation requests" },
+          { "id": "req-distinct-output", "title": "Each user listed once" },
+          { "id": "req-sorted-output", "title": "Sorted output" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "int-group-user", "title": "Group by user first" },
+          { "id": "int-neighbours", "title": "Neighbours are enough" },
+          { "id": "int-seconds", "title": "Timestamps as seconds" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-pairwise", "title": "Self join every pair" },
+          { "id": "alt-neighbours", "title": "Sort and compare neighbours" },
+          { "id": "alt-index", "title": "Index the join" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "source", "title": "Read the requests" },
+          { "id": "join", "title": "Join same-user pairs" },
+          { "id": "group", "title": "Group the users" },
+          { "id": "order", "title": "Order the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

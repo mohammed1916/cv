@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { EXAMPLES } from './learningSteps.js'
 
 const definition = {
   number: '1614',
@@ -11,19 +14,11 @@ const definition = {
   approaches: [
     { name: "Depth counter", intuition: "Add one at each open bracket and subtract at each close bracket, tracking the peak.", time: "O(n)", space: "O(1)" },
   ],
-  examples: [
-    { label: 'Nested product', input: '2*(3+(4-1)*(5))' },
-    { label: 'Deep chain', input: '((((1))))+(2)' },
-    { label: 'No groups', input: '12*3+4' },
-    { label: "Single number", input: "7" },
-    { label: "Spaces around a number", input: "  8  " },
-    { label: "Six groups of two sums", input: "(1+2)*(3+4)*(5+6)*(7+8)*(9+1)*(2+3)*(4+5)" },
-    { label: "Long run: nested groups", input: "((8+1)*(4-7)+(6*5)/(4+8))-6*((2+3)*(4-1))" },
-  ],
+  examples: EXAMPLES,
 }
 
 export default function NestingDepth() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { expr, index, depth, best } = step.snapshot
     return <>
       <div role="img" aria-label="Expression characters" style={{ display: 'flex', gap: 3, flexWrap: 'wrap', fontFamily: 'monospace' }}>

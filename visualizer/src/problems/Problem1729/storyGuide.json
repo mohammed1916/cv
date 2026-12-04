@@ -1,5 +1,4 @@
 {
-  "number": "1729",
   "title": "Find Followers Count",
   "goal": "Count followers of each user and order the results by user ID.",
   "strategy": "Each input relationship contributes once to its followed user. Group user_id values and count their distinct primary-key rows.",
@@ -16,9 +15,14 @@
     "done": "Count followers of each user and order the results by user ID."
   },
   "edgeCases": [
-    "One follower may follow different users",
-    "Single relationship",
-    "No relationships"
+    "Single follower row",
+    "One follower follows many users",
+    "Many followers for one user",
+    "User with no follower rows is absent",
+    "Numeric user_id order",
+    "Equal follower counts",
+    "Self-follow row is rejected",
+    "Empty input is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +31,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "number": "1729",
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-single-follower", "title": "Edge case: single follower row" },
+          { "id": "edge-one-follower-many-users", "title": "Edge case: one follower follows many users" },
+          { "id": "edge-many-followers", "title": "Edge case: many followers for one user" },
+          { "id": "edge-user-without-followers", "title": "Edge case: user with no follower rows" },
+          { "id": "edge-numeric-order", "title": "Edge case: numeric user_id order" },
+          { "id": "edge-equal-counts", "title": "Edge case: equal follower counts" },
+          { "id": "edge-self-follow", "title": "Edge case: self-follow row" },
+          { "id": "edge-empty", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "one-bucket-per-user", "title": "One bucket per user" },
+          { "id": "count-as-rows-arrive", "title": "Count as rows arrive" },
+          { "id": "sort-the-output", "title": "Sort the output" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "rescan-per-user", "title": "Rescan the rows for each user" },
+          { "id": "sort-then-count-runs", "title": "Sort rows, then count runs" },
+          { "id": "single-pass-map", "title": "Single pass with a map" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "from", "title": "Read each follow row" },
+          { "id": "group", "title": "Place the row in its user bucket" },
+          { "id": "count", "title": "Update the running count" },
+          { "id": "done", "title": "Return the ordered output" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

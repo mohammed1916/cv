@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-question", "title": "The question" },
+          { "id": "problem-io", "title": "Input and output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-start-boundary", "title": "Start equals query" },
+          { "id": "edge-end-boundary", "title": "End equals query" },
+          { "id": "edge-point-interval", "title": "Single-minute interval" },
+          { "id": "edge-just-outside", "title": "Query just outside" },
+          { "id": "edge-repeated-intervals", "title": "Repeated intervals" },
+          { "id": "edge-everyone-busy", "title": "Everyone busy" },
+          { "id": "edge-nobody-busy", "title": "Nobody busy" },
+          { "id": "edge-single-student", "title": "One student" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-predicate", "title": "One comparison per student" },
+          { "id": "intuition-independent", "title": "Students do not interact" },
+          { "id": "intuition-single-pass", "title": "One look each" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-minute-scan", "title": "Scan every minute" },
+          { "id": "alt-difference-array", "title": "Difference array over time" },
+          { "id": "alt-sort-events", "title": "Sort and sweep events" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-single-pass", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start the count" },
+          { "id": "impl-check", "title": "Check a student" },
+          { "id": "impl-busy", "title": "Count a busy student" },
+          { "id": "impl-idle", "title": "Skip an idle student" },
+          { "id": "impl-done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { EXAMPLE_LIST } from './learningSteps.js'
 
 const definition = {
   number: '1664',
@@ -11,21 +14,13 @@ const definition = {
   approaches: [
     { name: "Prefix sums by parity", intuition: "Track running sums for even and odd positions and compare them after removing each index.", time: "O(n)", space: "O(1)" },
   ],
-  examples: [
-    { label: 'One fair deletion', input: '[2,1,6,4]' },
-    { label: 'Every deletion', input: '[1,1,1]' },
-    { label: 'None fair', input: '[1,2,3]' },
-    { label: 'One value', input: '[1]' },
-    { label: 'Equal values', input: '[4,4,4,4]' },
-    { label: 'Largest values', input: '[100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1]' },
-    { label: 'Long run: 20 values', input: '[8,24,36,46,82,42,25,11,48,86,5,92,90,22,78,11,92,69,42,48]' },
-  ],
+  examples: EXAMPLE_LIST,
 }
 
 const cell = { minWidth: 48, padding: '6px 8px', boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)' }
 
 export default function FairArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const nums = run.input
     const { index, newEven, newOdd, fair, count } = step.snapshot
     return <>

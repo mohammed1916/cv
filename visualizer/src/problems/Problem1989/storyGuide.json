@@ -16,9 +16,14 @@
     "done": "Match as many people as possible to distinct taggers within reach."
   },
   "edgeCases": [
-    "Earlier unreachable people must be skipped",
     "No tagger is present",
-    "One tagger can catch only one person"
+    "No runner is present",
+    "A single person in the line",
+    "Earlier unreachable people must be skipped",
+    "A runner exactly dist away is reachable",
+    "Two taggers want the same runner",
+    "One tagger can catch only one person",
+    "Distance one reaches only the neighbours"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-no-tagger", "title": "Edge case: no tagger" },
+          { "id": "edge-no-runner", "title": "Edge case: no runner" },
+          { "id": "edge-single-person", "title": "Edge case: a single person" },
+          { "id": "edge-earlier-unreachable", "title": "Edge case: earlier unreachable people" },
+          { "id": "edge-exact-reach", "title": "Edge case: a runner exactly dist away" },
+          { "id": "edge-shared-runner", "title": "Edge case: two taggers want one runner" },
+          { "id": "edge-one-catch-each", "title": "Edge case: one tagger catches one person" },
+          { "id": "edge-tight-distance", "title": "Edge case: distance one" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-pointer", "title": "One pointer over the line" },
+          { "id": "intuition-window", "title": "Each tagger sees a window" },
+          { "id": "intuition-skip", "title": "Discard what can no longer be reached" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-try-all-pairs", "title": "Try every tagger and runner pair" },
+          { "id": "alt-max-matching", "title": "General maximum matching" },
+          { "id": "alt-nearest-greedy", "title": "Leftmost reachable runner" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with no catches" },
+          { "id": "window", "title": "Open the catcher window" },
+          { "id": "catch", "title": "Catch the leftmost reachable runner" },
+          { "id": "skip", "title": "Skip a catcher with no runner in reach" },
+          { "id": "done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

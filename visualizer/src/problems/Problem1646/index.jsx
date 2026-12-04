@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1646',
@@ -12,13 +14,12 @@ const definition = {
     { name: "Direct fill", intuition: "Compute each index from its smaller half and track the maximum as you go.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Sample n=9', input: '{"n":9}' },
-    { label: 'Sample n=7', input: '{"n":7}' },
-    { label: 'Single index', input: '{"n":0}' },
-    { label: 'Zero', input: '{"n":0}' },
-    { label: 'One', input: '{"n":1}' },
-    { label: 'Largest n', input: '{"n":100}' },
-    { label: 'Long run: n = 97', input: '{"n":97}' },
+    { label: 'Small run: n=4', input: '{"n":4}' },
+    { label: 'Odd-heavy: n=10', input: '{"n":10}' },
+    { label: 'Power of two: n=16', input: '{"n":16}' },
+    { label: 'Only index zero: n=0', input: '{"n":0}' },
+    { label: 'Both base values: n=1', input: '{"n":1}' },
+    { label: 'Upper bound: n=100', input: '{"n":100}' },
   ],
 }
 
@@ -29,7 +30,7 @@ const cell = (active, half) => ({
 })
 
 export default function GetMaximumInGeneratedArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { values, index, half, value, best } = step.snapshot
     return <>
       <div role="img" aria-label="Generated values" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

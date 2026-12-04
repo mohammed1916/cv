@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-plain-integer", "title": "Plain integer input" },
+          { "id": "req-zero", "title": "Zero stays zero" },
+          { "id": "req-short-number", "title": "Short numbers get no dot" },
+          { "id": "req-exact-group", "title": "Exactly three digits" },
+          { "id": "req-short-first-group", "title": "Short leftmost group" },
+          { "id": "req-count-from-right", "title": "Groups counted from the right" },
+          { "id": "req-no-edge-dots", "title": "No dot at either end" },
+          { "id": "req-max-value", "title": "Largest allowed value" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-from-right", "title": "Boundaries from the right" },
+          { "id": "intuition-build-up", "title": "Building the answer" },
+          { "id": "intuition-group-of-three", "title": "Every third digit" },
+          { "id": "intuition-dot-or-not", "title": "When a dot is needed" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-left-to-right", "title": "Scan from the left" },
+          { "id": "alt-reverse-copy", "title": "Reverse, group, reverse" },
+          { "id": "alt-pattern-match", "title": "Pattern match" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-from-right", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "trace-start", "title": "Start from the right" },
+          { "id": "trace-read", "title": "Read and place a digit" },
+          { "id": "trace-group", "title": "Insert a dot" },
+          { "id": "trace-done", "title": "Complete output" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

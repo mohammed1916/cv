@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { edgeExamples } from './learningSteps'
 
 const definition = {
   number: '1939',
@@ -17,16 +20,19 @@ const definition = {
     { name: "Self join by time window", intuition: "Pair each user's requests and keep pairs at most a day apart.", time: "O(n log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Mixed users', input: '{"confirmations":[[2,"2024-01-01 10:00:00","confirmed"],[2,"2024-01-02 10:00:00","timeout"],[3,"2024-01-01 12:00:00","confirmed"],[3,"2024-01-01 12:06:59","timeout"],[6,"2024-01-01 09:00:00","confirmed"],[6,"2024-01-03 09:01:00","timeout"]]}' },
-    { label: 'Single timeout', input: '{"confirmations":[[1,"2024-01-01 09:00:00","timeout"]]}' },
-    { label: 'Same time, different users', input: '{"confirmations":[[1,"2024-01-01 09:00:00","confirmed"],[2,"2024-01-01 09:00:00","timeout"]]}' },
-    { label: 'Long run: 12 rows', input: '{"confirmations":[[1,"2024-01-06 14:23:00","confirmed"],[4,"2024-01-11 03:04:00","timeout"],[1,"2024-01-12 20:45:00","confirmed"],[2,"2024-01-25 09:46:00","timeout"],[3,"2024-01-10 18:31:00","confirmed"],[2,"2024-01-03 07:08:00","timeout"],[5,"2024-01-20 00:53:00","confirmed"],[4,"2024-01-21 05:38:00","timeout"],[5,"2024-01-18 14:03:00","confirmed"],[4,"2024-01-19 19:24:00","timeout"],[1,"2024-01-12 20:05:00","confirmed"],[6,"2024-01-21 01:58:00","timeout"]]}' },
+    { label: 'Mixed users', input: JSON.stringify({ confirmations: edgeExamples.mixed }) },
+    { label: 'Exactly one day apart', input: JSON.stringify({ confirmations: edgeExamples.exactDay }) },
+    { label: 'One second too late', input: JSON.stringify({ confirmations: edgeExamples.oneSecondOver }) },
+    { label: 'Single request', input: JSON.stringify({ confirmations: edgeExamples.noRequests }) },
   ],
 }
 
 export default function Problem1939Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <>
       <p>Stage: <strong>{step.stage}</strong></p>
       <table aria-label={`Rows after ${step.stage}`} style={{ borderCollapse: 'collapse' }}>

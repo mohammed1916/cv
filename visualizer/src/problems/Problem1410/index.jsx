@@ -1,24 +1,28 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
-import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import { buildTrace, parseInput, phases, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1410',
   phases, parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Text to decode',
   url: 'https://leetcode.com/problems/html-entity-parser/',
-  complexity: 'O(n) time and O(n) output space: every character is examined a constant number of times.',
-  question: "Replace HTML entities in a string with the characters they stand for.",
+  complexity: 'O(n) time and O(n) output space: each position of the original text is examined a constant number of times.',
+  question: 'Replace each supported HTML entity in a string with the character it names, and leave all other text unchanged.',
+  intuition: 'Scan the original text once. At each position either a supported entity starts there, or the character is copied. Decoded output is never scanned again, so an entity made by decoding is not decoded twice.',
   approaches: [
-    { name: "Single scan with lookup", intuition: "Walk the string and replace any entity that matches a known name.", time: "O(n)", space: "O(n)" },
+    { name: 'Chained replace, ampersand last', intuition: 'Replace each name with its own pass over the text. The ampersand name must go last, or an encoded ampersand is decoded twice.', time: 'O(6n)', space: 'O(n)' },
+    { name: 'One regular expression with alternation', intuition: 'Match any of the six names in one pass and map each match to its character.', time: 'O(n)', space: 'O(n)' },
+    { name: 'Brute-force comparison at each position', intuition: 'At each position compare the text with every name one character at a time.', time: 'O(36n)', space: 'O(n)' },
   ],
   examples: [
-    { label: 'Escaped ampersand', input: '&amp;lt;' },
-    { label: 'Mixed text', input: 'Tom &amp; Jerry &lt;3 &unknown;' },
-    { label: 'Apostrophe', input: '&&apos;' },
-    { label: "One letter", input: "a" },
-    { label: "Single ampersand", input: "&" },
-    { label: "Longest text, repeated entity", input: "&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;" },
-    { label: "Long run: mixed entities", input: " &lt;&gt;&&lt;&&lt;&apos; xx&quot;;;;yy &apos;&amp;;&lt;&apos;&quot;&frac;&gt;&amp;&gt;&quot;&frac;" },
+    { label: 'Mixed text', input: 'Notes: &lt;draft&gt; &amp; final' },
+    { label: 'Quotes and a slash', input: 'ratio &frasl; 2 &apos;quoted&apos; &quot;ok&quot;' },
+    { label: 'Encoded ampersand stays literal', input: '&amp;lt;' },
+    { label: 'Unknown name and missing semicolon', input: 'cost &cent; 5 &amp' },
+    { label: 'Ampersand next to an entity', input: '&&apos;&&' },
+    { label: 'Lone greater-than entity', input: '&gt;' },
   ],
 }
 
@@ -26,21 +30,24 @@ const cell = { minWidth: 22, padding: 12, textAlign: 'center', fontFamily: 'mono
 
 // The original text, with the characters the current step reads outlined; the output is built beside it.
 export default function AlgorithmPage() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
-    const { text, span, emitted } = step.snapshot
-    const [from, to] = span || [-1, -1]
-    return <>
-      <div aria-label="Original text" style={{ display: 'flex', gap: 2, flexWrap: 'wrap', marginBottom: 10 }}>
-        {[...text].map((ch, i) => {
-          const inSpan = span && i >= from && i < to
-          return <span key={i} style={{ ...cell, borderWidth: inSpan ? 2 : 1, borderColor: inSpan ? 'var(--primary)' : 'var(--border)', background: inSpan ? 'color-mix(in srgb, var(--primary) 18%, var(--surface2))' : 'var(--surface)', color: 'var(--text)', fontWeight: inSpan ? 700 : 400 }}>{ch === ' ' ? ' ' : ch}{span && i === from ? <sub> l</sub> : null}{span && i === to - 1 ? <sub> r</sub> : null}</span>
-        })}
-      </div>
-      <p style={{ color: 'var(--text)' }}>{span ? `Reading positions ${from} to ${to - 1}.` : 'Nothing read yet.'}</p>
-      <p style={{ color: 'var(--text)' }}><strong>Output so far:</strong> <code>{emitted || '(empty)'}</code></p>
-    </>
-  }} renderReasoning={() => <>
-    <p><strong>One pass over the original text.</strong> Supported entities are recognised only where they appear in the input.</p>
-    <p><strong>No second pass.</strong> A decoded ampersand is written to the output and never examined again, so nested-looking entity text stays as written.</p>
-  </>} />
+  return <StepModeWorkspace definition={definition}
+    storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
+      const { text, span, emitted } = step.snapshot
+      const [from, to] = span || [-1, -1]
+      return <>
+        <div aria-label="Original text" style={{ display: 'flex', gap: 2, flexWrap: 'wrap', marginBottom: 10 }}>
+          {[...text].map((ch, i) => {
+            const inSpan = span && i >= from && i < to
+            return <span key={i} style={{ ...cell, borderWidth: inSpan ? 2 : 1, borderColor: inSpan ? 'var(--primary)' : 'var(--border)', background: inSpan ? 'color-mix(in srgb, var(--primary) 18%, var(--surface2))' : 'var(--surface)', color: 'var(--text)', fontWeight: inSpan ? 700 : 400 }}>{ch === ' ' ? ' ' : ch}{span && i === from ? <sub> l</sub> : null}{span && i === to - 1 ? <sub> r</sub> : null}</span>
+          })}
+        </div>
+        <p style={{ color: 'var(--text)' }}>{span ? `Reading positions ${from} to ${to - 1}.` : 'Nothing read yet.'}</p>
+        <p style={{ color: 'var(--text)' }}><strong>Output so far:</strong> <code>{emitted || '(empty)'}</code></p>
+      </>
+    }}
+    renderReasoning={() => <>
+      <p><strong>One pass over the original text.</strong> Supported entities are recognised only where they appear in the input.</p>
+      <p><strong>No second pass.</strong> A decoded ampersand is written to the output and never examined again, so nested-looking entity text stays as written.</p>
+    </>} />
 }

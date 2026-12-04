@@ -27,5 +27,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-count", "title": "Expected count" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-alphabet", "title": "Only five letters" },
+          { "id": "req-sorted", "title": "Sorted means no step back" },
+          { "id": "edge-repeats", "title": "Edge: repeats are allowed" },
+          { "id": "edge-length-one", "title": "Edge: length one" },
+          { "id": "edge-max-length", "title": "Edge: length fifty" },
+          { "id": "req-count-only", "title": "Count, not list" },
+          { "id": "req-bounds", "title": "Input bounds" },
+          { "id": "req-distinct", "title": "Each string counted once" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "last-vowel", "title": "The last vowel decides" },
+          { "id": "running-sum", "title": "Running sum" },
+          { "id": "row-by-row", "title": "Row by row" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-all", "title": "List every string" },
+          { "id": "length-dp", "title": "Table by length" },
+          { "id": "stars-and-bars", "title": "Split the letter counts" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build-start", "title": "Start with length one" },
+          { "id": "build-extend", "title": "Extend each length" },
+          { "id": "build-done", "title": "Add up the last row" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyGuide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1608',
@@ -18,7 +20,6 @@ const definition = {
     { label: 'Length answer', input: '[7,7,7,7,7,7,7]' },
     { label: "Single zero", input: "[0]" },
     { label: "All values equal", input: "[3,3,3]" },
-    { label: "Twenty maximum values", input: "[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000]" },
     { label: "Long run: 20 values", input: "[510,446,780,334,377,91,35,456,62,312,330,510,359,775,936,174,713,889,780,305]" },
   ],
 }
@@ -44,7 +45,7 @@ function ThresholdBars({ nums, x }) {
 }
 
 export default function SpecialValue() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { nums, x, count } = step.snapshot
     return <>
       <ThresholdBars nums={nums} x={x} />

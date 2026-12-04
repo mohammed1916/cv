@@ -39,11 +39,11 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Short range', input: '{"lowLimit":5,"highLimit":15}' },
-  { label: 'Ten to twenty', input: '{"lowLimit":10,"highLimit":20}' },
-  { label: 'Single number', input: '{"lowLimit":1,"highLimit":1}' },
-  { label: 'Digit change', input: '{"lowLimit":9,"highLimit":11}' },
-  { label: 'Equal limits at the top', input: '{"lowLimit":200,"highLimit":200}' },
+  { label: 'One ball', input: '{"lowLimit":7,"highLimit":7}' },
+  { label: 'Single digits', input: '{"lowLimit":1,"highLimit":9}' },
+  { label: 'Shared box', input: '{"lowLimit":11,"highLimit":20}' },
+  { label: 'Hundred boundary', input: '{"lowLimit":90,"highLimit":110}' },
+  { label: 'Ties for the largest box', input: '{"lowLimit":18,"highLimit":29}' },
   { label: 'Long run: 1 to 200', input: '{"lowLimit":1,"highLimit":200}' },
 ]
 

@@ -27,5 +27,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-letters-only", "title": "Only letters that appear count" },
+          { "id": "req-repeats-add", "title": "Repeats add to one count" },
+          { "id": "req-absent-letters", "title": "Absent letters do not participate" },
+          { "id": "req-equal-counts", "title": "Equal counts give true" },
+          { "id": "req-unequal-counts", "title": "Unequal counts give false" },
+          { "id": "edge-extra-occurrence", "title": "Edge case: one extra occurrence breaks equality" },
+          { "id": "edge-one-distinct", "title": "Edge case: only one distinct character" },
+          { "id": "edge-each-once", "title": "Edge case: every character appears once" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-count-first", "title": "Count first, compare second" },
+          { "id": "intuition-same-count", "title": "Ask how many distinct counts exist" },
+          { "id": "intuition-set-of-counts", "title": "A set of counts" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-compare-pairs", "title": "Compare every pair of letters" },
+          { "id": "alt-first-count", "title": "Compare with the first count" },
+          { "id": "alt-count-set", "title": "Collect counts in a set" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-count", "title": "Count each letter" },
+          { "id": "impl-compare", "title": "Compare the distinct counts" },
+          { "id": "impl-done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

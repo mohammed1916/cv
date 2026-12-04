@@ -18,7 +18,12 @@
   "edgeCases": [
     "Equal attack alone never dominates",
     "Equal defense alone never dominates",
-    "One character has no dominator"
+    "One character has no dominator",
+    "Tied attacks share one best defense",
+    "Identical characters never dominate",
+    "Two characters: the stronger one is never weak",
+    "Largest values are ordinary numbers",
+    "Limit scene: values outside the domain are rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-equal-attack", "title": "Edge case: equal attack" },
+          { "id": "edge-equal-defense", "title": "Edge case: equal defense" },
+          { "id": "edge-no-dominator", "title": "Edge case: no dominator" },
+          { "id": "edge-tied-group", "title": "Edge case: tied attacks" },
+          { "id": "edge-identical", "title": "Edge case: identical characters" },
+          { "id": "edge-two-characters", "title": "Edge case: two characters" },
+          { "id": "edge-largest", "title": "Edge case: largest values" },
+          { "id": "edge-limits", "title": "Edge case: limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "sort-order", "title": "Sort so stronger attacks come first" },
+          { "id": "best-defense", "title": "Track the best defense" },
+          { "id": "group-ties", "title": "Read equal attacks as one group" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise", "title": "Compare every pair" },
+          { "id": "bucket-max", "title": "Bucket the best defense by attack" },
+          { "id": "sorted-scan", "title": "Sort once and scan" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Sort the characters" },
+          { "id": "group", "title": "Check each character in an attack group" },
+          { "id": "update", "title": "Merge the group's best defense" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

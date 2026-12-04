@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const tile = { minWidth: 44, padding: '6px 8px', boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', color: '#1c1917' }
 
@@ -9,7 +11,7 @@ const definition = {
   inputLabel: 'Object with nums and n (JSON)',
   url: 'https://leetcode.com/problems/shuffle-the-array/',
   complexity: 'O(n) time and O(n) space for the output list.',
-  question: "Given an array of 2n values laid out as x1..xn, y1..yn, return the interleaved order x1, y1, x2, y2.",
+  question: 'Rebuild a list of 2n values from its two halves by taking one value from the first half and then one from the second, in turn.',
   approaches: [
     { name: "Index interleave", intuition: "Write the values into a new list alternately from the two halves.", time: "O(n)", space: "O(n)" },
   ],
@@ -18,13 +20,13 @@ const definition = {
     { label: 'Six values', input: '{"nums":[9,1,8,2,7,3],"n":3}' },
     { label: 'One pair', input: '{"nums":[5,6],"n":1}' },
     { label: 'Repeated values', input: '{"nums":[7,7,7,7],"n":2}' },
-    { label: 'Value limits', input: '{"nums":[1000,1,1,1000],"n":2}' },
+    { label: 'Value limits', input: '{"nums":[1000,1,500,1],"n":2}' },
     { label: 'Long run: 12 pairs', input: '{"nums":[34,998,989,669,895,844,15,73,473,964,636,774,878,63,121,218,652,775,532,919,741,295,262,909],"n":12}' },
   ],
 }
 
 export default function ShuffleTheArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { nums, n } = run.input
     const s = step.snapshot
     return <>

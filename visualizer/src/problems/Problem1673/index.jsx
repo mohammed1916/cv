@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1673',
@@ -12,18 +14,17 @@ const definition = {
     { name: "Monotonic stack", intuition: "Pop larger values while enough elements remain to fill the subsequence.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Sample A', input: '{"values":[4,1,5,2],"k":2}' },
-    { label: 'Pops', input: '{"values":[9,8,1,7],"k":2}' },
-    { label: 'Whole array', input: '{"values":[4,2,9],"k":3}' },
+    { label: 'Pops then fills', input: '{"values":[9,8,1,7],"k":2}' },
+    { label: 'Whole array', input: '{"values":[6,3,8,1],"k":2}' },
     { label: 'One value', input: '{"values":[7],"k":1}' },
     { label: 'Equal values', input: '{"values":[2,2,2],"k":2}' },
-    { label: 'Largest k', input: '{"values":[5,1,9,3,7,0,1000,2],"k":8}' },
-    { label: 'Long run: 40 values', input: '{"values":[26,419,376,850,855,625,276,158,682,707,65,151,984,322,276,340,803,642,36,501,49,337,807,377,821,16,74,661,861,140,585,284,184,7,167,710,949,261,566,781],"k":10}' },
+    { label: 'Room check', input: '{"values":[5,4],"k":2}' },
+    { label: 'Single smallest', input: '{"values":[5,3,8,3],"k":1}' },
   ],
 }
 
 export default function MostCompetitive() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { index, value, stack = [], k, popped, pushed } = step.snapshot
     return <>
       <div role="img" aria-label="Input values" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

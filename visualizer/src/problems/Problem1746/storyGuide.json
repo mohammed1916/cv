@@ -16,9 +16,14 @@
     "done": "Maximize a nonempty subarray sum after squaring exactly one element."
   },
   "edgeCases": [
+    "Single element",
     "One negative element",
+    "Alternating signs",
     "Only zero values",
-    "All positive values"
+    "All positive values",
+    "All negative values",
+    "A large negative value between positives",
+    "The largest magnitude is squared"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "exactly-one-square", "title": "Exactly one square" },
+          { "id": "edge-single-element", "title": "Edge case: single element" },
+          { "id": "edge-one-negative", "title": "Edge case: one negative element" },
+          { "id": "edge-alternating-signs", "title": "Edge case: alternating signs" },
+          { "id": "edge-only-zeros", "title": "Edge case: only zero values" },
+          { "id": "edge-all-positive", "title": "Edge case: all positive values" },
+          { "id": "edge-all-negative", "title": "Edge case: all negative values" },
+          { "id": "edge-big-negative-between", "title": "Edge case: large negative between positives" },
+          { "id": "edge-largest-magnitude", "title": "Edge case: largest magnitude squared" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "ending-here", "title": "Best run ending here" },
+          { "id": "two-values", "title": "With and without the square" },
+          { "id": "keep-best", "title": "Keep the best candidate" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-each-square", "title": "Try each square, then scan" },
+          { "id": "all-subarrays", "title": "Check every subarray" },
+          { "id": "one-pass", "title": "One pass with two running sums" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start the running sums" },
+          { "id": "extend", "title": "Extend with each value" },
+          { "id": "record", "title": "Record the best square sum" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

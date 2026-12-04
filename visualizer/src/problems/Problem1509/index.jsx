@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
-import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import { buildTrace, parseInput, phases, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1509',
@@ -12,14 +14,12 @@ const definition = {
     { name: "Sort and check four windows", intuition: "After sorting, the best result keeps a window of length n minus three and tries each of the four ways to trim.", time: "O(n log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Sample A', input: '[1,20,3,22,2,21]' },
-    { label: 'Spread out', input: '[9,4,1,7,15,8]' },
-    { label: 'Short', input: '[5,1,9]' },
-    { label: 'Single value', input: '[7]' },
-    { label: 'Two values', input: '[4,2]' },
-    { label: 'Repeated values', input: '[3,3,3,3]' },
-    { label: 'Value limits', input: '[-1000,1000,-999,999,0]' },
-    { label: 'Long run: 20 values', input: '[-933,-372,-118,-117,290,-517,-803,189,451,921,-745,257,169,272,-589,-652,681,165,707,233]' },
+    { label: 'Mixed trims', input: '[12,-4,30,7,19,-8,3]' },
+    { label: 'Tight cluster, one far value', input: '[50,51,52,53,300]' },
+    { label: 'Negatives and positives', input: '[-6,-2,4,9,11,15,18]' },
+    { label: 'Symmetric extremes', input: '[1000,-1000,0,500,-500,250]' },
+    { label: 'Shuffled values', input: '[18,-5,22,-9,4,6,11]' },
+    { label: 'Twenty values', input: '[-933,-372,-118,-117,290,-517,-803,189,451,921,-745,257,169,272,-589,-652,681,165,707,233]' },
   ],
 }
 
@@ -27,7 +27,7 @@ const KEPT = 'color-mix(in srgb, var(--success) 35%, var(--surface2))'
 const REMOVED = 'var(--surface)'
 
 export default function MinDifferenceThreeMoves() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { sorted, left, right, best } = step.snapshot
     const hasWindow = left !== null && left !== undefined
     return <>

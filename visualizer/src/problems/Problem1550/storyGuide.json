@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input", "title": "Input values" },
+          { "id": "problem-output", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-neighbours", "title": "Values must be neighbours" },
+          { "id": "req-odd-test", "title": "What counts as odd" },
+          { "id": "req-reset", "title": "Even values reset the run" },
+          { "id": "edge-short", "title": "Edge: too short" },
+          { "id": "edge-no-odds", "title": "Edge: no odd values" },
+          { "id": "edge-two-odds", "title": "Edge: two odds then a reset" },
+          { "id": "edge-negative-run", "title": "Edge: negative odd streak" },
+          { "id": "edge-late-run", "title": "Edge: run after a reset" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-chain", "title": "Only the chain length matters" },
+          { "id": "intuition-counter", "title": "One counter is enough" },
+          { "id": "intuition-early-stop", "title": "Stop at three" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-windows", "title": "Check every window" },
+          { "id": "alt-prefix", "title": "Prefix counts" },
+          { "id": "alt-string", "title": "Search a bit string" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-counter", "title": "Chosen: run counter" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start the run" },
+          { "id": "impl-check", "title": "Check a value" },
+          { "id": "impl-extend", "title": "Extend the run" },
+          { "id": "impl-reset", "title": "Reset the run" },
+          { "id": "impl-found", "title": "Found three" },
+          { "id": "impl-done", "title": "Finish with false" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

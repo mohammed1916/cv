@@ -2,23 +2,25 @@
   "number": "1964",
   "title": "Find the Longest Valid Obstacle Course at Each Position",
   "goal": "Find the longest nondecreasing obstacle course ending at every position.",
-  "strategy": "Maintain the smallest possible tail for every course length. Upper-bound search places a new height after all equal tails, allowing equality to extend a course.",
+  "strategy": "Maintain the smallest possible tail for every course length. Binary search places a new height after all tails that are not taller, allowing equality to extend a course.",
   "phases": [
-    "start",
-    "inspect",
-    "update",
+    "place",
     "done"
   ],
   "phasePurposes": {
-    "start": "Find the longest nondecreasing obstacle course ending at every position.",
-    "inspect": "Maintain the smallest possible tail for every course length. Upper-bound search places a new height after all equal tails, allowing equality to extend a course.",
-    "update": "Maintain the smallest possible tail for every course length. Upper-bound search places a new height after all equal tails, allowing equality to extend a course.",
-    "done": "Find the longest nondecreasing obstacle course ending at every position."
+    "place": "Find where the obstacle lands in the tails list, then record the course length that position gives.",
+    "done": "Every position has its longest course recorded."
   },
   "edgeCases": [
+    "Nondecreasing rule allows equal heights",
+    "One obstacle",
     "Equal heights all extend",
     "Strictly decreasing heights",
-    "One obstacle"
+    "Strictly increasing heights",
+    "A height equal to a tail extends it",
+    "A shorter obstacle replaces a tail",
+    "A dip then a rise",
+    "Empty input is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +29,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "nondecreasing-rule", "title": "Equal heights extend a course" },
+          { "id": "edge-single", "title": "Edge case: one obstacle" },
+          { "id": "edge-equal", "title": "Edge case: all heights equal" },
+          { "id": "edge-decreasing", "title": "Edge case: strictly decreasing heights" },
+          { "id": "edge-increasing", "title": "Edge case: strictly increasing heights" },
+          { "id": "edge-equal-tail", "title": "Edge case: a height equal to a tail" },
+          { "id": "edge-replace", "title": "Edge case: a shorter obstacle replaces a tail" },
+          { "id": "edge-dip-rise", "title": "Edge case: a dip then a rise" },
+          { "id": "edge-empty", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "tails-idea", "title": "Smallest tail per length" },
+          { "id": "binary-search-place", "title": "Place by binary search" },
+          { "id": "extend-or-replace", "title": "Extend or replace" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "quadratic-dp", "title": "Check every earlier obstacle" },
+          { "id": "fenwick-by-height", "title": "Fenwick tree over heights" },
+          { "id": "tails-search", "title": "Tails list with binary search" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "place", "title": "Place each obstacle" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

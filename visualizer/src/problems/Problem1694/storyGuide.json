@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "separators-removed", "title": "Separators are dropped" },
+          { "id": "block-size-limit", "title": "Blocks hold two or three" },
+          { "id": "no-singleton", "title": "No lone digit" },
+          { "id": "four-tail", "title": "Four left: two pairs" },
+          { "id": "three-tail", "title": "Three left: one block" },
+          { "id": "two-tail", "title": "Two left: one block" },
+          { "id": "minimum-digits", "title": "Two digits minimum" },
+          { "id": "separator-runs", "title": "Runs of separators" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "greedy-idea", "title": "Cut from the front" },
+          { "id": "why-triples", "title": "Why blocks of three" },
+          { "id": "tail-rule", "title": "Only the tail is special" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "cut-from-back", "title": "Cut from the back" },
+          { "id": "insert-then-fix", "title": "Insert dashes, then fix" },
+          { "id": "chunk-then-repair", "title": "Chunk, then repair" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "clean", "title": "Clean the digits" },
+          { "id": "triples", "title": "Cut triples" },
+          { "id": "tail", "title": "Handle the tail" },
+          { "id": "done", "title": "Join the blocks" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "goal", "title": "The spacing rule" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "no-ones", "title": "No ones at all" },
+          { "id": "single-one", "title": "A single one" },
+          { "id": "zero-k", "title": "k equals zero" },
+          { "id": "adjacent-ones", "title": "Adjacent ones" },
+          { "id": "exact-gap", "title": "Gap equal to k" },
+          { "id": "one-short-gap", "title": "Gap one short of k" },
+          { "id": "outer-zeros", "title": "Zeros outside the ones" },
+          { "id": "early-stop", "title": "Early stop" },
+          { "id": "longest-input", "title": "Longest input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "neighbours-suffice", "title": "Neighbours are enough" },
+          { "id": "index-difference", "title": "Counting zeros by index" },
+          { "id": "remember-latest", "title": "Remember the latest one" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-pairs", "title": "Compare every pair" },
+          { "id": "window-check", "title": "Scan a window after each one" },
+          { "id": "collect-positions", "title": "Collect the positions" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "choose-last", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "set-last", "title": "Start with no one" },
+          { "id": "read-position", "title": "Read each position" },
+          { "id": "measure-gap", "title": "Measure the gap" },
+          { "id": "remember-one", "title": "Remember the one" },
+          { "id": "return-answer", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

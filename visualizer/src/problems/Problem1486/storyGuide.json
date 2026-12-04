@@ -16,9 +16,15 @@
     "done": "Compute the XOR of n values defined by start plus twice their index."
   },
   "edgeCases": [
+    "Single value",
     "Single zero",
-    "Single positive term",
-    "Even starting sequence"
+    "Two values",
+    "Zero start with zero answer",
+    "Even start",
+    "Odd start with odd count",
+    "Odd start with even count",
+    "No repeated values",
+    "Largest allowed input"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +33,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-task",
+            "title": "The task"
+          },
+          {
+            "id": "problem-input-output",
+            "title": "Input and output"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "edge-single-value",
+            "title": "One value"
+          },
+          {
+            "id": "edge-single-zero",
+            "title": "Single zero"
+          },
+          {
+            "id": "edge-two-values",
+            "title": "Two values"
+          },
+          {
+            "id": "edge-zero-start-zero-answer",
+            "title": "Zero start, zero answer"
+          },
+          {
+            "id": "edge-even-start",
+            "title": "Even start"
+          },
+          {
+            "id": "edge-odd-start-odd-n",
+            "title": "Odd start, odd count"
+          },
+          {
+            "id": "edge-odd-start-even-n",
+            "title": "Odd start, even count"
+          },
+          {
+            "id": "edge-distinct-values",
+            "title": "No repeated values"
+          },
+          {
+            "id": "edge-upper-limit",
+            "title": "Largest allowed input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-no-array",
+            "title": "No array needed"
+          },
+          {
+            "id": "intuition-xor-cancel",
+            "title": "Pairs cancel"
+          },
+          {
+            "id": "intuition-order-free",
+            "title": "Order does not matter"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-build-array",
+            "title": "Build the array first"
+          },
+          {
+            "id": "alt-brute-prefix",
+            "title": "Brute force: recompute each prefix"
+          },
+          {
+            "id": "alt-closed-form",
+            "title": "Closed form for even starts"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "sel-running-xor",
+            "title": "Running XOR"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start the accumulator"
+          },
+          {
+            "id": "impl-value",
+            "title": "Compute each value"
+          },
+          {
+            "id": "impl-accumulate",
+            "title": "XOR into the result"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the result"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

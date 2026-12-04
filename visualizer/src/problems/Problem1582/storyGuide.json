@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-count",
+            "title": "Expected count"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-row-alone",
+            "title": "A row must hold no other one"
+          },
+          {
+            "id": "req-column-alone",
+            "title": "A column must hold no other one"
+          },
+          {
+            "id": "req-zero-ignored",
+            "title": "Zeros never count"
+          },
+          {
+            "id": "edge-all-zero",
+            "title": "Edge: all zeros"
+          },
+          {
+            "id": "edge-full-row",
+            "title": "Edge: full row of ones"
+          },
+          {
+            "id": "edge-single-one",
+            "title": "Edge: single one"
+          },
+          {
+            "id": "edge-tall-column",
+            "title": "Edge: tall single column"
+          },
+          {
+            "id": "edge-wide-matrix",
+            "title": "Edge: wide matrix"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-tally",
+            "title": "Tally once"
+          },
+          {
+            "id": "intuition-constant-check",
+            "title": "Constant-time check"
+          },
+          {
+            "id": "intuition-cost",
+            "title": "Cost of the tallies"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-line-scan",
+            "title": "Scan each line"
+          },
+          {
+            "id": "alt-pair-compare",
+            "title": "Compare every pair"
+          },
+          {
+            "id": "alt-tally-both",
+            "title": "Tally rows and columns"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "select-tallies",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-setup",
+            "title": "Build the tallies"
+          },
+          {
+            "id": "impl-scan",
+            "title": "Start the scan"
+          },
+          {
+            "id": "impl-check",
+            "title": "Check each cell"
+          },
+          {
+            "id": "impl-record",
+            "title": "Count a special cell"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the count"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

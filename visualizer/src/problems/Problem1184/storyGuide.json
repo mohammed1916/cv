@@ -19,8 +19,13 @@
   },
   "edgeCases": [
     "Same stop gives zero",
+    "Adjacent stops give one edge",
+    "Reversed stops are put in order",
     "Equal arcs",
-    "Zero-length edges"
+    "Zero-length edges",
+    "The other arc wraps past the end of the list",
+    "A loop with a single edge",
+    "Large lengths keep the arithmetic exact"
   ],
   "checks": [],
   "inputRules": [
@@ -29,5 +34,86 @@
   "verification": {
     "status": "not-run",
     "reason": "Unit tests cover this algorithm module; the browser view has not been checked."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "two-arcs-rule", "title": "Two stops split the loop into two arcs" },
+          { "id": "shorter-rule", "title": "Answer with the shorter arc" },
+          { "id": "edge-same-stop", "title": "Edge case: same stop" },
+          { "id": "edge-adjacent-stops", "title": "Edge case: adjacent stops" },
+          { "id": "edge-reversed-stops", "title": "Edge case: reversed stops" },
+          { "id": "edge-equal-arcs", "title": "Edge case: equal arcs" },
+          { "id": "edge-zero-length", "title": "Edge case: zero-length edges" },
+          { "id": "edge-wrap-around", "title": "Edge case: the other arc wraps" },
+          { "id": "edge-minimal-loop", "title": "Edge case: a single-edge loop" },
+          { "id": "edge-large-values", "title": "Edge case: large lengths" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "one-arc-enough", "title": "Why one arc is not enough" },
+          { "id": "loop-total-gives-other", "title": "The loop total gives the other arc" },
+          { "id": "subtraction-is-exact", "title": "Why subtraction is exact" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "sum-both-arcs", "title": "Walk both arcs separately" },
+          { "id": "total-minus-arc", "title": "Total minus one arc" },
+          { "id": "prefix-sums", "title": "Prefix sums for many queries" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "order-stops", "title": "Order the two stops" },
+          { "id": "loop-total", "title": "Add every edge once" },
+          { "id": "forward-gap", "title": "Add the forward arc" },
+          { "id": "other-side", "title": "Subtract for the other arc" },
+          { "id": "shorter-side", "title": "Return the smaller arc" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

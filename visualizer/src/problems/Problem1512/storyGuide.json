@@ -15,13 +15,99 @@
     "done": "Each new occurrence pairs with all earlier equal values exactly once."
   },
   "edgeCases": [
+    "Single value",
+    "Minimal pair",
+    "Two distinct values",
     "All equal",
     "All distinct",
-    "One value"
+    "Value extremes",
+    "Far-apart repeat",
+    "Mixed groups",
+    "Longest input"
   ],
   "number": "1512",
   "checks": [],
   "inputRules": [
     "Inputs are validated against this algorithm’s domain and the documented visualization size limits."
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-count", "title": "What a pair is" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "single-value", "title": "Single value" },
+          { "id": "minimal-pair", "title": "Minimal pair" },
+          { "id": "two-distinct", "title": "Two distinct values" },
+          { "id": "all-equal", "title": "All equal" },
+          { "id": "all-distinct", "title": "All distinct" },
+          { "id": "value-extremes", "title": "Value extremes" },
+          { "id": "far-apart-repeat", "title": "Far-apart repeat" },
+          { "id": "mixed-groups", "title": "Mixed groups" },
+          { "id": "longest-input", "title": "Longest input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "count-before-store", "title": "Count before storing" },
+          { "id": "running-count", "title": "One count per value" },
+          { "id": "sum-of-counts", "title": "Sum of counts" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-pairs", "title": "Compare every pair" },
+          { "id": "sort-and-count-runs", "title": "Sort, then count runs" },
+          { "id": "counting-array", "title": "Counting array" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-count-map", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-setup", "title": "Set up counts" },
+          { "id": "impl-read", "title": "Read a value" },
+          { "id": "impl-pair", "title": "Pair with earlier equals" },
+          { "id": "impl-store", "title": "Record the value" },
+          { "id": "impl-done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

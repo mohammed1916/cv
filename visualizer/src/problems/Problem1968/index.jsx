@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1968',
@@ -8,7 +10,7 @@ const definition = {
   build: buildTrace,
   code,
   python,
-  inputLabel: 'JSON array of distinct integers (e.g. [6,2,0,9,7])',
+  inputLabel: 'JSON array of distinct integers (e.g. [10,-4,7,3])',
   url: 'https://leetcode.com/problems/array-with-elements-not-equal-to-average-of-neighbors/',
   complexity: 'O(n log n) time for the sort and O(n) for the interleave.',
   question: "Rearrange an array so that no element equals the average of its two neighbours.",
@@ -16,14 +18,17 @@ const definition = {
     { name: "Sort and interleave halves", intuition: "Sort, then alternate values from the lower half and the upper half.", time: "O(n log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Five values', input: '[6,2,0,9,7]' },
-    { label: 'Sorted four', input: '[1,2,3,4]' },
+    { label: 'Four values', input: '[10,-4,7,3]' },
+    { label: 'Negative values and zero', input: '[-2,8,4,-6,0,12]' },
   ],
 }
 
 export default function Problem1968Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <>
       <div aria-label="Sorted values split at the midpoint" style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
         {step.sorted.map((v, i) => <span key={i} style={{ minWidth: 40, textAlign: 'center', padding: '6px 8px', borderRadius: 6, border: '1px solid var(--border)', background: i < step.half ? 'color-mix(in srgb, var(--primary) 14%, var(--surface2))' : 'color-mix(in srgb, var(--success, #16a34a) 14%, var(--surface2))' }}>{v}</span>)}

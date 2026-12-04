@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { EXAMPLES } from './learningSteps'
 
 const definition = {
   number: '1668',
@@ -11,19 +14,11 @@ const definition = {
   approaches: [
     { name: "Count repeats from each start", intuition: "Try each start position and keep repeating the word while it matches.", time: "O(n * m)", space: "O(1)" },
   ],
-  examples: [
-    { label: 'Sample A', input: '{"sequence":"abababcab","word":"ab"}' },
-    { label: 'Triple run', input: '{"sequence":"xyzxyzxy","word":"xyz"}' },
-    { label: 'No match', input: '{"sequence":"qwerty","word":"zz"}' },
-    { label: 'Single letter', input: '{"sequence":"a","word":"a"}' },
-    { label: 'Overlapping matches', input: '{"sequence":"aaaa","word":"aa"}' },
-    { label: 'No match', input: '{"sequence":"abc","word":"cab"}' },
-    { label: 'Long run: 100 letters', input: '{"sequence":"abcbbacaccacabaccbccaabbccbccaccacabbbbaacbcbbabccabbacabccbaccbabaacbbbcbcaccbcaaabbcabacccacaacaac","word":"bba"}' },
-  ],
+  examples: EXAMPLES.map(({ label, input }) => ({ label, input: JSON.stringify(input) })),
 }
 
 export default function MaximumRepeatingSubstring() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { k, candidate, hit } = step.snapshot
     return <>
       <div role="img" aria-label="Sequence" style={{ fontFamily: 'monospace', fontSize: 20, letterSpacing: 2, wordBreak: 'break-all' }}>{run.input.sequence}</div>

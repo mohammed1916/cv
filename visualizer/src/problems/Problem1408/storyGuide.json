@@ -5,27 +5,110 @@
   "strategy": "Compare distinct word entries. A substring match anywhere qualifies, but matching a word with itself would incorrectly accept everything.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "compare",
+    "found",
     "done"
   ],
   "phasePurposes": {
-    "start": "Find words that occur as substrings of another input word.",
-    "inspect": "Compare distinct word entries. A substring match anywhere qualifies, but matching a word with itself would incorrectly accept everything.",
-    "update": "Compare distinct word entries. A substring match anywhere qualifies, but matching a word with itself would incorrectly accept everything.",
-    "done": "Find words that occur as substrings of another input word."
+    "start": "Begin with an empty answer list and the first word.",
+    "compare": "Check whether the current word appears inside a different word from the list.",
+    "found": "The current word is inside another word, so it joins the answer once.",
+    "done": "Return the words that matched, in the order they appear in the input."
   },
   "edgeCases": [
     "No word is contained in another",
-    "Containment can cross several lengths",
-    "A lone word cannot match itself"
+    "A lone word has no other word to sit inside",
+    "Containment across several lengths",
+    "Equal-length distinct words never match",
+    "A contained word is recorded once even when several words contain it",
+    "A match can sit at the start, middle or end of the container",
+    "The longest allowed word, twelve letters"
   ],
   "checks": [],
   "inputRules": [
-    "The input parser enforces the problem domain and explicit limits for an inspectable trace."
+    "The input must be a JSON array of 1 to 10 distinct lowercase words of up to 12 letters."
   ],
   "verification": {
     "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+    "reason": "Only the node tests in this folder are run for this migration."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "substring-rule", "title": "A word inside another word" },
+          { "id": "distinct-rule", "title": "Compare different entries" },
+          { "id": "edge-no-match", "title": "Edge case: no word is contained in another" },
+          { "id": "edge-lone-word", "title": "Edge case: a lone word gives the empty answer" },
+          { "id": "edge-several-lengths", "title": "Edge case: containment across several lengths" },
+          { "id": "edge-equal-length", "title": "Edge case: equal-length words never match" },
+          { "id": "edge-one-container", "title": "Edge case: one word inside several containers" },
+          { "id": "edge-positions", "title": "Edge case: start, middle and end matches" },
+          { "id": "edge-max-length", "title": "Edge case: the longest allowed word" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "pair-check", "title": "Check each word against the others" },
+          { "id": "stop-early", "title": "One container is enough" },
+          { "id": "why-direction", "title": "Why the direction of the test matters" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise", "title": "Pairwise built-in check" },
+          { "id": "manual-scan", "title": "Brute force: letter-by-letter scan" },
+          { "id": "substring-set", "title": "Collect every substring in a set" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start-answer", "title": "Start with an empty answer" },
+          { "id": "compare-pairs", "title": "Compare a word with another word" },
+          { "id": "record-match", "title": "Record a contained word" },
+          { "id": "return-answer", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

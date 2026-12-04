@@ -18,7 +18,10 @@
   "edgeCases": [
     "One element",
     "Two elements only use singleton intervals",
-    "Repeated values"
+    "Repeated values",
+    "All negative values",
+    "Zeros next to values",
+    "Even-length whole array is excluded"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +30,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "requirement-contiguous", "title": "Subarrays are contiguous" },
+          { "id": "requirement-odd-only", "title": "Only odd lengths count" },
+          { "id": "edge-single-element", "title": "Edge case: one element" },
+          { "id": "edge-two-elements", "title": "Edge case: two elements" },
+          { "id": "edge-repeated-values", "title": "Edge case: repeated values" },
+          { "id": "edge-all-negative", "title": "Edge case: all negative values" },
+          { "id": "edge-zeros", "title": "Edge case: zeros next to values" },
+          { "id": "edge-even-whole-array", "title": "Edge case: even-length whole array" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-coverage", "title": "Each position is covered many times" },
+          { "id": "intuition-start-end", "title": "Starts times ends" },
+          { "id": "intuition-half-odd", "title": "About half have odd length" },
+          { "id": "intuition-weight-sum", "title": "Weight each value" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-enumerate", "title": "Enumerate every subarray" },
+          { "id": "alt-odd-windows", "title": "Slide a window per odd length" },
+          { "id": "alt-contribution", "title": "Count contributions" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-contribution", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-setup", "title": "Start the total" },
+          { "id": "impl-scan", "title": "Visit each position" },
+          { "id": "impl-count", "title": "Count odd coverage" },
+          { "id": "impl-add", "title": "Add the weight" },
+          { "id": "impl-result", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

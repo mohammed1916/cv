@@ -1,4 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -7,35 +10,31 @@ const definition = {
   inputLabel: 'Step values (JSON array of integers)',
   url: 'https://leetcode.com/problems/minimum-value-to-get-positive-step-by-step-sum/',
   complexity: 'O(n) time and O(1) extra space: one pass keeps the running total and the lowest point.',
-  question: "Find the smallest positive starting value so that the running total never falls below one.",
+  question: 'Find the smallest positive starting value so that the running total never falls below one.',
   approaches: [
-    { name: "Track the lowest prefix", intuition: "Find the lowest running total and start from one minus it.", time: "O(n)", space: "O(1)" },
+    { name: 'Track the lowest prefix', intuition: 'Find the lowest running total and start from one minus it.', time: 'O(n)', space: 'O(1)' },
   ],
   examples: [
-    { label: 'Dip to -4', input: '[-3,2,-3,4,2]' },
-    { label: 'All positive', input: '[1,2,3]' },
-    { label: 'One negative', input: '[-5]' },
-    { label: "Single value", input: "[5]" },
-    { label: "Equal zeros", input: "[0,0]" },
-    { label: "Twelve extreme values", input: "[100,-100,100,-100,100,-100,100,-100,100,-100,100,-100]" },
-    { label: "Long run: 12 values", input: "[57,-11,-38,95,-80,-73,-20,-68,-36,52,83,-25]" },
+    { label: 'Mixed dip', input: '[2,-5,1,-4,3]' },
+    { label: 'Climb then drop', input: '[4,-1,-2,-3]' },
+    { label: 'All positive', input: '[2,3,1]' },
+    { label: 'Zeros only', input: '[0,0]' },
+    { label: 'Repeated dips', input: '[-2,-2,-2]' },
+    { label: 'Extremes', input: '[-100,100,-100]' },
   ],
 }
-
-import IndexedSequence from '../../components/shared/IndexedSequence'
 
 const cell = { minWidth: 48, padding: '4px 6px', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--text)', background: 'var(--surface2)' }
 
 export default function MinStartValue() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const nums = run.input
     const { index, total, lowest } = step.snapshot
     const start = 1 - lowest
     const finished = index === null || index === undefined
     const upto = finished ? -1 : index
-    const roleAt = i => (i === lowest && false ? 'low' : '')
     return <>
-      <IndexedSequence label="Steps" length={nums.length} active={index ?? -1} valueAt={i => nums[i]} roleAt={roleAt} />
+      <IndexedSequence label="Steps" length={nums.length} active={index ?? -1} valueAt={i => nums[i]} />
       <div role="img" aria-label="Running path from the chosen start" style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 8 }}>
         <span style={cell}>start<br />{start}</span>
         {nums.slice(0, Math.max(0, upto + 1)).map((_, i) => {

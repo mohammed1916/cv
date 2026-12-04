@@ -188,3 +188,8 @@
   .algorithm-workspace .algorithm-workspace__exit-guided { flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 26px; line-height: 1; color: var(--text); background: color-mix(in srgb, var(--surface2) 65%, transparent); border: 1px solid color-mix(in srgb, var(--border) 70%, transparent); backdrop-filter: blur(10px); }
   .algorithm-workspace .algorithm-workspace__exit-guided:hover { background: var(--surface2); }
 }
+
+/* A compared pair: the active index and its mirror both get a clear border, so two boxes stand out. */
+.algorithm-sequence__cell.is-active { border: 2px solid var(--primary); }
+.algorithm-sequence__cell[data-role="mirror"] { border: 2px solid var(--primary); font-weight: 700; }
+.algorithm-sequence__cell[data-role="settled"] { background: color-mix(in srgb, var(--success) 16%, var(--surface2)); }

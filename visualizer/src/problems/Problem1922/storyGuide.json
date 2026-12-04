@@ -16,9 +16,14 @@
     "done": "Count length-n digit strings with even digits at even indices and prime digits at odd indices."
   },
   "edgeCases": [
-    "One even-indexed digit",
-    "Equal counts of even and odd positions",
-    "Largest supported length"
+    "Minimum length: one even-indexed digit",
+    "Two positions: one even and one odd index",
+    "Odd length: one more even-indexed digit",
+    "Even length with equal parity counts",
+    "Modulus reduction at the largest supported length",
+    "Largest supported length 40",
+    "Zero length is rejected",
+    "Length above the visualization cap is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-minimum", "title": "Edge case: minimum length" },
+          { "id": "edge-two-positions", "title": "Edge case: two positions" },
+          { "id": "edge-odd-length", "title": "Edge case: odd length" },
+          { "id": "edge-equal-parity", "title": "Edge case: equal parity counts" },
+          { "id": "edge-modulus", "title": "Edge case: modulus reduction" },
+          { "id": "edge-largest", "title": "Edge case: largest supported length" },
+          { "id": "edge-zero-rejected", "title": "Edge case: zero length is rejected" },
+          { "id": "edge-above-cap", "title": "Edge case: length above the cap" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "positions-alternate", "title": "Positions alternate" },
+          { "id": "independent-choices", "title": "Choices are independent" },
+          { "id": "repeated-squaring", "title": "Powers by repeated squaring" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate", "title": "Enumerate every string" },
+          { "id": "position-dp", "title": "Track states position by position" },
+          { "id": "fast-power", "title": "Fast exponentiation" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "even", "title": "Raise 5 to the even-position count" },
+          { "id": "odd", "title": "Raise 4 to the odd-position count" },
+          { "id": "done", "title": "Multiply the two powers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

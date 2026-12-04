@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import View from './View'
-import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples, complexity } from './algorithm.js'
+import { buildTrace, parseInput, code, python, pythonLineMap, phases, complexity } from './algorithm.js'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps, edgeExamples } from './LearningScenes'
 
 const definition = {
   number: '1626',
@@ -10,7 +12,7 @@ const definition = {
   python,
   pythonLineMap,
   phases,
-  examples,
+  examples: edgeExamples.map(({ label, input }) => ({ label, input })),
   complexity,
   inputLabel: 'Object with scores and ages, equal-length arrays (1 to 12 players in this visual)',
   url: 'https://leetcode.com/problems/best-team-with-no-conflicts/',
@@ -21,8 +23,11 @@ const definition = {
 }
 
 export default function Problem1626Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <View run={run} step={step} />}
     renderReasoning={() => <>
       <p>After sorting by age, a team is conflict-free when its scores never drop as the players get older.</p>

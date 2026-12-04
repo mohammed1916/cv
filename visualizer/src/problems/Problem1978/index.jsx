@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1978',
@@ -13,18 +15,23 @@ const definition = {
   url: 'https://leetcode.com/problems/employees-whose-manager-left-the-company/',
   complexity: 'O(e) with a hash set of IDs for the manager check. A database runs a filter and an anti-join.',
   question: "List employees whose salary is below a threshold and whose manager has left the company.",
+  intuition: 'Filter the low-paid employees who report to someone, then keep those whose manager ID is not in the employee table.',
   approaches: [
     { name: "Filter and anti-join", intuition: "Filter salaries below the threshold with a manager, then keep those whose manager is not an employee.", time: "O(n log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'One affected', input: '{"employees":[[1,"Kalel",11,20000],[11,"Joziah",6,40000],[6,"Ann",null,90000],[7,"Bo",8,10000]]}' },
-    { label: 'None affected', input: '{"employees":[[3,"Cy",9,10000],[9,"Di",null,80000]]}' },
+    { label: 'Threshold and a departed manager', input: '{"employees":[[1,"Mira",40,30000],[2,"Wren",40,29999],[3,"Ilse",null,10000]]}' },
+    { label: 'Manager still present', input: '{"employees":[[6,"Vera",7,15000],[7,"Juno",null,95000]]}' },
+    { label: 'Several results, ordered by id', input: '{"employees":[[20,"Nia",99,5000],[3,"Eli",98,8000],[12,"Zed",1,50000],[15,"Sol",77,1000]]}' },
   ],
 }
 
 export default function Problem1978Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <>
       <p>Stage: <strong>{step.stage}</strong></p>
       <table aria-label={`Rows after ${step.stage}`} style={{ borderCollapse: 'collapse' }}>

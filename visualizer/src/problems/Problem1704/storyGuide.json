@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "even-length", "title": "Even length only" },
+          { "id": "split-middle", "title": "Split at the middle" },
+          { "id": "vowels-both-cases", "title": "Vowels in both cases" },
+          { "id": "vowel-totals-only", "title": "Only vowel totals matter" },
+          { "id": "edge-smallest-pair", "title": "Edge: smallest pair" },
+          { "id": "edge-only-consonants", "title": "Edge: only consonants" },
+          { "id": "edge-different-totals", "title": "Edge: different totals" },
+          { "id": "edge-all-vowels", "title": "Edge: all vowels" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "count-each-half", "title": "Count each half" },
+          { "id": "compare-totals", "title": "Compare the totals" },
+          { "id": "same-count-not-same-letters", "title": "Same count, different letters" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "two-counters", "title": "Two counters" },
+          { "id": "running-difference", "title": "One running difference" },
+          { "id": "store-then-compare", "title": "Store vowels, then compare" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "split", "title": "Split the string" },
+          { "id": "left", "title": "Count the left half" },
+          { "id": "right", "title": "Count the right half" },
+          { "id": "done", "title": "Compare the counts" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

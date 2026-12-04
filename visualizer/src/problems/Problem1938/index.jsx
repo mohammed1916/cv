@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1938',
@@ -25,8 +27,11 @@ const definition = {
 }
 
 export default function Problem1938Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <>
       <p>Parent array: <code>{JSON.stringify(run.input.parents)}</code></p>
       <div aria-label="Root path in the trie" style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>

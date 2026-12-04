@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "What the answer means" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "dominance-rule", "title": "Dominance in one direction" },
+          { "id": "edge-single-letter", "title": "One letter each" },
+          { "id": "edge-identical", "title": "Identical words" },
+          { "id": "edge-anagram", "title": "Rearranged words" },
+          { "id": "edge-crossing", "title": "Crossing letters" },
+          { "id": "edge-repeated-top", "title": "Repeats hide a crossing" },
+          { "id": "edge-tie-then-win", "title": "Tie, then one winner" },
+          { "id": "edge-all-minimum", "title": "All smallest letters" },
+          { "id": "edge-longest", "title": "Longest allowed input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "sorted-pairing", "title": "Smallest with smallest" },
+          { "id": "position-test", "title": "One failing position" },
+          { "id": "either-direction", "title": "Two directions" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force", "title": "Try every rearrangement" },
+          { "id": "counting-letters", "title": "Count the letters" },
+          { "id": "sort-and-compare", "title": "Sort and compare" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "choose-sort", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Hold both words" },
+          { "id": "impl-sort", "title": "Sort both words" },
+          { "id": "impl-compare", "title": "Compare a position" },
+          { "id": "impl-fail", "title": "A direction fails" },
+          { "id": "impl-done", "title": "Report the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

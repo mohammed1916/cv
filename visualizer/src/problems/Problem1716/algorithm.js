@@ -33,11 +33,11 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Within the first week', input: '5' },
-  { label: 'Into the second week', input: '9' },
-  { label: 'Three weeks', input: '15' },
   { label: 'First day', input: '1' },
-  { label: 'Exact week', input: '7' },
+  { label: 'End of first week', input: '7' },
+  { label: 'First higher Monday', input: '8' },
+  { label: 'Partial second week', input: '13' },
+  { label: 'Three weeks', input: '22' },
   { label: 'Long run: 1000 days', input: '1000' },
 ]
 

@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { EDGE_EXAMPLES } from './learningSteps'
 
 const definition = {
   number: '1652',
@@ -11,20 +14,11 @@ const definition = {
   approaches: [
     { name: "Sum each window", intuition: "Sum the window directly for each position from the unchanged input.", time: "O(n * |k|)", space: "O(n)" },
   ],
-  examples: [
-    { label: 'Forward window', input: '{"code":[6,1,3,8],"k":2}' },
-    { label: 'Backward window', input: '{"code":[2,9,4],"k":-1}' },
-    { label: 'Zero window', input: '{"code":[1,5,2,7],"k":0}' },
-    { label: 'One value', input: '{"code":[7],"k":0}' },
-    { label: 'Equal values', input: '{"code":[5,5,5],"k":1}' },
-    { label: 'Zero shift', input: '{"code":[4,-2,9],"k":0}' },
-    { label: 'Extreme limits', input: '{"code":[-100,100,-100,100,-100,100,-100,100,-100,100,-100,100,-100,100,-100,100,-100,100,-100,100],"k":-19}' },
-    { label: 'Long run: 20 values', input: '{"code":[-98,32,73,95,-58,86,100,64,-37,97,-32,100,53,33,-44,-79,46,93,84,38],"k":3}' },
-  ],
+  examples: EDGE_EXAMPLES.map(({ label, input }) => ({ label, input })),
 }
 
 export default function DefuseTheBomb() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { values, index, window, sum, output } = step.snapshot
     return <>
       <div role="img" aria-label="Circular values" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

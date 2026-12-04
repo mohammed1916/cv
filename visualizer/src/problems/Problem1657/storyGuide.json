@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-statement", "title": "Two words and two moves" },
+          { "id": "problem-output", "title": "One boolean answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-moves", "title": "The two allowed moves" },
+          { "id": "req-letter-set", "title": "Same counts, different letters" },
+          { "id": "req-counts", "title": "Same letters, different counts" },
+          { "id": "req-redistribute", "title": "Counts move between letters" },
+          { "id": "req-identical", "title": "Identical words" },
+          { "id": "req-length", "title": "Different lengths" },
+          { "id": "req-single-letter", "title": "One letter each" },
+          { "id": "req-both-checks", "title": "Both checks must pass" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-tallies", "title": "Tallies ignore position" },
+          { "id": "intuition-sorted-profile", "title": "Sorted counts ignore letter names" },
+          { "id": "intuition-letters-fixed", "title": "The letter set is fixed" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Search every reachable word" },
+          { "id": "alt-letter-by-letter", "title": "Compare letters by name" },
+          { "id": "alt-sorted-profile", "title": "Compare sorted profiles" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-profile-check", "title": "Chosen profile check" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build-start", "title": "Read both words" },
+          { "id": "build-tally", "title": "Tally letters" },
+          { "id": "build-letters", "title": "Compare letter sets" },
+          { "id": "build-frequencies", "title": "Compare frequencies" },
+          { "id": "build-done", "title": "Decide" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

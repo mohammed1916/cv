@@ -18,7 +18,10 @@
   "edgeCases": [
     "No digit can improve",
     "Stop before a decrease and ignore later improvements",
-    "Mutation begins with a zero digit"
+    "Mutation begins with a zero digit",
+    "Equal mapping keeps the block going",
+    "Single digit input",
+    "Longest allowed input: twelve digits"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +30,142 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-one-block",
+            "title": "One contiguous block"
+          },
+          {
+            "id": "req-digit-map",
+            "title": "Digits map one by one"
+          },
+          {
+            "id": "edge-no-raise",
+            "title": "Edge case: no digit can improve"
+          },
+          {
+            "id": "edge-stop-decrease",
+            "title": "Edge case: stop before a decrease"
+          },
+          {
+            "id": "edge-zero-start",
+            "title": "Edge case: mutation begins with a zero"
+          },
+          {
+            "id": "edge-equal-mapping",
+            "title": "Edge case: equal mapping keeps the block"
+          },
+          {
+            "id": "edge-single-digit",
+            "title": "Edge case: single digit"
+          },
+          {
+            "id": "edge-longest",
+            "title": "Edge case: longest allowed input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-first-raise",
+            "title": "Start at the first raise"
+          },
+          {
+            "id": "intuition-keep-going",
+            "title": "Keep going while no digit drops"
+          },
+          {
+            "id": "intuition-stop-at-drop",
+            "title": "A drop ends the block"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute-blocks",
+            "title": "Try every block"
+          },
+          {
+            "id": "alt-start-each-position",
+            "title": "Extend from every start"
+          },
+          {
+            "id": "alt-map-every-digit",
+            "title": "Map every digit independently"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Greedy from the first raise"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "find",
+            "title": "Find the start"
+          },
+          {
+            "id": "mutate",
+            "title": "Mutate the block"
+          },
+          {
+            "id": "done",
+            "title": "Return the result"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -38,14 +38,14 @@ export const phases = [
   { id: 'done', label: 'Result', description: 'Every position of arr was covered by a matching piece.' },
 ]
 
+// Authored for this visualizer; none of these inputs is taken from a problem statement.
 export const examples = [
-  { label: 'Pieces in a different order', input: '{"arr":[6,2,9,4,8],"pieces":[[9,4],[6,2],[8]]}' },
-  { label: 'No piece starts with 1', input: '{"arr":[1,3,5,7],"pieces":[[2,4,6,8]]}' },
-  { label: 'Single piece', input: '{"arr":[3,1],"pieces":[[3,1]]}' },
-  { label: 'One piece', input: '{"arr":[5],"pieces":[[5]]}' },
-  { label: 'Reordered pieces', input: '{"arr":[15,88,42,7],"pieces":[[42,7],[15,88]]}' },
-  { label: 'No valid order', input: '{"arr":[49,18,16],"pieces":[[16,18,49]]}' },
-  { label: 'Long run: 20 values in shuffled pieces', input: '{"arr":[30,14,41,47,10,44,42,89,94,57,17,67,45,74,29,2,4,88,62,33],"pieces":[[33],[45,74],[29,2,4,88],[94,57,17],[30,14,41,47],[67],[10],[62],[44,42,89]]}' },
+  { label: 'Shuffled pieces', input: '{"arr":[8,40,1,22,5],"pieces":[[1,22],[5],[8,40]]}' },
+  { label: 'Missing start', input: '{"arr":[4,9,2],"pieces":[[2],[7,9]]}' },
+  { label: 'Reversed internal order', input: '{"arr":[20,11,36],"pieces":[[11,20],[36]]}' },
+  { label: 'Single whole piece', input: '{"arr":[3,1,8],"pieces":[[3,1,8]]}' },
+  { label: 'Fails mid-walk', input: '{"arr":[14,27,3,60],"pieces":[[14],[3,27],[60]]}' },
+  { label: 'Single value', input: '{"arr":[50],"pieces":[[50]]}' },
 ]
 
 export const complexity = 'O(n) time and O(n) space for arr of length n with all pieces together of length n.'

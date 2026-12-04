@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-absent", "title": "Word absent" },
+          { "id": "req-overlap", "title": "Repeated word overlaps itself" },
+          { "id": "req-longer", "title": "Word longer than sequence" },
+          { "id": "req-single", "title": "Single letter" },
+          { "id": "req-whole", "title": "Whole sequence repeated" },
+          { "id": "req-contiguous", "title": "Copies are contiguous" },
+          { "id": "req-largest-first", "title": "The largest count is wanted" },
+          { "id": "req-zero", "title": "Zero is always available" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-grow", "title": "Candidates grow" },
+          { "id": "intuition-count-down", "title": "Count down" },
+          { "id": "intuition-stop", "title": "The first hit is the answer" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-count-up", "title": "Count up instead" },
+          { "id": "alt-every-start", "title": "Try every start position" },
+          { "id": "alt-test-all", "title": "Test every count" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-count-down", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Set the top count" },
+          { "id": "impl-try", "title": "Try a count" },
+          { "id": "impl-found", "title": "Stop at the first match" },
+          { "id": "impl-done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

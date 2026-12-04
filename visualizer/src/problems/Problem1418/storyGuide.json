@@ -1,31 +1,120 @@
 {
   "number": "1418",
   "title": "Display Table of Food Orders in a Restaurant",
-  "goal": "Build a restaurant display table grouped by table number and food name.",
-  "strategy": "Food columns sort alphabetically while table rows sort numerically. Group counts ignore customer names and fill missing table-food combinations with zero.",
+  "goal": "Build a restaurant display table with one row per table number and one column per food, holding the order counts.",
+  "strategy": "Count each order into its table and food cell in one pass, sort the food names and the table numbers, then print each row with zero for any missing cell.",
   "phases": [
-    "start",
-    "inspect",
-    "update",
-    "done"
+    "read",
+    "foods",
+    "tables",
+    "fill",
+    "result"
   ],
   "phasePurposes": {
-    "start": "Build a restaurant display table grouped by table number and food name.",
-    "inspect": "Food columns sort alphabetically while table rows sort numerically. Group counts ignore customer names and fill missing table-food combinations with zero.",
-    "update": "Food columns sort alphabetically while table rows sort numerically. Group counts ignore customer names and fill missing table-food combinations with zero.",
-    "done": "Build a restaurant display table grouped by table number and food name."
+    "read": "Count each order in its table row and food column.",
+    "foods": "Sort the food names alphabetically to make the column order.",
+    "tables": "Sort the table numbers numerically to make the row order.",
+    "fill": "Print each table row, with zero for a food the table never ordered.",
+    "result": "Return the header row followed by one row per table."
   },
   "edgeCases": [
-    "Only one table and one food",
-    "Same food ordered by several customers",
-    "Table numbers sort numerically"
+    "A single order",
+    "One food for every table",
+    "One food ordered many times at one table",
+    "The same customer ordering twice",
+    "Table numbers sort as numbers",
+    "Leading zeros in a table number",
+    "A table-food pair with no orders prints zero",
+    "The order count limits from 1 to 500"
   ],
   "checks": [],
   "inputRules": [
-    "The input parser enforces the problem domain and explicit limits for an inspectable trace."
+    "The input is a JSON array of 1 to 500 orders, each [customer, table, food].",
+    "A table is a positive whole number of up to four digits; a food name is 1 to 20 letters or spaces."
   ],
   "verification": {
     "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+    "reason": "Node tests for Problem1418 are the only verification requested for this migration."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "order-rule", "title": "Each order fills one cell" },
+          { "id": "grid-rule", "title": "Foods are columns, tables are rows" },
+          { "id": "edge-single-order", "title": "Edge case: a single order" },
+          { "id": "edge-one-food", "title": "Edge case: one food for every table" },
+          { "id": "edge-repeated-food", "title": "Edge case: one food ordered many times" },
+          { "id": "edge-same-customer", "title": "Edge case: the same customer ordering twice" },
+          { "id": "edge-numeric-table-order", "title": "Edge case: table numbers sort as numbers" },
+          { "id": "edge-leading-zeros", "title": "Edge case: leading zeros in a table number" },
+          { "id": "edge-missing-cell", "title": "Edge case: a missing pair prints zero" },
+          { "id": "edge-order-limits", "title": "Edge case: the order count limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-count-first", "title": "Count before printing" },
+          { "id": "intuition-sorted-axes", "title": "Sorted axes fix the layout" },
+          { "id": "intuition-sparse-zeros", "title": "Store only what occurred" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "scan-per-cell", "title": "Rescan the orders for every cell" },
+          { "id": "sort-the-orders", "title": "Sort the orders, then count runs" },
+          { "id": "preallocated-grid", "title": "Preallocate a full grid" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "count-orders", "title": "Count each order" },
+          { "id": "sort-foods", "title": "Sort the food names" },
+          { "id": "sort-tables", "title": "Sort the table numbers" },
+          { "id": "fill-rows", "title": "Fill each table row" },
+          { "id": "result", "title": "Return the header and rows" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

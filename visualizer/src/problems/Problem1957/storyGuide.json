@@ -18,7 +18,10 @@
   "edgeCases": [
     "Already valid paired runs",
     "One long repeated run",
-    "One character needs no deletion"
+    "One character needs no deletion",
+    "A run of exactly three",
+    "A run resets after a different letter",
+    "Two runs side by side"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +30,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-keep-or-delete", "title": "Keep or delete each letter" },
+          { "id": "rule-triple", "title": "Two is allowed, three is not" },
+          { "id": "edge-paired-runs", "title": "Edge case: already valid paired runs" },
+          { "id": "edge-long-run", "title": "Edge case: one long repeated run" },
+          { "id": "edge-single-letter", "title": "Edge case: one character needs no deletion" },
+          { "id": "edge-exact-triple", "title": "Edge case: a run of exactly three" },
+          { "id": "edge-reset-after-break", "title": "Edge case: a run resets after a different letter" },
+          { "id": "edge-two-runs", "title": "Edge case: two runs side by side" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "idea-last-two", "title": "Only the last two kept letters matter" },
+          { "id": "idea-drop-third", "title": "Drop the third letter in a row" },
+          { "id": "idea-greedy", "title": "Greedy from left to right is safe" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-run-cap", "title": "Cap each run at two" },
+          { "id": "alt-rescan", "title": "Repeatedly delete triples" },
+          { "id": "alt-dp", "title": "Dynamic programming over the last two kept letters" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "scan", "title": "Scan each letter" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

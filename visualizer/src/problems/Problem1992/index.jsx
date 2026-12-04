@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1992',
@@ -12,14 +14,17 @@ const definition = {
     { name: "Corner scan and extend", intuition: "Scan for top-left corners and extend each group down and right to its bottom-right corner.", time: "O(m n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Two groups', input: '[[1,1,0],[0,0,1],[0,0,1]]' },
-    { label: 'Long strip', input: '[[0,1,1,0],[0,1,1,0]]' },
-    { label: 'Only forest', input: '[[0,0],[0,0]]' },
+    { label: 'Two diagonal groups', input: '[[1,0],[0,1]]' },
+    { label: 'Separated groups', input: '[[1,0,1],[0,0,0],[1,1,0]]' },
+    { label: 'Strips', input: '[[1,0,1,1,1],[1,0,0,0,0],[1,0,0,0,0]]' },
+    { label: 'Only forest', input: '[[0,0,0],[0,0,0]]' },
   ],
 }
 
 export default function FindAllGroupsOfFarmland() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
     const { land, cell, groups, group } = step.snapshot
     const inGroup = (r, c) => groups.some(([t, l, b, rr]) => r >= t && r <= b && c >= l && c <= rr)
     return <>

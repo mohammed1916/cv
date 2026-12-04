@@ -27,5 +27,142 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-input",
+            "title": "Input: the number of days"
+          },
+          {
+            "id": "problem-output",
+            "title": "Output: the total saved"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "edge-first-day",
+            "title": "Edge: first day"
+          },
+          {
+            "id": "edge-end-of-first-week",
+            "title": "Edge: end of first week"
+          },
+          {
+            "id": "edge-first-higher-monday",
+            "title": "Edge: first higher Monday"
+          },
+          {
+            "id": "req-partial-week",
+            "title": "Stop mid-week"
+          },
+          {
+            "id": "req-monday-reset",
+            "title": "Monday does not continue Sunday"
+          },
+          {
+            "id": "req-week-block",
+            "title": "Each week's sum"
+          },
+          {
+            "id": "req-input-range",
+            "title": "Input range"
+          },
+          {
+            "id": "req-total-not-last",
+            "title": "Total, not last deposit"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-daily-step",
+            "title": "A daily staircase"
+          },
+          {
+            "id": "intuition-monday-reset",
+            "title": "Monday restarts higher"
+          },
+          {
+            "id": "intuition-week-block",
+            "title": "Weeks grow in blocks"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-simulate-days",
+            "title": "Simulate every day"
+          },
+          {
+            "id": "alt-week-formula",
+            "title": "Closed form by weeks"
+          },
+          {
+            "id": "alt-loop-weeks",
+            "title": "Loop over weeks"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-simulation",
+            "title": "Chosen: simulate days"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start with nothing saved"
+          },
+          {
+            "id": "impl-deposit",
+            "title": "Deposit each day"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the total"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

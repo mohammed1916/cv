@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2012',
@@ -12,14 +14,17 @@ const definition = {
     { name: "Prefix maximum and suffix minimum", intuition: "Precompute prefix maxima and suffix minima, then check the two conditions at each index.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Global beauty', input: '[1,2,5,3,6]' },
-    { label: 'Increasing', input: '[1,2,3,4]' },
-    { label: 'Decreasing', input: '[5,4,3,2]' },
+    { label: 'Every interior value earns two', input: '[4,6,9,12,15]' },
+    { label: 'Equal neighbours', input: '[1,3,3,5]' },
+    { label: 'Local neighbours only', input: '[1,4,5,2,6]' },
+    { label: 'Descending', input: '[9,7,4,2]' },
+    { label: 'Single interior position', input: '[1,5,9]' },
   ],
 }
 
 export default function SumOfBeautyInArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { nums, prefixMax, suffixMin, index, beauty, total } = step.snapshot
     return <>
       <table aria-label="Prefix maxima and suffix minima" style={{ borderCollapse: 'collapse', fontFamily: 'monospace', color: 'var(--text)' }}>

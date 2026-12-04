@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-output",
+            "title": "Expected output"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-length",
+            "title": "Same numbers, same length"
+          },
+          {
+            "id": "req-contiguous",
+            "title": "Copies stay together"
+          },
+          {
+            "id": "req-frequency-first",
+            "title": "Rare values first"
+          },
+          {
+            "id": "req-tie-larger-first",
+            "title": "Ties go to the larger value"
+          },
+          {
+            "id": "edge-all-distinct",
+            "title": "Edge: all values distinct"
+          },
+          {
+            "id": "edge-one-value",
+            "title": "Edge: one value repeated"
+          },
+          {
+            "id": "edge-two-equal-groups",
+            "title": "Edge: equal-frequency groups"
+          },
+          {
+            "id": "edge-single-element",
+            "title": "Edge: single element"
+          },
+          {
+            "id": "edge-negative-extremes",
+            "title": "Edge: negatives and extremes"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intu-count-first",
+            "title": "Count before comparing"
+          },
+          {
+            "id": "intu-sort-key",
+            "title": "A pair sort key"
+          },
+          {
+            "id": "intu-expand",
+            "title": "Expand each block"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-recount",
+            "title": "Recount inside the comparator"
+          },
+          {
+            "id": "alt-frequency-buckets",
+            "title": "Frequency buckets"
+          },
+          {
+            "id": "alt-stable-sort",
+            "title": "Two stable sorts"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "select-count-then-sort",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "count",
+            "title": "Count"
+          },
+          {
+            "id": "order",
+            "title": "Order"
+          },
+          {
+            "id": "expand",
+            "title": "Expand"
+          },
+          {
+            "id": "done",
+            "title": "Result"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

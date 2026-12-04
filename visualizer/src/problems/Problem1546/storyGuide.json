@@ -27,5 +27,154 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-input",
+            "title": "Input"
+          },
+          {
+            "id": "problem-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "requirement-disjoint",
+            "title": "Subarrays do not overlap"
+          },
+          {
+            "id": "requirement-count",
+            "title": "Return a count"
+          },
+          {
+            "id": "edge-single-element",
+            "title": "Single element"
+          },
+          {
+            "id": "edge-zero-values",
+            "title": "Zero values"
+          },
+          {
+            "id": "edge-no-target",
+            "title": "No target match"
+          },
+          {
+            "id": "edge-whole-array",
+            "title": "Whole array is one match"
+          },
+          {
+            "id": "edge-negative-values",
+            "title": "Negative values"
+          },
+          {
+            "id": "edge-prefix-zero-start",
+            "title": "Starting prefix zero"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-prefix",
+            "title": "Prefix differences"
+          },
+          {
+            "id": "intuition-set-lookup",
+            "title": "Remembered prefixes"
+          },
+          {
+            "id": "intuition-earliest-end",
+            "title": "Earliest end first"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-enumerate",
+            "title": "List every subarray"
+          },
+          {
+            "id": "alt-dp",
+            "title": "Dynamic programming over ends"
+          },
+          {
+            "id": "alt-no-reset",
+            "title": "Never forget prefixes"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "selection-greedy-prefix",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Start"
+          },
+          {
+            "id": "extend",
+            "title": "Extend prefix"
+          },
+          {
+            "id": "match",
+            "title": "Check remembered"
+          },
+          {
+            "id": "cut",
+            "title": "Take subarray"
+          },
+          {
+            "id": "remember",
+            "title": "Remember prefix"
+          },
+          {
+            "id": "done",
+            "title": "Complete"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const cell = { minWidth: 36, textAlign: 'center', border: '1px solid var(--border)', padding: 4, fontFamily: 'monospace' }
 
@@ -14,18 +16,17 @@ const definition = {
     { name: "Pair symmetric values", intuition: "Each value in the lower half needs the gap to the middle, and those gaps sum to the answer.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Three', input: '3' },
-    { label: 'Six', input: '6' },
-    { label: 'Ten', input: '10' },
     { label: 'Smallest n', input: '1' },
-    { label: 'Two', input: '2' },
+    { label: 'Two entries', input: '2' },
+    { label: 'Even count', input: '4' },
+    { label: 'Odd count', input: '5' },
+    { label: 'Ten', input: '10' },
     { label: 'Largest n', input: '100' },
-    { label: 'Long run: n 99', input: '99' },
   ],
 }
 
 export default function MinimumOperationsEqual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { arr, target, index, need, ops } = step.snapshot
     return <>
       <div aria-label="Array values" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

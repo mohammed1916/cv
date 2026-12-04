@@ -4,21 +4,22 @@
   "goal": "Find the smallest available chair assigned to the target arrival.",
   "strategy": "Process arrivals in time order. Release every chair whose owner leaves at or before the arrival, then choose the smallest free chair.",
   "phases": [
-    "start",
-    "inspect",
-    "update",
+    "replay",
     "done"
   ],
   "phasePurposes": {
-    "start": "Find the smallest available chair assigned to the target arrival.",
-    "inspect": "Process arrivals in time order. Release every chair whose owner leaves at or before the arrival, then choose the smallest free chair.",
-    "update": "Process arrivals in time order. Release every chair whose owner leaves at or before the arrival, then choose the smallest free chair.",
-    "done": "Find the smallest available chair assigned to the target arrival."
+    "replay": "Process departures before arrivals at the same moment. Each arrival takes the smallest free chair.",
+    "done": "The chair of the target friend at its arrival is the answer."
   },
   "edgeCases": [
-    "Departure equals another arrival",
-    "Target is the first arrival despite its index",
-    "All earlier friends still occupy chairs"
+    "Departure at the same moment as another arrival",
+    "Target arrives first despite a later index",
+    "Every earlier friend still occupies a chair",
+    "The lowest free chair is taken",
+    "Two friends leave at the same moment",
+    "Two friends only",
+    "Target has index zero but arrives last",
+    "A second chair while the first is still occupied"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +28,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "release-rule", "title": "Chairs return at departure" },
+          { "id": "edge-same-moment", "title": "Edge case: departure at the same moment as an arrival" },
+          { "id": "edge-target-first-index", "title": "Edge case: target arrives first despite a later index" },
+          { "id": "edge-all-occupied", "title": "Edge case: every earlier friend still seated" },
+          { "id": "edge-lowest-free", "title": "Edge case: the lowest free chair is taken" },
+          { "id": "edge-two-leave-together", "title": "Edge case: two friends leave at the same moment" },
+          { "id": "edge-two-friends", "title": "Edge case: two friends only" },
+          { "id": "edge-target-last-index-zero", "title": "Edge case: index zero arrives last" },
+          { "id": "edge-second-chair", "title": "Edge case: a second chair while the first is occupied" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "arrival-order", "title": "Time order decides everything" },
+          { "id": "chair-pool", "title": "A pool of free chairs" },
+          { "id": "release-first", "title": "Release before arriving" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "minute-by-minute", "title": "Check every moment" },
+          { "id": "two-heaps", "title": "Two heaps on events" },
+          { "id": "sorted-free-list", "title": "Sorted list of free chairs" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "replay", "title": "Replay the events in time order" },
+          { "id": "done", "title": "Return the target's chair" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

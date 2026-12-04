@@ -16,9 +16,14 @@
     "done": "Find the first day every room has been visited."
   },
   "edgeCases": [
-    "Every odd visit returns to the same room",
+    "Only two rooms",
     "Every return goes back to room zero",
-    "Only two rooms"
+    "Every odd visit returns to the same room",
+    "Each room returns to the room before it",
+    "The last room returns to room zero",
+    "Largest input, where the answer stays below the modulus",
+    "One room is outside the input range",
+    "nextVisit[i] above i is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-two-rooms", "title": "Edge case: only two rooms" },
+          { "id": "edge-all-return-zero", "title": "Edge case: every return goes to room zero" },
+          { "id": "edge-self-return", "title": "Edge case: every odd visit returns to the same room" },
+          { "id": "edge-chain-back", "title": "Edge case: each room returns to the room before it" },
+          { "id": "edge-last-room-zero", "title": "Edge case: the last room returns to room zero" },
+          { "id": "edge-largest-input", "title": "Edge case: largest input and the modulus" },
+          { "id": "edge-one-room", "title": "Edge case: one room is outside the input range" },
+          { "id": "edge-bad-return", "title": "Edge case: nextVisit[i] above i is rejected" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-round-trip", "title": "A first exit costs a round trip" },
+          { "id": "intuition-prefix-sums", "title": "Round trips add up" },
+          { "id": "intuition-first-arrival", "title": "First arrivals are running totals" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-simulate", "title": "Simulate every day" },
+          { "id": "alt-quadratic-sum", "title": "Sum the round trips directly" },
+          { "id": "alt-prefix-sums", "title": "Keep running prefix sums" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Room 0 is reached on day 0" },
+          { "id": "room", "title": "Cost of leaving room i" },
+          { "id": "arrive", "title": "First arrival at room i + 1" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

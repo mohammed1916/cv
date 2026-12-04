@@ -18,7 +18,10 @@
   "edgeCases": [
     "First candy on day zero",
     "Daily cap one fixes exact progress",
-    "Only one candy type"
+    "Only one candy type",
+    "Day after the favorite type is finished",
+    "Pace too slow for the favorite type",
+    "Large cap reaches the favorite type early"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +30,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "daily-limit", "title": "Eat at least one, at most cap, each day" },
+          { "id": "candy-order", "title": "Candies are eaten in type order" },
+          { "id": "edge-first-day", "title": "Edge case: first candy on day zero" },
+          { "id": "edge-cap-one", "title": "Edge case: daily cap one" },
+          { "id": "edge-single-type", "title": "Edge case: only one candy type" },
+          { "id": "edge-too-late", "title": "Edge case: day after the type is finished" },
+          { "id": "edge-too-slow", "title": "Edge case: pace too slow" },
+          { "id": "edge-large-cap", "title": "Edge case: large cap reaches early" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "prefix-ranges", "title": "Each type owns a range of candy numbers" },
+          { "id": "pace-window", "title": "Pace covers a range of candy numbers" },
+          { "id": "overlap-test", "title": "Two ranges, one overlap test" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "walk-candies", "title": "Walk every candy in order" },
+          { "id": "scan-types", "title": "Scan all types for each query" },
+          { "id": "simulate-days", "title": "Simulate every day up to the query" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "prefix", "title": "Build the running totals" },
+          { "id": "window", "title": "Find the favorite type's candy numbers" },
+          { "id": "pace", "title": "Check the pace against the range" },
+          { "id": "done", "title": "Return the answers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

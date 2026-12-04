@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1444',
@@ -12,13 +14,11 @@ const definition = {
     { name: "Dynamic programming with prefix counts", intuition: "Use apple counts over rectangles to decide whether a cut is valid.", time: "O(k rows cols (rows + cols))", space: "O(rows cols)" },
   ],
   examples: [
-    { label: 'Two pieces', input: '{"pizza":["..A","A..",".A."],"k":2}' },
-    { label: 'Three pieces', input: '{"pizza":["..A","A..",".A."],"k":3}' },
-    { label: 'Corners', input: '{"pizza":["A.A","...","A.A"],"k":2}' },
-    { label: 'Single cell', input: '{"pizza":["A"],"k":1}' },
-    { label: 'Equal rows, two pieces', input: '{"pizza":["AA","AA"],"k":2}' },
-    { label: 'Largest pizza: 50 by 50', input: '{"pizza":["A....A....A....A....A....A....A....A....A....A....",".A....A....A....A....A....A....A....A....A....A...","..A....A....A....A....A....A....A....A....A....A..","...A....A....A....A....A....A....A....A....A....A.","....A....A....A....A....A....A....A....A....A....A","A....A....A....A....A....A....A....A....A....A....",".A....A....A....A....A....A....A....A....A....A...","..A....A....A....A....A....A....A....A....A....A..","...A....A....A....A....A....A....A....A....A....A.","....A....A....A....A....A....A....A....A....A....A","A....A....A....A....A....A....A....A....A....A....",".A....A....A....A....A....A....A....A....A....A...","..A....A....A....A....A....A....A....A....A....A..","...A....A....A....A....A....A....A....A....A....A.","....A....A....A....A....A....A....A....A....A....A","A....A....A....A....A....A....A....A....A....A....",".A....A....A....A....A....A....A....A....A....A...","..A....A....A....A....A....A....A....A....A....A..","...A....A....A....A....A....A....A....A....A....A.","....A....A....A....A....A....A....A....A....A....A","A....A....A....A....A....A....A....A....A....A....",".A....A....A....A....A....A....A....A....A....A...","..A....A....A....A....A....A....A....A....A....A..","...A....A....A....A....A....A....A....A....A....A.","....A....A....A....A....A....A....A....A....A....A","A....A....A....A....A....A....A....A....A....A....",".A....A....A....A....A....A....A....A....A....A...","..A....A....A....A....A....A....A....A....A....A..","...A....A....A....A....A....A....A....A....A....A.","....A....A....A....A....A....A....A....A....A....A","A....A....A....A....A....A....A....A....A....A....",".A....A....A....A....A....A....A....A....A....A...","..A....A....A....A....A....A....A....A....A....A..","...A....A....A....A....A....A....A....A....A....A.","....A....A....A....A....A....A....A....A....A....A","A....A....A....A....A....A....A....A....A....A....",".A....A....A....A....A....A....A....A....A....A...","..A....A....A....A....A....A....A....A....A....A..","...A....A....A....A....A....A....A....A....A....A.","....A....A....A....A....A....A....A....A....A....A","A....A....A....A....A....A....A....A....A....A....",".A....A....A....A....A....A....A....A....A....A...","..A....A....A....A....A....A....A....A....A....A..","...A....A....A....A....A....A....A....A....A....A.","....A....A....A....A....A....A....A....A....A....A","A....A....A....A....A....A....A....A....A....A....",".A....A....A....A....A....A....A....A....A....A...","..A....A....A....A....A....A....A....A....A....A..","...A....A....A....A....A....A....A....A....A....A.","....A....A....A....A....A....A....A....A....A....A"],"k":2}' },
-    { label: 'Long run: 12 by 12', input: '{"pizza":["A..A.AA..A.A","..A..A......","A..AA....A..",".AA..A..AA.A","AA.AAAAA....","AAA...A...A.",".....A.....A","......A...A.","A..AAAA.AA.A",".AA.A..A.A..","..A...A...AA",".AAAAA..A.A."],"k":3}' },
+    { label: 'Sparse two-piece cut', input: '{"pizza":["A.A.","....","..A."],"k":2}' },
+    { label: 'Mixed three-piece cut', input: '{"pizza":["AAA..","..A.A",".A..."],"k":3}' },
+    { label: 'Diagonal corners, two pieces', input: '{"pizza":["A.","..",".A"],"k":2}' },
+    { label: 'Ten pieces in one row', input: '{"pizza":["AAAAAAAAAA"],"k":10}' },
+    { label: 'Single apple, single piece', input: '{"pizza":["A"],"k":1}' },
   ],
 }
 
@@ -29,8 +29,8 @@ const cell = (highlight, apple) => ({
 })
 
 export default function NumberOfWaysOfCuttingAPizza() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
-    const { pizza, table, r, c, value, pieces } = step.snapshot
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
+    const { pizza, table, r, c, pieces } = step.snapshot
     return <>
       <p>Pizza (A marks an apple)</p>
       <div role="table" aria-label="Pizza grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${pizza[0].length}, 34px)`, gap: 3, width: 'max-content' }}>

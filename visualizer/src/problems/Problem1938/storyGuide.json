@@ -16,9 +16,14 @@
     "done": "Maximize each query value XOR an ancestor label, including the queried node."
   },
   "edgeCases": [
+    "A single node is its own only ancestor",
+    "The root is the only ancestor of a query at the root",
+    "A child of the root sees the root label and its own label",
+    "A chain allows every earlier label",
     "A sibling label must not leak into the active ancestor trie",
-    "The root is the only permitted ancestor",
-    "A chain allows every earlier label"
+    "Several queries on one node keep their own values",
+    "The largest value bound still fits the trie width",
+    "A query value of zero returns the largest label on the path"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "path-rule", "title": "Only the root path is a candidate" },
+          { "id": "edge-single-node", "title": "Edge case: a single node" },
+          { "id": "edge-root-only", "title": "Edge case: a query at the root" },
+          { "id": "edge-child-of-root", "title": "Edge case: a child of the root" },
+          { "id": "edge-chain", "title": "Edge case: a chain" },
+          { "id": "edge-sibling-leak", "title": "Edge case: a sibling label" },
+          { "id": "edge-shared-node", "title": "Edge case: several queries on one node" },
+          { "id": "edge-value-bound", "title": "Edge case: the largest value" },
+          { "id": "edge-zero-value", "title": "Edge case: a value of zero" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "root-path-trie", "title": "A trie of the root path" },
+          { "id": "remove-on-leave", "title": "Remove labels on the way out" },
+          { "id": "greedy-bits", "title": "Prefer the opposite bit" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "walk-each-query", "title": "Walk up from each query" },
+          { "id": "trie-of-all-labels", "title": "One trie of every label" },
+          { "id": "trie-per-query", "title": "A trie for each query path" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "enter", "title": "Enter a node" },
+          { "id": "query", "title": "Answer the queries at a node" },
+          { "id": "leave", "title": "Leave a node" },
+          { "id": "done", "title": "Return the answers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1955',
@@ -13,12 +15,13 @@ const definition = {
   url: 'https://leetcode.com/problems/count-number-of-special-subsequences/',
   complexity: 'O(n) time and O(1) extra space: three running counts, one per stage.',
   question: "Count special subsequences that consist of zeros followed by ones followed by twos, of any length.",
+  intuition: 'Track how many subsequences end in each stage. Each new value either skips a subsequence or extends one that ends at the stage before it.',
   approaches: [
     { name: "Three-stage DP", intuition: "Track how many subsequences end in each stage, and extend the stage before each new value.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Two trailing 2s', input: '[0,1,2,2]' },
-    { label: 'Mixed', input: '[0,1,2,0,1,2]' },
+    { label: 'Doubled zeros, triple twos', input: '[0,0,1,2,2,2]' },
+    { label: 'Mixed', input: '[0,2,1,1,2,0,2]' },
     { label: 'Single two', input: '[2]' },
     { label: 'All twos', input: '[2,2,2,2,2,2,2,2,2,2,2,2]' },
     { label: 'Long run: twelve values', input: '[2,1,1,0,2,2,1,2,2,0,1,1]' },
@@ -26,8 +29,11 @@ const definition = {
 }
 
 export default function Problem1955Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="Values" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.i} roleAt={i => (i === step.i ? 'l' : '')} />
       <table aria-label="Stage counts" style={{ borderCollapse: 'collapse' }}>

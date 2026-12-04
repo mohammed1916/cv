@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { EDGE_EXAMPLE_LIST } from './learningSteps.js'
 
 const definition = {
   number: '1657',
@@ -8,24 +11,17 @@ const definition = {
   url: 'https://leetcode.com/problems/determine-if-two-strings-are-close/',
   complexity: 'O(n + k log k) time, where n is the word length and k is at most 26 distinct letters; the tallies need O(1) extra space.',
   question: "Decide whether two strings can be made equal using only swaps of letters and swaps of counts.",
+  intuition: 'Both moves keep the set of distinct letters and the multiset of counts. Once the letter sets match, the letters can be relabelled freely, so only the sorted counts need comparing.',
   approaches: [
     { name: "Compare letter sets and count multisets", intuition: "Check that both strings use the same letters and the same sorted list of counts.", time: "O(n + k log k)", space: "O(1)" },
   ],
-  examples: [
-    { label: 'Close pair', input: '{"word1":"banana","word2":"aaabbn"}' },
-    { label: 'Same letters, different counts', input: '{"word1":"aaab","word2":"aabb"}' },
-    { label: 'Different letters', input: '{"word1":"cat","word2":"dog"}' },
-    { label: 'One letter each', input: '{"word1":"a","word2":"b"}' },
-    { label: 'Equal letter counts', input: '{"word1":"abc","word2":"cba"}' },
-    { label: 'Longest words', input: '{"word1":"abcdefghijklmnopqrstuvwxyzabcd","word2":"zyxwvutsrqponmlkjihgfedcbazyxw"}' },
-    { label: 'Long run: 30 letters', input: '{"word1":"tizhksjnicbvzrmbpndfyuymdnrmlv","word2":"pdeocjzcbmcmjqrfcgldkubmopkvxr"}' },
-  ],
+  examples: EDGE_EXAMPLE_LIST.map(({ label, word1, word2 }) => ({ label, input: JSON.stringify({ word1, word2 }) })),
 }
 
 const cell = { padding: '4px 10px', border: '1px solid var(--border)', textAlign: 'center', fontFamily: 'monospace' }
 
 export default function CloseStrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { table, sameLetters, sameFreq, freq1, freq2 } = step.snapshot
     const verdict = sameLetters === null ? 'Not decided yet'
       : sameLetters === false ? 'Letter sets differ'

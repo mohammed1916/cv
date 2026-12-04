@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "answer-meaning", "title": "What the answer counts" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-start-main", "title": "Start in the main folder" },
+          { "id": "req-enter-child", "title": "A child name goes deeper" },
+          { "id": "req-stay-here", "title": "A current-folder entry changes nothing" },
+          { "id": "req-go-up", "title": "A parent entry goes back up" },
+          { "id": "req-answer-depth", "title": "The answer is the final depth" },
+          { "id": "edge-parent-at-root", "title": "Edge: parent move at the root" },
+          { "id": "edge-only-descend", "title": "Edge: only child folders" },
+          { "id": "edge-return-to-root", "title": "Edge: return exactly to the root" },
+          { "id": "edge-only-stay", "title": "Edge: only current-folder entries" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-depth-counter", "title": "Track one number" },
+          { "id": "intuition-clamp", "title": "Never go above the root" },
+          { "id": "intuition-ignore-stay", "title": "Skip the current folder" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-folder-stack", "title": "Keep a stack of names" },
+          { "id": "alt-replay-prefix", "title": "Replay the prefix each time" },
+          { "id": "alt-path-string", "title": "Rebuild the path string" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-depth-counter", "title": "Chosen approach: depth counter" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start phase" },
+          { "id": "impl-move", "title": "Move phase" },
+          { "id": "impl-done", "title": "Result phase" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

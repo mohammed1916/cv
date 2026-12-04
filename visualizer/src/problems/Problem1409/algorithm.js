@@ -20,27 +20,27 @@ export function buildTrace({ m, queries }) {
   let perm = Array.from({ length: m }, (_, i) => i + 1)
   const result = []
   const frames = [{
-    phase: 'start', activeLine: L('let perm = Array'), pythonLine: P('perm = list'),
+    kind: 'init', phase: 'start', activeLine: L('let perm = Array'), pythonLine: P('perm = list'),
     snapshot: { perm: [...perm], query: null, position: null },
     message: `Start with 1 to ${m} in order. There are ${queries.length} queries to answer in turn.`,
   }]
   queries.forEach((q, qi) => {
     const position = perm.indexOf(q)
     frames.push({
-      phase: 'inspect', activeLine: L('const p = perm.indexOf'), pythonLine: P('p = perm.index'),
+      kind: 'find', phase: 'inspect', activeLine: L('const p = perm.indexOf'), pythonLine: P('p = perm.index'),
       snapshot: { perm: [...perm], query: q, position },
       message: `Query ${qi + 1} asks for ${q}. It sits at zero-based position ${position}, so record ${position}.`,
     })
     result.push(position)
     perm = [q, ...perm.filter(v => v !== q)]
     frames.push({
-      phase: 'update', activeLine: L('perm.unshift(q)'), pythonLine: P('perm.insert(0, q)'),
+      kind: 'move', phase: 'update', activeLine: L('perm.unshift(q)'), pythonLine: P('perm.insert(0, q)'),
       snapshot: { perm: [...perm], query: q, position },
       message: `Move ${q} to the front: [${perm.join(', ')}]. Entries before its old place each moved one slot right.`,
     })
   })
   frames.push({
-    phase: 'done', activeLine: L('return result'), pythonLine: P('return result'),
+    kind: 'done', phase: 'done', activeLine: L('return result'), pythonLine: P('return result'),
     snapshot: { perm: [...perm], query: null, position: null },
     message: `Answers in query order: [${result.join(', ')}].`,
   })

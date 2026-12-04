@@ -16,9 +16,14 @@
     "done": "Count room-building orders that place every parent before its children."
   },
   "edgeCases": [
-    "One chain forces a single order",
-    "Every nonroot room is independent after root",
-    "Parent indices need not precede child indices"
+    "One room has exactly one build order",
+    "Two rooms force the order 0 then 1",
+    "A straight chain forces a single order",
+    "Every leaf of the root is independent after the root",
+    "Two siblings under the root can be built in either order",
+    "A parent with a larger index than its child must still come first",
+    "A fork two levels deep leaves three valid orders",
+    "A high-index room can be the parent of rooms below it"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-one-room", "title": "Edge case: one room" },
+          { "id": "edge-two-rooms", "title": "Edge case: two rooms" },
+          { "id": "edge-chain", "title": "Edge case: a chain" },
+          { "id": "edge-star", "title": "Edge case: a star from the root" },
+          { "id": "edge-two-siblings", "title": "Edge case: two siblings" },
+          { "id": "edge-parent-after-child", "title": "Edge case: parent index after child index" },
+          { "id": "edge-two-level-fork", "title": "Edge case: a fork two levels deep" },
+          { "id": "edge-high-index-parent", "title": "Edge case: a parent with a high index" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "parent-first", "title": "Parents come first" },
+          { "id": "subtree-size", "title": "Subtree sizes" },
+          { "id": "interleave-count", "title": "Interleaving subtrees" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-orders", "title": "Enumerate every order" },
+          { "id": "dp-over-subsets", "title": "Bitmask over built rooms" },
+          { "id": "merge-child-counts", "title": "Merge child counts" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-formula", "title": "Chosen formula" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "order", "title": "Prerequisite map" },
+          { "id": "sizes", "title": "Subtree sizes" },
+          { "id": "divide", "title": "Divide by each size" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

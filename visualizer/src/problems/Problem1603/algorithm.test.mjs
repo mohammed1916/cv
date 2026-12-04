@@ -23,8 +23,8 @@ function assertFrames(run) {
 }
 
 test('sample with mixed types gives the expected accept and reject pattern', () => {
-  const run = buildTrace(parseInput('{"slots":[2,1,1],"cars":[1,1,2,1,3,3,1,2]}'))
-  assert.deepEqual(run.result, [true, true, true, false, true, false, false, false])
+  const run = buildTrace(parseInput('{"slots":[3,0,2],"cars":[3,2,1,3,3,1,3]}'))
+  assert.deepEqual(run.result, [true, false, true, true, false, true, false])
 })
 
 test('a type with zero capacity rejects every request of that type', () => {

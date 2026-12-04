@@ -17,8 +17,13 @@
   },
   "edgeCases": [
     "Only one transformation is requested",
+    "A single letter a becomes the digit 1",
+    "Position 26 stays as two digits",
     "Repeated letters with two-digit positions",
-    "A one-digit fixed point"
+    "A one-digit fixed point",
+    "Several transformations shrink the value to one digit",
+    "An empty string is rejected",
+    "k outside the visualization limit is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-one-transform", "title": "Edge case: only one transformation" },
+          { "id": "edge-single-letter", "title": "Edge case: a single letter" },
+          { "id": "edge-two-digit-position", "title": "Edge case: position 26 stays two digits" },
+          { "id": "edge-repeated-letters", "title": "Edge case: repeated two-digit positions" },
+          { "id": "edge-fixed-point", "title": "Edge case: a one-digit fixed point" },
+          { "id": "edge-shrink", "title": "Edge case: several transformations" },
+          { "id": "edge-empty", "title": "Edge case: empty string" },
+          { "id": "edge-k-limit", "title": "Edge case: k outside the limit" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "letters-to-digits", "title": "Letters become digits" },
+          { "id": "digit-sum-step", "title": "One digit-sum step" },
+          { "id": "repeat-k", "title": "Repeat k times" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "string-digits", "title": "Build a digit string" },
+          { "id": "arithmetic-digit-sum", "title": "Digits by division" },
+          { "id": "stop-early", "title": "Stop at a one-digit value" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "convert", "title": "Convert letters to digits" },
+          { "id": "transform", "title": "Apply digit-sum transforms" },
+          { "id": "done", "title": "Return the value" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

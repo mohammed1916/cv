@@ -16,9 +16,14 @@
     "done": "Rearrange distinct values so no interior value equals the average of its neighbors."
   },
   "edgeCases": [
+    "One value has no neighbours",
+    "Two values have no interior position",
     "Three values require a strict middle extreme",
-    "The smallest valid input has one interior position",
-    "A longer already sorted input"
+    "Odd length gives the lower half one extra slot",
+    "Negative values and zero sort like any other value",
+    "An already sorted longer input is still interleaved",
+    "Duplicate values are rejected",
+    "Empty input is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "neighbour-rule", "title": "Every interior value is checked" },
+          { "id": "edge-single-value", "title": "Edge case: one value has no neighbours" },
+          { "id": "edge-two-values", "title": "Edge case: two values have no interior position" },
+          { "id": "edge-three-values", "title": "Edge case: three values need a strict middle extreme" },
+          { "id": "edge-odd-length", "title": "Edge case: odd length gives the lower half one extra slot" },
+          { "id": "edge-negative-zero", "title": "Edge case: negative values and zero" },
+          { "id": "edge-sorted-input", "title": "Edge case: an already sorted longer input" },
+          { "id": "edge-duplicates", "title": "Edge case: duplicate values are rejected" },
+          { "id": "edge-empty", "title": "Edge case: empty input is rejected" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "split-halves", "title": "Split into lower and upper halves" },
+          { "id": "alternate-positions", "title": "Alternate the halves" },
+          { "id": "strict-extremes", "title": "Why each position is a strict extreme" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-permutations", "title": "Try every rearrangement" },
+          { "id": "local-swaps", "title": "Repair bad positions with swaps" },
+          { "id": "sort-and-interleave", "title": "Sort and interleave" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "split", "title": "Sort and split" },
+          { "id": "weave", "title": "Interleave the halves" },
+          { "id": "done", "title": "Return the rearranged array" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

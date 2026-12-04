@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "insufficient-room", "title": "Insufficient room" },
+          { "id": "length-one-pattern", "title": "Length one pattern" },
+          { "id": "one-mismatch-breaks-run", "title": "One mismatch breaks the run" },
+          { "id": "k-equals-one", "title": "k equals one" },
+          { "id": "exact-fit", "title": "Exact fit" },
+          { "id": "pattern-must-be-contiguous", "title": "Copies must be adjacent" },
+          { "id": "run-target", "title": "The run target" },
+          { "id": "last-comparison-index", "title": "The last comparison" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "shift-by-m", "title": "Shift by m" },
+          { "id": "run-of-matches", "title": "A run of matches" },
+          { "id": "overlap-counts", "title": "Why the run length matters" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-start", "title": "Try every start" },
+          { "id": "compare-blocks-directly", "title": "Compare blocks directly" },
+          { "id": "count-block-copies", "title": "Count block copies in a map" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Set the target" },
+          { "id": "compare", "title": "Compare with gap m" },
+          { "id": "found", "title": "Run complete" },
+          { "id": "done", "title": "Report the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

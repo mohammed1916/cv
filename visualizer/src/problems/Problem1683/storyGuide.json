@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "filter-rule", "title": "Length decides each row" },
+          { "id": "boundary-fifteen", "title": "Exactly fifteen is dropped" },
+          { "id": "boundary-sixteen", "title": "Sixteen is kept" },
+          { "id": "empty-content", "title": "Empty content" },
+          { "id": "single-row", "title": "A single row" },
+          { "id": "none-kept", "title": "No invalid tweets" },
+          { "id": "all-kept", "title": "Every row kept" },
+          { "id": "sorted-output", "title": "Sorted output" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-measure", "title": "Measure characters" },
+          { "id": "intuition-decide", "title": "One test per row" },
+          { "id": "intuition-project", "title": "Project only the id" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-sort-first", "title": "Sort, then filter" },
+          { "id": "alt-two-pass", "title": "Measure first, filter second" },
+          { "id": "alt-collect-then-sort", "title": "One scan, sort the kept ids" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-single-pass", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-load", "title": "Load the rows" },
+          { "id": "impl-measure", "title": "Measure each content" },
+          { "id": "impl-keep", "title": "Keep the id" },
+          { "id": "impl-skip", "title": "Drop the row" },
+          { "id": "impl-done", "title": "Sort and report" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

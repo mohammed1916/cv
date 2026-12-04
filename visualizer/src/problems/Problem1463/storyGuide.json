@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "two-robots",
+            "title": "Two robots, one descent"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "one-row",
+            "title": "One row"
+          },
+          {
+            "id": "two-columns",
+            "title": "Two columns"
+          },
+          {
+            "id": "repeated-values",
+            "title": "Repeated values"
+          },
+          {
+            "id": "shared-cell",
+            "title": "Shared cell counted once"
+          },
+          {
+            "id": "all-zero",
+            "title": "All cells empty"
+          },
+          {
+            "id": "max-values",
+            "title": "Maximum values"
+          },
+          {
+            "id": "wall-moves",
+            "title": "Board edges block moves"
+          },
+          {
+            "id": "largest-board",
+            "title": "Largest board"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "state-is-columns",
+            "title": "The state is a column pair"
+          },
+          {
+            "id": "nine-moves",
+            "title": "Nine moves per pair"
+          },
+          {
+            "id": "keep-best-per-pair",
+            "title": "Keep the best total per pair"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force",
+            "title": "Try every route pair"
+          },
+          {
+            "id": "top-down-memo",
+            "title": "Top-down recursion with a cache"
+          },
+          {
+            "id": "one-robot-at-a-time",
+            "title": "One robot at a time"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-table",
+            "title": "Row-by-row table"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start-state",
+            "title": "Start state"
+          },
+          {
+            "id": "row-update",
+            "title": "Row update"
+          },
+          {
+            "id": "best-finish",
+            "title": "Best finish"
+          },
+          {
+            "id": "return-total",
+            "title": "Return the total"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

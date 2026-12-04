@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "split-rule",
+            "title": "Score each split"
+          },
+          {
+            "id": "nonempty-rule",
+            "title": "Both parts are nonempty"
+          },
+          {
+            "id": "edge-minimum-length",
+            "title": "Edge case: two characters"
+          },
+          {
+            "id": "edge-all-zeros",
+            "title": "Edge case: every bit is zero"
+          },
+          {
+            "id": "edge-all-ones",
+            "title": "Edge case: every bit is one"
+          },
+          {
+            "id": "edge-zero-answer",
+            "title": "Edge case: the answer is zero"
+          },
+          {
+            "id": "edge-forbidden-empty-left",
+            "title": "Edge case: empty left part is not allowed"
+          },
+          {
+            "id": "edge-alternating-bits",
+            "title": "Edge case: alternating bits"
+          },
+          {
+            "id": "edge-largest-input",
+            "title": "Edge case: largest input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "moving-cut",
+            "title": "Move the cut one step"
+          },
+          {
+            "id": "running-counts",
+            "title": "Update two running counts"
+          },
+          {
+            "id": "keep-best",
+            "title": "Remember the best score"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force",
+            "title": "Recount for every split"
+          },
+          {
+            "id": "prefix-arrays",
+            "title": "Precompute prefix and suffix counts"
+          },
+          {
+            "id": "running-sweep",
+            "title": "Carry counts along one sweep"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "count-ones",
+            "title": "Count the ones"
+          },
+          {
+            "id": "move-split",
+            "title": "Move the split"
+          },
+          {
+            "id": "score-split",
+            "title": "Score this split"
+          },
+          {
+            "id": "return-best",
+            "title": "Return the best score"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1688',
@@ -14,11 +16,10 @@ const definition = {
   examples: [
     { label: 'Nine teams', input: '9' },
     { label: 'Twenty teams', input: '20' },
-    { label: 'Single team', input: '1' },
-    { label: 'One team', input: '1' },
-    { label: 'Small group', input: '2' },
+    { label: 'Thirteen teams', input: '13' },
     { label: 'Eight teams', input: '8' },
-    { label: 'Long run: 200 teams', input: '200' },
+    { label: 'Sixty-four teams', input: '64' },
+    { label: 'Three teams', input: '3' },
   ],
 }
 
@@ -35,7 +36,7 @@ function Bracket({ teams, bye, pairs }) {
 }
 
 export default function CountOfMatches() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { teams, matches, round, pairs, bye } = step.snapshot
     return <>
       {round > 0 && pairs > 0 && <Bracket teams={teams} bye={bye} pairs={pairs} />}

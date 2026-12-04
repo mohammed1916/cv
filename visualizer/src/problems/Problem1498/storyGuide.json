@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-result", "title": "Expected result" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-single-fits", "title": "A single value that fits" },
+          { "id": "edge-single-too-large", "title": "A single value over the target" },
+          { "id": "edge-exact-target", "title": "A sum equal to the target" },
+          { "id": "edge-no-pair-fits", "title": "Nothing fits" },
+          { "id": "edge-repeated-values", "title": "Repeated values" },
+          { "id": "edge-one-pair-cut", "title": "Only some subsets are cut" },
+          { "id": "edge-all-subsets", "title": "Every subset qualifies" },
+          { "id": "edge-extreme-limits", "title": "Extreme values at the limit" },
+          { "id": "edge-largest-input", "title": "The largest input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-sort", "title": "Sorting fixes the ends" },
+          { "id": "intuition-shrink", "title": "Dropping a too-large end" },
+          { "id": "intuition-fixed-min", "title": "A fixed minimum" },
+          { "id": "intuition-powers", "title": "Counting with powers of two" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Brute force over subsets" },
+          { "id": "alt-all-pairs", "title": "Every pair of ends" },
+          { "id": "alt-binary-search", "title": "Sort and binary search" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-two-pointers", "title": "Two pointers" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Sort and set the pointers" },
+          { "id": "impl-shrink", "title": "Move the right pointer" },
+          { "id": "impl-count", "title": "Count a window" },
+          { "id": "impl-done", "title": "Report the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

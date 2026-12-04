@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-winner",
+            "title": "Expected winner"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "distinct-values",
+            "title": "Values are distinct"
+          },
+          {
+            "id": "consecutive-wins",
+            "title": "Only wins in a row count"
+          },
+          {
+            "id": "loser-to-back",
+            "title": "The loser goes to the back"
+          },
+          {
+            "id": "streak-resets",
+            "title": "A loss resets the streak"
+          },
+          {
+            "id": "first-duel-decides",
+            "title": "First duel decides when k is 1"
+          },
+          {
+            "id": "initial-max-stays",
+            "title": "Largest front value never leaves"
+          },
+          {
+            "id": "large-k-global-max",
+            "title": "Large k ends with the maximum"
+          },
+          {
+            "id": "two-values",
+            "title": "Two values"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "one-pass-streak",
+            "title": "Two numbers are enough"
+          },
+          {
+            "id": "max-never-loses",
+            "title": "The maximum never loses"
+          },
+          {
+            "id": "bounded-end",
+            "title": "The game always ends"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "queue-simulation",
+            "title": "Simulate the queue"
+          },
+          {
+            "id": "one-pass-scan",
+            "title": "One pass over the array"
+          },
+          {
+            "id": "max-shortcut",
+            "title": "Shortcut for large k"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-approach",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Start with the first champion"
+          },
+          {
+            "id": "stay",
+            "title": "Champion stays"
+          },
+          {
+            "id": "replace",
+            "title": "New champion"
+          },
+          {
+            "id": "done",
+            "title": "Winner found"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

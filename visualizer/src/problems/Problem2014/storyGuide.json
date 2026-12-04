@@ -16,14 +16,98 @@
     "done": "Find the longest subsequence whose k repetitions occur in s, breaking ties lexicographically."
   },
   "edgeCases": [
-    "No letter appears often enough",
+    "No letter appears k times",
+    "A string shorter than k",
     "Tied one-letter answers choose the largest letter",
-    "Repeated equal characters form a longer answer"
+    "Repeated equal letters form a longer answer",
+    "A count of exactly k is enough",
+    "Order decides which repeats exist",
+    "k outside the range 2 to 6 is rejected",
+    "Characters outside a to z are rejected"
   ],
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
   ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "repeat-rule", "title": "What counts as repeated k times" },
+          { "id": "edge-none-usable", "title": "Edge case: no letter appears k times" },
+          { "id": "edge-short-string", "title": "Edge case: a string shorter than k" },
+          { "id": "edge-tie-largest", "title": "Edge case: tied one-letter answers" },
+          { "id": "edge-repeated-letters", "title": "Edge case: repeated equal letters" },
+          { "id": "edge-exact-k", "title": "Edge case: a count of exactly k" },
+          { "id": "edge-order", "title": "Edge case: order decides repeats" },
+          { "id": "edge-k-limit", "title": "Edge case: k outside 2 to 6" },
+          { "id": "edge-invalid-characters", "title": "Edge case: characters outside a to z" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "prefix-closed", "title": "Prefixes of a valid answer are valid" },
+          { "id": "grow-one-letter", "title": "Grow one letter at a time" },
+          { "id": "stop-when-empty", "title": "Stop when a level is empty" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-subsequences", "title": "Try every subsequence" },
+          { "id": "permute-letters", "title": "Try every letter ordering" },
+          { "id": "greedy-longest", "title": "Build one greedy answer" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Usable letters" },
+          { "id": "extend", "title": "Extend candidates" },
+          { "id": "keep", "title": "Keep valid level" },
+          { "id": "done", "title": "Result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  },
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."

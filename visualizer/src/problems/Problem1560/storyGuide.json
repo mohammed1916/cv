@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "clockwise-moves", "title": "Clockwise moves" },
+          { "id": "segment-counts", "title": "Counting a segment" },
+          { "id": "start-counted-once", "title": "Shared round counts once" },
+          { "id": "edge-no-wrap", "title": "Edge: short stretch" },
+          { "id": "edge-wrap-full-tie", "title": "Edge: wrap ties every sector" },
+          { "id": "edge-wrap-gap", "title": "Edge: wrap with a gap" },
+          { "id": "edge-start-equals-finish", "title": "Edge: start equals finish" },
+          { "id": "edge-two-sectors", "title": "Edge: two sectors" },
+          { "id": "edge-repeated-sector", "title": "Edge: repeated sector" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "only-ends-matter", "title": "Only the ends matter" },
+          { "id": "busy-stretch", "title": "The busy stretch" },
+          { "id": "wrap-split", "title": "Wrap splits the stretch" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "simulate-every-step", "title": "Simulate every step" },
+          { "id": "difference-array", "title": "Difference array" },
+          { "id": "ends-formula", "title": "Compare the ends" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-formula", "title": "Chosen formula" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "trace-start", "title": "Start and finish" },
+          { "id": "trace-walk", "title": "Walk the segments" },
+          { "id": "trace-range", "title": "Choose the range" },
+          { "id": "trace-done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

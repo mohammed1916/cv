@@ -17,8 +17,13 @@
   },
   "edgeCases": [
     "Single coordinate",
+    "Single row",
+    "Single column",
     "Repeated zero results keep ranks",
-    "Choose smallest coordinate XOR"
+    "Choose smallest coordinate XOR",
+    "k equals one picks the largest",
+    "Tied values keep separate ranks",
+    "k equals the number of cells"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-single-coordinate", "title": "Edge case: single coordinate" },
+          { "id": "edge-single-row", "title": "Edge case: single row" },
+          { "id": "edge-single-column", "title": "Edge case: single column" },
+          { "id": "edge-repeated-zeros", "title": "Edge case: repeated zero results" },
+          { "id": "edge-smallest-coordinate", "title": "Edge case: smallest coordinate XOR" },
+          { "id": "edge-k-one", "title": "Edge case: k equals one" },
+          { "id": "edge-ties", "title": "Edge case: tied values" },
+          { "id": "edge-last-rank", "title": "Edge case: k equals the number of cells" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "corner-rectangle", "title": "Each cell covers a corner rectangle" },
+          { "id": "overlap-cancels", "title": "XOR removes the overlap" },
+          { "id": "rank-after-collect", "title": "Rank after collecting" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "rectangle-scan", "title": "Recompute every rectangle" },
+          { "id": "top-k-heap", "title": "Keep only the top k" },
+          { "id": "quickselect", "title": "Select the kth value directly" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "prefix", "title": "Prefix XOR for each cell" },
+          { "id": "sort", "title": "Sort the collected values" },
+          { "id": "done", "title": "Return the kth value" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

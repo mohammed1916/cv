@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const definition = {
   number: '1460',
@@ -8,25 +11,25 @@ const definition = {
   inputLabel: 'Object with target and arr (JSON)',
   url: 'https://leetcode.com/problems/make-two-arrays-equal-by-reversing-subarrays/',
   complexity: 'O(n) expected time and O(n) space: one tally pass over each array and one check of the balances.',
-  question: "Decide whether one array can be turned into another by reversing subarrays.",
+  question: 'Decide whether one array can be turned into another by reversing subarrays.',
+  intuition: 'Reversals can reorder values freely, so only the number of copies of each value has to match. One balance per value, raised by target and lowered by arr, shows whether the copies agree.',
   approaches: [
-    { name: "Frequency tally", intuition: "Reversals can reorder anything, so equal value counts are enough; compare the two tallies.", time: "O(n)", space: "O(n)" },
+    { name: 'Frequency tally', intuition: 'Reversals can reorder anything, so equal value counts are enough; compare the two tallies.', time: 'O(n)', space: 'O(n)' },
   ],
   examples: [
-    { label: 'Reordered', input: '{"target":[1,2,3,4],"arr":[2,4,1,3]}' },
-    { label: 'Repeated value', input: '{"target":[5,1,5,2],"arr":[2,5,1,1]}' },
-    { label: 'Equal', input: '{"target":[3],"arr":[3]}' },
-    { label: 'One element', input: '{"target":[1],"arr":[1]}' },
-    { label: 'Already in order', input: '{"target":[2,5],"arr":[2,5]}' },
-    { label: 'Largest: 30 values reversed', input: '{"target":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"arr":[20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}' },
-    { label: 'Long run: 20 values shuffled', input: '{"target":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"arr":[7,14,17,15,9,2,20,16,6,12,19,13,18,3,10,1,4,5,11,8]}' },
+    { label: 'Shuffled distinct values', input: '{"target":[4,1,3,2],"arr":[2,3,1,4]}' },
+    { label: 'Extra copy of one value', input: '{"target":[6,6,2],"arr":[2,6,2]}' },
+    { label: 'Mirror image', input: '{"target":[5,8,2,8,1],"arr":[1,8,2,8,5]}' },
+    { label: 'Twelve values with repeats', input: '{"target":[3,3,7,1,20,20,7,3,11,1,11,5],"arr":[20,5,1,11,7,3,3,20,11,7,1,3]}' },
+    { label: 'Twelve values, one changed', input: '{"target":[3,3,7,1,20,20,7,3,11,1,11,5],"arr":[20,5,1,11,7,3,3,20,11,7,1,4]}' },
+    { label: 'Single shared value', input: '{"target":[9],"arr":[9]}' },
   ],
 }
 
 const sign = n => (n > 0 ? `+${n}` : String(n))
 
 export default function ReverseToEqual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { entries, side, index, mismatch } = step.snapshot
     const { target, arr } = run.input
     const sorted = [...entries].sort((a, b) => a.value - b.value)

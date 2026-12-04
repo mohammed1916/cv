@@ -5,27 +5,111 @@
   "strategy": "Equal-speed collisions exchange identities without changing the set of trajectories. Treat ants as passing through and take the longest direct exit time.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "left",
+    "right",
     "done"
   ],
   "phasePurposes": {
-    "start": "Find when the final ant falls off the plank.",
-    "inspect": "Equal-speed collisions exchange identities without changing the set of trajectories. Treat ants as passing through and take the longest direct exit time.",
-    "update": "Equal-speed collisions exchange identities without changing the set of trajectories. Treat ants as passing through and take the longest direct exit time.",
-    "done": "Find when the final ant falls off the plank."
+    "start": "Begin the answer at zero.",
+    "left": "Each leftward ant needs its position in time to reach the left end.",
+    "right": "Each rightward ant needs length minus its position in time to reach the right end.",
+    "done": "Return the largest exit time."
   },
   "edgeCases": [
-    "Only left-moving ants",
-    "Only right-moving ants",
-    "Ants already exit at endpoints"
+    "No ants",
+    "Only leftward ants",
+    "Only rightward ants",
+    "Ant already on an exit",
+    "Left and right tie",
+    "Ants meet in the middle",
+    "Right side decides",
+    "Crowded plank"
   ],
   "checks": [],
   "inputRules": [
-    "The input parser enforces the problem domain and explicit limits for an inspectable trace."
+    "Positions are integers from 0 to length, and no two ants share a position.",
+    "The visualization accepts lengths up to 20 so every step can be drawn."
   ],
   "verification": {
-    "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+    "status": "partial",
+    "reason": "Node tests cover the edge scenes, the frame phases and the parser. Browser acceptance has not been run."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "plank-and-ants", "title": "The plank and the ants" },
+          { "id": "what-to-return", "title": "The moment to return" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "no-ants", "title": "No ants at all" },
+          { "id": "left-only", "title": "Only leftward ants" },
+          { "id": "right-only", "title": "Only rightward ants" },
+          { "id": "ant-on-exit-edge", "title": "Ant already on an exit" },
+          { "id": "tie-between-sides", "title": "Left and right tie" },
+          { "id": "ants-meet", "title": "Ants meet in the middle" },
+          { "id": "right-decides", "title": "Right side decides" },
+          { "id": "many-ants", "title": "Crowded plank" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "pass-through", "title": "Collisions can pass through" },
+          { "id": "distance-decides", "title": "Each ant has one exit time" },
+          { "id": "mirror-right", "title": "Right ants measured from the far end" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Step the clock" },
+          { "id": "alt-collision-events", "title": "Track every collision" },
+          { "id": "alt-sort-times", "title": "Sort the exit times" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-formula", "title": "Take the largest exit time" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start the answer at zero" },
+          { "id": "impl-left", "title": "Scan leftward ants" },
+          { "id": "impl-right", "title": "Scan rightward ants" },
+          { "id": "impl-done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

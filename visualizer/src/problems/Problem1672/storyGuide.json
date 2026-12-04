@@ -23,5 +23,83 @@
   "checks": [],
   "inputRules": [
     "Inputs are validated against this algorithm’s domain and the documented visualization size limits."
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-tied-totals", "title": "Tied totals" },
+          { "id": "edge-one-customer", "title": "One customer" },
+          { "id": "edge-one-bank", "title": "One bank each" },
+          { "id": "edge-all-zero", "title": "All balances zero" },
+          { "id": "edge-big-single-balance", "title": "Biggest balance is not the answer" },
+          { "id": "edge-winner-last", "title": "Richest customer last" },
+          { "id": "edge-winner-first", "title": "Richest customer first" },
+          { "id": "edge-many-customers", "title": "Many customers" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "row-totals", "title": "One total per customer" },
+          { "id": "compare-totals", "title": "Compare totals, not balances" },
+          { "id": "running-best", "title": "Keep a running best" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-two-pass", "title": "Store every total" },
+          { "id": "alt-sort-totals", "title": "Sort the totals" },
+          { "id": "alt-largest-balance", "title": "Largest single balance" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start-best", "title": "Start the best at 0" },
+          { "id": "sum-customer", "title": "Sum a customer" },
+          { "id": "compare-best", "title": "Compare with the best" },
+          { "id": "return-best", "title": "Return the best" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1937',
@@ -16,7 +18,7 @@ const definition = {
     { name: "Row DP with two sweeps", intuition: "For each row, the best score for a cell is its points plus the best previous cell minus the distance, computed with left and right sweeps.", time: "O(m n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Three rows', input: '[[1,2,3],[1,5,1],[3,1,1]]' },
+    { label: 'Three rows', input: '[[2,8,1],[4,0,6],[3,7,5]]' },
     { label: 'Two rows', input: '[[1,0,3],[0,0,0]]' },
     { label: 'Single cell', input: '[[7]]' },
     { label: 'All zeros', input: '[[0,0],[0,0]]' },
@@ -26,8 +28,11 @@ const definition = {
 }
 
 export default function Problem1937Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const n = run.input.points[0].length
       const row = run.input.points[step.row] || []

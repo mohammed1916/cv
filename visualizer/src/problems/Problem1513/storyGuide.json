@@ -27,5 +27,86 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input: a binary string" },
+          { "id": "expected-output", "title": "Output: a count" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-single-one", "title": "A single one" },
+          { "id": "edge-single-zero", "title": "A single zero" },
+          { "id": "edge-all-zeros", "title": "Only zeros" },
+          { "id": "edge-one-block", "title": "One uninterrupted block" },
+          { "id": "edge-zero-splits", "title": "A zero splits the ones" },
+          { "id": "edge-repeated-zeros", "title": "Repeated separators" },
+          { "id": "edge-trailing-zero", "title": "A trailing zero" },
+          { "id": "edge-max-block", "title": "The longest block" },
+          { "id": "edge-modulo-bound", "title": "When the modulo never fires" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "ending-count", "title": "Count by where a substring ends" },
+          { "id": "zero-resets", "title": "A zero breaks every substring" },
+          { "id": "running-total", "title": "One running total" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force", "title": "Brute force over every pair" },
+          { "id": "block-formula", "title": "Sum a formula per block" },
+          { "id": "split-by-zeros", "title": "Split on zeros" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Choose the single pass" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start-state", "title": "Start with zero counters" },
+          { "id": "read-character", "title": "Read a character" },
+          { "id": "extend-block", "title": "Extend the block" },
+          { "id": "add-substrings", "title": "Add to the total" },
+          { "id": "break-block", "title": "Break the block" },
+          { "id": "finish", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

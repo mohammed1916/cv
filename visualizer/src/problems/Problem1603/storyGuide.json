@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-answer", "title": "One answer per request" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-capacity-per-type", "title": "Capacity per type" },
+          { "id": "req-exact-type-only", "title": "Exact type only" },
+          { "id": "req-accept-takes-one", "title": "Accept takes one slot" },
+          { "id": "req-reject-changes-nothing", "title": "Rejection changes nothing" },
+          { "id": "req-answer-order", "title": "Answers keep request order" },
+          { "id": "edge-no-slots", "title": "Edge: no slots at all" },
+          { "id": "edge-other-type-unused", "title": "Edge: unused big slots" },
+          { "id": "edge-exact-small", "title": "Edge: exact small capacity" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-three-counters", "title": "Three numbers" },
+          { "id": "intuition-decrement-on-accept", "title": "One subtraction per car" },
+          { "id": "intuition-reject-no-change", "title": "A rejection is a read" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-shared-total", "title": "One shared total" },
+          { "id": "alt-history-scan", "title": "Scan the parked history" },
+          { "id": "alt-three-counters", "title": "Three counters" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-three-counters", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Load the counters" },
+          { "id": "impl-check", "title": "Check the request type" },
+          { "id": "impl-accept", "title": "Accept and subtract" },
+          { "id": "impl-reject", "title": "Reject and keep counters" },
+          { "id": "impl-done", "title": "Return the answers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

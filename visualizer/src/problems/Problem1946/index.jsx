@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1946',
@@ -16,17 +18,21 @@ const definition = {
     { name: "Greedy from first increase", intuition: "Start the block at the first digit the map raises and keep going while the map does not lower it.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Raise a block', input: '{"num":"132","change":[9,8,5,0,3,6,4,2,6,8]}' },
-    { label: 'No raise possible', input: '{"num":"021","change":[0,1,2,3,4,5,6,7,8,9]}' },
-    { label: 'Single digit', input: '{"num":"9","change":[0,1,2,3,4,5,6,7,8,9]}' },
-    { label: 'Repeated digits', input: '{"num":"555","change":[0,1,2,3,4,5,6,7,8,9]}' },
-    { label: 'Long run: twelve digits', input: '{"num":"343012567830","change":[7,0,7,8,7,4,5,2,5,8]}' },
+    { label: 'Stop before a decrease', input: '{"num":"3427","change":[0,1,2,3,9,5,6,1,8,9]}' },
+    { label: 'No raise possible', input: '{"num":"9081","change":[0,1,2,3,4,5,6,7,8,9]}' },
+    { label: 'Mutation begins with a zero', input: '{"num":"0470","change":[6,1,2,3,8,5,6,7,8,9]}' },
+    { label: 'Single digit', input: '{"num":"0","change":[5,1,2,3,4,5,6,7,8,9]}' },
+    { label: 'Equal mapping keeps the block', input: '{"num":"1313","change":[0,2,2,3,4,5,6,7,8,9]}' },
+    { label: 'Longest allowed input: twelve digits', input: '{"num":"208190420713","change":[4,9,1,6,0,3,8,2,5,7]}' },
   ],
 }
 
 export default function Problem1946Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <>
       <div aria-label="Digits" style={{ display: 'flex', gap: 6 }}>
         {step.digits.map((d, i) => {

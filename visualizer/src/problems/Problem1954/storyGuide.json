@@ -27,5 +27,138 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "edge-small-need",
+            "title": "Edge case: a small target"
+          },
+          {
+            "id": "edge-exact-first",
+            "title": "Edge case: exact count for the first ring"
+          },
+          {
+            "id": "edge-just-above-first",
+            "title": "Edge case: just above the first ring"
+          },
+          {
+            "id": "edge-exact-second",
+            "title": "Edge case: exact count for the second ring"
+          },
+          {
+            "id": "edge-just-above-second",
+            "title": "Edge case: just above the second ring"
+          },
+          {
+            "id": "edge-largest-target",
+            "title": "Edge case: the largest target"
+          },
+          {
+            "id": "edge-search-bound",
+            "title": "Edge case: the search bound"
+          },
+          {
+            "id": "edge-input-range",
+            "title": "Edge case: out-of-range input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-growth",
+            "title": "The count only grows"
+          },
+          {
+            "id": "intuition-ring",
+            "title": "Rings add up"
+          },
+          {
+            "id": "intuition-halve",
+            "title": "Halve the range"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alternatives-linear",
+            "title": "Try every half-side"
+          },
+          {
+            "id": "alternatives-root",
+            "title": "Estimate with a cube root"
+          },
+          {
+            "id": "alternatives-rings",
+            "title": "Add rings one at a time"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "probe",
+            "title": "Probe the middle half-side"
+          },
+          {
+            "id": "done",
+            "title": "Return the perimeter"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

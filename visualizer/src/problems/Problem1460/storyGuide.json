@@ -27,5 +27,154 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-question",
+            "title": "The question"
+          },
+          {
+            "id": "problem-answer",
+            "title": "The answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-single-value",
+            "title": "A single shared value"
+          },
+          {
+            "id": "req-single-mismatch",
+            "title": "A single differing value"
+          },
+          {
+            "id": "req-reordered",
+            "title": "Same values, new order"
+          },
+          {
+            "id": "req-repeated-value",
+            "title": "Repeated value in new places"
+          },
+          {
+            "id": "req-same-set-wrong-counts",
+            "title": "Same set, wrong counts"
+          },
+          {
+            "id": "req-all-equal-values",
+            "title": "Every value identical"
+          },
+          {
+            "id": "req-value-extremes",
+            "title": "Smallest and largest values"
+          },
+          {
+            "id": "req-longest-input",
+            "title": "Longest allowed input"
+          },
+          {
+            "id": "req-identical-arrays",
+            "title": "Identical arrays"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "int-reversal-reason",
+            "title": "Reversals reorder freely"
+          },
+          {
+            "id": "int-tally",
+            "title": "One balance per value"
+          },
+          {
+            "id": "int-zero-check",
+            "title": "Why zero means a match"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute-force",
+            "title": "Search every arrangement"
+          },
+          {
+            "id": "alt-pairwise-count",
+            "title": "Pairwise counting"
+          },
+          {
+            "id": "alt-sort-compare",
+            "title": "Sort and compare"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "sel-tally",
+            "title": "Choose the balance tally"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Empty balance map"
+          },
+          {
+            "id": "impl-count-target",
+            "title": "Add target values"
+          },
+          {
+            "id": "impl-count-arr",
+            "title": "Subtract arr values"
+          },
+          {
+            "id": "impl-compare",
+            "title": "Check every balance"
+          },
+          {
+            "id": "impl-done",
+            "title": "Report the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

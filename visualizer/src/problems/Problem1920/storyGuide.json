@@ -16,9 +16,14 @@
     "done": "Compose a permutation with itself."
   },
   "edgeCases": [
-    "Identity permutation",
-    "One cycle advances by two positions",
-    "Singleton permutation"
+    "Identity order",
+    "Singleton permutation",
+    "Two values swapped",
+    "Three values in one loop",
+    "Fixed point beside a swap",
+    "Reversed order",
+    "Size limit of the visualization",
+    "Invalid input is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-identity", "title": "Edge case: identity order" },
+          { "id": "edge-singleton", "title": "Edge case: singleton permutation" },
+          { "id": "edge-swap-pair", "title": "Edge case: two values swapped" },
+          { "id": "edge-three-cycle", "title": "Edge case: three values in one loop" },
+          { "id": "edge-fixed-beside-swap", "title": "Edge case: fixed point beside a swap" },
+          { "id": "edge-reverse", "title": "Edge case: reversed order" },
+          { "id": "edge-size-limit", "title": "Edge case: size limit of the visualization" },
+          { "id": "edge-invalid-input", "title": "Edge case: invalid input is rejected" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-address", "title": "A value is an address" },
+          { "id": "intuition-original", "title": "Read the original, write the result" },
+          { "id": "intuition-compose", "title": "Composing a permutation with itself" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-in-place", "title": "Pack both values into one slot" },
+          { "id": "alt-cycle-walk", "title": "Walk each loop once" },
+          { "id": "alt-copy", "title": "Copy the input first" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-direct", "title": "Chosen approach: direct lookup" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "lookup", "title": "Look up each position" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

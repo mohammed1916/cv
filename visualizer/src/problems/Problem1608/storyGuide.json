@@ -27,5 +27,86 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "The expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "candidate-range", "title": "Candidates run from 0 to n" },
+          { "id": "count-rule", "title": "Count the entries at least x" },
+          { "id": "exact-match", "title": "The count must equal x" },
+          { "id": "one-answer", "title": "At most one answer" },
+          { "id": "edge-single-entry", "title": "Edge: one entry" },
+          { "id": "edge-all-zeros", "title": "Edge: all zeros" },
+          { "id": "edge-large-values", "title": "Edge: every value exceeds length" },
+          { "id": "edge-count-jumps", "title": "Edge: count jumps over candidate" },
+          { "id": "edge-no-answer", "title": "Edge: no answer" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "bounded-candidates", "title": "Why the range stops at n" },
+          { "id": "count-shrinks", "title": "The count never rises" },
+          { "id": "at-most-one-match", "title": "Why the first match is the only one" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-count-each", "title": "Count for each candidate" },
+          { "id": "sort-then-scan", "title": "Sort, then scan" },
+          { "id": "binary-search-on-x", "title": "Binary search on x" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start with n" },
+          { "id": "impl-candidate", "title": "Pick a candidate" },
+          { "id": "impl-count", "title": "Count the entries" },
+          { "id": "impl-match", "title": "Compare the count" },
+          { "id": "impl-miss", "title": "Try the next candidate" },
+          { "id": "impl-done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

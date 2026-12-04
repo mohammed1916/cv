@@ -27,5 +27,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "goal", "title": "The score to maximize" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "remaining-sum", "title": "Score the remaining stones" },
+          { "id": "opponent-reply", "title": "The opponent replies" },
+          { "id": "both-ends", "title": "Two removals per row" },
+          { "id": "edge-single-stone", "title": "Edge: one stone" },
+          { "id": "edge-two-stones", "title": "Edge: two stones" },
+          { "id": "edge-equal-stones", "title": "Edge: equal stones" },
+          { "id": "edge-large-ends", "title": "Edge: large values at both ends" },
+          { "id": "edge-long-row", "title": "Edge: a long row" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "subtract-opponent", "title": "Net gain of a move" },
+          { "id": "shorter-intervals", "title": "Fill by growing length" },
+          { "id": "prefix-sums", "title": "Range sums in one step" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-full-recursion", "title": "Try every removal order" },
+          { "id": "alt-greedy-end", "title": "Remove the bigger end" },
+          { "id": "alt-interval-table", "title": "Reuse interval results" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-interval-table", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "phase-base", "title": "Single stones" },
+          { "id": "phase-choose", "title": "Choose a side for each interval" },
+          { "id": "phase-done", "title": "Read the full row" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

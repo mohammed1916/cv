@@ -5,27 +5,120 @@
   "strategy": "A character either extends the immediately preceding equal run or starts a fresh run of length one. Retain the greatest observed run.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "compare",
+    "extend",
+    "restart",
+    "record",
     "done"
   ],
   "phasePurposes": {
-    "start": "Find the longest run of one repeated character.",
-    "inspect": "A character either extends the immediately preceding equal run or starts a fresh run of length one. Retain the greatest observed run.",
-    "update": "A character either extends the immediately preceding equal run or starts a fresh run of length one. Retain the greatest observed run.",
-    "done": "Find the longest run of one repeated character."
+    "start": "The first character begins a run of length one.",
+    "compare": "Check whether this character matches the one just before it.",
+    "extend": "A match lengthens the current run by one.",
+    "restart": "A different character starts a new run of length one.",
+    "record": "Keep the longer of the best run so far and the current run.",
+    "done": "Return the longest run found."
   },
   "edgeCases": [
-    "All characters differ",
-    "All characters equal",
-    "One character"
+    "One letter",
+    "Two different letters",
+    "Two equal letters",
+    "All letters different",
+    "All letters equal",
+    "200 equal letters",
+    "Two runs with the same length",
+    "Longest run at the end",
+    "A run that resets",
+    "Repeated letters that are never adjacent"
   ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "what-is-run", "title": "What a run is" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-one-letter", "title": "One letter" },
+          { "id": "edge-two-different", "title": "Two different letters" },
+          { "id": "edge-two-equal", "title": "Two equal letters" },
+          { "id": "edge-all-different", "title": "All letters different" },
+          { "id": "edge-all-same", "title": "All letters equal" },
+          { "id": "edge-max-length", "title": "200 equal letters" },
+          { "id": "edge-tie-between-runs", "title": "Two runs with the same length" },
+          { "id": "edge-run-at-end", "title": "Longest run at the end" },
+          { "id": "edge-run-resets", "title": "A run that resets" },
+          { "id": "edge-repeats-not-adjacent", "title": "Repeated letters that are never adjacent" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-neighbour", "title": "Only the neighbour matters" },
+          { "id": "intuition-restart", "title": "A broken run cannot grow" },
+          { "id": "intuition-keep-best", "title": "Keep one best value" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force", "title": "Try every start" },
+          { "id": "run-list", "title": "Collect runs, then take the maximum" },
+          { "id": "one-pass", "title": "One pass, constant space" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-one-pass", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start-first-run", "title": "Start the first run" },
+          { "id": "compare-neighbours", "title": "Compare with the neighbour" },
+          { "id": "extend-run", "title": "Extend the run" },
+          { "id": "restart-run", "title": "Restart the run" },
+          { "id": "record-best", "title": "Record the best run" },
+          { "id": "return-result", "title": "Return the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  },
   "checks": [],
   "inputRules": [
-    "The input parser enforces the problem domain and explicit limits for an inspectable trace."
+    "Enter 1 to 200 lowercase letters with no spaces."
   ],
   "verification": {
-    "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+    "status": "partial",
+    "reason": "Node tests for the algorithm and guided scenes; no browser or build check was run."
   }
 }

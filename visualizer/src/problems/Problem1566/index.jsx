@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { EXAMPLES } from './learningSteps'
 
 const definition = {
   number: '1566',
@@ -11,19 +14,11 @@ const definition = {
   approaches: [
     { name: "Scan run of matching positions", intuition: "Count consecutive positions where a value equals the one m places later.", time: "O(n)", space: "O(1)" },
   ],
-  examples: [
-    { label: 'Pattern of two, twice', input: '{"arr":[5,1,3,1,3,9,1,3,2],"m":2,"k":2}' },
-    { label: 'Not three times', input: '{"arr":[5,1,3,1,3,9,1,3,2],"m":2,"k":3}' },
-    { label: 'Single value', input: '{"arr":[7,7,7,7],"m":1,"k":4}' },
-    { label: 'Single value', input: '{"arr":[7],"m":1,"k":1}' },
-    { label: 'Equal values', input: '{"arr":[4,4,4,4],"m":2,"k":2}' },
-    { label: 'Pattern absent', input: '{"arr":[1,2,3],"m":5,"k":1}' },
-    { label: 'Long run: 100 values', input: '{"arr":[87,54,50,31,2,20,45,50,90,39,7,44,86,86,37,28,71,79,80,60,98,62,5,9,26,14,2,60,11,83,57,30,42,23,84,31,4,63,14,69,55,21,17,82,96,69,23,89,77,27,66,56,16,53,26,34,96,84,6,72,64,43,60,67,38,14,22,64,50,71,34,8,39,38,21,17,59,7,61,88,48,40,84,20,51,26,32,39,9,80,58,89,45,34,14,66,15,19,11,33],"m":3,"k":4}' },
-  ],
+  examples: EXAMPLES,
 }
 
 export default function RepeatedPattern() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { arr, m, need, index, run: matches, found } = step.snapshot
     return <>
       <div role="img" aria-label="Array with the current comparison" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

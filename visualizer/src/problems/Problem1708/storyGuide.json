@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-candidates", "title": "Candidate windows" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-window-length", "title": "Every window has k values" },
+          { "id": "req-legal-starts", "title": "Legal starts" },
+          { "id": "req-distinct-values", "title": "Distinct values" },
+          { "id": "req-lex-compare", "title": "Lexicographic comparison" },
+          { "id": "edge-whole-array", "title": "Window is the whole array" },
+          { "id": "edge-window-one", "title": "Window of length one" },
+          { "id": "edge-single-value", "title": "Single value" },
+          { "id": "edge-first-start-best", "title": "Best window at the front" },
+          { "id": "edge-last-start-best", "title": "Best window at the last legal start" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "idea-first-value", "title": "The first value decides" },
+          { "id": "idea-only-starts", "title": "Only starts matter" },
+          { "id": "idea-keep-best", "title": "Keep one best start" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-compare-all", "title": "Compare whole windows" },
+          { "id": "alt-sort-starts", "title": "Sort the starts" },
+          { "id": "alt-linear-scan", "title": "One linear scan" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-linear-scan", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build-start", "title": "Start with index 0" },
+          { "id": "build-compare", "title": "Compare each later start" },
+          { "id": "build-done", "title": "Report the window" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

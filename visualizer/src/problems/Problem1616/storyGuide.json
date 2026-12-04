@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-io", "title": "Input and output" },
+          { "id": "problem-answer", "title": "What counts as yes" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-equal-length", "title": "Equal lengths line up" },
+          { "id": "edge-single-letter", "title": "Single letters always work" },
+          { "id": "edge-meet", "title": "Ends that meet" },
+          { "id": "edge-no-match", "title": "No matching ends" },
+          { "id": "edge-whole-palindrome", "title": "A whole string is a palindrome" },
+          { "id": "edge-both-directions", "title": "Only the other direction works" },
+          { "id": "edge-middle-fails", "title": "Middle fails in both strings" },
+          { "id": "req-input-limits", "title": "Input limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-mirror", "title": "Mirrored pairs" },
+          { "id": "intuition-middle", "title": "The leftover middle" },
+          { "id": "intuition-forced", "title": "Why the ends come first" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-every-cut", "title": "Try every cut" },
+          { "id": "alt-one-direction", "title": "Only one direction" },
+          { "id": "alt-two-pointers", "title": "Match from both ends" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-method", "title": "Chosen method" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start" },
+          { "id": "impl-outside", "title": "Match from the ends" },
+          { "id": "impl-middle", "title": "Check the middle" },
+          { "id": "impl-done", "title": "Report the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

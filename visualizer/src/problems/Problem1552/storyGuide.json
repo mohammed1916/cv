@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "answer-meaning", "title": "What the answer means" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "distinct-positions", "title": "Positions are distinct" },
+          { "id": "sort-first", "title": "Sort before checking" },
+          { "id": "answer-range", "title": "The answer has bounds" },
+          { "id": "min-gap-one", "title": "The smallest gap is 1" },
+          { "id": "input-limits", "title": "Input limits" },
+          { "id": "two-balls-endpoints", "title": "Edge: two balls use endpoints" },
+          { "id": "every-basket-used", "title": "Edge: every basket is used" },
+          { "id": "unsorted-positions", "title": "Edge: unsorted positions" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "gap-is-monotone", "title": "A smaller gap is easier" },
+          { "id": "greedy-earliest", "title": "Place each ball as early as possible" },
+          { "id": "search-the-gap", "title": "Search the gap" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-subset", "title": "Try every choice of balls" },
+          { "id": "try-every-gap", "title": "Try every gap" },
+          { "id": "binary-search-greedy", "title": "Binary search with a greedy check" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Sort the positions" },
+          { "id": "probe", "title": "Try a candidate gap" },
+          { "id": "place", "title": "Greedy placement" },
+          { "id": "record", "title": "Narrow the range" },
+          { "id": "done", "title": "Report the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

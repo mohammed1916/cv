@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   phases,
@@ -18,13 +20,12 @@ const definition = {
     { name: "Prefix counts", intuition: "Walk the cut and keep a running count of zeros on the left and ones on the right.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Mixed', input: '"10010"' },
-    { label: 'All ones', input: '"11111"' },
-    { label: 'All zeros', input: '"0000"' },
+    { label: 'Mixed', input: '"0110"' },
+    { label: 'All ones', input: '"111"' },
+    { label: 'All zeros', input: '"00000"' },
     { label: 'Two characters', input: '"01"' },
-    { label: 'Equal counts of zeros and ones', input: '"1100"' },
-    { label: 'Largest allowed: 500 characters', input: '"10101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010"' },
-    { label: 'Long run: 300 bits', input: '"100001100010001101001011110110011101100111100110001001000101000011010110001111101000000110001101100111010010111101001110111111011010101111111000101100000111110010000100100100100100110100001001101110101111101011010010011001111101011011000000110010110010010000000011100100111001011000011010000101001011"' },
+    { label: 'Answer is zero', input: '"10"' },
+    { label: 'Empty left part is not allowed', input: '"1100"' },
   ],
 }
 
@@ -47,8 +48,11 @@ function SplitScene({ run, step }) {
 
 export default function SplitScore() {
   return (
-    <AlgorithmWorkspace
+    <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => <SplitScene run={run} step={step} />}
       renderReasoning={({ step }) => <p>{phases.find(p => p.id === step.phase)?.description}</p>}
     />

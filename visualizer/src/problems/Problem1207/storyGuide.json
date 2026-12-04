@@ -17,11 +17,86 @@
   "edgeCases": [
     "Two values share frequency",
     "One distinct value",
-    "Negative and zero values"
+    "Negative and zero values",
+    "Empty input is rejected"
   ],
   "number": "1207",
   "checks": [],
   "inputRules": [
     "Inputs are validated against this algorithm’s domain and the documented visualization size limits."
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "occurrence-rule", "title": "Occurrences are per value" },
+          { "id": "clash-rule", "title": "Two values, one count" },
+          { "id": "edge-single-value", "title": "Edge case: one distinct value" },
+          { "id": "edge-zero-negative", "title": "Edge case: zero and negative values" },
+          { "id": "edge-clash", "title": "Edge case: a shared count" },
+          { "id": "edge-empty", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "two-passes", "title": "Count first, compare second" },
+          { "id": "claim-set", "title": "Claimed counts" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise", "title": "Compare every pair of values" },
+          { "id": "count-set", "title": "Keep a set of claimed counts" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build-counts", "title": "Count each value" },
+          { "id": "check-claims", "title": "Check and claim each count" },
+          { "id": "clash-return", "title": "Return false on a clash" },
+          { "id": "result", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

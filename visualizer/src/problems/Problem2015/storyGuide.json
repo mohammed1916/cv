@@ -1,5 +1,4 @@
 {
-  "number": "2015",
   "title": "Average Height of Buildings in Each Segment",
   "goal": "Describe street segments by the floored average height of covering buildings.",
   "strategy": "Sweep start and end events while tracking height sum and active count. Emit the floor of their ratio on each covered span, merging adjacent spans with the same reported average.",
@@ -18,7 +17,12 @@
   "edgeCases": [
     "Changing building membership can preserve the floored average",
     "A gap prevents merging equal averages",
-    "One building supplies one segment"
+    "One building supplies one segment",
+    "Coordinate and height limits apply to the extreme building",
+    "Adjacent buildings with equal averages merge",
+    "Touching buildings with different averages stay separate",
+    "Stacked buildings on one span use the summed height and count",
+    "The reported average is rounded down"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +31,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-membership", "title": "Edge case: membership change keeps the average" },
+          { "id": "edge-gap", "title": "Edge case: a gap prevents merging" },
+          { "id": "edge-single-building", "title": "Edge case: one building supplies one segment" },
+          { "id": "edge-coordinate-limits", "title": "Edge case: coordinate and height limits" },
+          { "id": "edge-adjacent-equal", "title": "Edge case: adjacent equal averages merge" },
+          { "id": "edge-touching-different", "title": "Edge case: touching buildings stay separate" },
+          { "id": "edge-stacked-same-span", "title": "Edge case: stacked buildings on one span" },
+          { "id": "edge-floor-rounding", "title": "Edge case: the average is rounded down" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "boundary-events", "title": "Boundaries are the only change points" },
+          { "id": "running-totals", "title": "Running sum and count" },
+          { "id": "merge-equal-neighbours", "title": "Merge equal neighbours" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "unit-cells", "title": "Check every unit cell" },
+          { "id": "recompute-per-segment", "title": "Recompute each stretch from scratch" },
+          { "id": "event-sweep", "title": "Sweep sorted boundaries" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Record the boundary events" },
+          { "id": "sweep", "title": "Sweep each boundary" },
+          { "id": "merge", "title": "Extend or start a segment" },
+          { "id": "done", "title": "Return the segments" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1504',
@@ -12,13 +14,11 @@ const definition = {
     { name: "Histogram per row", intuition: "Build the column heights of ones ending at each row, then count rectangles under each bar of the histogram.", time: "O(rows * cols^2)", space: "O(cols)" },
   ],
   examples: [
-    { label: 'Sample', input: '[[1,1,0,1],[1,1,1,1],[0,1,1,1]]' },
-    { label: '2 by 2 block', input: '[[1,1],[1,1]]' },
-    { label: 'Single zero', input: '[[0]]' },
-    { label: 'Single cell', input: '[[1]]' },
-    { label: 'All zeros', input: '[[0,0],[0,0]]' },
-    { label: 'Full row of ones', input: '[[1,1,1,1,1,1]]' },
-    { label: 'Long run: 6 by 6', input: '[[0,1,0,1,1,0],[1,1,0,0,1,1],[1,1,0,1,0,1],[0,1,1,1,1,0],[1,0,1,0,1,0],[0,1,1,0,1,1]]' },
+    { label: 'Mixed 3 by 4', input: '[[1,0,1,1],[1,1,1,0],[0,1,1,1]]' },
+    { label: 'Staircase 3 by 3', input: '[[1,0,0],[1,1,0],[1,1,1]]' },
+    { label: 'Narrow column with a gap', input: '[[1],[1],[1],[0],[1]]' },
+    { label: 'Ring of ones', input: '[[1,1,1],[1,0,1],[1,1,1]]' },
+    { label: 'Staircase 6 by 6', input: '[[1,1,1,1,1,1],[1,1,1,1,1,0],[1,1,1,1,0,0],[1,1,1,0,0,0],[1,1,0,0,0,0],[1,0,0,0,0,0]]' },
   ],
 }
 
@@ -31,7 +31,9 @@ const cell = (on, highlighted, inSpan) => ({
 const marker = { height: 16, fontWeight: 700, color: 'var(--text-muted)', textAlign: 'center', fontFamily: 'monospace', fontSize: 12 }
 
 export default function CountSubmatrices() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => {
     const { row, heights, right, left, low, total } = step.snapshot
     const hasSpan = left !== undefined && right !== undefined
     const inSpan = (c, r) => hasSpan && r === row && c >= left && c <= right

@@ -16,9 +16,14 @@
     "done": "Minimize remaining stones after exactly k removals."
   },
   "edgeCases": [
-    "An odd pile leaves the extra stone",
+    "An odd pile keeps the extra stone",
     "Unit piles cannot lose stones",
-    "Tied maxima offer interchangeable choices"
+    "Tied maxima are interchangeable",
+    "One pile halved repeatedly stops at one stone",
+    "Even piles halve exactly",
+    "The largest pile is the better choice",
+    "Empty input is rejected",
+    "A pile of one stays final"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,138 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-odd-pile",
+            "title": "Edge case: an odd pile keeps the extra stone"
+          },
+          {
+            "id": "req-unit-pile",
+            "title": "Edge case: unit piles cannot lose stones"
+          },
+          {
+            "id": "req-tied-maxima",
+            "title": "Edge case: tied maxima are interchangeable"
+          },
+          {
+            "id": "req-single-pile-repeat",
+            "title": "Edge case: one pile halved repeatedly"
+          },
+          {
+            "id": "req-even-pile",
+            "title": "Edge case: even piles halve exactly"
+          },
+          {
+            "id": "req-largest-first",
+            "title": "Edge case: the largest pile is the better choice"
+          },
+          {
+            "id": "req-stops-at-one",
+            "title": "Edge case: a pile of one stays final"
+          },
+          {
+            "id": "req-empty-rejected",
+            "title": "Edge case: empty input is rejected"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-largest",
+            "title": "Halve the largest pile"
+          },
+          {
+            "id": "intuition-heap",
+            "title": "Keep the largest on top"
+          },
+          {
+            "id": "intuition-ceiling",
+            "title": "Round the leftover up"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-sort-each-round",
+            "title": "Sort before every operation"
+          },
+          {
+            "id": "alt-brute-force",
+            "title": "Try every pile"
+          },
+          {
+            "id": "alt-max-heap-compare",
+            "title": "Heap against sorting"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "selection-max-heap",
+            "title": "Chosen strategy: max-heap"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "remove",
+            "title": "Build the heap and halve the top"
+          },
+          {
+            "id": "done",
+            "title": "Return the remaining total"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

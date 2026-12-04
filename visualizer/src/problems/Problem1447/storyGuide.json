@@ -27,5 +27,86 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-question", "title": "The question" },
+          { "id": "problem-output", "title": "Input and output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-input-limits", "title": "Input limits" },
+          { "id": "edge-empty-answer", "title": "Smallest input" },
+          { "id": "edge-single-fraction", "title": "One fraction" },
+          { "id": "edge-proper-only", "title": "Only proper fractions" },
+          { "id": "edge-prime-denominator", "title": "Prime denominator" },
+          { "id": "edge-composite-denominator", "title": "Composite denominator" },
+          { "id": "edge-repeated-value", "title": "Repeated value" },
+          { "id": "edge-upper-limit", "title": "Largest input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "int-reduced-test", "title": "Why gcd decides" },
+          { "id": "int-one-form", "title": "Each value once" },
+          { "id": "int-proper-pairs", "title": "Why the loop bounds" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-trial-division", "title": "Trial division per pair" },
+          { "id": "alt-prime-marking", "title": "Mark multiples of primes" },
+          { "id": "alt-euclid", "title": "Euclid gcd per pair" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-euclid", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start the list" },
+          { "id": "impl-denominator", "title": "Choose a denominator" },
+          { "id": "impl-numerator", "title": "Try a numerator" },
+          { "id": "impl-check", "title": "Check the gcd" },
+          { "id": "impl-keep", "title": "Keep the fraction" },
+          { "id": "impl-skip", "title": "Skip the reducible fraction" },
+          { "id": "impl-done", "title": "Return the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

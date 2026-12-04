@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-count",
+            "title": "Expected count"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-same-length",
+            "title": "Equal lengths only"
+          },
+          {
+            "id": "req-one-mismatch",
+            "title": "Exactly one mismatch"
+          },
+          {
+            "id": "req-count-positions",
+            "title": "Count positions, not values"
+          },
+          {
+            "id": "edge-equal-strings",
+            "title": "Edge: equal strings"
+          },
+          {
+            "id": "edge-single-letters",
+            "title": "Edge: single letters"
+          },
+          {
+            "id": "edge-all-letters-differ",
+            "title": "Edge: all letters differ"
+          },
+          {
+            "id": "edge-unequal-lengths",
+            "title": "Edge: unequal lengths"
+          },
+          {
+            "id": "edge-stop-after-two",
+            "title": "Edge: stop after two mismatches"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-start-pairs",
+            "title": "Fix a start pair"
+          },
+          {
+            "id": "intuition-grow",
+            "title": "Grow together"
+          },
+          {
+            "id": "intuition-cutoff",
+            "title": "Mismatches never shrink"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-recount",
+            "title": "Recount each length"
+          },
+          {
+            "id": "alt-grow-to-end",
+            "title": "Grow with no cutoff"
+          },
+          {
+            "id": "alt-grow-cutoff",
+            "title": "Grow with a cutoff"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-grow-with-cutoff",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "build-start",
+            "title": "Start"
+          },
+          {
+            "id": "build-pair",
+            "title": "Pick a start pair"
+          },
+          {
+            "id": "build-extend",
+            "title": "Extend the pair"
+          },
+          {
+            "id": "build-done",
+            "title": "Report the count"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const definition = {
   number: '1431',
@@ -7,25 +10,25 @@ const definition = {
   inputLabel: 'Object with candies and extraCandies (JSON)',
   url: 'https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/',
   complexity: 'O(n) time and O(n) output: one maximum scan, then one comparison per child.',
-  question: "For each child, check whether adding the extra candies makes them have the most.",
+  question: 'For each child, check whether adding the extra candies makes them have the most.',
+  intuition: 'Every child is measured against one shared bar, the greatest original count. Find that bar once, then give each child the extra candies in imagination and compare.',
   approaches: [
-    { name: "Compare with the maximum", intuition: "Find the maximum once and compare each child to it after adding the extras.", time: "O(n)", space: "O(n)" },
+    { name: 'Compare with the maximum', intuition: 'Find the maximum once and compare each child to it after adding the extras.', time: 'O(n)', space: 'O(n)' },
   ],
   examples: [
-    { label: 'Clear leader', input: '{"candies":[2,3,5,1,3],"extraCandies":3}' },
-    { label: 'Tie at the top', input: '{"candies":[5,5,3],"extraCandies":0}' },
-    { label: 'Large bonus', input: '{"candies":[12,1,12],"extraCandies":10}' },
-    { label: 'Two zeros', input: '{"candies":[0,0],"extraCandies":0}' },
-    { label: 'All equal, no extra', input: '{"candies":[5,5,5],"extraCandies":0}' },
-    { label: 'Largest values, 20 children', input: '{"candies":[100,0,100,0,100,0,100,0,100,0,100,0,100,0,100,0,100,0,100,0],"extraCandies":100}' },
-    { label: 'Long run: 20 children', input: '{"candies":[71,45,94,85,44,82,1,20,82,87,6,13,24,6,20,2,13,96,43,45],"extraCandies":37}' },
+    { label: 'Mixed counts', input: '{"candies":[1,4,2,6],"extraCandies":2}' },
+    { label: 'Two children at zero', input: '{"candies":[0,7],"extraCandies":0}' },
+    { label: 'Close race', input: '{"candies":[9,9,8,3],"extraCandies":1}' },
+    { label: 'Equal counts', input: '{"candies":[5,5,5],"extraCandies":0}' },
+    { label: 'Spread with a big bonus', input: '{"candies":[3,0,100,42,17],"extraCandies":60}' },
+    { label: 'Ties after the bonus', input: '{"candies":[10,10,4,3],"extraCandies":6}' },
   ],
 }
 
 const bar = { display: 'grid', gridTemplateColumns: '44px 1fr 56px', gap: 8, alignItems: 'center', color: 'var(--text)', fontFamily: 'monospace', fontSize: 13 }
 
 export default function KidsWithGreatestCandies() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { candies, extraCandies } = run.input
     const { current, best, flags = [] } = step.snapshot
     const max = Math.max(1, ...candies.map(c => c + extraCandies))
@@ -47,7 +50,7 @@ export default function KidsWithGreatestCandies() {
           </div>
         })}
       </div>
-      <p style={{ color: 'var(--text)' }}>Bars show the original count; the tick is the count after the extra candies. The dashed-style line marks the greatest count {best}.</p>
+      <p style={{ color: 'var(--text)' }}>Bars show the original count; the tick is the count after the extra candies. The highlighted line marks the greatest count {best}.</p>
       <p style={{ color: 'var(--text)' }}>{step.message}</p>
     </>
   }} renderReasoning={() => <>

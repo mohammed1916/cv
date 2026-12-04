@@ -27,5 +27,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-team", "title": "Expected team" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "conflict-rule", "title": "Younger never outscores older" },
+          { "id": "same-age-players", "title": "Same age never conflicts" },
+          { "id": "equal-scores-and-ages", "title": "Equal scores and ages" },
+          { "id": "decreasing-scores", "title": "Scores fall with age" },
+          { "id": "single-player", "title": "One player is a team" },
+          { "id": "sort-before-scan", "title": "Sort before scanning" },
+          { "id": "score-ties-by-age", "title": "Ties in age ordered by score" },
+          { "id": "visual-cap", "title": "Visual player cap" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "chain-of-scores", "title": "A team is a score chain" },
+          { "id": "best-ending-here", "title": "Best team ending at a player" },
+          { "id": "extend-earlier-player", "title": "Extend an earlier team" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-team", "title": "Try every team" },
+          { "id": "greedy-highest-score", "title": "Greedy by highest score" },
+          { "id": "sort-by-score-only", "title": "Sort by score only" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "sort-players", "title": "Sort players" },
+          { "id": "extend-teams", "title": "Extend teams" },
+          { "id": "report-result", "title": "Report the best total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

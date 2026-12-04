@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2008',
@@ -7,6 +9,7 @@ const definition = {
   inputLabel: 'Road length n and rides [start, end, tip] (JSON)',
   url: 'https://leetcode.com/problems/maximum-earnings-from-taxi/',
   complexity: 'O(n + r) time: one pass over the points and the rides that end at each point.',
+  intuition: 'Sweep the road left to right. At each point, keep the best total so far, or finish a ride that ends here using the best total at its start.',
   question: "Choose rides to maximise taxi earnings, where a ride earns its fare plus a tip per unit of distance.",
   approaches: [
     { name: "Sort by end and binary search DP", intuition: "Sort rides by end time; for each ride, take the best earlier total plus its earnings, found by binary search.", time: "O(n log n)", space: "O(n)" },
@@ -18,7 +21,7 @@ const definition = {
 }
 
 export default function MaximumEarningsFromTaxi() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { n, rides, x, best, chosen } = step.snapshot
     const pct = v => `${((v - 1) / Math.max(1, n - 1)) * 100}%`
     return <>

@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "pair-question", "title": "The pair question" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-shared-divisor", "title": "Shared divisor above the threshold" },
+          { "id": "edge-threshold-zero", "title": "Threshold zero" },
+          { "id": "edge-threshold-n", "title": "Threshold equals n" },
+          { "id": "edge-equal-divisor", "title": "Divisor equal to the threshold" },
+          { "id": "edge-same-city", "title": "A city paired with itself" },
+          { "id": "edge-chain-through-city", "title": "Connection through a shared city" },
+          { "id": "edge-large-divisor", "title": "Divisors with no multiples" },
+          { "id": "edge-single-city", "title": "Single city" },
+          { "id": "edge-repeat-link", "title": "Repeated links" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "multiples-hub", "title": "A divisor as a hub" },
+          { "id": "root-labels", "title": "Group roots" },
+          { "id": "shared-factor-reach", "title": "Reach through hubs" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-gcd", "title": "Test every pair" },
+          { "id": "explicit-graph-bfs", "title": "Build a graph and search" },
+          { "id": "query-by-query-search", "title": "Search for each query" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-divisor-multiples", "title": "Chosen method" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start-roots", "title": "Start with separate cities" },
+          { "id": "link-multiples", "title": "Link multiples" },
+          { "id": "check-pairs", "title": "Check pairs" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

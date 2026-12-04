@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1408',
@@ -12,13 +14,11 @@ const definition = {
     { name: "Pairwise substring check", intuition: "For each pair of words, check whether one contains the other.", time: "O(n^2 L)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Nested words', input: '["mass", "as", "hero", "superhero"]' },
-    { label: 'No match', input: '["cat", "dog"]' },
-    { label: 'Chain', input: '["ab", "abc", "abcd"]' },
-    { label: "Single word", input: "[\"a\"]" },
-    { label: "Shorter word inside a longer one", input: "[\"ab\",\"xab\"]" },
-    { label: "Ten words of twelve letters", input: "[\"aaaaaaaaaaaa\",\"bbbbbbbbbbbb\",\"cccccccccccc\",\"dddddddddddd\",\"eeeeeeeeeeee\",\"ffffffffffff\",\"gggggggggggg\",\"hhhhhhhhhhhh\",\"iiiiiiiiiiii\",\"jjjjjjjjjjjj\"]" },
-    { label: "Long run: five words inside five others", input: "[\"ywttj\",\"otl\",\"xabm\",\"irtfo\",\"cfh\",\"zywttj\",\"zotl\",\"zxabm\",\"zirtfo\",\"zcfh\"]" },
+    { label: 'Containment at the end', input: '["ice","police","ply"]' },
+    { label: 'Two containment pairs', input: '["ab","xabc","cd","zcd"]' },
+    { label: 'No match', input: '["cat","dog","fish"]' },
+    { label: 'Single word', input: '["solo"]' },
+    { label: 'Ten words, single letters inside pairs', input: '["a","b","c","d","e","f","g","h","ab","cd"]' },
   ],
 }
 
@@ -49,7 +49,7 @@ function PairGrid({ run, step }) {
 }
 
 export default function AlgorithmPage() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { answer, i, j, inside } = step.snapshot
     return <>
       <PairGrid run={run} step={step} />

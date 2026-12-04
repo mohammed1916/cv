@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { examples } from './learningSteps.js'
 
 const definition = {
   number: '1582',
@@ -8,23 +11,15 @@ const definition = {
   url: 'https://leetcode.com/problems/special-positions-in-a-binary-matrix/',
   complexity: 'O(m * n) time and O(m + n) extra space for the row and column tallies.',
   question: "Count the special positions in a binary matrix: ones that are alone in their row and column.",
+  intuition: 'Tally each row and column once. After that, every cell is a constant-time check against its two tallies.',
   approaches: [
     { name: "Row and column tallies", intuition: "Count the ones in each row and column, then check each one.", time: "O(m * n)", space: "O(m + n)" },
   ],
-  examples: [
-    { label: 'Diagonal pair', input: '{"mat":[[0,1],[1,0]]}' },
-    { label: 'Full row', input: '{"mat":[[1,1],[0,0]]}' },
-    { label: 'Scattered', input: '{"mat":[[0,1,0,0],[0,0,0,1],[1,0,0,0]]}' },
-    { label: "Single cell", input: "{\"mat\":[[1]]}" },
-    { label: "No special cell", input: "{\"mat\":[[0,0],[0,0]]}" },
-    { label: "Single column", input: "{\"mat\":[[0],[1],[0]]}" },
-    { label: "Twelve by twelve, all ones", input: "{\"mat\":[[1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1]]}" },
-    { label: "Long run: 12 by 12 pattern", input: "{\"mat\":[[1,1,0,1,1,1,1,1,1,1,1,1],[1,1,0,0,0,1,0,0,1,0,1,1],[0,0,1,1,1,0,1,1,1,1,1,0],[1,1,0,0,1,0,1,0,1,1,0,0],[0,1,1,0,1,0,0,1,0,0,0,0],[1,0,0,0,1,0,0,1,1,0,1,1],[1,0,0,0,1,0,1,1,0,0,0,1],[1,1,1,0,0,0,1,0,1,1,1,0],[1,0,1,1,1,0,0,1,1,1,1,1],[1,0,0,0,0,0,1,1,1,1,1,1],[0,1,0,1,0,1,0,1,1,0,1,0],[1,0,1,0,1,1,0,1,0,0,1,0]]}" },
-  ],
+  examples,
 }
 
 export default function SpecialPositions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { mat } = run.input
     const { rows, cols, special, i, j } = step.snapshot
     const found = new Set(special.map(([a, b]) => `${a},${b}`))

@@ -18,7 +18,11 @@
   "edgeCases": [
     "Two rides can meet at one position",
     "A profitable long ride beats short alternatives",
-    "A ride need not start at position one"
+    "A ride need not start at position one",
+    "Overlapping rides: only one can be taken",
+    "A zero tip still earns the distance",
+    "The shortest ride covers one unit of road",
+    "A ride whose start is not before its end is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +31,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "pay-rule", "title": "What one ride earns" },
+          { "id": "no-overlap-rule", "title": "Rides must not overlap" },
+          { "id": "edge-meet-at-point", "title": "Edge case: two rides meet at one point" },
+          { "id": "edge-long-ride", "title": "Edge case: a long ride beats short ones" },
+          { "id": "edge-start-not-one", "title": "Edge case: a ride need not start at one" },
+          { "id": "edge-overlap", "title": "Edge case: overlapping rides" },
+          { "id": "edge-zero-tip", "title": "Edge case: a zero tip" },
+          { "id": "edge-adjacent", "title": "Edge case: the shortest ride" },
+          { "id": "edge-invalid-ride", "title": "Edge case: an invalid ride" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "running-best", "title": "The best total so far" },
+          { "id": "carry-or-finish", "title": "Carry forward or finish a ride" },
+          { "id": "start-lookup", "title": "A ride reads the total at its start" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-subset", "title": "Try every subset of rides" },
+          { "id": "sort-and-search", "title": "Sort by end and search" },
+          { "id": "ride-by-ride", "title": "Compare each ride with every earlier ride" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy: sweep the points" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start-road", "title": "Start with an empty road" },
+          { "id": "reach-point", "title": "Reach each point" },
+          { "id": "take-ride", "title": "Finish a ride that ends here" },
+          { "id": "report-result", "title": "Report the last total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,24 +1,32 @@
-import authoredExamples0 from '../../config/examples/collection--1184.js';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import IndexedSequence from '../../components/shared/IndexedSequence'
+import storyGuide from './storyGuide.json'
+import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
-import withProblemStory from '../../components/shared/withProblemStory';
-import storyGuide from './storyGuide.json';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
-import IndexedSequence from '../../components/shared/IndexedSequence';
-import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm';
+// Examples are authored for this page; none is copied from a problem statement. Each is distinct.
+const examples = [
+  { label: 'Forward arc is the shorter one', input: '{"distance":[2,9,4,6,1],"start":0,"destination":1}' },
+  { label: 'Wrap-around arc is shorter', input: '{"distance":[5,2,9,4,1],"start":0,"destination":3}' },
+  { label: 'Reversed stops', input: '{"distance":[3,7,1,8,2,6],"start":4,"destination":1}' },
+  { label: 'Same stop needs no travel', input: '{"distance":[3,5,2,7],"start":2,"destination":2}' },
+  { label: 'Single-edge loop', input: '{"distance":[7],"start":0,"destination":0}' },
+  { label: 'Large lengths', input: '{"distance":[10000,9999,10000,1,10000],"start":0,"destination":2}' },
+]
 
 const definition = {
-  parse: parseInput, build: buildTrace, code, python, pythonLineMap, phases,
+  phases, parse: parseInput, build: buildTrace, code, python, pythonLineMap,
   inputLabel: 'Edge lengths, start and destination (JSON object)',
   complexity: 'O(n) time and O(1) extra space for n edges. The trace keeps one frame per edge scan.',
-  question: "Find the shorter of the two distances between two bus stops on a circular route.",
+  question: 'Find the shorter of the two distances between two bus stops on a circular route.',
   approaches: [
-    { name: "One direction plus total", intuition: "Sum the distances in one direction and take the smaller of it and total minus it.", time: "O(n)", space: "O(1)" },
+    { name: 'One direction plus total', intuition: 'Sum the distances in one direction and take the smaller of it and total minus it.', time: 'O(n)', space: 'O(1)' },
   ],
-  examples: authoredExamples0,
-};
+  examples,
+}
 
-function ShortestBusRoute() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+export default function ShortestBusRoute() {
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const s = step.snapshot;
     const lengths = run.input.distance;
     return <>
@@ -37,7 +45,5 @@ function ShortestBusRoute() {
   }} renderReasoning={() => <>
     <p>Edges between the two stops form one arc of the loop. Everything else forms the opposite arc, so the two arcs together make the whole loop.</p>
     <p>Computing the loop total once gives the other arc by subtraction, so only one pass over the forward edges is needed.</p>
-  </>} />;
+  </>} />
 }
-
-export default withProblemStory(ShortestBusRoute, storyGuide);

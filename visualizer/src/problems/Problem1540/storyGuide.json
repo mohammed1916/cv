@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "different-lengths", "title": "Different lengths cannot convert" },
+          { "id": "equal-strings", "title": "Equal strings need no moves" },
+          { "id": "repeated-shift-deadline", "title": "Repeated shift misses its deadline" },
+          { "id": "wrap-around", "title": "Shifts wrap around the alphabet" },
+          { "id": "move-numbers", "title": "Move numbers for one shift" },
+          { "id": "budget-limit", "title": "Every move number must fit k" },
+          { "id": "one-move-each", "title": "Each position uses one move" },
+          { "id": "input-bounds", "title": "Input limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "shift-residue", "title": "Only the shift matters" },
+          { "id": "lane-per-occurrence", "title": "One lane per occurrence" },
+          { "id": "greedy-lanes", "title": "Take the next free lane" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "backtracking-search", "title": "Try every assignment" },
+          { "id": "per-shift-maximum", "title": "Check the largest move per shift" },
+          { "id": "greedy-scan", "title": "One scan with counters" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Check the lengths" },
+          { "id": "impl-inspect", "title": "Inspect a position" },
+          { "id": "impl-schedule", "title": "Schedule a move" },
+          { "id": "impl-reject", "title": "Budget exceeded" },
+          { "id": "impl-done", "title": "Report the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -27,5 +27,88 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-result", "title": "The expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "minimal-pair", "title": "Smallest array" },
+          { "id": "minimal-odd-self", "title": "Two classes with one value each" },
+          { "id": "k-equals-one", "title": "k equals one" },
+          { "id": "zero-class-odd", "title": "Odd count in the zero class" },
+          { "id": "half-k-self", "title": "Remainder k / 2 pairs with itself" },
+          { "id": "partner-counts-differ", "title": "Partner classes with unequal counts" },
+          { "id": "partner-counts-match", "title": "Partner classes with equal counts" },
+          { "id": "negative-values", "title": "Negative values" },
+          { "id": "repeated-values", "title": "Repeated values" },
+          { "id": "value-extremes", "title": "Largest magnitudes" },
+          { "id": "empty-classes", "title": "Most classes are empty" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "remainder-idea", "title": "Remainders decide the sum" },
+          { "id": "partner-idea", "title": "Complementary remainders" },
+          { "id": "only-counts-matter", "title": "Only counts matter" },
+          { "id": "self-partner-idea", "title": "A class can pair with itself" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-pairings", "title": "Try every pairing" },
+          { "id": "bitmask-search", "title": "Search over used positions" },
+          { "id": "greedy-matching", "title": "Match with a map" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-counts", "title": "Count remainders" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "make-classes", "title": "Prepare the classes" },
+          { "id": "count-values", "title": "Count each value" },
+          { "id": "self-classes", "title": "Check self-partner classes" },
+          { "id": "pair-classes", "title": "Check partner classes" },
+          { "id": "report", "title": "Report the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

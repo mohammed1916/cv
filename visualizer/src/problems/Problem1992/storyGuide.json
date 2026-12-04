@@ -18,7 +18,12 @@
   "edgeCases": [
     "An all-zero field has no groups",
     "The entire field is one rectangle",
-    "Single cells can touch diagonally"
+    "A single farmland cell is a group",
+    "Groups that touch only diagonally stay separate",
+    "Groups separated by forest are reported on their own",
+    "A column of farmland is a tall group",
+    "A row of farmland is a wide group",
+    "The first farmland cell in row-major order is a top-left corner"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-no-farmland", "title": "Edge case: no farmland" },
+          { "id": "edge-whole-field", "title": "Edge case: the whole field is one group" },
+          { "id": "edge-single-cell", "title": "Edge case: a single cell" },
+          { "id": "edge-diagonal-touch", "title": "Edge case: diagonal contact" },
+          { "id": "edge-separated-groups", "title": "Edge case: groups separated by forest" },
+          { "id": "edge-tall-strip", "title": "Edge case: a tall group" },
+          { "id": "edge-wide-strip", "title": "Edge case: a wide group" },
+          { "id": "edge-first-cell-corner", "title": "Edge case: the first cell is a corner" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-corner", "title": "The first cell is the top-left corner" },
+          { "id": "intuition-extend", "title": "Walk right and down" },
+          { "id": "intuition-no-visited", "title": "No visited array needed" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-flood-fill", "title": "Flood fill each group" },
+          { "id": "alt-visited-marking", "title": "Mark visited cells" },
+          { "id": "alt-bounding-box", "title": "Test every rectangle" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-corner-scan", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start the scan" },
+          { "id": "corner", "title": "Record a top-left corner" },
+          { "id": "extend", "title": "Extend to the bottom-right corner" },
+          { "id": "done", "title": "Return the groups" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

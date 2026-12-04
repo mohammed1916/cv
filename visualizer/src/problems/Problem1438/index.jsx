@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './learningSteps'
 
 const definition = {
   number: '1438',
@@ -10,24 +13,21 @@ const definition = {
   code,
   python,
   pythonLineMap,
-  question: "Find the longest subarray whose maximum and minimum differ by at most a limit.",
+  question: 'Find the longest subarray whose maximum and minimum differ by at most a limit.',
   approaches: [
-    { name: "Sliding window with monotonic deques", intuition: "Track the window maximum and minimum with two deques.", time: "O(n)", space: "O(n)" },
+    { name: 'Sliding window with monotonic deques', intuition: 'Track the window maximum and minimum with two deques.', time: 'O(n)', space: 'O(n)' },
   ],
   examples: [
-    { label: 'Spread', input: '{"nums":[4,2,5,3],"limit":4}' },
-    { label: 'Spike', input: '{"nums":[10,1,2,9,3],"limit":2}' },
-    { label: 'Equal runs', input: '{"nums":[7,7,8,8,8,7],"limit":0}' },
-    { label: 'One value', input: '{"nums":[5],"limit":0}' },
-    { label: 'Equal values', input: '{"nums":[7,7,7],"limit":0}' },
-    { label: 'Extremes and largest limit', input: '{"nums":[99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0],"limit":99}' },
-    { label: 'Long run: 30 values', input: '{"nums":[77,92,40,93,50,14,36,47,99,74,93,10,43,52,50,19,29,59,62,14,11,9,57,75,87,3,76,57,86,71],"limit":40}' },
+    { label: 'Mixed values', input: '{"nums":[3,8,5,6,2],"limit":3}' },
+    { label: 'A valley', input: '{"nums":[9,4,6,5,1,7,8],"limit":3}' },
+    { label: 'Plateau then drop', input: '{"nums":[12,12,12,0],"limit":0}' },
+    { label: 'Loose limit', input: '{"nums":[20,21,19,25,30,18],"limit":7}' },
+    { label: 'Large swings', input: '{"nums":[0,99,50,99,0],"limit":49}' },
+    { label: 'Long run: 14 values', input: '{"nums":[14,9,31,22,18,27,16,5,20,24,11,29,13,26],"limit":9}' },
   ],
   complexity: 'Time O(n) · Space O(n) for the two queues.',
   url: 'https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/',
 }
-
-import IndexedSequence from '../../components/shared/IndexedSequence'
 
 const chip = { minWidth: 38, padding: '4px 6px', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--text)', background: 'var(--surface2)' }
 
@@ -64,7 +64,8 @@ function WindowVisual({ step, nums, limit }) {
 }
 
 export default function LongestWithinAbsoluteLimit() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <WindowVisual step={step} nums={run.input.nums} limit={run.input.limit} />}
     renderReasoning={() => <p>Each queue's front is the window's current extreme, so the spread can be read in constant time while the window slides. The left end l only moves forward.</p>} />
 }

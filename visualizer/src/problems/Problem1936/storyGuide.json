@@ -1,8 +1,7 @@
 {
-  "number": "1936",
   "title": "Add Minimum Number of Rungs",
   "goal": "Bridge every ladder gap using the fewest added rungs.",
-  "strategy": "A gap of g needs floor((g-1)/dist) intermediate rungs. Subtracting one avoids adding a rung when the upper endpoint is already reachable.",
+  "strategy": "A gap of g needs ceil(g / dist) - 1 added rungs when g is larger than dist. Gaps no wider than dist need none.",
   "phases": [
     "start",
     "inspect",
@@ -11,14 +10,19 @@
   ],
   "phasePurposes": {
     "start": "Bridge every ladder gap using the fewest added rungs.",
-    "inspect": "A gap of g needs floor((g-1)/dist) intermediate rungs. Subtracting one avoids adding a rung when the upper endpoint is already reachable.",
-    "update": "A gap of g needs floor((g-1)/dist) intermediate rungs. Subtracting one avoids adding a rung when the upper endpoint is already reachable.",
+    "inspect": "A gap of g needs ceil(g / dist) - 1 added rungs when g is larger than dist. Gaps no wider than dist need none.",
+    "update": "A gap of g needs ceil(g / dist) - 1 added rungs when g is larger than dist. Gaps no wider than dist need none.",
     "done": "Bridge every ladder gap using the fewest added rungs."
   },
   "edgeCases": [
-    "Exact multiples need no endpoint duplicates",
-    "First rung is far above ground",
-    "Every integer height is required"
+    "A single rung already within reach of the ground",
+    "The first rung far above the ground",
+    "An exact multiple of the limit",
+    "A gap that is not a multiple of the limit",
+    "A gap exactly equal to the limit",
+    "A gap one more than the limit",
+    "Consecutive rungs with gaps of one",
+    "A limit wider than every gap"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +31,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "number": "1936",
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "gap-rule", "title": "Each gap is checked on its own" },
+          { "id": "edge-single-rung", "title": "Edge case: a single reachable rung" },
+          { "id": "edge-first-rung-far", "title": "Edge case: first rung far above the ground" },
+          { "id": "edge-exact-multiple", "title": "Edge case: an exact multiple of the limit" },
+          { "id": "edge-not-multiple", "title": "Edge case: a gap that is not a multiple" },
+          { "id": "edge-gap-equals-dist", "title": "Edge case: a gap exactly equal to the limit" },
+          { "id": "edge-gap-one-over", "title": "Edge case: a gap one over the limit" },
+          { "id": "edge-consecutive-rungs", "title": "Edge case: consecutive rungs" },
+          { "id": "edge-wide-dist", "title": "Edge case: a limit wider than every gap" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "climb-by-gap", "title": "Climb rung by rung" },
+          { "id": "ceil-count", "title": "Count the steps" },
+          { "id": "rung-placement", "title": "Placement does not matter" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "unit-walk", "title": "Walk one unit at a time" },
+          { "id": "jump-by-dist", "title": "Jump by the limit" },
+          { "id": "gap-formula", "title": "One division per gap" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-formula", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "climb", "title": "Climb and check each gap" },
+          { "id": "done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

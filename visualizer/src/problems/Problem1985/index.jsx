@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1985',
@@ -8,6 +10,7 @@ const definition = {
   url: 'https://leetcode.com/problems/find-the-kth-largest-integer-in-the-array/',
   complexity: 'O(n log n) comparisons; each comparison takes O(length) characters.',
   question: "Return the k-th largest number in an array of strings, comparing by length and then by value.",
+  intuition: "Sort the strings by length and then by characters, so the order matches numeric order. The k-th largest then sits k places from the end.",
   approaches: [
     { name: "Min-heap of size k", intuition: "Keep the k largest values in a min-heap; its top is the answer.", time: "O(n log k)", space: "O(k)" },
     { name: "Sort", intuition: "Sort by length then lexicographically and read from the end.", time: "O(n log n)", space: "O(1)" },
@@ -20,7 +23,8 @@ const definition = {
 }
 
 export default function FindKthLargestInteger() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { ordered, k, position } = step.snapshot
     return <>
       <ol aria-label="Ascending order" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, listStyle: 'none', padding: 0 }}>
@@ -34,3 +38,4 @@ export default function FindKthLargestInteger() {
     </>
   }} renderReasoning={() => <p>Numbers without leading zeros compare by length first and then character by character, which gives their numeric order.</p>} />
 }
+

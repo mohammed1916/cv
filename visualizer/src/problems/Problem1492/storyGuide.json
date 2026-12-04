@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input", "title": "Input and output" },
+          { "id": "problem-goal", "title": "What counts as a factor" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-unit-one", "title": "Unit with k = 1" },
+          { "id": "edge-unit-past", "title": "Unit asked for a second factor" },
+          { "id": "edge-first", "title": "The first factor is always 1" },
+          { "id": "edge-prime", "title": "Prime: the answer is n" },
+          { "id": "edge-too-few", "title": "Too few factors" },
+          { "id": "edge-square-root", "title": "Square root counted once" },
+          { "id": "edge-last-factor", "title": "Last factor is n" },
+          { "id": "edge-max-k", "title": "Largest k, far too few factors" },
+          { "id": "edge-large-n-mid", "title": "Early answer in a large n" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "why-ascending", "title": "Ascending order is free" },
+          { "id": "why-divisibility", "title": "One remainder test decides" },
+          { "id": "why-stop-early", "title": "Stop at the kth factor" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Collect every divisor" },
+          { "id": "alt-collect-sort", "title": "Collect and sort" },
+          { "id": "alt-paired-sqrt", "title": "Pair divisors up to the square root" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-scan", "title": "Chosen approach: ascending scan" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start the count" },
+          { "id": "impl-scan", "title": "Test each candidate" },
+          { "id": "impl-count", "title": "Count a factor" },
+          { "id": "impl-done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

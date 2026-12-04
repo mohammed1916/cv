@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
-import IndexedSequence from '../../components/shared/IndexedSequence'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './learningSteps'
 
 const definition = {
   number: '2015',
@@ -20,7 +21,7 @@ const definition = {
 }
 
 export default function AverageHeightOfBuildings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { buildings, points, point, segments, sum, count } = step.snapshot
     const lo = points[0] ?? 0, hi = points[points.length - 1] ?? 1
     const span = Math.max(1, hi - lo)

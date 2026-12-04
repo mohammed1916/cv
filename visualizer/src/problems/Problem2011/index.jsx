@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2011',
@@ -8,6 +10,7 @@ const definition = {
   url: 'https://leetcode.com/problems/final-value-of-variable-after-performing-operations/',
   complexity: 'O(n) time and O(1) extra space.',
   question: "Find the final value of a variable after a sequence of increment and decrement operations.",
+  intuition: "The middle character of every operation is its sign, so one running integer is enough.",
   approaches: [
     { name: "Count operations", intuition: "Add one for each operation that contains a plus and subtract one otherwise.", time: "O(n)", space: "O(1)" },
   ],
@@ -19,7 +22,9 @@ const definition = {
 }
 
 export default function FinalValueOfVariable() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
     const { ops, index, x } = step.snapshot
     return <>
       <ol aria-label="Operations" style={{ listStyle: 'none', padding: 0, display: 'flex', gap: 6, flexWrap: 'wrap' }}>

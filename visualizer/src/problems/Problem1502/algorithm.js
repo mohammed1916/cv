@@ -18,10 +18,10 @@ export function buildTrace({ arr }) {
   const step = sorted[1] - sorted[0]
   const snap = (pos, gap, ok) => ({ sorted, pos, step, gap, ok })
   const frames = [{
-    phase: 'start', activeLine: L('arr.sort((a, b) => a - b)'), pythonLine: P('arr = sorted(arr)'), snapshot: snap(null, null, null),
+    phase: 'start', kind: 'start', activeLine: L('arr.sort((a, b) => a - b)'), pythonLine: P('arr = sorted(arr)'), snapshot: snap(null, null, null),
     message: `Values as given: ${arr.join(', ')}. Only their sorted order matters for the gaps.`,
   }, {
-    phase: 'sort', activeLine: L('step = arr[1] - arr[0]'), pythonLine: P('step = arr[1] - arr[0]'), snapshot: snap(1, null, null),
+    phase: 'sort', kind: 'sort', activeLine: L('step = arr[1] - arr[0]'), pythonLine: P('step = arr[1] - arr[0]'), snapshot: snap(1, null, null),
     message: `Sorted: ${sorted.join(', ')}. The first gap is ${step}, so every gap must be ${step}.`,
   }]
   let result = true
@@ -29,13 +29,13 @@ export function buildTrace({ arr }) {
     const gap = sorted[i] - sorted[i - 1]
     const ok = gap === step
     frames.push({
-      phase: 'compare', activeLine: L('if (arr[i] - arr[i - 1] !== step)'), pythonLine: P('if arr[i] - arr[i - 1] != step'), snapshot: snap(i, gap, ok),
+      phase: 'compare', kind: 'compare', activeLine: L('if (arr[i] - arr[i - 1] !== step)'), pythonLine: P('if arr[i] - arr[i - 1] != step'), snapshot: snap(i, gap, ok),
       message: `Gap between ${sorted[i - 1]} and ${sorted[i]} is ${gap}. ${ok ? `That matches ${step}.` : `That is not ${step}, so the values cannot form a progression.`}`,
     })
     if (!ok) { result = false; break }
   }
   frames.push({
-    phase: 'done', activeLine: L(result ? 'return true' : 'return false'), pythonLine: P(result ? 'return True' : 'return False'), snapshot: snap(null, null, result),
+    phase: 'done', kind: 'done', activeLine: L(result ? 'return true' : 'return false'), pythonLine: P(result ? 'return True' : 'return False'), snapshot: snap(null, null, result),
     message: result ? `Every gap is ${step}, so the values can be arranged as an arithmetic progression.` : 'At least one gap differs, so no arrangement works.',
   })
   return { input: { arr }, result, frames }

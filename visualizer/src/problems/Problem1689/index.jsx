@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1689',
@@ -14,11 +16,10 @@ const definition = {
   examples: [
     { label: 'Mixed digits', input: '2046' },
     { label: 'Single digit', input: '5' },
-    { label: 'Long run', input: '90000' },
-    { label: 'One digit', input: '7' },
-    { label: 'Repeated digits', input: '1111' },
-    { label: 'Largest: 30 digits', input: '999999999999999999999999999999' },
-    { label: 'Long run: 30 digits', input: '611661079147447766174552368094' },
+    { label: 'Zeros and one high digit', input: '90000' },
+    { label: 'Only ones', input: '1111' },
+    { label: 'Nine appears last', input: '13579' },
+    { label: 'Longest: 30 digits', input: '123456789012345678901234567890' },
   ],
 }
 
@@ -31,7 +32,8 @@ const cell = (on, emphasis) => ({
 // Each column is one digit of n. Each row is one deci-binary number: a 1 is placed where the digit
 // is at least the row's level. The number of rows that fill is the answer.
 export default function DeciBinary() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { digits, index, best, layers } = step.snapshot
     const levels = best || 0
     const rows = layers ? layers.length : levels

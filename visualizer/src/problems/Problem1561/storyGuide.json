@@ -27,5 +27,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-statement", "title": "Triples of piles" },
+          { "id": "answer-shape", "title": "What you return" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "one-round", "title": "One round" },
+          { "id": "equal-piles", "title": "Equal piles" },
+          { "id": "large-gaps", "title": "Large gaps between tiers" },
+          { "id": "multiple-of-three", "title": "Length is a multiple of three" },
+          { "id": "bob-takes-smallest", "title": "Bob takes the smallest" },
+          { "id": "alice-takes-largest", "title": "Alice takes the largest" },
+          { "id": "every-pile-used", "title": "Every pile is used once" },
+          { "id": "value-range", "title": "Values stay in range" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "sort-first", "title": "Sort first" },
+          { "id": "take-the-middle", "title": "Take the middle" },
+          { "id": "why-greedy-works", "title": "Why the top three" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "exhaustive-partition", "title": "Try every grouping" },
+          { "id": "always-take-largest", "title": "Claim the biggest pile" },
+          { "id": "sorted-index-pairing", "title": "Pair by index" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "implement-start", "title": "Sort the piles" },
+          { "id": "implement-round", "title": "Take each round" },
+          { "id": "implement-done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

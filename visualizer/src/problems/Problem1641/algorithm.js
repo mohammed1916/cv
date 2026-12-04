@@ -33,11 +33,10 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Length three', input: '3' },
-  { label: 'Length four', input: '4' },
-  { label: 'Length one', input: '1' },
-  { label: 'Smallest n', input: '1' },
-  { label: 'Small odd n', input: '3' },
+  { label: 'Single letter', input: '1' },
+  { label: 'Two letters', input: '2' },
+  { label: 'Five letters', input: '5' },
+  { label: 'Ten letters', input: '10' },
   { label: 'Long run: n = 50', input: '50' },
 ]
 

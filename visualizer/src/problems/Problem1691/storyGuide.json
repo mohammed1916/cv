@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-output",
+            "title": "Expected output"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "single-box",
+            "title": "Single box"
+          },
+          {
+            "id": "equal-boxes",
+            "title": "Equal boxes stack"
+          },
+          {
+            "id": "rotations",
+            "title": "Boxes can be turned"
+          },
+          {
+            "id": "strict-fit",
+            "title": "Every side must fit"
+          },
+          {
+            "id": "incomparable",
+            "title": "Incomparable boxes"
+          },
+          {
+            "id": "nested-chain",
+            "title": "Nested chain"
+          },
+          {
+            "id": "order-matters",
+            "title": "Size fixes the order"
+          },
+          {
+            "id": "input-limits",
+            "title": "Input limits"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "sorted-sides",
+            "title": "Sorted sides"
+          },
+          {
+            "id": "lex-order",
+            "title": "Order the boxes"
+          },
+          {
+            "id": "extend-stack",
+            "title": "Extend a stack"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force",
+            "title": "Try every order"
+          },
+          {
+            "id": "greedy-tallest",
+            "title": "Greedy tallest"
+          },
+          {
+            "id": "sorted-dp",
+            "title": "Sorted dynamic programme"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-approach",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "sort",
+            "title": "Sort each box"
+          },
+          {
+            "id": "order",
+            "title": "Order the boxes"
+          },
+          {
+            "id": "extend",
+            "title": "Extend stacks"
+          },
+          {
+            "id": "done",
+            "title": "Tallest stack"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

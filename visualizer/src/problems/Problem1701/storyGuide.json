@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-goal", "title": "What a wait means" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-single-customer", "title": "A single customer" },
+          { "id": "req-cook-time-counts", "title": "Cooking time counts as waiting" },
+          { "id": "req-idle-chef", "title": "Idle chef at arrival" },
+          { "id": "req-same-arrival", "title": "Same arrival moment" },
+          { "id": "req-busy-queue", "title": "Busy chef builds a queue" },
+          { "id": "req-fractional-average", "title": "Fractional average" },
+          { "id": "req-arrival-order", "title": "Arrival order is given" },
+          { "id": "req-value-limits", "title": "Value limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-chef-clock", "title": "The chef as one clock" },
+          { "id": "intuition-wait-is-finish-minus-arrival", "title": "Wait is finish minus arrival" },
+          { "id": "intuition-running-total", "title": "One pass is enough" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-minute-clock", "title": "Tick the clock minute by minute" },
+          { "id": "alt-sorted-by-time", "title": "Sort by cooking time" },
+          { "id": "alt-event-queue", "title": "Event queue simulation" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-running-clock", "title": "Chosen approach: running clock" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start the clock" },
+          { "id": "impl-cook", "title": "Start and finish each dish" },
+          { "id": "impl-wait", "title": "Record each wait" },
+          { "id": "impl-done", "title": "Report the average" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

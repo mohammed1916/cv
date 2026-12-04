@@ -1,5 +1,17 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
+import storyGuide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { edgeExamples } from './learningSteps'
+
+const EXAMPLE_LABELS = {
+  'edge-one-point': 'One point',
+  'edge-two-points': 'Two points',
+  'edge-collinear': 'Collinear points',
+  'edge-negative-coordinates': 'Negative coordinates',
+  'edge-ties': 'Equal link lengths',
+  'edge-hub-centre': 'A central hub',
+}
 
 const definition = {
   number: '1584',
@@ -8,19 +20,11 @@ const definition = {
   url: 'https://leetcode.com/problems/min-cost-to-connect-all-points/',
   complexity: 'O(n^2) time and O(n) space with Prim\'s algorithm and Manhattan distances. The visualization caps n at 15.',
   question: "Connect all points with the cheapest total Manhattan distance.",
+  intuition: 'Grow one tree from a single point and always attach the outside point that is cheapest to reach. Remembered distances only need updating when a point joins.',
   approaches: [
     { name: "Prim's minimum spanning tree", intuition: "Grow the tree from one point, always adding the closest point not yet connected.", time: "O(n^2)", space: "O(n)" },
   ],
-  examples: [
-    { label: 'Square corners', input: '{"points":[[1,1],[5,1],[1,6],[4,4]]}' },
-    { label: 'Line', input: '{"points":[[1,1],[4,1],[7,1]]}' },
-    { label: 'Single point', input: '{"points":[[3,-2]]}' },
-    { label: "Single point at origin", input: "{\"points\":[[0,0]]}" },
-    { label: "Two far corners", input: "{\"points\":[[-100,-100],[100,100]]}" },
-    { label: "Equal distances from origin", input: "{\"points\":[[0,0],[3,4],[-3,4],[0,-5]]}" },
-    { label: "Board corners and centre", input: "{\"points\":[[-100,-100],[100,100],[-100,100],[100,-100],[0,0]]}" },
-    { label: "Long run: 15 points", input: "{\"points\":[[-89,-59],[74,-15],[-50,-50],[-53,-50],[47,-89],[-69,-91],[58,-53],[55,5],[68,-11],[-61,13],[-34,2],[-98,97],[67,75],[76,96],[-52,99]]}" },
-  ],
+  examples: Object.entries(EXAMPLE_LABELS).map(([id, label]) => ({ label, input: JSON.stringify(edgeExamples[id]) })),
 }
 
 function PointPlot({ points, edges, u, inTree }) {
@@ -40,7 +44,7 @@ function PointPlot({ points, edges, u, inTree }) {
 }
 
 export default function ConnectPoints() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { points } = run.input
     const { dist, inTree, edges, u, total } = step.snapshot
     return <>

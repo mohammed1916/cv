@@ -17,8 +17,13 @@
   },
   "edgeCases": [
     "Opponent run reaches the edge without closure",
-    "Immediate own-color neighbor captures nothing",
-    "Diagonal capture from a corner"
+    "Immediate own-colour neighbour captures nothing",
+    "Diagonal capture from a corner",
+    "A free cell ends the walk before any closure",
+    "A single opposite cell is enough",
+    "A long run of opposite cells closes at the far end",
+    "The other colour sees the same board differently",
+    "A move with no neighbours has no ray to walk"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,142 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "flank-rule",
+            "title": "A line flanks opposite cells"
+          },
+          {
+            "id": "edge-run-open",
+            "title": "Edge case: run reaches the edge"
+          },
+          {
+            "id": "edge-own-neighbour",
+            "title": "Edge case: own-colour neighbour"
+          },
+          {
+            "id": "edge-corner-diagonal",
+            "title": "Edge case: diagonal from a corner"
+          },
+          {
+            "id": "edge-gap-stops-ray",
+            "title": "Edge case: free cell ends the walk"
+          },
+          {
+            "id": "edge-single-flank",
+            "title": "Edge case: single opposite cell"
+          },
+          {
+            "id": "edge-long-run",
+            "title": "Edge case: long run"
+          },
+          {
+            "id": "edge-colour-swap",
+            "title": "Edge case: other colour"
+          },
+          {
+            "id": "edge-no-neighbour",
+            "title": "Edge case: no neighbours"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "walk-from-move",
+            "title": "Walk outward from the move"
+          },
+          {
+            "id": "stop-on-first-non-opposite",
+            "title": "Stop at the first non-opposite cell"
+          },
+          {
+            "id": "closing-cell",
+            "title": "What closes a line"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "enumerate-lines",
+            "title": "Enumerate every line"
+          },
+          {
+            "id": "apply-then-rescan",
+            "title": "Place the piece and rescan"
+          },
+          {
+            "id": "walk-eight-rays",
+            "title": "Walk eight rays"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "rays",
+            "title": "Walk each direction"
+          },
+          {
+            "id": "done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

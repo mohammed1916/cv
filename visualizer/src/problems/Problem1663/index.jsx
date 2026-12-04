@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1663',
@@ -8,24 +10,24 @@ const definition = {
   url: 'https://leetcode.com/problems/smallest-string-with-a-given-numeric-value/',
   complexity: 'O(n) time and O(n) space: one backward pass places the largest letter each position can take.',
   question: "Build the lexicographically smallest string of a given length whose letter values sum to a target.",
+  intuition: 'Reserve one unit for every earlier position, then give the current position as much as the cap of 26 allows. Filling from the back keeps the early letters small.',
   approaches: [
     { name: "Fill from the back", intuition: "Place the largest letter that still leaves room for the rest, scanning from the end.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Small budget', input: '{"n":2,"k":2}' },
-    { label: 'Mixed letters', input: '{"n":4,"k":30}' },
-    { label: 'Full alphabet', input: '{"n":6,"k":60}' },
-    { label: 'Single letter', input: '{"n":1,"k":1}' },
-    { label: 'Minimum sum', input: '{"n":4,"k":4}' },
-    { label: 'Largest allowed k', input: '{"n":12,"k":312}' },
-    { label: 'Long run: n = 12, k = 150', input: '{"n":12,"k":150}' },
+    { label: 'Smallest budget', input: '{"n":4,"k":4}' },
+    { label: 'Largest budget', input: '{"n":3,"k":78}' },
+    { label: 'Single position', input: '{"n":1,"k":14}' },
+    { label: 'Just above minimum', input: '{"n":5,"k":6}' },
+    { label: 'Cap at 26', input: '{"n":3,"k":60}' },
+    { label: 'Mixed letters', input: '{"n":6,"k":50}' },
   ],
 }
 
 const cell = { width: 40, height: 44, boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', display: 'grid', alignContent: 'center' }
 
 export default function SmallestString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { chars, budget, position, value } = step.snapshot
     return <>
       <div role="img" aria-label="Positions and letters" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

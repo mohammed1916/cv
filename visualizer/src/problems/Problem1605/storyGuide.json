@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-grid", "title": "Expected grid" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-totals-match", "title": "Totals must match" },
+          { "id": "edge-not-unique", "title": "Many valid grids" },
+          { "id": "edge-zero-demand", "title": "Zero-demand row" },
+          { "id": "edge-single-cell", "title": "Single cell" },
+          { "id": "edge-all-zero", "title": "All demands zero" },
+          { "id": "edge-single-row", "title": "Single row" },
+          { "id": "edge-single-column", "title": "Single column" },
+          { "id": "edge-tie-zero-cell", "title": "Tie leaves a zero cell" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-min-satisfies", "title": "The smaller demand" },
+          { "id": "intuition-equal-totals", "title": "Totals stay equal" },
+          { "id": "intuition-walk-length", "title": "A short walk" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Search every value" },
+          { "id": "alt-flow", "title": "Transportation flow" },
+          { "id": "alt-proportional", "title": "Proportional split" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "trace-start", "title": "Start with zeros" },
+          { "id": "trace-compare", "title": "Compare demands" },
+          { "id": "trace-place", "title": "Place the value" },
+          { "id": "trace-advance", "title": "Advance the pointer" },
+          { "id": "trace-done", "title": "Return the grid" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1959',
@@ -8,7 +10,7 @@ const definition = {
   build: buildTrace,
   code,
   python,
-  inputLabel: 'JSON object with nums and k (e.g. {"nums":[10,20,5],"k":1})',
+  inputLabel: 'JSON object with nums and k (e.g. {"nums":[4,9,6],"k":1})',
   url: 'https://leetcode.com/problems/minimum-total-space-wasted-with-k-resizing-operations/',
   complexity: 'O(k · n²) time with a table of (k + 1) by n cells. The visualization caps n at 8.',
   question: "Choose at most k resizing operations for a sequence of daily demands so that the total unused capacity is minimal.",
@@ -16,8 +18,8 @@ const definition = {
     { name: "DP over segments", intuition: "Split the days into at most k + 1 consecutive blocks, sizing each block to its largest demand.", time: "O(n^2 k)", space: "O(n k)" },
   ],
   examples: [
-    { label: 'One resize', input: '{"nums":[10,20,5],"k":1}' },
-    { label: 'No resize', input: '{"nums":[10,20],"k":0}' },
+    { label: 'One resize', input: '{"nums":[4,9,6],"k":1}' },
+    { label: 'No resize', input: '{"nums":[4,9,6],"k":0}' },
     { label: 'Single value', input: '{"nums":[7],"k":0}' },
     { label: 'Equal values', input: '{"nums":[5,5,5],"k":2}' },
     { label: 'Largest values, eight items', input: '{"nums":[50,50,50,50,50,50,50,50],"k":7}' },
@@ -26,8 +28,11 @@ const definition = {
 }
 
 export default function Problem1959Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const n = run.input.nums.length
       return <>

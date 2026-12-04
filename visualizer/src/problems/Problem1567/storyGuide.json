@@ -27,5 +27,86 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-goal", "title": "The goal" },
+          { "id": "problem-input-output", "title": "Input and output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-subarray", "title": "Contiguous stretch" },
+          { "id": "req-positive-product", "title": "Only the sign matters" },
+          { "id": "req-zero-breaks", "title": "Zero breaks a run" },
+          { "id": "req-negatives-count", "title": "Count of negatives" },
+          { "id": "edge-lone-negative", "title": "Edge: one negative value" },
+          { "id": "edge-all-zeros", "title": "Edge: only zeros" },
+          { "id": "edge-even-negatives", "title": "Edge: even negatives" },
+          { "id": "edge-odd-negatives", "title": "Edge: odd negatives" },
+          { "id": "edge-zero-splits", "title": "Edge: zero in the middle" },
+          { "id": "edge-single-positive", "title": "Edge: one positive value" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-running-lengths", "title": "Two running lengths" },
+          { "id": "intuition-negative-flips", "title": "A negative swaps the roles" },
+          { "id": "intuition-zero-resets", "title": "A zero is a wall" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Try every subarray" },
+          { "id": "alt-sign-window", "title": "Split at zeros and count parity" },
+          { "id": "alt-two-lengths", "title": "Two lengths in one pass" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start with zeros" },
+          { "id": "impl-element", "title": "Read each value" },
+          { "id": "impl-zero", "title": "Reset at zeros" },
+          { "id": "impl-extend", "title": "Extend or flip" },
+          { "id": "impl-done", "title": "Report the best length" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

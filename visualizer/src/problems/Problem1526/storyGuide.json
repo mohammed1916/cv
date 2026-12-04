@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "build-from-zeros", "title": "Build from zeros" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "target-from-zero", "title": "Start from zeros" },
+          { "id": "layer-per-operation", "title": "Operations are layers" },
+          { "id": "rise-costs", "title": "Rises cost layers" },
+          { "id": "drop-is-free", "title": "Drops cost nothing" },
+          { "id": "zero-target", "title": "Edge: all zeros" },
+          { "id": "plateau", "title": "Edge: plateau" },
+          { "id": "strict-descent", "title": "Edge: strict descent" },
+          { "id": "single-bar", "title": "Edge: single bar" },
+          { "id": "valley-refill", "title": "Edge: drop then rise" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "rise-as-layers", "title": "Stacked boards" },
+          { "id": "previous-is-enough", "title": "One previous height" },
+          { "id": "total-grows-on-rises", "title": "Total grows on rises" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "exhaustive-search", "title": "Search every sequence" },
+          { "id": "count-runs-per-level", "title": "Count runs per level" },
+          { "id": "difference-array", "title": "Difference array" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-sum-of-rises", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start the total" },
+          { "id": "impl-raise", "title": "Add a rise" },
+          { "id": "impl-level", "title": "Level or fall" },
+          { "id": "impl-done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

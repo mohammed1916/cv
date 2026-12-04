@@ -18,7 +18,12 @@
   "edgeCases": [
     "No node carries genetic value one",
     "The root carries one so only the root can differ",
-    "A single node carries one"
+    "A single node carries one",
+    "A subtree that holds one but misses two",
+    "One value at the bottom of a chain",
+    "A node off the path to the node holding one",
+    "Very large genetic values",
+    "Empty input is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-no-one", "title": "Edge case: no node holds one" },
+          { "id": "edge-root-one", "title": "Edge case: the root holds one" },
+          { "id": "edge-single-node", "title": "Edge case: a single node holds one" },
+          { "id": "edge-gap", "title": "Edge case: a subtree misses two" },
+          { "id": "edge-deep-one", "title": "Edge case: one at the bottom of a chain" },
+          { "id": "edge-off-path", "title": "Edge case: a node off the path" },
+          { "id": "edge-large-value", "title": "Edge case: very large values" },
+          { "id": "edge-empty-input", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "only-one-matters", "title": "Only the path to one matters" },
+          { "id": "climb-path", "title": "Climb from the node holding one" },
+          { "id": "count-up", "title": "Count up from one" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "subtree-per-node", "title": "Collect every subtree" },
+          { "id": "set-per-ancestor", "title": "Fresh set for each ancestor" },
+          { "id": "answer-bounded", "title": "The answer is at most n + 1" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Locate the node holding one" },
+          { "id": "climb", "title": "Climb the path to the root" },
+          { "id": "missing", "title": "Find the smallest missing value" },
+          { "id": "done", "title": "Return the answers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

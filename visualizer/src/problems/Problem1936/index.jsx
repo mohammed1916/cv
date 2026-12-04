@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1936',
@@ -16,17 +18,21 @@ const definition = {
     { name: "Greedy gap fill", intuition: "For each gap larger than the maximum climb, add ceiling(gap / climb) minus one rungs.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'One gap too wide', input: '{"rungs":[2,5,9],"dist":3}' },
-    { label: 'Already reachable', input: '{"rungs":[3,6,8,10],"dist":3}' },
-    { label: 'Single rung', input: '{"rungs":[5],"dist":1}' },
-    { label: 'Gap exactly reachable', input: '{"rungs":[1,3,5],"dist":2}' },
-    { label: 'Largest span: ten rungs', input: '{"rungs":[10,20,30,40,50,60,70,80,90,100],"dist":50}' },
+    { label: 'Single rung within reach', input: '{"rungs":[1],"dist":1}' },
+    { label: 'First rung far above the ground', input: '{"rungs":[10],"dist":3}' },
+    { label: 'Exact multiples', input: '{"rungs":[4,8],"dist":2}' },
+    { label: 'Gap that is not a multiple', input: '{"rungs":[5],"dist":2}' },
+    { label: 'Gap equal to and one over the limit', input: '{"rungs":[3,7],"dist":3}' },
+    { label: 'Wide limit, consecutive rungs', input: '{"rungs":[1,2,3,10],"dist":10}' },
   ],
 }
 
 export default function Problem1936Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const top = Math.max(...run.input.rungs, 1)
       return <>

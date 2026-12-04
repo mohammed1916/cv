@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "goal", "title": "What counts as a rectangle" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-rearrange", "title": "Columns can be reordered" },
+          { "id": "req-band", "title": "Rows stay in one band" },
+          { "id": "edge-all-zero", "title": "Edge: all zeros" },
+          { "id": "edge-single-row", "title": "Edge: single row" },
+          { "id": "edge-single-column", "title": "Edge: single column" },
+          { "id": "edge-solid-rectangle", "title": "Edge: solid rectangle" },
+          { "id": "edge-broken-run", "title": "Edge: a zero breaks a run" },
+          { "id": "edge-single-cell", "title": "Edge: one lonely one" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-stack", "title": "Heights as stacks" },
+          { "id": "intuition-reorder", "title": "Tallest columns together" },
+          { "id": "intuition-sweep", "title": "Sweep row by row" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-bands", "title": "Try every row band" },
+          { "id": "alt-enumerate-rectangles", "title": "Try every column set" },
+          { "id": "alt-fixed-order", "title": "Keep the original column order" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-sorted-heights", "title": "Sorted heights per row" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "heights", "title": "Update column heights" },
+          { "id": "sort", "title": "Sort the heights" },
+          { "id": "area", "title": "Measure each width" },
+          { "id": "done", "title": "Keep the largest area" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

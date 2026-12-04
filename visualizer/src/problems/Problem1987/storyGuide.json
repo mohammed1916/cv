@@ -18,7 +18,12 @@
   "edgeCases": [
     "All zeroes contribute only the single zero",
     "All ones contribute one string per length",
-    "Only one leading-one subsequence exists"
+    "Only one leading-one subsequence exists",
+    "A leading zero disqualifies a string",
+    "A later zero extends earlier ones",
+    "Repeated shapes count once",
+    "Longest input (60 characters)",
+    "Empty input is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "good-rule", "title": "What makes a subsequence good" },
+          { "id": "edge-all-zeroes", "title": "Edge case: all zeroes" },
+          { "id": "edge-all-ones", "title": "Edge case: all ones" },
+          { "id": "edge-one-leading", "title": "Edge case: one leading-one string" },
+          { "id": "edge-leading-zero", "title": "Edge case: a leading zero" },
+          { "id": "edge-zero-after-one", "title": "Edge case: a zero after a one" },
+          { "id": "edge-repeats", "title": "Edge case: repeated shapes" },
+          { "id": "edge-longest", "title": "Edge case: longest input" },
+          { "id": "edge-empty", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "running-counts", "title": "Two running counts" },
+          { "id": "append-rule", "title": "Appending a bit" },
+          { "id": "lone-zero", "title": "The lone zero" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-subsets", "title": "Enumerate every subsequence" },
+          { "id": "memo-positions", "title": "Memoise on the last chosen position" },
+          { "id": "start-at-each-one", "title": "Count from each leading one" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with no characters read" },
+          { "id": "one", "title": "Read a 1" },
+          { "id": "zero", "title": "Read a 0" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

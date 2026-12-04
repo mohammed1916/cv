@@ -19,14 +19,14 @@ export function buildTrace({ arr, k }) {
   const mod = v => ((v % k) + k) % k
   const snap = (index, remainder, partner, ok) => ({ counts: [...count], index, remainder, partner, ok })
   const frames = [{
-    phase: 'start', activeLine: L('const count = Array(k).fill(0)'), pythonLine: P('count = [0]'), snapshot: snap(null, null, null, null),
+    phase: 'start', kind: 'make-classes', activeLine: L('const count = Array(k).fill(0)'), pythonLine: P('count = [0]'), snapshot: snap(null, null, null, null),
     message: `Make ${k} remainder classes, all empty. Each value joins the class of its remainder modulo ${k}.`,
   }]
   arr.forEach((value, i) => {
     const r = mod(value)
     count[r] += 1
     frames.push({
-      phase: 'count', activeLine: L('count[((v % k) + k) % k] += 1'), pythonLine: P('count[value % k]'), snapshot: snap(i, r, null, null),
+      phase: 'count', kind: 'count-value', activeLine: L('count[((v % k) + k) % k] += 1'), pythonLine: P('count[value % k]'), snapshot: snap(i, r, null, null),
       message: `Value ${value} has remainder ${r}, so class ${r} now holds ${count[r]}.`,
     })
   })
@@ -37,20 +37,20 @@ export function buildTrace({ arr, k }) {
     if (r === s) {
       matched = count[r] % 2 === 0
       frames.push({
-        phase: 'check', activeLine: L('if (r === s) {'), pythonLine: P('if r == s'), snapshot: snap(null, r, s, matched),
+        phase: 'check', kind: 'self-class', activeLine: L('if (r === s) {'), pythonLine: P('if r == s'), snapshot: snap(null, r, s, matched),
         message: `Class ${r} partners with itself, since ${r} + ${r} is 0 mod ${k}. It holds ${count[r]} value${count[r] === 1 ? '' : 's'}, which ${matched ? 'splits into pairs' : 'leaves one value without a partner'}.`,
       })
     } else {
       matched = count[r] === count[s]
       frames.push({
-        phase: 'check', activeLine: L('} else if (count[r] !== count[s])'), pythonLine: P('elif count[r] != count[s]'), snapshot: snap(null, r, s, matched),
+        phase: 'check', kind: 'pair-classes', activeLine: L('} else if (count[r] !== count[s])'), pythonLine: P('elif count[r] != count[s]'), snapshot: snap(null, r, s, matched),
         message: `Class ${r} (${count[r]} values) must match class ${s} (${count[s]} values). ${matched ? 'The counts agree.' : 'The counts differ, so some value has no partner.'}`,
       })
     }
     if (!matched) { result = false; break }
   }
   frames.push({
-    phase: 'done', activeLine: L(result ? 'return true' : 'return false'), pythonLine: P(result ? 'return True' : 'return False'), snapshot: snap(null, null, null, result),
+    phase: 'done', kind: 'finish', activeLine: L(result ? 'return true' : 'return false'), pythonLine: P(result ? 'return True' : 'return False'), snapshot: snap(null, null, null, result),
     message: result ? 'Every class can be paired off, so the values split into pairs whose sums are divisible by k.' : 'A class cannot be paired off, so no split into such pairs exists.',
   })
   return { input: { arr, k }, result, frames }

@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "The expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "digit-range", "title": "Only digits" },
+          { "id": "no-leading-zero", "title": "No leading zero" },
+          { "id": "length-limit", "title": "Up to 30 digits" },
+          { "id": "sum-rule", "title": "Addends sum to n" },
+          { "id": "only-ones", "title": "Edge: only ones" },
+          { "id": "zeros-are-free", "title": "Edge: zeros" },
+          { "id": "single-high-digit", "title": "Edge: single high digit" },
+          { "id": "nine-late", "title": "Edge: nine appears late" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "lower-bound", "title": "A digit sets a floor" },
+          { "id": "layer-build", "title": "Build the layers" },
+          { "id": "why-max", "title": "Why the maximum wins" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "digit-sum", "title": "One number per unit" },
+          { "id": "dp-search", "title": "Search over deci-binary numbers" },
+          { "id": "max-digit-scan", "title": "Scan for the largest digit" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with zero" },
+          { "id": "scan", "title": "Read the digits" },
+          { "id": "raise", "title": "Raise the best digit" },
+          { "id": "done", "title": "Report the layers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

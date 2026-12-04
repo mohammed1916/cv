@@ -27,5 +27,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-sorted-rows", "title": "Rows are strictly increasing" },
+          { "id": "rule-shared-every-row", "title": "A value must be in every row" },
+          { "id": "rule-sorted-answer", "title": "The answer keeps sorted order" },
+          { "id": "rule-subset-not-consecutive", "title": "Subsequence means kept values, not neighbours" },
+          { "id": "rule-row-limits", "title": "Input limits" },
+          { "id": "edge-no-common", "title": "Edge case: no value in every row" },
+          { "id": "edge-identical", "title": "Edge case: identical arrays" },
+          { "id": "edge-single-array", "title": "Edge case: a single array" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-sorted-order", "title": "Sorted rows share an order" },
+          { "id": "intuition-tally", "title": "Tally rows per value" },
+          { "id": "intuition-keep-shared", "title": "Keep values that reach the row count" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-pairwise", "title": "Compare every pair of rows" },
+          { "id": "alt-repeated-intersection", "title": "Intersect one row at a time" },
+          { "id": "alt-merge-pointers", "title": "Advance one pointer per row" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "count", "title": "Count appearances per row" },
+          { "id": "pick", "title": "Keep values present in every row" },
+          { "id": "done", "title": "Return the sorted answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

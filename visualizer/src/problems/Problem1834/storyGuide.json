@@ -16,9 +16,14 @@
     "done": "Return the order in which a single-threaded CPU processes arriving tasks."
   },
   "edgeCases": [
+    "One task arrives alone",
     "Equal durations use original index",
     "Long idle gaps jump to next arrival",
-    "A running task is not preempted"
+    "A running task is not preempted",
+    "A shorter later task overtakes a waiting one",
+    "A task arriving exactly when the CPU frees joins the choice",
+    "Input is not sorted by arrival time",
+    "The first arrival is later than time zero"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-single-task", "title": "Edge case: one task" },
+          { "id": "edge-equal-duration", "title": "Edge case: equal durations" },
+          { "id": "edge-idle-jump", "title": "Edge case: long idle gap" },
+          { "id": "edge-no-preempt", "title": "Edge case: no preemption" },
+          { "id": "edge-overtake", "title": "Edge case: shorter later task" },
+          { "id": "edge-arrival-at-finish", "title": "Edge case: arrival at finish" },
+          { "id": "edge-unsorted-input", "title": "Edge case: unsorted input" },
+          { "id": "edge-late-first-arrival", "title": "Edge case: late first arrival" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "ready-set", "title": "Ready set versus arrivals" },
+          { "id": "clock-jump", "title": "Jump over idle time" },
+          { "id": "no-preemption", "title": "Run to completion" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-rescan", "title": "Rescan every task" },
+          { "id": "alt-heap", "title": "Min-heap of ready tasks" },
+          { "id": "alt-permutations", "title": "Try every order" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start the clock" },
+          { "id": "inspect", "title": "Check the ready set" },
+          { "id": "update", "title": "Choose and run" },
+          { "id": "done", "title": "Return the order" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

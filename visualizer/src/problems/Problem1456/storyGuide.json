@@ -18,7 +18,12 @@
   "edgeCases": [
     "No vowels",
     "Only vowels",
-    "Whole-string window"
+    "Whole-string window",
+    "Minimal input",
+    "Window of length one",
+    "Repeated vowels",
+    "Tie with the best",
+    "Best window at the end"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "no-vowels", "title": "No vowels" },
+          { "id": "only-vowels", "title": "Only vowels" },
+          { "id": "minimal-consonant", "title": "Minimal input, consonant" },
+          { "id": "minimal-vowel", "title": "Minimal input, vowel" },
+          { "id": "whole-string", "title": "Window covers the whole text" },
+          { "id": "window-one", "title": "Window of length one" },
+          { "id": "repeated-vowels", "title": "Repeated vowels" },
+          { "id": "tie-keeps-first", "title": "Tie with the best" },
+          { "id": "best-at-end", "title": "Best window at the end" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "overlap-reuse", "title": "Neighbouring windows overlap" },
+          { "id": "change-only", "title": "Only two letters change" },
+          { "id": "compare-each-window", "title": "Compare every window" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force", "title": "Count every window" },
+          { "id": "prefix-sums", "title": "Prefix counts" },
+          { "id": "vowel-positions", "title": "Vowel positions and binary search" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-window", "title": "Chosen sliding window" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "first-window", "title": "Count the first window" },
+          { "id": "slide", "title": "Slide the window" },
+          { "id": "compare", "title": "Compare with the best" },
+          { "id": "complete", "title": "Return the best" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

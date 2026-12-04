@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-pair-sum", "title": "Pairs must sum to k" },
+          { "id": "req-use-once", "title": "Each number is used once" },
+          { "id": "req-maximize", "title": "Maximize the count" },
+          { "id": "edge-self-complement", "title": "Edge: value pairs with itself" },
+          { "id": "edge-no-partner", "title": "Edge: no partner" },
+          { "id": "edge-single-number", "title": "Edge: one number" },
+          { "id": "edge-repeated-values", "title": "Edge: repeated values" },
+          { "id": "edge-leftovers", "title": "Edge: leftover numbers" },
+          { "id": "edge-long-run", "title": "Edge: long list" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-partner-lookup", "title": "Partner lookup" },
+          { "id": "intuition-waiting-counts", "title": "Waiting counts" },
+          { "id": "intuition-pair-on-arrival", "title": "Pair on arrival" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Check every pair" },
+          { "id": "alt-sort-two-pointers", "title": "Sort and two pointers" },
+          { "id": "alt-hash-set-only", "title": "A set without counts" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start" },
+          { "id": "impl-check", "title": "Look for a partner" },
+          { "id": "impl-pair", "title": "Use a partner" },
+          { "id": "impl-store", "title": "Keep the number" },
+          { "id": "impl-done", "title": "Result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

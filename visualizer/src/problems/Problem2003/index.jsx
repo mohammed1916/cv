@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2003',
@@ -14,7 +16,7 @@ const definition = {
   examples: [
     { label: 'Chain', input: '{"parents":[-1,0,1],"nums":[3,1,2]}' },
     { label: 'Branches', input: '{"parents":[-1,0,0,1],"nums":[2,1,4,3]}' },
-    { label: 'No one', input: '{"parents":[-1,0],"nums":[2,3]}' },
+    { label: 'No one', input: '{"parents":[-1,0,0],"nums":[2,3,4]}' },
   ],
 }
 
@@ -32,7 +34,7 @@ function Tree({ node, parents, nums, ans, climbing }) {
 }
 
 export default function SmallestMissingGeneticValue() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { parents, nums, node, ans, path } = step.snapshot
     return <>
       <ul aria-label="Family tree with answers" style={{ listStyle: 'none', paddingLeft: 0 }}>

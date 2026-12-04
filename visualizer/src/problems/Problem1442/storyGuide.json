@@ -27,5 +27,158 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "triple-meaning",
+            "title": "What a triple is"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "single-value",
+            "title": "One value"
+          },
+          {
+            "id": "two-equal",
+            "title": "Two equal values"
+          },
+          {
+            "id": "two-different",
+            "title": "Two different values"
+          },
+          {
+            "id": "whole-xor-zero",
+            "title": "Whole array XORs to zero"
+          },
+          {
+            "id": "all-zeros",
+            "title": "All zeros"
+          },
+          {
+            "id": "repeated-run",
+            "title": "Repeated run"
+          },
+          {
+            "id": "zero-middle",
+            "title": "Zero in the middle"
+          },
+          {
+            "id": "value-extremes",
+            "title": "Largest values"
+          },
+          {
+            "id": "no-matching-prefix",
+            "title": "No matching prefix"
+          },
+          {
+            "id": "longest-input",
+            "title": "Longest input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "xor-segment",
+            "title": "Segments as prefix differences"
+          },
+          {
+            "id": "zero-means-equal",
+            "title": "Equal XOR means zero combined"
+          },
+          {
+            "id": "middle-count",
+            "title": "Counting middle splits"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force",
+            "title": "Brute force over triples"
+          },
+          {
+            "id": "prefix-pairs",
+            "title": "Prefix XOR pairs"
+          },
+          {
+            "id": "grouped-prefix",
+            "title": "Grouped prefix values"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-approach",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "build-prefix",
+            "title": "Build prefix XORs"
+          },
+          {
+            "id": "choose-start",
+            "title": "Choose a start"
+          },
+          {
+            "id": "check-pair",
+            "title": "Check a pair"
+          },
+          {
+            "id": "count-middles",
+            "title": "Count middle splits"
+          },
+          {
+            "id": "report-answer",
+            "title": "Report the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

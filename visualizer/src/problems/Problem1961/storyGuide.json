@@ -1,5 +1,4 @@
 {
-  "number": "1961",
   "title": "Check If String Is a Prefix of Array",
   "goal": "Determine whether s equals the concatenation of a nonempty prefix of words.",
   "strategy": "Append whole words in order. Stop once the built text is at least as long as s; a match that ends inside a word is insufficient.",
@@ -18,12 +17,94 @@
   "edgeCases": [
     "Target ends inside a word",
     "All words together are still too short",
-    "The first complete word matches"
+    "The first word matches exactly",
+    "The match needs several words",
+    "The same word appears twice",
+    "The first word is not a prefix of the target",
+    "Words after the match are never read",
+    "A word is longer than the target"
   ],
+  "number": "1961",
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
   ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-ends-inside-word", "title": "Edge case: target ends inside a word" },
+          { "id": "edge-too-short", "title": "Edge case: all words are still too short" },
+          { "id": "edge-first-word-matches", "title": "Edge case: the first word matches" },
+          { "id": "edge-match-after-several", "title": "Edge case: the match needs several words" },
+          { "id": "edge-duplicate-words", "title": "Edge case: the same word appears twice" },
+          { "id": "edge-first-word-not-prefix", "title": "Edge case: the first word is not a prefix" },
+          { "id": "edge-extra-words-ignored", "title": "Edge case: words after the match are never read" },
+          { "id": "edge-word-longer-than-target", "title": "Edge case: a word is longer than the target" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "one-pass-build", "title": "Build one word at a time" },
+          { "id": "stop-early", "title": "Stop when the build leaves the target" },
+          { "id": "whole-word-rule", "title": "Only whole words count" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "join-every-prefix", "title": "Join every prefix of the array" },
+          { "id": "slice-compare", "title": "Compare each word with a slice of s" },
+          { "id": "pointer-walk", "title": "Walk a pointer through s" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build", "title": "Append each word and compare" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  },
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."

@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1558',
@@ -17,13 +19,12 @@ const definition = {
     { label: 'All zero', input: '{"nums":[0,0,0]}' },
     { label: 'Single value', input: '{"nums":[7]}' },
     { label: 'Four equal values', input: '{"nums":[6,6,6,6]}' },
-    { label: 'Largest: 12 values', input: '{"nums":[60,1,60,1,60,1,60,1,60,1,60,1]}' },
-    { label: 'Long run: 12 values', input: '{"nums":[50,31,58,4,49,3,0,58,26,26,3,36]}' },
+    { label: 'One large value among ones', input: '{"nums":[1,1,1,1,1,8]}' },
   ],
 }
 
 export default function MinimumOperations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { values } = step.snapshot
     const { index, binary, ones, total, doublings } = step.snapshot
     return <>

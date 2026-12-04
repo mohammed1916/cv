@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1984',
@@ -20,13 +22,17 @@ const definition = {
 }
 
 export default function MinimumDifferenceOfKScores() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
-    const { sorted, k, left, right, spread, best, bestWindow } = step.snapshot
-    return <>
-      <IndexedSequence label="Sorted scores" length={sorted.length} valueAt={i => sorted[i]} active={right}
-        roleAt={i => (i === left ? 'l' : i === right ? 'r' : i > left && i < right ? 'in window' : '')} />
-      <p>Window of <strong>{k}</strong> scores from <strong>l = {left}</strong> to <strong>r = {right}</strong>. Spread: <strong>{spread ?? '-'}</strong>.</p>
-      <p>Best window so far: positions {bestWindow[0]} to {bestWindow[1]}, spread <strong>{best === Infinity ? '-' : best}</strong>.</p>
-    </>
-  }} renderReasoning={() => <p>After sorting, any k scores with the smallest spread are adjacent, so only windows of k neighbours need checking.</p>} />
+  return <StepModeWorkspace definition={definition}
+    storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
+      const { sorted, k, left, right, spread, best, bestWindow } = step.snapshot
+      return <>
+        <IndexedSequence label="Sorted scores" length={sorted.length} valueAt={i => sorted[i]} active={right}
+          roleAt={i => (i === left ? 'l' : i === right ? 'r' : i > left && i < right ? 'in window' : '')} />
+        <p>Window of <strong>{k}</strong> scores from <strong>l = {left}</strong> to <strong>r = {right}</strong>. Spread: <strong>{spread ?? '-'}</strong>.</p>
+        <p>Best window so far: positions {bestWindow[0]} to {bestWindow[1]}, spread <strong>{best === Infinity ? '-' : best}</strong>.</p>
+      </>
+    }}
+    renderReasoning={() => <p>After sorting, any k scores with the smallest spread are adjacent, so only windows of k neighbours need checking.</p>} />
 }

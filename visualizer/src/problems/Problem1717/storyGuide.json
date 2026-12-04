@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-score", "title": "The score" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "only-ab-ba", "title": "Only ab and ba score" },
+          { "id": "removal-shortens", "title": "A removal shortens the string" },
+          { "id": "each-removal-scores", "title": "Every removal adds points" },
+          { "id": "order-changes-total", "title": "Order changes the total" },
+          { "id": "equal-scores", "title": "Edge: equal scores" },
+          { "id": "no-removable-pairs", "title": "Edge: no removable pairs" },
+          { "id": "exposed-pair", "title": "Edge: a removal exposes another pair" },
+          { "id": "single-letter", "title": "Edge: a single letter" },
+          { "id": "input-limits", "title": "Input limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "higher-first", "title": "Take the valuable pair first" },
+          { "id": "stack-scan", "title": "One scan with a stack" },
+          { "id": "local-repair", "title": "Removals only change their neighbours" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "any-order", "title": "Remove whatever pair appears" },
+          { "id": "try-both-orders", "title": "Try every order" },
+          { "id": "rescan-until-stable", "title": "Rescan until nothing is left" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "choose", "title": "Choose the order" },
+          { "id": "first", "title": "First pass" },
+          { "id": "second", "title": "Second pass" },
+          { "id": "done", "title": "Total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

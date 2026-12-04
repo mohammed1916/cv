@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2002',
@@ -9,18 +11,21 @@ const definition = {
   url: 'https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-subsequences/',
   complexity: 'O(2^n * n^2) time: every split of the n positions, with an O(n^2) palindrome table per side.',
   question: "Find the largest product of the lengths of two disjoint palindromic subsequences of a string.",
+  intuition: "Give each position to side A, side B or neither. Measure the longest palindromic subsequence on each side and keep the largest product.",
   approaches: [
     { name: "Bitmask over subsets", intuition: "For each subset of positions, test whether it spells a palindrome, then combine disjoint masks.", time: "O(2^n * n)", space: "O(2^n)" },
   ],
   examples: [
-    { label: 'Two palindromes', input: '{"s":"ababbb"}' },
-    { label: 'Long runs', input: '{"s":"zaaaxbbby"}' },
-    { label: 'Two letters', input: '{"s":"ab"}' },
+    { label: 'Interleaved letters', input: '{"s":"abcba"}' },
+    { label: 'All equal', input: '{"s":"aaaa"}' },
+    { label: 'Two equal pairs', input: '{"s":"aabb"}' },
+    { label: 'Two different letters', input: '{"s":"ba"}' },
   ],
 }
 
 export default function MaximumProductOfPalindromes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { s, split, best, bestSplit } = step.snapshot
     const side = i => (split ? (split.mask & (1 << i) ? 'A' : 'B') : '')
     const left = split ? split.left : ''

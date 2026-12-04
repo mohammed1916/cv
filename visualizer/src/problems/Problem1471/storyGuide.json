@@ -16,9 +16,15 @@
     "done": "Select the k strongest values relative to the lower middle median."
   },
   "edgeCases": [
+    "One value",
+    "Two values",
+    "Repeated values",
     "Equal distances prefer larger value",
     "Even-length input uses the lower middle median",
-    "Select the entire array"
+    "Zero median with negative values",
+    "Value limits",
+    "k equals the array length",
+    "Duplicate copies of the median"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +33,86 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "strength-meaning", "title": "What strength means" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "single-element", "title": "One value" },
+          { "id": "two-elements", "title": "Two values" },
+          { "id": "repeated-values", "title": "Repeated values" },
+          { "id": "equal-distance-tie", "title": "Equal distances" },
+          { "id": "lower-median-even", "title": "Lower median on even length" },
+          { "id": "negative-and-zero", "title": "Zero median and negatives" },
+          { "id": "value-limits", "title": "Value limits" },
+          { "id": "whole-array", "title": "k equals the length" },
+          { "id": "duplicate-median", "title": "Copies of the median" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "median-anchor", "title": "A fixed reference" },
+          { "id": "distance-strength", "title": "Distance as strength" },
+          { "id": "tie-break", "title": "Breaking ties" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-count", "title": "Count the stronger values" },
+          { "id": "heap-of-k", "title": "Keep a heap of k" },
+          { "id": "quickselect", "title": "Partition with quickselect" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "sort-by-strength", "title": "Sort by strength" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "read-input", "title": "Read the input" },
+          { "id": "sort-values", "title": "Sort a copy" },
+          { "id": "find-median", "title": "Find the lower median" },
+          { "id": "rank-strength", "title": "Rank by strength" },
+          { "id": "take-strongest", "title": "Take the strongest" },
+          { "id": "return-answer", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

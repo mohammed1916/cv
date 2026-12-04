@@ -18,14 +18,94 @@
   "edgeCases": [
     "Every digit hidden",
     "Fixed twenty-hour prefix",
+    "Hour units capped at 3 after a 2",
+    "Hour units fixed at 5 forces the tens digit to 1",
+    "Leading zero hour",
+    "Minute tens is always 5",
+    "A given minute units digit is kept",
     "Already complete time"
   ],
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
   ],
-  "verification": {
-    "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-all-hidden", "title": "Edge case: every digit hidden" },
+          { "id": "edge-twenty-prefix", "title": "Edge case: fixed twenty-hour prefix" },
+          { "id": "edge-hour-units-cap", "title": "Edge case: hour units capped at 3" },
+          { "id": "edge-units-force-tens", "title": "Edge case: units fixed at 5 forces tens to 1" },
+          { "id": "edge-zero-hour", "title": "Edge case: leading zero hour" },
+          { "id": "edge-minute-tens-forced", "title": "Edge case: minute tens is always 5" },
+          { "id": "edge-fixed-units-kept", "title": "Edge case: a given minute units digit is kept" },
+          { "id": "edge-complete-time", "title": "Edge case: already complete time" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-greedy", "title": "Largest digit, left to right" },
+          { "id": "intuition-minutes", "title": "Minutes are independent" },
+          { "id": "intuition-hour-limit", "title": "The hour limit" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-search-all-times", "title": "Search every time" },
+          { "id": "alt-hour-then-minutes", "title": "Choose hour, then minutes" },
+          { "id": "alt-greedy-no-lookahead", "title": "Greedy without look-ahead" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "hour-tens", "title": "Hour tens" },
+          { "id": "hour-units", "title": "Hour units" },
+          { "id": "minute-tens", "title": "Minute tens" },
+          { "id": "minute-units", "title": "Minute units" },
+          { "id": "done", "title": "Return the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

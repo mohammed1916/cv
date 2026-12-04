@@ -18,7 +18,12 @@
   "edgeCases": [
     "Weight tie uses smaller index",
     "One server serializes every task",
-    "Short tasks allow idle time"
+    "Short tasks allow idle time",
+    "Single task on a single server",
+    "Simultaneous completions release together",
+    "Long task keeps a server busy past later arrivals",
+    "The heavy server is used only when the lighter one is busy",
+    "Every server busy, so a task waits for the earliest finish"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-arrival-order", "title": "Tasks keep arrival order" },
+          { "id": "rule-weight", "title": "Weight picks among idle servers" },
+          { "id": "edge-tie", "title": "Edge case: weight tie uses smaller index" },
+          { "id": "edge-serial", "title": "Edge case: one server serializes every task" },
+          { "id": "edge-idle", "title": "Edge case: short tasks allow idle time" },
+          { "id": "edge-single", "title": "Edge case: single task on a single server" },
+          { "id": "edge-simultaneous", "title": "Edge case: simultaneous completions release together" },
+          { "id": "edge-long", "title": "Edge case: long task keeps a server busy" },
+          { "id": "edge-heavy", "title": "Edge case: heavy server used only when needed" },
+          { "id": "edge-wait", "title": "Edge case: every server busy, so the task waits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-clock", "title": "The clock only moves forward" },
+          { "id": "intuition-pools", "title": "Idle and busy pools" },
+          { "id": "intuition-finish", "title": "Earliest finish when all are busy" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-scan", "title": "Scan every server" },
+          { "id": "alt-heaps", "title": "Two heaps" },
+          { "id": "alt-events", "title": "Order completions by finish time" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with every server idle" },
+          { "id": "inspect", "title": "Inspect arrivals, releases and choices" },
+          { "id": "update", "title": "Assign the chosen server" },
+          { "id": "done", "title": "Return the recorded servers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

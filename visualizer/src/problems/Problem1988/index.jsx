@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1988',
@@ -19,7 +21,8 @@ const definition = {
 }
 
 export default function FindCutoffScoreForEachSchool() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { schools, exam, pairs, groups, result } = step.snapshot
     const table = (title, head, rows) => <section style={{ flex: '1 1 180px' }}>
       <h3 style={{ color: 'var(--text)', fontSize: '0.95rem' }}>{title}</h3>

@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-order",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "input-shape",
+            "title": "Input shape"
+          },
+          {
+            "id": "equal-values",
+            "title": "Equal values"
+          },
+          {
+            "id": "no-triple-fits",
+            "title": "No triple fits"
+          },
+          {
+            "id": "every-triple-fits",
+            "title": "Every triple fits"
+          },
+          {
+            "id": "exact-limit-boundary",
+            "title": "Gaps on the limit"
+          },
+          {
+            "id": "one-limit-breaks",
+            "title": "One limit breaks"
+          },
+          {
+            "id": "ordered-indices",
+            "title": "Indices in order"
+          },
+          {
+            "id": "absolute-gap",
+            "title": "Absolute gaps"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "fixed-triple",
+            "title": "Judge a whole triple"
+          },
+          {
+            "id": "pair-first",
+            "title": "Pairs first"
+          },
+          {
+            "id": "nested-loops",
+            "title": "Three nested loops"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "triple-loop",
+            "title": "Triple loop"
+          },
+          {
+            "id": "bitmask-enumeration",
+            "title": "Bitmask enumeration"
+          },
+          {
+            "id": "value-sorting",
+            "title": "Sort the values"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Start"
+          },
+          {
+            "id": "test",
+            "title": "Test a triple"
+          },
+          {
+            "id": "count",
+            "title": "Count a good triple"
+          },
+          {
+            "id": "done",
+            "title": "Total"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

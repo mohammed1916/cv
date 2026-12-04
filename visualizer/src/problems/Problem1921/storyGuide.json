@@ -18,7 +18,12 @@
   "edgeCases": [
     "Two arrivals compete for the same shot",
     "Arrival exactly at firing time loses",
-    "One monster can always be shot immediately"
+    "One monster can always be shot immediately",
+    "Arrival minutes round up",
+    "A monster arriving in minute 1",
+    "Input order does not change the answer",
+    "Every monster is eliminated",
+    "Largest allowed input"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-tie", "title": "Edge case: two arrivals compete for one shot" },
+          { "id": "edge-exact-loss", "title": "Edge case: arrival exactly at firing time" },
+          { "id": "edge-immediate", "title": "Edge case: one monster can be shot immediately" },
+          { "id": "edge-round-up", "title": "Edge case: arrival minutes round up" },
+          { "id": "edge-fast", "title": "Edge case: a monster arriving in minute 1" },
+          { "id": "edge-unsorted", "title": "Edge case: input order does not change the answer" },
+          { "id": "edge-all-eliminated", "title": "Edge case: every monster is eliminated" },
+          { "id": "edge-max-size", "title": "Edge case: largest allowed input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "arrival-minute", "title": "Arrival minute" },
+          { "id": "shot-schedule", "title": "Shot schedule" },
+          { "id": "first-loss", "title": "The first loss decides" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "minute-simulation", "title": "Simulate minute by minute" },
+          { "id": "counting-buckets", "title": "Count arrivals per minute" },
+          { "id": "try-every-order", "title": "Try every shot order" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "arrive", "title": "Compute arrival minutes" },
+          { "id": "shoot", "title": "Compare each arrival with its shot" },
+          { "id": "done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

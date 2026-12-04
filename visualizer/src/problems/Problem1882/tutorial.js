@@ -1,5 +1,5 @@
 // Directed-tutorial scenes for 1882. Each scene explains one trace frame, and its focus names the structures that operation changes.
-const reasons = {
+export const reasons = {
   Ready: ['Start with every server idle', 'Tasks are handled in arrival order, but the choice among idle servers depends on weight and then index. Put every server in the idle heap first, so the next choice is a single root read.'],
   Arrive: ['Move the clock to the arrival', 'A task cannot start before it arrives, and the clock never runs backward. max(clock, i) keeps time monotonic and skips any idle gap before this task.'],
   Release: ['Return servers that have finished', 'Only a server whose finish time is no later than the clock can take this task. Moving those servers from the busy heap to the idle heap keeps the idle heap an exact list of selectable servers.'],

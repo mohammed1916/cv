@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1961',
@@ -12,6 +14,7 @@ const definition = {
   url: 'https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/',
   complexity: 'O(total characters) time. Each word is appended once and the build is compared with s.',
   question: "Check whether a string can be built by concatenating a prefix of the given words in order.",
+  intuition: 'Append whole words in order and compare the growing build with s. The moment the build is no longer a prefix of s, no later word can help.',
   approaches: [
     { name: "Build and compare", intuition: "Concatenate words one at a time and stop when the build matches the string or becomes longer.", time: "O(total length)", space: "O(1)" },
   ],
@@ -25,8 +28,11 @@ const definition = {
 }
 
 export default function Problem1961Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <>
       <p>Target s: <strong style={{ fontFamily: 'monospace' }}>{run.input.s}</strong></p>
       <div aria-label="Build so far" style={{ fontFamily: 'monospace', display: 'flex', flexWrap: 'wrap', gap: 2 }}>

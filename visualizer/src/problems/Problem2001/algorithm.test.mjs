@@ -14,8 +14,8 @@ function oracle(rects) {
 }
 
 test('examples', () => {
-  assert.equal(solve('[[4,8],[3,6],[10,20],[15,30]]'), 6)
-  assert.equal(solve('[[4,5],[7,8]]'), 0)
+  assert.equal(solve('[[2,6],[3,9],[4,12],[1,5]]'), 3)
+  assert.equal(solve('[[2,3],[3,2],[4,5]]'), 0)
 })
 
 test('every frame maps to code and python', () => {

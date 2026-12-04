@@ -18,8 +18,8 @@ function oracle(nums) {
 }
 
 test('examples', () => {
-  assert.equal(solve('[4,2,5,3]'), 0)
-  assert.equal(solve('[1,2,3,5,6]'), 1)
+  assert.equal(solve('[9,7,8,10,11]'), 0)
+  assert.equal(solve('[1,2,3,4,6]'), 1)
   assert.equal(solve('[1,10,50,100]'), 3)
 })
 

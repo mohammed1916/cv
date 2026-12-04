@@ -47,30 +47,30 @@ export function buildTrace({ nums, k }) {
   let verdict = null
   const snap = (index, gap) => ({ nums, k, index, last, gap, verdict })
 
-  frames.push({ phase: 'scan', activeLine: lineAt('let last = null'), message: `Nothing seen yet. The required distance is k = ${k}.`, snapshot: snap(null, null) })
+  frames.push({ phase: 'scan', kind: 'start', activeLine: lineAt('let last = null'), message: `Nothing seen yet. The required distance is k = ${k}.`, snapshot: snap(null, null) })
   for (let i = 0; i < nums.length && verdict === null; i++) {
     const x = nums[i]
-    frames.push({ phase: 'scan', activeLine: lineAt('for (let i = 0'), message: `Position ${i} holds ${x}.`, snapshot: snap(i, null) })
+    frames.push({ phase: 'scan', kind: 'visit', activeLine: lineAt('for (let i = 0'), message: `Position ${i} holds ${x}.`, snapshot: snap(i, null) })
     if (x !== 1) continue
     if (last !== null) {
       const gap = i - last - 1
       frames.push({
-        phase: 'gap', activeLine: lineAt('i - last - 1 < k'),
+        phase: 'gap', kind: 'measure', activeLine: lineAt('i - last - 1 < k'),
         message: `The previous 1 was at ${last}. Between it and position ${i} there are ${gap} zeros, which is ${gap < k ? 'too few' : 'enough'} for k = ${k}.`,
         snapshot: snap(i, gap),
       })
       if (gap < k) {
         verdict = false
-        frames.push({ phase: 'answer', activeLine: lineAt('return false'), message: 'Two 1s are too close, so the answer is false.', snapshot: snap(i, gap) })
+        frames.push({ phase: 'answer', kind: 'reject', activeLine: lineAt('return false'), message: 'Two 1s are too close, so the answer is false.', snapshot: snap(i, gap) })
         break
       }
     }
     last = i
-    frames.push({ phase: 'scan', activeLine: lineAt('last = i'), message: `Remember position ${i} as the latest 1.`, snapshot: snap(i, null) })
+    frames.push({ phase: 'scan', kind: 'remember', activeLine: lineAt('last = i'), message: `Remember position ${i} as the latest 1.`, snapshot: snap(i, null) })
   }
   if (verdict === null) {
     verdict = true
-    frames.push({ phase: 'answer', activeLine: lineAt('return true'), message: 'Every pair of 1s is far enough apart, so the answer is true.', snapshot: snap(null, null) })
+    frames.push({ phase: 'answer', kind: 'accept', activeLine: lineAt('return true'), message: 'Every pair of 1s is far enough apart, so the answer is true.', snapshot: snap(null, null) })
   }
   return { input: { nums, k }, result: verdict, frames }
 }

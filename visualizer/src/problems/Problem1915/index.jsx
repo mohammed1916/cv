@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1915',
@@ -25,8 +27,11 @@ const definition = {
 }
 
 export default function Problem1915Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <>
       <table aria-label="Prefix parity masks" style={{ borderCollapse: 'collapse' }}>
         <thead><tr><th>Position</th><th>Letter</th><th>Mask (bit 0 = a … bit 9 = j)</th><th>Equal</th><th>One bit apart</th><th>Total</th></tr></thead>

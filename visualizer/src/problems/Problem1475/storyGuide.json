@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-result", "title": "Expected result" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-single-price", "title": "A single price" },
+          { "id": "edge-rising-prices", "title": "Rising prices" },
+          { "id": "edge-equal-counts", "title": "Equal prices count" },
+          { "id": "edge-last-item", "title": "The last item" },
+          { "id": "edge-repeated-run", "title": "A repeated run" },
+          { "id": "edge-extreme-values", "title": "Extreme values" },
+          { "id": "edge-skip-higher", "title": "A higher price in between" },
+          { "id": "edge-falling-chain", "title": "A falling chain" },
+          { "id": "edge-minimum-kept", "title": "The minimum price" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-pending", "title": "Prices wait" },
+          { "id": "intuition-top-first", "title": "The top is checked first" },
+          { "id": "intuition-first-match", "title": "The first match wins" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Scan to the right" },
+          { "id": "alt-right-to-left", "title": "Right-to-left stack" },
+          { "id": "alt-jump-chain", "title": "Jump along answers" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-stack", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "setup-result", "title": "Start the result" },
+          { "id": "read-price", "title": "Read a price" },
+          { "id": "apply-discount", "title": "Apply a discount" },
+          { "id": "wait-on-stack", "title": "Wait on the stack" },
+          { "id": "report-result", "title": "Report the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

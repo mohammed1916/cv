@@ -27,5 +27,142 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "edge-full-sessions",
+            "title": "Edge case: every task fills a session"
+          },
+          {
+            "id": "edge-exact-fit",
+            "title": "Edge case: tasks fit exactly"
+          },
+          {
+            "id": "edge-single-task",
+            "title": "Edge case: a single task"
+          },
+          {
+            "id": "edge-long-task-alone",
+            "title": "Edge case: a task as long as the session"
+          },
+          {
+            "id": "edge-many-small-tasks",
+            "title": "Edge case: many small tasks"
+          },
+          {
+            "id": "edge-greedy-order",
+            "title": "Edge case: input order can mislead"
+          },
+          {
+            "id": "edge-order-free",
+            "title": "Edge case: order of the list"
+          },
+          {
+            "id": "edge-invalid-task",
+            "title": "Edge case: a task longer than the session"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "subsets-best",
+            "title": "Best packing per subset"
+          },
+          {
+            "id": "remove-last-task",
+            "title": "Remove the last task"
+          },
+          {
+            "id": "keep-pair",
+            "title": "Sessions, then last load"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "try-all-assignments",
+            "title": "Try every assignment"
+          },
+          {
+            "id": "first-fit-greedy",
+            "title": "First fit in input order"
+          },
+          {
+            "id": "subset-dp",
+            "title": "Subset dynamic programming"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Start with the empty subset"
+          },
+          {
+            "id": "mask",
+            "title": "Fill each subset"
+          },
+          {
+            "id": "done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

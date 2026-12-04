@@ -9,9 +9,11 @@ const brute = n => {
   return count
 }
 
-test('1925 small invented bounds', () => {
-  assert.equal(solve('5'), 2)
-  assert.equal(solve('10'), 4)
+test('1925 small authored bounds', () => {
+  assert.equal(solve('1'), 0)
+  assert.equal(solve('4'), 0)
+  assert.equal(solve('9'), 2)
+  assert.equal(solve('12'), 4)
 })
 
 test('1925 matches brute force', () => {

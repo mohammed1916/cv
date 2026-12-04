@@ -5,20 +5,25 @@
   "strategy": "Pair index i with index n+i. This preserves the order of both halves while placing each pair together.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "take-x",
+    "take-y",
     "done"
   ],
   "phasePurposes": {
-    "start": "Interleave corresponding values from the two array halves.",
-    "inspect": "Pair index i with index n+i. This preserves the order of both halves while placing each pair together.",
-    "update": "Pair index i with index n+i. This preserves the order of both halves while placing each pair together.",
-    "done": "Interleave corresponding values from the two array halves."
+    "start": "Split the input into its first and second halves.",
+    "take-x": "Copy the value at index i of the first half.",
+    "take-y": "Copy the value at index n + i of the second half.",
+    "done": "Return the interleaved list."
   },
   "edgeCases": [
-    "One pair",
-    "Repeated values preserve positions",
-    "Distinct ordered halves"
+    "Single pair, where the answer is the input",
+    "Maximum size, n = 500",
+    "Extreme values 1 and 1000",
+    "Repeated values keep their positions",
+    "Equal values in both halves",
+    "Each half keeps its order",
+    "Sorted halves are not sorted in the output",
+    "Descending halves"
   ],
   "checks": [],
   "inputRules": [
@@ -26,6 +31,84 @@
   ],
   "verification": {
     "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+    "reason": "Scene wiring is covered by node --test only; the browser has not been checked."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-order", "title": "Expected order" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "single-pair", "title": "A single pair" },
+          { "id": "maximum-size", "title": "Maximum size" },
+          { "id": "value-limits", "title": "Extreme values" },
+          { "id": "repeated-values", "title": "Repeated values" },
+          { "id": "same-values-both-halves", "title": "Equal values in both halves" },
+          { "id": "halves-keep-order", "title": "Each half keeps its order" },
+          { "id": "sorted-halves", "title": "Sorted halves" },
+          { "id": "descending-halves", "title": "Descending halves" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-pairing", "title": "Pairs share an offset" },
+          { "id": "intuition-ordered-reads", "title": "Reads move forward" },
+          { "id": "intuition-positions", "title": "Positions, not values" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Shift from the front" },
+          { "id": "alt-index-walk", "title": "Index walk" },
+          { "id": "alt-packing", "title": "Packed in place" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "split-halves", "title": "Split the halves" },
+          { "id": "take-x", "title": "Take x" },
+          { "id": "take-y", "title": "Take y" },
+          { "id": "finish", "title": "Return the list" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

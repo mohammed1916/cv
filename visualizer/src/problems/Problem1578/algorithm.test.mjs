@@ -20,8 +20,8 @@ function brute(colors, t) {
 }
 
 test('own samples give the expected costs', () => {
-  assert.equal(solve('aabaa', [1, 2, 3, 4, 1]), 2)
-  assert.equal(solve('cccca', [5, 1, 7, 2, 3]), 8)
+  assert.equal(solve('xxyzzy', [2, 5, 1, 4, 3, 3]), 5)
+  assert.equal(solve('ppqqqpp', [6, 2, 8, 8, 1, 4, 4]), 15)
   assert.equal(solve('abcd', [4, 3, 2, 1]), 0)
 })
 

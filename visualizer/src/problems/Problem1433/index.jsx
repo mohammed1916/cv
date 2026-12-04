@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1433',
@@ -12,13 +14,12 @@ const definition = {
     { name: "Sort and compare", intuition: "Sort both strings and compare each position.", time: "O(n log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'First can break second', input: '{"first":"abc","second":"xya"}' },
-    { label: 'Neither breaks', input: '{"first":"abe","second":"acd"}' },
-    { label: 'Anagram pair', input: '{"first":"ab","second":"ba"}' },
-    { label: 'Single letter pair', input: '{"first":"a","second":"b"}' },
-    { label: 'Equal strings', input: '{"first":"aaaa","second":"aaaa"}' },
-    { label: 'Longest allowed: 12 letters', input: '{"first":"abcdefghijkl","second":"lkjihgfedcba"}' },
-    { label: 'Long run: 12 letters', input: '{"first":"kcfofippwekg","second":"jsszqewsrqyw"}' },
+    { label: 'Crossing letters', input: '{"first":"adz","second":"bcx"}' },
+    { label: 'Tie, then one winner', input: '{"first":"aabb","second":"aabc"}' },
+    { label: 'Single letter pair', input: '{"first":"c","second":"a"}' },
+    { label: 'Identical words', input: '{"first":"kkk","second":"kkk"}' },
+    { label: 'Rearranged words', input: '{"first":"dcba","second":"abdc"}' },
+    { label: 'Longest allowed: 12 letters', input: '{"first":"zyxwvutsrqpo","second":"aaaaaaaaaaaa"}' },
   ],
 }
 
@@ -33,7 +34,7 @@ function Row({ label, letters, index, failedAt }) {
 }
 
 export default function CanBreak() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { a, b, direction, index, left, right, failed, result } = step.snapshot
     return <>
       <div role="img" aria-label="Sorted letters of both words" style={{ display: 'grid', gap: 6, marginBottom: 10 }}>

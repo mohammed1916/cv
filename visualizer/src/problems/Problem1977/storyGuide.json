@@ -27,5 +27,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-leading-zero", "title": "Edge case: leading zero" },
+          { "id": "edge-zero-inside", "title": "Edge case: zero inside a number" },
+          { "id": "edge-repeated-digits", "title": "Edge case: repeated digits" },
+          { "id": "edge-shorter-previous", "title": "Edge case: shorter previous number" },
+          { "id": "edge-equal-length", "title": "Edge case: equal lengths need a comparison" },
+          { "id": "edge-decreasing", "title": "Edge case: a decrease breaks the list" },
+          { "id": "edge-single-digit", "title": "Edge case: a single digit" },
+          { "id": "edge-input-limit", "title": "Edge case: longer input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-last-number", "title": "Fix the last number" },
+          { "id": "intuition-previous-number", "title": "The predecessor must not be larger" },
+          { "id": "intuition-prefix-sums", "title": "Sum the shorter predecessors" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-enumerate", "title": "Try every cut" },
+          { "id": "alt-direct-compare", "title": "Table with direct comparison" },
+          { "id": "alt-prefix-sums", "title": "Table with prefix sums" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "fill", "title": "Fill the table" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

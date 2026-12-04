@@ -5,20 +5,25 @@
   "strategy": "Reduce each width and height by their greatest common divisor. Every earlier rectangle with the same reduced pair forms one new interchangeable pair.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "reduce",
+    "pair",
     "done"
   ],
   "phasePurposes": {
     "start": "Count pairs of rectangles with the same width-to-height ratio.",
-    "inspect": "Reduce each width and height by their greatest common divisor. Every earlier rectangle with the same reduced pair forms one new interchangeable pair.",
-    "update": "Reduce each width and height by their greatest common divisor. Every earlier rectangle with the same reduced pair forms one new interchangeable pair.",
+    "reduce": "Reduce each width and height by their greatest common divisor. Equal reduced pairs have equal ratios.",
+    "pair": "Every earlier rectangle with the same reduced pair forms one new interchangeable pair.",
     "done": "Count pairs of rectangles with the same width-to-height ratio."
   },
   "edgeCases": [
-    "All equal rectangles still occupy distinct positions",
+    "One rectangle has no partner",
+    "Identical rectangles pair with each other",
     "Reciprocal ratios are different",
-    "One rectangle has no partner"
+    "Different sizes can share a ratio",
+    "Squares all have ratio 1/1",
+    "Large values reduce by their gcd",
+    "Each unordered pair is counted once",
+    "No equal ratios gives zero"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-single", "title": "Edge case: one rectangle has no partner" },
+          { "id": "edge-identical", "title": "Edge case: identical rectangles" },
+          { "id": "edge-reciprocal", "title": "Edge case: reciprocal ratios differ" },
+          { "id": "edge-same-ratio", "title": "Edge case: different sizes, same ratio" },
+          { "id": "edge-squares", "title": "Edge case: squares" },
+          { "id": "edge-large-gcd", "title": "Edge case: large values reduce by gcd" },
+          { "id": "edge-order", "title": "Edge case: each unordered pair once" },
+          { "id": "edge-no-match", "title": "Edge case: no equal ratios" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "ratio-meaning", "title": "Ratios decide the match" },
+          { "id": "reduce-key", "title": "Reduce to a key" },
+          { "id": "count-as-you-go", "title": "Count as you go" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-cross", "title": "Compare every pair" },
+          { "id": "sorted-runs", "title": "Sort the keys" },
+          { "id": "float-ratio", "title": "Float ratios" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with an empty map" },
+          { "id": "reduce", "title": "Reduce each ratio" },
+          { "id": "pair", "title": "Pair with earlier rectangles" },
+          { "id": "done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

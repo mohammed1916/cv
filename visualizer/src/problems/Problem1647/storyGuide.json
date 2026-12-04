@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "requirement-distinct",
+            "title": "Equal counts must be separated"
+          },
+          {
+            "id": "requirement-positive",
+            "title": "Only positive counts must differ"
+          },
+          {
+            "id": "requirement-zero",
+            "title": "Zero may repeat"
+          },
+          {
+            "id": "requirement-lower-by-one",
+            "title": "Each deletion lowers one count by one"
+          },
+          {
+            "id": "requirement-whole-letter",
+            "title": "Removing a letter costs its full count"
+          },
+          {
+            "id": "edge-already-unique",
+            "title": "Edge: every count already differs"
+          },
+          {
+            "id": "edge-all-singletons",
+            "title": "Edge: all letters appear once"
+          },
+          {
+            "id": "edge-one-letter",
+            "title": "Edge: one letter type"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "largest-first",
+            "title": "Largest counts first"
+          },
+          {
+            "id": "highest-free-value",
+            "title": "Take the highest free value"
+          },
+          {
+            "id": "lower-until-free",
+            "title": "Lower until free"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "try-all-keeps",
+            "title": "Try every choice"
+          },
+          {
+            "id": "smallest-first",
+            "title": "Smallest counts first"
+          },
+          {
+            "id": "input-order",
+            "title": "Input order"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-largest-first",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "count-sort",
+            "title": "Count and sort"
+          },
+          {
+            "id": "try-value",
+            "title": "Try a value"
+          },
+          {
+            "id": "lower-or-keep",
+            "title": "Lower or keep"
+          },
+          {
+            "id": "total-deletions",
+            "title": "Total deletions"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

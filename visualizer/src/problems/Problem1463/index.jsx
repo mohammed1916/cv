@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const cell = { minWidth: 36, padding: '4px 6px', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', color: 'var(--text)' }
 
@@ -14,18 +16,17 @@ const definition = {
     { name: "Row-by-row DP over column pairs", intuition: "The state is the pair of columns where the two robots stand; try the nine legal moves from each pair.", time: "O(rows * cols^2 * 9)", space: "O(cols^2)" },
   ],
   examples: [
-    { label: 'Two rows', input: '[[1,2],[3,4]]' },
-    { label: 'Single row', input: '[[5,6,7]]' },
-    { label: 'Three rows', input: '[[1,0,2],[0,3,0],[4,0,5]]' },
-    { label: 'One row of equal values', input: '[[7,7]]' },
-    { label: 'Equal rows', input: '[[5,5],[5,5]]' },
-    { label: 'Largest grid: 10 by 8', input: '[[0,100,0,100,0,100,0,100],[100,0,100,0,100,0,100,0],[0,100,0,100,0,100,0,100],[100,0,100,0,100,0,100,0],[0,100,0,100,0,100,0,100],[100,0,100,0,100,0,100,0],[0,100,0,100,0,100,0,100],[100,0,100,0,100,0,100,0],[0,100,0,100,0,100,0,100],[100,0,100,0,100,0,100,0]]' },
-    { label: 'Long run: 10 by 8', input: '[[82,86,14,47,57,52,38,95],[100,41,98,4,91,84,19,98],[87,13,26,97,59,15,92,4],[67,41,74,32,15,8,58,9],[76,48,33,12,20,2,95,23],[51,65,92,7,56,99,30,43],[76,0,44,57,79,22,46,2],[7,14,79,50,66,88,94,14],[8,83,0,5,11,91,11,40],[26,45,45,90,22,41,63,17]]' },
+    { label: 'Mixed values, three rows', input: '[[4,1,3],[2,8,5],[6,0,9]]' },
+    { label: 'Shared middle cell', input: '[[2,0,2],[0,10,0],[0,0,0]]' },
+    { label: 'Tall board, two columns', input: '[[1,2],[3,4],[5,6],[7,8]]' },
+    { label: 'Wide board, four rows', input: '[[9,2,7,1],[3,8,0,6],[5,1,9,2],[4,7,3,8]]' },
+    { label: 'Zero-heavy board', input: '[[0,0,5],[0,7,0],[3,0,0]]' },
+    { label: 'Largest board, 10 by 8', input: JSON.stringify(Array.from({ length: 10 }, (_, r) => Array.from({ length: 8 }, (_, c) => (r * 29 + c * 41 + 7) % 101))) },
   ],
 }
 
 export default function CherryPickupII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { grid } = run.input
     const { row, table, best } = step.snapshot
     return <>

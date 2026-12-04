@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1922',
@@ -16,10 +18,10 @@ const definition = {
     { name: "Fast exponentiation", intuition: "Multiply the choices for even and odd positions using modular fast exponentiation.", time: "O(log n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Length 1', input: '1' },
-    { label: 'Length 4', input: '4' },
     { label: 'Length 2', input: '2' },
-    { label: 'Odd length 33', input: '33' },
+    { label: 'Length 3', input: '3' },
+    { label: 'Length 6', input: '6' },
+    { label: 'Length 33', input: '33' },
     { label: 'Largest length 40', input: '40' },
   ],
 }
@@ -33,8 +35,11 @@ function Column({ title, step }) {
 }
 
 export default function Problem1922Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
       <Column title="5 for even positions" step={step.part === 'odd' || step.part === 'done' ? { bits: '', result: '' } : step} />
       <Column title="4 for odd positions" step={step.part === 'odd' ? step : step.part === 'done' ? { bits: '', result: '' } : { bits: '', result: '' }} />

@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const LETTERS = Array.from({ length: 26 }, (_, i) => String.fromCharCode(97 + i))
 
@@ -18,14 +20,17 @@ const definition = {
     { name: "Circular distance sum", intuition: "Sum the shorter circular distance between consecutive letters, plus one press for each letter.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Short word', input: 'abc' },
-    { label: 'Wraps around', input: 'bza' },
+    { label: 'Wrap backward', input: 'az' },
+    { label: 'Opposite letters tie', input: 'an' },
   ],
 }
 
 export default function Problem1974Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <>
       <div aria-label="Typewriter dial" style={{ display: 'flex', flexWrap: 'wrap', gap: 4, maxWidth: 360 }}>
         {LETTERS.map((ch, i) => <span key={ch} style={{

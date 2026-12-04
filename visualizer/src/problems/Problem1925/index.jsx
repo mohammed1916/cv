@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1925',
@@ -12,21 +14,25 @@ const definition = {
   url: 'https://leetcode.com/problems/count-square-sum-triples/',
   complexity: 'O(n²) pairs with an integer square-root test each. The visualization caps n at 12.',
   question: "Count ordered pairs of integers a and b up to n whose squares sum to a perfect square c squared with c at most n.",
+  intuition: 'Test each pair of legs. The sum of squares is a perfect square exactly when its integer square root squared gives the sum back, and c must stay within the bound.',
   approaches: [
     { name: "Pairs with square check", intuition: "Try every pair and test whether the sum of squares is a perfect square no greater than n squared.", time: "O(n^2)", space: "O(1)" },
   ],
   examples: [
-    { label: 'n = 5', input: '5' },
-    { label: 'n = 10', input: '10' },
-    { label: 'Single', input: '1' },
-    { label: 'Two', input: '2' },
-    { label: 'Largest n: 12', input: '12' },
+    { label: 'n = 1', input: '1' },
+    { label: 'n = 2', input: '2' },
+    { label: 'n = 4', input: '4' },
+    { label: 'n = 9', input: '9' },
+    { label: 'n = 12', input: '12' },
   ],
 }
 
 export default function Problem1925Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const n = run.input.n
       const hitSet = new Set(step.hits.map(([a, b]) => `${a},${b}`))

@@ -18,14 +18,93 @@
   "edgeCases": [
     "Sorted input certifies every position",
     "Reverse order certifies none",
-    "Singleton has no outside constraints"
+    "Singleton has no outside constraints",
+    "A large value at the front blocks later positions",
+    "Only one value survives in a small array",
+    "Extreme values are ordinary values",
+    "Empty input is rejected",
+    "Repeated values are rejected"
   ],
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
   ],
-  "verification": {
-    "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-sorted", "title": "Edge case: sorted input" },
+          { "id": "edge-reverse", "title": "Edge case: reverse order" },
+          { "id": "edge-singleton", "title": "Edge case: one value" },
+          { "id": "edge-front-maximum", "title": "Edge case: large value at the front" },
+          { "id": "edge-one-survivor", "title": "Edge case: one survivor" },
+          { "id": "edge-extremes", "title": "Edge case: extreme values" },
+          { "id": "edge-empty", "title": "Edge case: empty input" },
+          { "id": "edge-duplicates", "title": "Edge case: repeated values" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-certificate", "title": "What certifies a value" },
+          { "id": "intuition-two-sides", "title": "Two summaries per position" },
+          { "id": "intuition-linear", "title": "One sweep each way" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-pivot-paths", "title": "Try every search path" },
+          { "id": "alt-scan-each-side", "title": "Scan both sides for each position" },
+          { "id": "alt-sorted-copy", "title": "Compare with a sorted copy" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "prefix", "title": "Prefix maxima" },
+          { "id": "suffix", "title": "Suffix minima" },
+          { "id": "check", "title": "Check each position" },
+          { "id": "done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

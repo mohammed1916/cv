@@ -1,12 +1,12 @@
 {
-  "number": "1993",
   "title": "Operations on Tree",
+  "number": "1993",
   "goal": "Apply lock, unlock, and upgrade operations on a rooted tree.",
   "strategy": "Locks store their owner. Upgrade requires an unlocked node, no locked ancestor, and at least one locked descendant; only after all checks pass does it clear descendant locks and lock the node.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "lock",
+    "upgrade",
     "done"
   ],
   "phasePurposes": {
@@ -18,7 +18,12 @@
   "edgeCases": [
     "Upgrade fails when no descendant is locked",
     "A locked ancestor blocks upgrade but not ordinary lock",
-    "Only the owner may unlock an already locked node"
+    "Only the owner may unlock an already locked node",
+    "Locking an already locked node fails",
+    "Upgrading a locked node fails",
+    "A successful upgrade releases every locked descendant",
+    "The root can be upgraded when a descendant is locked",
+    "The previous owner cannot unlock a node after an upgrade takes it"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-no-locked-descendant", "title": "Edge case: no locked descendant" },
+          { "id": "edge-ancestor-blocks", "title": "Edge case: a locked ancestor" },
+          { "id": "edge-owner-unlock", "title": "Edge case: only the owner unlocks" },
+          { "id": "edge-lock-twice", "title": "Edge case: lock an already locked node" },
+          { "id": "edge-upgrade-locked-node", "title": "Edge case: upgrade a locked node" },
+          { "id": "edge-release-descendants", "title": "Edge case: upgrade releases descendants" },
+          { "id": "edge-root-upgrade", "title": "Edge case: upgrade the root" },
+          { "id": "edge-unlock-after-upgrade", "title": "Edge case: unlock after an upgrade" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "lock-is-local", "title": "A lock is local" },
+          { "id": "owner-is-the-key", "title": "The owner decides" },
+          { "id": "upgrade-checks-first", "title": "Check before writing" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "scan-all-pairs", "title": "Scan every pair of nodes" },
+          { "id": "walk-ancestors-and-descendants", "title": "Walk the ancestor and descendant routes" },
+          { "id": "track-lock-counts", "title": "Track locked-descendant counts" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with every node unlocked" },
+          { "id": "lock", "title": "Lock or unlock" },
+          { "id": "upgrade", "title": "Upgrade" },
+          { "id": "done", "title": "Return the results" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

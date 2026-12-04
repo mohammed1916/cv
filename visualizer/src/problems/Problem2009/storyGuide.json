@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-replace-entries",
+            "title": "Replace entries, keep values"
+          },
+          {
+            "id": "req-consecutive-span",
+            "title": "A continuous array spans n - 1"
+          },
+          {
+            "id": "edge-singleton",
+            "title": "Edge case: a single value"
+          },
+          {
+            "id": "edge-all-equal",
+            "title": "Edge case: all entries equal"
+          },
+          {
+            "id": "edge-already-continuous",
+            "title": "Edge case: already continuous in any order"
+          },
+          {
+            "id": "edge-duplicates",
+            "title": "Edge case: duplicates waste positions"
+          },
+          {
+            "id": "edge-wide-gap",
+            "title": "Edge case: values far apart"
+          },
+          {
+            "id": "edge-window-ends",
+            "title": "Edge case: window endpoints are inclusive"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-distinct",
+            "title": "Keep distinct values"
+          },
+          {
+            "id": "intuition-window",
+            "title": "Fix a window and slide it"
+          },
+          {
+            "id": "intuition-maximize",
+            "title": "Maximise what stays"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-try-every-start",
+            "title": "Try every start value"
+          },
+          {
+            "id": "alt-start-at-minimum",
+            "title": "Start only at the minimum"
+          },
+          {
+            "id": "alt-pairwise-scan",
+            "title": "Scan the whole array per window"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-window",
+            "title": "Chosen strategy: sorted two-pointer window"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Distinct sorted values"
+          },
+          {
+            "id": "window",
+            "title": "Window of width n - 1"
+          },
+          {
+            "id": "move",
+            "title": "Advance the left end"
+          },
+          {
+            "id": "done",
+            "title": "Return the fewest replacements"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

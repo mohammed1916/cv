@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1491',
@@ -12,18 +14,16 @@ const definition = {
     { name: "Single-pass totals", intuition: "Track the sum, minimum and maximum, then average the rest.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Four salaries', input: '{"salary":[4000,3000,1000,2000]}' },
-    { label: 'All equal', input: '{"salary":[5000,5000,5000]}' },
-    { label: 'Five salaries', input: '{"salary":[8000,1000,9000,4000,6000]}' },
-    { label: 'Minimum count', input: '{"salary":[1000,2000,3000]}' },
-    { label: 'Repeated salaries', input: '{"salary":[2000,2000,1000,2000]}' },
-    { label: 'Salary limits', input: '{"salary":[1000000,1000,1000000,1000]}' },
-    { label: 'Long run: 40 salaries', input: '{"salary":[34481,783599,617118,393022,222729,827623,829125,431076,993100,577488,516209,541842,105369,64816,551359,963453,62086,671390,781914,218324,979579,242542,151905,621480,188433,646220,587396,259863,106142,393595,939264,235831,909078,705617,586182,569168,510310,511236,280031,602597]}' },
+    { label: 'Mixed five', input: '{"salary":[7200,1800,5400,9100,3300]}' },
+    { label: 'Repeated lowest', input: '{"salary":[4100,4100,9800,6500,2300]}' },
+    { label: 'Three, middle kept', input: '{"salary":[1000,2000,1000000]}' },
+    { label: 'Twelve salaries', input: '{"salary":[5200,3100,8800,4400,6000,2700,9900,3600,7300,4800,5500,6100]}' },
+    { label: 'Equal trio', input: '{"salary":[3000,3000,3000]}' },
   ],
 }
 
 export default function AverageSalary() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { salary } = run.input
     const { index, lowest, highest, total, count } = step.snapshot
     const top = Math.max(...salary)

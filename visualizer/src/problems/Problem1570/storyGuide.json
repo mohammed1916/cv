@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-same-length",
+            "title": "Equal lengths"
+          },
+          {
+            "id": "req-integer-range",
+            "title": "Entry range"
+          },
+          {
+            "id": "req-zero-contributes-nothing",
+            "title": "Zeros add nothing"
+          },
+          {
+            "id": "req-overlap-only",
+            "title": "Only shared indices count"
+          },
+          {
+            "id": "edge-disjoint-support",
+            "title": "Edge: disjoint support"
+          },
+          {
+            "id": "edge-zero-vector",
+            "title": "Edge: zero vector"
+          },
+          {
+            "id": "edge-single-coordinate",
+            "title": "Edge: single coordinate"
+          },
+          {
+            "id": "edge-negative-products",
+            "title": "Edge: negative products"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "idea-skip-zeros",
+            "title": "Skip the zeros"
+          },
+          {
+            "id": "idea-index-table",
+            "title": "Index a table"
+          },
+          {
+            "id": "idea-match-by-index",
+            "title": "Match by index"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-dense-loop",
+            "title": "Multiply every pair"
+          },
+          {
+            "id": "alt-store-b",
+            "title": "Store b instead"
+          },
+          {
+            "id": "alt-sorted-pairs",
+            "title": "Sorted pair lists"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-store-a",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start empty"
+          },
+          {
+            "id": "impl-store",
+            "title": "Store nonzero of a"
+          },
+          {
+            "id": "impl-scan",
+            "title": "Scan b"
+          },
+          {
+            "id": "impl-match",
+            "title": "Add a product"
+          },
+          {
+            "id": "impl-done",
+            "title": "Report the total"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

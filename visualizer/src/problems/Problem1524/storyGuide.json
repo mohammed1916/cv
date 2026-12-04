@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-input",
+            "title": "Input"
+          },
+          {
+            "id": "problem-output",
+            "title": "Output"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-input",
+            "title": "Values are positive and small"
+          },
+          {
+            "id": "req-subarray",
+            "title": "Subarrays are contiguous"
+          },
+          {
+            "id": "req-modulo",
+            "title": "Answer is reduced modulo"
+          },
+          {
+            "id": "edge-all-even",
+            "title": "Edge: every value even"
+          },
+          {
+            "id": "edge-all-odd",
+            "title": "Edge: every value odd"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Edge: single value"
+          },
+          {
+            "id": "edge-value-limit",
+            "title": "Edge: value limit"
+          },
+          {
+            "id": "edge-one-odd-among-evens",
+            "title": "Edge: one odd among evens"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-prefix",
+            "title": "Prefix parity"
+          },
+          {
+            "id": "intuition-pair",
+            "title": "Opposite parities pair up"
+          },
+          {
+            "id": "intuition-count",
+            "title": "Count the pairs"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute-force",
+            "title": "Try every subarray"
+          },
+          {
+            "id": "alt-prefix-pairs",
+            "title": "Compare every prefix pair"
+          },
+          {
+            "id": "alt-parity-counts",
+            "title": "Two parity counters"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "selection-chosen",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start"
+          },
+          {
+            "id": "impl-parity",
+            "title": "Update parity"
+          },
+          {
+            "id": "impl-count",
+            "title": "Count pairs"
+          },
+          {
+            "id": "impl-record",
+            "title": "Store prefix"
+          },
+          {
+            "id": "impl-done",
+            "title": "Complete"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

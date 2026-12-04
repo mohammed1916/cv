@@ -4,26 +4,105 @@
   "goal": "Find the exit column of a ball dropped above each column, or minus one when trapped.",
   "strategy": "A row allows a ball to move diagonally only when the current board and its neighbor slope together. A wall or V-shaped opposing pair traps the ball.",
   "phases": [
-    "start",
-    "inspect",
-    "update",
+    "drop",
+    "move",
+    "trap",
     "done"
   ],
   "phasePurposes": {
-    "start": "Find the exit column of a ball dropped above each column, or minus one when trapped.",
-    "inspect": "A row allows a ball to move diagonally only when the current board and its neighbor slope together. A wall or V-shaped opposing pair traps the ball.",
-    "update": "A row allows a ball to move diagonally only when the current board and its neighbor slope together. A wall or V-shaped opposing pair traps the ball.",
-    "done": "Find the exit column of a ball dropped above each column, or minus one when trapped."
+    "drop": "Drop a ball from the top of a column.",
+    "move": "Each cell sends the ball one column left or right, the way the board is tilted.",
+    "trap": "The next cell is a wall or points the other way: the ball is stuck.",
+    "done": "Where each ball leaves the bottom, or -1 when it is stuck."
   },
   "edgeCases": [
-    "Every ball hits a wall in one column",
+    "Single column with a wall on the left",
     "A V traps both balls",
-    "Parallel slopes then return"
+    "A wall on the right stops the last ball",
+    "Parallel slopes that never meet a wall"
   ],
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
   ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-expected-result", "title": "Expected result" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-grid-shape", "title": "A rectangular grid" },
+          { "id": "req-cell-values", "title": "Cells point left or right" },
+          { "id": "req-one-ball-per-column", "title": "One ball per column" },
+          { "id": "req-move-by-cell", "title": "The cell moves the ball" },
+          { "id": "edge-single-column", "title": "Edge: single column" },
+          { "id": "edge-v-trap", "title": "Edge: a V traps both balls" },
+          { "id": "edge-wall-stop", "title": "Edge: the right wall stops a ball" },
+          { "id": "edge-parallel-slopes", "title": "Edge: parallel slopes" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-follow-the-cell", "title": "Follow the cell" },
+          { "id": "intuition-next-cell-decides", "title": "The next cell decides" },
+          { "id": "intuition-local-trap", "title": "A trap is local" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-row-by-row", "title": "All balls row by row" },
+          { "id": "alt-memo-per-cell", "title": "Memoised cell reach" },
+          { "id": "alt-trace-each-ball", "title": "Trace each ball" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-trace-each-ball", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-drop", "title": "Drop a ball" },
+          { "id": "impl-move", "title": "Move through a cell" },
+          { "id": "impl-trap", "title": "Detect a trap" },
+          { "id": "impl-done", "title": "Report the columns" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  },
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."

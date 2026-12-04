@@ -16,9 +16,11 @@
     "done": "Return the kth lexicographic length-n string over a,b,c with no equal neighbors."
   },
   "edgeCases": [
-    "Rank exceeds all available strings",
-    "First string in order",
-    "One-character choices"
+    "Smallest length, n = 1, where the answer is a single letter",
+    "Rank 1, the first string",
+    "Rank equal to the total, the last string",
+    "Rank beyond the last string, with n = 2 and with n = 1",
+    "Longest length, n = 10, with the largest rank k = 200"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +29,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-order", "title": "Valid strings in order" },
+          { "id": "rule-no-repeat", "title": "Neighbours must differ" },
+          { "id": "rule-rank", "title": "Rank counts from one" },
+          { "id": "edge-length-one", "title": "Edge case: length one, the single-letter answer" },
+          { "id": "edge-length-one-beyond", "title": "Edge case: length one, rank beyond the end" },
+          { "id": "edge-first-string", "title": "Edge case: rank 1, the first string" },
+          { "id": "edge-last-string", "title": "Edge case: the last string" },
+          { "id": "edge-beyond-end", "title": "Edge case: rank beyond the last string" },
+          { "id": "edge-longest", "title": "Edge case: longest length and largest rank" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "prefix-blocks", "title": "Prefixes form blocks" },
+          { "id": "block-size", "title": "Every block has the same size" },
+          { "id": "skip-earlier-blocks", "title": "Skip the earlier blocks" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-all", "title": "Brute force: list every string" },
+          { "id": "walk-until-rank", "title": "Walk and count leaves" },
+          { "id": "letter-by-letter", "title": "Choose letter by letter" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start-check", "title": "Check the rank" },
+          { "id": "options", "title": "Options at this position" },
+          { "id": "choose-block", "title": "Choose a block" },
+          { "id": "return-answer", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

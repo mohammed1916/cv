@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1920',
@@ -13,6 +15,7 @@ const definition = {
   url: 'https://leetcode.com/problems/build-array-from-permutation/',
   complexity: 'O(n) time and O(n) space for the output array.',
   question: "Build an array whose entry at each index is the value at the position named by that index in a permutation.",
+  intuition: 'Read each value as an address, then copy the value stored at that address into the same position of the answer.',
   approaches: [
     { name: "Direct indexing", intuition: "Set each result entry to the permutation value at the position given by the original entry.", time: "O(n)", space: "O(n)" },
   ],
@@ -27,8 +30,11 @@ const definition = {
 }
 
 export default function Problem1920Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="Input permutation nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
         active={step.i} roleAt={i => (i === step.i ? 'l' : i === step.target ? 'r' : '')} />

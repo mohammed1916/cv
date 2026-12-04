@@ -18,7 +18,12 @@
   "edgeCases": [
     "One row needs no movement",
     "One column forces all choices",
-    "Tied zero rewards"
+    "Single cell",
+    "Tied zero rewards",
+    "A far reward can lose to a near one",
+    "Staying in one column costs nothing",
+    "Large totals stay exact",
+    "Ragged rows are rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-one-row", "title": "Edge case: one row" },
+          { "id": "edge-one-column", "title": "Edge case: one column" },
+          { "id": "edge-single-cell", "title": "Edge case: single cell" },
+          { "id": "edge-zero-rewards", "title": "Edge case: tied zero rewards" },
+          { "id": "edge-penalty-cost", "title": "Edge case: a far reward can lose" },
+          { "id": "edge-stay-in-column", "title": "Edge case: staying in one column" },
+          { "id": "edge-large-totals", "title": "Edge case: large totals" },
+          { "id": "edge-invalid-input", "title": "Edge case: ragged rows" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "row-carry", "title": "Carry one row forward" },
+          { "id": "two-sweeps", "title": "Sweep from both sides" },
+          { "id": "best-arrival", "title": "Best arrival per column" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-paths", "title": "Try every path" },
+          { "id": "pairwise-columns", "title": "Compare every pair of columns" },
+          { "id": "single-sweep", "title": "One sweep is not enough" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "left", "title": "Left sweep" },
+          { "id": "right", "title": "Right sweep" },
+          { "id": "combine", "title": "Combine with this row's points" },
+          { "id": "done", "title": "Return the best total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

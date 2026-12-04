@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-result",
+            "title": "Expected result"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "input-range",
+            "title": "Allowed range of n"
+          },
+          {
+            "id": "output-maximum",
+            "title": "Return only the maximum"
+          },
+          {
+            "id": "only-index-zero",
+            "title": "Only index zero (n = 0)"
+          },
+          {
+            "id": "both-base-values",
+            "title": "Both base values (n = 1)"
+          },
+          {
+            "id": "even-copy-rule",
+            "title": "Even indices copy"
+          },
+          {
+            "id": "odd-sum-rule",
+            "title": "Odd indices add two neighbours"
+          },
+          {
+            "id": "power-of-two-endpoint",
+            "title": "Power-of-two endpoint"
+          },
+          {
+            "id": "dependencies-first",
+            "title": "Dependencies come first"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "build-in-order",
+            "title": "Build in index order"
+          },
+          {
+            "id": "half-index-link",
+            "title": "Half-index links"
+          },
+          {
+            "id": "running-maximum",
+            "title": "Track one running maximum"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "naive-recursion",
+            "title": "Plain recursion"
+          },
+          {
+            "id": "memoised-recursion",
+            "title": "Memoised recursion"
+          },
+          {
+            "id": "bottom-up-fill",
+            "title": "Bottom-up fill"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-bottom-up",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "trace-start",
+            "title": "Write base values"
+          },
+          {
+            "id": "trace-inspect",
+            "title": "Inspect the half index"
+          },
+          {
+            "id": "trace-update",
+            "title": "Write the value"
+          },
+          {
+            "id": "trace-done",
+            "title": "Report the maximum"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

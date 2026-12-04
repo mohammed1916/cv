@@ -18,7 +18,12 @@
   "edgeCases": [
     "No values differ by the requested amount",
     "Both smaller and larger prior values contribute",
-    "One entry cannot form a pair"
+    "One entry cannot form a pair",
+    "Repeated values multiply pairs",
+    "Equal values never pair when k is at least 1",
+    "Largest k with values at both ends",
+    "Order of values does not change the count",
+    "Empty input is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-no-pair", "title": "Edge case: no values differ by k" },
+          { "id": "edge-both-sides", "title": "Edge case: smaller and larger partners" },
+          { "id": "edge-single-entry", "title": "Edge case: one entry" },
+          { "id": "edge-repeats", "title": "Edge case: repeated values" },
+          { "id": "edge-equal-values", "title": "Edge case: equal values" },
+          { "id": "edge-boundary-k", "title": "Edge case: largest k" },
+          { "id": "edge-order", "title": "Edge case: order of values" },
+          { "id": "edge-empty-input", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "lookup-partners", "title": "Only two partners" },
+          { "id": "one-pass-counts", "title": "One pass with counts" },
+          { "id": "record-after-lookup", "title": "Look up before recording" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-scan", "title": "Check every index pair" },
+          { "id": "sorted-two-pointers", "title": "Sort and sweep" },
+          { "id": "value-array", "title": "Count in a fixed array" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with empty counts" },
+          { "id": "value", "title": "Look for partners" },
+          { "id": "record", "title": "Record the value" },
+          { "id": "done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

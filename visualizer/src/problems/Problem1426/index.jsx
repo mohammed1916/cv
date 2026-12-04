@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1426',
@@ -12,18 +14,17 @@ const definition = {
     { name: "Set lookup", intuition: "Build a set and check each value's successor.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Chain with duplicates', input: '[1,1,2]' },
-    { label: 'Mixed values', input: '[1,3,2,3,5,0]' },
-    { label: 'No successors', input: '[7,7,9,9]' },
-    { label: 'One value', input: '[0]' },
-    { label: 'Equal values', input: '[5,5,5]' },
-    { label: 'Largest values, 30 items', input: '[99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0,99,0]' },
-    { label: 'Long run: 30 values', input: '[83,20,94,20,3,12,67,41,52,91,75,5,43,84,89,96,85,94,35,39,46,18,36,30,88,50,27,68,58,82]' },
+    { label: 'Chain and a loose value', input: '[6,7,7,8,20,21]' },
+    { label: 'Scattered values, no successors', input: '[15,3,40,8,99,0]' },
+    { label: 'Repeated run', input: '[50,51,51,51]' },
+    { label: 'Zero and one', input: '[0,1,2,0,1]' },
+    { label: 'Dense block with a gap', input: '[21,22,23,25,26]' },
+    { label: 'Thirty values in pairs', input: '[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14]' },
   ],
 }
 
 export default function CountingElements() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const values = run.input
     const { current, present, count, value, successor, hit, counted } = step.snapshot
     const presentSet = new Set(present)

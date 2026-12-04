@@ -16,9 +16,14 @@
     "done": "Find employee IDs missing either their name record or salary record."
   },
   "edgeCases": [
-    "Every employee has both records",
-    "An empty name table leaves every salary incomplete",
-    "Both source tables are empty"
+    "An employee has no salary row",
+    "An employee has a NULL name",
+    "A salary row has no employee row",
+    "An empty-string name is still a name",
+    "The salary table is empty",
+    "Flagged IDs come out in ascending order",
+    "Both tables are empty",
+    "An employee has two salary rows"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-missing-salary", "title": "Edge case: no salary row" },
+          { "id": "edge-null-name", "title": "Edge case: NULL name" },
+          { "id": "edge-orphan-salary", "title": "Edge case: salary without employee" },
+          { "id": "edge-empty-name", "title": "Edge case: empty-string name" },
+          { "id": "edge-no-salary-rows", "title": "Edge case: empty salary table" },
+          { "id": "edge-sorted-order", "title": "Edge case: ascending output" },
+          { "id": "edge-empty-tables", "title": "Edge case: both tables empty" },
+          { "id": "edge-duplicate-salary", "title": "Edge case: two salary rows" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "two-tables", "title": "Each table answers part" },
+          { "id": "id-sets", "title": "Compare ID sets" },
+          { "id": "one-pass-rule", "title": "Three ways to fail" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "left-joins", "title": "Two left joins" },
+          { "id": "full-outer-join", "title": "One full outer join" },
+          { "id": "lookup-per-id", "title": "Look up each ID" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "source", "title": "Source tables" },
+          { "id": "join", "title": "Left joins" },
+          { "id": "group", "title": "Union" },
+          { "id": "order", "title": "Order" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

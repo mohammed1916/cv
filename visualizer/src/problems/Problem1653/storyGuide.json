@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-order", "title": "What a balanced string looks like" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-goal", "title": "No a after a b" },
+          { "id": "rule-delete-only", "title": "Only deletions" },
+          { "id": "edge-already-balanced", "title": "Already balanced" },
+          { "id": "edge-all-b", "title": "Only b characters" },
+          { "id": "edge-late-a", "title": "One a after many b characters" },
+          { "id": "edge-leading-b", "title": "A b before the only a" },
+          { "id": "edge-alternating", "title": "Alternating letters" },
+          { "id": "edge-single-letter", "title": "A single letter" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-b-count", "title": "Count the earlier b characters" },
+          { "id": "intuition-cheaper-fix", "title": "Two fixes for each a" },
+          { "id": "intuition-keep-best", "title": "One running minimum" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Try every subset" },
+          { "id": "alt-split-point", "title": "Split point with prefix counts" },
+          { "id": "alt-two-state", "title": "Two-state dynamic program" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-chosen", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "phase-start", "title": "Start the scan" },
+          { "id": "phase-inspect", "title": "Read each character" },
+          { "id": "phase-update", "title": "Choose the cheaper fix" },
+          { "id": "phase-done", "title": "Report the minimum" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

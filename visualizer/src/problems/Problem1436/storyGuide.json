@@ -27,5 +27,142 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "destination-meaning",
+            "title": "What a destination is"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "edge-single-road",
+            "title": "One road"
+          },
+          {
+            "id": "edge-first-road-answer",
+            "title": "Answer on the first road"
+          },
+          {
+            "id": "edge-last-road-answer",
+            "title": "Answer on the last road"
+          },
+          {
+            "id": "edge-shuffled-roads",
+            "title": "Roads out of order"
+          },
+          {
+            "id": "edge-repeated-departures",
+            "title": "Repeated departures and arrivals"
+          },
+          {
+            "id": "edge-branching-paths",
+            "title": "Branching routes that meet"
+          },
+          {
+            "id": "edge-longest-chain",
+            "title": "Longest chain: 20 roads"
+          },
+          {
+            "id": "edge-no-destination",
+            "title": "No destination"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "why-departures-first",
+            "title": "Departures come first"
+          },
+          {
+            "id": "why-unique-answer",
+            "title": "Only one answer"
+          },
+          {
+            "id": "why-set-lookup",
+            "title": "Constant-time lookups"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force-scan",
+            "title": "Brute force scan"
+          },
+          {
+            "id": "follow-the-chain",
+            "title": "Follow the chain"
+          },
+          {
+            "id": "sort-and-compare",
+            "title": "Sort and compare"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-set",
+            "title": "Chosen approach: a set"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "mark-departures",
+            "title": "Mark departures"
+          },
+          {
+            "id": "check-arrivals",
+            "title": "Check arrivals"
+          },
+          {
+            "id": "report-answer",
+            "title": "Report the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

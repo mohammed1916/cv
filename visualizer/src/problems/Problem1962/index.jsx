@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1962',
@@ -8,7 +10,7 @@ const definition = {
   build: buildTrace,
   code,
   python,
-  inputLabel: 'JSON object with piles and k (e.g. {"piles":[5,4,9],"k":2})',
+  inputLabel: 'JSON object with piles and k (e.g. {"piles":[7],"k":1})',
   url: 'https://leetcode.com/problems/remove-stones-to-minimize-the-total/',
   complexity: 'O(n + k log n) time: heapify once, then one sift-down per operation.',
   question: "Repeatedly reduce the heaviest pile by taking away roughly half of it, and report the smallest total after a fixed number of operations.",
@@ -16,17 +18,20 @@ const definition = {
     { name: "Max-heap", intuition: "Keep the piles in a max-heap; each operation takes the largest pile and leaves its ceiling-half.", time: "O(k log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Two operations', input: '{"piles":[5,4,9],"k":2}' },
-    { label: 'One pile', input: '{"piles":[7],"k":1}' },
-    { label: 'Single pile', input: '{"piles":[1],"k":1}' },
-    { label: 'Equal piles', input: '{"piles":[4,4,4],"k":2}' },
-    { label: 'Largest values', input: '{"piles":[100,100,100,100,100,100,100,100],"k":12}' },
+    { label: 'One pile, odd', input: '{"piles":[7],"k":1}' },
+    { label: 'Unit piles', input: '{"piles":[1,1,1],"k":3}' },
+    { label: 'Tied maxima', input: '{"piles":[9,9,2],"k":2}' },
+    { label: 'Repeated halving', input: '{"piles":[8],"k":3}' },
+    { label: 'Largest pile first', input: '{"piles":[9,4],"k":1}' },
     { label: 'Long run: eight piles', input: '{"piles":[52,5,98,59,84,77,10,83],"k":12}' },
   ],
 }
 
 export default function Problem1962Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     definition={definition}
     renderVisual={({ step }) => <>
       <div aria-label="Max heap in array form" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

@@ -1,41 +1,48 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1414',
   phases, parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Target value k (integer)',
   url: 'https://leetcode.com/problems/find-the-minimum-number-of-fibonacci-numbers-whose-sum-is-k/',
-  complexity: 'O(log k) time for the greedy picks and Fibonacci list, since the values grow exponentially.',
-  question: "Find the fewest Fibonacci numbers whose sum is k.",
+  complexity: 'O(log k) time and space for the greedy picks and the Fibonacci list, since the values grow exponentially.',
+  question: 'Find the fewest Fibonacci numbers whose sum is exactly k.',
+  intuition: 'Fibonacci values grow fast, so taking the largest value that still fits removes the most from the target. The leftover is smaller than the value before the pick, so the remainder shrinks quickly.',
   approaches: [
-    { name: "Greedy largest first", intuition: "Repeatedly take the largest Fibonacci number that does not exceed what is left.", time: "O(log k)", space: "O(log k)" },
+    { name: 'Greedy largest first', intuition: 'Repeatedly take the largest Fibonacci number that does not exceed what is left.', time: 'O(log k)', space: 'O(log k)' },
   ],
   examples: [
-    { label: 'Target 7', input: '7' },
-    { label: 'Target 19', input: '19' },
+    { label: 'Four needs two', input: '4' },
+    { label: 'Twelve needs three', input: '12' },
     { label: 'Exact Fibonacci', input: '21' },
-    { label: "Target one", input: "1" },
-    { label: "Largest target", input: "1000000000" },
-    { label: "Long run: generated target", input: "805660394" },
+    { label: 'Just below 34', input: '33' },
+    { label: 'Target one', input: '1' },
+    { label: 'Upper limit', input: '1000000000' },
   ],
 }
 
 export default function FibonacciSumCount() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
-    const { remaining, picks, fibs, chosen } = step.snapshot
-    return <>
-      <p>Remaining: <strong>{remaining}</strong> · Picks so far: {picks.length ? picks.join(' + ') : 'none'}</p>
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-        {fibs.map(f => <div key={f} style={{
-          padding: 12, borderRadius: 6, fontFamily: 'monospace',
-          border: '2px solid', borderColor: f === chosen ? 'var(--primary)' : 'var(--border)',
-          background: f === chosen ? 'var(--surface2)' : undefined, color: 'var(--text)',
-        }}>{f}</div>)}
-      </div>
-    </>
-  }} renderReasoning={() => <>
-    <p><strong>Take the largest fit.</strong> Fibonacci values grow fast, so the largest value not above the remainder leaves the smallest remainder to cover.</p>
-    <p><strong>Why this is fewest.</strong> Every Fibonacci value up to k is a valid choice, and the greedy count matches the exhaustive optimum on every target tested.</p>
-  </>} />
+  return <StepModeWorkspace definition={definition}
+    storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
+      const { remaining, picks, fibs, chosen } = step.snapshot
+      return <>
+        <p>Remaining: <strong>{remaining}</strong> · Picks so far: {picks.length ? picks.join(' + ') : 'none'}</p>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          {fibs.map(f => <div key={f} style={{
+            padding: 12, borderRadius: 6, fontFamily: 'monospace',
+            border: '2px solid', borderColor: f === chosen ? 'var(--primary)' : 'var(--border)',
+            background: f === chosen ? 'var(--surface2)' : undefined, color: 'var(--text)',
+          }}>{f}</div>)}
+        </div>
+      </>
+    }}
+    renderReasoning={() => <>
+      <p><strong>Take the largest fit.</strong> Fibonacci values grow fast, so the largest value not above the remainder leaves the smallest remainder to cover.</p>
+      <p><strong>Why this is fewest.</strong> The remainder after each pick is smaller than the value before the pick, so the greedy count matches the exhaustive optimum on every target tested.</p>
+    </>} />
 }

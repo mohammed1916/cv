@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-result", "title": "The answer is one number" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-one-per-run", "title": "One balloon stays per run" },
+          { "id": "req-neighbours-only", "title": "Only neighbours conflict" },
+          { "id": "req-keep-costliest", "title": "Keep the costliest balloon" },
+          { "id": "req-removal-cost", "title": "Cost is the removed time" },
+          { "id": "edge-no-repeats", "title": "No adjacent equal colours" },
+          { "id": "edge-one-run", "title": "One repeated run" },
+          { "id": "edge-one-balloon", "title": "One balloon" },
+          { "id": "edge-equal-costs", "title": "Equal removal costs" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "run-boundaries", "title": "Find the runs" },
+          { "id": "keep-maximum", "title": "Keep the maximum" },
+          { "id": "runs-independent", "title": "Runs do not interact" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-subset", "title": "Try every subset" },
+          { "id": "dp-last-kept", "title": "Dynamic programme" },
+          { "id": "one-pass-run-max", "title": "One pass over runs" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start the total" },
+          { "id": "group", "title": "Find a run" },
+          { "id": "keep", "title": "Track the costliest" },
+          { "id": "remove", "title": "Pay for the removals" },
+          { "id": "done", "title": "Report the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

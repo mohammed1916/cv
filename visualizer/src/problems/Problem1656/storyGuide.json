@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-order", "title": "Expected order" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-slot-per-id", "title": "Each id owns a slot" },
+          { "id": "req-one-chunk-per-insert", "title": "One chunk per insert" },
+          { "id": "req-release-prefix", "title": "Release only a prefix" },
+          { "id": "edge-first-slot-late", "title": "Edge: first slot arrives last" },
+          { "id": "edge-exact-order", "title": "Edge: exact order" },
+          { "id": "edge-single-slot", "title": "Edge: single slot" },
+          { "id": "edge-equal-values", "title": "Edge: equal values" },
+          { "id": "edge-no-inserts", "title": "Edge: no inserts" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-slot-by-id", "title": "The id is the position" },
+          { "id": "intuition-pointer", "title": "One pointer" },
+          { "id": "intuition-release-check", "title": "Check the pointer's slot" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-rescan", "title": "Rescan every insert" },
+          { "id": "alt-min-heap", "title": "Min-heap of pending ids" },
+          { "id": "alt-map-lookup", "title": "Map with a next-id loop" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-pointer-array", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Empty slots" },
+          { "id": "impl-store", "title": "Store value" },
+          { "id": "impl-release", "title": "Release run" },
+          { "id": "impl-done", "title": "All chunks" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1991',
@@ -13,14 +15,16 @@ const definition = {
     { name: "Prefix sums", intuition: "Compare the running left sum with total minus left minus the current value at each index.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Middle found', input: '[6,1,2,3,0,4,3]' },
+    { label: 'Several balances, first wins', input: '[-2,5,-3,0,0]' },
     { label: 'Zero balance', input: '[0,0,0]' },
-    { label: 'No balance', input: '[1,2,3]' },
+    { label: 'No balance', input: '[1,2,4]' },
+    { label: 'Balance at the last index', input: '[1,-1,0]' },
   ],
 }
 
 export default function FindMiddleIndex() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { nums, total, index, left, right, answer } = step.snapshot
     return <>
       <IndexedSequence

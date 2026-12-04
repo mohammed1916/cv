@@ -3,6 +3,8 @@ import { useTutorialScene } from '../../components/shared/TutorialScene'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, inputLabel, complexity, examples } from './algorithm'
 import { uniqueOccurrencesTutorial } from './tutorial'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: meta.number, phases, parse: parseInput, build: buildTrace, code, python, pythonLineMap, inputLabel,
@@ -91,6 +93,7 @@ function UniqueOccurrencesBody({ run, step }) {
 
 export default function UniqueOccurrencesVisual() {
   return <AlgorithmWorkspace definition={definition} tutorial={uniqueOccurrencesTutorial}
+    storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <UniqueOccurrencesBody run={run} step={step} />}
     renderReasoning={() => <p><strong>Two structures:</strong> a map counts each value, then a set records each occurrence count. A second value with a count already in the set is the only way to return false.</p>} />
 }

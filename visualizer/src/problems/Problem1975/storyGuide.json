@@ -27,5 +27,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-adjacent-flip", "title": "Flip two adjacent entries" },
+          { "id": "req-parity-invariant", "title": "Parity of negatives is fixed" },
+          { "id": "req-one-negative-left", "title": "Odd parity leaves one negative" },
+          { "id": "req-grid-size", "title": "Square grid, small size" },
+          { "id": "req-sum-of-magnitudes", "title": "Start from the magnitudes" },
+          { "id": "edge-zero-absorbs", "title": "Edge case: zero absorbs an odd sign" },
+          { "id": "edge-even-parity", "title": "Edge case: even negative parity" },
+          { "id": "edge-all-nonnegative", "title": "Edge case: all values nonnegative" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-parity", "title": "Parity decides the sign" },
+          { "id": "intuition-smallest", "title": "Give up the smallest magnitude" },
+          { "id": "intuition-zero", "title": "A zero is a free sign" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-try-every-sign", "title": "Try every sign pattern" },
+          { "id": "alt-flip-greedily", "title": "Flip the most negative pairs" },
+          { "id": "alt-sort-magnitudes", "title": "Sort the magnitudes" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-formula", "title": "Chosen formula" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "scan", "title": "Scan cells" },
+          { "id": "parity", "title": "Decide the parity" },
+          { "id": "done", "title": "Return the sum" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

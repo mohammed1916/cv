@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1557',
@@ -12,18 +14,17 @@ const definition = {
     { name: "Vertices with no incoming edge", intuition: "Any vertex that is never the target of an edge must be included.", time: "O(n + m)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Mixed sources', input: '{"n":6,"edges":[[0,2],[1,2],[2,3],[4,5]]}' },
-    { label: 'Single chain', input: '{"n":4,"edges":[[3,2],[2,1],[1,0]]}' },
-    { label: 'No edges', input: '{"n":3,"edges":[]}' },
+    { label: 'Two roots, one hub', input: '{"n":5,"edges":[[0,2],[1,2],[2,3],[4,3]]}' },
+    { label: 'Chain with a loose vertex', input: '{"n":5,"edges":[[4,0],[0,1],[1,2]]}' },
+    { label: 'No arrows', input: '{"n":3,"edges":[]}' },
     { label: 'Single vertex', input: '{"n":1,"edges":[]}' },
     { label: 'Shared target', input: '{"n":3,"edges":[[0,2],[1,2]]}' },
-    { label: 'Largest: 30 vertices', input: '{"n":30,"edges":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[20,21],[21,22],[22,23],[23,24],[24,25],[25,26],[26,27],[27,28],[28,29],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,10],[9,11],[10,12],[11,13],[12,14],[13,15],[14,16],[15,17],[16,18],[17,19],[18,20],[19,21],[20,22],[21,23],[22,24],[23,25],[24,26],[25,27],[26,28],[27,29]]}' },
-    { label: 'Long run: 30 vertices', input: '{"n":30,"edges":[[10,27],[24,28],[3,10],[5,14],[0,16],[8,25],[26,27],[27,29],[23,29],[26,28],[13,26],[23,25],[8,12],[2,18],[7,8],[1,27],[11,21],[2,25],[14,23],[17,20],[15,17],[0,11],[11,24],[21,24],[23,27],[19,28],[2,11],[19,22],[1,26],[12,19],[0,13],[7,22],[28,29],[13,16],[12,16],[25,26],[24,27],[17,24],[11,18],[4,5]]}' },
+    { label: 'Fan out from one root', input: '{"n":12,"edges":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[0,11]]}' },
   ],
 }
 
 export default function MinimumStartingVertices() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { n, edges } = run.input
     const { indegree, edge, sources } = step.snapshot
     const sourceSet = new Set(sources)

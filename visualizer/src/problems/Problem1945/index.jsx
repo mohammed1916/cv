@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1945',
@@ -25,8 +27,11 @@ const definition = {
 }
 
 export default function Problem1945Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <>
       {step.pieces && <p aria-label="Letter positions">Letters as numbers: <strong>{step.pieces.join(' · ')}</strong></p>}
       <p>Current value: <strong style={{ fontFamily: 'monospace', fontSize: '1.2rem' }}>{step.value}</strong></p>

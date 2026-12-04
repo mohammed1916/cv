@@ -27,5 +27,154 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-result",
+            "title": "Expected result"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "single-value",
+            "title": "A single value"
+          },
+          {
+            "id": "equal-values",
+            "title": "Every value equal"
+          },
+          {
+            "id": "distinct-values",
+            "title": "All values distinct with limit 0"
+          },
+          {
+            "id": "tie-run",
+            "title": "Runs of equal values"
+          },
+          {
+            "id": "exact-limit",
+            "title": "Spread equal to the limit"
+          },
+          {
+            "id": "whole-array",
+            "title": "Whole array fits"
+          },
+          {
+            "id": "spike-shrinks-left",
+            "title": "A spike forces the left end forward"
+          },
+          {
+            "id": "best-at-start",
+            "title": "Best window at the start"
+          },
+          {
+            "id": "best-at-end",
+            "title": "Best window at the end"
+          },
+          {
+            "id": "extreme-values",
+            "title": "Values at the extremes"
+          },
+          {
+            "id": "empty-rejected",
+            "title": "Empty input is rejected"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "window-check",
+            "title": "Validity from two extremes"
+          },
+          {
+            "id": "monotone-queue",
+            "title": "Why the queues stay short"
+          },
+          {
+            "id": "left-only-moves-forward",
+            "title": "The left end never goes back"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force",
+            "title": "Check every slice"
+          },
+          {
+            "id": "sorted-window",
+            "title": "An ordered set of window values"
+          },
+          {
+            "id": "rescan-window",
+            "title": "Rescan after each shrink"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-deques",
+            "title": "Two monotonic queues"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "extend-window",
+            "title": "Extend the window"
+          },
+          {
+            "id": "shrink-window",
+            "title": "Shrink the window"
+          },
+          {
+            "id": "record-length",
+            "title": "Record the length"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

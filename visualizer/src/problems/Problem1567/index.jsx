@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1567',
@@ -9,6 +11,7 @@ const definition = {
   url: 'https://leetcode.com/problems/maximum-length-of-subarray-with-positive-product/',
   complexity: 'O(n) time and O(1) extra space: one pass that keeps two running lengths.',
   question: "Find the longest subarray whose product is positive.",
+  intuition: 'Keep the longest positive-product and negative-product runs that end at each position. A negative value swaps them, and a zero resets both.',
   approaches: [
     { name: "Two running lengths", intuition: "Track the longest positive and negative product lengths that end at each position.", time: "O(n)", space: "O(1)" },
   ],
@@ -23,21 +26,30 @@ const definition = {
   ],
 }
 
-export default function MaxPositiveProductSubarray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const { index, pos, neg, best } = step.snapshot
-    return <>
-      <IndexedSequence label="Input array (current index i)" length={run.input.length} active={index ?? -1} valueAt={i => run.input[i]} />
-      <table aria-label="Running lengths" style={{ fontFamily: 'monospace', borderCollapse: 'collapse', marginTop: 12, color: 'var(--text)' }}>
-        <tbody>
-          <tr><th style={{ textAlign: 'left', paddingRight: 12 }}>pos (positive product)</th><td>{pos}</td></tr>
-          <tr><th style={{ textAlign: 'left', paddingRight: 12 }}>neg (negative product)</th><td>{neg}</td></tr>
-          <tr><th style={{ textAlign: 'left', paddingRight: 12 }}>best so far</th><td>{best}</td></tr>
-        </tbody>
-      </table>
-    </>
-  }} renderReasoning={() => <>
+// The visual is one array with the running lengths beneath it. StepModeWorkspace reuses it per scene.
+function renderVisual({ run, step }) {
+  const { index, pos, neg, best } = step.snapshot
+  return <>
+    <IndexedSequence label="Input array (current index i)" length={run.input.length} active={index ?? -1} valueAt={i => run.input[i]} />
+    <table aria-label="Running lengths" style={{ fontFamily: 'monospace', borderCollapse: 'collapse', marginTop: 12, color: 'var(--text)' }}>
+      <tbody>
+        <tr><th style={{ textAlign: 'left', paddingRight: 12 }}>pos (positive product)</th><td>{pos}</td></tr>
+        <tr><th style={{ textAlign: 'left', paddingRight: 12 }}>neg (negative product)</th><td>{neg}</td></tr>
+        <tr><th style={{ textAlign: 'left', paddingRight: 12 }}>best so far</th><td>{best}</td></tr>
+      </tbody>
+    </table>
+  </>
+}
+
+function renderReasoning() {
+  return <>
     <p><strong>Two running lengths:</strong> pos and neg are the longest subarrays ending at the current position with a positive and a negative product. A zero resets both.</p>
     <p><strong>Why swap on negatives:</strong> multiplying by a negative number flips the sign, so the new positive run comes from the old negative run.</p>
-  </>} />
+  </>
+}
+
+export default function MaxPositiveProductSubarray() {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={renderVisual} renderReasoning={renderReasoning} />
 }

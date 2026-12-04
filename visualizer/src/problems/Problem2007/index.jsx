@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2007',
@@ -12,14 +14,16 @@ const definition = {
     { name: "Sort and match smallest", intuition: "Sort the values and match each smallest unmatched value with its double.", time: "O(n log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Doubled', input: '[2,4,1,8,4,2]' },
-    { label: 'Not doubled', input: '[1,2,3]' },
-    { label: 'Zeros', input: '[0,0]' },
+    { label: 'Doubled', input: '[1,1,2,2]' },
+    { label: 'Chained', input: '[2,4,4,8]' },
+    { label: 'Missing double', input: '[1,3,6,8]' },
+    { label: 'Zeros', input: '[0,0,0,0]' },
+    { label: 'Odd length', input: '[5,10,20]' },
   ],
 }
 
 export default function FindOriginalArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => {
     const { changed, value, original, counts } = step.snapshot
     return <>
       <p>Remaining counts (value × copies): {counts.length ? counts.map(([v, c]) => `${v}×${c}`).join(' · ') : 'none left'}</p>

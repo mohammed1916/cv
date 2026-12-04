@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { EDGE_EXAMPLES } from './learningSteps'
 
 const definition = {
   number: meta.number,
@@ -12,20 +15,13 @@ const definition = {
   approaches: [
     { name: "Shift and add", intuition: "Shift the running value left by the bit length of each number, then add the number.", time: "O(n log n)", space: "O(1)" },
   ],
-  examples: [
-    { label: 'Four', input: '4' },
-    { label: 'Nine', input: '9' },
-    { label: 'Twenty', input: '20' },
-    { label: 'Smallest n', input: '1' },
-    { label: 'Small n', input: '2' },
-    { label: 'Middle n', input: '37' },
-    { label: 'Long run: n = 60', input: '60' },
-  ],
+  examples: EDGE_EXAMPLES.map(example => ({ label: example.label, input: String(example.n) })),
 }
 
 // Tape of appended pieces: each number is one block, its bits drawn in order.
 export default function ConcatenatedBinary() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { i, width, result, bits } = step.snapshot
     const n = run.input
     const appended = i === null ? (step.phase === 'done' ? n : 0) : i

@@ -2,22 +2,27 @@
   "number": "1988",
   "title": "Find Cutoff Score for Each School",
   "goal": "Choose each school minimum feasible score threshold.",
-  "strategy": "Among exam thresholds admitting no more students than capacity, choose the smallest score. Monotone cumulative counts make this maximize eligible students and break equal-count ties toward the smaller score.",
+  "strategy": "Among exam thresholds whose cumulative student_count fits the school capacity, keep the smallest score. A school with no fitting threshold reports -1.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "join",
+    "group",
     "done"
   ],
   "phasePurposes": {
-    "start": "Choose each school minimum feasible score threshold.",
-    "inspect": "Among exam thresholds admitting no more students than capacity, choose the smallest score. Monotone cumulative counts make this maximize eligible students and break equal-count ties toward the smaller score.",
-    "update": "Among exam thresholds admitting no more students than capacity, choose the smallest score. Monotone cumulative counts make this maximize eligible students and break equal-count ties toward the smaller score.",
-    "done": "Choose each school minimum feasible score threshold."
+    "start": "Each school has a capacity: the most students it can admit.",
+    "join": "Pair each school with every exam score whose cumulative student count fits its capacity.",
+    "group": "Within each school, keep the smallest matching score; a school with no match gets -1.",
+    "done": "One row per school with its minimum score requirement."
   },
   "edgeCases": [
+    "Capacity equals a cumulative count",
     "Equal student counts choose the smaller score",
     "No threshold fits a small school",
+    "Zero capacity still admits zero-count rows",
+    "Capacity covers every row",
+    "A single exam row",
+    "Duplicate scores are rejected",
     "An empty exam table cannot determine a cutoff"
   ],
   "checks": [],
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-boundary", "title": "Edge case: capacity equals a count" },
+          { "id": "edge-ties", "title": "Edge case: equal counts" },
+          { "id": "edge-no-fit", "title": "Edge case: no threshold fits" },
+          { "id": "edge-zero-capacity", "title": "Edge case: zero capacity" },
+          { "id": "edge-all-fit", "title": "Edge case: capacity covers every row" },
+          { "id": "edge-single-row", "title": "Edge case: a single exam row" },
+          { "id": "edge-duplicate-score", "title": "Edge case: duplicate scores" },
+          { "id": "edge-empty", "title": "Edge case: empty exam table" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "monotone-counts", "title": "Higher scores admit fewer students" },
+          { "id": "smallest-fit", "title": "The smallest fitting score" },
+          { "id": "minus-one", "title": "When nothing fits" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "per-school-scan", "title": "Scan the exam rows for each school" },
+          { "id": "sorted-scan", "title": "Sort scores, stop at the first fit" },
+          { "id": "join-group", "title": "Join then group by school" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with the schools" },
+          { "id": "join", "title": "Join schools to fitting scores" },
+          { "id": "group", "title": "Keep the smallest score per school" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

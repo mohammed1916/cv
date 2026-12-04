@@ -2,7 +2,7 @@
   "number": "1914",
   "title": "Cyclically Rotating a Grid",
   "goal": "Rotate every rectangular ring counterclockwise by k positions.",
-  "strategy": "List ring coordinates counterclockwise. Reduce k modulo ring length and write each original value to its shifted destination in a separate result grid.",
+  "strategy": "Peel the grid into rings. Reduce k modulo each ring length, snapshot the ring, and write each value to its shifted cell.",
   "phases": [
     "start",
     "inspect",
@@ -11,14 +11,19 @@
   ],
   "phasePurposes": {
     "start": "Rotate every rectangular ring counterclockwise by k positions.",
-    "inspect": "List ring coordinates counterclockwise. Reduce k modulo ring length and write each original value to its shifted destination in a separate result grid.",
-    "update": "List ring coordinates counterclockwise. Reduce k modulo ring length and write each original value to its shifted destination in a separate result grid.",
+    "inspect": "Peel the grid into rings. Reduce k modulo each ring length, snapshot the ring, and write each value to its shifted cell.",
+    "update": "Peel the grid into rings. Reduce k modulo each ring length, snapshot the ring, and write each value to its shifted cell.",
     "done": "Rotate every rectangular ring counterclockwise by k positions."
   },
   "edgeCases": [
-    "A full outer revolution leaves one ring unchanged",
-    "Smallest ring",
-    "Very large k reduces by ring length"
+    "Smallest ring is a 2 by 2 grid",
+    "Zero shift leaves the grid unchanged",
+    "A shift equal to the ring length is a full turn",
+    "A very large k reduces by ring length",
+    "Non-square grid has a single border ring",
+    "Nested rings rotate independently",
+    "Equal values make a rotation invisible",
+    "Odd-sized grid is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-smallest-ring", "title": "Edge case: smallest ring" },
+          { "id": "edge-zero-shift", "title": "Edge case: zero shift" },
+          { "id": "edge-full-turn", "title": "Edge case: full turn" },
+          { "id": "edge-large-k", "title": "Edge case: very large k" },
+          { "id": "edge-non-square", "title": "Edge case: non-square grid" },
+          { "id": "edge-nested-rings", "title": "Edge case: nested rings" },
+          { "id": "edge-equal-values", "title": "Edge case: equal values" },
+          { "id": "edge-odd-size-rejected", "title": "Edge case: odd-sized grid" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-rings", "title": "Peel the grid into rings" },
+          { "id": "intuition-modulo", "title": "Only k modulo the ring length matters" },
+          { "id": "intuition-read-first", "title": "Snapshot before writing" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-one-step-at-a-time", "title": "Rotate one step at a time" },
+          { "id": "alt-fresh-grid", "title": "Compute destinations in a fresh grid" },
+          { "id": "alt-peel-modulo", "title": "Peel rings and reduce by modulo" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "layer", "title": "Rotate each layer" },
+          { "id": "done", "title": "Return the grid" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

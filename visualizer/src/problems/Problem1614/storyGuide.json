@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-characters", "title": "Allowed characters" },
+          { "id": "req-balanced", "title": "Parentheses must balance" },
+          { "id": "req-peak-not-final", "title": "Peak, not final depth" },
+          { "id": "edge-no-groups", "title": "Edge: no groups" },
+          { "id": "edge-deep-chain", "title": "Edge: deep chain" },
+          { "id": "edge-separate-groups", "title": "Edge: sibling groups" },
+          { "id": "edge-single-character", "title": "Edge: single character" },
+          { "id": "edge-spacing-and-operators", "title": "Edge: spaces and operators" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "running-depth", "title": "Running depth" },
+          { "id": "peak-update", "title": "Recording the peak" },
+          { "id": "close-lowers", "title": "Closing lowers depth" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "prefix-recount", "title": "Recount every prefix" },
+          { "id": "stack-of-open", "title": "Stack of open groups" },
+          { "id": "depth-counter", "title": "Single depth counter" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-depth-counter", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "trace-start", "title": "Start" },
+          { "id": "trace-other", "title": "Other characters" },
+          { "id": "trace-open", "title": "Open a group" },
+          { "id": "trace-close", "title": "Close a group" },
+          { "id": "trace-done", "title": "Report the peak" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

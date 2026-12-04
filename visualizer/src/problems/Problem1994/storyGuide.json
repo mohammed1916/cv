@@ -17,8 +17,13 @@
   },
   "edgeCases": [
     "Only ones never create a nonempty prime product",
-    "Squared prime factors disqualify every value",
-    "Repeated prime values are alternative choices"
+    "Squared prime factors disqualify a value",
+    "Repeated values are alternative choices",
+    "Ones double the count",
+    "Shared primes block a combination",
+    "A single composite value with three primes",
+    "The largest usable prime is 29",
+    "Input bounds: 1 to 50 values, each from 1 to 30"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-only-ones", "title": "Edge case: only ones" },
+          { "id": "edge-squared", "title": "Edge case: squared prime factors" },
+          { "id": "edge-repeated", "title": "Edge case: repeated values" },
+          { "id": "edge-ones-double", "title": "Edge case: ones double the count" },
+          { "id": "edge-shared-prime", "title": "Edge case: shared primes" },
+          { "id": "edge-single-value", "title": "Edge case: one composite value" },
+          { "id": "edge-largest-prime", "title": "Edge case: the largest prime" },
+          { "id": "edge-input-bounds", "title": "Edge case: input bounds" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "prime-bits", "title": "Primes as bits" },
+          { "id": "disjoint-combine", "title": "Only disjoint sets combine" },
+          { "id": "ones-free", "title": "Ones are free" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force", "title": "Try every subset" },
+          { "id": "pairwise", "title": "Check pairs of values" },
+          { "id": "group-by-mask", "title": "Group values by prime mask" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start with the empty product" },
+          { "id": "value", "title": "Add a value's prime mask" },
+          { "id": "ones", "title": "Double for each one" },
+          { "id": "done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

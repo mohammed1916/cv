@@ -27,5 +27,154 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "question",
+            "title": "The game"
+          },
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "one-stone",
+            "title": "One stone"
+          },
+          {
+            "id": "two-stones",
+            "title": "Two stones"
+          },
+          {
+            "id": "three-stones",
+            "title": "Three stones"
+          },
+          {
+            "id": "square-pile",
+            "title": "A square pile"
+          },
+          {
+            "id": "every-reply-wins",
+            "title": "Every reply wins for the opponent"
+          },
+          {
+            "id": "first-win-stops",
+            "title": "Stop at the first winning move"
+          },
+          {
+            "id": "largest-pile",
+            "title": "The largest pile"
+          },
+          {
+            "id": "rejected-input",
+            "title": "Out-of-range input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "win-means-opponent-loses",
+            "title": "A win forces a loss"
+          },
+          {
+            "id": "smaller-counts-first",
+            "title": "Smaller counts first"
+          },
+          {
+            "id": "one-good-move-is-enough",
+            "title": "One good move is enough"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force",
+            "title": "Brute force over every line"
+          },
+          {
+            "id": "memoized-recursion",
+            "title": "Recursion with saved answers"
+          },
+          {
+            "id": "bottom-up-table",
+            "title": "Bottom-up table"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-approach",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "setup",
+            "title": "Set up the table"
+          },
+          {
+            "id": "stone-count",
+            "title": "Decide each pile size"
+          },
+          {
+            "id": "try-square",
+            "title": "Try a square move"
+          },
+          {
+            "id": "winning-count",
+            "title": "Mark a winning pile"
+          },
+          {
+            "id": "losing-count",
+            "title": "Mark a losing pile"
+          },
+          {
+            "id": "report",
+            "title": "Report the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

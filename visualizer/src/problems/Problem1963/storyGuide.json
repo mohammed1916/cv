@@ -27,5 +27,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "equal-counts", "title": "Counts never change" },
+          { "id": "prefix-dip", "title": "A prefix that dips below zero" },
+          { "id": "swap-fixes-two", "title": "One swap repairs two closers" },
+          { "id": "pairing-rule", "title": "Each opener pairs with a later closer" },
+          { "id": "edge-already-balanced", "title": "Edge case: already balanced nested groups" },
+          { "id": "edge-closers-first", "title": "Edge case: all closing brackets precede all openings" },
+          { "id": "edge-reversed-pair", "title": "Edge case: one reversed pair" },
+          { "id": "answer-rule", "title": "The answer is half the unmatched closers, rounded up" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "running-balance", "title": "Track the running balance" },
+          { "id": "unmatched-closers", "title": "Count the unmatched closers" },
+          { "id": "pairing-swaps", "title": "Pair the unmatched closers with swaps" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force", "title": "Try every balanced arrangement" },
+          { "id": "prefix-minimum", "title": "Use the lowest prefix balance" },
+          { "id": "closer-stack", "title": "Match with a stack" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "scan", "title": "Scan each bracket" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -42,13 +42,12 @@ export const phases = [
 ]
 
 export const examples = [
-  { label: 'Shortage of one type', input: '{"students":[1,0,1,1,0],"sandwiches":[1,1,0,0,1]}' },
-  { label: 'Everyone eats', input: '{"students":[0,0,1],"sandwiches":[0,1,0]}' },
-  { label: 'Top sandwich blocks', input: '{"students":[1,1,1],"sandwiches":[0,1,1]}' },
+  { label: 'Mixed queue, everyone eats', input: '{"students":[1,0,0,1,0],"sandwiches":[0,0,1,1,0]}' },
+  { label: 'Two each, everyone eats', input: '{"students":[0,1,0,1],"sandwiches":[1,0,0,1]}' },
+  { label: 'Stuck midway through', input: '{"students":[0,1,0,1,1],"sandwiches":[1,1,0,0,0]}' },
   { label: 'Single student match', input: '{"students":[1],"sandwiches":[1]}' },
-  { label: 'Single mismatch', input: '{"students":[0],"sandwiches":[1]}' },
-  { label: 'All equal preferences', input: '{"students":[1,1,1,1],"sandwiches":[1,1,1,1]}' },
-  { label: 'Long run: 20 students', input: '{"students":[1,0,1,1,0,1,0,0,0,0,0,1,0,1,0,1,0,0,1,0],"sandwiches":[0,0,1,0,1,0,1,1,0,1,0,1,0,0,1,0,1,1,0,1]}' },
+  { label: 'Stuck after one match', input: '{"students":[1,0,0,0],"sandwiches":[1,1,0,0]}' },
+  { label: 'Long run: 12 students', input: '{"students":[1,0,0,1,1,0,0,1,0,1,1,0],"sandwiches":[0,1,1,0,0,1,0,1,1,0,1,0]}' },
 ]
 
 export const complexity = 'O(n) time and O(1) extra space for n students.'

@@ -18,7 +18,11 @@
   "edgeCases": [
     "Many index triples spell one palindrome",
     "No outer letter repeats",
-    "Exactly three positions form a palindrome"
+    "Exactly three positions form a palindrome",
+    "Single letter",
+    "Repeated middle letter counts once",
+    "Several outer pairs add up",
+    "Input outside lowercase a-z or longer than 30 letters is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +31,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "outer-pair-rule", "title": "What counts as a palindrome" },
+          { "id": "edge-many-triples", "title": "Edge case: many index triples, one palindrome" },
+          { "id": "edge-no-repeat", "title": "Edge case: no outer letter repeats" },
+          { "id": "edge-three-positions", "title": "Edge case: exactly three positions" },
+          { "id": "edge-single-letter", "title": "Edge case: single letter" },
+          { "id": "edge-repeated-middle", "title": "Edge case: repeated middle letter" },
+          { "id": "edge-several-pairs", "title": "Edge case: several outer pairs" },
+          { "id": "edge-invalid-input", "title": "Edge case: input outside the domain" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "outer-pair", "title": "Outer pair" },
+          { "id": "middle-window", "title": "Middle window" },
+          { "id": "distinct-middles", "title": "Distinct middles" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-triples", "title": "Enumerate every index triple" },
+          { "id": "letter-triples", "title": "Try each letter triple" },
+          { "id": "first-last-window", "title": "First and last window per letter" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "letters", "title": "Each letter's outer pair" },
+          { "id": "done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

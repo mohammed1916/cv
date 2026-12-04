@@ -40,7 +40,6 @@ export const examples = [
   { label: 'Single zero', input: '"0"' },
   { label: 'Zeros only', input: '"000"' },
   { label: 'Alternating, 40 characters', input: '"0101010101010101010101010101010101010101"' },
-  { label: 'Long run: 40 bits', input: '"1101101100000111001110001000110010000001"' },
 ]
 
 export const complexity = 'O(n) time and O(n) space for a binary string of length n.'

@@ -1,10 +1,13 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { code, python, pythonLineMap, parseInput, buildTrace, phases, examples } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   question: "Remove the shortest subarray so that the total sum is divisible by p.",
+  intuition: "Track prefix remainders. A removed run fixes the total exactly when its remainder equals the total remainder, and the latest earlier prefix with that remainder gives the shortest run.",
   approaches: [
     { name: "Prefix remainders in a map", intuition: "Find the latest earlier prefix with the required remainder, so the gap between them is the removed subarray.", time: "O(n)", space: "O(min(n, p))" },
   ],
@@ -15,7 +18,8 @@ const definition = {
 }
 
 export default function SumDivisibleVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const rows = run.input.nums.slice(0, (s.r ?? -1) + 1).map((v, i) => ({ position: i, value: v }))
     return <>

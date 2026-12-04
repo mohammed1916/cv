@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-order", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-ends-only", "title": "Remove from the ends only" },
+          { "id": "req-positive", "title": "Values are positive" },
+          { "id": "req-middle-sum", "title": "The kept middle sum" },
+          { "id": "req-fewest", "title": "Fewest removals" },
+          { "id": "edge-single-value", "title": "Edge: one value" },
+          { "id": "edge-remove-all", "title": "Edge: remove every value" },
+          { "id": "edge-exceeds-total", "title": "Edge: x above the total" },
+          { "id": "edge-no-block", "title": "Edge: no matching block" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-complement", "title": "Keep a middle instead" },
+          { "id": "intuition-positive", "title": "One right edge per left edge" },
+          { "id": "intuition-longest", "title": "Longest middle, fewest removals" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Try every pair of counts" },
+          { "id": "alt-prefix-map", "title": "Look up the matching suffix" },
+          { "id": "alt-sliding-window", "title": "Slide one window" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-window", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start: total and target" },
+          { "id": "impl-window", "title": "Grow the window" },
+          { "id": "impl-shrink", "title": "Shrink the window" },
+          { "id": "impl-record", "title": "Record the longest block" },
+          { "id": "impl-done", "title": "Report the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-goal", "title": "What we count" },
+          { "id": "problem-input", "title": "Input and output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-one-rectangle", "title": "One rectangle" },
+          { "id": "req-all-tie", "title": "Every rectangle ties" },
+          { "id": "req-late-reset", "title": "A late larger side resets the count" },
+          { "id": "req-square-input", "title": "Squares are their own side" },
+          { "id": "req-orientation", "title": "Width and height order" },
+          { "id": "req-early-best-kept", "title": "An early best stays until beaten" },
+          { "id": "req-max-bounds", "title": "Largest allowed sides" },
+          { "id": "req-duplicate-rectangles", "title": "Duplicates count separately" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-shorter-side", "title": "The shorter side limits the square" },
+          { "id": "intuition-best-so-far", "title": "Keep only the best so far" },
+          { "id": "intuition-ties", "title": "Ties add, bigger sides reset" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-two-passes", "title": "Two passes" },
+          { "id": "alt-sort-sides", "title": "Sort the sides" },
+          { "id": "alt-single-pass", "title": "One pass with a best and count" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-single-pass", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-side", "title": "Read a rectangle's side", "phase": "side" },
+          { "id": "impl-best", "title": "Replace the best side", "phase": "best" },
+          { "id": "impl-tie", "title": "Count a tie", "phase": "tie" },
+          { "id": "impl-done", "title": "Report the count", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

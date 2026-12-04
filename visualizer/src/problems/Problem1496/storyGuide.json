@@ -27,5 +27,154 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-question",
+            "title": "The question"
+          },
+          {
+            "id": "problem-input-output",
+            "title": "Input and output"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "edge-single-move",
+            "title": "One move is the trivial answer"
+          },
+          {
+            "id": "edge-immediate-reversal",
+            "title": "Reversing at once"
+          },
+          {
+            "id": "edge-return-to-origin",
+            "title": "Closing a loop at the origin"
+          },
+          {
+            "id": "edge-revisit-away-from-origin",
+            "title": "Repeat away from the origin"
+          },
+          {
+            "id": "edge-straight-run",
+            "title": "One direction only"
+          },
+          {
+            "id": "edge-repeated-letters-no-cross",
+            "title": "Repeated letters, new points"
+          },
+          {
+            "id": "edge-max-length-no-revisit",
+            "title": "Longest path, no repeat"
+          },
+          {
+            "id": "edge-max-length-late-revisit",
+            "title": "Longest path, repeat on the last step"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-position-key",
+            "title": "Positions, not letters"
+          },
+          {
+            "id": "intuition-membership",
+            "title": "Remember what was seen"
+          },
+          {
+            "id": "intuition-first-repeat",
+            "title": "The first repeat decides"
+          },
+          {
+            "id": "intuition-check-after-move",
+            "title": "Check right after each move"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-pairwise",
+            "title": "Brute force: compare with every earlier point"
+          },
+          {
+            "id": "alt-sorted-list",
+            "title": "Sorted list with binary search"
+          },
+          {
+            "id": "alt-marked-grid",
+            "title": "Marked grid"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "selection-set",
+            "title": "The chosen method: a set of positions"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start at the origin"
+          },
+          {
+            "id": "impl-step",
+            "title": "Take a step"
+          },
+          {
+            "id": "impl-revisit",
+            "title": "Report a repeat"
+          },
+          {
+            "id": "impl-fresh",
+            "title": "Record a new point"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

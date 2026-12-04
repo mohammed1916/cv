@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-result",
+            "title": "What a valid answer means"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "already-sorted",
+            "title": "Already sorted needs no removal"
+          },
+          {
+            "id": "single-value",
+            "title": "One value is always sorted"
+          },
+          {
+            "id": "strictly-descending",
+            "title": "Descending keeps one value"
+          },
+          {
+            "id": "one-dip",
+            "title": "A single dip"
+          },
+          {
+            "id": "equal-boundary",
+            "title": "Equal values join"
+          },
+          {
+            "id": "whole-prefix-or-suffix",
+            "title": "Removing a whole side"
+          },
+          {
+            "id": "contiguous-block",
+            "title": "One contiguous block"
+          },
+          {
+            "id": "shortest-wins",
+            "title": "The shortest block wins"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "two-ends",
+            "title": "Two sorted ends"
+          },
+          {
+            "id": "two-pointers-idea",
+            "title": "Measure both ends"
+          },
+          {
+            "id": "join-rule",
+            "title": "The join rule"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "try-every-block",
+            "title": "Try every block"
+          },
+          {
+            "id": "keep-one-side",
+            "title": "Keep one side only"
+          },
+          {
+            "id": "two-ends-join",
+            "title": "Two pointers join"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-approach",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Set up the pointers"
+          },
+          {
+            "id": "impl-suffix",
+            "title": "Find the sorted suffix"
+          },
+          {
+            "id": "impl-prefix",
+            "title": "Find the sorted prefix"
+          },
+          {
+            "id": "impl-pair",
+            "title": "Join prefix and suffix"
+          },
+          {
+            "id": "impl-done",
+            "title": "Report the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

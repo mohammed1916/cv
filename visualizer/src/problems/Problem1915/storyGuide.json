@@ -16,9 +16,14 @@
     "done": "Count substrings with at most one character occurring an odd number of times."
   },
   "edgeCases": [
-    "One repeated letter makes every substring wonderful",
+    "A single letter is wonderful",
+    "A repeated letter makes every substring wonderful",
+    "Two different letters: the whole word has two odd letters",
     "All distinct letters allow only singleton matches",
-    "Single character"
+    "The full alphabet a to j uses all ten bits",
+    "Even counts give a zero mask that also counts",
+    "Empty input is rejected",
+    "Input longer than sixteen letters is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-single-letter", "title": "Edge case: a single letter" },
+          { "id": "edge-repeated-letter", "title": "Edge case: a repeated letter" },
+          { "id": "edge-two-letters", "title": "Edge case: two different letters" },
+          { "id": "edge-distinct-letters", "title": "Edge case: all letters distinct" },
+          { "id": "edge-full-alphabet", "title": "Edge case: the full alphabet" },
+          { "id": "edge-even-counts", "title": "Edge case: even counts" },
+          { "id": "edge-empty-rejected", "title": "Edge case: empty input" },
+          { "id": "edge-length-limit", "title": "Edge case: long input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "parity-idea", "title": "Odd letters decide the answer" },
+          { "id": "prefix-masks", "title": "Prefix masks" },
+          { "id": "one-bit-rule", "title": "One bit apart" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "check-every-substring", "title": "Check every substring" },
+          { "id": "compare-every-prefix-pair", "title": "Compare every pair of prefixes" },
+          { "id": "prefix-count-table", "title": "Count prefix masks in a table" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "scan", "title": "Scan each letter" },
+          { "id": "done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

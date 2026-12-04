@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1973',
@@ -9,7 +11,7 @@ const definition = {
   build: buildTrace,
   code,
   python,
-  inputLabel: 'Level-order JSON array with null for missing children (e.g. [10,4,6,2,2,null,null])',
+  inputLabel: 'Level-order JSON array with null for missing children (e.g. [6,2,4,1,1,null,3])',
   url: 'https://leetcode.com/problems/count-nodes-equal-to-sum-of-descendants/',
   complexity: 'O(n) time: each node is visited once in post-order. Space is the height of the tree.',
   question: "Count nodes whose value equals the sum of all values in their subtree below them.",
@@ -17,14 +19,18 @@ const definition = {
     { name: "Post-order subtree sums", intuition: "Return each subtree sum from the children first, and compare it with the node's value.", time: "O(n)", space: "O(h)" },
   ],
   examples: [
-    { label: 'One match', input: '[10,4,6]' },
-    { label: 'Deeper tree', input: '[10,4,6,2,2,null,null]' },
+    { label: 'Zero leaf', input: '[0]' },
+    { label: 'Gap keeps position', input: '[3,null,3]' },
+    { label: 'Mixed subtrees', input: '[6,2,4,1,1,null,3]' },
   ],
 }
 
 export default function Problem1973Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => {
       const roles = {}
       step.matches.forEach(id => { roles[id] = 'target' })

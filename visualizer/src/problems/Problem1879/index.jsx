@@ -1,10 +1,11 @@
 import authoredExamples0 from '../../config/examples/collection--1879.js';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence';
 import DPDependencyView from '../../components/shared/DPDependencyView';
 import { definitions } from '../families/collectionStories/definitionGroups/broad.js';
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
+import LearningScenes, { getLearningSteps } from './LearningScenes';
 import './Assignment.css';
 
 const base = definitions[1879];
@@ -42,7 +43,8 @@ function AssignmentView({ step }) {
 }
 
 function Visualizer() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <AssignmentView step={step} />}
     renderReasoning={() => <>
       <p>A mask lists the second-array positions already paired. Its bit count is how many first-array values are assigned, so the next first-array value is fixed by the mask.</p>

@@ -18,7 +18,10 @@
   "edgeCases": [
     "Every interior value earns two",
     "Equal neighbors prevent strict beauty",
-    "Only one interior position exists"
+    "Only one interior position exists",
+    "Local neighbors earn one point",
+    "Descending input earns nothing",
+    "Longest allowed input"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +30,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "requirement-global-rule", "title": "Beauty 2 needs the global rule" },
+          { "id": "requirement-neighbor-rule", "title": "Beauty 1 is the neighbour fallback" },
+          { "id": "edge-every-two", "title": "Edge case: every interior value earns two" },
+          { "id": "edge-equal-neighbors", "title": "Edge case: equal neighbors" },
+          { "id": "edge-single-interior", "title": "Edge case: one interior position" },
+          { "id": "edge-local-one", "title": "Edge case: local neighbors earn one" },
+          { "id": "edge-descending", "title": "Edge case: descending input" },
+          { "id": "edge-longest", "title": "Edge case: longest allowed input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-prefix", "title": "Prefix maxima answer the left side" },
+          { "id": "intuition-suffix", "title": "Suffix minima answer the right side" },
+          { "id": "intuition-neighbours", "title": "Neighbours are a cheap fallback" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-pairwise", "title": "Rescan the array for each index" },
+          { "id": "alt-running-max", "title": "Running maximum and minimum" },
+          { "id": "alt-neighbours-only", "title": "Neighbours only" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Prefix and suffix arrays" },
+          { "id": "beauty", "title": "Score each index" },
+          { "id": "done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

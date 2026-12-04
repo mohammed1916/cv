@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import "./CodeTracePanel.css";
+
+// Marks the frame's highlight term (for example a mirror index expression) inside the active line.
+function highlightTerm(text, term) {
+  const at = text.indexOf(term);
+  return <>{text.slice(0, at)}<mark className="ctp-highlight">{term}</mark>{text.slice(at + term.length)}</>;
+}
 import ResizerHandle from "./ResizerHandle";
 import { resolvePattern } from "./patternCatalog";
 import PointerStateBand from "./shared/PointerStateBand";
@@ -261,7 +267,7 @@ export default function CodeTracePanel({
               onClick={event => selection.enabled ? selection.rowProps(line).onClick(event) : onLineSelect?.(line, { text })}
             >
               <span className="ctp-no mono">{line}</span>
-              <code className="ctp-text">{text || " "}</code>
+              <code className="ctp-text">{isActive && resolvedStep?.highlight && text.includes(resolvedStep.highlight) ? highlightTerm(text, resolvedStep.highlight) : (text || " ")}</code>
             </motion.div>
           );
         })}

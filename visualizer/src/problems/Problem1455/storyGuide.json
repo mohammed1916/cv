@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-result", "title": "The expected result" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "single-word-sentence", "title": "One word only" },
+          { "id": "search-equals-word", "title": "Search word is the whole word" },
+          { "id": "inside-word-only", "title": "Match only inside a word" },
+          { "id": "search-longer-than-word", "title": "Search longer than the word" },
+          { "id": "repeated-word-first-wins", "title": "Repeated matching word" },
+          { "id": "match-in-last-word", "title": "Only the last word matches" },
+          { "id": "no-word-matches", "title": "No word matches" },
+          { "id": "longest-search-word", "title": "Longest search word" },
+          { "id": "longest-sentence", "title": "Sentence near the length limit" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "word-boundary-reason", "title": "Start at a word boundary" },
+          { "id": "scan-in-order-reason", "title": "Scan in order" },
+          { "id": "first-match-reason", "title": "The first match is the answer" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-letter-by-letter", "title": "Compare letters by hand" },
+          { "id": "alt-collect-then-min", "title": "Collect every match" },
+          { "id": "alt-regex-search", "title": "Regular expression search" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-scan-stop", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Split the sentence" },
+          { "id": "impl-inspect", "title": "Compare each word" },
+          { "id": "impl-update", "title": "Record the match" },
+          { "id": "impl-done", "title": "Return the position" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

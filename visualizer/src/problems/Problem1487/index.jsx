@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1487',
@@ -12,13 +14,12 @@ const definition = {
     { name: "Next-suffix map", intuition: "Remember the next suffix to try for each base name and bump it on collision.", time: "O(n) expected", space: "O(n)" },
   ],
   examples: [
-    { label: 'Repeated doc', input: '{"names":["doc","doc","doc","doc"]}' },
-    { label: 'Mixed names', input: '{"names":["notes","todo","notes","notes","todo"]}' },
-    { label: 'All distinct', input: '{"names":["one","two","three"]}' },
-    { label: 'Single name', input: '{"names":["code"]}' },
-    { label: 'Six-letter names', input: '{"names":["abcdef","abcdef","abcde"]}' },
-    { label: 'Short repeats', input: '{"names":["a","a","a","b","b","a"]}' },
-    { label: 'Long run: 20 names', input: '{"names":["doc","notes","todo","file","notes","doc","file","misc","misc","draft","doc","todo","file","file","todo","misc","draft","file","misc","notes"]}' },
+    { label: 'Two of one', input: '{"names":["cat","cat"]}' },
+    { label: 'Interleaved bases', input: '{"names":["x","y","x","y","x"]}' },
+    { label: 'Order decides', input: '{"names":["b","a","a","b","a"]}' },
+    { label: 'Single request', input: '{"names":["solo"]}' },
+    { label: 'Twenty of one', input: '{"names":["id","id","id","id","id","id","id","id","id","id","id","id","id","id","id","id","id","id","id","id"]}' },
+    { label: 'Six letters twice', input: '{"names":["abcdef","abcdef","abcdef"]}' },
   ],
 }
 
@@ -34,7 +35,7 @@ function Chip({ children, background, outline, title }) {
 }
 
 export default function UniqueFileNames() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { names } = run.input
     const { index, current: requestedName, candidate, used, result, nextSuffix } = step.snapshot
     const current = index ?? -1

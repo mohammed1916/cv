@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "goal", "title": "The goal" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "no-production", "title": "No production" },
+          { "id": "expire-next-day", "title": "Apples rot after one day" },
+          { "id": "zero-day-batch", "title": "A batch that is already rotten" },
+          { "id": "rot-before-eat", "title": "Rot before eating" },
+          { "id": "one-apple-per-day", "title": "One apple per day" },
+          { "id": "continue-after-production", "title": "Continue after production ends" },
+          { "id": "earliest-rot-first", "title": "Eat the soonest rot first" },
+          { "id": "equal-expiry", "title": "Batches with equal rot days" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-batches", "title": "Batches with use-by days" },
+          { "id": "intuition-rot-first", "title": "Why the soonest rot goes first" },
+          { "id": "intuition-discard", "title": "Clear rotten batches first" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-any-fresh", "title": "Eat any fresh batch" },
+          { "id": "alt-latest-first", "title": "Eat the longest-lasting batch" },
+          { "id": "alt-rescan", "title": "Rescan every batch each day" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-earliest-rot", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "grow", "title": "Grow: a batch joins" },
+          { "id": "rot", "title": "Rot: discard expired batches" },
+          { "id": "eat", "title": "Eat: take from the soonest batch" },
+          { "id": "done", "title": "Result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

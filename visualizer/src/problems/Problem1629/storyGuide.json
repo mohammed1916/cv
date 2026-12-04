@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input", "title": "Input and output" },
+          { "id": "problem-answer", "title": "The expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-duration", "title": "Each press has a duration" },
+          { "id": "req-individual", "title": "Single presses, not totals" },
+          { "id": "req-start-zero", "title": "The clock starts at zero" },
+          { "id": "req-strict-times", "title": "Release times strictly increase" },
+          { "id": "req-one-key-per-release", "title": "One key per release" },
+          { "id": "req-lowercase", "title": "Lowercase keys only" },
+          { "id": "edge-first-press", "title": "Edge: the first press is longest" },
+          { "id": "edge-tie", "title": "Edge: a tie goes to the larger key" },
+          { "id": "edge-single-key", "title": "Edge: a single key" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-running-best", "title": "Keep the best so far" },
+          { "id": "intuition-one-pass", "title": "One pass is enough" },
+          { "id": "intuition-tie-rule", "title": "The tie rule" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-accumulate", "title": "Add up each key" },
+          { "id": "alt-store-durations", "title": "Store every duration" },
+          { "id": "alt-sort", "title": "Sort the presses" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-running-best", "title": "Chosen approach: running best" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start with the first press" },
+          { "id": "impl-compare", "title": "Compare each later press" },
+          { "id": "impl-update", "title": "Replace the slowest" },
+          { "id": "impl-done", "title": "Report the key" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyGuide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1447',
@@ -7,9 +9,9 @@ const definition = {
   inputLabel: 'Largest denominator n',
   url: 'https://leetcode.com/problems/simplified-fractions/',
   complexity: 'O(n^2 log n) time for every pair of numerator and denominator, with O(n^2) output.',
-  question: "List all fractions between zero and one with no common factor in top and bottom.",
+  question: 'List all fractions between zero and one with no common factor in top and bottom.',
   approaches: [
-    { name: "Check every pair", intuition: "Try every numerator and denominator and keep those with gcd one.", time: "O(n^2 log n)", space: "O(n^2)" },
+    { name: 'Check every pair', intuition: 'Try every numerator and denominator and keep those with gcd one.', time: 'O(n^2 log n)', space: 'O(n^2)' },
   ],
   examples: [
     { label: 'Six', input: '6' },
@@ -22,19 +24,22 @@ const definition = {
 }
 
 export default function SimplifiedFractions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
-    const { n, den, num, g, kept, recent } = step.snapshot
-    return <>
-      <p>Denominator limit n = {n}. Current candidate: {num !== null && den !== null ? `${num}/${den}` : 'none yet'}</p>
-      <p>{g !== null ? `gcd(${num}, ${den}) = ${g}` : 'gcd appears once a numerator is checked.'}</p>
-      <p>Kept so far: {kept}</p>
-      <div role="list" aria-label="Recently kept fractions" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-        {recent.map((f, i) => <span key={i} role="listitem" style={{ border: '1px solid var(--border)', padding: '2px 6px', fontFamily: 'monospace' }}>{f}</span>)}
-      </div>
-      <p>{step.message}</p>
-    </>
-  }} renderReasoning={({ step }) => <>
-    <p><strong>Lowest terms:</strong> a/b is reduced exactly when a and b share no common factor above 1.</p>
-    <p>{step.snapshot.g === 1 ? 'The gcd is 1, so the fraction is kept.' : step.snapshot.g > 1 ? 'The gcd is above 1, so the fraction is skipped.' : 'Choose the next candidate to check.'}</p>
-  </>} />
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
+      const { n, den, num, g, kept, recent } = step.snapshot
+      return <>
+        <p>Denominator limit n = {n}. Current candidate: {num !== null && den !== null ? `${num}/${den}` : 'none yet'}</p>
+        <p>{g !== null ? `gcd(${num}, ${den}) = ${g}` : 'gcd appears once a numerator is checked.'}</p>
+        <p>Kept so far: {kept}</p>
+        <div role="list" aria-label="Recently kept fractions" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          {recent.map((f, i) => <span key={i} role="listitem" style={{ border: '1px solid var(--border)', padding: '2px 6px', fontFamily: 'monospace' }}>{f}</span>)}
+        </div>
+        <p>{step.message}</p>
+      </>
+    }}
+    renderReasoning={({ step }) => <>
+      <p><strong>Lowest terms:</strong> a/b is reduced exactly when a and b share no common factor above 1.</p>
+      <p>{step.snapshot.g === 1 ? 'The gcd is 1, so the fraction is kept.' : step.snapshot.g > 1 ? 'The gcd is above 1, so the fraction is skipped.' : 'Choose the next candidate to check.'}</p>
+    </>} />
 }

@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "question", "title": "The question for one query" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "input-shape", "title": "Valid input" },
+          { "id": "inclusive-window", "title": "Inclusive window" },
+          { "id": "order-free", "title": "Order does not matter" },
+          { "id": "original-unchanged", "title": "The array stays unchanged" },
+          { "id": "answer-order", "title": "Answers in query order" },
+          { "id": "signed-values", "title": "Negative values" },
+          { "id": "constant-subarray", "title": "Edge: constant subarray" },
+          { "id": "two-positions", "title": "Edge: two positions" },
+          { "id": "inconsistent-gap", "title": "Edge: one inconsistent gap" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "sort-then-compare", "title": "Sorting turns it into neighbours" },
+          { "id": "common-gap", "title": "The first gap is the target" },
+          { "id": "one-failure", "title": "One mismatch rejects the query" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-all-orders", "title": "Try every order" },
+          { "id": "min-max-set", "title": "Use the minimum and maximum" },
+          { "id": "sort-and-scan", "title": "Sort and scan the gaps" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-sort-scan", "title": "Chosen approach: sort and scan" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "query", "title": "Take the slice" },
+          { "id": "sort", "title": "Sort a copy" },
+          { "id": "check", "title": "Check the gaps" },
+          { "id": "done", "title": "Report the answers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

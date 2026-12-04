@@ -23,5 +23,84 @@
   "checks": [],
   "inputRules": [
     "Inputs are validated against this algorithm’s domain and the documented visualization size limits."
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-output", "title": "Expected running sums" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "output-length", "title": "Same length" },
+          { "id": "edge-single-value", "title": "One value" },
+          { "id": "edge-empty-rejected", "title": "Empty array rejected" },
+          { "id": "edge-all-zeros", "title": "All zeros" },
+          { "id": "edge-negative-prefix", "title": "Prefix dips below zero" },
+          { "id": "edge-return-to-zero", "title": "Prefix returns to zero" },
+          { "id": "edge-repeated-values", "title": "Repeated values" },
+          { "id": "edge-value-extremes", "title": "Largest magnitudes" },
+          { "id": "edge-maximum-length", "title": "Longest allowed array" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-running-total", "title": "One running total" },
+          { "id": "intuition-reuse-previous", "title": "Reuse the previous answer" },
+          { "id": "intuition-one-pass", "title": "One pass is enough" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-recompute", "title": "Recompute every prefix" },
+          { "id": "alt-in-place", "title": "Overwrite the input" },
+          { "id": "alt-recursive", "title": "Recurse on the prefix" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "choose-running-total", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start the total" },
+          { "id": "impl-accumulate", "title": "Add the next value" },
+          { "id": "impl-store", "title": "Store the total" },
+          { "id": "impl-done", "title": "Return the answers" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

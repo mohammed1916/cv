@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
-import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import { buildTrace, parseInput, phases, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1415',
@@ -7,18 +9,20 @@ const definition = {
   inputLabel: 'Length n and rank k, separated by a space',
   url: 'https://leetcode.com/problems/the-k-th-lexicographical-string-of-all-happy-strings-of-length-n/',
   complexity: 'O(n) time and O(n) space: the answer is built letter by letter, with no enumeration of earlier strings.',
-  question: "Return the k-th string in sorted order among all valid strings of a given length.",
+  question: 'Given a length n and a rank k, return the k-th string in sorted order among the strings over a, b, c that have no two equal neighbours. Return an empty string when the rank is too large.',
+  intuition: 'Strings with the same first letter form one contiguous block, and every block at a given position has the same size. Find the block that holds the rank, subtract the blocks before it, and repeat for the next position.',
   approaches: [
-    { name: "Count by prefix", intuition: "Count how many strings start with each letter to pick the letter at each position.", time: "O(n)", space: "O(n)" },
+    { name: 'Brute force: list every string', intuition: 'Generate every valid string in order and read the k-th one. Simple, but the count grows exponentially with n.', time: 'O(n · 3 · 2^(n-1))', space: 'O(n · 3 · 2^(n-1))' },
+    { name: 'Walk and count leaves', intuition: 'Depth-first walk over valid prefixes, counting complete strings until the k-th one. No list is stored, but it visits up to k leaves.', time: 'O(n · k)', space: 'O(n)' },
+    { name: 'Choose letter by letter', intuition: 'Use the block sizes to pick each letter directly, skipping every earlier block at once.', time: 'O(n)', space: 'O(n)' },
   ],
   examples: [
-    { label: 'Rank 4 of 3', input: '3 4' },
-    { label: 'Last of 3', input: '3 12' },
-    { label: 'Beyond the end', input: '2 7' },
-    { label: 'Smallest case: length 1', input: '1 1' },
-    { label: 'First of length 2', input: '2 1' },
-    { label: 'Largest rank allowed', input: '10 200' },
-    { label: 'Long run: length 10', input: '10 139' },
+    { label: 'Fourth string of length 3', input: '3 4' },
+    { label: 'Length 1, rank 1 (single-letter answer)', input: '1 1' },
+    { label: 'Rank beyond the last string', input: '2 7' },
+    { label: 'Last string of length 3', input: '3 12' },
+    { label: 'Length 4, rank 20', input: '4 20' },
+    { label: 'Longest length and largest rank', input: '10 200' },
   ],
 }
 
@@ -44,7 +48,9 @@ function RankBar({ total, k, base, block, options, chosen }) {
 }
 
 export default function HappyStringRank() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition}
+    storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => {
     const { n, k } = run.input
     const { total, chars, options, block, offset, chosen } = step.snapshot
     const base = options && block !== null && offset !== null ? k - 1 - offset : 0

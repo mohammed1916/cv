@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
-import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import { parseInput, buildTrace, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1508',
@@ -7,18 +9,17 @@ const definition = {
   inputLabel: 'Object with nums, left and right (JSON)',
   url: 'https://leetcode.com/problems/range-sum-of-sorted-subarray-sums/',
   complexity: 'O(n² log n) time and O(n²) space: build every subarray sum, then sort. Fine for the small visual sizes.',
-  question: "Find the sum of the subarray sums from index left to right in the sorted list of all subarray sums.",
+  question: 'Find the sum of the subarray sums from rank left to rank right, counting the sums in sorted order.',
   approaches: [
-    { name: "Enumerate, sort and sum", intuition: "Build every subarray sum, sort them, and add the requested range.", time: "O(n^2 log n)", space: "O(n^2)" },
+    { name: 'Enumerate, sort and sum', intuition: 'Build every subarray sum, sort them, and add the requested ranks.', time: 'O(n^2 log n)', space: 'O(n^2)' },
   ],
   examples: [
-    { label: 'Sample A', input: '{"nums":[1,2,3,4],"left":1,"right":10}' },
-    { label: 'Middle ranks', input: '{"nums":[5,9,2],"left":2,"right":4}' },
-    { label: 'Single value', input: '{"nums":[7],"left":1,"right":1}' },
-    { label: 'Full range', input: '{"nums":[1,2,3],"left":1,"right":6}' },
-    { label: 'Repeated values', input: '{"nums":[3,3,3],"left":2,"right":5}' },
-    { label: 'Last rank', input: '{"nums":[100,100,100,100,100,100,100,100,100,100],"left":55,"right":55}' },
-    { label: 'Long run: 10 values', input: '{"nums":[4,23,84,55,68,6,59,20,47,22],"left":10,"right":40}' },
+    { label: 'Mixed values', input: '{"nums":[6,1,4],"left":2,"right":5}' },
+    { label: 'Two values', input: '{"nums":[10,3],"left":1,"right":3}' },
+    { label: 'Ties inside the window', input: '{"nums":[8,8,1,8],"left":3,"right":7}' },
+    { label: 'Five values', input: '{"nums":[3,1,4,1,5],"left":4,"right":9}' },
+    { label: 'Long run: ten values', input: '{"nums":[9,2,7,4,6,1,8,3,5,10],"left":10,"right":40}' },
+    { label: 'One middle rank', input: '{"nums":[2,6,3],"left":4,"right":4}' },
   ],
 }
 
@@ -29,7 +30,9 @@ const chip = (on, kept) => ({
 })
 
 export default function RangeSumSortedSubarraySums() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => {
     const { sums, start, end, rank, total, result } = step.snapshot
     const { left, right } = run.input
     const hasWindow = start !== undefined && start !== null

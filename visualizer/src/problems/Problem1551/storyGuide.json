@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-input", "title": "One integer n" },
+          { "id": "req-odd-values", "title": "Values are odd numbers" },
+          { "id": "req-target", "title": "Every value reaches the mean" },
+          { "id": "req-unit-move", "title": "Each operation moves one unit" },
+          { "id": "req-output", "title": "Report the count" },
+          { "id": "edge-single", "title": "Edge: single element" },
+          { "id": "edge-two", "title": "Edge: two entries" },
+          { "id": "edge-even", "title": "Edge: even count" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "mean-target", "title": "The target is the mean" },
+          { "id": "pair-symmetry", "title": "Mirrored values" },
+          { "id": "lower-half-only", "title": "Count one half" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "simulate-moves", "title": "Simulate single moves" },
+          { "id": "sum-all-distances", "title": "Sum every distance" },
+          { "id": "sum-lower-half", "title": "Sum the lower half" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Build the array" },
+          { "id": "impl-pair", "title": "Measure a lower-half deficit" },
+          { "id": "impl-add", "title": "Add the deficit" },
+          { "id": "impl-done", "title": "Report the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

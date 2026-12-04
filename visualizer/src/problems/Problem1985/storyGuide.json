@@ -18,7 +18,12 @@
   "edgeCases": [
     "Duplicates occupy different ranks",
     "Zero is a valid decimal value",
-    "One exact large value"
+    "One exact large value",
+    "Single string with k = 1",
+    "Length beats digit order",
+    "Same length compares characters",
+    "k equal to the count returns the smallest",
+    "Leading zeros are rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-duplicates", "title": "Edge case: duplicates occupy different ranks" },
+          { "id": "edge-zero", "title": "Edge case: zero is a valid value" },
+          { "id": "edge-large", "title": "Edge case: one exact large value" },
+          { "id": "edge-single-value", "title": "Edge case: a single string with k = 1" },
+          { "id": "edge-length-beats-digits", "title": "Edge case: length beats digit order" },
+          { "id": "edge-same-length", "title": "Edge case: same length compares characters" },
+          { "id": "edge-k-smallest", "title": "Edge case: k equal to the count" },
+          { "id": "edge-leading-zero", "title": "Edge case: leading zeros are rejected" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "strings-compare", "title": "Strings compare wrongly by default" },
+          { "id": "count-from-end", "title": "Count from the end" },
+          { "id": "keep-duplicates", "title": "Keep duplicates" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "min-heap-k", "title": "Min-heap of size k" },
+          { "id": "full-sort", "title": "Sort everything" },
+          { "id": "bigint-sort", "title": "Convert to BigInt and sort" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start" },
+          { "id": "sort", "title": "Order numbers" },
+          { "id": "pick", "title": "Count from the top" },
+          { "id": "done", "title": "Result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

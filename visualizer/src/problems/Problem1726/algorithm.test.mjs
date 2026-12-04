@@ -24,7 +24,7 @@ test('1726 examples, code and python are well formed', () => {
 })
 
 test('1726 matches a four-index brute force', () => {
-  assert.equal(buildTrace([2, 3, 4, 6]).result, 8)
+  assert.equal(buildTrace([3, 5, 15, 1]).result, 8)
   let seed = 181
   const rnd = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n }
   for (let t = 0; t < 60; t++) {

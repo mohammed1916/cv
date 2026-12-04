@@ -18,7 +18,12 @@
   "edgeCases": [
     "Distinct color sets have equal sums across a boundary",
     "One painted segment",
-    "Several colors share both endpoints"
+    "Several colors share both endpoints",
+    "A gap with no painting between segments",
+    "Segments that touch at a single point",
+    "A segment exactly one unit long",
+    "Repeated colors are rejected by the input check",
+    "Inputs above the visualizer limits are rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-equal-sums", "title": "Edge case: equal sums across a boundary" },
+          { "id": "edge-single-segment", "title": "Edge case: one painted segment" },
+          { "id": "edge-shared-endpoints", "title": "Edge case: shared endpoints" },
+          { "id": "edge-gap", "title": "Edge case: a gap with no painting" },
+          { "id": "edge-touching", "title": "Edge case: segments touching at a point" },
+          { "id": "edge-unit-length", "title": "Edge case: a one-unit segment" },
+          { "id": "edge-distinct-colours", "title": "Edge case: repeated colours" },
+          { "id": "edge-limits", "title": "Edge case: visualizer limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "running-sum", "title": "A running sum along the line" },
+          { "id": "boundaries-only", "title": "Only endpoints change the sum" },
+          { "id": "merge-rule", "title": "Merge equal neighbours" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "per-unit-cells", "title": "Check every unit cell" },
+          { "id": "pairwise-merge", "title": "Split overlaps pair by pair" },
+          { "id": "sorted-events", "title": "Sort the endpoints and sweep" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "sweep", "title": "Sweep the endpoints" },
+          { "id": "done", "title": "Return the painting" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

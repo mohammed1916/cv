@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1960',
@@ -8,7 +10,7 @@ const definition = {
   build: buildTrace,
   code,
   python,
-  inputLabel: 'Lowercase string (e.g. abcbaxyzy)',
+  inputLabel: 'Lowercase string (e.g. xyzyxq)',
   url: 'https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-substrings/',
   complexity: 'O(n²) time in the worst case from expanding every centre, with O(n) arrays. The visualization caps the string at 14 letters.',
   question: "Find the maximum product of the lengths of two non-overlapping palindromic substrings of a string.",
@@ -16,17 +18,21 @@ const definition = {
     { name: "Manacher and prefix or suffix best", intuition: "Find the longest palindrome at each position with Manacher's algorithm, then combine the best prefix and suffix palindromes.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Two palindromes', input: 'abcbaxyzy' },
-    { label: 'Repeated letters', input: 'aaaa' },
+    { label: 'Nested palindrome', input: 'xyzyxq' },
+    { label: 'Even palindrome', input: 'abba' },
     { label: 'Two letters', input: 'ab' },
-    { label: 'Longest repeated letters', input: 'aaaaaaaaaaaaaa' },
+    { label: 'Repeated letters', input: 'aaaa' },
+    { label: 'Longest at an endpoint', input: 'aabaa' },
     { label: 'Long run: 14 letters', input: 'rwfwjchmlihkjg' },
   ],
 }
 
 export default function Problem1960Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <>
       <div aria-label="String with expansion pointers" style={{ display: 'flex', gap: 3 }}>
         {[...run.input.s].map((ch, i) => {

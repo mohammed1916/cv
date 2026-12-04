@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Lexicographic order"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "output-size",
+            "title": "Exactly k values"
+          },
+          {
+            "id": "keep-order",
+            "title": "Keep the original order"
+          },
+          {
+            "id": "smaller-first",
+            "title": "Compare from the front"
+          },
+          {
+            "id": "edge-keep-all",
+            "title": "Keep every element"
+          },
+          {
+            "id": "edge-single-choice",
+            "title": "Only one smallest choice"
+          },
+          {
+            "id": "edge-equal-values",
+            "title": "Equal values"
+          },
+          {
+            "id": "edge-room-check",
+            "title": "Enough values must remain"
+          },
+          {
+            "id": "value-limits",
+            "title": "Input limits"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "smaller-earlier",
+            "title": "Earlier positions matter most"
+          },
+          {
+            "id": "stack-answer",
+            "title": "The stack is the answer"
+          },
+          {
+            "id": "why-pop",
+            "title": "Why a larger value is removed"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "enumerate-all",
+            "title": "Try every subsequence"
+          },
+          {
+            "id": "window-minimum",
+            "title": "Pick the window minimum"
+          },
+          {
+            "id": "stack-pop",
+            "title": "One pass with a stack"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-stack",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start-stack",
+            "title": "Empty stack"
+          },
+          {
+            "id": "scan-values",
+            "title": "Read each value"
+          },
+          {
+            "id": "pop-larger",
+            "title": "Pop larger values"
+          },
+          {
+            "id": "push-or-skip",
+            "title": "Push or skip"
+          },
+          {
+            "id": "return-answer",
+            "title": "Return the stack"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

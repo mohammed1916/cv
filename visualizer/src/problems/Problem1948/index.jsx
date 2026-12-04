@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { edgeExamples } from './learningSteps'
 
 const definition = {
   number: '1948',
@@ -16,17 +19,20 @@ const definition = {
     { name: "Subtree signatures", intuition: "Give each folder a signature from its sorted children, mark duplicates by signature, and delete marked folders.", time: "O(total path length * log)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Two identical branches', input: '[["a"],["a","x"],["a","x","y"],["a","z"],["b"],["b","x"],["b","x","y"],["b","z"]]' },
-    { label: 'Distinct sibling', input: '[["a"],["a","x"],["a","x","y"],["a","z"],["b"],["b","w"],["b","x"],["b","x","y"],["b","z"]]' },
-    { label: 'Single folder', input: '[["a"]]' },
-    { label: 'Identical subfolders', input: '[["a","x"],["a","x"]]' },
-    { label: 'Long run: twelve paths', input: '[["c","z"],["b"],["z","a","z"],["x","c","x"],["b","c","b"],["b","c","b"],["z","a","b"],["x","c","b"],["b","a","b"],["z","y","b"],["z","a","z"],["z","a","z"]]' },
+    { label: 'Identical branches', input: JSON.stringify(edgeExamples.identicalPair) },
+    { label: 'Different subtrees', input: JSON.stringify(edgeExamples.differentSubtrees) },
+    { label: 'Nested duplicate', input: JSON.stringify(edgeExamples.nested) },
+    { label: 'Only inner folders match', input: JSON.stringify(edgeExamples.onlyInner) },
+    { label: 'Child order', input: JSON.stringify(edgeExamples.childOrder) },
   ],
 }
 
 export default function Problem1948Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <>
       <table aria-label="Folder signatures" style={{ borderCollapse: 'collapse', width: '100%' }}>
         <thead><tr><th style={{ textAlign: 'left' }}>Folder</th><th style={{ textAlign: 'left' }}>Signature</th><th>Seen</th></tr></thead>

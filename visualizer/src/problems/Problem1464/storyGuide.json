@@ -16,9 +16,14 @@
     "done": "Maximize the product of two distinct-position values after subtracting one from each."
   },
   "edgeCases": [
-    "Equal maxima can use distinct positions",
-    "Two smallest allowed values",
-    "Exactly two input positions"
+    "Exactly two input positions",
+    "Every value is 1",
+    "Equal maxima use two positions",
+    "Rising values",
+    "Falling values",
+    "Runner-up arrives after the largest",
+    "Upper limit of 1000",
+    "Many small values before the top two"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "two-positions", "title": "Two different positions" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "two-values", "title": "Exactly two values" },
+          { "id": "all-ones", "title": "Every value is 1" },
+          { "id": "equal-maxima", "title": "Equal maxima" },
+          { "id": "ascending-run", "title": "Rising values" },
+          { "id": "descending-run", "title": "Falling values" },
+          { "id": "late-runner", "title": "Runner-up arrives late" },
+          { "id": "extreme-values", "title": "Upper limit" },
+          { "id": "ignored-values", "title": "Small values ignored" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "why-top-two", "title": "Why the top two" },
+          { "id": "no-sort-needed", "title": "No full sort" },
+          { "id": "runner-slot", "title": "Why a second slot" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-pairs", "title": "Try every pair" },
+          { "id": "sort-then-take-two", "title": "Sort, then take two" },
+          { "id": "one-pass-top-two", "title": "One pass" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start-state", "title": "Start with no top two" },
+          { "id": "read-value", "title": "Read a value" },
+          { "id": "update-top-two", "title": "Update the top two" },
+          { "id": "form-product", "title": "Form the product" },
+          { "id": "return-answer", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

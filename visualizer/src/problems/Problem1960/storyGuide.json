@@ -16,9 +16,14 @@
     "done": "Maximize the product of lengths of two nonoverlapping odd-length palindromic substrings."
   },
   "edgeCases": [
-    "Nested palindromes must be split without overlap",
-    "An even palindrome cannot count as an odd one",
-    "Two singleton palindromes"
+    "Nested palindrome overlaps its outer palindrome",
+    "Even palindrome does not count",
+    "Two letters give two singletons",
+    "Overlapping palindromes cannot both be chosen",
+    "Longest palindrome at an endpoint wins",
+    "Palindromes that touch at a split",
+    "Centre growth stops at the first mismatch",
+    "Smallest input of two letters"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-nested", "title": "Edge case: nested palindrome" },
+          { "id": "edge-even", "title": "Edge case: even palindrome" },
+          { "id": "edge-pair", "title": "Edge case: two letters" },
+          { "id": "edge-overlap", "title": "Edge case: overlapping palindromes" },
+          { "id": "edge-endpoint", "title": "Edge case: longest at an endpoint" },
+          { "id": "edge-touching", "title": "Edge case: palindromes touching at a split" },
+          { "id": "edge-mismatch", "title": "Edge case: mismatch stops growth" },
+          { "id": "edge-minimum", "title": "Edge case: smallest input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "odd-palindrome-rule", "title": "Odd palindromes have a centre" },
+          { "id": "centre-expansion", "title": "Grow from each centre" },
+          { "id": "endpoint-best", "title": "Best palindrome at each endpoint" },
+          { "id": "split-combine", "title": "Combine at a split" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairs-brute", "title": "Try every pair of palindromes" },
+          { "id": "centre-expand-all", "title": "Expand every centre" },
+          { "id": "manacher", "title": "Manacher in linear time" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "expand", "title": "Expand centres" },
+          { "id": "combine", "title": "Combine at each split" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

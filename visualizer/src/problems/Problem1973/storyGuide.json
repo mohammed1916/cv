@@ -18,7 +18,12 @@
   "edgeCases": [
     "A zero leaf equals its empty descendant sum",
     "An ordinary nonzero leaf does not match",
-    "Missing children preserve level-order positions"
+    "Missing children preserve level-order positions",
+    "Negative values add like any others",
+    "A parent uses child subtree totals, not raw child values",
+    "No node matches, so the count stays zero",
+    "Empty input is rejected",
+    "A null root is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "descendant-rule", "title": "Descendant sum is the sum below a node" },
+          { "id": "edge-zero-leaf", "title": "Edge case: a zero leaf" },
+          { "id": "edge-nonzero-leaf", "title": "Edge case: a nonzero leaf" },
+          { "id": "edge-missing-children", "title": "Edge case: missing children" },
+          { "id": "edge-negative", "title": "Edge case: negative values" },
+          { "id": "edge-mixed-subtrees", "title": "Edge case: child subtree totals" },
+          { "id": "edge-no-match", "title": "Edge case: no match" },
+          { "id": "edge-empty-input", "title": "Edge case: empty input" },
+          { "id": "edge-null-root", "title": "Edge case: null root" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "post-order-totals", "title": "Children first" },
+          { "id": "child-totals", "title": "Descendant sum from child totals" },
+          { "id": "compare-after-children", "title": "Compare after both children" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "recompute-subtrees", "title": "Recompute each subtree" },
+          { "id": "collect-descendants", "title": "Collect every descendant" },
+          { "id": "two-traversals", "title": "Store totals, then compare" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "visit", "title": "Visit each node" },
+          { "id": "done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

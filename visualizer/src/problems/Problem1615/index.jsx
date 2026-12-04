@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps, edgeExamples, edgeLabels } from './LearningScenes'
 
 const definition = {
   number: '1615',
@@ -11,15 +13,7 @@ const definition = {
   approaches: [
     { name: "Degrees then pair check", intuition: "Count each city's roads, then check each pair for a direct road to subtract the shared road.", time: "O(n + r) + O(n^2)", space: "O(n)" },
   ],
-  examples: [
-    { label: 'Hub city', input: '{"n":5,"roads":[[0,2],[1,2],[2,3],[2,4],[3,4]]}' },
-    { label: 'Chain', input: '{"n":3,"roads":[[0,1],[1,2]]}' },
-    { label: 'Disjoint roads', input: '{"n":4,"roads":[[0,1],[2,3]]}' },
-    { label: "Two cities, one road", input: "{\"n\":2,\"roads\":[[0,1]]}" },
-    { label: "No roads", input: "{\"n\":3,\"roads\":[]}" },
-    { label: "Hub with three roads", input: "{\"n\":4,\"roads\":[[0,1],[0,2],[0,3]]}" },
-    { label: "Long run: ten cities", input: "{\"n\":10,\"roads\":[[3,9],[4,2],[1,9],[8,1],[9,7],[2,8],[1,3],[7,0],[6,0],[9,6],[0,8],[5,8],[5,2],[4,3]]}" },
-  ],
+  examples: Object.entries(edgeExamples).map(([id, input]) => ({ label: edgeLabels[id], input: JSON.stringify(input) })),
 }
 
 // Cities sit on a circle. Roads drawn solid; the pair being ranked is highlighted.
@@ -47,7 +41,7 @@ function CityMap({ n, roads, pair }) {
 }
 
 export default function NetworkRank() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { n, degree, pair, rank, shared } = step.snapshot
     const inPair = city => pair && pair.includes(city)
     return <>

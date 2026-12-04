@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1970',
@@ -17,14 +19,17 @@ const definition = {
     { name: "Binary search with BFS", intuition: "Binary search the day, and check each candidate with a breadth-first search over land cells.", time: "O(RC log(RC))", space: "O(RC)" },
   ],
   examples: [
-    { label: 'Two by two', input: '{"row":2,"col":2,"cells":[[1,1],[2,1],[1,2],[2,2]]}' },
+    { label: 'Top row floods first', input: '{"row":3,"col":2,"cells":[[1,1],[1,2],[3,2]]}' },
     { label: 'Three by three', input: '{"row":3,"col":3,"cells":[[2,2],[2,1],[2,3]]}' },
   ],
 }
 
 export default function Problem1970Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const { row, col } = run.input
       const water = new Set(step.water.map(([r, c]) => `${r},${c}`))

@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { examples } from './learningSteps'
 
 const definition = {
   number: '1647',
@@ -7,23 +10,18 @@ const definition = {
   inputLabel: 'Object with s (JSON)',
   url: 'https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/',
   complexity: 'O(n + k log k) time where k is the alphabet size: count letters, sort frequencies, then take the largest free value for each.',
-  question: "Delete the fewest characters so that no two letters end up with the same count.",
+  question: 'Delete the fewest characters so that no two letters keep the same nonzero count.',
+  intuition: 'Sort the counts from largest to smallest and give each one the highest positive value no earlier count has taken. A count that clashes is lowered one step at a time, and zero is always free.',
   approaches: [
-    { name: "Sort and lower duplicates", intuition: "Sort counts from largest to smallest, lowering any count that clashes with one already kept.", time: "O(n + k log k)", space: "O(k)" },
+    { name: 'Sort and lower duplicates', intuition: 'Sort counts from largest to smallest, lowering any count that clashes with one already kept.', time: 'O(n + k log k)', space: 'O(k)' },
   ],
-  examples: [
-    { label: 'Sample aaabbbcc', input: '{"s":"aaabbbbcc"}' },
-    { label: 'Already unique', input: '{"s":"zzzyyyxx"}' },
-    { label: 'Single letters', input: '{"s":"abcdef"}' },
-    { label: 'Single letter', input: '{"s":"a"}' },
-    { label: 'Pairs of equal letters', input: '{"s":"aabbcc"}' },
-    { label: 'Longest allowed: 60 of one letter', input: '{"s":"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"}' },
-    { label: 'Long run: 60 letters', input: '{"s":"oelxfpbpllnxbwuleesoxpxxalewzeadnrvlvgqhdyztbvivyrzaywqdyeni"}' },
-  ],
+  examples,
 }
 
 export default function MinimumDeletionsUniqueFrequencies() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
     const { freqs, index, count, target, kept, deletions } = step.snapshot
     return <>
       <div role="img" aria-label="Sorted frequencies" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

@@ -16,9 +16,14 @@
     "done": "Count shortest routes from vertex zero to vertex n-1."
   },
   "edgeCases": [
-    "Unique direct shortest route",
-    "A direct road ties two indirect routes",
-    "Start is already destination"
+    "A single road gives one route",
+    "A direct road ties a two-road route",
+    "Two different routes tie",
+    "A shorter route resets the count",
+    "Positive times keep settled counts final",
+    "An unreachable intersection keeps zero routes",
+    "Counts are reduced modulo 1000000007",
+    "Input limits of the visualization"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-direct-only", "title": "Edge case: a single road" },
+          { "id": "edge-direct-ties", "title": "Edge case: a direct road ties a longer route" },
+          { "id": "edge-equal-routes", "title": "Edge case: two different routes tie" },
+          { "id": "edge-shorter-resets", "title": "Edge case: a shorter route resets the count" },
+          { "id": "edge-positive-times", "title": "Edge case: positive times" },
+          { "id": "edge-unreached", "title": "Edge case: an unreachable intersection" },
+          { "id": "edge-modulo", "title": "Edge case: large counts" },
+          { "id": "edge-limits", "title": "Edge case: visualization limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "settle-order", "title": "Settle in time order" },
+          { "id": "replace-or-add", "title": "Replace or add" },
+          { "id": "why-positive", "title": "Why times are positive" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-routes", "title": "Enumerate every route" },
+          { "id": "repeated-relaxation", "title": "Repeat relaxation" },
+          { "id": "heap-dijkstra", "title": "Heap-based Dijkstra" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "settle", "title": "Settle the closest intersection" },
+          { "id": "relax", "title": "Relax each road" },
+          { "id": "done", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

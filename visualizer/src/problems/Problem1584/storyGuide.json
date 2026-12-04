@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "requirement-connected", "title": "Every point is reached" },
+          { "id": "requirement-manhattan", "title": "Manhattan cost" },
+          { "id": "edge-one-point", "title": "One point" },
+          { "id": "edge-two-points", "title": "Two points" },
+          { "id": "edge-collinear", "title": "Collinear points" },
+          { "id": "edge-negative-coordinates", "title": "Negative coordinates" },
+          { "id": "edge-ties", "title": "Equal link lengths" },
+          { "id": "edge-hub-centre", "title": "A central hub" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-grow-tree", "title": "Grow one tree" },
+          { "id": "intuition-closest-outside", "title": "Closest outside point" },
+          { "id": "intuition-update-distances", "title": "Update remembered links" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-kruskal", "title": "Kruskal over all pairs" },
+          { "id": "alt-prim-heap", "title": "Prim with a heap" },
+          { "id": "alt-prim-array", "title": "Prim with an array" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-prim-array", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start the tree" },
+          { "id": "impl-pick", "title": "Pick the nearest point" },
+          { "id": "impl-attach", "title": "Attach the point" },
+          { "id": "impl-relax", "title": "Update distances" },
+          { "id": "impl-done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

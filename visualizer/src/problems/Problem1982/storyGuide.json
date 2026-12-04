@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-pairs",
+            "title": "Every sum has a partner"
+          },
+          {
+            "id": "rule-any-answer",
+            "title": "Any valid array is accepted"
+          },
+          {
+            "id": "rule-zero-sum",
+            "title": "The empty subset sums to zero"
+          },
+          {
+            "id": "rule-size",
+            "title": "The count of sums is 2^n"
+          },
+          {
+            "id": "rule-limits",
+            "title": "Visual limits"
+          },
+          {
+            "id": "edge-zero-elements",
+            "title": "Edge case: every element is zero"
+          },
+          {
+            "id": "edge-negative-elements",
+            "title": "Edge case: negative elements"
+          },
+          {
+            "id": "edge-repeated-elements",
+            "title": "Edge case: repeated positive elements"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "pair-shift",
+            "title": "Pairs differ by one element"
+          },
+          {
+            "id": "peel-smallest-end",
+            "title": "Peel from the smallest end"
+          },
+          {
+            "id": "zero-belongs-to-half",
+            "title": "Zero stays in the half"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-search-arrays",
+            "title": "Search every array"
+          },
+          {
+            "id": "gap-pruned-guesses",
+            "title": "Prune guesses with the smallest gap"
+          },
+          {
+            "id": "verify-by-generating",
+            "title": "Regenerate and compare sums"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Sort the sums"
+          },
+          {
+            "id": "try",
+            "title": "Try a guess"
+          },
+          {
+            "id": "accept",
+            "title": "Accept an element"
+          },
+          {
+            "id": "done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

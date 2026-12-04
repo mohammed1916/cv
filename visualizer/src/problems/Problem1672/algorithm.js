@@ -40,7 +40,7 @@ export function buildTrace(accounts) {
       push('compare', 'check', `${total} does not beat the best of ${best}, so the best stays unchanged.`, { row: i, total, best, bestIndex, totals: [...totals] })
     }
   })
-  push('done', 'done', `Return ${best}, the wealth of customer ${bestIndex + 1}.`, { row: bestIndex, total: best, best, bestIndex, totals: [...totals] })
+  push('done', 'done', bestIndex === null ? `Return ${best}: no customer has a total above 0.` : `Return ${best}, the wealth of customer ${bestIndex + 1}.`, { row: bestIndex, total: best, best, bestIndex, totals: [...totals] })
   return { input: accounts, result: best, frames }
 }
 

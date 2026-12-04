@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-result", "title": "Expected result" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-length", "title": "Output length" },
+          { "id": "req-first", "title": "First value is given" },
+          { "id": "req-pair", "title": "Each encoded value links a pair" },
+          { "id": "req-unique", "title": "One possible answer" },
+          { "id": "req-range", "title": "Values stay exact" },
+          { "id": "edge-single-pair", "title": "Edge: one encoded pair" },
+          { "id": "edge-zero-encoded", "title": "Edge: zero encodings repeat" },
+          { "id": "edge-first-zero", "title": "Edge: first value is zero" },
+          { "id": "edge-max-values", "title": "Edge: largest values" },
+          { "id": "edge-long-run", "title": "Edge: long run" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "xor-cancel", "title": "XOR cancels itself" },
+          { "id": "undo-step", "title": "Undo one link" },
+          { "id": "one-pass", "title": "One left-to-right pass" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-recompute", "title": "Recompute each value" },
+          { "id": "alt-prefix-xor", "title": "Prefix XOR" },
+          { "id": "alt-chain", "title": "Chained update" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-chain", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start the array" },
+          { "id": "impl-step", "title": "XOR each link" },
+          { "id": "impl-done", "title": "Return the array" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { edgeExamples } from './learningSteps'
 
 const definition = {
   number: '1942',
@@ -16,17 +19,21 @@ const definition = {
     { name: "Two heaps on time events", intuition: "Sort arrivals and departures, keep free chairs in a min-heap and occupied chairs in a heap by leave time.", time: "O(n log n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Target friend 1', input: '{"times":[[1,4],[2,3],[4,6]],"targetFriend":1}' },
-    { label: 'Reuse at the same moment', input: '{"times":[[1,2],[2,4],[3,5]],"targetFriend":2}' },
-    { label: 'Two friends', input: '{"times":[[1,2],[3,4]],"targetFriend":0}' },
-    { label: 'Leaves as another arrives', input: '{"times":[[1,3],[3,5]],"targetFriend":1}' },
-    { label: 'Long run: eight friends', input: '{"times":[[1,9],[2,7],[3,9],[4,7],[5,9],[6,7],[7,9],[8,15]],"targetFriend":3}' },
+    { label: 'Departure at arrival time', input: JSON.stringify(edgeExamples.sameMoment) },
+    { label: 'Target arrives first', input: JSON.stringify(edgeExamples.firstArrival) },
+    { label: 'Everyone still seated', input: JSON.stringify(edgeExamples.allOccupied) },
+    { label: 'Lowest free chair', input: JSON.stringify(edgeExamples.lowestFree) },
+    { label: 'Two leave together', input: JSON.stringify(edgeExamples.twoLeave) },
+    { label: 'Two friends', input: JSON.stringify(edgeExamples.twoFriends) },
   ],
 }
 
 export default function Problem1942Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const maxChair = Math.max(-1, ...Object.keys(step.occupied).map(Number), ...Object.values(step.chairOf))
       const chairs = Array.from({ length: maxChair + 2 }, (_, i) => i)

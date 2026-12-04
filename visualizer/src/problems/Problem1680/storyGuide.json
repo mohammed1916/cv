@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "first-number", "title": "First number only" },
+          { "id": "three-to-four-bit", "title": "Cross from three-bit to four-bit terms" },
+          { "id": "larger-modular-accumulation", "title": "Larger modular accumulation" },
+          { "id": "no-leading-zeros", "title": "No leading zeros" },
+          { "id": "width-at-powers-of-two", "title": "Width changes at powers of two" },
+          { "id": "order-is-fixed", "title": "Order is fixed" },
+          { "id": "shift-not-decimal", "title": "Shift by bits, not digits" },
+          { "id": "input-range", "title": "Input range" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "two-operations", "title": "Shift, then add" },
+          { "id": "modulo-keeps-remainder", "title": "Reduce at every step" },
+          { "id": "counter-width", "title": "One width counter" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "build-string", "title": "Build the whole string" },
+          { "id": "bit-length-each-step", "title": "Measure each term" },
+          { "id": "grouped-by-width", "title": "Group terms by width" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "phase-start", "title": "Start the result" },
+          { "id": "phase-grow", "title": "Widen at powers of two" },
+          { "id": "phase-append", "title": "Append each term" },
+          { "id": "phase-done", "title": "Return the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

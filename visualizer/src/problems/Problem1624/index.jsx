@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1624',
@@ -13,18 +15,17 @@ const definition = {
     { name: "Record first positions", intuition: "Remember where each letter first appeared and measure to each later match.", time: "O(n)", space: "O(1) for 26 letters" },
   ],
   examples: [
-    { label: 'Repeat with gap', input: '{"s":"mnopqmrs"}' },
-    { label: 'No repeat', input: '{"s":"abcd"}' },
-    { label: 'Nested repeats', input: '{"s":"xyxzzxq"}' },
-    { label: "Single letter", input: "{\"s\":\"a\"}" },
-    { label: "Adjacent pair", input: "{\"s\":\"aa\"}" },
-    { label: "Fifty letters, one repeat", input: "{\"s\":\"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwx\"}" },
-    { label: "Long run: 50 letters", input: "{\"s\":\"bbacadcaddcabeadbdedebbdaacebbaeecdebdecadacaebbca\"}" },
+    { label: 'Repeat with gap', input: '{"s":"bananas"}' },
+    { label: 'No repeat', input: '{"s":"quartz"}' },
+    { label: 'Adjacent endpoints', input: '{"s":"hello"}' },
+    { label: 'Endpoints bound the word', input: '{"s":"kayak"}' },
+    { label: 'Three letters tie', input: '{"s":"dcbaxdcb"}' },
+    { label: 'Outer letters span most', input: '{"s":"zabzcdcyz"}' },
   ],
 }
 
 export default function EqualEndsVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const s = run.input.s
     const snap = step.snapshot
     const gap = snap.gap

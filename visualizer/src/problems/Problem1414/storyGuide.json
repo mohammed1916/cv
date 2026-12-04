@@ -3,29 +3,107 @@
   "title": "Find the Minimum Number of Fibonacci Numbers Whose Sum Is K",
   "goal": "Use the fewest Fibonacci numbers whose sum equals k.",
   "strategy": "Choose the greatest Fibonacci value no larger than the remaining target. Repeating on the remainder yields a minimal greedy decomposition.",
-  "phases": [
-    "start",
-    "inspect",
-    "update",
-    "done"
-  ],
+  "phases": ["start", "inspect", "update", "done"],
   "phasePurposes": {
-    "start": "Use the fewest Fibonacci numbers whose sum equals k.",
-    "inspect": "Choose the greatest Fibonacci value no larger than the remaining target. Repeating on the remainder yields a minimal greedy decomposition.",
-    "update": "Choose the greatest Fibonacci value no larger than the remaining target. Repeating on the remainder yields a minimal greedy decomposition.",
-    "done": "Use the fewest Fibonacci numbers whose sum equals k."
+    "start": "Build the Fibonacci values that do not exceed the target.",
+    "inspect": "Choose the greatest Fibonacci value no larger than the remaining target.",
+    "update": "Subtract that value from the remainder and count it.",
+    "done": "Every pick is needed, and the count of picks is the answer."
   },
   "edgeCases": [
-    "An exact Fibonacci number",
-    "Smallest target",
-    "Target lies just below a large Fibonacci number"
+    "The smallest target, k = 1",
+    "A target that needs two picks, k = 4",
+    "A target that needs three picks, k = 12",
+    "An exact Fibonacci number, k = 21",
+    "A target just below a large Fibonacci number, k = 33",
+    "The upper limit, k = 1000000000",
+    "Zero is rejected by the parser"
   ],
   "checks": [],
   "inputRules": [
-    "The input parser enforces the problem domain and explicit limits for an inspectable trace."
+    "The input is a single integer from 1 to 1,000,000,000."
   ],
   "verification": {
     "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+    "reason": "Only the targeted node test for this problem is run."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "fibonacci-values", "title": "Usable values" },
+          { "id": "reuse-rule", "title": "Repeats are allowed" },
+          { "id": "edge-smallest-target", "title": "Edge case: the smallest target" },
+          { "id": "edge-needs-two", "title": "Edge case: a target that needs two picks" },
+          { "id": "edge-needs-three", "title": "Edge case: a target that needs three picks" },
+          { "id": "edge-exact-fibonacci", "title": "Edge case: an exact Fibonacci number" },
+          { "id": "edge-just-below-fibonacci", "title": "Edge case: just below a large Fibonacci number" },
+          { "id": "edge-upper-limit", "title": "Edge case: the upper limit" },
+          { "id": "edge-zero-rejected", "title": "Edge case: zero is outside the domain" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "growth", "title": "Values grow fast" },
+          { "id": "shrink-remainder", "title": "Each pick shrinks the remainder" },
+          { "id": "greedy-why", "title": "Why the largest fit comes first" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-value", "title": "Brute force: try every path" },
+          { "id": "dp-table", "title": "Table of best counts" },
+          { "id": "greedy-largest", "title": "Always take the largest fit" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build-fibonacci", "title": "Build the Fibonacci values" },
+          { "id": "pick-largest", "title": "Pick the largest fit" },
+          { "id": "subtract-pick", "title": "Subtract and count" },
+          { "id": "return-count", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

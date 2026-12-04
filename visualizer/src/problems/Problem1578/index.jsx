@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1578',
@@ -12,13 +14,12 @@ const definition = {
     { name: "Group sum minus maximum", intuition: "In each run of one colour, keep the most expensive balloon and pay for the rest.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Sample A', input: '{"colors":"aabaa","neededTime":[1,2,3,4,1]}' },
-    { label: 'Long run', input: '{"colors":"cccca","neededTime":[5,1,7,2,3]}' },
-    { label: 'No repeats', input: '{"colors":"abcd","neededTime":[4,3,2,1]}' },
-    { label: 'Single ball', input: '{"colors":"a","neededTime":[3]}' },
-    { label: 'Equal times', input: '{"colors":"aaa","neededTime":[2,2,2]}' },
-    { label: 'Largest: 30 balls', input: '{"colors":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","neededTime":[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000]}' },
-    { label: 'Long run: 30 balls', input: '{"colors":"abababbcaaababcaacbcaaacabcaac","neededTime":[296,119,445,969,928,965,40,773,309,382,670,183,505,896,385,962,528,111,715,624,23,207,280,912,631,766,949,785,841,992]}' },
+    { label: 'Mixed runs', input: '{"colors":"xxyzzy","neededTime":[2,5,1,4,3,3]}' },
+    { label: 'Three runs', input: '{"colors":"ppqqqpp","neededTime":[6,2,8,8,1,4,4]}' },
+    { label: 'No adjacent equal colours', input: '{"colors":"mnop","neededTime":[9,9,9,9]}' },
+    { label: 'One repeated run', input: '{"colors":"ssssss","neededTime":[3,1,4,1,5,9]}' },
+    { label: 'One balloon', input: '{"colors":"q","neededTime":[7]}' },
+    { label: 'Equal removal costs', input: '{"colors":"aaaa","neededTime":[1,1,1,1]}' },
   ],
 }
 
@@ -26,7 +27,7 @@ const KEEP = 'color-mix(in srgb, var(--success) 30%, transparent)'
 const DROP = 'color-mix(in srgb, var(--error) 22%, transparent)'
 
 export default function ColourfulRope() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { colors, neededTime } = run.input
     const { start, end, j, best, total, removed } = step.snapshot
     const runs = []

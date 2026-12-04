@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps, edgeExamples } from './LearningScenes'
 
 const definition = {
   number: '1529',
@@ -11,20 +13,11 @@ const definition = {
   approaches: [
     { name: "Scan and count changes", intuition: "Count each position where the bit differs from the current state, which flips each time a change occurs.", time: "O(n)", space: "O(1)" },
   ],
-  examples: [
-    { label: 'Mixed', input: '"011001"' },
-    { label: 'Two changes', input: '"10"' },
-    { label: 'Already zero', input: '"000"' },
-    { label: 'Single bulb on', input: '"1"' },
-    { label: 'Single bulb off', input: '"0"' },
-    { label: 'Alternating start', input: '"0101"' },
-    { label: 'Largest: 12 bulbs', input: '"101010101010"' },
-    { label: 'Long run: 12 bulbs', input: '"101011010111"' },
-  ],
+  examples: Object.entries(edgeExamples).map(([id, bits]) => ({ label: id.replace(/^edge-/, '').replace(/-/g, ' '), input: JSON.stringify(bits) })),
 }
 
 export default function MinSuffixFlips() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { target, index, state, flips } = step.snapshot
     return <>
       <div role="img" aria-label="Target bits" style={{ display: 'flex', gap: 6 }}>

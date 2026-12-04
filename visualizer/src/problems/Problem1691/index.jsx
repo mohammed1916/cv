@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { examples } from './learningSteps.js'
 
 const definition = {
   number: '1691',
@@ -11,15 +14,7 @@ const definition = {
   approaches: [
     { name: "Sort then longest chain DP", intuition: "Sort the dimensions of each box, sort the boxes, and run a longest-chain DP for fits.", time: "O(n^2)", space: "O(n)" },
   ],
-  examples: [
-    { label: 'Four boxes', input: '[[3,2,1],[2,4,5],[4,1,2],[6,3,3]]' },
-    { label: 'Equal boxes', input: '[[2,2,2],[2,2,2]]' },
-    { label: 'Single box', input: '[[7,3,9]]' },
-  { label: 'Two nested boxes', input: '[[1,1,1],[2,2,2]]' },
-  { label: 'Equal rotations', input: '[[3,4,5],[5,3,4],[4,5,3]]' },
-  { label: 'Largest dimensions', input: '[[100,100,100],[100,1,100]]' },
-  { label: 'Long run: 18 boxes', input: '[[90,66,67],[27,38,1],[23,86,75],[73,5,76],[49,41,11],[69,70,2],[29,20,16],[29,77,51],[54,37,45],[74,92,1],[99,34,34],[79,96,100],[8,18,26],[33,89,45],[86,98,34],[66,41,7],[99,28,36],[13,20,20]]' },
-  ],
+  examples,
 }
 
 const row = (current, chain) => ({
@@ -29,7 +24,9 @@ const row = (current, chain) => ({
 })
 
 export default function StackingCuboids() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
     const { ordered, best, current, from, chain, boxes } = step.snapshot
     if (!ordered) return <>
       <p>Sorting the sides of each box. The largest side will be the height.</p>

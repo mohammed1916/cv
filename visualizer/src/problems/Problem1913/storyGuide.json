@@ -17,13 +17,96 @@
   },
   "edgeCases": [
     "Four entries require using every position",
-    "Distinct positions may have identical values",
-    "Repeated minimum and maximum values"
+    "Repeated maximum values",
+    "Repeated minimum values",
+    "All values equal",
+    "Largest values not at the end of the input",
+    "Largest product near the value limit",
+    "Fewer than four values is rejected",
+    "Pairs must use disjoint positions"
   ],
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
   ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-four-values", "title": "Edge case: four entries use every position" },
+          { "id": "edge-repeated-max", "title": "Edge case: repeated maximum values" },
+          { "id": "edge-repeated-min", "title": "Edge case: repeated minimum values" },
+          { "id": "edge-all-equal", "title": "Edge case: all values equal" },
+          { "id": "edge-unsorted", "title": "Edge case: largest values not at the end" },
+          { "id": "edge-large-product", "title": "Edge case: product near the value limit" },
+          { "id": "edge-short-input", "title": "Edge case: fewer than four values" },
+          { "id": "edge-disjoint", "title": "Edge case: pairs use disjoint positions" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "extremes-at-ends", "title": "Sorting moves extremes to the ends" },
+          { "id": "product-pairs", "title": "Each product uses one end" },
+          { "id": "disjoint-positions", "title": "Four positions, two pairs" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-all-pairs", "title": "Try every pair of pairs" },
+          { "id": "one-scan", "title": "Track two largest and two smallest" },
+          { "id": "sort-and-read", "title": "Sort and read the ends" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "sort", "title": "Sort the values" },
+          { "id": "largest", "title": "Largest pair" },
+          { "id": "smallest", "title": "Smallest pair" },
+          { "id": "done", "title": "Return the difference" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  },
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."

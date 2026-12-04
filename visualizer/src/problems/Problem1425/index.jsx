@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1425',
@@ -12,13 +14,11 @@ const definition = {
     { name: "Monotonic deque DP", intuition: "Keep a deque of the best recent sums so the window maximum is read in constant time.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Mixed signs', input: '{"nums":[10,-2,-10,-5,20],"k":2}' },
-    { label: 'All negative', input: '{"nums":[-1,-2,-3],"k":1}' },
-    { label: 'Wide window', input: '{"nums":[4,-3,6,-8,2],"k":3}' },
-    { label: 'One number', input: '{"nums":[7],"k":1}' },
-    { label: 'Equal values', input: '{"nums":[3,3,3,3],"k":2}' },
-    { label: 'Extreme values, 16 numbers', input: '{"nums":[-100,100,-100,100,-100,100,-100,100,-100,100,-100,100,-100,100,-100,100],"k":8}' },
-    { label: 'Long run: 16 numbers', input: '{"nums":[-17,-27,-9,-52,13,-54,1,88,-4,-6,-37,42,-95,86,23,61],"k":5}' },
+    { label: 'Small mixed', input: '{"nums":[2,-4,6,-1,3],"k":2}' },
+    { label: 'Wide gap', input: '{"nums":[1,-5,-5,8,-2,4],"k":4}' },
+    { label: 'Negative dip', input: '{"nums":[-2,7,-9,3,-1,6],"k":3}' },
+    { label: 'Tight window', input: '{"nums":[5,-3,4,-6,2,-1,8],"k":1}' },
+    { label: 'Long run: 12 numbers', input: '{"nums":[3,-7,2,8,-4,1,-6,5,9,-2,-3,4],"k":3}' },
   ],
 }
 
@@ -27,7 +27,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 const tile = { minWidth: 52, padding: '6px 8px', boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text)', background: 'var(--surface2)' }
 
 export default function ConstrainedSubsequenceSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { nums, k } = run.input
     const { current, window, dp, answer, dropped = [], popped = [] } = step.snapshot
     const lo = current === null ? -1 : Math.max(0, current - k)

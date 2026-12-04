@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1525',
@@ -12,19 +14,17 @@ const definition = {
     { name: "Prefix and suffix distinct counts", intuition: "Precompute distinct letters for each prefix and suffix, then compare at each split.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Mixed', input: 'abcabc' },
-    { label: 'Repeated', input: 'aaaa' },
-    { label: 'Short', input: 'xyzxzy' },
+    { label: 'Mixed letters', input: 'abacab' },
+    { label: 'One repeated letter', input: 'zzzz' },
+    { label: 'Four different letters', input: 'wxyz' },
+    { label: 'Two pairs', input: 'aabb' },
     { label: 'Single letter', input: 'q' },
-    { label: 'Equal counts both sides', input: 'aabb' },
-    { label: 'No good split', input: 'abc' },
-    { label: 'Boundary: 200 equal letters', input: 'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz' },
-    { label: 'Long run: 200 letters', input: 'acbcdcadaedcbcbadbbcecdacddebebbaaecaaebccceaecbdaedaebccedeacaaadddedebbebdccdbdaebeaddaeecbcdbcdecaaabccedecdccdadccbeecbdcbceddebaabebdadbcebaabedecbaebaecdbcacbaadbeabcbabaeedcedcdbcbadebbcbdeecac' },
+    { label: 'Longest input: 200 letters', input: 'abcdefgh'.repeat(25) },
   ],
 }
 
 export default function GoodSplits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { pos, split, left, right, good, matched } = step.snapshot
     const s = run.input.s
     return <>

@@ -27,5 +27,142 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "window-rule",
+            "title": "Optimal groups are neighbours"
+          },
+          {
+            "id": "edge-single-score",
+            "title": "Edge case: k is 1"
+          },
+          {
+            "id": "edge-all-chosen",
+            "title": "Edge case: k equals the list length"
+          },
+          {
+            "id": "edge-repeated-scores",
+            "title": "Edge case: repeated scores"
+          },
+          {
+            "id": "edge-unsorted-input",
+            "title": "Edge case: unsorted input"
+          },
+          {
+            "id": "edge-zero-score",
+            "title": "Edge case: a zero score"
+          },
+          {
+            "id": "edge-best-not-first",
+            "title": "Edge case: best window is not first"
+          },
+          {
+            "id": "edge-invalid-k",
+            "title": "Edge case: k larger than the list"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "sorted-neighbours",
+            "title": "Sorting makes clusters adjacent"
+          },
+          {
+            "id": "endpoints-decide",
+            "title": "Only the endpoints set the spread"
+          },
+          {
+            "id": "slide-window",
+            "title": "Slide a window of length k"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "all-subsets",
+            "title": "Try every group of k"
+          },
+          {
+            "id": "unsorted-windows",
+            "title": "Windows on the unsorted list"
+          },
+          {
+            "id": "sorted-pairs",
+            "title": "Compare every pair of endpoints"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Sort the scores"
+          },
+          {
+            "id": "window",
+            "title": "Check each window of k"
+          },
+          {
+            "id": "done",
+            "title": "Return the smallest spread"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

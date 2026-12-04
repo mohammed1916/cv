@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1441',
@@ -15,13 +17,12 @@ const definition = {
     { name: "Push and pop simulation", intuition: "Push each number and pop it when it is not part of the target.", time: "O(n)", space: "O(target)" },
   ],
   examples: [
-    { label: 'Gap', input: '{"target":[1,3],"n":3}' },
-    { label: 'Full', input: '{"target":[1,2,3],"n":3}' },
-    { label: 'Late', input: '{"target":[4,6],"n":6}' },
-    { label: 'Single target', input: '{"target":[1],"n":1}' },
-    { label: 'Full target, no gaps', input: '{"target":[1,2,3],"n":3}' },
+    { label: 'Mixed gaps', input: '{"target":[2,3,5],"n":6}' },
+    { label: 'Single value', input: '{"target":[1],"n":1}' },
+    { label: 'Late single value', input: '{"target":[7],"n":8}' },
+    { label: 'Stops early', input: '{"target":[1,2],"n":5}' },
     { label: 'Largest n', input: '{"target":[100],"n":100}' },
-    { label: 'Long run: n 100, 10 targets', input: '{"target":[1,16,25,34,48,49,64,72,76,78],"n":100}' },
+    { label: 'Scattered targets', input: '{"target":[4,9,10,21,30],"n":30}' },
   ],
   complexity: 'Time O(n) · Space O(target length) for the kept stack.',
   url: 'https://leetcode.com/problems/build-an-array-with-stack-operations/',
@@ -49,7 +50,9 @@ function StreamVisual({ step }) {
 }
 
 export default function BuildArrayWithStack() {
-  return <AlgorithmWorkspace definition={definition}
+  return <StepModeWorkspace definition={definition}
+    storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <StreamVisual step={step} />}
     renderReasoning={() => <p>A value that the target skips is pushed and popped; a value the target needs is pushed and left in place.</p>} />
 }

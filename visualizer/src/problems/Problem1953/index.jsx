@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1953',
@@ -11,13 +13,14 @@ const definition = {
   inputLabel: 'JSON array of milestone counts (e.g. [4,1,1])',
   url: 'https://leetcode.com/problems/maximum-number-of-weeks-for-which-you-can-work/',
   complexity: 'O(n) time and O(1) extra space for the sum and maximum.',
+  intuition: 'The largest project caps the weeks. Every other milestone can separate two of its weeks, so a dominant project gets at most rest plus one more week than the rest combined.',
   question: "Find the maximum number of weeks you can work on projects with a given number of milestones each, without working on two milestones of a row in one week.",
   approaches: [
     { name: "Greedy formula", intuition: "The largest project caps the weeks; if it outnumbers the rest by more than one, add rest plus one, otherwise add everything.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
     { label: 'Capped by the largest', input: '[4,1,1]' },
-    { label: 'Balanced', input: '[1,2,3]' },
+    { label: 'Balanced', input: '[2,3,2]' },
     { label: 'Single project at the limit', input: '[30]' },
     { label: 'Equal projects', input: '[5,5,5]' },
     { label: 'Long run: eight projects', input: '[17,2,7,28,1,26,19,24]' },
@@ -25,8 +28,11 @@ const definition = {
 }
 
 export default function Problem1953Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const max = Math.max(...run.input.milestones)
       return <>

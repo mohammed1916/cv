@@ -16,9 +16,14 @@
     "done": "Delete all folders having duplicate nonempty subtree structures in one simultaneous pass."
   },
   "edgeCases": [
-    "Empty leaves alone are not duplicate structures",
-    "Deletion-created duplicates must survive the single pass",
-    "All top-level trees are duplicate"
+    "Leaf folders with no subfolders are not duplicates",
+    "Same child name with a different subtree is not a duplicate",
+    "Identical top-level folders are both removed",
+    "A subfolder of a removed folder is removed with it",
+    "Duplicates at different depths are both removed",
+    "When the parents differ, only the matching inner folders are removed",
+    "Child order does not change a signature",
+    "An empty path list is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-leaves", "title": "Edge case: leaf folders" },
+          { "id": "edge-different-subtrees", "title": "Edge case: same name, different subtree" },
+          { "id": "edge-identical-pair", "title": "Edge case: identical top-level folders" },
+          { "id": "edge-subfolder", "title": "Edge case: subfolder of a removed folder" },
+          { "id": "edge-nested", "title": "Edge case: duplicates at different depths" },
+          { "id": "edge-only-inner", "title": "Edge case: only inner folders match" },
+          { "id": "edge-child-order", "title": "Edge case: child order" },
+          { "id": "edge-empty", "title": "Edge case: empty path list" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "signature-idea", "title": "A folder's signature" },
+          { "id": "mark-before-delete", "title": "Mark before deleting" },
+          { "id": "count-repeats", "title": "Count repeated signatures" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-compare", "title": "Compare every pair of folders" },
+          { "id": "canonical-strings", "title": "Canonical strings" },
+          { "id": "subtree-ids", "title": "Subtree ids" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build", "title": "Build the folder tree" },
+          { "id": "signature", "title": "Compute signatures" },
+          { "id": "mark", "title": "Mark duplicates" },
+          { "id": "done", "title": "Collect remaining folders" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { edgeExamples } from './learningSteps'
 
 const definition = {
   number: meta.number,
@@ -12,15 +15,10 @@ const definition = {
   approaches: [
     { name: "Waiting counts", intuition: "Keep a count of numbers still waiting for their partner and pair each new number when its partner is waiting.", time: "O(n)", space: "O(n)" },
   ],
-  examples: [
-    { label: 'Mixed', input: '{"nums":[1,1,2,4,5,7],"k":8}' },
-    { label: 'Repeated pairs', input: '{"nums":[3,1,3,1,3,1],"k":4}' },
-    { label: 'No partners', input: '{"nums":[2,2,9],"k":5}' },
-    { label: 'One number', input: '{"nums":[5],"k":2}' },
-    { label: 'Equal numbers', input: '{"nums":[3,3,3],"k":3}' },
-    { label: 'Largest values', input: '{"nums":[100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100],"k":200}' },
-    { label: 'Long run: 20 numbers', input: '{"nums":[8,28,22,78,70,53,51,24,82,5,20,34,82,74,43,56,81,82,76,91],"k":50}' },
-  ],
+  examples: edgeExamples.map(({ label, input }) => ({ label, input })),
+}
+
+const cell  ],
 }
 
 const cell = (state) => ({
@@ -31,7 +29,7 @@ const cell = (state) => ({
 })
 
 export default function MaxKSumPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { index, value, need, pairs, counts, outcome } = step.snapshot
     const k = run.input.k
     return <>

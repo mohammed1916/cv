@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2000',
@@ -20,12 +22,15 @@ const definition = {
 }
 
 export default function ReversePrefixOfWord() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
-    const { chars, left, right, boundary, ch } = step.snapshot
-    return <>
-      <IndexedSequence label={`Word, reversing up to the first ${ch}`} length={chars.length} valueAt={i => chars[i]} active={right >= 0 ? right : boundary}
-        roleAt={i => (i === left && left >= 0 ? 'l' : '') + (i === right && right >= 0 ? ' r' : '') + (i === boundary && boundary >= 0 && right < 0 ? 'boundary' : '')} />
-      <p>{boundary >= 0 ? `Boundary at index ${boundary}.` : `${ch} does not occur, so nothing changes.`} {left >= 0 ? `Pointers: l = ${left}, r = ${right}.` : ''}</p>
-    </>
-  }} renderReasoning={() => <p>Only the prefix up to the first occurrence changes. Two pointers swap symmetric positions inside that prefix until they meet.</p>} />
+  return <StepModeWorkspace definition={definition} storyguide={storyguide}
+    getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => {
+      const { chars, left, right, boundary, ch } = step.snapshot
+      return <>
+        <IndexedSequence label={`Word, reversing up to the first ${ch}`} length={chars.length} valueAt={i => chars[i]} active={right >= 0 ? right : boundary}
+          roleAt={i => (i === left && left >= 0 ? 'l' : '') + (i === right && right >= 0 ? ' r' : '') + (i === boundary && boundary >= 0 && right < 0 ? 'boundary' : '')} />
+        <p>{boundary >= 0 ? `Boundary at index ${boundary}.` : `${ch} does not occur, so nothing changes.`} {left >= 0 ? `Pointers: l = ${left}, r = ${right}.` : ''}</p>
+      </>
+    }}
+    renderReasoning={() => <p>Only the prefix up to the first occurrence changes. Two pointers swap symmetric positions inside that prefix until they meet.</p>} />
 }

@@ -27,5 +27,142 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "occurrence-rule",
+            "title": "Only the first occurrence matters"
+          },
+          {
+            "id": "edge-boundary-first",
+            "title": "Edge case: boundary at the first character"
+          },
+          {
+            "id": "edge-absent",
+            "title": "Edge case: the letter is absent"
+          },
+          {
+            "id": "edge-boundary-last",
+            "title": "Edge case: boundary at the last character"
+          },
+          {
+            "id": "edge-single-character",
+            "title": "Edge case: one-letter word"
+          },
+          {
+            "id": "edge-odd-middle",
+            "title": "Edge case: odd-length prefix"
+          },
+          {
+            "id": "edge-later-copies",
+            "title": "Edge case: later copies of the letter"
+          },
+          {
+            "id": "edge-input-limits",
+            "title": "Edge case: word length limits"
+          },
+          {
+            "id": "edge-invalid-input",
+            "title": "Edge case: invalid letter"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-boundary",
+            "title": "The first occurrence sets the boundary"
+          },
+          {
+            "id": "intuition-mirror",
+            "title": "Mirrored swaps"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-slice-reverse",
+            "title": "Slice and reverse"
+          },
+          {
+            "id": "alt-stack",
+            "title": "Reverse with a stack"
+          },
+          {
+            "id": "alt-build-backwards",
+            "title": "Build backwards"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-two-pointers",
+            "title": "Two pointers on a copy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Find the boundary"
+          },
+          {
+            "id": "swap",
+            "title": "Swap inward"
+          },
+          {
+            "id": "done",
+            "title": "Return the result"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

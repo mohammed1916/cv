@@ -27,5 +27,138 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "edge-duplicates",
+            "title": "Edge case: duplicate entries"
+          },
+          {
+            "id": "edge-too-long",
+            "title": "Edge case: pattern longer than word"
+          },
+          {
+            "id": "edge-whole-word",
+            "title": "Edge case: pattern equals word"
+          },
+          {
+            "id": "edge-repeated",
+            "title": "Edge case: repeated occurrences"
+          },
+          {
+            "id": "edge-subsequence",
+            "title": "Edge case: letters out of contiguous order"
+          },
+          {
+            "id": "edge-single-letter",
+            "title": "Edge case: one-letter pattern"
+          },
+          {
+            "id": "edge-no-match",
+            "title": "Edge case: no pattern appears"
+          },
+          {
+            "id": "edge-input-limits",
+            "title": "Edge case: input size limits"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "contiguous-test",
+            "title": "A contiguous block"
+          },
+          {
+            "id": "independent-checks",
+            "title": "Each entry decided alone"
+          },
+          {
+            "id": "fixed-word",
+            "title": "The word is scanned, not rebuilt"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "naive-scan",
+            "title": "Scan every start position"
+          },
+          {
+            "id": "library-search",
+            "title": "Use a built-in substring test"
+          },
+          {
+            "id": "shared-automaton",
+            "title": "Build one matcher for all patterns"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "check",
+            "title": "Check each pattern"
+          },
+          {
+            "id": "done",
+            "title": "Return the count"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

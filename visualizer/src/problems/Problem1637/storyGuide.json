@@ -18,7 +18,8 @@
   "edgeCases": [
     "All x coordinates coincide",
     "Two points",
-    "Repeated coordinates do not create width"
+    "Repeated coordinates do not create width",
+    "Large coordinates give a wide strip"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +28,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-result", "title": "Expected result" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-only-x", "title": "Only x decides the strips" },
+          { "id": "req-y-ignored", "title": "Heights do not matter" },
+          { "id": "req-two-points", "title": "At least two points" },
+          { "id": "req-boundary", "title": "Boundary points are allowed" },
+          { "id": "req-width", "title": "Width is a difference" },
+          { "id": "edge-all-same-x", "title": "Edge: all x coordinates coincide" },
+          { "id": "edge-repeated-x", "title": "Edge: repeated coordinates add no width" },
+          { "id": "edge-two-points", "title": "Edge: two points" },
+          { "id": "edge-large-coordinates", "title": "Edge: large coordinates" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-number-line", "title": "Flatten to a number line" },
+          { "id": "intuition-neighbours", "title": "Empty strips sit between neighbours" },
+          { "id": "intuition-gap-empty", "title": "A neighbour gap holds no x value" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-all-pairs", "title": "Try every pair of x values" },
+          { "id": "alt-sort-neighbours", "title": "Sort, then measure neighbours" },
+          { "id": "alt-keep-duplicates", "title": "Keep duplicate x values" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-sort-neighbours", "title": "Chosen approach: sort and measure neighbours" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-sort", "title": "Sort the x values" },
+          { "id": "impl-gap", "title": "Measure each neighbour gap" },
+          { "id": "impl-done", "title": "Report the widest gap" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

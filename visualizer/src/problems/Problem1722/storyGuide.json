@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-statement", "title": "Two arrays and allowed swaps" },
+          { "id": "input-output", "title": "Input and output" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-positions", "title": "Compare position by position" },
+          { "id": "req-undirected", "title": "Swaps work both ways" },
+          { "id": "req-repeatable", "title": "Swaps can be reused" },
+          { "id": "req-chains", "title": "Swaps chain together" },
+          { "id": "req-independent", "title": "Groups never interact" },
+          { "id": "req-output", "title": "The answer is a count" },
+          { "id": "edge-no-swaps", "title": "Edge: no swaps permitted" },
+          { "id": "edge-single-position", "title": "Edge: one position" },
+          { "id": "edge-full-component", "title": "Edge: one component matches a permutation" },
+          { "id": "edge-repeated-supply", "title": "Edge: repeated value supplies are limited" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-components", "title": "Find the components" },
+          { "id": "intuition-pool", "title": "Count each component's values" },
+          { "id": "intuition-unavoidable", "title": "Which mismatches are forced" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Search every arrangement" },
+          { "id": "alt-global-pool", "title": "Count values across the whole array" },
+          { "id": "alt-pairwise-greedy", "title": "Match only across single swaps" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-components", "title": "Components with value pools" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-join", "title": "Join positions into groups" },
+          { "id": "impl-group", "title": "Open a group's value pool" },
+          { "id": "impl-match", "title": "Match each target position" },
+          { "id": "impl-done", "title": "Report the distance" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

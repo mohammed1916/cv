@@ -1,5 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { EDGE_EXAMPLES } from './learningSteps.js'
 
 const definition = {
   number: '1560',
@@ -8,22 +11,15 @@ const definition = {
   url: 'https://leetcode.com/problems/most-visited-sector-in-a-circular-track/',
   complexity: 'O(n + m) time for the simulation view, O(1) for the formula; the answer needs only the first and last rounds.',
   question: "Find the sectors visited most often by a marathon on a circular track.",
+  intuition: 'Only the first and last rounds decide the answer. The busiest sectors form the clockwise stretch from the start to the finish, split in two when the finish comes before the start.',
   approaches: [
     { name: "Start and end sector formula", intuition: "Only the first and last sectors matter, so compare where the run starts and ends.", time: "O(1)", space: "O(1)" },
   ],
-  examples: [
-    { label: 'No wrap', input: '{"n":6,"rounds":[2,4,5,6,1,3]}' },
-    { label: 'Wrap past the end', input: '{"n":8,"rounds":[7,1,2,3]}' },
-    { label: 'Single sector', input: '{"n":4,"rounds":[1,4,1]}' },
-    { label: 'Two sectors', input: '{"n":2,"rounds":[1,2]}' },
-    { label: 'Full cycle', input: '{"n":3,"rounds":[1,2,3,1,2]}' },
-    { label: 'Largest: n 100, 50 rounds', input: '{"n":100,"rounds":[1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1,100]}' },
-    { label: 'Long run: 50 rounds', input: '{"n":100,"rounds":[61,37,75,91,16,20,61,91,88,28,43,45,27,100,35,92,97,77,72,60,93,60,75,39,28,69,15,43,95,61,59,14,100,9,17,36,58,93,39,71,43,76,75,25,46,44,28,5,2,11]}' },
-  ],
+  examples: EDGE_EXAMPLES.map(({ label, input }) => ({ label, input })),
 }
 
 export default function MostVisitedSector() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { n } = run.input
     const { visits, segment, answer } = step.snapshot
     const top = Math.max(0, ...visits)

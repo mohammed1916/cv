@@ -16,9 +16,14 @@
     "done": "For every window length, maximize the minimum value among all windows."
   },
   "edgeCases": [
+    "Single value: one window of size 1",
     "Equal values share overlapping spans",
-    "Monotone increasing input",
-    "One window exists"
+    "Strictly increasing input",
+    "Strictly decreasing input",
+    "Zero as an ordinary value",
+    "Extreme negative and positive values",
+    "Repeated minimum separated by larger values",
+    "Whole array is the only window of its size"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "requirement-window-size-rule", "title": "Windows of one size" },
+          { "id": "edge-single-window", "title": "Edge case: single value" },
+          { "id": "edge-equal-values", "title": "Edge case: equal values" },
+          { "id": "edge-increasing", "title": "Edge case: increasing input" },
+          { "id": "edge-decreasing", "title": "Edge case: decreasing input" },
+          { "id": "edge-zero-value", "title": "Edge case: zero value" },
+          { "id": "edge-extreme-values", "title": "Edge case: extreme values" },
+          { "id": "edge-repeated-minimum", "title": "Edge case: repeated minimum" },
+          { "id": "edge-whole-array", "title": "Edge case: whole array window" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-nearest-smaller", "title": "Nearest smaller values bound a span" },
+          { "id": "intuition-span-length", "title": "A span gives a window length" },
+          { "id": "intuition-longer-serves-shorter", "title": "Longer windows serve shorter sizes" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alternative-every-window", "title": "Try every window" },
+          { "id": "alternative-sliding-minimum", "title": "Sliding minimum per size" },
+          { "id": "alternative-span-stack", "title": "Monotonic stack spans" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "left", "title": "Left borders" },
+          { "id": "right", "title": "Right borders" },
+          { "id": "spans", "title": "Record spans" },
+          { "id": "spread", "title": "Spread answers to shorter sizes" },
+          { "id": "done", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -16,9 +16,14 @@
     "done": "Find the leftmost index with equal sums strictly to its left and right."
   },
   "edgeCases": [
+    "A singleton has two empty sides",
     "Multiple balanced positions choose the first",
     "No position balances",
-    "A singleton has two empty sides"
+    "All zero values",
+    "A balance at the last index needs a zero left sum",
+    "Negative values",
+    "Empty input is rejected",
+    "Values outside the visualizer limit are rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-singleton", "title": "Edge case: a singleton" },
+          { "id": "edge-multiple-balances", "title": "Edge case: several balances" },
+          { "id": "edge-no-balance", "title": "Edge case: no balance" },
+          { "id": "edge-all-zeros", "title": "Edge case: all zeros" },
+          { "id": "edge-last-index", "title": "Edge case: balance at the last index" },
+          { "id": "edge-negatives", "title": "Edge case: negative values" },
+          { "id": "edge-empty-input", "title": "Edge case: empty input" },
+          { "id": "edge-value-limits", "title": "Edge case: value limits" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "two-sides", "title": "Two sides of one index" },
+          { "id": "total-gives-right", "title": "The total gives the right side" },
+          { "id": "running-left", "title": "The left side grows by one value" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "recompute-sides", "title": "Sum both sides at every index" },
+          { "id": "prefix-table", "title": "Store every prefix sum" },
+          { "id": "suffix-table", "title": "Store every suffix sum" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Total sum" },
+          { "id": "check", "title": "Compare sides" },
+          { "id": "advance", "title": "Move right" },
+          { "id": "done", "title": "Return the index" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

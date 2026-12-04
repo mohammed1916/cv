@@ -27,5 +27,150 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "goal",
+            "title": "The goal"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "edge-one-card",
+            "title": "One card in the row"
+          },
+          {
+            "id": "edge-one-end",
+            "title": "Take one card"
+          },
+          {
+            "id": "edge-take-all",
+            "title": "Take every card"
+          },
+          {
+            "id": "edge-leave-one",
+            "title": "Leave exactly one card"
+          },
+          {
+            "id": "edge-all-left",
+            "title": "Best split takes only from the left"
+          },
+          {
+            "id": "edge-all-right",
+            "title": "Best split takes only from the right"
+          },
+          {
+            "id": "edge-negative",
+            "title": "Negative values"
+          },
+          {
+            "id": "edge-ties",
+            "title": "Many equal values"
+          },
+          {
+            "id": "edge-size-limits",
+            "title": "Size and k limits"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "why-window",
+            "title": "One block stays in the middle"
+          },
+          {
+            "id": "why-swap",
+            "title": "A swap changes only two values"
+          },
+          {
+            "id": "why-best",
+            "title": "Keep the best split"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute-force",
+            "title": "Try every split"
+          },
+          {
+            "id": "alt-prefix-sums",
+            "title": "Prefix sums"
+          },
+          {
+            "id": "alt-window",
+            "title": "Smallest middle window"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-approach",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-take",
+            "title": "Take the first k"
+          },
+          {
+            "id": "impl-swap",
+            "title": "Swap one end"
+          },
+          {
+            "id": "impl-record",
+            "title": "Record the best"
+          },
+          {
+            "id": "impl-result",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

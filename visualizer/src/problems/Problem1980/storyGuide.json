@@ -5,27 +5,171 @@
   "strategy": "Flip the ith bit of the ith string. The resulting string differs from every input string at its own diagonal position, so no membership search is necessary.",
   "phases": [
     "start",
-    "inspect",
-    "update",
+    "flip",
     "done"
   ],
   "phasePurposes": {
-    "start": "Construct a binary string absent from the supplied equal-length strings.",
-    "inspect": "Flip the ith bit of the ith string. The resulting string differs from every input string at its own diagonal position, so no membership search is necessary.",
-    "update": "Flip the ith bit of the ith string. The resulting string differs from every input string at its own diagonal position, so no membership search is necessary.",
-    "done": "Construct a binary string absent from the supplied equal-length strings."
+    "start": "Start an empty answer that will get one bit per row.",
+    "flip": "Take bit i of row i and write the opposite bit at position i.",
+    "done": "The new string differs from every row at the diagonal position."
   },
   "edgeCases": [
     "A one-bit input has one opposite answer",
-    "Two different rows",
-    "A four-row collection sharing prefixes"
+    "Two rows leave two valid answers",
+    "Rows that share leading bits",
+    "Every diagonal bit is 1",
+    "Every diagonal bit is 0",
+    "The largest allowed input, n = 16",
+    "The answer must avoid every row",
+    "Duplicate rows are outside the input rules"
   ],
   "checks": [],
   "inputRules": [
-    "The input parser enforces the problem domain and explicit limits for an inspectable trace."
+    "The input parser enforces n between 1 and 16, binary strings of length n, and unique rows."
   ],
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "answer-rule",
+            "title": "The answer rule"
+          },
+          {
+            "id": "edge-one-bit",
+            "title": "Edge case: one bit"
+          },
+          {
+            "id": "edge-two-rows",
+            "title": "Edge case: two valid answers"
+          },
+          {
+            "id": "edge-shared-prefix",
+            "title": "Edge case: shared leading bits"
+          },
+          {
+            "id": "edge-all-ones",
+            "title": "Edge case: all diagonal ones"
+          },
+          {
+            "id": "edge-all-zeros",
+            "title": "Edge case: all diagonal zeros"
+          },
+          {
+            "id": "edge-largest",
+            "title": "Edge case: n equals 16"
+          },
+          {
+            "id": "edge-avoid-rows",
+            "title": "Edge case: avoid every row"
+          },
+          {
+            "id": "edge-duplicates",
+            "title": "Edge case: duplicate rows"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "diagonal-idea",
+            "title": "One bit from each row"
+          },
+          {
+            "id": "differs-at-diagonal",
+            "title": "Flip breaks each match"
+          },
+          {
+            "id": "no-search",
+            "title": "No search is needed"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "exhaustive",
+            "title": "Try every string"
+          },
+          {
+            "id": "random-candidate",
+            "title": "Try random strings"
+          },
+          {
+            "id": "diagonal-flip",
+            "title": "Flip the diagonal"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Start the answer"
+          },
+          {
+            "id": "flip",
+            "title": "Flip each diagonal bit"
+          },
+          {
+            "id": "done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

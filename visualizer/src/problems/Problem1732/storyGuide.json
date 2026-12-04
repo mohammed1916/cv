@@ -1,5 +1,4 @@
 {
-  "number": "1732",
   "title": "Find the Highest Altitude",
   "goal": "Find the highest altitude along a route starting at altitude zero.",
   "strategy": "Running sums recover the altitude after each segment. Include the initial zero because every later point could be lower.",
@@ -20,6 +19,7 @@
     "Always climbing",
     "No elevation change"
   ],
+  "number": "1732",
   "checks": [],
   "inputRules": [
     "The input parser enforces the problem domain and explicit limits for an inspectable trace."
@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "gain-meaning", "title": "Each gain is a change between points" },
+          { "id": "start-counts", "title": "The start point counts" },
+          { "id": "answer-maximum", "title": "The answer is a maximum" },
+          { "id": "edge-start-highest", "title": "Edge case: starting point remains highest" },
+          { "id": "edge-always-climbing", "title": "Edge case: always climbing" },
+          { "id": "edge-no-change", "title": "Edge case: no elevation change" },
+          { "id": "input-limits", "title": "Input limits" },
+          { "id": "one-pass", "title": "One pass is enough" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "running-total", "title": "Altitude is a running total" },
+          { "id": "record-peak", "title": "Keep the peak so far" },
+          { "id": "why-start", "title": "Why zero is a candidate" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force", "title": "Re-sum from the start for each point" },
+          { "id": "store-all", "title": "Store every altitude, then take the maximum" },
+          { "id": "running-max", "title": "Track the running total and its maximum" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start-altitude", "title": "Start at altitude zero" },
+          { "id": "apply-gain", "title": "Apply each gain" },
+          { "id": "record-highest", "title": "Record the highest altitude" },
+          { "id": "return-result", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -16,9 +16,14 @@
     "done": "Compute the value after a sequence of increment and decrement operations."
   },
   "edgeCases": [
+    "One increment",
+    "One decrement drops X below zero",
     "All decrements produce a negative result",
     "Operations cancel completely",
-    "One increment"
+    "Operator before or after X",
+    "Maximum length of 100 operations",
+    "Empty list is rejected",
+    "Malformed operation is rejected"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-one-increment", "title": "Edge case: one increment" },
+          { "id": "edge-one-decrement", "title": "Edge case: one decrement below zero" },
+          { "id": "edge-all-decrements", "title": "Edge case: all decrements" },
+          { "id": "edge-cancel", "title": "Edge case: operations cancel" },
+          { "id": "edge-operator-position", "title": "Edge case: operator before or after X" },
+          { "id": "edge-max-length", "title": "Edge case: 100 operations" },
+          { "id": "edge-empty-rejected", "title": "Edge case: empty list" },
+          { "id": "edge-malformed-rejected", "title": "Edge case: malformed operation" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "sign-decides", "title": "The sign sits in the middle" },
+          { "id": "one-running-value", "title": "One running value" },
+          { "id": "order-does-not-matter", "title": "Position does not change the sign" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "literal-table", "title": "Match the four spellings" },
+          { "id": "count-both-signs", "title": "Count pluses and minuses" },
+          { "id": "simulate-running-value", "title": "Simulate one running value" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start X at zero" },
+          { "id": "op", "title": "Apply each operation" },
+          { "id": "done", "title": "Return the value" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -16,9 +16,14 @@
     "done": "Minimize wasted capacity with at most k resizing operations."
   },
   "edgeCases": [
+    "One time means one block, with no waste",
     "No resize means one maximum capacity",
+    "One resize can split the demand into two capacities",
     "A resize between every pair eliminates waste",
-    "Constant demand needs no resizing"
+    "Constant demand needs no resizing",
+    "Increasing demand with no resize wastes the most",
+    "A spike sets the size of its whole block",
+    "The largest legal k is n - 1"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,81 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "edge-single-time", "title": "Edge case: one time" },
+          { "id": "edge-no-resize", "title": "Edge case: no resize" },
+          { "id": "edge-one-resize", "title": "Edge case: one resize helps" },
+          { "id": "edge-resize-every-time", "title": "Edge case: a resize between every pair" },
+          { "id": "edge-constant", "title": "Edge case: constant demand" },
+          { "id": "edge-increasing", "title": "Edge case: increasing demand" },
+          { "id": "edge-spike", "title": "Edge case: a spike sets its block size" },
+          { "id": "edge-max-k", "title": "Edge case: largest k" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "block-capacity", "title": "Each block needs its maximum" },
+          { "id": "cut-points", "title": "Resizes are cuts" },
+          { "id": "reuse-prefixes", "title": "Reuse smaller answers" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-size", "title": "Try every size" },
+          { "id": "try-every-cut-set", "title": "Try every cut set" },
+          { "id": "dp-over-blocks", "title": "Fill a block table" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "fill", "title": "Fill table" },
+          { "id": "done", "title": "Result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

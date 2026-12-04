@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-order", "title": "The sorted list of sums" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "single-value", "title": "One value, one subarray" },
+          { "id": "smallest-rank", "title": "Smallest rank" },
+          { "id": "largest-rank", "title": "Largest rank" },
+          { "id": "full-range", "title": "Every rank" },
+          { "id": "repeated-values", "title": "Repeated sums stay separate" },
+          { "id": "tie-split", "title": "A window that splits a tie" },
+          { "id": "unsorted-generation", "title": "Generated order is not sorted" },
+          { "id": "longest-input", "title": "Longest allowed input" },
+          { "id": "middle-window", "title": "Window away from both ends" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "why-every-subarray", "title": "Why every subarray" },
+          { "id": "why-running-sum", "title": "Why a running sum" },
+          { "id": "why-sort-ranks", "title": "Why sort before adding" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "recompute-each-sum", "title": "Brute force: recompute each sum" },
+          { "id": "frontier-heap", "title": "Smallest sums with a heap" },
+          { "id": "value-search", "title": "Search on the value" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "setup-list", "title": "Start the list" },
+          { "id": "generate-sums", "title": "Generate every sum" },
+          { "id": "sort-sums", "title": "Sort the sums" },
+          { "id": "pick-range", "title": "Add the requested ranks" },
+          { "id": "finish-answer", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

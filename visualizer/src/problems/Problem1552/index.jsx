@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes from './LearningScenes'
+import { getLearningSteps, EDGE_EXAMPLES } from './learningSteps.js'
 
 const definition = {
   number: '1552',
@@ -8,23 +11,20 @@ const definition = {
   inputLabel: 'Object with positions and m (JSON)',
   url: 'https://leetcode.com/problems/magnetic-force-between-two-balls/',
   complexity: 'O(n log n) for sorting and O(n log D) for the search over gaps D, with O(n) space.',
-  question: "Place m balls in n positions so the smallest distance between any two balls is as large as possible.",
+  question: "Pick m of the basket positions so that the closest pair of chosen baskets is as far apart as possible.",
   approaches: [
     { name: "Binary search on distance", intuition: "Search over distances; for each one, a greedy scan checks whether m balls fit.", time: "O(n log n + n log D)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Five slots', input: '{"positions":[1,2,3,4,7],"m":3}' },
-    { label: 'Two balls', input: '{"positions":[5,4,3,2,1,9],"m":2}' },
-    { label: 'Tight', input: '{"positions":[1,4,9,10],"m":4}' },
-    { label: 'Two positions', input: '{"positions":[1,2],"m":2}' },
-    { label: 'Consecutive positions', input: '{"positions":[1,2,3,4],"m":2}' },
-    { label: 'Largest: 12 positions, m 12', input: '{"positions":[1,4,7,10,13,16,19,22,25,28,29,30],"m":12}' },
-    { label: 'Long run: 12 positions', input: '{"positions":[23,2,22,14,9,20,27,17,4,1,11,29],"m":5}' },
+    ...EDGE_EXAMPLES,
+    { label: 'Tight chain', input: '{"positions":[1,5,6,12],"m":3}' },
+    { label: 'Long run: twelve positions', input: '{"positions":[30,27,24,21,18,15,12,9,6,3,1,2],"m":6}' },
+    { label: 'Spread out', input: '{"positions":[2,3,5,8,13,21,30],"m":4}' },
   ],
 }
 
 export default function MagneticBalls() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { positions, lo, hi, mid, placed, ok } = step.snapshot
     const span = Math.max(1, positions[positions.length - 1] - positions[0])
     return <>

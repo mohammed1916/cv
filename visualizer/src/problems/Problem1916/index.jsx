@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyguide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1916',
@@ -9,7 +11,7 @@ const definition = {
   build: buildTrace,
   code,
   python,
-  inputLabel: 'JSON prevRoom array, prevRoom[0] = -1 (e.g. [-1,0,0,1,1])',
+  inputLabel: 'JSON prevRoom array, prevRoom[0] = -1 (e.g. [-1,0,0,2])',
   url: 'https://leetcode.com/problems/count-ways-to-build-rooms-in-an-ant-colony/',
   complexity: 'O(n) time for the subtree sizes and O(n log MOD) for the modular inverses. The visualization caps n at 12.',
   question: "Count the number of orders in which rooms of an ant colony can be built when each room needs its parent built first.",
@@ -17,18 +19,21 @@ const definition = {
     { name: "Tree DP with subtree sizes", intuition: "Multiply factorial-style counts by inverse subtree sizes, combining children bottom-up.", time: "O(n log MOD)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Five rooms', input: '[-1,0,0,1,1]' },
-    { label: 'Chain', input: '[-1,0,1,2]' },
-    { label: 'Single room', input: '[-1]' },
-    { label: 'Siblings share a parent', input: '[-1,0,0,0]' },
-    { label: 'Chain of twelve rooms', input: '[-1,0,1,2,3,4,5,6,7,8,9,10]' },
-    { label: 'Long run: 12 rooms, random parents', input: '[-1,0,0,1,0,1,0,4,4,3,6,6]' },
+    { label: 'Small fork', input: '[-1,0,0,2]' },
+    { label: 'Two siblings under the root', input: '[-1,0,0]' },
+    { label: 'Chain from the root', input: '[-1,0,1,2]' },
+    { label: 'Parent listed after its child', input: '[-1,3,3,0]' },
+    { label: 'Balanced tree of seven rooms', input: '[-1,0,0,1,1,2,2]' },
+    { label: 'Long run: twelve rooms', input: '[-1,0,0,0,1,1,2,2,3,3,4,5]' },
   ],
 }
 
 export default function Problem1916Visualizer() {
-  return <AlgorithmWorkspace
+  return <StepModeWorkspace
     definition={definition}
+    storyguide={storyguide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const roles = {}
       if (step.room !== null && step.room >= 0) roles[step.room] = 'focus'

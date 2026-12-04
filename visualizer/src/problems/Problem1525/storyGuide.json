@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input", "title": "The input string" },
+          { "id": "problem-goal", "title": "What to count" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "requirement-letters", "title": "Lowercase letters only" },
+          { "id": "requirement-split", "title": "Two nonempty parts" },
+          { "id": "requirement-distinct", "title": "Distinct, not total" },
+          { "id": "requirement-count", "title": "Count the good splits" },
+          { "id": "edge-repeated", "title": "Edge: one repeated letter" },
+          { "id": "edge-no-split", "title": "Edge: no split point" },
+          { "id": "edge-all-distinct", "title": "Edge: all letters different" },
+          { "id": "edge-boundary", "title": "Edge: longest input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-growth", "title": "Prefixes only gain letters" },
+          { "id": "intuition-scan", "title": "Two scans fill both tallies" },
+          { "id": "intuition-compare", "title": "One comparison per split" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-recount", "title": "Recount each side" },
+          { "id": "alt-moving", "title": "Move one letter across" },
+          { "id": "alt-prefix-suffix", "title": "Precompute both tallies" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-prefix-suffix", "title": "Chosen approach" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build-start", "title": "Start with no counts" },
+          { "id": "build-prefix", "title": "Prefix counts" },
+          { "id": "build-suffix", "title": "Suffix counts" },
+          { "id": "build-compare", "title": "Compare each split" },
+          { "id": "build-count", "title": "Count good splits" },
+          { "id": "build-done", "title": "Return the total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

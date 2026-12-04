@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "edge-strict-decrease",
+            "title": "Edge case: strictly decreasing values"
+          },
+          {
+            "id": "edge-all-equal",
+            "title": "Edge case: all values equal"
+          },
+          {
+            "id": "edge-equal-then-rise",
+            "title": "Edge case: equal value then a rise"
+          },
+          {
+            "id": "edge-late-minimum",
+            "title": "Edge case: smallest value comes last"
+          },
+          {
+            "id": "edge-best-not-global-min",
+            "title": "Edge case: best pair is not the global minimum"
+          },
+          {
+            "id": "edge-only-candidate",
+            "title": "Edge case: only one candidate pair"
+          },
+          {
+            "id": "edge-value-bounds",
+            "title": "Edge case: extreme values 1 and 1000"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Edge case: a single value is rejected"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "running-minimum",
+            "title": "Track the smallest value so far"
+          },
+          {
+            "id": "candidate-per-value",
+            "title": "Each value has one best partner"
+          },
+          {
+            "id": "order-matters",
+            "title": "Order decides which pair is valid"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "all-pairs",
+            "title": "Try every pair"
+          },
+          {
+            "id": "suffix-maximum",
+            "title": "Scan from the right"
+          },
+          {
+            "id": "sort-values",
+            "title": "Sort the values first"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Start with the first value"
+          },
+          {
+            "id": "scan",
+            "title": "Compare with the minimum"
+          },
+          {
+            "id": "update",
+            "title": "Update the minimum"
+          },
+          {
+            "id": "done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './learningSteps'
 
 const definition = {
   number: '1570',
@@ -13,18 +15,17 @@ const definition = {
     { name: "Store nonzero entries", intuition: "Keep only the nonzero entries of one vector and multiply them by matching entries of the other.", time: "O(n)", space: "O(k)" },
   ],
   examples: [
-    { label: 'Sparse overlap', input: '{"a":[0,4,0,-2,1],"b":[3,0,1,2,0]}' },
-    { label: 'No overlap', input: '{"a":[5,0,0],"b":[0,0,2]}' },
-    { label: 'Dense-ish', input: '{"a":[2,0,5],"b":[1,0,2]}' },
-    { label: 'Single zero pair', input: '{"a":[0],"b":[0]}' },
-    { label: 'Equal sequences', input: '{"a":[2,2],"b":[2,2]}' },
-    { label: 'Largest: 12 items, extremes', input: '{"a":[5,-5,5,-5,5,-5,5,-5,5,-5,5,-5],"b":[-5,5,-5,5,-5,5,-5,5,-5,5,-5,5]}' },
-    { label: 'Long run: 12 items', input: '{"a":[-3,3,5,0,0,1,-2,5,-4,0,-4,-2],"b":[3,2,3,5,-5,3,0,1,-3,-4,3,2]}' },
+    { label: 'Overlap at two indices', input: '{"a":[3,0,-2,0,4],"b":[1,5,2,0,-1]}' },
+    { label: 'Disjoint support', input: '{"a":[1,0,2,0],"b":[0,3,0,4]}' },
+    { label: 'Zero vector', input: '{"a":[0,0,0],"b":[4,-2,1]}' },
+    { label: 'Single coordinate', input: '{"a":[-3],"b":[5]}' },
+    { label: 'Negative products', input: '{"a":[-2,0,4],"b":[-1,0,-5]}' },
+    { label: 'Dense match', input: '{"a":[1,2,3,4],"b":[4,3,2,1]}' },
   ],
 }
 
 export default function SparseDotProduct() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { index, store, total } = step.snapshot
     const stored = new Set(store.map(entry => entry.index))
     return <>
