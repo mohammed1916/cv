@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "window-rule",
+            "title": "The window rule"
+          },
+          {
+            "id": "edge-strict-equality",
+            "title": "Edge case: equality is not enough"
+          },
+          {
+            "id": "edge-single-element",
+            "title": "Edge case: a single element"
+          },
+          {
+            "id": "edge-single-large-value",
+            "title": "Edge case: one large value"
+          },
+          {
+            "id": "edge-full-plateau",
+            "title": "Edge case: a full plateau"
+          },
+          {
+            "id": "edge-small-neighbour",
+            "title": "Edge case: a small neighbour"
+          },
+          {
+            "id": "edge-no-window",
+            "title": "Edge case: no window qualifies"
+          },
+          {
+            "id": "edge-threshold-floor",
+            "title": "Edge case: the smallest threshold"
+          },
+          {
+            "id": "edge-empty-input",
+            "title": "Edge case: empty input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "minimum-span",
+            "title": "Each element as the minimum"
+          },
+          {
+            "id": "product-test",
+            "title": "Test the widest span"
+          },
+          {
+            "id": "stack-boundaries",
+            "title": "Find boundaries with a stack"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "all-windows",
+            "title": "Try every window"
+          },
+          {
+            "id": "every-length",
+            "title": "Try every length"
+          },
+          {
+            "id": "monotonic-stack",
+            "title": "Monotonic stack spans"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-approach",
+            "title": "Chosen approach"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "build-bounds",
+            "title": "Find each element's bounds"
+          },
+          {
+            "id": "check-spans",
+            "title": "Test each span"
+          },
+          {
+            "id": "return-result",
+            "title": "Return the length"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -27,5 +27,152 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-count-pairs",
+            "title": "A way is a pair of counts"
+          },
+          {
+            "id": "edge-zero-budget",
+            "title": "Edge case: zero budget"
+          },
+          {
+            "id": "edge-both-too-expensive",
+            "title": "Edge case: both items too expensive"
+          },
+          {
+            "id": "edge-pens-too-expensive",
+            "title": "Edge case: pens too expensive"
+          },
+          {
+            "id": "edge-equal-prices",
+            "title": "Edge case: equal prices"
+          },
+          {
+            "id": "edge-pens-fill-budget",
+            "title": "Edge case: pens use the whole budget"
+          },
+          {
+            "id": "edge-pencils-fill-budget",
+            "title": "Edge case: pencils use the whole budget"
+          },
+          {
+            "id": "edge-leftover-money",
+            "title": "Edge case: leftover money"
+          },
+          {
+            "id": "edge-large-budget",
+            "title": "Edge case: large budget, cheap pencil"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-fix-pens",
+            "title": "Fix the pen count"
+          },
+          {
+            "id": "intuition-remaining-budget",
+            "title": "Money left after the pens"
+          },
+          {
+            "id": "intuition-sum-choices",
+            "title": "Sum the pencil choices"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-nested-pairs",
+            "title": "Try every pair of counts"
+          },
+          {
+            "id": "alt-pens-closed-form",
+            "title": "Loop over pens, closed-form pencils"
+          },
+          {
+            "id": "alt-dynamic-programming",
+            "title": "Table of ways per amount"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "init-ways",
+            "title": "Start the total",
+            "source": "algorithm-trace-filtered",
+            "phase": "setup"
+          },
+          {
+            "id": "count-pens",
+            "title": "Count pencils for each pen count",
+            "source": "algorithm-trace-filtered",
+            "phase": "count"
+          },
+          {
+            "id": "return-ways",
+            "title": "Return the total",
+            "source": "algorithm-trace-filtered",
+            "phase": "done"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

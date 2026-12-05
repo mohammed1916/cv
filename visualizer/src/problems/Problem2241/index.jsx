@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const DENOMS = [20, 50, 100, 200, 500]
 
@@ -22,16 +24,16 @@ const definition = {
     { name: "Greedy denomination count", intuition: "Keep a count of each note; a withdrawal takes the largest notes first and is refused if it cannot be formed exactly.", time: "O(1) per note type", space: "O(1)" },
   ],
   examples: [
-    { label: 'Largest first', input: '{"ops":[{"op":"deposit","counts":[0,0,0,3,1]},{"op":"withdraw","amount":600},{"op":"withdraw","amount":500},{"op":"withdraw","amount":400},{"op":"withdraw","amount":20}]}' },
-    { label: 'Small notes', input: '{"ops":[{"op":"deposit","counts":[2,1,0,0,0]},{"op":"withdraw","amount":70},{"op":"withdraw","amount":50}]}' },
-    { label: 'Single deposit', input: '{"ops":[{"op":"deposit","counts":[1,0,0,0,0]}]}' },
-    { label: 'Largest counts, big withdraw', input: '{"ops":[{"op":"deposit","counts":[0,0,0,0,20]},{"op":"withdraw","amount":5000}]}' },
-    { label: 'Long run: twelve calls', input: '{"ops":[{"op":"deposit","counts":[3,1,4,1,5]},{"op":"withdraw","amount":600},{"op":"deposit","counts":[2,7,1,8,2]},{"op":"withdraw","amount":400},{"op":"deposit","counts":[0,5,9,0,3]},{"op":"withdraw","amount":1200},{"op":"deposit","counts":[6,2,0,1,4]},{"op":"withdraw","amount":300},{"op":"deposit","counts":[1,1,1,1,1]},{"op":"withdraw","amount":200},{"op":"deposit","counts":[4,4,4,4,4]},{"op":"withdraw","amount":900}]}' },
+    { label: 'Refused, then kept', input: '{"ops":[{"op":"deposit","counts":[1,0,0,0,0]},{"op":"withdraw","amount":40},{"op":"withdraw","amount":20}]}' },
+    { label: 'Greedy refuses 60', input: '{"ops":[{"op":"deposit","counts":[3,1,0,0,0]},{"op":"withdraw","amount":60}]}' },
+    { label: 'Two deposits combine', input: '{"ops":[{"op":"deposit","counts":[1,0,0,0,0]},{"op":"deposit","counts":[0,2,0,0,0]},{"op":"withdraw","amount":70}]}' },
+    { label: 'Exact total', input: '{"ops":[{"op":"deposit","counts":[2,0,1,0,0]},{"op":"withdraw","amount":140}]}' },
   ],
 }
 
 export default function AtmMachine() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => <>
     <table aria-label="Notes in the machine">
       <thead><tr>{DENOMS.map(d => <th key={d} scope="col">${d}</th>)}</tr></thead>
       <tbody><tr>{step.counts.map((c, k) => <td key={k} data-current={step.pick === k ? 'true' : undefined}

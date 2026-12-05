@@ -17,8 +17,13 @@
   },
   "edgeCases": [
     "Equality with the threshold is excluded",
-    "A low threshold can reject every singleton",
-    "A large threshold admits every subarray"
+    "A low threshold rejects every value on its own",
+    "A large threshold admits every subarray",
+    "One element input",
+    "Minimum values make many windows",
+    "A large first value forces the window to shrink",
+    "A value at or above k leaves no window",
+    "The whole array is the only window"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "score-rule", "title": "Score is sum times length" },
+          { "id": "edge-equality", "title": "Edge case: equal to the limit" },
+          { "id": "edge-low-threshold", "title": "Edge case: low threshold" },
+          { "id": "edge-large-threshold", "title": "Edge case: large threshold" },
+          { "id": "edge-single-value", "title": "Edge case: one element" },
+          { "id": "edge-all-ones", "title": "Edge case: minimum values" },
+          { "id": "edge-shrink-run", "title": "Edge case: large first value" },
+          { "id": "edge-empty-window", "title": "Edge case: value at the limit" },
+          { "id": "edge-whole-array", "title": "Edge case: whole array" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "positive-growth", "title": "Positive values only grow" },
+          { "id": "window-moves-right", "title": "The left end only moves right" },
+          { "id": "suffix-count", "title": "Count every valid start at once" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force", "title": "Check every subarray" },
+          { "id": "prefix-search", "title": "Prefix sums with binary search" },
+          { "id": "sliding-window", "title": "Sliding window" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "grow-window", "title": "Grow the window", "source": "algorithm-trace-filtered", "phase": "grow" },
+          { "id": "shrink-window", "title": "Shrink the window", "source": "algorithm-trace-filtered", "phase": "shrink" },
+          { "id": "count-windows", "title": "Count the valid starts", "source": "algorithm-trace-filtered", "phase": "count" },
+          { "id": "report-result", "title": "Return the total", "source": "algorithm-trace-filtered", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2281',
@@ -17,17 +19,18 @@ const definition = {
     { name: "Monotonic stack with prefix sums of prefix sums", intuition: "Use a monotonic stack to find how far each value is the minimum, and prefix sums of prefix sums to add subarray sums in constant time.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Own: five wizards', input: '{"strength":[5,2,9,4,7]}' },
-    { label: 'Three', input: '{"strength":[5,4,6]}' },
-    { label: 'Single wizard', input: '{"strength":[4]}' },
-    { label: 'Equal strengths', input: '{"strength":[2,2,2]}' },
-    { label: 'Twelve wizards, extremes', input: '{"strength":[20,1,20,1,20,1,20,1,20,1,20,1]}' },
-    { label: 'Long run: 12 wizards', input: '{"strength":[2,2,11,14,12,10,4,19,1,13,3,5]}' },
+    { label: 'Five wizards', input: '{"strength":[6,1,4,4,2]}' },
+    { label: 'Two equal', input: '{"strength":[2,2]}' },
+    { label: 'Single wizard', input: '{"strength":[7]}' },
+    { label: 'Repeated minimum', input: '{"strength":[3,1,3,1]}' },
+    { label: 'Twelve wizards', input: '{"strength":[4,9,2,7,5,8,3,6,1,10,12,2]}' },
+    { label: 'Peak then valley', input: '{"strength":[11,15,12,3,18,20]}' },
   ],
 }
 
 export default function WizardStrength() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const s = run.input.strength
     return <>
       <IndexedSequence label="strength" length={s.length} valueAt={i => s[i]} active={step.i}

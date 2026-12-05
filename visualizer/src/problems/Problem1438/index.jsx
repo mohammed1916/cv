@@ -2,7 +2,7 @@ import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
 import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps } from './learningSteps'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '1438',

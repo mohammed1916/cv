@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "round-rule", "title": "One round replaces every group" },
+          { "id": "edge-short-unchanged", "title": "Edge case: a short string is unchanged" },
+          { "id": "edge-exact-fit", "title": "Edge case: length equal to k" },
+          { "id": "edge-partial-group", "title": "Edge case: a shorter last group" },
+          { "id": "edge-two-digit-sum", "title": "Edge case: a two-digit group sum" },
+          { "id": "edge-leading-zero", "title": "Edge case: a leading zero survives" },
+          { "id": "edge-max-group", "title": "Edge case: the largest group size" },
+          { "id": "edge-min-group", "title": "Edge case: the smallest group size" },
+          { "id": "edge-many-rounds", "title": "Edge case: several rounds" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "read-round", "title": "Every round reads the old string" },
+          { "id": "concatenate-sums", "title": "Concatenate sums, do not add them" },
+          { "id": "stop-when-short", "title": "Stop when the string fits" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "recursive-rounds", "title": "Recurse on the joined string" },
+          { "id": "track-positions", "title": "Track positions without building strings" },
+          { "id": "rewrite-in-place", "title": "Rewrite the string in place" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-simulation", "title": "Chosen approach: simulate the rounds" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "start-string", "title": "Start with the digit string" },
+          { "id": "sum-groups", "title": "Sum each group of k digits" },
+          { "id": "merge-sums", "title": "Join the sums into a new string" },
+          { "id": "return-answer", "title": "Return the string that fits" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

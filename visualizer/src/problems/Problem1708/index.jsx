@@ -2,7 +2,8 @@ import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import View from './View'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, complexity } from './algorithm.js'
 import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps, edgeExamples } from './LearningScenes'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { edgeExamples } from './learningSteps'
 
 const definition = {
   number: '1708',

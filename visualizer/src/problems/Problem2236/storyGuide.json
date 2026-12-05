@@ -27,5 +27,146 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "exact-sum-rule",
+            "title": "The root must equal the child sum"
+          },
+          {
+            "id": "edge-near-match",
+            "title": "Edge case: a near match still fails"
+          },
+          {
+            "id": "edge-signed-cancel",
+            "title": "Edge case: signed children cancel to zero"
+          },
+          {
+            "id": "edge-negative-children",
+            "title": "Edge case: negative children"
+          },
+          {
+            "id": "edge-all-zeros",
+            "title": "Edge case: all zeros"
+          },
+          {
+            "id": "edge-bounds",
+            "title": "Edge case: values at the limit"
+          },
+          {
+            "id": "edge-one-child-matches",
+            "title": "Edge case: one child equals the root"
+          },
+          {
+            "id": "edge-child-order",
+            "title": "Edge case: child order"
+          },
+          {
+            "id": "edge-domain-limits",
+            "title": "Edge case: out-of-range input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "read-three-values",
+            "title": "Three values, one question"
+          },
+          {
+            "id": "sum-children-first",
+            "title": "Add the children first"
+          },
+          {
+            "id": "compare-once",
+            "title": "Compare once"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "compare-each-child",
+            "title": "Compare the root with each child"
+          },
+          {
+            "id": "walk-the-tree",
+            "title": "Walk a general tree"
+          },
+          {
+            "id": "direct-sum",
+            "title": "Direct sum of two children"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "read-children",
+            "title": "Read the root and children",
+            "source": "algorithm-trace-filtered",
+            "phase": "setup"
+          },
+          {
+            "id": "compare-sum",
+            "title": "Compare the root with the sum",
+            "source": "algorithm-trace-filtered",
+            "phase": "compare"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

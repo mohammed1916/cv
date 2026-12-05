@@ -27,5 +27,155 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "problem-expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "requirement-exact-k",
+            "title": "Exactly k increments, one unit each"
+          },
+          {
+            "id": "edge-zero-factor",
+            "title": "Edge case: zero factor"
+          },
+          {
+            "id": "edge-no-increments",
+            "title": "Edge case: no increments"
+          },
+          {
+            "id": "edge-singleton",
+            "title": "Edge case: singleton"
+          },
+          {
+            "id": "edge-all-equal",
+            "title": "Edge case: all values equal"
+          },
+          {
+            "id": "edge-smallest-tie",
+            "title": "Edge case: tie for smallest"
+          },
+          {
+            "id": "edge-unsorted-input",
+            "title": "Edge case: unsorted input"
+          },
+          {
+            "id": "edge-modulus",
+            "title": "Edge case: modulus"
+          },
+          {
+            "id": "edge-large-k",
+            "title": "Edge case: large k"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-product-gain",
+            "title": "Small values gain the most"
+          },
+          {
+            "id": "intuition-sorted-front",
+            "title": "Keep the smallest at the front"
+          },
+          {
+            "id": "intuition-sift",
+            "title": "Restore order by sifting right"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-try-all",
+            "title": "Try every split"
+          },
+          {
+            "id": "alt-round-robin",
+            "title": "Spread increments evenly"
+          },
+          {
+            "id": "alt-min-heap",
+            "title": "Use a real min-heap"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "selection-chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "trace-setup",
+            "title": "Sort the values",
+            "phase": "setup"
+          },
+          {
+            "id": "trace-increment",
+            "title": "Raise the smallest value",
+            "phase": "increment"
+          },
+          {
+            "id": "trace-sift",
+            "title": "Sift the raised value",
+            "phase": "sift"
+          },
+          {
+            "id": "trace-done",
+            "title": "Multiply modulo 1000000007",
+            "phase": "done"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

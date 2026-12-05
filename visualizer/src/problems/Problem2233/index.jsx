@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2233',
@@ -28,7 +30,8 @@ const definition = {
 }
 
 export default function MaximumProductAfterIncrements() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => <>
     <IndexedSequence label="sorted values as a min-heap" length={step.heap.length} valueAt={i => step.heap[i]} active={step.at}
       roleAt={i => (i === 0 ? 'smallest' : '')} />
     <output aria-label="Operations left">{`${step.left} increment${step.left === 1 ? '' : 's'} left`}</output>

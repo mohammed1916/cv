@@ -27,5 +27,147 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "cornered-rule",
+            "title": "One corner, two arms, smaller count wins"
+          },
+          {
+            "id": "edge-no-five",
+            "title": "Edge case: no factor of five"
+          },
+          {
+            "id": "edge-one-row",
+            "title": "Edge case: one row"
+          },
+          {
+            "id": "edge-one-column",
+            "title": "Edge case: one column"
+          },
+          {
+            "id": "edge-one-cell",
+            "title": "Edge case: one cell"
+          },
+          {
+            "id": "edge-corner-on-border",
+            "title": "Edge case: corner on the border"
+          },
+          {
+            "id": "edge-min-of-two",
+            "title": "Edge case: the smaller count wins"
+          },
+          {
+            "id": "edge-tie-corners",
+            "title": "Edge case: two corners tie"
+          },
+          {
+            "id": "edge-unit-value",
+            "title": "Edge case: a cell with value one"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "split-counts",
+            "title": "Count twos and fives separately"
+          },
+          {
+            "id": "arms-add-up",
+            "title": "A corner is two arms"
+          },
+          {
+            "id": "corner-once",
+            "title": "The corner is counted once"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "all-paths",
+            "title": "Walk every path"
+          },
+          {
+            "id": "scan-arms",
+            "title": "Scan the arms at each corner"
+          },
+          {
+            "id": "prefix-sums",
+            "title": "Read arms from prefix sums"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "setup-factors",
+            "title": "Count factors of 2 and 5"
+          },
+          {
+            "id": "corner-arms",
+            "title": "Try each corner with its arms"
+          },
+          {
+            "id": "return-best",
+            "title": "Return the best score"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

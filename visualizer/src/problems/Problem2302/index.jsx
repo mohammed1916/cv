@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2302',
@@ -11,7 +13,7 @@ const definition = {
     { id: 'done', label: 'Result', description: 'Return the total count.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
-  inputLabel: 'JSON {"nums": [1, 2, 3], "k": 6}',
+  inputLabel: 'JSON {"nums": [3, 1], "k": 8}',
   url: 'https://leetcode.com/problems/count-subarrays-with-score-less-than-k/',
   complexity: 'O(n) time and O(1) extra space. Each pointer moves right at most n times, since all values are positive.',
   question: "Count non-empty subarrays whose score, defined as the sum times the length, is strictly less than k.",
@@ -19,17 +21,17 @@ const definition = {
     { name: "Sliding window", intuition: "Since all values are positive, the score grows as the window grows, so move the left pointer when the score reaches k.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Example', input: '{"nums":[1,2,3],"k":6}' },
-    { label: 'Wider', input: '{"nums":[4,2,1,6],"k":13}' },
-    { label: 'Single value', input: '{"nums":[7],"k":1}' },
-    { label: 'Equal values', input: '{"nums":[2,2,2],"k":4}' },
-    { label: 'Twelve maximum values, k 500', input: '{"nums":[20,20,20,20,20,20,20,20,20,20,20,20],"k":500}' },
-    { label: 'Long run: 12 values', input: '{"nums":[10,1,2,5,18,17,19,20,8,6,12,13],"k":100}' },
+    { label: 'Authored: boundary', input: '{"nums":[3,1],"k":8}' },
+    { label: 'Authored: shrink run', input: '{"nums":[9,1,1,1],"k":12}' },
+    { label: 'Authored: single value', input: '{"nums":[4],"k":5}' },
+    { label: 'Authored: minimum values', input: '{"nums":[1,1,1,1],"k":3}' },
+    { label: 'Authored: low threshold', input: '{"nums":[5,6,7],"k":5}' },
+    { label: 'Authored: longer run, 12 values', input: '{"nums":[6,6,1,2,3,1,4,2,5,1,3,2],"k":30}' },
   ],
 }
 
 export default function LowScoreSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const nums = run.input.nums
     const inWindow = i => step.l >= 0 && i >= step.l && i <= step.r
     return <>

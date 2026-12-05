@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "round-rule", "title": "A round takes two or three of one difficulty" },
+          { "id": "edge-singleton", "title": "Edge case: a single task" },
+          { "id": "edge-pair", "title": "Edge case: two equal tasks" },
+          { "id": "edge-triple", "title": "Edge case: three equal tasks" },
+          { "id": "edge-four", "title": "Edge case: four equal tasks" },
+          { "id": "edge-five", "title": "Edge case: five equal tasks" },
+          { "id": "edge-six", "title": "Edge case: six equal tasks" },
+          { "id": "edge-seven", "title": "Edge case: seven equal tasks" },
+          { "id": "edge-mixed-singleton", "title": "Edge case: one lone difficulty among others" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "count-first", "title": "Count each difficulty first" },
+          { "id": "split-into-threes", "title": "Take threes first" },
+          { "id": "leftover-pair", "title": "Leftovers need twos" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-all-splits", "title": "Try every split" },
+          { "id": "dynamic-programming", "title": "Table of minimum rounds" },
+          { "id": "greedy-threes", "title": "Greedy threes with a formula" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "count-tasks", "title": "Count the tasks", "source": "algorithm-trace-filtered" },
+          { "id": "add-rounds", "title": "Add rounds for each difficulty", "source": "algorithm-trace-filtered" },
+          { "id": "stuck-return", "title": "Return -1 on a lone task", "source": "algorithm-trace-filtered" },
+          { "id": "result", "title": "Return the total", "source": "algorithm-trace-filtered" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

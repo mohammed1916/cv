@@ -1,6 +1,7 @@
 import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps, edgeExamples } from './LearningScenes'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { edgeExamples } from './learningSteps'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {

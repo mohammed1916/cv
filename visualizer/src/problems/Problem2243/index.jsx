@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2243',
@@ -11,7 +13,7 @@ const definition = {
     { id: 'done', label: 'Result', description: 'The string fits within k, so it is the answer.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
-  inputLabel: 'JSON {"s": "1234567", "k": 3}',
+  inputLabel: 'JSON {"s": "80512", "k": 3}',
   url: 'https://leetcode.com/problems/calculate-digit-sum-of-a-string/',
   complexity: 'O(L * rounds) time for a string of length L. Each round shrinks the string by a factor of about k.',
   question: "Repeatedly replace a digit string by the digit sums of consecutive groups until it is no longer than k.",
@@ -19,16 +21,18 @@ const definition = {
     { name: "Simulate the grouping", intuition: "Each round splits the string into groups of k digits and replaces each group with its digit sum.", time: "O(n^2 / k)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Example', input: '{"s":"1234567","k":3}' },
-    { label: 'Two digits', input: '{"s":"8745","k":2}' },
-    { label: 'Smallest string', input: '{"s":"5","k":2}' },
-    { label: 'Equal digits tie', input: '{"s":"7777","k":2}' },
-    { label: 'Long run: forty digits', input: '{"s":"3141592653589793238462643383279502884197","k":10}' },
+    { label: 'Example', input: '{"s":"80512","k":3}' },
+    { label: 'Two digits', input: '{"s":"2024","k":2}' },
+    { label: 'Smallest string', input: '{"s":"7","k":2}' },
+    { label: 'Equal digits tie', input: '{"s":"9999","k":2}' },
+    { label: 'Long run: twenty digits', input: '{"s":"98765432109876543210","k":10}' },
   ],
 }
 
 export default function DigitSumRounds() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <>
     <IndexedSequence label={step.round === 0 ? 'digits' : `digits after round ${step.round}`} length={step.current.length} valueAt={i => step.current[i]}
       active={step.at ?? -1} roleAt={i => `group ${Math.floor(i / run.input.k) + 1}`} />
     <ol aria-label="Group sums">

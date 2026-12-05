@@ -27,5 +27,86 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "taken-rule", "title": "Contiguous and strictly rising" },
+          { "id": "edge-single-shelf", "title": "Edge case: one shelf" },
+          { "id": "edge-zero-shelf", "title": "Edge case: a zero shelf" },
+          { "id": "edge-all-zero", "title": "Edge case: every shelf is zero" },
+          { "id": "edge-equal-caps", "title": "Edge case: equal caps" },
+          { "id": "edge-rising-caps", "title": "Edge case: rising caps" },
+          { "id": "edge-descending-caps", "title": "Edge case: descending caps" },
+          { "id": "edge-low-shelf", "title": "Edge case: a low shelf in the middle" },
+          { "id": "edge-full-length", "title": "Edge case: the longest shelf list" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "take-cap-at-end", "title": "Start with the end shelf's cap" },
+          { "id": "step-down-left", "title": "Step down going left" },
+          { "id": "stop-at-zero", "title": "Stop when no positive count fits" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "all-selections", "title": "Try every selection" },
+          { "id": "walk-each-end", "title": "Walk left from each end" },
+          { "id": "stack-dp", "title": "Reuse earlier sections with a stack" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "end", "title": "Start a section at its end shelf" },
+          { "id": "extend", "title": "Extend the section to the left" },
+          { "id": "stop", "title": "Stop at a shelf that gives no book" },
+          { "id": "record", "title": "Record the best section" },
+          { "id": "done", "title": "Return the best total" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

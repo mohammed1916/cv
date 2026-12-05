@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2244',
@@ -11,7 +13,7 @@ const definition = {
     { id: 'done', label: 'Result', description: 'Add the rounds for every difficulty.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
-  inputLabel: 'JSON {"tasks": [2, 2, 3, 3, 2, 4, 4, 4, 4, 4]}',
+  inputLabel: 'JSON {"tasks": [5, 5, 6, 6, 6, 8, 8, 8, 8, 8]}',
   url: 'https://leetcode.com/problems/minimum-rounds-to-complete-all-tasks/',
   complexity: 'O(n) time and O(d) space for n tasks with d distinct difficulties.',
   question: "Find the fewest rounds needed to finish all tasks, where each round completes two or three tasks of the same difficulty.",
@@ -28,7 +30,8 @@ const definition = {
 }
 
 export default function MinimumRounds() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
     <IndexedSequence label="tasks (input array)" length={run.input.tasks.length} valueAt={i => run.input.tasks[i]} roleAt={i => (step.groups[step.at] && step.groups[step.at].level === run.input.tasks[i] ? 'counting' : '')} />
     <table aria-label="Tasks by difficulty">
       <thead><tr><th scope="col">Difficulty</th><th scope="col">Tasks</th><th scope="col">Rounds</th></tr></thead>

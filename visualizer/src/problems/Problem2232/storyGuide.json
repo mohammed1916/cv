@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "placement-rule", "title": "Parentheses wrap the plus sign" },
+          { "id": "edge-shortest-input", "title": "Edge case: shortest input" },
+          { "id": "edge-longest-input", "title": "Edge case: longest input" },
+          { "id": "edge-one-digit-side", "title": "Edge case: one digit on one side" },
+          { "id": "edge-equal-length-operands", "title": "Edge case: equal length operands" },
+          { "id": "edge-no-outside-left", "title": "Edge case: no factor on the left" },
+          { "id": "edge-no-outside-right", "title": "Edge case: no factor on the right" },
+          { "id": "edge-tie", "title": "Edge case: two placements tie" },
+          { "id": "edge-several-right-cuts", "title": "Edge case: several right cuts" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "placement-intuition", "title": "Split at the plus sign" },
+          { "id": "outside-factors", "title": "Outside factors" },
+          { "id": "sum-in-middle", "title": "The sum in the middle" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-placement", "title": "Try every placement" },
+          { "id": "scan-left-then-right", "title": "Scan the left cut, then the right" },
+          { "id": "local-guess", "title": "Guess from the nearest digit" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-enumeration", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "split-plus", "title": "Split at the plus sign", "source": "algorithm-trace-filtered", "phase": "setup" },
+          { "id": "try-placements", "title": "Try each placement", "source": "algorithm-trace-filtered", "phase": "try" },
+          { "id": "return-best", "title": "Return the smallest", "source": "algorithm-trace-filtered", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

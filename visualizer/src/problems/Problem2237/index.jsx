@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2237',
@@ -19,16 +21,17 @@ const definition = {
     { name: "Difference array of coverage", intuition: "Add a +1 at each light's start and -1 after its end, then prefix-sum the array and compare each position with its requirement.", time: "O(n + L)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Example', input: '{"n":4,"lights":[[1,1],[3,0]],"requirement":[0,1,1,2]}' },
-    { label: 'Short street', input: '{"n":4,"lights":[[0,2]],"requirement":[1,1,1,0]}' },
-    { label: 'Single house', input: '{"n":1,"lights":[[0,0]],"requirement":[0]}' },
-    { label: 'Equal requirements', input: '{"n":3,"lights":[[1,1]],"requirement":[1,1,1]}' },
-    { label: 'Long run: twelve houses', input: '{"n":12,"lights":[[0,2],[3,1],[5,3],[7,0],[9,2],[10,1],[11,0],[4,1]],"requirement":[1,1,2,1,1,2,1,2,1,1,2,1]}' },
+    { label: 'Mixed needs', input: '{"n":5,"lights":[[1,1],[4,0]],"requirement":[1,1,2,0,1]}' },
+    { label: 'Wide lamp at the edge', input: '{"n":4,"lights":[[3,5]],"requirement":[2,1,1,1]}' },
+    { label: 'Single house', input: '{"n":1,"lights":[[0,0]],"requirement":[1]}' },
+    { label: 'Stacked lamps', input: '{"n":3,"lights":[[1,0],[1,0],[2,1]],"requirement":[0,2,2]}' },
+    { label: 'Unmet requirement', input: '{"n":3,"lights":[[0,0],[2,0]],"requirement":[1,2,1]}' },
   ],
 }
 
 export default function StreetBrightness() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const n = run.input.n
     return <>
       <IndexedSequence label="brightness by position" length={n} valueAt={i => (step.brightness[i] ?? '?')} active={step.at}

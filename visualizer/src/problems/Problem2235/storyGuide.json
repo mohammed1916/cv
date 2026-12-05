@@ -27,5 +27,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "sum-rule", "title": "Signed quantities combine" },
+          { "id": "edge-opposite-cancel", "title": "Edge case: opposite values cancel" },
+          { "id": "edge-zero-operand", "title": "Edge case: zero operand" },
+          { "id": "edge-both-zero", "title": "Edge case: both zero" },
+          { "id": "edge-both-negative", "title": "Edge case: both negative" },
+          { "id": "edge-negative-reduces", "title": "Edge case: negative second operand" },
+          { "id": "edge-upper-limit", "title": "Edge case: upper operand limit" },
+          { "id": "edge-lower-limit", "title": "Edge case: lower operand limit" },
+          { "id": "edge-invalid-input", "title": "Edge case: out-of-range input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "number-line", "title": "Move on a number line" },
+          { "id": "signs-decide-direction", "title": "Signs decide direction" },
+          { "id": "order-free", "title": "Order does not matter" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "repeated-steps", "title": "Take unit steps" },
+          { "id": "bit-adder", "title": "Add bit by bit" },
+          { "id": "direct-addition", "title": "Use direct addition" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "setup", "title": "Read the operands", "source": "algorithm-trace-filtered", "phase": "setup" },
+          { "id": "done", "title": "Return the sum", "source": "algorithm-trace-filtered", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

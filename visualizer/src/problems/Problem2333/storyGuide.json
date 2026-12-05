@@ -28,5 +28,155 @@
   "verification": {
     "status": "not-run",
     "reason": "Algorithm tests were run by the migration agent; the page itself is not browser-verified."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "budget-rule",
+            "title": "One shared budget, one unit per change"
+          },
+          {
+            "id": "edge-single-pair",
+            "title": "Edge case: a single pair"
+          },
+          {
+            "id": "edge-no-operations",
+            "title": "Edge case: no operations"
+          },
+          {
+            "id": "edge-budget-covers-all",
+            "title": "Edge case: budget covers every gap"
+          },
+          {
+            "id": "edge-tied-largest",
+            "title": "Edge case: tied largest differences"
+          },
+          {
+            "id": "edge-split-budget",
+            "title": "Edge case: how the budget is split"
+          },
+          {
+            "id": "edge-zero-differences",
+            "title": "Edge case: every pair already matches"
+          },
+          {
+            "id": "edge-large-gap",
+            "title": "Edge case: one very large gap"
+          },
+          {
+            "id": "edge-empty",
+            "title": "Edge case: empty input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "lower-the-top",
+            "title": "Lower the largest gaps"
+          },
+          {
+            "id": "threshold-question",
+            "title": "Ask about a threshold"
+          },
+          {
+            "id": "leftover-ties",
+            "title": "Spend leftovers on ties"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "one-unit-at-a-time",
+            "title": "One operation at a time"
+          },
+          {
+            "id": "sort-and-level",
+            "title": "Sort and lower in levels"
+          },
+          {
+            "id": "threshold-search",
+            "title": "Binary search the threshold"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "measure-differences",
+            "title": "Measure each gap"
+          },
+          {
+            "id": "probe-threshold",
+            "title": "Probe a threshold"
+          },
+          {
+            "id": "cap-at-threshold",
+            "title": "Cap at the threshold"
+          },
+          {
+            "id": "spend-leftovers",
+            "title": "Spend the leftovers"
+          },
+          {
+            "id": "return-sum",
+            "title": "Return the sum of squares"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

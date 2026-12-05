@@ -27,5 +27,152 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "zero-rule",
+            "title": "A subarray must be all zeros"
+          },
+          {
+            "id": "edge-single-zero",
+            "title": "Edge case: one zero"
+          },
+          {
+            "id": "edge-single-nonzero",
+            "title": "Edge case: one non-zero value"
+          },
+          {
+            "id": "edge-all-zeros",
+            "title": "Edge case: all zeros"
+          },
+          {
+            "id": "edge-no-zeros",
+            "title": "Edge case: no zeros"
+          },
+          {
+            "id": "edge-broken-run",
+            "title": "Edge case: runs split by a value"
+          },
+          {
+            "id": "edge-negative-values",
+            "title": "Edge case: negative values are not zero"
+          },
+          {
+            "id": "edge-long-run",
+            "title": "Edge case: a long run keeps growing"
+          },
+          {
+            "id": "edge-zero-boundaries",
+            "title": "Edge case: zeros at the boundaries"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "count-by-right-end",
+            "title": "Count by right end"
+          },
+          {
+            "id": "run-length-grows",
+            "title": "The run length is the new count"
+          },
+          {
+            "id": "value-breaks-run",
+            "title": "A non-zero value resets the run"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "check-every-pair",
+            "title": "Check every start and end pair"
+          },
+          {
+            "id": "extend-from-each-start",
+            "title": "Extend from each start"
+          },
+          {
+            "id": "carry-run-length",
+            "title": "Carry the run length"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "zero-run",
+            "title": "Extend the zero run",
+            "source": "algorithm-trace-filtered",
+            "phase": "zero"
+          },
+          {
+            "id": "break-run",
+            "title": "Reset the run on a non-zero value",
+            "source": "algorithm-trace-filtered",
+            "phase": "break"
+          },
+          {
+            "id": "return-result",
+            "title": "Return the total",
+            "source": "algorithm-trace-filtered",
+            "phase": "done"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

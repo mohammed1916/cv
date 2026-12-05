@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "subarray-rule", "title": "Every subarray contributes once" },
+          { "id": "edge-single-wizard", "title": "Edge case: one wizard" },
+          { "id": "edge-equal-pair", "title": "Edge case: two equal strengths" },
+          { "id": "edge-repeated-minima", "title": "Edge case: repeated minima" },
+          { "id": "edge-large-strength", "title": "Edge case: large strengths" },
+          { "id": "edge-zigzag", "title": "Edge case: alternating strengths" },
+          { "id": "edge-mixed-run", "title": "Edge case: mixed run" },
+          { "id": "edge-length-bound", "title": "Edge case: too many wizards" },
+          { "id": "edge-value-bound", "title": "Edge case: strength out of range" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "leftmost-owner", "title": "One owner per group" },
+          { "id": "boundaries", "title": "Boundaries set the groups" },
+          { "id": "sum-of-sums", "title": "Sums of prefix sums" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-groups", "title": "Enumerate every group" },
+          { "id": "running-minimum", "title": "Running minimum from each start" },
+          { "id": "monotonic-stack", "title": "Monotonic stack with prefix sums" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "weakest-owners", "title": "Each wizard owns its groups", "source": "algorithm-trace-filtered", "phase": "weakest" },
+          { "id": "total-result", "title": "Add and reduce", "source": "algorithm-trace-filtered", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Watch the full trace",
+        "scenes": [
+          { "id": "walkthrough-trace", "title": "Full trace", "source": "algorithm-trace" }
+        ]
+      }
+    ]
   }
 }

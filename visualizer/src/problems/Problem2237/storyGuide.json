@@ -16,9 +16,14 @@
     "done": "Count street positions meeting their individual brightness requirements."
   },
   "edgeCases": [
-    "No lights still meets zero requirements",
+    "No lamps: brightness is zero everywhere, so only zero requirements are met",
+    "Zero requirement: always met, even with no light",
     "A large radius is clipped to both street ends",
-    "A zero-radius light affects only its own position"
+    "A zero-radius lamp affects only its own position",
+    "A single house",
+    "Two lamps on one house add their brightness",
+    "A requirement above the brightness does not count",
+    "A lamp at the last house is clipped at the street end"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "brightness-rule", "title": "Brightness must reach the requirement" },
+          { "id": "edge-no-lamps", "title": "Edge case: no lamps" },
+          { "id": "edge-zero-requirement", "title": "Edge case: zero requirement" },
+          { "id": "edge-clipped-radius", "title": "Edge case: a radius past the street end" },
+          { "id": "edge-zero-radius", "title": "Edge case: zero radius" },
+          { "id": "edge-single-house", "title": "Edge case: a single house" },
+          { "id": "edge-stacked-lamps", "title": "Edge case: stacked lamps" },
+          { "id": "edge-unmet-requirement", "title": "Edge case: requirement above brightness" },
+          { "id": "edge-lamp-at-end", "title": "Edge case: lamp at the last house" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "marks-not-cells", "title": "Record two marks, not every cell" },
+          { "id": "prefix-running-sum", "title": "A running sum gives brightness" },
+          { "id": "compare-requirement", "title": "One comparison per house" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "per-lamp-fill", "title": "Fill every lit house for each lamp" },
+          { "id": "per-house-scan", "title": "Ask every lamp about each house" },
+          { "id": "difference-array", "title": "Difference array with one sweep" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-setup", "title": "Start the difference array" },
+          { "id": "impl-mark", "title": "Mark where each lamp starts and stops" },
+          { "id": "impl-sweep", "title": "Sweep and compare brightness" },
+          { "id": "impl-result", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

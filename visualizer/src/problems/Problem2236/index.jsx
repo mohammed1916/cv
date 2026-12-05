@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2236',
@@ -17,16 +19,18 @@ const definition = {
     { name: "Direct comparison", intuition: "Read the root and the two children and compare the root with their sum.", time: "O(1)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Equal', input: '{"root":9,"left":2,"right":7}' },
-    { label: 'Not equal', input: '{"root":4,"left":1,"right":2}' },
+    { label: 'Near match fails', input: '{"root":7,"left":3,"right":3}' },
+    { label: 'Signed children cancel', input: '{"root":0,"left":5,"right":-5}' },
+    { label: 'Negative children', input: '{"root":-8,"left":-3,"right":-5}' },
     { label: 'All zeros', input: '{"root":0,"left":0,"right":0}' },
-    { label: 'Equal children', input: '{"root":-100,"left":-100,"right":100}' },
-    { label: 'Long run: repeated values', input: '{"root":57,"left":-23,"right":57}' },
+    { label: 'Values at the limit', input: '{"root":100,"left":100,"right":0}' },
+    { label: 'One child matches', input: '{"root":4,"left":4,"right":1}' },
   ],
 }
 
 export default function RootSumOfChildren() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
     <RootedTreeDiagram title="Three-node tree" root={step.tree} roles={step.roles} />
     <ul aria-label="Node values">
       <li>{`root ${run.input.root}`}</li>

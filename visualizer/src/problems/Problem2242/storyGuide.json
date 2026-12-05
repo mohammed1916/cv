@@ -4,21 +4,24 @@
   "goal": "Find the highest-scoring sequence of four distinct adjacent vertices.",
   "strategy": "Treat each edge as the middle pair. Each endpoint needs one extra neighbor; retaining its top three neighbors is sufficient because at most two conflicting vertices are forbidden.",
   "phases": [
-    "start",
-    "inspect",
-    "update",
+    "setup",
+    "try",
     "done"
   ],
   "phasePurposes": {
-    "start": "Find the highest-scoring sequence of four distinct adjacent vertices.",
-    "inspect": "Treat each edge as the middle pair. Each endpoint needs one extra neighbor; retaining its top three neighbors is sufficient because at most two conflicting vertices are forbidden.",
-    "update": "Treat each edge as the middle pair. Each endpoint needs one extra neighbor; retaining its top three neighbors is sufficient because at most two conflicting vertices are forbidden.",
-    "done": "Find the highest-scoring sequence of four distinct adjacent vertices."
+    "setup": "Keep the three highest-scoring neighbours of every node.",
+    "try": "Treat each edge as the middle pair and pair one free neighbour from each end.",
+    "done": "Return the best total, or -1 when no four-node path exists."
   },
   "edgeCases": [
-    "A star has no four-distinct-vertex simple path",
+    "A star has no four-distinct-vertex path",
     "One chain supplies exactly one four-node sequence",
-    "Disconnected short components cannot supply four vertices"
+    "A triangle plus an isolated node cannot supply four vertices",
+    "No edges means no middle pair",
+    "Equal scores give equal totals",
+    "A four-node cycle gives paths from several middle edges",
+    "The two ends of a middle edge share a neighbour",
+    "A hub keeps only its top three neighbours"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +30,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "path-rule", "title": "A valid four-node sequence" },
+          { "id": "edge-star", "title": "Edge case: a star" },
+          { "id": "edge-one-chain", "title": "Edge case: one chain" },
+          { "id": "edge-triangle", "title": "Edge case: a triangle and an isolated node" },
+          { "id": "edge-no-edges", "title": "Edge case: no edges" },
+          { "id": "edge-equal-scores", "title": "Edge case: equal scores" },
+          { "id": "edge-cycle", "title": "Edge case: a four-node cycle" },
+          { "id": "edge-shared-neighbour", "title": "Edge case: a shared neighbour" },
+          { "id": "edge-hub-top-three", "title": "Edge case: a hub with many neighbours" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-middle-edge", "title": "Every path has a middle edge" },
+          { "id": "intuition-endpoints", "title": "The two ends are chosen separately" },
+          { "id": "intuition-top-three", "title": "Three neighbours are enough" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-enumerate-paths", "title": "Try every four-node sequence" },
+          { "id": "alt-all-neighbours", "title": "Try every neighbour of both ends" },
+          { "id": "alt-top-three", "title": "Keep the top three neighbours" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "build-neighbours", "title": "Keep the top three neighbours", "source": "algorithm-trace-filtered" },
+          { "id": "try-paths", "title": "Pair the ends of each edge", "source": "algorithm-trace-filtered" },
+          { "id": "return-best", "title": "Return the best total", "source": "algorithm-trace-filtered" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

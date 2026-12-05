@@ -1,9 +1,9 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from './minimumSumSquaredDifferenceExamples';
 import MinimumSumSquaredDifferenceScene from './MinimumSumSquaredDifferenceScene';
+import LearningScenes, { getLearningSteps } from './LearningScenes';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
@@ -26,7 +26,15 @@ const definition = {
 };
 
 function MinimumSumSquaredDifferenceVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MinimumSumSquaredDifferenceScene run={run} step={step} />} />;
+  return (
+    <StepModeWorkspace
+      definition={definition}
+      storyguide={storyGuide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+      renderVisual={({ run, step }) => <MinimumSumSquaredDifferenceScene run={run} step={step} />}
+    />
+  );
 }
 
-export default withProblemStory(MinimumSumSquaredDifferenceVisualizer, storyGuide);
+export default MinimumSumSquaredDifferenceVisualizer;

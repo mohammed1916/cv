@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2240',
@@ -26,7 +28,9 @@ const definition = {
 }
 
 export default function PensAndPencils() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ step }) => <>
     <table aria-label="Pen counts">
       <thead><tr><th scope="col">Pens</th><th scope="col">Money left</th><th scope="col">Pencil choices</th><th scope="col">Running total</th></tr></thead>
       <tbody>{step.rows.map(row => <tr key={row.pens} data-current={row.pens === step.pens ? 'true' : undefined}

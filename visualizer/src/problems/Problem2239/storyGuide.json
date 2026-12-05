@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "closest-rule", "title": "Closeness is distance from zero" },
+          { "id": "edge-single-value", "title": "Edge case: a single value" },
+          { "id": "edge-zero-wins", "title": "Edge case: zero among values" },
+          { "id": "edge-only-negative", "title": "Edge case: only negative values" },
+          { "id": "edge-positive-tie", "title": "Edge case: a positive tie" },
+          { "id": "edge-only-positive", "title": "Edge case: only positive values" },
+          { "id": "edge-large-magnitude", "title": "Edge case: extreme values" },
+          { "id": "edge-tie-order", "title": "Edge case: tie regardless of order" },
+          { "id": "edge-zero-first", "title": "Edge case: zero at the front" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "distance-first", "title": "Compare distance first" },
+          { "id": "running-best", "title": "Keep one running best" },
+          { "id": "tie-keeps-larger", "title": "Ties keep the larger value" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "sort-by-distance", "title": "Sort by distance" },
+          { "id": "two-pass-minimum", "title": "Find the minimum distance, then the larger value" },
+          { "id": "pairwise-compare", "title": "Compare every pair" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "setup-best", "title": "Start with the first value" },
+          { "id": "scan-compare", "title": "Compare each value" },
+          { "id": "return-best", "title": "Return the best value" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

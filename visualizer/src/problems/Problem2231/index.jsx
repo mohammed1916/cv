@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2231',
@@ -27,7 +29,9 @@ const definition = {
 }
 
 export default function LargestAfterParitySwaps() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <>
     <IndexedSequence label="digits" length={step.digits.length} valueAt={i => step.digits[i]} active={step.at}
       roleAt={i => (step.digits[i] % 2 === 1 ? 'odd' : 'even')} />
     <IndexedSequence label="answer so far" length={step.digits.length} valueAt={i => step.out[i] ?? '_'} active={step.out.length - 1}

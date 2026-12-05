@@ -1,7 +1,8 @@
 import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyguide from './storyGuide.json'
-import LearningScenes, { getLearningSteps, EXAMPLES } from './learningSteps'
+import LearningScenes from './LearningScenes'
+import { getLearningSteps, EXAMPLES } from './learningSteps'
 
 const definition = {
   number: '1465',

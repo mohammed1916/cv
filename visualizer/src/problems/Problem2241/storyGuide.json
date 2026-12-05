@@ -27,5 +27,86 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-largest-first", "title": "Largest notes first" },
+          { "id": "edge-greedy-miss", "title": "Edge case: greedy refuses a payable amount" },
+          { "id": "edge-empty-atm", "title": "Edge case: empty ATM" },
+          { "id": "edge-failed-keeps", "title": "Edge case: failed withdrawal keeps notes" },
+          { "id": "edge-single-note", "title": "Edge case: a single note" },
+          { "id": "edge-amount-above-stock", "title": "Edge case: amount above the stock" },
+          { "id": "edge-zero-deposit", "title": "Edge case: zero-count deposit" },
+          { "id": "edge-repeated-deposits", "title": "Edge case: repeated deposits" },
+          { "id": "edge-exact-total", "title": "Edge case: exact total" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "take-largest-first", "title": "Why largest first" },
+          { "id": "cap-by-stock", "title": "Two limits on each note" },
+          { "id": "all-or-nothing", "title": "All or nothing" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "search-combinations", "title": "Search every combination" },
+          { "id": "reachable-amounts", "title": "Track reachable sums" },
+          { "id": "largest-first-pass", "title": "One largest-first pass" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "deposit-stock", "title": "Add deposited notes" },
+          { "id": "withdraw-start", "title": "Start a withdrawal" },
+          { "id": "pick-note", "title": "Pick notes from largest to smallest" },
+          { "id": "hand-over", "title": "Hand over the notes" },
+          { "id": "reject-attempt", "title": "Refuse and keep the stock" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

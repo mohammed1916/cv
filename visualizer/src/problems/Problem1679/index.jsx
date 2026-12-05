@@ -18,9 +18,6 @@ const definition = {
   examples: edgeExamples.map(({ label, input }) => ({ label, input })),
 }
 
-const cell  ],
-}
-
 const cell = (state) => ({
   minWidth: 52, padding: '6px 8px', boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace',
   borderRadius: 8, border: `2px solid ${state === 'current' ? 'var(--primary)' : state === 'used' ? 'var(--border)' : 'transparent'}`,

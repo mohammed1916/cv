@@ -27,5 +27,166 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "beauty-rule",
+            "title": "Beauty is full gardens plus the minimum"
+          },
+          {
+            "id": "edge-single-garden",
+            "title": "Edge case: only one garden"
+          },
+          {
+            "id": "edge-all-full",
+            "title": "Edge case: every garden already full"
+          },
+          {
+            "id": "edge-tight-budget",
+            "title": "Edge case: budget spent on completing"
+          },
+          {
+            "id": "edge-strong-partial",
+            "title": "Edge case: a strong partial reward"
+          },
+          {
+            "id": "edge-tie",
+            "title": "Edge case: equal gardens"
+          },
+          {
+            "id": "edge-cap",
+            "title": "Edge case: the target caps the minimum"
+          },
+          {
+            "id": "edge-spread",
+            "title": "Edge case: gardens of several sizes"
+          },
+          {
+            "id": "edge-minimum-floor",
+            "title": "Edge case: the minimum never drops"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "sorted-prefix",
+            "title": "Sorted order"
+          },
+          {
+            "id": "largest-first",
+            "title": "Complete the largest first"
+          },
+          {
+            "id": "leftover-budget",
+            "title": "Leftover flowers go to the minimum"
+          },
+          {
+            "id": "monotone-minimum",
+            "title": "A feasible minimum stays feasible below"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "enumerate-plantings",
+            "title": "Try every planting"
+          },
+          {
+            "id": "linear-scan-minimum",
+            "title": "Scan every minimum"
+          },
+          {
+            "id": "binary-search-minimum",
+            "title": "Binary search the minimum"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "sort-gardens",
+            "title": "Sort the gardens"
+          },
+          {
+            "id": "complete-largest",
+            "title": "Complete the largest gardens"
+          },
+          {
+            "id": "search-minimum",
+            "title": "Search the minimum range"
+          },
+          {
+            "id": "probe-minimum",
+            "title": "Test a candidate minimum"
+          },
+          {
+            "id": "record-candidate",
+            "title": "Record a candidate total"
+          },
+          {
+            "id": "all-complete",
+            "title": "Every garden complete"
+          },
+          {
+            "id": "return-best",
+            "title": "Return the best total"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }
