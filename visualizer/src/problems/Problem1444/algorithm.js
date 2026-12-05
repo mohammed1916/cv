@@ -84,7 +84,7 @@ export function buildTrace({ pizza, k }) {
   const frames = []
   const add = (phase, c, p, message, snap) => frames.push({ phase, activeLine: C(c), pythonLine: P(p), message, snapshot: { R, Cc, pizza, pieces: 1, r: null, c: null, value: null, table: null, ...snap } })
 
-  add('setup', 'prefix = ', 'prefix = ', `Count apples in every top-left rectangle. The pizza has ${R} rows and ${Cc} columns.`, {})
+  add('setup', 'prefix = ', 'prefix = ', `Count apples in every top-left rectangle. The pizza has ${R} rows and ${Cc} columns.`, { prefix })
   let ways = Array.from({ length: R }, (_, r) => Array.from({ length: Cc }, (_, c) => (apples(r, c, R, Cc) > 0 ? 1 : 0)))
   add('base', 'let ways = Array', 'ways = [[1', 'With one piece, a region from each cell is valid only if it still holds an apple.', { table: ways })
 

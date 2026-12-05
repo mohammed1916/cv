@@ -9,7 +9,16 @@
     "early-return"
   ],
   "phasePurposes": {},
-  "edgeCases": [],
+  "edgeCases": [
+    "One row",
+    "Single character",
+    "Rows exceed the length",
+    "Rows equal the length",
+    "Two rows",
+    "Punctuation characters",
+    "Four rows with a bounce at both edges",
+    "Empty input is rejected"
+  ],
   "checks": [
     {
       "condition": "numRows == 1 or numRows >= len(s)",
@@ -20,5 +29,86 @@
   "source": [
     "src/problems/Problem6/index.jsx",
     "src/problems/Problem6/ZigzagVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "zigzag-rule", "title": "The zigzag writes characters row by row" },
+          { "id": "edge-one-row", "title": "Edge case: one row" },
+          { "id": "edge-single-char", "title": "Edge case: a single character" },
+          { "id": "edge-rows-exceed", "title": "Edge case: more rows than characters" },
+          { "id": "edge-rows-equal", "title": "Edge case: rows equal the length" },
+          { "id": "edge-two-rows", "title": "Edge case: two rows" },
+          { "id": "edge-punctuation", "title": "Edge case: punctuation characters" },
+          { "id": "edge-four-rows-bounce", "title": "Edge case: a bounce at both edges" },
+          { "id": "edge-empty", "title": "Edge case: empty input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-zigzag-path", "title": "Follow the zigzag path" },
+          { "id": "intuition-turn-at-edges", "title": "Turn at the edges" },
+          { "id": "intuition-rows-then-join", "title": "Read the rows, then join them" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-grid", "title": "Fill a full grid" },
+          { "id": "alt-period-formula", "title": "Compute each row with the period" },
+          { "id": "alt-row-buckets", "title": "Append into row buckets" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-early-return", "title": "Return early", "source": "algorithm-trace-filtered", "phase": "early_return" },
+          { "id": "impl-setup", "title": "Set up the rows", "source": "algorithm-trace-filtered", "phase": "setup" },
+          { "id": "impl-place", "title": "Place each character", "source": "algorithm-trace-filtered", "phase": "place" },
+          { "id": "impl-turn", "title": "Choose the direction", "source": "algorithm-trace-filtered", "phase": "turn" },
+          { "id": "impl-advance", "title": "Move to the next row", "source": "algorithm-trace-filtered", "phase": "advance" },
+          { "id": "impl-done", "title": "Join the rows", "source": "algorithm-trace-filtered", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

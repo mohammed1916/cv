@@ -42,6 +42,20 @@ const TEXT = {
   'walkthrough': 'The walkthrough replays every trace step for this input.',
 }
 
+// Authored example roads drawn by the text-led scenes. Each picks the input that shows its idea best.
+const TEXT_EXAMPLE = {
+  'input-output': 'edge-shuffled-roads',
+  'destination-meaning': 'edge-branching-paths',
+  'why-departures-first': 'edge-shuffled-roads',
+  'why-unique-answer': 'edge-repeated-departures',
+  'why-set-lookup': 'edge-branching-paths',
+  'brute-force-scan': 'edge-repeated-departures',
+  'follow-the-chain': 'edge-shuffled-roads',
+  'sort-and-compare': 'edge-repeated-departures',
+  'chosen-set': 'edge-branching-paths',
+  walkthrough: 'edge-shuffled-roads',
+}
+
 // Implementation scenes take their beats from trace frames of one phase each.
 const IMPLEMENTATION = {
   'mark-departures': { phase: 'collect', reason: 'Each road tells us its departure city, so that city goes into the set.' },
@@ -64,5 +78,7 @@ export function getLearningSteps({ scene, run }) {
     if (!frames.length) return [{ title: scene.title, narration: reason }]
     return frames.map(step => ({ title: scene.title, narration: `${reason} ${step.message}`, step }))
   }
-  return [{ title: scene.title, narration: TEXT[id] ?? scene.title }]
+  const exampleId = TEXT_EXAMPLE[id]
+  const example = exampleId ? { name: id, roads: edgeExamples[exampleId].roads, answer: edgeExamples[exampleId].answer } : undefined
+  return [{ title: scene.title, narration: TEXT[id] ?? scene.title, example }]
 }

@@ -1,7 +1,9 @@
 import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
 import PointerRail from "../../components/shared/PointerRail";
-import { getExamples } from "../../config/examplesRegistry";
 import WaterContainerStory from "./WaterContainerStory";
+import LearningScenes from "./LearningScenes";
+import { getLearningSteps } from "./learningSteps";
+import storyguide from "./storyGuide.json";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 import "./ContainerWithMostWaterVisualizer.css";
 
@@ -17,7 +19,7 @@ const definition = {
   code,
   python,
   pythonLineMap,
-  inputLabel: "Heights array (e.g. [1,8,6,2,5,4,8,3,7])",
+  inputLabel: "Heights array (e.g. [4,1,7,2,6])",
   url: "https://leetcode.com/problems/container-with-most-water/",
   complexity: "O(n) time and O(1) extra space for n heights. The visualization accepts 2 to 50 heights.",
   question: "Choose two vertical lines that, with the x-axis, hold the most water.",
@@ -25,13 +27,19 @@ const definition = {
   approaches: [
     { name: "Two pointers from both ends", intuition: "Move the pointer on the shorter side inward, since only a taller side can raise the limit.", time: "O(n)", space: "O(1)" },
   ],
-  examples: getExamples("container-with-most-water").map(example => ({ label: example.label, input: JSON.stringify(example.height) })),
+  examples: [
+    { label: "Authored: mixed heights", input: "[4,1,7,2,6]" },
+    { label: "Authored: tall walls at the ends", input: "[9,2,5,9]" },
+  ],
 };
 
 export default function ContainerWithMostWaterVisualizer() {
   return (
     <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => (
         <>
           <PointerRail

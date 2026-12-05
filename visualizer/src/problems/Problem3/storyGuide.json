@@ -23,5 +23,88 @@
     "src/problems/Problem3/index.jsx",
     "src/problems/Problem3/LongestSubstringScene.jsx",
     "src/problems/Problem3/algorithm.js"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-no-repeat", "title": "Rule: no repeated character in the window" },
+          { "id": "edge-single-char", "title": "Edge case: one character" },
+          { "id": "edge-repeated-adjacent", "title": "Edge case: the same character repeated" },
+          { "id": "edge-empty", "title": "Edge case: empty string" },
+          { "id": "edge-outside-window", "title": "Edge case: repeat outside the window" },
+          { "id": "edge-case-and-spaces", "title": "Edge case: case and spaces" },
+          { "id": "edge-all-distinct", "title": "Edge case: all characters distinct" },
+          { "id": "edge-digits-reset", "title": "Edge case: a repeat resets the window" },
+          { "id": "edge-longest-last", "title": "Edge case: the longest window ends last" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-window-grows", "title": "A window that slides" },
+          { "id": "intuition-last-seen", "title": "Remember where each character was" },
+          { "id": "intuition-left-forward", "title": "Left only moves forward" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-brute-force", "title": "Check every substring" },
+          { "id": "alt-shrink-set", "title": "Shrink the window with a set" },
+          { "id": "alt-last-seen-jump", "title": "Jump left with last-seen positions" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "select-last-seen-jump", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-init", "title": "Start the window", "source": "algorithm-trace-filtered", "phase": "init" },
+          { "id": "impl-check-right", "title": "Read the next character", "source": "algorithm-trace-filtered", "phase": "check_right" },
+          { "id": "impl-check-collision", "title": "Check for a collision", "source": "algorithm-trace-filtered", "phase": "check_collision" },
+          { "id": "impl-move-left", "title": "Move left past the repeat", "source": "algorithm-trace-filtered", "phase": "move_left" },
+          { "id": "impl-update-map", "title": "Record the position", "source": "algorithm-trace-filtered", "phase": "update_map" },
+          { "id": "impl-update-max", "title": "Update the best length", "source": "algorithm-trace-filtered", "phase": "update_max" },
+          { "id": "impl-skip-max", "title": "Keep the best length", "source": "algorithm-trace-filtered", "phase": "skip_max" },
+          { "id": "impl-done", "title": "Return the answer", "source": "algorithm-trace-filtered", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

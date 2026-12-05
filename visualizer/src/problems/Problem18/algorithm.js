@@ -24,7 +24,7 @@ export function parseInput(raw) {
   try {
     input = JSON.parse(raw)
   } catch {
-    throw new Error('Enter a JSON object such as {"nums": [1, 0, -1, 0, -2, 2], "target": 0}.')
+    throw new Error('Enter a JSON object such as {"nums": [3, -1, 2, 0], "target": 4}.')
   }
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Enter a JSON object with "nums" and "target".')
   const { nums, target } = input

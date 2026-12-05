@@ -23,5 +23,90 @@
   "source": [
     "src/problems/Problem10/index.jsx",
     "src/problems/Problem10/RegularExpressionMatchingVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "problem-input-output", "title": "Input and output" },
+          { "id": "problem-expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-star-binds", "title": "A star modifies one token" },
+          { "id": "edge-empty-text", "title": "Edge case: empty text" },
+          { "id": "edge-zero-copies", "title": "Edge case: zero copies in the middle" },
+          { "id": "edge-many-copies", "title": "Edge case: many copies" },
+          { "id": "edge-dot-any", "title": "Edge case: a dot-star matches anything" },
+          { "id": "edge-dot-needs-one", "title": "Edge case: a dot needs one character" },
+          { "id": "edge-whole-text", "title": "Edge case: the whole text must match" },
+          { "id": "edge-star-single-token", "title": "Edge case: a star binds one token" },
+          { "id": "edge-star-only-pattern", "title": "Edge case: only starred tokens" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-prefixes", "title": "Solve every prefix pair" },
+          { "id": "intuition-last-token", "title": "The last token decides" },
+          { "id": "intuition-star-choice", "title": "Two choices at a star" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-recursion", "title": "Recursive search" },
+          { "id": "alt-expand", "title": "Expand every star" },
+          { "id": "alt-table", "title": "Prefix table" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-table", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "init-table", "title": "Set up the table", "tracePhase": "init" },
+          { "id": "check-cell", "title": "Visit a cell", "tracePhase": "check" },
+          { "id": "star-check", "title": "Starred token", "tracePhase": "star_check" },
+          { "id": "star-zero", "title": "Zero copies", "tracePhase": "star_zero" },
+          { "id": "star-multi", "title": "One more copy", "tracePhase": "star_multi" },
+          { "id": "star-result", "title": "Starred result", "tracePhase": "star_result" },
+          { "id": "char-test", "title": "Character test", "tracePhase": "char_or_dot" },
+          { "id": "char-result", "title": "Character result", "tracePhase": "char_result" },
+          { "id": "done-return", "title": "Return the answer", "tracePhase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

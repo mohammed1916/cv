@@ -1,5 +1,4 @@
 {
-  "number": "19",
   "title": "Remove Nth Node From End of List",
   "goal": "Solve Remove Nth Node From End of List: Separate two list pointers by the requested gap, then advance together to locate the predecessor of the node counted from the end.",
   "strategy": "Separate two list pointers by the requested gap, then advance together to locate the predecessor of the node counted from the end.",
@@ -26,6 +25,91 @@
   ],
   "source": [
     "src/problems/Problem19/index.jsx",
-    "src/problems/Problem19/RemoveNthNodeVisualizer.jsx"
-  ]
+    "src/problems/Problem19/RemoveNthNodeScene.jsx"
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-nth-from-end", "title": "Count from the end" },
+          { "id": "edge-head-removal", "title": "Edge case: removing the head" },
+          { "id": "edge-only-node", "title": "Edge case: only one node" },
+          { "id": "edge-tail-removal", "title": "Edge case: removing the tail" },
+          { "id": "edge-two-nodes", "title": "Edge case: two nodes" },
+          { "id": "edge-duplicate-values", "title": "Edge case: repeated values" },
+          { "id": "edge-negative-values", "title": "Edge case: negative and zero values" },
+          { "id": "edge-interior-node", "title": "Edge case: a node in the middle" },
+          { "id": "edge-invalid-n", "title": "Edge case: n larger than the list" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-dummy", "title": "A dummy node before the head" },
+          { "id": "intuition-gap", "title": "A fixed gap measures the end" },
+          { "id": "intuition-predecessor", "title": "Why the gap is n+1" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-count-then-walk", "title": "Count, then walk" },
+          { "id": "alt-stack", "title": "Keep nodes on a stack" },
+          { "id": "alt-one-pass-gap", "title": "One pass with a gap" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "init-dummy", "title": "Place the dummy node", "tracePhase": "init" },
+          { "id": "pointers-start", "title": "Start both pointers", "tracePhase": "pointers_init" },
+          { "id": "fast-gap", "title": "Open the gap", "tracePhase": "fast_advance" },
+          { "id": "fast-steps", "title": "Move fast n+1 times", "tracePhase": "fast_step" },
+          { "id": "gap-check", "title": "Check whether fast is past the end", "tracePhase": "gap_ready" },
+          { "id": "move-both", "title": "Move both pointers", "tracePhase": "both_advance" },
+          { "id": "predecessor-found", "title": "Predecessor found", "tracePhase": "found_target" },
+          { "id": "unlink-target", "title": "Unlink the target", "tracePhase": "removing" },
+          { "id": "return-head", "title": "Return the head", "tracePhase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

@@ -20,6 +20,89 @@
   ],
   "source": [
     "src/problems/Problem22/index.jsx",
-    "src/problems/Problem22/GenerateParenthesesVisualizer.jsx"
-  ]
+    "src/problems/Problem22/GenerateParenthesesScene.jsx"
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-balanced", "title": "Balanced prefix rule" },
+          { "id": "edge-smallest-choice", "title": "Edge case: the smallest input with a choice" },
+          { "id": "edge-no-leading-close", "title": "Edge case: no closer at the start" },
+          { "id": "edge-open-limit", "title": "Edge case: no more than n openers" },
+          { "id": "edge-close-never-leads", "title": "Edge case: closers never lead" },
+          { "id": "edge-full-length-stop", "title": "Edge case: stop at 2n characters" },
+          { "id": "edge-catalan-count", "title": "Edge case: the count is Catalan" },
+          { "id": "edge-largest-n", "title": "Edge case: the largest n" },
+          { "id": "edge-no-duplicates", "title": "Edge case: no answer appears twice" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "open-before-close", "title": "A closer needs an opener" },
+          { "id": "prefix-decides", "title": "Two counts decide the future" },
+          { "id": "prune-early", "title": "Cut branches that break a rule" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "generate-all-filter", "title": "Generate all strings and filter" },
+          { "id": "split-by-first-pair", "title": "Split by the first pair" },
+          { "id": "level-by-level", "title": "Extend a frontier of prefixes" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "init", "title": "Start from the empty prefix", "source": "algorithm-trace-filtered", "phase": "init" },
+          { "id": "enter", "title": "Check the prefix length", "source": "algorithm-trace-filtered", "phase": "enter" },
+          { "id": "add_open", "title": "Add an opener", "source": "algorithm-trace-filtered", "phase": "add_open" },
+          { "id": "blocked_open", "title": "Block an opener at n", "source": "algorithm-trace-filtered", "phase": "blocked_open" },
+          { "id": "add_close", "title": "Add a closer", "source": "algorithm-trace-filtered", "phase": "add_close" },
+          { "id": "blocked_close", "title": "Block a closer", "source": "algorithm-trace-filtered", "phase": "blocked_close" },
+          { "id": "record", "title": "Record a full answer", "source": "algorithm-trace-filtered", "phase": "record" },
+          { "id": "done", "title": "Return the list", "source": "algorithm-trace-filtered", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

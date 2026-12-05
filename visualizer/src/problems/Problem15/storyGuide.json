@@ -1,6 +1,4 @@
 {
-  "number": "15",
-  "title": "3Sum",
   "goal": "Solve 3Sum: Sort values, fix one member of each triple, and move two pointers to find the remaining sum while skipping duplicate choices.",
   "strategy": "Sort values, fix one member of each triple, and move two pointers to find the remaining sum while skipping duplicate choices.",
   "phases": [
@@ -31,5 +29,90 @@
   "source": [
     "src/problems/Problem15/index.jsx",
     "src/problems/Problem15/ThreeSumVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "triple-rule", "title": "A triple is three positions" },
+          { "id": "edge-minimum-length", "title": "Edge case: minimum length" },
+          { "id": "edge-no-solution", "title": "Edge case: no solution" },
+          { "id": "edge-all-zero", "title": "Edge case: all zero" },
+          { "id": "edge-repeated-values", "title": "Edge case: repeated values" },
+          { "id": "edge-unsorted-mixed-signs", "title": "Edge case: unsorted, mixed signs" },
+          { "id": "edge-zero-member", "title": "Edge case: zero as a member" },
+          { "id": "edge-extreme-values", "title": "Edge case: extreme values" },
+          { "id": "edge-short-input", "title": "Edge case: fewer than three values" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "sorted-groups", "title": "Sorting groups equal values" },
+          { "id": "fix-one-value", "title": "Fix one value, then find a pair" },
+          { "id": "pointer-direction", "title": "Which pointer moves" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-triple-loop", "title": "Try every triple" },
+          { "id": "pair-lookup", "title": "Look up the partner in a set" },
+          { "id": "sorted-two-pointers", "title": "Sort, then two pointers" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "phase-sort", "title": "Sort a copy of the values" },
+          { "id": "phase-fix-i", "title": "Fix the first value" },
+          { "id": "phase-skip-i", "title": "Skip a repeated first value" },
+          { "id": "phase-calc", "title": "Compute the sum" },
+          { "id": "phase-found", "title": "Record a zero-sum triple" },
+          { "id": "phase-move-l", "title": "Move the left pointer" },
+          { "id": "phase-skip-l", "title": "Skip a repeated second value" },
+          { "id": "phase-move-r", "title": "Move the right pointer" },
+          { "id": "phase-done", "title": "Return the triples" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

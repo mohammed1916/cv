@@ -5,6 +5,7 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/three-sum.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ThreeSumScene from './ThreeSumScene';
+import LearningScenes, { getLearningSteps } from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -23,7 +24,9 @@ const definition = {
 };
 
 function ThreeSumVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ThreeSumScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <ThreeSumScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(ThreeSumVisualizer, storyGuide);

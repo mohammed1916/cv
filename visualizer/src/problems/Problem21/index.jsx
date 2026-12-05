@@ -5,6 +5,7 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/merge-two-sorted-lists.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import MergeTwoSortedListsScene from './MergeTwoSortedListsScene';
+import LearningScenes, { getLearningSteps } from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -27,7 +28,9 @@ const definition = {
 };
 
 function MergeTwoSortedListsVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <MergeTwoSortedListsScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <MergeTwoSortedListsScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(MergeTwoSortedListsVisualizer, storyGuide);

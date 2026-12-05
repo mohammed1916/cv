@@ -5,6 +5,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/longest-palindrome.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PalindromeScene from './PalindromeScene';
+import { getLearningSteps } from './learningSteps';
+import LearningScenes from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -23,7 +25,9 @@ const definition = {
 }
 
 function PalindromeVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <PalindromeScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <PalindromeScene run={run} step={step} />} />
 }
 
 export default withProblemStory(PalindromeVisualizer, storyGuide);

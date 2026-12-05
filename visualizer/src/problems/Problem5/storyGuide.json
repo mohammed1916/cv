@@ -19,5 +19,86 @@
   "source": [
     "src/problems/Problem5/index.jsx",
     "src/problems/Problem5/PalindromeVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "palindrome-rule", "title": "Palindrome and substring rule" },
+          { "id": "edge-single-char", "title": "Edge case: one character" },
+          { "id": "edge-all-same", "title": "Edge case: all letters the same" },
+          { "id": "edge-no-match", "title": "Edge case: no two letters match" },
+          { "id": "edge-even-length", "title": "Edge case: even-length palindrome" },
+          { "id": "edge-whole-string", "title": "Edge case: the whole string is a palindrome" },
+          { "id": "edge-tie", "title": "Edge case: a tie for longest" },
+          { "id": "edge-digits", "title": "Edge case: digits" },
+          { "id": "edge-case-sensitive", "title": "Edge case: upper and lower case" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-ends-and-inside", "title": "Ends match, inside decides" },
+          { "id": "intuition-grow-by-length", "title": "Grow windows by length" },
+          { "id": "intuition-remember-windows", "title": "Remember smaller windows" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-try-every-substring", "title": "Try every substring" },
+          { "id": "alt-expand-from-centre", "title": "Expand from the centre" },
+          { "id": "alt-table-of-windows", "title": "Table of windows" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "selection-table", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-setup", "title": "Set up the best answer", "source": "algorithm-trace-filtered", "phase": "setup" },
+          { "id": "impl-init", "title": "Mark single characters", "source": "algorithm-trace-filtered", "phase": "init" },
+          { "id": "impl-check", "title": "Check each window", "source": "algorithm-trace-filtered", "phase": "check" },
+          { "id": "impl-mark", "title": "Mark a palindrome window", "source": "algorithm-trace-filtered", "phase": "mark" },
+          { "id": "impl-best", "title": "Record a new best", "source": "algorithm-trace-filtered", "phase": "best" },
+          { "id": "impl-return", "title": "Return the answer", "source": "algorithm-trace-filtered", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

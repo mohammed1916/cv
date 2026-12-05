@@ -38,5 +38,89 @@
   "source": [
     "src/problems/Problem18/index.jsx",
     "src/problems/Problem18/FourSumVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-distinct-quadruplets", "title": "Distinct quadruplets by value" },
+          { "id": "edge-fewer-than-four", "title": "Edge case: fewer than four values" },
+          { "id": "edge-exactly-four-equal", "title": "Edge case: exactly four equal values" },
+          { "id": "edge-repeated-first", "title": "Edge case: repeated first value" },
+          { "id": "edge-repeated-second", "title": "Edge case: repeated second value" },
+          { "id": "edge-no-answer", "title": "Edge case: no quadruplet" },
+          { "id": "edge-mixed-signs", "title": "Edge case: negatives and zero" },
+          { "id": "edge-large-magnitude", "title": "Edge case: large magnitudes" },
+          { "id": "edge-same-values-other-indices", "title": "Edge case: same values at other indices" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-sorted-order", "title": "Sorting groups equal values" },
+          { "id": "intuition-fix-two", "title": "Fix two, search two" },
+          { "id": "intuition-skip-repeats", "title": "Skip repeats at fixed positions" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-four-loops", "title": "Four nested loops" },
+          { "id": "alt-hash-pair", "title": "Fix two, look up a hash set" },
+          { "id": "alt-two-pointers", "title": "Fix two, move two pointers" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "implement-sort", "title": "Sort a copy", "source": "algorithm-trace-filtered" },
+          { "id": "implement-fix-i", "title": "Fix the first value", "source": "algorithm-trace-filtered" },
+          { "id": "implement-fix-j", "title": "Fix the second value", "source": "algorithm-trace-filtered" },
+          { "id": "implement-sum", "title": "Compute the sum", "source": "algorithm-trace-filtered" },
+          { "id": "implement-record", "title": "Record a quadruplet", "source": "algorithm-trace-filtered" },
+          { "id": "implement-move-l", "title": "Move the left pointer", "source": "algorithm-trace-filtered" },
+          { "id": "implement-move-r", "title": "Move the right pointer", "source": "algorithm-trace-filtered" },
+          { "id": "implement-return", "title": "Return the answer", "source": "algorithm-trace-filtered" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

@@ -55,6 +55,7 @@ export function parseInput(text) {
 export function buildTrace(nums) {
   const frames = []
   const buckets = new Map()
+  const cells = new Map()
   const output = []
   const push = (phase, activeLine, message, cell = null, diagonal = -1) => frames.push({
     phase, activeLine, message,
@@ -65,8 +66,9 @@ export function buildTrace(nums) {
   nums.forEach((row, i) => {
     row.forEach((value, j) => {
       const d = i + j
-      if (!buckets.has(d)) buckets.set(d, [])
+      if (!buckets.has(d)) { buckets.set(d, []); cells.set(d, []) }
       buckets.get(d).push(value)
+      cells.get(d).push([i, j])
       push('bucket', 7, `Cell (${i}, ${j}) holds ${value}. It goes to diagonal ${d}.`, [i, j], d)
     })
   })
@@ -76,7 +78,7 @@ export function buildTrace(nums) {
     const list = buckets.get(d)
     for (let k = list.length - 1; k >= 0; k--) {
       output.push(list[k])
-      push('emit', 13, `Diagonal ${d}: read ${list[k]} and move up and to the right.`, null, d)
+      push('emit', 13, `Diagonal ${d}: read ${list[k]} and move up and to the right.`, cells.get(d)[k], d)
     }
   }
 

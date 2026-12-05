@@ -27,9 +27,10 @@ export function buildTrace({ nums, k }) {
     while (window.length && window[0] < i - k) dropped.push(window.shift())
     if (dropped.length) frames.push({ phase: 'expire', activeLine: L('window.shift()'), pythonLine: P('window.pop(0)'), snapshot: snap(i, { dropped }), message: `Indices ${dropped.join(', ')} are more than ${k} places back, so they cannot precede index ${i}.` })
     const best = window.length ? Math.max(0, dp[window[0]]) : 0
+    const from = window.length && dp[window[0]] > 0 ? window[0] : null
     dp[i] = nums[i] + best
     answer = Math.max(answer, dp[i])
-    frames.push({ phase: 'extend', activeLine: L('dp[i] = nums[i] + best'), pythonLine: P('dp[i] = value + best'), snapshot: snap(i, { best }), message: `Index ${i} has value ${nums[i]} and best earlier extension ${best}, so dp[${i}] = ${dp[i]}. Answer so far: ${answer}.` })
+    frames.push({ phase: 'extend', activeLine: L('dp[i] = nums[i] + best'), pythonLine: P('dp[i] = value + best'), snapshot: snap(i, { best }), from, message: `Index ${i} has value ${nums[i]} and best earlier extension ${best}, so dp[${i}] = ${dp[i]}. Answer so far: ${answer}.` })
     const popped = []
     while (window.length && dp[window[window.length - 1]] <= dp[i]) popped.push(window.pop())
     window.push(i)

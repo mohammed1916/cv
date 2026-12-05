@@ -2,9 +2,10 @@ import withProblemStory from '../../components/shared/withProblemStory';
 import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import authoredExamples from '../../config/examples/generate-parentheses.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import GenerateParenthesesScene from './GenerateParenthesesScene';
+import LearningScenes from './LearningScenes';
+import { getLearningSteps } from './learningSteps';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -14,7 +15,12 @@ const definition = {
   parse: parseInput,
   build: parsed => assertWorkspaceRun(algorithm, buildTrace(parsed)),
   inputLabel: 'Number of pairs n (1 to 8)',
-  examples: authoredExamples.map(example => ({ label: example.label, input: String(example.n) })),
+  examples: [
+    { label: 'Two pairs', input: '2' },
+    { label: 'Four pairs, many branches', input: '4' },
+    { label: 'Five pairs', input: '5' },
+    { label: 'Largest allowed', input: '8' },
+  ],
   complexity: 'Time is O(n × C(n)), where C(n) is the nth Catalan number: each answer has 2n characters and the search visits only prefixes that can still be completed. Extra space besides the output is O(n) for the recursion depth.',
   question: 'Given n pairs, produce every string of well-formed parentheses that uses exactly n opening and n closing brackets.',
   approaches: [
@@ -24,7 +30,9 @@ const definition = {
 };
 
 function GenerateParenthesesVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <GenerateParenthesesScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <GenerateParenthesesScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(GenerateParenthesesVisualizer, storyGuide);

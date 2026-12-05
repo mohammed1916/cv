@@ -5,6 +5,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/palindrome-number.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PalindromeNumberScene from './PalindromeNumberScene';
+import LearningScenes from './LearningScenes';
+import { getLearningSteps } from './learningSteps';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -23,7 +25,9 @@ const definition = {
 }
 
 function PalindromeNumberVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <PalindromeNumberScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <PalindromeNumberScene run={run} step={step} />} />
 }
 
 export default withProblemStory(PalindromeNumberVisualizer, storyGuide);

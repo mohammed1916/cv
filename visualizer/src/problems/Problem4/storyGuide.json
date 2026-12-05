@@ -13,7 +13,16 @@
     "done"
   ],
   "phasePurposes": {},
-  "edgeCases": [],
+  "edgeCases": [
+    "One array is empty",
+    "Single values in each array",
+    "Odd total length",
+    "Even total length",
+    "Duplicate values",
+    "Negative values",
+    "Ranges that do not overlap",
+    "The first array is longer"
+  ],
   "checks": [
     {
       "condition": "(m + n) % 2 == 0",
@@ -27,5 +36,163 @@
   "source": [
     "src/problems/Problem4/index.jsx",
     "src/problems/Problem4/MedianOfTwoSortedArraysVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "median-rule",
+            "title": "The median of the merged values"
+          },
+          {
+            "id": "edge-one-empty",
+            "title": "Edge case: one array is empty"
+          },
+          {
+            "id": "edge-single-values",
+            "title": "Edge case: single values in each array"
+          },
+          {
+            "id": "edge-odd-total",
+            "title": "Edge case: odd total length"
+          },
+          {
+            "id": "edge-even-total",
+            "title": "Edge case: even total length"
+          },
+          {
+            "id": "edge-duplicates",
+            "title": "Edge case: duplicate values"
+          },
+          {
+            "id": "edge-negative-values",
+            "title": "Edge case: negative values"
+          },
+          {
+            "id": "edge-disjoint-ranges",
+            "title": "Edge case: ranges that do not overlap"
+          },
+          {
+            "id": "edge-longer-first",
+            "title": "Edge case: the first array is longer"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "sorted-halves",
+            "title": "Sorted inputs give a sorted middle"
+          },
+          {
+            "id": "cut-not-value",
+            "title": "Search for a cut, not a value"
+          },
+          {
+            "id": "valid-cut-test",
+            "title": "A cut is valid when it splits cleanly"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "merge-then-read",
+            "title": "Merge everything, then read the middle"
+          },
+          {
+            "id": "two-pointer-walk",
+            "title": "Walk two pointers to the middle"
+          },
+          {
+            "id": "scan-every-cut",
+            "title": "Test every cut in the shorter array"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-init",
+            "title": "Start the search on the shorter array"
+          },
+          {
+            "id": "impl-partition",
+            "title": "Choose a cut in A"
+          },
+          {
+            "id": "impl-evaluate",
+            "title": "Check the four boundary values"
+          },
+          {
+            "id": "impl-move-left",
+            "title": "Move the window left"
+          },
+          {
+            "id": "impl-move-right",
+            "title": "Move the window right"
+          },
+          {
+            "id": "impl-found",
+            "title": "Read the median from a valid cut"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the median"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

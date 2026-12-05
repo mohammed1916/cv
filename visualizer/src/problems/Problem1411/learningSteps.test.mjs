@@ -81,3 +81,14 @@ test('input edge cases are rejected before a trace is built', () => {
   assert.throws(() => parseInput('61'))
   assert.equal(parseInput('60'), 60)
 })
+
+test('enumerated rows give six ABA and six ABC states, each compatible with its own shape counts', async () => {
+  const { validRows, rowShape, compatible } = await import('./learningSteps.js')
+  assert.equal(validRows.length, 12)
+  assert.equal(validRows.filter(r => rowShape(r) === 'ABA').length, 6)
+  assert.equal(validRows.filter(r => rowShape(r) === 'ABC').length, 6)
+  const aba = validRows.find(r => rowShape(r) === 'ABA')
+  const abc = validRows.find(r => rowShape(r) === 'ABC')
+  assert.equal(validRows.filter(r => compatible(aba, r)).length, 5)
+  assert.equal(validRows.filter(r => compatible(abc, r)).length, 4)
+})

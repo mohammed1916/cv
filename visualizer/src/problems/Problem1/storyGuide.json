@@ -30,5 +30,163 @@
     "src/problems/Problem1/index.jsx",
     "src/problems/Problem1/TwoSumScene.jsx",
     "src/problems/Problem1/algorithm.js"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "pair-rule",
+            "title": "Two different positions"
+          },
+          {
+            "id": "edge-minimum-length",
+            "title": "Edge case: two values"
+          },
+          {
+            "id": "edge-equal-values",
+            "title": "Edge case: equal values"
+          },
+          {
+            "id": "edge-index-reuse",
+            "title": "Edge case: one copy cannot pair with itself"
+          },
+          {
+            "id": "edge-zero-negative",
+            "title": "Edge case: zero and negative values"
+          },
+          {
+            "id": "edge-no-pair",
+            "title": "Edge case: no pair"
+          },
+          {
+            "id": "edge-late-pair",
+            "title": "Edge case: late complement"
+          },
+          {
+            "id": "edge-answer-order",
+            "title": "Edge case: order of the answer"
+          },
+          {
+            "id": "edge-rejected-input",
+            "title": "Edge case: too few values"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "scan-once",
+            "title": "One pass is enough"
+          },
+          {
+            "id": "complement-memory",
+            "title": "Remember what each value needs"
+          },
+          {
+            "id": "store-after-check",
+            "title": "Check before storing"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force-pairs",
+            "title": "Try every pair"
+          },
+          {
+            "id": "sort-two-pointers",
+            "title": "Sort and move two pointers"
+          },
+          {
+            "id": "hash-map-single-pass",
+            "title": "Single pass with a hash map"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "map-start",
+            "title": "Start with an empty map"
+          },
+          {
+            "id": "scan-element",
+            "title": "Scan the next element"
+          },
+          {
+            "id": "compute-complement",
+            "title": "Compute the complement"
+          },
+          {
+            "id": "check-map",
+            "title": "Check the map for the complement"
+          },
+          {
+            "id": "pair-found",
+            "title": "Return the pair when found"
+          },
+          {
+            "id": "store-value",
+            "title": "Store the value after checking"
+          },
+          {
+            "id": "return-done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

@@ -63,14 +63,14 @@ export function buildTrace({ target, n }) {
     frames.push({ phase: 'advance', activeLine: lineAt('for (const v of target)'), message: `The target needs ${v} next. The stream is at ${cur}.`, snapshot: snap(index) })
     while (cur < v) {
       ops.push('Push', 'Pop')
-      frames.push({ phase: 'skip', activeLine: lineAt("ops.push('Push', 'Pop')"), message: `${cur} is not in the target, so push it and pop it again.`, snapshot: snap(index, cur) })
+      frames.push({ phase: 'skip', activeLine: lineAt("ops.push('Push', 'Pop')"), message: `${cur} is not in the target, so push it and pop it again.`, snapshot: snap(index, cur), value: cur })
       cur += 1
       frames.push({ phase: 'skip', activeLine: lineAt('cur += 1'), message: `Stream advances to ${cur}.`, snapshot: snap(index, null) })
     }
     ops.push('Push')
     stack.push(v)
     cur = v + 1
-    frames.push({ phase: 'take', activeLine: lineAt('cur = v + 1'), message: `Push ${v} and keep it. The stack is now [${stack.join(', ')}].`, snapshot: snap(index) })
+    frames.push({ phase: 'take', activeLine: lineAt('cur = v + 1'), message: `Push ${v} and keep it. The stack is now [${stack.join(', ')}].`, snapshot: snap(index), value: v })
   })
   frames.push({ phase: 'answer', activeLine: lineAt('return ops'), message: `Operations: ${ops.join(', ')}.`, snapshot: snap(null) })
   return { input: { target, n }, result: [...ops], frames }

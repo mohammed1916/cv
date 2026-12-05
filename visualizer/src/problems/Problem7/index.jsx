@@ -2,9 +2,18 @@ import withProblemStory from '../../components/shared/withProblemStory';
 import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
-import authoredExamples from '../../config/examples/reverse-integer.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ReverseIntegerScene from './ReverseIntegerScene';
+import LearningScenes, { getLearningSteps } from './LearningScenes';
+
+// Independently authored walkthrough and boundary-case inputs for this page.
+const authoredExamples = [
+  { label: 'Mixed digits', x: 5081 },
+  { label: 'Negative with trailing zero', x: -2600 },
+  { label: 'Upper overflow', x: 1000000009 },
+  { label: 'Lower overflow', x: -1000000009 },
+  { label: 'Single digit', x: 7 },
+];
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -23,7 +32,9 @@ const definition = {
 }
 
 function ReverseIntegerVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ReverseIntegerScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <ReverseIntegerScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ReverseIntegerVisualizer, storyGuide);

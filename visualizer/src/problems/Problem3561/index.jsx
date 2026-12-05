@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
+import { edgeExamples } from './learningSteps'
 
 const definition = {
   phases: [
@@ -17,22 +20,19 @@ const definition = {
   approaches: [
     { name: "Stack cancellation", intuition: "Push letters onto a stack and pop when the top is a consecutive neighbour.", time: "O(n)", space: "O(n)" },
   ],
+  // Authored inputs only; statement examples are not published on the site.
   examples: [
-    { label: 'Example 1', input: '{"s":"abc"}' },
-    { label: 'Example 2', input: '{"s":"adcb"}' },
-    { label: 'Example 3', input: '{"s":"zadb"}' },
-    { label: 'One letter', input: '{"s":"a"}' },
-    { label: 'Equal letters', input: '{"s":"bbbb"}' },
-    { label: 'Longest allowed string', input: '{"s":"abcdefghijklmnopqrst"}' },
-    { label: 'Long run: 20 letters', input: '{"s":"lczyjqauhgryaxijwhbh"}' },
+    ...edgeExamples.map(({ label, input }) => ({ label, input })),
+    { label: 'Two pairs in a row', input: '{"s":"xyzw"}' },
   ],
 }
 
 export default function AdjacentRemovals() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Input letters" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.at ?? -1}
       roleAt={i => (i < (step.at ?? -1) ? 'read' : '')} />
     <output aria-label="Stack">{`Stack: ${step.stack.join('') || 'empty'}`}</output>
+    <p role="status">{step.message}</p>
   </>} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Removing a consecutive pair can only create a new pair next to the gap, and the stack checks exactly that spot.</p>

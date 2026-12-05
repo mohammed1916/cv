@@ -30,5 +30,92 @@
   "source": [
     "src/problems/Problem21/index.jsx",
     "src/problems/Problem21/MergeTwoSortedListsVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "sorted-rule", "title": "Both lists are sorted" },
+          { "id": "edge-one-list-empty", "title": "Edge case: one list empty" },
+          { "id": "edge-both-empty", "title": "Edge case: both lists empty" },
+          { "id": "edge-single-nodes", "title": "Edge case: single nodes" },
+          { "id": "edge-ties-across-lists", "title": "Edge case: equal values in both lists" },
+          { "id": "edge-ties-within-list", "title": "Edge case: repeats inside one list" },
+          { "id": "edge-negative-values", "title": "Edge case: negative values" },
+          { "id": "edge-unequal-lengths", "title": "Edge case: unequal lengths" },
+          { "id": "edge-disjoint-ranges", "title": "Edge case: disjoint ranges" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "smaller-head", "title": "The smaller head is safe" },
+          { "id": "tail-pointer", "title": "A tail pointer grows the chain" },
+          { "id": "stop-early", "title": "Stop when one list ends" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "collect-and-sort", "title": "Collect values and sort" },
+          { "id": "recursive-merge", "title": "Merge recursively" },
+          { "id": "copy-into-new-nodes", "title": "Copy into new nodes" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "phase-init", "title": "Create the dummy tail", "source": "algorithm-trace-filtered", "phases": ["init"] },
+          { "id": "phase-while-check", "title": "Check both heads exist", "source": "algorithm-trace-filtered", "phases": ["while_check"] },
+          { "id": "phase-compare", "title": "Compare the heads", "source": "algorithm-trace-filtered", "phases": ["compare"] },
+          { "id": "phase-append-l1", "title": "Attach the list1 node", "source": "algorithm-trace-filtered", "phases": ["append_l1"] },
+          { "id": "phase-advance-l1", "title": "Advance list1", "source": "algorithm-trace-filtered", "phases": ["advance_l1"] },
+          { "id": "phase-append-l2", "title": "Attach the list2 node", "source": "algorithm-trace-filtered", "phases": ["append_l2"] },
+          { "id": "phase-advance-l2", "title": "Advance list2", "source": "algorithm-trace-filtered", "phases": ["advance_l2"] },
+          { "id": "phase-advance-tail", "title": "Advance the tail", "source": "algorithm-trace-filtered", "phases": ["advance_tail"] },
+          { "id": "phase-while-end", "title": "One list has ended", "source": "algorithm-trace-filtered", "phases": ["while_end"] },
+          { "id": "phase-attach-l1", "title": "Attach the list1 rest", "source": "algorithm-trace-filtered", "phases": ["attach_l1"] },
+          { "id": "phase-attach-l2", "title": "Attach the list2 rest", "source": "algorithm-trace-filtered", "phases": ["attach_l2"] },
+          { "id": "phase-done", "title": "Return the merged head", "source": "algorithm-trace-filtered", "phases": ["done"] }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

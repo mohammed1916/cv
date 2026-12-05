@@ -30,6 +30,90 @@
   "inputRules": [],
   "source": [
     "src/problems/Problem14/index.jsx",
-    "src/problems/Problem14/LongestCommonPrefixVisualizer.jsx"
-  ]
+    "src/problems/Problem14/LongestCommonPrefixScene.jsx"
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "prefix-rule", "title": "A prefix starts every word" },
+          { "id": "edge-single-word", "title": "Edge case: one word" },
+          { "id": "edge-no-shared-start", "title": "Edge case: no shared start" },
+          { "id": "edge-empty-member", "title": "Edge case: an empty string" },
+          { "id": "edge-prefix-is-word", "title": "Edge case: a word is the prefix" },
+          { "id": "edge-identical-words", "title": "Edge case: identical words" },
+          { "id": "edge-diverge-late", "title": "Edge case: late divergence" },
+          { "id": "edge-shortest-limit", "title": "Edge case: the shortest word limits the prefix" },
+          { "id": "edge-malformed-input", "title": "Edge case: malformed input" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "column-view", "title": "Read the words column by column" },
+          { "id": "stop-at-first-failure", "title": "Stop at the first failure" },
+          { "id": "prefix-shrinks", "title": "The prefix only grows from the start" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-reduce", "title": "Reduce pairwise" },
+          { "id": "sorted-endpoints", "title": "Compare sorted endpoints" },
+          { "id": "trie-walk", "title": "Walk a trie" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "start-candidate", "title": "Take strs[0] as the candidate", "tracePhase": "init" },
+          { "id": "pick-column", "title": "Pick the next column", "tracePhase": "check_col" },
+          { "id": "check-string", "title": "Check a string at that column", "tracePhase": "check_row" },
+          { "id": "compare-char", "title": "Compare the characters", "tracePhase": "compare_char" },
+          { "id": "stop-short", "title": "Stop when a string is too short", "tracePhase": "out_of_bounds" },
+          { "id": "stop-mismatch", "title": "Stop at a mismatch", "tracePhase": "mismatch" },
+          { "id": "grow-prefix", "title": "Grow the shared prefix", "tracePhase": "col_complete" },
+          { "id": "return-prefix", "title": "Return the prefix", "tracePhase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

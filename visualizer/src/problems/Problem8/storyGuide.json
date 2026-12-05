@@ -31,5 +31,88 @@
     "src/problems/Problem8/index.jsx",
     "src/problems/Problem8/AtoiVisualizer.jsx",
     "src/problems/Problem8/algorithm.js"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "parse-rule", "title": "Read in three parts" },
+          { "id": "edge-empty", "title": "Edge case: empty string" },
+          { "id": "edge-only-spaces", "title": "Edge case: only spaces" },
+          { "id": "edge-sign-only", "title": "Edge case: sign with no digits" },
+          { "id": "edge-sign-then-letter", "title": "Edge case: sign then a letter" },
+          { "id": "edge-leading-zeros", "title": "Edge case: leading zeros" },
+          { "id": "edge-stop-at-letter", "title": "Edge case: a letter after digits" },
+          { "id": "edge-positive-overflow", "title": "Edge case: above the maximum" },
+          { "id": "edge-negative-overflow", "title": "Edge case: below the minimum" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "read-in-order", "title": "Read the string in order" },
+          { "id": "sign-first", "title": "Record the sign before the digits" },
+          { "id": "clamp-after-accumulate", "title": "Clamp the final value" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-regex-match", "title": "Match the pattern first" },
+          { "id": "alt-build-then-check", "title": "Build the number, then check the range" },
+          { "id": "alt-stop-when-out", "title": "Stop as soon as the range is passed" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "skip-spaces", "title": "Skip leading spaces", "tracePhase": "whitespace" },
+          { "id": "read-sign", "title": "Read the optional sign", "tracePhase": "sign" },
+          { "id": "read-digits", "title": "Accumulate digits", "tracePhase": "digit" },
+          { "id": "stop-scan", "title": "Stop at a non-digit", "tracePhase": "stop" },
+          { "id": "clamp-low", "title": "Clamp below the minimum", "tracePhase": "clamp-min" },
+          { "id": "clamp-high", "title": "Clamp above the maximum", "tracePhase": "clamp-max" },
+          { "id": "return-result", "title": "Return the result", "tracePhase": "final" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

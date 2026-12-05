@@ -5,6 +5,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/three-sum-closest.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ThreeSumClosestScene from './ThreeSumClosestScene';
+import LearningScenes from './LearningScenes';
+import { getLearningSteps } from './learningSteps';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -26,7 +28,9 @@ const definition = {
 };
 
 function ThreeSumClosestVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ThreeSumClosestScene run={run} step={step} />} />;
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <ThreeSumClosestScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(ThreeSumClosestVisualizer, storyGuide);

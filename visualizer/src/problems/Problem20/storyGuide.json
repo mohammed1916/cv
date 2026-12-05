@@ -24,5 +24,177 @@
   "source": [
     "src/problems/Problem20/index.jsx",
     "src/problems/Problem20/ValidParenthesesVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-closer-newest",
+            "title": "A closer pairs with the newest opener"
+          },
+          {
+            "id": "edge-empty",
+            "title": "Edge case: empty string"
+          },
+          {
+            "id": "edge-lone-closer",
+            "title": "Edge case: closer with no opener"
+          },
+          {
+            "id": "edge-lone-opener",
+            "title": "Edge case: opener with no closer"
+          },
+          {
+            "id": "edge-type-mismatch",
+            "title": "Edge case: wrong kind of closer"
+          },
+          {
+            "id": "edge-crossed-pairs",
+            "title": "Edge case: crossed pairs"
+          },
+          {
+            "id": "edge-nested-pairs",
+            "title": "Edge case: nested pairs"
+          },
+          {
+            "id": "edge-unclosed-tail",
+            "title": "Edge case: unclosed tail"
+          },
+          {
+            "id": "edge-stack-empty-at-end",
+            "title": "Edge case: empty stack at the end"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-lifo",
+            "title": "Newest opener closes first"
+          },
+          {
+            "id": "intuition-closer-lookup",
+            "title": "Each closer has one partner"
+          },
+          {
+            "id": "intuition-fail-fast",
+            "title": "Stop at the first mismatch"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-pair-removal",
+            "title": "Delete adjacent pairs repeatedly"
+          },
+          {
+            "id": "alt-single-counter",
+            "title": "Count openers and closers"
+          },
+          {
+            "id": "alt-brute-force-scan",
+            "title": "Scan forward from each opener"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-init",
+            "title": "Start with an empty stack"
+          },
+          {
+            "id": "impl-read",
+            "title": "Read the next character"
+          },
+          {
+            "id": "impl-closer-check",
+            "title": "Check a closer"
+          },
+          {
+            "id": "impl-match",
+            "title": "The top matches"
+          },
+          {
+            "id": "impl-pop",
+            "title": "Pop the matched opener"
+          },
+          {
+            "id": "impl-opener-check",
+            "title": "Check an opener"
+          },
+          {
+            "id": "impl-push",
+            "title": "Push the opener"
+          },
+          {
+            "id": "impl-invalid",
+            "title": "Return false"
+          },
+          {
+            "id": "impl-valid",
+            "title": "Return true"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace",
+        "scenes": [
+          {
+            "id": "walkthrough",
+            "title": "Full trace"
+          }
+        ]
+      }
+    ]
+  }
 }

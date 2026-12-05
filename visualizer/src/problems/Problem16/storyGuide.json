@@ -25,5 +25,176 @@
   "source": [
     "src/problems/Problem16/index.jsx",
     "src/problems/Problem16/ThreeSumClosestVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "sum-rule",
+            "title": "Three values, one distance"
+          },
+          {
+            "id": "edge-exact-target",
+            "title": "Edge case: an exact total"
+          },
+          {
+            "id": "edge-answer-above",
+            "title": "Edge case: every total above the target"
+          },
+          {
+            "id": "edge-answer-below",
+            "title": "Edge case: every total below the target"
+          },
+          {
+            "id": "edge-all-negative",
+            "title": "Edge case: all values negative"
+          },
+          {
+            "id": "edge-repeated-values",
+            "title": "Edge case: repeated values"
+          },
+          {
+            "id": "edge-minimum-length",
+            "title": "Edge case: exactly three values"
+          },
+          {
+            "id": "edge-equal-distance",
+            "title": "Edge case: equal distances"
+          },
+          {
+            "id": "edge-value-bounds",
+            "title": "Edge case: values at the limits"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "sorted-order",
+            "title": "Sorting makes moves predictable"
+          },
+          {
+            "id": "fix-one-value",
+            "title": "Fix one value"
+          },
+          {
+            "id": "pointer-direction",
+            "title": "Which pointer moves"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "every-triple",
+            "title": "Check every triple"
+          },
+          {
+            "id": "every-pair-scan",
+            "title": "Fix one value, scan all pairs"
+          },
+          {
+            "id": "sorted-two-pointer",
+            "title": "Sort, then two pointers"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "init",
+            "title": "Sort and seed",
+            "source": "algorithm-trace-filtered",
+            "phase": "init"
+          },
+          {
+            "id": "fix_i",
+            "title": "Fix first value",
+            "source": "algorithm-trace-filtered",
+            "phase": "fix_i"
+          },
+          {
+            "id": "calc",
+            "title": "Compute sum",
+            "source": "algorithm-trace-filtered",
+            "phase": "calc"
+          },
+          {
+            "id": "update",
+            "title": "New closest",
+            "source": "algorithm-trace-filtered",
+            "phase": "update"
+          },
+          {
+            "id": "move_l",
+            "title": "Move left pointer",
+            "source": "algorithm-trace-filtered",
+            "phase": "move_l"
+          },
+          {
+            "id": "move_r",
+            "title": "Move right pointer",
+            "source": "algorithm-trace-filtered",
+            "phase": "move_r"
+          },
+          {
+            "id": "done",
+            "title": "Return closest",
+            "source": "algorithm-trace-filtered",
+            "phase": "done"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

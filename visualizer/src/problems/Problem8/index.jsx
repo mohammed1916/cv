@@ -3,6 +3,9 @@ import { getExamples } from "../../config/examplesRegistry";
 import { Scanner } from "./AtoiVisualizer";
 import { INT_MIN, INT_MAX, code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 import "./AtoiVisualizer.css";
+import storyguide from "./storyGuide.json";
+import { getLearningSteps } from "./learningSteps";
+import LearningScenes from "./LearningScenes";
 
 const definition = {
   phases: [
@@ -19,7 +22,7 @@ const definition = {
   code,
   python,
   pythonLineMap,
-  inputLabel: 'Input string (e.g. "   -042")',
+  inputLabel: 'Input string (e.g. "  -0a9")',
   url: "https://leetcode.com/problems/string-to-integer-atoi/",
   complexity: "O(n) time and O(1) extra space for string length n. The visualization accepts strings up to 200 characters.",
   question: "Convert a string to a 32-bit signed integer by skipping leading spaces, reading an optional sign and digits, and clamping to the integer range.",
@@ -33,6 +36,9 @@ export default function StringToIntegerAtoiVisualizer() {
   return (
     <StepModeWorkspace
       definition={definition}
+      storyguide={storyguide}
+      getLearningSteps={getLearningSteps}
+      renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
       renderVisual={({ run, step }) => (
         <>
           <Scanner input={run.input} step={step} />

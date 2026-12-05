@@ -18,7 +18,7 @@ export function parseInput(raw) {
   try {
     input = JSON.parse(raw)
   } catch {
-    throw new Error('Enter a JSON object such as {"strs": ["flower", "flow", "flight"]}.')
+    throw new Error('Enter a JSON object such as {"strs": ["harbor", "harness", "hard"]}.')
   }
   const strs = input?.strs
   if (!input || typeof input !== 'object' || Array.isArray(input) || !Array.isArray(strs)) {

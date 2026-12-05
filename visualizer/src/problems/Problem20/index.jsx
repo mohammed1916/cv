@@ -5,6 +5,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/valid-parentheses.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ValidParenthesesScene from './ValidParenthesesScene';
+import { getLearningSteps } from './learningSteps';
+import LearningScenes from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap });
 
@@ -24,10 +26,15 @@ const definition = {
 };
 
 function ValidParenthesesVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ValidParenthesesScene run={run} step={step} />} renderReasoning={({ step }) => <>
-    <p>{step.message}</p>
-    <p>A closer only needs the newest unmatched opener, so the stack top is the only value that has to be checked.</p>
-  </>} />;
+  return <StepModeWorkspace definition={definition}
+    storyguide={storyGuide}
+    getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <ValidParenthesesScene run={run} step={step} />}
+    renderReasoning={({ step }) => <>
+      <p>{step.message}</p>
+      <p>A closer only needs the newest unmatched opener, so the stack top is the only value that has to be checked.</p>
+    </>} />;
 }
 
 export default withProblemStory(ValidParenthesesVisualizer, storyGuide);

@@ -23,5 +23,89 @@
     "src/problems/Problem2/index.jsx",
     "src/problems/Problem2/AddTwoNumbersScene.jsx",
     "src/problems/Problem2/algorithm.js"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "digit-order-rule", "title": "Digits are stored least significant first" },
+          { "id": "edge-unequal-lengths", "title": "Edge case: lists of different lengths" },
+          { "id": "edge-final-carry", "title": "Edge case: a final carry" },
+          { "id": "edge-carry-chain", "title": "Edge case: a chain of carries" },
+          { "id": "edge-both-zero", "title": "Edge case: both numbers are zero" },
+          { "id": "edge-single-digit", "title": "Edge case: single digits" },
+          { "id": "edge-leading-zeros", "title": "Edge case: leading zeros" },
+          { "id": "edge-empty-list", "title": "Edge case: an empty list" },
+          { "id": "edge-digit-range", "title": "Edge case: a value outside 0 to 9" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "column-alignment", "title": "Columns line up by position" },
+          { "id": "carry-hand-off", "title": "The carry is handed to the next column" },
+          { "id": "digit-and-carry-split", "title": "Splitting a column sum" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "convert-to-number", "title": "Convert, add, convert back" },
+          { "id": "pad-and-add", "title": "Pad the shorter list with zeros" },
+          { "id": "recursive-tails", "title": "Recurse on the tails" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-approach", "title": "Chosen approach: one pass with a carry" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "setup", "title": "Start the result and the carry" },
+          { "id": "loop-check", "title": "Check whether work remains" },
+          { "id": "read-digits", "title": "Read the digit of each list" },
+          { "id": "sum-column", "title": "Add the two digits and the carry" },
+          { "id": "carry-digit", "title": "Split the sum into carry and digit" },
+          { "id": "append-digit", "title": "Append the digit" },
+          { "id": "advance-pointers", "title": "Advance the pointers" },
+          { "id": "return-result", "title": "Return the result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

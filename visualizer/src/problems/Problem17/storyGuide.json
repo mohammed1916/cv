@@ -22,5 +22,86 @@
   "source": [
     "src/problems/Problem17/index.jsx",
     "src/problems/Problem17/LetterCombinationsVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "one-letter-rule", "title": "One letter per digit" },
+          { "id": "edge-empty", "title": "Edge case: no digits" },
+          { "id": "edge-single-three-letter", "title": "Edge case: one three-letter digit" },
+          { "id": "edge-single-four-letter", "title": "Edge case: one four-letter digit" },
+          { "id": "edge-two-digits", "title": "Edge case: two digits" },
+          { "id": "edge-four-digits", "title": "Edge case: four digits" },
+          { "id": "edge-repeated-digit", "title": "Edge case: repeated digit" },
+          { "id": "edge-digit-too-long", "title": "Edge case: more than four digits" },
+          { "id": "edge-invalid-digit", "title": "Edge case: digit outside 2 to 9" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "digit-picks-letters", "title": "Each digit picks from its own letters" },
+          { "id": "path-as-prefix", "title": "A path is a partial answer" },
+          { "id": "undo-to-try-next", "title": "Undo a choice to try the next" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "extend-level-by-level", "title": "Extend every prefix level by level" },
+          { "id": "nested-loops", "title": "Write one loop per digit" },
+          { "id": "copy-on-extend", "title": "Copy the prefix at each branch" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "start-empty-path", "title": "Start with an empty path", "tracePhase": "init" },
+          { "id": "choose-letter", "title": "Choose a letter for this digit", "tracePhase": "choose" },
+          { "id": "record-combination", "title": "Record a full combination", "tracePhase": "record" },
+          { "id": "undo-letter", "title": "Undo the last letter", "tracePhase": "unchoose" },
+          { "id": "return-result", "title": "Return the list", "tracePhase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

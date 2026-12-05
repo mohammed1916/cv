@@ -31,5 +31,180 @@
   "source": [
     "src/problems/Problem9/index.jsx",
     "src/problems/Problem9/PalindromeNumberVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "palindrome-rule",
+            "title": "A palindrome reads the same both ways"
+          },
+          {
+            "id": "edge-negative",
+            "title": "Edge case: negative number"
+          },
+          {
+            "id": "edge-trailing-zero",
+            "title": "Edge case: ends in zero"
+          },
+          {
+            "id": "edge-zero",
+            "title": "Edge case: zero"
+          },
+          {
+            "id": "edge-single-digit",
+            "title": "Edge case: single digit"
+          },
+          {
+            "id": "edge-even-length",
+            "title": "Edge case: even number of digits"
+          },
+          {
+            "id": "edge-odd-length",
+            "title": "Edge case: odd number of digits"
+          },
+          {
+            "id": "edge-near-miss",
+            "title": "Edge case: near miss"
+          },
+          {
+            "id": "edge-large-value",
+            "title": "Edge case: large 32-bit value"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "digit-halves",
+            "title": "Only the right half is needed"
+          },
+          {
+            "id": "number-not-text",
+            "title": "Keep numbers, not text"
+          },
+          {
+            "id": "middle-digit",
+            "title": "The middle digit of odd length"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "string-reversal",
+            "title": "Convert to text and compare"
+          },
+          {
+            "id": "full-reversal",
+            "title": "Reverse the whole number"
+          },
+          {
+            "id": "pairwise-digits",
+            "title": "Compare digit pairs from both ends"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "start-state",
+            "title": "Start with x and rev = 0",
+            "tracePhase": "init"
+          },
+          {
+            "id": "early-exit-negative",
+            "title": "Negative sign returns false",
+            "tracePhase": "negative"
+          },
+          {
+            "id": "early-exit-trailing-zero",
+            "title": "Trailing zero returns false",
+            "tracePhase": "trailing_zero"
+          },
+          {
+            "id": "set-rev",
+            "title": "Set rev = 0",
+            "tracePhase": "state"
+          },
+          {
+            "id": "loop-test",
+            "title": "Test whether x is still larger than rev",
+            "tracePhase": "check"
+          },
+          {
+            "id": "move-digit",
+            "title": "Move the last digit of x into rev",
+            "tracePhase": "build"
+          },
+          {
+            "id": "drop-digit",
+            "title": "Drop that digit from x",
+            "tracePhase": "advance"
+          },
+          {
+            "id": "compare-halves",
+            "title": "Compare x with rev",
+            "tracePhase": "compare"
+          },
+          {
+            "id": "result",
+            "title": "Return the verdict",
+            "tracePhase": "done"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

@@ -5,6 +5,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/zigzag-conversion.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import ZigzagScene from './ZigzagScene';
+import { getLearningSteps } from './learningSteps';
+import LearningScenes from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -23,7 +25,9 @@ const definition = {
 }
 
 function ZigzagConversionVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ZigzagScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <ZigzagScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ZigzagConversionVisualizer, storyGuide);

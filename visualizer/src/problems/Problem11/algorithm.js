@@ -130,7 +130,7 @@ export function buildTrace(height) {
   let right = height.length - 1
   let best = 0
   let bestPair = [0, height.length - 1]
-  const frames = [{ phase: 'start', activeLine: L('set left to the first index and right to the last index'), left, right, best, why: 'Two pointers at the ends give the widest container, so we shrink inward from there.', compare: null, message: 'Start with pointers at both ends.' }]
+  const frames = [{ phase: 'start', activeLine: L('set left to the first index and right to the last index'), left, right, best, bestPair, why: 'Two pointers at the ends give the widest container, so we shrink inward from there.', compare: null, message: 'Start with pointers at both ends.' }]
   while (left < right) {
     const area = (right - left) * Math.min(height[left], height[right])
     const previousBest = best
@@ -138,16 +138,16 @@ export function buildTrace(height) {
       best = area
       bestPair = [left, right]
     }
-    frames.push({ phase: 'compute', activeLine: L('area is the width times the shorter of the two walls'), left, right, best, why: `Walls ${height[left]} and ${height[right]} are ${right - left} apart, and the shorter wall is ${Math.min(height[left], height[right])}, so the area is ${area}.`, compare: { left: { label: 'Area', value: area }, right: { label: 'Best so far', value: previousBest }, op: area > previousBest ? '>' : '<=', verdict: area > previousBest ? 'Greater than the best so far, so it becomes the new best.' : 'Not greater, so the best stays the same.' }, message: `Width ${right - left}, limit ${Math.min(height[left], height[right])}: area ${area}. Best ${best}.` })
+    frames.push({ phase: 'compute', activeLine: L('area is the width times the shorter of the two walls'), left, right, best, bestPair, area, why: `Walls ${height[left]} and ${height[right]} are ${right - left} apart, and the shorter wall is ${Math.min(height[left], height[right])}, so the area is ${area}.`, compare: { left: { label: 'Area', value: area }, right: { label: 'Best so far', value: previousBest }, op: area > previousBest ? '>' : '<=', verdict: area > previousBest ? 'Greater than the best so far, so it becomes the new best.' : 'Not greater, so the best stays the same.' }, message: `Width ${right - left}, limit ${Math.min(height[left], height[right])}: area ${area}. Best ${best}.` })
     if (height[left] < height[right]) {
       left++
-      frames.push({ phase: 'move', activeLine: L('move left'), left, right, best, why: `The left wall ${height[left - 1]} is shorter than ${height[right]}, so the left pointer moves inward.`, compare: { left: { label: 'Left wall', value: height[left - 1] }, right: { label: 'Right wall', value: height[right] }, op: '<', verdict: 'Left is shorter, so move the left pointer inward.' }, message: 'The left wall is shorter, so it limits the water. Move it inward.' })
+      frames.push({ phase: 'move', activeLine: L('move left'), moved: 'left', left, right, best, bestPair, why: `The left wall ${height[left - 1]} is shorter than ${height[right]}, so the left pointer moves inward.`, compare: { left: { label: 'Left wall', value: height[left - 1] }, right: { label: 'Right wall', value: height[right] }, op: '<', verdict: 'Left is shorter, so move the left pointer inward.' }, message: 'The left wall is shorter, so it limits the water. Move it inward.' })
     } else {
       right--
-      frames.push({ phase: 'move', activeLine: L('move right'), left, right, best, why: `The right wall ${height[right + 1]} is not taller than ${height[left]}, so the right pointer moves inward.`, compare: { left: { label: 'Left wall', value: height[left] }, right: { label: 'Right wall', value: height[right + 1] }, op: '>=', verdict: 'Left is not shorter, so move the right pointer inward.' }, message: 'The right wall is not taller, so move it inward.' })
+      frames.push({ phase: 'move', activeLine: L('move right'), moved: 'right', left, right, best, bestPair, why: `The right wall ${height[right + 1]} is not taller than ${height[left]}, so the right pointer moves inward.`, compare: { left: { label: 'Left wall', value: height[left] }, right: { label: 'Right wall', value: height[right + 1] }, op: '>=', verdict: 'Left is not shorter, so move the right pointer inward.' }, message: 'The right wall is not taller, so move it inward.' })
     }
   }
-  frames.push({ phase: 'done', activeLine: L('return best'), left, right, best, why: `No pair is left to check, so the best area ${best} is the answer.`, compare: null, message: `Largest container holds ${best}.` })
+  frames.push({ phase: 'done', activeLine: L('return best'), left, right, best, bestPair, why: `No pair is left to check, so the best area ${best} is the answer.`, compare: null, message: `Largest container holds ${best}.` })
   return { input: height, result: best, bestPair, frames }
 }
 

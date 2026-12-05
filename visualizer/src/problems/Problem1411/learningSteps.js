@@ -45,6 +45,21 @@ export const TEXT = {
   'chosen-strategy': 'Seed two totals with the 6 ABA and 6 ABC rows, then apply the same two transitions for each extra row. Reduce modulo 1,000,000,007 as the totals grow. The method is linear in n and keeps only two numbers in memory.',
 }
 
+// The twelve valid rows as colour indices 0-2, found by enumeration rather than typed by hand.
+// A row is valid when its neighbouring cells differ; its shape is ABA when the first and third cells match.
+export const validRows = (() => {
+  const rows = []
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (let c = 0; c < 3; c++) {
+    if (a !== b && b !== c) rows.push([a, b, c])
+  }
+  return rows
+})()
+
+export const rowShape = row => (row[0] === row[2] ? 'ABA' : 'ABC')
+
+// Two rows can sit one above the other when every column differs.
+export const compatible = (above, below) => above.every((v, i) => v !== below[i])
+
 // One beat per frame for the implementation scenes; a text beat otherwise.
 export function getLearningSteps({ scene, run }) {
   const kinds = FRAME_KINDS[scene.id]

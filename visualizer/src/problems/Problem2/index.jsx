@@ -5,6 +5,7 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/add-two-numbers.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import AddTwoNumbersScene from './AddTwoNumbersScene';
+import LearningScenes, { getLearningSteps } from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -26,7 +27,9 @@ const definition = {
 }
 
 function AddTwoNumbers() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <AddTwoNumbersScene run={run} step={step} />} />
+  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <AddTwoNumbersScene run={run} step={step} />} />
 }
 
 export default withProblemStory(AddTwoNumbers, storyGuide);

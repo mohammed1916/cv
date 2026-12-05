@@ -24,13 +24,30 @@ export const EDGE_CASES = [
 
 const EDGE_BY_ID = new Map(EDGE_CASES.map(edge => [edge.id, edge]))
 
-// Each edge case's trace, summarised for the picture: its windows, the answer and where the scan stopped.
+// Windows the trace reads: none for a short input, up to and including the stop window otherwise.
+export function windowsRead(s, k, snapshot) {
+  if (snapshot.reason === 'short') return 0
+  return typeof snapshot.start === 'number' ? snapshot.start + 1 : s.length - k + 1
+}
+
+// The distinct codes among the first `read` windows, in order of first appearance.
+export function seenCodes(s, k, read) {
+  const seen = []
+  for (let i = 0; i < read; i++) {
+    const code = s.slice(i, i + k)
+    if (!seen.includes(code)) seen.push(code)
+  }
+  return seen
+}
+
+// Each edge case's trace, summarised for the picture: its windows, the answer and how many windows were read.
 export function edgeExample(edge) {
   const { frames, result } = buildTrace({ s: edge.s, k: edge.k })
   const windows = edge.s.length - edge.k + 1
   const codes = windows > 0 && windows <= 16 ? Array.from({ length: windows }, (_, i) => edge.s.slice(i, i + edge.k)) : undefined
-  const stopAt = frames.at(-1).snapshot.start
-  return { s: edge.s, k: edge.k, result, needed: 2 ** edge.k, windows, codes, stopAt: stopAt ?? null }
+  const last = frames.at(-1).snapshot
+  const read = windowsRead(edge.s, edge.k, last)
+  return { s: edge.s, k: edge.k, result, needed: 2 ** edge.k, windows, codes, read, short: last.reason === 'short', stopAt: last.start ?? null, seen: seenCodes(edge.s, edge.k, read) }
 }
 
 const TEXT = {

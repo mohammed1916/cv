@@ -28,5 +28,163 @@
   "source": [
     "src/problems/Problem7/index.jsx",
     "src/problems/Problem7/ReverseIntegerVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-reverse-digits",
+            "title": "Reverse the digits, keep the sign"
+          },
+          {
+            "id": "edge-zero",
+            "title": "Edge case: zero"
+          },
+          {
+            "id": "edge-single-digit",
+            "title": "Edge case: a single digit"
+          },
+          {
+            "id": "edge-negative-sign",
+            "title": "Edge case: a negative input"
+          },
+          {
+            "id": "edge-trailing-zero",
+            "title": "Edge case: trailing zeros"
+          },
+          {
+            "id": "edge-exact-fit",
+            "title": "Edge case: a result exactly at the limit"
+          },
+          {
+            "id": "edge-upper-overflow",
+            "title": "Edge case: upper overflow"
+          },
+          {
+            "id": "edge-lower-overflow",
+            "title": "Edge case: lower overflow"
+          },
+          {
+            "id": "edge-min-input",
+            "title": "Edge case: the smallest input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-last-digit",
+            "title": "Peel digits from the right"
+          },
+          {
+            "id": "intuition-check-before-push",
+            "title": "Check before you push"
+          },
+          {
+            "id": "intuition-sign-bounds",
+            "title": "Sign and asymmetric bounds"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-text-reverse",
+            "title": "Reverse the text"
+          },
+          {
+            "id": "alt-wide-integer",
+            "title": "Compute wide, clamp at the end"
+          },
+          {
+            "id": "alt-checked-pop-push",
+            "title": "Pop and push with checks"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Set the bounds"
+          },
+          {
+            "id": "impl-loop",
+            "title": "Loop while x is not zero"
+          },
+          {
+            "id": "impl-pop",
+            "title": "Pop the last digit"
+          },
+          {
+            "id": "impl-check-max",
+            "title": "Upper bound check"
+          },
+          {
+            "id": "impl-check-min",
+            "title": "Lower bound check"
+          },
+          {
+            "id": "impl-push",
+            "title": "Push the digit"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

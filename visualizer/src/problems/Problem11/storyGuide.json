@@ -24,5 +24,151 @@
     "src/problems/Problem11/ContainerWithMostWaterVisualizer.jsx",
     "src/problems/Problem11/algorithm.js",
     "src/problems/Problem11/WaterContainerStory.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "problem-input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "problem-expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "requirement-water-rule",
+            "title": "Water level is set by the shorter wall"
+          },
+          {
+            "id": "edge-two-walls",
+            "title": "Edge case: two walls"
+          },
+          {
+            "id": "edge-equal-walls",
+            "title": "Edge case: equal walls"
+          },
+          {
+            "id": "edge-zero-wall",
+            "title": "Edge case: a zero-height wall"
+          },
+          {
+            "id": "edge-all-zero",
+            "title": "Edge case: all heights zero"
+          },
+          {
+            "id": "edge-shorter-wall",
+            "title": "Edge case: a short wall limits the pair"
+          },
+          {
+            "id": "edge-tall-middle",
+            "title": "Edge case: a tall middle wall"
+          },
+          {
+            "id": "edge-widest-ends",
+            "title": "Edge case: the widest pair at the ends"
+          },
+          {
+            "id": "edge-repeated-height",
+            "title": "Edge case: repeated heights"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-widest-start",
+            "title": "Start with the widest container"
+          },
+          {
+            "id": "intuition-shorter-wall",
+            "title": "Only the shorter wall can help"
+          },
+          {
+            "id": "intuition-shrink-inward",
+            "title": "Discard the shorter wall and shrink"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-all-pairs",
+            "title": "Check every pair"
+          },
+          {
+            "id": "alt-move-both",
+            "title": "Move both pointers at once"
+          },
+          {
+            "id": "alt-two-pointers",
+            "title": "Two pointers from the ends"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "select-two-pointers",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-setup",
+            "title": "Place the pointers at both ends"
+          },
+          {
+            "id": "impl-area",
+            "title": "Measure the container"
+          },
+          {
+            "id": "impl-move",
+            "title": "Move the shorter wall inward"
+          },
+          {
+            "id": "impl-return",
+            "title": "Return the best area"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }
