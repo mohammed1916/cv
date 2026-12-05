@@ -26,25 +26,29 @@ export function buildTrace({ arr, k }) {
   }
   frames.push({ phase: 'count', activeLine: L('for (const v of arr)'), pythonLine: P('for v in arr'), snapshot: snap(),
     message: `${count.size} distinct value(s) with counts ${[...count.values()].join(', ')}.` })
-  const sorted = [...count.values()].sort((a, b) => a - b)
+  const groups = [...count.entries()].sort((a, b) => a[1] - b[1])
+  const sorted = groups.map(([, c]) => c)
   frames.push({ phase: 'sort', activeLine: L('const counts ='), pythonLine: P('counts = sorted'), snapshot: snap({ sorted }),
     message: `Counts from smallest: ${sorted.join(', ')}.` })
   let unique = sorted.length
   let left = k
   let stopped = false
-  for (const c of sorted) {
+  const removedValues = []
+  for (const [value, c] of groups) {
+    const group = { value, count: c }
     if (left < c) {
       stopped = true
-      frames.push({ phase: 'stop', activeLine: L('if (k < c)'), pythonLine: P('if k < c'), snapshot: snap({ sorted, left, unique }),
+      frames.push({ phase: 'stop', activeLine: L('if (k < c)'), pythonLine: P('if k < c'), snapshot: snap({ sorted, left, unique, group, removedValues: [...removedValues] }),
         message: `${c} copies do not fit in the ${left} removal(s) left, so stop with ${unique} distinct value(s).` })
       break
     }
     left -= c
     unique--
-    frames.push({ phase: 'remove', activeLine: L('unique--'), pythonLine: P('unique -= 1'), snapshot: snap({ sorted, left, unique }),
+    removedValues.push(value)
+    frames.push({ phase: 'remove', activeLine: L('unique--'), pythonLine: P('unique -= 1'), snapshot: snap({ sorted, left, unique, group, removedValues: [...removedValues] }),
       message: `Remove all ${c} copies; ${left} removal(s) left, ${unique} distinct value(s) remain.` })
   }
-  frames.push({ phase: 'done', activeLine: L('return unique'), pythonLine: P('return unique'), snapshot: snap({ sorted, left, unique, result: unique }),
+  frames.push({ phase: 'done', activeLine: L('return unique'), pythonLine: P('return unique'), snapshot: snap({ sorted, left, unique, result: unique, removedValues: [...removedValues] }),
     message: `Return ${unique}${stopped ? '' : ', since every value could be removed'}.`, result: unique })
   for (const f of frames) f.scene = { ...f.snapshot, distinct: f.snapshot.unique ?? f.snapshot.counts.length }
   return { input: { arr, k }, result: unique, frames }

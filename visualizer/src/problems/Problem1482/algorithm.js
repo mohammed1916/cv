@@ -64,6 +64,18 @@ export function buildTrace({ bloomDay, m, k }) {
   return { input: { bloomDay, m, k }, result: lo, frames }
 }
 
+// Visual helper: the bouquets the greedy scan closes for one day, as [first, last] flower indices.
+// It follows the same rule as canMake in buildTrace, so its length matches the feasibility verdict.
+export function greedyGroups(bloomDay, k, day) {
+  const groups = []
+  let run = 0
+  bloomDay.forEach((bloom, i) => {
+    run = bloom <= day ? run + 1 : 0
+    if (run === k) { groups.push([i - k + 1, i]); run = 0 }
+  })
+  return groups
+}
+
 export const code = `function minDays(bloomDay, m, k) {
   if (m * k > bloomDay.length) return -1
   const canMake = day => {

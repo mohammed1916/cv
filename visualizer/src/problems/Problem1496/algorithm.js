@@ -29,14 +29,16 @@ export function buildTrace(input) {
   const path = typeof input === 'string' ? input : input.path
   let x = 0, y = 0
   const visited = new Set(['0,0'])
+  let moves = 0
   const key = () => `${x},${y}`
-  const snap = (extra = {}) => ({ path, x, y, visited: [...visited], ...extra })
+  const snap = (extra = {}) => ({ path, x, y, moves, visited: [...visited], ...extra })
   const frames = [{ phase: 'start', activeLine: 3, pythonLine: 3, snapshot: snap(),
     message: `Walk ${JSON.stringify(path)} from the origin, looking for a repeated position.` }]
   let crossed = false
   for (const ch of path) {
     const [dx, dy] = MOVE[ch]
     x += dx; y += dy
+    moves += 1
     frames.push({ phase: 'step', activeLine: 6, pythonLine: 6, snapshot: snap({ step: ch }),
       message: `Move ${ch} to (${x}, ${y}).` })
     if (visited.has(key())) {

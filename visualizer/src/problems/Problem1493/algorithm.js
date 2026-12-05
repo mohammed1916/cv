@@ -20,7 +20,8 @@ export function buildTrace({ nums }) {
   let left = 0
   let zeros = 0
   let best = 0
-  const snap = (right, value) => ({ left, right, value, zeros, best })
+  let bestWindow = null
+  const snap = (right, value) => ({ left, right, value, zeros, best, bestWindow })
   const frames = [{ phase: 'start', ...at(2), snapshot: snap(-1, null), message: 'Start with an empty window. Deleting one element means a window with at most one zero works.' }]
   nums.forEach((value, right) => {
     frames.push({ phase: 'extend', ...at(4), snapshot: snap(right, value), message: `Extend the window to index ${right}, which holds ${value}.` })
@@ -35,6 +36,7 @@ export function buildTrace({ nums }) {
       frames.push({ phase: 'shrink', ...at(9), snapshot: snap(right, value),
         message: dropped === 0 ? `Index ${left - 1} was a 0. The window now has ${zeros} zero(s).` : `Index ${left - 1} was a 1. The window still has ${zeros} zero(s).` })
     }
+    if (right - left > best) bestWindow = [left, right]
     best = Math.max(best, right - left)
     frames.push({ phase: 'record', ...at(10), snapshot: snap(right, value),
       message: `Window [${left}, ${right}] has at most one zero. Deleting one element gives ${right - left}. Best: ${best}.` })

@@ -23,12 +23,12 @@ export function buildTrace({ n, k }) {
   let result = -1
   for (let d = 1; d <= n; d++) {
     if (n % d !== 0) {
-      frames.push({ phase: 'scan', ...at(4), snapshot: snap(d, count, factors), message: `${d} does not divide ${n}.` })
+      frames.push({ phase: 'scan', ...at(4), snapshot: snap(d, count, factors), remainder: n % d, message: `${d} does not divide ${n}.` })
       continue
     }
     count++
     factors.push(d)
-    frames.push({ phase: 'count', ...at(5), snapshot: snap(d, count, factors), message: `${d} divides ${n}. It is factor number ${count}.` })
+    frames.push({ phase: 'count', ...at(5), snapshot: snap(d, count, factors), remainder: 0, message: `${d} divides ${n}. It is factor number ${count}.` })
     if (count === k) {
       result = d
       break
