@@ -1,5 +1,4 @@
 {
-  "number": "2401",
   "title": "Longest Nice Subarray",
   "goal": "Find the longest subarray whose different elements have pairwise disjoint set bits.",
   "strategy": "Within a valid window each set bit belongs to at most one element. Its OR mask detects conflicts with the next value; removing an element with XOR is safe because its bits are unique inside the window.",
@@ -27,5 +26,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "number": "2401",
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "window-rule", "title": "Every pair in the window is disjoint" },
+          { "id": "edge-singleton", "title": "Edge case: a singleton is always nice" },
+          { "id": "edge-repeated", "title": "Edge case: repeated set bits force length one" },
+          { "id": "edge-powers", "title": "Edge case: different powers of two all coexist" },
+          { "id": "edge-adjacent", "title": "Edge case: adjacent values with no shared bit" },
+          { "id": "edge-high-bit", "title": "Edge case: the largest bit pattern" },
+          { "id": "edge-several-drops", "title": "Edge case: several values must leave" },
+          { "id": "edge-far-share", "title": "Edge case: a far value shares a bit" },
+          { "id": "edge-recovery", "title": "Edge case: the window recovers after a clash" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "or-mask", "title": "The OR mask holds the window's bits" },
+          { "id": "xor-removal", "title": "XOR removes a value exactly" },
+          { "id": "conflict-check", "title": "One AND checks a clash" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-check", "title": "Compare every pair in every subarray" },
+          { "id": "restart-from-each-start", "title": "Restart a window at each start" },
+          { "id": "sliding-window-or", "title": "Slide one window with an OR mask" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-window", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "shrink-window", "title": "Shrink until the new value is clear" },
+          { "id": "grow-window", "title": "Grow the window and record its length" },
+          { "id": "return-result", "title": "Return the longest window" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

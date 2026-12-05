@@ -27,5 +27,86 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "walk-rule", "title": "Walks may repeat roads" },
+          { "id": "edge-two-cities", "title": "Edge case: one road is the whole path" },
+          { "id": "edge-dead-end", "title": "Edge case: a dead-end road still counts" },
+          { "id": "edge-other-component", "title": "Edge case: a road outside the path" },
+          { "id": "edge-cycle", "title": "Edge case: cycles do not change the rule" },
+          { "id": "edge-equal-distances", "title": "Edge case: equal distances" },
+          { "id": "edge-largest-distance", "title": "Edge case: the largest distance" },
+          { "id": "edge-light-detour", "title": "Edge case: a light detour" },
+          { "id": "edge-unreachable", "title": "Edge case: cities not connected" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "reach-component", "title": "Reach the whole component" },
+          { "id": "component-minimum", "title": "The answer is a minimum over the component" },
+          { "id": "why-not-the-path", "title": "Why the path itself is not required" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "enumerate-paths", "title": "Enumerate every path to city n" },
+          { "id": "union-find", "title": "Group cities with union-find" },
+          { "id": "component-walk", "title": "Walk the component once" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "build-adjacency", "title": "Build the road lists" },
+          { "id": "visit-city", "title": "Visit the next city" },
+          { "id": "examine-road", "title": "Examine a road" },
+          { "id": "mark-city", "title": "Mark a new city" },
+          { "id": "return-answer", "title": "Return the lightest road" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

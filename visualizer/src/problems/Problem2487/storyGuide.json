@@ -16,9 +16,14 @@
     "done": "Remove every linked-list node that has a strictly larger value somewhere to its right."
   },
   "edgeCases": [
+    "A single node is always kept",
     "Equal values remain because removal needs a strictly larger value",
     "A descending list keeps every original node",
-    "An increasing list retains only the last node"
+    "An increasing list retains only the last node",
+    "Repeated maximum values all survive",
+    "The tail node always survives",
+    "A larger value clears every smaller survivor before it",
+    "Equal values do not remove each other when a larger value arrives later"
   ],
   "checks": [],
   "inputRules": [
@@ -27,5 +32,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "removal-rule", "title": "A node leaves when a larger value sits to its right" },
+          { "id": "edge-single-node", "title": "Edge case: a single node" },
+          { "id": "edge-equal-values", "title": "Edge case: equal values" },
+          { "id": "edge-descending", "title": "Edge case: a descending list" },
+          { "id": "edge-increasing", "title": "Edge case: an increasing list" },
+          { "id": "edge-repeated-maximum", "title": "Edge case: repeated maximum values" },
+          { "id": "edge-tail-survives", "title": "Edge case: the tail node" },
+          { "id": "edge-larger-clears-prefix", "title": "Edge case: a larger value clears the prefix" },
+          { "id": "edge-equal-no-removal", "title": "Edge case: equal values do not remove each other" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "survivor-stack", "title": "Survivors on a stack" },
+          { "id": "larger-arrives", "title": "A larger arrival removes smaller tops" },
+          { "id": "right-side-question", "title": "Ask what lies to the right" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise", "title": "Compare each node with every node after it" },
+          { "id": "reverse-running-max", "title": "Walk from the tail with a running maximum" },
+          { "id": "monotonic-stack", "title": "One forward pass with a stack" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "push-survivor", "title": "Push a value nothing removes" },
+          { "id": "pop-smaller", "title": "Pop smaller values for a larger arrival" },
+          { "id": "return-survivors", "title": "Return the survivors" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

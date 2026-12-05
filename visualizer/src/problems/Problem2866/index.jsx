@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   phases: [
@@ -10,7 +12,7 @@ const definition = {
     { id: 'done', label: 'Result', description: 'Report the tallest total.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
-  inputLabel: 'JSON {"maxHeights": [5, 3, 4, 1, 1]}',
+  inputLabel: 'JSON {"maxHeights": [4, 2, 6, 3, 1]}',
   url: 'https://leetcode.com/problems/beautiful-towers-ii/',
   complexity: 'O(n) time and O(n) space with monotonic stacks; the full problem allows 10^5 towers. The visualization caps the array at 12 towers.',
   question: "Choose a mountain-shaped sequence of tower heights under given maximums for a long array, and maximize the sum of heights.",
@@ -58,7 +60,7 @@ function Towers({ run, step }) {
 }
 
 export default function BeautifulTowersII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
     <Towers run={run} step={step} />
     <output aria-label="Best total">{step.best === null ? 'No peak totalled yet' : `Best total so far: ${step.best}`}</output>
     <p role="status" style={{ color: 'var(--text)' }}>{step.message}</p>

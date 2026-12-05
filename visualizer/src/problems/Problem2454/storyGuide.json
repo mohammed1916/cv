@@ -27,5 +27,151 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-second-greater",
+            "title": "Exactly one greater value in between"
+          },
+          {
+            "id": "edge-equal-values",
+            "title": "Edge case: equal values"
+          },
+          {
+            "id": "edge-decreasing",
+            "title": "Edge case: decreasing values"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Edge case: a single value"
+          },
+          {
+            "id": "edge-two-increasing",
+            "title": "Edge case: two increasing values"
+          },
+          {
+            "id": "edge-one-greater",
+            "title": "Edge case: one greater value only"
+          },
+          {
+            "id": "edge-repeated-greater",
+            "title": "Edge case: repeated greater value"
+          },
+          {
+            "id": "edge-smaller-between",
+            "title": "Edge case: smaller values in between"
+          },
+          {
+            "id": "edge-largest-value",
+            "title": "Edge case: the largest value"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-waiting",
+            "title": "Two waiting stages"
+          },
+          {
+            "id": "intuition-two-stacks",
+            "title": "Two stacks for two stages"
+          },
+          {
+            "id": "intuition-promotion-order",
+            "title": "Promotions keep their order"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-pairwise",
+            "title": "Scan right for each index"
+          },
+          {
+            "id": "alt-heaps",
+            "title": "Track pending values with heaps"
+          },
+          {
+            "id": "alt-single-stack",
+            "title": "One stack cannot hold both stages"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "implement-resolve-second",
+            "title": "Resolve second-stage indices"
+          },
+          {
+            "id": "implement-promote-first",
+            "title": "Promote first-stage indices"
+          },
+          {
+            "id": "implement-wait-first",
+            "title": "Wait on the first stack"
+          },
+          {
+            "id": "implement-return-answers",
+            "title": "Return the answers"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

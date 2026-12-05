@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "pair-rule", "title": "Pairs are subarrays of length two" },
+          { "id": "edge-two-values", "title": "Edge case: two values, one pair" },
+          { "id": "edge-overlap", "title": "Edge case: overlapping pairs" },
+          { "id": "edge-zero-negative", "title": "Edge case: zero and negative values" },
+          { "id": "edge-distinct-sums", "title": "Edge case: all sums different" },
+          { "id": "edge-separated-match", "title": "Edge case: separated equal sums" },
+          { "id": "edge-long-run", "title": "Edge case: a longer run with no repeat" },
+          { "id": "edge-value-bounds", "title": "Edge case: value bounds" },
+          { "id": "edge-short-input", "title": "Edge case: a single value" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "pair-sum", "title": "One sum per pair" },
+          { "id": "remember-first", "title": "Remember the first position" },
+          { "id": "stop-early", "title": "Stop at the first repeat" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "all-pairs", "title": "Compare every pair of pairs" },
+          { "id": "sort-sums", "title": "Sort the sums" },
+          { "id": "hash-first", "title": "Scan once with a map" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "record-sums", "title": "Record each pair sum" },
+          { "id": "match-found", "title": "Match a repeated sum" },
+          { "id": "return-answer", "title": "Return the answer" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

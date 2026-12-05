@@ -27,5 +27,161 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "complete-rule",
+            "title": "A complete component has every pair joined"
+          },
+          {
+            "id": "edge-single-vertex",
+            "title": "Edge case: a single vertex"
+          },
+          {
+            "id": "edge-no-edges",
+            "title": "Edge case: vertices with no edges"
+          },
+          {
+            "id": "edge-one-edge",
+            "title": "Edge case: one edge"
+          },
+          {
+            "id": "edge-edge-order",
+            "title": "Edge case: endpoints in either order"
+          },
+          {
+            "id": "edge-path",
+            "title": "Edge case: a path is not complete"
+          },
+          {
+            "id": "edge-missing-clique-edge",
+            "title": "Edge case: one missing pair"
+          },
+          {
+            "id": "edge-triangle-component",
+            "title": "Edge case: a triangle is complete"
+          },
+          {
+            "id": "edge-separate-components",
+            "title": "Edge case: separate components"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-union",
+            "title": "Merge components as edges arrive"
+          },
+          {
+            "id": "intuition-count-edges",
+            "title": "Count edges inside each component"
+          },
+          {
+            "id": "intuition-formula",
+            "title": "Compare with k(k-1)/2"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-pairwise",
+            "title": "Check every pair against the edges"
+          },
+          {
+            "id": "alt-dfs",
+            "title": "Search each component"
+          },
+          {
+            "id": "alt-union-find",
+            "title": "Union-find with counts"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "setup-parents",
+            "title": "Start with single-vertex components"
+          },
+          {
+            "id": "merge-edge",
+            "title": "Merge two components"
+          },
+          {
+            "id": "same-edge",
+            "title": "Edge inside one component"
+          },
+          {
+            "id": "check-component",
+            "title": "Check each component"
+          },
+          {
+            "id": "return-count",
+            "title": "Return the count"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace",
+        "scenes": [
+          {
+            "id": "walkthrough",
+            "title": "Full trace"
+          }
+        ]
+      }
+    ]
   }
 }

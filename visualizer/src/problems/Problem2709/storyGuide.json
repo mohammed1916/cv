@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "connect-rule", "title": "Two indices link through a shared prime" },
+          { "id": "edge-single-index", "title": "Edge case: a single index" },
+          { "id": "edge-lone-one", "title": "Edge case: a lone value of one" },
+          { "id": "edge-one-cuts-off", "title": "Edge case: a one cuts the array apart" },
+          { "id": "edge-repeated-values", "title": "Edge case: repeated values" },
+          { "id": "edge-coprime-pair", "title": "Edge case: a coprime pair" },
+          { "id": "edge-bridge-through-middle", "title": "Edge case: a bridge through the middle" },
+          { "id": "edge-one-at-end", "title": "Edge case: a one at the end" },
+          { "id": "edge-shared-prime-hub", "title": "Edge case: a shared prime hub" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "prime-hubs", "title": "Primes are the hubs" },
+          { "id": "first-owner", "title": "The first owner of a prime" },
+          { "id": "merge-groups", "title": "Merging groups" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "pairwise-gcd", "title": "Test every pair with gcd" },
+          { "id": "graph-search", "title": "Build a graph and search" },
+          { "id": "prime-union-find", "title": "Prime owners with union-find" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "setup-owners", "title": "Set up groups and prime owners", "source": "algorithm-trace-filtered" },
+          { "id": "claim-prime", "title": "Claim a new prime", "source": "algorithm-trace-filtered" },
+          { "id": "join-groups", "title": "Join indices that share a prime", "source": "algorithm-trace-filtered" },
+          { "id": "one-stop", "title": "Stop on a value of one", "source": "algorithm-trace-filtered" },
+          { "id": "return-result", "title": "Return the answer", "source": "algorithm-trace-filtered" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

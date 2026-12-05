@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   phases: [
@@ -10,7 +12,7 @@ const definition = {
     { id: 'done', label: 'Result', description: 'Report the tallest total.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
-  inputLabel: 'JSON {"maxHeights": [5, 3, 4, 1, 1]}',
+  inputLabel: 'JSON {"maxHeights": [4, 2, 6, 3, 1]}',
   url: 'https://leetcode.com/problems/beautiful-towers-i/',
   complexity: 'O(n) time and O(n) space with monotonic stacks. The visualization caps the array at 12 towers.',
   question: "Choose a mountain-shaped sequence of tower heights under given maximums, and maximize the sum of heights.",
@@ -20,11 +22,11 @@ const definition = {
   ],
   examples: [
     { label: 'Peak in the middle', input: '{"maxHeights":[4,2,6,3,1]}' },
-    { label: 'Two equal tops', input: '{"maxHeights":[7,2,5,5]}' },
-    { label: "Single tower", input: "{\"maxHeights\":[1]}" },
-    { label: "Equal tops", input: "{\"maxHeights\":[3,3,3]}" },
-    { label: "Maximum heights, 12 towers", input: "{\"maxHeights\":[20,1,20,1,20,1,20,1,20,1,20,1]}" },
-    { label: "Long run: 12 towers", input: "{\"maxHeights\":[7,3,11,15,17,17,6,9,20,4,15,15]}" },
+    { label: 'Single tower', input: '{"maxHeights":[7]}' },
+    { label: 'Equal caps', input: '{"maxHeights":[2,2,2,2]}' },
+    { label: 'Caps rise to the right', input: '{"maxHeights":[1,2,3,4]}' },
+    { label: 'Valley between caps', input: '{"maxHeights":[5,1,5]}' },
+    { label: 'Tall spike', input: '{"maxHeights":[1,20,1]}' },
   ],
 }
 
@@ -58,7 +60,8 @@ function Towers({ run, step }) {
 }
 
 export default function BeautifulTowersI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
     <Towers run={run} step={step} />
     <output aria-label="Best total">{step.best === null ? 'No peak totalled yet' : `Best total so far: ${step.best}`}</output>
     <p role="status" style={{ color: 'var(--text)' }}>{step.message}</p>

@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2470',
@@ -11,7 +13,7 @@ const definition = {
     { id: 'done', label: 'Result', description: 'Return the total count.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
-  inputLabel: 'JSON {"nums": [3, 6, 2, 7, 1], "k": 6}',
+  inputLabel: 'JSON {"nums": [4, 2, 4], "k": 4}',
   url: 'https://leetcode.com/problems/number-of-subarrays-with-lcm-equal-to-k/',
   complexity: 'O(n^2 log V) time and O(1) extra space. A value that does not divide k ends the inner loop.',
   question: "Count contiguous subarrays whose least common multiple equals k.",
@@ -19,17 +21,19 @@ const definition = {
     { name: "Extend from each start", intuition: "From each start, extend the subarray and stop once a value fails to divide k.", time: "O(n^2 log V)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Three mixed values', input: '{"nums":[9,1,5],"k":4}' },
-    { label: 'Pair', input: '{"nums":[2,4],"k":4}' },
-    { label: 'Single value', input: '{"nums":[3],"k":1}' },
-    { label: 'Equal values', input: '{"nums":[6,6,6,6],"k":12}' },
-    { label: 'Largest values', input: '{"nums":[12,1,12,1,12,1,12,1,12,1],"k":24}' },
-    { label: 'Long run: 10 values', input: '{"nums":[2,6,5,5,3,6,4,8,9,11],"k":19}' },
+    { label: 'Single value', input: '{"nums":[5],"k":5}' },
+    { label: 'Unit values', input: '{"nums":[1,1,1],"k":1}' },
+    { label: 'Target singleton', input: '{"nums":[4,2,4],"k":4}' },
+    { label: 'Build up', input: '{"nums":[12,3,4],"k":12}' },
+    { label: 'Blocked value', input: '{"nums":[3,5,3],"k":3}' },
+    { label: 'No match', input: '{"nums":[2,2],"k":3}' },
+    { label: 'Longer run: 8 values', input: '{"nums":[2,4,8,1,4,2,4,2],"k":8}' },
   ],
 }
 
 export default function LcmSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const nums = run.input.nums
     return <>
       <IndexedSequence label="nums" length={nums.length} valueAt={i => nums[i]} active={step.r}

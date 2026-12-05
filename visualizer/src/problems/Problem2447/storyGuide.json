@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "gcd-rule", "title": "A subarray counts when its gcd equals k" },
+          { "id": "edge-empty", "title": "Edge case: empty input" },
+          { "id": "edge-single-value", "title": "Edge case: one value" },
+          { "id": "edge-value-equals-k", "title": "Edge case: the lone value equals k" },
+          { "id": "edge-no-match", "title": "Edge case: no subarray reaches k" },
+          { "id": "edge-every-window-matches", "title": "Edge case: every window matches" },
+          { "id": "edge-lacking-factor", "title": "Edge case: values lacking the target factor" },
+          { "id": "edge-coprime-one", "title": "Edge case: coprime neighbors give gcd one" },
+          { "id": "edge-mixed-run", "title": "Edge case: a mixed run" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "fixed-start-shrinks", "title": "Fixed start, shrinking gcd" },
+          { "id": "divisor-chain", "title": "Running gcds form a divisor chain" },
+          { "id": "stop-when-below-k", "title": "Stop once the gcd is below k" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "recompute-every-subarray", "title": "Recompute every subarray" },
+          { "id": "extend-each-start", "title": "Extend each start" },
+          { "id": "sweep-gcd-counts", "title": "Sweep distinct gcd counts" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "choose-start", "title": "Choose a start index" },
+          { "id": "extend-gcd", "title": "Extend and update the gcd" },
+          { "id": "stop-below-k", "title": "Stop when the gcd is below k" },
+          { "id": "return-count", "title": "Return the count" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

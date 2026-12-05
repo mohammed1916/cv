@@ -27,5 +27,151 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "subarray-rule",
+            "title": "A subarray counts when its LCM is k"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Edge case: one value"
+          },
+          {
+            "id": "edge-unit-values",
+            "title": "Edge case: ones only"
+          },
+          {
+            "id": "edge-repeated-value",
+            "title": "Edge case: repeated values"
+          },
+          {
+            "id": "edge-target-singleton",
+            "title": "Edge case: a singleton equal to k"
+          },
+          {
+            "id": "edge-blocking-value",
+            "title": "Edge case: a value that does not divide k"
+          },
+          {
+            "id": "edge-build-up",
+            "title": "Edge case: values combine to reach k"
+          },
+          {
+            "id": "edge-no-match",
+            "title": "Edge case: no subarray reaches k"
+          },
+          {
+            "id": "edge-empty-input",
+            "title": "Edge case: empty input is rejected"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "start-by-start",
+            "title": "Fix a start and extend"
+          },
+          {
+            "id": "divisor-gate",
+            "title": "Stop at a value that does not divide k"
+          },
+          {
+            "id": "lcm-grows",
+            "title": "The LCM only gains factors"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "recompute-each",
+            "title": "Recompute every subarray"
+          },
+          {
+            "id": "rolling-from-start",
+            "title": "Roll the LCM from each start"
+          },
+          {
+            "id": "distinct-lcm-per-end",
+            "title": "Keep distinct LCMs per end"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "extend-lcm",
+            "title": "Extend the LCM"
+          },
+          {
+            "id": "count-hit",
+            "title": "Count an LCM equal to k"
+          },
+          {
+            "id": "stop-at-blocker",
+            "title": "Stop at a value that does not divide k"
+          },
+          {
+            "id": "return-count",
+            "title": "Return the count"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

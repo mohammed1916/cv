@@ -6,9 +6,12 @@ const solve = maxHeights => buildTrace(parseInput(JSON.stringify({ maxHeights })
 const PY = python.split('\n')
 
 test('2865 worked examples', () => {
-  assert.equal(solve([5, 3, 4, 1, 1]), 13)
-  assert.equal(solve([6, 5, 3, 9, 2, 7]), 22)
-  assert.equal(solve([3, 2, 5, 5, 2, 3]), 18)
+  assert.equal(solve([7]), 7)
+  assert.equal(solve([2, 2, 2, 2]), 8)
+  assert.equal(solve([1, 2, 3, 4]), 10)
+  assert.equal(solve([5, 1, 5]), 7)
+  assert.equal(solve([1, 20, 1]), 22)
+  assert.equal(solve([4, 2, 6, 3, 1]), 14)
 })
 
 test('2865 frames point at real python lines', () => {

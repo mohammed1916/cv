@@ -27,5 +27,84 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "good-path-rule", "title": "A good path has equal ends and no larger middle" },
+          { "id": "edge-single-node", "title": "Edge case: one node" },
+          { "id": "edge-two-equal", "title": "Edge case: two equal neighbours" },
+          { "id": "edge-reverse-once", "title": "Edge case: a path and its reverse" },
+          { "id": "edge-larger-blocks", "title": "Edge case: a larger middle value" },
+          { "id": "edge-equal-middle", "title": "Edge case: equal values in the middle" },
+          { "id": "edge-zero-values", "title": "Edge case: zero values" },
+          { "id": "edge-star-leaves", "title": "Edge case: leaves of a star" },
+          { "id": "edge-distinct-values", "title": "Edge case: all values distinct" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "max-is-endpoint", "title": "The endpoint value is the maximum" },
+          { "id": "join-by-level", "title": "Join groups in order of their top value" },
+          { "id": "pair-at-level", "title": "Equal values pair across a join" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "check-every-pair", "title": "Check every pair of nodes" },
+          { "id": "sort-and-merge", "title": "Sort edges and merge groups" },
+          { "id": "dfs-from-each-value", "title": "Search from each value's nodes" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "impl-setup", "title": "Start with every node alone", "phase": "setup" },
+          { "id": "impl-join", "title": "Join groups and count new pairs", "phase": "join" },
+          { "id": "impl-done", "title": "Return the total", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

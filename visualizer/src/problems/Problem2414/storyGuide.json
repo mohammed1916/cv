@@ -27,5 +27,147 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-run",
+            "title": "What counts as a run"
+          },
+          {
+            "id": "edge-single-letter",
+            "title": "Edge case: a single letter"
+          },
+          {
+            "id": "edge-repeated-letters",
+            "title": "Edge case: repeated letters"
+          },
+          {
+            "id": "edge-gap",
+            "title": "Edge case: a skipped letter"
+          },
+          {
+            "id": "edge-alphabet-wrap",
+            "title": "Edge case: z to a does not extend"
+          },
+          {
+            "id": "edge-full-alphabet",
+            "title": "Edge case: the whole alphabet"
+          },
+          {
+            "id": "edge-descending",
+            "title": "Edge case: letters stepping backward"
+          },
+          {
+            "id": "edge-tail-run",
+            "title": "Edge case: the longest run at the end"
+          },
+          {
+            "id": "edge-tie",
+            "title": "Edge case: two runs of equal length"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "neighbour-check",
+            "title": "Compare each letter with its predecessor"
+          },
+          {
+            "id": "run-start",
+            "title": "Track where the run began"
+          },
+          {
+            "id": "break-restarts",
+            "title": "A break restarts the run"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "all-substrings",
+            "title": "Check every substring"
+          },
+          {
+            "id": "sliding-window",
+            "title": "Slide a window"
+          },
+          {
+            "id": "run-scan",
+            "title": "Scan once and track the run"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "extend-run",
+            "title": "Extend the current run"
+          },
+          {
+            "id": "restart-run",
+            "title": "Restart the run"
+          },
+          {
+            "id": "return-best",
+            "title": "Return the best run"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

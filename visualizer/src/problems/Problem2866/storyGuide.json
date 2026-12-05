@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "mountain-rule", "title": "One peak, two arms" },
+          { "id": "edge-single-tower", "title": "Edge case: one tower" },
+          { "id": "edge-equal-caps", "title": "Edge case: equal neighbouring limits" },
+          { "id": "edge-uniform-limits", "title": "Edge case: every limit equal" },
+          { "id": "edge-peak-left-boundary", "title": "Edge case: peak at the left boundary" },
+          { "id": "edge-peak-right-boundary", "title": "Edge case: peak at the right boundary" },
+          { "id": "edge-tall-between-short", "title": "Edge case: tall tower between short ones" },
+          { "id": "edge-shared-peak-once", "title": "Edge case: a peak counted once" },
+          { "id": "edge-height-bounds", "title": "Edge case: the height range" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "cap-the-arms", "title": "Lowering is the only move" },
+          { "id": "stack-anchor", "title": "The nearest shorter tower limits the arm" },
+          { "id": "double-count", "title": "The peak is counted twice" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-peak", "title": "Try every peak" },
+          { "id": "scan-both-arms", "title": "Scan both arms for each peak" },
+          { "id": "prefix-stacks", "title": "Reuse arm sums with stacks" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "setup-sums", "title": "Prepare the arm sums", "source": "algorithm-trace-filtered", "phase": "setup" },
+          { "id": "left-arm", "title": "Build the left arms", "source": "algorithm-trace-filtered", "phase": "left" },
+          { "id": "right-arm", "title": "Build the right arms", "source": "algorithm-trace-filtered", "phase": "right" },
+          { "id": "peak-total", "title": "Total each peak", "source": "algorithm-trace-filtered", "phase": "best" },
+          { "id": "result", "title": "Return the tallest total", "source": "algorithm-trace-filtered", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

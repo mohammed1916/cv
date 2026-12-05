@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2419',
@@ -11,7 +13,7 @@ const definition = {
     { id: 'done', label: 'Result', description: 'Return the longest run of the top value.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
-  inputLabel: 'JSON {"nums": [1, 2, 3, 3, 2, 2]}',
+  inputLabel: 'JSON {"nums": [6, 2, 6, 6, 1]}',
   url: 'https://leetcode.com/problems/longest-subarray-with-maximum-bitwise-and/',
   complexity: 'O(n) time and O(1) extra space after finding the maximum.',
   question: "Find the length of the longest subarray whose bitwise AND equals the largest value in the array.",
@@ -29,7 +31,9 @@ const definition = {
 }
 
 export default function LongestMaxAndSubarray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => {
     const nums = run.input.nums
     return <>
       <IndexedSequence label="values" length={nums.length} valueAt={i => nums[i]} active={step.r}

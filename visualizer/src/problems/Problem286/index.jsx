@@ -3,6 +3,9 @@ import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/s
 import authoredExamples from '../../config/examples/286.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import WallsAndGatesScene from './WallsAndGatesScene';
+import storyguide from './storyGuide.json';
+import { getLearningSteps } from './learningSteps';
+import LearningScenes from './LearningScenes';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -21,7 +24,9 @@ const definition = {
 }
 
 function WallsAndGates() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <WallsAndGatesScene run={run} step={step} />} />
+  return <AlgorithmWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => <WallsAndGatesScene run={run} step={step} />} />
 }
 
 export default WallsAndGates;

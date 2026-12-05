@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2685',
@@ -30,7 +32,8 @@ const definition = {
 }
 
 export default function CountCompleteComponents() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
     <GraphTraversalView title="Vertices and edges" n={run.input.n} edges={run.input.edges}
       current={step.current} neighbour={step.neighbour} tags={step.tags} showFrontier={false} />
     <output aria-label="Complete components">{step.result === null ? `Edges read: ${step.edgeIndex + 1} of ${run.input.edges.length}` : `Complete components: ${step.result}`}</output>

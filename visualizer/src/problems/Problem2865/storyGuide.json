@@ -27,5 +27,164 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "requirement-rule",
+            "title": "Each tower stays under its cap and forms one mountain"
+          },
+          {
+            "id": "edge-single-tower",
+            "title": "Edge case: one tower"
+          },
+          {
+            "id": "edge-plateau",
+            "title": "Edge case: equal caps"
+          },
+          {
+            "id": "edge-rising-boundary",
+            "title": "Edge case: caps rise to the boundary"
+          },
+          {
+            "id": "edge-valley",
+            "title": "Edge case: a valley between peaks"
+          },
+          {
+            "id": "edge-spike",
+            "title": "Edge case: one tall spike"
+          },
+          {
+            "id": "edge-height-limits",
+            "title": "Edge case: heights of 1 and 20"
+          },
+          {
+            "id": "edge-max-towers",
+            "title": "Edge case: twelve towers"
+          },
+          {
+            "id": "edge-invalid-input",
+            "title": "Edge case: invalid input is rejected"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "peak-choice",
+            "title": "Pick one peak"
+          },
+          {
+            "id": "cap-rule",
+            "title": "Lower away from the peak, never raise"
+          },
+          {
+            "id": "stack-memory",
+            "title": "A stack remembers capping towers"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "scan-each-peak",
+            "title": "Scan outward from every peak"
+          },
+          {
+            "id": "running-minimum",
+            "title": "Recompute running minima"
+          },
+          {
+            "id": "monotonic-stack-sums",
+            "title": "Reuse sums with monotonic stacks"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "setup-arrays",
+            "title": "Prepare the left and right sums",
+            "source": "algorithm-trace-filtered",
+            "phase": "setup"
+          },
+          {
+            "id": "left-sweep",
+            "title": "Build left sums",
+            "source": "algorithm-trace-filtered",
+            "phase": "left"
+          },
+          {
+            "id": "right-sweep",
+            "title": "Build right sums",
+            "source": "algorithm-trace-filtered",
+            "phase": "right"
+          },
+          {
+            "id": "peak-totals",
+            "title": "Total each peak",
+            "source": "algorithm-trace-filtered",
+            "phase": "best"
+          },
+          {
+            "id": "return-best",
+            "title": "Return the tallest total",
+            "source": "algorithm-trace-filtered",
+            "phase": "done"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

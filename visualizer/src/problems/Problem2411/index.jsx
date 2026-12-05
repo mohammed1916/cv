@@ -1,6 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import { getLearningSteps } from './learningSteps'
+import LearningScenes from './LearningScenes'
 
 const definition = {
   number: '2411',
@@ -9,7 +12,7 @@ const definition = {
     { id: 'done', label: 'Result', description: 'Return the shortest length for each start.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
-  inputLabel: 'JSON {"nums": [1, 0, 2, 1, 3]}',
+  inputLabel: 'JSON {"nums": [2, 0, 3, 3, 1]}',
   url: 'https://leetcode.com/problems/smallest-subarrays-with-maximum-bitwise-or/',
   complexity: 'O(n * b) time and O(b) extra space for b bits. The visualization uses four bits.',
   question: "For each index, find the smallest subarray starting there whose bitwise OR is the largest possible.",
@@ -18,7 +21,7 @@ const definition = {
   ],
   examples: [
     { label: 'Own: six values', input: '{"nums":[0,0,5,3,6,1]}' },
-    { label: 'Two', input: '{"nums":[1,2]}' },
+    { label: 'Two', input: '{"nums":[4,2]}' },
     { label: 'Single zero', input: '{"nums":[0]}' },
     { label: 'Repeated values', input: '{"nums":[2,2,2,2]}' },
     { label: 'Largest values, ten entries', input: '{"nums":[15,14,13,12,11,10,9,8,7,6]}' },
@@ -27,7 +30,9 @@ const definition = {
 }
 
 export default function SmallestMaxOrSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => {
     const nums = run.input.nums
     return <>
       <IndexedSequence label="nums" length={nums.length} valueAt={i => nums[i]} active={step.i}

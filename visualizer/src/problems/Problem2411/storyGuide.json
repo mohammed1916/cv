@@ -27,5 +27,83 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "or-grows", "title": "A wider window never loses bits" },
+          { "id": "edge-single-value", "title": "Edge case: one value" },
+          { "id": "edge-all-zero", "title": "Edge case: all zeros" },
+          { "id": "edge-zero-between", "title": "Edge case: a zero between bits" },
+          { "id": "edge-zero-tail", "title": "Edge case: a trailing zero" },
+          { "id": "edge-identical", "title": "Edge case: identical values" },
+          { "id": "edge-far-bit", "title": "Edge case: a far-right bit" },
+          { "id": "edge-repeated-bit", "title": "Edge case: repeated bits" },
+          { "id": "edge-largest-bit", "title": "Edge case: the highest bit" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "suffix-or", "title": "The target is a suffix OR" },
+          { "id": "nearest-bit", "title": "Remember the nearest bit" },
+          { "id": "farthest-needed", "title": "Reach the farthest nearest index" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "try-every-end", "title": "Try every end for each start" },
+          { "id": "recompute-or", "title": "Recompute every window OR" },
+          { "id": "bit-table", "title": "Keep a table of nearest bits" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "scan-starts", "title": "Scan starts from the right" },
+          { "id": "return-answer", "title": "Return the lengths" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

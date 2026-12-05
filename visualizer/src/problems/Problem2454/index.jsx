@@ -1,6 +1,9 @@
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const definition = {
   number: '2454',
@@ -18,7 +21,7 @@ const definition = {
   ],
   examples: [
     { label: 'Example', input: '{"nums":[3,1,4,1,5]}' },
-    { label: 'Ascending', input: '{"nums":[1,2,3,4]}' },
+    { label: 'Mixed rises', input: '{"nums":[2,5,1,6,4,8]}' },
     { label: 'Single value', input: '{"nums":[0]}' },
     { label: 'Equal values', input: '{"nums":[7,7,7,7]}' },
     { label: 'Largest values', input: '{"nums":[9,0,9,0,9,0,9,0,9,0,9,0]}' },
@@ -27,7 +30,8 @@ const definition = {
 }
 
 export default function SecondGreater() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <AlgorithmWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const nums = run.input.nums
     return <>
       <IndexedSequence label="values" length={nums.length} valueAt={i => nums[i]} active={step.i}

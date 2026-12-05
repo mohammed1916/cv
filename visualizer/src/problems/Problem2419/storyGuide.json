@@ -27,5 +27,85 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "max-rule", "title": "The largest AND is the largest value" },
+          { "id": "edge-single-value", "title": "Edge case: one value" },
+          { "id": "edge-unique-top", "title": "Edge case: a unique maximum" },
+          { "id": "edge-top-at-start", "title": "Edge case: the maximum at the start" },
+          { "id": "edge-all-equal", "title": "Edge case: every value is the maximum" },
+          { "id": "edge-run-at-end", "title": "Edge case: a run at the end" },
+          { "id": "edge-tied-runs", "title": "Edge case: two runs with the same length" },
+          { "id": "edge-smaller-breaks", "title": "Edge case: a smaller value breaks a run" },
+          { "id": "edge-separated-tops", "title": "Edge case: separated maximum values" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "and-only-drops", "title": "Adding values can only clear bits" },
+          { "id": "run-keeps-top", "title": "A run of the maximum keeps the AND" },
+          { "id": "smaller-excluded", "title": "A smaller value is excluded" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "all-subarrays", "title": "Try every subarray" },
+          { "id": "window-no-undo", "title": "A sliding window cannot undo an AND" },
+          { "id": "top-then-scan", "title": "Find the top value, then scan once" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-run-scan", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "trace-setup", "title": "Find the top value", "source": "algorithm-trace-filtered", "phase": "setup" },
+          { "id": "trace-extend", "title": "Extend the run", "source": "algorithm-trace-filtered", "phase": "extend" },
+          { "id": "trace-break", "title": "End the run", "source": "algorithm-trace-filtered", "phase": "break" },
+          { "id": "trace-done", "title": "Return the longest run", "source": "algorithm-trace-filtered", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

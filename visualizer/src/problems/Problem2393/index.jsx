@@ -1,6 +1,9 @@
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const definition = {
   number: '2393',
@@ -18,8 +21,8 @@ const definition = {
     { name: "Run length accumulation", intuition: "Each run of increasing values of length L contributes L times L plus one over two subarrays.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Example', input: '{"nums":[1,3,5,4,7]}' },
-    { label: 'Flat', input: '{"nums":[2,2,2]}' },
+    { label: 'Mixed rises', input: '{"nums":[4,6,2,3,9]}' },
+    { label: 'Plateau', input: '{"nums":[5,5,1,2]}' },
     { label: 'Single value', input: '{"nums":[4]}' },
     { label: 'All equal', input: '{"nums":[9,9,9,9]}' },
     { label: 'Alternating extremes', input: '{"nums":[1,9,1,9,1,9,1,9,1,9,1,9,1,9]}' },
@@ -28,7 +31,8 @@ const definition = {
 }
 
 export default function IncreasingSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <AlgorithmWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.r}
       roleAt={i => (step.l >= 0 && i === step.l ? 'l' : i === step.r ? 'r' : step.l >= 0 && i >= step.l && i <= step.r ? 'window' : '')} />
     <output aria-label="Count">{`${step.count} so far`}</output>

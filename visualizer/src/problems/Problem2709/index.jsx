@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2709',
@@ -32,7 +34,8 @@ const definition = {
 }
 
 export default function GcdTraversal() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.current ?? -1} roleAt={i => (step.neighbour === i ? 'r' : '')} />
     <GraphTraversalView title="Indices sharing a prime factor" n={run.input.nums.length} edges={step.edges}
       labels={run.input.nums.map((v, i) => `${i}:${v}`)} current={step.current} neighbour={step.neighbour} tags={step.tags} showFrontier={false} />

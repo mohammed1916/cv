@@ -27,5 +27,82 @@
   "verification": {
     "status": "not-run",
     "reason": "User requested implementation without tests or builds."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "window-rule", "title": "A window must have k distinct values" },
+          { "id": "edge-single-element", "title": "Edge case: a single element" },
+          { "id": "edge-k-equals-length", "title": "Edge case: k equals the length, all distinct" },
+          { "id": "edge-k-equals-length-repeat", "title": "Edge case: k equals the length, with a repeat" },
+          { "id": "edge-length-one-window", "title": "Edge case: k equals one" },
+          { "id": "edge-no-valid-window", "title": "Edge case: no valid window" },
+          { "id": "edge-repeat-left-of-window", "title": "Edge case: a repeat leaves the window" },
+          { "id": "edge-later-window-wins", "title": "Edge case: a later window wins" },
+          { "id": "edge-repeat-outside-window", "title": "Edge case: a repeat outside the best window" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "slide-one-window", "title": "Slide one window" },
+          { "id": "count-repeats", "title": "Counts reveal repeats" },
+          { "id": "distinct-equals-k", "title": "Distinct count must equal k" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "brute-force-scan", "title": "Check every window from scratch" },
+          { "id": "shrink-until-distinct", "title": "Shrink until the window is distinct" },
+          { "id": "counted-window", "title": "Slide with counts" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "slide-window", "title": "Slide the window and update counts", "source": "algorithm-trace-filtered", "phase": "slide" },
+          { "id": "return-best", "title": "Return the best sum", "source": "algorithm-trace-filtered", "phase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
   }
 }

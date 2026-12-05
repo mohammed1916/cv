@@ -26,5 +26,159 @@
   "source": [
     "src/problems/Problem261/index.jsx",
     "src/problems/Problem261/Problem261Visualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-tree-shape",
+            "title": "A tree has n − 1 edges and no cycle"
+          },
+          {
+            "id": "edge-single-node",
+            "title": "Edge case: a single node"
+          },
+          {
+            "id": "edge-zero-label",
+            "title": "Edge case: node labelled 0"
+          },
+          {
+            "id": "edge-direction-ignored",
+            "title": "Edge case: edge direction"
+          },
+          {
+            "id": "edge-isolated-node",
+            "title": "Edge case: an isolated node"
+          },
+          {
+            "id": "edge-too-many-edges",
+            "title": "Edge case: too many edges"
+          },
+          {
+            "id": "edge-self-loop",
+            "title": "Edge case: a self-loop"
+          },
+          {
+            "id": "edge-duplicate-edge",
+            "title": "Edge case: a repeated edge"
+          },
+          {
+            "id": "edge-right-count-cycle",
+            "title": "Edge case: right count, still a cycle"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-edge-count",
+            "title": "Edges join groups"
+          },
+          {
+            "id": "intuition-merge",
+            "title": "Merging groups"
+          },
+          {
+            "id": "intuition-acyclic-connected",
+            "title": "No cycle means connected"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-search-from-root",
+            "title": "Search from one node"
+          },
+          {
+            "id": "alt-trim-leaves",
+            "title": "Trim the leaves"
+          },
+          {
+            "id": "alt-union-find",
+            "title": "Union-find groups"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-count",
+            "title": "Count the edges"
+          },
+          {
+            "id": "impl-init",
+            "title": "Own parents"
+          },
+          {
+            "id": "impl-find",
+            "title": "Find the roots"
+          },
+          {
+            "id": "impl-join",
+            "title": "Join two groups"
+          },
+          {
+            "id": "impl-cycle",
+            "title": "Return false on a cycle"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

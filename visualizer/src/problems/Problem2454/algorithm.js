@@ -14,8 +14,11 @@ export function buildTrace({ nums }) {
   const second = []
   const frames = []
   for (let i = 0; i < n; i++) {
+    const resolved = []
     while (second.length && nums[second[second.length - 1]] < nums[i]) {
-      ans[second.pop()] = nums[i]
+      const k = second.pop()
+      ans[k] = nums[i]
+      resolved.push(k)
     }
     const moved = []
     while (first.length && nums[first[first.length - 1]] < nums[i]) {
@@ -23,9 +26,9 @@ export function buildTrace({ nums }) {
     }
     for (let k = moved.length - 1; k >= 0; k--) second.push(moved[k])
     first.push(i)
-    frames.push({ phase: 'scan', activeLine: CL('while (second.length'), pythonLine: PL('while second'), i, first: first.map(k => nums[k]), second: second.map(k => nums[k]), firstIdx: [...first], secondIdx: [...second], ans: [...ans], message: `${nums[i]} at ${i}: indices waiting for a second greater value move to the second stack; the answers found so far are ${ans.join(', ')}.` })
+    frames.push({ phase: 'scan', activeLine: CL('while (second.length'), pythonLine: PL('while second'), i, resolved, moved: [...moved], first: first.map(k => nums[k]), second: second.map(k => nums[k]), firstIdx: [...first], secondIdx: [...second], ans: [...ans], message: `${nums[i]} at ${i}: indices waiting for a second greater value move to the second stack; the answers found so far are ${ans.join(', ')}.` })
   }
-  frames.push({ phase: 'done', activeLine: CL('return ans'), pythonLine: PL('return ans'), i: -1, first: first.map(k => nums[k]), second: second.map(k => nums[k]), firstIdx: [...first], secondIdx: [...second], ans: [...ans], message: `Indices never resolved keep -1.` })
+  frames.push({ phase: 'done', activeLine: CL('return ans'), pythonLine: PL('return ans'), i: -1, resolved: [], moved: [], first: first.map(k => nums[k]), second: second.map(k => nums[k]), firstIdx: [...first], secondIdx: [...second], ans: [...ans], message: `Indices never resolved keep -1.` })
   return { input: { nums }, result: ans, frames }
 }
 

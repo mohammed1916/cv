@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2395',
@@ -18,17 +20,18 @@ const definition = {
     { name: "Hash set of pair sums", intuition: "Store each adjacent pair sum in a set and report a repeat.", time: "O(n)", space: "O(n)" },
   ],
   examples: [
-    { label: 'Match', input: '{"nums":[1,2,1,2]}' },
-    { label: 'No match', input: '{"nums":[1,2,4,8,16]}' },
-    { label: 'Two equal values', input: '{"nums":[1,1]}' },
-    { label: 'All zeros', input: '{"nums":[0,0,0,0]}' },
-    { label: 'Extremes, 12 values', input: '{"nums":[9,-9,9,-9,9,-9,9,-9,9,-9,9,-9]}' },
-    { label: 'Long run: 12 values', input: '{"nums":[2,8,-3,-9,6,-4,-5,-7,-7,-2,-6,7]}' },
+    { label: 'Overlap, three values', input: '{"nums":[3,3,3]}' },
+    { label: 'Separated match', input: '{"nums":[5,-1,-1,5]}' },
+    { label: 'Two values, one pair', input: '{"nums":[6,-2]}' },
+    { label: 'Mixed signs, no repeat', input: '{"nums":[7,-4,2,-9,6]}' },
+    { label: 'Zero sums, overlapping match', input: '{"nums":[0,4,-4,0,-4]}' },
+    { label: 'Longer run, 10 values', input: '{"nums":[-9,0,-8,1,-7,2,-6,3,-5,4]}' },
   ],
 }
 
 export default function EqualPairSums() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const nums = run.input.nums
     return <>
       <IndexedSequence label="values" length={nums.length} valueAt={i => nums[i]} active={step.i < 0 ? -1 : step.i}

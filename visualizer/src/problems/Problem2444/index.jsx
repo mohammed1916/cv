@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import storyguide from './storyGuide.json'
+import LearningScenes, { getLearningSteps } from './LearningScenes'
 
 const definition = {
   number: '2444',
@@ -10,7 +12,7 @@ const definition = {
     { id: 'done', label: 'Result', description: 'Return the total.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
-  inputLabel: 'JSON {"nums": [1, 3, 5, 2, 7, 5], "minK": 1, "maxK": 5}',
+  inputLabel: 'JSON {"nums": [3, 1, 3, 3, 2, 3], "minK": 1, "maxK": 3}',
   url: 'https://leetcode.com/problems/count-subarrays-with-fixed-bounds/',
   complexity: 'O(n) time and O(1) extra space. Three last-seen positions are enough.',
   question: "Count subarrays whose minimum equals minK and whose maximum equals maxK.",
@@ -18,17 +20,19 @@ const definition = {
     { name: "Last-seen positions", intuition: "Track the last index of the minimum, the maximum and the out-of-bounds value, so each end index adds a count in constant time.", time: "O(n)", space: "O(1)" },
   ],
   examples: [
-    { label: 'Seven values, range 2 to 4', input: '{"nums":[5,1,4,4,2,3,9],"minK":2,"maxK":4}' },
-    { label: 'Repeats', input: '{"nums":[2,2,2],"minK":2,"maxK":2}' },
+    { label: 'Min and max both present', input: '{"nums":[3,1,3,3,2,3],"minK":1,"maxK":3}' },
+    { label: 'Equal bounds', input: '{"nums":[6,6,2,6],"minK":6,"maxK":6}' },
+    { label: 'Blocked by values outside the range', input: '{"nums":[2,4,1,3,9,2,4],"minK":2,"maxK":4}' },
+    { label: 'Bounds in reverse order', input: '{"nums":[7,3,5,3,7,3],"minK":3,"maxK":7}' },
+    { label: 'Missing maximum', input: '{"nums":[1,3,2,3],"minK":1,"maxK":5}' },
     { label: 'Single value', input: '{"nums":[4],"minK":4,"maxK":4}' },
-    { label: 'Equal values', input: '{"nums":[5,5,5,5],"minK":1,"maxK":4}' },
-    { label: 'Largest bounds', input: '{"nums":[9,1,9,1,9,1,9,1,9,1,9,1,9,1],"minK":1,"maxK":9}' },
-    { label: 'Long run: 14 values', input: '{"nums":[6,8,6,6,2,9,6,6,9,8,8,1,3,8],"minK":2,"maxK":6}' },
   ],
 }
 
 export default function FixedBounds() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
+    renderVisual={({ run, step }) => {
     const nums = run.input.nums
     return <>
       <IndexedSequence label="nums" length={nums.length} valueAt={i => nums[i]} active={step.r}

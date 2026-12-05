@@ -19,5 +19,87 @@
   "source": [
     "src/problems/Problem286/index.jsx",
     "src/problems/Problem286/Problem286Visualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "distance-rule", "title": "Distance counts moves to the nearest gate" },
+          { "id": "edge-no-gate", "title": "Edge case: no gate" },
+          { "id": "edge-walled-room", "title": "Edge case: a room behind walls" },
+          { "id": "edge-two-gates", "title": "Edge case: several gates" },
+          { "id": "edge-detour", "title": "Edge case: a wall forces a detour" },
+          { "id": "edge-single-column", "title": "Edge case: a single column" },
+          { "id": "edge-no-empty", "title": "Edge case: no empty room" },
+          { "id": "edge-gate-order", "title": "Edge case: gate order" },
+          { "id": "edge-malformed", "title": "Edge case: malformed grid" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "ripples", "title": "Gates spread outward together" },
+          { "id": "queue-order", "title": "Queue order gives final distances" },
+          { "id": "shared-start", "title": "One search for every gate" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "per-room-search", "title": "Search from each room" },
+          { "id": "repeat-relaxation", "title": "Relax until nothing changes" },
+          { "id": "per-gate-search", "title": "Search from each gate" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          { "id": "queue-gates", "title": "Queue every gate", "tracePhase": "init" },
+          { "id": "take-cell", "title": "Take the front cell", "tracePhase": "pop" },
+          { "id": "inspect-neighbour", "title": "Inspect a neighbour", "tracePhase": "inspect" },
+          { "id": "set-distance", "title": "Set the distance", "tracePhase": "set" },
+          { "id": "enqueue-room", "title": "Queue the new room", "tracePhase": "enqueue" },
+          { "id": "result", "title": "Return the grid", "tracePhase": "done" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }
