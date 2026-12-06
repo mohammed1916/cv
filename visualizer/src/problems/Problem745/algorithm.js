@@ -28,11 +28,15 @@ export function buildTrace({ words, queries }) {
     message: 'Constructor: for every word store all (suffix, prefix) combinations as keys; later words overwrite earlier ones, so the value is the largest index.' }]
   words.forEach((word, idx) => {
     const keys = []
+    const overwrote = []
+    const seenHere = new Set()
     for (let i = 0; i <= word.length; i++) for (let j = 0; j <= word.length; j++) {
       const key = word.slice(i) + '#' + word.slice(0, j)
+      if (!seenHere.has(key) && table.has(key) && table.get(key) !== idx) overwrote.push({ key, previous: table.get(key) })
+      seenHere.add(key)
       keys.push(key); table.set(key, idx)
     }
-    frames.push({ phase: 'insert', activeLine: L('store table[suffix'), pythonLine: 6, wordIndex: idx, keys, tableSize: table.size, queryIndex: -1, key: '', answers: [],
+    frames.push({ phase: 'insert', activeLine: L('store table[suffix'), pythonLine: 6, wordIndex: idx, keys, overwrote, distinctKeys: seenHere.size, tableSize: table.size, queryIndex: -1, key: '', answers: [],
       why: `Word ${idx}, "${word}", has ${word.length + 1} suffixes and ${word.length + 1} prefixes, so it adds ${keys.length} keys. Each key is written with value ${idx}, which overwrites any older word that produced the same key.`,
       message: `Word ${idx} "${word}" contributes ${keys.length} keys (${word.length + 1} suffixes x ${word.length + 1} prefixes), all mapped to index ${idx}. The table now has ${table.size} distinct keys.` })
   })

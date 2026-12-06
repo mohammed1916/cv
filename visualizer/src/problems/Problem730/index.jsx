@@ -19,7 +19,7 @@ const definition = {
   ],
   examples: [
     { label: 'Four letters', input: '"bccb"' },
-    { label: 'Repeats', input: '"abcdabcdabcdabcdabcd"' },
+    { label: 'Repeats', input: '"abcdabcdabcd"' },
     { label: 'Single letter', input: '"a"' },
     { label: 'Repeated letters', input: '"aaaa"' },
     { label: 'Longest allowed', input: '"abcdabcdabcd"' },

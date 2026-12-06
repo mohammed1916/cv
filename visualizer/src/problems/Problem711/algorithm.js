@@ -28,6 +28,17 @@ export function canonicalShape(cells) {
   return best
 }
 
+// Every symmetric copy of an island, each moved to the origin, with its key (used by the learning scenes).
+export function symmetricCopies(cells) {
+  return SYMMETRIES.map(symmetry => {
+    const moved = cells.map(symmetry)
+    const minR = Math.min(...moved.map(([r]) => r))
+    const minC = Math.min(...moved.map(([, c]) => c))
+    const shifted = moved.map(([r, c]) => [r - minR, c - minC])
+    return { cells: shifted, key: shifted.map(([r, c]) => `${r},${c}`).sort().join(';') }
+  })
+}
+
 export function buildTrace(rows) {
   const height = rows.length, width = rows[0].length
   const grid = rows.map(row => [...row].map(Number))

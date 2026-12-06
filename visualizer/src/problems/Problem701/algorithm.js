@@ -13,25 +13,28 @@ export function parseInput(text) {
 // becomes a leaf where the walk runs out, which keeps the BST order intact.
 export function buildTrace({ root, val }) {
   const tree = treeFromLevelOrder(root)
-  const frames = [{ phase: 'start', node: tree.id, val, inserted: null, activeLine: L('let node = root'), pythonLine: P('node = root'), message: `Insert ${val}: start at the root ${tree.value}.` }]
+  const frames = [{ phase: 'start', node: tree.id, val, inserted: null, path: [tree.id], nodeValue: tree.value, activeLine: L('let node = root'), pythonLine: P('node = root'), message: `Insert ${val}: start at the root ${tree.value}.` }]
   let nextId = countNodes(tree)
   let node = tree
   let inserted = null
+  const path = [tree.id]
   for (;;) {
     const goLeft = val < node.value
-    frames.push({ phase: 'visit', node: node.id, val, inserted: null, activeLine: L('if (val < node.val)'), pythonLine: P('if val < node["val"]'), message: `${node.value}: ${val} ${goLeft ? 'is smaller, go left' : 'is not smaller, go right'}.` })
+    frames.push({ phase: 'visit', node: node.id, val, inserted: null, path: [...path], nodeValue: node.value, direction: goLeft ? 'left' : 'right', activeLine: L('if (val < node.val)'), pythonLine: P('if val < node["val"]'), message: `${node.value}: ${val} ${goLeft ? 'is smaller, go left' : 'is not smaller, go right'}.` })
     const next = goLeft ? node.left : node.right
     if (!next) {
       inserted = { id: nextId++, value: val, left: null, right: null }
       if (goLeft) node.left = inserted
       else node.right = inserted
-      frames.push({ phase: 'insert', node: node.id, val, inserted: inserted.id, activeLine: L(goLeft ? 'node.left = ' : 'node.right = '), pythonLine: P(goLeft ? 'node["left"] = ' : 'node["right"] = '), message: `No child there: attach ${val} as a leaf.` })
+      path.push(inserted.id)
+      frames.push({ phase: 'insert', node: node.id, val, inserted: inserted.id, path: [...path], nodeValue: node.value, direction: goLeft ? 'left' : 'right', activeLine: L(goLeft ? 'node.left = ' : 'node.right = '), pythonLine: P(goLeft ? 'node["left"] = ' : 'node["right"] = '), message: `No child there: attach ${val} as a leaf.` })
       break
     }
     node = next
+    path.push(node.id)
   }
   const result = levelValues(tree)
-  frames.push({ phase: 'done', node: null, val, inserted: inserted ? inserted.id : null, result, activeLine: L('return root'), pythonLine: P('return root'), message: `New tree in level order: [${result.join(', ')}].` })
+  frames.push({ phase: 'done', node: null, val, inserted: inserted ? inserted.id : null, result, path: [...path], activeLine: L('return root'), pythonLine: P('return root'), message: `New tree in level order: [${result.join(', ')}].` })
   return { input: { root, val }, root: tree, result, frames }
 }
 

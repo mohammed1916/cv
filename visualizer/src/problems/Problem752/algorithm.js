@@ -57,7 +57,7 @@ export function buildTrace({ deadends, target }) {
   while (head < queue.length) {
     const node = queue[head++]
     const steps = dist.get(node)
-    frames.push({ phase: 'pop', activeLine: L('take the oldest'), pythonLine: 10, node, steps, queueSize: queue.length - head, seen: parent.size, fresh: [], blocked: [], path: [],
+    frames.push({ phase: 'pop', activeLine: L('take the oldest'), pythonLine: 10, node, steps, queueSize: queue.length - head, seen: parent.size, fresh: [], blocked: [], path: [], queuePreview: queue.slice(head, head + 8),
       compare: { left: { label: 'Popped state', value: node }, right: { label: 'Target', value: target }, op: node === target ? '==' : '!=', verdict: node === target ? 'Match: the search stops here.' : 'No match, so we expand this state.' },
       why: `Take ${node} from the front. It was queued after ${steps} move${steps === 1 ? '' : 's'}. BFS dequeues in order of distance, so ${steps} is the fewest moves to reach it, and ${queue.length - head} state${queue.length - head === 1 ? '' : 's'} wait behind it.`,
       message: `Dequeue ${node} (${steps} move${steps === 1 ? '' : 's'}). BFS pops states in order of distance, so the first time the target is popped is the shortest.` })
@@ -71,7 +71,7 @@ export function buildTrace({ deadends, target }) {
       if (dead.has(nxt)) blocked.push(nxt)
       else if (!parent.has(nxt)) { parent.set(nxt, node); dist.set(nxt, steps + 1); queue.push(nxt); fresh.push(nxt) }
     }
-    frames.push({ phase: 'expand', activeLine: L('mark nxt as seen'), pythonLine: 17, node, steps, queueSize: queue.length - head, seen: parent.size, fresh, blocked, path: [],
+    frames.push({ phase: 'expand', activeLine: L('mark nxt as seen'), pythonLine: 17, node, steps, queueSize: queue.length - head, seen: parent.size, fresh, blocked, path: [], queuePreview: queue.slice(head, head + 8),
       why: `From ${node} we try 8 single-wheel turns. ${fresh.length} new state${fresh.length === 1 ? ' is' : 's are'} queued with ${steps + 1} moves. ${blocked.length} dead end${blocked.length === 1 ? ' is' : 's are'} skipped, and any state already seen is skipped too.`,
       message: `Eight neighbours of ${node}: ${fresh.length} new (queued), ${blocked.length} dead end${blocked.length === 1 ? '' : 's'} (skipped), the rest already seen.` })
   }

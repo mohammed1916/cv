@@ -96,7 +96,14 @@ export function buildTrace(grid) {
     }
     dp = next
     const reached = dp[n - 1][n - 1]
-    frames.push({ phase: 'step', k, walkers: [[Math.min(k, n - 1), k - Math.min(k, n - 1)], [Math.max(0, k - n + 1), Math.min(n - 1, k)]], dp: dp.map(r => r.map(v => (v === NEG ? '–' : String(v)))),
+    // Additive trace fields: the strongest row pair on this diagonal and how many pairs are still alive.
+    let best = null, live = 0
+    for (let a = 0; a < n; a++) for (let b = a; b < n; b++) {
+      if (dp[a][b] === NEG) continue
+      live++
+      if (!best || dp[a][b] > best.total) best = { r1: a, r2: b, c1: k - a, c2: k - b, total: dp[a][b] }
+    }
+    frames.push({ phase: 'step', best, live, k, walkers: [[Math.min(k, n - 1), k - Math.min(k, n - 1)], [Math.max(0, k - n + 1), Math.min(n - 1, k)]], dp: dp.map(r => r.map(v => (v === NEG ? '–' : String(v)))),
       why: `After ${k} diagonal step${k === 1 ? '' : 's'}, each walker has moved ${k} cell${k === 1 ? '' : 's'}. Each pair of rows takes the best of its earlier states, and a pair that lands on the same cell counts that cherry once. A thorn leaves its pair empty.`,
       activeLine: L('next[r1][r2] = best'), pythonLine: P('nxt[r1][r2] ='),
       message: `After ${k} step${k === 1 ? '' : 's'} each, the walkers' best totals are stored for every pair of rows (r1, r2).${reached === NEG ? '' : ` The corner is reachable with total ${reached}.`}` })

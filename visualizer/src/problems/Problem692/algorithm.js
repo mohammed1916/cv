@@ -13,7 +13,7 @@ export function buildTrace({ words, k }) {
   const frames = [{ phase: 'start', entries: [], chosen: [], activeLine: L('const count = new Map()'), pythonLine: P('count = Counter'), why: 'Ranking needs a count for every distinct word, so we start with an empty tally and add each word in turn.', message: 'Count every word.' }]
   for (const w of words) {
     count.set(w, (count.get(w) ?? 0) + 1)
-    frames.push({ phase: 'count', entries: [...count].map(([word, c]) => ({ word, count: c })), chosen: [], activeLine: L('count.set(w'), pythonLine: P('count = Counter'),why: `"${w}" appears once more, so its count rises to ${count.get(w)}. Ranking waits until every word has been counted.`, message: `${w}: now ${count.get(w)}.` })
+    frames.push({ phase: 'count', word: w, index: frames.length - 1, entries: [...count].map(([word, c]) => ({ word, count: c })), chosen: [], activeLine: L('count.set(w'), pythonLine: P('count = Counter'),why: `"${w}" appears once more, so its count rises to ${count.get(w)}. Ranking waits until every word has been counted.`, message: `${w}: now ${count.get(w)}.` })
   }
   const sorted = [...count.keys()].sort((a, b) => count.get(b) - count.get(a) || (a < b ? -1 : a > b ? 1 : 0))
   const entries = sorted.map(word => ({ word, count: count.get(word) }))

@@ -18,8 +18,9 @@ export function buildTrace(ops) {
   const frames = [{ phase: 'start', op: null, entries: [], matches: [], total: null, outputs: [], activeLine: L('const map = new Map()'), pythonLine: P('table = {}'), why: 'We do this step for each operation and repeat until every operation is handled. The map starts empty, so an early sum sees no words.', message: 'Start with an empty map of word values.' }]
   for (const op of ops) {
     if (op[0] === 'insert') {
+      const previous = map.has(op[1]) ? map.get(op[1]) : null
       map.set(op[1], op[2])
-      frames.push({ phase: 'insert', op, entries: [...map], matches: [], total: null, outputs: [...out], activeLine: L('map.set(op[1], op[2])'), pythonLine: P('table[op[1]] = op[2]'), why: `"${op[1]}" is stored with value ${op[2]}. The map keeps one value per word, so an existing word is replaced rather than counted twice.`, message: `insert ${op[1]} = ${op[2]}: a repeated word replaces its old value.` })
+      frames.push({ phase: 'insert', op, previous, entries: [...map], matches: [], total: null, outputs: [...out], activeLine: L('map.set(op[1], op[2])'), pythonLine: P('table[op[1]] = op[2]'), why: `"${op[1]}" is stored with value ${op[2]}. The map keeps one value per word, so an existing word is replaced rather than counted twice.`, message: `insert ${op[1]} = ${op[2]}: a repeated word replaces its old value.` })
     } else {
       const matches = [...map].filter(([key]) => key.startsWith(op[1]))
       const total = matches.reduce((sum, [, value]) => sum + value, 0)

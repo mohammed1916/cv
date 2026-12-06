@@ -50,7 +50,7 @@ export function buildTrace(n) {
     i++
   }
   if (i >= digits.length) {
-    frames.push({ phase: 'done', index: digits.length - 1, digits: [...digits], result: n, why: `The scan reached the last digit without a drop, so the digits already rise. The loop stops and the number is returned unchanged.`, activeLine: L('return Number'), pythonLine: P('return int'), message: `${n} already has monotone increasing digits.` })
+    frames.push({ phase: 'done', index: digits.length - 1, digits: [...digits], result: n, changed: false, why: `The scan reached the last digit without a drop, so the digits already rise. The loop stops and the number is returned unchanged.`, activeLine: L('return Number'), pythonLine: P('return int'), message: `${n} already has monotone increasing digits.` })
     return { input: n, result: n, frames }
   }
   frames.push({ phase: 'descent', index: i, digits: [...digits], why: `Digit ${i - 1} is ${digits[i - 1]} and digit ${i} is ${digits[i]}, so the number is decreasing here. A monotone number cannot do this, so this descent must be fixed.`, compare: { left: { label: `Digit ${i - 1}`, value: digits[i - 1] }, right: { label: `Digit ${i}`, value: digits[i] }, op: '>', verdict: 'A drop, so this is the first descent to repair.' }, activeLine: L('find the first descent'), pythonLine: P('while i < len(digits)'), message: `${digits[i - 1]} > ${digits[i]} at position ${i}: this descent must be fixed.` })
@@ -64,6 +64,6 @@ export function buildTrace(n) {
     frames.push({ phase: 'nine', index: j, digits: [...digits], why: `Position ${j} is after the repaired digit, so setting it to 9 gives the largest digit that still keeps the number rising.`, activeLine: L('digits[j] = 9'), pythonLine: P('digits[j] = 9'), message: `Position ${j} becomes 9.` })
   }
   const result = Number(digits.join(''))
-  frames.push({ phase: 'done', index: digits.length - 1, digits: [...digits], result, why: `All digits are settled, so the loop finishes and the largest monotone number not above ${n} is ${result}.`, activeLine: L('return Number'), pythonLine: P('return int'), message: `Largest monotone value up to ${n}: ${result}.` })
+  frames.push({ phase: 'done', index: digits.length - 1, digits: [...digits], result, changed: true, why: `All digits are settled, so the loop finishes and the largest monotone number not above ${n} is ${result}.`, activeLine: L('return Number'), pythonLine: P('return int'), message: `Largest monotone value up to ${n}: ${result}.` })
   return { input: n, result, frames }
 }

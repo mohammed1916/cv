@@ -31,6 +31,7 @@ export function buildTrace(ops) {
     const bucket = key % BUCKETS
     const list = buckets[bucket]
     const before = list.length
+    const bucketBefore = [...list]
     let returned = null
     if (name === 'add') { if (!list.includes(key)) list.push(key) }
     else if (name === 'remove') { const at = list.indexOf(key); if (at >= 0) list.splice(at, 1) }
@@ -42,7 +43,7 @@ export function buildTrace(ops) {
       : name === 'remove'
         ? `${key} mod ${BUCKETS} = ${bucket}, so look only in bucket ${bucket}. ${before > list.length ? 'It was found and deleted.' : 'It is absent, so nothing changes.'}`
         : `${key} mod ${BUCKETS} = ${bucket}, so look only in bucket ${bucket}, which holds [${list.join(', ')}]. ${returned ? 'The key is there.' : 'The key is not there.'}`
-    frames.push({ phase: name, bucket, op: i, key, returned, buckets: buckets.map(b => [...b]), log: log.map(x => ({ ...x })), activeLine: line, pythonLine: name === 'add' ? 7 : name === 'remove' ? 10 : 13,
+    frames.push({ phase: name, bucket, op: i, key, returned, bucketBefore, changed: list.length !== before, buckets: buckets.map(b => [...b]), log: log.map(x => ({ ...x })), activeLine: line, pythonLine: name === 'add' ? 7 : name === 'remove' ? 10 : 13,
       why, compare: null, message: `${name}(${key}) → bucket ${bucket}${returned === null ? '' : `, returns ${returned}`}.` })
   })
   frames.push({ phase: 'done', buckets: buckets.map(b => [...b]), log, activeLine: L('return results'), pythonLine: 14,

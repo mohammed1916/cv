@@ -26,7 +26,7 @@ export function buildTrace({ stickers, target }) {
       if (next.every((n, j) => n === state[j]) || dist.has(key(next))) continue
       const nextUsed = [...used, stickers[i]]
       dist.set(key(next), { count: count + 1, used: nextUsed })
-      frames.push({ phase: 'apply', letters, remaining: [...next], used: nextUsed, sticker: stickers[i], result: null, activeLine: L('dist.set(key(next)'), pythonLine: 15, why: `"${stickers[i]}" covers as many needed letters as it can. This remaining-count state has not been reached before, so we record it with one more sticker.`, message: `Apply "${stickers[i]}": remaining ${letters.map((ch, j) => `${ch}×${next[j]}`).join(', ')}.` })
+      frames.push({ phase: 'apply', letters, remaining: [...next], used: nextUsed, sticker: stickers[i], result: null, before: [...state], supplied: state.map((n, j) => n - next[j]), stickerCounts: [...stickerCounts[i]], level: count + 1, activeLine: L('dist.set(key(next)'), pythonLine: 15, why: `"${stickers[i]}" covers as many needed letters as it can. This remaining-count state has not been reached before, so we record it with one more sticker.`, message: `Apply "${stickers[i]}": remaining ${letters.map((ch, j) => `${ch}×${next[j]}`).join(', ')}.` })
       if (next.every(n => n === 0)) {
         answer = count + 1
         frames.push({ phase: 'done', letters, remaining: [...next], used: nextUsed, result: answer, activeLine: L('if (next.every(n => n === 0))'), pythonLine: 17, why: `Every remaining count is now zero, so the target is spelled. The search stops here: states are visited by sticker count, so no earlier state could finish with fewer than ${answer}.`, message: `Spelled with ${answer} stickers: ${nextUsed.join(', ')}.` })

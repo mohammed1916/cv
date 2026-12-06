@@ -93,7 +93,7 @@ export function buildTrace(input) {
     for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) if (grid[r][c] === 1 && !seen.has(r * n + c)) regions.push(explore(r, c, seen))
     const regionOf = grid.map(row => row.map(() => -1))
     regions.forEach((reg, id) => reg.cells.forEach(([x, y]) => { regionOf[x][y] = id }))
-    const summary = regions.map((reg, id) => ({ id, size: reg.cells.length, threatened: reg.threatened.size, walls: reg.walls }))
+    const summary = regions.map((reg, id) => ({ id, size: reg.cells.length, threatened: reg.threatened.size, walls: reg.walls, threatenedCells: [...reg.threatened].map(k => [Math.floor(k / n), k % n]) }))
     if (!regions.length) {
       frames.push({ phase: 'done', activeLine: L('return total'), pythonLine: 31, grid: snap(), regionOf, regions: summary, chosen: -1, total, day, why: `The loop stops here because no infected region is left, so there is nothing more to contain. Total walls: ${total}.`, message: `No infected region is left active. Total walls: ${total}.` })
       return { input, result: total, frames }

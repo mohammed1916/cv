@@ -58,6 +58,7 @@ export function buildTrace(ops) {
     message: 'An empty stack. popMax removes the largest value, and the most recent one if values tie.' }]
   for (const [kind, value] of ops) {
     let out = null, index = null, activeLine, message, why
+    const before = [...stack] // additive: stack contents before this operation
     if (kind === 'push') {
       stack.push(value)
       activeLine = L('append value to stack')
@@ -87,7 +88,7 @@ export function buildTrace(ops) {
       why = `The largest value is ${best}. lastIndexOf finds its most recent copy at index ${index}, so that entry is removed and returned. The stack is now [${stack.join(', ')}].`
     }
     result.push(out)
-    frames.push({ phase: kind, pythonLine: { push: 7, pop: 10, top: 12, peekMax: 14, popMax: 18 }[kind], activeLine, stack: [...stack], index, result: out, message, why })
+    frames.push({ phase: kind, pythonLine: { push: 7, pop: 10, top: 12, peekMax: 14, popMax: 18 }[kind], activeLine, stack: [...stack], index, result: out, message, why, before, op: { kind, value: kind === 'push' ? value : null }, results: [...result] })
   }
   frames.push({ phase: 'done', pythonLine: 19, activeLine: L('return results'), stack: [...stack], index: null, result: null,
     why: `The loop stops here because every operation has been read. The results list has ${result.length} entries, one for each operation.`,

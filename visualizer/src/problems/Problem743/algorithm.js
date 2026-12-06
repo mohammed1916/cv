@@ -40,7 +40,7 @@ export function parseInput(text) {
 // The two values each comparison in the trace checks, with the verdict the code takes from it.
 const shown = value => (value === Infinity ? '∞' : String(value))
 function compareFor(frame) {
-  const at = frame.at ?? {}
+  const at = frame.at ?? frame
   if (frame.kind === 'stale') return { left: { label: 'Heap entry', value: at.d }, right: { label: `Best time at ${at.u}`, value: shown(frame.dist[at.u]) }, op: '>', verdict: 'Out of date, so we drop it.' }
   if (frame.kind === 'keep') return { left: { label: `Route via ${at.u}`, value: at.d + at.w }, right: { label: `Time at ${at.v}`, value: shown(frame.dist[at.v]) }, op: '>=', verdict: `Not faster, so node ${at.v} keeps its time.` }
   if (frame.kind === 'relax') return { left: { label: `Route via ${at.u}`, value: at.d + at.w }, right: { label: `Old time at ${at.v}`, value: shown(at.old) }, op: '<', verdict: `Faster, so node ${at.v} takes it.` }
@@ -51,7 +51,7 @@ export function buildTrace(input) {
   const run = story743.build(input)
   const frames = run.frames.map((frame, index) => {
     const { dist, heap, settled } = frame
-    const at = frame.at ?? {}
+    const at = frame.at ?? frame
     const node = at.u ?? null
     const edge = at.v !== undefined ? [at.u, at.v, at.w] : null
     const message = story743.tutorial({ run, step: frame }).spoken.impact ?? ''
@@ -65,6 +65,12 @@ export function buildTrace(input) {
       heap: heap.map(([d, u]) => [d, u]),
       settled: [...settled],
       index,
+      // Additive: the story kit spreads the operation fields (d, u, v, w, old) onto the frame itself,
+      // so this reads them from there for the guided learning scenes.
+      focus: {
+        d: frame.d ?? null, u: frame.u ?? null, v: frame.v ?? null, w: frame.w ?? null,
+        old: frame.old === undefined ? undefined : (frame.old === Infinity ? null : frame.old),
+      },
     }
   })
   return { input, result: run.result, frames }

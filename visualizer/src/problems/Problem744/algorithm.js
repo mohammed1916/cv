@@ -43,11 +43,12 @@ export function buildTrace({ letters, target }) {
     message: `Search the index range [${lo}, ${hi}) for the first letter greater than '${target}'.` }]
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2)
+    const testedLo = lo, testedHi = hi // additive: the range [testedLo, testedHi) that mid was chosen from
     const greater = letters[mid] > target
     if (!greater) lo = mid + 1
     else hi = mid
     const compare = { left: { label: `letters[${mid}]`, value: letters[mid] }, right: { label: 'target', value: target }, op: greater ? '>' : '<=', verdict: greater ? 'Greater, so this letter is a candidate and the answer is at mid or before.' : 'Not greater, so the answer must come after mid.' }
-    frames.push({ phase: greater ? 'keep' : 'right', lo, hi, mid, activeLine: L(greater ? 'else hi = mid' : 'if (letters[mid] <= target)'), pythonLine: P(greater ? 'hi = mid' : 'lo = mid + 1'), compare,
+    frames.push({ phase: greater ? 'keep' : 'right', lo, hi, mid, testedLo, testedHi, greater, activeLine: L(greater ? 'else hi = mid' : 'if (letters[mid] <= target)'), pythonLine: P(greater ? 'hi = mid' : 'lo = mid + 1'), compare,
       why: greater
         ? `letters[${mid}] is '${letters[mid]}' and it is greater than '${target}', so it is a candidate. Nothing after ${mid} can be the first greater letter, so hi drops to ${hi}.`
         : `letters[${mid}] is '${letters[mid]}' and it is not greater than '${target}'. Every letter up to ${mid} is too small, so lo moves to ${lo}.`,
@@ -55,7 +56,7 @@ export function buildTrace({ letters, target }) {
   }
   const result = letters[lo % letters.length]
   const wraps = lo === letters.length
-  frames.push({ phase: 'done', lo, hi, mid: null, result, activeLine: L('return letters'), pythonLine: P('return letters'),
+  frames.push({ phase: 'done', lo, hi, mid: null, result, wraps, activeLine: L('return letters'), pythonLine: P('return letters'),
     why: `The loop stops here because lo has caught up with hi, so the range is empty at index ${lo}. ${wraps ? `That is past the last letter, so no letter is greater than '${target}'. The answer backtracks to the start and wraps to letters[0].` : `letters[${lo}] is the first letter greater than '${target}'.`}`,
     message: `lo = ${lo}. ${wraps ? 'Past the end, so it wraps to the first letter.' : ''} Answer: '${result}'.` })
   return { input: { letters, target }, result, frames }

@@ -14,7 +14,9 @@ export function parseInput(text) {
 export function buildTrace(spec) {
   let start = toInt(spec.ip), remaining = spec.n
   const blocks = []
-  const frames = [{ phase: 'start', activeLine: L('let start = ip.split'), pythonLine: 2, start: toIp(start), remaining, blocks: [], why: `We do this step and repeat it until every address in the range is covered. Each time we take the largest aligned block that starts at the current address. We begin at ${spec.ip} with ${remaining} addresses to cover.`, message: `Cover ${remaining} addresses from ${spec.ip} with the fewest aligned blocks.` }]
+  const first = start
+  const spans = []
+  const frames = [{ phase: 'start', activeLine: L('let start = ip.split'), pythonLine: 2, start: toIp(start), remaining, blocks: [], first, count: spec.n, cursor: start, spans: [], why: `We do this step and repeat it until every address in the range is covered. Each time we take the largest aligned block that starts at the current address. We begin at ${spec.ip} with ${remaining} addresses to cover.`, message: `Cover ${remaining} addresses from ${spec.ip} with the fewest aligned blocks.` }]
   while (remaining > 0) {
     // The largest block that starts here, is aligned to its own size, and fits in the remaining addresses.
     let size = 1
@@ -22,14 +24,15 @@ export function buildTrace(spec) {
     const prefix = 32 - Math.log2(size)
     blocks.push(`${toIp(start)}/${prefix}`)
     const before = remaining
+    spans.push({ offset: start - first, size, prefix, label: blocks.at(-1) })
     start += size
     remaining -= size
-    frames.push({ phase: 'block', activeLine: L('result.push('), pythonLine: 8, start: toIp(start), remaining, blocks: [...blocks],
+    frames.push({ phase: 'block', activeLine: L('result.push('), pythonLine: 8, start: toIp(start), remaining, blocks: [...blocks], first, count: spec.n, cursor: start, spans: spans.map(span => ({ ...span })), blockSize: size, prefix,
       compare: { left: { label: 'Next doubled size', value: size * 2 }, right: { label: 'Addresses left before this block', value: before }, op: size * 2 > before ? '>' : '<=', verdict: size * 2 > before ? 'Doubling would run past the range, so the block stops at this size.' : 'Doubling would fit, so the block stopped only because the start is not aligned to it.' },
       why: `The block ${blocks.at(-1)} is the largest that starts at this address. It covers ${size} address${size === 1 ? '' : 'es'}, and a block of that size must start on a multiple of ${size}. ${remaining} address${remaining === 1 ? '' : 'es'} remain, so we continue from the next address.`,
       message: `${blocks.at(-1)} covers ${size} address(es) and is aligned.` })
   }
-  frames.push({ phase: 'done', activeLine: L('return result'), pythonLine: 11, start: null, remaining: 0, blocks: [...blocks], why: `The loop stops here because no addresses remain: the while condition n > 0 fails. Each block was the largest possible at its start, so ${blocks.length} block${blocks.length === 1 ? '' : 's'} is the fewest.`, message: `${blocks.length} block(s) cover the range.` })
+  frames.push({ phase: 'done', activeLine: L('return result'), pythonLine: 11, start: null, remaining: 0, blocks: [...blocks], first, count: spec.n, cursor: start, spans: spans.map(span => ({ ...span })), why: `The loop stops here because no addresses remain: the while condition n > 0 fails. Each block was the largest possible at its start, so ${blocks.length} block${blocks.length === 1 ? '' : 's'} is the fewest.`, message: `${blocks.length} block(s) cover the range.` })
   return { input: spec, result: blocks, frames }
 }
 

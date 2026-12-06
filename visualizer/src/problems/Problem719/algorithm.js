@@ -17,22 +17,32 @@ export function buildTrace({ nums, k }) {
     }
     return count
   }
+  // Additive: the left boundary chosen for every right index, so scenes can draw each window.
+  const windowsUpTo = d => {
+    const rows = []
+    let left = 0
+    for (let right = 0; right < a.length; right++) {
+      while (a[right] - a[left] > d) left++
+      rows.push({ right, left, added: right - left })
+    }
+    return rows
+  }
   let lo = 0, hi = a[a.length - 1] - a[0]
-  const frames = [{ phase: 'start', pythonLine: 3, lo, hi, mid: null, count: null, activeLine: 2,
+  const frames = [{ phase: 'start', pythonLine: 3, lo, hi, mid: null, count: null, activeLine: 2, sorted: a,
     why: `We guess a distance, count the pairs that fit, and repeat, halving the range until lo equals hi. The answer is the smallest distance with at least ${k} pairs inside it. The range runs from 0 to ${hi}.`,
     message: `Search distances in [0, ${hi}] for the ${k}th smallest pair distance.` }]
   while (lo < hi) {
     const mid = (lo + hi) >> 1
     const count = countUpTo(mid)
     const enough = count >= k
-    frames.push({ phase: 'count', pythonLine: enough ? 12 : 14, lo, hi, mid, count, activeLine: 9,
+    frames.push({ phase: 'count', pythonLine: enough ? 12 : 14, lo, hi, mid, count, activeLine: 9, sorted: a, windows: windowsUpTo(mid), enough,
       compare: { left: { label: `pairs within ${mid}`, value: count }, right: { label: 'k', value: k }, op: enough ? '>=' : '<', verdict: enough ? 'Enough pairs, so the answer is at most mid.' : 'Too few pairs, so the answer is above mid.' },
       why: `Counting pairs with gap at most ${mid} gives ${count}. ${enough ? `That reaches k = ${k}, so hi moves down to ${mid}.` : `That is short of k = ${k}, so lo moves up to ${mid + 1}.`}`,
       message: `mid ${mid}: ${count} pair${count === 1 ? '' : 's'} within distance ${mid}; ${enough ? 'enough, search lower' : 'too few, search higher'}.` })
     if (enough) hi = mid
     else lo = mid + 1
   }
-  frames.push({ phase: 'done', pythonLine: 15, lo, hi, mid: null, count: null, result: lo, activeLine: 11,
+  frames.push({ phase: 'done', pythonLine: 15, lo, hi, mid: null, count: null, result: lo, activeLine: 11, sorted: a,
     compare: { left: { label: 'lo', value: lo }, right: { label: 'hi', value: hi }, op: '=', verdict: 'The range has collapsed to one distance.' },
     why: `The loop stops here because lo has reached hi, so the range is the single distance ${lo}. That is the smallest distance with at least ${k} pairs.`,
     message: `The ${k}th smallest distance is ${lo}.` })

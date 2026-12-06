@@ -34,6 +34,7 @@ export function buildTrace(ops) {
     const found = at >= 0
     const oldValue = found ? list[at][1] : null
     const lastKey = list.length ? list[list.length - 1][0] : 'none'
+    const scanned = (found ? list.slice(0, at + 1) : list).map(([k]) => k)
     let returned = null
     if (name === 'put') { if (found) list[at][1] = value; else list.push([key, value]) }
     else if (name === 'remove') { if (found) list.splice(at, 1) }
@@ -48,6 +49,7 @@ export function buildTrace(ops) {
     const compare = { left: { label: 'Stored key', value: found ? key : lastKey }, right: { label: 'Key', value: key }, op: found ? '==' : '!=',
       verdict: found ? 'Match: this pair is the one for the key.' : 'No match in this bucket, so the scan moves on or appends.' }
     frames.push({ phase: name, bucket, op: i, key, returned, buckets: buckets.map(b => b.map(([k, v]) => `${k}:${v}`)), log: log.map(x => ({ ...x })), activeLine: line, pythonLine: name === 'put' ? (found ? 11 : 14) : name === 'remove' ? 16 : 22,
+      found, oldValue, value: name === 'put' ? value : null, scanned,
       why, compare, message: `${name}(${key}${name === 'put' ? `, ${value}` : ''}) in bucket ${bucket}${returned === null ? '' : ` → ${returned}`}.` })
   })
   frames.push({ phase: 'done', buckets: buckets.map(b => b.map(([k, v]) => `${k}:${v}`)), op: ops.length - 1, log, activeLine: L('return results'), pythonLine: 23,

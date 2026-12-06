@@ -71,10 +71,11 @@ export function buildTrace(row) {
     }
     const j = at[partner]
     const other = seats[i + 1]
+    const before = [...seats]
     seats[j] = other; at[other] = j
     seats[i + 1] = partner; at[partner] = i + 1
     swaps++
-    frames.push({ phase: 'swap', pair: [i, i + 1], seats: [...seats], swapped: [i + 1, j], swaps, activeLine: L('seats[i + 1] = partner'), pythonLine: P('seats[i + 1] = partner'),
+    frames.push({ phase: 'swap', pair: [i, i + 1], seats: [...seats], swapped: [i + 1, j], before, partner, partnerSeat: j, swaps, activeLine: L('seats[i + 1] = partner'), pythonLine: P('seats[i + 1] = partner'),
       why: `Seat ${i} holds ${seats[i]}, but its partner ${partner} sits in seat ${j}, not beside it. Swapping seat ${i + 1} with seat ${j} seats the partner next to ${seats[i]}. That fixes one couple.`,
       compare: { left: { label: `Seat-mate at ${i + 1}`, value: mate }, right: { label: 'Partner', value: partner }, op: '≠', verdict: 'They differ, so one swap is needed.' },
       message: `Seat ${i} holds ${seats[i]}, whose partner ${partner} sits in seat ${j}. Swap ${other} and ${partner}: swap ${swaps}.` })

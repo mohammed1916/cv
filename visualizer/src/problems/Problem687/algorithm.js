@@ -27,7 +27,7 @@ export function buildTrace(values) {
     arms.set(node.id, Math.max(fromLeft, fromRight))
     const leftNote = node.left ? (fromLeft ? `the left child ${node.left.value} matches, so that arm is ${fromLeft}` : `the left child ${node.left.value} differs, so that arm is 0`) : 'there is no left child, so that arm is 0'
     const rightNote = node.right ? (fromRight ? `the right child ${node.right.value} matches, so that arm is ${fromRight}` : `the right child ${node.right.value} differs, so that arm is 0`) : 'there is no right child, so that arm is 0'
-    frames.push({ phase: 'node', node: node.id, arms: Object.fromEntries(arms), best, through, activeLine: L('const fromLeft'), pythonLine: P('from_left ='),
+    frames.push({ phase: 'node', node: node.id, arms: Object.fromEntries(arms), best, through, value: node.value, fromLeft, fromRight, prevBest, improved: through > prevBest, leftId: node.left ? node.left.id : null, rightId: node.right ? node.right.id : null, activeLine: L('const fromLeft'), pythonLine: P('from_left ='),
       why: `At node ${node.value}, ${leftNote}, and ${rightNote}. Joining both arms gives a path of ${through} edge(s) through this node. The node returns ${Math.max(fromLeft, fromRight)} to its parent, because a parent can only extend one side.`,
       compare: { left: { label: 'Path through node', value: through }, right: { label: 'Best before', value: prevBest }, op: through > prevBest ? '>' : '<=', verdict: through > prevBest ? 'Longer, so it becomes the best path.' : 'Not longer, so the best stays.' },
       message: `Node ${node.value}: arms ${fromLeft} and ${fromRight}, path through it ${through} edge(s).` })
