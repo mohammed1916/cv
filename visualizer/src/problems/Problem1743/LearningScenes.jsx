@@ -17,13 +17,23 @@ function ChainRow({ values, label = 'Restored chain' }) {
   </div>;
 }
 
-// Implementation beat: the chain walked so far after this trace step.
+// Implementation beat: the chain walked so far, the current value, and its neighbour list from this frame.
 function StepState({ beat }) {
   const { step } = beat;
+  const cur = step.cur;
+  const prev = step.prev;
+  const neighbours = cur != null && step.neighbours ? step.neighbours[cur] ?? [] : [];
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
     <small>phase: {step.phase}</small>
     <ChainRow values={step.out ?? []} label="Chain so far" />
+    <div style={row} aria-label="Current value and neighbours">
+      {cur != null && <span style={{ ...chip, fontWeight: 700, background: 'var(--primary)', color: 'var(--on-primary, #fff)' }}>current {cur}</span>}
+      {neighbours.map(v => <span key={v} style={{ ...chip, opacity: v === prev ? 0.5 : 1 }}>{v === prev ? `${v} (just left)` : `neighbour ${v}`}</span>)}
+    </div>
+    {step.phase === 'graph' && step.neighbours && <div style={row} aria-label="Neighbour map">
+      {Object.entries(step.neighbours).map(([k, list]) => <span key={k} style={chip}>{k}: [{list.join(', ')}]</span>)}
+    </div>}
   </div>;
 }
 

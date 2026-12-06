@@ -63,7 +63,7 @@ export function buildTrace({ tasks, sessionTime }) {
   const members = mask => tasks.map((t, i) => (mask & (1 << i) ? t : null)).filter(v => v !== null)
   const add = (phase, c, p, message, mask) => frames.push({
     phase, activeLine: C(c), pythonLine: P(p), message,
-    snapshot: { tasks, mask, sessionTime, value: mask === null ? null : best[mask], inSet: mask === null ? [] : members(mask), full },
+    snapshot: { tasks, mask, sessionTime, value: mask === null ? null : best[mask], inSet: mask === null ? [] : members(mask), full, table: best.slice(0, mask === null ? 1 : mask + 1).map(v => (v ? [...v] : null)) },
   })
   add('start', 'best[0] = ', 'best[0] = ', 'The empty set uses one session with no time spent.', null)
   for (let mask = 1; mask <= full; mask++) {

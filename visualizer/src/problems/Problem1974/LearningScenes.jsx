@@ -17,6 +17,28 @@ function Dial({ pointer, target }) {
   </div>;
 }
 
+// The letters the pointer passes on its shorter arc to the target (the walked path, not the endpoints).
+function arcLetters(pointer, target) {
+  if (target < 0 || pointer === target) return new Set();
+  const forward = (target - pointer + 26) % 26;
+  const steps = forward <= 13 ? forward : 26 - forward;
+  const dir = forward <= 13 ? 1 : -1;
+  const set = new Set();
+  for (let k = 1; k < steps; k++) set.add((pointer + dir * k + 26) % 26);
+  return set;
+}
+
+// A dial that also marks the arc the pointer walks, so the moves count is visible.
+function ArcDial({ pointer, target }) {
+  const arc = arcLetters(pointer, target);
+  return <div aria-label="Typewriter dial with shorter arc" style={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'center', maxWidth: 360 }}>
+    {LETTERS.map((ch, i) => <span key={ch} style={{
+      ...chip, width: 26, textAlign: 'center', padding: '2px 0',
+      background: i === pointer ? 'var(--primary)' : i === target ? 'color-mix(in srgb, var(--primary) 30%, var(--surface2))' : arc.has(i) ? 'color-mix(in srgb, var(--primary) 12%, var(--surface2))' : 'var(--surface2)',
+    }}>{ch}</span>)}
+  </div>;
+}
+
 // Each letter of a word with the moves its shorter arc costs.
 function WordCosts({ word }) {
   const { frames, result } = buildTrace({ word });
@@ -53,7 +75,7 @@ export default function LearningScenes({ scene, beat, run }) {
   </>;
   if (id === 'shorter-arc') return <>
     <p>From a to n, the arc is 13 steps either way.</p>
-    <Dial pointer={0} target={13} />
+    <ArcDial pointer={0} target={13} />
   </>;
   if (id === 'chosen-strategy') return <>
     <p>Per letter: shorter arc plus one press. One pointer, one pass.</p>
@@ -64,7 +86,7 @@ export default function LearningScenes({ scene, beat, run }) {
     const { pointer, target, letter, moves, seconds } = beat.step;
     if (id === 'done') return <output aria-label="Result">{`Total: ${seconds} seconds`}</output>;
     return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
-      <Dial pointer={pointer} target={target} />
+      <ArcDial pointer={pointer} target={target} />
       <small>{`${letter}: ${moves} move${moves === 1 ? '' : 's'}, running total ${seconds}`}</small>
     </div>;
   }

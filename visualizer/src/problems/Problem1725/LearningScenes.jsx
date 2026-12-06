@@ -37,6 +37,37 @@ const EXAMPLE_BY_SCENE = {
   'req-max-bounds': edgeExamples.bounds,
 };
 
+// One column per rectangle: bar height is its square side. The current rectangle is outlined, and winners at this frame are filled.
+function SideBars({ run, step }) {
+  const sides = sidesOf(run.input);
+  const top = Math.max(...sides, 1);
+  const snap = step?.snapshot;
+  const current = step && step.index >= 0 ? step.index : -1;
+  const bestNow = snap ? snap.maxSide : null;
+  return <div style={{ display: 'grid', gap: 6, justifyItems: 'center' }}>
+    <div role="img" aria-label="Bar per rectangle, height equal to its square side" style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 110, padding: '0 4px', borderBottom: '1px solid var(--border)' }}>
+      {run.input.map(([w, h], i) => {
+        const isCurrent = i === current;
+        const isWinner = bestNow !== null && sides[i] === bestNow && i <= (current < 0 ? run.input.length - 1 : current);
+        return <div key={i} style={{ display: 'grid', justifyItems: 'center', gap: 2, width: 34 }}>
+          <div style={{
+            width: 26,
+            height: Math.max(4, Math.round((sides[i] / top) * 90)),
+            background: isWinner ? 'var(--primary)' : 'var(--surface2)',
+            border: `2px solid ${isCurrent ? 'var(--primary)' : 'var(--border)'}`,
+            borderRadius: 4,
+          }} />
+          <span style={{ fontFamily: 'monospace', fontSize: 11 }}>{w}×{h}</span>
+          <span style={{ fontFamily: 'monospace', fontSize: 11, color: 'var(--muted)' }}>side {sides[i]}</span>
+        </div>;
+      })}
+    </div>
+    {snap && <output aria-label="Tracker state" style={{ fontFamily: 'monospace' }}>
+      best side {snap.maxSide} · count {snap.count}
+    </output>}
+  </div>;
+}
+
 export default function LearningScenes({ scene, run }) {
   const beats = getLearningSteps({ scene, run });
   const example = EXAMPLE_BY_SCENE[scene.id];
@@ -44,9 +75,15 @@ export default function LearningScenes({ scene, run }) {
 
   if (isImpl) {
     return <div style={{ display: 'grid', gap: 8 }}>
-      {beats.map((beat, i) => <p key={i} role="status"><strong>{beat.title}.</strong> {beat.narration}</p>)}
-      <SidesRow run={run} />
+      {beats.map((beat, i) => <div key={i} style={{ display: 'grid', gap: 6 }}>
+        <p role="status"><strong>{beat.title}.</strong> {beat.narration}</p>
+        <SideBars run={run} step={beat.step} />
+      </div>)}
     </div>;
+  }
+  if (scene.id === 'alt-single-pass' || scene.id === 'select-single-pass') {
+    const finalStep = run.frames[run.frames.length - 1];
+    return <><p>{beats[0].narration}</p><SideBars run={run} step={finalStep} /></>;
   }
   if (scene.id === 'problem-input') return <><p>{beats[0].narration}</p><SidesRow run={run} /></>;
   if (example) return <><p>{beats[0].narration}</p><ExampleRun rectangles={example} /></>;

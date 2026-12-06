@@ -61,7 +61,7 @@ export function buildTrace(gain) {
   gain.forEach((g, i) => {
     altitude += g
     altitudes.push(altitude)
-    frames.push({ phase: 'climb', activeLine: 3, index: i + 1, message: `Gain ${g}: altitude ${altitude}.`, snapshot: snap({}) })
+    frames.push({ phase: 'climb', activeLine: 3, index: i + 1, gain: g, message: `Gain ${g}: altitude ${altitude}.`, snapshot: snap({}) })
     highest = Math.max(highest, altitude)
     frames.push({ phase: 'record', activeLine: 4, index: i + 1, message: `Highest so far ${highest}.`, snapshot: snap({}) })
   })

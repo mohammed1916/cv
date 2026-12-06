@@ -46,9 +46,17 @@ export default function LearningScenes({ scene, beat, run }) {
     const step = beat?.step;
     if (!step || !run) return <p>Enter valid input to see this operation.</p>;
     const { index, value, seen, good } = step.snapshot;
+    // Before the store phase the table holds only earlier copies, so this value's count is the number of new pairs.
+    const earlier = seen.find(entry => entry.value === value)?.count ?? 0;
+    const pairLine = step.phase === 'pair' && value !== null
+      ? <p>Index {index} pairs with {earlier} earlier {value}{earlier === 1 ? '' : 's'}: adds {earlier}.</p>
+      : step.phase === 'store' && value !== null
+        ? <p>Count of {value} rises to {earlier + 1}, ready for later indices.</p>
+        : null;
     return <>
       <ValueRow values={run.input} index={index} />
       <CountTable seen={seen} value={value} />
+      {pairLine}
       <p>Good pairs so far: <strong>{good}</strong></p>
     </>;
   }

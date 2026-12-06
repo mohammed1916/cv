@@ -17,15 +17,35 @@ function Answer({ label, result }) {
   return <output aria-label={label}>{`Recovered array: [${result.join(', ')}]`}</output>;
 }
 
+// For a guess x, each remaining sum s is drawn beside its partner s + x. A missing partner marks the guess as failing.
+function PairView({ remaining, x }) {
+  const counts = new Map();
+  for (const value of remaining) counts.set(value, (counts.get(value) ?? 0) + 1);
+  const rows = [...counts.keys()].sort((a, b) => (x > 0 ? a - b : b - a));
+  return <div aria-label="Pairs for the guess" style={{ display: 'grid', gap: 4, justifyItems: 'center' }}>
+    {rows.map(value => {
+      const partnerCount = counts.get(value + x) ?? 0;
+      const ok = partnerCount > 0;
+      return <div key={value} style={{ display: 'flex', gap: 6, alignItems: 'center', fontFamily: 'monospace' }}>
+        <span style={{ ...chip, opacity: ok ? 1 : 0.5 }}>{value}</span>
+        <span aria-hidden="true">{ok ? '↔' : '✕'}</span>
+        <span style={{ ...chip, opacity: ok ? 1 : 0.5 }}>{value + x}</span>
+        <small>{`×${counts.get(value)}`}{ok ? '' : ' no partner'}</small>
+      </div>;
+    })}
+  </div>;
+}
+
 // Trace beat for the implementation scenes: the state after this operation.
 function StepState({ step }) {
   const { remaining = [], x = null, half = [], chosen = [], status = '' } = step.snapshot ?? {};
+  const showPairs = x !== null && x !== 0 && remaining.length > 0;
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
     {x !== null && <small>guess x = {x}{status ? ` · ${status}` : ''}</small>}
-    <div style={row} aria-label="Remaining sums">
+    {showPairs ? <PairView remaining={remaining} x={x} /> : <div style={row} aria-label="Remaining sums">
       {remaining.length ? remaining.map((value, i) => <span key={i} style={chip}>{value}</span>) : <em>no sums left</em>}
-    </div>
+    </div>}
     {half.length > 0 && <div style={row} aria-label="Half for the other elements">{half.map((value, i) => <span key={i} style={chip}>{value}</span>)}</div>}
     {chosen.length > 0 && <output aria-label="Accepted elements">{`Accepted so far: [${chosen.join(', ')}]`}</output>}
   </div>;

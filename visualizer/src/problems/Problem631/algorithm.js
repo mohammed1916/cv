@@ -48,29 +48,31 @@ export function buildTrace(spec) {
   const snapshot = () => cells.map((row, r) => row.map((_, c) => valueAt(r, c)))
   const rowLabels = Array.from({ length: rows }, (_, r) => String(r + 1))
   const columnLabels = [...COLUMNS.slice(0, cols)]
-  const frames = [{ phase: 'start', why: 'We apply each operation in order and repeat until the list of operations runs out. The sheet is blank, so every cell is 0 and no formula is linked yet.', activeLine: L('create a grid'), pythonLine: 3, cell: null, refs: [], value: null, grid: snapshot(), message: `Create a ${rows} by ${cols} sheet. Every cell starts at 0.` }]
+  const frames = [{ phase: 'start', op: 0, why: 'We apply each operation in order and repeat until the list of operations runs out. The sheet is blank, so every cell is 0 and no formula is linked yet.', activeLine: L('create a grid'), pythonLine: 3, cell: null, refs: [], value: null, grid: snapshot(), message: `Create a ${rows} by ${cols} sheet. Every cell starts at 0.` }]
   const result = []
+  let opNumber = 0
   for (const [kind, row, column, arg] of spec.ops) {
     const r = row - 1, c = COLUMNS.indexOf(column)
     const label = `${column}${row}`
+    opNumber += 1
     if (kind === 'set') {
       cells[r][c] = { value: arg, refs: null }
       result.push(null)
-      frames.push({ phase: 'set', why: `Setting ${label} stores the raw number ${arg} and removes any formula that was there, so the cell now holds a plain value.`, activeLine: L('store arg as the raw'), pythonLine: 27, cell: [r, c], refs: [], value: null, grid: snapshot(), message: `Set ${label} to ${arg}. Any formula that reads it will see the new value.` })
+      frames.push({ phase: 'set', op: opNumber, why: `Setting ${label} stores the raw number ${arg} and removes any formula that was there, so the cell now holds a plain value.`, activeLine: L('store arg as the raw'), pythonLine: 27, cell: [r, c], refs: [], value: null, grid: snapshot(), message: `Set ${label} to ${arg}. Any formula that reads it will see the new value.` })
     } else if (kind === 'sum') {
       const refs = arg.flatMap(ref => expandRef(ref, rows, cols))
       if (refs.some(ref => reaches(ref, [r, c]))) throw new Error(`${label} cannot sum a cell that depends on ${label}.`)
       cells[r][c] = { value: 0, refs }
       const value = valueAt(r, c)
       result.push(value)
-      frames.push({ phase: 'sum', why: `${label} records the cells ${arg.join(', ')} as its formula instead of copying their numbers. Its value is their current total, ${value}.`, activeLine: L('total = value of'), pythonLine: 31, cell: [r, c], refs, value, grid: snapshot(), message: `${label} = ${arg.join(' + ')} = ${value}. The cell stays linked to those references.` })
+      frames.push({ phase: 'sum', op: opNumber, why: `${label} records the cells ${arg.join(', ')} as its formula instead of copying their numbers. Its value is their current total, ${value}.`, activeLine: L('total = value of'), pythonLine: 31, cell: [r, c], refs, value, grid: snapshot(), message: `${label} = ${arg.join(' + ')} = ${value}. The cell stays linked to those references.` })
     } else {
       const value = valueAt(r, c)
       result.push(value)
-      frames.push({ phase: 'get', why: `Reading ${label} follows its formula links again, so the answer includes every change made so far: ${value}.`, activeLine: L('append value of (row, column)'), pythonLine: 33, cell: [r, c], refs: [], value, grid: snapshot(), message: `Read ${label}: ${value}. Its formula links are followed, so the value is current.` })
+      frames.push({ phase: 'get', op: opNumber, why: `Reading ${label} follows its formula links again, so the answer includes every change made so far: ${value}.`, activeLine: L('append value of (row, column)'), pythonLine: 33, cell: [r, c], refs: [], value, grid: snapshot(), message: `Read ${label}: ${value}. Its formula links are followed, so the value is current.` })
     }
   }
-  frames.push({ phase: 'done', why: 'The loop stops here because every operation has been handled. The results are returned in the order they were asked for.', activeLine: L('return results'), pythonLine: 34, cell: null, refs: [], value: null, grid: snapshot(), message: `Results in order: ${result.map(v => v ?? '-').join(', ')}.` })
+  frames.push({ phase: 'done', op: spec.ops.length, why: 'The loop stops here because every operation has been handled. The results are returned in the order they were asked for.', activeLine: L('return results'), pythonLine: 34, cell: null, refs: [], value: null, grid: snapshot(), message: `Results in order: ${result.map(v => v ?? '-').join(', ')}.` })
   return { input: spec, rows, cols, result, frames, rowLabels, columnLabels }
 }
 

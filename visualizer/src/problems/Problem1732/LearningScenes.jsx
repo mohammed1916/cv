@@ -17,14 +17,24 @@ function RouteRow({ gain }) {
   </div>;
 }
 
-// Implementation beat: the state after this frame.
+// Implementation beat: the running altitude row, with the current point pointed at and the peak marked.
 function StepState({ step }) {
+  const altitudes = step.snapshot.altitudes
+  const current = altitudes.length - 1
+  const peak = step.snapshot.highest
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <small>altitude {step.snapshot.altitudes[step.snapshot.altitudes.length - 1]} · highest {step.snapshot.highest}</small>
+    {step.gain !== undefined && <small>gain {step.gain} moves the altitude {step.gain >= 0 ? 'up' : 'down'}</small>}
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }} aria-label="Altitudes so far">
-      {step.snapshot.altitudes.map((altitude, i) => <span key={i} style={chip}>{altitude}</span>)}
+      {altitudes.map((altitude, i) => <span key={i} style={{
+        ...chip,
+        fontWeight: i === current ? 700 : 400,
+        outline: i === current ? '2px solid var(--primary)' : 'none',
+        background: altitude === peak ? 'var(--primary)' : 'var(--surface2)',
+        color: altitude === peak ? 'var(--on-primary, #fff)' : 'var(--text)',
+      }}>{altitude}</span>)}
     </div>
+    <small>current point {current} at altitude {altitudes[current]} · highest so far {peak}</small>
   </div>;
 }
 

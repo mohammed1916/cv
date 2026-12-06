@@ -381,7 +381,7 @@ export function Plans({ access, reason }) {
           {access.pro && access.account?.paid && access.account?.paidExpiresAt
             ? <>Pro until {new Date(access.account.paidExpiresAt).toLocaleDateString()}</>
             : access.pro && access.account?.trialActive && access.account?.trialEndsAt
-              ? <>Pro trial until {new Date(access.account.trialEndsAt).toLocaleString()}</>
+              ? <>Free 30 days until {new Date(access.account.trialEndsAt).toLocaleString()}</>
               : access.pro
                 ? 'Pro'
                 : access.account?.eduVerified
@@ -647,18 +647,18 @@ export function Plans({ access, reason }) {
             </p>
           ) : !access.user || access.account?.trialAvailable ? (
             <p>
-              Try Pro free for 3 days. No card required and no automatic charge.
+              Sign in to get free Pro for 30 days. No card required and no automatic charge.
             </p>
           ) : access.account?.trialEndsAt && !access.account?.trialActive ? (
             <p>
-              You have already used your free 3-day trial (ended{' '}
+              You have already used your free 30 days (ended{' '}
               {new Date(access.account.trialEndsAt).toLocaleString()}).
             </p>
           ) : null}
 
           {access.account?.trialActive && access.pro && (
             <p role="status">
-              Free trial active until{' '}
+              Free 30 days active until{' '}
               {new Date(access.account.trialEndsAt).toLocaleString()}.
             </p>
           )}
@@ -678,9 +678,7 @@ export function Plans({ access, reason }) {
                 disabled={pending || access.busy || !backendEnabled}
                 onClick={access.startTrial}
               >
-                {access.user
-                  ? 'Start 3-day free trial'
-                  : 'Sign in to start your free trial'}
+                {'Get free Pro for 30 days'}
               </VenomButton>
             )}
 
@@ -700,7 +698,7 @@ export function Plans({ access, reason }) {
 
           {access.account?.trialEndsAt && !access.pro ? (
             <p>
-              Your free trial has ended. Subscribe to continue with Pro, or
+              Your free 30 days have ended. Subscribe to continue with Pro, or
               keep using the free problem visualizers.
             </p>
           ) : null}
@@ -764,14 +762,14 @@ export function Plans({ access, reason }) {
               Yearly plan: {planFor('annual', currency).display} for 365 days,
               instead of {planFor('monthly', currency).display} a month.
               Lifetime is a one-time {planFor('lifetime', currency).display}
-              {' '}with no renewal. If you buy during your trial, your paid
-              time starts after the trial ends.
+              {' '}with no renewal. If you buy during your free 30 days, your paid
+              time starts after they end.
             </small>
           )}
 
           <small>
             {BETA_FREE_ACCESS
-              ? 'No payment, trial countdown or automatic charge. Reference prices are not charged during beta.'
+              ? 'No payment, countdown or automatic charge. Reference prices are not charged during beta.'
               : 'One-time payment. No automatic renewal.'}{' '}
             Catalog-only entries are coming soon. AI provider limits remain
             separate.
@@ -800,7 +798,7 @@ export function PlaygroundGate({ access, onPlans, children }) {
     {previouslyAllowed.current && <div className="playground-access-body" inert={!access.pro ? true : undefined} style={!access.pro ? { visibility: 'hidden' } : undefined}>{children}</div>}
     {!access.pro && <div className="access-gate">
       <h2>{checking ? 'Checking your account…' : 'Playground is included with Pro'}</h2>
-      <p>{checking ? 'Loading your saved access.' : 'Your Pro account unlocks the full playground, with no daily timer or device restrictions. An active Pro trial also includes full access.'}</p>
+      <p>{checking ? 'Loading your saved access.' : 'Your Pro account unlocks the full playground, with no daily timer or device restrictions. Active free days also include full access.'}</p>
       {!checking && !access.user && <GoogleSignIn access={access} />}
       {!checking && <button className="access-primary" onClick={onPlans}>See Pro plans</button>}
       {!checking && access.user && <button className="access-refresh" onClick={access.refresh}>Refresh access</button>}

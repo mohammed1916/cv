@@ -47,7 +47,7 @@ export function buildTrace({ grid }) {
         queue.push([nr, nc, d + 1])
         total[nr][nc] += d + 1
         reach[nr][nc] += 1
-        push({ phase: 'reach', activeLine: 8, building: [br, bc], cell: [nr, nc], why: `The empty cell (${nr}, ${nc}) is reached for the first time from building (${br}, ${bc}) after ${d + 1} step(s). Its total gains ${d + 1}, and one more building now reaches it.`, compare: null, message: `Reach empty cell (${nr}, ${nc}) in ${d + 1} step(s); its total is now ${total[nr][nc]}.` })
+        push({ phase: 'reach', activeLine: 8, building: [br, bc], cell: [nr, nc], distance: d + 1, why: `The empty cell (${nr}, ${nc}) is reached for the first time from building (${br}, ${bc}) after ${d + 1} step(s). Its total gains ${d + 1}, and one more building now reaches it.`, compare: null, message: `Reach empty cell (${nr}, ${nc}) in ${d + 1} step(s); its total is now ${total[nr][nc]}.` })
       }
     }
   }

@@ -29,12 +29,24 @@ export default function LearningScenes({ scene, beat, run }) {
     <output aria-label="Answer for this example">{`Guaranteed count: ${beat.result}`}</output>
   </>
   if (beat?.step) {
-    const { i, leftMax = [], rightMin = [], phase } = beat.step
-    const showSummary = phase === 'check' && i >= 0
+    const { i, leftMax = [], rightMin = [], phase, ok = null } = beat.step
+    const n = nums.length
+    // Only cells the sweep has already written are shown, so the table grows with the trace.
+    const leftShown = phase === 'prefix' ? i : n - 1
+    const rightShown = phase === 'suffix' ? i : 0
+    const cell = (hot, extra = {}) => ({ textAlign: 'center', padding: '4px 8px', border: '1px solid var(--border)', background: hot ? 'color-mix(in srgb, var(--primary) 28%, var(--surface2))' : 'var(--surface2)', ...extra })
+    const rowLabel = { textAlign: 'right', padding: '4px 8px', color: 'var(--text-dim)' }
     return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
-      <ValueRow nums={nums} highlight={i >= 0 ? i : null} />
-      {showSummary && <small aria-label="Sides of the highlighted value">
-        {`max to left ${show(leftMax[i])} · min to right ${show(rightMin[i])}`}
+      <table aria-label="Sweep for the current step" style={{ borderCollapse: 'collapse' }}>
+        <tbody>
+          <tr><th style={rowLabel}>value</th>{nums.map((v, j) => <td key={j} style={cell(j === i, { fontFamily: 'monospace' })}>{v}</td>)}</tr>
+          <tr><th style={rowLabel}>max to left</th>{nums.map((_, j) => <td key={j} style={cell(phase === 'prefix' && j === i)}>{phase === 'check' || (phase === 'prefix' && j <= leftShown) || (phase === 'suffix' && j > 0) || j === 0 ? show(leftMax[j]) : ''}</td>)}</tr>
+          <tr><th style={rowLabel}>min to right</th>{nums.map((_, j) => <td key={j} style={cell(phase === 'suffix' && j === i)}>{phase === 'check' || (phase === 'suffix' && j >= i) || (phase === 'prefix' && j === n - 1) ? show(rightMin[j]) : ''}</td>)}</tr>
+          {phase === 'check' && <tr><th style={rowLabel}>guaranteed</th>{nums.map((_, j) => <td key={j} style={cell(j === i)}>{ok?.[j] === undefined || ok[j] === null ? '' : ok[j] ? 'yes' : 'no'}</td>)}</tr>}
+        </tbody>
+      </table>
+      {phase === 'check' && i >= 0 && <small aria-label="Sides of the highlighted value">
+        {`${nums[i]}: max to left ${show(leftMax[i])} must be below it, min to right ${show(rightMin[i])} must be above it.`}
       </small>}
     </div>
   }

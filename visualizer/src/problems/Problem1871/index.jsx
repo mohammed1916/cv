@@ -48,6 +48,8 @@ export function FullJumpWindow({ step }) {
   return <div className="jump-window">
     <IndexedSequence label="Launch positions (1 = blocked)" length={s.length} active={w.destination}
       valueAt={k => s[k]} roleAt={k => inputRole(k, w, s) || reachableRole(k, w)} />
+    <IndexedSequence label="Reachable flags (R = reachable, · = not yet or unreachable)" length={s.length} active={w.destination}
+      valueAt={k => (w.reachable[k] ? 'R' : '·')} roleAt={k => reachableRole(k, w)} />
     <dl className="jump-window__facts" aria-label="Legal predecessor window">
       <dt>Destination</dt><dd>{w.destination}</dd>
       <dt>Legal predecessors</dt><dd>{range}</dd>

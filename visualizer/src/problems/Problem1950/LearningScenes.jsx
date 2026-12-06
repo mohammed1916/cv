@@ -22,6 +22,13 @@ function StepState({ run, step }) {
       const inSpan = span && k >= span[0] && k <= span[1];
       return <span key={k} style={{ ...chip, border: k === i ? '2px solid var(--text)' : chip.border, background: inSpan ? 'color-mix(in srgb, var(--primary) 28%, transparent)' : chip.background }}>{v}</span>;
     })}</div>
+    {(step.left || step.right) && <table aria-label="Stack bounds" style={{ borderCollapse: 'collapse' }}>
+      <thead><tr><th>Index</th>{nums.map((_, k) => <th key={k}>{k}</th>)}</tr></thead>
+      <tbody>
+        {step.left && <tr><th>Left</th>{nums.map((_, k) => <td key={k} style={{ ...chip, border: k === i ? '2px solid var(--text)' : chip.border }}>{step.left[k] === undefined ? '·' : step.left[k]}</td>)}</tr>}
+        {step.right && <tr><th>Right</th>{nums.map((_, k) => <td key={k} style={{ ...chip, border: k === i ? '2px solid var(--text)' : chip.border }}>{step.right[k] === undefined ? '·' : step.right[k]}</td>)}</tr>}
+      </tbody>
+    </table>}
     {best && <table aria-label="Best minimum per window size" style={{ borderCollapse: 'collapse' }}>
       <thead><tr><th>Size</th>{nums.map((_, k) => <th key={k}>{k + 1}</th>)}</tr></thead>
       <tbody><tr><th>Best</th>{nums.map((_, k) => <td key={k} style={{ ...chip, background: best[k + 1] ? chip.background : 'transparent' }}>{best[k + 1] ? best[k + 1] : '·'}</td>)}</tr></tbody>

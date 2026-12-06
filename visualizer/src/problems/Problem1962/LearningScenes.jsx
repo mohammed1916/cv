@@ -19,9 +19,21 @@ function HeapHistory({ example }) {
 }
 
 // State of the real run for a trace step (implementation scenes).
+// Each pile is a bar whose height follows its stone count. For an operation frame the pile at the top
+// shows its before and after values, and the stones it gave away.
 function StepState({ step }) {
+  const max = Math.max(1, ...step.heap)
+  const isOp = step.before !== null && step.before !== undefined
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
+    {isOp && <p aria-label="Operation change">Top pile {step.before} gives away {Math.floor(step.before / 2)} and becomes {step.after}.</p>}
+    <div style={{ display: 'flex', gap: 6, alignItems: 'flex-end', height: 120 }} aria-label="Piles as bars, index 0 on the left">
+      {step.heap.map((v, i) => <div key={i} style={{ width: 40, display: 'grid', justifyItems: 'center', gap: 4 }}>
+        <strong style={{ fontSize: '.8rem' }}>{v}</strong>
+        <div style={{ width: '100%', height: Math.max(4, Math.round((v / max) * 90)), borderRadius: 6, background: i === 0 ? 'var(--primary)' : 'var(--surface2)', border: '1px solid var(--border)' }} />
+        <small>[{i}]</small>
+      </div>)}
+    </div>
     <div style={row} aria-label="Heap in array form">{step.heap.map((v, i) => <span key={i} style={{ ...chip, outline: i === 0 ? '2px solid var(--primary)' : 'none' }}>[{i}] {v}</span>)}</div>
   </div>
 }

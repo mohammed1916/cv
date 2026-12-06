@@ -9,14 +9,31 @@ const chip = (active) => ({
   background: active ? 'color-mix(in srgb, var(--primary) 28%, transparent)' : 'var(--surface2)',
 })
 
-// The sorted list with the current window highlighted and the answer so far.
-function SortedRow({ sorted, left, right, best }) {
+// The sorted list with the current window highlighted, l and r pointers under the ends, and the spread arithmetic.
+function SortedRow({ sorted, left, right, best, spread }) {
+  const hasWindow = left >= 0 && right >= left
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <div aria-label="Sorted scores" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
       {sorted.map((value, i) => <span key={i} style={chip(i >= left && i <= right)}>{value}</span>)}
     </div>
+    {hasWindow && <div aria-label="Window pointers" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', fontFamily: 'monospace' }}>
+      {sorted.map((_, i) => <span key={i} style={{ minWidth: 40, textAlign: 'center' }}>{i === left ? 'l' : ''}{i === right ? 'r' : ''}</span>)}
+    </div>}
+    {hasWindow && spread !== null && spread !== undefined && <small aria-label="Spread arithmetic">
+      spread = sorted[r] - sorted[l] = {sorted[right]} - {sorted[left]} = {spread}
+    </small>}
     {best !== undefined && best !== null && best !== Infinity && <small>best spread so far: {best}</small>}
   </div>
+}
+
+// Teaching picture for scenes without a trace step: the authored example with its best window marked.
+function WindowPicture({ example }) {
+  const { nums, k } = example
+  const { result, frames } = buildTrace(example)
+  const last = frames[frames.length - 1]
+  const sorted = last.snapshot.sorted
+  const [left, right] = last.snapshot.bestWindow
+  return <SortedRow sorted={sorted} left={left} right={right} best={result} spread={sorted[right] - sorted[left]} />
 }
 
 function ExampleRow({ example }) {
@@ -46,10 +63,16 @@ export default function LearningScenes({ scene, beat, run }) {
   </>
   if (id === 'edge-invalid-k') return <p role="note">The parser rejects k larger than the list, so no window is drawn.</p>
   if (beat?.step) {
-    const { sorted, left, right, best } = beat.step.snapshot
+    const { sorted, left, right, best, spread } = beat.step.snapshot
     return <>
       <p>{beat.step.message}</p>
-      <SortedRow sorted={sorted} left={left} right={right} best={best === Infinity ? null : best} />
+      <SortedRow sorted={sorted} left={left} right={right} best={best === Infinity ? null : best} spread={spread} />
+    </>
+  }
+  if (id === 'sorted-neighbours' || id === 'endpoints-decide' || id === 'slide-window' || id === 'window-rule' || id === 'chosen-strategy') {
+    return <>
+      <p>Authored example, sorted, with its best window marked:</p>
+      <WindowPicture example={edgeExamples.middleBest} />
     </>
   }
   return null

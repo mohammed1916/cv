@@ -13,6 +13,24 @@ function StringRow({ values, target = -1, label }) {
   </ol>
 }
 
+// Each string as a column whose height is its digit count. Length is the first sort key, so taller columns sort later.
+function LengthColumns({ values, target = -1, label }) {
+  const longest = Math.max(1, ...values.map(v => v.length))
+  return <figure aria-label={label} style={{ margin: 0 }}>
+    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, justifyContent: 'center', minHeight: 90 }}>
+      {values.map((value, i) => <div key={i} style={{ display: 'grid', justifyItems: 'center', gap: 2 }}>
+        <span style={{ fontFamily: 'monospace', fontSize: 12 }}>{value.length}</span>
+        <span aria-label={`Column ${value}`} style={{
+          width: 28, height: `${(value.length / longest) * 60}px`, minHeight: 6, borderRadius: 4,
+          background: i === target ? 'var(--primary)' : 'var(--surface2)', border: '1px solid var(--border)',
+        }} />
+        <span style={{ fontFamily: 'monospace', fontWeight: i === target ? 700 : 400 }}>{value}</span>
+      </div>)}
+    </div>
+    <figcaption>Column height is the digit count, the first sort key.</figcaption>
+  </figure>
+}
+
 // A worked example for an edge-case scene: the ascending order and the position of the answer.
 function ExampleAnswer({ example }) {
   const { ordered, target, answer, k } = solveExample(example)
@@ -38,8 +56,11 @@ export default function LearningScenes({ scene, beat, run }) {
     return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
       <p><strong>{message}</strong></p>
       {showInput
-        ? <StringRow values={run?.input?.nums ?? []} label="Input order" />
-        : <StringRow values={snapshot.ordered} target={snapshot.position} label="Ascending order" />}
+        ? <><StringRow values={run?.input?.nums ?? []} label="Input order" />
+          <LengthColumns values={run?.input?.nums ?? []} label="Input lengths" /></>
+        : <><LengthColumns values={snapshot.ordered} target={snapshot.position} label="Ascending order by length" />
+          <StringRow values={snapshot.ordered} target={snapshot.position} label="Ascending order" />
+          {snapshot.position >= 0 && <small>Position {snapshot.position} from the start; the {snapshot.ordered.length - snapshot.position} values from here to the end include the answer.</small>}</>}
     </div>
   }
   return null

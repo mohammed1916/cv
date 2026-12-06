@@ -6,3 +6,6 @@
 .cpu-schedule__ready { display: flex; flex-wrap: wrap; gap: 10px; }
 .cpu-schedule__ready > span { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: .85rem; background: var(--surface); color: var(--text); }
 .cpu-schedule__ready .is-selected { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.cpu-schedule__decision { font-size: .9rem; line-height: 1.45; color: var(--text-muted); }
+.cpu-schedule__future h3 { margin-bottom: 6px; }

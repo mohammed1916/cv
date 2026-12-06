@@ -3,14 +3,19 @@ import { edgeExamples } from './learningSteps'
 
 export { getLearningSteps } from './learningSteps'
 
+const ROLES = ['Alice', 'you', 'Bob']
+
 // Piles sorted from largest, each labelled with its role in its triple (Alice, you, Bob).
-function PileStrip({ piles, upTo = piles.length }) {
+// upTo marks piles already dealt out; active marks the triple being dealt this round (indices into the sorted list).
+function PileStrip({ piles, upTo = piles.length, active = [] }) {
   const ordered = [...piles].sort((a, b) => b - a)
-  const role = ['Alice', 'you', 'Bob']
   return <div className="guided-learning__pieces" aria-label="Piles sorted from largest">
-    {ordered.map((value, i) => <span key={i} className="guided-learning__piece" data-tone={i < upTo ? 'taken' : 'waiting'}>
-      {value}<small> {role[i % 3]}</small>
-    </span>)}
+    {ordered.map((value, i) => {
+      const tone = active.includes(i) ? 'active' : i < upTo ? 'taken' : 'waiting'
+      return <span key={i} className="guided-learning__piece" data-tone={tone} data-role={ROLES[i % 3]}>
+        {value}<small> {ROLES[i % 3]}</small>
+      </span>
+    })}
   </div>
 }
 
@@ -28,10 +33,15 @@ export default function LearningScenes({ scene, run, beat }) {
   const id = scene.id
   if (id.startsWith('implement-')) {
     const step = beat?.step
+    if (!step) return <p role="status">Nothing to show for this step.</p>
+    const { snapshot } = step
+    const dealt = snapshot.round >= 0 ? 3 * (snapshot.round + 1) : 0
+    const [top, mine] = snapshot.triple.length ? snapshot.triple : [null, null]
     return <>
-      <p role="status">{step?.message ?? 'Nothing to show for this step.'}</p>
-      {step?.snapshot && <PileStrip piles={step.snapshot.ordered} upTo={step.snapshot.round >= 0 ? 3 * (step.snapshot.round + 1) : 0} />}
-      {step && <p>Your coins so far: <strong>{step.snapshot.coins}</strong></p>}
+      <p role="status">{step.message}</p>
+      <PileStrip piles={snapshot.ordered} upTo={dealt} active={snapshot.triple} />
+      {mine !== null && <p>This round Alice takes <strong>{snapshot.ordered[top]}</strong> and you take the highlighted middle pile, <strong>{snapshot.ordered[mine]}</strong>, which is added to your coins.</p>}
+      <p>Your coins so far: <strong>{snapshot.coins}</strong></p>
     </>
   }
   if (edgeExamples[id]) return <EdgeExample id={id} />

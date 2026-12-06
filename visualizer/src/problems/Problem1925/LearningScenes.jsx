@@ -19,9 +19,24 @@ function PairGrid({ n, current, hits = [] }) {
   </table>;
 }
 
+// The arithmetic of the pair under test, in the same order as the code lines: squares, sum, root, check.
+function Arithmetic({ step }) {
+  if (!(step.a > 0)) return null
+  const ok = step.ok
+  return <dl aria-label="Pair arithmetic" style={{ display: 'grid', gridTemplateColumns: 'auto auto', gap: '2px 12px', margin: 0, fontFamily: 'monospace' }}>
+    <dt>a * a</dt><dd>{step.a * step.a}</dd>
+    <dt>b * b</dt><dd>{step.b * step.b}</dd>
+    <dt>c2 = a * a + b * b</dt><dd>{step.c2}</dd>
+    <dt>c = floor(sqrt(c2))</dt><dd>{step.c}</dd>
+    <dt>c * c === c2 and c &lt;= n</dt><dd>{step.sq === step.c2 && step.c <= step.bound ? 'yes' : 'no'}</dd>
+    <dt>counted</dt><dd>{ok ? 'yes, count +1' : 'no'}</dd>
+  </dl>
+}
+
 function ScanState({ n, step }) {
   return <div style={{ display: 'grid', gap: 10, justifyItems: 'center' }}>
     <PairGrid n={n} current={step.a > 0 ? { a: step.a, b: step.b } : null} hits={step.hits} />
+    <Arithmetic step={step} />
     <output aria-label="Count so far">Count: {step.count}</output>
   </div>;
 }

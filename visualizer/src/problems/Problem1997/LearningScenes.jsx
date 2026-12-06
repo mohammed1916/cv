@@ -29,10 +29,24 @@ function RoomRow({ nextVisit }) {
 
 // Trace beat for the implementation scenes: the state after this operation.
 function StepState({ step }) {
-  const { room, dp = [], arrival = [], n } = step.snapshot ?? {};
+  const { nextVisit = [], room, dp = [], arrival = [], n } = step.snapshot ?? {};
+  const hasRoom = room !== undefined && room !== null;
+  // During the room phase the round trip replays rooms nextVisit[room] .. room - 1; those cells are shaded.
+  const replay = step.phase === 'room' && hasRoom ? { from: nextVisit[room], to: room - 1 } : null;
+  const inReplay = i => replay && i >= replay.from && i <= replay.to;
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    {room !== undefined && room !== null && <small>room {room} of {n}</small>}
+    {hasRoom && <small>room {room} of {n}{replay && replay.to >= replay.from ? `, replaying rooms ${replay.from} to ${replay.to}` : ''}</small>}
+    <div aria-label="Room track" style={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'center' }}>
+      {Array.from({ length: n ?? arrival.length }, (_, i) => <span key={i} style={{
+        ...chip, minWidth: 54, textAlign: 'center', fontWeight: i === room ? 700 : 400,
+        borderColor: i === room ? 'var(--primary)' : 'var(--border)',
+        background: inReplay(i) ? 'var(--primary)' : 'var(--surface2)',
+        color: inReplay(i) ? 'var(--on-primary, #fff)' : 'var(--text)',
+      }}>
+        {i}{i === room ? ' ◄' : ''}<br /><small>{arrival[i] == null ? 'unvisited' : `day ${arrival[i]}`}</small>
+      </span>)}
+    </div>
     <div aria-label="First arrival days" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
       {arrival.map((day, i) => <span key={i} style={chip}>room {i}: day {day ?? '-'}{i < dp.length && i < (n ?? 0) - 1 ? ` · cost ${dp[i]}` : ''}</span>)}
     </div>

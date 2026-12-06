@@ -7,6 +7,21 @@ const Tile = ({ label, value }) => <div className="guided-learning__piece">
   <small>{label}</small><div style={{ fontFamily: 'monospace', fontSize: 18 }}>{value}</div>
 </div>
 
+// Draws empties as glyphs grouped by the exchange rate. Full groups are outlined, and the leftover empties are shown apart.
+// Each full group is one trade, so the picture matches the division and the remainder in the code.
+function EmptyGroups({ empty, numExchange, fresh }) {
+  const groups = Math.floor(empty / numExchange)
+  const leftover = empty % numExchange
+  return <div aria-label={`${empty} empty bottles in groups of ${numExchange}`} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+    {Array.from({ length: groups }, (_, g) => <span key={g} style={{ border: '2px solid currentColor', borderRadius: 6, padding: '2px 4px', fontFamily: 'monospace' }}>
+      {'○'.repeat(numExchange)}
+    </span>)}
+    {leftover > 0 && <span style={{ opacity: 0.7, fontFamily: 'monospace' }} title="Leftover empties carried to the next round">{'○'.repeat(leftover)} left</span>}
+    {groups === 0 && <span style={{ opacity: 0.7 }}>No full group, so no trade.</span>}
+    {fresh > 0 && <span style={{ fontFamily: 'monospace' }}>+ {fresh} full {fresh === 1 ? 'bottle' : 'bottles'} received</span>}
+  </div>
+}
+
 // Each exchange round, as rows: the empties at the start of the round, the full bottles they buy, and the total so far.
 function RoundTable({ run }) {
   const exchanges = run.frames.filter(frame => frame.phase === 'exchange')
@@ -25,6 +40,7 @@ function EdgeScene({ scene }) {
   const edge = EDGE_CASES.find(item => item.id === scene.id)
   const run = edgeRun(scene.id)
   const last = run.frames.at(-1)
+  const firstExchange = run.frames.find(frame => frame.phase === 'exchange')
   return <>
     <p>Example: {edge.numBottles} bottles, exchange rate {edge.numExchange}.</p>
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -32,6 +48,10 @@ function EdgeScene({ scene }) {
       <Tile label="Rounds of trading" value={run.frames.filter(frame => frame.phase === 'exchange').length} />
       <Tile label="Empties left" value={last.snapshot.empty} />
     </div>
+    {firstExchange && <>
+      <p>First round, the empties in groups:</p>
+      <EmptyGroups empty={firstExchange.snapshot.empty} numExchange={edge.numExchange} fresh={firstExchange.snapshot.fresh} />
+    </>}
     <RoundTable run={run} />
   </>
 }
@@ -47,6 +67,7 @@ function ImplementationScene({ scene, beat, run }) {
       <Tile label="Empty bottles" value={empty} />
       <Tile label={`Received (rate ${numExchange})`} value={fresh} />
     </div>
+    <EmptyGroups empty={empty} numExchange={numExchange} fresh={fresh} />
     <p role="status">{frame.message}</p>
   </>
 }

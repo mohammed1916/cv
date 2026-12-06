@@ -25,6 +25,7 @@ export function buildTrace(spec) {
       counts.set(typed, (counts.get(typed) ?? 0) + 1)
       result.push([])
       frames.push({ phase: 'save', pythonLine: P('counts[prefix] = counts.get'), activeLine: L('counts.set(prefix'), typed, char, top: [], compare: null,
+        hotness: { before: counts.get(typed) - 1, after: counts.get(typed) },
         why: `The # ends the sentence "${typed}". Its hotness goes from ${counts.get(typed) - 1} to ${counts.get(typed)}, so it ranks higher for every later prefix. The prefix then resets to empty.`, message: `"${typed}" is saved and its hotness rises by one. The next sentence starts empty.` })
       typed = ''
       continue
@@ -33,10 +34,12 @@ export function buildTrace(spec) {
     const top = suggest(typed)
     result.push(top.map(([s]) => s))
     frames.push({ phase: 'input', pythonLine: P('matches.sort('), activeLine: L('matches.sort('), typed, char, top,
+      matchCount: [...counts.keys()].filter(s => s.startsWith(typed)).length,
       compare: top.length >= 2 ? { left: { label: `Hotness of "${top[0][0]}"`, value: top[0][1] }, right: { label: `Hotness of "${top[1][0]}"`, value: top[1][1] }, op: '≥', verdict: top[0][1] === top[1][1] ? 'Equal counts, so plain text order decides.' : 'The hotter sentence is listed first.' } : null,
       why: `Add "${char}" to the prefix, which is now "${typed}". ${top.length ? `${top.length} stored sentence(s) start with it, ranked by hotness and then by text, keeping at most three.` : 'No stored sentence starts with it, so there are no suggestions.'}`, message: top.length ? `Prefix "${typed}": showing ${top.length} suggestion(s), hottest first.` : `No sentence starts with "${typed}".` })
   }
   frames.push({ phase: 'done', pythonLine: P('return result'), activeLine: L('return result'), typed, char: null, top: [], compare: null,
+    saveCount: spec.typed.split('#').length - 1,
     why: `The loop stops here because every typed character has been read. The ${result.length} suggestion lists are returned.`, message: 'All characters processed.' })
   return { input: spec, result, frames }
 }

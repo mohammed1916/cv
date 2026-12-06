@@ -10,6 +10,31 @@ function Values({ values, label }) {
   </div>;
 }
 
+// Two rows of answer cells: the first copy on top, its twin below. The written slot is highlighted and the twin is marked.
+function Halves({ ans, n, slot = -1, i = -1 }) {
+  const cell = (value, k) => {
+    const hot = k === slot
+    const twin = i >= 0 && (k === i || k === i + n) && !hot
+    return <span key={k} style={{
+      minWidth: 34, textAlign: 'center', fontFamily: 'monospace', padding: '4px 6px', borderRadius: 6,
+      border: '1px solid var(--border)', fontWeight: hot ? 700 : 400,
+      background: hot ? 'var(--primary)' : twin ? 'var(--surface2)' : 'var(--surface)',
+      color: hot ? 'var(--on-primary, #fff)' : 'var(--text)',
+    }}>{value === null ? '_' : value}</span>;
+  };
+  const first = ans.slice(0, n), second = ans.slice(n);
+  return <div aria-label="Answer halves" style={{ display: 'grid', gap: 6, justifyItems: 'center' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+      <small>First copy (position i)</small>
+      {first.map((v, k) => cell(v, k))}
+    </div>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+      <small>Second copy (position i + n)</small>
+      {second.map((v, k) => cell(v, k + n))}
+    </div>
+  </div>;
+}
+
 const EXAMPLE_SCENES = {
   'edge-single': edgeExamples.single,
   'edge-repeated': edgeExamples.repeated,
@@ -27,7 +52,7 @@ export default function LearningScenes({ scene, beat, run }) {
     const { step } = beat;
     return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
       <p><strong>{step.message}</strong></p>
-      <Values values={step.ans} label="Answer so far" />
+      <Halves ans={step.ans} n={step.n} slot={step.slot} i={step.i} />
     </div>;
   }
   if (id === 'input-output') return <>

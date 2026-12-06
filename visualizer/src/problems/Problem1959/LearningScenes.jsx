@@ -16,6 +16,23 @@ function ExampleRow({ nums, k }) {
   </div>;
 }
 
+// The times as cells. Cells from the frame's last-block start up to the current prefix end are shaded: that block is the one this cell prices.
+function ValueStrip({ nums, step }) {
+  const from = step.bestStart ?? -1
+  return <div aria-label="Demands with last block" style={{ display: 'flex', gap: 4, justifyContent: 'center', margin: '8px 0', flexWrap: 'wrap' }}>
+    {nums.map((value, i) => {
+      const inBlock = from >= 0 && i >= from && i < step.end
+      const inPrefix = i < step.end
+      return <span key={i} style={{
+        minWidth: 34, textAlign: 'center', fontFamily: 'monospace', padding: '4px 6px', borderRadius: 6,
+        border: '1px solid var(--border)', fontWeight: inBlock ? 700 : 400,
+        background: inBlock ? 'var(--primary)' : inPrefix ? 'var(--surface2)' : 'var(--surface)',
+        color: inBlock ? 'var(--on-primary, #fff)' : 'var(--text)', opacity: inPrefix ? 1 : 0.5,
+      }}>{value}</span>
+    })}
+  </div>
+}
+
 // Trace table for one frame: rows are block counts, columns are prefix lengths.
 function TableState({ step, nums }) {
   return <table aria-label="Minimum waste table" style={{ borderCollapse: 'collapse', margin: '0 auto' }}>
@@ -35,7 +52,10 @@ export default function LearningScenes({ scene, beat, run }) {
   if (edge) return <ExampleRow {...edgeExamples[edge.example]} />;
   if (beat?.step) {
     if (beat.step.phase === 'done') return <output aria-label="Result">{`Minimum waste: ${beat.step.result}`}</output>;
-    return <TableState step={beat.step} nums={run.input.nums} />;
+    return <>
+      <ValueStrip nums={run.input.nums} step={beat.step} />
+      <TableState step={beat.step} nums={run.input.nums} />
+    </>;
   }
   return null;
 }

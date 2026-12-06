@@ -18,12 +18,44 @@ function ExampleCard({ input }) {
   </div>;
 }
 
+// The string s as cells. Positions used by the greedy scan for the best candidate are shaded, with the repeat number shown.
+function StringCells({ s, match }) {
+  const used = new Map((match?.positions ?? []).map((pos, i) => [pos, Math.floor(i / Math.max(1, (match.seq || 'x').length))]));
+  return <div aria-label="String s with matched positions" style={{ display: 'flex', gap: 4, flexWrap: 'wrap', justifyContent: 'center', margin: '8px 0' }}>
+    {[...s].map((letter, index) => {
+      const rep = used.get(index);
+      const hit = rep !== undefined;
+      return <span key={index} style={{
+        minWidth: 30, textAlign: 'center', fontFamily: 'monospace', padding: '4px 6px', borderRadius: 6,
+        border: '1px solid var(--border)', fontWeight: hit ? 700 : 400,
+        background: hit ? 'var(--primary)' : 'var(--surface)', color: hit ? 'var(--on-primary, #fff)' : 'var(--text)',
+      }}>{letter}{hit && <sup>{rep + 1}</sup>}</span>;
+    })}
+  </div>;
+}
+
+// Letter counts against k: a bar per letter that appears in s, with a line at k. Usable letters reach the line.
+function CountBars({ counts = {}, k }) {
+  const entries = Object.entries(counts);
+  if (!entries.length) return null;
+  return <div aria-label="Letter counts against k" style={{ display: 'grid', gap: 3, margin: '8px 0' }}>
+    {entries.map(([letter, n]) => <div key={letter} style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: 'monospace' }}>
+      <span style={{ width: 16 }}>{letter}</span>
+      <span style={{ display: 'inline-block', height: 10, width: n * 14, background: n >= k ? 'var(--primary)' : 'var(--surface2)', borderRadius: 3 }} />
+      <small>{n}{n >= k ? ' (usable)' : ''}</small>
+    </div>)}
+  </div>;
+}
+
 // Trace beat for the implementation scenes: the state after this frame.
 function StepState({ step }) {
   const { level = [], best = '', s, k } = step.snapshot ?? {};
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
     <small>s = "{s}" · k = {k}</small>
+    {step.phase === 'start' && <CountBars counts={step.counts} k={k} />}
+    <StringCells s={s} match={step.match} />
+    {step.match?.seq && <small>Highlighted: greedy match of "{step.match.seq}" repeated {k} times ({step.match.complete ? 'found' : 'not found'}).</small>}
     <div aria-label="Candidates at this level" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
       {level.length ? level.slice(0, 24).map((seq, i) => <span key={i} style={{ ...chip, background: seq === best ? 'var(--primary-glow)' : chip.background }}>{seq || '(empty)'}</span>) : <em>no candidates</em>}
     </div>

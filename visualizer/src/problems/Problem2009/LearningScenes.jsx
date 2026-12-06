@@ -5,6 +5,8 @@ export { getLearningSteps } from './learningSteps';
 
 const chip = { fontFamily: 'monospace', padding: '3px 8px', border: '1px solid var(--border)', borderRadius: 6, background: 'var(--surface2)', color: 'var(--text)' };
 const row = { display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' };
+const cell = { minWidth: 44, textAlign: 'center', fontFamily: 'monospace', padding: '4px 6px', borderRadius: 6, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)' };
+const marker = { minWidth: 44, textAlign: 'center', fontFamily: 'monospace', fontWeight: 700, color: 'var(--text)' };
 
 const EDGE_EXAMPLE = {
   'edge-singleton': 'single',
@@ -27,14 +29,24 @@ function EdgeExample({ id }) {
   </div>;
 }
 
-// Implementation beat: the window state after this trace frame.
+// Implementation beat: the distinct sorted values as cells, with L and R pointers and the allowed span.
 function TraceState({ step }) {
-  const { values, l, r, count, best } = step.snapshot;
-  const inWindow = l >= 0 ? values.slice(l, r + 1) : [];
+  const { values, l, r, count, best, n } = step.snapshot;
+  const hasWindow = l >= 0;
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <div style={row} aria-label="Distinct sorted values">{values.map(v => <span key={v} style={{ ...chip, border: inWindow.includes(v) ? '2px solid var(--text)' : chip.border }}>{v}</span>)}</div>
-    {l >= 0 && <small>window {values[l]} to {values[r]} keeps {count} · best replacements so far {best}</small>}
+    <div style={row} aria-label="Distinct sorted values">
+      {values.map((v, i) => {
+        const inside = hasWindow && i >= l && i <= r;
+        return <span key={`v${i}`} style={{ ...cell, border: inside ? '2px solid var(--text)' : cell.border, fontWeight: inside ? 700 : 400 }}>{v}</span>;
+      })}
+    </div>
+    <div style={row} aria-label="Pointers">
+      {values.map((_, i) => <span key={`p${i}`} style={marker}>{hasWindow && i === l ? 'L' : ''}{hasWindow && i === r ? 'R' : ''}</span>)}
+    </div>
+    {hasWindow
+      ? <small>allowed span {values[l]} to {values[l] + n - 1} (width n - 1 = {n - 1}) · kept {count} · replaced {n - count} · best so far {best}</small>
+      : <small>n = {n} · best so far {best}</small>}
   </div>;
 }
 

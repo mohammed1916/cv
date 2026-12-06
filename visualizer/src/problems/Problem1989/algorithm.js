@@ -54,7 +54,7 @@ export function buildTrace({ team, dist }) {
   const caughtAt = new Set()
   const add = (phase, c, p, message, i, extra = {}) => frames.push({
     phase, activeLine: C(c), pythonLine: P(p), message,
-    snapshot: { team, dist, index: i, l: extra.l ?? -1, r: extra.r ?? -1, caughtAt: [...caughtAt], caught, lastCatch: extra.lastCatch ?? -1 },
+    snapshot: { team, dist, index: i, l: extra.l ?? -1, r: extra.r ?? -1, caughtAt: [...caughtAt], caught, lastCatch: extra.lastCatch ?? -1, next },
   })
   add('start', 'let caught', 'caught = 0', 'Start with no one caught and the runner pointer at index 0.', -1)
   for (let i = 0; i < team.length; i++) {

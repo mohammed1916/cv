@@ -21,11 +21,13 @@ function ExampleAnswer({ nums }) {
 // Trace beat for the implementation scenes: the state after this operation.
 function StepState({ step }) {
   const { nums = [], d, quad, count } = step.snapshot ?? {};
+  // The three earlier summands and the target, shown as one equation when a match is counted.
+  const equation = quad ? `${quad.slice(0, 3).map(i => nums[i]).join(' + ')} = ${nums[quad[3]]}` : null;
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <small>{`d = ${d >= 0 ? d : '-'} · count ${count}`}</small>
-    <IndexedValues nums={nums} highlight={quad ?? []} />
-    {quad && <output aria-label="Quadruplet">{`Index tuple (${quad.join(', ')})`}</output>}
+    <small>{`target d = ${d >= 0 ? d : '-'} (value ${d >= 0 ? nums[d] : '-'}) · count ${count}`}</small>
+    <IndexedValues nums={nums} highlight={quad ?? (d >= 0 ? [d] : [])} />
+    {quad && <output aria-label="Quadruplet">{`Index tuple (${quad.join(', ')}): ${equation}`}</output>}
   </div>;
 }
 

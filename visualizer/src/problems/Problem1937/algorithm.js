@@ -61,12 +61,12 @@ export function buildTrace({ points }) {
     left[0] = dp[0]
     for (let c = 1; c < n; c++) {
       left[c] = Math.max(left[c - 1] - 1, dp[c])
-      frames.push({ phase: 'left', activeLine: L('left[c] = Math.max'), pythonLine: P('left[c] = max'), message: `Row ${r}, column ${c} from the left: ${left[c]}.`, row: r, dp: [...dp], left: [...left.slice(0, c + 1)], right: null, chosen: null })
+      frames.push({ phase: 'left', activeLine: L('left[c] = Math.max'), pythonLine: P('left[c] = max'), message: `Row ${r}, column ${c} from the left: ${left[c]}.`, row: r, dp: [...dp], left: [...left.slice(0, c + 1)], right: null, chosen: null, col: c })
     }
     right[n - 1] = dp[n - 1]
     for (let c = n - 2; c >= 0; c--) {
       right[c] = Math.max(right[c + 1] - 1, dp[c])
-      frames.push({ phase: 'right', activeLine: L('right[c] = Math.max'), pythonLine: P('right[c] = max'), message: `Row ${r}, column ${c} from the right: ${right[c]}.`, row: r, dp: [...dp], left: [...left], right: [...right.map((v, k) => (k >= c ? v : undefined))], chosen: null })
+      frames.push({ phase: 'right', activeLine: L('right[c] = Math.max'), pythonLine: P('right[c] = max'), message: `Row ${r}, column ${c} from the right: ${right[c]}.`, row: r, dp: [...dp], left: [...left], right: [...right.map((v, k) => (k >= c ? v : undefined))], chosen: null, col: c })
     }
     dp = dp.map((_, c) => Math.max(left[c], right[c]) + points[r][c])
     frames.push({ phase: 'combine', activeLine: L('dp = dp.map'), pythonLine: P('dp = [max'), message: `Row ${r} totals: ${dp.join(', ')}.`, row: r, dp: [...dp], left: [...left], right: [...right], chosen: null })

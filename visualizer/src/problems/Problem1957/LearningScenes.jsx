@@ -15,13 +15,35 @@ function StringExample({ text, label }) {
   </div>;
 }
 
-// Trace beat for the implementation scenes: the state after this step.
-function StepState({ step }) {
+// Trace beat for the implementation scenes: the input row with the current letter marked, the two
+// kept letters that the rule compares against, and the kept stack after this step.
+function StepState({ step, run }) {
+  const letters = run?.input?.s ?? ''
+  const at = step.i ?? -1
+  const isLoop = at >= 0
+  const letter = isLoop ? letters[at] : null
+  const kept = step.out ?? ''
+  const wasKept = isLoop && step.status?.[at] === 'kept'
+  const before = wasKept ? kept.slice(0, -1) : kept
+  const top2 = before.slice(-2)
+  const chipStyle = (hot, extra = {}) => ({
+    minWidth: 30, textAlign: 'center', fontFamily: 'monospace', padding: '4px 6px', borderRadius: 6,
+    border: '1px solid var(--border)', fontWeight: hot ? 700 : 400,
+    background: hot ? 'var(--primary)' : 'var(--surface)', color: hot ? 'var(--on-primary, #fff)' : 'var(--text)', ...extra,
+  })
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <small>position {step.i >= 0 ? step.i : 'end'}</small>
-    <output aria-label="Kept so far">{`Kept so far: ${step.out || '(empty)'}`}</output>
-  </div>;
+    {isLoop && <div aria-label="Input letters" style={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'center' }}>
+      {[...letters].map((ch, index) => <span key={index} style={chipStyle(index === at, { opacity: index < at ? 0.5 : 1, textDecoration: index < at && step.status[index] === 'deleted' ? 'line-through' : 'none' })}>{ch}</span>)}
+    </div>}
+    {isLoop && <p>Current letter: <strong>{letter}</strong>. Last two kept: <strong>{top2.length ? top2.split('').join(' ') : 'none'}</strong>. {step.status[at] === 'deleted' ? 'Three in a row, so it is deleted.' : 'Not a third in a row, so it is kept.'}</p>}
+    <div aria-label="Kept stack" style={{ display: 'flex', gap: 4, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
+      <span>Kept (top on right):</span>
+      {kept ? [...kept].map((ch, index) => <span key={index} style={chipStyle(index === kept.length - 1 && wasKept)}>{ch}</span>) : <small>empty</small>}
+    </div>
+    <small>{isLoop ? `position ${at}` : 'end of string'}</small>
+    <output aria-label="Kept so far">{`Kept so far: ${kept || '(empty)'}`}</output>
+  </div>
 }
 
 export default function LearningScenes({ scene, beat, run }) {
@@ -48,6 +70,6 @@ export default function LearningScenes({ scene, beat, run }) {
   if (id === 'edge-exact-triple') return <StringExample text={edgeExamples.exactTriple} />;
   if (id === 'edge-reset-after-break') return <StringExample text={edgeExamples.resetAfterBreak} />;
   if (id === 'edge-two-runs') return <StringExample text={edgeExamples.twoRuns} />;
-  if (beat?.step) return <StepState step={beat.step} />;
+  if (beat?.step) return <StepState step={beat.step} run={run} />;
   return null;
 }

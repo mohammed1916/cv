@@ -51,6 +51,23 @@ export function takeFromFirst(a, i, b, j) {
   return j === b.length || (i < a.length && a[i] > b[j])
 }
 
+// Same stack as pickMax, but records each digit's event so a scene can replay it: push, pop (the popped digit), or skip.
+export function pickEvents(nums, count) {
+  const events = []
+  const stack = []
+  let drop = nums.length - count
+  nums.forEach((digit, index) => {
+    while (drop > 0 && stack.length > 0 && stack[stack.length - 1] < digit) {
+      const popped = stack.pop()
+      events.push({ index, digit, action: 'pop', popped })
+      drop -= 1
+    }
+    stack.push(digit)
+    events.push({ index, digit, action: 'push' })
+  })
+  return events
+}
+
 export function mergeWithSources(a, b) {
   const merged = []
   const sources = []
@@ -87,6 +104,7 @@ export function buildTrace(input) {
     const chosen1 = pickMax(nums1, take1)
     const chosen2 = pickMax(nums2, take2)
     frames.push(snapshot({ phase: 'choose', activeLine: 4, take1, take2, chosen1: [...chosen1], chosen2: [...chosen2], candidate: null, sources: [],
+      pick1: pickEvents(nums1, take1), pick2: pickEvents(nums2, take2),
       replacesBest: false, why: `With ${take1} digits from nums1 and ${take2} from nums2, the largest sequence on each side is found first, and the stack keeps the larger digits earlier.`,
       message: `Split ${take1} from nums1 and ${take2} from nums2. Each side keeps its largest subsequence (monotonic stack).` }))
 

@@ -15,10 +15,21 @@ function ValueRow({ p }) {
 }
 
 // Implementation beat: the frame's own state after this operation.
+// Pair frames highlight the two values of the pair (x and top - x) inside the full value list.
+function PairValues({ step }) {
+  const hi = new Set([step.x, step.top - step.x]);
+  return <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }} aria-label={`Pair ${step.x} with ${step.top - step.x}`}>
+    {step.values.map(v => <span key={v} style={{ ...chip, fontWeight: v === step.top ? 700 : 400, background: hi.has(v) ? 'var(--accent, #3b82f6)' : chip.background, color: hi.has(v) ? '#fff' : chip.color }}>
+      {v} = {v.toString(2).padStart(step.p, '0')}
+    </span>)}
+  </div>;
+}
+
 function StepState({ step }) {
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    {step.x !== null && step.x !== undefined && <small>pair {step.x} with {step.top - step.x}</small>}
+    {step.x !== null && step.x !== undefined && <PairValues step={step} />}
+    {step.x !== null && step.x !== undefined && <small>pair {step.x} with {step.top - step.x}, after swaps {step.pairValue} and 1</small>}
     {step.power !== undefined && <output aria-label="Power">{`Power: ${step.power}`}</output>}
     {step.result !== undefined && <output aria-label="Result">{`Result: ${step.result}`}</output>}
   </div>;

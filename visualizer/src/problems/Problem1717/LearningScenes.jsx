@@ -42,11 +42,26 @@ export default function LearningScenes({ scene, run, beat }) {
     <Letters text={run.input.s} />
     <p role="status">Answer for the current input: <strong>{run.result}</strong></p>
   </>
-  if (IMPLEMENTATION_IDS.includes(id)) return <>
-    <p>{step ? step.message : 'No letters are left for this pass.'}</p>
-    <Stack stack={step?.stack ?? []} />
-    {step?.snapshot && <dl><dt>Pairs removed so far</dt><dd>{step.snapshot.taken}</dd></dl>}
-  </>
+  if (IMPLEMENTATION_IDS.includes(id)) {
+    if (!step || step.letter === undefined) return <>
+      <p>{step ? step.message : 'No letters are left for this pass.'}</p>
+      <Stack stack={step?.stack ?? []} />
+      {step?.snapshot && <dl><dt>Pairs removed so far</dt><dd>{step.snapshot.taken}</dd></dl>}
+    </>
+    // The letters being scanned in this pass, with the current letter highlighted; the stack sits beside them.
+    return <>
+      <p>{step.message}</p>
+      <div className="guided-learning__pieces" aria-label="Letters being scanned">
+        {[...step.source].map((c, i) => <span key={i} className="guided-learning__piece"
+          data-tone={i === step.position ? 'pair' : undefined}
+          style={{ fontWeight: i === step.position ? 700 : 400, borderColor: i === step.position ? 'var(--primary)' : undefined,
+            opacity: i < step.position ? 0.5 : 1 }}>{c}</span>)}
+      </div>
+      <p><small>Letter {step.position + 1} of {step.source.length}: <code>{step.letter}</code>. {step.paired ? 'It completes a pair with the top, so both leave the stack.' : 'It is pushed onto the stack.'}</small></p>
+      <Stack stack={step.stack} />
+      <dl><dt>Pairs removed so far</dt><dd>{step.snapshot.taken}</dd></dl>
+    </>
+  }
   return <>
     <Letters text={run.input.s} />
     {id === 'chosen-approach' && <p>Points: first pass, then second pass.</p>}

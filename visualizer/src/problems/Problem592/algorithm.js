@@ -17,7 +17,7 @@ export function buildTrace(fractions) {
     const nextDen = den * term.d
     const g = gcd(nextNum, nextDen) || 1
     num = nextNum / g; den = nextDen / g
-    frames.push({ phase: 'add', num, den, term, activeLine: 4, message: `Add ${term.n}/${term.d}: result ${num}/${den} after reduction.` })
+    frames.push({ phase: 'add', num, den, term, activeLine: 4, message: `Add ${term.n}/${term.d}: result ${num}/${den} after reduction.`, unreducedNum: nextNum, unreducedDen: nextDen, gcd: g })
   }
   const result = den === 1 ? `${num}/1` : `${num}/${den}`
   frames.push({ phase: 'done', num, den, term: null, result, activeLine: 6, message: `Reduced result: ${result}.` })

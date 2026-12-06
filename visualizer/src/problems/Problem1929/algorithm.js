@@ -44,10 +44,10 @@ export function buildTrace({ nums }) {
   const frames = []
   for (let i = 0; i < n; i++) {
     ans[i] = nums[i]
-    frames.push({ phase: 'copy', activeLine: L('ans[i] = nums[i]'), pythonLine: P('ans[i] = nums[i]'), message: `Write nums[${i}] = ${nums[i]} at position ${i}.`, i, ans: [...ans] })
+    frames.push({ phase: 'copy', activeLine: L('ans[i] = nums[i]'), pythonLine: P('ans[i] = nums[i]'), message: `Write nums[${i}] = ${nums[i]} at position ${i}.`, i, slot: i, n, ans: [...ans] })
     ans[i + n] = nums[i]
-    frames.push({ phase: 'copy', activeLine: L('ans[i + n]'), pythonLine: P('ans[i + n]'), message: `Write the same value at position ${i + n}.`, i, ans: [...ans] })
+    frames.push({ phase: 'copy', activeLine: L('ans[i + n]'), pythonLine: P('ans[i + n]'), message: `Write the same value at position ${i + n}.`, i, slot: i + n, n, ans: [...ans] })
   }
-  frames.push({ phase: 'done', activeLine: L('return ans'), pythonLine: P('return ans'), message: 'Both halves are filled.', i: -1, ans: [...ans] })
+  frames.push({ phase: 'done', activeLine: L('return ans'), pythonLine: P('return ans'), message: 'Both halves are filled.', i: -1, slot: -1, n, ans: [...ans] })
   return { input: { nums }, result: ans, frames }
 }

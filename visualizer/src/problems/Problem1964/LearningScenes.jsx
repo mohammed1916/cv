@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { buildTrace } from './algorithm'
 import { edgeExamples, sceneExample } from './learningSteps'
 export { getLearningSteps } from './learningSteps'
@@ -14,14 +15,23 @@ function ExampleRow({ obstacles }) {
   </div>
 }
 
-// Trace beat: the tails list after this obstacle, and the answer entry it writes.
+// Trace beat: the sorted tails list with each binary-search probe marked (lo, hi, mid), then the cell the obstacle writes.
 function PlaceState({ step }) {
+  const probes = step.probes ?? []
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
-    <small>obstacle {step.x} at index {step.i}, binary search position {step.pos}</small>
-    <div style={row} aria-label="Tails list">
-      {step.tails.map((h, k) => <span key={k} style={{ ...chip, outline: k === step.pos ? '2px solid var(--text)' : 'none' }}>{h}</span>)}
+    <small>obstacle {step.x} at index {step.i}: binary search over the sorted tails finds position {step.pos}</small>
+    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.max(1, step.tails.length)}, auto)`, gap: 4, justifyItems: 'center' }} aria-label="Tails list with search probes">
+      {step.tails.map((h, k) => {
+        const hits = probes.filter(p => p.mid === k)
+        const written = k === step.pos
+        return <Fragment key={k}>
+          <span style={{ ...chip, fontWeight: written ? 700 : 400, outline: written ? '2px solid var(--text)' : 'none' }} aria-label={`tails[${k}] = ${h}`}>{h}</span>
+          <small style={{ minHeight: 16 }}>{hits.map((p, j) => <span key={j} style={{ marginRight: 2 }} aria-label={`probe at ${k}: ${p.goRight ? 'not taller, search right' : 'taller, search left'}`}>{p.goRight ? '→' : '←'}</span>)}{written ? ' written' : ''}</small>
+        </Fragment>
+      })}
     </div>
-    <div style={row} aria-label="Answers so far">{step.ans.map((a, k) => <span key={k} style={chip}>{a}</span>)}</div>
+    <small aria-label="Search probes">{probes.length === 0 ? 'no probes: the list is empty' : probes.map((p, j) => `probe ${j + 1}: lo=${p.lo} hi=${p.hi} mid=${p.mid} ${p.goRight ? 'tails[mid] <= ' + step.x + ', lo moves right' : 'tails[mid] > ' + step.x + ', hi moves left'}`).join('; ')}</small>
+    <div style={row} aria-label="Answers so far">{step.ans.map((a, k) => <span key={k} style={{ ...chip, outline: k === step.i ? '2px solid var(--text)' : 'none' }}>{a}</span>)}</div>
   </div>
 }
 

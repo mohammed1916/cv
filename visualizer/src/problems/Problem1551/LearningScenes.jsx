@@ -14,6 +14,27 @@ function ArrayRow({ run, highlight = -1, target }) {
   </div>;
 }
 
+// Bar view: each bar is one array value; the dashed line marks the target n. The focused bar's gap to the target is the deficit.
+function BarView({ run, index = -1, need }) {
+  const arr = run.frames[0]?.snapshot?.arr ?? [];
+  const target = run.input;
+  const max = Math.max(2 * target - 1, target, 1);
+  const H = 120;
+  const px = v => Math.round((v / max) * H);
+  return <div aria-label="Value bars" style={{ position: 'relative', display: 'flex', alignItems: 'flex-end', gap: 6, height: H + 24, paddingTop: 4 }}>
+    <div aria-hidden="true" style={{ position: 'absolute', left: 0, right: 0, bottom: 24 + px(target), borderTop: '1px dashed var(--text-dim)' }} />
+    {arr.map((v, i) => {
+      const focused = i === index;
+      const gap = focused && need !== undefined ? Math.max(0, px(target) - px(v)) : 0;
+      return <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 26 }}>
+        <div style={{ width: 22, height: px(v) - gap, background: focused ? 'var(--surface2)' : 'var(--border)' }} />
+        {gap > 0 && <div aria-label="Deficit segment" style={{ width: 22, height: gap, border: '1px dashed var(--text)' }} />}
+        <small style={{ fontFamily: 'monospace', height: 24 }}>{v}</small>
+      </div>;
+    })}
+  </div>;
+}
+
 export default function LearningScenes({ scene, run }) {
   const id = scene.id;
   const frames = run?.frames ?? [];
@@ -22,14 +43,14 @@ export default function LearningScenes({ scene, run }) {
 
   if (id === 'impl-start') return <>
     <p role="status">{frames[0]?.message}</p>
-    <ArrayRow run={run} target={n} />
+    <BarView run={run} />
   </>;
 
   if (id === 'impl-pair' || id === 'impl-add') {
     const latest = phaseFrames(id === 'impl-pair' ? 'pair' : 'add').at(-1);
     return <>
       <p role="status">{latest?.message ?? 'The lower half is empty, so no deficit is added.'}</p>
-      <ArrayRow run={run} highlight={latest?.snapshot?.index ?? -1} target={n} />
+      <BarView run={run} index={latest?.snapshot?.index ?? -1} need={latest?.snapshot?.need} />
       {latest?.snapshot?.ops !== undefined && <output aria-label="Running total">Running total: {latest.snapshot.ops}</output>}
     </>;
   }

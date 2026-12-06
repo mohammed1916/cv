@@ -47,9 +47,9 @@ const P = s => python.split('\n').findIndex(l => l.includes(s)) + 1
 
 export function buildTrace({ nums, target }) {
   const frames = []
-  let count = 0, prefix = 0
+  let count = 0, prefix = 0, lastCut = -1
   let seen = new Set([0])
-  const snap = extra => ({ prefix, count, seen: [...seen].sort((a, b) => a - b), ...extra })
+  const snap = extra => ({ prefix, count, seen: [...seen].sort((a, b) => a - b), lastCut, ...extra })
   frames.push({ phase: 'start', activeLine: L('seen = new Set([0])'), pythonLine: P('seen = {0}'), snapshot: snap({ index: -1 }),
     message: `Target ${target}. Before any number, the prefix sum is 0 and 0 is the only remembered prefix.` })
   nums.forEach((value, i) => {
@@ -61,6 +61,7 @@ export function buildTrace({ nums, target }) {
       frames.push({ phase: 'match', activeLine: L('seen.has(prefix - target)'), pythonLine: P('if prefix - target'), snapshot: snap({ index: i, need, matched: true }),
         message: `Prefix ${prefix} minus target ${target} is ${need}, and ${need} is remembered. The values after that prefix up to index ${i} sum to ${target}.` })
       count += 1
+      lastCut = i
       seen = new Set([prefix])
       frames.push({ phase: 'cut', activeLine: L('count += 1'), pythonLine: P('count += 1'), snapshot: snap({ index: i, need, matched: true }),
         message: `Take this subarray: count ${count}. Only prefix ${prefix} is remembered, so the next subarray starts after index ${i} and cannot overlap.` })

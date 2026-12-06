@@ -82,6 +82,7 @@ export function useAccess() {
     try {
       await googleSignIn();
       trackEvent('login', { method: 'google' });
+      await claimFreeDays();
     } catch (err) {
       if (err.code !== "auth/popup-closed-by-user")
         setError(
@@ -109,6 +110,18 @@ export function useAccess() {
       setError("Could not sign out. Please retry.");
     }
   };
+  // Signing in starts the free 30 days once per account. The server ignores repeat calls, so this is safe to run every sign-in.
+  // A failure here leaves the user signed in; the plan card offers the same action again.
+  const claimFreeDays = async () => {
+    const uid = auth.currentUser?.uid;
+    if (!uid) return;
+    try {
+      const next = await accessCall('startProTrial');
+      if (auth.currentUser?.uid === uid) { accountCache.put(uid, next); setAccount(next); }
+    } catch {
+      /* Shown again on the plan card. */
+    }
+  };
   const startTrial = async () => {
     if (BETA_FREE_ACCESS) return;
     if (!user) { await login(); return; }
@@ -118,7 +131,23 @@ export function useAccess() {
       const next = await accessCall('startProTrial');
       if (auth.currentUser?.uid === user.uid) { accountCache.put(user.uid, next); setAccount(next); }
     } catch {
-      setError('Could not start your free trial. Please retry.');
+      setError('Could not start your free 30 days. Please retry.');
+    } finally {
+      setBusy(false);
+    }
+  };
+  // Free plan: spend today's single unlock on this problem. Returns true when the server confirmed it.
+  const unlockDaily = async (number) => {
+    if (!user) { await login(); return false; }
+    setBusy(true);
+    setError('');
+    try {
+      const next = await accessCall('unlockDailyProblem', { number: String(number) });
+      if (auth.currentUser?.uid === user.uid) { accountCache.put(user.uid, next); setAccount(next); }
+      return true;
+    } catch {
+      setError('Could not unlock this problem. Please retry.');
+      return false;
     } finally {
       setBusy(false);
     }
@@ -145,6 +174,8 @@ export function useAccess() {
     logout,
     refresh,
     startTrial,
+    unlockDaily,
+    now,
     updates,
     updateSubscription,
   };

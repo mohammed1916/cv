@@ -31,10 +31,10 @@ export function buildTrace({ beginWord, endWord, wordList }) {
   }
   const visited = new Set([beginWord])
   let queue = [[beginWord, 1]]
-  let result = 0
-  const snap = (word, depth, pattern, bucket) => ({ word, depth, pattern, bucket, queue: queue.map(([w]) => w), visited: [...visited], result })
-  const frames = [{ phase: 'start', activeLine: L('build buckets'), pythonLine: P('for w in words'), why: `We do this step and repeat it until the end word is dequeued or the queue runs empty. Here the ${words.size} words are grouped so that words differing in one letter share a bucket.`, compare: null, snapshot: snap(null, null, null, null), message: `${words.size} words are grouped under wildcard patterns, so words differing in one position share a bucket.` }]
   let head = 0
+  let result = 0
+  const snap = (word, depth, pattern, bucket) => ({ word, depth, pattern, bucket, queue: queue.map(([w]) => w), queueDepths: queue.map(([, d]) => d), pending: queue.slice(head).map(([w]) => w), pendingDepths: queue.slice(head).map(([, d]) => d), visited: [...visited], result })
+  const frames = [{ phase: 'start', activeLine: L('build buckets'), pythonLine: P('for w in words'), why: `We do this step and repeat it until the end word is dequeued or the queue runs empty. Here the ${words.size} words are grouped so that words differing in one letter share a bucket.`, compare: null, snapshot: snap(null, null, null, null), message: `${words.size} words are grouped under wildcard patterns, so words differing in one position share a bucket.` }]
   let found = false
   while (head < queue.length && !found) {
     const [word, depth] = queue[head++]

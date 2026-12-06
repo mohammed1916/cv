@@ -111,7 +111,7 @@ export function buildTrace({ paths }) {
   // Assign readable paths for display.
   const label = (node, prefix) => { for (const [name, child] of node.children) { child.path = [...prefix, name]; label(child, child.path) } }
   label(root, [])
-  frames.push({ phase: 'build', activeLine: L('const root ='), pythonLine: P('root = {'), message: `Built ${paths.length} path(s) into a folder tree.`, rows: [], count: {}, marked: [] })
+  frames.push({ phase: 'build', activeLine: L('const root ='), pythonLine: P('root = {'), message: `Built ${paths.length} path(s) into a folder tree.`, rows: [], count: {}, marked: [], paths: paths.map(p => [...p]), focus: null })
   const count = new Map()
   const rows = []
   const signature = node => {
@@ -121,7 +121,7 @@ export function buildTrace({ paths }) {
     node.signature = sig
     count.set(sig, (count.get(sig) || 0) + 1)
     rows.push({ path: node.path, sig, repeats: count.get(sig) })
-    frames.push({ phase: 'signature', activeLine: L('const sig ='), pythonLine: P('sig = "".join'), message: `/${node.path.join('/')} has signature ${sig} (seen ${count.get(sig)} time(s)).`, rows: rows.map(r => ({ ...r })), count: Object.fromEntries(count), marked: [] })
+    frames.push({ phase: 'signature', activeLine: L('const sig ='), pythonLine: P('sig = "".join'), message: `/${node.path.join('/')} has signature ${sig} (seen ${count.get(sig)} time(s)).`, rows: rows.map(r => ({ ...r })), count: Object.fromEntries(count), marked: [], paths: paths.map(p => [...p]), focus: [...node.path] })
     return sig
   }
   for (const child of root.children.values()) signature(child)
@@ -131,7 +131,7 @@ export function buildTrace({ paths }) {
       if (child.signature && count.get(child.signature) > 1) {
         child.deleted = true
         marked.push(child.path)
-        frames.push({ phase: 'mark', activeLine: L('child.deleted'), pythonLine: P('child["deleted"]'), message: `/${child.path.join('/')} is a duplicate: mark it and its subfolders.`, rows: rows.map(r => ({ ...r })), count: Object.fromEntries(count), marked: marked.map(p => [...p]) })
+        frames.push({ phase: 'mark', activeLine: L('child.deleted'), pythonLine: P('child["deleted"]'), message: `/${child.path.join('/')} is a duplicate: mark it and its subfolders.`, rows: rows.map(r => ({ ...r })), count: Object.fromEntries(count), marked: marked.map(p => [...p]), paths: paths.map(p => [...p]), focus: [...child.path] })
       } else mark(child)
     }
   }
@@ -147,6 +147,6 @@ export function buildTrace({ paths }) {
     }
   }
   walk(root, [])
-  frames.push({ phase: 'done', activeLine: L('return out'), pythonLine: P('return out'), message: `${out.length} folder(s) remain.`, rows: rows.map(r => ({ ...r })), count: Object.fromEntries(count), marked: marked.map(p => [...p]), out: out.map(p => [...p]) })
+  frames.push({ phase: 'done', activeLine: L('return out'), pythonLine: P('return out'), message: `${out.length} folder(s) remain.`, rows: rows.map(r => ({ ...r })), count: Object.fromEntries(count), marked: marked.map(p => [...p]), out: out.map(p => [...p]), paths: paths.map(p => [...p]), focus: null })
   return { input: { paths }, result: out, frames, folderPath }
 }

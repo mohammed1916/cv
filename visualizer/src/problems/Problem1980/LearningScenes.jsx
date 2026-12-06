@@ -27,11 +27,25 @@ function Example({ nums, label }) {
 }
 
 // Trace beat for the implementation scenes: the state after this operation.
+// Shows the read (row index, diagonal bit) and the write (opposite bit) as cells, plus the answer strip filling left to right.
 function StepState({ step }) {
-  const { nums, index, answer } = step.snapshot;
+  const { nums, index, answer = '' } = step.snapshot;
+  const n = nums.length;
+  const read = index >= 0 ? nums[index][index] : null;
+  const written = index >= 0 ? answer[answer.length - 1] : null;
+  const slots = Array.from({ length: n }, (_, i) => answer[i]);
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
     <Grid nums={nums} index={index} />
+    {index >= 0 && <p aria-label="Diagonal read and write">{`Read row ${index} position ${index} = ${read}, write ${written}`}</p>}
+    <div aria-label="Answer strip" style={{ display: 'flex', gap: 4 }}>
+      {slots.map((bit, i) => <span key={i} style={{
+        ...chip, minWidth: 22, textAlign: 'center',
+        fontWeight: i === index ? 700 : 400,
+        borderStyle: bit === undefined ? 'dashed' : 'solid',
+        opacity: bit === undefined ? 0.5 : 1,
+      }}>{bit ?? '_'}</span>)}
+    </div>
     <output aria-label="Answer so far">{`Answer so far: ${answer || '(empty)'}`}</output>
   </div>;
 }

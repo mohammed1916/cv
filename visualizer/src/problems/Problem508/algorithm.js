@@ -68,15 +68,15 @@ export function buildTrace(values) {
 
   snap({ phase: 'init', activeLine: 2, why: 'We do this step and repeat it for every node until the whole tree is summed. Each subtree sum needs its children first, so we walk bottom-up. Counts start empty.', message: 'Counts start empty. Walk the tree bottom-up, post-order.' })
 
-  function subtreeSum(node) {
+  function subtreeSum(node, parent = null, side = null) {
     if (node === null) {
-      snap({ phase: 'base', activeLine: 4, why: 'A missing child has no values below it, so it contributes 0 to its parent sum and is not counted itself. This is where the recursion stops going down.', message: 'Empty child: its contribution is 0.' })
+      snap({ phase: 'base', activeLine: 4, parentId: parent ? parent.id : null, side, why: 'A missing child has no values below it, so it contributes 0 to its parent sum and is not counted itself. This is where the recursion stops going down.', message: 'Empty child: its contribution is 0.' })
       return 0
     }
     snap({ phase: 'enter', activeLine: 4, nodeId: node.id, why: `Visit node ${node.val}. Its subtree sum is ${node.val} plus the sums of both children, so we recurse into the children before we can finish this node.`,
       message: `Visit node ${node.val}. Its subtree sum needs both children first.` })
-    const left = subtreeSum(node.left)
-    const right = subtreeSum(node.right)
+    const left = subtreeSum(node.left, node, 'left')
+    const right = subtreeSum(node.right, node, 'right')
     const total = node.val + left + right
     snap({ phase: 'combine', activeLine: 5, nodeId: node.id, total, why: `The recursion backtracks to ${node.val}: both children have returned ${left} and ${right}, so the subtree sum is ${node.val} + ${left} + ${right} = ${total}.`,
       message: `Subtree sum at ${node.val} = ${node.val} + ${left} + ${right} = ${total}.` })

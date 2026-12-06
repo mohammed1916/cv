@@ -47,10 +47,11 @@ export function buildTrace({ s, k }) {
   const digits = pieces.join('')
   frames.push({ phase: 'convert', activeLine: L('map(ch => ch.charCodeAt'), pythonLine: P('for ch in s'), message: `Letters become ${pieces.join(' ')}, giving the digit string ${digits}.`, value: digits, step: 0, k, pieces })
   let value = digitSum(digits)
-  frames.push({ phase: 'transform', activeLine: L('let value = [...s]'), pythonLine: P('value = sum'), message: `Transform 1: sum of the digits is ${value}.`, value, step: 1, k, pieces })
+  frames.push({ phase: 'transform', activeLine: L('let value = [...s]'), pythonLine: P('value = sum'), message: `Transform 1: sum of the digits is ${value}.`, value, step: 1, k, pieces, source: digits })
   for (let t = 2; t <= k; t++) {
+    const source = String(value)
     value = digitSum(value)
-    frames.push({ phase: 'transform', activeLine: L('for (let step = 2'), pythonLine: P('for _ in range'), message: `Transform ${t}: sum of the digits is ${value}.`, value, step: t, k, pieces })
+    frames.push({ phase: 'transform', activeLine: L('for (let step = 2'), pythonLine: P('for _ in range'), message: `Transform ${t}: sum of the digits is ${value}.`, value, step: t, k, pieces, source })
   }
   frames.push({ phase: 'done', activeLine: L('return value'), pythonLine: P('return value'), message: `Result after ${k} transform(s): ${value}.`, value, step: k, k, pieces })
   return { input: { s, k }, result: value, frames }

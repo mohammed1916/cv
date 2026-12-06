@@ -15,15 +15,22 @@ function ExampleResult({ label, input, output }) {
 }
 
 // Trace beat for the implementation scenes: the sorted values with the halves, and the result so far.
+// Pointer labels sit under the sorted cell they name: "low" for the lower-half read, "high" for the upper-half read.
+const pointerCell = { minWidth: 40, textAlign: 'center', fontSize: 11, height: 16 };
 function StepState({ step, beat }) {
-  const { sorted = [], half = 0, ans = [] } = step;
+  const { sorted = [], half = 0, ans = [], low = -1, high = -1 } = step;
+  const slot = { ...chip, minWidth: 40, textAlign: 'center' };
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{beat?.title ?? step.phase}</strong></p>
+    <small>Sorted index: the lower half is positions 0 to {half - 1}; the upper half starts at {half}.</small>
     <div style={row} aria-label="Sorted values split at the midpoint">
-      {sorted.map((v, i) => <span key={i} style={{ ...chip, background: i < half ? 'color-mix(in srgb, var(--primary) 14%, var(--surface2))' : 'color-mix(in srgb, var(--success, #16a34a) 14%, var(--surface2))' }}>{v}</span>)}
+      {sorted.map((v, i) => <span key={i} style={{ ...slot, background: i < half ? 'color-mix(in srgb, var(--primary) 14%, var(--surface2))' : 'color-mix(in srgb, var(--success, #16a34a) 14%, var(--surface2))', outline: i === low || i === high ? '2px solid var(--primary)' : 'none' }}>{v}</span>)}
+    </div>
+    <div style={row} aria-label="Read pointers">
+      {sorted.map((_, i) => <span key={i} style={pointerCell}>{i === low ? 'low' : i === high ? 'high' : ''}</span>)}
     </div>
     <div style={row} aria-label="Result so far">
-      {ans.length ? ans.map((v, i) => <span key={i} style={chip}>{v}</span>) : <em>no values placed yet</em>}
+      {ans.length ? ans.map((v, i) => <span key={i} style={{ ...slot, background: i % 2 === 0 ? 'color-mix(in srgb, var(--primary) 8%, var(--surface2))' : 'color-mix(in srgb, var(--success, #16a34a) 8%, var(--surface2))' }}><small>{i}</small> {v}</span>) : <em>no values placed yet</em>}
     </div>
     <small>{step.message}</small>
   </div>;

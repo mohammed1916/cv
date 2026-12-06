@@ -15,8 +15,8 @@ function tallies(mat) {
 const foundFrom = special => new Set(special.map(([a, b]) => `${a},${b}`));
 
 // The grid with row and column tallies. Marks: shaded rows or columns, the current cell, found cells, dimmed zeros.
-function Grid({ mat, shadeRows = new Set(), shadeCols = new Set(), current = null, found = new Set(), dimZeros = false }) {
-  const { rows, cols } = tallies(mat);
+function Grid({ mat, shadeRows = new Set(), shadeCols = new Set(), current = null, found = new Set(), dimZeros = false, sums = null }) {
+  const { rows, cols } = sums ?? tallies(mat);
   return <table aria-label="Matrix with tallies" style={{ borderCollapse: 'collapse', fontFamily: 'monospace', margin: '8px 0' }}>
     <thead><tr><th />{cols.map((c, j) => <th key={j} style={{ background: shadeCols.has(j) ? SHADE : undefined }}>col {j}</th>)}<th>row sum</th></tr></thead>
     <tbody>{mat.map((row, i) => <tr key={i}>
@@ -45,8 +45,15 @@ export default function LearningScenes({ scene, run, beat }) {
 
   // Implementation scenes show the exact frame the walkthrough is on.
   if (beat?.step) {
-    const { i, j, special } = beat.step.snapshot;
-    return <Grid mat={mat} current={i >= 0 ? [i, j] : null} found={foundFrom(special)} />;
+    // Tallies come from the frame, so the header shows exactly what the check reads for this cell.
+    const { i, j, special, rows: frameRows, cols: frameCols } = beat.step.snapshot;
+    const checking = i >= 0;
+    return <>
+      <Grid mat={mat} sums={{ rows: frameRows, cols: frameCols }}
+        shadeRows={checking ? new Set([i]) : new Set()} shadeCols={checking ? new Set([j]) : new Set()}
+        current={checking ? [i, j] : null} found={foundFrom(special)} />
+      {checking && <p style={{ margin: 0 }}>Checking cell ({i}, {j}): row sum {frameRows[i]}, column sum {frameCols[j]}.</p>}
+    </>;
   }
   if (id === 'req-row-alone') return <Grid mat={mat} shadeRows={new Set(rows.flatMap((sum, i) => (sum > 1 ? [i] : [])))} found={foundNow} />;
   if (id === 'req-column-alone') return <Grid mat={mat} shadeCols={new Set(cols.flatMap((sum, j) => (sum > 1 ? [j] : [])))} found={foundNow} />;

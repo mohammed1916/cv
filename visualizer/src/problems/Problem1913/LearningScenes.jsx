@@ -23,9 +23,13 @@ function SortedStrip({ values, roles = false }) {
 
 // Trace beat for the implementation scenes: the sorted values and the products known so far.
 function FrameState({ step }) {
-  const { sorted, big, small, result, phase } = step;
+  const { input, sorted, big, small, result, phase } = step;
   const showRoles = phase !== 'sort';
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
+    {input && <div aria-label="Input order" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
+      <small style={{ color: 'var(--text-dim)' }}>Input order:</small>
+      {input.map((value, i) => <span key={i} style={chip(phase === 'sort')}>{value}</span>)}
+    </div>}
     <SortedStrip values={sorted} roles={showRoles} />
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
       <span style={chip()}>Largest product: {big ?? '-'}</span>

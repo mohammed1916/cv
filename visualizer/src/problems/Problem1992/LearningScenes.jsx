@@ -18,14 +18,29 @@ const SCENE_GRID = {
 const cell = { width: 26, height: 26, textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', color: 'var(--text)' };
 
 // A grid with farmland cells shaded and each group's top-left and bottom-right corners outlined.
-function GridView({ land, groups, active }) {
+// walk: the cells the extend step has checked so far, drawn as a dashed ring around the group's top row and left column.
+function GridView({ land, groups, active, walk = [] }) {
   const inGroup = (r, c) => groups.some(([t, l, b, rr]) => r >= t && r <= b && c >= l && c <= rr);
+  const onWalk = (r, c) => walk.some(([wr, wc]) => wr === r && wc === c);
   return <table aria-label="Farmland grid" style={{ borderCollapse: 'collapse' }}>
     <tbody>{land.map((row, r) => <tr key={r}>{row.map((v, c) => {
       const isActive = active && active[0] === r && active[1] === c;
-      return <td key={c} style={{ ...cell, background: v === 1 ? (inGroup(r, c) ? 'var(--primary-glow)' : 'var(--surface2)') : 'transparent', border: `${isActive ? 2 : 1}px solid ${isActive ? 'var(--primary)' : 'var(--border)'}` }}>{v}</td>;
+      const walked = onWalk(r, c) && !isActive;
+      return <td key={c} style={{ ...cell, background: v === 1 ? (inGroup(r, c) ? 'var(--primary-glow)' : 'var(--surface2)') : 'transparent', border: `${isActive ? 2 : 1}px ${walked ? 'dashed' : 'solid'} ${isActive ? 'var(--primary)' : walked ? 'var(--primary)' : 'var(--border)'}` }}>{v}</td>;
     })}</tr>)}</tbody>
   </table>;
+}
+
+// Cells walked by the extend step: the top row from left to right, then the left column from top to bottom.
+function walkCells(step) {
+  if (!step.snapshot.group) return [];
+  const [t, l, b, r] = step.snapshot.group;
+  const cells = [];
+  if (step.phase === 'corner') return [[t, l]];
+  if (step.phase !== 'extend') return cells;
+  for (let c = l; c <= r; c++) cells.push([t, c]);
+  for (let row = t; row <= b; row++) cells.push([row, l]);
+  return cells;
 }
 
 const fmt = ([t, l, b, r]) => `[${t}, ${l}, ${b}, ${r}]`;
@@ -45,7 +60,7 @@ function StepState({ step }) {
   const { land, cell: at, groups, group } = step.snapshot;
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <GridView land={land} groups={groups} active={at} />
+    <GridView land={land} groups={groups} active={at} walk={walkCells(step)} />
     <small>{group ? `Group ${fmt(group)}` : `Groups recorded: ${groups.length}`}</small>
   </div>;
 }

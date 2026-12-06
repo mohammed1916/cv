@@ -25,17 +25,41 @@ function ExampleScene({ nums }) {
   </div>;
 }
 
-// Trace beat for the implementation scenes: the state after this frame.
+// Two bars whose lengths follow the Euclid pair, so each remainder step shrinks the picture.
+function PairBars({ a, b }) {
+  const top = Math.max(a, b, 1);
+  const bar = (label, value) => <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+    <span style={{ ...chip, minWidth: 28, textAlign: 'center' }}>{label}</span>
+    <span aria-label={`${label} = ${value}`} style={{ display: 'inline-block', height: 14, width: Math.max(2, Math.round((value / top) * 220)), background: 'var(--primary)', borderRadius: 4 }} />
+    <span style={chip}>{value}</span>
+  </div>;
+  return <div aria-label="Euclid pair bars" style={{ display: 'grid', gap: 6 }}>{bar('a', a)}{bar('b', b)}</div>;
+}
+
+// Trace beat for the implementation scenes: the array with its running extremes and index, plus the Euclid pair when present.
 function StepState({ step }) {
-  const { smallest, largest, index, a, b } = step.snapshot ?? {};
+  const { nums = [], smallest, largest, index, minIndex, maxIndex, a, b } = step.snapshot ?? {};
+  const marks = {};
+  nums.forEach((_, i) => {
+    const tags = [];
+    if (i === minIndex) tags.push('min');
+    if (i === maxIndex) tags.push('max');
+    if (i === index) tags.push('now');
+    if (tags.length) marks[i] = tags.join(' ');
+  });
+  const hasPair = a !== null && a !== undefined;
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
+    {nums.length > 0 && <ValueRow nums={nums} marks={marks} />}
     <div style={row}>
       <span style={chip}>smallest {smallest ?? '-'}</span>
       <span style={chip}>largest {largest ?? '-'}</span>
       {index >= 0 && <span style={chip}>index {index}</span>}
-      {a !== null && a !== undefined && <span style={chip} aria-label="Euclid pair">({a}, {b})</span>}
     </div>
+    {hasPair && <>
+      <span style={chip} aria-label="Euclid pair">({a}, {b})</span>
+      <PairBars a={a} b={b} />
+    </>}
   </div>;
 }
 

@@ -50,8 +50,8 @@ export function buildTrace({ text, broken }) {
     const ok = bad === undefined
     if (ok) typable++
     verdicts.push({ word, ok, bad: bad ?? null })
-    frames.push({ phase: 'check', activeLine: L('for (const word of'), pythonLine: P('for word in'), message: ok ? `"${word}" has no broken letter.` : `"${word}" contains broken letter ${bad}.`, verdicts: [...verdicts], typable })
+    frames.push({ phase: 'check', activeLine: L('for (const word of'), pythonLine: P('for word in'), message: ok ? `"${word}" has no broken letter.` : `"${word}" contains broken letter ${bad}.`, verdicts: [...verdicts], typable, letters: [...word], hitAt: [...word].findIndex(ch => set.has(ch)), broken: [...set] })
   }
-  frames.push({ phase: 'done', activeLine: L('return typable'), pythonLine: P('return typable'), message: `${typable} word(s) can be typed.`, verdicts: [...verdicts], typable })
+  frames.push({ phase: 'done', activeLine: L('return typable'), pythonLine: P('return typable'), message: `${typable} word(s) can be typed.`, verdicts: [...verdicts], typable, letters: [], hitAt: -1, broken: [...set] })
   return { input: { text, broken }, result: typable, frames }
 }

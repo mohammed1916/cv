@@ -9,7 +9,7 @@ export function parseInput(text) {
 
 export function buildTrace(items) {
   const root = treeFromNary(items)
-  const frames = [{ phase: 'start', current: null, order: [], activeLine: 2, message: 'Preorder: visit a node first, then its children from left to right.' }]
+  const frames = [{ phase: 'start', current: null, order: [], stack: root ? [root.value] : [], activeLine: 2, message: 'Preorder: visit a node first, then its children from left to right.' }]
   const order = []
   const visited = []
   if (root) {
@@ -18,7 +18,7 @@ export function buildTrace(items) {
       const node = stack.pop()
       order.push(node.value)
       visited.push(node.id)
-      frames.push({ phase: 'visit', current: node.id, visited: [...visited], order: [...order], activeLine: 5, message: `Visit ${node.value}; append it to the output.` })
+      frames.push({ phase: 'visit', current: node.id, visited: [...visited], order: [...order], stack: stack.map(n => n.value), activeLine: 5, message: `Visit ${node.value}; append it to the output.` })
       for (let i = node.children.length - 1; i >= 0; i--) stack.push(node.children[i])
     }
   }

@@ -13,26 +13,26 @@ export function buildTrace({ root, v, d }) {
   let top = treeFromLevelOrder(root)
   let nextId = 100000
   const newNode = (value, left, right) => ({ id: nextId++, value, left, right })
-  const frames = [{ phase: 'start', depth: 1, current: null, activeLine: 2, message: `Insert ${v} as a new row at depth ${d}.` }]
+  const frames = [{ phase: 'start', depth: 1, current: null, activeLine: 2, message: `Insert ${v} as a new row at depth ${d}.`, snapshot: { depth: d, value: v, rowValues: top ? [top.value] : [] } }]
   if (d === 1) {
     top = newNode(v, top, null)
-    frames.push({ phase: 'insert', depth: 1, current: top.id, activeLine: 3, message: `Depth 1: ${v} becomes the new root above the old tree.` })
+    frames.push({ phase: 'insert', depth: 1, current: top.id, activeLine: 3, message: `Depth 1: ${v} becomes the new root above the old tree.`, snapshot: { depth: 1, value: v, rowValues: [] } })
   } else {
     let level = top ? [top] : []
     for (let depth = 1; depth < d - 1 && level.length; depth++) {
       const next = []
       for (const node of level) { if (node.left) next.push(node.left); if (node.right) next.push(node.right) }
       level = next
-      frames.push({ phase: 'descend', depth: depth + 1, current: null, activeLine: 5, message: `Descend to depth ${depth + 1}: ${level.length} node${level.length === 1 ? '' : 's'}.` })
+      frames.push({ phase: 'descend', depth: depth + 1, current: null, activeLine: 5, message: `Descend to depth ${depth + 1}: ${level.length} node${level.length === 1 ? '' : 's'}.`, snapshot: { depth: depth + 1, value: v, rowValues: level.map(n => n.value) } })
     }
     for (const node of level) {
       node.left = newNode(v, node.left, null)
       node.right = newNode(v, null, node.right)
-      frames.push({ phase: 'insert', depth: d, current: node.id, activeLine: 8, message: `Under ${node.value}: new ${v} nodes take over both child slots.` })
+      frames.push({ phase: 'insert', depth: d, current: node.id, activeLine: 8, message: `Under ${node.value}: new ${v} nodes take over both child slots.`, snapshot: { depth: d, value: v, rowValues: level.map(n => n.value), parentValue: node.value, parentRowIndex: level.indexOf(node), frontierSize: level.length } })
     }
   }
   const result = levelOrderFromTree(top)
-  frames.push({ phase: 'done', depth: d, current: null, result, activeLine: 10, message: `Level order: [${result.map(x => (x === null ? 'null' : x)).join(', ')}].` })
+  frames.push({ phase: 'done', depth: d, current: null, result, activeLine: 10, message: `Level order: [${result.map(x => (x === null ? 'null' : x)).join(', ')}].`, snapshot: { depth: d, value: v, rowValues: [], inserted: d === 1 ? 1 : 2 * frames.filter(f => f.phase === 'insert').length } })
   return { input: { root, v, d }, root: top, result, frames }
 }
 

@@ -18,20 +18,41 @@ function FolderTree({ paths, result }) {
   </ul>;
 }
 
-// Trace beat: the signatures seen so far, the marks, and the remaining folders when the walk is complete.
+// Trace beat: the full folder tree for this input, with the folder being signed or marked highlighted,
+// then the signature table, marks, and remaining folders.
+function StepTree({ step }) {
+  const paths = step.paths ?? [];
+  const focus = step.focus ? step.focus.join("/") : null;
+  const marked = (step.marked ?? []).map(p => p.join("/"));
+  const done = step.phase === "done";
+  const kept = new Set((step.out ?? []).map(p => p.join("/")));
+  return <ul aria-label="Folder tree" style={{ listStyle: "none", padding: 0, display: "grid", gap: 4, justifyItems: "start" }}>
+    {paths.map(p => {
+      const key = p.join("/");
+      const isFocus = focus === key;
+      const isMarked = marked.some(m => key === m || key.startsWith(m + "/"));
+      const gone = done ? !kept.has(key) : isMarked;
+      return <li key={key} aria-current={isFocus ? "step" : undefined} style={{ ...chip, paddingLeft: 8 + (p.length - 1) * 18, outline: isFocus ? "2px solid var(--primary)" : "none", textDecoration: gone ? "line-through" : "none", color: gone ? "var(--text-dim)" : "var(--text)", background: gone ? "color-mix(in srgb, var(--error) 14%, transparent)" : chip.background }}>
+        {label(p)}{isFocus ? "  checking" : ""}{gone && !isFocus ? "  deleted" : ""}
+      </li>;
+    })}
+  </ul>;
+}
+
 function StepState({ step }) {
   const { rows = [], marked = [], out } = step;
-  return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
+  return <div style={{ display: "grid", gap: 8, justifyItems: "center" }}>
     <p><strong>{step.message}</strong></p>
-    {rows.length > 0 && <table aria-label="Folder signatures" style={{ borderCollapse: 'collapse' }}>
+    {step.paths && <StepTree step={step} />}
+    {rows.length > 0 && <table aria-label="Folder signatures" style={{ borderCollapse: "collapse" }}>
       <thead><tr><th>Folder</th><th>Signature</th><th>Seen</th></tr></thead>
       <tbody>{rows.map((row, i) => <tr key={i}>
-        <td style={{ fontFamily: 'monospace', padding: '2px 8px' }}>{label(row.path)}</td>
-        <td style={{ fontFamily: 'monospace', padding: '2px 8px' }}>{row.sig || '(empty)'}</td>
-        <td style={{ textAlign: 'center', padding: '2px 8px' }}>{row.repeats}</td>
+        <td style={{ fontFamily: "monospace", padding: "2px 8px" }}>{label(row.path)}</td>
+        <td style={{ fontFamily: "monospace", padding: "2px 8px" }}>{row.sig || "(empty)"}</td>
+        <td style={{ textAlign: "center", padding: "2px 8px" }}>{row.repeats}</td>
       </tr>)}</tbody>
     </table>}
-    {marked.length > 0 && <output aria-label="Marked folders">Marked: {marked.map(label).join(' ')}</output>}
+    {marked.length > 0 && <output aria-label="Marked folders">Marked: {marked.map(label).join(" ")}</output>}
     {out && <output aria-label="Remaining folders">Remaining: {remainingText(out)}</output>}
   </div>;
 }

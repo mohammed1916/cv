@@ -71,19 +71,21 @@ export function buildTrace(pairs) {
   const add = (a, b) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push(b) }
   for (const [a, b] of pairs) { add(a, b); add(b, a) }
   const snap = extra => ({ out: [], ...extra })
-  frames.push({ phase: 'graph', activeLine: 2, out: [], message: `Neighbours recorded for ${adj.size} values.`, snapshot: snap({}) })
+  // Additive teaching fields: current value, previous value, and the neighbour map at this moment.
+  const view = (c, p) => ({ cur: c, prev: p, neighbours: Object.fromEntries([...adj].map(([k, v]) => [k, [...v]])) })
+  frames.push({ phase: 'graph', activeLine: 2, out: [], message: `Neighbours recorded for ${adj.size} values.`, snapshot: snap({}), ...view(null, null) })
   const start = [...adj.keys()].find(v => adj.get(v).length === 1)
   let cur = start
   let prev = null
   const out = [cur]
-  frames.push({ phase: 'start', activeLine: 3, out: [...out], message: `Start at ${cur}, which has one neighbour.`, snapshot: snap({ out: [...out] }) })
+  frames.push({ phase: 'start', activeLine: 3, out: [...out], message: `Start at ${cur}, which has one neighbour.`, snapshot: snap({ out: [...out] }), ...view(cur, null) })
   while (out.length < pairs.length + 1) {
     const next = adj.get(cur).find(v => v !== prev)
     prev = cur
     cur = next
     out.push(cur)
-    frames.push({ phase: 'walk', activeLine: 6, out: [...out], message: `Move to ${cur}.`, snapshot: snap({ out: [...out] }) })
+    frames.push({ phase: 'walk', activeLine: 6, out: [...out], message: `Move to ${cur}.`, snapshot: snap({ out: [...out] }), ...view(cur, prev) })
   }
-  frames.push({ phase: 'done', activeLine: 9, out: [...out], result: out, message: `Restored: [${out.join(', ')}].`, snapshot: snap({ out: [...out], result: out }) })
+  frames.push({ phase: 'done', activeLine: 9, out: [...out], result: out, message: `Restored: [${out.join(', ')}].`, snapshot: snap({ out: [...out], result: out }), ...view(cur, prev) })
   return { input: pairs, result: out, frames }
 }

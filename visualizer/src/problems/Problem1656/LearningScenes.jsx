@@ -23,8 +23,13 @@ export default function LearningScenes({ scene, run }) {
   const edge = EDGE_EXAMPLES[scene.id];
   if (edge) {
     const trace = edgeRun(scene.id);
+    const beats = trace.frames.filter(frame => frame.phase === 'store' || frame.phase === 'release');
     return <>
       <p><strong>{edge.label}.</strong> Input: <code>{JSON.stringify(edge.input)}</code></p>
+      {beats.length ? beats.map((frame, i) => <div key={i}>
+        <p role="status">{frame.message}</p>
+        <Slots snapshot={frame.snapshot} />
+      </div>) : <p>No insert calls, so every slot stays empty and the pointer stays at 1.</p>}
       <Chunks chunks={trace.result} />
     </>;
   }

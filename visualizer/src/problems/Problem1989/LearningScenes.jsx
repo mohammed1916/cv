@@ -22,13 +22,32 @@ function ExampleAnswer({ example }) {
   </>;
 }
 
-// Implementation beat: the trace state after this operation.
+// Implementation beat: the line with the catcher, its reach window, the scan pointer and the caught runners.
 function StepState({ step }) {
-  const { caughtAt = [], caught = 0, index, l, r, team = [] } = step.snapshot ?? {};
+  const { caughtAt = [], caught = 0, index = -1, l = -1, r = -1, next = -1, team = [] } = step.snapshot ?? {};
+  const cell = (i) => {
+    const inWindow = l >= 0 && i >= l && i <= r;
+    const isCatcher = i === index;
+    const isCaught = caughtAt.includes(i);
+    const isNext = i === next;
+    const bg = isCaught ? 'var(--primary)' : isCatcher ? 'var(--surface2)' : inWindow ? 'var(--surface2)' : 'var(--surface)';
+    return <div key={i} style={{ display: 'grid', justifyItems: 'center', gap: 2 }}>
+      <small style={{ minHeight: 14 }}>{isCatcher ? 'catcher' : isNext ? 'next' : ''}</small>
+      <span aria-label={`Person ${i}`} style={{
+        ...chip, minWidth: 46, textAlign: 'center', background: bg,
+        color: isCaught ? 'var(--on-primary, #fff)' : 'var(--text)',
+        fontWeight: isCatcher || isNext ? 700 : 400,
+        borderStyle: inWindow ? 'dashed' : 'solid',
+      }}>{i}:{team[i] === 1 ? 'it' : 'runner'}</span>
+      <small style={{ minHeight: 14 }}>{isCaught ? 'caught' : ''}</small>
+    </div>;
+  };
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <LineRow team={team} caught={caughtAt} />
-    <small>catcher {index >= 0 ? index : '-'} · window {l >= 0 ? l : '-'} to {r >= 0 ? r : '-'} · caught {caught}</small>
+    <div aria-label="Line of people" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
+      {team.map((_, i) => cell(i))}
+    </div>
+    <small>catcher {index >= 0 ? index : '-'} · reach {l >= 0 ? `${l} to ${r}` : '-'} · next unused pointer {next >= 0 && next < team.length ? next : 'end'} · caught {caught}</small>
   </div>;
 }
 

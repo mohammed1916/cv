@@ -51,6 +51,11 @@ export function isFreeProblem(problem) {
   if (problem.difficulty === 'Easy') return true;
   return FREE_MEDIUM.has(String(problem.number));
 }
+// Free plan: today's single daily unlock opens this problem until the account's reset time.
+// The server decides which problem is unlocked; this only reads its answer, so a stale cache past reset is never trusted.
+export function unlockedToday(account, number, now = Date.now()) {
+  return Boolean(account?.unlockedProblem && account.unlockedProblem === String(number) && Number(account.dailyUnlockResetsAt || 0) > now);
+}
 // Counts free and Pro problems straight from catalogue rows ([folder, number, title, slug, difficulty, tags, accent]),
 // using the same rule as isFreeProblem. Lets the plan cards show live numbers instead of a typed-in constant.
 export function countPlanProblems(rows) {

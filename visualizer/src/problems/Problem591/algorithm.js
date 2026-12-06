@@ -26,7 +26,7 @@ export function buildTrace(code) {
       const name = gt < 0 ? '' : code.slice(i + 2, gt)
       if (gt < 0 || !stack.length || stack[stack.length - 1] !== name) { ok = false; break }
       stack.pop()
-      push(`Closing </${name}> matches the open tag. Pop it.`, 'close', 8, { index: gt })
+      push(`Closing </${name}> matches the open tag. Pop it.`, 'close', 8, { index: gt, tag: name })
       i = gt + 1
       if (!stack.length && i < code.length) { ok = false; push('The enclosed tag closed before the end of the code.', 'reject', 9); break }
     } else if (code[i] === '<') {
@@ -34,7 +34,7 @@ export function buildTrace(code) {
       const name = gt < 0 ? '' : code.slice(i + 1, gt)
       if (gt < 0 || !TAG.test(name)) { ok = false; break }
       stack.push(name)
-      push(`Opening <${name}> is valid. Push it.`, 'open', 6, { index: gt })
+      push(`Opening <${name}> is valid. Push it.`, 'open', 6, { index: gt, tag: name })
       i = gt + 1
     } else {
       if (!stack.length) { ok = false; break }

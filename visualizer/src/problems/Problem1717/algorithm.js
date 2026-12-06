@@ -75,15 +75,17 @@ export function parseInput(text) {
 function removePairs(text, pair, frames, phase, line, kept) {
   const stack = []
   let taken = 0
+  let position = 0
   for (const c of text) {
     if (stack.length && stack[stack.length - 1] + c === pair) {
       stack.pop()
       taken++
-      frames.push({ phase, activeLine: line, stack: [...stack], message: `Pair "${pair}" removed; ${taken} so far.`, snapshot: { taken: kept + taken, stack: [...stack] } })
+      frames.push({ phase, activeLine: line, stack: [...stack], message: `Pair "${pair}" removed; ${taken} so far.`, snapshot: { taken: kept + taken, stack: [...stack] }, letter: c, position, source: text, paired: true })
     } else {
       stack.push(c)
-      frames.push({ phase, activeLine: line, stack: [...stack], message: `Push "${c}" onto the stack.`, snapshot: { taken: kept + taken, stack: [...stack] } })
+      frames.push({ phase, activeLine: line, stack: [...stack], message: `Push "${c}" onto the stack.`, snapshot: { taken: kept + taken, stack: [...stack] }, letter: c, position, source: text, paired: false })
     }
+    position++
   }
   return { rest: stack.join(''), taken }
 }

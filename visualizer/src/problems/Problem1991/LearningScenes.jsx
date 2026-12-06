@@ -22,11 +22,25 @@ function ExampleStrip({ nums }) {
 // Trace beat for the implementation scenes: the state after this operation.
 function StepState({ step }) {
   const { nums, total, index, left, right, answer } = step.snapshot;
+  const hasIndex = index >= 0;
+  // Left of the current index, the current value, then right of it: the split this step compares.
+  const leftValues = hasIndex ? nums.slice(0, index) : [];
+  const rightValues = hasIndex ? nums.slice(index + 1) : [];
+  const block = (values, label, tone) => <div style={{ display: 'grid', gap: 4, justifyItems: 'center' }} aria-label={label}>
+    <small>{label}</small>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'center' }}>
+      {values.length ? values.map((value, i) => <span key={i} style={{ ...chip(false), background: tone }}>{value}</span>) : <small>empty</small>}
+    </div>
+  </div>;
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }} aria-label="Values">
-      {nums.map((value, i) => <span key={i} style={chip(i === index)}>{value}</span>)}
-    </div>
+    {hasIndex ? <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', alignItems: 'center' }} aria-label="Values">
+      {block(leftValues, `Left sum ${left}`, 'color-mix(in srgb, var(--primary) 14%, transparent)')}
+      <span style={chip(true)} aria-label={`Current index ${index}`}>{nums[index]}</span>
+      {block(rightValues, `Right sum ${right ?? '-'}`, 'var(--surface2)')}
+    </div> : <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }} aria-label="Values">
+      {nums.map((value, i) => <span key={i} style={chip(false)}>{value}</span>)}
+    </div>}
     <small>{`total ${total}`}{index >= 0 ? ` · index ${index} · left ${left}` : ''}{right !== null && right !== undefined ? ` · right ${right}` : ''}{answer >= 0 ? ` · answer ${answer}` : ''}</small>
   </div>;
 }

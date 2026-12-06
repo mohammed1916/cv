@@ -18,10 +18,23 @@ function Answer({ friendship }) {
     : 'Answer: empty'}</output>;
 }
 
+// Join beat: each stored pair with the friends its two friend sets share.
+function CommonLists({ lists }) {
+  return <div aria-label="Common friends per pair" style={{ display: 'grid', gap: 6, justifyItems: 'center' }}>
+    {lists.map(({ a, b, common }) => <div key={`${a}-${b}`} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+      <span style={chip}>[{a}, {b}]</span>
+      <span aria-hidden="true">shares</span>
+      {common.length ? common.map(f => <span key={f} style={{ ...chip, borderColor: 'var(--accent, currentColor)' }}>{f}</span>) : <em>none</em>}
+      <strong>= {common.length}</strong>
+    </div>)}
+  </div>;
+}
+
 // Implementation beat: the rows the frame produced, with its message.
 function StepRows({ step }) {
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
+    {step.commonLists && <CommonLists lists={step.commonLists} />}
     <table aria-label={`Rows after ${step.phase}`} style={{ borderCollapse: 'collapse' }}>
       <thead><tr>{step.cols.map(c => <th key={c} style={{ padding: '4px 8px', border: '1px solid var(--border)' }}>{c}</th>)}</tr></thead>
       <tbody>

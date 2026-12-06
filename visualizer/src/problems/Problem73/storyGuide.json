@@ -20,6 +20,54 @@
     "every row must be a non-empty array of the same length",
     "matrix entries must be numbers"
   ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-row-col", "title": "One zero clears a row and a column" },
+          { "id": "req-original-only", "title": "Only original zeros mark" },
+          { "id": "edge-no-zero", "title": "Edge: no zero" },
+          { "id": "edge-single-cell", "title": "Edge: single cell" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implementation",
+        "title": "Follow the code",
+        "scenes": [
+          { "id": "impl-scan", "title": "Pass 1: scan" },
+          { "id": "impl-mark", "title": "Pass 1: mark" },
+          { "id": "impl-clear", "title": "Pass 2: clear" },
+          { "id": "impl-done", "title": "Finish" }
+        ]
+      },
+      {
+        "id": "method",
+        "label": "Method",
+        "title": "Why two passes",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      }
+    ]
+  },
   "source": [
     "src/problems/Problem73/index.jsx",
     "src/problems/Problem73/SetMatrixZeroesScene.jsx",

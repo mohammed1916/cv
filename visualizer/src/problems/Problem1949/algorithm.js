@@ -85,7 +85,7 @@ export function buildTrace({ friendship }) {
     const common = [...friendsOf.get(a)].filter(f => friendsOf.get(b).has(f))
     return [a, b, common.length, common]
   })
-  frames.push({ phase: 'join', activeLine: L('const common'), pythonLine: P('common = [f'), message: pairs.map(([a, b, c]) => `${a}-${b}: ${c}`).join(', '), stage: 'join', rows: pairs.map(([a, b, c]) => [a, b, c]), cols: ['user1_id', 'user2_id', 'common_friend'], match: [] })
+  frames.push({ phase: 'join', activeLine: L('const common'), pythonLine: P('common = [f'), message: pairs.map(([a, b, c]) => `${a}-${b}: ${c}`).join(', '), stage: 'join', rows: pairs.map(([a, b, c]) => [a, b, c]), cols: ['user1_id', 'user2_id', 'common_friend'], match: [], commonLists: pairs.map(([a, b, , common]) => ({ a, b, common })) })
   const kept = pairs.filter(([, , count]) => count >= 3)
   frames.push({ phase: 'group', activeLine: L('const kept'), pythonLine: P('kept = [p'), message: `${kept.length} pair(s) reach three common friends.`, stage: 'group', rows: kept.map(([a, b, c]) => [a, b, c]), cols: ['user1_id', 'user2_id', 'common_friend'], match: kept.map(([a]) => a) })
   const result = kept.map(([a, b, c]) => [a, b, c]).sort((x, y) => x[0] - y[0] || x[1] - y[1])

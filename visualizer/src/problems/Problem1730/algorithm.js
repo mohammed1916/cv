@@ -82,7 +82,7 @@ export function buildTrace(grid) {
   grid.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '*') { sr = r; sc = c } }))
   const queue = [[sr, sc, 0]]
   const seen = new Set([`${sr},${sc}`])
-  const snap = extra => ({ queue: queue.map(([r, c]) => [r, c]), ...extra })
+  const snap = extra => ({ queue: queue.map(([r, c]) => [r, c]), queueDistance: queue.map(([, , qd]) => qd), ...extra })
   frames.push({ phase: 'start', activeLine: 1, cell: [sr, sc], distance: 0, message: `Start at row ${sr}, column ${sc}.`, snapshot: snap({ seen: [...seen] }) })
   let result = -1
   while (queue.length) {

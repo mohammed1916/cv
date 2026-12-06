@@ -46,7 +46,7 @@ export function buildTrace({ s }) {
   let deleted = 0
   let bCount = 0
   const frames = []
-  const snap = (index, char, choice) => ({ s, index, char, bCount, deleted, choice })
+  const snap = (index, char, choice, extra = {}) => ({ s, index, char, bCount, deleted, choice, ...extra })
   const push = (phase, pcNeedle, pyNeedle, message, snapshot) =>
     frames.push({ phase, activeLine: pc(pcNeedle), pythonLine: py(pyNeedle), message, snapshot })
 
@@ -62,7 +62,7 @@ export function buildTrace({ s }) {
       const deleteEarlierB = bCount
       deleted = Math.min(deleteThis, deleteEarlierB)
       const choice = deleteThis <= deleteEarlierB ? 'delete this a' : 'delete earlier b characters'
-      push('update', 'deleted = Math.min(', 'deleted = min', `Deleting this a costs ${deleteThis}; deleting the ${deleteEarlierB} earlier b characters costs ${deleteEarlierB}. Keep ${deleted}.`, snap(i, ch, choice))
+      push('update', 'deleted = Math.min(', 'deleted = min', `Deleting this a costs ${deleteThis}; deleting the ${deleteEarlierB} earlier b characters costs ${deleteEarlierB}. Keep ${deleted}.`, snap(i, ch, choice, { deleteThis, deleteEarlierB }))
     }
   }
   push('done', 'return deleted;', 'return deleted', `Minimum deletions: ${deleted}.`, snap(null, null, null))

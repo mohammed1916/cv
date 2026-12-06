@@ -54,12 +54,13 @@ export function buildTrace({ employees }) {
   const frames = []
   const fmt = e => [e.id, e.name, e.manager ?? 'NULL', e.salary]
   const cols = ['employee_id', 'name', 'manager_id', 'salary']
-  frames.push({ phase: 'source', activeLine: L('const ids'), pythonLine: P('ids ='), message: `${employees.length} employee row(s) in the table.`, stage: 'source', rows: employees.map(fmt), cols })
+  frames.push({ phase: 'source', activeLine: L('const ids'), pythonLine: P('ids ='), message: `${employees.length} employee row(s) in the table.`, stage: 'source', rows: employees.map(fmt), cols, ids: employees.map(e => e.id) })
   const ids = new Set(employees.map(e => e.id))
   const filtered = employees.filter(e => e.salary < 30000 && e.manager !== null)
-  frames.push({ phase: 'filter', activeLine: L('const filtered'), pythonLine: P('filtered ='), message: `${filtered.length} row(s) earn under 30000 and name a manager.`, stage: 'filter', rows: filtered.map(fmt), cols })
+  frames.push({ phase: 'filter', activeLine: L('const filtered'), pythonLine: P('filtered ='), message: `${filtered.length} row(s) earn under 30000 and name a manager.`, stage: 'filter', rows: filtered.map(fmt), cols, ids: [...ids], filteredIds: filtered.map(e => e.id) })
   const left = filtered.filter(e => !ids.has(e.manager))
-  frames.push({ phase: 'join', activeLine: L('const left'), pythonLine: P('left ='), message: `Manager no longer in the table: ${left.map(e => e.id).join(', ') || 'none'}.`, stage: 'join', rows: left.map(fmt), cols })
+  const checks = filtered.map(e => ({ id: e.id, manager: e.manager, found: ids.has(e.manager) }))
+  frames.push({ phase: 'join', activeLine: L('const left'), pythonLine: P('left ='), message: `Manager no longer in the table: ${left.map(e => e.id).join(', ') || 'none'}.`, stage: 'join', rows: left.map(fmt), cols, ids: [...ids], checks })
   const sorted = left.map(e => e.id).sort((a, b) => a - b)
   frames.push({ phase: 'order', activeLine: L('return left.map'), pythonLine: P('return sorted'), message: 'Result ordered by employee_id.', stage: 'order', rows: sorted.map(id => [id]), cols: ['employee_id'], result: sorted })
   return { input: { employees }, result: sorted, frames }

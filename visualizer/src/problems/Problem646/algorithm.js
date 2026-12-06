@@ -19,7 +19,7 @@ export function buildTrace(pairs) {
     why: `We do this step and repeat it until every pair has been checked. Sorting by right end puts the pair that finishes earliest first, which leaves the most room for later pairs. There are ${sorted.length} pairs and no chain yet.`, compare: null }]
   sorted.forEach((pair, index) => {
     const take = pair[0] > current
-    frames.push({ phase: 'consider', sorted, index, kept: [...kept], current, take, count, activeLine: L('if (left > current)'), pythonLine: P('if left > current'),
+    frames.push({ phase: 'consider', sorted, index, pair, kept: [...kept], current, take, count, activeLine: L('if (left > current)'), pythonLine: P('if left > current'),
       message: `Pair [${pair[0]}, ${pair[1]}]: left ${pair[0]} ${take ? 'is past' : 'does not pass'} ${current === -Infinity ? 'the start' : current}.`,
       why: take
         ? `Pair [${pair[0]}, ${pair[1]}] starts at ${pair[0]}, which is after the chain end${current === -Infinity ? ' at the start' : ` ${current}`}, so it can join the chain without overlapping.`
@@ -29,7 +29,7 @@ export function buildTrace(pairs) {
       count++
       current = pair[1]
       kept.push(index)
-      frames.push({ phase: 'take', sorted, index, kept: [...kept], current, take, count, activeLine: L('current = right'), pythonLine: P('current = right'),
+      frames.push({ phase: 'take', sorted, index, pair, kept: [...kept], current, take, count, activeLine: L('current = right'), pythonLine: P('current = right'),
         message: `Take [${pair[0]}, ${pair[1]}]; the chain ends at ${current}.`,
         why: `Taking [${pair[0]}, ${pair[1]}] makes ${pair[1]} the new chain end. Later pairs must start after ${pair[1]}, and finishing at ${pair[1]} leaves the most room.`, compare: null })
     }

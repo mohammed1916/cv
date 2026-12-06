@@ -44,7 +44,7 @@ export const phases = [
 
 export function parseInput(text) {
   let input
-  try { input = JSON.parse(text) } catch { throw new Error('Enter JSON like {"num":"132","change":[9,8,5,0,3,6,4,2,6,8]}.') }
+  try { input = JSON.parse(text) } catch { throw new Error('Enter JSON like {"num":"2143","change":[1,2,3,4,5,6,7,8,9,0]}.') }
   const { num, change } = input || {}
   if (typeof num !== 'string' || !/^[0-9]{1,12}$/.test(num)) throw new Error('num is 1 to 12 digits.')
   if (!Array.isArray(change) || change.length !== 10 || !change.every(d => Number.isInteger(d) && d >= 0 && d <= 9)) throw new Error('change has ten digits 0 to 9.')

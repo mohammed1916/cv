@@ -52,7 +52,7 @@ export function buildTrace({ n }) {
       const c = Math.floor(Math.sqrt(c2))
       const ok = c <= n && c * c === c2
       if (ok) { count++; hits.push([a, b, c]) }
-      frames.push({ phase: 'scan', activeLine: L('const c2 ='), pythonLine: P('c2 = a'), message: ok ? `(${a}, ${b}, ${c}) is a square triple.` : `${a}² + ${b}² = ${c2} is not a square no larger than n.`, a, b, ok, count, hits: [...hits] })
+      frames.push({ phase: 'scan', activeLine: L('const c2 ='), pythonLine: P('c2 = a'), message: ok ? `(${a}, ${b}, ${c}) is a square triple.` : `${a}² + ${b}² = ${c2} is not a square no larger than n.`, a, b, ok, count, hits: [...hits], c2, c, sq: c * c, bound: n })
     }
   }
   frames.push({ phase: 'done', activeLine: L('return count'), pythonLine: P('return count'), message: `${count} ordered pairs found.`, a: -1, b: -1, ok: null, count, hits: [...hits] })

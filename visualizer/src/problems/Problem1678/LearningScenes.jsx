@@ -27,16 +27,29 @@ function TokenMeanings() {
   </table>;
 }
 
-// Trace beat: the cursor, the token it starts, and the output so far.
+// Trace beat: the characters of the command with the read position marked (command[i] in the code),
+// the token it starts, and the output so far.
+function CharacterCursor({ command, index, token }) {
+  const tokenEnd = token ? index + token.length : index;
+  return <div aria-label="Command characters" style={{ display: 'flex', gap: 3, flexWrap: 'wrap', justifyContent: 'center' }}>
+    {[...command].map((ch, k) => {
+      const inToken = token && k >= index && k < tokenEnd;
+      const at = k === index;
+      return <span key={k} style={{
+        minWidth: 22, textAlign: 'center', fontFamily: 'monospace', padding: '3px 4px', borderRadius: 5,
+        border: '1px solid var(--border)', fontWeight: at ? 700 : 400,
+        background: inToken ? 'color-mix(in srgb, var(--primary) 22%, transparent)' : 'var(--surface)',
+        outline: at ? '2px solid var(--primary)' : 'none',
+      }}>{ch}</span>;
+    })}
+  </div>;
+}
+
 function TraceState({ run, step }) {
   const { index = 0, output = '', token = null } = step?.snapshot ?? {};
-  const tokens = tokenize(run.input);
-  let pos = 0;
-  const starts = tokens.map(t => { const s = pos; pos += t.length; return s; });
-  const current = token ? starts.findIndex((s, k) => s === index && tokens[k] === token) : -1;
   return <div style={{ display: 'grid', gap: 10, justifyItems: 'center' }}>
-    <TokenStrip command={run.input} highlight={current} />
-    <p>Position <code>{index}</code> of {run.input.length}</p>
+    <CharacterCursor command={run.input} index={index} token={token} />
+    <p>Position <code>i = {index}</code> of {run.input.length}</p>
     <p>Current token: <code>{token ?? '-'}</code></p>
     <output aria-label="Output so far" style={{ fontFamily: 'monospace' }}>{output || '(empty)'}</output>
   </div>;

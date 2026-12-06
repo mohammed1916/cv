@@ -7,13 +7,28 @@ export { getLearningSteps }
 
 const chip = { minWidth: 34, padding: 8, textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--text)', background: 'var(--surface2)' }
 
-// One chip per city, labelled with its root in the latest frame.
-function Cities({ n, roots }) {
+// One chip per city, labelled with its root in the latest frame. Cities in `highlight` are outlined,
+// so the pair a step joins or compares is visible on the same picture.
+function Cities({ n, roots, highlight = [], hub }) {
   return <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-    {Array.from({ length: n }, (_, i) => i + 1).map(city => <span key={city} data-city={city} style={chip}>
-      {city}<small style={{ display: 'block', color: 'var(--text-dim)' }}>root {roots[city]}</small>
-    </span>)}
+    {Array.from({ length: n }, (_, i) => i + 1).map(city => {
+      const hot = highlight.includes(city)
+      return <span key={city} data-city={city} data-hot={hot ? 'yes' : undefined} style={{
+        ...chip, fontWeight: hot ? 700 : 400, borderColor: hot ? 'var(--primary)' : chip.border,
+        boxShadow: city === hub ? '0 0 0 2px var(--primary)' : undefined,
+      }}>
+        {city}<small style={{ display: 'block', color: 'var(--text-dim)' }}>root {roots[city]}</small>
+      </span>
+    })}
   </div>
+}
+
+// Shows the frame's pair and what happened to it: a join merges two roots, a query compares them.
+function PairNote({ frame }) {
+  if (!frame?.pair) return null
+  const [a, b] = frame.pair
+  const roots = frame.roots
+  return <p>Pair {a} and {b}: roots {roots[a]} and {roots[b]}{roots[a] === roots[b] ? ', already the same group.' : ', different groups.'}</p>
 }
 
 function QueryList({ queries, answers }) {
@@ -59,10 +74,12 @@ export default function LearningScenes({ scene, run }) {
     return <p>{getLearningSteps({ scene, run })[0].narration}</p>
   }
 
-  // Implementation scenes: show the city roots after the latest frame of this phase.
+  // Implementation scenes: show the city roots after the latest frame of this phase, with the pair it touched outlined.
   const latest = getLearningSteps({ scene, run }).at(-1)?.step ?? run.frames.at(-1)
+  const pair = latest.pair ?? []
   return <>
-    <Cities n={run.input.n} roots={latest.roots} />
+    <Cities n={run.input.n} roots={latest.roots} highlight={pair} hub={id === 'link-multiples' ? pair[0] : undefined} />
+    <PairNote frame={latest} />
     <p role="status">{latest.message}</p>
   </>
 }

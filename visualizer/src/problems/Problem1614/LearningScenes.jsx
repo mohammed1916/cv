@@ -14,13 +14,42 @@ function depthStrip(text) {
   });
 }
 
-function DepthStrip({ text, highlight = null }) {
-  return <div role="img" aria-label={`Depth under each character of ${text}`} className="guided-learning__pieces" style={{ fontFamily: 'monospace' }}>
-    {depthStrip(text).map(({ ch, depth }, i) => <span key={i} className="guided-learning__piece" data-tone={i === highlight ? 'current' : undefined}
-      style={{ outline: i === highlight ? '2px solid var(--text)' : 'none' }}>
-      {ch === ' ' ? '·' : ch}<small style={{ display: 'block', color: 'var(--text-dim)' }}>{depth}</small>
-    </span>)}
+// Column chart: each character is a column whose height is the depth after reading it.
+// The dashed line marks the best depth so far, so the peak is visible as the scan moves.
+function DepthBars({ text, index = null, best = null }) {
+  const cells = depthStrip(text);
+  const top = Math.max(1, ...cells.map(c => c.depth), best ?? 0);
+  const unit = 18;
+  return <figure aria-label={`Depth chart for ${text}`} style={{ margin: '8px 0' }}>
+    <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-end', gap: 4, height: top * unit + 36, fontFamily: 'monospace' }}>
+      {best !== null && <div aria-hidden="true" style={{ position: 'absolute', left: 0, right: 0, bottom: best * unit + 18, borderTop: '1px dashed var(--primary)' }} />}
+      {cells.map(({ ch, depth }, i) => {
+        const current = i === index;
+        const isOpen = ch === '(';
+        return <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 22 }}>
+          <small style={{ color: 'var(--text-dim)' }}>{depth}</small>
+          <div style={{
+            width: 16, height: Math.max(depth, 0) * unit, minHeight: 2, borderRadius: 3,
+            background: current ? 'var(--primary)' : isOpen ? 'var(--surface)' : 'var(--border)',
+            border: current ? '2px solid var(--text)' : '1px solid var(--border)',
+          }} />
+          <span style={{ fontWeight: current ? 700 : 400 }}>{ch === ' ' ? '·' : ch}</span>
+        </div>;
+      })}
+    </div>
+  </figure>;
+}
+
+// The groups currently open, drawn as nested boxes: the innermost is on top.
+function OpenGroups({ depth }) {
+  if (depth <= 0) return <small>No group is open.</small>;
+  return <div aria-label={`${depth} groups open`} style={{ display: 'flex', flexDirection: 'column-reverse', gap: 3, width: 'fit-content' }}>
+    {Array.from({ length: depth }, (_, level) => <span key={level} className="guided-learning__piece" style={{ paddingLeft: 6 + level * 4, fontFamily: 'monospace' }}>group {level + 1}</span>)}
   </div>;
+}
+
+function DepthStrip({ text, highlight = null, best = null }) {
+  return <DepthBars text={text} index={highlight} best={best} />;
 }
 
 export default function LearningScenes({ scene, run }) {
@@ -31,9 +60,12 @@ export default function LearningScenes({ scene, run }) {
     const frames = run.frames.filter(frame => frame.phase === phase);
     const last = frames.at(-1);
     return <>
-      <DepthStrip text={run.input} highlight={last?.snapshot?.index ?? null} />
+      <DepthStrip text={run.input} highlight={last?.snapshot?.index ?? null} best={last?.snapshot?.best ?? null} />
       {last
-        ? <p role="status">Depth {last.snapshot.depth} · best {last.snapshot.best}</p>
+        ? <>
+          <OpenGroups depth={last.snapshot.depth} />
+          <p role="status">Depth {last.snapshot.depth} · best {last.snapshot.best}</p>
+        </>
         : <p>This phase has no frame for the current input.</p>}
     </>;
   }
@@ -42,7 +74,7 @@ export default function LearningScenes({ scene, run }) {
     {run && <p><code>{run.input}</code></p>}
   </>;
   if (id === 'expected-answer') return run
-    ? <><DepthStrip text={run.input} /><p>The answer for this input is <strong>{run.result}</strong>.</p></>
+    ? <><DepthStrip text={run.input} best={run.result} /><p>The answer for this input is <strong>{run.result}</strong>.</p></>
     : null;
   if (id === 'req-characters') return <div className="guided-learning__pieces">
     {[...'(1+2)*3'].map((ch, i) => <Chip key={i} label={ch} tone={/[()]/.test(ch) ? 'depth' : 'ignored'} />)}

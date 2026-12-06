@@ -68,7 +68,7 @@ export function parseInput(text) {
   return { row, col, cells }
 }
 
-function crossingPath(row, col, cells, day) {
+export function crossingPath(row, col, cells, day) {
   const water = Array.from({ length: row }, () => new Array(col).fill(false))
   for (const [r, c] of cells.slice(0, day)) water[r - 1][c - 1] = true
   const seen = Array.from({ length: row }, () => new Array(col).fill(false))

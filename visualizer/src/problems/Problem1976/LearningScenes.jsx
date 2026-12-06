@@ -17,14 +17,43 @@ function RoadRow({ example }) {
   </div>;
 }
 
+// One card per intersection: its best time (d) and route count (w) after this step.
+// The current intersection is filled, the neighbour is outlined, and settled ones carry a mark.
+function IntersectionCards({ step }) {
+  const { settled = [], tags = [], current, neighbour } = step;
+  return <div aria-label="Intersections after this step" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
+    {tags.map((t, i) => {
+      const isCurrent = i === current;
+      const isNeighbour = i === neighbour;
+      const isSettled = settled.includes(i);
+      return <div key={i} style={{
+        minWidth: 64, padding: '6px 8px', borderRadius: 8, textAlign: 'center', fontFamily: 'monospace',
+        border: isNeighbour ? '2px dashed var(--primary)' : '1px solid var(--border)',
+        background: isCurrent ? 'var(--primary)' : 'var(--surface2)',
+        color: isCurrent ? 'var(--on-primary, #fff)' : 'var(--text)',
+      }}>
+        <div><strong>{i}</strong>{isSettled ? ' ✓' : ''}</div>
+        <div>time {t.d === null ? '∞' : t.d}</div>
+        <div>routes {t.w}</div>
+      </div>
+    })}
+  </div>;
+}
+
 // Trace beat for the implementation scenes: the state after this step.
 function StepState({ step }) {
-  const { settled = [], tags = [] } = step;
+  const { settled = [], compare } = step;
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }} aria-label="Times and counts">
-      {tags.map((t, i) => <span key={i} style={chip}>{i}: {t.d === null ? '∞' : t.d} · {t.w}</span>)}
-    </div>
+    {compare && <figure aria-label="Route comparison" style={{ margin: 0, textAlign: 'center' }}>
+      <div style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', fontFamily: 'monospace' }}>
+        <span style={chip}>{compare.left.label}: {compare.left.value}</span>
+        <strong aria-label="Comparison">{compare.op}</strong>
+        <span style={chip}>{compare.right.label}: {compare.right.value === null ? '∞' : compare.right.value}</span>
+      </div>
+      <figcaption>{compare.verdict}</figcaption>
+    </figure>}
+    <IntersectionCards step={step} />
     <small>settled: {settled.length ? settled.join(', ') : 'none'}</small>
   </div>;
 }

@@ -16,26 +16,45 @@ const EDGE_EXAMPLE = {
   'edge-value-bounds': 'twoEntries',
 };
 
+const cellBase = { minWidth: 40, textAlign: 'center', fontFamily: 'monospace', padding: '4px 6px', borderRadius: 6, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)' };
+const hotCell = { ...cellBase, fontWeight: 700, background: 'var(--primary)', color: 'var(--on-primary, #fff)' };
+const pointerText = { fontFamily: 'monospace', minWidth: 40, textAlign: 'center', fontSize: 12 };
+
+// Array cells with the running-minimum pointer (min) and the current pointer (j) drawn under them.
+function ValueCells({ nums, min = -1, current = -1, label }) {
+  return <div aria-label={label} style={{ display: 'grid', gap: 2, justifyItems: 'center' }}>
+    <div style={row}>
+      {nums.map((value, index) => <span key={index} style={index === current || index === min ? hotCell : cellBase}>{value}</span>)}
+    </div>
+    <div style={row}>
+      {nums.map((_, index) => <span key={index} style={pointerText}>
+        {index === min && index === current ? 'min, j' : index === min ? 'min' : index === current ? 'j' : ''}
+      </span>)}
+    </div>
+    <div style={row}>
+      {nums.map((_, index) => <span key={index} style={pointerText}>[{index}]</span>)}
+    </div>
+  </div>;
+}
+
 function ExampleRow({ nums }) {
   const result = buildTrace(nums).result;
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
-    <div style={row} aria-label="Example values">
-      {nums.map((value, index) => <span key={index} style={chip}>{index}: {value}</span>)}
-    </div>
+    <ValueCells nums={nums} label="Example values" />
     <output aria-label="Answer for this example">{`Answer: ${result}`}</output>
   </div>;
 }
 
-// Trace beat for implementation scenes: the state after this operation.
+// Trace beat for implementation scenes: the state after this operation, drawn on the same cells the code reads.
 function StepState({ step }) {
-  const { minValue, best, l, r } = step.snapshot ?? {};
+  const { nums, minValue, best, l, r } = step.snapshot ?? {};
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
+    <ValueCells nums={nums} min={l} current={r} label="Trace cells" />
     <div style={row} aria-label="Trace state">
-      <span style={chip}>smallest so far: {minValue}</span>
+      <span style={chip}>smallest so far: {minValue} (index {l})</span>
+      <span style={chip}>current nums[j]: {nums?.[r]}</span>
       <span style={chip}>best: {best}</span>
-      <span style={chip}>index r: {r}</span>
-      <span style={chip}>index l: {l}</span>
     </div>
   </div>;
 }

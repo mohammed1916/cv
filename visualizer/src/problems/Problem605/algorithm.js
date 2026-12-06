@@ -10,19 +10,19 @@ export function parseInput(text) {
 export function buildTrace({ flowerbed, n }) {
   const bed = [...flowerbed]
   let planted = 0
-  const frames = [{ phase: 'start', index: -1, planted, need: n, bed: [...bed], activeLine: 2, message: `Plant greedily from the left; need ${n} flowers.` }]
+  const frames = [{ phase: 'start', index: -1, planted, need: n, bed: [...bed], codeLine: 2, activeLine: 2, message: `Plant greedily from the left; need ${n} flowers.` }]
   for (let i = 0; i < bed.length && planted < n; i++) {
     const free = bed[i] === 0 && bed[i - 1] !== 1 && bed[i + 1] !== 1
     if (free) {
       bed[i] = 1
       planted++
-      frames.push({ phase: 'plant', index: i, planted, need: n, bed: [...bed], activeLine: 6, message: `Plot ${i} is free: plant here. Total ${planted}.` })
+      frames.push({ phase: 'plant', index: i, planted, need: n, bed: [...bed], codeLine: 5, activeLine: 5, message: `Plot ${i} is free: plant here. Total ${planted}.` })
     } else {
-      frames.push({ phase: 'skip', index: i, planted, need: n, bed: [...bed], activeLine: 4, message: `Plot ${i} is ${bed[i] === 1 ? 'taken' : 'next to a flower'}; skip it.` })
+      frames.push({ phase: 'skip', index: i, planted, need: n, bed: [...bed], codeLine: 4, activeLine: 4, message: `Plot ${i} is ${bed[i] === 1 ? 'taken' : 'next to a flower'}; skip it.` })
     }
   }
   const result = planted >= n
-  frames.push({ phase: 'done', index: bed.length - 1, planted, need: n, bed: [...bed], result, activeLine: 8, message: result ? `Planted ${planted} ≥ ${n}: possible.` : `Only ${planted} fit: impossible.` })
+  frames.push({ phase: 'done', index: bed.length - 1, planted, need: n, bed: [...bed], result, codeLine: 7, activeLine: 7, message: result ? `Planted ${planted} ≥ ${n}: possible.` : `Only ${planted} fit: impossible.` })
   return { input: { flowerbed, n }, result, frames }
 }
 

@@ -92,6 +92,22 @@ export function parseInput(text) {
   return { s, k }
 }
 
+// Additive teaching data: which positions of s the greedy scan uses to match seq repeated k times.
+function greedyMatch(s, seq, k) {
+  const positions = []
+  if (!seq) return { seq, positions, complete: true }
+  let index = 0
+  for (let rep = 0; rep < k; rep++) {
+    for (const ch of seq) {
+      const found = s.indexOf(ch, index)
+      if (found === -1) return { seq, positions, complete: false }
+      positions.push(found)
+      index = found + 1
+    }
+  }
+  return { seq, positions, complete: true }
+}
+
 export function buildTrace({ s, k }) {
   const frames = []
   const letters = []
@@ -102,6 +118,8 @@ export function buildTrace({ s, k }) {
   const add = (phase, c, p, message, level, best) => frames.push({
     phase, activeLine: C(c), pythonLine: P(p), message,
     snapshot: { s, k, letters: letters.slice(), level, best },
+    match: greedyMatch(s, best, k),
+    counts: Object.fromEntries(letters.map(ch => [ch, s.split(ch).length - 1])),
   })
   add('start', 'const letters = []', 'letters = [', `Usable letters: ${letters.join(', ') || 'none'}.`, [''], '')
   let level = ['']

@@ -2,17 +2,24 @@ import { getLearningSteps } from './learningSteps.js'
 
 export { getLearningSteps }
 
-// Each scene shows the run's arr and pieces. Implementation beats also mark the position the trace is on.
+// Each scene shows the run's arr and pieces. Implementation beats mark the walk position, the covered prefix,
+// and the span of arr that the current piece must equal (or the piece that failed to line up).
 export default function LearningScenes({ scene, beat, run }) {
   const { arr, pieces } = run.input
-  const current = beat?.step?.i ?? -1
-  const matched = beat?.step?.snapshot?.used ?? []
+  const step = beat?.step
+  const current = step?.i ?? -1
+  const matched = step?.snapshot?.used ?? []
+  const covered = step?.snapshot?.i ?? 0
+  const span = step?.piece ? { from: current, to: current + step.piece.length } : null
+  const starter = step && step.phase === 'fail' ? pieces.find(piece => piece[0] === arr[current]) : null
+  const failSpan = starter ? { from: current, to: current + starter.length } : null
+  const hot = span ?? failSpan
   return <>
     <p>{beat?.narration}</p>
     <div className="guided-learning__pieces" aria-label="arr and pieces">
       <div>
-        <small>arr</small>
-        <div>{arr.map((value, k) => <span key={k} className="guided-learning__piece" data-current={k === current ? 'true' : undefined} data-matched={k < (beat?.step?.snapshot?.i ?? 0) ? 'true' : undefined}>{value}</span>)}</div>
+        <small>arr (walk position {current >= 0 ? current : 'start'}, covered {covered} of {arr.length})</small>
+        <div>{arr.map((value, k) => <span key={k} className="guided-learning__piece" data-current={k === current ? 'true' : undefined} data-matched={k < covered ? 'true' : undefined} data-span={hot && k >= hot.from && k < hot.to ? (span ? 'match' : 'fail') : undefined}>{value}</span>)}</div>
       </div>
       <div>
         <small>pieces</small>

@@ -34,12 +34,29 @@ function RatioRows({ rects }) {
   </div>;
 }
 
-// Trace beat for the implementation scenes: the state after this operation.
+// Trace beat for the implementation scenes: the rectangles seen so far, the current one, and the earlier partners it pairs with.
 function StepState({ step }) {
-  const { groups = [], pairs = 0, key = null } = step.snapshot ?? {};
-  return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
+  const { rects = [], index = -1, groups = [], pairs = 0, key = null } = step.snapshot ?? {};
+  const isPair = step.phase === 'pair';
+  const cell = i => {
+    const current = i === index;
+    const partner = isPair && i < index && key !== null && ratioKey(...rects[i]) === key;
+    return {
+      minWidth: 84, textAlign: 'center', fontFamily: 'monospace', padding: '6px 8px', borderRadius: 8,
+      border: current ? '2px solid var(--primary)' : partner ? '2px dashed var(--primary)' : '1px solid var(--border)',
+      background: current ? 'var(--primary)' : partner ? 'var(--primary-glow)' : 'var(--surface)',
+      color: current ? 'var(--on-primary, #fff)' : 'var(--text)', fontWeight: current ? 700 : 400,
+    };
+  };
+  return <div style={{ display: 'grid', gap: 10, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    {key && <small>current key {key}</small>}
+    <div aria-label="Rectangles seen so far" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
+      {rects.slice(0, Math.max(index + 1, 0)).map(([w, h], i) => <div key={i} style={cell(i)}>
+        <div>[{w}, {h}]</div>
+        <small>{ratioKey(w, h)}</small>
+      </div>)}
+    </div>
+    {isPair && <small>Dashed rectangles are earlier partners with ratio {key}.</small>}
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }} aria-label="Map of ratio counts">
       {groups.length ? groups.map(([k, c]) => <span key={k} style={chip}>{k} → {c}</span>) : <em>empty map</em>}
     </div>

@@ -44,13 +44,18 @@ export function buildTrace({ s1, n1, s2, n2 }) {
   for (let start = 0; start < m; start++) {
     let j = start
     let c = 0
+    // scan records each letter of this pass: the pointer before and after it, and whether it completed a copy.
+    const scan = []
     for (const ch of s1) {
+      const before = j
+      const doneBefore = c
       if (ch === s2[j]) j++
       if (j === m) { j = 0; c++ }
+      scan.push({ ch, from: before, to: j, wrapped: c > doneBefore })
     }
     cnt[start] = c
     nxt[start] = j
-    frames.push(snapshot({ phase: 'table', activeLine: 8, start, from: null, j: null, total: 0, block: 0,
+    frames.push(snapshot({ phase: 'table', activeLine: 8, start, from: null, j: null, total: 0, block: 0, scan,
       why: `Pointer ${start} starts at s2[${start}]. Scanning one copy of s1 matches ${c} full copies of s2, and the pointer ends at s2[${j}], so this row is now known.`,
       compare: null,
       message: `Pointer ${start}: one copy of s1 completes ${c} copies of s2 and leaves the pointer at ${j}.` }))

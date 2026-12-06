@@ -19,10 +19,41 @@ function BucketTable({ counts = {}, current }) {
   </table>
 }
 
+// Upper triangle of the value grid: each cell is one unordered pair (i < j) and shows its product.
+// The current pair is marked, and every cell in the same bucket (same product) is shaded.
+function PairGrid({ input, current, product }) {
+  return <table className="guided-table" aria-label="Pair products grid">
+    <thead><tr><th>×</th>{input.map(v => <th key={v}>{v}</th>)}</tr></thead>
+    <tbody>{input.map((a, i) => <tr key={a}>
+      <th>{a}</th>
+      {input.map((b, j) => {
+        if (j <= i) return <td key={b} aria-hidden="true">·</td>
+        const p = a * b
+        const isCurrent = current && current[0] === a && current[1] === b
+        const inBucket = product !== undefined && p === product
+        return <td key={b}
+          data-current={isCurrent ? 'true' : undefined}
+          data-match={inBucket ? 'true' : undefined}
+          style={inBucket ? { background: 'var(--primary)', color: 'var(--on-primary, #fff)', fontWeight: 700 } : undefined}>{p}</td>
+      })}
+    </tr>)}</tbody>
+  </table>
+}
+
 function PairList({ run }) {
   const pairs = []
   run.input.forEach((a, i) => run.input.forEach((b, j) => { if (j > i) pairs.push([a, b]) }))
   return <div className="guided-learning__pieces">{pairs.map(([a, b]) => <Chip key={`${a}-${b}`} label={`${a} × ${b} = ${a * b}`} />)}</div>
+}
+
+// The product with the most pairs in this run, or undefined when no product repeats.
+function largestBucket(run) {
+  const counts = run.frames.at(-1).snapshot.counts
+  let best
+  for (const key of Object.keys(counts)) {
+    if (counts[key] > 1 && (best === undefined || counts[key] > counts[best])) best = Number(key)
+  }
+  return best
 }
 
 function EdgeView({ sceneId }) {
@@ -50,7 +81,8 @@ export default function LearningScenes({ scene, run, beat }) {
   </>
 
   if (id === 'distinct-values' || id === 'equal-products' || id === 'unordered-pairs') return <>
-    <p>Every unordered pair of positions from the current input:</p>
+    <p>Every unordered pair of positions from the current input, shown as a grid of products:</p>
+    <PairGrid input={run.input} />
     <PairList run={run} />
   </>
 
@@ -63,8 +95,15 @@ export default function LearningScenes({ scene, run, beat }) {
 
   if (id.startsWith('edge-')) return <EdgeView sceneId={id} />
 
-  if (id === 'product-buckets' || id === 'choose-two' || id === 'why-eight') return <>
-    <BucketTable counts={run.frames.at(-1).snapshot.counts} />
+  if (id === 'product-buckets') return <>
+    <p>Pairs with the same product share a bucket. Shaded cells show the largest bucket:</p>
+    <PairGrid input={run.input} product={largestBucket(run)} />
+    <BucketTable counts={run.frames.at(-1).snapshot.counts} current={largestBucket(run)} />
+  </>
+
+  if (id === 'choose-two' || id === 'why-eight') return <>
+    <PairGrid input={run.input} product={largestBucket(run)} />
+    <BucketTable counts={run.frames.at(-1).snapshot.counts} current={largestBucket(run)} />
   </>
 
   if (id === 'four-loops' || id === 'pair-map' || id === 'sorted-products' || id === 'chosen-pair-map') return <>
@@ -77,6 +116,7 @@ export default function LearningScenes({ scene, run, beat }) {
     const counts = step.snapshot?.counts ?? {}
     return <>
       {step.pair && <div className="guided-learning__pieces"><Chip label={`${step.pair[0]} × ${step.pair[1]} = ${step.product}`} current /></div>}
+      <PairGrid input={run.input} current={step.pair} product={step.product} />
       <BucketTable counts={counts} current={step.product} />
       <output aria-label="Running total">Running total: {step.snapshot?.answer ?? 0}</output>
     </>

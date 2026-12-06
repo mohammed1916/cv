@@ -14,7 +14,8 @@ export function buildTrace(points) {
   frames.push({ phase: 'sort', pairs, sorted: sorted.map(p => ({ ...p })), activeLine: 3, message: `Sorted squared distances: ${sorted.map(p => p.d).join(', ')}.` })
   const [s1, s2, s3, s4, d1, d2] = sorted.map(p => p.d)
   const result = s1 > 0 && s1 === s2 && s2 === s3 && s3 === s4 && d1 === d2 && d1 === 2 * s1
-  frames.push({ phase: 'done', pairs, sorted: sorted.map(p => ({ ...p })), result, activeLine: 5, message: result
+  const check = { positive: s1 > 0, fourEqual: s1 === s2 && s2 === s3 && s3 === s4, diagonalsEqual: d1 === d2, doubled: d1 === 2 * s1 }
+  frames.push({ phase: 'done', pairs, sorted: sorted.map(p => ({ ...p })), result, check, activeLine: 5, message: result
     ? 'Four equal sides and two equal diagonals of length √2 × side: a square.'
     : 'The distances do not form four equal sides and two equal diagonals.' })
   return { input: points, result, frames }

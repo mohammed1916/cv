@@ -13,7 +13,24 @@ export const PLANS = {
 export function priceFor(plan, currency) {
   return Object.hasOwn(PRICES, currency || '') && Object.hasOwn(PRICES[currency], plan) ? PRICES[currency][plan] : null;
 }
-export const TRIAL_MS = 3 * 86400000;
+// Free Pro days granted once per account at sign-in (user-facing copy calls these "free 30 days").
+export const TRIAL_MS = 30 * 86400000;
+// Free plan: one Pro problem can be unlocked per UTC day. The unlock is kept in accounts/{uid}.dailyUnlock.
+const DAY_MS = 86400000;
+function dayKey(now) { return new Date(now).toISOString().slice(0, 10); }
+function nextDayStart(now) { return Math.floor(now / DAY_MS + 1) * DAY_MS; }
+export function dailyUnlockStatus(data = {}, now = Date.now()) {
+  const used = data.dailyUnlock?.day === dayKey(now);
+  return {
+    dailyUnlockAvailable: !used,
+    unlockedProblem: used ? String(data.dailyUnlock.number) : null,
+    dailyUnlockResetsAt: nextDayStart(now),
+  };
+}
+export function dailyUnlockGrant(data = {}, number, now = Date.now()) {
+  if (!dailyUnlockStatus(data, now).dailyUnlockAvailable) return null;
+  return { dailyUnlock: { day: dayKey(now), number: String(number) } };
+}
 export function status(data = {}, now = Date.now()) {
   const paidExpiresAt = Number(data.expiresAt || 0);
   const trialEndsAt = Number(data.trialEndsAt || 0);

@@ -10,15 +10,25 @@ function ValueRow({ values, label }) {
   </div>;
 }
 
-// Trace beat for the implementation scenes: the state after this frame.
+// Trace beat for the implementation scenes: the array, the sorted target and the groups at this frame.
+// A position highlight marks the value under the check, and the group that holds it is outlined.
 function StepState({ step }) {
-  const { nums = [], sorted = [], index, groups = [] } = step.snapshot ?? {};
+  const { nums = [], sorted = [], index = -1, groups = [] } = step.snapshot ?? {};
+  const at = index >= 0 ? index : -1;
+  const groupOf = value => groups.findIndex(g => g.includes(value));
+  const hotGroups = at >= 0 ? new Set([groupOf(nums[at]), groupOf(sorted[at])]) : new Set();
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <ValueRow values={nums} label="Current array" />
-    {sorted.length > 0 && <ValueRow values={sorted} label="Sorted target" />}
-    {index !== undefined && index >= 0 && <small>position {index}</small>}
-    <small>{groups.length ? groups.map(g => `{${g.join(', ')}}`).join('  ') : 'no groups yet'}</small>
+    <ValueRow values={nums.map((v, i) => i === at ? `[${v}]` : v)} label="Current array" />
+    {sorted.length > 0 && <ValueRow values={sorted.map((v, i) => i === at ? `[${v}]` : v)} label="Sorted target" />}
+    {at >= 0 && <small>position {at}: current {nums[at]}, target {sorted[at]}</small>}
+    <div aria-label="Groups" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
+      {groups.length === 0 && <small>no groups yet</small>}
+      {groups.map((g, gi) => <span key={gi} style={{
+        ...chip, fontWeight: hotGroups.has(gi) ? 700 : 400,
+        borderColor: hotGroups.has(gi) ? 'var(--primary)' : 'var(--border)',
+      }}>{`{${g.join(', ')}}`}</span>)}
+    </div>
   </div>;
 }
 

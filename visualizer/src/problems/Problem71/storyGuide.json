@@ -27,5 +27,113 @@
     "src/problems/Problem71/index.jsx",
     "src/problems/Problem71/SimplifyPathScene.jsx",
     "src/problems/Problem71/algorithm.js"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-pieces",
+            "title": "Slashes make pieces"
+          },
+          {
+            "id": "req-markers",
+            "title": "Dot and empty pieces"
+          },
+          {
+            "id": "req-parent-root",
+            "title": "Parent stops at root"
+          },
+          {
+            "id": "edge-root-parent",
+            "title": "Edge: parent at root"
+          },
+          {
+            "id": "edge-double-slash",
+            "title": "Edge: doubled slashes"
+          },
+          {
+            "id": "edge-dots-name",
+            "title": "Edge: dots in a name"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-stack-top",
+            "title": "Only the top changes"
+          },
+          {
+            "id": "intuition-one-pass",
+            "title": "One pass is enough"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implementation",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "impl-split",
+            "title": "Split and start"
+          },
+          {
+            "id": "impl-skip",
+            "title": "Skip ignored pieces"
+          },
+          {
+            "id": "impl-pop",
+            "title": "Parent removes top"
+          },
+          {
+            "id": "impl-push",
+            "title": "Push a directory"
+          },
+          {
+            "id": "impl-join",
+            "title": "Join the stack"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -5,6 +5,7 @@ import { edgeExamples, IMPLEMENTATION_IDS, getLearningSteps } from './learningSt
 export { getLearningSteps }
 
 const chip = { fontFamily: 'monospace', padding: '3px 8px', border: '1px solid var(--border)', borderRadius: 6, marginRight: 6 }
+const cell = { minWidth: 40, textAlign: 'center', border: '1px solid var(--border)', borderRadius: 4, padding: 4, fontFamily: 'monospace' }
 
 function NumberRow({ nums, target }) {
   return <div aria-label="Example numbers" style={{ display: 'grid', gap: 6 }}>
@@ -13,18 +14,40 @@ function NumberRow({ nums, target }) {
   </div>
 }
 
-function Snapshot({ step }) {
-  const { prefix, count, seen } = step.snapshot
+// Cells for each number, with the running prefix sum under it. The window of the current
+// candidate subarray (after the last cut) is shaded, so overlap with a taken subarray is visible.
+function Strip({ nums, step }) {
+  const { index, lastCut, need, matched } = step.snapshot
+  let running = 0
+  const prefixes = nums.map(v => (running += v))
+  return <div aria-label="Number cells" style={{ display: 'grid', gap: 6 }}>
+    <div style={{ display: 'flex', gap: 6 }}>
+      {nums.map((v, i) => {
+        const inWindow = i > lastCut && i <= index
+        const current = i === index
+        return <div key={i} style={{ ...cell, background: inWindow ? 'var(--surface2)' : 'transparent', borderWidth: current ? 2 : 1 }}>
+          <div>{v}</div>
+          <small style={{ color: i <= index ? 'var(--text)' : 'var(--text-dim)' }}>P {prefixes[i]}</small>
+        </div>
+      })}
+    </div>
+    {need !== undefined && <small>Current prefix minus target: <strong>{need}</strong>{matched !== undefined && (matched ? ' (remembered, so a subarray closes here)' : ' (not remembered, so no subarray ends here)')}</small>}
+  </div>
+}
+
+function Snapshot({ step, nums }) {
+  const { prefix, count, seen, need, matched } = step.snapshot
   return <div aria-label="Trace state" style={{ display: 'grid', gap: 6 }}>
+    {nums && <Strip nums={nums} step={step} />}
     <p>Prefix sum: <strong>{prefix}</strong> · Subarrays taken: <strong>{count}</strong></p>
-    <p>Remembered prefixes: {seen.map(v => <code key={v} style={{ marginRight: 6 }}>{v}</code>)}</p>
+    <p aria-label="Remembered prefixes">Remembered prefixes: {seen.map(v => <code key={v} style={{ marginRight: 6, fontWeight: matched && v === need ? 700 : 400, outline: matched && v === need ? '1px solid var(--text)' : 'none' }}>{v}</code>)}</p>
   </div>
 }
 
 export default function LearningScenes({ scene, run, beat }) {
   const id = scene.id
   if (IMPLEMENTATION_IDS.includes(id)) {
-    return beat?.step ? <Snapshot step={beat.step} /> : <p>This phase does not run for the current input.</p>
+    return beat?.step ? <Snapshot step={beat.step} nums={run?.input?.nums} /> : <p>This phase does not run for the current input.</p>
   }
   if (edgeExamples[id]) {
     const example = edgeExamples[id]

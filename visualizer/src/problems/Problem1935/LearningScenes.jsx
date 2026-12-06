@@ -5,6 +5,22 @@ export { getLearningSteps } from './learningSteps.js';
 
 const chip = { fontFamily: 'monospace', padding: '3px 8px', border: '1px solid var(--border)', borderRadius: 6, background: 'var(--surface2)', color: 'var(--text)' };
 
+// The current word letter by letter. The letter that hits the broken set is marked, and the scan stops there.
+function LetterScan({ letters, hitAt, broken }) {
+  if (!letters?.length) return null;
+  return <div aria-label="Letters scanned" style={{ display: 'grid', gap: 6, justifyItems: 'center' }}>
+    <div style={{ display: 'flex', gap: 4 }}>
+      {letters.map((ch, i) => {
+        const hit = i === hitAt;
+        const skipped = hitAt >= 0 && i > hitAt;
+        return <span key={i} style={{ ...chip, fontWeight: hit ? 700 : 400, opacity: skipped ? 0.4 : 1, background: hit ? 'var(--primary)' : 'var(--surface2)', color: hit ? 'var(--on-primary, #fff)' : 'var(--text)' }}>{ch}</span>;
+      })}
+    </div>
+    <small>{hitAt >= 0 ? `${letters[hitAt]} is in the broken set, so the scan stops` : 'no letter is in the broken set, so every letter is checked'}</small>
+    {broken && <small>broken set: {broken.length ? broken.join(' ') : 'none'}</small>}
+  </div>;
+}
+
 function WordRow({ verdicts }) {
   return <ul aria-label="Words checked" style={{ listStyle: 'none', padding: 0, display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
     {verdicts.map((v, i) => <li key={i} style={chip}>{v.word}: {v.ok ? 'typable' : `blocked by ${v.bad}`}</li>)}
@@ -27,6 +43,7 @@ function StepState({ step }) {
   const verdicts = step.verdicts ?? [];
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
+    <LetterScan letters={step.letters} hitAt={step.hitAt} broken={step.broken} />
     <WordRow verdicts={verdicts} />
     <output aria-label="Typable so far">{`Typable so far: ${step.typable}`}</output>
   </div>;

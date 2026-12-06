@@ -1,0 +1,109 @@
+{
+  "number": "3561",
+  "title": "Resulting String After Adjacent Removals",
+  "goal": "Remove adjacent consecutive letters, leftmost pair first, and report what remains.",
+  "strategy": "Use a stack. A new letter cancels the top letter when they are consecutive; otherwise it is pushed. Only the top can touch the new letter, so one pass is enough.",
+  "phases": ["start", "push", "remove", "done"],
+  "phasePurposes": {
+    "start": "Begin with an empty stack.",
+    "push": "The letter does not cancel the top, so it stays.",
+    "remove": "The letter and the top letter are consecutive, so both are removed.",
+    "done": "Report what remains on the stack."
+  },
+  "edgeCases": [
+    "One letter",
+    "Consecutive pair exposes new neighbours",
+    "a and z are consecutive around the circle",
+    "No consecutive pair",
+    "Everything cancels",
+    "Long run of 20 letters"
+  ],
+  "checks": [],
+  "inputRules": [
+    "s is 1 to 20 lowercase letters, enforced by the parser."
+  ],
+  "verification": {
+    "status": "node-tests",
+    "reason": "Node tests cover the guide structure, edge examples and the leftmost-removal oracle. Browser checks have not been run."
+  },
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          { "id": "req-consecutive", "title": "What counts as consecutive" },
+          { "id": "req-adjacent-removal", "title": "Only touching letters cancel" },
+          { "id": "req-leftmost-result", "title": "Leftmost order matters" },
+          { "id": "edge-single-letter", "title": "Edge: one letter" },
+          { "id": "edge-cancel-pair", "title": "Edge: new neighbours" },
+          { "id": "edge-circular-az", "title": "Edge: a and z wrap" },
+          { "id": "edge-no-cancel", "title": "Edge: no consecutive pair" },
+          { "id": "edge-full-cancel", "title": "Edge: everything cancels" },
+          { "id": "edge-long-run", "title": "Edge: long run" }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          { "id": "intuition-top-is-neighbour", "title": "Only the top can touch" },
+          { "id": "intuition-cancel-reveals", "title": "A cancel reveals a neighbour" },
+          { "id": "intuition-push-or-cancel", "title": "Push or cancel" }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          { "id": "alt-repeat-scan", "title": "Rescan until stable" },
+          { "id": "alt-rebuild-string", "title": "Rebuild the string" },
+          { "id": "alt-two-passes", "title": "Mark, then remove" }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          { "id": "chosen-strategy", "title": "Chosen strategy" }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          { "id": "impl-start", "title": "Start" },
+          { "id": "impl-check", "title": "Compare with the top" },
+          { "id": "impl-remove", "title": "Cancel the pair" },
+          { "id": "impl-push", "title": "Push the letter" },
+          { "id": "impl-done", "title": "Result" }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
+}

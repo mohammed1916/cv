@@ -3,13 +3,33 @@ import { getLearningSteps } from './learningSteps.js';
 
 export { getLearningSteps };
 
+// Cells left of the block are removed from the left end, cells right of it from the right end.
+// The kept block is the middle; its sum is compared with the target total minus x.
 function ArrayStrip({ run, snapshot }) {
-  const { left = null, right = null } = snapshot ?? {};
-  const inBlock = i => left !== null && right !== null && left <= right && i >= left && i <= right;
-  return <div className="guided-learning__pieces" aria-label="Array values">
-    {run.input.nums.map((value, i) => <span key={i} className="guided-learning__piece" data-tone={inBlock(i) ? 'g1' : undefined}>
-      {value}<small> #{i}</small>
-    </span>)}
+  const { left = null, right = null, window = 0, target = 0 } = snapshot ?? {};
+  const hasBlock = left !== null && right !== null && left <= right;
+  const inBlock = i => hasBlock && i >= left && i <= right;
+  const removedLeft = i => hasBlock ? i < left : false;
+  const removedRight = i => hasBlock ? i > right : false;
+  const maxSum = Math.max(target, window, 1);
+  return <div style={{ display: 'grid', gap: 6 }}>
+    <div className="guided-learning__pieces" aria-label="Array values">
+      {run.input.nums.map((value, i) => {
+        const tone = inBlock(i) ? 'g1' : undefined;
+        const faded = removedLeft(i) || removedRight(i);
+        return <span key={i} className="guided-learning__piece" data-tone={tone} style={{ opacity: faded ? 0.35 : 1, textDecoration: faded ? 'line-through' : 'none' }}>
+          {value}<small> #{i}</small>
+          {hasBlock && i === left && <small> L</small>}
+          {hasBlock && i === right && <small> R</small>}
+        </span>;
+      })}
+    </div>
+    <div aria-label="Block sum against target" style={{ display: 'grid', gap: 4, fontSize: 13 }}>
+      <div>Kept block sum {window} of target {target}</div>
+      <div style={{ height: 8, background: 'var(--surface-2, #eee)', borderRadius: 4, overflow: 'hidden' }}>
+        <div style={{ width: `${Math.min(100, (window / maxSum) * 100)}%`, height: '100%', background: window === target ? '#2e7d32' : window > target ? '#c62828' : '#1565c0' }} />
+      </div>
+    </div>
   </div>;
 }
 

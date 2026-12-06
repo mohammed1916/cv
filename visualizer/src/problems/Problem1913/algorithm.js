@@ -42,12 +42,12 @@ export function buildTrace({ nums }) {
   const sorted = [...nums].sort((a, b) => a - b)
   const n = sorted.length
   const roleOf = i => (i >= n - 2 ? 'big' : i <= 1 ? 'small' : '')
-  frames.push({ phase: 'sort', activeLine: L('const sorted ='), pythonLine: P('ordered = sorted'), message: 'Sort the values ascending.', sorted, big: null, small: null, result: null })
+  frames.push({ phase: 'sort', activeLine: L('const sorted ='), pythonLine: P('ordered = sorted'), message: 'Sort the values ascending.', input: nums, sorted, big: null, small: null, result: null })
   const big = sorted[n - 1] * sorted[n - 2]
-  frames.push({ phase: 'largest', activeLine: L('const big ='), pythonLine: P('big = ordered'), message: `Largest two: ${sorted[n - 2]} and ${sorted[n - 1]}, product ${big}.`, sorted, big, small: null, result: null, roleOf })
+  frames.push({ phase: 'largest', activeLine: L('const big ='), pythonLine: P('big = ordered'), message: `Largest two: ${sorted[n - 2]} and ${sorted[n - 1]}, product ${big}.`, input: nums, sorted, big, small: null, result: null, roleOf })
   const small = sorted[0] * sorted[1]
-  frames.push({ phase: 'smallest', activeLine: L('const small ='), pythonLine: P('small = ordered'), message: `Smallest two: ${sorted[0]} and ${sorted[1]}, product ${small}.`, sorted, big, small, result: null, roleOf })
+  frames.push({ phase: 'smallest', activeLine: L('const small ='), pythonLine: P('small = ordered'), message: `Smallest two: ${sorted[0]} and ${sorted[1]}, product ${small}.`, input: nums, sorted, big, small, result: null, roleOf })
   const result = big - small
-  frames.push({ phase: 'done', activeLine: L('return big'), pythonLine: P('return big - small'), message: `${big} - ${small} = ${result}.`, sorted, big, small, result, roleOf })
+  frames.push({ phase: 'done', activeLine: L('return big'), pythonLine: P('return big - small'), message: `${big} - ${small} = ${result}.`, input: nums, sorted, big, small, result, roleOf })
   return { input: { nums }, result, frames }
 }

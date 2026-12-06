@@ -20,12 +20,40 @@ function Example({ segments, answer }) {
   </div>;
 }
 
+// Number line for the sweep: one bar per segment, the current stretch shaded, and the pieces written so far below.
+function NumberLine({ segments, left, right, painting }) {
+  const lo = Math.min(...segments.map(s => s[0]));
+  const hi = Math.max(...segments.map(s => s[1]));
+  const W = 480, pad = 20, rowH = 22;
+  const x = v => pad + (v - lo) / (hi - lo) * (W - 2 * pad);
+  const pieceY = 20 + segments.length * rowH + 14;
+  const H = pieceY + 26;
+  const active = left !== null && right !== null ? segments.filter(([s, e]) => s <= left && right <= e) : [];
+  return <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: W }} role="img" aria-label="Number line sweep">
+    {left !== null && right !== null && <rect x={x(left)} y={4} width={Math.max(2, x(right) - x(left))} height={H - 8} fill="var(--surface2)" stroke="var(--border)" />}
+    {segments.map(([s, e, c], i) => {
+      const on = active.includes(segments[i]);
+      return <g key={i}>
+        <line x1={x(s)} x2={x(e)} y1={24 + i * rowH} y2={24 + i * rowH} stroke={on ? 'var(--text)' : 'var(--border)'} strokeWidth={on ? 6 : 3} />
+        <text x={x(s)} y={18 + i * rowH} fontSize={10} fill="var(--text)">{`colour ${c}`}</text>
+      </g>;
+    })}
+    <line x1={pad} x2={W - pad} y1={pieceY - 6} y2={pieceY - 6} stroke="var(--border)" />
+    {painting.map(([s, e, m], i) => <g key={`${s}-${e}-${i}`}>
+      <rect x={x(s)} y={pieceY} width={Math.max(2, x(e) - x(s))} height={12} fill="var(--text)" opacity={0.25 + Math.min(m, 9) / 12} />
+      <text x={x(s)} y={pieceY + 24} fontSize={10} fill="var(--text)">{`${s}-${e}: ${m}`}</text>
+    </g>)}
+    {[...new Set(segments.flatMap(([s, e]) => [s, e]))].map(v => <text key={v} x={x(v)} y={H - 1} fontSize={8} textAnchor="middle" fill="var(--text)">{v}</text>)}
+  </svg>;
+}
+
 // Trace beat for implementation scenes: the state after this frame.
-function StepState({ step }) {
+function StepState({ step, segments }) {
   const { left, right, total, painting = [], result } = step;
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
     {step.phase === 'sweep' && left !== null && <small>stretch [{left}, {right}) · running total {total}</small>}
+    {step.phase === 'sweep' && segments && <NumberLine segments={segments} left={left} right={right} painting={painting} />}
     <div style={row} aria-label="Pieces so far">
       {painting.length ? painting.map(([s, e, m]) => <span key={`${s}-${e}`} style={chip}>[{s}, {e}) = {m}</span>) : <em>no pieces yet</em>}
     </div>
@@ -71,6 +99,6 @@ export default function LearningScenes({ scene, beat, run }) {
   if (id === 'edge-limits') return <p role="note">More than six segments, a coordinate outside 1 to 20, or a colour outside 1 to 9 is rejected before the trace starts.</p>;
   if (id === 'running-sum' || id === 'boundaries-only' || id === 'merge-rule') return <Example segments={edgeExamples.equalSums} answer={edgeAnswers.equalSums} />;
   if (id === 'chosen-strategy') return <p>Sort the endpoints, then sweep them once, keeping a running total.</p>;
-  if (beat?.step) return <StepState step={beat.step} />;
+  if (beat?.step) return <StepState step={beat.step} segments={run?.input.segments} />;
   return null;
 }

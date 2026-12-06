@@ -16,10 +16,29 @@ export default function LearningScenes({ scene, run, beat }) {
     <Letters label="Destination indices" items={indices} />
     <p>Output: <code>{run.result}</code></p>
   </>
-  if (beat?.step) return <>
-    <p role="status">{beat.step.message}</p>
-    <Letters label="Destination slots" items={beat.step.snapshot.slots} />
-  </>
+  if (beat?.step) {
+    const { i, slots } = beat.step.snapshot
+    const cell = (highlight, extra) => ({
+      width: 40, textAlign: 'center', fontFamily: 'monospace', padding: 4, boxSizing: 'border-box', borderRadius: 6,
+      border: `${highlight ? 2 : 1}px solid ${highlight ? 'var(--text)' : 'var(--border)'}`,
+      background: highlight ? 'var(--surface2)' : 'transparent', color: 'var(--text)', ...extra,
+    })
+    const target = i === null || i === undefined ? null : indices[i]
+    return <>
+      <p role="status">{beat.step.message}</p>
+      <div aria-label="Letters in original order" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        {s.split('').map((ch, k) => <div key={k} style={cell(k === i)}>
+          <div>{ch}</div><small>from {k}</small><br /><small>to {indices[k]}</small>
+        </div>)}
+      </div>
+      <p>Destination slots:</p>
+      <div aria-label="Destination slots" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        {slots.map((ch, k) => <div key={k} style={cell(k === target, { background: ch ? 'var(--surface2)' : 'transparent' })}>
+          <div>{ch ?? '·'}</div><small>{k}</small>
+        </div>)}
+      </div>
+    </>
+  }
   if (EDGE_EXAMPLES[scene.id]) {
     const example = JSON.parse(EDGE_EXAMPLES[scene.id])
     return <>

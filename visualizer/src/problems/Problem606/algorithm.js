@@ -11,18 +11,21 @@ export function buildTrace(values) {
   const root = treeFromLevelOrder(values)
   const frames = [{ phase: 'start', current: null, text: '', activeLine: 2, message: 'Write the root value, then each child in parentheses; an empty right child is omitted.' }]
   const parts = []
-  function walk(node) {
+  // Additive fields: depth, slot ('root' | 'left' | 'right'), parent value, leaf, and emptyLeft
+  // (the parent has a right child but no left child, so an empty '()' is written for the left group).
+  function walk(node, depth, slot, parent) {
     if (!node) return
     parts.push(String(node.value))
-    frames.push({ phase: 'write', current: node.id, text: parts.join(''), activeLine: 4, message: `Write ${node.value}.` })
+    const childCount = (node.left ? 1 : 0) + (node.right ? 1 : 0)
+    frames.push({ phase: 'write', current: node.id, text: parts.join(''), activeLine: 4, message: `Write ${node.value}.`, depth, slot, parent, leaf: childCount === 0, emptyLeft: !node.left && !!node.right })
     if (node.left || node.right) {
       parts.push('(')
-      walk(node.left)
+      walk(node.left, depth + 1, 'left', node.value)
       parts.push(')')
-      if (node.right) { parts.push('('); walk(node.right); parts.push(')') }
+      if (node.right) { parts.push('('); walk(node.right, depth + 1, 'right', node.value); parts.push(')') }
     }
   }
-  walk(root)
+  walk(root, 0, 'root', null)
   const result = parts.join('')
   frames.push({ phase: 'done', current: null, text: result, result, activeLine: 8, message: `String: ${result}` })
   return { input: values, root, result, frames }

@@ -7,3 +7,10 @@
 .algorithm-sequence__cell[data-role="used"] { background: color-mix(in srgb, var(--text-muted) 14%, var(--surface)); }
 .algorithm-sequence__cell[data-role="unused"] { background: color-mix(in srgb, var(--primary) 10%, var(--surface)); }
 .algorithm-sequence__cell[data-role="pair"] { background: color-mix(in srgb, var(--success) 26%, var(--surface)); border: 2px solid var(--success); }
+.candidate-mask { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+.candidate-mask__item { display: grid; gap: 2px; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.candidate-mask__item small { font-family: monospace; color: var(--text-muted); }
+.candidate-mask__item span { color: var(--text); font-size: 0.9em; }
+.candidate-mask__item[data-role="used"] { background: color-mix(in srgb, var(--text-muted) 14%, var(--surface)); }
+.candidate-mask__item[data-role="unused"] { background: color-mix(in srgb, var(--primary) 10%, var(--surface)); }
+.candidate-mask__item[data-role="pair"] { background: color-mix(in srgb, var(--success) 26%, var(--surface)); border: 2px solid var(--success); }

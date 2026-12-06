@@ -29,6 +29,27 @@ function GroupChips({ run }) {
   </div>)}</div>
 }
 
+
+// One group drawn as cells: each position shows its target, the active position is highlighted,
+// and the pool shows how many copies of each source value the group still holds (from the trace frame).
+function PoolBoard({ run, frame }) {
+  const members = frame.members ?? []
+  const pool = frame.pool ?? []
+  return <div aria-label="Group pool" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'flex-start', margin: '6px 0' }}>
+    <div style={{ display: 'flex', gap: 4 }}>
+      {members.map(i => <span key={i} className="guided-learning__piece" data-tone={i === frame.position ? 'active' : undefined}
+        style={{ fontWeight: i === frame.position ? 700 : 400, outline: i === frame.position ? '2px solid var(--primary)' : 'none' }}>
+        <small>{i}</small><br />{run.input.source[i]}&rarr;{run.input.target[i]}
+      </span>)}
+    </div>
+    <div aria-label="Pool counts" style={{ display: 'flex', gap: 4, alignItems: 'center', flexWrap: 'wrap' }}>
+      <span>Pool:</span>
+      {pool.length ? pool.map(([value, count]) => <span key={value} className="guided-learning__piece" style={{ fontFamily: 'monospace' }}>{value} x{count}</span>)
+        : <small>empty</small>}
+    </div>
+  </div>
+}
+
 export default function LearningScenes({ scene, run }) {
   const id = scene.id
   const frames = run.frames
@@ -46,8 +67,14 @@ export default function LearningScenes({ scene, run }) {
   if (id === 'alt-brute-force' || id === 'alt-pairwise-greedy') return <p>This approach is compared in the text; the traced method is the one that follows.</p>
   if (id.startsWith('impl-')) {
     const phase = { 'impl-join': 'join', 'impl-group': 'group', 'impl-match': 'match', 'impl-done': 'done' }[id]
-    const latest = frames.filter(f => f.phase === phase).at(-1)
-    return <><p role="status">{latest?.message ?? 'Nothing to show for this step.'}</p><GroupChips run={run} /></>
+    const steps = frames.filter(f => f.phase === phase)
+    if (!steps.length) return <p>Nothing to show for this step.</p>
+    if (phase === 'join') return <><p role="status">{steps.at(-1).message}</p><GroupChips run={run} /></>
+    if (phase === 'done') return <><p role="status">{steps.at(-1).message}</p><GroupChips run={run} /></>
+    return <ol>{steps.map((frame, k) => <li key={k}>
+      <p role={k === steps.length - 1 ? 'status' : undefined}>{frame.message}</p>
+      <PoolBoard run={run} frame={frame} />
+    </li>)}</ol>
   }
   return <p>{scene.title}</p>
 }

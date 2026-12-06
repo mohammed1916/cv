@@ -22,7 +22,7 @@ export const continuedSolvers={
   const pending=tasks.map(([enqueue,duration],index)=>({enqueue,duration,index})).sort((a,b)=>a.enqueue-b.enqueue||a.index-b.index),ready=[],output=[],busy=[];
   let time=0,next=0;
   const label=id=>`T${id}`;
-  const snapshot=(event,extra)=>({time,event,all:tasks.map(([arrival,duration],id)=>({id,arrival,duration})),future:pending.slice(next).map(t=>({id:t.index,arrival:t.enqueue,duration:t.duration})),ready:[...ready].sort((a,b)=>a.duration-b.duration||a.index-b.index).map(t=>({id:t.index,duration:t.duration})),busy:busy.map(b=>({...b})),output:[...output],...extra});
+  const snapshot=(event,extra)=>({time,freeAt:time,event,all:tasks.map(([arrival,duration],id)=>({id,arrival,duration})),future:pending.slice(next).map(t=>({id:t.index,arrival:t.enqueue,duration:t.duration})),ready:[...ready].sort((a,b)=>a.duration-b.duration||a.index-b.index).map(t=>({id:t.index,duration:t.duration})),busy:busy.map(b=>({...b})),output:[...output],...extra});
   while(next<pending.length||ready.length){
     if(ready.length===0){
       const from=time;

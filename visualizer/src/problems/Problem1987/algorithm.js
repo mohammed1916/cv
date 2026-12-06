@@ -51,20 +51,21 @@ export function buildTrace(binary) {
   const MOD = 1000000007
   const frames = []
   let endsOne = 0, endsZero = 0, hasZero = false
-  const add = (phase, c, p, message, index) => frames.push({
+  const add = (phase, c, p, message, index, prev = null) => frames.push({
     phase, activeLine: C(c), pythonLine: P(p), message,
-    snapshot: { binary, index, endsOne, endsZero, hasZero, total: (endsOne + endsZero + (hasZero ? 1 : 0)) % MOD },
+    snapshot: { binary, index, endsOne, endsZero, hasZero, total: (endsOne + endsZero + (hasZero ? 1 : 0)) % MOD, prev },
   })
   add('start', 'let endsOne', 'ends_one = 0', 'Nothing read yet: no good subsequence.', -1)
   for (let i = 0; i < binary.length; i++) {
     const ch = binary[i]
+    const prev = { endsOne, endsZero }
     if (ch === '1') {
       endsOne = (1 + endsOne + endsZero) % MOD
-      add('one', 'endsOne = (1', 'ends_one = (1', `Read 1 at index ${i}: good strings ending in 1 are now ${endsOne}.`, i)
+      add('one', 'endsOne = (1', 'ends_one = (1', `Read 1 at index ${i}: good strings ending in 1 are now ${endsOne}.`, i, prev)
     } else {
       hasZero = true
       endsZero = (endsOne + endsZero) % MOD
-      add('zero', 'endsZero = (endsOne', 'ends_zero = (ends_one', `Read 0 at index ${i}: good strings ending in 0 are now ${endsZero}.`, i)
+      add('zero', 'endsZero = (endsOne', 'ends_zero = (ends_one', `Read 0 at index ${i}: good strings ending in 0 are now ${endsZero}.`, i, prev)
     }
   }
   const result = (endsOne + endsZero + (hasZero ? 1 : 0)) % MOD

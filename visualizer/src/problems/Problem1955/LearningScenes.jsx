@@ -18,13 +18,20 @@ function ValuesRow({ values }) {
   </div>;
 }
 
-// One scan step: the value read and the three counters after it.
-function ScanState({ step }) {
+const active = { ...chip, background: 'var(--accent, #2563eb)', color: '#fff', borderColor: 'transparent' };
+
+// One scan step: the input with the current index marked, then the three counters with the one this value updates highlighted.
+function ScanState({ step, nums }) {
+  const stages = [['zero', step.zero], ['one', step.one], ['two', step.two]];
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
+    {nums && <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }} aria-label="Input values">
+      {nums.map((v, i) => <span key={i} style={i === step.i ? active : chip} aria-current={i === step.i ? 'step' : undefined}>{v}</span>)}
+    </div>}
     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center' }} aria-label="Counters">
-      <span style={chip}>zero {step.zero}</span><span style={chip}>one {step.one}</span><span style={chip}>two {step.two}</span>
+      {stages.map(([name, count], k) => <span key={name} style={k === step.x ? active : chip}>{name} {count}</span>)}
     </div>
+    <small>The highlighted counter is the one value {step.x} updates.</small>
   </div>;
 }
 
@@ -38,7 +45,7 @@ export default function LearningScenes({ scene, beat, run }) {
     <p>For the current input the answer is:</p>
     <output aria-label="Expected answer">{run.result}</output>
   </>;
-  if (id === 'scan') return beat?.step ? <ScanState step={beat.step} /> : <p>No scan step for this input.</p>;
+  if (id === 'scan') return beat?.step ? <ScanState step={beat.step} nums={run?.input?.nums} /> :<p>No scan step for this input.</p>;
   if (id === 'done') return <output aria-label="Result">{`Answer: ${run.result}`}</output>;
   if (id.startsWith('edge-')) {
     const example = {

@@ -18,12 +18,38 @@ function ValueRow({ values, index = -1, prefixMax, suffixMin }) {
   </table>
 }
 
+// The two tests for one interior index, shown as the comparisons the code actually makes.
+function Checks({ nums, index, prefixMax, suffixMin }) {
+  if (index < 1 || index > nums.length - 2) return null
+  const v = nums[index]
+  const leftMax = prefixMax[index - 1]
+  const rightMin = suffixMin[index + 1]
+  const left = nums[index - 1]
+  const right = nums[index + 1]
+  const globalOk = leftMax < v && v < rightMin
+  const localOk = left < v && v < right
+  const row = (label, text, ok) => <tr>
+    <th style={{ textAlign: 'left', padding: '2px 8px' }}>{label}</th>
+    <td style={{ fontFamily: 'monospace', padding: '2px 8px' }}>{text}</td>
+    <td style={{ padding: '2px 8px' }}>{ok ? 'pass' : 'fail'}</td>
+  </tr>
+  return <table aria-label="Tests for this index" style={{ borderCollapse: 'collapse', color: 'var(--text)' }}>
+    <tbody>
+      {row('global: max left', `${leftMax} < ${v} < ${rightMin} (min right)`, globalOk)}
+      {row('neighbours', `${left} < ${v} < ${right}`, localOk)}
+    </tbody>
+  </table>
+}
+
 export default function LearningScenes({ scene, beat, run }) {
   const id = scene.id
   if (beat?.step) {
     const { snapshot, message } = beat.step
+    const { nums, index, prefixMax, suffixMin, beauty } = snapshot
     return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
-      <ValueRow values={snapshot.nums} index={snapshot.index} prefixMax={snapshot.prefixMax} suffixMin={snapshot.suffixMin} />
+      <ValueRow values={nums} index={index} prefixMax={prefixMax} suffixMin={suffixMin} />
+      {index >= 0 && <Checks nums={nums} index={index} prefixMax={prefixMax} suffixMin={suffixMin} />}
+      {beauty !== null && beauty !== undefined && index >= 0 && <output aria-label="Beauty for this index">{`Beauty of index ${index}: ${beauty}`}</output>}
       <p><strong>{message}</strong></p>
     </div>
   }

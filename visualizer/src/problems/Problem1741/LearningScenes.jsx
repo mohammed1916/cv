@@ -23,14 +23,29 @@ function RowsAndTotals({ rows, label = 'Entries' }) {
   </div>;
 }
 
-// The trace beat: the entry being read or summed, and the totals so far.
-function StepState({ step }) {
+// The trace beat: the input table with the entry being read highlighted, and one running total per employee-day group.
+// The highlighted group is the one the current entry adds to. The frame's snapshot supplies the totals.
+function StepState({ step, rows = [] }) {
   const totals = step.snapshot?.totals ?? [];
+  const current = step.snapshot?.current;
+  const at = typeof step.index === 'number' ? step.index : -1;
+  const hot = { ...cell, background: 'var(--primary)', color: 'var(--on-primary, #fff)', fontWeight: 700 };
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <ul aria-label="Totals so far" style={{ listStyle: 'none', padding: 0, display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
-      {totals.length ? totals.map(t => { const [day, emp] = t.key.split('|'); return <li key={t.key} style={cell}>{`employee ${emp} on ${day}: ${t.total}`}</li>; }) : <em>no groups yet</em>}
-    </ul>
+    {rows.length > 0 && <table aria-label="Entries being read" style={{ borderCollapse: 'collapse' }}>
+      <thead><tr>{['emp_id', 'event_day', 'in_time', 'out_time'].map(h => <th key={h} style={cell}>{h}</th>)}</tr></thead>
+      <tbody>{rows.map((r, i) => <tr key={i}>
+        {[r.emp_id, r.event_day, r.in_time, r.out_time].map((v, j) => <td key={j} style={i === at ? hot : cell}>{v}</td>)}
+      </tr>)}</tbody>
+    </table>}
+    <table aria-label="Running totals" style={{ borderCollapse: 'collapse' }}>
+      <thead><tr>{['event_day', 'emp_id', 'running total'].map(h => <th key={h} style={cell}>{h}</th>)}</tr></thead>
+      <tbody>{totals.length ? totals.map(t => {
+        const [day, emp] = t.key.split('|');
+        const style = t.key === current ? hot : cell;
+        return <tr key={t.key}><td style={style}>{day}</td><td style={style}>{emp}</td><td style={style}>{t.total}</td></tr>;
+      }) : <tr><td colSpan={3} style={cell}><em>no groups yet</em></td></tr>}</tbody>
+    </table>
   </div>;
 }
 
@@ -55,6 +70,6 @@ export default function LearningScenes({ scene, beat, run }) {
     const rows = EDGE_ROWS[id];
     return rows.length ? <RowsAndTotals rows={rows} label="Example entries" /> : <p role="note">Empty table: no group, so the output is empty.</p>;
   }
-  if (beat?.step) return <StepState step={beat.step} />;
+  if (beat?.step) return <StepState step={beat.step} rows={run?.input ?? []} />;
   return null;
 }

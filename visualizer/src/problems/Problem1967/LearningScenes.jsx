@@ -9,19 +9,51 @@ const EDGE_KEYS = {
   'edge-subsequence': 'subsequence', 'edge-single-letter': 'singleLetter', 'edge-no-match': 'subsequence',
 };
 
+// The word as cells. Cells from `from` for `length` letters are highlighted: that is the matched window.
+function WordCells({ word, from = -1, length = 0 }) {
+  return <div aria-label="Word cells" style={{ display: 'flex', gap: 4, flexWrap: 'wrap', justifyContent: 'center', margin: '4px 0' }}>
+    {[...word].map((letter, i) => {
+      const inside = from >= 0 && i >= from && i < from + length;
+      return <span key={i} style={{
+        minWidth: 30, textAlign: 'center', fontFamily: 'monospace', padding: '4px 6px', borderRadius: 6,
+        border: '1px solid var(--border)', fontWeight: inside ? 700 : 400,
+        background: inside ? 'var(--primary)' : 'var(--surface)', color: inside ? 'var(--on-primary, #fff)' : 'var(--text)',
+      }}>{letter}</span>;
+    })}
+  </div>;
+}
+
+// One row per pattern: the pattern cells, and where its window sits in the word (or that it has none).
+function PatternWindows({ patterns, word }) {
+  return <ul aria-label="Pattern windows" style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 8, width: '100%' }}>
+    {patterns.map((pattern, i) => {
+      const at = word.indexOf(pattern);
+      const hit = at >= 0;
+      return <li key={i} style={{ display: 'grid', gap: 4, justifyItems: 'center' }}>
+        <small>pattern <code>{pattern}</code>: {hit ? `window at position ${at}` : 'no window in the word'}</small>
+        <WordCells word={word} from={at} length={hit ? pattern.length : 0} />
+      </li>;
+    })}
+  </ul>;
+}
+
 function EdgeExample({ example }) {
   const { patterns, word } = edgeExamples[example];
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}>
       {patterns.map((p, i) => <span key={i} style={chip}>{p}</span>)}
     </div>
-    <small>word: <code>{word}</code></small>
+    <PatternWindows patterns={patterns} word={word} />
   </div>;
 }
 
 function StepState({ step }) {
+  const current = step.checks[step.checks.length - 1];
+  const hasWindow = step.phase === 'check' && current?.hit;
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
+    {step.phase === 'check' && current && <small>checking <code>{current.pattern}</code> against the word</small>}
+    <WordCells word={step.word} from={hasWindow ? step.at : -1} length={hasWindow ? step.length : 0} />
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }} aria-label="Checks so far">
       {step.checks.map((check, i) => <span key={i} style={chip}>{check.pattern}: {check.hit ? 'found' : 'not found'}</span>)}
     </div>

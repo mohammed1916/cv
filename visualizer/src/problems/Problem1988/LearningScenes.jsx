@@ -17,16 +17,40 @@ function ExampleTable({ example }) {
   </div>;
 }
 
-// Implementation beat: the trace state after this phase's operation.
+// Implementation beat: schools as capacity bars, exam rows as cumulative counts, and the fits the join found.
 function StepState({ step }) {
-  const { pairs = [], groups = [], result = [] } = step.snapshot ?? {};
+  const { schools = [], exam = [], pairs = [], groups = [], result = [], focus = null } = step.snapshot ?? {};
+  const fits = (id, score) => pairs.some(([i, s]) => i === id && s === score);
+  const groupOf = id => groups.find(([i]) => i === id);
+  const maxCap = Math.max(1, ...schools.map(([, cap]) => cap));
+  const maxCount = Math.max(1, ...exam.map(([, count]) => count));
+  const cell = { padding: '4px 8px', border: '1px solid var(--border)', textAlign: 'center', fontFamily: 'monospace' };
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
+    <table aria-label="Schools and capacity" style={{ borderCollapse: 'collapse' }}>
+      <thead><tr><th style={cell}>school</th><th style={cell}>capacity</th><th style={cell}>cutoff</th></tr></thead>
+      <tbody>{schools.map(([id, cap]) => {
+        const g = groupOf(id);
+        return <tr key={id} style={{ background: focus === id ? 'var(--surface2)' : undefined }}>
+          <td style={cell}>{id}</td>
+          <td style={cell}><span style={{ display: 'inline-block', height: 8, width: Math.round(60 * cap / maxCap), background: 'var(--accent, #4a90d9)', verticalAlign: 'middle' }} /> {cap}</td>
+          <td style={cell}>{g ? g[1] : '—'}</td>
+        </tr>;
+      })}</tbody>
+    </table>
+    <table aria-label="Exam rows and fits" style={{ borderCollapse: 'collapse' }}>
+      <thead><tr><th style={cell}>score</th><th style={cell}>students</th><th style={cell}>fits</th></tr></thead>
+      <tbody>{exam.map(([score, count]) => {
+        const who = schools.filter(([id]) => fits(id, score)).map(([id]) => id);
+        return <tr key={score}>
+          <td style={cell}>{score}</td>
+          <td style={cell}><span style={{ display: 'inline-block', height: 8, width: Math.round(60 * count / maxCount), background: 'var(--text)', verticalAlign: 'middle' }} /> {count}</td>
+          <td style={cell}>{who.length ? `schools ${who.join(', ')}` : 'none'}</td>
+        </tr>;
+      })}</tbody>
+    </table>
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }} aria-label="Joined pairs">
       {pairs.length ? pairs.map(([id, score], i) => <span key={i} style={chip}>school {id} ↔ score {score}</span>) : <em>no pairs yet</em>}
-    </div>
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }} aria-label="Grouped minimum">
-      {groups.length ? groups.map(([id, score]) => <span key={id} style={chip}>school {id} → {score}</span>) : <em>not grouped yet</em>}
     </div>
     {result.length > 0 && <small>{`Result rows: ${result.length}`}</small>}
   </div>;

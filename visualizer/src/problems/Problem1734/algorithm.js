@@ -65,17 +65,17 @@ export function buildTrace(encoded) {
   const frames = []
   let total = 0
   for (let v = 1; v <= n; v++) total ^= v
-  frames.push({ phase: 'total', activeLine: 3, index: -1, message: `XOR of 1 to ${n} is ${total}.`, snapshot: { perm: [] } })
+  frames.push({ phase: 'total', activeLine: 3, index: -1, total, oddXor: 0, message: `XOR of 1 to ${n} is ${total}.`, snapshot: { perm: [] } })
   let oddXor = 0
   for (let i = 1; i < encoded.length; i += 2) {
     oddXor ^= encoded[i]
-    frames.push({ phase: 'odd', activeLine: 5, index: i, message: `Adding encoded[${i}] = ${encoded[i]}: running XOR ${oddXor}.`, snapshot: { perm: [] } })
+    frames.push({ phase: 'odd', activeLine: 5, index: i, total, oddXor, message: `Adding encoded[${i}] = ${encoded[i]}: running XOR ${oddXor}.`, snapshot: { perm: [] } })
   }
   const perm = [total ^ oddXor]
-  frames.push({ phase: 'first', activeLine: 6, index: 0, message: `perm[0] = ${total} XOR ${oddXor} = ${perm[0]}.`, snapshot: { perm: [...perm] } })
+  frames.push({ phase: 'first', activeLine: 6, index: 0, total, oddXor, message: `perm[0] = ${total} XOR ${oddXor} = ${perm[0]}.`, snapshot: { perm: [...perm] } })
   for (let i = 0; i < encoded.length; i++) {
     perm.push(perm[i] ^ encoded[i])
-    frames.push({ phase: 'chain', activeLine: 7, index: i + 1, message: `perm[${i + 1}] = ${perm[i]} XOR ${encoded[i]} = ${perm[i + 1]}.`, snapshot: { perm: [...perm] } })
+    frames.push({ phase: 'chain', activeLine: 7, index: i + 1, total, oddXor, message: `perm[${i + 1}] = ${perm[i]} XOR ${encoded[i]} = ${perm[i + 1]}.`, snapshot: { perm: [...perm] } })
   }
   frames.push({ phase: 'done', activeLine: 8, index: -1, result: perm, message: `Permutation: [${perm.join(', ')}].`, snapshot: { perm: [...perm], result: perm } })
   return { input: encoded, result: perm, frames }

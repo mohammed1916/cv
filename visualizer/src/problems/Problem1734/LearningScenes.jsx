@@ -20,12 +20,30 @@ function ExamplePair({ encoded, run }) {
   </div>;
 }
 
-// Implementation beat: the permutation built so far, and the operation this frame performs.
-function StepState({ step }) {
+// Shared cell row: highlights one index, so the state matches the code line being run.
+function Cells({ values, at = -1, label, color = 'var(--primary)' }) {
+  return <div aria-label={label} style={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'center' }}>
+    {values.map((value, i) => <span key={i} style={{
+      minWidth: 34, textAlign: 'center', fontFamily: 'monospace', padding: '4px 6px', borderRadius: 6,
+      border: '1px solid var(--border)', fontWeight: i === at ? 700 : 400,
+      background: i === at ? color : 'var(--surface)', color: i === at ? 'var(--on-primary, #fff)' : 'var(--text)',
+    }}>{value}</span>)}
+  </div>;
+}
+
+// Implementation beat: the encoded array, the permutation built so far, the XOR accumulator and the operation this frame performs.
+function StepState({ step, encoded }) {
   const perm = step.snapshot?.perm ?? [];
+  // Which encoded cell this frame reads: odd frames read index, chain frames read index - 1.
+  const encAt = step.phase === 'odd' ? step.index : step.phase === 'chain' ? step.index - 1 : -1;
+  const permAt = step.phase === 'chain' ? step.index : step.phase === 'first' ? 0 : -1;
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <Chips values={perm.length ? perm : ['…']} label="Permutation so far" />
+    <small>Encoded (the cell being read is highlighted)</small>
+    <Cells values={encoded} at={encAt} label="Encoded cells" color="var(--primary)" />
+    <small>Permutation so far</small>
+    <Cells values={perm.length ? perm : ['…']} at={permAt} label="Permutation so far" color="var(--success, #2e7d32)" />
+    <small>Accumulator: total {step.total ?? '-'}, odd-position XOR {step.oddXor ?? '-'}</small>
   </div>;
 }
 
@@ -65,7 +83,7 @@ export default function LearningScenes({ scene, beat, run }) {
   </>;
   if (id === 'edge-even-length') return <p role="note">An odd-length encoded array is rejected by the input check. The answer needs an even number of encoded values.</p>;
   if (id === 'edge-value-range') return <p role="note">Encoded values outside 1 to 31 are rejected by the input check before any step runs.</p>;
-  if (beat?.step) return <StepState step={beat.step} />;
+  if (beat?.step) return <StepState step={beat.step} encoded={run.input} />;
   if (id.startsWith('intuition-') || id.startsWith('alternatives-') || id.startsWith('selection-')) return <p>{beat?.narration}</p>;
   return null;
 }

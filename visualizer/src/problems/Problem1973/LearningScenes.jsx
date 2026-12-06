@@ -23,6 +23,15 @@ function ExampleTree({ example }) {
   </div>
 }
 
+// The comparison from the code line, written with the numbers of the current frame.
+function Comparison({ step }) {
+  if (step.focus === null || step.focus === undefined || step.leftTotal === undefined) return null
+  const sum = step.leftTotal + step.rightTotal
+  return <p aria-label="Comparison for the focus node" style={chip}>
+    {`node ${step.focus}: value ${step.value} ${step.value === sum ? '=' : '≠'} left ${step.leftTotal} + right ${step.rightTotal} (${sum})`}
+  </p>
+}
+
 // Trace beat for the implementation scenes: the node being visited and the matches so far.
 function StepState({ step }) {
   const roles = {}
@@ -30,6 +39,7 @@ function StepState({ step }) {
   if (step.focus !== null && step.focus !== undefined) roles[step.focus] = 'focus'
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
+    <Comparison step={step} />
     <RootedTreeDiagram root={step.tree} roles={roles} title="Tree (node ids inside the circles)" />
     <SumChips sums={step.sums} />
     <output aria-label="Matches">{`Matching nodes so far: ${step.count}`}</output>

@@ -13,15 +13,30 @@ const EDGE_KEYS = {
   'edge-equal-values': 'equal',
 };
 
-// Grid of values. Highlighted cells are the ring being rotated in this step.
-function Grid({ grid, active = [], label }) {
-  const on = new Set(active.map(([r, c]) => `${r},${c}`));
+// Grid of values. Highlighted cells are the ring being rotated; `order` labels each ring cell with its ring position.
+function Grid({ grid, active = [], label, order = null }) {
+  const pos = new Map(active.map(([r, c], j) => [`${r},${c}`, j]));
+  const on = new Set(pos.keys());
   return <div aria-label={label} style={{ display: 'inline-grid', gridTemplateColumns: `repeat(${grid[0].length}, 44px)`, gap: 4 }}>
     {grid.flatMap((row, r) => row.map((v, c) => <div key={`${r}-${c}`} style={{
-      height: 40, display: 'grid', placeItems: 'center', borderRadius: 6, fontWeight: 600, color: 'var(--text)',
-      border: on.has(`${r},${c}`) ? '2px solid var(--primary)' : '1px solid var(--border)', background: 'var(--surface2)',
-    }}>{v}</div>))}
+      height: 40, display: 'grid', placeItems: 'center', borderRadius: 6, fontWeight: 600, color: 'var(--text)', position: 'relative',
+      border: on.has(`${r},${c}`) ? '2px solid var(--primary)' : '1px solid var(--border)', background: on.has(`${r},${c}`) ? 'var(--surface)' : 'var(--surface2)',
+    }}>{v}{order && on.has(`${r},${c}`) && <small style={{ position: 'absolute', top: 1, right: 4, fontSize: 10, color: 'var(--text)' }}>{pos.get(`${r},${c}`)}</small>}</div>))}
   </div>;
+}
+
+// Ring transfer table: ring position j holds `before` value, which moves to position (j + shift) mod L.
+function RingMoves({ step, before }) {
+  const L = step.cells.length;
+  const values = step.cells.map(([r, c]) => before[r][c]);
+  return <table aria-label="Ring moves" style={{ borderCollapse: 'collapse' }}>
+    <thead><tr><th style={{ padding: '2px 8px' }}>Ring position</th><th style={{ padding: '2px 8px' }}>Value</th><th style={{ padding: '2px 8px' }}>Moves to</th></tr></thead>
+    <tbody>{values.map((v, j) => <tr key={j}>
+      <td style={{ padding: '2px 8px', textAlign: 'center' }}>{j}</td>
+      <td style={{ padding: '2px 8px', textAlign: 'center' }}>{v}</td>
+      <td style={{ padding: '2px 8px', textAlign: 'center' }}>{(j + step.shift) % L}</td>
+    </tr>)}</tbody>
+  </table>;
 }
 
 export default function LearningScenes({ scene, beat, run }) {
@@ -49,10 +64,23 @@ export default function LearningScenes({ scene, beat, run }) {
       <Grid grid={result} label="Edge result" />
     </div>;
   }
+  if (beat?.step && beat.step.phase === 'layer') {
+    // The grid before this layer is the previous frame's grid, or the input for the first layer.
+    const frames = run.frames.filter(f => f.phase === 'layer');
+    const index = frames.indexOf(beat.step);
+    const before = index > 0 ? frames[index - 1].grid : run.input.grid;
+    return <div style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
+      <p><strong>{beat.step.message}</strong></p>
+      <p>Ring cells, in ring order, are numbered from the top-left corner. Shift: {run.input.k} modulo {beat.step.cells.length} = <strong>{beat.step.shift}</strong>.</p>
+      <Grid grid={before} active={beat.step.cells} label="Grid before this layer" order />
+      <RingMoves step={beat.step} before={before} />
+      <p>Grid after this layer:</p>
+      <Grid grid={beat.step.grid} active={beat.step.cells} label="Grid after this layer" />
+    </div>;
+  }
   if (beat?.step) return <>
     <p><strong>{beat.step.message}</strong></p>
-    <Grid grid={beat.step.grid} active={beat.step.cells} label="Grid after this layer" />
-    {beat.step.shift !== null && beat.step.phase === 'layer' && <p>Shift for this ring: <strong>{beat.step.shift}</strong></p>}
+    <Grid grid={beat.step.grid} label="Final grid" />
   </>;
   return null;
 }

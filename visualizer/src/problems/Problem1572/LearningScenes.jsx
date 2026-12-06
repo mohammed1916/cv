@@ -1,4 +1,5 @@
 // Scenes for the guided story. Every grid is drawn from the same trace frames the walkthrough uses.
+import { useState } from 'react'
 import { getLearningSteps, runFor } from './learningSteps.js'
 
 export { getLearningSteps }
@@ -20,6 +21,40 @@ function Grid({ mat, shade, counted = [], active }) {
   </table>;
 }
 
+// Steps through the rows. For row r the main cell (r, r) and mirror cell (r, n - 1 - r) are highlighted,
+// the same two columns the one-pass loop reads, and the centre is marked when both columns coincide.
+function PairWalk({ mat, mode }) {
+  const [row, setRow] = useState(0)
+  const n = mat.length
+  const mirror = n - 1 - row
+  const isCentre = row === mirror
+  const cellStyle = (r, c) => {
+    const main = r === row && c === row
+    const anti = r === row && c === mirror
+    return {
+      width: 44, height: 40, textAlign: 'center', color: 'var(--text)',
+      border: `${main || anti ? 2 : 1}px solid ${main || anti ? 'var(--text)' : 'var(--border)'}`,
+      background: main || anti ? 'color-mix(in srgb, var(--primary) 35%, transparent)' : r + c === n - 1 || r === c ? 'var(--surface2)' : 'transparent',
+    }
+  }
+  const sum = mat[row][row] + (isCentre ? 0 : mat[row][mirror])
+  return <>
+    <table aria-label="Matrix cells" className="guided-table" style={{ borderCollapse: 'collapse', fontFamily: 'monospace' }}>
+      <tbody>{mat.map((values, r) => <tr key={r}>{values.map((v, c) => <td key={c} data-row={r} data-col={c} style={cellStyle(r, c)}>{v}</td>)}</tr>)}</tbody>
+    </table>
+    <p role="status">
+      Row {row}: add column {row}{isCentre ? ' (the centre, added once)' : ` and column ${mirror}`} = <strong>{sum}</strong>.
+    </p>
+    <div style={{ display: 'flex', gap: 8 }}>
+      <button type="button" disabled={row === 0} onClick={() => setRow(row - 1)}>Previous row</button>
+      <button type="button" disabled={row === n - 1} onClick={() => setRow(row + 1)}>Next row</button>
+    </div>
+    <p>{mode === 'mirror-column'
+      ? 'The main-diagonal column moves right as the row goes down, while the mirror column moves left.'
+      : 'Shaded cells are read by this pass. The centre is the only row where the two columns match, so it is added once.'}</p>
+  </>
+}
+
 export default function LearningScenes({ scene, run, beat }) {
   const view = runFor(scene.id, run);
   if (!view) return null;
@@ -36,18 +71,8 @@ export default function LearningScenes({ scene, run, beat }) {
     </>;
   }
 
-  if (scene.id === 'mirror-column') {
-    return <>
-      <Grid mat={mat} shade />
-      <ul>{mat.map((_, r) => <li key={r}>Row {r}: column {r} pairs with column {n - 1 - r}{r === n - 1 - r ? ' (the centre)' : ''}.</li>)}</ul>
-    </>;
-  }
-
-  if (scene.id === 'row-pair' || scene.id === 'one-pass-rows') {
-    return <>
-      <Grid mat={mat} shade />
-      <p>Each row is read once. Shaded cells are the cells the method adds; the centre is shaded once.</p>
-    </>;
+  if (scene.id === 'mirror-column' || scene.id === 'row-pair' || scene.id === 'one-pass-rows') {
+    return <PairWalk mat={mat} mode={scene.id} />;
   }
 
   return <>

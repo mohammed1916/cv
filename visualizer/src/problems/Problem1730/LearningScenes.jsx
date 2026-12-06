@@ -31,12 +31,35 @@ function EdgeScene({ id }) {
   </div>;
 }
 
-// Implementation beat: the cell the frame is on, the distance and the queue size.
+// Implementation beat: the grid with seen cells shaded, queued cells labelled with their distance, and the frame's cell outlined.
 function StepState({ step, run }) {
   const [r, c] = step.cell ?? [];
+  const seen = new Set(step.snapshot?.seen ?? []);
+  const queue = step.snapshot?.queue ?? [];
+  const queueDistance = step.snapshot?.queueDistance ?? [];
+  const queued = new Map(queue.map(([qr, qc], i) => [`${qr},${qc}`, queueDistance[i]]));
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
-    <GridBoard rows={run.input} highlight={step.cell ? [r, c] : null} />
-    <small>{`phase ${step.phase}${step.distance !== null && step.distance !== undefined ? ` · distance ${step.distance}` : ''} · queue ${step.snapshot?.queue?.length ?? 0}`}</small>
+    <table aria-label="Search grid" style={{ borderCollapse: 'separate', borderSpacing: 3 }}>
+      <tbody>
+        {run.input.map((row, rr) => <tr key={rr}>
+          {[...row].map((ch, cc) => {
+            const key = `${rr},${cc}`;
+            const active = step.cell && r === rr && c === cc;
+            const inQueue = queued.has(key);
+            const isSeen = seen.has(key);
+            const background = active ? 'color-mix(in srgb, var(--primary) 28%, transparent)'
+              : inQueue ? 'color-mix(in srgb, var(--primary) 12%, transparent)'
+              : isSeen ? 'var(--surface)' : cellStyle.background;
+            return <td key={cc} data-cell={key} data-queued={inQueue ? 'yes' : 'no'} style={{ ...cellStyle, width: 34, height: 34, border: active ? '2px solid var(--text)' : cellStyle.border, background, opacity: isSeen || ch === '*' || ch === '#' ? 1 : 0.55 }}>
+              <span>{ch}</span>
+              {inQueue && <sub style={{ fontSize: 9 }}>{`d${queued.get(key)}`}</sub>}
+            </td>;
+          })}
+        </tr>)}
+      </tbody>
+    </table>
+    <small>{`phase ${step.phase}${step.distance !== null && step.distance !== undefined ? ` · distance ${step.distance}` : ''} · queue ${queue.length}`}</small>
+    <small>{`Seen cells: ${seen.size}. Shaded cells are in the queue; the outlined cell is the one taken now.`}</small>
   </div>;
 }
 

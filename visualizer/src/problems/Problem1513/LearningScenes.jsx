@@ -17,6 +17,9 @@ function CharStrip({ s, index = null, block = 0 }) {
   </div>
 }
 
+// Intuition scenes that show the per-position counts the solver adds up.
+const COUNT_SCENES = new Set(['ending-count', 'zero-resets', 'running-total'])
+
 export default function LearningScenes({ scene, beat, run }) {
   if (beat?.edge) {
     const { input, answer } = beat.edge
@@ -34,6 +37,25 @@ export default function LearningScenes({ scene, beat, run }) {
       <p role="status">{beat.narration}</p>
       <CharStrip s={run.input.s} index={index} block={block} />
       <p>Block length <strong>{block}</strong> · Running total <strong>{total}</strong></p>
+    </>
+  }
+  if (run && COUNT_SCENES.has(scene.id)) {
+    const s = run.input.s
+    // Block length after each position, read from the same frames the walkthrough uses.
+    const counts = [...s].map(() => 0)
+    for (const frame of run.frames) {
+      if (frame.snapshot?.index != null && (frame.phase === 'extend' || frame.phase === 'reset')) counts[frame.snapshot.index] = frame.snapshot.run
+    }
+    const total = run.result
+    return <>
+      <p role="status">{beat?.narration ?? scene.title}</p>
+      <CharStrip s={s} />
+      <div aria-label="Substrings ending at each position" style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+        {counts.map((count, i) => <div key={i} style={{ minWidth: 30, textAlign: 'center', fontFamily: 'monospace', color: 'var(--text-muted)' }}>
+          {count}
+        </div>)}
+      </div>
+      <p>Each position shows how many all-ones substrings end there. Their sum is <strong>{total}</strong>.</p>
     </>
   }
   return <>

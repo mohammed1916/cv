@@ -1,15 +1,17 @@
-// Scenes for the guided story. Text comes from learningSteps.js; implementation scenes draw their state from the trace beat.
+// Scenes for the guided story. Implementation scenes draw the tallies and the row being counted from the same run the walkthrough uses.
 import { edgeExamples, commonValues } from './learningSteps';
 export { getLearningSteps } from './learningSteps';
 
 const chip = { fontFamily: 'monospace', padding: '3px 8px', border: '1px solid var(--border)', borderRadius: 6, background: 'var(--surface2)', color: 'var(--text)' };
+const hotChip = { ...chip, background: 'var(--primary)', color: 'var(--on-primary, #fff)', fontWeight: 700 };
 const row = { display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' };
 
-function Arrays({ arrays, shared = [] }) {
+// Each array is a row of values. `shared` bolds values kept in the answer; `active` highlights the row being counted.
+function Arrays({ arrays, shared = [], active = -1 }) {
   return <div style={{ display: 'grid', gap: 6, justifyItems: 'center' }}>
-    {arrays.map((arr, a) => <div key={a} style={row}>
-      <small style={{ width: 64 }}>array {a}</small>
-      {arr.map(v => <span key={v} style={{ ...chip, fontWeight: shared.includes(v) ? 700 : 400 }}>{v}</span>)}
+    {arrays.map((arr, a) => <div key={a} style={{ ...row, opacity: active < 0 || active === a ? 1 : 0.5 }}>
+      <small style={{ width: 64 }}>array {a}{a === active ? ' (counting)' : ''}</small>
+      {arr.map(v => <span key={v} style={{ ...(a === active ? hotChip : chip), fontWeight: shared.includes(v) || a === active ? 700 : 400 }}>{v}</span>)}
     </div>)}
   </div>;
 }
@@ -19,14 +21,34 @@ function Answer({ arrays }) {
   return <output aria-label="Answer for this example">{`Values in every array: ${answer.length ? JSON.stringify(answer) : 'none'}`}</output>;
 }
 
-// Trace beat for the implementation scenes: the tallies and kept values after this phase.
-function PhaseState({ step }) {
-  const tallies = Object.entries(step.count ?? {});
+// One bar per value: its tally out of the number of rows. A full bar means every row holds the value.
+function TallyBars({ count, rows }) {
+  const values = Object.keys(count).map(Number).sort((a, b) => a - b);
+  if (!values.length) return <em>no tallies yet</em>;
+  return <div aria-label="Tallies" style={{ display: 'grid', gap: 4, width: '100%', maxWidth: 360 }}>
+    {values.map(v => {
+      const c = count[v];
+      const full = c === rows;
+      return <div key={v} style={{ display: 'grid', gridTemplateColumns: '36px 1fr 44px', alignItems: 'center', gap: 6, fontFamily: 'monospace' }}>
+        <span>{v}</span>
+        <span style={{ height: 10, borderRadius: 5, border: '1px solid var(--border)', background: 'var(--surface)', overflow: 'hidden' }}>
+          <span style={{ display: 'block', height: '100%', width: `${(c / rows) * 100}%`, background: full ? 'var(--primary)' : 'var(--surface2)' }} />
+        </span>
+        <span>{c}/{rows}</span>
+      </div>;
+    })}
+  </div>;
+}
+
+// Trace beat for the implementation scenes: the row being counted, the tallies, and the kept values after this phase.
+function PhaseState({ step, run }) {
+  const rows = run?.input.arrays.length ?? 0;
+  const arrays = run?.input.arrays ?? [];
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
-    <div style={row} aria-label="Tallies">
-      {tallies.length ? tallies.map(([v, c]) => <span key={v} style={chip}>{v} → {c}</span>) : <em>no tallies yet</em>}
-    </div>
-    {step.common?.length > 0 && <output aria-label="Kept values">{`Kept: ${JSON.stringify(step.common)}`}</output>}
+    {run && step.phase === 'count' && <Arrays arrays={arrays} active={step.arrayIndex} />}
+    <TallyBars count={step.count ?? {}} rows={rows} />
+    {step.common?.length > 0 && <output aria-label="Kept values">{`Kept (tally equals ${rows}): ${JSON.stringify(step.common)}`}</output>}
+    {step.phase === 'pick' && !step.common?.length && <output aria-label="Kept values">Kept: none</output>}
   </div>;
 }
 
@@ -58,6 +80,10 @@ export default function LearningScenes({ scene, beat, run }) {
     <Arrays arrays={edgeExamples.single} shared={commonValues(edgeExamples.single)} />
     <Answer arrays={edgeExamples.single} />
   </>;
-  if (beat?.step) return <PhaseState step={beat.step} />;
+  if (id === 'intuition-tally' && run) return <>
+    <Arrays arrays={run.input.arrays} active={0} />
+    <TallyBars count={run.frames[0]?.count ?? {}} rows={run.input.arrays.length} />
+  </>;
+  if (beat?.step) return <PhaseState step={beat.step} run={run} />;
   return null;
 }

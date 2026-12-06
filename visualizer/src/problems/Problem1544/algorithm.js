@@ -25,7 +25,7 @@ export function buildTrace(s) {
     frames.push({ phase: 'inspect', activeLine: L('if (stack.length &&'), pythonLine: P('if stack and'), snapshot: snap(i, ch), message: top === null ? `Letter ${ch} has an empty stack beneath it.` : `Compare ${ch} with the top ${top}.` })
     if (top !== null && opposite(top, ch)) {
       stack.pop()
-      frames.push({ phase: 'cancel', activeLine: L('stack.pop()'), pythonLine: P('stack.pop()'), snapshot: snap(i, ch), message: `${top} and ${ch} are the same letter in opposite cases, so both disappear.` })
+      frames.push({ phase: 'cancel', activeLine: L('stack.pop()'), pythonLine: P('stack.pop()'), snapshot: snap(i, ch, { removed: top }), message: `${top} and ${ch} are the same letter in opposite cases, so both disappear.` })
     } else {
       stack.push(ch)
       frames.push({ phase: 'push', activeLine: L('stack.push(ch)'), pythonLine: P('stack.append(ch)'), snapshot: snap(i, ch), message: `${ch} cannot cancel, so it stays on the stack.` })

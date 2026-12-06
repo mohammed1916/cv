@@ -95,16 +95,16 @@ export function buildTrace({ source, target, allowedSwaps }) {
   groups.forEach((members, g) => {
     const pool = new Map()
     for (const i of members) pool.set(source[i], (pool.get(source[i]) ?? 0) + 1)
-    frames.push({ phase: 'group', activeLine: 7, groups, group: g, members, message: `Group [${members.join(', ')}] holds sources [${members.map(i => source[i]).join(', ')}].`, snapshot: { distance } })
+    frames.push({ phase: 'group', activeLine: 7, groups, group: g, members, pool: [...pool.entries()], message: `Group [${members.join(', ')}] holds sources [${members.map(i => source[i]).join(', ')}].`, snapshot: { distance } })
     let matched = 0
     for (const i of members) {
       const c = pool.get(target[i]) ?? 0
       if (c > 0) {
         matched++
         pool.set(target[i], c - 1)
-        frames.push({ phase: 'match', kind: 'matched', activeLine: 9, groups, group: g, members, position: i, message: `Position ${i} wants ${target[i]}, which the group can supply.`, snapshot: { distance } })
+        frames.push({ phase: 'match', kind: 'matched', activeLine: 9, groups, group: g, members, position: i, pool: [...pool.entries()], message: `Position ${i} wants ${target[i]}, which the group can supply.`, snapshot: { distance } })
       } else {
-        frames.push({ phase: 'match', kind: 'mismatch', activeLine: 9, groups, group: g, members, position: i, message: `Position ${i} wants ${target[i]}, which is not left: one mismatch.`, snapshot: { distance } })
+        frames.push({ phase: 'match', kind: 'mismatch', activeLine: 9, groups, group: g, members, position: i, pool: [...pool.entries()], message: `Position ${i} wants ${target[i]}, which is not left: one mismatch.`, snapshot: { distance } })
       }
     }
     distance += members.length - matched

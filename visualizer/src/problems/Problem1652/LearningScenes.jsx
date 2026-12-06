@@ -14,9 +14,26 @@ function Ring({ values, window = [], focus = null, sum = null }) {
   </div>
 }
 
+// The answer list as it is built. Filled slots show their sum, empty slots show a dash, and the current position is outlined.
+function OutputRow({ output, focus }) {
+  return <div aria-label="Answer so far" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
+    <span style={{ alignSelf: 'center' }}>Answer:</span>
+    {output.map((v, i) => <div key={i} style={{
+      minWidth: 44, padding: '4px 6px', boxSizing: 'border-box', textAlign: 'center', fontFamily: 'monospace',
+      border: `${i === focus ? 2 : 1}px solid ${i === focus ? 'var(--text)' : 'var(--border)'}`,
+      background: v === null ? 'transparent' : 'color-mix(in srgb, var(--primary) 20%, transparent)', color: 'var(--text)',
+    }}>{v === null ? '-' : v}<small> {i}</small></div>)}
+  </div>
+}
+
 function FrameRing({ step }) {
-  const { values, index, window } = step.snapshot
-  return <Ring values={values} window={window ?? []} focus={index} sum={step.snapshot.sum} />
+  const { values, index, window, sum, output } = step.snapshot
+  const terms = window?.length ? window.map(j => `code[${j}]=${values[j]}`).join(' + ') : null
+  return <>
+    <Ring values={values} window={window ?? []} focus={index} sum={sum} />
+    {terms && <p>{sum === null ? `Window read: ${terms}` : `${terms} = ${sum}`}</p>}
+    {output && <OutputRow output={output} focus={index} />}
+  </>
 }
 
 export default function LearningScenes({ scene, run, beat }) {

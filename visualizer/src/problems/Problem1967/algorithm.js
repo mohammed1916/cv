@@ -42,9 +42,10 @@ export function buildTrace({ patterns, word }) {
   let found = 0
   for (const pattern of patterns) {
     const hit = word.includes(pattern)
+    const at = hit ? word.indexOf(pattern) : -1
     if (hit) found++
     checks.push({ pattern, hit })
-    frames.push({ phase: 'check', activeLine: L('for (const pattern of patterns)'), pythonLine: P('for pattern in'), message: hit ? `"${pattern}" appears in "${word}".` : `"${pattern}" does not appear in "${word}".`, checks: [...checks], found, word })
+    frames.push({ phase: 'check', activeLine: L('for (const pattern of patterns)'), pythonLine: P('for pattern in'), message: hit ? `"${pattern}" appears in "${word}".` : `"${pattern}" does not appear in "${word}".`, checks: [...checks], found, word, at, length: pattern.length })
   }
   frames.push({ phase: 'done', activeLine: L('return found'), pythonLine: P('return found'), message: `${found} pattern(s) appear.`, checks: [...checks], found, word })
   return { input: { patterns, word }, result: found, frames }

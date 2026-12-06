@@ -1,4 +1,4 @@
-// Scenes for the guided story. Requirement scenes show their authored example; implementation scenes show the trace beat.
+// Scenes for the guided story. Requirement scenes show their authored example; implementation scenes draw the road and its DP totals from the trace frame.
 import { edgeExamples, getLearningSteps } from './learningSteps';
 import { buildTrace } from './algorithm';
 export { getLearningSteps } from './learningSteps';
@@ -17,16 +17,58 @@ function RideExample({ example }) {
   </div>;
 }
 
-// Totals by point for one trace beat, with the ride it used when there is one.
+// A road from point 0 to n. Each ride is drawn as an arc over its span, the current point is marked,
+// rides ending here are outlined, and the best total is written above each reached point.
+function Road({ n, rides, x, best, chosen }) {
+  const left = p => `${(p / Math.max(1, n)) * 100}%`;
+  const width = (s, e) => `${((e - s) / Math.max(1, n)) * 100}%`;
+  return <div aria-label="Road with rides" style={{ position: 'relative', width: '100%', height: 150, margin: '8px 0' }}>
+    {rides.map(([s, e, tip], i) => {
+      const isChosen = chosen && chosen[0] === s && chosen[1] === e;
+      const endsHere = e === x;
+      return <div key={i} title={`ride ${s} to ${e}, tip ${tip}`} style={{
+        position: 'absolute', left: left(s), width: width(s, e), top: 8 + (i % 3) * 14, height: 10,
+        borderRadius: 5, boxSizing: 'border-box',
+        background: isChosen ? 'var(--primary)' : 'var(--surface2)',
+        border: endsHere ? '2px solid var(--primary)' : '1px solid var(--border)',
+      }}>
+        <span style={{ position: 'absolute', left: 0, top: -14, fontSize: 10, color: 'var(--text-muted)' }}>{s}→{e} (+{tip})</span>
+      </div>;
+    })}
+    <div style={{ position: 'absolute', top: 96, left: 0, right: 0, height: 2, background: 'var(--border)' }} />
+    {Array.from({ length: n + 1 }, (_, p) => p).map(p => {
+      const reached = p <= x;
+      const current = p === x;
+      return <div key={p} style={{ position: 'absolute', left: left(p), top: 90, transform: 'translateX(-50%)', textAlign: 'center' }}>
+        <div style={{ fontSize: 10, fontFamily: 'monospace', color: reached ? 'var(--text)' : 'var(--text-muted)', fontWeight: current ? 700 : 400 }}>
+          {reached ? best[p] : ''}
+        </div>
+        <div style={{
+          width: 12, height: 12, margin: '2px auto', borderRadius: 6,
+          background: current ? 'var(--primary)' : reached ? 'var(--surface2)' : 'var(--surface)',
+          border: '1px solid var(--border)',
+        }} />
+        <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{p}</div>
+      </div>;
+    })}
+    {x !== undefined && x !== null && <span aria-label={`Current point ${x}`} style={{ position: 'absolute', left: left(x), top: 122, transform: 'translateX(-50%)', fontSize: 12, fontWeight: 700, color: 'var(--primary)' }}>x = {x}</span>}
+  </div>;
+}
+
+// The beat for one trace frame: the road, the totals, and the arithmetic of the ride when one sets the total.
 function StepState({ step }) {
-  const { x, best, chosen } = step.snapshot;
-  return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
+  const { n, rides, x, best, chosen } = step.snapshot;
+  let arithmetic = null;
+  if (chosen) {
+    const [s, e] = chosen;
+    const ride = rides.find(([rs, re]) => rs === s && re === e);
+    const tip = ride ? ride[2] : 0;
+    arithmetic = `best[${s}] + (${e} - ${s}) + tip = ${best[s]} + ${e - s} + ${tip} = ${best[e]}`;
+  }
+  return <div style={{ display: 'grid', gap: 6, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <small>point {x}</small>
-    <div style={row} aria-label="Totals by point">
-      {best.slice(0, x + 1).map((total, p) => <span key={p} style={{ ...chip, fontWeight: p === x ? 700 : 400 }}>{p}: {total}</span>)}
-    </div>
-    {chosen && <output aria-label="Ride taken">{`Ride ${chosen[0]} → ${chosen[1]} sets the total at point ${x}.`}</output>}
+    <Road n={n} rides={rides} x={x} best={best} chosen={chosen} />
+    {chosen && <output aria-label="Ride taken">{`Ride ${chosen[0]} → ${chosen[1]} sets the total at point ${x}: ${arithmetic}.`}</output>}
   </div>;
 }
 

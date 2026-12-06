@@ -7,7 +7,7 @@ import { defineSecret } from 'firebase-functions/params';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { getAuth } from 'firebase-admin/auth';
 import { NVIDIA_CHAT_URL, sanitizeChatRequest, upstreamBody, quotaFor, globalKey, QUOTAS, GLOBAL_DAILY_LIMIT, TOKEN_BUDGET, estimateTokens, tokenPeriod } from './chatProxy.js';
-import { PLANS, priceFor, status, entitlementEnd, trialStart, refundable } from './policy.js';
+import { PLANS, priceFor, status, entitlementEnd, trialStart, refundable, dailyUnlockStatus, dailyUnlockGrant } from './policy.js';
 import { sendMail } from './mailer.js';
 import { purchaseReceipt } from './receiptEmail.js';
 import { OTP_TTL_MS, OTP_RESEND_MS, OTP_MAX_ATTEMPTS, newCode, codeHash, hashesMatch, isEducationEmail } from './otp.js';
@@ -33,7 +33,7 @@ function complimentary(request) {
   return BETA_FREE_PRO || COMPLIMENTARY_EMAILS.has(String(token.email || '').toLowerCase());
 }
 function accountPro(request, data, now) {
-  const pro = status(data, now);
+  const pro = { ...status(data, now), ...dailyUnlockStatus(data, now) };
   return complimentary(request) ? { ...pro, pro: true, complimentary: true } : pro;
 }
 export const accountStatus = onCall(options, async (request) => accountPro(request, (await db.doc(`accounts/${uid(request)}`).get()).data(), Date.now()));
@@ -45,6 +45,25 @@ export const startProTrial = onCall(options, async request => {
     const trial = trialStart(data, now);
     if (trial) tx.set(ref, trial, { merge: true });
     return status({ ...data, ...trial }, now);
+  });
+});
+// Free plan only: unlock one Pro problem for the current UTC day. Pro accounts never need it.
+export const unlockDailyProblem = onCall(options, async request => {
+  const ref = db.doc(`accounts/${uid(request)}`);
+  const number = String(request.data?.number ?? '');
+  if (!/^\d{1,5}$/.test(number)) throw new HttpsError('invalid-argument', 'Choose a problem to unlock.');
+  return db.runTransaction(async tx => {
+    const data = (await tx.get(ref)).data() || {};
+    const now = Date.now();
+    const current = accountPro(request, data, now);
+    if (current.pro) return current;
+    const grant = dailyUnlockGrant(data, number, now);
+    if (grant) {
+      tx.set(ref, grant, { merge: true });
+      return accountPro(request, { ...data, ...grant }, now);
+    }
+    if (current.unlockedProblem === number) return current;
+    throw new HttpsError('failed-precondition', 'Today’s free unlock is already used. It resets at midnight UTC.');
   });
 });
 // Compatibility for already-open older clients. New clients never call this.

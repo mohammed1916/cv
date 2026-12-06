@@ -11,19 +11,22 @@ export function buildTrace({ list1, list2 }) {
   const index = new Map(list1.map((name, i) => [name, i]))
   let best = Infinity
   let answer = []
-  const frames = [{ phase: 'start', j: -1, best: null, answer: [], activeLine: 2, message: `Index every restaurant in list 1 (${list1.length} names).` }]
+  const frames = [{ phase: 'start', outcome: 'index', j: -1, best: null, answer: [], activeLine: 2, message: `Index every restaurant in list 1 (${list1.length} names).` }]
   list2.forEach((name, j) => {
     const i = index.get(name)
     if (i === undefined) {
-      frames.push({ phase: 'scan', j, name, sum: null, best: best === Infinity ? null : best, answer: [...answer], activeLine: 5, message: `${name} is not in list 1.` })
+      frames.push({ phase: 'scan', outcome: 'miss', j, name, sum: null, best: best === Infinity ? null : best, answer: [...answer], activeLine: 5, message: `${name} is not in list 1.` })
       return
     }
     const sum = i + j
-    if (sum < best) { best = sum; answer = [name] }
-    else if (sum === best) answer.push(name)
-    frames.push({ phase: 'match', j, name, i, sum, best, answer: [...answer], activeLine: 7, message: `${name}: indices ${i} + ${j} = ${sum}. Best sum is now ${best}.` })
+    const previous = best === Infinity ? null : best
+    let outcome
+    if (sum < best) { best = sum; answer = [name]; outcome = 'new-best' }
+    else if (sum === best) { answer.push(name); outcome = 'tie' }
+    else outcome = 'worse'
+    frames.push({ phase: 'match', outcome, previous, j, name, i, sum, best, answer: [...answer], activeLine: 7, message: `${name}: indices ${i} + ${j} = ${sum}. Best sum is now ${best}.` })
   })
-  frames.push({ phase: 'done', j: list2.length - 1, best, answer: [...answer], result: answer, activeLine: 9, message: `Minimum index sum ${best}: ${answer.join(', ')}.` })
+  frames.push({ phase: 'done', outcome: 'report', j: list2.length - 1, best, answer: [...answer], result: answer, activeLine: 9, message: `Minimum index sum ${best}: ${answer.join(', ')}.` })
   return { input: { list1, list2 }, result: answer, frames }
 }
 

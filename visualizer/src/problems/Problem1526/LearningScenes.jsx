@@ -16,6 +16,30 @@ function Bars({ heights, index = null, label }) {
   </div>
 }
 
+// Layer grid: one column per position, one row per height level (top row = tallest).
+// Filled cells are target height already reached. For the current index, the cells
+// between the previous height and this height are the new layers that start here.
+function LayerGrid({ heights, snapshot }) {
+  const max = Math.max(1, ...heights)
+  const { index, previous = 0 } = snapshot
+  const rows = []
+  for (let level = max; level >= 1; level--) rows.push(level)
+  return <div role="img" aria-label="Layer grid of increments" style={{ display: 'inline-block' }}>
+    {rows.map(level => <div key={level} style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+      <small style={{ width: 22, textAlign: 'right', fontFamily: 'monospace', color: 'var(--text-dim)' }}>{level}</small>
+      {heights.map((h, i) => {
+        const filled = h >= level
+        const isNew = i === index && level > previous && h >= level
+        const bg = isNew ? 'var(--primary)' : filled ? 'var(--surface2)' : 'transparent'
+        return <div key={i} data-index={i} data-new={isNew ? 'yes' : undefined} style={{ width: 26, height: 14, background: bg, border: '1px solid var(--border)', boxSizing: 'border-box' }} />
+      })}
+    </div>)}
+    <div style={{ display: 'flex', gap: 4, marginLeft: 26 }}>
+      {heights.map((h, i) => <small key={i} style={{ width: 26, textAlign: 'center', fontFamily: 'monospace' }}>{i}</small>)}
+    </div>
+  </div>
+}
+
 export default function LearningScenes({ scene, run, beat }) {
   const id = scene.id
   if (EDGE_EXAMPLES[id]) {
@@ -29,9 +53,9 @@ export default function LearningScenes({ scene, run, beat }) {
     const frame = beat?.step
     if (!frame) return <p role="status">This phase does not occur for the current input.</p>
     return <>
-      <Bars heights={run.input} index={frame.snapshot.index} label="Target heights for this phase" />
+      <LayerGrid heights={run.input} snapshot={frame.snapshot} />
       <p role="status">{frame.message}</p>
-      <p>Running total: <strong>{frame.snapshot.total}</strong></p>
+      <p>Previous height: <strong>{frame.snapshot.previous}</strong>, rise here: <strong>{frame.snapshot.rise ?? 0}</strong>, running total: <strong>{frame.snapshot.total}</strong></p>
     </>
   }
   return <>

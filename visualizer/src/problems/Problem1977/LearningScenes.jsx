@@ -28,11 +28,37 @@ function ExampleCard({ scene }) {
   return <output aria-label="Example input and answer">{`Input ${num} → ${solve(num)}`}</output>;
 }
 
+// Digit strip: the last number (start..start+len-1) is shaded. The equal-length predecessor window is
+// outlined when it exists, so the comparison in the code line is visible on the digits themselves.
+function DigitStrip({ step, num }) {
+  const { start, len } = step;
+  if (start < 0 || len <= 0) return null;
+  const p = start - len;
+  const hasPrev = p >= 0 && start > 0;
+  const inLast = i => i >= start && i < start + len;
+  const inPrev = i => hasPrev && i >= p && i < p + len;
+  return <figure aria-label="Digits for this step" style={{ margin: 0, textAlign: 'center' }}>
+    <div style={{ display: 'flex', gap: 4, justifyContent: 'center' }}>
+      {Array.from(num, (ch, i) => <span key={i} style={{
+        width: 28, height: 28, lineHeight: '28px', fontFamily: 'monospace', borderRadius: 4,
+        border: inLast(i) ? '2px solid var(--primary)' : inPrev(i) ? '2px dashed var(--muted, #888)' : '1px solid var(--border)',
+        background: inLast(i) ? 'var(--surface2)' : 'transparent',
+      }}>{ch}</span>)}
+    </div>
+    <figcaption>
+      {hasPrev
+        ? `Last number ${num.slice(start, start + len)} (solid) is compared with the equal-length predecessor ${num.slice(p, p + len)} (dashed).`
+        : `Last number ${num.slice(start, start + len)} (solid). It has no equal-length predecessor here, so only the shorter-length prefix sum applies.`}
+    </figcaption>
+  </figure>;
+}
+
 export default function LearningScenes({ scene, beat, run }) {
   const step = beat?.step;
   const num = run?.input?.num ?? '';
   return <div style={{ display: 'grid', gap: 12, justifyItems: 'center' }}>
     <p>{beat?.narration}</p>
+    {step && num && step.phase === 'fill' && <DigitStrip step={step} num={num} />}
     {step?.table && num && <FillTable step={step} num={num} />}
     {step?.message && <small>{step.message}</small>}
     {scene.id.startsWith('edge-') && <ExampleCard scene={scene} />}

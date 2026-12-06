@@ -73,7 +73,7 @@ export function buildTrace({ root }) {
     const match = node.val === left + right
     if (match) { count++; matches.push(node.id) }
     sums.set(node.id, node.val + left + right)
-    frames.push({ phase: 'visit', activeLine: L(match ? 'count++' : 'if (node.val === left + right)'), pythonLine: P(match ? 'count += 1' : 'if node.val =='), message: `Node ${node.id} (value ${node.val}): descendants sum to ${left + right}${match ? ', so it counts.' : ', so it does not count.'}`, focus: node.id, matches: [...matches], sums: Object.fromEntries(sums), count, tree: plain(root), descendantSum: left + right })
+    frames.push({ phase: 'visit', activeLine: L(match ? 'count++' : 'if (node.val === left + right)'), pythonLine: P(match ? 'count += 1' : 'if node.val =='), message: `Node ${node.id} (value ${node.val}): descendants sum to ${left + right}${match ? ', so it counts.' : ', so it does not count.'}`, focus: node.id, matches: [...matches], sums: Object.fromEntries(sums), count, tree: plain(root), descendantSum: left + right, value: node.val, leftTotal: left, rightTotal: right })
     return node.val + left + right
   }
   visit(root)

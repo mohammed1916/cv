@@ -22,11 +22,47 @@ function ExampleAnswer({ rows }) {
   </div>;
 }
 
-// Implementation beat: the rows and stage that this trace frame produced.
+const chip = (active, tone) => ({
+  minWidth: 34, textAlign: 'center', fontFamily: 'monospace', padding: '4px 6px', borderRadius: 6,
+  border: '1px solid var(--border)', fontWeight: active ? 700 : 400,
+  background: active ? (tone ?? 'var(--primary)') : 'var(--surface)', color: active ? 'var(--on-primary, #fff)' : 'var(--text)',
+})
+
+// The employee_id set that the manager check reads. Highlighted IDs are the rows under discussion.
+function IdSet({ ids, highlight = [] }) {
+  return <figure aria-label="Employee ID set" style={{ margin: '4px 0' }}>
+    <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
+      {ids.map(id => <span key={id} style={chip(highlight.includes(id))}>{id}</span>)}
+    </div>
+    <figcaption>Set of employee IDs ({ids.length}). A manager is present only if their ID is in this set.</figcaption>
+  </figure>;
+}
+
+// One lookup per filtered row: the manager ID is searched in the set; a miss means the manager left.
+function ManagerChecks({ checks }) {
+  if (!checks.length) return <small>No row survives the salary and manager filters.</small>;
+  return <table aria-label="Manager lookups" style={{ borderCollapse: 'collapse', margin: '0 auto' }}>
+    <thead><tr>{['employee_id', 'manager_id', 'in set?', 'kept'].map(c => <th key={c} style={cell}>{c}</th>)}</tr></thead>
+    <tbody>{checks.map(c => <tr key={c.id}>
+      <td style={cell}>{c.id}</td>
+      <td style={cell}>{c.manager}</td>
+      <td style={cell}>{c.found ? 'yes' : 'no'}</td>
+      <td style={{ ...cell, fontWeight: 700 }}>{c.found ? 'dropped' : 'kept'}</td>
+    </tr>)}</tbody>
+  </table>;
+}
+
+// Implementation beat: the rows and stage that this trace frame produced, plus the ID set when the frame has one.
 function FrameState({ step }) {
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
     <RowTable rows={step.rows} cols={step.cols} />
+    {step.ids && step.phase === 'filter' && <IdSet ids={step.ids} highlight={step.filteredIds} />}
+    {step.ids && step.phase === 'join' && <>
+      <IdSet ids={step.ids} />
+      <ManagerChecks checks={step.checks} />
+    </>}
+    {step.ids && step.phase === 'source' && <IdSet ids={step.ids} />}
   </div>;
 }
 

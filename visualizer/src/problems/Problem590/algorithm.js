@@ -9,26 +9,26 @@ export function parseInput(text) {
 
 export function buildTrace(items) {
   const root = treeFromNary(items)
-  const frames = [{ phase: 'start', current: null, order: [], activeLine: 2, message: 'Postorder: finish all children before emitting the node.' }]
+  const frames = [{ phase: 'start', current: null, order: [], stack: [], activeLine: 2, message: 'Postorder: finish all children before emitting the node.' }]
   const order = [], finished = []
   if (root) {
     const stack = [{ node: root, next: 0 }]
-    frames.push({ phase: 'enter', current: root.id, finished: [], order: [], activeLine: 3, message: `Enter ${root.value}.` })
+    frames.push({ phase: 'enter', current: root.id, finished: [], order: [], stack: [root.value], activeLine: 3, message: `Enter ${root.value}.` })
     while (stack.length) {
       const top = stack[stack.length - 1]
       if (top.next < top.node.children.length) {
         const child = top.node.children[top.next++]
         stack.push({ node: child, next: 0 })
-        frames.push({ phase: 'enter', current: child.id, finished: [...finished], order: [...order], activeLine: 3, message: `Descend into ${child.value}.` })
+        frames.push({ phase: 'enter', current: child.id, finished: [...finished], order: [...order], stack: stack.map(e => e.node.value), activeLine: 3, message: `Descend into ${child.value}.` })
       } else {
         stack.pop()
         order.push(top.node.value)
         finished.push(top.node.id)
-        frames.push({ phase: 'exit', current: top.node.id, finished: [...finished], order: [...order], activeLine: 5, message: `All children of ${top.node.value} are done; emit it.` })
+        frames.push({ phase: 'exit', current: top.node.id, finished: [...finished], order: [...order], stack: stack.map(e => e.node.value), activeLine: 5, message: `All children of ${top.node.value} are done; emit it.` })
       }
     }
   }
-  frames.push({ phase: 'done', current: null, finished, order: [...order], result: order, activeLine: 6, message: `Postorder: [${order.join(', ')}].` })
+  frames.push({ phase: 'done', current: null, finished, order: [...order], result: order, stack: [], activeLine: 6, message: `Postorder: [${order.join(', ')}].` })
   return { input: items, root, result: order, frames }
 }
 

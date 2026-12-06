@@ -1,6 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { status, entitlementEnd, PLANS, PRICES, priceFor, trialStart, TRIAL_MS, refundable, REFUND_WINDOW_MS } from './policy.js';
+import { status, entitlementEnd, PLANS, PRICES, priceFor, trialStart, TRIAL_MS, refundable, REFUND_WINDOW_MS, dailyUnlockStatus, dailyUnlockGrant } from './policy.js';
+
+test('free plan unlocks one Pro problem per UTC day and resets at the next midnight', () => {
+  const day = Date.UTC(2026, 11, 5, 9, 0, 0);
+  const first = dailyUnlockGrant({}, 1234, day);
+  assert.deepEqual(first, { dailyUnlock: { day: '2026-12-05', number: '1234' } });
+  const used = { ...first };
+  assert.equal(dailyUnlockStatus(used, day + 1000).dailyUnlockAvailable, false);
+  assert.equal(dailyUnlockStatus(used, day + 1000).unlockedProblem, '1234');
+  assert.equal(dailyUnlockGrant(used, 99, day + 1000), null, 'a second problem the same day is refused');
+  assert.equal(dailyUnlockGrant(used, 1234, day + 2000)?.dailyUnlock.number, undefined, 'same-day grant is not repeated');
+  const nextDay = Date.UTC(2026, 11, 6, 0, 0, 1);
+  assert.equal(dailyUnlockStatus(used, nextDay).dailyUnlockAvailable, true);
+  assert.equal(dailyUnlockStatus(used, nextDay).unlockedProblem, null);
+  assert.equal(dailyUnlockStatus(used, day).dailyUnlockResetsAt, Date.UTC(2026, 11, 6));
+});
 import { isFreeProblem, accessLabel, setEducationTier, isEducationEmail, PRICES as UI_PRICES, PLANS as UI_PLANS } from '../src/access/policy.js';
 const UI_PLAN_DAYS = Object.fromEntries(Object.keys(UI_PLANS).map(key => [key, UI_PLANS[key].days]));
 const now = Date.parse('2026-09-10T10:00:00Z');
@@ -47,9 +62,9 @@ test('education emails: verified .edu, .edu.xx and .ac.xx domains only', () => {
   assert.equal(isEducationEmail('someone@edu-tools.com'), false);
 });
 
-test('trial lasts exactly 72 hours and cannot be restarted or granted after paid access', () => {
+test('free 30 days last exactly 30 days and cannot be restarted or granted after paid access', () => {
   const trial = trialStart({}, now);
-  assert.equal(TRIAL_MS, 72 * 60 * 60 * 1000);
+  assert.equal(TRIAL_MS, 30 * 86400000);
   assert.equal(trial.trialEndsAt, now + TRIAL_MS);
   assert.equal(status(trial, now).trialActive, true);
   assert.equal(status(trial, now + TRIAL_MS - 1).pro, true);

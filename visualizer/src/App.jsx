@@ -42,7 +42,7 @@ import { TRACKS } from "./data/tracks.js";
 import { mergeCatalog } from './data/catalogCoverage';
 import { loadLeetCodeCatalog } from './data/leetcodeCatalogLoader';
 import { useAccess } from "./access/useAccess";
-import { isFreeProblem, accessLabel, PLANS, BETA_FREE_ACCESS, visualizerAccessBlocked } from "./access/policy";
+import { isFreeProblem, accessLabel, PLANS, BETA_FREE_ACCESS, visualizerAccessBlocked, unlockedToday } from "./access/policy";
 import {
   AccessDialog,
   BetaSignIn,
@@ -54,6 +54,7 @@ import {
   UpdatesToggle,
   VisualizerSignInGate,
 } from "./access/AccessUI";
+import LockedProblemPage from "./access/LockedProblemPage";
 
 const RuntimePlayground = React.lazy(
   () => import("./playground/RuntimePlayground"),
@@ -1074,7 +1075,7 @@ export default function App() {
   };
 
   const selectProblem = (problem) => {
-    if (!BETA_FREE_ACCESS && !isFreeProblem(problem) && !access.pro) {
+    if (!BETA_FREE_ACCESS && !isFreeProblem(problem) && !access.pro && !unlockedToday(access.account, problem.number, access.now)) {
       setLockedTitle(problem.title);
       setDialog("plans");
       return;
@@ -1119,7 +1120,7 @@ export default function App() {
         {BETA_FREE_ACCESS ? "Free beta · Pro access" : access.debugPro
           ? "Pro · DEV"
           : access.pro
-            ? (access.account?.trialActive ? "Free trial · Pro" : "Pro account")
+            ? (access.account?.trialActive ? "Free 30 days · Pro" : "Pro account")
             : `Get Pro · ${PLANS.monthly.display}/month`}
       </button>
       {/* Grouped so they wrap together and stay right-aligned on narrow screens. */}
@@ -1207,15 +1208,17 @@ export default function App() {
     <div key="signin-gate" className="access-gate">
       <VisualizerSignInGate access={access} title={active.title} onBack={goBack} />
     </div>
-  ) : active && !isFreeProblem(active) && !access.pro ? (
-    <div key="locked-problem" className="access-gate">
-      {BETA_FREE_ACCESS ? <BetaSignIn access={access} title={active.title} /> : <>
-        <h2>{active.title} · Pro</h2>
-        <p>Sign in with a Pro account to open this visualizer.</p>
-        <button onClick={() => setDialog("plans")}>View plans</button>
-      </>}
-      <button onClick={goBack}>Back to problems</button>
-    </div>
+  ) : active && !isFreeProblem(active) && !access.pro && !unlockedToday(access.account, active.number, access.now) ? (
+    BETA_FREE_ACCESS ? (
+      <div key="locked-problem" className="access-gate">
+        <BetaSignIn access={access} title={active.title} />
+        <button onClick={goBack}>Back to problems</button>
+      </div>
+    ) : (
+      <div key="locked-problem" className="locked-wrap">
+        <LockedProblemPage problem={active} access={access} onPlans={() => setDialog("plans")} onBack={goBack} />
+      </div>
+    )
   ) : active ? (
     <ProblemPage
       key={active.id}
@@ -1307,7 +1310,7 @@ export default function App() {
                         {BETA_FREE_ACCESS ? "Free beta · All features unlocked" : access.debugPro
                           ? "Pro enabled locally for development"
                           : access.pro && access.account?.expiresAt
-                            ? `${access.account.trialActive ? 'Free trial' : 'Pro'} active until ${new Date(
+                            ? `${access.account.trialActive ? 'Free 30 days' : 'Pro'} active until ${new Date(
                               access.account.expiresAt,
                             ).toLocaleString()}`
                             : access.pro

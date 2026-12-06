@@ -55,8 +55,10 @@ export function buildTrace({ obstacles }) {
   const frames = []
   obstacles.forEach((x, i) => {
     let lo = 0, hi = tails.length
+    const probes = []
     while (lo < hi) {
       const mid = (lo + hi) >> 1
+      probes.push({ lo, hi, mid, goRight: tails[mid] <= x })
       if (tails[mid] <= x) lo = mid + 1
       else hi = mid
     }
@@ -65,7 +67,7 @@ export function buildTrace({ obstacles }) {
     if (appended) tails.push(x)
     else tails[pos] = x
     ans.push(pos + 1)
-    frames.push({ phase: 'place', activeLine: L(appended ? 'tails.push(x)' : 'else tails[lo] = x'), pythonLine: P(appended ? 'tails.append(x)' : 'tails[pos] = x'), message: `Obstacle ${x} at index ${i} joins a course of length ${pos + 1}.`, i, x, pos, tails: [...tails], ans: [...ans] })
+    frames.push({ phase: 'place', activeLine: L(appended ? 'tails.push(x)' : 'else tails[lo] = x'), pythonLine: P(appended ? 'tails.append(x)' : 'tails[pos] = x'), message: `Obstacle ${x} at index ${i} joins a course of length ${pos + 1}.`, i, x, pos, probes, tails: [...tails], ans: [...ans] })
   })
   frames.push({ phase: 'done', activeLine: L('return ans'), pythonLine: P('return ans'), message: 'Longest course ending at each obstacle is recorded.', i: -1, x: null, pos: null, tails: [...tails], ans: [...ans] })
   return { input: { obstacles }, result: ans, frames }

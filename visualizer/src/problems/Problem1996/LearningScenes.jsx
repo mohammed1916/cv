@@ -15,13 +15,39 @@ function ExampleRow({ props }) {
 }
 
 // Trace beat for the implementation scenes: the state after this operation.
+// Cards are the sorted characters. The current card is outlined, cards sharing its attack form the group,
+// checked cards are shaded, weak cards are marked, and a bar shows the best defense of stronger attacks.
 function StepState({ step }) {
-  const { sorted = [], index, row, maxDefense, weak } = step.snapshot ?? {};
-  return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
+  const { sorted = [], index = -1, row = -1, maxDefense = 0, weak = 0, weakSet = [] } = step.snapshot ?? {};
+  const groupAttack = row >= 0 ? sorted[row]?.[0] : null;
+  const barMax = Math.max(1, ...sorted.map(([, d]) => d), maxDefense);
+  return <div style={{ display: 'grid', gap: 10, justifyItems: 'center' }}>
     <p><strong>{step.message}</strong></p>
-    <small>best defense of stronger attacks {maxDefense} · weak so far {weak}</small>
+    <div aria-label="Best defense of stronger attacks" style={{ display: 'grid', gap: 4, justifyItems: 'start', width: '100%', maxWidth: 360 }}>
+      <small>best defense of stronger attacks: {maxDefense} · weak so far: {weak}</small>
+      <div style={{ width: '100%', height: 8, borderRadius: 4, background: 'var(--surface)', border: '1px solid var(--border)' }}>
+        <div style={{ width: `${(maxDefense / barMax) * 100}%`, height: '100%', borderRadius: 4, background: 'var(--primary)' }} />
+      </div>
+    </div>
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }} aria-label="Sorted characters">
-      {sorted.map(([a, d], i) => <span key={i} style={{ ...chip, outline: i === row ? '2px solid var(--text)' : 'none', opacity: i <= index ? 1 : 0.6 }}>{a}/{d}</span>)}
+      {sorted.map(([a, d], i) => {
+        const isCurrent = i === row;
+        const inGroup = groupAttack !== null && a === groupAttack;
+        const isWeak = weakSet.includes(i);
+        const checked = i <= index;
+        return <div key={i} aria-label={`Order ${i}, attack ${a}, defense ${d}${isWeak ? ', weak' : ''}`} style={{
+          minWidth: 64, textAlign: 'center', fontFamily: 'monospace', padding: '4px 6px', borderRadius: 6,
+          border: isWeak ? '2px solid var(--danger, #c0392b)' : '1px solid var(--border)',
+          outline: isCurrent ? '2px solid var(--text)' : 'none',
+          background: inGroup ? 'var(--primary-glow, var(--surface2))' : checked ? 'var(--surface2)' : 'var(--surface)',
+          color: 'var(--text)', opacity: checked || i === index + 1 ? 1 : 0.55,
+        }}>
+          <div style={{ fontSize: 11, opacity: 0.7 }}>#{i}</div>
+          <div>a {a}</div>
+          <div>d {d}</div>
+          {isWeak && <div style={{ fontSize: 11 }}>weak</div>}
+        </div>;
+      })}
     </div>
   </div>;
 }

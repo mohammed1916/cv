@@ -37,20 +37,20 @@ export function buildTrace({ arr }) {
   const removedLow = [], removedHigh = []
   for (let t = 0; t < k; t++) {
     removedLow.push(sorted[t])
-    frames.push({ phase: 'trim', ...at('const kept = sorted.slice', 'kept = arr[k'),
+    frames.push({ phase: 'trim', position: t, ...at('const kept = sorted.slice', 'kept = arr[k'),
       message: `Drop ${sorted[t]} from the bottom end.`, snapshot: { ...base, sorted, k, removedLow: [...removedLow], removedHigh: [...removedHigh] } })
   }
   for (let t = 0; t < k; t++) {
     removedHigh.push(sorted[n - 1 - t])
-    frames.push({ phase: 'trim', ...at('const kept = sorted.slice', 'kept = arr[k'),
+    frames.push({ phase: 'trim', position: n - 1 - t, ...at('const kept = sorted.slice', 'kept = arr[k'),
       message: `Drop ${sorted[n - 1 - t]} from the top end.`, snapshot: { ...base, sorted, k, removedLow: [...removedLow], removedHigh: [...removedHigh] } })
   }
 
   const kept = sorted.slice(k, n - k)
   let total = 0
-  for (const value of kept) {
+  for (const [i, value] of kept.entries()) {
     total += value
-    frames.push({ phase: 'sum', ...at('for (const v of kept)', 'total += v'),
+    frames.push({ phase: 'sum', position: k + i, ...at('for (const v of kept)', 'total += v'),
       message: `Add ${value}; the running total is ${total}.`,
       snapshot: { sorted, k, removedLow, removedHigh, kept, total } })
   }

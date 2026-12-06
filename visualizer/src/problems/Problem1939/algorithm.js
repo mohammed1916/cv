@@ -69,14 +69,20 @@ export function parseInput(text) {
 export function buildTrace({ confirmations }) {
   const seconds = row => Date.parse(row.time.replace(' ', 'T') + 'Z') / 1000
   const frames = []
-  frames.push({ phase: 'source', activeLine: L('const seconds'), pythonLine: P('def seconds'), message: `${confirmations.length} confirmation request(s) in the table.`, stage: 'source', rows: confirmations.map(c => [c.user, c.time, c.action]), cols: ['user_id', 'time_stamp', 'action'], match: [] })
+  frames.push({ phase: 'source', activeLine: L('const seconds'), pythonLine: P('def seconds'), message: `${confirmations.length} confirmation request(s) in the table.`, stage: 'source', rows: confirmations.map(c => [c.user, c.time, c.action]), cols: ['user_id', 'time_stamp', 'action'], match: [], points: confirmations.map(c => ({ user: c.user, seconds: seconds(c) - Math.min(...confirmations.map(seconds)) })) })
   const joined = []
   for (const c1 of confirmations) {
     for (const c2 of confirmations) {
       if (c1.user === c2.user && seconds(c1) < seconds(c2) && seconds(c2) - seconds(c1) <= 86400) joined.push([c1, c2])
     }
   }
-  frames.push({ phase: 'join', activeLine: L('joined.push'), pythonLine: P('joined.append'), message: `${joined.length} pair(s) of same-user requests within 24 hours.`, stage: 'join', rows: joined.map(([a, b]) => [a.user, a.time, b.time]), cols: ['user_id', 'first request', 'second request'], match: joined.map(([a]) => a.user) })
+  const gaps = []
+  for (const c1 of confirmations) {
+    for (const c2 of confirmations) {
+      if (c1.user === c2.user && seconds(c1) < seconds(c2)) gaps.push({ user: c1.user, first: c1.time, second: c2.time, seconds: seconds(c2) - seconds(c1), kept: seconds(c2) - seconds(c1) <= 86400 })
+    }
+  }
+  frames.push({ phase: 'join', activeLine: L('joined.push'), pythonLine: P('joined.append'), message: `${joined.length} pair(s) of same-user requests within 24 hours.`, stage: 'join', rows: joined.map(([a, b]) => [a.user, a.time, b.time]), cols: ['user_id', 'first request', 'second request'], match: joined.map(([a]) => a.user), gaps })
   const users = [...new Set(joined.map(([c1]) => c1.user))]
   frames.push({ phase: 'group', activeLine: L('const users'), pythonLine: P('users = sorted'), message: `Distinct users: ${users.join(', ') || 'none'}.`, stage: 'group', rows: users.map(u => [u]), cols: ['user_id'], match: users })
   const sorted = [...users].sort((a, b) => a - b)

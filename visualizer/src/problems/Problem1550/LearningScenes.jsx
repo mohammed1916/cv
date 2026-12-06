@@ -16,6 +16,16 @@ function windowRole(index, length) {
   }
 }
 
+// Shows the single run counter as three slots, filled up to the current run length, so the value 3 is visible as the stop point.
+function RunCounter({ value }) {
+  const slots = [1, 2, 3]
+  return <div aria-label={`Odd run length ${value}`} style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '8px 0' }}>
+    <span>Odd run</span>
+    {slots.map(n => <span key={n} style={{ width: 28, height: 28, lineHeight: '28px', textAlign: 'center', border: '1px solid currentColor', borderRadius: 4, background: value >= n ? 'currentColor' : 'transparent', color: value >= n ? 'var(--bg, #fff)' : 'inherit' }}>{n}</span>)}
+    <span>= {value}</span>
+  </div>
+}
+
 export default function LearningScenes({ scene, run, beat }) {
   const id = scene.id
   const isImpl = id in IMPLEMENTATION_PHASES
@@ -26,8 +36,10 @@ export default function LearningScenes({ scene, run, beat }) {
     const step = beat?.step
     const snap = step?.snapshot ?? {}
     const index = snap.index ?? -1
+    const input = run?.input ?? []
     return <>
-      <IndexedSequence label="Values, left to right" length={run.input.length} valueAt={i => run.input[i]} active={index} roleAt={windowRole(index, snap.run ?? 0)} />
+      <IndexedSequence label="Values, left to right" length={input.length} valueAt={i => input[i]} active={index} roleAt={windowRole(index, snap.run ?? 0)} />
+      <RunCounter value={snap.run ?? 0} />
       <p role="status">{step?.message ?? 'No trace step matches this phase for the current input.'}</p>
     </>
   }
