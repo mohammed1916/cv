@@ -1,9 +1,10 @@
 import { definition } from './definition';
-import { edgeExamples, scenes } from './learningSteps';
+import { edgeExamples } from './learningSteps';
 
+// Scene area only: each sentence lives in the lesson caption, so text scenes draw nothing here.
+// Example scenes show the authored input and its answer from the same solver.
 const chip = { fontFamily: 'monospace', padding: '3px 8px', border: '1px solid var(--border)', borderRadius: 6, background: 'var(--surface2)', color: 'var(--text)' };
 
-// Runs an authored example and shows its answer, so the scene is checked against the same solver.
 function ExampleRun({ example }) {
   const run = definition.build(example.hamsters);
   return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
@@ -14,17 +15,14 @@ function ExampleRun({ example }) {
 
 export default function LearningScenes({ scene, beat, run }) {
   const id = scene.id;
-  if (id === 'expected-answer') return <>
-    <p>{scenes[id]}</p>
-    <output aria-label="Expected answer">{run ? String(run.result) : ''}</output>
-  </>;
-  if (id === 'edge-end') return <><p>{scenes[id]}</p><ExampleRun example={edgeExamples.end} /></>;
-  if (id === 'edge-none') return <><p>{scenes[id]}</p><ExampleRun example={edgeExamples.none} /></>;
-  if (id === 'edge-impossible') return <><p>{scenes[id]}</p><ExampleRun example={edgeExamples.impossible} /></>;
-  if (id === 'edge-shared') return <><p>{scenes[id]}</p><ExampleRun example={edgeExamples.shared} /></>;
+  if (id === 'expected-answer') return <output aria-label="Expected answer">{run ? `Answer: ${run.result}` : ''}</output>;
+  if (id === 'edge-end') return <ExampleRun example={edgeExamples.end} />;
+  if (id === 'edge-none') return <ExampleRun example={edgeExamples.none} />;
+  if (id === 'edge-impossible') return <ExampleRun example={edgeExamples.impossible} />;
+  if (id === 'edge-shared') return <ExampleRun example={edgeExamples.shared} />;
   if (beat?.step) return <div style={{ display: 'grid', gap: 8, justifyItems: 'center' }}>
-    <p><strong>{beat.step.message}</strong></p>
     <small>house {beat.step.house} · buckets {beat.step.buckets}</small>
+    {beat.step.phase === 'done' && beat.step.result !== undefined && <output aria-label="Expected answer">{`Answer: ${beat.step.result}`}</output>}
   </div>;
-  return <p>{beat?.narration ?? scenes[id] ?? ''}</p>;
+  return null;
 }

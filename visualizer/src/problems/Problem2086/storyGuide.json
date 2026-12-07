@@ -16,6 +16,7 @@
     "reason": "Algorithm checked by brute force outside the repo; no repo tests or builds run."
   },
   "guidedTutorial": {
+    "layout": "split",
     "navigation": { "type": "connected-chain", "allowStageJump": true, "rememberProgress": true },
     "stages": [
       {

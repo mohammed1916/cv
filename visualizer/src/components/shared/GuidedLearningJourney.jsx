@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { openPrerequisiteMap, PHONE_QUERY } from './phoneDock';
 import ChapterTimeline from './ChapterTimeline';
@@ -27,7 +27,7 @@ function StageIcon({ id }) {
 
 // Stacked accordion: each later item sits above the earlier ones (higher z-index) and casts a shadow upward onto them.
 function StackAccordion({ items }) {
-  return <div className="guided-stack">{items.map((item, i) => <details key={item.id} className="guided-stack__item" style={{ '--stack': i + 1 }} open={item.open}>
+  return <div className="guided-stack">{items.map((item, i) => <details key={item.id} ref={item.ref} onToggle={item.onToggle} className="guided-stack__item" style={{ '--stack': i + 1 }} open={item.open}>
     <summary>{item.title}</summary><div className={`guided-stack__body${item.scroll ? ' guided-stack__body--scroll' : ''}`}>{item.content}</div>
   </details>)}</div>;
 }
@@ -43,6 +43,17 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   // On phones the stage bar lives in the app's bottom bar (its slot), full width, with the prerequisite map in the middle.
   const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches);
   const [dockSlot, setDockSlot] = useState(null);
+  // Split layout: the Learning input dialog is portalled to document.body so no page header can clip it.
+  const [inputOpen, setInputOpen] = useState(false);
+  const inputDetails = useRef(null);
+  const [dialogRoot] = useState(() => (typeof document !== 'undefined' ? document.createElement('div') : null));
+  useEffect(() => {
+    if (!dialogRoot) return undefined;
+    dialogRoot.className = 'guided-dialog-root';
+    document.body.appendChild(dialogRoot);
+    return () => dialogRoot.remove();
+  }, [dialogRoot]);
+  const closeInput = () => { inputDetails.current?.removeAttribute('open'); setInputOpen(false); };
   useEffect(() => {
     const query = window.matchMedia(PHONE_QUERY);
     const update = () => setPhone(query.matches);
@@ -91,7 +102,21 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       : (timed(), null);
     return () => { clearTimeout(timer); stop?.(); };
   }, [playing, execution, index, count, stage.id, spoken, narrationOn]);
-  return <section className="guided-learning" aria-label="Guided learning">
+  return <section className={`guided-learning${guide.layout === 'split' ? ' guided-learning--split' : ''}`} aria-label="Guided learning"
+    onClickCapture={guide.layout === 'split' ? event => {
+      // Dialog content bubbles here through the portal. Run input and built-in presets close it; other dialog controls keep it open.
+      const target = event.target;
+      if (target.closest?.('.guided-dialog')) {
+        const button = target.closest('button');
+        if (button && (button.type === 'submit' || button.closest('.algorithm-workspace__examples'))) closeInput();
+        return;
+      }
+      // Backdrop: any click outside the open dialog, other than its trigger, closes it.
+      if (inputOpen && !target.closest?.('summary')) closeInput();
+    } : undefined}
+    onKeyDown={guide.layout === 'split' ? event => {
+      if (event.key === 'Escape' && inputOpen) closeInput();
+    } : undefined}>
     <header><span><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><button onClick={onExit}>Interactive mode</button></header>
     <nav className="guided-learning__chain" aria-label="Learning stages">{stages.map((item, i) => {
       const state = i < stageIndex ? 'done' : i === stageIndex ? 'current' : 'todo';
@@ -102,7 +127,12 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     })}</nav>
     <h2>{stage.title}</h2>
     <StackAccordion items={[
-      { id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, content: inputPanel },
+      { id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, ref: inputDetails, onToggle: event => setInputOpen(event.currentTarget.open), content: guide.layout === 'split'
+        ? (inputOpen && dialogRoot ? createPortal(<div className="guided-dialog" role="dialog" aria-label="Learning input">
+            <div className="guided-dialog__head"><strong>Learning input</strong><button type="button" className="guided-dialog__close" aria-label="Close Learning input" onClick={closeInput}>×</button></div>
+            {inputPanel}
+          </div>, dialogRoot) : null)
+        : inputPanel },
       { id: 'timeline', title: execution ? 'Timeline' : 'Progress', open: true, content: <div className={`guided-timeline-scroll${execution ? '' : ' guided-timeline-scroll--progress'}`}>{execution ? timeline : <ChapterTimeline showChapters={false} steps={steps} index={index} onSeek={seek} />}</div> },
       ...(execution ? [{ id: 'execution', title: 'Complete execution', open: true, content: walkthrough }] : []),
     ]} />
