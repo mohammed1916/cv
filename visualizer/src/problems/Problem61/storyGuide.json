@@ -29,5 +29,159 @@
   "source": [
     "src/problems/Problem61/index.jsx",
     "src/problems/Problem61/Visualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-rotate-right",
+            "title": "Rotate right by k places"
+          },
+          {
+            "id": "req-length-first",
+            "title": "Know the length first"
+          },
+          {
+            "id": "edge-empty",
+            "title": "Edge case: an empty list"
+          },
+          {
+            "id": "edge-short",
+            "title": "Edge case: one node"
+          },
+          {
+            "id": "edge-two-nodes",
+            "title": "Edge case: two nodes"
+          },
+          {
+            "id": "edge-k-zero",
+            "title": "Edge case: k is zero"
+          },
+          {
+            "id": "edge-k-multiple",
+            "title": "Edge case: k is a multiple of the length"
+          },
+          {
+            "id": "edge-k-large",
+            "title": "Edge case: k larger than the length"
+          },
+          {
+            "id": "edge-k-one-less",
+            "title": "Edge case: k one less than the length"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-reduce-k",
+            "title": "Only k mod n matters"
+          },
+          {
+            "id": "intuition-ring",
+            "title": "Close the list into a ring"
+          },
+          {
+            "id": "intuition-cut",
+            "title": "Cut the ring at the new tail"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-rotate-one-step",
+            "title": "Rotate one step at a time"
+          },
+          {
+            "id": "alt-shift-copy",
+            "title": "Copy the values into a new order"
+          },
+          {
+            "id": "alt-ring-cut",
+            "title": "Close into a ring and cut once"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Check for a short list"
+          },
+          {
+            "id": "impl-measure",
+            "title": "Measure the length"
+          },
+          {
+            "id": "impl-close",
+            "title": "Close the ring"
+          },
+          {
+            "id": "impl-locate",
+            "title": "Walk to the new tail"
+          },
+          {
+            "id": "impl-cut",
+            "title": "Cut after the new tail"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the new head"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

@@ -23,5 +23,155 @@
   "source": [
     "src/problems/Problem32/index.jsx",
     "src/problems/Problem32/LongestValidParenthesesVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-matched-span",
+            "title": "One rule: a contiguous matched span"
+          },
+          {
+            "id": "edge-empty",
+            "title": "Edge case: empty string"
+          },
+          {
+            "id": "edge-only-open",
+            "title": "Edge case: only opening brackets"
+          },
+          {
+            "id": "edge-only-close",
+            "title": "Edge case: only closing brackets"
+          },
+          {
+            "id": "edge-nested",
+            "title": "Edge case: nested pairs"
+          },
+          {
+            "id": "edge-adjacent",
+            "title": "Edge case: adjacent pairs join"
+          },
+          {
+            "id": "edge-broken-by-close",
+            "title": "Edge case: a stray closing bracket splits spans"
+          },
+          {
+            "id": "edge-unclosed-open",
+            "title": "Edge case: an opening bracket left unclosed"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "stack-of-indices",
+            "title": "Keep indices, not characters"
+          },
+          {
+            "id": "base-index",
+            "title": "A base index marks where a span may start"
+          },
+          {
+            "id": "measure-on-match",
+            "title": "Measure on every match"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "check-every-substring",
+            "title": "Check every substring"
+          },
+          {
+            "id": "dp-ending-here",
+            "title": "Length ending at each position"
+          },
+          {
+            "id": "index-stack",
+            "title": "Index stack with a base"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "start-stack",
+            "title": "Start with the base -1"
+          },
+          {
+            "id": "read-open",
+            "title": "Push an opening bracket"
+          },
+          {
+            "id": "read-close",
+            "title": "Pop for a closing bracket"
+          },
+          {
+            "id": "new-base",
+            "title": "Set a new base"
+          },
+          {
+            "id": "measure-span",
+            "title": "Measure the span"
+          },
+          {
+            "id": "return-best",
+            "title": "Return the best length"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

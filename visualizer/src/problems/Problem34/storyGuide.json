@@ -41,5 +41,163 @@
   "source": [
     "src/problems/Problem34/index.jsx",
     "src/problems/Problem34/FindFirstLastPositionVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-first-and-last",
+            "title": "One rule: first and last index"
+          },
+          {
+            "id": "edge-empty-list",
+            "title": "Edge case: empty list"
+          },
+          {
+            "id": "edge-single-match",
+            "title": "Edge case: one value that matches"
+          },
+          {
+            "id": "edge-absent-between",
+            "title": "Edge case: target falls between values"
+          },
+          {
+            "id": "edge-all-equal",
+            "title": "Edge case: every value is the target"
+          },
+          {
+            "id": "edge-run-at-end",
+            "title": "Edge case: run at the end"
+          },
+          {
+            "id": "edge-below-all",
+            "title": "Edge case: target below every value"
+          },
+          {
+            "id": "edge-run-in-middle",
+            "title": "Edge case: run in the middle"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "left-boundary",
+            "title": "The first index is a boundary"
+          },
+          {
+            "id": "right-boundary",
+            "title": "The last index is another boundary"
+          },
+          {
+            "id": "two-searches",
+            "title": "Two halving searches"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "linear-scan",
+            "title": "Scan the whole list"
+          },
+          {
+            "id": "find-then-spread",
+            "title": "Find one copy, then walk outwards"
+          },
+          {
+            "id": "two-boundary-searches",
+            "title": "Two boundary searches"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "set-window",
+            "title": "Set the left window"
+          },
+          {
+            "id": "left-midpoint",
+            "title": "Left search: read the midpoint"
+          },
+          {
+            "id": "left-move",
+            "title": "Left search: move a bound"
+          },
+          {
+            "id": "left-fixed",
+            "title": "Fix the first position"
+          },
+          {
+            "id": "right-start",
+            "title": "Start the right search"
+          },
+          {
+            "id": "right-midpoint",
+            "title": "Right search: read the midpoint"
+          },
+          {
+            "id": "right-move",
+            "title": "Right search: move a bound"
+          },
+          {
+            "id": "return-range",
+            "title": "Return the range"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

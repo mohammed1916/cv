@@ -4,6 +4,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/group-anagrams.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_MAX_WORDS } from './algorithm';
 import GroupAnagramsScene from './GroupAnagramsScene';
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const definition = {
   phases,
@@ -24,7 +26,8 @@ const definition = {
 };
 
 function GroupAnagramsVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <GroupAnagramsScene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <StepModeWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <GroupAnagramsScene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     {step.why && <p>{step.why}</p>}
   </>} />;

@@ -5,6 +5,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/search-in-rotated-sorted-array.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SearchInRotatedSortedArrayScene from './SearchInRotatedSortedArrayScene';
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -27,7 +29,8 @@ const definition = {
 }
 
 function SearchInRotatedSortedArrayVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SearchInRotatedSortedArrayScene run={run} step={step} />} />
+  return <StepModeWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <SearchInRotatedSortedArrayScene run={run} step={step} />} />
 }
 
 export default withProblemStory(SearchInRotatedSortedArrayVisualizer, storyGuide);

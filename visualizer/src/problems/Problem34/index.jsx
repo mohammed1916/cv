@@ -5,6 +5,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/find-first-last-position.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FindFirstLastPositionScene from './FindFirstLastPositionScene';
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -23,7 +25,8 @@ const definition = {
 }
 
 function FindFirstLastPositionVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <FindFirstLastPositionScene run={run} step={step} />} />
+  return <StepModeWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <FindFirstLastPositionScene run={run} step={step} />} />
 }
 
 export default withProblemStory(FindFirstLastPositionVisualizer, storyGuide);

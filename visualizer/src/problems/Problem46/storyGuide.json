@@ -28,5 +28,147 @@
     "src/problems/Problem46/index.jsx",
     "src/problems/Problem46/PermutationsScene.jsx",
     "src/problems/Problem46/algorithm.js"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-each-once",
+            "title": "One rule: each position once"
+          },
+          {
+            "id": "edge-one-value",
+            "title": "Edge case: one value"
+          },
+          {
+            "id": "edge-two-values",
+            "title": "Edge case: two values"
+          },
+          {
+            "id": "edge-negatives-zero",
+            "title": "Edge case: negatives and zero"
+          },
+          {
+            "id": "edge-four-values",
+            "title": "Edge case: four values"
+          },
+          {
+            "id": "edge-six-values",
+            "title": "Edge case: six values, the largest size"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-depth-choices",
+            "title": "One choice per depth"
+          },
+          {
+            "id": "intuition-skip-used",
+            "title": "Skip a used position"
+          },
+          {
+            "id": "intuition-undo-restores",
+            "title": "Undo restores the choice"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-insert-positions",
+            "title": "Insert into every gap"
+          },
+          {
+            "id": "alt-swap-in-place",
+            "title": "Swap values in place"
+          },
+          {
+            "id": "alt-used-flags",
+            "title": "Track used positions"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start with an empty path"
+          },
+          {
+            "id": "impl-skip",
+            "title": "Skip a used position"
+          },
+          {
+            "id": "impl-choose",
+            "title": "Choose a free position"
+          },
+          {
+            "id": "impl-record",
+            "title": "Record a full path"
+          },
+          {
+            "id": "impl-undo",
+            "title": "Undo the choice"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return every ordering"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

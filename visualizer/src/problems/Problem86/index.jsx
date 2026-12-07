@@ -4,6 +4,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--86.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PartitionListScene from './PartitionListScene';
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const definition = {
   phases,
@@ -23,7 +25,8 @@ const definition = {
 };
 
 function PartitionListVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <PartitionListScene run={run} step={step} />} />;
+  return <StepModeWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <PartitionListScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(PartitionListVisualizer, storyGuide);

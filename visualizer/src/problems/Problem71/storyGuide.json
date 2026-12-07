@@ -56,28 +56,40 @@
         "title": "Understand the requirements",
         "scenes": [
           {
-            "id": "req-pieces",
-            "title": "Slashes make pieces"
+            "id": "rule-piece-meaning",
+            "title": "One rule: what each piece means"
           },
           {
-            "id": "req-markers",
-            "title": "Dot and empty pieces"
+            "id": "edge-root-only",
+            "title": "Edge case: only the root"
           },
           {
-            "id": "req-parent-root",
-            "title": "Parent stops at root"
-          },
-          {
-            "id": "edge-root-parent",
-            "title": "Edge: parent at root"
+            "id": "edge-trailing-slash",
+            "title": "Edge case: a trailing slash"
           },
           {
             "id": "edge-double-slash",
-            "title": "Edge: doubled slashes"
+            "title": "Edge case: two slashes in a row"
+          },
+          {
+            "id": "edge-current-dot",
+            "title": "Edge case: single dots"
+          },
+          {
+            "id": "edge-parent-at-root",
+            "title": "Edge case: going up from the root"
+          },
+          {
+            "id": "edge-climb-past-root",
+            "title": "Edge case: climbing past the root"
           },
           {
             "id": "edge-dots-name",
-            "title": "Edge: dots in a name"
+            "title": "Edge case: three dots is a name"
+          },
+          {
+            "id": "edge-hidden-name",
+            "title": "Edge case: a name that starts with a dot"
           }
         ]
       },
@@ -88,11 +100,34 @@
         "scenes": [
           {
             "id": "intuition-stack-top",
-            "title": "Only the top changes"
+            "title": "Go up from the latest directory"
           },
           {
             "id": "intuition-one-pass",
-            "title": "One pass is enough"
+            "title": "Read each piece once"
+          },
+          {
+            "id": "intuition-join-at-end",
+            "title": "Join what is left"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-repeated-rewrite",
+            "title": "Rewrite the text repeatedly"
+          },
+          {
+            "id": "alt-scan-backwards",
+            "title": "Scan from the right"
+          },
+          {
+            "id": "alt-stack",
+            "title": "Stack of names"
           }
         ]
       },
@@ -109,30 +144,37 @@
       },
       {
         "id": "implementation",
-        "label": "Implementation",
+        "label": "Implement",
         "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
         "scenes": [
           {
             "id": "impl-split",
-            "title": "Split and start"
+            "title": "Split into pieces"
           },
           {
             "id": "impl-skip",
-            "title": "Skip ignored pieces"
+            "title": "Skip empty and single-dot pieces"
           },
           {
             "id": "impl-pop",
-            "title": "Parent removes top"
+            "title": "Go up for a double dot"
           },
           {
             "id": "impl-push",
-            "title": "Push a directory"
+            "title": "Push a directory name"
           },
           {
             "id": "impl-join",
             "title": "Join the stack"
           }
         ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
       }
     ]
   }

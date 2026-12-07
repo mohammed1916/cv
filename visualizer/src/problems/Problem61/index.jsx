@@ -5,6 +5,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/rotate-list.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import RotateListScene from './RotateListScene';
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -23,7 +25,8 @@ const definition = {
 }
 
 function RotateListVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RotateListScene run={run} step={step} />} />
+  return <StepModeWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <RotateListScene run={run} step={step} />} />
 }
 
 export default withProblemStory(RotateListVisualizer, storyGuide);

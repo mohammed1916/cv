@@ -20,5 +20,163 @@
   "source": [
     "src/problems/Problem66/index.jsx",
     "src/problems/Problem66/PlusOneVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-carry",
+            "title": "One rule: carry from the right"
+          },
+          {
+            "id": "edge-zero",
+            "title": "Edge case: the number 0"
+          },
+          {
+            "id": "edge-single-nine",
+            "title": "Edge case: a single 9"
+          },
+          {
+            "id": "edge-no-carry",
+            "title": "Edge case: no carry"
+          },
+          {
+            "id": "edge-front-nine-kept",
+            "title": "Edge case: a 9 the carry never reaches"
+          },
+          {
+            "id": "edge-carry-chain",
+            "title": "Edge case: a chain of trailing 9s"
+          },
+          {
+            "id": "edge-all-nines",
+            "title": "Edge case: every digit is 9"
+          },
+          {
+            "id": "edge-length-grows",
+            "title": "Edge case: the answer gets longer"
+          },
+          {
+            "id": "edge-leading-zero",
+            "title": "Edge case: a leading zero is rejected"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "carry-starts-right",
+            "title": "The +1 starts at the right"
+          },
+          {
+            "id": "nines-roll-over",
+            "title": "A 9 rolls over to 0"
+          },
+          {
+            "id": "stop-early",
+            "title": "Stop at the first digit below 9"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-biginteger",
+            "title": "Convert to one big number"
+          },
+          {
+            "id": "alt-reverse",
+            "title": "Reverse, add, reverse back"
+          },
+          {
+            "id": "alt-walk-right",
+            "title": "Walk from the right"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Copy the digits"
+          },
+          {
+            "id": "impl-scan",
+            "title": "Read the digit at i"
+          },
+          {
+            "id": "impl-compare",
+            "title": "Compare it with 9"
+          },
+          {
+            "id": "impl-absorb",
+            "title": "Absorb the carry and stop"
+          },
+          {
+            "id": "impl-carry",
+            "title": "Write 0 and carry left"
+          },
+          {
+            "id": "impl-prepend",
+            "title": "Prepend 1 for all nines"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the digits"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

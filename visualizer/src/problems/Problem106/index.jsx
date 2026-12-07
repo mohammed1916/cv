@@ -5,6 +5,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/construct-binary-tree-from-inorder-and-postorder-traversal.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, idea } from './algorithm';
 import ConstructBinaryTreeScene from './ConstructBinaryTreeScene';
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -27,7 +29,8 @@ const definition = {
 }
 
 function ConstructBinaryTreeVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ConstructBinaryTreeScene run={run} step={step} />} />
+  return <StepModeWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <ConstructBinaryTreeScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ConstructBinaryTreeVisualizer, storyGuide);

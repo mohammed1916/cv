@@ -5,6 +5,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/search-insert-position.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import SearchInsertPositionScene from './SearchInsertPositionScene';
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -23,7 +25,8 @@ const definition = {
 }
 
 function SearchInsertPositionVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SearchInsertPositionScene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <StepModeWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <SearchInsertPositionScene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each comparison uses the sorted order, so the half that cannot hold the answer is discarded.</p>
   </>} />

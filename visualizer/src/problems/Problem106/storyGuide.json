@@ -22,5 +22,163 @@
     "src/problems/Problem106/index.jsx",
     "src/problems/Problem106/ConstructBinaryTreeScene.jsx",
     "src/problems/Problem106/algorithm.js"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-distinct-values",
+            "title": "One rule: distinct values"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Edge case: one value"
+          },
+          {
+            "id": "edge-left-chain",
+            "title": "Edge case: left-leaning chain"
+          },
+          {
+            "id": "edge-right-chain",
+            "title": "Edge case: right-leaning chain"
+          },
+          {
+            "id": "edge-full-tree",
+            "title": "Edge case: a full tree"
+          },
+          {
+            "id": "edge-negative-values",
+            "title": "Edge case: negative values"
+          },
+          {
+            "id": "edge-zigzag",
+            "title": "Edge case: a zigzag path"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "last-root",
+            "title": "Last postorder value is the root"
+          },
+          {
+            "id": "split-inorder",
+            "title": "Inorder splits left and right"
+          },
+          {
+            "id": "slice-split",
+            "title": "Postorder splits the same way"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-slicing",
+            "title": "Copy slices in every call"
+          },
+          {
+            "id": "alt-index-map",
+            "title": "Index map and ranges"
+          },
+          {
+            "id": "alt-stack",
+            "title": "Stack from the end of postorder"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start with full arrays"
+          },
+          {
+            "id": "impl-empty",
+            "title": "Empty slice returns None"
+          },
+          {
+            "id": "impl-visit",
+            "title": "Take the root"
+          },
+          {
+            "id": "impl-locate",
+            "title": "Locate the root"
+          },
+          {
+            "id": "impl-create",
+            "title": "Create the node"
+          },
+          {
+            "id": "impl-right",
+            "title": "Build the right subtree"
+          },
+          {
+            "id": "impl-left",
+            "title": "Build the left subtree"
+          },
+          {
+            "id": "impl-return",
+            "title": "Return the node"
+          },
+          {
+            "id": "impl-done",
+            "title": "Complete"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

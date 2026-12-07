@@ -42,5 +42,163 @@
     "src/problems/Problem111/Visualizer.jsx",
     "src/problems/Problem111/algorithm.js",
     "src/problems/Problem111/MinimumDepthStory.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-leaf-ends-route",
+            "title": "One rule: only a leaf ends a route"
+          },
+          {
+            "id": "edge-empty-tree",
+            "title": "Edge case: an empty tree"
+          },
+          {
+            "id": "edge-single-node",
+            "title": "Edge case: a single node"
+          },
+          {
+            "id": "edge-root-one-child",
+            "title": "Edge case: a root with one child"
+          },
+          {
+            "id": "edge-depth-counts-nodes",
+            "title": "Edge case: depth counts nodes"
+          },
+          {
+            "id": "edge-long-chain",
+            "title": "Edge case: a long chain"
+          },
+          {
+            "id": "edge-shallow-leaf",
+            "title": "Edge case: a shallow leaf beside a deep branch"
+          },
+          {
+            "id": "edge-full-tree",
+            "title": "Edge case: a full tree"
+          },
+          {
+            "id": "edge-rejected-input",
+            "title": "Edge case: a rejected input"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-leaf-ends-route",
+            "title": "A leaf ends a route"
+          },
+          {
+            "id": "intuition-missing-side",
+            "title": "A missing side is not a route"
+          },
+          {
+            "id": "intuition-shorter-child",
+            "title": "Take the shorter complete route"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-min-of-both",
+            "title": "Take the smaller of both sides"
+          },
+          {
+            "id": "alt-level-order",
+            "title": "Search level by level"
+          },
+          {
+            "id": "alt-recursive-depth",
+            "title": "Recurse with the one-child rule"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start at the root"
+          },
+          {
+            "id": "impl-visit",
+            "title": "Visit a node"
+          },
+          {
+            "id": "impl-leaf",
+            "title": "Reach a leaf"
+          },
+          {
+            "id": "impl-one-child",
+            "title": "Follow the only child"
+          },
+          {
+            "id": "impl-two-children",
+            "title": "Compare both children"
+          },
+          {
+            "id": "impl-return",
+            "title": "Return one more than the shorter route"
+          },
+          {
+            "id": "impl-finish",
+            "title": "Report the minimum depth"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

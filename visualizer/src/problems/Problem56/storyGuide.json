@@ -25,5 +25,159 @@
     "src/problems/Problem56/index.jsx",
     "src/problems/Problem56/MergeIntervalsScene.jsx",
     "src/problems/Problem56/algorithm.js"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-closed-overlap",
+            "title": "One rule: closed intervals that touch overlap"
+          },
+          {
+            "id": "edge-single-interval",
+            "title": "Edge case: one interval"
+          },
+          {
+            "id": "edge-touching-ends",
+            "title": "Edge case: ends that touch"
+          },
+          {
+            "id": "edge-contained",
+            "title": "Edge case: one interval inside another"
+          },
+          {
+            "id": "edge-unsorted-input",
+            "title": "Edge case: unsorted input"
+          },
+          {
+            "id": "edge-all-disjoint",
+            "title": "Edge case: nothing overlaps"
+          },
+          {
+            "id": "edge-chain-merge",
+            "title": "Edge case: a chain of overlaps"
+          },
+          {
+            "id": "edge-equal-starts",
+            "title": "Edge case: equal starts"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "sort-brings-neighbours",
+            "title": "Sorting puts overlaps side by side"
+          },
+          {
+            "id": "only-last-block",
+            "title": "Only the last block can grow"
+          },
+          {
+            "id": "keep-larger-end",
+            "title": "Keep the larger end"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "compare-every-pair",
+            "title": "Compare every pair"
+          },
+          {
+            "id": "coverage-line",
+            "title": "Mark coverage on a number line"
+          },
+          {
+            "id": "sort-and-sweep",
+            "title": "Sort and sweep once"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "input-order",
+            "title": "Read the intervals"
+          },
+          {
+            "id": "sort-by-start",
+            "title": "Sort by start"
+          },
+          {
+            "id": "take-next",
+            "title": "Take the next interval"
+          },
+          {
+            "id": "compare-last-end",
+            "title": "Compare with the last block's end"
+          },
+          {
+            "id": "append-block",
+            "title": "Start a new block"
+          },
+          {
+            "id": "extend-block",
+            "title": "Extend the last block"
+          },
+          {
+            "id": "return-result",
+            "title": "Return the merged blocks"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

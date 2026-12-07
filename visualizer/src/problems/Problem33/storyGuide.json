@@ -31,5 +31,167 @@
   "source": [
     "src/problems/Problem33/index.jsx",
     "src/problems/Problem33/SearchInRotatedSortedArrayScene.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-index-or-missing",
+            "title": "One rule: return the index or -1"
+          },
+          {
+            "id": "edge-single-hit",
+            "title": "Edge case: one value that matches"
+          },
+          {
+            "id": "edge-single-miss",
+            "title": "Edge case: one value that misses"
+          },
+          {
+            "id": "edge-not-rotated",
+            "title": "Edge case: no rotation"
+          },
+          {
+            "id": "edge-rotated-by-one",
+            "title": "Edge case: rotated by one place"
+          },
+          {
+            "id": "edge-target-at-drop",
+            "title": "Edge case: target right after the drop"
+          },
+          {
+            "id": "edge-absent-in-gap",
+            "title": "Edge case: target falls in a gap"
+          },
+          {
+            "id": "edge-two-values",
+            "title": "Edge case: two values"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "one-half-sorted",
+            "title": "One half is always sorted"
+          },
+          {
+            "id": "range-test",
+            "title": "Test the sorted half by its ends"
+          },
+          {
+            "id": "discard-half",
+            "title": "Keep one half each step"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "linear-scan",
+            "title": "Scan every value"
+          },
+          {
+            "id": "find-rotation-first",
+            "title": "Find the rotation, then search"
+          },
+          {
+            "id": "sorted-half-search",
+            "title": "Binary search on the sorted half"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "set-window",
+            "title": "Set the window"
+          },
+          {
+            "id": "check-window",
+            "title": "Check the window is open"
+          },
+          {
+            "id": "pick-middle",
+            "title": "Pick the middle"
+          },
+          {
+            "id": "test-match",
+            "title": "Return on a match"
+          },
+          {
+            "id": "left-sorted",
+            "title": "Left half sorted: test its range"
+          },
+          {
+            "id": "right-sorted",
+            "title": "Right half sorted: test its range"
+          },
+          {
+            "id": "keep-left",
+            "title": "Keep the left side"
+          },
+          {
+            "id": "keep-right",
+            "title": "Keep the right side"
+          },
+          {
+            "id": "report-missing",
+            "title": "Return -1 when the window closes"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

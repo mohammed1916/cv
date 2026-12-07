@@ -5,6 +5,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/permutations-ii.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import PermutationsIIScene from './PermutationsIIScene';
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -26,7 +28,8 @@ const definition = {
 }
 
 function PermutationsIIVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <PermutationsIIScene run={run} step={step} />} />
+  return <StepModeWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <PermutationsIIScene run={run} step={step} />} />
 }
 
 export default withProblemStory(PermutationsIIVisualizer, storyGuide);

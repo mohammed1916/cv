@@ -30,5 +30,155 @@
     "src/problems/Problem47/index.jsx",
     "src/problems/Problem47/PermutationsIIScene.jsx",
     "src/problems/Problem47/algorithm.js"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-distinct-orderings",
+            "title": "One rule: each distinct ordering once"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Edge case: one value"
+          },
+          {
+            "id": "edge-all-equal",
+            "title": "Edge case: all values equal"
+          },
+          {
+            "id": "edge-duplicate-branch",
+            "title": "Edge case: one repeated value"
+          },
+          {
+            "id": "edge-two-pairs",
+            "title": "Edge case: two repeated values"
+          },
+          {
+            "id": "edge-no-duplicates",
+            "title": "Edge case: no repeats"
+          },
+          {
+            "id": "edge-negative-copies",
+            "title": "Edge case: repeated negatives"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-sort-groups",
+            "title": "Sorting puts copies side by side"
+          },
+          {
+            "id": "intuition-copy-order",
+            "title": "Use copies in order"
+          },
+          {
+            "id": "intuition-skip-copy",
+            "title": "Skip a copy whose twin is free"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-generate-then-dedupe",
+            "title": "Generate all, then remove repeats"
+          },
+          {
+            "id": "alt-count-map",
+            "title": "Choose from a count of each value"
+          },
+          {
+            "id": "alt-sorted-skip",
+            "title": "Sort, then skip repeated branches"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "sorted-start",
+            "title": "Sort and start"
+          },
+          {
+            "id": "skip-used-position",
+            "title": "Skip a used position"
+          },
+          {
+            "id": "skip-duplicate-copy",
+            "title": "Skip a repeated copy"
+          },
+          {
+            "id": "choose-position",
+            "title": "Choose a position"
+          },
+          {
+            "id": "record-permutation",
+            "title": "Record a full path"
+          },
+          {
+            "id": "undo-choice",
+            "title": "Undo the choice"
+          },
+          {
+            "id": "finish",
+            "title": "Return the orderings"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

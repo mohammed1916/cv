@@ -32,5 +32,155 @@
   "source": [
     "src/problems/Problem35/index.jsx",
     "src/problems/Problem35/SearchInsertPositionVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-index-or-slot",
+            "title": "One rule: index or insertion slot"
+          },
+          {
+            "id": "edge-single-below",
+            "title": "Edge case: one value, target smaller"
+          },
+          {
+            "id": "edge-single-above",
+            "title": "Edge case: one value, target larger"
+          },
+          {
+            "id": "edge-single-equal",
+            "title": "Edge case: one value that matches"
+          },
+          {
+            "id": "edge-before-all",
+            "title": "Edge case: insert at the front"
+          },
+          {
+            "id": "edge-after-all",
+            "title": "Edge case: insert at the end"
+          },
+          {
+            "id": "edge-between",
+            "title": "Edge case: insert between values"
+          },
+          {
+            "id": "edge-negative-values",
+            "title": "Edge case: negative values"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "sorted-halves",
+            "title": "Sorted order splits the list"
+          },
+          {
+            "id": "window-shrinks",
+            "title": "The window shrinks every step"
+          },
+          {
+            "id": "lo-is-slot",
+            "title": "lo ends on the slot"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "linear-scan",
+            "title": "Scan from the left"
+          },
+          {
+            "id": "count-smaller",
+            "title": "Count the smaller values"
+          },
+          {
+            "id": "binary-search",
+            "title": "Binary search with a window"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "set-window",
+            "title": "Set the window"
+          },
+          {
+            "id": "pick-middle",
+            "title": "Pick the middle"
+          },
+          {
+            "id": "exact-match",
+            "title": "Return on a match"
+          },
+          {
+            "id": "move-lo",
+            "title": "Move lo right"
+          },
+          {
+            "id": "move-hi",
+            "title": "Move hi left"
+          },
+          {
+            "id": "return-insert",
+            "title": "Return lo"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

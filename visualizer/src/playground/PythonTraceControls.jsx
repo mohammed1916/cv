@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 
-import PlaygroundDialog from "./PlaygroundDialog";
 import JsonInputField from "../components/shared/JsonInputField";
 
 const KIND_OPTIONS = [
@@ -63,17 +62,9 @@ export default function PythonTraceControls({
   variablesStale = false,
   bindings = {},
   onBindingsChange,
-  onSuggestVisuals,
-  onGenerateInputs,
-  onProposeWorkspace,
-  isSuggestingVisuals = false,
-  aiFeedback,
-  traceError,
   disabled = false,
 }) {
-  const [inputAssistantOpen, setInputAssistantOpen] = useState(false);
   const [tab, setTab] = useState("inputs");
-  const [aiInputPrompt, setAiInputPrompt] = useState("");
   // The first input is the reset point for the JSON field.
   const [initialInput] = useState(inputValue);
   const sequenceVariables = useMemo(
@@ -104,9 +95,6 @@ export default function PythonTraceControls({
         : enabledCount === 0
           ? "Step 3: turn on at least one variable to draw it."
           : "Ready. Press Run to draw the enabled visuals.";
-  const suggestionBlockedReason = disabled
-    ? "Python is tracing now. Suggestions unlock when the run finishes."
-    : "";
 
   const updateBinding = (variable, patch) => {
     const name = String(variable.name);
@@ -140,6 +128,9 @@ export default function PythonTraceControls({
       aria-label="Python trace configuration"
       aria-busy={disabled || undefined}
     >
+      <p className="runtime-playground__trace-scope">
+        Set by hand: the entry point, the arguments and which variables to draw. AI actions live in Visualize with AI.
+      </p>
       <p className="runtime-playground__trace-next" role="status">{nextAction}</p>
       <div className="runtime-playground__trace-tabs" role="tablist" aria-label="Trace configuration">
         <button
@@ -197,50 +188,12 @@ export default function PythonTraceControls({
             value={inputValue}
             onChange={(next) => onInputChange?.(next)}
             fallback={initialInput}
-            actions={<button type="button" className="runtime-playground__generate-btn" onClick={() => setInputAssistantOpen(true)}>✨ Generate test case with AI</button>}
           />
           {inputError && (
             <p id="runtime-playground-python-input-error" className="runtime-playground__trace-error" role="alert">
               {inputError}
             </p>
           )}
-          {inputAssistantOpen && <PlaygroundDialog title="Create a test case" onClose={() => setInputAssistantOpen(false)}>
-          <div className="runtime-playground__input-ai">
-            <label htmlFor="runtime-playground-python-input-prompt">
-              What would you like to test?
-              <small>Describe the case, constraints, or behavior you want to visualize</small>
-            </label>
-            <textarea
-              id="runtime-playground-python-input-prompt"
-              value={aiInputPrompt}
-              onChange={(event) => setAiInputPrompt(event.target.value)}
-              placeholder="Example: Three sorted linked lists with duplicates and negative values"
-              spellCheck={false}
-              disabled={disabled || isSuggestingVisuals}
-            />
-            <div className="runtime-playground__input-ai-actions">
-              <button
-                type="button"
-                onClick={() => onGenerateInputs?.(aiInputPrompt)}
-                disabled={disabled || isSuggestingVisuals}
-              >
-                {isSuggestingVisuals ? "Generating..." : "Generate inputs"}
-              </button>
-              <button
-                type="button"
-                onClick={() => onProposeWorkspace?.(aiInputPrompt)}
-                disabled={disabled || isSuggestingVisuals || !aiInputPrompt.trim()}
-              >
-                Propose code & inputs
-              </button>
-            </div>
-            {aiFeedback?.message && <p role={aiFeedback.phase === 'error' ? 'alert' : 'status'}>{aiFeedback.message}</p>}
-            <label htmlFor="ai-generated-input-preview">Generated inputs <small>Shown here; edit them in Method arguments on the Inputs step</small></label>
-            <textarea id="ai-generated-input-preview" value={inputValue} readOnly disabled={disabled || isSuggestingVisuals} spellCheck={false} />
-            {inputError && <p role="alert">{inputError}</p>}
-            <button type="button" onClick={() => setInputAssistantOpen(false)}>Done · return to workspace</button>
-          </div>
-          </PlaygroundDialog>}
         </div>
       ) : (
         <div
@@ -249,44 +202,9 @@ export default function PythonTraceControls({
           role="tabpanel"
           aria-labelledby="runtime-playground-visuals-tab"
         >
-          <div className="runtime-playground__trace-ai">
-            <span>
-              <strong>AI layout</strong>
-              <small>Sends code and a bounded trace summary to the selected AI provider.</small>
-            </span>
-          <button
-            type="button"
-            onClick={() => onSuggestVisuals?.()}
-            disabled={disabled || isSuggestingVisuals}
-            aria-describedby={suggestionBlockedReason ? "runtime-playground-ai-suggestion-reason" : undefined}
-            title={suggestionBlockedReason || "Suggest a visual layout with the selected AI provider"}
-          >
-            {isSuggestingVisuals
-              ? "Suggesting..."
-              : disabled
-                ? "Tracing..."
-                : variables.length === 0 || variablesStale || inputError || traceError
-                  ? "AI generate inputs"
-                  : "Suggest visuals"}
-          </button>
-          </div>
-          {aiFeedback?.message && (
-            <p
-              className={`runtime-playground__trace-ai-feedback runtime-playground__trace-ai-feedback--${aiFeedback.phase}`}
-              role={aiFeedback.phase === "error" ? "alert" : "status"}
-            >
-              {aiFeedback.message}
-            </p>
-          )}
-          {suggestionBlockedReason && (
-            <p
-              id="runtime-playground-ai-suggestion-reason"
-              className="runtime-playground__trace-ai-reason"
-              role="status"
-            >
-              {suggestionBlockedReason}
-            </p>
-          )}
+          <p className="runtime-playground__trace-ai-hint">
+            Want a layout suggested? Use <strong>Suggest visuals</strong> in Visualize with AI.
+          </p>
           {variables.length === 0 ? (
             <p className="runtime-playground__trace-empty" role="status">
               {variablesStale

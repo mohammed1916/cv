@@ -25,5 +25,155 @@
     "src/problems/Problem76/index.jsx",
     "src/problems/Problem76/algorithm.js",
     "src/problems/Problem76/MinimumWindowSubstringScene.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-cover-counts",
+            "title": "One rule: cover every count"
+          },
+          {
+            "id": "edge-empty-t",
+            "title": "Edge case: empty t"
+          },
+          {
+            "id": "edge-no-window",
+            "title": "Edge case: not enough copies"
+          },
+          {
+            "id": "edge-t-longer",
+            "title": "Edge case: t longer than s"
+          },
+          {
+            "id": "edge-exact",
+            "title": "Edge case: s is a rearrangement of t"
+          },
+          {
+            "id": "edge-single-letter",
+            "title": "Edge case: one required letter"
+          },
+          {
+            "id": "edge-extra-copies",
+            "title": "Edge case: extra copies"
+          },
+          {
+            "id": "edge-case-sensitive",
+            "title": "Edge case: upper and lower case differ"
+          },
+          {
+            "id": "edge-tie",
+            "title": "Edge case: two shortest windows"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "req-need-counts",
+            "title": "What t demands"
+          },
+          {
+            "id": "req-all-copies",
+            "title": "Covered only when every copy arrives"
+          },
+          {
+            "id": "req-contiguous",
+            "title": "The answer is one slice"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "brute-force-substrings",
+            "title": "Test every substring"
+          },
+          {
+            "id": "grow-from-each-start",
+            "title": "Grow from each start"
+          },
+          {
+            "id": "sliding-window",
+            "title": "Slide one window"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-setup",
+            "title": "Count the requirements"
+          },
+          {
+            "id": "impl-expand",
+            "title": "Expand right"
+          },
+          {
+            "id": "impl-best",
+            "title": "Compare with the best window"
+          },
+          {
+            "id": "impl-shrink",
+            "title": "Shrink from the left"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the best window"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

@@ -34,9 +34,9 @@ function isHostedPage() {
   return !canUseLocalOllama();
 }
 
-export default function PlaygroundAIProviderControls() {
+export default function PlaygroundAIProviderControls({ defaultExpanded = false } = {}) {
   const [config, setConfig] = useState(getChatProvider);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   const [ollamaApiKey, setOllamaApiKey] = useState(() => (
     readSessionValue("chat.ollama-api-key")
   ));
@@ -103,7 +103,7 @@ export default function PlaygroundAIProviderControls() {
       >
         <span>
           <strong>AI visual provider</strong>
-          <small>Used by Suggest visuals; deterministic tracing does not require AI.</small>
+          <small>Used by Visualize with AI. Running Python does not need AI.</small>
         </span>
         <span className="runtime-playground__ai-provider-toggle">
           {isExpanded ? "Hide settings" : "Show settings"}

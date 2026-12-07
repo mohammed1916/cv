@@ -22,5 +22,151 @@
   "source": [
     "src/problems/Problem31/index.jsx",
     "src/problems/Problem31/NextPermutationVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-next-in-order",
+            "title": "One rule: the very next arrangement"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Edge case: one value"
+          },
+          {
+            "id": "edge-fully-descending",
+            "title": "Edge case: largest arrangement wraps"
+          },
+          {
+            "id": "edge-ascending",
+            "title": "Edge case: already ascending"
+          },
+          {
+            "id": "edge-repeated-values",
+            "title": "Edge case: repeated values"
+          },
+          {
+            "id": "edge-all-equal",
+            "title": "Edge case: all values equal"
+          },
+          {
+            "id": "edge-long-suffix",
+            "title": "Edge case: a long descending tail"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "descending-tail",
+            "title": "A descending tail cannot grow"
+          },
+          {
+            "id": "smallest-larger",
+            "title": "Swap in the smallest larger value"
+          },
+          {
+            "id": "reset-tail",
+            "title": "Reset the tail to its smallest order"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "list-all-arrangements",
+            "title": "List every arrangement"
+          },
+          {
+            "id": "sort-the-tail",
+            "title": "Sort the tail after the swap"
+          },
+          {
+            "id": "pivot-swap-reverse",
+            "title": "Pivot, swap, reverse"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "scan-pivot",
+            "title": "Scan right to left for the pivot"
+          },
+          {
+            "id": "pivot-found",
+            "title": "Stop at the pivot"
+          },
+          {
+            "id": "find-successor",
+            "title": "Find the successor"
+          },
+          {
+            "id": "swap-values",
+            "title": "Swap pivot and successor"
+          },
+          {
+            "id": "reverse-suffix",
+            "title": "Reverse the suffix"
+          },
+          {
+            "id": "return-array",
+            "title": "Return the array"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

@@ -31,5 +31,167 @@
   "source": [
     "src/problems/Problem51/index.jsx",
     "src/problems/Problem51/NQueensVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-no-shared-line",
+            "title": "One rule: no two queens share a line"
+          },
+          {
+            "id": "edge-one-cell",
+            "title": "Edge case: a one-cell board"
+          },
+          {
+            "id": "edge-two-board",
+            "title": "Edge case: a 2 by 2 board"
+          },
+          {
+            "id": "edge-three-board",
+            "title": "Edge case: a 3 by 3 board"
+          },
+          {
+            "id": "edge-four-board",
+            "title": "Edge case: the smallest board with answers"
+          },
+          {
+            "id": "edge-mirror-boards",
+            "title": "Edge case: mirror-image boards both count"
+          },
+          {
+            "id": "edge-diagonal-block",
+            "title": "Edge case: blocked only by a diagonal"
+          },
+          {
+            "id": "edge-five-board",
+            "title": "Edge case: a 5 by 5 board"
+          },
+          {
+            "id": "edge-six-board",
+            "title": "Edge case: a 6 by 6 board"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "one-queen-per-row",
+            "title": "One queen per row"
+          },
+          {
+            "id": "attack-sets",
+            "title": "Remember attacked columns and diagonals"
+          },
+          {
+            "id": "undo-choice",
+            "title": "Undo a choice and try the next column"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-all-placements",
+            "title": "Try every placement of n queens"
+          },
+          {
+            "id": "alt-permutations",
+            "title": "Try every column order"
+          },
+          {
+            "id": "alt-backtracking",
+            "title": "Place row by row and back up"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start on an empty board"
+          },
+          {
+            "id": "impl-candidate",
+            "title": "Try a column"
+          },
+          {
+            "id": "impl-check",
+            "title": "Check the attack sets"
+          },
+          {
+            "id": "impl-place",
+            "title": "Place the queen"
+          },
+          {
+            "id": "impl-descend",
+            "title": "Move to the next row"
+          },
+          {
+            "id": "impl-solution",
+            "title": "Record a full board"
+          },
+          {
+            "id": "impl-backtrack",
+            "title": "Remove the queen and back up"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return every board"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

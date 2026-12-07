@@ -5,6 +5,8 @@ import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/first-missing-positive.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
 import FirstMissingPositiveScene from './Problem41Scene';
+import LearningScenes from './LearningScenes'
+import { getLearningSteps } from './learningSteps'
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
 
@@ -23,7 +25,8 @@ const definition = {
 }
 
 function FirstMissingPositiveVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <FirstMissingPositiveScene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <StepModeWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+    renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <FirstMissingPositiveScene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A value is moved only when it fits in 1..n and is not already in its home slot; the final scan reads the answer from the first mismatch.</p>
   </>} />

@@ -25,5 +25,167 @@
   "source": [
     "src/problems/Problem116/algorithm.js",
     "src/problems/Problem116/NextPointersTreeScene.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-same-level",
+            "title": "One rule: link to the right on the same level"
+          },
+          {
+            "id": "edge-empty",
+            "title": "Edge case: empty tree"
+          },
+          {
+            "id": "edge-single",
+            "title": "Edge case: one node"
+          },
+          {
+            "id": "edge-three",
+            "title": "Edge case: two levels"
+          },
+          {
+            "id": "edge-rightmost-null",
+            "title": "Edge case: rightmost nodes point to null"
+          },
+          {
+            "id": "edge-cross-parent",
+            "title": "Edge case: links between cousins"
+          },
+          {
+            "id": "edge-repeated",
+            "title": "Edge case: repeated values"
+          },
+          {
+            "id": "edge-negative",
+            "title": "Edge case: negative values"
+          },
+          {
+            "id": "edge-four-levels",
+            "title": "Edge case: the largest tree"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "level-by-level",
+            "title": "Work one level at a time"
+          },
+          {
+            "id": "use-links-above",
+            "title": "Use the links on the level above"
+          },
+          {
+            "id": "two-kinds-of-link",
+            "title": "Two kinds of link"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "bfs-queue",
+            "title": "Breadth-first search with a queue"
+          },
+          {
+            "id": "recursive-pairs",
+            "title": "Recursion on neighbouring pairs"
+          },
+          {
+            "id": "next-pointer-walk",
+            "title": "Walk levels with next pointers"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Start at the root"
+          },
+          {
+            "id": "level-check",
+            "title": "Does a lower level exist?"
+          },
+          {
+            "id": "level-start",
+            "title": "Start linking a level"
+          },
+          {
+            "id": "link-siblings",
+            "title": "Link the two children"
+          },
+          {
+            "id": "link-across",
+            "title": "Link across parents"
+          },
+          {
+            "id": "advance",
+            "title": "Walk along the level"
+          },
+          {
+            "id": "move-down",
+            "title": "Move to the next level"
+          },
+          {
+            "id": "done",
+            "title": "Every level is linked"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

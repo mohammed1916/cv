@@ -27,5 +27,163 @@
   "source": [
     "src/problems/Problem50/index.jsx",
     "src/problems/Problem50/PowXNVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-integer-exponent",
+            "title": "One rule: n is any 32-bit integer"
+          },
+          {
+            "id": "edge-zero-exponent",
+            "title": "Edge case: n is zero"
+          },
+          {
+            "id": "edge-negative-exponent",
+            "title": "Edge case: negative n"
+          },
+          {
+            "id": "edge-negative-base-odd",
+            "title": "Edge case: negative base, odd n"
+          },
+          {
+            "id": "edge-negative-base-even",
+            "title": "Edge case: negative base, even n"
+          },
+          {
+            "id": "edge-zero-base",
+            "title": "Edge case: x is zero"
+          },
+          {
+            "id": "edge-fraction-base",
+            "title": "Edge case: x between 0 and 1"
+          },
+          {
+            "id": "edge-huge-exponent",
+            "title": "Edge case: the largest n"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-bits",
+            "title": "The exponent as bits"
+          },
+          {
+            "id": "intuition-squares",
+            "title": "Squaring doubles the exponent"
+          },
+          {
+            "id": "intuition-negative-flip",
+            "title": "A negative n flips the base"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-repeat-multiply",
+            "title": "Multiply n times"
+          },
+          {
+            "id": "alt-recursive-halving",
+            "title": "Halve the exponent recursively"
+          },
+          {
+            "id": "alt-iterative-bits",
+            "title": "Read the bits in a loop"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "sign",
+            "title": "Check the sign of n"
+          },
+          {
+            "id": "start",
+            "title": "Start result and power"
+          },
+          {
+            "id": "loop-check",
+            "title": "Keep reading bits"
+          },
+          {
+            "id": "bit-multiply",
+            "title": "Odd bit: multiply in"
+          },
+          {
+            "id": "bit-skip",
+            "title": "Even bit: skip the multiply"
+          },
+          {
+            "id": "square",
+            "title": "Square the power"
+          },
+          {
+            "id": "shift",
+            "title": "Drop the bit just read"
+          },
+          {
+            "id": "done",
+            "title": "Return the result"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

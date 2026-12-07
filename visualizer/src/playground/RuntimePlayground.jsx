@@ -42,6 +42,8 @@ import "./RuntimePlayground.css";
 import { readProblemWorkspace, workspaceKeys, staircaseFromTrace } from "./problemWorkspace";
 import StaircaseScene from "../components/shared/StaircaseScene";
 import FloatingPanel from "../components/shared/FloatingPanel";
+import PlaygroundDialog from "./PlaygroundDialog";
+import { getChatProvider, subscribeChatProvider } from "../services/chatProviders";
 
 const importedProblem = (() => { try { return readProblemWorkspace(window.localStorage, window.location.search); } catch { return null; } })();
 const savedKeys = workspaceKeys(importedProblem?.id);
@@ -68,7 +70,15 @@ const PLAYGROUND_DOCK_PANELS = Object.freeze([
   { id: "preview", title: "Live Preview", dockMode: "split-right" },
   { id: "configuration", title: "Python Trace Configuration", dockMode: "split-bottom" },
   { id: "timeline", title: "Playback & Diagnostics", dockMode: "split-bottom" },
+  // The AI works here: prompt, quick actions, the fix loop and proposals to review.
+  { id: "ai", title: "Visualize with AI", dockMode: "split-right" },
 ]);
+
+const PROVIDER_LABELS = Object.freeze({
+  "ollama-local": "Ollama Local",
+  "ollama-cloud": "Ollama Cloud",
+  gemini: "Gemini",
+});
 
 function readStoredText(key, fallback) {
   try {
@@ -915,6 +925,11 @@ export default function RuntimePlayground({
   const [aiRoundSize, setAiRoundSize] = useState(1);
   const [aiLoop, setAiLoop] = useState({ status: "idle", attempts: [], message: "", awaiting: 0 });
   const [selectedAttemptNumber, setSelectedAttemptNumber] = useState(null);
+  // Visualize with AI panel: free-text prompt, provider summary and the provider settings dialog.
+  const [aiPrompt, setAiPrompt] = useState("");
+  const [aiSettingsOpen, setAiSettingsOpen] = useState(false);
+  const [aiProvider, setAiProvider] = useState(getChatProvider);
+  useEffect(() => subscribeChatProvider(setAiProvider), []);
   // The newest attempt is shown until the user picks another node.
   const shownAttemptNumber = selectedAttemptNumber ?? aiLoop.attempts[aiLoop.attempts.length - 1]?.n ?? null;
   const shownAttempt = aiLoop.attempts.find((attempt) => attempt.n === shownAttemptNumber) ?? null;
@@ -991,6 +1006,16 @@ export default function RuntimePlayground({
     aiContinueRef.current?.("continue");
     aiContinueRef.current = null;
   }, []);
+
+  // Diagnostics' "Fix with AI": start the loop and bring the AI panel into view, where the attempts show.
+  const startAiFixFromError = useCallback(() => {
+    requestAiFix();
+    window.requestAnimationFrame(() => {
+      const panel = document.getElementById("runtime-playground-ai-panel");
+      panel?.scrollIntoView({ block: "nearest" });
+      panel?.focus({ preventScroll: true });
+    });
+  }, [requestAiFix]);
 
   const requestAiWorkspaceChange = useCallback(async (instruction) => {
     if (!isPython || !instruction.trim() || aiFixState.phase === "running") return;
@@ -1350,8 +1375,8 @@ export default function RuntimePlayground({
   // Panels that can float over the page, each remembered in the browser.
   const [floatingPanels, setFloatingPanels] = useState(() => {
     try {
-      return { configuration: false, timeline: false, ...JSON.parse(window.localStorage.getItem("runtime-playground-floating-panels") || "{}") };
-    } catch { return { configuration: false, timeline: false }; }
+      return { configuration: false, timeline: false, ai: false, ...JSON.parse(window.localStorage.getItem("runtime-playground-floating-panels") || "{}") };
+    } catch { return { configuration: false, timeline: false, ai: false }; }
   });
   useEffect(() => {
     try { window.localStorage.setItem("runtime-playground-floating-panels", JSON.stringify(floatingPanels)); } catch { /* optional */ }
@@ -1448,96 +1473,24 @@ export default function RuntimePlayground({
                 <span>{webMcpState.lastAction.message}</span>
               </div>
             )}
-            {aiFixState.phase === "review" && aiFixState.proposal && (
-              <AIFixReview
-                proposal={aiFixState.proposal}
-                beforeSource={pythonSource}
-                beforeInput={pythonInputSource}
-                onAccept={acceptAiFix}
-                onReject={() => setAiFixState({ phase: "idle", proposal: null, message: "" })}
-              />
-            )}
-            {!currentError && aiFixState.message && (
-              <div className="runtime-playground__timeline-message" role="status">
-                <span className="runtime-playground__operation">AI</span>
-                <span>{aiFixState.message}</span>
-              </div>
-            )}
             {currentError ? (
               <>
                 <div className="runtime-playground__error" role="alert">
                   <strong>{currentError.kind} error</strong>
                   <span>{currentError.message}</span>
-                  {isPython && aiFixState.phase !== "review" && (
-                    <div className="runtime-playground__ai-loop">
-                      <div className="runtime-playground__ai-loop-head">
-                        <strong>{aiHeadline}</strong>
-                        {aiLoopActive ? (
-                          <button type="button" className="runtime-playground__ai-stop" onClick={stopAiFix}>Stop</button>
-                        ) : (
-                          <button type="button" className="runtime-playground__button--primary" onClick={requestAiFix}>
-                            {aiLoop.attempts.length > 0 ? "Try again" : "Fix with AI"}
-                          </button>
-                        )}
-                      </div>
-                      <p className="runtime-playground__ai-rules">
-                        The AI proposes a change, the playground runs it, and any error goes back to the AI. Nothing changes until you accept a fix that ran.
-                      </p>
-                      <label className="runtime-playground__ai-pause">
-                        Ask me after
-                        <select
-                          value={aiRoundSize}
-                          onChange={(event) => setAiRoundSize(Number(event.target.value))}
-                          disabled={aiLoopActive}
-                        >
-                          {ROUND_SIZES.map((size) => (
-                            <option key={size} value={size}>{size} {size === 1 ? "attempt" : "attempts"}</option>
-                          ))}
-                        </select>
-                      </label>
-                      {aiLoop.attempts.length > 0 && (
-                        <ol className="runtime-playground__ai-attempts" aria-label="AI attempts">
-                          {aiLoop.attempts.map((attempt) => (
-                            <li key={attempt.n}>
-                              <button
-                                type="button"
-                                className={`is-${attempt.status}${shownAttemptNumber === attempt.n ? " is-selected" : ""}`}
-                                aria-pressed={shownAttemptNumber === attempt.n}
-                                onClick={() => setSelectedAttemptNumber(attempt.n)}
-                              >
-                                <span className="runtime-playground__ai-attempt-n">{attempt.n}</span>
-                                <span>{attemptOutcome(attempt)}</span>
-                              </button>
-                            </li>
-                          ))}
-                        </ol>
-                      )}
-                      {aiLoop.status === "asking" && (
-                        <div className="runtime-playground__ai-ask" role="status">
-                          <span>{aiLoop.awaiting} {aiLoop.awaiting === 1 ? "attempt has" : "attempts have"} not fixed it yet. Keep going for {aiRoundSize} more?</span>
-                          <div>
-                            <button type="button" className="runtime-playground__button--primary" onClick={continueAiFix}>Keep trying</button>
-                            <button type="button" onClick={stopAiFix}>Stop here</button>
-                          </div>
-                        </div>
-                      )}
-                      {shownAttempt && (
-                        <div className="runtime-playground__ai-detail">
-                          <strong>Attempt {shownAttempt.n}: {attemptOutcome(shownAttempt)}</strong>
-                          {shownAttempt.reason && <p>{shownAttempt.reason}</p>}
-                          {shownAttempt.summary && <p>{shownAttempt.summary}</p>}
-                          {shownAttempt.raw && (
-                            <details>
-                              <summary>Raw reply from the AI</summary>
-                              <pre aria-label={`Raw reply from attempt ${shownAttempt.n}`}>{shownAttempt.raw}</pre>
-                            </details>
-                          )}
-                        </div>
-                      )}
-                      {aiLoop.message && <small role="status">{aiLoop.message}</small>}
+                  {isPython && (
+                    <div className="runtime-playground__error-ai">
+                      <button
+                        type="button"
+                        className="runtime-playground__button--primary"
+                        onClick={startAiFixFromError}
+                        disabled={aiLoopActive || aiFixState.phase === "review"}
+                      >
+                        {aiLoopActive ? "AI is working on it" : aiFixState.phase === "review" ? "Fix ready to review" : "Fix with AI"}
+                      </button>
+                      <small>Attempts and the proposed fix appear in Visualize with AI.</small>
                     </div>
                   )}
-                  {aiFixState.message && <small>{aiFixState.message}</small>}
                 </div>
               </>
             ) : (
@@ -1561,7 +1514,6 @@ export default function RuntimePlayground({
   );
   const configBody = (
     <>
-          <PlaygroundAIProviderControls />
           {isPython ? (
             <PythonTraceControls
               entryValue={pythonEntry}
@@ -1573,12 +1525,6 @@ export default function RuntimePlayground({
               variablesStale={pythonVariablesStale}
               bindings={pythonBindings}
               onBindingsChange={updatePythonBindings}
-              onSuggestVisuals={suggestVisualBindings}
-              onGenerateInputs={(instruction) => suggestVisualBindings({ forceInputs: true, instruction })}
-              onProposeWorkspace={requestAiWorkspaceChange}
-                isSuggestingVisuals={aiVisualState.phase === "running"}
-                aiFeedback={aiVisualState}
-                traceError={currentError}
                 disabled={isRunning}
             />
           ) : (
@@ -1586,6 +1532,163 @@ export default function RuntimePlayground({
               Switch the Code panel to Python to configure traced inputs and visuals.
             </div>
           )}
+    </>
+  );
+
+  const providerLabel = PROVIDER_LABELS[aiProvider?.provider] ?? aiProvider?.provider ?? "AI";
+  const aiBusy = aiLoopActive || aiFixState.phase === "running" || aiVisualState.phase === "running";
+  const submitAiPrompt = () => {
+    if (!aiPrompt.trim() || aiBusy) return;
+    requestAiWorkspaceChange(aiPrompt);
+  };
+  const aiBody = !isPython ? (
+    <div className="runtime-playground__configuration-empty">
+      Switch the Code panel to Python to visualize with AI.
+    </div>
+  ) : (
+    <div className="runtime-playground__ai-panel">
+      <div className="runtime-playground__ai-provider-summary">
+        <span>Using <strong>{providerLabel}</strong>{aiProvider?.model ? <> · <code>{aiProvider.model}</code></> : null}</span>
+        <button type="button" onClick={() => setAiSettingsOpen(true)}>Change</button>
+      </div>
+
+      <form
+        className="runtime-playground__ai-prompt"
+        onSubmit={(event) => { event.preventDefault(); submitAiPrompt(); }}
+      >
+        <label htmlFor="runtime-playground-ai-prompt">What should the visualization show?</label>
+        <textarea
+          id="runtime-playground-ai-prompt"
+          value={aiPrompt}
+          onChange={(event) => setAiPrompt(event.target.value)}
+          onKeyDown={(event) => {
+            if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+              event.preventDefault();
+              submitAiPrompt();
+            }
+          }}
+          placeholder="Example: show the stack as bars and highlight i and j"
+          spellCheck={false}
+          disabled={aiBusy}
+        />
+        <div className="runtime-playground__ai-prompt-actions">
+          <small><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send</small>
+          <button type="submit" className="runtime-playground__button--primary" disabled={aiBusy || !aiPrompt.trim()}>
+            {aiFixState.phase === "running" ? "Working..." : "Propose code & inputs"}
+          </button>
+        </div>
+      </form>
+
+      <div className="runtime-playground__ai-quick" role="group" aria-label="Quick AI actions">
+        <button type="button" onClick={() => suggestVisualBindings()} disabled={aiBusy || isRunning}>
+          {aiVisualState.phase === "running" ? "Suggesting..." : "Suggest visuals"}
+        </button>
+        <button type="button" onClick={() => suggestVisualBindings({ forceInputs: true, instruction: aiPrompt })} disabled={aiBusy || isRunning}>
+          Generate test case
+        </button>
+        <button type="button" onClick={requestAiFix} disabled={aiBusy || !currentError} title={currentError ? "Let the AI fix the current error" : "No error to fix"}>
+          Fix error
+        </button>
+      </div>
+
+      {aiVisualState.message && (
+        <p className={`runtime-playground__trace-ai-feedback runtime-playground__trace-ai-feedback--${aiVisualState.phase}`} role={aiVisualState.phase === "error" ? "alert" : "status"}>
+          {aiVisualState.message}
+        </p>
+      )}
+      {aiFixState.message && (
+        <p className="runtime-playground__trace-ai-feedback" role={aiFixState.phase === "error" ? "alert" : "status"}>{aiFixState.message}</p>
+      )}
+
+      {aiFixState.phase === "review" && aiFixState.proposal && (
+        <AIFixReview
+          proposal={aiFixState.proposal}
+          beforeSource={pythonSource}
+          beforeInput={pythonInputSource}
+          onAccept={acceptAiFix}
+          onReject={() => setAiFixState({ phase: "idle", proposal: null, message: "" })}
+        />
+      )}
+
+      {(currentError || aiLoop.attempts.length > 0) && aiFixState.phase !== "review" && (
+        <div className="runtime-playground__ai-loop">
+          <div className="runtime-playground__ai-loop-head">
+            <strong>{currentError || aiLoop.attempts.length > 0 ? aiHeadline : "No error to fix"}</strong>
+            {aiLoopActive ? (
+              <button type="button" className="runtime-playground__ai-stop" onClick={stopAiFix}>Stop</button>
+            ) : currentError ? (
+              <button type="button" className="runtime-playground__button--primary" onClick={requestAiFix} disabled={aiBusy}>
+                {aiLoop.attempts.length > 0 ? "Try again" : "Fix with AI"}
+              </button>
+            ) : null}
+          </div>
+          {currentError && <p className="runtime-playground__ai-error-line"><strong>{currentError.kind} error:</strong> {currentError.message}</p>}
+          <p className="runtime-playground__ai-rules">
+            The AI proposes a change, the playground runs it, and any error goes back to the AI. Nothing changes until you accept a fix that ran.
+          </p>
+          <label className="runtime-playground__ai-pause">
+            Ask me after
+            <select
+              value={aiRoundSize}
+              onChange={(event) => setAiRoundSize(Number(event.target.value))}
+              disabled={aiLoopActive}
+            >
+              {ROUND_SIZES.map((size) => (
+                <option key={size} value={size}>{size} {size === 1 ? "attempt" : "attempts"}</option>
+              ))}
+            </select>
+          </label>
+          {aiLoop.attempts.length > 0 && (
+            <ol className="runtime-playground__ai-attempts" aria-label="AI attempts">
+              {aiLoop.attempts.map((attempt) => (
+                <li key={attempt.n}>
+                  <button
+                    type="button"
+                    className={`is-${attempt.status}${shownAttemptNumber === attempt.n ? " is-selected" : ""}`}
+                    aria-pressed={shownAttemptNumber === attempt.n}
+                    onClick={() => setSelectedAttemptNumber(attempt.n)}
+                  >
+                    <span className="runtime-playground__ai-attempt-n">{attempt.n}</span>
+                    <span>{attemptOutcome(attempt)}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
+          {aiLoop.status === "asking" && (
+            <div className="runtime-playground__ai-ask" role="status">
+              <span>{aiLoop.awaiting} {aiLoop.awaiting === 1 ? "attempt has" : "attempts have"} not fixed it yet. Keep going for {aiRoundSize} more?</span>
+              <div>
+                <button type="button" className="runtime-playground__button--primary" onClick={continueAiFix}>Keep trying</button>
+                <button type="button" onClick={stopAiFix}>Stop here</button>
+              </div>
+            </div>
+          )}
+          {shownAttempt && (
+            <div className="runtime-playground__ai-detail">
+              <strong>Attempt {shownAttempt.n}: {attemptOutcome(shownAttempt)}</strong>
+              {shownAttempt.reason && <p>{shownAttempt.reason}</p>}
+              {shownAttempt.summary && <p>{shownAttempt.summary}</p>}
+              {shownAttempt.raw && (
+                <details>
+                  <summary>Raw reply from the AI</summary>
+                  <pre aria-label={`Raw reply from attempt ${shownAttempt.n}`}>{shownAttempt.raw}</pre>
+                </details>
+              )}
+            </div>
+          )}
+          {aiLoop.message && <small role="status">{aiLoop.message}</small>}
+        </div>
+      )}
+    </div>
+  );
+  // Settings popover: WebMCP status plus a way into the AI provider settings.
+  const settingsExtras = (
+    <>
+      {webMcpPill}
+      <button type="button" className="runtime-playground__ai-settings-link" onClick={() => setAiSettingsOpen(true)}>
+        AI provider: {providerLabel}
+      </button>
     </>
   );
 
@@ -1636,7 +1739,7 @@ export default function RuntimePlayground({
             </div>
           )}
           {utilityControls && (
-            <div className="runtime-playground__utilities">{typeof utilityControls === "function" ? utilityControls(webMcpPill) : utilityControls}</div>
+            <div className="runtime-playground__utilities">{typeof utilityControls === "function" ? utilityControls(settingsExtras) : utilityControls}</div>
           )}
         </div>
       </header>
@@ -1787,6 +1890,30 @@ export default function RuntimePlayground({
           >
             <div className="runtime-playground__timeline-panel">{timelineBody}</div>
           </FloatingPanel>
+        )}
+        {panelDivs?.ai && createPortal(
+        <section className="runtime-playground__panel runtime-playground__ai-panel-host" id="runtime-playground-ai-panel" tabIndex={-1} aria-label="Visualize with AI">
+          {floatingPanels.ai ? floatingNote("ai", "Visualize with AI") : aiBody}
+        </section>,
+        panelDivs.ai,
+        "runtime-playground-ai",
+        )}
+        {floatingPanels.ai && (
+          <FloatingPanel
+            title="Visualize with AI"
+            storageKey="runtime-playground-ai-size"
+            allowDock={false}
+            onDock={() => setPanelFloating("ai", false)}
+            defaultSize={{ width: Math.min(420, window.innerWidth - 16), height: Math.min(600, window.innerHeight - 96) }}
+            defaultPosition={{ x: Math.max(8, window.innerWidth - Math.min(420, window.innerWidth - 16) - 16), y: 96 }}
+          >
+            <div className="runtime-playground__ai-panel-host">{aiBody}</div>
+          </FloatingPanel>
+        )}
+        {aiSettingsOpen && (
+          <PlaygroundDialog title="AI provider" onClose={() => setAiSettingsOpen(false)}>
+            <PlaygroundAIProviderControls defaultExpanded />
+          </PlaygroundDialog>
         )}
         {panelDivs?.timeline && createPortal(
         <section className="runtime-playground__panel runtime-playground__timeline-panel">

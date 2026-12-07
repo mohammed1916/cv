@@ -25,5 +25,159 @@
   "source": [
     "src/problems/Problem41/index.jsx",
     "src/problems/Problem41/FirstMissingPositiveVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-home-slot",
+            "title": "One rule: each value has a home slot"
+          },
+          {
+            "id": "edge-only-one",
+            "title": "Edge case: only the value 1"
+          },
+          {
+            "id": "edge-single-other",
+            "title": "Edge case: one value that is not 1"
+          },
+          {
+            "id": "edge-no-positives",
+            "title": "Edge case: no positive values"
+          },
+          {
+            "id": "edge-full-range",
+            "title": "Edge case: 1 to n all present"
+          },
+          {
+            "id": "edge-duplicates",
+            "title": "Edge case: repeated values"
+          },
+          {
+            "id": "edge-too-large",
+            "title": "Edge case: values larger than n"
+          },
+          {
+            "id": "edge-gap-middle",
+            "title": "Edge case: a gap in the middle"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-answer-range",
+            "title": "The answer is between 1 and n + 1"
+          },
+          {
+            "id": "intuition-array-as-hash",
+            "title": "Use the array as its own table"
+          },
+          {
+            "id": "intuition-swap-home",
+            "title": "Swap each value home"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-sort",
+            "title": "Sort, then scan"
+          },
+          {
+            "id": "alt-set",
+            "title": "Put the values in a set"
+          },
+          {
+            "id": "alt-cyclic",
+            "title": "Swap values into place"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start the placement pass"
+          },
+          {
+            "id": "impl-visit",
+            "title": "Visit a slot"
+          },
+          {
+            "id": "impl-check",
+            "title": "Check the value's home"
+          },
+          {
+            "id": "impl-swap",
+            "title": "Swap it home"
+          },
+          {
+            "id": "impl-scan",
+            "title": "Scan for the first gap"
+          },
+          {
+            "id": "impl-found",
+            "title": "Find the missing value"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the answer"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

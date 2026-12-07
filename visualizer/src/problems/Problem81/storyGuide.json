@@ -32,5 +32,167 @@
     "src/problems/Problem81/index.jsx",
     "src/problems/Problem81/algorithm.js",
     "src/problems/Problem81/SearchRotatedArrayIIScene.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "rule-presence",
+            "title": "One rule: is the target present"
+          },
+          {
+            "id": "edge-single-value",
+            "title": "Edge case: one value"
+          },
+          {
+            "id": "edge-not-rotated",
+            "title": "Edge case: not rotated"
+          },
+          {
+            "id": "edge-all-equal-miss",
+            "title": "Edge case: all values equal, target missing"
+          },
+          {
+            "id": "edge-duplicates-hide",
+            "title": "Edge case: repeats hide the drop"
+          },
+          {
+            "id": "edge-target-at-pivot",
+            "title": "Edge case: target right after the drop"
+          },
+          {
+            "id": "edge-absent-in-gap",
+            "title": "Edge case: target falls in a gap"
+          },
+          {
+            "id": "edge-negatives",
+            "title": "Edge case: negative values"
+          },
+          {
+            "id": "edge-out-of-range",
+            "title": "Edge case: target above every value"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "one-half-sorted",
+            "title": "One half is always sorted"
+          },
+          {
+            "id": "target-range-test",
+            "title": "Test the sorted half range"
+          },
+          {
+            "id": "equal-ends-shrink",
+            "title": "Equal ends force a shrink"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "linear-scan",
+            "title": "Scan every value"
+          },
+          {
+            "id": "find-pivot-first",
+            "title": "Find the drop first"
+          },
+          {
+            "id": "sorted-half-search",
+            "title": "Search with the sorted half"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Set the window"
+          },
+          {
+            "id": "impl-window",
+            "title": "Check the window"
+          },
+          {
+            "id": "impl-mid",
+            "title": "Compare the midpoint"
+          },
+          {
+            "id": "impl-found",
+            "title": "Target found"
+          },
+          {
+            "id": "impl-duplicates",
+            "title": "Shrink equal ends"
+          },
+          {
+            "id": "impl-sorted",
+            "title": "Find the sorted half"
+          },
+          {
+            "id": "impl-move",
+            "title": "Move the window"
+          },
+          {
+            "id": "impl-not-found",
+            "title": "Window empty"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }

@@ -2197,3 +2197,157 @@
   background: var(--primary-glow);
   color: var(--primary);
 }
+/* -------------------------------------------------------
+   Visualize with AI panel
+   ------------------------------------------------------- */
+.runtime-playground__ai-panel-host {
+  height: 100%;
+  overflow: auto;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.runtime-playground__ai-panel {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  font-size: 13px;
+}
+
+.runtime-playground__ai-panel button,
+.runtime-playground__ai-settings-link {
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface2);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.runtime-playground__ai-panel button:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.runtime-playground__ai-panel button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.runtime-playground__ai-panel button.runtime-playground__button--primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-contrast, #fff);
+}
+
+.runtime-playground__ai-provider-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.runtime-playground__ai-provider-summary span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.runtime-playground__ai-provider-summary strong,
+.runtime-playground__ai-provider-summary code {
+  color: var(--text);
+}
+
+.runtime-playground__ai-prompt {
+  display: grid;
+  gap: 6px;
+}
+
+.runtime-playground__ai-prompt label {
+  font-weight: 600;
+}
+
+.runtime-playground__ai-prompt textarea {
+  width: 100%;
+  min-height: 88px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.runtime-playground__ai-prompt textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.runtime-playground__ai-prompt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.runtime-playground__ai-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.runtime-playground__ai-quick button {
+  border-radius: 999px;
+}
+
+.runtime-playground__ai-error-line {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-muted);
+}
+
+/* Diagnostics keeps only a short entry point into the AI panel. */
+.runtime-playground__error-ai {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.runtime-playground__error-ai small {
+  color: var(--text-muted);
+}
+
+.runtime-playground__trace-ai-hint {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Settings popover: opens the AI provider dialog. */
+.runtime-playground__ai-settings-link {
+  width: 100%;
+  margin-top: 8px;
+  text-align: left;
+}
+
+/* Trace setup says what it covers, so it reads as the manual half of the workflow. */
+.runtime-playground__trace-scope {
+  margin: 0 0 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+}

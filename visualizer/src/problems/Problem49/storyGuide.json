@@ -24,5 +24,155 @@
   "source": [
     "src/problems/Problem49/index.jsx",
     "src/problems/Problem49/GroupAnagramsVisualizer.jsx"
-  ]
+  ],
+  "guidedTutorial": {
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
+    "stages": [
+      {
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
+        "scenes": [
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
+        ]
+      },
+      {
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
+        "scenes": [
+          {
+            "id": "req-anagram",
+            "title": "One rule: same letters, same counts"
+          },
+          {
+            "id": "edge-empty-word",
+            "title": "Edge case: empty words"
+          },
+          {
+            "id": "edge-single-word",
+            "title": "Edge case: one word"
+          },
+          {
+            "id": "edge-no-anagrams",
+            "title": "Edge case: no anagrams"
+          },
+          {
+            "id": "edge-all-anagrams",
+            "title": "Edge case: all anagrams"
+          },
+          {
+            "id": "edge-repeated-letters",
+            "title": "Edge case: repeated letters"
+          },
+          {
+            "id": "edge-duplicate-words",
+            "title": "Edge case: the same word twice"
+          }
+        ]
+      },
+      {
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
+        "scenes": [
+          {
+            "id": "intuition-sorted-key",
+            "title": "Sorted letters make a key"
+          },
+          {
+            "id": "intuition-same-key",
+            "title": "Same key, same group"
+          },
+          {
+            "id": "intuition-group-order",
+            "title": "Groups appear in creation order"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-pair-compare",
+            "title": "Compare every pair"
+          },
+          {
+            "id": "alt-letter-count",
+            "title": "Count letters instead"
+          },
+          {
+            "id": "alt-sorted-key-map",
+            "title": "Map from sorted key to group"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-strategy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "source": "algorithm-trace-filtered",
+        "scenes": [
+          {
+            "id": "impl-start",
+            "title": "Start with an empty map"
+          },
+          {
+            "id": "impl-pick",
+            "title": "Take the next word"
+          },
+          {
+            "id": "impl-key",
+            "title": "Build the key"
+          },
+          {
+            "id": "impl-existing",
+            "title": "Key already seen"
+          },
+          {
+            "id": "impl-new-group",
+            "title": "Create a new group"
+          },
+          {
+            "id": "impl-append",
+            "title": "Append the word"
+          },
+          {
+            "id": "impl-done",
+            "title": "Return the groups"
+          }
+        ]
+      },
+      {
+        "id": "walkthrough",
+        "label": "Walkthrough",
+        "title": "Complete execution",
+        "source": "algorithm-trace"
+      }
+    ]
+  }
 }
