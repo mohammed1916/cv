@@ -78,14 +78,14 @@ export const definition = {
         if (house + 1 < n && cells[house + 1] === '.') {
           placed.add(house + 1);
           buckets += 1;
-          snap('update', LINE.right, `Place a bucket at ${house + 1} and count it. House ${house + 2} is skipped for this check because the bucket can feed it.`, reasons.right);
+          snap('update', LINE.right, `Place a bucket at ${house + 1} and count it. House ${house + 2} is skipped for this check because the bucket can feed it.`, reasons.right, { branch: 'right' });
           house += 2;
         } else if (house - 1 >= 0 && cells[house - 1] === '.') {
           placed.add(house - 1);
           buckets += 1;
-          snap('update', LINE.left, `The right cell is blocked, so place a bucket at ${house - 1} and count it.`, reasons.left);
+          snap('update', LINE.left, `The right cell is blocked, so place a bucket at ${house - 1} and count it.`, reasons.left, { branch: 'left' });
         } else {
-          snap('done', LINE.fail, `House ${house} has no empty neighbour. Return -1.`, reasons.fail, { result: -1 });
+          snap('done', LINE.fail, `House ${house} has no empty neighbour. Return -1.`, reasons.fail, { result: -1, branch: 'fail' });
           return { frames, result: -1 };
         }
       }
