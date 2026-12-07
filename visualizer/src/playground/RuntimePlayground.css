@@ -193,7 +193,7 @@
   white-space: nowrap;
 }
 
-.runtime-playground__webmcp-status > span {
+.runtime-playground__webmcp-status>span {
   grid-row: 1 / span 2;
   width: 8px;
   height: 8px;
@@ -217,19 +217,19 @@
   background: color-mix(in srgb, var(--success) 8%, var(--surface));
 }
 
-.runtime-playground__webmcp-status.is-ready > span {
+.runtime-playground__webmcp-status.is-ready>span {
   background: var(--success);
   box-shadow: 0 0 0 3px var(--success-glow);
 }
 
-.runtime-playground__webmcp-status.is-registering > span,
-.runtime-playground__webmcp-status.is-checking > span {
+.runtime-playground__webmcp-status.is-registering>span,
+.runtime-playground__webmcp-status.is-checking>span {
   background: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-glow);
   animation: runtime-playground-pulse 1s ease-in-out infinite alternate;
 }
 
-.runtime-playground__webmcp-status.is-error > span {
+.runtime-playground__webmcp-status.is-error>span {
   background: var(--error);
   box-shadow: 0 0 0 3px var(--error-glow);
 }
@@ -240,10 +240,6 @@
   min-height: 0;
   padding: 0;
   overflow: hidden;
-}
-
-.runtime-playground__workspace > .lumino-dock-container {
-  inset: var(--playground-gap);
 }
 
 .runtime-playground__workspace .lumino-panel-widget .runtime-playground__panel {
@@ -390,7 +386,7 @@
   border-radius: 4px;
 }
 
-.runtime-playground__ai-provider-heading > span {
+.runtime-playground__ai-provider-heading>span {
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -403,13 +399,13 @@
 }
 
 .runtime-playground__ai-provider-heading small,
-.runtime-playground__ai-provider > p {
+.runtime-playground__ai-provider>p {
   color: var(--text-muted);
   font-size: 0.61rem;
   line-height: 1.4;
 }
 
-.runtime-playground__ai-provider-heading > code {
+.runtime-playground__ai-provider-heading>code {
   flex: 0 0 auto;
   padding: 3px 7px;
   border: 1px solid color-mix(in srgb, var(--primary) 38%, var(--border));
@@ -487,11 +483,11 @@
   outline-offset: 1px;
 }
 
-.runtime-playground__ai-provider > p {
+.runtime-playground__ai-provider>p {
   margin: 7px 0 0;
 }
 
-.runtime-playground__ai-provider > p code {
+.runtime-playground__ai-provider>p code {
   color: var(--primary);
 }
 
@@ -567,7 +563,7 @@
   font-size: 0.75rem;
 }
 
-.runtime-playground__ollama-guide > div {
+.runtime-playground__ollama-guide>div {
   padding: 0 9px 9px;
 }
 
@@ -647,7 +643,7 @@
 }
 
 .runtime-playground__trace-tabs button:focus-visible,
-.runtime-playground__trace-pane > input:focus-visible,
+.runtime-playground__trace-pane>input:focus-visible,
 .runtime-playground__trace-pane textarea:focus-visible,
 .runtime-playground__binding input:focus-visible,
 .runtime-playground__binding select:focus-visible {
@@ -668,7 +664,7 @@
   overflow: auto;
 }
 
-.runtime-playground__trace-pane > label {
+.runtime-playground__trace-pane>label {
   margin-bottom: 6px;
   color: var(--text);
   display: flex;
@@ -686,7 +682,7 @@
   gap: 8px 12px;
 }
 
-.runtime-playground__trace-fields > label {
+.runtime-playground__trace-fields>label {
   margin: 0;
   align-items: flex-start;
   flex-direction: column;
@@ -700,7 +696,7 @@
   font-weight: 550;
 }
 
-.runtime-playground__trace-pane > input,
+.runtime-playground__trace-pane>input,
 .runtime-playground__trace-pane textarea {
   width: 100%;
   padding: 8px 9px;
@@ -711,7 +707,7 @@
   font: 0.7rem/1.45 monospace;
 }
 
-.runtime-playground__trace-pane > input {
+.runtime-playground__trace-pane>input {
   min-height: 34px;
 }
 
@@ -720,7 +716,7 @@
   resize: vertical;
 }
 
-.runtime-playground__trace-pane > input:disabled,
+.runtime-playground__trace-pane>input:disabled,
 .runtime-playground__trace-pane textarea:disabled {
   cursor: wait;
   opacity: 0.58;
@@ -733,7 +729,7 @@
   font-size: 0.68rem;
 }
 
-.runtime-playground__trace-fields > .runtime-playground__trace-error {
+.runtime-playground__trace-fields>.runtime-playground__trace-error {
   grid-column: 2;
   margin-top: -3px;
 }
@@ -752,8 +748,15 @@
   gap: 2px;
 }
 
-.runtime-playground__input-ai label small { color: var(--text-muted); }
-.runtime-playground__input-ai textarea { min-height: 58px; resize: vertical; }
+.runtime-playground__input-ai label small {
+  color: var(--text-muted);
+}
+
+.runtime-playground__input-ai textarea {
+  min-height: 58px;
+  resize: vertical;
+}
+
 .runtime-playground__input-ai-actions {
   display: flex;
   flex-wrap: wrap;
@@ -784,7 +787,7 @@
   gap: 12px;
 }
 
-.runtime-playground__trace-ai > span {
+.runtime-playground__trace-ai>span {
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -854,7 +857,7 @@
   gap: 7px;
 }
 
-.runtime-playground__binding-toggle > span {
+.runtime-playground__binding-toggle>span {
   min-width: 0;
   display: flex;
   align-items: baseline;
@@ -931,31 +934,31 @@
   white-space: nowrap;
 }
 
-.runtime-playground__status > span {
+.runtime-playground__status>span {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--text-dim);
 }
 
-.runtime-playground__status--ready > span {
+.runtime-playground__status--ready>span {
   background: var(--success);
   box-shadow: 0 0 0 3px var(--success-glow);
 }
 
-.runtime-playground__status--running > span,
-.runtime-playground__status--waiting > span {
+.runtime-playground__status--running>span,
+.runtime-playground__status--waiting>span {
   background: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-glow);
   animation: runtime-playground-pulse 1s ease-in-out infinite alternate;
 }
 
-.runtime-playground__status--error > span {
+.runtime-playground__status--error>span {
   background: var(--error);
   box-shadow: 0 0 0 3px var(--error-glow);
 }
 
-.runtime-playground__status--warning > span {
+.runtime-playground__status--warning>span {
   background: var(--warning);
   box-shadow: 0 0 0 3px var(--warning-glow);
 }
@@ -972,13 +975,27 @@
   background-size: 24px 24px;
 }
 
-.runtime-playground__canvas > * {
+.runtime-playground__canvas>* {
   min-height: 100%;
 }
 
-.runtime-playground__canvas > section[aria-label="Climbing Stairs visualization mapping"] { min-height: 0; margin-bottom: 12px; }
-.runtime-playground__problem-origin { padding: 10px 16px; line-height: 1.7; background: var(--surface2); color: var(--text); border-bottom: 1px solid var(--border); font-size: 13px; }
-.runtime-playground__problem-origin a { color: var(--primary); }
+.runtime-playground__canvas>section[aria-label="Climbing Stairs visualization mapping"] {
+  min-height: 0;
+  margin-bottom: 12px;
+}
+
+.runtime-playground__problem-origin {
+  padding: 10px 16px;
+  line-height: 1.7;
+  background: var(--surface2);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.runtime-playground__problem-origin a {
+  color: var(--primary);
+}
 
 .runtime-playground__timeline-panel {
   height: 100%;
@@ -1082,7 +1099,9 @@
 }
 
 .runtime-playground__ai-fix-review p,
-.runtime-playground__ai-fix-review ul { margin: 0; }
+.runtime-playground__ai-fix-review ul {
+  margin: 0;
+}
 
 .runtime-playground__ai-diff {
   display: grid;
@@ -1092,12 +1111,31 @@
   background: var(--code-bg);
 }
 
-.runtime-playground__ai-diff code { padding: 2px 7px; white-space: pre-wrap; }
-.runtime-playground__ai-diff code.is-add { background: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success); }
-.runtime-playground__ai-diff code.is-delete { background: color-mix(in srgb, var(--error) 16%, transparent); color: var(--error); }
-.runtime-playground__ai-diff code b { display: inline-block; width: 16px; }
+.runtime-playground__ai-diff code {
+  padding: 2px 7px;
+  white-space: pre-wrap;
+}
 
-.runtime-playground__ai-fix-actions { display: flex; justify-content: flex-end; gap: 7px; }
+.runtime-playground__ai-diff code.is-add {
+  background: color-mix(in srgb, var(--success) 18%, transparent);
+  color: var(--success);
+}
+
+.runtime-playground__ai-diff code.is-delete {
+  background: color-mix(in srgb, var(--error) 16%, transparent);
+  color: var(--error);
+}
+
+.runtime-playground__ai-diff code b {
+  display: inline-block;
+  width: 16px;
+}
+
+.runtime-playground__ai-fix-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+}
 
 .runtime-playground__error span {
   overflow: auto;
@@ -1212,7 +1250,7 @@
     grid-template-columns: 1fr;
   }
 
-  .runtime-playground__trace-fields > .runtime-playground__trace-error {
+  .runtime-playground__trace-fields>.runtime-playground__trace-error {
     grid-column: 1;
   }
 
@@ -1236,8 +1274,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .runtime-playground__status > span,
-  .runtime-playground__webmcp-status > span {
+
+  .runtime-playground__status>span,
+  .runtime-playground__webmcp-status>span {
     animation: none;
   }
 
@@ -1249,123 +1288,695 @@
 }
 
 /* Keep AI writing and review outside the compact timeline/configuration panes. */
-.playground-dialog { position: fixed; inset: 0; margin: auto; width: min(1000px, 94vw); max-width: 94vw; max-height: 90dvh; padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: 0 24px 80px #0008; }
-.playground-dialog::backdrop { background: #0009; }
-.playground-dialog > header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-bottom: 1px solid var(--border); }
-.playground-dialog h2 { margin: 0; font-size: 1.15rem; }
-.playground-dialog__body { padding: 24px; overflow: auto; max-height: calc(90dvh - 85px); }
-.playground-dialog button, .runtime-playground__input-assistant-launch button, .runtime-playground__ai-fix-actions button, .runtime-playground__error button { min-height: 40px; padding: 9px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
-.playground-dialog button:disabled { opacity: .5; cursor: not-allowed; }
-.playground-dialog button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-.playground-dialog .runtime-playground__input-ai { display: grid; gap: 16px; }
-.playground-dialog label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; }
-.playground-dialog small { color: var(--text-muted); font-size: 13px; font-weight: 400; }
-.playground-dialog textarea { width: 100%; min-height: 160px; resize: vertical; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg); color: var(--text); font: 14px/1.6 monospace; }
-.playground-dialog .runtime-playground__input-ai-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.playground-dialog .runtime-playground__input-ai-actions button:first-child, .playground-dialog .runtime-playground__button--primary { background: var(--primary); color: var(--primary-contrast, white); }
-.playground-dialog .runtime-playground__ai-fix-review { border: 0; padding: 0; font-size: 14px; line-height: 1.6; gap: 18px; }
-.playground-dialog .runtime-playground__ai-diff { min-height: 240px; max-height: 48dvh; font-size: 14px; }
-.runtime-playground__input-assistant-launch { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface2); }
-.runtime-playground__input-assistant-launch p { color: var(--text-muted); margin: 6px 0 0; font-size: 13px; line-height: 1.5; }
-.runtime-playground__input-assistant-launch button { justify-self: start; }
+.playground-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(1000px, 94vw);
+  max-width: 94vw;
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 80px #0008;
+}
+
+.playground-dialog::backdrop {
+  background: #0009;
+}
+
+.playground-dialog>header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.playground-dialog h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.playground-dialog__body {
+  padding: 24px;
+  overflow: auto;
+  max-height: calc(90dvh - 85px);
+}
+
+.playground-dialog button,
+.runtime-playground__input-assistant-launch button,
+.runtime-playground__ai-fix-actions button,
+.runtime-playground__error button {
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface2);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.playground-dialog button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.playground-dialog button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.playground-dialog .runtime-playground__input-ai {
+  display: grid;
+  gap: 16px;
+}
+
+.playground-dialog label {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.playground-dialog small {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.playground-dialog textarea {
+  width: 100%;
+  min-height: 160px;
+  resize: vertical;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--text);
+  font: 14px/1.6 monospace;
+}
+
+.playground-dialog .runtime-playground__input-ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.playground-dialog .runtime-playground__input-ai-actions button:first-child,
+.playground-dialog .runtime-playground__button--primary {
+  background: var(--primary);
+  color: var(--primary-contrast, white);
+}
+
+.playground-dialog .runtime-playground__ai-fix-review {
+  border: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  gap: 18px;
+}
+
+.playground-dialog .runtime-playground__ai-diff {
+  min-height: 240px;
+  max-height: 48dvh;
+  font-size: 14px;
+}
+
+.runtime-playground__input-assistant-launch {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface2);
+}
+
+.runtime-playground__input-assistant-launch p {
+  color: var(--text-muted);
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.runtime-playground__input-assistant-launch button {
+  justify-self: start;
+}
 
 /* Iterative Fix with AI */
-.runtime-playground__ai-loop { display: grid; gap: 12px; margin-top: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface2); }
-.runtime-playground__ai-loop-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
-.runtime-playground__ai-loop-controls label { display: grid; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
-.runtime-playground__ai-loop-controls select { min-height: 38px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }
-.runtime-playground__ai-stop { min-height: 40px; padding: 9px 16px; border: 1px solid #ef4444; border-radius: 8px; background: transparent; color: #ef4444; font: inherit; font-weight: 600; cursor: pointer; }
-.runtime-playground__ai-nodes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.runtime-playground__ai-nodes button { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
-.runtime-playground__ai-nodes button.is-fixed { border-color: #22c55e; color: #22c55e; }
-.runtime-playground__ai-nodes button.is-failed { border-color: #ef4444; color: #ef4444; }
-.runtime-playground__ai-nodes button.is-running { border-color: var(--primary); color: var(--primary); animation: ai-node-pulse 1s ease-in-out infinite; }
-.runtime-playground__ai-nodes button.is-selected { box-shadow: 0 0 0 3px var(--primary); }
-@keyframes ai-node-pulse { 50% { opacity: .45; } }
-.runtime-playground__ai-ask { display: grid; gap: 10px; padding: 12px; border-radius: 10px; background: var(--surface); }
-.runtime-playground__ai-ask > div { display: flex; flex-wrap: wrap; gap: 8px; }
-.runtime-playground__ai-ask button { min-height: 38px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); color: var(--text); font: inherit; cursor: pointer; }
-.runtime-playground__ai-detail { display: grid; gap: 8px; padding: 12px; border-radius: 10px; background: var(--surface); font-size: 13px; }
-.runtime-playground__ai-detail pre { margin: 0; padding: 10px; white-space: pre-wrap; word-break: break-word; border-radius: 8px; background: var(--code-bg); color: var(--text); font: 12px/1.6 monospace; }
+.runtime-playground__ai-loop {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface2);
+}
+
+.runtime-playground__ai-loop-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.runtime-playground__ai-loop-controls label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.runtime-playground__ai-loop-controls select {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.runtime-playground__ai-stop {
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  background: transparent;
+  color: #ef4444;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.runtime-playground__ai-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.runtime-playground__ai-nodes button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.runtime-playground__ai-nodes button.is-fixed {
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+.runtime-playground__ai-nodes button.is-failed {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.runtime-playground__ai-nodes button.is-running {
+  border-color: var(--primary);
+  color: var(--primary);
+  animation: ai-node-pulse 1s ease-in-out infinite;
+}
+
+.runtime-playground__ai-nodes button.is-selected {
+  box-shadow: 0 0 0 3px var(--primary);
+}
+
+@keyframes ai-node-pulse {
+  50% {
+    opacity: .45;
+  }
+}
+
+.runtime-playground__ai-ask {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.runtime-playground__ai-ask>div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.runtime-playground__ai-ask button {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.runtime-playground__ai-detail {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.runtime-playground__ai-detail pre {
+  margin: 0;
+  padding: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--text);
+  font: 12px/1.6 monospace;
+}
 
 /* Fix with AI panel: headline and action on one row, the agent's attempts as plain-words rows. */
-.runtime-playground__ai-loop-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.runtime-playground__ai-rules { margin: 0; font-size: 12px; color: var(--text-muted); }
-.runtime-playground__ai-pause { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
-.runtime-playground__ai-pause select { min-height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
-.runtime-playground__ai-attempts { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.runtime-playground__ai-attempts button { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
-.runtime-playground__ai-attempt-n { display: inline-grid; place-items: center; width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%; border: 2px solid currentColor; font-size: 12px; font-weight: 700; }
-.runtime-playground__ai-attempts button.is-fixed { border-color: #22c55e; color: #15803d; }
-.runtime-playground__ai-attempts button.is-failed { color: var(--text); }
-.runtime-playground__ai-attempts button.is-running { border-color: var(--primary); }
-.runtime-playground__ai-attempts button.is-selected { box-shadow: 0 0 0 2px var(--primary); }
-.runtime-playground__ai-detail summary { cursor: pointer; font-weight: 600; }
+.runtime-playground__ai-loop-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.runtime-playground__ai-rules {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.runtime-playground__ai-pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.runtime-playground__ai-pause select {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.runtime-playground__ai-attempts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.runtime-playground__ai-attempts button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.runtime-playground__ai-attempt-n {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.runtime-playground__ai-attempts button.is-fixed {
+  border-color: #22c55e;
+  color: #15803d;
+}
+
+.runtime-playground__ai-attempts button.is-failed {
+  color: var(--text);
+}
+
+.runtime-playground__ai-attempts button.is-running {
+  border-color: var(--primary);
+}
+
+.runtime-playground__ai-attempts button.is-selected {
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.runtime-playground__ai-detail summary {
+  cursor: pointer;
+  font-weight: 600;
+}
 
 /* Trace configuration flow: a one-line next action, then numbered steps with their state. */
-.runtime-playground__trace-next { margin: 0 0 8px; padding: 8px 10px; border-left: 3px solid var(--primary); background: var(--surface2); font-size: 13px; }
-.runtime-playground__trace-step-n { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; border: 1px solid currentColor; font-size: 11px; font-weight: 700; }
-.runtime-playground__trace-step-state { margin-left: 8px; font-size: 11px; font-weight: 600; }
-.runtime-playground__trace-step-state.is-ok { color: #15803d; }
-.runtime-playground__trace-step-state.is-error, .runtime-playground__trace-step-state.is-pending { color: var(--warning, #d97706); }
-.runtime-playground__trace-fields label em { font-style: normal; font-weight: 600; color: var(--text-muted); }
+.runtime-playground__trace-next {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface2);
+  font-size: 13px;
+}
+
+.runtime-playground__trace-step-n {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.runtime-playground__trace-step-state {
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.runtime-playground__trace-step-state.is-ok {
+  color: #15803d;
+}
+
+.runtime-playground__trace-step-state.is-error,
+.runtime-playground__trace-step-state.is-pending {
+  color: var(--warning, #d97706);
+}
+
+.runtime-playground__trace-fields label em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text-muted);
+}
 
 /* ---- Trace configuration, revised: labels above controls, one column, a full-width JSON editor, a plain active
    tab underline, and fewer nested tinted boxes. Spacing is 16-20px throughout. */
-.runtime-playground__ai-provider { background: transparent; padding: 16px 20px; }
-.runtime-playground__ai-provider-heading { margin-bottom: 12px; }
-.runtime-playground__ai-provider-heading strong { font-size: .85rem; }
-.runtime-playground__ai-provider-heading small, .runtime-playground__ai-provider > p { font-size: .75rem; }
-.runtime-playground__ai-provider-heading > span.runtime-playground__ai-provider-toggle,
-.runtime-playground__ai-provider-toggle { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
-.runtime-playground__ai-provider-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.runtime-playground__ai-provider-fields label { flex-direction: column; align-items: stretch; gap: 6px; font-size: .8rem; }
-.runtime-playground__ai-provider-fields label small { font-size: .72rem; font-weight: 400; }
-.runtime-playground__ai-provider-fields select, .runtime-playground__ai-provider-fields input { min-height: 36px; font-size: .8rem; }
-.runtime-playground__ollama-missing { display: block; padding: 10px 12px; border-radius: 8px; color: var(--warning, #b45309); background: color-mix(in srgb, var(--warning, #d97706) 14%, transparent); }
-.runtime-playground__configuration-panel .runtime-playground__trace-config { background: transparent; }
-.runtime-playground__trace-tabs { gap: 20px; padding: 0 20px; border-bottom: 1px solid var(--border); }
-.runtime-playground__trace-tabs button { min-height: 40px; padding: 0 2px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; font-size: .8rem; }
-.runtime-playground__trace-tabs button:hover { color: var(--text); background: transparent; border-color: transparent; }
-.runtime-playground__trace-tabs button.is-active { color: var(--primary); border-bottom-color: var(--primary); background: transparent; border-color: transparent; border-bottom-color: var(--primary); }
-.runtime-playground__trace-pane { padding: 16px 20px 20px; }
-.runtime-playground__trace-next { margin: 12px 20px 0; padding: 0 0 0 10px; background: transparent; font-size: .8rem; }
-.runtime-playground__trace-fields { grid-template-columns: 1fr; gap: 16px; }
-.runtime-playground__trace-fields > label { font-size: .8rem; }
-.runtime-playground__trace-pane > input, .runtime-playground__trace-pane textarea { font-size: .8rem; }
-.runtime-playground__arg-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-.runtime-playground__arg-head label { display: flex; flex-direction: column; gap: 2px; font-size: .8rem; font-weight: 750; color: var(--text); }
-.runtime-playground__arg-head label small { font-size: .72rem; font-weight: 400; color: var(--text-muted); }
-.runtime-playground__generate-btn { min-height: 34px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--primary); background: var(--primary-glow); color: var(--primary); font: inherit; font-size: .78rem; font-weight: 650; white-space: nowrap; cursor: pointer; }
-#runtime-playground-python-input { min-height: 160px; }
-.runtime-playground .local-dock-restore { padding-inline: 16px 120px; }
+.runtime-playground__ai-provider {
+  background: transparent;
+  padding: 16px 20px;
+}
+
+.runtime-playground__ai-provider-heading {
+  margin-bottom: 12px;
+}
+
+.runtime-playground__ai-provider-heading strong {
+  font-size: .85rem;
+}
+
+.runtime-playground__ai-provider-heading small,
+.runtime-playground__ai-provider>p {
+  font-size: .75rem;
+}
+
+.runtime-playground__ai-provider-heading>span.runtime-playground__ai-provider-toggle,
+.runtime-playground__ai-provider-toggle {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.runtime-playground__ai-provider-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.runtime-playground__ai-provider-fields label {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  font-size: .8rem;
+}
+
+.runtime-playground__ai-provider-fields label small {
+  font-size: .72rem;
+  font-weight: 400;
+}
+
+.runtime-playground__ai-provider-fields select,
+.runtime-playground__ai-provider-fields input {
+  min-height: 36px;
+  font-size: .8rem;
+}
+
+.runtime-playground__ollama-missing {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--warning, #b45309);
+  background: color-mix(in srgb, var(--warning, #d97706) 14%, transparent);
+}
+
+.runtime-playground__configuration-panel .runtime-playground__trace-config {
+  background: transparent;
+}
+
+.runtime-playground__trace-tabs {
+  gap: 20px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.runtime-playground__trace-tabs button {
+  min-height: 40px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  font-size: .8rem;
+}
+
+.runtime-playground__trace-tabs button:hover {
+  color: var(--text);
+  background: transparent;
+  border-color: transparent;
+}
+
+.runtime-playground__trace-tabs button.is-active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--primary);
+}
+
+.runtime-playground__trace-pane {
+  padding: 16px 20px 20px;
+}
+
+.runtime-playground__trace-next {
+  margin: 12px 20px 0;
+  padding: 0 0 0 10px;
+  background: transparent;
+  font-size: .8rem;
+}
+
+.runtime-playground__trace-fields {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.runtime-playground__trace-fields>label {
+  font-size: .8rem;
+}
+
+.runtime-playground__trace-pane>input,
+.runtime-playground__trace-pane textarea {
+  font-size: .8rem;
+}
+
+.runtime-playground__arg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.runtime-playground__arg-head label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: .8rem;
+  font-weight: 750;
+  color: var(--text);
+}
+
+.runtime-playground__arg-head label small {
+  font-size: .72rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.runtime-playground__generate-btn {
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--primary);
+  background: var(--primary-glow);
+  color: var(--primary);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#runtime-playground-python-input {
+  min-height: 160px;
+}
+
+.runtime-playground .local-dock-restore {
+  padding-inline: 16px 120px;
+}
 
 /* "Show settings" chevron sits beside its label, on one row. */
-.runtime-playground__ai-provider-heading { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
-.runtime-playground__ai-provider-heading .runtime-playground__ai-provider-toggle { flex-direction: row; }
+.runtime-playground__ai-provider-heading {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.runtime-playground__ai-provider-heading .runtime-playground__ai-provider-toggle {
+  flex-direction: row;
+}
 
 /* Installed Ollama models: visible, one click to choose. */
-.runtime-playground__ollama-models { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: .75rem; }
-.runtime-playground__ollama-models > span { width: 100%; color: var(--text-muted); font-weight: 650; }
-.runtime-playground__ollama-models button { min-height: 30px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface2); color: var(--text); font: inherit; font-family: monospace; cursor: pointer; }
-.runtime-playground__ollama-models button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-glow); color: var(--primary); }
-.runtime-playground__ollama-models em { color: var(--text-muted); font-style: normal; }
+.runtime-playground__ollama-models {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: .75rem;
+}
+
+.runtime-playground__ollama-models>span {
+  width: 100%;
+  color: var(--text-muted);
+  font-weight: 650;
+}
+
+.runtime-playground__ollama-models button {
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface2);
+  color: var(--text);
+  font: inherit;
+  font-family: monospace;
+  cursor: pointer;
+}
+
+.runtime-playground__ollama-models button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-glow);
+  color: var(--primary);
+}
+
+.runtime-playground__ollama-models em {
+  color: var(--text-muted);
+  font-style: normal;
+}
 
 /* Polish: the Generate button is its natural width and sits on the Method arguments row. */
-.runtime-playground__arg-head { align-items: center; }
-.runtime-playground__generate-btn { width: auto; flex: 0 0 auto; align-self: center; }
+.runtime-playground__arg-head {
+  align-items: center;
+}
+
+.runtime-playground__generate-btn {
+  width: auto;
+  flex: 0 0 auto;
+  align-self: center;
+}
+
 /* Tabs: a dot for Inputs state, a count for Visuals, and a crisp underline for the active tab. */
-.runtime-playground__trace-dot { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; vertical-align: middle; background: var(--text-dim); }
-.runtime-playground__trace-dot.is-ok { background: #22c55e; }
-.runtime-playground__trace-dot.is-error { background: var(--error, #ef4444); }
-.runtime-playground__trace-count { margin-left: 6px; font-size: .7rem; color: var(--text-muted); font-weight: 600; }
-.runtime-playground__trace-count.is-pending { color: var(--warning, #d97706); }
+.runtime-playground__trace-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: var(--text-dim);
+}
+
+.runtime-playground__trace-dot.is-ok {
+  background: #22c55e;
+}
+
+.runtime-playground__trace-dot.is-error {
+  background: var(--error, #ef4444);
+}
+
+.runtime-playground__trace-count {
+  margin-left: 6px;
+  font-size: .7rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.runtime-playground__trace-count.is-pending {
+  color: var(--warning, #d97706);
+}
+
 /* WebMCP: one status pill, with its setup action inside. */
-.runtime-playground__webmcp-status { display: inline-flex; align-items: center; gap: 6px; }
-.runtime-playground__webmcp-status .runtime-playground__button { min-height: 24px; padding: 2px 8px; font-size: .7rem; }
+.runtime-playground__webmcp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.runtime-playground__webmcp-status .runtime-playground__button {
+  min-height: 24px;
+  padding: 2px 8px;
+  font-size: .7rem;
+}
 
 /* Method arguments use the shared JSON field (same look as problem-page inputs). */
-.runtime-playground__trace-pane .json-input textarea { min-height: 160px; font: 0.8rem/1.5 monospace; }
+.runtime-playground__trace-pane .json-input textarea {
+  min-height: 160px;
+  font: 0.8rem/1.5 monospace;
+}
 
 /* Configuration panel controls take the interactive view's playback look: 10px radius buttons, 13px semibold labels,
    a filled primary action (like Play), a hover tint and a small press. Tabs keep their underline. */
@@ -1382,9 +1993,20 @@
   font-weight: 600;
   cursor: pointer;
 }
-.runtime-playground__configuration-panel button:hover:not(:disabled) { background: var(--surface2); }
-.runtime-playground__configuration-panel button:active:not(:disabled) { transform: translateY(1px); }
-.runtime-playground__configuration-panel button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.runtime-playground__configuration-panel button:hover:not(:disabled) {
+  background: var(--surface2);
+}
+
+.runtime-playground__configuration-panel button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.runtime-playground__configuration-panel button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .runtime-playground__configuration-panel .runtime-playground__generate-btn,
 .runtime-playground__configuration-panel .runtime-playground__trace-ai button,
 .runtime-playground__configuration-panel .runtime-playground__input-ai-actions button:first-child {
@@ -1392,8 +2014,13 @@
   border-color: var(--primary);
   color: var(--text-inverse, #fff);
 }
+
 .runtime-playground__configuration-panel .runtime-playground__generate-btn:hover:not(:disabled),
-.runtime-playground__configuration-panel .runtime-playground__trace-ai button:hover:not(:disabled) { background: var(--primary); filter: brightness(1.08); }
+.runtime-playground__configuration-panel .runtime-playground__trace-ai button:hover:not(:disabled) {
+  background: var(--primary);
+  filter: brightness(1.08);
+}
+
 .runtime-playground__configuration-panel .runtime-playground__trace-tabs button {
   min-height: 40px;
   padding: 0 2px;
@@ -1404,37 +2031,169 @@
   color: var(--text-muted);
   font-size: 13px;
 }
-.runtime-playground__configuration-panel .runtime-playground__trace-tabs button.is-active { color: var(--primary); border-bottom-color: var(--primary); }
-.runtime-playground__configuration-panel :is(input, select, textarea) { border-radius: 10px; }
-.runtime-playground__configuration-panel .runtime-playground__binding select { min-height: 34px; font-size: 13px; }
+
+.runtime-playground__configuration-panel .runtime-playground__trace-tabs button.is-active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.runtime-playground__configuration-panel :is(input, select, textarea) {
+  border-radius: 10px;
+}
+
+.runtime-playground__configuration-panel .runtime-playground__binding select {
+  min-height: 34px;
+  font-size: 13px;
+}
 
 /* Floating Python Trace Configuration: same window as the interactive view's floating panels. */
-.runtime-playground__config-bar { display: flex; justify-content: flex-end; padding: 8px 20px 0; }
-.runtime-playground__config-bar button { min-height: 30px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
-.runtime-playground__config-floating { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; color: var(--text-muted); font-size: 13px; }
-.runtime-playground__config-floating button { min-height: 34px; padding: 6px 12px; border: 1px solid var(--primary); border-radius: 10px; background: var(--primary); color: var(--text-inverse, #fff); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-.floating-panel .runtime-playground__configuration-panel { border: 0; background: transparent; overflow: visible; }
+.runtime-playground__config-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 20px 0;
+}
+
+.runtime-playground__config-bar button {
+  min-height: 30px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.runtime-playground__config-floating {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.runtime-playground__config-floating button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--text-inverse, #fff);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.floating-panel .runtime-playground__configuration-panel {
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
 
 /* Settings menu: browser-agent status and setup. */
-.runtime-playground__webmcp-settings { display: grid; gap: 6px; }
-.runtime-playground__webmcp-settings p { margin: 0; font-size: 12px; color: var(--text-muted); }
-.runtime-playground__webmcp-settings button { justify-self: start; }
+.runtime-playground__webmcp-settings {
+  display: grid;
+  gap: 6px;
+}
+
+.runtime-playground__webmcp-settings p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.runtime-playground__webmcp-settings button {
+  justify-self: start;
+}
 
 /* Playback & Diagnostics, compact: transport and speed share row 1, the timeline is full width on row 2,
    and the diagnostics line is a slim strip that appears only when it has something to say. */
-.runtime-playground__timeline-panel { grid-template-columns: minmax(0, 1fr); }
-.runtime-playground__playback { border-right: 0; padding: 8px 12px 6px; }
-.runtime-playground__playback .pc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 !important; }
-.runtime-playground__playback .pc-buttons { gap: 6px; }
-.runtime-playground__playback .pc-btn, .runtime-playground__playback .pc-play-chrome { min-height: 32px; min-width: 36px; }
-.runtime-playground__playback .pc-btn-play, .runtime-playground__playback .pc-play-chrome { color: #fff; }
-.runtime-playground__playback .pc-play-chrome { background: var(--primary, #6D28D9); border-color: var(--primary, #6D28D9); }
-.runtime-playground__scrubber { margin-top: 8px; }
-.runtime-playground__sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.runtime-playground__diagnostics { background: transparent; border-top: 1px solid var(--border); padding: 6px 12px; }
-.runtime-playground__diagnostics:empty { display: none; }
+.runtime-playground__timeline-panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.runtime-playground__playback {
+  border-right: 0;
+  padding: 8px 12px 6px;
+}
+
+.runtime-playground__playback .pc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 0 !important;
+}
+
+.runtime-playground__playback .pc-buttons {
+  gap: 6px;
+}
+
+.runtime-playground__playback .pc-btn,
+.runtime-playground__playback .pc-play-chrome {
+  min-height: 32px;
+  min-width: 36px;
+}
+
+.runtime-playground__playback .pc-btn-play,
+.runtime-playground__playback .pc-play-chrome {
+  color: #fff;
+}
+
+.runtime-playground__playback .pc-play-chrome {
+  background: var(--primary, #6D28D9);
+  border-color: var(--primary, #6D28D9);
+}
+
+.runtime-playground__scrubber {
+  margin-top: 8px;
+}
+
+.runtime-playground__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.runtime-playground__diagnostics {
+  background: transparent;
+  border-top: 1px solid var(--border);
+  padding: 6px 12px;
+}
+
+.runtime-playground__diagnostics:empty {
+  display: none;
+}
 
 /* Float / Dock toggles in the top bar, styled like the interactive view's Float panels button. */
-.runtime-playground__float-toggle { min-height: 34px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.runtime-playground__float-toggle:hover { background: var(--surface2); }
-.runtime-playground__float-toggle[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-glow); color: var(--primary); }
+.runtime-playground__float-toggle {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.runtime-playground__float-toggle:hover {
+  background: var(--surface2);
+}
+
+.runtime-playground__float-toggle[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-glow);
+  color: var(--primary);
+}
