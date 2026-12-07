@@ -2,30 +2,61 @@
   "number": "2086",
   "title": "Minimum Number of Food Buckets to Feed the Hamsters",
   "goal": "Place the fewest food buckets so every hamster has an adjacent bucket.",
-  "strategy": "Reuse a bucket immediately to the left when possible. Otherwise prefer placing one on the right, where it may also serve the next hamster; use the left empty cell only as a fallback.",
-  "phases": [
-    "start",
-    "inspect",
-    "update",
-    "done"
-  ],
-  "phasePurposes": {
-    "start": "Place the fewest food buckets so every hamster has an adjacent bucket.",
-    "inspect": "Reuse a bucket immediately to the left when possible. Otherwise prefer placing one on the right, where it may also serve the next hamster; use the left empty cell only as a fallback.",
-    "update": "Reuse a bucket immediately to the left when possible. Otherwise prefer placing one on the right, where it may also serve the next hamster; use the left empty cell only as a fallback.",
-    "done": "Place the fewest food buckets so every hamster has an adjacent bucket."
-  },
+  "strategy": "Scan left to right. Place a bucket on the right when it is empty, otherwise on the left, otherwise return -1.",
+  "phases": ["start", "inspect", "update", "done"],
   "edgeCases": [
-    "An interior hamster trapped by neighbors is impossible",
-    "A final hamster must use its left neighbor",
-    "No hamster needs a bucket"
+    "A hamster at the end uses its left neighbour",
+    "No hamsters need no buckets",
+    "A hamster with no empty neighbour makes the answer -1",
+    "One bucket can feed two hamsters"
   ],
   "checks": [],
-  "inputRules": [
-    "The input parser enforces the problem domain and explicit limits for an inspectable trace."
-  ],
   "verification": {
     "status": "not-run",
-    "reason": "User requested implementation without tests or builds."
+    "reason": "Algorithm checked by brute force outside the repo; no repo tests or builds run."
+  },
+  "guidedTutorial": {
+    "navigation": { "type": "connected-chain", "allowStageJump": true, "rememberProgress": true },
+    "stages": [
+      {
+        "id": "problem", "label": "Problem", "title": "Understand the problem",
+        "scenes": [
+          { "id": "input-output", "title": "Input and output" },
+          { "id": "expected-answer", "title": "Expected answer" }
+        ]
+      },
+      {
+        "id": "requirements", "label": "Requirements", "title": "Understand the requirements",
+        "scenes": [
+          { "id": "rule-right-first", "title": "Prefer the right neighbour" },
+          { "id": "rule-left-fallback", "title": "Left neighbour as fallback" },
+          { "id": "edge-end", "title": "Edge case: hamster at the end" },
+          { "id": "edge-none", "title": "Edge case: no hamsters" },
+          { "id": "edge-impossible", "title": "Edge case: impossible" },
+          { "id": "edge-shared", "title": "Edge case: one bucket feeds two" }
+        ]
+      },
+      {
+        "id": "intuition", "label": "Intuition", "title": "Develop intuition",
+        "scenes": [{ "id": "intuition-scan", "title": "One left-to-right pass" }]
+      },
+      {
+        "id": "alternatives", "label": "Alternatives", "title": "Explore approaches",
+        "scenes": [{ "id": "alt-brute", "title": "Try every subset" }]
+      },
+      {
+        "id": "selection", "label": "Selection", "title": "Select an approach",
+        "scenes": [{ "id": "chosen-greedy", "title": "Chosen strategy" }]
+      },
+      {
+        "id": "implementation", "label": "Implement", "title": "Build the solution",
+        "scenes": [
+          { "id": "start", "title": "Start at house 0" },
+          { "id": "inspect", "title": "Inspect each hamster" },
+          { "id": "update", "title": "Place a bucket" },
+          { "id": "done", "title": "Return the count" }
+        ]
+      }
+    ]
   }
 }
