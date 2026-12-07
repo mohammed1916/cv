@@ -1392,3 +1392,20 @@
 
 /* Close button: centre the × exactly (no default padding, flex-centred). */
 .guided-dialog .guided-dialog__close { display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; }
+
+/* Split layout: the section is a fixed-height scroll box, and the stage chain scrolls sideways. A scrolling grid item's
+   automatic minimum height is 0, so when the lesson is taller than the box its row collapsed and squashed the
+   stage pipeline. Keep the top rows at their content height. */
+.guided-learning--split > .guided-learning__chain,
+.guided-learning--split > header,
+.guided-learning--split > h2,
+.guided-learning--split > .guided-stack,
+.guided-learning--split > .guided-learning__scenes { min-height: max-content; }
+
+/* Split layout rows: head, chain, title + input, case pills, lesson + scene, footer. Inside a fixed-height scroll box,
+   auto rows can be squeezed below their content, which let the lesson cards overlap the pill row and the pipeline.
+   Content-sized rows and start alignment keep each row at its full height, in order. */
+.guided-learning--split {
+  grid-template-rows: max-content max-content max-content max-content auto max-content;
+  align-content: start;
+}
