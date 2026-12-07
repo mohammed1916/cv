@@ -1373,3 +1373,19 @@
   max-height: 80vh;
   align-self: start;
 }
+
+/* Shared decision pill (split layout only): one pill for the branch taken on this step.
+   Trace frames supply decision = { status: 'match' | 'fallback' | 'fail', text }. */
+.guided-learning--split .guided-decision {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #94A3B8;
+  background: #F1F5F9;
+  color: #334155;
+  justify-self: center;
+  margin-top: 12px;
+}
+.guided-learning--split .guided-decision[data-status="match"] { border-color: #4F46E5; background: #EEF2FF; color: #312E81; }
+.guided-learning--split .guided-decision[data-status="fail"] { border-color: #E11D48; background: #FFF1F2; color: #9F1239; }

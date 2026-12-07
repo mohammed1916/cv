@@ -78,14 +78,14 @@ export const definition = {
         if (house + 1 < n && cells[house + 1] === '.') {
           placed.add(house + 1);
           buckets += 1;
-          snap('update', LINE.right, `Place a bucket at ${house + 1} and count it. House ${house + 2} is skipped for this check because the bucket can feed it.`, reasons.right, { branch: 'right' });
+          snap('update', LINE.right, `Place a bucket at ${house + 1} and count it. House ${house + 2} is skipped for this check because the bucket can feed it.`, reasons.right, { branch: 'right', decision: { status: 'match', text: '✓ Right cell is empty → place a bucket at i + 1' } });
           house += 2;
         } else if (house - 1 >= 0 && cells[house - 1] === '.') {
           placed.add(house - 1);
           buckets += 1;
-          snap('update', LINE.left, `The right cell is blocked, so place a bucket at ${house - 1} and count it.`, reasons.left, { branch: 'left' });
+          snap('update', LINE.left, `The right cell is blocked, so place a bucket at ${house - 1} and count it.`, reasons.left, { branch: 'left', decision: { status: 'fallback', text: '↳ Right blocked, left cell is empty → place a bucket at i − 1' } });
         } else {
-          snap('done', LINE.fail, `House ${house} has no empty neighbour. Return -1.`, reasons.fail, { result: -1, branch: 'fail' });
+          snap('done', LINE.fail, `House ${house} has no empty neighbour. Return -1.`, reasons.fail, { result: -1, branch: 'fail', decision: { status: 'fail', text: '✕ Neither neighbour is empty → return -1' } });
           return { frames, result: -1 };
         }
       }
