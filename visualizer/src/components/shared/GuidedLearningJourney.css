@@ -3,7 +3,6 @@
   padding: clamp(6px, 1.5vw, 16px);
   width: 100%;
   min-width: 0;
-  box-sizing: border-box;
 }
 
 .guided-learning header,
@@ -62,8 +61,6 @@
   align-items: center;
   gap: 12px;
   border-block: 1px solid var(--border);
-  padding: 14px 0;
-  margin-bottom: 16px;
 }
 
 .guided-learning__controls .compact-playback {
@@ -129,11 +126,6 @@
   min-width: 0;
 }
 
-.chapter-timeline__track {
-  position: relative;
-  padding: 12px 0;
-}
-
 .chapter-timeline__track input {
   width: 100%;
   margin: 0;
@@ -155,23 +147,16 @@
   gap: 6px;
   z-index: 20;
   pointer-events: none;
-}
-
-.chapter-timeline__preview {
   left: clamp(140px, var(--preview-position, 50%), calc(100% - 140px)) !important;
 }
 
 .chapter-timeline__marks {
   position: absolute;
-  inset: 12px 0;
-  pointer-events: none;
 }
 
 .chapter-timeline__marks i {
   position: absolute;
-  height: 12px;
   border-left: 2px solid var(--text-dim);
-  top: 4px;
 }
 
 .chapter-timeline__chapters {
@@ -200,9 +185,6 @@
   padding-bottom: calc(100px + env(safe-area-inset-bottom));
   height: 100%;
   min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
   box-sizing: border-box;
 }
 
@@ -490,6 +472,7 @@
 }
 
 .chapter-timeline__marks {
+  pointer-events: none;
   inset: auto 8px 1px;
   height: 6px;
 }
@@ -621,6 +604,9 @@
 
 /* Bold, easy-to-grab scrollbar for the guided view. */
 .guided-learning {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
   scrollbar-width: auto;
   scrollbar-color: color-mix(in srgb, var(--primary) 85%, #fff) var(--surface2);
 }
@@ -874,14 +860,11 @@
   width: 100%;
 }
 
+/* Chapter tags scroll with the bar: no separate scroll strip, so both move together. */
 .guided-timeline-scroll .chapter-timeline__chapters {
   display: flex;
   width: max-content;
   min-width: 100%;
-}
-
-/* Chapter tags scroll with the bar: no separate scroll strip, so both move together. */
-.guided-timeline-scroll .chapter-timeline__chapters {
   overflow: visible;
   flex-wrap: nowrap;
   padding-bottom: 0;
@@ -951,20 +934,8 @@
 .guided-learning--split {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  grid-template-areas:
-    "chain chain"
-    "title title"
-    "input input"
-    "scenes scenes"
-    "lesson scene"
-    "footer footer";
-  column-gap: clamp(12px, 2vw, 24px);
-  row-gap: 12px;
-  align-items: start;
 }
-.guided-learning--split > .guided-learning__chain { grid-area: chain; }
-.guided-learning--split > h2 { grid-area: title; margin: 0; }
-.guided-learning--split > .guided-stack { grid-area: input; }
+
 .guided-learning--split > .guided-learning__scenes { grid-area: scenes; }
 .guided-learning--split > .guided-learning__caption { grid-area: lesson; }
 .guided-learning--split > .guided-learning__scene { grid-area: scene; }
@@ -975,18 +946,7 @@
   left: 50%;
   bottom: calc(12px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  z-index: 40;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--surface);
-  box-shadow: 0 6px 24px rgb(0 0 0 / .18);
-  max-width: calc(100vw - 24px);
 }
 /* Text-only steps: no empty visual column; the lesson spans the full width. */
 .guided-learning--split > .guided-learning__scene:empty { display: none; }
@@ -999,14 +959,8 @@
 
 /* Surface polish for the split layout only. Colours come from the theme variables so dark mode still works. */
 .guided-learning--split > .guided-learning__caption {
-  background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--primary);
-  border-radius: 10px;
-  padding: 24px 28px;
   font-size: 15px;
-  line-height: 1.6;
-  box-shadow: 0 1px 3px rgb(15 23 42 / .04);
 }
 .guided-learning--split > .guided-learning__caption p { margin: 0; }
 .guided-learning--split > .guided-learning__scene {
@@ -1017,13 +971,17 @@
   box-shadow: 0 1px 3px rgb(15 23 42 / .04);
 }
 .guided-learning--split > .guided-learning__scene output { font-size: 18px; font-family: monospace; }
-/* Text-only steps: keep the lesson card to a readable measure. */
-.guided-learning--split:has(> .guided-learning__scene:empty) > .guided-learning__caption {
-  max-width: 720px;
-  margin-inline: auto;
-}
+
 /* Floating pill: translucent glass with a light border and soft shadow. */
 .guided-learning--split > .guided-learning__controls {
+  display: flex;
+  padding: 8px 14px;
+  max-width: calc(100vw - 24px);
+  z-index: 40;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -1034,11 +992,9 @@
 /* Layout pass 2 (split only): one centred container, a single title + input row, the guided header moved to the top
    instead of the bottom, a left-aligned text-only lesson, and a neutral lesson accent. */
 .guided-learning--split {
-  max-width: 1120px;
   margin-inline: auto;
   padding: 24px 32px calc(100px + env(safe-area-inset-bottom));
-  grid-template-areas:
-    "head head"
+  grid-template-areas: "head head"
     "chain chain"
     "title input"
     "scenes scenes"
@@ -1048,12 +1004,18 @@
 .guided-learning--split > header { grid-area: head; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .guided-learning--split > .guided-learning__chain { grid-area: chain; }
 .guided-learning--split > h2 { grid-area: title; margin: 0; align-self: center; }
-.guided-learning--split > .guided-stack { grid-area: input; align-self: center; justify-self: end; max-width: 100%; }
+.guided-learning--split > .guided-stack {
+  justify-self: end;
+}
 .guided-learning--split > .guided-learning__caption {
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(15 23 42 / .04);
+  line-height: 1.6;
   border-left: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
 }
+/* Text-only steps: keep the lesson card to a readable measure. */
 .guided-learning--split:has(> .guided-learning__scene:empty) > .guided-learning__caption {
   max-width: 760px;
   margin-inline: 0;
@@ -1079,129 +1041,81 @@
 }
 .guided-learning--split > .guided-learning__scene { display: flex; flex-direction: column; justify-content: center; }
 /* Learning input: a compact trigger; the expanded form floats over the lesson instead of pushing it down. */
-.guided-learning--split > .guided-stack { position: relative; }
+.guided-learning--split > .guided-stack {
+  align-self: center;
+  max-width: 100%;
+  grid-area: input;
+  position: relative;
+}
 .guided-learning--split > .guided-stack > .guided-stack__item:first-child { position: relative; }
+/* Learning input dialog (split layout): portalled to body, centred over a dimmed backdrop. Header with title and round close; Run input above the built-in examples, which scroll in their own bordered list. */
 .guided-dialog {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  z-index: 30;
-  width: min(420px, 90vw);
-  background: #FFFFFF;
-  border: 1px solid #CBD5E1;
-  border-radius: 12px;
-  box-shadow: 0 12px 32px rgb(15 23 42 / .12);
-  padding: 16px;
-}
-/* Primary Play/Replay: solid accent, no heavy outline. */
-.guided-learning--split .guided-transport button[aria-pressed] {
-  background: #4F46E5;
-  color: #FFFFFF;
-  border: none;
-}
-/* Stepper divider: thin and light. */
-.guided-learning--split > .guided-learning__chain { border-bottom: 1px solid #E2E8F0; }
-
-/* Layout pass 5 (split only): Learning input opens as a centred dialog over a dimmed backdrop. */
-.guided-dialog {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  right: auto;
-  transform: translate(-50%, -50%);
-  width: min(580px, calc(100vw - 32px));
-  max-height: 80vh;
-  overflow-y: auto;
-  z-index: 60;
-  box-shadow: 0 0 0 100vmax rgb(15 23 42 / .35), 0 12px 32px rgb(15 23 42 / .18);
   padding: 20px;
-}
-/* Layout pass 4 (split only): capped popover with internal scroll, and a compact left-aligned preset list. */
-.guided-dialog {
-  max-height: min(440px, calc(100vh - 220px));
-  overflow-y: auto;
-}
-.guided-dialog .algorithm-workspace__examples {
-  display: flex;
+  margin: auto;
+  transform: none;
+  width: min(580px, calc(100vw - 32px));
   flex-direction: column;
-  gap: 4px;
-  max-height: 200px;
+  overflow: hidden;
+  min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
-}
-.guided-dialog .algorithm-workspace__examples button {
-  text-align: left;
-  padding: 8px 12px;
-  font-size: 13px;
-  white-space: normal;
-}
-
-/* Layout pass 6 (split only): close button in the dialog corner, Run input above the built-in examples. */
-.guided-dialog .guided-dialog__close {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  border: none;
-  background: transparent;
-  font-size: 22px;
-  line-height: 1;
-  color: #64748B;
-  cursor: pointer;
-  padding: 4px 8px;
-}
-.guided-dialog { padding-top: 40px; }
-.guided-dialog .algorithm-workspace__input {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  top: 0;
+  z-index: 1000;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  box-shadow: 0 0 0 100vmax rgb(15 23 42 / .35), 0 12px 32px rgb(15 23 42 / .18);
+  height: max-content;
+  max-height: 80vh;
+  align-self: start;
 }
+.guided-dialog .guided-dialog__close { width: 32px; height: 32px; }
 .guided-dialog .algorithm-workspace__input > button[type="submit"] {
   order: 1;
   align-self: flex-start;
-  background: #4F46E5;
-  color: #FFFFFF;
+  background: var(--teach-accent);
+  color: var(--teach-on-accent);
   border: none;
   border-radius: 8px;
   padding: 8px 16px;
   font-weight: 600;
 }
 .guided-dialog .algorithm-workspace__examples {
+  border-top: 1px solid var(--teach-line-soft);
+  overflow: visible;
+  overflow-x: hidden;
+  border: 1px solid var(--teach-line-soft);
+  border-radius: 10px;
+  background: var(--teach-surface);
+  padding: 8px;
+  padding-top: 0;
+  flex-direction: column;
+  display: flex;
+  gap: 6px;
   order: 2;
-  border-top: 1px solid #E2E8F0;
-  padding-top: 12px;
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: 260px;
+  overflow-y: auto;
 }
 .guided-dialog .algorithm-workspace__examples::before {
   content: 'Built-in examples';
   display: block;
   font-size: 12px;
-  color: #64748B;
+  color: var(--teach-muted);
   margin-bottom: 6px;
   text-transform: uppercase;
   letter-spacing: .04em;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--teach-surface);
+  padding: 8px 4px 6px;
+  margin: 0 -8px 2px;
+  border-bottom: 1px solid var(--teach-line-soft);
 }
-
-/* Layout pass 7 (split only): round close button with a larger hit area and a hover state. */
-.guided-dialog .guided-dialog__close {
-  top: 12px;
-  right: 12px;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  font-size: 20px;
-  line-height: 1;
-  transition: background .15s ease, color .15s ease;
-}
-.guided-dialog .guided-dialog__close:hover,
-.guided-dialog .guided-dialog__close:focus-visible {
-  background: #EEF2FF;
-  color: #3730A3;
-  outline: none;
-}
-
-/* Layout pass 8 (split only): dialog header row with title, divider, and a visible round close button. */
 .guided-dialog .guided-dialog__head {
   display: flex;
   align-items: center;
@@ -1209,53 +1123,21 @@
   gap: 12px;
   margin: -20px -20px 16px;
   padding: 14px 20px;
-  border-bottom: 1px solid #E2E8F0;
-  color: #0F172A;
+  border-bottom: 1px solid var(--teach-line-soft);
+  color: var(--teach-ink);
   font-size: 16px;
 }
-.guided-dialog { padding-top: 20px; }
-.guided-dialog .guided-dialog__close {
-  position: static;
-  width: 32px;
-  height: 32px;
-  background: #F1F5F9;
-  color: #475569;
-  font-size: 18px;
-}
-.guided-dialog .guided-dialog__close:hover,
-.guided-dialog .guided-dialog__close:focus-visible {
-  background: #E2E8F0;
-  color: #0F172A;
-}
-
-/* Layout pass 9 (split only): the dialog centres with inset + auto margins (no transform) and sits above the page header. */
-.guided-dialog {
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin: auto;
-  transform: none;
-  width: min(580px, calc(100vw - 32px));
-  height: max-content;
-  max-height: 80vh;
-  z-index: 1000;
-}
-
-/* The Learning input accordion body stays empty in split mode: the dialog is rendered in a portal (see .guided-dialog). */
-.guided-learning--split > .guided-stack > .guided-stack__item:first-child > .guided-stack__body { display: none; }
-
-/* Layout pass 10 (split only): built-in examples read as clickable rows with a right-pointing cue. */
 .guided-dialog .algorithm-workspace__examples button {
+  white-space: normal;
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
   padding: 10px 14px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
+  background: var(--teach-surface-alt);
+  border: 1px solid var(--teach-line-soft);
   border-radius: 8px;
-  color: #1E293B;
+  color: var(--teach-ink-alt);
   font-size: 13.5px;
   font-weight: 500;
   text-align: left;
@@ -1264,100 +1146,46 @@
 }
 .guided-dialog .algorithm-workspace__examples button::after {
   content: "→";
-  color: #94A3B8;
+  color: var(--teach-faint);
   font-size: 14px;
   margin-left: 12px;
   transition: transform 150ms ease, color 150ms ease;
 }
-.guided-dialog .algorithm-workspace__examples button:hover,
-.guided-dialog .algorithm-workspace__examples button:focus-visible {
-  background: #EEF2FF;
-  border-color: #C7D2FE;
-  color: #312E81;
+.guided-dialog .algorithm-workspace__examples button:hover, .guided-dialog .algorithm-workspace__examples button:focus-visible {
+  background: var(--teach-accent-soft);
+  border-color: var(--teach-accent-border);
+  color: var(--teach-accent-strong);
   outline: none;
 }
-.guided-dialog .algorithm-workspace__examples button:hover::after,
-.guided-dialog .algorithm-workspace__examples button:focus-visible::after {
+.guided-dialog .algorithm-workspace__examples button:hover::after, .guided-dialog .algorithm-workspace__examples button:focus-visible::after {
   transform: translateX(2px);
-  color: #4F46E5;
-}
-
-/* Layout pass 11 (split only): vertical scroll only; nothing scrolls sideways. */
-.guided-dialog { overflow-x: hidden; overflow-y: auto; }
-.guided-dialog .algorithm-workspace__examples { overflow-x: hidden; overflow-y: auto; }
-
-/* Layout pass 12 (split only): one scroll container. The dialog scrolls; the preset list has no inner height cap,
-   so no example sits behind a second scrollbar. */
-.guided-dialog .algorithm-workspace__examples { max-height: none; overflow: visible; }
-
-/* Layout pass 13 (split only): scalable dialog. Fixed height; the header and input stay in place,
-   and only the built-in examples list scrolls, so any number of cases fits. */
-.guided-dialog {
-  display: flex;
-  flex-direction: column;
-  height: min(640px, calc(100vh - 48px));
-  max-height: none;
-  overflow: hidden;
+  color: var(--teach-accent);
 }
 .guided-dialog .algorithm-workspace__input {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
   flex-direction: column;
-}
-.guided-dialog .algorithm-workspace__input > :not(.algorithm-workspace__examples) { flex: 0 0 auto; }
-.guided-dialog .algorithm-workspace__examples {
-  flex: 1 1 auto;
-  min-height: 120px;
-  max-height: none;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-/* Layout pass 14 (split only): the built-in examples sit in a bordered, vertically scrolling box. */
-.guided-dialog .algorithm-workspace__examples {
-  border: 1px solid #E2E8F0;
-  border-radius: 10px;
-  background: #FFFFFF;
-  padding: 8px;
-  padding-top: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.guided-dialog .algorithm-workspace__examples::before {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: #FFFFFF;
-  padding: 8px 4px 6px;
-  margin: 0 -8px 2px;
-  border-bottom: 1px solid #E2E8F0;
-}
-
-/* Layout pass 15 (split only): the dialog hugs its content; the built-in list is capped at 260px and scrolls. */
-.guided-dialog {
-  height: auto;
   min-height: 0;
-  max-height: 80vh;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-.guided-dialog .algorithm-workspace__input { flex: 0 0 auto; }
-.guided-dialog .algorithm-workspace__examples {
+  gap: 12px;
+  display: flex;
   flex: 0 0 auto;
-  min-height: 0;
-  max-height: 260px;
-  overflow-y: auto;
 }
+.guided-dialog .algorithm-workspace__input > :not(.algorithm-workspace__examples) {
+  flex: 0 0 auto;
+}
+
+/* Primary Play/Replay: solid accent, no heavy outline. */
+.guided-learning--split .guided-transport button[aria-pressed] {
+  background: #4F46E5;
+  color: #FFFFFF;
+  border: none;
+}
+
+/* The Learning input accordion body stays empty in split mode: the dialog is rendered in a portal (see .guided-dialog). */
+.guided-learning--split > .guided-stack > .guided-stack__item:first-child > .guided-stack__body { display: none; }
 
 /* Layout pass 16 (split only): stop the dialog stretching. With top:0 and bottom:0 set for centring, height:auto
    fills the viewport; an explicit max-content height keeps it to its content, capped at 80vh. */
-.guided-dialog {
-  height: max-content;
-  max-height: 80vh;
-  align-self: start;
-}
+/* Layout pass 4 (split only): capped popover with internal scroll, and a compact left-aligned preset list. */
+/* Layout pass 11 (split only): vertical scroll only; nothing scrolls sideways. */
 
 /* Shared decision pill (split layout only): one pill for the branch taken on this step.
    Trace frames supply decision = { status: 'match' | 'fallback' | 'fail', text }. */
@@ -1375,9 +1203,6 @@
 .guided-learning--split .guided-decision[data-status="match"] { border-color: #4F46E5; background: #EEF2FF; color: #312E81; }
 .guided-learning--split .guided-decision[data-status="fail"] { border-color: #E11D48; background: #FFF1F2; color: #9F1239; }
 
-/* Close button: centre the × exactly (no default padding, flex-centred). */
-.guided-dialog .guided-dialog__close { display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; }
-
 /* Split layout: the section is a fixed-height scroll box, and the stage chain scrolls sideways. A scrolling grid item's
    automatic minimum height is 0, so when the lesson is taller than the box its row collapsed and squashed the
    stage pipeline. Keep the top rows at their content height. */
@@ -1387,32 +1212,31 @@
 .guided-learning--split > .guided-stack,
 .guided-learning--split > .guided-learning__scenes { min-height: max-content; }
 
+/* Split layout: the guided section is the scroll container (the app bar is outside it). A sticky element sticks at
+   the scroll box's padding edge, so the section's top padding left a strip above the stepper where text showed.
+   The stepper's top is the negative of that padding, so it seals flush against the box's top edge, under the app bar. */
 /* Split layout rows: head, chain, title + input, case pills, lesson + scene, footer. Inside a fixed-height scroll box,
    auto rows can be squeezed below their content, which let the lesson cards overlap the pill row and the pipeline.
    Content-sized rows and start alignment keep each row at its full height, in order. */
 .guided-learning--split {
+  max-width: 1120px;
   grid-template-rows: max-content max-content max-content max-content auto max-content;
   align-content: start;
+  column-gap: clamp(12px, 2vw, 24px);
+  row-gap: 12px;
+  --split-pad-top: 24px;
+  padding-top: var(--split-pad-top);
 }
-
+/* Stepper divider: thin and light. */
 /* Split layout: the pinned stage stepper is frosted glass, so lesson cards blur softly underneath it on scroll.
    It sticks at the top of the guided scroll box (top: 0), which sits directly under the app bar, so nothing peeks
    above it. z-index 20 keeps it above the cards and below the Learning input dialog (1000). */
 .guided-learning--split > .guided-learning__chain {
-  top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--surface, #F8FAFC) 85%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border, #E2E8F0);
   box-shadow: 0 4px 12px rgb(15 23 42 / .05);
-}
-
-/* Split layout: the guided section is the scroll container (the app bar is outside it). A sticky element sticks at
-   the scroll box's padding edge, so the section's top padding left a strip above the stepper where text showed.
-   The stepper's top is the negative of that padding, so it seals flush against the box's top edge, under the app bar. */
-.guided-learning--split { --split-pad-top: 24px; padding-top: var(--split-pad-top); }
-.guided-learning--split > .guided-learning__chain {
   top: calc(-1 * var(--split-pad-top));
   padding-block: 10px;
   background: color-mix(in srgb, var(--surface, #F8FAFC) 92%, transparent);

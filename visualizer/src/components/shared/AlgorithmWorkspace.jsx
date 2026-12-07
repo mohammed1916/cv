@@ -275,10 +275,10 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
         <span className="lab-stack__title">{item.title}</span><span className="lab-stack__chevron" aria-hidden="true" />
       </button>)}
     </div>
-    {labOpenItem && <div className={`lab-stack__panel lab-stack__panel--${labOpenItem.id}`} role="region" aria-label={labOpenItem.title}>
+    {labOpenItem && <div className={`lab-stack__panel lab-stack__panel--${labOpenItem.id} ui-popover`} role="region" aria-label={labOpenItem.title}>
       <div className="lab-stack__panel-head"><strong>{labOpenItem.title}</strong>
-        <button type="button" aria-label={`Close ${labOpenItem.title}`} onClick={() => setLabOpen(null)}>×</button></div>
-      {labOpenItem.id === 'problem' ? <div className="lab-stack__columns">{labOpenItem.content}</div> : labOpenItem.content}
+        <button type="button" className="ui-close" aria-label={`Close ${labOpenItem.title}`} onClick={() => setLabOpen(null)}>×</button></div>
+      {labOpenItem.id === 'problem' ? <div className="lab-stack__columns thin-scroll">{labOpenItem.content}</div> : labOpenItem.content}
     </div>}
   </div>
   const labDivider = labTop && !directed && <div className="lab-divider" role="separator" aria-orientation="horizontal">

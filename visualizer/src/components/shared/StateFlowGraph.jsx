@@ -125,10 +125,10 @@ export default function StateFlowGraph({ nodes, edges, active, route = [], reach
       })}
     </svg>
     {tip && <div className="state-flow__tip" role="tooltip" style={place(tip.anchor)}>{tip.short}</div>}
-    {popup && <div className="state-flow__pop" role="dialog" aria-label={popup.title} style={place(popup.anchor)}>
+    {popup && <div className="state-flow__pop ui-popover" role="dialog" aria-label={popup.title} style={place(popup.anchor)}>
       <div className="state-flow__pop-head">
         <strong>{popup.title}</strong>
-        <button type="button" aria-label="Close explanation" onClick={() => setOpen(null)}>×</button>
+        <button type="button" className="ui-close" aria-label="Close explanation" onClick={() => setOpen(null)}>×</button>
       </div>
       {popup.code && <code className="state-flow__pop-code">{popup.code}</code>}
       {popup.long && <p>{popup.long}</p>}

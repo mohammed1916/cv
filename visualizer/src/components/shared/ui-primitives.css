@@ -1,0 +1,81 @@
+/* Shared teaching-UI primitives: colour tokens and a few small classes used by the guided view, the Lab top bar,
+   the solution-flow graph and the case scenes. Loaded once from main.jsx.
+   Light values equal the colours those components used before; dark values follow the app theme (index.css). */
+
+:root {
+  --teach-accent: #4F46E5;         /* active state, primary buttons, links */
+  --teach-accent-strong: #312E81;  /* text on accent-soft */
+  --teach-on-accent: #FFFFFF;      /* text on a solid accent button */
+  --teach-accent-mid: #818CF8;     /* passed / secondary highlight */
+  --teach-accent-light: #A5B4FC;   /* scrollbar thumb, faint accent */
+  --teach-accent-border: #C7D2FE;  /* border of accent-soft surfaces */
+  --teach-accent-soft: #EEF2FF;    /* selected / open background */
+  --teach-accent-tint: #F5F7FF;    /* hover background */
+  --teach-surface: #FFFFFF;        /* cards, popovers, dialogs */
+  --teach-surface-alt: #F8FAFC;    /* rows inside a surface */
+  --teach-chip: #F1F5F9;           /* neutral chip / close button */
+  --teach-line-soft: #E2E8F0;      /* dividers, chip hover */
+  --teach-line: #CBD5E1;           /* surface borders */
+  --teach-faint: #94A3B8;          /* cues, disabled text */
+  --teach-muted: #64748B;          /* secondary text */
+  --teach-ink-soft: #475569;       /* icon / close glyph */
+  --teach-ink-mid: #334155;        /* code chips */
+  --teach-ink: #0F172A;            /* primary text */
+  --teach-ink-alt: #1E293B;
+  --teach-shadow-pop: 0 12px 32px rgb(15 23 42 / .16);
+}
+
+:root[data-theme="dark"] {
+  --teach-accent: #818CF8;
+  --teach-accent-strong: #E0E7FF;
+  --teach-on-accent: #0B1020;
+  --teach-accent-mid: #6366F1;
+  --teach-accent-light: #6366F1;
+  --teach-accent-border: #4338CA;
+  --teach-accent-soft: rgb(99 102 241 / .22);
+  --teach-accent-tint: rgb(99 102 241 / .12);
+  --teach-surface: var(--surface, #0f0f24);
+  --teach-surface-alt: rgb(255 255 255 / .04);
+  --teach-chip: rgb(255 255 255 / .08);
+  --teach-line-soft: rgb(255 255 255 / .12);
+  --teach-line: rgb(255 255 255 / .18);
+  --teach-faint: #64748B;
+  --teach-muted: #94A3B8;
+  --teach-ink-soft: #CBD5E1;
+  --teach-ink-mid: #E2E8F0;
+  --teach-ink: #F1F5F9;
+  --teach-ink-alt: #E2E8F0;
+  --teach-shadow-pop: 0 12px 32px rgb(0 0 0 / .45);
+}
+
+/* Floating panel surface: popups, dropdown panels, dialogs. Each component sets only its size and position. */
+.ui-popover {
+  background: var(--teach-surface); color: var(--teach-ink);
+  border: 1px solid var(--teach-line); border-radius: 12px; box-shadow: var(--teach-shadow-pop);
+}
+
+/* Round close (×) button, glyph centred. Doubled class: must beat `.algorithm-workspace button` (0,1,1), which loads later. */
+.ui-close.ui-close {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 28px; height: 28px; padding: 0; border: none; border-radius: 999px; cursor: pointer;
+  background: var(--teach-chip); color: var(--teach-ink-soft); font-size: 18px; line-height: 1;
+  transition: background .15s ease, color .15s ease;
+}
+.ui-close.ui-close:hover, .ui-close.ui-close:focus-visible { outline: none; background: var(--teach-line-soft); color: var(--teach-ink); }
+
+/* Thin scrollbar in the accent colour. */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: var(--teach-accent-light) transparent; }
+.thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: var(--teach-accent-light); border-radius: 999px; }
+
+/* Text and content blocks used by lesson scenes. */
+.ui-muted { margin: 0; font-size: 12px; color: var(--text-dim, var(--teach-muted)); }
+.ui-card {
+  display: grid; gap: 8px; justify-items: center; align-content: start; min-width: 0;
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+}
+.ui-card--accent { border-color: var(--teach-accent-border); background: var(--teach-accent-tint); }
+.ui-link.ui-link {
+  justify-self: start; padding: 0; border: none; background: none; cursor: pointer;
+  font: inherit; font-weight: 600; color: var(--teach-accent);
+}

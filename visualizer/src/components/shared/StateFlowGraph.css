@@ -5,24 +5,24 @@
 .state-flow__node, .state-flow__edge { cursor: pointer; outline: none; }
 .state-flow__node rect { fill: var(--surface, #fff); stroke: var(--border, #CBD5E1); stroke-width: 1; transition: stroke .15s ease, fill .15s ease; }
 .state-flow__node text { font-size: 11px; fill: var(--text, #0F172A); pointer-events: none; }
-.state-flow__node[data-state="passed"] rect { stroke: #818CF8; }
-.state-flow__node[data-state="active"] rect { fill: #EEF2FF; stroke: #4F46E5; stroke-width: 2; }
-.state-flow__node[data-state="active"] text { fill: #312E81; font-weight: 600; }
+.state-flow__node[data-state="passed"] rect { stroke: var(--teach-accent-mid); }
+.state-flow__node[data-state="active"] rect { fill: var(--teach-accent-soft); stroke: var(--teach-accent); stroke-width: 2; }
+.state-flow__node[data-state="active"] text { fill: var(--teach-accent-strong); font-weight: 600; }
 .state-flow__node[data-state="unreached"] rect { stroke-dasharray: 4 3; fill: transparent; }
 .state-flow__node[data-state="unreached"] text { fill: var(--text-dim, #94A3B8); }
-.state-flow__node:hover rect, .state-flow__node:focus-visible rect, .state-flow__node[data-open="true"] rect { stroke: #4F46E5; stroke-width: 2.5; }
+.state-flow__node:hover rect, .state-flow__node:focus-visible rect, .state-flow__node[data-open="true"] rect { stroke: var(--teach-accent); stroke-width: 2.5; }
 
 .state-flow__edge line { stroke: var(--border, #CBD5E1); stroke-width: 1.2; }
 .state-flow__edge .state-flow__hit { stroke: transparent; stroke-width: 14; }
 .state-flow__edge text { font-size: 10px; fill: var(--text-dim, #64748B); pointer-events: none; }
 .state-flow__edge-label-bg { fill: var(--surface, #fff); stroke: var(--border, #E2E8F0); stroke-width: .8; }
-.state-flow__edge[data-on="true"] line:not(.state-flow__hit) { stroke: #4F46E5; stroke-width: 2; }
-.state-flow__edge[data-on="true"] text { fill: #4F46E5; font-weight: 600; }
-.state-flow__edge[data-on="true"] .state-flow__edge-label-bg { stroke: #C7D2FE; fill: #EEF2FF; }
-.state-flow__edge:hover line:not(.state-flow__hit), .state-flow__edge:focus-visible line:not(.state-flow__hit), .state-flow__edge[data-open="true"] line:not(.state-flow__hit) { stroke: #4F46E5; stroke-width: 2.5; }
-.state-flow__edge:hover .state-flow__edge-label-bg, .state-flow__edge:focus-visible .state-flow__edge-label-bg, .state-flow__edge[data-open="true"] .state-flow__edge-label-bg { stroke: #4F46E5; }
+.state-flow__edge[data-on="true"] line:not(.state-flow__hit) { stroke: var(--teach-accent); stroke-width: 2; }
+.state-flow__edge[data-on="true"] text { fill: var(--teach-accent); font-weight: 600; }
+.state-flow__edge[data-on="true"] .state-flow__edge-label-bg { stroke: var(--teach-accent-border); fill: var(--teach-accent-soft); }
+.state-flow__edge:hover line:not(.state-flow__hit), .state-flow__edge:focus-visible line:not(.state-flow__hit), .state-flow__edge[data-open="true"] line:not(.state-flow__hit) { stroke: var(--teach-accent); stroke-width: 2.5; }
+.state-flow__edge:hover .state-flow__edge-label-bg, .state-flow__edge:focus-visible .state-flow__edge-label-bg, .state-flow__edge[data-open="true"] .state-flow__edge-label-bg { stroke: var(--teach-accent); }
 .state-flow__arrowhead { fill: var(--border, #CBD5E1); }
-.state-flow__arrowhead--on { fill: #4F46E5; }
+.state-flow__arrowhead--on { fill: var(--teach-accent); }
 
 /* Hover tooltip: one short plain-language sentence. */
 .state-flow__tip {
@@ -34,18 +34,11 @@
 /* Click popup: title, the code it refers to, the explanation, and any problem-specific extra. */
 .state-flow__pop {
   position: absolute; z-index: 6; width: min(320px, 90%);
-  padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5;
-  background: var(--surface, #fff); color: var(--text, #0F172A);
-  border: 1px solid #C7D2FE; box-shadow: 0 12px 32px rgb(15 23 42 / .16);
+  padding: 12px 14px; font-size: 13px; line-height: 1.5;
+  border-color: var(--teach-accent-border);
   display: grid; gap: 6px;
 }
 .state-flow__pop p { margin: 0; }
 .state-flow__pop-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.state-flow__pop-head strong { color: #312E81; }
-.state-flow__pop-head button {
-  width: 26px; height: 26px; border-radius: 999px; border: none; cursor: pointer;
-  background: #F1F5F9; color: #475569; font-size: 16px; line-height: 1;
-}
-.state-flow__pop-head button:hover { background: #E2E8F0; color: #0F172A; }
-.state-flow__pop-code { font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #F1F5F9; color: #334155; justify-self: start; }
-.state-flow__pop-head button { display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; }
+.state-flow__pop-head strong { color: var(--teach-accent-strong); }
+.state-flow__pop-code { font-size: 12px; padding: 4px 8px; border-radius: 6px; background: var(--teach-chip); color: var(--teach-ink-mid); justify-self: start; }

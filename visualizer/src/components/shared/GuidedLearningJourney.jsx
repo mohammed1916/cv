@@ -161,8 +161,8 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     <h2>{stage.title}</h2>
     <StackAccordion items={[
 ...(showInput ? [{ id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, ref: inputDetails, onToggle: event => setInputOpen(event.currentTarget.open), content: guide.layout === 'split'
-        ? (inputOpen && dialogRoot ? createPortal(<div className="guided-dialog" role="dialog" aria-label="Learning input">
-            <div className="guided-dialog__head"><strong>Learning input</strong><button type="button" className="guided-dialog__close" aria-label="Close Learning input" onClick={closeInput}>×</button></div>
+        ? (inputOpen && dialogRoot ? createPortal(<div className="guided-dialog ui-popover" role="dialog" aria-label="Learning input">
+            <div className="guided-dialog__head"><strong>Learning input</strong><button type="button" className="guided-dialog__close ui-close" aria-label="Close Learning input" onClick={closeInput}>×</button></div>
             {inputPanel}
           </div>, dialogRoot) : null)
         : inputPanel }] : []),
