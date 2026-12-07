@@ -45,6 +45,13 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   const [dockSlot, setDockSlot] = useState(null);
   // Split layout: the Learning input dialog is portalled to document.body so no page header can clip it.
   const [inputOpen, setInputOpen] = useState(false);
+  // Split layout: the stage stepper turns compact once the guided section (the scroll box) is scrolled.
+  // Two thresholds (on above 24px, off below 8px) stop it flickering as its own height changes.
+  const [scrolled, setScrolled] = useState(false);
+  const onSplitScroll = event => {
+    const top = event.currentTarget.scrollTop;
+    setScrolled(current => (current ? top > 8 : top > 24));
+  };
   const inputDetails = useRef(null);
   const [dialogRoot] = useState(() => (typeof document !== 'undefined' ? document.createElement('div') : null));
   useEffect(() => {
@@ -117,11 +124,12 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       if (inputOpen && !target.closest?.('summary')) closeInput();
     } : undefined}
     onSubmitCapture={guide.layout === 'split' ? () => closeInput() : undefined}
+    onScroll={guide.layout === 'split' ? onSplitScroll : undefined}
     onKeyDown={guide.layout === 'split' ? event => {
       if (event.key === 'Escape' && inputOpen) closeInput();
     } : undefined}>
     <header><span><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><button onClick={onExit}>Interactive mode</button></header>
-    <nav className="guided-learning__chain" aria-label="Learning stages">{stages.map((item, i) => {
+    <nav className={`guided-learning__chain${guide.layout === 'split' && scrolled ? ' is-scrolled' : ''}`} aria-label="Learning stages">{stages.map((item, i) => {
       const state = i < stageIndex ? 'done' : i === stageIndex ? 'current' : 'todo';
       return <button key={item.id} className="guided-learning__step" data-state={state} aria-current={i === stageIndex ? 'step' : undefined} onClick={() => jump(i)} disabled={guide.navigation?.allowStageJump === false && i > stageIndex + 1}>
         <span className="guided-learning__dot" aria-hidden="true">{STAGE_ICON_PATHS[item.id] ? <StageIcon id={item.id} /> : i + 1}</span>

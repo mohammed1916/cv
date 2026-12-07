@@ -1409,3 +1409,67 @@
   grid-template-rows: max-content max-content max-content max-content auto max-content;
   align-content: start;
 }
+
+/* Split layout: the pinned stage stepper is frosted glass, so lesson cards blur softly underneath it on scroll.
+   It sticks at the top of the guided scroll box (top: 0), which sits directly under the app bar, so nothing peeks
+   above it. z-index 20 keeps it above the cards and below the Learning input dialog (1000). */
+.guided-learning--split > .guided-learning__chain {
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--surface, #F8FAFC) 85%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border, #E2E8F0);
+  box-shadow: 0 4px 12px rgb(15 23 42 / .05);
+}
+
+/* Split layout: the guided section is the scroll container (the app bar is outside it). A sticky element sticks at
+   the scroll box's padding edge, so the section's top padding left a strip above the stepper where text showed.
+   The stepper's top is the negative of that padding, so it seals flush against the box's top edge, under the app bar. */
+.guided-learning--split { --split-pad-top: 24px; padding-top: var(--split-pad-top); }
+.guided-learning--split > .guided-learning__chain {
+  top: calc(-1 * var(--split-pad-top));
+  padding-block: 10px;
+  background: color-mix(in srgb, var(--surface, #F8FAFC) 92%, transparent);
+}
+@media (max-width: 900px) {
+  .guided-learning--split { --split-pad-top: 12px; }
+}
+
+/* Split layout: compact stage stepper once the lesson is scrolled (.is-scrolled, set in GuidedLearningJourney.jsx).
+   Each stage becomes one inline pill (small icon + label) and the bar's padding shrinks. The connector line moves to
+   mid-height so it still joins the stages. */
+.guided-learning--split > .guided-learning__chain,
+.guided-learning--split > .guided-learning__chain .guided-learning__step,
+.guided-learning--split > .guided-learning__chain .guided-learning__dot,
+.guided-learning--split > .guided-learning__chain .guided-learning__label {
+  transition: padding 150ms ease, width 150ms ease, height 150ms ease, font-size 150ms ease, gap 150ms ease;
+}
+.guided-learning--split > .guided-learning__chain.is-scrolled {
+  padding-block: 6px;
+  background: color-mix(in srgb, var(--surface, #F8FAFC) 94%, transparent);
+}
+.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__step {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+}
+/* In one compact row the connector would run through the labels, so it is hidden; the icons still mark done stages. */
+.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__step::after { display: none; }
+.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__dot {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+}
+.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__dot svg { width: 12px; height: 12px; }
+.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__step[data-state=current] .guided-learning__dot {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__label {
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 2px 8px;
+}
+.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__step[data-state=current] .guided-learning__label { font-weight: 600; }
