@@ -1,4 +1,5 @@
 import { desktopHandlers } from './desktopAccess.js';
+import { signedInAccount } from './signedIn.js';
 import { Buffer } from 'node:buffer';
 import { initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
@@ -20,7 +21,7 @@ const brevoApiKey = defineSecret('BREVO_API_KEY');
 const options = { region: 'asia-south1', maxInstances: 10 };
 const paymentOptions = { ...options, secrets: [keyId, keySecret, brevoApiKey] };
 function uid(request) {
-  if (!request.auth || request.auth.token.firebase?.sign_in_provider !== 'google.com') throw new HttpsError('unauthenticated', 'Sign in with Google.');
+  if (!request.auth || !signedInAccount(request.auth.token)) throw new HttpsError('unauthenticated', 'Sign in with Google.');
   return request.auth.uid;
 }
 const COMPLIMENTARY_EMAILS = new Set(['greenelitesolutions@gmail.com']);
@@ -264,10 +265,12 @@ export const submitFeedback = onCall(options, async request => {
 
 // Streams a chat reply from NVIDIA to a signed-in Pro user. The key is the NVIDIA_API_KEY secret, read only here.
 const nvidiaKey = defineSecret('NVIDIA_API_KEY');
-const CHAT_ORIGINS = new Set(['https://teemtreat-visualizer.web.app', 'https://teemtreat-visualizer.firebaseapp.com', 'http://localhost:5173']);
+const CHAT_ORIGINS = new Set(['https://visualizer.pro', 'https://www.visualizer.pro', 'https://teemtreat-visualizer.web.app', 'https://teemtreat-visualizer.firebaseapp.com', 'http://localhost:5173']);
+// The VS Code extension shows the site through a loopback proxy (any port). The bearer token is still required.
+const chatOriginAllowed = origin => CHAT_ORIGINS.has(origin) || /^http:\/\/127\.0\.0\.1:\d{1,5}$/.test(origin);
 export const chatStream = onRequest({ ...options, secrets: [nvidiaKey], cors: false, timeoutSeconds: 120 }, async (req, res) => {
   const origin = req.headers.origin;
-  if (origin && CHAT_ORIGINS.has(origin)) {
+  if (origin && chatOriginAllowed(origin)) {
     res.set('Access-Control-Allow-Origin', origin);
     res.set('Vary', 'Origin');
     res.set('Access-Control-Allow-Headers', 'Authorization, Content-Type');
@@ -282,7 +285,7 @@ export const chatStream = onRequest({ ...options, secrets: [nvidiaKey], cors: fa
   } catch {
     return res.status(401).json({ error: 'Sign in with Google.' });
   }
-  if (user.firebase?.sign_in_provider !== 'google.com' || user.email_verified !== true) return res.status(403).json({ error: 'Sign in with a verified Google account.' });
+  if (!signedInAccount(user) || user.email_verified !== true) return res.status(403).json({ error: 'Sign in with a verified Google account.' });
   // Free accounts: 3 chats a UTC day. AI add-on (aiExpiresAt in the account): a monthly token budget.
   const now = Date.now();
   const account = (await db.doc(`accounts/${user.uid}`).get()).data();

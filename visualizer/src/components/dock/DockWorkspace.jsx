@@ -841,6 +841,7 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
                 )}
             </select>
 
+            {isMaximized && <span className="local-dock-maximized-hint">Esc to restore</span>}
             <button
               type="button"
               className="local-dock-maximize-btn"
@@ -959,11 +960,9 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
           ))}
 
         </div>
-        <span className="local-dock-hint">
-          {maximizedGroupKey
-            ? "Panel maximized · press Esc or the restore-size button to return"
-            : "Drag a tab or use Move to arrange panels · Drag dividers to resize"}
-        </span>
+        {!maximizedGroupKey && <span className="local-dock-hint">
+          Drag a tab or use Move to arrange panels · Drag dividers to resize
+        </span>}
       </footer>
 
       <div ref={parking} hidden />

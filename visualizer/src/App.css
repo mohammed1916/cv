@@ -1024,9 +1024,12 @@ img.brand-icon {
   justify-content: center;
 }
 
+.problem-header .problem-utilities .account-menu { position: static; }
+
 .account-menu-popover {
   position: absolute;
   right: 0;
+  max-width: calc(100vw - 16px);
   top: calc(100% + 8px);
   z-index: 2000;
   min-width: 220px;
@@ -1367,10 +1370,7 @@ button.access-toolbar-btn.pro {
     padding: 0.5rem 12px 88px;
   }
 
-  .problem-content .algorithm-workspace {
-    height: auto;
-    overflow: visible;
-  }
+  /* The algorithm workspace sizes itself from its layout class (AlgorithmWorkspace.css), not from this breakpoint. */
 
   /* Header: row one is the navigation, row two is the account and help sub-nav. Always visible. */
   .problem-header {
@@ -1411,7 +1411,10 @@ button.access-toolbar-btn.pro {
     flex-wrap: nowrap;
     align-items: center;
     gap: 6px;
-    overflow-x: auto;
+    /* Wrap instead of scrolling: a scroll box would clip the account menu popover. */
+    flex-wrap: wrap;
+    overflow: visible;
+    position: relative;
     margin: 8px 0 0;
     padding: 6px 8px;
     background: color-mix(in srgb, var(--primary) 12%, var(--surface2));
@@ -1457,18 +1460,19 @@ button.access-toolbar-btn.pro {
   }
 }
 
-/* Shared workspace mobile flow; desktop dock geometry is unchanged. */
+/* Shared workspace mobile flow (Interactive Lab and Guided learning); desktop dock geometry is unchanged.
+   One scroller on phones: the page. Nothing inside the workspace keeps its own page-height scroll box. */
 @media (max-width: 768px) {
-  .app:has(.algorithm-workspace) { height: auto; min-height: 100dvh; margin-left: 0; }
-  .app:has(.algorithm-workspace) #zoom-content-wrapper { height: auto; overflow: visible; }
-  .problem-page:has(.algorithm-workspace) { flex: 0 0 auto; height: auto; overflow: visible; }
-  .problem-content:has(.algorithm-workspace) { display: block; flex: 0 0 auto; overflow: visible; padding: 8px 8px 80px; }
-  .problem-page:has(.algorithm-workspace) .problem-header { position: relative; flex-wrap: wrap; gap: 6px; padding: 6px 8px; min-height: 0; }
-  .problem-page:has(.algorithm-workspace) .problem-title-group { display: flex; flex: 1 1 180px; min-width: 0; gap: 5px; }
-  .problem-page:has(.algorithm-workspace) .problem-title { font-size: .85rem; white-space: normal; line-height: 1.3; }
-  body:has(.algorithm-workspace) .prerequisite-edge-track { display: none; }
-  body:has(.algorithm-workspace) .prerequisite-edge { inset: auto auto 10px 8px; height: 30px; width: auto !important; min-width: 0; padding: 4px 10px; flex-direction: row; gap: 6px; border: 1px solid var(--border); border-radius: 16px; cursor: pointer; touch-action: auto; }
-  body:has(.algorithm-workspace) .prerequisite-edge-label { writing-mode: horizontal-tb; transform: none; letter-spacing: 0; font-size: 11px; }
+  .app:has(:is(.algorithm-workspace, .guided-learning)) { height: auto; min-height: 100dvh; margin-left: 0; }
+  .app:has(:is(.algorithm-workspace, .guided-learning)) #zoom-content-wrapper { height: auto; overflow: visible; }
+  .problem-page:has(:is(.algorithm-workspace, .guided-learning)) { flex: 0 0 auto; height: auto; overflow: visible; }
+  .problem-content:has(:is(.algorithm-workspace, .guided-learning)) { display: block; flex: 0 0 auto; overflow: visible; padding: 8px 8px 80px; }
+  .problem-page:has(:is(.algorithm-workspace, .guided-learning)) .problem-header { position: relative; flex-wrap: wrap; gap: 6px; padding: 6px 8px; min-height: 0; }
+  .problem-page:has(:is(.algorithm-workspace, .guided-learning)) .problem-title-group { display: flex; flex: 1 1 180px; min-width: 0; gap: 5px; }
+  .problem-page:has(:is(.algorithm-workspace, .guided-learning)) .problem-title { font-size: .85rem; white-space: normal; line-height: 1.3; }
+  body:has(:is(.algorithm-workspace, .guided-learning)) .prerequisite-edge-track { display: none; }
+  body:has(:is(.algorithm-workspace, .guided-learning)) .prerequisite-edge { inset: auto auto 10px 8px; height: 30px; width: auto !important; min-width: 0; padding: 4px 10px; flex-direction: row; gap: 6px; border: 1px solid var(--border); border-radius: 16px; cursor: pointer; touch-action: auto; }
+  body:has(:is(.algorithm-workspace, .guided-learning)) .prerequisite-edge-label { writing-mode: horizontal-tb; transform: none; letter-spacing: 0; font-size: 11px; }
 }
 
 @media (max-width: 768px) {
@@ -1493,3 +1497,79 @@ button.access-toolbar-btn.pro {
   .algorithm-workspace:not(.algorithm-workspace--tutorial) > .algorithm-workspace__mobile-playback { bottom: 44px; }
 }
 button.access-toolbar-btn.pro[data-dev-pro=true] { color:#fff; background:#45358a; border:1px solid #8e80d4; }
+
+/* Phone header, two lines: row 1 is the navigation with the account, theme, help and settings tools beside it;
+   row 2 is the problem title. Applies to Interactive Lab and Guided Walkthrough alike. Phones show the Pro
+   button only when signed out (the account menu carries it otherwise). */
+@media (max-width: 768px) {
+  .problem-page:has(:is(.algorithm-workspace, .guided-learning)) .problem-header .pro-toolbar-btn { display: none; }
+  .problem-page:has(:is(.algorithm-workspace, .guided-learning)) .problem-header .problem-utilities { display: contents; }
+  .problem-page:has(:is(.algorithm-workspace, .guided-learning)) .problem-header .problem-utilities .utility-trailing { order: 2; margin-left: auto; }
+  .problem-page:has(:is(.algorithm-workspace, .guided-learning)) .problem-header .problem-title-group { display: flex; order: 3; flex: 0 0 100%; }
+  .problem-page:has(:is(.algorithm-workspace, .guided-learning)) .problem-title-mobile { display: none !important; }
+  .account-menu-plan { margin: 0; font-size: .8rem; color: var(--text-muted); }
+  .account-menu-upgrade { background: #493b90; color: #fff; border-color: #8e80d4; }
+}
+
+/* Phone bottom bar: one full-width fixed bar. It replaces the floating Prerequisite map, Ask AI and feedback
+   tabs on phones. Guided Walkthrough puts its stage navigation in the bar's slot. */
+.phone-bottom-nav { display: none; }
+@media (max-width: 768px) {
+  .phone-bottom-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-sizing: border-box;
+  }
+  .phone-bottom-nav .phone-proxies,
+  .phone-bottom-nav .phone-bottom-slot { display: flex; flex: 1 1 auto; gap: 6px; min-width: 0; }
+  .phone-bottom-nav .phone-bottom-slot:empty { display: none; }
+  .phone-bottom-nav button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    font-size: .8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* The floating controls stay in the page (their logic is reused) but are not shown on phones. */
+  .chat-launcher, .feedback-fab, .prerequisite-edge, .prerequisite-edge-track { display: none !important; }
+  /* Guided Walkthrough has its own stage bar, so the Lab actions step aside. */
+  body:has(.guided-learning) .phone-bottom-nav .phone-proxies { display: none; }
+  /* Room so the last content is not hidden behind the bar. */
+  .problem-content { padding-bottom: 72px; }
+}
+
+/* Help: one trigger (question mark and chevron) with a popover of Help & Tutorial and About & Info. */
+.help-menu { position: relative; }
+.help-menu > summary { list-style: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); cursor: pointer; }
+.help-menu > summary::-webkit-details-marker { display: none; }
+.help-menu > summary:hover { background: var(--surface2); }
+.help-menu > summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.help-menu[open] > summary { border-color: var(--primary); background: var(--primary-glow); color: var(--primary); }
+.help-menu-chevron { color: var(--text-muted); }
+.help-menu-popover { position: absolute; right: 0; top: calc(100% + 6px); z-index: 2000; min-width: 210px; display: grid; gap: 4px; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 8px 24px #0004; }
+.help-menu-popover button { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 8px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.help-menu-popover button:hover, .help-menu-popover button:focus-visible { background: var(--surface2); outline: none; }
+.help-menu-popover button svg { color: var(--primary); flex-shrink: 0; }
+
+/* About & Info dialog (opened from the Help menu). */
+.about-dialog { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: 0 20px 50px #0008; }
+.about-dialog::backdrop { background: #0006; }
+.about-dialog-inner { position: relative; padding: 22px 24px; overflow: auto; max-height: calc(100dvh - 32px); }
+.about-dialog-close { position: absolute; top: 10px; right: 12px; border: 0; background: transparent; color: var(--text-muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.about-dialog-body h2 { margin: 0 0 8px; font-size: 1rem; }
+.about-dialog-body p { margin: 8px 0; font-size: 14px; line-height: 1.5; }
+.about-dialog-body .about-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 13px; }

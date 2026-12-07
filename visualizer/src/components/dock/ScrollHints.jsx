@@ -89,7 +89,7 @@ export default function ScrollHints({ host, active }) {
   return <div className="local-dock-scroll-hints" aria-hidden="true">
     <div className="local-dock-scroll-region">
       {hints.map(direction => <div key={direction} className={`local-dock-scroll-edge is-${direction}`}>
-        <span>{({ up: '↑', down: '↓ Scroll', left: '‹', right: '›' })[direction]}</span>
+        <span>{({ up: '↑ More above', down: '↓ Scroll', left: '‹', right: '›' })[direction]}</span>
       </div>)}
     </div>
   </div>;

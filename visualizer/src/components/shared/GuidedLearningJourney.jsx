@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { openPrerequisiteMap, PHONE_QUERY } from './phoneDock';
 import ChapterTimeline from './ChapterTimeline';
 import { speakScene } from './narrationSpeech';
 import './GuidedLearningJourney.css';
@@ -38,6 +40,16 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     try { return guide.navigation?.rememberProgress ? JSON.parse(localStorage.getItem(key)) || {} : {}; } catch { return {}; }
   });
   const [playing, setPlaying] = useState(false);
+  // On phones the stage bar lives in the app's bottom bar (its slot), full width, with the prerequisite map in the middle.
+  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches);
+  const [dockSlot, setDockSlot] = useState(null);
+  useEffect(() => {
+    const query = window.matchMedia(PHONE_QUERY);
+    const update = () => setPhone(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  useEffect(() => { setDockSlot(phone ? document.getElementById('phone-bottom-slot') : null); }, [phone]);
   const [playbackOpen, setPlaybackOpen] = useState(true);
   const stages = guide.stages;
   const stageIndex = Math.max(0, stages.findIndex(stage => stage.id === progress.stage));
@@ -91,9 +103,11 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     <h2>{stage.title}</h2>
     <StackAccordion items={[
       { id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, content: inputPanel },
-      { id: 'timeline', title: 'Timeline', open: true, content: <div className="guided-timeline-scroll">{execution ? timeline : <ChapterTimeline showChapters={false} steps={steps} index={index} onSeek={seek} />}</div> },
+      { id: 'timeline', title: execution ? 'Timeline' : 'Progress', open: true, content: <div className={`guided-timeline-scroll${execution ? '' : ' guided-timeline-scroll--progress'}`}>{execution ? timeline : <ChapterTimeline showChapters={false} steps={steps} index={index} onSeek={seek} />}</div> },
       ...(execution ? [{ id: 'execution', title: 'Complete execution', open: true, content: walkthrough }] : []),
     ]} />
+    {/* Step controls sit right under the Progress bar: see where you are, then play or step before reading. */}
+    {!execution && <div className="guided-learning__controls">{<><button onClick={() => seek(0)}>↻ Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}>‹ Back</button><button aria-pressed={playing} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? 'Ⅱ Pause' : index === count - 1 ? '↻ Replay' : '▶ Play'}</button><button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next ›</button></div><span>Learning step {index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></>}</div>}
     {!execution && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
     <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : renderScene({ stage, scene: current.scene, index, beat: current, run })}</div>
     {!execution && <div className="guided-learning__caption" role="status"><strong>{current?.title}</strong><p>{spoken}</p></div>}
@@ -101,7 +115,10 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       : execution ? <div className="guided-float" data-open={playbackOpen} aria-label="Walkthrough playback">
         <div className="guided-float__head"><strong>Playback</strong><button type="button" onClick={() => setPlaybackOpen(false)} aria-expanded={true}>Collapse to dock</button></div>
         {playbackOpen && <div className="guided-float__body">{playback}<button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></div>}
-      </div> : <div className="guided-learning__controls">{<><button onClick={() => seek(0)}>↻ Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}>‹ Back</button><button aria-pressed={playing} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? 'Ⅱ Pause' : index === count - 1 ? '↻ Replay' : '▶ Play'}</button><button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next ›</button></div><span>Learning step {index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></>}</div>}
-    <footer><button disabled={stageIndex === 0} onClick={() => jump(stageIndex - 1)}>← Previous stage</button><button disabled={stageIndex === stages.length - 1} onClick={() => jump(stageIndex + 1)}>Next stage →</button></footer>
+      </div> : null}
+{(() => {
+      const stageNav = <footer className="guided-learning__stage-nav"><button disabled={stageIndex === 0} onClick={() => jump(stageIndex - 1)}>← Previous stage</button>{dockSlot && <button type="button" className="guided-learning__map" onClick={openPrerequisiteMap}>Prerequisite map</button>}<button disabled={stageIndex === stages.length - 1} onClick={() => jump(stageIndex + 1)}>Next stage →</button></footer>;
+      return dockSlot ? createPortal(stageNav, dockSlot) : stageNav;
+    })()}
   </section>;
 }

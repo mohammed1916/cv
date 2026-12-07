@@ -11,7 +11,7 @@ function fieldsFrom(sample) {
 }
 
 // Input box for JSON payload problems: a generated form (Form) or the raw text (Raw JSON), with live validation.
-export default function JsonInputField({ id, title, helper, value, onChange, fallback }) {
+export default function JsonInputField({ id, title, helper, value, onChange, fallback, actions = null }) {
   const [copied, setCopied] = useState(false);
   const fields = fieldsFrom(fallback);
   const [mode, setMode] = useState(fields ? 'form' : 'raw');
@@ -47,6 +47,7 @@ export default function JsonInputField({ id, title, helper, value, onChange, fal
           <button type="button" onClick={() => onChange(fallback)}>Reset</button>
           <button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
         </>}
+        {actions}
       </div>
     </div>
     {formReady

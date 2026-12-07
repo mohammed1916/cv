@@ -24,6 +24,8 @@ export default function FloatingPanel({
   railSide = 'left',
   // When true, the panel collapses to its one-line collapsedBar (for example, as soon as playback starts).
   collapseWhen = false,
+  // Set false when the owner brings the panel back itself, so the header offers no dock action.
+  allowDock = true,
 }) {
   const panelRef = useRef(null);
   const [host] = useState(() => document.createElement('div'));
@@ -391,7 +393,7 @@ export default function FloatingPanel({
         )}
 
         {railKey && onRailDrop && <button type="button" className="floating-panel-pin" onClick={() => onRailDrop(railSide)} title="Minimize: move this panel onto the divider slider as a tab">Minimize</button>}
-        {canDock && <button type="button" className="floating-panel-pin" onClick={() => docked ? floatPanel() : dockPanel()} title={docked ? 'Float panel over workspace' : 'Dock panel into the workspace panels'}>{docked ? 'Float' : 'Dock'}</button>}
+        {canDock && allowDock && <button type="button" className="floating-panel-pin" onClick={() => docked ? floatPanel() : dockPanel()} title={docked ? 'Float panel over workspace' : 'Dock panel into the workspace panels'}>{docked ? 'Float' : 'Dock'}</button>}
         <span className="floating-panel-menu">
           <button type="button" className="floating-panel-pin" aria-label="Panel options" aria-expanded={menuOpen} title="Panel options" onClick={() => setMenuOpen(open => !open)}>⋯</button>
           {menuOpen && <span className="floating-panel-menu-list" role="menu">

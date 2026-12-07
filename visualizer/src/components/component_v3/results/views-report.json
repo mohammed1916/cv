@@ -1,0 +1,1291 @@
+{
+  "generatedAt": "2026-12-06T14:25:55.450Z",
+  "examples": [
+    {
+      "view": "IndexedSequence",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 59
+    },
+    {
+      "view": "PointerRail",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 75
+    },
+    {
+      "view": "PointerStateBand",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 57
+    },
+    {
+      "view": "CharacterComparison",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 69
+    },
+    {
+      "view": "CompareStrip",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 45
+    },
+    {
+      "view": "AnswerRangeBar",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 67
+    },
+    {
+      "view": "FlatIndexBounds",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 112
+    },
+    {
+      "view": "PrefixChain",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 103
+    },
+    {
+      "view": "SubsequencePath",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 117
+    },
+    {
+      "view": "RecordStateTable",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 49
+    },
+    {
+      "view": "FrequencyCountTable",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 43
+    },
+    {
+      "view": "FrequencyComparison",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 51
+    },
+    {
+      "view": "StackOperationView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 58
+    },
+    {
+      "view": "StackqView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 128
+    },
+    {
+      "view": "HeapView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 391
+    },
+    {
+      "view": "HeapTreeView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 26
+    },
+    {
+      "view": "HashMapView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 132
+    },
+    {
+      "view": "MatrixGrid",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 72
+    },
+    {
+      "view": "GridBoard",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 61
+    },
+    {
+      "view": "PagedGrid",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 238
+    },
+    {
+      "view": "DistanceMatrixView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 106
+    },
+    {
+      "view": "RecurrenceGrid",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 219
+    },
+    {
+      "view": "DPDependencyView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 266
+    },
+    {
+      "view": "GridRayOverlay",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 65
+    },
+    {
+      "view": "GraphTraversalView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 121
+    },
+    {
+      "view": "WeightedGraphView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 195
+    },
+    {
+      "view": "DisjointSetView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 295
+    },
+    {
+      "view": "StateTransitionDiagram",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 68
+    },
+    {
+      "view": "BinaryTreeView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 29
+    },
+    {
+      "view": "BinaryTreeLane",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 69
+    },
+    {
+      "view": "TreeTraversalView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 74
+    },
+    {
+      "view": "TreeDiagram",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 90
+    },
+    {
+      "view": "RootedTreeDiagram",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 50
+    },
+    {
+      "view": "RecursiveCallTree",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 172
+    },
+    {
+      "view": "TreeWalkView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 141
+    },
+    {
+      "view": "SegtreeView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 1132
+    },
+    {
+      "view": "FenwickView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 394
+    },
+    {
+      "view": "TrieView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 481
+    },
+    {
+      "view": "TrieStateDiagram",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 435
+    },
+    {
+      "view": "LinkedListLane",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 63
+    },
+    {
+      "view": "LinkedListGraph",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 103
+    },
+    {
+      "view": "ListPointerView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 104
+    },
+    {
+      "view": "IntervalView",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 142
+    },
+    {
+      "view": "CoordinatePlane",
+      "drawn": true,
+      "warnings": [],
+      "textLength": 44
+    }
+  ],
+  "edgeCases": [
+    {
+      "view": "IndexedSequence",
+      "label": "empty array",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "IndexedSequence: empty array Array "
+    },
+    {
+      "view": "IndexedSequence",
+      "label": "active index out of range",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "active is 5; it must be from -1 to 1"
+      ],
+      "warnings": [],
+      "readable": "active is 5; it must be from -1 to 1"
+    },
+    {
+      "view": "IndexedSequence",
+      "label": "roles on some cells only",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "IndexedSequence: roles on some cells only Array a [0] b [1] seen c [2] "
+    },
+    {
+      "view": "PointerRail",
+      "label": "pointer beyond the array",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "pointer right is 7; it must be from 0 to 2"
+      ],
+      "warnings": [],
+      "readable": "pointer right is 7; it must be from 0 to 2"
+    },
+    {
+      "view": "PointerRail",
+      "label": "window starts after it ends",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "range [2, 0] starts after it ends"
+      ],
+      "warnings": [],
+      "readable": "range [2, 0] starts after it ends"
+    },
+    {
+      "view": "PointerRail",
+      "label": "two pointers on the same cell",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "PointerRail: two pointers on the same cell Pointers left right 4 0 5 1 "
+    },
+    {
+      "view": "PointerStateBand",
+      "label": "empty step",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "PointerStateBand: empty step "
+    },
+    {
+      "view": "PointerStateBand",
+      "label": "step is not an object",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "step must be an object such as {left: 0, right: 5}"
+      ],
+      "warnings": [],
+      "readable": "step must be an object such as {left: 0, right: 5}"
+    },
+    {
+      "view": "CharacterComparison",
+      "label": "matching characters",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "CharacterComparison: matching characters 0 'a' Left Pointer == MATCH ✓ 4 'a' Right Pointer "
+    },
+    {
+      "view": "CharacterComparison",
+      "label": "a multi-character value",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "leftChar and rightChar must each be one character"
+      ],
+      "warnings": [],
+      "readable": "leftChar and rightChar must each be one character"
+    },
+    {
+      "view": "CompareStrip",
+      "label": "unknown operator",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "op must be one of < <= > >= = ≠; got \"<>\""
+      ],
+      "warnings": [],
+      "readable": "op must be one of < <= > >= = ≠; got \"<>\""
+    },
+    {
+      "view": "CompareStrip",
+      "label": "no verdict",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "CompareStrip: no verdict x 1 < y 2 "
+    },
+    {
+      "view": "AnswerRangeBar",
+      "label": "probe outside the range",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "need min ≤ low ≤ high ≤ max; got 1, 3, 12, 10"
+      ],
+      "warnings": [],
+      "readable": "need min ≤ low ≤ high ≤ max; got 1, 3, 12, 10"
+    },
+    {
+      "view": "AnswerRangeBar",
+      "label": "converged to one answer",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "AnswerRangeBar: converged to one answer Answer search Range 4 to 4; candidate 4 is feasible "
+    },
+    {
+      "view": "AnswerRangeBar",
+      "label": "verdict without a probe",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "The verdict is shown only together with a probe value, so this verdict is not displayed."
+      ],
+      "readable": "AnswerRangeBar: verdict without a probe The verdict is shown only together with a probe value, so this verdict is not displayed. Answer search Range 4 to 6 The verdict is shown only together with a probe value, so this verdict is not displayed."
+    },
+    {
+      "view": "FlatIndexBounds",
+      "label": "empty window",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "FlatIndexBounds: empty window Flattened search space empty 0 1 2 3 4 5 6 7 "
+    },
+    {
+      "view": "FlatIndexBounds",
+      "label": "lo past hi by more than one",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "lo (6) is past hi (2)"
+      ],
+      "warnings": [],
+      "readable": "lo (6) is past hi (2)"
+    },
+    {
+      "view": "PrefixChain",
+      "label": "query longer than the values",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "query k is 9; it must be from 1 to 2"
+      ],
+      "warnings": [],
+      "readable": "query k is 9; it must be from 1 to 2"
+    },
+    {
+      "view": "PrefixChain",
+      "label": "zero resets the chain",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "PrefixChain: zero resets the chain Prefix products since the last zero p[0] 1 p[1] 2 "
+    },
+    {
+      "view": "SubsequencePath",
+      "label": "indices out of order",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "indices must increase from left to right"
+      ],
+      "warnings": [],
+      "readable": "indices must increase from left to right"
+    },
+    {
+      "view": "SubsequencePath",
+      "label": "gap below minGap is flagged",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "The gap between indices 0 and 1 is below minGap 2."
+      ],
+      "readable": "SubsequencePath: gap below minGap is flagged The gap between indices 0 and 1 is below minGap 2. Optimal subsequence: value slopes and original index gaps 1 [0] gap 1 2 [1] gap 2 4 [3] The gap between indices 0 and 1 is below minGap 2."
+    },
+    {
+      "view": "RecordStateTable",
+      "label": "row with the wrong number of cells",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "row 0 has 1 cells but there are 2 columns"
+      ],
+      "warnings": [],
+      "readable": "row 0 has 1 cells but there are 2 columns"
+    },
+    {
+      "view": "RecordStateTable",
+      "label": "rows as objects",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "RecordStateTable: rows as objects Records task end A 3 "
+    },
+    {
+      "view": "FrequencyCountTable",
+      "label": "negative count",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "count for a must be a whole number of 0 or more"
+      ],
+      "warnings": [],
+      "readable": "count for a must be a whole number of 0 or more"
+    },
+    {
+      "view": "FrequencyCountTable",
+      "label": "nothing counted yet",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "FrequencyCountTable: nothing counted yet Counts Nothing counted yet. "
+    },
+    {
+      "view": "FrequencyComparison",
+      "label": "need not yet covered",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "FrequencyComparison: need not yet covered Value Need Have a 2 1 ≠ "
+    },
+    {
+      "view": "FrequencyComparison",
+      "label": "counts given as a list",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "left must be an object of counts"
+      ],
+      "warnings": [],
+      "readable": "left must be an object of counts"
+    },
+    {
+      "view": "StackOperationView",
+      "label": "empty stack",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "StackOperationView: empty stack Stack empty Popped into variables nothing popped "
+    },
+    {
+      "view": "StackOperationView",
+      "label": "more items than a stack view shows",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "items has 300 items; at most 24 can be drawn"
+      ],
+      "warnings": [],
+      "readable": "items has 300 items; at most 24 can be drawn"
+    },
+    {
+      "view": "StackqView",
+      "label": "monotonic deque lane",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "StackqView: monotonic deque lane deque deque deque front: push and pop here 5 3 1 back: push and pop here just added inspected and kept just removed "
+    },
+    {
+      "view": "StackqView",
+      "label": "lane kind not recognised",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "lane kind must be stack, queue or deque; got heap"
+      ],
+      "warnings": [],
+      "readable": "lane kind must be stack, queue or deque; got heap"
+    },
+    {
+      "view": "StackqView",
+      "label": "lane over the drawing limit",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "lane queue holds 30 items; lanes over 24 are not drawn"
+      ],
+      "warnings": [],
+      "readable": "lane queue holds 30 items; lanes over 24 are not drawn"
+    },
+    {
+      "view": "HeapView",
+      "label": "empty heap",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "HeapView: empty heap Heap The heap is empty. pushed item landed here item moved from the end settled here swapped during sift compared in this step root: next out "
+    },
+    {
+      "view": "HeapView",
+      "label": "items break the heap order",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "items are not a min-heap: index 3 (0) breaks its parent at index 1 (5)"
+      ],
+      "warnings": [],
+      "readable": "items are not a min-heap: index 3 (0) breaks its parent at index 1 (5)"
+    },
+    {
+      "view": "HeapView",
+      "label": "max heap with equal values",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "HeapView: max heap with equal values Heap + − 100% ← ↑ ↓ → Reset 7 index 0: 7 7 index 1: 7 7 index 2: 7 heap[] — parent of i is (i−1)/2 rounded down; children are 2i+1 and 2i+2; max-heap: every parent is at least as large as its children 7 [0] root 7 [1] 7 [2] pushed item landed here item moved from the end settled here swapped during sift compared in this step root: next out "
+    },
+    {
+      "view": "HeapTreeView",
+      "label": "gaps in the level order",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "HeapTreeView: gaps in the level order 8 4 2 "
+    },
+    {
+      "view": "HeapTreeView",
+      "label": "empty list",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "values needs at least 1 item"
+      ],
+      "warnings": [],
+      "readable": "values needs at least 1 item"
+    },
+    {
+      "view": "HashMapView",
+      "label": "set of values",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "HashMapView: set of values Hash set seen keys · 2 entries 0 4 1 9 hit (key found) miss (key absent) inserted value updated deleted "
+    },
+    {
+      "view": "HashMapView",
+      "label": "no maps",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "give maps: [{name, entries}]"
+      ],
+      "warnings": [],
+      "readable": "give maps: [{name, entries}]"
+    },
+    {
+      "view": "MatrixGrid",
+      "label": "ragged rows",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "matrix rows must all have the same length"
+      ],
+      "warnings": [],
+      "readable": "matrix rows must all have the same length"
+    },
+    {
+      "view": "MatrixGrid",
+      "label": "active cell outside the matrix",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "row is 2; it must be from 0 to 0"
+      ],
+      "warnings": [],
+      "readable": "row is 2; it must be from 0 to 0"
+    },
+    {
+      "view": "GridBoard",
+      "label": "role outside the grid",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "Role for 4,4 is outside the grid, so it is left out."
+      ],
+      "readable": "GridBoard: role outside the grid States: 4,4 is visited. Role for 4,4 is outside the grid, so it is left out. 1 0 Role for 4,4 is outside the grid, so it is left out."
+    },
+    {
+      "view": "GridBoard",
+      "label": "empty grid",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "grid needs at least 1 item"
+      ],
+      "warnings": [],
+      "readable": "grid needs at least 1 item"
+    },
+    {
+      "view": "PagedGrid",
+      "label": "role outside the grid",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "Role for 3,3 is outside the grid, so it is left out."
+      ],
+      "readable": "PagedGrid: role outside the grid States: 3,3 is current. Role for 3,3 is outside the grid, so it is left out. Previous rows Next rows Previous columns Next columns Row Column Rows 0–0 of 1; columns 0–1 of 2. Select a cell to inspect. [0, 0] 0 [0, 1] 1 Role for 3,3 is outside the grid, so it is left out."
+    },
+    {
+      "view": "PagedGrid",
+      "label": "zero-width rows",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "grid rows must not be empty"
+      ],
+      "warnings": [],
+      "readable": "grid rows must not be empty"
+    },
+    {
+      "view": "DistanceMatrixView",
+      "label": "unreachable cells as null",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "DistanceMatrixView: unreachable cells as null r\\c 0 1 0 0 [0,0] ∞ [0,1] 1 ∞ [1,0] 0 [1,1] "
+    },
+    {
+      "view": "DistanceMatrixView",
+      "label": "matrix not a list of rows",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "matrix must be a list, got number"
+      ],
+      "warnings": [],
+      "readable": "matrix must be a list, got number"
+    },
+    {
+      "view": "RecurrenceGrid",
+      "label": "current cell outside the table",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "row is 3; it must be from 0 to 0"
+      ],
+      "warnings": [],
+      "readable": "row is 3; it must be from 0 to 0"
+    },
+    {
+      "view": "RecurrenceGrid",
+      "label": "source and current cells marked",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "RecurrenceGrid: source and current cells marked States: 0,0 is source; 1,1 is current. Recurrence. Rows 0–1; columns 0–1. The window follows playback. Source / target 0 1 0 0 source 1 [0, 1] 1 1 [1, 0] 2 current "
+    },
+    {
+      "view": "DPDependencyView",
+      "label": "target outside the 1D table",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "target is 5; it must be from 0 to 1"
+      ],
+      "warnings": [],
+      "readable": "target is 5; it must be from 0 to 1"
+    },
+    {
+      "view": "DPDependencyView",
+      "label": "base case with no sources",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "DPDependencyView: base case with no sources DP transition Fill dp[1] = 1. It reads no earlier cell: this is a base case. Table 0 1 2 1 1 2 cell being filled source that gave the answer other source read "
+    },
+    {
+      "view": "GridRayOverlay",
+      "label": "ray leaves the grid",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "to row is 4; it must be from 0 to 0"
+      ],
+      "warnings": [],
+      "readable": "to row is 4; it must be from 0 to 0"
+    },
+    {
+      "view": "GridRayOverlay",
+      "label": "no rays",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "rays needs at least 1 item"
+      ],
+      "warnings": [],
+      "readable": "rays needs at least 1 item"
+    },
+    {
+      "view": "GraphTraversalView",
+      "label": "disconnected node never reached",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "GraphTraversalView: disconnected node never reached Traversal 0 1 2 3 Queue (front first) empty processing now edge being examined in the queue visited finished "
+    },
+    {
+      "view": "GraphTraversalView",
+      "label": "edge to a missing node",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "edge end is 5; it must be from 0 to 2"
+      ],
+      "warnings": [],
+      "readable": "edge end is 5; it must be from 0 to 2"
+    },
+    {
+      "view": "GraphTraversalView",
+      "label": "grid traversal with walls",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "GraphTraversalView: grid traversal with walls Traversal 0,0 . 0,1 # 1,0 . 1,1 . Queue (front first) empty processing now edge being examined in the queue visited finished "
+    },
+    {
+      "view": "WeightedGraphView",
+      "label": "no edges",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "edges needs at least 1 item"
+      ],
+      "warnings": [],
+      "readable": "edges needs at least 1 item"
+    },
+    {
+      "view": "WeightedGraphView",
+      "label": "negative weight is drawn and labelled",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "WeightedGraphView: negative weight is drawn and labelled Weighted graph -3 a b "
+    },
+    {
+      "view": "WeightedGraphView",
+      "label": "too many nodes to draw",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "the graph has 20 nodes; weighted graphs over 14 nodes are not drawn"
+      ],
+      "warnings": [],
+      "readable": "the graph has 20 nodes; weighted graphs over 14 nodes are not drawn"
+    },
+    {
+      "view": "WeightedGraphView",
+      "label": "unreachable distance",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "WeightedGraphView: unreachable distance Weighted graph 2 a 0 b ∞ Distance table (old → new when it changed) Node Distance Status a 0 tentative b ∞ unreached "
+    },
+    {
+      "view": "DisjointSetView",
+      "label": "parents form a cycle",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "parent links form a cycle, so there is no root"
+      ],
+      "warnings": [],
+      "readable": "parent links form a cycle, so there is no root"
+    },
+    {
+      "view": "DisjointSetView",
+      "label": "singletons",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "DisjointSetView: singletons Union-find parent[] — each element points to its parent; a root points to itself 0 [0] root, size 1 1 [1] root, size 1 2 [2] root, size 1 + − 100% ← ↑ ↓ → Reset 0 + − 100% ← ↑ ↓ → Reset 1 + − 100% ← ↑ ↓ → Reset 2 walked by find re-pointed by compression root / merge winner merged under another root "
+    },
+    {
+      "view": "DisjointSetView",
+      "label": "parent index out of range",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "parent[1] is 9; it must be from 0 to 1"
+      ],
+      "warnings": [],
+      "readable": "parent[1] is 9; it must be from 0 to 1"
+    },
+    {
+      "view": "StateTransitionDiagram",
+      "label": "edge to an unknown state",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "an edge ends at unknown state z"
+      ],
+      "warnings": [],
+      "readable": "an edge ends at unknown state z"
+    },
+    {
+      "view": "StateTransitionDiagram",
+      "label": "self loop",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "StateTransitionDiagram: self loop State transitions stay a "
+    },
+    {
+      "view": "BinaryTreeView",
+      "label": "empty tree",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "BinaryTreeView: empty tree Empty tree: no nodes. "
+    },
+    {
+      "view": "BinaryTreeView",
+      "label": "null at the root",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "values: the first entry (the root) is null"
+      ],
+      "warnings": [],
+      "readable": "values: the first entry (the root) is null"
+    },
+    {
+      "view": "BinaryTreeView",
+      "label": "duplicate values are marked together",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "The value 1 appears more than once; the tree marks every copy.",
+        "The value 1 appears more than once; the tree marks every copy."
+      ],
+      "readable": "BinaryTreeView: duplicate values are marked together The value 1 appears more than once; the tree marks every copy. The value 1 appears more than once; the tree marks every copy. 1 1 1 The value 1 appears more than once; the tree marks every copy. The value 1 appears more than once; the tree marks every copy."
+    },
+    {
+      "view": "BinaryTreeLane",
+      "label": "single node tree",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "BinaryTreeLane: single node tree Binary tree + − 100% ← ↑ ↓ → Reset 3 "
+    },
+    {
+      "view": "BinaryTreeLane",
+      "label": "tag on a missing value",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "Tag for 9: no node has that value; ignored."
+      ],
+      "readable": "BinaryTreeLane: tag on a missing value Tag for 9: no node has that value; ignored. Binary tree + − 100% ← ↑ ↓ → Reset 2 1 Tag for 9: no node has that value; ignored."
+    },
+    {
+      "view": "TreeTraversalView",
+      "label": "markers on values",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "TreeTraversalView: markers on values States: 2 is current. 2 1 3 "
+    },
+    {
+      "view": "TreeTraversalView",
+      "label": "nested root without ids",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "TreeTraversalView: nested root without ids 4 5 "
+    },
+    {
+      "view": "TreeDiagram",
+      "label": "queued nodes in level order",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "TreeDiagram: queued nodes in level order + − 100% ← ↑ ↓ → Reset Tree traversal state 9 3 Visited 15 20 Queued 7 "
+    },
+    {
+      "view": "TreeDiagram",
+      "label": "no tree yet",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "TreeDiagram: no tree yet + − 100% ← ↑ ↓ → Reset Tree traversal state Empty tree "
+    },
+    {
+      "view": "RootedTreeDiagram",
+      "label": "two roots",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "a parent list needs exactly one root (the entry -1)"
+      ],
+      "warnings": [],
+      "readable": "a parent list needs exactly one root (the entry -1)"
+    },
+    {
+      "view": "RootedTreeDiagram",
+      "label": "a single node",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "RootedTreeDiagram: a single node + − 100% ← ↑ ↓ → Reset 0 "
+    },
+    {
+      "view": "RecursiveCallTree",
+      "label": "call with an unknown parent",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "call b has unknown parent zz"
+      ],
+      "warnings": [],
+      "readable": "call b has unknown parent zz"
+    },
+    {
+      "view": "RecursiveCallTree",
+      "label": "pruned branch",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "RecursiveCallTree: pruned branch f(2) depth 0 ∅ returns ∅ return ∅ f(0) depth 0 ∅ returns ∅ active call Active Path Waiting Returned Chosen Ignored Pruned "
+    },
+    {
+      "view": "TreeWalkView",
+      "label": "unknown walk kind",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "Unknown walk kind \"bfs\"; using recursion."
+      ],
+      "readable": "TreeWalkView: unknown walk kind Unknown walk kind \"bfs\"; using recursion. Call stack — the innermost call is on top and finishes first 1 pending call: 1 1 running Visit order so far - [0] Unknown walk kind \"bfs\"; using recursion."
+    },
+    {
+      "view": "TreeWalkView",
+      "label": "empty stack",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "TreeWalkView: empty stack Explicit stack — the top is popped next The stack is empty. Visit order so far - [0] "
+    },
+    {
+      "view": "SegtreeView",
+      "label": "query outside the array",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "query end is 9; it must be from 0 to 2"
+      ],
+      "warnings": [],
+      "readable": "query end is 9; it must be from 0 to 2"
+    },
+    {
+      "view": "SegtreeView",
+      "label": "unknown combine mode",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "mode must be one of sum-add, max-add, max-assign, cover-assign"
+      ],
+      "warnings": [],
+      "readable": "mode must be one of sum-add, max-add, max-assign, cover-assign"
+    },
+    {
+      "view": "SegtreeView",
+      "label": "lazy update leaves a pending tag",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "SegtreeView: lazy update leaves a pending tag Segment tree Update [0, 2] with +5: walk down from the root. Node [0, 3] overlaps only partly: split into both halves. Node [0, 1] is fully covered: apply +5 to it (value becomes 13) and leave the tag pending for its children (lazy). Node [2, 3] overlaps only partly: split into both halves. Node [2] is fully covered: apply +5 to it (value becomes 8). Node [3] does not overlap [0, 2]: skip it. Recompute node [2, 3] from its two children: 12. Recompute node [0, 3] from its two children: 25. Node [0, 3] stores 25 25 0..3 Node [0, 1] stores 13, pending"
+    },
+    {
+      "view": "FenwickView",
+      "label": "update outside the tree",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "FenwickView: update outside the tree Fenwick tree update(9): position 9 is outside the tree, so no cell changes. tree[] — cell i holds the sum of positions i − lowbit(i) + 1 .. i 1 [1] 2 [2] 3 [3] [1] covers 1 [2] covers 1..2 [3] covers 3 written by an update read by a query "
+    },
+    {
+      "view": "FenwickView",
+      "label": "empty prefix query",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "FenwickView: empty prefix query Fenwick tree query(0): the prefix is empty, so the result is 0. tree[] — cell i holds the sum of positions i − lowbit(i) + 1 .. i 1 [1] 2 [2] 3 [3] [1] covers 1 [2] covers 1..2 [3] covers 3 written by an update read by a query "
+    },
+    {
+      "view": "FenwickView",
+      "label": "unknown op type",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "fenwick op type must be update or query; got delete"
+      ],
+      "warnings": [],
+      "readable": "fenwick op type must be update or query; got delete"
+    },
+    {
+      "view": "TrieView",
+      "label": "empty word",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "The word is empty, so there is no walk to show."
+      ],
+      "readable": "TrieView: empty word The word is empty, so there is no walk to show. The word is empty, so there is no walk to show."
+    },
+    {
+      "view": "TrieView",
+      "label": "search misses partway",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "TrieView: search misses partway Trie operations apz a reused p reused z missing 'a' below the root: the edge already exists, so the node for 'a' is REUSED (shared with an earlier path). 'p' below 'a': the edge already exists, so the node for 'ap' is REUSED (shared with an earlier path). 'z' below 'ap': there is no such edge, so the walk stops here and nothing longer can match. End of word: 'apz' is not a stored word. new node reused node missing edge double border = end of a stored word "
+    },
+    {
+      "view": "TrieStateDiagram",
+      "label": "active prefix not in the trie",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "active prefix \"tx\" is not in the trie"
+      ],
+      "warnings": [],
+      "readable": "active prefix \"tx\" is not in the trie"
+    },
+    {
+      "view": "TrieStateDiagram",
+      "label": "no words",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "give the words stored in the trie"
+      ],
+      "warnings": [],
+      "readable": "give the words stored in the trie"
+    },
+    {
+      "view": "LinkedListLane",
+      "label": "empty list",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "LinkedListLane: empty list Linked list empty list "
+    },
+    {
+      "view": "LinkedListLane",
+      "label": "cycle back to node 1",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "LinkedListLane: cycle back to node 1 Linked list 0 3 → 1 2 → 2 0 → 3 -4 tail → node 1 "
+    },
+    {
+      "view": "LinkedListLane",
+      "label": "pointer past the end",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "pointer fast is 5; it must be from 0 to 1"
+      ],
+      "warnings": [],
+      "readable": "pointer fast is 5; it must be from 0 to 1"
+    },
+    {
+      "view": "LinkedListGraph",
+      "label": "cycle start beyond the list",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "cycleStart is 4; it must be from 0 to 0"
+      ],
+      "warnings": [],
+      "readable": "cycleStart is 4; it must be from 0 to 0"
+    },
+    {
+      "view": "LinkedListGraph",
+      "label": "cycle detected",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "LinkedListGraph: cycle detected Node n0: 3 3 • n0 Node n1: 2 2 • n1 ↑ slow Node n2: 0 0 • n2 Node n3: -4 -4 • n3 ↑ fast "
+    },
+    {
+      "view": "ListPointerView",
+      "label": "unknown next node",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "node a points to unknown node q"
+      ],
+      "warnings": [],
+      "readable": "node a points to unknown node q"
+    },
+    {
+      "view": "ListPointerView",
+      "label": "reversal in progress",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "ListPointerView: reversal in progress Linked list pointers prev #n0 1 next → #n1 → curr #n1 2 next → #n2 → #n2 3 next → null null "
+    },
+    {
+      "view": "IntervalView",
+      "label": "interval with start after end",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "interval [5, 2] has its start after its end"
+      ],
+      "warnings": [],
+      "readable": "interval [5, 2] has its start after its end"
+    },
+    {
+      "view": "IntervalView",
+      "label": "touching intervals",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "IntervalView: touching intervals Intervals 1–3 3–6 1 2 3 4 5 6 not yet processed "
+    },
+    {
+      "view": "CoordinatePlane",
+      "label": "point without coordinates",
+      "expectedOk": false,
+      "ok": false,
+      "errors": [
+        "every point needs numeric x and y"
+      ],
+      "warnings": [],
+      "readable": "every point needs numeric x and y"
+    },
+    {
+      "view": "CoordinatePlane",
+      "label": "points and a rectangle",
+      "expectedOk": true,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "readable": "CoordinatePlane: points and a rectangle Plane (1, 3) "
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "model": "gemma4:e2b",
+  "generatedAt": "2026-12-06T13:31:56.192Z",
+  "summary": {
+    "total": 2,
+    "passed": 2
+  },
+  "results": [
+    {
+      "id": "main/DisjointSetView",
+      "kind": "main",
+      "component": "DisjointSetView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Union-find after unions 0-1 and 3-4 over 5 elements: parent [0,0,2,3,3].\n\nComponent: DisjointSetView. Union-find: the parent array and the forest of sets; unions and path compression are found by comparing steps.\nProps:\n  parent (required): [index]\n  size: [number] (derived when omitted)\n  labels: [string]\n  ops: optional explicit find/union ops\nExample call: viz_view(\"DisjointSetView\", \"DisjointSetView\", parent=[0, 0, 1, 3, 3], size=[3, 1, 1, 2, 1])"
+      },
+      "terms": [
+        "Union-find",
+        "parent"
+      ],
+      "reply": "```python\nviz_view(\"DisjointSetView\", \"DisjointSetView\", parent=[0, 0, 2, 3, 3], labels=[\"0\", \"1\", \"2\", \"3\", \"4\"])\n```",
+      "code": "viz_view(\"DisjointSetView\", \"DisjointSetView\", parent=[0, 0, 2, 3, 3], labels=[\"0\", \"1\", \"2\", \"3\", \"4\"])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "DisjointSetView",
+          "title": "DisjointSetView",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "DisjointSetView Union-find parent[] — each element points to its parent; a root points to itself 0 [0] root, size 2 0 [1] 2 [2] root, size 1 3 [3] root, size 2 3 [4] + − 100% ← ↑ ↓ → Reset 1 0 + − 100% ← ↑ ↓ → Reset 2 + − 100% ← ↑ ↓ → Reset 4 3 walked by find re-pointed by compression root / merge winner merged under another root"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 16502
+    },
+    {
+      "id": "edge/DisjointSetView/parents form a cycle",
+      "kind": "edge",
+      "component": "DisjointSetView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw DisjointSetView with exactly this data, titled \"parents form a cycle\": {\"parent\": [1, 0]}\n\nComponent: DisjointSetView. Union-find: the parent array and the forest of sets; unions and path compression are found by comparing steps.\nProps:\n  parent (required): [index]\n  size: [number] (derived when omitted)\n  labels: [string]\n  ops: optional explicit find/union ops\nExample call: viz_view(\"DisjointSetView\", \"DisjointSetView\", parent=[0, 0, 1, 3, 3], size=[3, 1, 1, 2, 1])"
+      },
+      "terms": [
+        "cycle"
+      ],
+      "reply": "```python\nviz_view(\"DisjointSetView\", \"parents form a cycle\", parent=[1, 0])\n```",
+      "code": "viz_view(\"DisjointSetView\", \"parents form a cycle\", parent=[1, 0])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "DisjointSetView",
+          "title": "parents form a cycle",
+          "ok": false,
+          "errors": [
+            "parent links form a cycle, so there is no root"
+          ],
+          "warnings": [],
+          "rendered": "parents form a cycle parent links form a cycle, so there is no root"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1229
+    }
+  ]
+}

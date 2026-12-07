@@ -66,6 +66,17 @@
 .algorithm-workspace__dock > .local-dock-workspace { position: absolute; inset: 0; }
 .algorithm-workspace__dock .local-dock-restore { flex-shrink: 0; }
 
+/* Layout sizing. The component picks the layout in JS (narrow: stacked panels, otherwise the dock) and sets
+   --stack or --dock to match, so these rules never disagree with what is rendered, whatever the breakpoint
+   or the parent page. */
+/* Dock: the panels need a definite height. In a short window the workspace keeps a usable minimum and the
+   page region scrolls, instead of squeezing the panels until they disappear. */
+.algorithm-workspace.algorithm-workspace--dock { min-height: 520px; }
+.problem-content:has(.algorithm-workspace--dock) { overflow-y: auto; }
+/* Stack (Interactive Lab on a phone): normal page flow. The page scrolls; a large visual scrolls inside its panel. */
+.algorithm-workspace.algorithm-workspace--stack:not(.algorithm-workspace--tutorial) { height: auto; min-height: 0; overflow: visible; gap: 8px; }
+.algorithm-workspace--stack:not(.algorithm-workspace--tutorial) .algorithm-workspace__stack-panel.is-visual { min-height: 220px; max-height: 75dvh; overflow: auto; }
+
 .algorithm-workspace__input { align-content:flex-start; border:0; background:transparent; }
 .algorithm-workspace__examples { flex-wrap:wrap; }
 
@@ -100,11 +111,9 @@
 .algorithm-workspace__stack-panel { min-width: 0; }
 
 @media (max-width: 768px) {
-  .problem-content .algorithm-workspace { height: auto; min-height: 0; overflow: visible; gap: 8px; }
   .algorithm-workspace__stack-panel { padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); overflow-wrap: anywhere; }
   .algorithm-workspace__stack-panel > h2 { margin: 0 0 8px; font-size: .9rem; }
   .algorithm-workspace__stack-panel > summary { cursor: pointer; font-weight: 600; padding: 4px; }
-  .algorithm-workspace__stack-panel.is-visual { min-height: 220px; overflow-x: auto; }
   .algorithm-workspace__stack-panel .adaptive-caption { position: static; padding: 6px 0; margin-bottom: 8px; }
   .algorithm-workspace__stack-panel .adaptive-regions { display: flex !important; flex-direction: column; gap: 8px !important; }
   .algorithm-workspace__stack-panel .adaptive-region { min-width: 0; max-width: 100%; overflow-x: auto !important; }

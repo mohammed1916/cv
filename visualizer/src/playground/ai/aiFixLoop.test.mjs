@@ -11,12 +11,12 @@ test('retries with the failure in the prompt until a proposal runs', async () =>
   const result = await runAiFixLoop({
     base, roundSize: 3, onUpdate: noop, askToContinue: async () => 'continue',
     signal: new AbortController().signal,
-    suggest: async ({ instruction }) => { prompts.push(instruction); calls += 1; return { source: 'ok', raw: `r${calls}` } },
+    suggest: async ({ instruction }) => { prompts.push(instruction); calls += 1; return { source: `ok${calls}`, raw: `r${calls}` } },
     verify: async () => { if (calls < 3) throw new Error(`fail ${calls}`) },
   })
   assert.equal(result.status, 'fixed')
   assert.equal(result.attempts.length, 3)
-  assert.match(prompts[2], /Attempt 2 did not work. Result: fail 2/)
+  assert.match(prompts[2], /Attempt 2 ran and raised: fail 2/)
 })
 
 test('asks at each round and at five attempts, with no hard limit', async () => {

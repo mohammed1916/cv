@@ -4,6 +4,7 @@ import { ProblemNotesProvider } from "./components/ProblemNotes";
 import ViewMenu from './components/ViewMenu';
 import { ALL_PROBLEMS, PROBLEM_CATALOG_READY_EVENT } from './data/problemRoutes.js';
 import { createPortal } from 'react-dom';
+import { openPrerequisiteMap, openAskAI, openFeedback } from './components/shared/phoneDock';
 import { resolveVisualSelection } from './components/shared/visualSelection.js';
 import WelcomeHero from "./components/marketing/WelcomeHero";
 import PrerequisiteDrawer from './components/PrerequisiteDrawer';
@@ -425,37 +426,77 @@ class ErrorBoundary extends Component {
 
 /* ── Sub-components ──────────────────────────────────────────────────── */
 
-function SettingsMenu({
-  navigationTransitionsEnabled,
-  onToggleNavigationTransitions,
-}) {
+// One help control: a question-mark trigger that opens Help & Tutorial and About & Info.
+function HelpMenu({ onTutorial, onAbout }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const close = (event) => {
+      if (ref.current?.open && !ref.current.contains(event.target)) ref.current.open = false;
+    };
+    const escape = (event) => {
+      if (event.key === "Escape" && ref.current?.open) { ref.current.open = false; ref.current.querySelector("summary")?.focus(); }
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", escape); };
+  }, []);
+  const choose = (action) => { ref.current.open = false; action(); };
   return (
-    <details className="settings-menu">
-      <summary className="settings-summary" aria-label="Settings and about" title="Settings and about">
-        <svg className="settings-summary-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <details ref={ref} className="help-menu">
+      <summary className="help-menu-summary" aria-label="Help and about" title="Help and about">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
-          <path d="M12 11v5M12 8h.01" />
+          <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5" />
+          <path d="M12 17.5h.01" />
+        </svg>
+        <svg className="help-menu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
         </svg>
       </summary>
-      <div className="settings-panel">
-        <div className="settings-panel-title">Navigation</div>
-        <label className="settings-toggle">
-          <input
-            type="checkbox"
-            checked={navigationTransitionsEnabled}
-            onChange={(event) =>
-              onToggleNavigationTransitions(event.target.checked)
-            }
-          />
-          <span>
-            <strong>Enable transitions</strong>
-            <small>Animate page switches and problem card entrances.</small>
-          </span>
-        </label>
-        <section
-          className="settings-about"
-          aria-labelledby="settings-about-title"
-        >
+      <div className="help-menu-popover" role="menu">
+        <button type="button" role="menuitem" onClick={() => choose(onTutorial)}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" />
+            <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
+          </svg>
+          Help &amp; Tutorial
+        </button>
+        <button type="button" role="menuitem" onClick={() => choose(onAbout)}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5" />
+            <path d="M12 8h.01" />
+          </svg>
+          About &amp; Info
+        </button>
+      </div>
+    </details>
+  );
+}
+
+// About & Info: opened from the Help menu only (it used to sit in the settings menu too).
+function AboutDialog({ open, onClose }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+  return (
+    <dialog
+      ref={ref}
+      className="about-dialog"
+      aria-label="About Visualizer Pro"
+      onClose={onClose}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+    >
+      <div className="about-dialog-inner">
+        <button type="button" className="about-dialog-close" onClick={onClose} aria-label="Close about">×</button>
+    <section
+      className="about-dialog-body"
+      aria-labelledby="settings-about-title"
+    >
           <h2 id="settings-about-title">About</h2>
           <strong>Visualizer Pro</strong>
           <p>
@@ -492,7 +533,7 @@ function SettingsMenu({
           </p>
         </section>
       </div>
-    </details>
+    </dialog>
   );
 }
 
@@ -576,6 +617,17 @@ function ProblemPage({
         </ErrorBoundary>
       </div>
       </ProblemNotesProvider>
+      {createPortal(
+        <nav className="phone-bottom-nav" aria-label="Quick actions">
+          <div className="phone-proxies">
+            <button type="button" onClick={openPrerequisiteMap}>Prerequisite map</button>
+            <button type="button" onClick={openAskAI}>Ask AI</button>
+            <button type="button" onClick={openFeedback}>Feedback</button>
+          </div>
+          <div id="phone-bottom-slot" className="phone-bottom-slot" />
+        </nav>,
+        document.body
+      )}
     </Shell>
   );
 }
@@ -971,6 +1023,7 @@ export default function App() {
     [navCatalog, catalogVersion],
   );
   const [dialog, setDialog] = useState(null);
+  const [aboutOpen, setAboutOpen] = useState(false);
   // Pricing opens once per visit, after the account is known. Pro users and VS Code approval pages never see it.
   const pricingShown = useRef(false);
   useEffect(() => {
@@ -1006,27 +1059,8 @@ export default function App() {
         ? `Problem ${active.number || ""}: ${active.title}`.replace("Problem :", "Problem")
         : "Home page";
   const [layoutWidth, setLayoutWidth] = useState("full");
-  const [navigationTransitionsEnabled, setNavigationTransitionsEnabled] =
-    useState(() => {
-      try {
-        const stored = window.localStorage.getItem(
-          "cpviz.navigationTransitions",
-        );
-        return stored === null ? true : stored !== "0";
-      } catch {
-        return true;
-      }
-    });
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(
-        "cpviz.navigationTransitions",
-        navigationTransitionsEnabled ? "1" : "0",
-      );
-    } catch (error) {
-      void error;
-    }
-  }, [navigationTransitionsEnabled]);
+  // Page transitions are always on; the option was removed from the interface.
+  const navigationTransitionsEnabled = true;
 
   useEffect(() => {
     const onPop = () => {
@@ -1111,7 +1145,7 @@ export default function App() {
   const renderUtilityControls = ({ settings = true, theme = true } = {}) => (
     <>
       <button
-        className="access-toolbar-btn pro" data-dev-pro={access.debugPro || undefined}
+        className={`access-toolbar-btn pro${access.user ? " pro-toolbar-btn" : ""}`} data-dev-pro={access.debugPro || undefined}
         onClick={() => {
           setLockedTitle("");
           setDialog("plans");
@@ -1135,6 +1169,9 @@ export default function App() {
             <div className="account-menu-popover">
               <p className="account-menu-name">{access.user.displayName || "Signed in"}</p>
               {access.user.email && <p className="account-menu-email">{access.user.email}</p>}
+              {/* Plan status moved here from the toolbar on phones; Upgrade opens the pricing dialog. */}
+              <p className="account-menu-plan">{BETA_FREE_ACCESS ? "Free beta · Pro access" : access.debugPro ? "Pro · DEV" : access.pro ? (access.account?.trialActive ? "Free 30 days · Pro" : "Pro account") : "Free plan"}</p>
+              {!access.pro && !BETA_FREE_ACCESS && <button type="button" className="account-menu-upgrade" onClick={() => { setLockedTitle(""); setDialog("plans"); }}>Upgrade to Pro · {PLANS.monthly.display}/month</button>}
               <button type="button" onClick={access.logout} disabled={access.busy}>Sign out</button>
             </div>
           </details>
@@ -1149,24 +1186,10 @@ export default function App() {
         )}
         <span className="utility-divider" aria-hidden="true" />
         {theme && <ThemeToggle />}
-        <button
-          type="button"
-          className="access-toolbar-btn access-toolbar-icon"
-          onClick={() => navigateTour(0)}
-          aria-label="Help and tutorial"
-          title="Help and tutorial"
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" />
-            <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
-          </svg>
-        </button>
-        {settings && (
-          <SettingsMenu
-            navigationTransitionsEnabled={navigationTransitionsEnabled}
-            onToggleNavigationTransitions={setNavigationTransitionsEnabled}
-          />
-        )}
+        <HelpMenu
+          onTutorial={() => navigateTour(0)}
+          onAbout={() => setAboutOpen(true)}
+        />
       </div>
     </>
   );
@@ -1256,6 +1279,7 @@ export default function App() {
         <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} onSelect={selectProblem} pro={access.pro} />
         <div className={`app layout-${layoutWidth}`}>
           <PrivacyPreferences />
+          <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
           {!active && !showPlayground && !showPrerequisites && (
             <nav
               className="app-toolbar marketing-nav"

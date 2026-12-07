@@ -218,7 +218,8 @@
   padding: 6px 0 4px;
   position: sticky;
   top: 0;
-  z-index: 2;
+  /* Must sit above every .guided-stack__item (z-index: var(--stack), 1..n), or stacked items slide over it on scroll. */
+  z-index: 20;
   background: var(--surface);
 }
 
@@ -479,10 +480,13 @@
   min-width: 88px;
 }
 
-.guided-learning footer {
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-inline-end: min(15vw, 120px);
+/* Stage navigation: Previous at the start, Next at the end, on every screen size. The end padding keeps
+   Next clear of the floating chat button. */
+.guided-learning .guided-learning__stage-nav {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  margin-top: 16px;
+  padding-inline-end: min(15vw, 120px);
 }
 
 .chapter-timeline__marks {
@@ -505,10 +509,8 @@
 }
 
 @media(max-width:600px) {
-  .guided-learning footer {
-    justify-content: flex-start;
-    margin-inline-end: 0;
-    padding-right: 68px;
+  .guided-learning .guided-learning__stage-nav {
+    padding-inline-end: 68px;
   }
 }
 
@@ -883,4 +885,74 @@
   overflow: visible;
   flex-wrap: nowrap;
   padding-bottom: 0;
+}
+/* Phones: the page is the only vertical scroller (see App.css). The guided view grows with its content instead of
+   being a contained, page-height scroll box, so a swipe anywhere in it scrolls the page. Sticky stage chain and
+   playback stay pinned against the page. */
+@media (max-width: 768px) {
+  .guided-learning {
+    height: auto;
+    overflow: visible;
+    overscroll-behavior: auto;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Progress (concept stages): one bar that fits its column, no chapter tags, no sideways scrolling.
+   The walkthrough Timeline keeps its wide, scrollable bar with chapter tags. */
+.guided-timeline-scroll--progress {
+  overflow-x: visible;
+  padding: 8px 12px 12px;
+  margin-bottom: 0;
+}
+
+.guided-timeline-scroll--progress .chapter-timeline {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Step controls right under the Progress bar. */
+.guided-stack + .guided-learning__controls {
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  /* Phones: Back / Play / Next share the row as large thumb targets; reset and narration wrap below. */
+  .guided-learning__controls {
+    gap: 8px;
+  }
+
+  .guided-learning__controls .guided-transport {
+    order: -1;
+    flex: 1 0 100%;
+  }
+
+  .guided-learning__controls .guided-transport button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .guided-learning__controls > span {
+    margin-inline-start: auto;
+    font-size: .8rem;
+    color: var(--text-dim);
+  }
+
+  .guided-learning .guided-learning__stage-nav button {
+    min-height: 44px;
+  }
+}
+
+/* Phones: the stage bar fills the app's bottom bar (see App.css .phone-bottom-nav). */
+@media (max-width: 768px) {
+  .phone-bottom-slot .guided-learning__stage-nav {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+  }
+  .phone-bottom-slot .guided-learning__stage-nav button { min-height: 44px; flex: 1 1 0; min-width: 0; }
+  .guided-learning__map { font-size: .8rem; }
 }

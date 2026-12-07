@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 
 import PlaygroundDialog from "./PlaygroundDialog";
+import JsonInputField from "../components/shared/JsonInputField";
 
 const KIND_OPTIONS = [
   { value: "auto", label: "Auto" },
@@ -73,6 +74,8 @@ export default function PythonTraceControls({
   const [inputAssistantOpen, setInputAssistantOpen] = useState(false);
   const [tab, setTab] = useState("inputs");
   const [aiInputPrompt, setAiInputPrompt] = useState("");
+  // The first input is the reset point for the JSON field.
+  const [initialInput] = useState(inputValue);
   const sequenceVariables = useMemo(
     () => variables.filter((variable) => {
       const binding = bindings[String(variable.name)] ?? {};
@@ -87,6 +90,20 @@ export default function PythonTraceControls({
   const enabledCount = variables.filter(
     (variable) => bindings[String(variable.name)]?.enabled,
   ).length;
+  // The flow reads top to bottom: Entry (optional) -> Inputs -> Visuals -> Run. Each step reports its state,
+  // and one sentence says what to do next, so the user never has to guess which control matters now.
+  const inputsState = inputError ? "error" : "ok";
+  const visualsNeedRun = variables.length === 0 || variablesStale;
+  const visualsState = visualsNeedRun ? "pending" : enabledCount === 0 ? "pending" : "ok";
+  const nextAction = disabled
+    ? "Python is tracing now. You can edit once the run finishes."
+    : inputError
+      ? "Step 2: fix the Method arguments JSON, then press Run."
+      : visualsNeedRun
+        ? "Press Run to discover the variables, then choose what to draw in step 3."
+        : enabledCount === 0
+          ? "Step 3: turn on at least one variable to draw it."
+          : "Ready. Press Run to draw the enabled visuals.";
   const suggestionBlockedReason = disabled
     ? "Python is tracing now. Suggestions unlock when the run finishes."
     : "";
@@ -123,6 +140,7 @@ export default function PythonTraceControls({
       aria-label="Python trace configuration"
       aria-busy={disabled || undefined}
     >
+      <p className="runtime-playground__trace-next" role="status">{nextAction}</p>
       <div className="runtime-playground__trace-tabs" role="tablist" aria-label="Trace configuration">
         <button
           id="runtime-playground-inputs-tab"
@@ -134,6 +152,7 @@ export default function PythonTraceControls({
           onClick={() => setTab("inputs")}
         >
           Inputs
+          <span className={`runtime-playground__trace-dot is-${inputsState}`} role="img" aria-label={inputError ? "Needs fixing" : "Ready"} />
         </button>
         <button
           id="runtime-playground-visuals-tab"
@@ -144,7 +163,8 @@ export default function PythonTraceControls({
           className={tab === "visuals" ? "is-active" : ""}
           onClick={() => setTab("visuals")}
         >
-          Visuals <span>{enabledCount}/{variables.length}</span>
+          Visuals
+          <span className={`runtime-playground__trace-count is-${visualsState}`}>{visualsNeedRun ? "Run first" : `${enabledCount}/${variables.length} on`}</span>
         </button>
       </div>
 
@@ -156,7 +176,7 @@ export default function PythonTraceControls({
           aria-labelledby="runtime-playground-inputs-tab"
         >
           <label htmlFor="runtime-playground-python-entry">
-            Entry
+            Entry <em>(optional)</em>
             <small>Optional, for example Solution.maxProfit</small>
           </label>
           <input
@@ -170,28 +190,20 @@ export default function PythonTraceControls({
             disabled={disabled}
           />
 
-          <label htmlFor="runtime-playground-python-input">
-            Method arguments
-            <small>Any JSON value; objects become keyword arguments</small>
-          </label>
-          <textarea
+          <JsonInputField
             id="runtime-playground-python-input"
+            title="Method arguments"
+            helper="Any JSON value; objects become keyword arguments"
             value={inputValue}
-            onChange={(event) => onInputChange?.(event.target.value)}
-            spellCheck={false}
-            aria-invalid={Boolean(inputError)}
-            aria-describedby={inputError ? "runtime-playground-python-input-error" : undefined}
-            disabled={disabled}
+            onChange={(next) => onInputChange?.(next)}
+            fallback={initialInput}
+            actions={<button type="button" className="runtime-playground__generate-btn" onClick={() => setInputAssistantOpen(true)}>✨ Generate test case with AI</button>}
           />
           {inputError && (
             <p id="runtime-playground-python-input-error" className="runtime-playground__trace-error" role="alert">
               {inputError}
             </p>
           )}
-          <div className="runtime-playground__input-assistant-launch">
-            <div><strong>Need a test case?</strong><p>Describe a scenario and let AI prepare inputs, or propose code and inputs together.</p></div>
-            <button type="button" onClick={() => setInputAssistantOpen(true)}>Create inputs with AI</button>
-          </div>
           {inputAssistantOpen && <PlaygroundDialog title="Create a test case" onClose={() => setInputAssistantOpen(false)}>
           <div className="runtime-playground__input-ai">
             <label htmlFor="runtime-playground-python-input-prompt">
@@ -223,8 +235,8 @@ export default function PythonTraceControls({
               </button>
             </div>
             {aiFeedback?.message && <p role={aiFeedback.phase === 'error' ? 'alert' : 'status'}>{aiFeedback.message}</p>}
-            <label htmlFor="ai-generated-input-preview">Current inputs · editable</label>
-            <textarea id="ai-generated-input-preview" value={inputValue} onChange={event => onInputChange?.(event.target.value)} disabled={disabled || isSuggestingVisuals} spellCheck={false} />
+            <label htmlFor="ai-generated-input-preview">Generated inputs <small>Shown here; edit them in Method arguments on the Inputs step</small></label>
+            <textarea id="ai-generated-input-preview" value={inputValue} readOnly disabled={disabled || isSuggestingVisuals} spellCheck={false} />
             {inputError && <p role="alert">{inputError}</p>}
             <button type="button" onClick={() => setInputAssistantOpen(false)}>Done · return to workspace</button>
           </div>

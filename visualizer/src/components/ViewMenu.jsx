@@ -5,7 +5,7 @@ import ThemeToggle from './ThemeToggle';
 import LayoutControls from './LayoutControls';
 import './ViewMenu.css';
 
-export default function ViewMenu({layoutWidth,onLayoutChange,showTheme=false}) {
+export default function ViewMenu({layoutWidth,onLayoutChange,showTheme=false,children=null}) {
   const ref = useRef(null);
   const popover = useRef(null);
   const [open, setOpen] = useState(false);
@@ -28,7 +28,8 @@ export default function ViewMenu({layoutWidth,onLayoutChange,showTheme=false}) {
   }, [open]);
   // Tapping anywhere outside the popover, or pressing Escape, closes it.
   useEffect(() => {
-    const close = event => { if (ref.current?.open && !ref.current.contains(event.target) && !popover.current?.contains(event.target)) ref.current.open = false; };
+    // Dialogs opened from inside the menu (for example WebMCP setup) belong to it, so using them keeps the menu open.
+    const close = event => { if (ref.current?.open && !ref.current.contains(event.target) && !popover.current?.contains(event.target) && !event.target.closest?.('.playground-dialog')) ref.current.open = false; };
     const escape = event => { if (event.key === 'Escape' && ref.current?.open) { ref.current.open = false; ref.current.querySelector('summary')?.focus(); } };
     document.addEventListener('pointerdown', close);
     document.addEventListener('keydown', escape);
@@ -49,6 +50,7 @@ export default function ViewMenu({layoutWidth,onLayoutChange,showTheme=false}) {
         <span className="layout-label">Theme</span>
         <ThemeToggle />
       </>}
+      {children}
     </div>, document.body)}
   </details>;
 }

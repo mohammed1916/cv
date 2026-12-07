@@ -251,7 +251,8 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
     onLeaveStage={() => { setNarrating(false); playback.setIsPlaying(false) }} onExit={() => changeMode('off')}
     controls={controls} playback={playbackControls} timeline={timelineControls} onNarrationToggle={toggleNarration} walkthrough={<>
       {run ? <div className="guided-learning__walkthrough"><div><TutorialContext.Provider value={beat?.scene ?? null}>{renderVisual({ run, step })}</TutorialContext.Provider><p role="status">{beat?.kind === 'reason' ? (beat.scene?.reason ?? beat.lesson?.reason) : step.message}</p><details><summary>Full matrices and buffers</summary>{renderVisual({ run, step })}</details></div>{views.code}</div> : <p role="status">Enter valid input to begin.</p>}</>} />
-  return <div className={`algorithm-workspace ${directed ? 'algorithm-workspace--tutorial' : ''}`}>
+  // The layout class mirrors `narrow`, so the CSS sizes the workspace for the layout that is actually rendered.
+  return <div className={`algorithm-workspace ${narrow ? 'algorithm-workspace--stack' : 'algorithm-workspace--dock'}${directed ? ' algorithm-workspace--tutorial' : ''}`}>
     <div className="algorithm-workspace__tabs">
       {narrow && directed && <div className="algorithm-workspace__player-header">
         <span>Guided Walkthrough</span>

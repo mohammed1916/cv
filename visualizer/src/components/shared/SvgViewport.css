@@ -98,3 +98,9 @@
   /* Text inside the diagram shouldn't be selectable while dragging to pan. */
   user-select: none;
 }
+
+/* Touch screens: a vertical swipe over a diagram scrolls the page, a sideways drag still pans it. Without this,
+   a diagram that fills the screen traps the page with no way to scroll past it. */
+@media (pointer: coarse) {
+  .svg-viewport-canvas { touch-action: pan-y; }
+}

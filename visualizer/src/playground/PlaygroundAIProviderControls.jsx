@@ -105,7 +105,6 @@ export default function PlaygroundAIProviderControls() {
           <strong>AI visual provider</strong>
           <small>Used by Suggest visuals; deterministic tracing does not require AI.</small>
         </span>
-        <code>{selected.label}</code>
         <span className="runtime-playground__ai-provider-toggle">
           {isExpanded ? "Hide settings" : "Show settings"}
           <span className="runtime-playground__ai-provider-chevron" aria-hidden="true">⌄</span>
@@ -119,16 +118,6 @@ export default function PlaygroundAIProviderControls() {
       >
       <div className="runtime-playground__ai-provider-content-inner">
       <div className="runtime-playground__ai-provider-fields">
-        <label htmlFor="runtime-playground-ai-context">
-          Context budget
-          <select id="runtime-playground-ai-context" value={config.contextTokens || 8192}
-            onChange={(event) => updateConfig({ ...config, contextTokens: Number(event.target.value) })}>
-            {[4096, 8192, 16384, 32768, 65536].map((size) => (
-              <option key={size} value={size}>{size.toLocaleString()} tokens</option>
-            ))}
-          </select>
-          <small>Choose a size your model supports. Larger local contexts need more memory.</small>
-        </label>
         <label htmlFor="runtime-playground-ai-provider">
           Provider
           <select
@@ -193,6 +182,17 @@ export default function PlaygroundAIProviderControls() {
           </label>
         )}
 
+        <label htmlFor="runtime-playground-ai-context">
+          Context budget
+          <select id="runtime-playground-ai-context" value={config.contextTokens || 8192}
+            onChange={(event) => updateConfig({ ...config, contextTokens: Number(event.target.value) })}>
+            {[4096, 8192, 16384, 32768, 65536].map((size) => (
+              <option key={size} value={size}>{size.toLocaleString()} tokens</option>
+            ))}
+          </select>
+          <small>Choose a size your model supports. Larger local contexts need more memory.</small>
+        </label>
+
         {config.provider === "ollama-cloud" && (
           <div className="chat-key-steps">
             <strong>Get an Ollama Cloud key</strong>
@@ -248,7 +248,9 @@ export default function PlaygroundAIProviderControls() {
       <p>
         {config.provider === "ollama-local"
           ? effectiveLocalStatus === "ready"
-            ? <><strong className="runtime-playground__ollama-ready">Ollama detected.</strong><span> {localModels.length} installed model{localModels.length === 1 ? "" : "s"}; </span><code>{config.model || selected.model}</code><span>{localModels.includes(config.model || selected.model) ? " is available." : " is not installed yet."}</span></>
+            ? (localModels.includes(config.model || selected.model)
+              ? <><strong className="runtime-playground__ollama-ready">Ollama detected.</strong><span> {localModels.length} installed model{localModels.length === 1 ? "" : "s"}; </span><code>{config.model || selected.model}</code><span> is available.</span></>
+              : <span className="runtime-playground__ollama-missing" role="status"><span aria-hidden="true">⚠ </span>Ollama detected, but <code>{config.model || selected.model}</code> is not installed yet. Pull it with the command in Local Ollama setup, then check again.</span>)
             : effectiveLocalStatus === "manual"
               ? "To use Local Ollama from this hosted page, run the setup commands below, restart Ollama, then try again."
             : effectiveLocalStatus === "unavailable"
@@ -257,6 +259,21 @@ export default function PlaygroundAIProviderControls() {
           : "Enter your API key for this session, or use the provider configured by the site owner."}
       </p>
 
+      {config.provider === "ollama-local" && effectiveLocalStatus === "ready" && (
+        <div className="runtime-playground__ollama-models" aria-label="Installed Ollama models">
+          <span>Installed on this computer</span>
+          {localModels.length > 0
+            ? localModels.map((model) => (
+              <button
+                type="button"
+                key={model}
+                aria-pressed={model === (config.model || selected.model)}
+                onClick={() => updateConfig({ ...config, model })}
+              >{model}</button>
+            ))
+            : <em>None yet. Pull a model with the command in Local Ollama setup.</em>}
+        </div>
+      )}
       {config.provider === "ollama-local" && (
         <button type="button" className="runtime-playground__ai-provider-toggle" onClick={() => {
           setLocalStatus("checking");

@@ -1,0 +1,2196 @@
+{
+  "model": "gemma4:e2b",
+  "generatedAt": "2026-12-06T13:34:16.457Z",
+  "summary": {
+    "total": 58,
+    "passed": 39
+  },
+  "results": [
+    {
+      "id": "main/IndexedSequence",
+      "kind": "main",
+      "component": "IndexedSequence",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Show the array [2, 7, 11, 15] with index 1 active (the value 7) and the cell 0 labelled \"seen\".\n\nComponent: IndexedSequence. Array cells with indices, one active cell and a role caption per cell.\nProps:\n  values (required): array\n  active: index of the current cell\n  roles: {index: caption} or array of captions\n  label: string\n  indexOffset: number shown for index 0 (default 0)\nExample call: viz_view(\"IndexedSequence\", \"IndexedSequence\", label=\"nums\", values=[2, 7, 11, 15], active=1, roles={\"0\": \"seen\", \"1\": \"current\"})"
+      },
+      "terms": [
+        "Array",
+        "seen"
+      ],
+      "reply": "```python\nviz_view(\"IndexedSequence\", \"IndexedSequence\", values=[2, 7, 11, 15], active=1, roles={\"0\": \"seen\"}, label=\"nums\")\n```",
+      "code": "viz_view(\"IndexedSequence\", \"IndexedSequence\", values=[2, 7, 11, 15], active=1, roles={\"0\": \"seen\"}, label=\"nums\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "IndexedSequence",
+          "title": "IndexedSequence",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "IndexedSequence nums 2 [0] seen 7 [1] current 11 [2] 15 [3]"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 1882
+    },
+    {
+      "id": "main/PointerRail",
+      "kind": "main",
+      "component": "PointerRail",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Two pointers on the sorted array [1, 2, 4, 7, 11]: left at index 0, right at index 4, titled \"Two pointers\".\n\nComponent: PointerRail. Array with named pointers above cells, an optional search window and highlighted cells.\nProps:\n  values (required): array\n  pointers: {name: index} or [{label, index, tone?}]\n  range: [lo, hi] window\n  highlight: [index]\n  title: string\n  note: string\nExample call: viz_view(\"PointerRail\", \"PointerRail\", title=\"Two pointers\", values=[1, 2, 4, 7, 11], pointers={\"left\": 0, \"right\": 4}, range=[0, 4])"
+      },
+      "terms": [
+        "Two pointers",
+        "left",
+        "right"
+      ],
+      "reply": "```python\nviz_view(\"PointerRail\", \"PointerRail\", values=[1, 2, 4, 7, 11], pointers={\"left\": 0, \"right\": 4}, range=[0, 4], title=\"Two pointers\")\n```",
+      "code": "viz_view(\"PointerRail\", \"PointerRail\", values=[1, 2, 4, 7, 11], pointers={\"left\": 0, \"right\": 4}, range=[0, 4], title=\"Two pointers\")",
+      "python": {
+        "exitCode": 1,
+        "timedOut": false,
+        "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nTypeError: viz_view() got multiple values for argument 'title'\n",
+        "stdout": ""
+      },
+      "views": [],
+      "checks": {
+        "ranWithoutError": false,
+        "componentCalled": false,
+        "dataAccepted": false,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 2295
+    },
+    {
+      "id": "main/PointerStateBand",
+      "kind": "main",
+      "component": "PointerStateBand",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Show the pointer band for left = 0, right = 5 after moving right.\n\nComponent: PointerStateBand. One-line band naming a pointer pair and its values (low/high, left/right, start/end, i/j).\nProps:\n  low: number\n  high: number\n  left: number\n  right: number\n  start: number\n  end: number\n  i: number\n  j: number\n  phase: 'move left' or 'move right'\nExample call: viz_view(\"PointerStateBand\", \"PointerStateBand\", left=0, right=5, phase=\"move right\")"
+      },
+      "terms": [
+        "left",
+        "right"
+      ],
+      "reply": "```python\nviz_view(\"PointerStateBand\", \"PointerStateBand\", low=0, high=5, left=0, right=5, start=0, end=5, i=0, j=0, phase=\"move right\")\n```",
+      "code": "viz_view(\"PointerStateBand\", \"PointerStateBand\", low=0, high=5, left=0, right=5, start=0, end=5, i=0, j=0, phase=\"move right\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "PointerStateBand",
+          "title": "PointerStateBand",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "PointerStateBand Search window low 0 → high 5 move right"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 2051
+    },
+    {
+      "id": "main/CharacterComparison",
+      "kind": "main",
+      "component": "CharacterComparison",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Compare the characters \"r\" at index 0 and \"r\" at index 6 of \"racecar\"-style text; they match.\n\nComponent: CharacterComparison. Two characters compared side by side with their indices and a match verdict.\nProps:\n  leftIndex: number\n  leftChar (required): string\n  rightIndex: number\n  rightChar (required): string\n  isMatch: boolean (derived when omitted)\n  leftTag: string\n  rightTag: string\nExample call: viz_view(\"CharacterComparison\", \"CharacterComparison\", leftIndex=0, leftChar=\"r\", rightIndex=6, rightChar=\"r\")"
+      },
+      "terms": [
+        "Left Pointer",
+        "Right Pointer"
+      ],
+      "reply": "```python\nviz_view(\"CharacterComparison\", \"CharacterComparison\", leftIndex=0, leftChar=\"r\", rightIndex=6, rightChar=\"r\", isMatch=True, leftTag=\"Index 0\", rightTag=\"Index 6\")\n```",
+      "code": "viz_view(\"CharacterComparison\", \"CharacterComparison\", leftIndex=0, leftChar=\"r\", rightIndex=6, rightChar=\"r\", isMatch=True, leftTag=\"Index 0\", rightTag=\"Index 6\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "CharacterComparison",
+          "title": "CharacterComparison",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "CharacterComparison 0 'r' Index 0 == MATCH ✓ 6 'r' Index 6"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 2095
+    },
+    {
+      "id": "main/CompareStrip",
+      "kind": "main",
+      "component": "CompareStrip",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Show the comparison: sum 9 equals target 9, verdict \"Found the pair.\"\n\nComponent: CompareStrip. A comparison sentence: left value, operator, right value and the verdict.\nProps:\n  left: {label, value}\n  right: {label, value}\n  op: '<' | '<=' | '>' | '>=' | '=' | '≠'\n  verdict: string\nExample call: viz_view(\"CompareStrip\", \"CompareStrip\", left={\"label\": \"sum\", \"value\": 9}, right={\"label\": \"target\", \"value\": 9}, op=\"=\", verdict=\"Found the pair.\")"
+      },
+      "terms": [
+        "sum",
+        "target",
+        "Found the pair"
+      ],
+      "reply": "```python\nviz_view(\"CompareStrip\", \"CompareStrip\", left={\"label\": \"sum\", \"value\": 9}, right={\"label\": \"target\", \"value\": 9}, op=\"=\", verdict=\"Found the pair.\")\n```",
+      "code": "viz_view(\"CompareStrip\", \"CompareStrip\", left={\"label\": \"sum\", \"value\": 9}, right={\"label\": \"target\", \"value\": 9}, op=\"=\", verdict=\"Found the pair.\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "CompareStrip",
+          "title": "CompareStrip",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "CompareStrip sum 9 = target 9 Found the pair."
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1956
+    },
+    {
+      "id": "main/AnswerRangeBar",
+      "kind": "main",
+      "component": "AnswerRangeBar",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Binary search on the answer between 1 and 20: range 5 to 12, probe 8 is feasible.\n\nComponent: AnswerRangeBar. Binary search on the answer: the range still possible, the probe and its verdict.\nProps:\n  min: number\n  max: number\n  low (required): number\n  high (required): number\n  probe: number\n  verdict: 'feasible' | 'infeasible' | string\n  title: string\nExample call: viz_view(\"AnswerRangeBar\", \"AnswerRangeBar\", min=1, max=20, low=5, high=12, probe=8, verdict=\"feasible\")"
+      },
+      "terms": [
+        "Range 5 to 12",
+        "feasible"
+      ],
+      "reply": "```python\nviz_view(\"AnswerRangeBar\", \"AnswerRangeBar\", min=1, max=20, low=5, high=12, probe=8, verdict=\"feasible\")\n```",
+      "code": "viz_view(\"AnswerRangeBar\", \"AnswerRangeBar\", min=1, max=20, low=5, high=12, probe=8, verdict=\"feasible\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "AnswerRangeBar",
+          "title": "AnswerRangeBar",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "AnswerRangeBar Answer search Range 5 to 12; candidate 8 is feasible"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1729
+    },
+    {
+      "id": "main/FlatIndexBounds",
+      "kind": "main",
+      "component": "FlatIndexBounds",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Binary search over a flattened 8-cell array: lo 0, hi 7, mid 3, values 1 3 5 7 10 11 16 20.\n\nComponent: FlatIndexBounds. A flattened search space (such as a matrix searched as one array) with lo, mid and hi.\nProps:\n  values: array\n  length: number when values are omitted\n  lo: number\n  hi: number\n  mid: number\n  label: string\nExample call: viz_view(\"FlatIndexBounds\", \"FlatIndexBounds\", values=[1, 3, 5, 7, 10, 11, 16, 20], lo=0, hi=7, mid=3)"
+      },
+      "terms": [
+        "lo",
+        "mid",
+        "hi"
+      ],
+      "reply": "```python\nviz_view(\"FlatIndexBounds\", \"FlatIndexBounds\", values=[1, 3, 5, 7, 10, 11, 16, 20], lo=0, hi=7, mid=3)\n```",
+      "code": "viz_view(\"FlatIndexBounds\", \"FlatIndexBounds\", values=[1, 3, 5, 7, 10, 11, 16, 20], lo=0, hi=7, mid=3)",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "FlatIndexBounds",
+          "title": "FlatIndexBounds",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "FlatIndexBounds Flattened search space [0..7] active search window 1 0 lo 3 1 5 2 7 3 mid 10 4 11 5 16 6 20 7 hi"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 2298
+    },
+    {
+      "id": "main/PrefixChain",
+      "kind": "main",
+      "component": "PrefixChain",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Prefix products of [3, 0, 2, 5, 4] since the last zero, with query k = 2.\n\nComponent: PrefixChain. Running prefix products that restart after a zero.\nProps:\n  values (required): array of numbers\n  query: {k}\n  title: string\nExample call: viz_view(\"PrefixChain\", \"PrefixChain\", values=[3, 0, 2, 5, 4], query={\"k\": 2})"
+      },
+      "terms": [
+        "Prefix products"
+      ],
+      "reply": "```python\nviz_view(\"PrefixChain\", \"PrefixChain\", values=[3, 0, 2, 5, 4], query={\"k\": 2})\n```",
+      "code": "viz_view(\"PrefixChain\", \"PrefixChain\", values=[3, 0, 2, 5, 4], query={\"k\": 2})",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "PrefixChain",
+          "title": "PrefixChain",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "PrefixChain Prefix products since the last zero p[0] 1 p[1] 2 p[2] 10 p[3] 40 p[3] ÷ p[1] = 40 ÷ 2 = 20"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1552
+    },
+    {
+      "id": "main/SubsequencePath",
+      "kind": "main",
+      "component": "SubsequencePath",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: The optimal subsequence of [10, 9, 2, 5, 3, 7, 101, 18] at indices 2, 3, 5, 6 with minGap 1.\n\nComponent: SubsequencePath. A chosen subsequence drawn as a path, with the index gap between picks.\nProps:\n  values (required): array of numbers\n  indices (required): chosen indices in order\n  minGap: number\nExample call: viz_view(\"SubsequencePath\", \"SubsequencePath\", values=[10, 9, 2, 5, 3, 7, 101, 18], indices=[2, 3, 5, 6], minGap=1)"
+      },
+      "terms": [
+        "Optimal subsequence"
+      ],
+      "reply": "```python\nviz_view(\"SubsequencePath\", \"SubsequencePath\", values=[10, 9, 2, 5, 3, 7, 101, 18], indices=[2, 3, 5, 6], minGap=1)\n```",
+      "code": "viz_view(\"SubsequencePath\", \"SubsequencePath\", values=[10, 9, 2, 5, 3, 7, 101, 18], indices=[2, 3, 5, 6], minGap=1)",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "SubsequencePath",
+          "title": "SubsequencePath",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "SubsequencePath Optimal subsequence: value slopes and original index gaps 2 [2] gap 1 5 [3] gap 2 7 [5] gap 1 101 [6]"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 2410
+    },
+    {
+      "id": "main/RecordStateTable",
+      "kind": "main",
+      "component": "RecordStateTable",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A table of tasks with columns task, start, end and rows A 0 3 and B 2 5; row 1 is active.\n\nComponent: RecordStateTable. A small table of records with one active row.\nProps:\n  columns: [string]\n  rows (required): [[cell]] or [{column: cell}]\n  activeRow: index\n  label: string\nExample call: viz_view(\"RecordStateTable\", \"RecordStateTable\", label=\"Tasks\", columns=[\"task\", \"start\", \"end\"], rows=[[\"A\", 0, 3], [\"B\", 2, 5]], activeRow=1)"
+      },
+      "terms": [
+        "task",
+        "start",
+        "end"
+      ],
+      "reply": "```python\nviz_view(\"RecordStateTable\", \"RecordStateTable\", label=\"Tasks\", columns=[\"task\", \"start\", \"end\"], rows=[[\"A\", 0, 3], [\"B\", 2, 5]], activeRow=1)\n```",
+      "code": "viz_view(\"RecordStateTable\", \"RecordStateTable\", label=\"Tasks\", columns=[\"task\", \"start\", \"end\"], rows=[[\"A\", 0, 3], [\"B\", 2, 5]], activeRow=1)",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "RecordStateTable",
+          "title": "RecordStateTable",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "RecordStateTable Tasks task start end A 0 3 B 2 5"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 2171
+    },
+    {
+      "id": "main/FrequencyCountTable",
+      "kind": "main",
+      "component": "FrequencyCountTable",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Count letters of \"aab\": a=2, b=1, with the key \"a\" just counted.\n\nComponent: FrequencyCountTable. Key → count table with the key just changed.\nProps:\n  entries (required): {key: count} or [[key, count]]\n  active: key\n  title: string\nExample call: viz_view(\"FrequencyCountTable\", \"FrequencyCountTable\", title=\"count\", entries={\"a\": 2, \"b\": 1}, active=\"a\")"
+      },
+      "terms": [
+        "Counts",
+        "a"
+      ],
+      "reply": "```python\nviz_view(\"FrequencyCountTable\", \"FrequencyCountTable\", entries={\"a\": 2, \"b\": 1}, active=\"a\", title=\"Letter Counts\")\n```",
+      "code": "viz_view(\"FrequencyCountTable\", \"FrequencyCountTable\", entries={\"a\": 2, \"b\": 1}, active=\"a\", title=\"Letter Counts\")",
+      "python": {
+        "exitCode": 1,
+        "timedOut": false,
+        "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nTypeError: viz_view() got multiple values for argument 'title'\n",
+        "stdout": ""
+      },
+      "views": [],
+      "checks": {
+        "ranWithoutError": false,
+        "componentCalled": false,
+        "dataAccepted": false,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 1591
+    },
+    {
+      "id": "main/FrequencyComparison",
+      "kind": "main",
+      "component": "FrequencyComparison",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Minimum window: need {a: 1, b: 1}, have {a: 1, b: 0}.\n\nComponent: FrequencyComparison. Two count tables side by side (need vs have), showing which keys are satisfied.\nProps:\n  left (required): {key: count}\n  right (required): {key: count}\n  leftTitle: string\n  rightTitle: string\nExample call: viz_view(\"FrequencyComparison\", \"FrequencyComparison\", left={\"a\": 1, \"b\": 1}, right={\"a\": 1, \"b\": 0}, leftTitle=\"Need\", rightTitle=\"Have\")"
+      },
+      "terms": [
+        "Need",
+        "Have"
+      ],
+      "reply": "```python\nviz_view(\"FrequencyComparison\", \"FrequencyComparison\", left={\"a\": 1, \"b\": 1}, right={\"a\": 1, \"b\": 0}, leftTitle=\"Need\", rightTitle=\"Have\")\n```",
+      "code": "viz_view(\"FrequencyComparison\", \"FrequencyComparison\", left={\"a\": 1, \"b\": 1}, right={\"a\": 1, \"b\": 0}, leftTitle=\"Need\", rightTitle=\"Have\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "FrequencyComparison",
+          "title": "FrequencyComparison",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "FrequencyComparison Value Need Have a 1 1 ✓ b 1 0 ≠"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1983
+    },
+    {
+      "id": "main/StackOperationView",
+      "kind": "main",
+      "component": "StackOperationView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A monotonic stack holding [1, 3] (bottom first) after popping 5.\n\nComponent: StackOperationView. A stack drawn bottom to top, with the values just popped.\nProps:\n  items (required): array, bottom first\n  popped: [value] or [{name, value}]\n  label: string\nExample call: viz_view(\"StackOperationView\", \"StackOperationView\", label=\"stack\", items=[1, 3], popped=[5])"
+      },
+      "terms": [
+        "stack",
+        "5"
+      ],
+      "reply": "```python\nviz_view(\"StackOperationView\", \"StackOperationView\", items=[1, 3], popped=[5], label=\"stack\")\n```",
+      "code": "viz_view(\"StackOperationView\", \"StackOperationView\", items=[1, 3], popped=[5], label=\"stack\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "StackOperationView",
+          "title": "StackOperationView",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "StackOperationView stack 3 top 1 Popped into variables = 5"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1373
+    },
+    {
+      "id": "main/StackqView",
+      "kind": "main",
+      "component": "StackqView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A deque holding [5, 3, 1] for a sliding window maximum.\n\nComponent: StackqView. Stacks, queues and deques with their open ends; new items and removed items are found by comparing with the previous step.\nProps:\n  lanes: [{name, kind: stack|queue|deque, items: [value]}]\n  stack: array shortcut\n  queue: array shortcut\n  deque: array shortcut\nExample call: viz_view(\"StackqView\", \"StackqView\", lanes=[{\"name\": \"window\", \"kind\": \"deque\", \"items\": [5, 3, 1]}])"
+      },
+      "terms": [
+        "deque"
+      ],
+      "reply": "```python\nviz_view(\"StackqView\", \"Deque for Sliding Window Maximum\", lanes=[{\"name\": \"window\", \"kind\": \"deque\", \"items\": [5, 3, 1]}])\n```",
+      "code": "viz_view(\"StackqView\", \"Deque for Sliding Window Maximum\", lanes=[{\"name\": \"window\", \"kind\": \"deque\", \"items\": [5, 3, 1]}])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "StackqView",
+          "title": "Deque for Sliding Window Maximum",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "Deque for Sliding Window Maximum window window deque front: push and pop here 5 3 1 back: push and pop here just added inspected and kept just removed"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1817
+    },
+    {
+      "id": "main/HeapView",
+      "kind": "main",
+      "component": "HeapView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A min-heap of [1, 3, 2, 7, 4] titled \"min-heap\".\n\nComponent: HeapView. Binary heap as a tree and as its array, with each push and pop explained when ops are given or found by comparing steps.\nProps:\n  items (required): heap array in heap order (a heapq list)\n  order: 'min' | 'max'\n  compare: [index]\n  ops: [{type:'push'|'pop', value}] optional\n  title: string\nExample call: viz_view(\"HeapView\", \"HeapView\", title=\"min-heap\", items=[1, 3, 2, 7, 4], order=\"min\")"
+      },
+      "terms": [
+        "min-heap",
+        "1"
+      ],
+      "reply": "```python\nviz_view(\"HeapView\", \"HeapView\", items=[1, 3, 2, 7, 4], order=\"min\", title=\"min-heap\")\n```",
+      "code": "viz_view(\"HeapView\", \"HeapView\", items=[1, 3, 2, 7, 4], order=\"min\", title=\"min-heap\")",
+      "python": {
+        "exitCode": 1,
+        "timedOut": false,
+        "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nTypeError: viz_view() got multiple values for argument 'title'\n",
+        "stdout": ""
+      },
+      "views": [],
+      "checks": {
+        "ranWithoutError": false,
+        "componentCalled": false,
+        "dataAccepted": false,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 1716
+    },
+    {
+      "id": "main/HeapTreeView",
+      "kind": "main",
+      "component": "HeapTreeView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A heap laid out by level as [8, 4, 12, 2, 6, null, 14] with index 0 marked as path.\n\nComponent: HeapTreeView. A level-order array (heap or BST) drawn as a tree by level, with marks per index.\nProps:\n  values (required): array in level order (null for gaps)\n  marks: {index: 'path'|'visited'|'chosen'|'best'|'current'}\nExample call: viz_view(\"HeapTreeView\", \"HeapTreeView\", values=[8, 4, 12, 2, 6, None, 14], marks={\"0\": \"path\", \"1\": \"current\"})"
+      },
+      "terms": [
+        "8",
+        "14"
+      ],
+      "reply": "```python\nviz_view(\"HeapTreeView\", \"HeapTreeView\", values=[8, 4, 12, 2, 6, None, 14], marks={\"0\": \"path\"})\n```",
+      "code": "viz_view(\"HeapTreeView\", \"HeapTreeView\", values=[8, 4, 12, 2, 6, None, 14], marks={\"0\": \"path\"})",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "HeapTreeView",
+          "title": "HeapTreeView",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "HeapTreeView 8 4 12 2 6 14"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1800
+    },
+    {
+      "id": "main/HashMapView",
+      "kind": "main",
+      "component": "HashMapView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A two-sum seen map: keys 2 and 7 with values 0 and 1, named \"seen\".\n\nComponent: HashMapView. Hash maps and sets with their entries; inserts, updates and deletes are found by comparing steps.\nProps:\n  maps: [{name, entries: {key: value} or [[key, value]], isSet?}]\n  map: object shortcut\n  set: array shortcut\n  name: string for the shortcut\nExample call: viz_view(\"HashMapView\", \"HashMapView\", maps=[{\"name\": \"seen\", \"entries\": {\"2\": 0, \"7\": 1}, \"keyLabel\": \"value\", \"valueLabel\": \"index\"}])"
+      },
+      "terms": [
+        "seen",
+        "2"
+      ],
+      "reply": "```python\nviz_view(\"HashMapView\", \"seen\", maps=[{\"name\": \"seen\", \"entries\": {\"2\": 0, \"7\": 1}, \"keyLabel\": \"value\", \"valueLabel\": \"index\"}])\n```",
+      "code": "viz_view(\"HashMapView\", \"seen\", maps=[{\"name\": \"seen\", \"entries\": {\"2\": 0, \"7\": 1}, \"keyLabel\": \"value\", \"valueLabel\": \"index\"}])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "HashMapView",
+          "title": "seen",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "seen Hash map seen value → index · 2 entries 0 2 → 0 1 7 → 1 hit (key found) miss (key absent) inserted value updated deleted"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 2042
+    },
+    {
+      "id": "main/MatrixGrid",
+      "kind": "main",
+      "component": "MatrixGrid",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A 2x3 matrix [[1, 2, 3], [4, 5, 6]] with the cell at row 1, column 1 active.\n\nComponent: MatrixGrid. A matrix with an active cell, highlighted and dimmed cells, and coordinates.\nProps:\n  matrix (required): [[cell]]\n  activeCell: [r, c]\n  foundCell: [r, c]\n  highlightedCells: [[r, c]]\n  dimmedCells: [[r, c]]\n  label: string\nExample call: viz_view(\"MatrixGrid\", \"MatrixGrid\", label=\"matrix\", matrix=[[1, 2, 3], [4, 5, 6]], activeCell=[1, 1], highlightedCells=[[0, 1]])"
+      },
+      "terms": [
+        "matrix",
+        "5"
+      ],
+      "reply": "```python\nviz_view(\"MatrixGrid\", \"MatrixGrid\", matrix=[[1, 2, 3], [4, 5, 6]], activeCell=[1, 1], highlightedCells=[[0, 0], [0, 1], [1, 0], [1, 1]], dimmedCells=[[0, 0], [0, 1], [1, 0], [1, 1]], label=\"2x3 Matrix with cell (1, 1) active\")\n```",
+      "code": "viz_view(\"MatrixGrid\", \"MatrixGrid\", matrix=[[1, 2, 3], [4, 5, 6]], activeCell=[1, 1], highlightedCells=[[0, 0], [0, 1], [1, 0], [1, 1]], dimmedCells=[[0, 0], [0, 1], [1, 0], [1, 1]], label=\"2x3 Matrix with cell (1, 1) active\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "MatrixGrid",
+          "title": "MatrixGrid",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "MatrixGrid r\\c 0 1 2 0 1 [0,0] 2 [0,1] 3 [0,2] 1 4 [1,0] 5 [1,1] 6 [1,2]"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 3946
+    },
+    {
+      "id": "main/GridBoard",
+      "kind": "main",
+      "component": "GridBoard",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: An island-count grid [[\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\"]] with cell (0,0) visited and (1,1) current.\n\nComponent: GridBoard. A board of cells with a role per cell (islands, flood fill, N-Queens).\nProps:\n  grid (required): [[cell]]\n  roles: {'r,c': role} with role current|visited|frontier|blocked|found|path\n  label: string\nExample call: viz_view(\"GridBoard\", \"GridBoard\", label=\"island\", grid=[[\"1\", \"1\", \"0\"], [\"0\", \"1\", \"0\"]], roles={\"0,0\": \"visited\", \"1,1\": \"current\"})"
+      },
+      "terms": [
+        "island",
+        "visited"
+      ],
+      "reply": "```python\nviz_view(\"GridBoard\", \"GridBoard\", label=\"island\", grid=[[\"1\", \"1\", \"0\"], [\"0\", \"1\", \"0\"]], roles={\"0,0\": \"visited\", \"1,1\": \"current\"})\n```",
+      "code": "viz_view(\"GridBoard\", \"GridBoard\", label=\"island\", grid=[[\"1\", \"1\", \"0\"], [\"0\", \"1\", \"0\"]], roles={\"0,0\": \"visited\", \"1,1\": \"current\"})",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "GridBoard",
+          "title": "GridBoard",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "GridBoard 1 1 0 0 1 0"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 2254
+    },
+    {
+      "id": "main/PagedGrid",
+      "kind": "main",
+      "component": "PagedGrid",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A 3x3 life grid [[0,1,0],[0,0,1],[1,1,1]] with cell (1,2) current.\n\nComponent: PagedGrid. A large grid shown a page at a time, with a role per cell.\nProps:\n  grid (required): [[cell]]\n  roles: {'r,c': role}\n  label: string\nExample call: viz_view(\"PagedGrid\", \"PagedGrid\", label=\"board\", grid=[[0, 1, 0], [0, 0, 1], [1, 1, 1]], roles={\"1,2\": \"current\"})"
+      },
+      "terms": [
+        "board",
+        "current"
+      ],
+      "reply": "```python\nviz_view(\"PagedGrid\", \"PagedGrid\", label=\"life_grid\", grid=[[0, 1, 0], [0, 0, 1], [1, 1, 1]], roles={\"1,2\": \"current\"})\n```",
+      "code": "viz_view(\"PagedGrid\", \"PagedGrid\", label=\"life_grid\", grid=[[0, 1, 0], [0, 0, 1], [1, 1, 1]], roles={\"1,2\": \"current\"})",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "PagedGrid",
+          "title": "PagedGrid",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "PagedGrid Previous rows Next rows Previous columns Next columns Row Column Rows 0–2 of 3; columns 0–2 of 3. Select a cell to inspect. [0, 0] 0 [0, 1] 1 [0, 2] 0 [1, 0] 0 [1, 1] 0 [1, 2] 1 [2, 0] 1 [2, 1] 1 [2, 2] 1"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 2243
+    },
+    {
+      "id": "main/DistanceMatrixView",
+      "kind": "main",
+      "component": "DistanceMatrixView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A distance matrix [[0,3,null],[3,0,1],[null,1,0]] with unreachable cells marked, active cell (0,2).\n\nComponent: DistanceMatrixView. A distance or reachability matrix (∞ shown for unreachable) with an active cell and an optional queue.\nProps:\n  matrix (required): [[number|null|Infinity]]\n  activeCell: [r, c]\n  highlightedCells: [[r, c]]\n  queue: [value]\n  queueLabel: string\n  label: string\nExample call: viz_view(\"DistanceMatrixView\", \"DistanceMatrixView\", label=\"dist\", matrix=[[0, 3, None], [3, 0, 1], [None, 1, 0]], activeCell=[0, 2], highlightedCells=[[0, 1], [1, 2]])"
+      },
+      "terms": [
+        "∞",
+        "dist"
+      ],
+      "reply": "```python\nviz_view(\"DistanceMatrixView\", \"DistanceMatrixView\", matrix=[[0, 3, None], [3, 0, 1], [None, 1, 0]], activeCell=[0, 2])\n```",
+      "code": "viz_view(\"DistanceMatrixView\", \"DistanceMatrixView\", matrix=[[0, 3, None], [3, 0, 1], [None, 1, 0]], activeCell=[0, 2])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "DistanceMatrixView",
+          "title": "DistanceMatrixView",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "DistanceMatrixView r\\c 0 1 2 0 0 [0,0] 3 [0,1] ∞ [0,2] 1 3 [1,0] 0 [1,1] 1 [1,2] 2 ∞ [2,0] 1 [2,1] 0 [2,2]"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 2063
+    },
+    {
+      "id": "main/RecurrenceGrid",
+      "kind": "main",
+      "component": "RecurrenceGrid",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: An LCS table with values [[0,0,0],[0,1,1],[0,1,2]], current row 2 column 2, source cell (1,1).\n\nComponent: RecurrenceGrid. A DP table window that follows the current cell, with a role per cell.\nProps:\n  values (required): [[cell]]\n  row: current row\n  column: current column\n  rowLabels: [string]\n  columnLabels: [string]\n  roles: {'r,c': role}\n  label: string\nExample call: viz_view(\"RecurrenceGrid\", \"RecurrenceGrid\", label=\"dp\", values=[[0, 0, 0], [0, 1, 1], [0, 1, 2]], row=2, column=2, roles={\"1,1\": \"source\", \"2,2\": \"current\"})"
+      },
+      "terms": [
+        "source",
+        "current"
+      ],
+      "reply": "```python\nviz_view(\"RecurrenceGrid\", \"RecurrenceGrid\", values=[[0, 0, 0], [0, 1, 1], [0, 1, 2]], row=2, column=2, rowLabels=[\"0\", \"1\", \"2\"], columnLabels=[\"0\", \"1\", \"2\"], roles={\"1,1\": \"source\", \"2,2\": \"current\"})\n```",
+      "code": "viz_view(\"RecurrenceGrid\", \"RecurrenceGrid\", values=[[0, 0, 0], [0, 1, 1], [0, 1, 2]], row=2, column=2, rowLabels=[\"0\", \"1\", \"2\"], columnLabels=[\"0\", \"1\", \"2\"], roles={\"1,1\": \"source\", \"2,2\": \"current\"})",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "RecurrenceGrid",
+          "title": "RecurrenceGrid",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "RecurrenceGrid Recurrence. Rows 0–2; columns 0–2. The window follows playback. Source / target 0 1 2 0 0 [0, 0] 0 [0, 1] 0 [0, 2] 1 0 [1, 0] 1 source 1 [1, 2] 2 0 [2, 0] 1 [2, 1] 2 current"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 3340
+    },
+    {
+      "id": "main/DPDependencyView",
+      "kind": "main",
+      "component": "DPDependencyView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Climbing stairs dp over [1,1,2,3,null] computing index 4 from indices 3 and 2.\n\nComponent: DPDependencyView. One DP transition: the target cell, the cells it reads, which one was chosen, the recurrence and why.\nProps:\n  shape: 'linear' | 'grid' | 'interval' | 'bitmask' | 'knapsack'\n  values (required): 1D array for linear/bitmask, else 2D\n  target (required): index or [r, c]\n  sources: [{cell, note?, chosen?}]\n  recurrence: string\n  why: string\n  title: string\nExample call: viz_view(\"DPDependencyView\", \"DPDependencyView\", title=\"Climbing stairs\", shape=\"linear\", values=[1, 1, 2, 3, None], target=4, sources=[{\"cell\": 3, \"note\": \"one step\"}, {\"cell\": 2, \"note\": \"two steps\"}], recurrence=\"dp[i] = dp[i-1] + dp[i-2]\")"
+      },
+      "terms": [
+        "dp",
+        "4"
+      ],
+      "reply": "```python\nviz_view(\"DPDependencyView\", \"Climbing stairs DP\", shape=\"linear\", values=[1, 1, 2, 3, None], target=4, sources=[{\"cell\": 3, \"note\": \"one step\"}, {\"cell\": 2, \"note\": \"two steps\"}], recurrence=\"dp[i] = dp[i-1] + dp[i-2]\", why=\"To compute dp[4], we look at the possible previous steps: from index 3 (one step) and index 2 (two steps). The optimal path to index 4 is the minimum of the optimal paths to these preceding cells plus the step taken to reach 4 from them.\")\n```",
+      "code": "viz_view(\"DPDependencyView\", \"Climbing stairs DP\", shape=\"linear\", values=[1, 1, 2, 3, None], target=4, sources=[{\"cell\": 3, \"note\": \"one step\"}, {\"cell\": 2, \"note\": \"two steps\"}], recurrence=\"dp[i] = dp[i-1] + dp[i-2]\", why=\"To compute dp[4], we look at the possible previous steps: from index 3 (one step) and index 2 (two steps). The optimal path to index 4 is the minimum of the optimal paths to these preceding cells plus the step taken to reach 4 from them.\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "DPDependencyView",
+          "title": "Climbing stairs DP",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "Climbing stairs DP DP transition Fill dp[4] = ·. It reads dp[3] = 3 (one step); dp[2] = 2 (two steps). Recurrence: dp[i] = dp[i-1] + dp[i-2] Why: To compute dp[4], we look at the possible previous steps: from index 3 (one step) and index 2 (two steps). The optimal path to index 4 is the minimum of the optimal paths to these preceding cells plus the step taken to reach 4 from them. dp[3] = 3 ➜ dp[4] dp[2] = 2 ➜ dp[4] Table 0 1 2 3 4 1 1 2 3 · cell being filled source that gave the answer other source read"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 5461
+    },
+    {
+      "id": "main/GridRayOverlay",
+      "kind": "main",
+      "component": "GridRayOverlay",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A 4x4 N-Queens board with rays from the queen at (0,0) to (3,3) and to (3,0).\n\nComponent: GridRayOverlay. Rays drawn between grid cells over a board (attackers in N-Queens, DP dependency arrows).\nProps:\n  grid: [[cell]] or rows/cols\n  rays (required): [{from: [r, c], to: [r, c], color?}]\nExample call: viz_view(\"GridRayOverlay\", \"GridRayOverlay\", grid=[[\"Q\", \".\", \".\", \".\"], [\".\", \".\", \".\", \".\"], [\".\", \".\", \".\", \".\"], [\".\", \".\", \".\", \".\"]], rays=[{\"from\": [0, 0], \"to\": [3, 3]}, {\"from\": [0, 0], \"to\": [3, 0]}])"
+      },
+      "terms": [
+        "comparison ray"
+      ],
+      "reply": "```python\nviz_view(\"GridRayOverlay\", \"GridRayOverlay\", grid=[[\"Q\", \".\", \".\", \".\"], [\".\", \".\", \".\", \".\"], [\".\", \".\", \".\", \".\"], [\".\", \".\", \".\", \".\"]], rays=[{\"from\": [0, 0], \"to\": [3, 3]}, {\"from\": [0, 0], \"to\": [3, 0]}])\n```",
+      "code": "viz_view(\"GridRayOverlay\", \"GridRayOverlay\", grid=[[\"Q\", \".\", \".\", \".\"], [\".\", \".\", \".\", \".\"], [\".\", \".\", \".\", \".\"], [\".\", \".\", \".\", \".\"]], rays=[{\"from\": [0, 0], \"to\": [3, 3]}, {\"from\": [0, 0], \"to\": [3, 0]}])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "GridRayOverlay",
+          "title": "GridRayOverlay",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "GridRayOverlay 2 comparison rays: (0,0) to (3,3); (0,0) to (3,0)."
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 3165
+    },
+    {
+      "id": "main/GraphTraversalView",
+      "kind": "main",
+      "component": "GraphTraversalView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A BFS on the graph with 5 nodes and edges 0-1, 0-2, 1-3, 2-4, current node 1, visited 0,1,2, queue [2,3].\n\nComponent: GraphTraversalView. BFS/DFS on a graph or grid: current node, neighbour, visited set, frontier (queue or stack) and finished nodes.\nProps:\n  n: node count\n  edges: [[u, v]]\n  adjacency: adjacency list or dict (instead of edges)\n  directed: boolean\n  labels: [string]\n  current: node\n  neighbour: node\n  visited: [node]\n  frontier: [node]\n  frontierKind: 'queue' | 'stack'\n  done: [node]\n  tags: {node: text}\n  grid: [[cell]] for grid graphs (nodes are r*cols+c)\n  title: string\nExample call: viz_view(\"GraphTraversalView\", \"GraphTraversalView\", title=\"BFS\", n=5, edges=[[0, 1], [0, 2], [1, 3], [2, 4]], current=1, visited=[0, 1, 2], frontier=[2, 3], frontierKind=\"queue\")"
+      },
+      "terms": [
+        "BFS",
+        "queue"
+      ],
+      "reply": "```python\nviz_view(\"GraphTraversalView\", \"BFS Traversal\", n=5, edges=[[0, 1], [0, 2], [1, 3], [2, 4]], current=1, visited=[0, 1, 2], frontier=[2, 3], frontierKind=\"queue\")\n```",
+      "code": "viz_view(\"GraphTraversalView\", \"BFS Traversal\", n=5, edges=[[0, 1], [0, 2], [1, 3], [2, 4]], current=1, visited=[0, 1, 2], frontier=[2, 3], frontierKind=\"queue\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "GraphTraversalView",
+          "title": "BFS Traversal",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "BFS Traversal Traversal 0 1 2 3 4 Queue (front first) 2 3 processing now edge being examined in the queue visited finished"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 2840
+    },
+    {
+      "id": "main/WeightedGraphView",
+      "kind": "main",
+      "component": "WeightedGraphView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Dijkstra on 4 nodes with edges 0->1 (4), 0->2 (1), 2->1 (2), 1->3 (5); distances 0,3,1,∞; node 0 and 2 settled.\n\nComponent: WeightedGraphView. Weighted graph with distances, settled nodes, the priority queue and edge states (Dijkstra, Prim, Kruskal, Bellman-Ford).\nProps:\n  labels: [string] or n\n  edges (required): [[u, v, w]]\n  directed: boolean\n  dist: [number|null|Infinity]\n  settled: [node] or [boolean]\n  active: node\n  pq: [value]\n  chosen: [edge index]\n  rejected: [edge index]\n  total: number\n  title: string\nExample call: viz_view(\"WeightedGraphView\", \"WeightedGraphView\", title=\"Dijkstra\", n=4, edges=[[0, 1, 4], [0, 2, 1], [2, 1, 2], [1, 3, 5]], directed=True, dist=[0, 3, 1, None], settled=[0, 2], active=1, pq=[\"(3, 1)\", \"(8, 3)\"])"
+      },
+      "terms": [
+        "Dijkstra",
+        "3"
+      ],
+      "reply": "```python\nviz_view(\"WeightedGraphView\", \"WeightedGraphView\", title=\"Dijkstra\", edges=[[0, 1, 4], [0, 2, 1], [2, 1, 2], [1, 3, 5]], directed=True, dist=[0, 3, 1, float('inf')], settled=[0, 2], active=1, pq=[\"(4, 1)\", \"(1, 2)\"])\n```",
+      "code": "viz_view(\"WeightedGraphView\", \"WeightedGraphView\", title=\"Dijkstra\", edges=[[0, 1, 4], [0, 2, 1], [2, 1, 2], [1, 3, 5]], directed=True, dist=[0, 3, 1, float('inf')], settled=[0, 2], active=1, pq=[\"(4, 1)\", \"(1, 2)\"])",
+      "python": {
+        "exitCode": 1,
+        "timedOut": false,
+        "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nTypeError: viz_view() got multiple values for argument 'title'\n",
+        "stdout": ""
+      },
+      "views": [],
+      "checks": {
+        "ranWithoutError": false,
+        "componentCalled": false,
+        "dataAccepted": false,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 4014
+    },
+    {
+      "id": "main/DisjointSetView",
+      "kind": "main",
+      "component": "DisjointSetView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Union-find after unions 0-1 and 3-4 over 5 elements: parent [0,0,2,3,3].\n\nComponent: DisjointSetView. Union-find: the parent array and the forest of sets; unions and path compression are found by comparing steps.\nProps:\n  parent (required): [index]\n  size: [number] (derived when omitted)\n  labels: [string]\n  ops: optional explicit find/union ops\nExample call: viz_view(\"DisjointSetView\", \"DisjointSetView\", parent=[0, 0, 1, 3, 3], size=[3, 1, 1, 2, 1])"
+      },
+      "terms": [
+        "Union-find",
+        "parent"
+      ],
+      "reply": "```python\nviz_view(\"DisjointSetView\", \"DisjointSetView\", parent=[0, 0, 2, 3, 3], labels=[\"0\", \"1\", \"2\", \"3\", \"4\"])\n```",
+      "code": "viz_view(\"DisjointSetView\", \"DisjointSetView\", parent=[0, 0, 2, 3, 3], labels=[\"0\", \"1\", \"2\", \"3\", \"4\"])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "DisjointSetView",
+          "title": "DisjointSetView",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "DisjointSetView Union-find parent[] — each element points to its parent; a root points to itself 0 [0] root, size 2 0 [1] 2 [2] root, size 1 3 [3] root, size 2 3 [4] + − 100% ← ↑ ↓ → Reset 1 0 + − 100% ← ↑ ↓ → Reset 2 + − 100% ← ↑ ↓ → Reset 4 3 walked by find re-pointed by compression root / merge winner merged under another root"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1827
+    },
+    {
+      "id": "main/StateTransitionDiagram",
+      "kind": "main",
+      "component": "StateTransitionDiagram",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Stock states hold, sold and rest with transitions buy, sell and cooldown; hold is active.\n\nComponent: StateTransitionDiagram. States and labelled transitions (state machines, DP states, parsing automata); nodes are laid out in a circle when x/y are omitted.\nProps:\n  nodes (required): [{id, label?, sub?, x?, y?, active?}] or [id]\n  edges: [{from, to, label?, active?}]\n  active: id of the current state\n  title: string\nExample call: viz_view(\"StateTransitionDiagram\", \"StateTransitionDiagram\", title=\"Stock states\", nodes=[\"hold\", \"sold\", \"rest\"], edges=[{\"from\": \"rest\", \"to\": \"hold\", \"label\": \"buy\"}, {\"from\": \"hold\", \"to\": \"sold\", \"label\": \"sell\"}, {\"from\": \"sold\", \"to\": \"rest\", \"label\": \"cooldown\"}], active=\"hold\")"
+      },
+      "terms": [
+        "hold",
+        "sell"
+      ],
+      "reply": "```python\nviz_view(\"StateTransitionDiagram\", \"Stock States\", nodes=[{\"id\": \"hold\", \"active\": True}, {\"id\": \"sold\"}, {\"id\": \"rest\"}], edges=[{\"from\": \"rest\", \"to\": \"hold\", \"label\": \"buy\"}, {\"from\": \"hold\", \"to\": \"sold\", \"label\": \"sell\"}, {\"from\": \"sold\", \"to\": \"rest\", \"label\": \"cooldown\"}], active=\"hold\")\n```",
+      "code": "viz_view(\"StateTransitionDiagram\", \"Stock States\", nodes=[{\"id\": \"hold\", \"active\": True}, {\"id\": \"sold\"}, {\"id\": \"rest\"}], edges=[{\"from\": \"rest\", \"to\": \"hold\", \"label\": \"buy\"}, {\"from\": \"hold\", \"to\": \"sold\", \"label\": \"sell\"}, {\"from\": \"sold\", \"to\": \"rest\", \"label\": \"cooldown\"}], active=\"hold\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "StateTransitionDiagram",
+          "title": "Stock States",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "Stock States State transitions buy sell cooldown hold sold rest"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 3821
+    },
+    {
+      "id": "main/BinaryTreeView",
+      "kind": "main",
+      "component": "BinaryTreeView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A binary search tree [4, 2, 7, 1, 3] with node 2 current and node 4 visited.\n\nComponent: BinaryTreeView. Binary tree with a state and a caption per node.\nProps:\n  root: nested {val, left, right} (a TreeNode)\n  values: level-order list with null gaps (instead of root)\n  states: {node value or path: 'current'|'visited'|'found'|...}\n  labels: {node value or path: caption}\n  label: string\nExample call: viz_view(\"BinaryTreeView\", \"BinaryTreeView\", values=[4, 2, 7, 1, 3], states={\"2\": \"current\", \"4\": \"visited\"}, labels={\"2\": \"here\"})"
+      },
+      "terms": [
+        "current",
+        "visited"
+      ],
+      "reply": "```python\nviz_view(\"BinaryTreeView\", \"BinaryTreeView\", root={\"val\": 4, \"left\": {\"val\": 2, \"left\": {\"val\": 1, \"left\": None, \"right\": {\"val\": 3, \"left\": None, \"right\": None}}}, \"values\": [4, 2, 7, 1, 3], \"states\": {\"2\": \"current\", \"4\": \"visited\"}, \"labels\": {\"2\": \"node 2\", \"4\": \"node 4\"})\n```",
+      "code": "viz_view(\"BinaryTreeView\", \"BinaryTreeView\", root={\"val\": 4, \"left\": {\"val\": 2, \"left\": {\"val\": 1, \"left\": None, \"right\": {\"val\": 3, \"left\": None, \"right\": None}}}, \"values\": [4, 2, 7, 1, 3], \"states\": {\"2\": \"current\", \"4\": \"visited\"}, \"labels\": {\"2\": \"node 2\", \"4\": \"node 4\"})",
+      "python": {
+        "exitCode": 1,
+        "timedOut": false,
+        "stderr": "  File \"<stdin>\", line 5\n    viz_view(\"BinaryTreeView\", \"BinaryTreeView\", root={\"val\": 4, \"left\": {\"val\": 2, \"left\": {\"val\": 1, \"left\": None, \"right\": {\"val\": 3, \"left\": None, \"right\": None}}}, \"values\": [4, 2, 7, 1, 3], \"states\": {\"2\": \"current\", \"4\": \"visited\"}, \"labels\": {\"2\": \"node 2\", \"4\": \"node 4\"})\n                                                                                                                                                                                                                                                                                        ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '{'\n",
+        "stdout": ""
+      },
+      "views": [],
+      "checks": {
+        "ranWithoutError": false,
+        "componentCalled": false,
+        "dataAccepted": false,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 4035
+    },
+    {
+      "id": "main/BinaryTreeLane",
+      "kind": "main",
+      "component": "BinaryTreeLane",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Max depth of the tree [3, 9, 20, null, null, 15, 7], node 20 active with tag \"depth 2\".\n\nComponent: BinaryTreeLane. Binary tree with roles and short tags per node.\nProps:\n  root: nested {val, left, right}\n  values: level-order list\n  roles: {node value: 'active'|'visited'|'match'|'pruned'}\n  tags: {node value: text}\n  title: string\n  note: string\nExample call: viz_view(\"BinaryTreeLane\", \"BinaryTreeLane\", values=[3, 9, 20, None, None, 15, 7], roles={\"3\": \"visited\", \"20\": \"active\"}, tags={\"20\": \"depth 2\"})"
+      },
+      "terms": [
+        "depth 2"
+      ],
+      "reply": "```python\nviz_view(\"BinaryTreeLane\", \"Max depth of the tree\", root={'val': 20, 'left': 9, 'right': 15}, values=[3, 9, 20, None, None, 15, 7], roles={'20': 'active'}, tags={'20': 'depth 2'})\n```",
+      "code": "viz_view(\"BinaryTreeLane\", \"Max depth of the tree\", root={'val': 20, 'left': 9, 'right': 15}, values=[3, 9, 20, None, None, 15, 7], roles={'20': 'active'}, tags={'20': 'depth 2'})",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "BinaryTreeLane",
+          "title": "Max depth of the tree",
+          "ok": false,
+          "errors": [
+            "a tree node must be an object with val, left and right"
+          ],
+          "warnings": [],
+          "rendered": "Max depth of the tree a tree node must be an object with val, left and right"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": false,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 2922
+    },
+    {
+      "id": "main/TreeTraversalView",
+      "kind": "main",
+      "component": "TreeTraversalView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Iterative inorder of [1, 2, 3, 4, 5]: 1 done, 2 current, 3 stacked.\n\nComponent: TreeTraversalView. Binary tree traversal markers: current, done, stacked, pushed.\nProps:\n  root: nested {val, left, right}\n  values: level-order list\n  markers: {node value: 'current'|'done'|'stacked'|'pushed'}\n  label: string\nExample call: viz_view(\"TreeTraversalView\", \"TreeTraversalView\", values=[1, 2, 3, 4, 5], markers={\"1\": \"done\", \"2\": \"current\", \"3\": \"stacked\"})"
+      },
+      "terms": [
+        "current",
+        "stacked"
+      ],
+      "reply": "```python\nviz_view(\"TreeTraversalView\", \"TreeTraversalView\", values=[1, 2, 3, 4, 5], markers={\"1\": \"done\", \"2\": \"current\", \"3\": \"stacked\"})\n```",
+      "code": "viz_view(\"TreeTraversalView\", \"TreeTraversalView\", values=[1, 2, 3, 4, 5], markers={\"1\": \"done\", \"2\": \"current\", \"3\": \"stacked\"})",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "TreeTraversalView",
+          "title": "TreeTraversalView",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "TreeTraversalView 4 2 5 1 3"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 2017
+    },
+    {
+      "id": "main/TreeDiagram",
+      "kind": "main",
+      "component": "TreeDiagram",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Level-order BFS of [3, 9, 20, null, null, 15, 7] with 3 visited and 20 queued.\n\nComponent: TreeDiagram. Tree level-order traversal state: current, visited and queued nodes.\nProps:\n  root: nested {val, left, right}\n  values: level-order list\n  active: [node value]\n  visited: [node value]\n  queued: [node value]\nExample call: viz_view(\"TreeDiagram\", \"TreeDiagram\", values=[3, 9, 20, None, None, 15, 7], active=[9], visited=[3], queued=[20])"
+      },
+      "terms": [
+        "Visited",
+        "Queued"
+      ],
+      "reply": "```python\nviz_view(\"TreeDiagram\", \"Level-order BFS State\", values=[3, 9, 20, None, None, 15, 7], active=[], visited=[3], queued=[20])\n```",
+      "code": "viz_view(\"TreeDiagram\", \"Level-order BFS State\", values=[3, 9, 20, None, None, 15, 7], active=[], visited=[3], queued=[20])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "TreeDiagram",
+          "title": "Level-order BFS State",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "Level-order BFS State + − 100% ← ↑ ↓ → Reset Tree traversal state 9 3 Visited 15 20 Queued 7"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1994
+    },
+    {
+      "id": "main/RootedTreeDiagram",
+      "kind": "main",
+      "component": "RootedTreeDiagram",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A DFS tree where node 0 has children 1 and 2, and node 1 has child 3; node 1 is the focus.\n\nComponent: RootedTreeDiagram. A rooted tree of any branching factor with node roles.\nProps:\n  root: nested {id, children: [...]}\n  parent: parent array (-1 for the root) instead of root\n  roles: {id: 'focus'|'target'|'new'|'best'}\n  title: string\nExample call: viz_view(\"RootedTreeDiagram\", \"RootedTreeDiagram\", parent=[-1, 0, 0, 1, 1], roles={\"1\": \"focus\"})"
+      },
+      "terms": [
+        "Tree"
+      ],
+      "reply": "```python\nviz_view(\"RootedTreeDiagram\", \"DFS Tree focusing on node 1\", root={\"id\": 0, \"children\": [1, 2]}, parent=[-1, 0, 0, 1], roles={\"1\": \"focus\"})\n```",
+      "code": "viz_view(\"RootedTreeDiagram\", \"DFS Tree focusing on node 1\", root={\"id\": 0, \"children\": [1, 2]}, parent=[-1, 0, 0, 1], roles={\"1\": \"focus\"})",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "RootedTreeDiagram",
+          "title": "DFS Tree focusing on node 1",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "DFS Tree focusing on node 1 + − 100% ← ↑ ↓ → Reset 0"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 2231
+    },
+    {
+      "id": "main/RecursiveCallTree",
+      "kind": "main",
+      "component": "RecursiveCallTree",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Recursive fib(3): fib(3) waiting, fib(2) returned with 1, fib(1) active.\n\nComponent: RecursiveCallTree. Recursion / backtracking call tree: each call with its arguments, status, choice, return value and pruning.\nProps:\n  nodes (required): [{id, parentId, title, subtitle?, status: 'active'|'waiting'|'returned', returnValue?, choice?, pruneReason?, decision?}]\n  activeNodeId: id\nExample call: viz_view(\"RecursiveCallTree\", \"RecursiveCallTree\", nodes=[{\"id\": \"a\", \"parentId\": None, \"title\": \"fib(3)\", \"status\": \"waiting\"}, {\"id\": \"b\", \"parentId\": \"a\", \"title\": \"fib(2)\", \"status\": \"returned\", \"returnValue\": 1}, {\"id\": \"c\", \"parentId\": \"a\", \"title\": \"fib(1)\", \"status\": \"active\"}], activeNodeId=\"c\")"
+      },
+      "terms": [
+        "fib(3)",
+        "fib(1)"
+      ],
+      "reply": "```python\nviz_view(\"RecursiveCallTree\", \"Recursion / backtracking call tree\", nodes=[{\"id\": \"a\", \"parentId\": None, \"title\": \"fib(3)\", \"status\": \"waiting\"}, {\"id\": \"b\", \"parentId\": \"a\", \"title\": \"fib(2)\", \"status\": \"returned\", \"returnValue\": 1}, {\"id\": \"c\", \"parentId\": \"a\", \"title\": \"fib(1)\", \"status\": \"active\"}], activeNodeId=\"c\")\n```",
+      "code": "viz_view(\"RecursiveCallTree\", \"Recursion / backtracking call tree\", nodes=[{\"id\": \"a\", \"parentId\": None, \"title\": \"fib(3)\", \"status\": \"waiting\"}, {\"id\": \"b\", \"parentId\": \"a\", \"title\": \"fib(2)\", \"status\": \"returned\", \"returnValue\": 1}, {\"id\": \"c\", \"parentId\": \"a\", \"title\": \"fib(1)\", \"status\": \"active\"}], activeNodeId=\"c\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "RecursiveCallTree",
+          "title": "Recursion / backtracking call tree",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "Recursion / backtracking call tree fib(3) depth 0 ∅ waiting for child return {1} fib(2) depth 0 ∅ returns {1} fib(1) depth 0 ∅ active call Active Path Waiting Returned Chosen Ignored Pruned"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 4000
+    },
+    {
+      "id": "main/TreeWalkView",
+      "kind": "main",
+      "component": "TreeWalkView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: An explicit stack traversal with entries 1 and 2 pending (2 on top), order so far [4], decision \"Go left from 2.\"\n\nComponent: TreeWalkView. Where a traversal is: the call stack, explicit stack or queue, the visit order and the decision at this node.\nProps:\n  kind: 'recursion' | 'stack' | 'queue'\n  stack: [label or {label, note}] bottom first\n  order: [value] visited so far\n  decision: string\n  orderLabel: string\nExample call: viz_view(\"TreeWalkView\", \"TreeWalkView\", kind=\"stack\", stack=[\"1\", \"2\"], order=[4], decision=\"Go left from 2.\")"
+      },
+      "terms": [
+        "Go left from 2"
+      ],
+      "reply": "```python\nviz_view(\"TreeWalkView\", \"TreeWalkView\", kind=\"stack\", stack=[\"1\", \"2\"], order=[4], decision=\"Go left from 2.\")\n```",
+      "code": "viz_view(\"TreeWalkView\", \"TreeWalkView\", kind=\"stack\", stack=[\"1\", \"2\"], order=[4], decision=\"Go left from 2.\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "TreeWalkView",
+          "title": "TreeWalkView",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "TreeWalkView Decision: Go left from 2. Explicit stack — the top is popped next 2 entries: 1 → 2 2 next pop 1 Visit order so far 4 [0] current"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1659
+    },
+    {
+      "id": "main/SegtreeView",
+      "kind": "main",
+      "component": "SegtreeView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A range-sum segment tree over [1, 3, 5, 7, 9, 11] after querying [1, 3].\n\nComponent: SegtreeView. Segment tree with stored values and lazy tags; give values plus a query or update to see which nodes are visited, covered or skipped.\nProps:\n  values: leaf values (up to 32)\n  mode: 'sum-add' | 'max-add' | 'max-assign' | 'cover-assign'\n  query: [l, r]\n  update: [l, r, tag]\n  title: string\n  note: string\nExample call: viz_view(\"SegtreeView\", \"SegtreeView\", values=[1, 3, 5, 7, 9, 11], mode=\"sum-add\", query=[1, 3])"
+      },
+      "terms": [
+        "Query",
+        "Segment tree"
+      ],
+      "reply": "```python\nviz_view(\"SegtreeView\", \"Range-Sum Segment Tree Query\", values=[1, 3, 5, 7, 9, 11], mode=\"sum-add\", query=[1, 3])\n```",
+      "code": "viz_view(\"SegtreeView\", \"Range-Sum Segment Tree Query\", values=[1, 3, 5, 7, 9, 11], mode=\"sum-add\", query=[1, 3])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "SegtreeView",
+          "title": "Range-Sum Segment Tree Query",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "Range-Sum Segment Tree Query Segment tree Query [1, 3]: walk down from the root and combine the pieces that fit. Node [0, 5] overlaps only partly: split into both halves. Node [0, 2] overlaps only partly: split into both halves. Node [0, 1] overlaps only partly: split into both halves. Node [0] does not overlap [1, 3]: skip it. Node [1] is fully covered: take its stored value 3 without going deeper. Node [2] is fully covered: take its stored value 5 without going deeper. Node [3, 5] overlaps only partly: split into both halves. Node [3, 4] overlaps only partly: split into both halves. Node [3] is fully covered: take its stored value 7 without going deeper. Node [4] does not overlap [1, 3]: s"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 2097
+    },
+    {
+      "id": "main/FenwickView",
+      "kind": "main",
+      "component": "FenwickView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A Fenwick tree of 6 cells [1, 3, 3, 10, 5, 11] after query(5).\n\nComponent: FenwickView. Fenwick (binary indexed) tree cells and the bit jumps of each update and query.\nProps:\n  tree: cells 1..n (list index 0 is cell 1)\n  ops: [{type:'update', index, value} | {type:'query', index}]\n  mode: 'sum' | 'max'\n  title: string\nExample call: viz_view(\"FenwickView\", \"FenwickView\", tree=[1, 3, 3, 10, 5, 11], ops=[{\"type\": \"query\", \"index\": 5}])"
+      },
+      "terms": [
+        "covers",
+        "read"
+      ],
+      "reply": "```python\nviz_view(\"FenwickView\", \"FenwickView\", tree=[1, 3, 3, 10, 5, 11], ops=[{\"type\": \"query\", \"index\": 5}], mode='sum')\n```",
+      "code": "viz_view(\"FenwickView\", \"FenwickView\", tree=[1, 3, 3, 10, 5, 11], ops=[{\"type\": \"query\", \"index\": 5}], mode='sum')",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "FenwickView",
+          "title": "FenwickView",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "FenwickView Fenwick tree query(5): sum of positions 1..5. Start at 5, then repeat i -= i & -i: 5 (101, covers 5..5) → 4 (100, covers 1..4). Add 5 + 10 = 15. tree[] — cell i holds the sum of positions i − lowbit(i) + 1 .. i 1 [1] 3 [2] 3 [3] 10 [4] read 5 [5] read 11 [6] [1] covers 1 [2] covers 1..2 [3] covers 3 [4] covers 1..4 [5] covers 5 [6] covers 5..6 written by an update read by a query"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 2144
+    },
+    {
+      "id": "main/TrieView",
+      "kind": "main",
+      "component": "TrieView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Insert the word \"apt\" into a trie already holding \"app\" and \"apple\".\n\nComponent: TrieView. The walk of one word through a trie: each character created, reused or missing.\nProps:\n  word (required): string\n  words: words already in the trie (the walk is derived)\n  mode: 'insert' | 'search'\n  title: string\nExample call: viz_view(\"TrieView\", \"TrieView\", words=[\"app\", \"apple\"], word=\"apt\", mode=\"insert\")"
+      },
+      "terms": [
+        "apt",
+        "created"
+      ],
+      "reply": "```python\nviz_view(\"TrieView\", \"TrieView\", word=\"apt\", words=[\"app\", \"apple\"], mode=\"insert\")\n```",
+      "code": "viz_view(\"TrieView\", \"TrieView\", word=\"apt\", words=[\"app\", \"apple\"], mode=\"insert\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "TrieView",
+          "title": "TrieView",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "TrieView Trie operations apt a reused p reused t created 'a' below the root: the edge already exists, so the node for 'a' is REUSED (shared with an earlier path). 'p' below 'a': the edge already exists, so the node for 'ap' is REUSED (shared with an earlier path). 't' below 'ap': no such edge yet, so a NEW node is created for prefix 'apt'. End of word: 'apt' is stored; its last node is marked as a word end. new node reused node missing edge double border = end of a stored word"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1378
+    },
+    {
+      "id": "main/TrieStateDiagram",
+      "kind": "main",
+      "component": "TrieStateDiagram",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A trie holding \"to\", \"tea\", \"ten\", \"in\" with the prefix \"te\" active.\n\nComponent: TrieStateDiagram. The whole trie as a tree: node prefixes, word ends and pass counts, with the active node.\nProps:\n  words: [string] stored in the trie\n  active: prefix of the active node, e.g. \"te\"\nExample call: viz_view(\"TrieStateDiagram\", \"TrieStateDiagram\", words=[\"to\", \"tea\", \"ten\", \"in\"], active=\"te\")"
+      },
+      "terms": [
+        "te"
+      ],
+      "reply": "```python\nviz_view(\"TrieStateDiagram\", \"TrieStateDiagram\", words=[\"to\", \"tea\", \"ten\", \"in\"], active=\"te\")\n```",
+      "code": "viz_view(\"TrieStateDiagram\", \"TrieStateDiagram\", words=[\"to\", \"tea\", \"ten\", \"in\"], active=\"te\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "TrieStateDiagram",
+          "title": "TrieStateDiagram",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "TrieStateDiagram Trie state · highlighted node is the current lookup or update root: pass 4 · sum 4 root pass 4 · sum 4 t: pass 3 · sum 3 t pass 3 · sum 3 i: pass 1 · sum 1 i pass 1 · sum 1 to: end 1 · pass 1 · sum 1 o end 1 · pass 1 · sum 1 te: pass 2 · sum 2 e pass 2 · sum 2 in: end 1 · pass 1 · sum 1 n end 1 · pass 1 · sum 1 tea: end 1 · pass 1 · sum 1 a end 1 · pass 1 · sum 1 ten: end 1 · pass 1 · sum 1 n end 1 · pass 1 · sum 1"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1501
+    },
+    {
+      "id": "main/LinkedListLane",
+      "kind": "main",
+      "component": "LinkedListLane",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A linked list 1 -> 2 -> 3 -> 4 with pointer slow at index 1 and fast at index 3.\n\nComponent: LinkedListLane. Singly linked list in a row with named pointers, node roles and an optional cycle.\nProps:\n  values: array\n  head: nested {val, next} (a ListNode) instead of values\n  pointers: {name: index} or [{label, index}]\n  roles: {index: 'visited'|'removed'|'match'|'active'}\n  cycleTo: index the tail links back to\n  title: string\n  note: string\nExample call: viz_view(\"LinkedListLane\", \"LinkedListLane\", values=[1, 2, 3, 4], pointers={\"slow\": 1, \"fast\": 3}, roles={\"0\": \"visited\"})"
+      },
+      "terms": [
+        "slow",
+        "fast"
+      ],
+      "reply": "```python\nviz_view(\"LinkedListLane\", \"Linked List with Slow and Fast Pointers\", values=[1, 2, 3, 4], pointers={\"slow\": 1, \"fast\": 3}, roles={\"0\": \"active\", \"1\": \"visited\", \"2\": \"active\", \"3\": \"visited\"}, title=\"Linked List Visualization\", note=\"Slow pointer at index 1, Fast pointer at index 3\")\n```",
+      "code": "viz_view(\"LinkedListLane\", \"Linked List with Slow and Fast Pointers\", values=[1, 2, 3, 4], pointers={\"slow\": 1, \"fast\": 3}, roles={\"0\": \"active\", \"1\": \"visited\", \"2\": \"active\", \"3\": \"visited\"}, title=\"Linked List Visualization\", note=\"Slow pointer at index 1, Fast pointer at index 3\")",
+      "python": {
+        "exitCode": 1,
+        "timedOut": false,
+        "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nTypeError: viz_view() got multiple values for argument 'title'\n",
+        "stdout": ""
+      },
+      "views": [],
+      "checks": {
+        "ranWithoutError": false,
+        "componentCalled": false,
+        "dataAccepted": false,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 3414
+    },
+    {
+      "id": "main/LinkedListGraph",
+      "kind": "main",
+      "component": "LinkedListGraph",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: A cyclic list [3, 2, 0, -4] whose tail points back to index 1, with pointers slow at 1 and fast at 3.\n\nComponent: LinkedListGraph. Linked list with pointer labels, highlighted nodes and a cycle start.\nProps:\n  values: array\n  head: nested {val, next}\n  pointers: {name: index}\n  highlighted: [index]\n  cycleStart: index\n  label: string\nExample call: viz_view(\"LinkedListGraph\", \"LinkedListGraph\", values=[3, 2, 0, -4], pointers={\"slow\": 1, \"fast\": 3}, cycleStart=1)"
+      },
+      "terms": [
+        "slow",
+        "fast"
+      ],
+      "reply": "```python\nviz_view(\"LinkedListGraph\", \"LinkedListGraph\", values=[3, 2, 0, -4], head={'val': 3, 'next': 2}, pointers={'slow': 1, 'fast': 3}, highlighted=[1, 3], cycleStart=1, label=\"Cyclic List\")\n```",
+      "code": "viz_view(\"LinkedListGraph\", \"LinkedListGraph\", values=[3, 2, 0, -4], head={'val': 3, 'next': 2}, pointers={'slow': 1, 'fast': 3}, highlighted=[1, 3], cycleStart=1, label=\"Cyclic List\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "LinkedListGraph",
+          "title": "LinkedListGraph",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "LinkedListGraph Node n0: 3 3 • n0 Node n1: 2 2 • n1 ↑ slow Node n2: 0 0 • n2 Node n3: -4 -4 • n3 ↑ fast"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 2767
+    },
+    {
+      "id": "main/ListPointerView",
+      "kind": "main",
+      "component": "ListPointerView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Reversing a list in progress: nodes 1 -> 2 -> 3 with pointers prev at 1 and curr at 2.\n\nComponent: ListPointerView. Pointer rewiring: nodes, next (and prev) links, detached nodes and the links just rewritten.\nProps:\n  values: array\n  nodes: [{id, val, nextId, prevId?}] for arbitrary wiring\n  pointers: {name: index or node id}\n  detached: [index]\n  doubly: boolean\n  title: string\nExample call: viz_view(\"ListPointerView\", \"ListPointerView\", nodes=[{\"id\": \"a\", \"val\": 1, \"nextId\": None}, {\"id\": \"b\", \"val\": 2, \"nextId\": \"a\"}, {\"id\": \"c\", \"val\": 3, \"nextId\": None}], pointers={\"prev\": \"b\", \"curr\": \"c\"})"
+      },
+      "terms": [
+        "prev",
+        "curr"
+      ],
+      "reply": "```python\nviz_view(\"ListPointerView\", \"ListPointerView\", nodes=[{\"id\": \"1\", \"val\": 1, \"nextId\": \"2\"}, {\"id\": \"2\", \"val\": 2, \"nextId\": \"3\"}, {\"id\": \"3\", \"val\": 3, \"nextId\": None}], pointers={\"prev\": \"1\", \"curr\": \"2\"})\n```",
+      "code": "viz_view(\"ListPointerView\", \"ListPointerView\", nodes=[{\"id\": \"1\", \"val\": 1, \"nextId\": \"2\"}, {\"id\": \"2\", \"val\": 2, \"nextId\": \"3\"}, {\"id\": \"3\", \"val\": 3, \"nextId\": None}], pointers={\"prev\": \"1\", \"curr\": \"2\"})",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "ListPointerView",
+          "title": "ListPointerView",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "ListPointerView Linked list pointers prev #1 1 next → #2 → curr #2 2 next → #3 → #3 3 next → null null"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 3364
+    },
+    {
+      "id": "main/IntervalView",
+      "kind": "main",
+      "component": "IntervalView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Merge intervals [[1,3],[2,6],[8,10]] with interval 0 merged and interval 1 current.\n\nComponent: IntervalView. Intervals as bars on a number line, overlaps in lanes, with a sweep marker and roles.\nProps:\n  intervals (required): [[start, end]] or [{start, end, role?, group?, label?}]\n  roles: {index: current|merged|kept|rejected|active|pending|done}\n  marker: number\n  markerLabel: string\n  closed: boolean\n  title: string\n  note: string\nExample call: viz_view(\"IntervalView\", \"IntervalView\", intervals=[[1, 3], [2, 6], [8, 10]], roles={\"0\": \"merged\", \"1\": \"current\"}, marker=2)"
+      },
+      "terms": [
+        "Intervals",
+        "merged"
+      ],
+      "reply": "```python\nviz_view(\"IntervalView\", \"Merge Intervals\", intervals=[[1, 3], [2, 6], [8, 10]], roles={\"0\": \"merged\", \"1\": \"current\"}, marker=1)\n```",
+      "code": "viz_view(\"IntervalView\", \"Merge Intervals\", intervals=[[1, 3], [2, 6], [8, 10]], roles={\"0\": \"merged\", \"1\": \"current\"}, marker=1)",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "IntervalView",
+          "title": "Merge Intervals",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "Merge Intervals Intervals 1–3 2–6 8–10 1 2 3 4 5 6 7 8 9 10 1 not yet processed"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 2081
+    },
+    {
+      "id": "main/CoordinatePlane",
+      "kind": "main",
+      "component": "CoordinatePlane",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Points (1,3) and (-2,2), and the rectangle from (0,0) to (2,2).\n\nComponent: CoordinatePlane. Points, rectangles and a viewing wedge on a plane.\nProps:\n  points: [[x, y]] or [{x, y, label?, role?}]\n  rects: [{x1, y1, x2, y2, role?}]\n  wedge: {cx, cy, startDeg, widthDeg}\n  title: string\nExample call: viz_view(\"CoordinatePlane\", \"CoordinatePlane\", points=[[1, 3], [-2, 2], [2, -1]], rects=[{\"x1\": 0, \"y1\": 0, \"x2\": 2, \"y2\": 2}])"
+      },
+      "terms": [
+        "(1, 3)"
+      ],
+      "reply": "```python\nviz_view(\"CoordinatePlane\", \"Points and Rectangle\", points=[[1, 3], [-2, 2]], rects=[{\"x1\": 0, \"y1\": 0, \"x2\": 2, \"y2\": 2}])\n```",
+      "code": "viz_view(\"CoordinatePlane\", \"Points and Rectangle\", points=[[1, 3], [-2, 2]], rects=[{\"x1\": 0, \"y1\": 0, \"x2\": 2, \"y2\": 2}])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "CoordinatePlane",
+          "title": "Points and Rectangle",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "Points and Rectangle Plane (1, 3) (-2, 2)"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 2301
+    },
+    {
+      "id": "edge/DisjointSetView/parents form a cycle",
+      "kind": "edge",
+      "component": "DisjointSetView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw DisjointSetView with exactly this data, titled \"parents form a cycle\": {\"parent\": [1, 0]}\n\nComponent: DisjointSetView. Union-find: the parent array and the forest of sets; unions and path compression are found by comparing steps.\nProps:\n  parent (required): [index]\n  size: [number] (derived when omitted)\n  labels: [string]\n  ops: optional explicit find/union ops\nExample call: viz_view(\"DisjointSetView\", \"DisjointSetView\", parent=[0, 0, 1, 3, 3], size=[3, 1, 1, 2, 1])"
+      },
+      "terms": [
+        "cycle"
+      ],
+      "reply": "```python\nviz_view(\"DisjointSetView\", \"parents form a cycle\", parent=[1, 0])\n```",
+      "code": "viz_view(\"DisjointSetView\", \"parents form a cycle\", parent=[1, 0])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "DisjointSetView",
+          "title": "parents form a cycle",
+          "ok": false,
+          "errors": [
+            "parent links form a cycle, so there is no root"
+          ],
+          "warnings": [],
+          "rendered": "parents form a cycle parent links form a cycle, so there is no root"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 969
+    },
+    {
+      "id": "edge/HeapView/items break the heap order",
+      "kind": "edge",
+      "component": "HeapView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw HeapView with exactly this data, titled \"items break the heap order\": {\"items\": [1, 5, 2, 0], \"order\": \"min\"}\n\nComponent: HeapView. Binary heap as a tree and as its array, with each push and pop explained when ops are given or found by comparing steps.\nProps:\n  items (required): heap array in heap order (a heapq list)\n  order: 'min' | 'max'\n  compare: [index]\n  ops: [{type:'push'|'pop', value}] optional\n  title: string\nExample call: viz_view(\"HeapView\", \"HeapView\", title=\"min-heap\", items=[1, 3, 2, 7, 4], order=\"min\")"
+      },
+      "terms": [
+        "not a min-heap"
+      ],
+      "reply": "```python\nviz_view(\"HeapView\", \"HeapView\", items=[1, 5, 2, 0], order=\"min\", title=\"items break the heap order\")\n```",
+      "code": "viz_view(\"HeapView\", \"HeapView\", items=[1, 5, 2, 0], order=\"min\", title=\"items break the heap order\")",
+      "python": {
+        "exitCode": 1,
+        "timedOut": false,
+        "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nTypeError: viz_view() got multiple values for argument 'title'\n",
+        "stdout": ""
+      },
+      "views": [],
+      "checks": {
+        "ranWithoutError": false,
+        "componentCalled": false,
+        "dataAccepted": false,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 1644
+    },
+    {
+      "id": "edge/FenwickView/update outside the tree",
+      "kind": "edge",
+      "component": "FenwickView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw FenwickView with exactly this data, titled \"update outside the tree\": {\"tree\": [1, 2, 3], \"ops\": [{\"type\": \"update\", \"index\": 9, \"value\": 1}]}\n\nComponent: FenwickView. Fenwick (binary indexed) tree cells and the bit jumps of each update and query.\nProps:\n  tree: cells 1..n (list index 0 is cell 1)\n  ops: [{type:'update', index, value} | {type:'query', index}]\n  mode: 'sum' | 'max'\n  title: string\nExample call: viz_view(\"FenwickView\", \"FenwickView\", tree=[1, 3, 3, 10, 5, 11], ops=[{\"type\": \"query\", \"index\": 5}])"
+      },
+      "terms": [
+        "outside the tree"
+      ],
+      "reply": "```python\nviz_view(\"FenwickView\", \"update outside the tree\", tree=[1, 2, 3], ops=[{\"type\": \"update\", \"index\": 9, \"value\": 1}], mode='sum')\n```",
+      "code": "viz_view(\"FenwickView\", \"update outside the tree\", tree=[1, 2, 3], ops=[{\"type\": \"update\", \"index\": 9, \"value\": 1}], mode='sum')",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "FenwickView",
+          "title": "update outside the tree",
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "rendered": "update outside the tree Fenwick tree update(9): position 9 is outside the tree, so no cell changes. tree[] — cell i holds the sum of positions i − lowbit(i) + 1 .. i 1 [1] 2 [2] 3 [3] [1] covers 1 [2] covers 1..2 [3] covers 3 written by an update read by a query"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 2075
+    },
+    {
+      "id": "edge/SegtreeView/query outside the array",
+      "kind": "edge",
+      "component": "SegtreeView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw SegtreeView with exactly this data, titled \"query outside the array\": {\"values\": [1, 2, 3], \"query\": [0, 9]}\n\nComponent: SegtreeView. Segment tree with stored values and lazy tags; give values plus a query or update to see which nodes are visited, covered or skipped.\nProps:\n  values: leaf values (up to 32)\n  mode: 'sum-add' | 'max-add' | 'max-assign' | 'cover-assign'\n  query: [l, r]\n  update: [l, r, tag]\n  title: string\n  note: string\nExample call: viz_view(\"SegtreeView\", \"SegtreeView\", values=[1, 3, 5, 7, 9, 11], mode=\"sum-add\", query=[1, 3])"
+      },
+      "terms": [
+        "query end"
+      ],
+      "reply": "```python\nviz_view(\"SegtreeView\", \"query outside the array\", values=[1, 2, 3], query=[0, 9])\n```",
+      "code": "viz_view(\"SegtreeView\", \"query outside the array\", values=[1, 2, 3], query=[0, 9])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "SegtreeView",
+          "title": "query outside the array",
+          "ok": false,
+          "errors": [
+            "query end is 9; it must be from 0 to 2"
+          ],
+          "warnings": [],
+          "rendered": "query outside the array query end is 9; it must be from 0 to 2"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1507
+    },
+    {
+      "id": "edge/LinkedListLane/pointer past the end",
+      "kind": "edge",
+      "component": "LinkedListLane",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw LinkedListLane with exactly this data, titled \"pointer past the end\": {\"values\": [1, 2], \"pointers\": {\"fast\": 5}}\n\nComponent: LinkedListLane. Singly linked list in a row with named pointers, node roles and an optional cycle.\nProps:\n  values: array\n  head: nested {val, next} (a ListNode) instead of values\n  pointers: {name: index} or [{label, index}]\n  roles: {index: 'visited'|'removed'|'match'|'active'}\n  cycleTo: index the tail links back to\n  title: string\n  note: string\nExample call: viz_view(\"LinkedListLane\", \"LinkedListLane\", values=[1, 2, 3, 4], pointers={\"slow\": 1, \"fast\": 3}, roles={\"0\": \"visited\"})"
+      },
+      "terms": [
+        "pointer fast"
+      ],
+      "reply": "```python\nviz_view(\"LinkedListLane\", \"pointer past the end\", values=[1, 2], pointers={\"fast\": 5})\n```",
+      "code": "viz_view(\"LinkedListLane\", \"pointer past the end\", values=[1, 2], pointers={\"fast\": 5})",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "LinkedListLane",
+          "title": "pointer past the end",
+          "ok": false,
+          "errors": [
+            "pointer fast is 5; it must be from 0 to 1"
+          ],
+          "warnings": [],
+          "rendered": "pointer past the end pointer fast is 5; it must be from 0 to 1"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1402
+    },
+    {
+      "id": "edge/IntervalView/interval with start after end",
+      "kind": "edge",
+      "component": "IntervalView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw IntervalView with exactly this data, titled \"interval with start after end\": {\"intervals\": [[5, 2]]}\n\nComponent: IntervalView. Intervals as bars on a number line, overlaps in lanes, with a sweep marker and roles.\nProps:\n  intervals (required): [[start, end]] or [{start, end, role?, group?, label?}]\n  roles: {index: current|merged|kept|rejected|active|pending|done}\n  marker: number\n  markerLabel: string\n  closed: boolean\n  title: string\n  note: string\nExample call: viz_view(\"IntervalView\", \"IntervalView\", intervals=[[1, 3], [2, 6], [8, 10]], roles={\"0\": \"merged\", \"1\": \"current\"}, marker=2)"
+      },
+      "terms": [
+        "start after its end"
+      ],
+      "reply": "```python\nviz_view(\"IntervalView\", \"interval with start after end\", intervals=[[5, 2]])\n```",
+      "code": "viz_view(\"IntervalView\", \"interval with start after end\", intervals=[[5, 2]])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "IntervalView",
+          "title": "interval with start after end",
+          "ok": false,
+          "errors": [
+            "interval [5, 2] has its start after its end"
+          ],
+          "warnings": [],
+          "rendered": "interval with start after end interval [5, 2] has its start after its end"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1199
+    },
+    {
+      "id": "edge/WeightedGraphView/too many nodes to draw",
+      "kind": "edge",
+      "component": "WeightedGraphView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw WeightedGraphView with exactly this data, titled \"too many nodes to draw\": {\"labels\": 20, \"edges\": [[0, 1, 1]]}\n\nComponent: WeightedGraphView. Weighted graph with distances, settled nodes, the priority queue and edge states (Dijkstra, Prim, Kruskal, Bellman-Ford).\nProps:\n  labels: [string] or n\n  edges (required): [[u, v, w]]\n  directed: boolean\n  dist: [number|null|Infinity]\n  settled: [node] or [boolean]\n  active: node\n  pq: [value]\n  chosen: [edge index]\n  rejected: [edge index]\n  total: number\n  title: string\nExample call: viz_view(\"WeightedGraphView\", \"WeightedGraphView\", title=\"Dijkstra\", n=4, edges=[[0, 1, 4], [0, 2, 1], [2, 1, 2], [1, 3, 5]], directed=True, dist=[0, 3, 1, None], settled=[0, 2], active=1, pq=[\"(3, 1)\", \"(8, 3)\"])"
+      },
+      "terms": [
+        "20 nodes",
+        "not drawn"
+      ],
+      "reply": "```python\nviz_view(\"WeightedGraphView\", \"WeightedGraphView\", labels=20, edges=[[0, 1, 1]], title=\"too many nodes to draw\")\n```",
+      "code": "viz_view(\"WeightedGraphView\", \"WeightedGraphView\", labels=20, edges=[[0, 1, 1]], title=\"too many nodes to draw\")",
+      "python": {
+        "exitCode": 1,
+        "timedOut": false,
+        "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nTypeError: viz_view() got multiple values for argument 'title'\n",
+        "stdout": ""
+      },
+      "views": [],
+      "checks": {
+        "ranWithoutError": false,
+        "componentCalled": false,
+        "dataAccepted": false,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 1771
+    },
+    {
+      "id": "edge/RecordStateTable/row with the wrong number of cells",
+      "kind": "edge",
+      "component": "RecordStateTable",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw RecordStateTable with exactly this data, titled \"row with the wrong number of cells\": {\"columns\": [\"a\", \"b\"], \"rows\": [[1]]}\n\nComponent: RecordStateTable. A small table of records with one active row.\nProps:\n  columns: [string]\n  rows (required): [[cell]] or [{column: cell}]\n  activeRow: index\n  label: string\nExample call: viz_view(\"RecordStateTable\", \"RecordStateTable\", label=\"Tasks\", columns=[\"task\", \"start\", \"end\"], rows=[[\"A\", 0, 3], [\"B\", 2, 5]], activeRow=1)"
+      },
+      "terms": [
+        "1 cells but there are 2 columns"
+      ],
+      "reply": "```python\nviz_view(\"RecordStateTable\", \"row with the wrong number of cells\", columns=[\"a\", \"b\"], rows=[[1]])\n```",
+      "code": "viz_view(\"RecordStateTable\", \"row with the wrong number of cells\", columns=[\"a\", \"b\"], rows=[[1]])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "RecordStateTable",
+          "title": "row with the wrong number of cells",
+          "ok": false,
+          "errors": [
+            "row 0 has 1 cells but there are 2 columns"
+          ],
+          "warnings": [],
+          "rendered": "row with the wrong number of cells row 0 has 1 cells but there are 2 columns"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1422
+    },
+    {
+      "id": "edge/TrieView/empty word",
+      "kind": "edge",
+      "component": "TrieView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw TrieView with exactly this data, titled \"empty word\": {\"word\": \"\", \"words\": [\"a\"]}\n\nComponent: TrieView. The walk of one word through a trie: each character created, reused or missing.\nProps:\n  word (required): string\n  words: words already in the trie (the walk is derived)\n  mode: 'insert' | 'search'\n  title: string\nExample call: viz_view(\"TrieView\", \"TrieView\", words=[\"app\", \"apple\"], word=\"apt\", mode=\"insert\")"
+      },
+      "terms": [
+        "no walk to show"
+      ],
+      "reply": "```python\nviz_view(\"TrieView\", \"empty word\", word=\"\", words=[\"a\"], mode=\"search\")\n```",
+      "code": "viz_view(\"TrieView\", \"empty word\", word=\"\", words=[\"a\"], mode=\"search\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "TrieView",
+          "title": "empty word",
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "The word is empty, so there is no walk to show."
+          ],
+          "rendered": "empty word The word is empty, so there is no walk to show."
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1159
+    },
+    {
+      "id": "edge/GraphTraversalView/edge to a missing node",
+      "kind": "edge",
+      "component": "GraphTraversalView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw GraphTraversalView with exactly this data, titled \"edge to a missing node\": {\"n\": 3, \"edges\": [[0, 5]]}\n\nComponent: GraphTraversalView. BFS/DFS on a graph or grid: current node, neighbour, visited set, frontier (queue or stack) and finished nodes.\nProps:\n  n: node count\n  edges: [[u, v]]\n  adjacency: adjacency list or dict (instead of edges)\n  directed: boolean\n  labels: [string]\n  current: node\n  neighbour: node\n  visited: [node]\n  frontier: [node]\n  frontierKind: 'queue' | 'stack'\n  done: [node]\n  tags: {node: text}\n  grid: [[cell]] for grid graphs (nodes are r*cols+c)\n  title: string\nExample call: viz_view(\"GraphTraversalView\", \"GraphTraversalView\", title=\"BFS\", n=5, edges=[[0, 1], [0, 2], [1, 3], [2, 4]], current=1, visited=[0, 1, 2], frontier=[2, 3], frontierKind=\"queue\")"
+      },
+      "terms": [
+        "edge end"
+      ],
+      "reply": "```python\nviz_view(\"GraphTraversalView\", \"edge to a missing node\", n=3, edges=[[0, 5]])\n```",
+      "code": "viz_view(\"GraphTraversalView\", \"edge to a missing node\", n=3, edges=[[0, 5]])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "GraphTraversalView",
+          "title": "edge to a missing node",
+          "ok": false,
+          "errors": [
+            "edge end is 5; it must be from 0 to 2"
+          ],
+          "warnings": [],
+          "rendered": "edge to a missing node edge end is 5; it must be from 0 to 2"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1441
+    },
+    {
+      "id": "edge/PointerRail/pointer beyond the array",
+      "kind": "edge",
+      "component": "PointerRail",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw PointerRail with exactly this data, titled \"pointer beyond the array\": {\"values\": [1, 2, 3], \"pointers\": {\"right\": 7}}\n\nComponent: PointerRail. Array with named pointers above cells, an optional search window and highlighted cells.\nProps:\n  values (required): array\n  pointers: {name: index} or [{label, index, tone?}]\n  range: [lo, hi] window\n  highlight: [index]\n  title: string\n  note: string\nExample call: viz_view(\"PointerRail\", \"PointerRail\", title=\"Two pointers\", values=[1, 2, 4, 7, 11], pointers={\"left\": 0, \"right\": 4}, range=[0, 4])"
+      },
+      "terms": [
+        "pointer right",
+        "from 0 to 2"
+      ],
+      "reply": "```python\nviz_view(\"PointerRail\", \"PointerRail\", values=[1, 2, 3], pointers={\"right\": 7}, title=\"pointer beyond the array\")\n```",
+      "code": "viz_view(\"PointerRail\", \"PointerRail\", values=[1, 2, 3], pointers={\"right\": 7}, title=\"pointer beyond the array\")",
+      "python": {
+        "exitCode": 1,
+        "timedOut": false,
+        "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nTypeError: viz_view() got multiple values for argument 'title'\n",
+        "stdout": ""
+      },
+      "views": [],
+      "checks": {
+        "ranWithoutError": false,
+        "componentCalled": false,
+        "dataAccepted": false,
+        "termsShown": false
+      },
+      "pass": false,
+      "millis": 1699
+    },
+    {
+      "id": "edge/StackqView/lane over the drawing limit",
+      "kind": "edge",
+      "component": "StackqView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw StackqView with exactly this data, titled \"lane over the drawing limit\": {\"queue\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]}\n\nComponent: StackqView. Stacks, queues and deques with their open ends; new items and removed items are found by comparing with the previous step.\nProps:\n  lanes: [{name, kind: stack|queue|deque, items: [value]}]\n  stack: array shortcut\n  queue: array shortcut\n  deque: array shortcut\nExample call: viz_view(\"StackqView\", \"StackqView\", lanes=[{\"name\": \"window\", \"kind\": \"deque\", \"items\": [5, 3, 1]}])"
+      },
+      "terms": [
+        "not drawn"
+      ],
+      "reply": "```python\nviz_view(\"StackqView\", \"lane over the drawing limit\", lanes=[{\"name\": \"queue\", \"kind\": \"queue\", \"items\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]}])\n```",
+      "code": "viz_view(\"StackqView\", \"lane over the drawing limit\", lanes=[{\"name\": \"queue\", \"kind\": \"queue\", \"items\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]}])",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "StackqView",
+          "title": "lane over the drawing limit",
+          "ok": false,
+          "errors": [
+            "lane queue holds 30 items; lanes over 24 are not drawn"
+          ],
+          "warnings": [],
+          "rendered": "lane over the drawing limit lane queue holds 30 items; lanes over 24 are not drawn"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 5156
+    },
+    {
+      "id": "edge/BinaryTreeView/null at the root",
+      "kind": "edge",
+      "component": "BinaryTreeView",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw BinaryTreeView with exactly this data, titled \"null at the root\": {\"values\": [None, 1]}\n\nComponent: BinaryTreeView. Binary tree with a state and a caption per node.\nProps:\n  root: nested {val, left, right} (a TreeNode)\n  values: level-order list with null gaps (instead of root)\n  states: {node value or path: 'current'|'visited'|'found'|...}\n  labels: {node value or path: caption}\n  label: string\nExample call: viz_view(\"BinaryTreeView\", \"BinaryTreeView\", values=[4, 2, 7, 1, 3], states={\"2\": \"current\", \"4\": \"visited\"}, labels={\"2\": \"here\"})"
+      },
+      "terms": [
+        "root"
+      ],
+      "reply": "```python\nviz_view(\"BinaryTreeView\", \"null at the root\", values=[None, 1], labels={\"\": \"null at the root\"})\n```",
+      "code": "viz_view(\"BinaryTreeView\", \"null at the root\", values=[None, 1], labels={\"\": \"null at the root\"})",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "BinaryTreeView",
+          "title": "null at the root",
+          "ok": false,
+          "errors": [
+            "values: the first entry (the root) is null"
+          ],
+          "warnings": [],
+          "rendered": "null at the root values: the first entry (the root) is null"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1406
+    },
+    {
+      "id": "edge/AnswerRangeBar/probe outside the range",
+      "kind": "edge",
+      "component": "AnswerRangeBar",
+      "prompt": {
+        "system": "You write a short Python program that draws visuals for a student.\nDraw a visual by calling viz_view(component, title, **props), once per visual. viz_view is already defined: do not define or import it.\nProps are plain Python data: lists, dicts, numbers, strings, True, False and None. Use only the component and the props listed, with their names exactly as written.\nReply with one Python code block and no other text.",
+        "user": "Task: Draw AnswerRangeBar with exactly this data, titled \"probe outside the range\": {\"min\": 1, \"max\": 10, \"low\": 3, \"high\": 12}\n\nComponent: AnswerRangeBar. Binary search on the answer: the range still possible, the probe and its verdict.\nProps:\n  min: number\n  max: number\n  low (required): number\n  high (required): number\n  probe: number\n  verdict: 'feasible' | 'infeasible' | string\n  title: string\nExample call: viz_view(\"AnswerRangeBar\", \"AnswerRangeBar\", min=1, max=20, low=5, high=12, probe=8, verdict=\"feasible\")"
+      },
+      "terms": [
+        "min ≤ low ≤ high ≤ max"
+      ],
+      "reply": "```python\nviz_view(\"AnswerRangeBar\", \"probe outside the range\", min=1, max=10, low=3, high=12, probe=8, verdict=\"infeasible\")\n```",
+      "code": "viz_view(\"AnswerRangeBar\", \"probe outside the range\", min=1, max=10, low=3, high=12, probe=8, verdict=\"infeasible\")",
+      "python": {
+        "exitCode": 0,
+        "timedOut": false,
+        "stderr": "",
+        "stdout": "\n"
+      },
+      "views": [
+        {
+          "component": "AnswerRangeBar",
+          "title": "probe outside the range",
+          "ok": false,
+          "errors": [
+            "need min ≤ low ≤ high ≤ max; got 1, 3, 12, 10"
+          ],
+          "warnings": [],
+          "rendered": "probe outside the range need min ≤ low ≤ high ≤ max; got 1, 3, 12, 10"
+        }
+      ],
+      "checks": {
+        "ranWithoutError": true,
+        "componentCalled": true,
+        "dataAccepted": true,
+        "termsShown": true
+      },
+      "pass": true,
+      "millis": 1887
+    }
+  ]
+}
