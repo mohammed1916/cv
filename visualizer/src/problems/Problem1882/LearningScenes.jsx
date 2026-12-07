@@ -1,6 +1,8 @@
 // Scenes for the guided story. Each edge case has its own scene; implementation scenes draw from the trace beat.
 import { definition } from './definition';
-import { edgeExamples, edgeScenes } from './learningSteps';
+import { edgeExamples, edgeScenes, CASES, FLOW, formatInput } from './learningSteps';
+import { CaseScene } from '../../components/shared/CaseScene';
+import ServerQueueVisual from './ServerQueueVisual';
 export { getLearningSteps } from './learningSteps';
 
 const chip = { fontFamily: 'monospace', padding: '3px 8px', border: '1px solid var(--border)', borderRadius: 6, background: 'var(--surface2)', color: 'var(--text)' };
@@ -26,8 +28,12 @@ function StepState({ step }) {
   </div>;
 }
 
-export default function LearningScenes({ scene, beat, run }) {
+export default function LearningScenes({ scene, beat, run, seekBeat }) {
   const id = scene.id;
+  const item = CASES.find(entry => entry.id === id);
+  // The before/after cards reuse the normal-view scheduling visual unchanged.
+  if (item) return <CaseScene definition={definition} cases={CASES} item={item} flow={FLOW} formatInput={formatInput}
+    renderState={step => <ServerQueueVisual run={null} step={step} />} seekBeat={seekBeat} />;
   if (id === 'input-output') return <>
     <p>Input: servers, a list of weights, and tasks, a list of durations. Task i arrives at time i.</p>
     <p>Output: one server index for each task, in task order.</p>

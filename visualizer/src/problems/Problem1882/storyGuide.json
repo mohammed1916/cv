@@ -99,6 +99,12 @@
         "label": "Implement",
         "title": "Build the solution",
         "scenes": [
+          { "id": "case-check", "title": "A server is idle" },
+          { "id": "case-wait", "title": "Every server is busy" },
+          { "id": "case-rerelease", "title": "Release after the wait" },
+          { "id": "case-choose", "title": "Choose the lightest server" },
+          { "id": "case-assign", "title": "Schedule the finish" },
+          { "id": "case-done", "title": "Every task assigned" },
           { "id": "start", "title": "Start with every server idle" },
           { "id": "inspect", "title": "Inspect arrivals, releases and choices" },
           { "id": "update", "title": "Assign the chosen server" },

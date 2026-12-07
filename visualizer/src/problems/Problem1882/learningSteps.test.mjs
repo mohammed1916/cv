@@ -38,7 +38,7 @@ test('implementation beats come from the trace frames with the matching phase', 
     })
   }
   const implementationIds = stage('implementation').scenes.map(scene => scene.id)
-  assert.deepEqual(implementationIds, ['start', 'inspect', 'update', 'done'])
+  assert.deepEqual(implementationIds, ['case-check', 'case-wait', 'case-rerelease', 'case-choose', 'case-assign', 'case-done', 'start', 'inspect', 'update', 'done'])
 })
 
 test('edge examples are authored, limited in number, and produce the answers the scenes describe', () => {
@@ -59,4 +59,20 @@ test('edge examples keep the claimed behaviour (tie, idle gap, single server, si
   assert.equal(definition.build(edgeExamples.single).result.length, 1)
   const simultaneous = definition.build(edgeExamples.simultaneous)
   assert.deepEqual(simultaneous.frames.filter(frame => frame.scheduling?.event === 'Choose' && frame.scheduling.time === 4).map(frame => frame.scheduling.selected), [1, 0])
+})
+
+test('each case reaches its flow state from the state before it', async () => {
+  const { CASES, FLOW } = await import('./learningSteps.js')
+  const { caseFrames, caseForFlowItems } = await import('../../components/shared/caseLessons.js')
+  const ids = new Set(FLOW.nodes.map(node => node.id))
+  const edges = new Set(FLOW.edges.map(edge => `${edge.from}>${edge.to}`))
+  for (const item of CASES) {
+    const { before, after } = caseFrames(definition, item)
+    assert.equal(after.node, item.target, item.id)
+    assert.ok(edges.has(`${before.node}>${after.node}`), item.id)
+    const beats = getLearningSteps({ scene: { id: item.id, title: item.title }, run: null })
+    assert.equal(beats[0].caseId, item.id)
+  }
+  for (const frame of definition.build({ servers: [3, 1], tasks: [4, 3, 1, 2] }).frames) assert.ok(ids.has(frame.node), frame.node)
+  assert.ok(Object.keys(caseForFlowItems(definition, CASES)).length > 0)
 })
