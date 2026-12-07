@@ -140,20 +140,28 @@
         "title": "Build the solution",
         "scenes": [
           {
-            "id": "start",
-            "title": "Start at house 0"
+            "id": "case-skip",
+            "title": "Case: empty cell"
           },
           {
-            "id": "inspect",
-            "title": "Inspect each hamster"
+            "id": "case-right",
+            "title": "Case: Rule 1, right cell"
           },
           {
-            "id": "update",
-            "title": "Place a bucket"
+            "id": "case-left",
+            "title": "Case: Rule 2, left cell"
           },
           {
-            "id": "done",
-            "title": "Return the count"
+            "id": "case-fail",
+            "title": "Case: Rule 3, return -1"
+          },
+          {
+            "id": "case-done",
+            "title": "Case: the scan finishes"
+          },
+          {
+            "id": "your-input",
+            "title": "Your input"
           }
         ]
       }

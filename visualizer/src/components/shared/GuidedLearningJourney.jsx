@@ -108,12 +108,15 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       const target = event.target;
       if (target.closest?.('.guided-dialog')) {
         const button = target.closest('button');
-        if (button && (button.type === 'submit' || button.closest('.algorithm-workspace__examples'))) closeInput();
+        // Presets run on click. Run input is a form submit, so it closes in onSubmitCapture: closing on its click
+        // would unmount the form before the browser submits it, and the new input would never run.
+        if (button?.closest('.algorithm-workspace__examples')) closeInput();
         return;
       }
       // Backdrop: any click outside the open dialog, other than its trigger, closes it.
       if (inputOpen && !target.closest?.('summary')) closeInput();
     } : undefined}
+    onSubmitCapture={guide.layout === 'split' ? () => closeInput() : undefined}
     onKeyDown={guide.layout === 'split' ? event => {
       if (event.key === 'Escape' && inputOpen) closeInput();
     } : undefined}>
@@ -139,7 +142,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     {/* Step controls sit right under the Progress bar: see where you are, then play or step before reading. */}
     {!execution && <div className="guided-learning__controls">{<><button onClick={() => seek(0)}>↻ Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}>‹ Back</button><button aria-pressed={playing} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? 'Ⅱ Pause' : index === count - 1 ? '↻ Replay' : '▶ Play'}</button><button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next ›</button></div><span>Learning step {index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></>}</div>}
     {!execution && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
-    <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : <>{renderScene({ stage, scene: current.scene, index, beat: current, run })}{guide.layout === 'split' && current?.step?.decision && <div role="status" className="guided-decision" data-status={current.step.decision.status}>{current.step.decision.text}</div>}</>}</div>
+    <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : <>{renderScene({ stage, scene: current.scene, index, beat: current, run, onExit, seekBeat: match => { const i = steps.findIndex(match); if (i >= 0) seek(i); } })}{guide.layout === 'split' && current?.step?.decision && <div role="status" className="guided-decision" data-status={current.step.decision.status}>{current.step.decision.text}</div>}</>}</div>
     {!execution && <div className="guided-learning__caption" role="status"><strong>{current?.title}</strong><p>{spoken}</p></div>}
     {execution && !playbackOpen ? <footer className="local-dock-restore"><button type="button" className="local-dock-shelf" aria-expanded={false} onClick={() => setPlaybackOpen(true)}>▴ Playback</button></footer>
       : execution ? <div className="guided-float" data-open={playbackOpen} aria-label="Walkthrough playback">

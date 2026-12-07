@@ -59,6 +59,8 @@ export const definition = {
     }
     return hamsters;
   },
+  // Each frame records flowPath: the flow-graph states the code passed through since the previous frame
+  // (see FLOW below), so the state graph shows the real route, including skipped empty cells.
   build(hamsters) {
     const cells = [...hamsters];
     const n = cells.length;
@@ -66,32 +68,48 @@ export const definition = {
     const frames = [];
     let house = 0;
     let buckets = 0;
-    const snap = (phase, line, message, why, extra = {}) => frames.push({
-      phase, activeLine: line, pythonLine: line, message, why, house, buckets,
-      cells: cells.join(''), placed: [...placed].sort((a, b) => a - b), ...extra,
-    });
+    let trail = ['start'];
+    const snap = (phase, line, message, why, extra = {}) => {
+      frames.push({
+        phase, activeLine: line, pythonLine: line, message, why, house, buckets,
+        cells: cells.join(''), placed: [...placed].sort((a, b) => a - b),
+        flowPath: trail, node: trail.at(-1), ...extra,
+      });
+      trail = [];
+    };
 
-    snap('start', LINE.start, `Start at house 0 with 0 buckets for ${n} cells.`, reasons.start);
-    while (house < n) {
+    snap('start', LINE.start, `Set house = 0 and buckets = 0 for ${n} cells.`, reasons.start);
+    for (;;) {
+      trail.push('loop');
+      if (!(house < n)) break;
+      trail.push('check');
       if (cells[house] === 'H') {
-        snap('inspect', LINE.inspect, `House ${house} is a hamster. Check the right cell first.`, reasons.inspect);
+        snap('inspect', LINE.inspect, `hamsters[${house}] is H. Rule 1: use the right cell if hamsters[${house + 1}] is '.'. Rule 2: otherwise use the left cell if hamsters[${house - 1}] is '.'. Rule 3: otherwise return -1.`, reasons.inspect);
         if (house + 1 < n && cells[house + 1] === '.') {
+          trail.push('right');
           placed.add(house + 1);
           buckets += 1;
-          snap('update', LINE.right, `Place a bucket at ${house + 1} and count it. House ${house + 2} is skipped for this check because the bucket can feed it.`, reasons.right, { branch: 'right', decision: { status: 'match', text: '✓ Right cell is empty → place a bucket at i + 1' } });
+          snap('update', LINE.right, `Rule 1: hamsters[${house + 1}] is '.', so buckets becomes ${buckets} with a bucket at ${house + 1}. That bucket also feeds house ${house + 2}, so house += 2 skips it.`, reasons.right,
+            { branch: 'right', decision: { status: 'match', text: '✓ Right cell is empty → place a bucket at i + 1' } });
           house += 2;
         } else if (house - 1 >= 0 && cells[house - 1] === '.') {
+          trail.push('left');
           placed.add(house - 1);
           buckets += 1;
-          snap('update', LINE.left, `The right cell is blocked, so place a bucket at ${house - 1} and count it.`, reasons.left, { branch: 'left', decision: { status: 'fallback', text: '↳ Right blocked, left cell is empty → place a bucket at i − 1' } });
+          snap('update', LINE.left, `Rule 2: hamsters[${house + 1}] is not '.', but hamsters[${house - 1}] is, so buckets becomes ${buckets} with a bucket at ${house - 1}.`, reasons.left,
+            { branch: 'left', decision: { status: 'fallback', text: '↳ Right blocked, left cell is empty → place a bucket at i − 1' } });
         } else {
-          snap('done', LINE.fail, `House ${house} has no empty neighbour. Return -1.`, reasons.fail, { result: -1, branch: 'fail', decision: { status: 'fail', text: '✕ Neither neighbour is empty → return -1' } });
-          return { frames, result: -1 };
+          trail.push('fail');
+          snap('done', LINE.fail, `Rule 3: neither neighbour of house ${house} is '.', so it cannot be fed. Return -1.`, reasons.fail,
+            { result: -1, branch: 'fail', decision: { status: 'fail', text: '✕ Neither neighbour is empty → return -1' } });
+          return { frames, result: -1, input: { s: hamsters } };
         }
       }
+      trail.push('next');
       house += 1;
     }
-    snap('done', LINE.done, `Every hamster is fed. Return ${buckets}.`, reasons.done, { result: buckets });
-    return { frames, result: buckets };
+    trail.push('done');
+    snap('done', LINE.done, `house reached ${n}, so every hamster is fed. Return buckets = ${buckets}.`, reasons.done, { result: buckets });
+    return { frames, result: buckets, input: { s: hamsters } };
   },
 };
