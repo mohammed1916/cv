@@ -1842,3 +1842,14 @@ button.access-toolbar-btn.pro[data-dev-pro=true] {
   margin-top: 12px;
   font-size: 13px;
 }
+/* Inside the VS Code panel the page fills the panel edge to edge, not a centred reading column. */
+html[data-host="vscode"] .app,
+html[data-host="vscode"] .app.layout-normal,
+html[data-host="vscode"] .app.layout-wide {
+  --page-shell-max-width: none;
+  --page-shell-padding: 0.75rem;
+}
+html[data-host="vscode"] .runtime-playground--normal,
+html[data-host="vscode"] .runtime-playground--wide {
+  max-width: none;
+}

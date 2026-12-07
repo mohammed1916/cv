@@ -259,7 +259,32 @@ function requireApiKey(config, label) {
   return key
 }
 
+// On localhost the dev server relays Ollama Cloud through /api/chat, which adds OLLAMA_API_KEY from .env on the
+// server. That avoids the browser CORS block on ollama.com and keeps the key out of the bundle. A key typed in
+// the settings still wins for that request. Hosted pages keep calling ollama.com directly with the typed key.
+function usesLocalCloudRelay() {
+  return typeof window !== 'undefined' && canUseLocalOllama()
+}
+
 export function buildOllamaCloudRequest(messages, config) {
+  if (usesLocalCloudRelay()) {
+    const typedKey = String(config.ollamaApiKey || '').trim()
+    const body = {
+      provider: 'ollama-cloud',
+      model: config.model || defaultChatModel('ollama-cloud'),
+      stream: true,
+      messages: messages.map((message) => ({ role: message.role, text: message.text })),
+      ...(typedKey ? { ollamaApiKey: typedKey } : null),
+    }
+    return {
+      url: '/api/chat',
+      init: {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: assertSmallRequest(body),
+      },
+    }
+  }
   const key = requireApiKey(
     { ollamaApiKey: config.ollamaApiKey },
     'Ollama Cloud',
