@@ -916,8 +916,23 @@
   white-space: nowrap;
   pointer-events: none;
 }
+
 /* Maximized panel: its hint sits in the panel header beside the restore button, not in the bottom bar. */
-.local-dock-maximized-hint { font-size: 11px; color: var(--text-muted); white-space: nowrap; align-self: center; }
+.local-dock-maximized-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  align-self: center;
+}
 
 /* Scroll hints are text, not buttons: no circle, so they are not mistaken for a control. */
-.local-dock-scroll-edge.is-up span { border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--text-muted); font-size: 11px; }
+.local-dock-scroll-edge.is-up span {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+/* Soft shadow cast upward onto the panel above the bottom bar. */
+.local-dock-restore { box-shadow: 0 -6px 16px -6px rgb(0 0 0 / 0.35); }
