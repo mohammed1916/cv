@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { definition } from './definition';
 import { altCode, edgeExamples, CASES, caseFrames, FLOW, FLOW_NAMES } from './learningSteps';
 import StateFlowGraph from '../../components/shared/StateFlowGraph';
@@ -18,18 +19,24 @@ const CASE_FOR = {
 };
 
 // One case: the smallest input that reaches it, the state just before, and the state the code produces.
-function CaseScene({ item, seekBeat }) {
+// Clicking a state or arrow in the graph switches the cards to that state's case, and they stay on it.
+function CaseScene({ item: sceneCase, seekBeat }) {
+  const [shownId, setShownId] = useState(sceneCase.id);
+  const item = CASES.find(entry => entry.id === shownId) ?? sceneCase;
   const { before, after } = caseFrames(item);
   const route = [before.node, ...after.flowPath];
   // Popup extra: a link to the case that shows this state or transition, unless it is this case.
   const renderDetails = open => {
     const caseId = CASE_FOR[open.id];
-    if (!caseId || caseId === item.id || !seekBeat) return null;
+    if (!caseId || caseId === sceneCase.id || !seekBeat) return null;
     return <button type="button" style={{ ...linkButton, justifySelf: 'start' }} onClick={() => seekBeat(beat => beat.caseId === caseId)}>
-      Show the case: {CASES.find(entry => entry.id === caseId).title} →
+      Go to the lesson for this case →
     </button>;
   };
   return <div style={{ display: 'grid', gap: 12, width: '100%' }}>
+    <p style={{ margin: 0, fontSize: 13, fontWeight: 600, textAlign: 'center' }} aria-live="polite">
+      Showing: {item.title}{item.id !== sceneCase.id ? ' (picked in the graph)' : ''}
+    </p>
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, alignItems: 'stretch' }}>
       <section style={card} aria-label="State before this case">
         <strong style={{ fontSize: 13 }}>If the state is</strong>
@@ -42,7 +49,8 @@ function CaseScene({ item, seekBeat }) {
     </div>
     <p style={{ ...muted, textAlign: 'center' }}>Example input "{item.input}", chosen as the smallest one that reaches this case. Route: {route.map(id => FLOW_NAMES[id]).join(' → ')}.</p>
     <StateFlowGraph nodes={FLOW.nodes} edges={FLOW.edges} active={after.node} route={route}
-      renderDetails={renderDetails} label={`Solution flow for ${item.title}`} />
+      renderDetails={renderDetails} onOpen={open => { if (CASE_FOR[open.id]) setShownId(CASE_FOR[open.id]); }}
+      label={`Solution flow for ${item.title}`} />
     <p style={{ ...muted, textAlign: 'center' }}>Hover a state or an arrow for a short explanation; click it for details.</p>
   </div>;
 }

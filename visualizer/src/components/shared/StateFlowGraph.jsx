@@ -11,6 +11,7 @@
 //   active: id of the current state; route: ids passed through, in order, whose arrows are highlighted
 //   reached: optional set of ids this input reaches; the others are drawn dashed
 //   renderDetails(item): optional extra content for the popup; item is { kind: 'node' | 'edge', id }
+//   onOpen(item): optional; called when a state or arrow is opened, so the page can react (e.g. show its example)
 import { useState } from 'react';
 import './StateFlowGraph.css';
 
@@ -27,7 +28,7 @@ function exitPoint(c, dx, dy) {
 
 const edgeKey = edge => `${edge.from}>${edge.to}`;
 
-export default function StateFlowGraph({ nodes, edges, active, route = [], reached, width = 650, height = 320, label = 'Solution flow', renderDetails }) {
+export default function StateFlowGraph({ nodes, edges, active, route = [], reached, width = 650, height = 320, label = 'Solution flow', renderDetails, onOpen }) {
   const [hover, setHover] = useState(null);
   const [open, setOpen] = useState(null);
   const byId = Object.fromEntries(nodes.map(node => [node.id, node]));
@@ -47,7 +48,11 @@ export default function StateFlowGraph({ nodes, edges, active, route = [], reach
   }));
 
   const same = (a, b) => a && b && a.kind === b.kind && a.id === b.id;
-  const toggle = item => setOpen(current => (same(current, item) ? null : item));
+  const toggle = item => {
+    const opening = !same(open, item);
+    setOpen(opening ? item : null);
+    if (opening) onOpen?.(item);
+  };
   // Hover, focus and click handlers shared by states and transitions.
   const interact = item => ({
     tabIndex: 0,
