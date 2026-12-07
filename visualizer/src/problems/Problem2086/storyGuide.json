@@ -3,12 +3,20 @@
   "title": "Minimum Number of Food Buckets to Feed the Hamsters",
   "goal": "Place the fewest food buckets so every hamster has an adjacent bucket.",
   "strategy": "Scan left to right. Place a bucket on the right when it is empty, otherwise on the left, otherwise return -1.",
-  "phases": ["start", "inspect", "update", "done"],
+  "phases": [
+    "start",
+    "inspect",
+    "update",
+    "done"
+  ],
   "edgeCases": [
     "A hamster at the end uses its left neighbour",
     "No hamsters need no buckets",
     "A hamster with no empty neighbour makes the answer -1",
-    "One bucket can feed two hamsters"
+    "One bucket can feed two hamsters",
+    "A lone hamster is impossible",
+    "Two hamsters at the edge are impossible",
+    "A chain shares one bucket between two hamsters"
   ],
   "checks": [],
   "verification": {
@@ -17,45 +25,136 @@
   },
   "guidedTutorial": {
     "layout": "split",
-    "navigation": { "type": "connected-chain", "allowStageJump": true, "rememberProgress": true },
+    "navigation": {
+      "type": "connected-chain",
+      "allowStageJump": true,
+      "rememberProgress": true
+    },
     "stages": [
       {
-        "id": "problem", "label": "Problem", "title": "Understand the problem",
+        "id": "problem",
+        "label": "Problem",
+        "title": "Understand the problem",
         "scenes": [
-          { "id": "input-output", "title": "Input and output" },
-          { "id": "expected-answer", "title": "Expected answer" }
+          {
+            "id": "input-output",
+            "title": "Input and output"
+          },
+          {
+            "id": "expected-answer",
+            "title": "Expected answer"
+          }
         ]
       },
       {
-        "id": "requirements", "label": "Requirements", "title": "Understand the requirements",
+        "id": "requirements",
+        "label": "Requirements",
+        "title": "Understand the requirements",
         "scenes": [
-          { "id": "rule-right-first", "title": "Prefer the right neighbour" },
-          { "id": "rule-left-fallback", "title": "Left neighbour as fallback" },
-          { "id": "edge-end", "title": "Edge case: hamster at the end" },
-          { "id": "edge-none", "title": "Edge case: no hamsters" },
-          { "id": "edge-impossible", "title": "Edge case: impossible" },
-          { "id": "edge-shared", "title": "Edge case: one bucket feeds two" }
+          {
+            "id": "rule-right-first",
+            "title": "Prefer the right neighbour"
+          },
+          {
+            "id": "rule-left-fallback",
+            "title": "Left neighbour as fallback"
+          },
+          {
+            "id": "edge-end",
+            "title": "Edge case: hamster at the end"
+          },
+          {
+            "id": "edge-none",
+            "title": "Edge case: no hamsters"
+          },
+          {
+            "id": "edge-impossible",
+            "title": "Edge case: impossible"
+          },
+          {
+            "id": "edge-shared",
+            "title": "Edge case: one bucket feeds two"
+          },
+          {
+            "id": "edge-lone",
+            "title": "Edge case: lone hamster"
+          },
+          {
+            "id": "edge-pair",
+            "title": "Edge case: hamsters at the edge"
+          },
+          {
+            "id": "edge-chain",
+            "title": "Edge case: shared bucket in a chain"
+          }
         ]
       },
       {
-        "id": "intuition", "label": "Intuition", "title": "Develop intuition",
-        "scenes": [{ "id": "intuition-scan", "title": "One left-to-right pass" }]
-      },
-      {
-        "id": "alternatives", "label": "Alternatives", "title": "Explore approaches",
-        "scenes": [{ "id": "alt-brute", "title": "Try every subset" }]
-      },
-      {
-        "id": "selection", "label": "Selection", "title": "Select an approach",
-        "scenes": [{ "id": "chosen-greedy", "title": "Chosen strategy" }]
-      },
-      {
-        "id": "implementation", "label": "Implement", "title": "Build the solution",
+        "id": "intuition",
+        "label": "Intuition",
+        "title": "Develop intuition",
         "scenes": [
-          { "id": "start", "title": "Start at house 0" },
-          { "id": "inspect", "title": "Inspect each hamster" },
-          { "id": "update", "title": "Place a bucket" },
-          { "id": "done", "title": "Return the count" }
+          {
+            "id": "intuition-scan",
+            "title": "One left-to-right pass"
+          }
+        ]
+      },
+      {
+        "id": "alternatives",
+        "label": "Alternatives",
+        "title": "Explore approaches",
+        "scenes": [
+          {
+            "id": "alt-brute",
+            "title": "Try every subset"
+          },
+          {
+            "id": "alt-padded",
+            "title": "Padded count"
+          },
+          {
+            "id": "alt-constant",
+            "title": "Constant memory"
+          },
+          {
+            "id": "alt-oneliner",
+            "title": "One-line count"
+          }
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Selection",
+        "title": "Select an approach",
+        "scenes": [
+          {
+            "id": "chosen-greedy",
+            "title": "Chosen strategy"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Implement",
+        "title": "Build the solution",
+        "scenes": [
+          {
+            "id": "start",
+            "title": "Start at house 0"
+          },
+          {
+            "id": "inspect",
+            "title": "Inspect each hamster"
+          },
+          {
+            "id": "update",
+            "title": "Place a bucket"
+          },
+          {
+            "id": "done",
+            "title": "Return the count"
+          }
         ]
       }
     ]

@@ -37,7 +37,12 @@ export const definition = {
   goal: 'Place the fewest food buckets so every hamster has an adjacent bucket.',
   intuition: 'Scan left to right. Put a bucket on the right whenever possible, because it can also feed the next hamster. Use the left cell only when the right cell is not empty.',
   inputLabel: 'JSON object with a "hamsters" string of H and . characters.',
-  examples: authoredExamples,
+  examples: [
+    ...authoredExamples,
+    { label: 'A lone hamster has no empty neighbour', input: '{"hamsters":"H"}' },
+    { label: 'Two hamsters at the edge block each other', input: '{"hamsters":"HH.."}' },
+    { label: 'A chain shares one bucket between two hamsters', input: '{"hamsters":"H.H.H"}' },
+  ],
   phases: [
     { id: 'start', label: 'Start', description: reasons.start },
     { id: 'inspect', label: 'Inspect', description: reasons.inspect },
