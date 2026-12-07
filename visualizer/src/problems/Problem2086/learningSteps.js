@@ -1,5 +1,6 @@
 // Guided-mode beats. Pure JS so it can be imported without JSX.
 import { definition } from './definition.js';
+import { caseLearningSteps } from '../../components/shared/caseLessons.js';
 
 export const edgeExamples = {
   lone: { hamsters: 'H' },
@@ -49,7 +50,7 @@ export const altCode = {
 // real trace on it, and shows the state just before the case and the state it produces, like "3 dice → 6 coffees".
 // target is the flow state the case ends at; the 'before' state is the trace step just before it.
 export const CASES = [
-  { id: 'case-skip', input: '.H.', target: 'check', title: 'Empty cell: move on',
+  { id: 'case-skip', input: '.H.', target: 'check', signature: 'check>next', title: 'Empty cell: move on',
     rule: "hamsters[house] is '.', so there is nothing to feed: house += 1 and the loop looks at the next cell." },
   { id: 'case-right', input: 'H.', target: 'right', title: 'Rule 1: the right cell is empty',
     rule: "hamsters[house + 1] is '.', so a bucket goes on the right and buckets += 1. That bucket also feeds house + 2, so house += 2 skips it." },
@@ -61,26 +62,20 @@ export const CASES = [
     rule: 'house has reached n without Rule 3, so every hamster is fed. The code returns buckets.' },
 ];
 
-export function caseFrames(item) {
-  const run = definition.build(item.input);
-  const k = run.frames.findIndex(frame => frame.node === item.target);
-  return { run, before: run.frames[k - 1], after: run.frames[k] };
-}
+export const describeState = step => `house = ${step.house}, buckets = ${step.buckets}`;
+export const formatInput = input => `"${input}"`;
 
-const caseById = Object.fromEntries(CASES.map(item => [item.id, item]));
+// The trace records Rule 1 before house += 2, so house is named only when it actually changed.
+const caseBeats = caseLearningSteps(definition, CASES, {
+  describeState,
+  describeAfter: (before, after) => `${after.house !== before.house ? `house = ${after.house}, ` : ''}buckets = ${after.buckets}`,
+  formatInput,
+});
 
-// Case scenes take one beat built from their own trace; the closing scene uses your input; other scenes are text.
+// Case scenes take one beat from their own trace; the closing scene uses your input; other scenes are text.
 export function getLearningSteps({ scene, run }) {
-  const item = caseById[scene.id];
-  if (item) {
-    const { before, after } = caseFrames(item);
-    return [{
-      title: item.title,
-      narration: `If the state is house = ${before.house}, buckets = ${before.buckets} on "${item.input}": ${item.rule} The new state is ${after.house !== before.house ? `house = ${after.house}, ` : ''}buckets = ${after.buckets}${after.result !== undefined ? `, and the code returns ${after.result}` : ''}.`,
-      step: after,
-      caseId: item.id,
-    }];
-  }
+  const beats = caseBeats(scene);
+  if (beats) return beats;
   if (scene.id === 'your-input') {
     return [{ title: scene.title, narration: run
       ? `Your input "${run.input.s}" goes through these cases one cell at a time and returns ${run.result}. Open the interactive view to watch every step.`
@@ -133,6 +128,5 @@ export const FLOW = {
   ],
 };
 
-export const FLOW_NAMES = { start: 'start', loop: 'house < n', done: 'return buckets', check: 'is H', next: 'house += 1', right: 'Rule 1', left: 'Rule 2', fail: 'Rule 3' };
 
 

@@ -202,3 +202,78 @@
 .algorithm-sequence__cell.is-active { border: 2px solid var(--primary); }
 .algorithm-sequence__cell[data-role="mirror"] { border: 2px solid var(--primary); font-weight: 700; }
 .algorithm-sequence__cell[data-role="settled"] { background: color-mix(in srgb, var(--success) 16%, var(--surface2)); }
+
+/* Body under the tabs: the dock (and, in the Lab top bar layout, the divider above it). Same flex sizing as the dock had. */
+.lab-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+
+/* Lab top bar (story guide layout "split"): Problem / Learning input / Timeline stack beside the mode tabs. */
+.lab-stack { position: relative; display: flex; align-self: stretch; }
+.lab-stack__rows { display: grid; gap: 3px; align-content: center; min-width: 240px; max-width: 360px; }
+.algorithm-workspace .lab-stack__row {
+  position: relative; z-index: var(--stack);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 3px 10px; min-height: 22px; font-size: 12.5px; text-align: left;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+}
+.algorithm-workspace .lab-stack__row:hover { border-color: #C7D2FE; background: #F5F7FF; }
+.algorithm-workspace .lab-stack__row[aria-expanded="true"] { border-color: #4F46E5; background: #EEF2FF; color: #312E81; font-weight: 600; }
+.lab-stack__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lab-stack__chevron { width: 6px; height: 6px; flex: none; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
+.lab-stack__row[aria-expanded="true"] .lab-stack__chevron { transform: rotate(-135deg); }
+/* The open item floats over the panels below, so opening it never moves the layout. */
+.lab-stack__panel {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 60;
+  width: min(640px, calc(100vw - 48px)); max-height: min(70vh, 640px); overflow: auto;
+  padding: 14px 16px; border-radius: 12px; background: var(--surface, #fff);
+  border: 1px solid #CBD5E1; box-shadow: 0 12px 32px rgb(15 23 42 / .14);
+}
+.lab-stack__panel--timeline { width: min(820px, calc(100vw - 48px)); overflow: visible; }
+.lab-stack__panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: -4px 0 10px; }
+.algorithm-workspace .lab-stack__panel-head button {
+  width: 28px; height: 28px; padding: 0; flex: none; border: none; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; background: #F1F5F9; color: #475569; font-size: 18px; line-height: 1;
+}
+.algorithm-workspace .lab-stack__panel-head button:hover { background: #E2E8F0; color: #0F172A; }
+/* Visual settings: moved to the right end of the tabs row. */
+.lab-settings { margin-inline-start: auto; }
+
+/* Divider under the mode tabs: its chevron expands the panels to the full page (over the app bar) and brings them back. */
+.lab-divider { position: relative; display: flex; justify-content: center; align-items: center; height: 14px; flex: none; }
+.lab-divider::before { content: ''; position: absolute; inset-inline: 0; top: 50%; border-top: 1px solid var(--border, #E2E8F0); }
+.algorithm-workspace .lab-divider button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 22px; padding: 0; border-radius: 999px; background: var(--surface, #fff); color: #475569;
+  border: 1px solid var(--border, #CBD5E1); box-shadow: 0 1px 3px rgb(15 23 42 / .08);
+}
+.algorithm-workspace .lab-divider button:hover { color: #312E81; border-color: #4F46E5; }
+.lab-body.is-full {
+  position: fixed; inset: 0; z-index: 2050; padding: 6px 10px 10px; gap: 6px;
+  background: var(--bg, #F8FAFC);
+}
+/* Floating Playback / Why it works panels stay usable above the full-page panels. */
+body.lab-full-page .floating-panel { z-index: 2100; }
+
+/* Stacked rows, as in the guided view: each row overlaps the one above and casts its shadow upward onto it. */
+.lab-stack__rows { gap: 0; }
+.algorithm-workspace .lab-stack__row { min-height: 26px; box-shadow: 0 -5px 12px -6px rgb(15 23 42 / .45); }
+.algorithm-workspace .lab-stack__row + .lab-stack__row { margin-top: -6px; padding-top: 7px; }
+.algorithm-workspace .lab-stack__row:hover, .algorithm-workspace .lab-stack__row[aria-expanded="true"] { z-index: 10; }
+
+/* Problem: long content flows into fixed-height columns read left to right, with a thin horizontal scrollbar. */
+.lab-stack__panel--problem { width: min(1100px, calc(100vw - 48px)); overflow: hidden; }
+.lab-stack__columns {
+  height: min(56vh, 520px); overflow-x: auto; overflow-y: hidden;
+  columns: 300px; column-gap: 28px; column-fill: auto; column-rule: 1px solid var(--border, #E2E8F0);
+  scrollbar-width: thin; scrollbar-color: #A5B4FC transparent; padding-bottom: 6px;
+}
+.lab-stack__columns::-webkit-scrollbar { height: 6px; }
+.lab-stack__columns::-webkit-scrollbar-thumb { background: #A5B4FC; border-radius: 999px; }
+.lab-stack__columns > * { max-height: none; overflow: visible; }
+
+/* Full page: the top bar is covered, so the run timeline stays visible as a strip above the panels. */
+.lab-full-timeline { flex: none; padding: 4px 8px; border: 1px solid var(--border, #E2E8F0); border-radius: 10px; background: var(--surface, #fff); }
+
+/* Long inputs never widen the stack: fixed width, titles truncate. */
+.lab-stack { flex: 0 1 340px; min-width: 0; }
+.lab-stack__rows { width: 340px; max-width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.lab-stack__title { min-width: 0; }

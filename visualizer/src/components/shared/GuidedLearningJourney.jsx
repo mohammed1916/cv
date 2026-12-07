@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { openPrerequisiteMap, PHONE_QUERY } from './phoneDock';
-import ChapterTimeline from './ChapterTimeline';
 import { speakScene } from './narrationSpeech';
 import './GuidedLearningJourney.css';
 
@@ -27,12 +26,18 @@ function StageIcon({ id }) {
 
 // Stacked accordion: each later item sits above the earlier ones (higher z-index) and casts a shadow upward onto them.
 function StackAccordion({ items }) {
+  if (!items.length) return null;
   return <div className="guided-stack">{items.map((item, i) => <details key={item.id} ref={item.ref} onToggle={item.onToggle} className="guided-stack__item" style={{ '--stack': i + 1 }} open={item.open}>
     <summary>{item.title}</summary><div className={`guided-stack__body${item.scroll ? ' guided-stack__body--scroll' : ''}`}>{item.content}</div>
   </details>)}</div>;
 }
 
 // A story owns its scenes; the application owns navigation, progress and playback.
+// Split layout: set when Run input is submitted. A successful run remounts this view with the new run (its key changes),
+// so the flag outlives the old instance and the new one shows a confirmation. A failed run does not remount, so the
+// dialog stays open with its error message.
+let inputSubmitted = false;
+
 export default function GuidedLearningJourney({ number, guide, renderScene, walkthrough, playback, timeline, onNarrationToggle, onLeaveStage, onExit, getSteps, run, inputPanel, narrationOn, onNarrationChange }) {
   const toggleNarration = on => (onNarrationToggle ? onNarrationToggle(on) : onNarrationChange(on));
   const key = `guided-learning:v1:${number}`;
@@ -53,6 +58,16 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     setScrolled(current => (current ? top > 8 : top > 24));
   };
   const inputDetails = useRef(null);
+  const [notice, setNotice] = useState(() => {
+    const show = guide.layout === 'split' && inputSubmitted;
+    inputSubmitted = false;
+    return show;
+  });
+  useEffect(() => {
+    if (!notice) return undefined;
+    const timer = setTimeout(() => setNotice(false), 6000);
+    return () => clearTimeout(timer);
+  }, [notice]);
   const [dialogRoot] = useState(() => (typeof document !== 'undefined' ? document.createElement('div') : null));
   useEffect(() => {
     if (!dialogRoot) return undefined;
@@ -73,6 +88,9 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   const stageIndex = Math.max(0, stages.findIndex(stage => stage.id === progress.stage));
   const stage = stages[stageIndex];
   const execution = stage.source === 'algorithm-trace';
+  // Learning input appears only in stages where a new input changes what is shown: guide.inputStages when given,
+  // otherwise every stage, except in the split layout, where only the first stage (the problem) uses it.
+  const showInput = guide.inputStages ? guide.inputStages.includes(stage.id) : guide.layout !== 'split' || stageIndex === 0;
   const steps = execution ? [] : stage.scenes.flatMap(scene => {
     const authored = getSteps?.({ scene, run });
     const beats = authored?.length ? authored : [{ title: scene.title, narration: scene.description || 'This operation is not needed for the current input.' }];
@@ -123,11 +141,15 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       // Backdrop: any click outside the open dialog, other than its trigger, closes it.
       if (inputOpen && !target.closest?.('summary')) closeInput();
     } : undefined}
-    onSubmitCapture={guide.layout === 'split' ? () => closeInput() : undefined}
+    onSubmitCapture={guide.layout === 'split' ? () => { inputSubmitted = true; } : undefined}
     onScroll={guide.layout === 'split' ? onSplitScroll : undefined}
     onKeyDown={guide.layout === 'split' ? event => {
       if (event.key === 'Escape' && inputOpen) closeInput();
     } : undefined}>
+    {notice && <div className="guided-notice" role="status">
+      <span>Learning input updated{run?.input?.s !== undefined ? <>: <code>{JSON.stringify(run.input.s)}</code></> : ''}{run?.result !== undefined ? <> → answer <strong>{JSON.stringify(run.result)}</strong></> : ''}. Scenes that use your input now show it.</span>
+      <button type="button" aria-label="Dismiss" onClick={() => setNotice(false)}>×</button>
+    </div>}
     <header><span><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><button onClick={onExit}>Interactive mode</button></header>
     <nav className={`guided-learning__chain${guide.layout === 'split' && scrolled ? ' is-scrolled' : ''}`} aria-label="Learning stages">{stages.map((item, i) => {
       const state = i < stageIndex ? 'done' : i === stageIndex ? 'current' : 'todo';
@@ -138,16 +160,16 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     })}</nav>
     <h2>{stage.title}</h2>
     <StackAccordion items={[
-      { id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, ref: inputDetails, onToggle: event => setInputOpen(event.currentTarget.open), content: guide.layout === 'split'
+...(showInput ? [{ id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, ref: inputDetails, onToggle: event => setInputOpen(event.currentTarget.open), content: guide.layout === 'split'
         ? (inputOpen && dialogRoot ? createPortal(<div className="guided-dialog" role="dialog" aria-label="Learning input">
             <div className="guided-dialog__head"><strong>Learning input</strong><button type="button" className="guided-dialog__close" aria-label="Close Learning input" onClick={closeInput}>×</button></div>
             {inputPanel}
           </div>, dialogRoot) : null)
-        : inputPanel },
-      { id: 'timeline', title: execution ? 'Timeline' : 'Progress', open: true, content: <div className={`guided-timeline-scroll${execution ? '' : ' guided-timeline-scroll--progress'}`}>{execution ? timeline : <ChapterTimeline showChapters={false} steps={steps} index={index} onSeek={seek} />}</div> },
-      ...(execution ? [{ id: 'execution', title: 'Complete execution', open: true, content: walkthrough }] : []),
+        : inputPanel }] : []),
+      ...(execution ? [{ id: 'timeline', title: 'Timeline', open: true, content: <div className="guided-timeline-scroll">{timeline}</div> },
+        { id: 'execution', title: 'Complete execution', open: true, content: walkthrough }] : []),
     ]} />
-    {/* Step controls sit right under the Progress bar: see where you are, then play or step before reading. */}
+    {/* Step controls: see where you are, then play or step before reading. */}
     {!execution && <div className="guided-learning__controls">{<><button onClick={() => seek(0)}>↻ Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}>‹ Back</button><button aria-pressed={playing} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? 'Ⅱ Pause' : index === count - 1 ? '↻ Replay' : '▶ Play'}</button><button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next ›</button></div><span>Learning step {index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></>}</div>}
     {!execution && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
     <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : <>{renderScene({ stage, scene: current.scene, index, beat: current, run, onExit, seekBeat: match => { const i = steps.findIndex(match); if (i >= 0) seek(i); } })}{guide.layout === 'split' && current?.step?.decision && <div role="status" className="guided-decision" data-status={current.step.decision.status}>{current.step.decision.text}</div>}</>}</div>

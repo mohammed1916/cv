@@ -41,6 +41,12 @@ const PANELS = [
   { id: 'code', title: 'Solution code', dockMode: 'split-right', ref: 'visual', ratio: .5 },
 ]
 
+// Lab top bar layout: Problem and input live in the stack beside the mode tabs, so only these two are docked.
+const LAB_TOP_PANELS = [
+  { id: 'visual', title: 'Algorithm state' },
+  { id: 'code', title: 'Solution code', dockMode: 'split-right', ref: 'visual', ratio: .5 },
+]
+
 const TUTORIAL_PANELS = [{ id: 'visual', title: 'Algorithm state' }, { id: 'input', title: 'Input & examples', dockMode: 'split-right', ratio: .3 }];
 
 // Problems own validation, execution states, and views. This owns only the shell.
@@ -61,6 +67,12 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
   const setFloating = value => setFloatingByMode(current => ({ ...current, [modeKey]: value }))
   // Docked onto the group divider in Interactive Lab: null while floating or inline, otherwise 'left' or 'right'.
   const [desktopHintDismissed, setDesktopHintDismissed] = useState(false)
+  // Lab top bar (problems whose story guide opts into the split layout): Problem, Learning input and Timeline open from a
+  // compact stack beside the mode tabs instead of taking dock panels, and the divider under the tabs can expand the
+  // panels to the whole page.
+  const [labOpen, setLabOpen] = useState(null)
+  const [labFull, setLabFull] = useState(false)
+  const labStackRef = useRef(null)
   const [rail, setRail] = useState({ controls: null, why: null })
   // Phones stack the panels in one column instead of the dock layout.
   // Phones: playback controls and the Why panel sit inline, shown as part of the page.
@@ -71,6 +83,25 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
   }, [])
+  const labTop = !narrow && storyguide?.guidedTutorial?.layout === 'split'
+  // Full page: panels cover the app bar; floating Playback / Why panels are lifted above it (see CSS). Escape restores.
+  useEffect(() => {
+    document.body.classList.toggle('lab-full-page', labFull)
+    window.dispatchEvent(new Event('resize'))
+    if (!labFull) return undefined
+    const onKey = event => { if (event.key === 'Escape') setLabFull(false) }
+    window.addEventListener('keydown', onKey)
+    return () => { window.removeEventListener('keydown', onKey); document.body.classList.remove('lab-full-page') }
+  }, [labFull])
+  // A click outside the stack, or Escape, closes the open Problem / Learning input / Timeline panel.
+  useEffect(() => {
+    if (!labOpen) return undefined
+    const onDown = event => { if (!labStackRef.current?.contains(event.target)) setLabOpen(null) }
+    const onKey = event => { if (event.key === 'Escape') setLabOpen(null) }
+    document.addEventListener('mousedown', onDown)
+    window.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('mousedown', onDown); window.removeEventListener('keydown', onKey) }
+  }, [labOpen])
   // Narration: pre-recorded clips per fixed preset. Clips drive the advance; a missing clip uses the normal timing.
   const [presetIndex, setPresetIndex] = useState(() => definition.examples.findIndex(example => example.input === definition.examples[0].input))
   const [narrationOn, setNarrationOn] = useState(!!storyguide)
@@ -149,6 +180,7 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [narrated, narrating, position])
   useEffect(() => { if (!narrated) setNarrating(false) }, [narrated])
+  useEffect(() => { setLabOpen(current => (current === 'input' ? null : current)) }, [runVersion])
   function execute(text) {
     setDraft(text)
     setPresetIndex(definition.examples.findIndex(example => example.input === text))
@@ -224,6 +256,38 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
     {part !== 'timeline' && <span>{run ? `${position + 1} / ${total} ${directed ? 'scenes' : 'frames'}` : 'No valid input'}</span>}
   </div>
   const controls = renderControls('all')
+  // Timeline for the Lab: every frame of this run; hovering a point previews that step's event and why it happens.
+  const labTimeline = run ? <ChapterTimeline label="Run timeline" steps={run.frames.map(frame => ({
+    chapter: definition.phases.find(phase => phase.id === frame.phase)?.label || frame.phase || 'Step',
+    title: frame.message,
+    narration: frame.why ?? definition.phases.find(phase => phase.id === frame.phase)?.description ?? '',
+  }))} index={position} onSeek={seek} /> : <p role="status">Enter valid input to see the timeline.</p>
+  const labItems = [
+    { id: 'problem', title: 'Problem', content: views.notes },
+    { id: 'input', title: `Learning input${run?.input?.s !== undefined ? ` · ${run.input.s.length > 24 ? `${run.input.s.slice(0, 24)}… (${run.input.s.length})` : run.input.s}` : ''}`, content: inputPanel },
+    { id: 'timeline', title: `Timeline${run ? ` · step ${position + 1} / ${total}` : ''}`, content: labTimeline },
+  ]
+  const labOpenItem = labItems.find(item => item.id === labOpen)
+  const labStack = labTop && !directed && <div className="lab-stack" ref={labStackRef}>
+    <div className="lab-stack__rows" role="group" aria-label="Problem, learning input and timeline">
+      {labItems.map((item, i) => <button type="button" key={item.id} className="lab-stack__row" style={{ '--stack': i + 1 }} aria-expanded={labOpen === item.id}
+        onClick={() => setLabOpen(current => (current === item.id ? null : item.id))}>
+        <span className="lab-stack__title">{item.title}</span><span className="lab-stack__chevron" aria-hidden="true" />
+      </button>)}
+    </div>
+    {labOpenItem && <div className={`lab-stack__panel lab-stack__panel--${labOpenItem.id}`} role="region" aria-label={labOpenItem.title}>
+      <div className="lab-stack__panel-head"><strong>{labOpenItem.title}</strong>
+        <button type="button" aria-label={`Close ${labOpenItem.title}`} onClick={() => setLabOpen(null)}>×</button></div>
+      {labOpenItem.id === 'problem' ? <div className="lab-stack__columns">{labOpenItem.content}</div> : labOpenItem.content}
+    </div>}
+  </div>
+  const labDivider = labTop && !directed && <div className="lab-divider" role="separator" aria-orientation="horizontal">
+    <button type="button" aria-label={labFull ? 'Bring the panels back below the mode tabs' : 'Expand the panels to the full page'}
+      title={labFull ? 'Back below the mode tabs (Esc)' : 'Expand to the full page'} onClick={() => setLabFull(value => !value)}>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={labFull ? 'M6 9l6 6 6-6' : 'M6 15l6-6 6 6'} /></svg>
+    </button>
+  </div>
   const playbackControls = renderControls('playback')
   const timelineControls = renderControls('timeline')
   const whyPanel = run && <section className="algorithm-workspace__why" aria-label="Why it works and current state">
@@ -259,12 +323,14 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
         <button type="button" className="algorithm-workspace__exit-guided" aria-label="Exit Guided Walkthrough and stop playback" title="Exit Guided Walkthrough"
           onClick={() => { changeMode('off'); requestAnimationFrame(() => document.querySelector('.algorithm-workspace button[data-mode="off"]')?.focus()) }}>×</button>
       </div>}
-      <VisualizationSettings supportedControls={ADAPTERS[adapterId]?.controls ?? []} />
+      {!labTop && <VisualizationSettings supportedControls={ADAPTERS[adapterId]?.controls ?? []} />}
       {supportsTutorial && !(narrow && directed) && <LearningModeSwitch label="Learning mode" className="tutorial-mode-switch" value={tutorialMode === 'off' ? 'off' : 'steps'} onChange={changeMode}
         options={MODE_OPTIONS} />}
+      {labStack}
       {supportsTutorial && !narrow && <button type="button" className="panel-layout-toggle" aria-pressed={floatingOn}
         title={floatingOn ? 'Dock the playback and explanation panels into the page' : 'Float the playback and explanation panels over the page'}
         onClick={() => setFloating(!floatingOn)}>{floatingOn ? 'Dock panels' : 'Float panels'}</button>}
+      {labTop && <div className="lab-settings"><VisualizationSettings supportedControls={ADAPTERS[adapterId]?.controls ?? []} /></div>}
     </div>
     {!narrow && tutorial && !adaptive && <div className="algorithm-workspace__dock" style={!directed ? {display:'none'} : undefined}>
       <LuminoDockPanel panels={TUTORIAL_PANELS} initialCollapsed={['input']} onPanelReady={setTutorialDivs} />
@@ -283,11 +349,15 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
         const title = PANELS.find(panel => panel.id === id)?.title || id
         return content ? <section key={id} className={`algorithm-workspace__stack-panel${id === 'visual' ? ' is-visual' : ''}`} aria-label={PANELS.find(panel => panel.id === id)?.title || id}><h2>{title}</h2>{content}</section> : null
       })}
-    </div> : <div className="algorithm-workspace__dock" style={directed && !adaptive ? {display:'none'} : undefined}>
-      <LuminoDockPanel panels={PANELS} initialCollapsed={SECONDARY_PANELS} focusPanel={adaptive && directed ? "visual" : null} onPanelReady={setPanelDivs} groupSplit={!directed}
-        railLeft={directed ? null : railTabs('left')} railRight={directed ? null : railTabs('right')} />
-      {Object.entries({...views, input: inputPanel}).map(([id, content]) => panelDivs?.[id]
-        ? createPortal(<div className={`algorithm-workspace__panel${id === "visual" ? " is-visual" : ""}`}>{content}</div>, panelDivs[id], id) : null)}
+    </div> : <div className={`lab-body${labTop ? ' lab-body--top' : ''}${labTop && labFull ? ' is-full' : ''}`} style={directed && !adaptive ? {display:'none'} : undefined}>
+      {labDivider}
+      {labTop && labFull && <div className="lab-full-timeline" aria-label="Run timeline">{labTimeline}</div>}
+      <div className="algorithm-workspace__dock">
+        <LuminoDockPanel panels={labTop ? LAB_TOP_PANELS : PANELS} initialCollapsed={SECONDARY_PANELS} focusPanel={adaptive && directed ? "visual" : null} onPanelReady={setPanelDivs} groupSplit={!directed && !labTop}
+          railLeft={directed || labTop ? null : railTabs('left')} railRight={directed || labTop ? null : railTabs('right')} />
+        {Object.entries(labTop ? views : {...views, input: inputPanel}).map(([id, content]) => panelDivs?.[id]
+          ? createPortal(<div className={`algorithm-workspace__panel${id === "visual" ? " is-visual" : ""}`}>{content}</div>, panelDivs[id], id) : null)}
+      </div>
     </div>}
     {narrow ? <div className="algorithm-workspace__mobile-playback">
       {run && <CompactPlayback isPlaying={narrated ? narrating : playback.isPlaying} isDone={position >= total - 1}
