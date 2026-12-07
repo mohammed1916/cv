@@ -1142,7 +1142,7 @@ export default function App() {
     }
   };
 
-  const renderUtilityControls = ({ settings = true, theme = true } = {}) => (
+  const renderUtilityControls = ({ settings = true, theme = true, viewMenu = null } = {}) => (
     <>
       <button
         className={`access-toolbar-btn pro${access.user ? " pro-toolbar-btn" : ""}`} data-dev-pro={access.debugPro || undefined}
@@ -1177,7 +1177,7 @@ export default function App() {
           </details>
         ) : (
           <button
-            className="access-toolbar-btn"
+            className="access-toolbar-btn access-toolbar-signin"
             disabled={access.busy}
             onClick={() => setDialog("account")}
           >
@@ -1186,6 +1186,7 @@ export default function App() {
         )}
         <span className="utility-divider" aria-hidden="true" />
         {theme && <ThemeToggle />}
+        {viewMenu}
         <HelpMenu
           onTutorial={() => navigateTour(0)}
           onAbout={() => setAboutOpen(true)}
@@ -1193,6 +1194,10 @@ export default function App() {
       </div>
     </>
   );
+  // The playground passes its WebMCP status in, so the settings popover can show it.
+  const playgroundUtilityControls = (webMcpStatus) => renderUtilityControls({
+    viewMenu: <ViewMenu layoutWidth={layoutWidth} onLayoutChange={setLayoutWidth}>{webMcpStatus}</ViewMenu>,
+  });
   const utilityControls = renderUtilityControls();
 
   const pageContent = showPlayground ? (
@@ -1219,8 +1224,7 @@ export default function App() {
           <RuntimePlayground
             key="runtime-playground"
             onBack={goBack}
-            viewMenu={<ViewMenu layoutWidth={layoutWidth} onLayoutChange={setLayoutWidth} />}
-            utilityControls={utilityControls}
+            utilityControls={playgroundUtilityControls}
             layoutWidth={layoutWidth}
             onLayoutChange={setLayoutWidth}
           />
@@ -1286,8 +1290,7 @@ export default function App() {
               aria-label="Main navigation"
             >
               <div className="marketing-nav-actions">
-                <ViewMenu layoutWidth={layoutWidth} onLayoutChange={setLayoutWidth} />
-                {utilityControls}
+                {renderUtilityControls({ viewMenu: <ViewMenu layoutWidth={layoutWidth} onLayoutChange={setLayoutWidth} /> })}
               </div>
             </nav>
           )}

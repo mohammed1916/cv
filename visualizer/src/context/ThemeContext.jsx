@@ -3,21 +3,39 @@ import { createContext, useState, useContext, useEffect } from 'react'
 const ThemeContext = createContext()
 
 const STORAGE_KEY = 'cpviz.theme'
+const DARK_QUERY = '(prefers-color-scheme: dark)'
 
-// Dark is the default to match the app's intended visual design and keep the
-// visualizers readable on modern dark-mode displays without needing a toggle.
-function initialTheme() {
+// The stored preference is 'system' (follow the device), 'light' or 'dark'.
+// Older builds stored only 'light' or 'dark', which still work as-is.
+function initialPreference() {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (stored === 'light' || stored === 'dark') return stored
+    if (stored === 'light' || stored === 'dark' || stored === 'system') return stored
   } catch {
     // Ignore localStorage failures (private mode, old browsers).
   }
-  return 'dark'
+  return 'system'
+}
+
+function systemPrefersDark() {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    && window.matchMedia(DARK_QUERY).matches
 }
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(initialTheme)
+  const [preference, setPreference] = useState(initialPreference)
+  const [systemDark, setSystemDark] = useState(systemPrefersDark)
+
+  // Follow live changes to the device appearance while the preference is 'system'.
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined
+    const media = window.matchMedia(DARK_QUERY)
+    const handleChange = (e) => setSystemDark(e.matches)
+    media.addEventListener('change', handleChange)
+    return () => media.removeEventListener('change', handleChange)
+  }, [])
+
+  const theme = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference
 
   useEffect(() => {
     // The token blocks in index.css key off this attribute; light is the bare
@@ -26,12 +44,15 @@ export function ThemeProvider({ children }) {
     document.documentElement.setAttribute('data-theme', theme)
     // Lets form controls, scrollbars and the like follow the theme.
     document.documentElement.style.colorScheme = theme
+  }, [theme])
+
+  useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, theme)
+      window.localStorage.setItem(STORAGE_KEY, preference)
     } catch {
       // Ignore write failures.
     }
-  }, [theme])
+  }, [preference])
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -39,17 +60,18 @@ export function ThemeProvider({ children }) {
       // browser's own Ctrl+L (focus address bar).
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'L' || e.key === 'l')) {
         e.preventDefault()
-        setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+        setPreference((prev) => {
+          const current = prev === 'system' ? (systemPrefersDark() ? 'dark' : 'light') : prev
+          return current === 'dark' ? 'light' : 'dark'
+        })
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
-
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, preference, setTheme: setPreference }}>
       {children}
     </ThemeContext.Provider>
   )

@@ -162,3 +162,26 @@
 }
 
 .access-refresh{display:inline-block;margin:14px 0 6px;}
+
+/* Toolbar buttons float above the page with the same glow the theme toggle used.
+   Covers the home toolbar, the problem header and the playground header. */
+:is(.app-toolbar, .problem-utilities, .runtime-playground__utilities) .access-toolbar-btn {
+  box-shadow: 0 6px 20px var(--primary-glow);
+  transition: box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+
+:is(.app-toolbar, .problem-utilities, .runtime-playground__utilities) .access-toolbar-btn:hover {
+  box-shadow: 0 8px 26px var(--primary-glow);
+}
+
+/* Sign in matches the Pro button's height, padding and corners. */
+button.access-toolbar-btn.access-toolbar-signin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 6px;
+}

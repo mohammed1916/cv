@@ -1,6 +1,6 @@
 import { trackEvent } from '../analytics/client';
 import WebMCPHelp from "./WebMCPHelp";
-import { cloneElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import PlaybackControls from "../components/PlaybackControls";
 import LuminoDockPanel from "../components/LuminoDockPanel";
@@ -254,7 +254,6 @@ function NextIcon() { return <svg {...TRANSPORT_ICON_PROPS}><path d="M9 18l6-6-6
 export default function RuntimePlayground({
   onBack,
   utilityControls = null,
-  viewMenu = null,
   layoutWidth = "full",
   onLayoutChange,
 }) {
@@ -1621,8 +1620,7 @@ export default function RuntimePlayground({
         </div>
 
         <div className="runtime-playground__header-actions">
-          {viewMenu && cloneElement(viewMenu, { children: webMcpPill })}
-          {onLayoutChange && !viewMenu && (
+          {onLayoutChange && !utilityControls && (
             <div className="runtime-playground__layout" aria-label="Workspace width">
               {["normal", "wide", "full"].map((width) => (
                 <button
@@ -1638,7 +1636,7 @@ export default function RuntimePlayground({
             </div>
           )}
           {utilityControls && (
-            <div className="runtime-playground__utilities">{utilityControls}</div>
+            <div className="runtime-playground__utilities">{typeof utilityControls === "function" ? utilityControls(webMcpPill) : utilityControls}</div>
           )}
         </div>
       </header>
