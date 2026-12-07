@@ -173,6 +173,30 @@ function PanelShelfIcon({ title = '' }) {
   return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg>;
 }
 
+// Picture-in-picture icon for Float in a panel header.
+function FloatPanelIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <rect x="3" y="4" width="18" height="14" rx="2" />
+      <rect x="11" y="11" width="8" height="5" rx="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+// Anchor icon for Dock, shown while a panel floats.
+function DockPanelIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="5" r="2.2" />
+      <line x1="12" y1="7.2" x2="12" y2="20" />
+      <line x1="8" y1="11" x2="16" y2="11" />
+      <path d="M5 13.5C5 17.5 8.1 20 12 20C15.9 20 19 17.5 19 13.5" />
+      <polyline points="3.2 15.2 5 13.2 7 15" />
+      <polyline points="17 15 19 13.2 20.8 15.2" />
+    </svg>
+  );
+}
+
 function MaximizeIcon() {
   return (
     <svg
@@ -228,7 +252,7 @@ function readGroupRatio() {
   }
 }
 
-export default function DockWorkspace({ panels, onPanelReady, initialCollapsed = [], focusPanel = null, groupSplit = false, railLeft = null, railRight = null }) {
+export default function DockWorkspace({ panels, onPanelReady, initialCollapsed = [], focusPanel = null, groupSplit = false, railLeft = null, railRight = null, floatingIds = [], onFloatToggle = null }) {
   const container = useRef(null);
   const parking = useRef(null);
 
@@ -802,6 +826,18 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
           </div>
 
           <div className="local-dock-header-actions">
+            {onFloatToggle && (
+              <button
+                type="button"
+                className="local-dock-float-btn"
+                aria-pressed={floatingIds.includes(node.active)}
+                aria-label={floatingIds.includes(node.active) ? `Dock ${activeTitle} back into the page` : `Float ${activeTitle} over the page`}
+                title={floatingIds.includes(node.active) ? `Dock ${activeTitle} back into the page` : `Float ${activeTitle} over the page`}
+                onClick={() => onFloatToggle(node.active)}
+              >
+                {floatingIds.includes(node.active) ? <DockPanelIcon /> : <FloatPanelIcon />}
+              </button>
+            )}
             <select
               className="local-dock-move"
               aria-label={`Move ${activeTitle}`}

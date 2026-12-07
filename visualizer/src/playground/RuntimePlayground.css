@@ -1419,3 +1419,22 @@
 .runtime-playground__webmcp-settings { display: grid; gap: 6px; }
 .runtime-playground__webmcp-settings p { margin: 0; font-size: 12px; color: var(--text-muted); }
 .runtime-playground__webmcp-settings button { justify-self: start; }
+
+/* Playback & Diagnostics, compact: transport and speed share row 1, the timeline is full width on row 2,
+   and the diagnostics line is a slim strip that appears only when it has something to say. */
+.runtime-playground__timeline-panel { grid-template-columns: minmax(0, 1fr); }
+.runtime-playground__playback { border-right: 0; padding: 8px 12px 6px; }
+.runtime-playground__playback .pc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 !important; }
+.runtime-playground__playback .pc-buttons { gap: 6px; }
+.runtime-playground__playback .pc-btn, .runtime-playground__playback .pc-play-chrome { min-height: 32px; min-width: 36px; }
+.runtime-playground__playback .pc-btn-play, .runtime-playground__playback .pc-play-chrome { color: #fff; }
+.runtime-playground__playback .pc-play-chrome { background: var(--primary, #6D28D9); border-color: var(--primary, #6D28D9); }
+.runtime-playground__scrubber { margin-top: 8px; }
+.runtime-playground__sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.runtime-playground__diagnostics { background: transparent; border-top: 1px solid var(--border); padding: 6px 12px; }
+.runtime-playground__diagnostics:empty { display: none; }
+
+/* Float / Dock toggles in the top bar, styled like the interactive view's Float panels button. */
+.runtime-playground__float-toggle { min-height: 34px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.runtime-playground__float-toggle:hover { background: var(--surface2); }
+.runtime-playground__float-toggle[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-glow); color: var(--primary); }

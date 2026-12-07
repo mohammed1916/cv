@@ -936,3 +936,16 @@
 }
 /* Soft shadow cast upward onto the panel above the bottom bar. */
 .local-dock-restore { box-shadow: 0 -6px 16px -6px rgb(0 0 0 / 0.35); }
+
+/* Float / Dock in a panel's own header, beside Move. */
+.local-dock-float-btn { min-height: 26px; padding: 2px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.local-dock-float-btn:hover { background: var(--surface2); }
+.local-dock-float-btn[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-glow); color: var(--primary); }
+
+.local-dock-float-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border-radius: 999px; }
+
+.local-dock-float-btn { padding: 0; }
+.local-dock-float-btn svg { display: block; }
+
+/* Icon-only float button: no padding, so the icon fills the round box. */
+.local-dock-header-actions .local-dock-float-btn { padding: 0; margin: 0; min-width: 26px; box-sizing: border-box; }

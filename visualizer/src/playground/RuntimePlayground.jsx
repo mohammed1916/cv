@@ -244,6 +244,13 @@ function executionErrorKind(error) {
   return "Runtime";
 }
 
+
+// Transport icons: a reset arrow for Rewind, plain chevrons for Previous and Next (not skip or fast-forward glyphs).
+const TRANSPORT_ICON_PROPS = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, focusable: "false" };
+function RewindIcon() { return <svg {...TRANSPORT_ICON_PROPS}><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" /></svg>; }
+function PrevIcon() { return <svg {...TRANSPORT_ICON_PROPS}><path d="M15 18l-6-6 6-6" /></svg>; }
+function NextIcon() { return <svg {...TRANSPORT_ICON_PROPS}><path d="M9 18l6-6-6-6" /></svg>; }
+
 export default function RuntimePlayground({
   onBack,
   utilityControls = null,
@@ -1341,12 +1348,21 @@ export default function RuntimePlayground({
         traceFrames: lastGoodRun?.traceResult?.traceFrames, index: stepIndex })
     : { supported: false, reason: 'Run the imported Python solution and select a frame. Changed source or entry points use general execution visuals.' };
 
-  const [configFloating, setConfigFloating] = useState(() => {
-    try { return window.localStorage.getItem("runtime-playground-config-floating") === "1"; } catch { return false; }
+  // Panels that can float over the page, each remembered in the browser.
+  const [floatingPanels, setFloatingPanels] = useState(() => {
+    try {
+      return { configuration: false, timeline: false, ...JSON.parse(window.localStorage.getItem("runtime-playground-floating-panels") || "{}") };
+    } catch { return { configuration: false, timeline: false }; }
   });
   useEffect(() => {
-    try { window.localStorage.setItem("runtime-playground-config-floating", configFloating ? "1" : "0"); } catch { /* optional */ }
-  }, [configFloating]);
+    try { window.localStorage.setItem("runtime-playground-floating-panels", JSON.stringify(floatingPanels)); } catch { /* optional */ }
+  }, [floatingPanels]);
+  const setPanelFloating = (id, value) => setFloatingPanels((current) => ({ ...current, [id]: value }));
+  const floatingNote = (id, label) => (
+    <div className="runtime-playground__config-floating" role="status">
+      <span>{label} is floating over the page. Use Dock in its panel header to bring it back.</span>
+    </div>
+  );
   const webMcpStatusLabel = webMcpState.phase === "ready"
     ? "Available"
     : webMcpState.phase === "registering" || webMcpState.phase === "checking"
@@ -1369,235 +1385,8 @@ export default function RuntimePlayground({
     </div>
   );
 
-  const configBody = (
+  const timelineBody = (
     <>
-          <PlaygroundAIProviderControls />
-          {isPython ? (
-            <PythonTraceControls
-              entryValue={pythonEntry}
-              onEntryChange={updatePythonEntry}
-              inputValue={pythonInputSource}
-              onInputChange={updatePythonInput}
-              inputError={pythonInputState.error}
-              variables={pythonVariables}
-              variablesStale={pythonVariablesStale}
-              bindings={pythonBindings}
-              onBindingsChange={updatePythonBindings}
-              onSuggestVisuals={suggestVisualBindings}
-              onGenerateInputs={(instruction) => suggestVisualBindings({ forceInputs: true, instruction })}
-              onProposeWorkspace={requestAiWorkspaceChange}
-                isSuggestingVisuals={aiVisualState.phase === "running"}
-                aiFeedback={aiVisualState}
-                traceError={currentError}
-                disabled={isRunning}
-            />
-          ) : (
-            <div className="runtime-playground__configuration-empty">
-              Switch the Code panel to Python to configure traced inputs and visuals.
-            </div>
-          )}
-    </>
-  );
-
-  return (
-    <div
-      className={`runtime-playground runtime-playground--${layoutWidth}`}
-      data-layout-width={layoutWidth}
-    >
-      {importedProblem && <div className="runtime-playground__problem-origin">
-        <strong>{importedProblem.title}: separate workspace</strong>{' '}
-        <a href={window.location.pathname + '#' + importedProblem.slug}>Back to original visualizer</a>{' | '}
-        <a href={window.location.pathname + '#playground'}>Open my original playground draft</a>{' | '}
-        <a href={`https://leetcode.com/problems/${importedProblem.slug}/`} target="_blank" rel="noreferrer">Problem statement</a>
-      </div>}
-      <header className="runtime-playground__header">
-        <div className="runtime-playground__header-main">
-          {onBack && (
-            <button
-              type="button"
-              className="runtime-playground__back"
-              onClick={onBack}
-              aria-label="Back to problems"
-            >
-              <span aria-hidden="true">&larr;</span>
-              Problems
-            </button>
-          )}
-          <div className="runtime-playground__title-group">
-            <span className="runtime-playground__eyebrow">Visualizer Playground</span>
-            <h1>Build visualizations with code</h1>
-          </div>
-        </div>
-
-        <div className="runtime-playground__header-actions">
-          {viewMenu && cloneElement(viewMenu, { children: webMcpPill })}
-          {onLayoutChange && !viewMenu && (
-            <div className="runtime-playground__layout" aria-label="Workspace width">
-              {["normal", "wide", "full"].map((width) => (
-                <button
-                  type="button"
-                  key={width}
-                  className={layoutWidth === width ? "is-active" : ""}
-                  onClick={() => onLayoutChange(width)}
-                  aria-pressed={layoutWidth === width}
-                >
-                  {width}
-                </button>
-              ))}
-            </div>
-          )}
-          {utilityControls && (
-            <div className="runtime-playground__utilities">{utilityControls}</div>
-          )}
-        </div>
-      </header>
-
-      <main className="runtime-playground__workspace">
-        <LuminoDockPanel
-          panels={PLAYGROUND_DOCK_PANELS}
-          onPanelReady={setPanelDivs}
-        />
-        {panelDivs?.editor && createPortal(
-        <section className="runtime-playground__panel runtime-playground__editor-panel">
-          <div className="runtime-playground__panel-header">
-            <div>
-              <h2>{isPython ? "Python Trace" : "JavaScript"}</h2>
-              <p>
-                {isPython
-                  ? "Run ordinary Python, then choose which variables become visuals."
-                  : <><span>Use </span><code>viz</code><span> to declare structures and emit steps.</span></>}
-              </p>
-            </div>
-            <div className="runtime-playground__editor-actions">
-              <div className="runtime-playground__mode-switch" aria-label="Editor mode">
-                <button
-                  type="button"
-                  className={!isPython ? "is-active" : ""}
-                  aria-pressed={!isPython}
-                  onClick={() => changeMode("script")}
-                >
-                  Viz script
-                </button>
-                <button
-                  type="button"
-                  className={isPython ? "is-active" : ""}
-                  aria-pressed={isPython}
-                  onClick={() => changeMode("python")}
-                >
-                  Python
-                </button>
-              </div>
-              <button type="button" className="runtime-playground__button" onClick={resetExample}>
-                Reset example
-              </button>
-              {isRunning ? (
-                <button
-                  type="button"
-                  className="runtime-playground__button runtime-playground__button--danger"
-                  onClick={stopRun}
-                >
-                  Stop
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="runtime-playground__button runtime-playground__button--primary"
-                  onClick={runWithoutPlayback}
-                  disabled={isPython && Boolean(pythonInputState.error)}
-                >
-                  {isPython ? "Run Python" : "Run"}
-                </button>
-              )}
-            </div>
-          </div>
-          <div className="runtime-playground__editor-body">
-            <RuntimeCodeEditor
-              value={source}
-              onChange={updateSource}
-              onRun={playCurrentSource}
-              isBusy={isRunning}
-              language={isPython ? "python" : "javascript"}
-              activeLine={activeSourceLine}
-            />
-          </div>
-          <div className="runtime-playground__editor-foot">
-            <span>{isPython ? "Python · isolated Worker · auto-run" : "JavaScript · viz API"}</span>
-            <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run and play</span>
-            <span>{source.length.toLocaleString()} / {MAX_SOURCE_LENGTH.toLocaleString()}</span>
-          </div>
-        </section>,
-        panelDivs.editor,
-        "runtime-playground-editor",
-        )}
-
-        {panelDivs?.preview && createPortal(
-        <section className="runtime-playground__panel runtime-playground__preview-panel">
-          <div className="runtime-playground__panel-header">
-            <div>
-              <h2>Live preview</h2>
-              <p>{containerCount(displayScene)} visible structure{containerCount(displayScene) === 1 ? "" : "s"}</p>
-            </div>
-            <span
-              className={`runtime-playground__status runtime-playground__status--${currentError ? "error" : traceWasTruncated ? "warning" : phase}`}
-              role="status"
-              aria-live="polite"
-            >
-              <span aria-hidden="true" />
-              {previewStatus}
-            </span>
-          </div>
-          <div className="runtime-playground__canvas">
-            {importedProblem?.slug === 'climbing-stairs' && <section aria-label="Climbing Stairs visualization mapping">
-              {staircase.supported ? <><StaircaseScene n={staircase.n} current={staircase.current} ways={staircase.dp} /><p>Ways above each stair come from captured Python locals. ? means not computed yet.</p></>
-                : <p role="status">{staircase.reason}</p>}
-            </section>}
-            <VisualizationCanvas
-              scene={displayScene}
-              emptyMessage={
-                isPython
-                  ? "Run the Python solution, then enable its arrays and variables in Visuals."
-                  : "Declare an array, grid, graph, tree, or another structure in the editor."
-              }
-            />
-          </div>
-        </section>,
-        panelDivs.preview,
-        "runtime-playground-preview",
-        )}
-
-        {panelDivs?.configuration && createPortal(
-        <section className="runtime-playground__panel runtime-playground__configuration-panel">
-          {configFloating ? (
-            <div className="runtime-playground__config-floating" role="status">
-              <span>Python Trace Configuration is floating over the page.</span>
-              <button type="button" onClick={() => setConfigFloating(false)}>Dock back here</button>
-            </div>
-          ) : (
-            <>
-              <div className="runtime-playground__config-bar">
-                <button type="button" onClick={() => setConfigFloating(true)} title="Move this panel into a window you can drag over the page">Float panel</button>
-              </div>
-              {configBody}
-            </>
-          )}
-        </section>,
-        panelDivs.configuration,
-        "runtime-playground-configuration",
-        )}
-
-        {configFloating && (
-          <FloatingPanel
-            title="Python Trace Configuration"
-            storageKey="runtime-playground-config-size"
-            allowDock={false}
-            defaultSize={{ width: Math.min(460, window.innerWidth - 16), height: Math.min(640, window.innerHeight - 96) }}
-            defaultPosition={{ x: Math.max(8, window.innerWidth - Math.min(460, window.innerWidth - 16) - 16), y: 96 }}
-          >
-            <div className="runtime-playground__configuration-panel">{configBody}</div>
-          </FloatingPanel>
-        )}
-        {panelDivs?.timeline && createPortal(
-        <section className="runtime-playground__panel runtime-playground__timeline-panel">
           <div className="runtime-playground__playback">
             <PlaybackControls
               onReset={rewindPlayback}
@@ -1618,7 +1407,9 @@ export default function RuntimePlayground({
               playLabel={isRunning ? "Stop" : "Play"}
               pauseLabel="Pause"
               replayLabel="Replay"
-              resetLabel="Rewind"
+              resetLabel={<><RewindIcon /><span className="runtime-playground__sr-only">Rewind</span></>}
+              prevLabel={<><PrevIcon /><span className="runtime-playground__sr-only">Previous step</span></>}
+              nextLabel={<><NextIcon /><span className="runtime-playground__sr-only">Next step</span></>}
               speed={speed}
               onSpeedChange={(event) => setSpeed(Number(event.target.value))}
               speedMin={100}
@@ -1767,6 +1558,241 @@ export default function RuntimePlayground({
               </>
             )}
           </div>
+    </>
+  );
+  const configBody = (
+    <>
+          <PlaygroundAIProviderControls />
+          {isPython ? (
+            <PythonTraceControls
+              entryValue={pythonEntry}
+              onEntryChange={updatePythonEntry}
+              inputValue={pythonInputSource}
+              onInputChange={updatePythonInput}
+              inputError={pythonInputState.error}
+              variables={pythonVariables}
+              variablesStale={pythonVariablesStale}
+              bindings={pythonBindings}
+              onBindingsChange={updatePythonBindings}
+              onSuggestVisuals={suggestVisualBindings}
+              onGenerateInputs={(instruction) => suggestVisualBindings({ forceInputs: true, instruction })}
+              onProposeWorkspace={requestAiWorkspaceChange}
+                isSuggestingVisuals={aiVisualState.phase === "running"}
+                aiFeedback={aiVisualState}
+                traceError={currentError}
+                disabled={isRunning}
+            />
+          ) : (
+            <div className="runtime-playground__configuration-empty">
+              Switch the Code panel to Python to configure traced inputs and visuals.
+            </div>
+          )}
+    </>
+  );
+
+  return (
+    <div
+      className={`runtime-playground runtime-playground--${layoutWidth}`}
+      data-layout-width={layoutWidth}
+    >
+      {importedProblem && <div className="runtime-playground__problem-origin">
+        <strong>{importedProblem.title}: separate workspace</strong>{' '}
+        <a href={window.location.pathname + '#' + importedProblem.slug}>Back to original visualizer</a>{' | '}
+        <a href={window.location.pathname + '#playground'}>Open my original playground draft</a>{' | '}
+        <a href={`https://leetcode.com/problems/${importedProblem.slug}/`} target="_blank" rel="noreferrer">Problem statement</a>
+      </div>}
+      <header className="runtime-playground__header">
+        <div className="runtime-playground__header-main">
+          {onBack && (
+            <button
+              type="button"
+              className="runtime-playground__back"
+              onClick={onBack}
+              aria-label="Back to problems"
+            >
+              <span aria-hidden="true">&larr;</span>
+              Problems
+            </button>
+          )}
+          <div className="runtime-playground__title-group">
+            <span className="runtime-playground__eyebrow">Visualizer Playground</span>
+            <h1>Build visualizations with code</h1>
+          </div>
+        </div>
+
+        <div className="runtime-playground__header-actions">
+          {viewMenu && cloneElement(viewMenu, { children: webMcpPill })}
+          {onLayoutChange && !viewMenu && (
+            <div className="runtime-playground__layout" aria-label="Workspace width">
+              {["normal", "wide", "full"].map((width) => (
+                <button
+                  type="button"
+                  key={width}
+                  className={layoutWidth === width ? "is-active" : ""}
+                  onClick={() => onLayoutChange(width)}
+                  aria-pressed={layoutWidth === width}
+                >
+                  {width}
+                </button>
+              ))}
+            </div>
+          )}
+          {utilityControls && (
+            <div className="runtime-playground__utilities">{utilityControls}</div>
+          )}
+        </div>
+      </header>
+
+      <main className="runtime-playground__workspace">
+        <LuminoDockPanel
+          panels={PLAYGROUND_DOCK_PANELS}
+          onPanelReady={setPanelDivs}
+          floatingIds={Object.keys(floatingPanels).filter((id) => floatingPanels[id])}
+          onFloatToggle={(id) => setPanelFloating(id, !floatingPanels[id])}
+        />
+        {panelDivs?.editor && createPortal(
+        <section className="runtime-playground__panel runtime-playground__editor-panel">
+          <div className="runtime-playground__panel-header">
+            <div>
+              <h2>{isPython ? "Python Trace" : "JavaScript"}</h2>
+              <p>
+                {isPython
+                  ? "Run ordinary Python, then choose which variables become visuals."
+                  : <><span>Use </span><code>viz</code><span> to declare structures and emit steps.</span></>}
+              </p>
+            </div>
+            <div className="runtime-playground__editor-actions">
+              <div className="runtime-playground__mode-switch" aria-label="Editor mode">
+                <button
+                  type="button"
+                  className={!isPython ? "is-active" : ""}
+                  aria-pressed={!isPython}
+                  onClick={() => changeMode("script")}
+                >
+                  Viz script
+                </button>
+                <button
+                  type="button"
+                  className={isPython ? "is-active" : ""}
+                  aria-pressed={isPython}
+                  onClick={() => changeMode("python")}
+                >
+                  Python
+                </button>
+              </div>
+              <button type="button" className="runtime-playground__button" onClick={resetExample}>
+                Reset example
+              </button>
+              {isRunning ? (
+                <button
+                  type="button"
+                  className="runtime-playground__button runtime-playground__button--danger"
+                  onClick={stopRun}
+                >
+                  Stop
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="runtime-playground__button runtime-playground__button--primary"
+                  onClick={runWithoutPlayback}
+                  disabled={isPython && Boolean(pythonInputState.error)}
+                >
+                  {isPython ? "Run Python" : "Run"}
+                </button>
+              )}
+            </div>
+          </div>
+          <div className="runtime-playground__editor-body">
+            <RuntimeCodeEditor
+              value={source}
+              onChange={updateSource}
+              onRun={playCurrentSource}
+              isBusy={isRunning}
+              language={isPython ? "python" : "javascript"}
+              activeLine={activeSourceLine}
+            />
+          </div>
+          <div className="runtime-playground__editor-foot">
+            <span>{isPython ? "Python · isolated Worker · auto-run" : "JavaScript · viz API"}</span>
+            <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run and play</span>
+            <span>{source.length.toLocaleString()} / {MAX_SOURCE_LENGTH.toLocaleString()}</span>
+          </div>
+        </section>,
+        panelDivs.editor,
+        "runtime-playground-editor",
+        )}
+
+        {panelDivs?.preview && createPortal(
+        <section className="runtime-playground__panel runtime-playground__preview-panel">
+          <div className="runtime-playground__panel-header">
+            <div>
+              <h2>Live preview</h2>
+              <p>{containerCount(displayScene)} visible structure{containerCount(displayScene) === 1 ? "" : "s"}</p>
+            </div>
+            <span
+              className={`runtime-playground__status runtime-playground__status--${currentError ? "error" : traceWasTruncated ? "warning" : phase}`}
+              role="status"
+              aria-live="polite"
+            >
+              <span aria-hidden="true" />
+              {previewStatus}
+            </span>
+          </div>
+          <div className="runtime-playground__canvas">
+            {importedProblem?.slug === 'climbing-stairs' && <section aria-label="Climbing Stairs visualization mapping">
+              {staircase.supported ? <><StaircaseScene n={staircase.n} current={staircase.current} ways={staircase.dp} /><p>Ways above each stair come from captured Python locals. ? means not computed yet.</p></>
+                : <p role="status">{staircase.reason}</p>}
+            </section>}
+            <VisualizationCanvas
+              scene={displayScene}
+              emptyMessage={
+                isPython
+                  ? "Run the Python solution, then enable its arrays and variables in Visuals."
+                  : "Declare an array, grid, graph, tree, or another structure in the editor."
+              }
+            />
+          </div>
+        </section>,
+        panelDivs.preview,
+        "runtime-playground-preview",
+        )}
+
+        {panelDivs?.configuration && createPortal(
+        <section className="runtime-playground__panel runtime-playground__configuration-panel">
+          {floatingPanels.configuration ? floatingNote("configuration", "Python Trace Configuration") : configBody}
+        </section>,
+        panelDivs.configuration,
+        "runtime-playground-configuration",
+        )}
+
+        {floatingPanels.configuration && (
+          <FloatingPanel
+            title="Python Trace Configuration"
+            storageKey="runtime-playground-config-size"
+            allowDock={false}
+            onDock={() => setPanelFloating("configuration", false)}
+            defaultSize={{ width: Math.min(460, window.innerWidth - 16), height: Math.min(640, window.innerHeight - 96) }}
+            defaultPosition={{ x: Math.max(8, window.innerWidth - Math.min(460, window.innerWidth - 16) - 16), y: 96 }}
+          >
+            <div className="runtime-playground__configuration-panel">{configBody}</div>
+          </FloatingPanel>
+        )}
+        {floatingPanels.timeline && (
+          <FloatingPanel
+            title="Playback & Diagnostics"
+            storageKey="runtime-playground-timeline-size"
+            allowDock={false}
+            onDock={() => setPanelFloating("timeline", false)}
+            defaultSize={{ width: Math.min(520, window.innerWidth - 16), height: Math.min(360, window.innerHeight - 96) }}
+            defaultPosition={{ x: Math.max(8, window.innerWidth - Math.min(520, window.innerWidth - 16) - 16), y: 120 }}
+          >
+            <div className="runtime-playground__timeline-panel">{timelineBody}</div>
+          </FloatingPanel>
+        )}
+        {panelDivs?.timeline && createPortal(
+        <section className="runtime-playground__panel runtime-playground__timeline-panel">
+          {floatingPanels.timeline ? floatingNote("timeline", "Playback & Diagnostics") : timelineBody}
         </section>,
         panelDivs.timeline,
         "runtime-playground-timeline",

@@ -26,6 +26,8 @@ export default function FloatingPanel({
   collapseWhen = false,
   // Set false when the owner brings the panel back itself, so the header offers no dock action.
   allowDock = true,
+  // When given, the header shows an anchor button that calls this to return the panel to its owner.
+  onDock = null,
 }) {
   const panelRef = useRef(null);
   const [host] = useState(() => document.createElement('div'));
@@ -393,6 +395,12 @@ export default function FloatingPanel({
         )}
 
         {railKey && onRailDrop && <button type="button" className="floating-panel-pin" onClick={() => onRailDrop(railSide)} title="Minimize: move this panel onto the divider slider as a tab">Minimize</button>}
+        {onDock && <button type="button" className="floating-panel-pin floating-panel-anchor" onClick={onDock} aria-label="Dock panel back into the page" title="Dock back into the page">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="5" r="2.2" /><line x1="12" y1="7.2" x2="12" y2="20" /><line x1="8" y1="11" x2="16" y2="11" />
+            <path d="M5 13.5C5 17.5 8.1 20 12 20C15.9 20 19 17.5 19 13.5" /><polyline points="3.2 15.2 5 13.2 7 15" /><polyline points="17 15 19 13.2 20.8 15.2" />
+          </svg>
+        </button>}
         {canDock && allowDock && <button type="button" className="floating-panel-pin" onClick={() => docked ? floatPanel() : dockPanel()} title={docked ? 'Float panel over workspace' : 'Dock panel into the workspace panels'}>{docked ? 'Float' : 'Dock'}</button>}
         <span className="floating-panel-menu">
           <button type="button" className="floating-panel-pin" aria-label="Panel options" aria-expanded={menuOpen} title="Panel options" onClick={() => setMenuOpen(open => !open)}>⋯</button>
