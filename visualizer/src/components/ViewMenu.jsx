@@ -16,7 +16,7 @@ export default function ViewMenu({layoutWidth,onLayoutChange,showTheme=false,chi
     const place = () => {
       const rect = ref.current?.querySelector('summary').getBoundingClientRect();
       if (!rect) return;
-      const width = Math.min(280, window.innerWidth - 16);
+      const width = Math.min(230, window.innerWidth - 16);
       const top = Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - 160));
       setPosition({ left: Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8)), top, width, maxHeight: window.innerHeight - top - 8 });
     };
