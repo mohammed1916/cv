@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ProblemStatementLink } from '../ProblemNotes';
 import { createPortal } from 'react-dom';
 import { openPrerequisiteMap, PHONE_QUERY } from './phoneDock';
 import { speakScene } from './narrationSpeech';
@@ -158,6 +159,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
         <span className="guided-learning__label">{item.label || item.title}</span>
       </button>;
     })}</nav>
+    {stage.id === 'problem' && <ProblemStatementLink />}
     <h2>{stage.title}</h2>
     <StackAccordion items={[
 ...(showInput ? [{ id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, ref: inputDetails, onToggle: event => setInputOpen(event.currentTarget.open), content: guide.layout === 'split'

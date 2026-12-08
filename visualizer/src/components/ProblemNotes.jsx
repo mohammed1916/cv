@@ -18,6 +18,19 @@ export function usePublishProblemNotes() {
 
 const isLeetCode = problem => !problem.tags?.some(tag => tag === 'Basics' || tag === 'Codeforces') && problem.slug !== 'query-batching';
 
+// The same statement link as the Problem panel, for other views of the page (the guided Problem stage). Only a link: no statement text.
+export function ProblemStatementLink() {
+  const context = useContext(NotesContext);
+  const problem = context?.problem;
+  const notes = context?.notes ?? null;
+  if (!problem) return null;
+  const url = notes ? notes.url : isLeetCode(problem) ? `https://leetcode.com/problems/${problem.slug}/` : null;
+  if (!url) return null;
+  return <p className="problem-notes__statement">
+    <a className="problem-notes__statement-btn" href={url} target="_blank" rel="noreferrer">View the original statement on LeetCode ↗</a>
+  </p>;
+}
+
 // In the page (panel=false) it steps aside when a visualizer hosts it as a dock panel; in a dock panel it always shows.
 export default function ProblemNotes({ problem: problemProp, panel = false }) {
   const context = useContext(NotesContext);
