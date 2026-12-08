@@ -4,6 +4,7 @@ import { formatInput } from './flow.js';
 import { teachingDefinition } from './teaching.js';
 import { CaseScene } from '../../components/shared/CaseScene';
 import SingleCpuScheduleView from '../../components/shared/SingleCpuScheduleView';
+import IntervalView from '../../components/shared/IntervalView';
 export { getLearningSteps } from './learningSteps';
 
 const chip = { fontFamily: 'monospace', padding: '3px 8px', border: '1px solid var(--border)', borderRadius: 6, background: 'var(--surface2)', color: 'var(--text)' };
@@ -34,6 +35,23 @@ function FrameState({ step }) {
   </div>;
 }
 
+// Explains the words in the input: T0 is the first pair, "arrives" is when it can start, and "runs" is how long the CPU keeps it.
+// The bars are the real schedule of the example, computed by the same trace the visual uses.
+function TaskGuide({ example }) {
+  const tasks = edgeExamples[example] ?? example;
+  const busy = teachingDefinition.build({ tasks }).frames.at(-1).scheduling.busy;
+  const intervals = busy.map(b => ({ start: b.start, end: b.end, label: `T${b.task} runs`, group: 'CPU', role: '' }));
+  return <div style={{ display: 'grid', gap: 8, width: '100%' }}>
+    <p style={{ margin: 0, fontSize: 13 }}>
+      Each pair is one task, written [arrives, runs]. T0 is the first pair, T1 the second, and so on. A task <strong>arrives</strong> at its clock time and cannot start before it. Once started it <strong>runs</strong> for that many units, and the CPU does nothing else until it finishes.
+    </p>
+    <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13 }}>
+      {tasks.map(([arrival, duration], id) => <li key={id}>T{id} = [{arrival}, {duration}]: arrives at clock {arrival}, runs for {duration}.</li>)}
+    </ul>
+    <IntervalView title="When the CPU runs each task" intervals={intervals} note="Each bar is [start, finish). Bars never overlap because the CPU runs one task at a time." />
+  </div>;
+}
+
 // The before/after cards reuse the normal-view CPU schedule, unchanged.
 function CpuState({ step }) {
   const s = step.scheduling;
@@ -50,15 +68,16 @@ export default function LearningScenes({ scene, beat, seekBeat }) {
   if (id === 'input-output') return <>
     <p>Each task is [arrival time, duration]. The example uses the same three tasks as the expected answer.</p>
     <TaskList example="allTogether" />
+    <TaskGuide example="allTogether" />
   </>;
   if (id === 'expected-answer') return <>
-    <TaskList example="allTogether" />
+    <TaskGuide example="allTogether" />
     <Answer example="allTogether" />
   </>;
   if (edgeScenes[id]) {
     const { example } = edgeScenes[id];
     return <>
-      <TaskList example={example} />
+      <TaskGuide example={example} />
       <Answer example={example} />
     </>;
   }
