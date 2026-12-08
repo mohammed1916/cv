@@ -1,5 +1,9 @@
 // Scenes for the guided story. Edge and implementation scenes use the same beats that getLearningSteps returns.
-import { edgeExamples, edgeScenes, expectedOrder, taskRows } from './learningSteps';
+import { edgeExamples, edgeScenes, expectedOrder, taskRows, FLOW, CASES } from './learningSteps';
+import { formatInput } from './flow.js';
+import { teachingDefinition } from './teaching.js';
+import { CaseScene } from '../../components/shared/CaseScene';
+import SingleCpuScheduleView from '../../components/shared/SingleCpuScheduleView';
 export { getLearningSteps } from './learningSteps';
 
 const chip = { fontFamily: 'monospace', padding: '3px 8px', border: '1px solid var(--border)', borderRadius: 6, background: 'var(--surface2)', color: 'var(--text)' };
@@ -30,8 +34,19 @@ function FrameState({ step }) {
   </div>;
 }
 
-export default function LearningScenes({ scene, beat }) {
+// The before/after cards reuse the normal-view CPU schedule, unchanged.
+function CpuState({ step }) {
+  const s = step.scheduling;
+  const done = step.phase === 'done';
+  return <SingleCpuScheduleView {...s} eventLabel={done ? 'All tasks processed' : undefined}
+    selected={done ? null : s.selected} event={done ? 'Done' : s.event} />;
+}
+
+export default function LearningScenes({ scene, beat, seekBeat }) {
   const id = scene.id;
+  const item = CASES.find(entry => entry.id === id);
+  if (item) return <CaseScene definition={teachingDefinition} cases={CASES} item={item} flow={FLOW} formatInput={formatInput}
+    renderState={step => <CpuState step={step} />} seekBeat={seekBeat} />;
   if (id === 'input-output') return <>
     <p>Each task is [arrival time, duration]. The example uses the same three tasks as the expected answer.</p>
     <TaskList example="allTogether" />

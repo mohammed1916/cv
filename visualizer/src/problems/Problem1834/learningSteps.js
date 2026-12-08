@@ -1,8 +1,15 @@
 // Scene-to-frame mapping for the guided story. Pure JS (no JSX) so the node test can import it directly.
 // The solver is the shared 1834 definition; this file only reads its frames and results.
 import { definitions } from '../families/collectionStories/definitionGroups/continued.js';
+import { teachingDefinition } from './teaching.js';
+import { FLOW, CASES, formatInput, describeState } from './flow.js';
+import { caseLearningSteps } from '../../components/shared/caseLessons.js';
 
 const base = definitions[1834];
+export { FLOW, CASES };
+
+// Case beats: each case reaches its own state in the teaching trace.
+const caseBeats = caseLearningSteps(teachingDefinition, CASES, { describeState, formatInput });
 
 // Authored teaching inputs, written for this guide. Each task is [arrival time, duration].
 export const edgeExamples = {
@@ -42,8 +49,7 @@ export function solve(tasks) {
 
 // The teaching run keeps only the scheduling frames, matching what the normal-view visual renders.
 export function teachingRun(tasks) {
-  const run = base.build({ tasks });
-  return { ...run, frames: run.frames.filter(frame => frame.scheduling) };
+  return teachingDefinition.build({ tasks });
 }
 
 const fmt = order => `[${order.join(', ')}]`;
@@ -96,6 +102,8 @@ const PHASE_LEAD = {
 // Implementation scenes take one beat per frame of their trace phase.
 // The start frame carries no scheduling state, so the teaching run does not include it.
 export function getLearningSteps({ scene, run }) {
+  const cased = caseBeats(scene);
+  if (cased) return cased;
   if (edgeScenes[scene.id]) {
     const { example } = edgeScenes[scene.id];
     const order = solve(edgeExamples[example]);
@@ -103,9 +111,6 @@ export function getLearningSteps({ scene, run }) {
   }
   if (['start', 'inspect', 'update', 'done'].includes(scene.id)) {
     const frames = (run?.frames ?? []).filter(frame => frame.phase === scene.id);
-    if (scene.id === 'start' && frames.length === 0) {
-      return [{ title: 'Start', narration: 'Before the first scheduling frame, the clock is at zero and no task has run. The ready set is empty, so the first visible step is a clock jump or a selection.' }];
-    }
     return frames.map(step => ({
       title: scene.title,
       narration: `${PHASE_LEAD[scene.id] ?? ''} ${step.message}`.trim(),

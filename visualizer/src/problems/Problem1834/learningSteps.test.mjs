@@ -47,10 +47,16 @@ test('implementation scenes draw one beat per matching trace frame', () => {
   const run = teachingRun(edgeExamples.idleJump)
   for (const scene of stage('implementation').scenes) {
     const beats = getLearningSteps({ scene, run })
+    if (scene.id.startsWith('case-')) {
+      assert.equal(beats.length, 1, scene.id)
+      assert.equal(beats[0].caseId, scene.id)
+      continue
+    }
     const matching = run.frames.filter(frame => frame.phase === scene.id)
     if (scene.id === 'start') {
-      assert.equal(matching.length, 0)
-      assert.equal(beats[0].step, undefined)
+      assert.equal(matching.length, 1)
+      assert.equal(beats[0].step, matching[0])
+      assert.equal(run.frames[0].scheduling.event, 'Ready')
       continue
     }
     assert.equal(beats.length, matching.length, scene.id)
@@ -72,4 +78,20 @@ test('authored examples produce the answers the scenes describe', () => {
   assert.ok(overtake.includes('[0, 2, 1]'))
   const unsorted = getLearningSteps({ scene: { id: 'edge-unsorted-input', title: 'Unsorted' }, run })[0].narration
   assert.ok(unsorted.includes('[1, 2, 0]'))
+})
+
+test('every traced step is an arrow of the solution flow, and every case reaches its state', async () => {
+  const { FLOW, CASES } = await import('./flow.js')
+  const { caseFrames } = await import('../../components/shared/caseLessons.js')
+  const { teachingDefinition } = await import('./teaching.js')
+  const arrows = new Set(FLOW.edges.map(edge => `${edge.from}>${edge.to}`))
+  for (const tasks of [[[0, 2], [1, 1]], [[0, 1], [5, 1]], [[1, 8], [2, 2], [4, 1]], [[5, 1], [1, 1], [3, 1]]]) {
+    const frames = teachingDefinition.build({ tasks }).frames
+    frames.slice(1).forEach((frame, i) => assert.ok(arrows.has(`${frames[i].node}>${frame.node}`), `${frames[i].node}>${frame.node}`))
+  }
+  for (const item of CASES) {
+    const { before, after } = caseFrames(teachingDefinition, item)
+    assert.equal(after.node, item.target, item.id)
+    assert.ok(arrows.has(`${before.node}>${after.node}`), item.id)
+  }
 })

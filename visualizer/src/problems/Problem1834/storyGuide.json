@@ -97,6 +97,12 @@
         "label": "Implement",
         "title": "Build the solution",
         "scenes": [
+          { "id": "case-start", "title": "Task ready at clock 0" },
+          { "id": "case-idle", "title": "Nothing ready at clock 0" },
+          { "id": "case-run", "title": "Run the chosen task" },
+          { "id": "case-again", "title": "Choose after a run" },
+          { "id": "case-idle-again", "title": "Idle after a run" },
+          { "id": "case-done", "title": "Every task has run" },
           { "id": "start", "title": "Start the clock" },
           { "id": "inspect", "title": "Check the ready set" },
           { "id": "update", "title": "Choose and run" },
