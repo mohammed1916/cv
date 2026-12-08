@@ -1,7 +1,7 @@
 // Scene-to-frame mapping for the guided story. Pure JS (no JSX) so the node test can import it directly.
 // Examples are authored here for teaching; they are not copied from any problem statement.
 import { definitions } from '../families/collectionStories/definitionGroups/broad.js'
-import { teachingDefinition } from './teaching'
+import { teachingDefinition } from './teaching.js'
 import { CASES, FLOW, formatInput, describeState } from './flow.js'
 import { caseLearningSteps } from '../../components/shared/caseLessons.js'
 

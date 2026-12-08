@@ -1,7 +1,7 @@
 // Teaching trace for 1871: the jump-window frames, each tagged with its state in the solution flow (flow.js).
 // The solver and its per-operation stages are unchanged; this only names each frame's state.
 import { definitions } from '../families/collectionStories/definitionGroups/broad.js';
-import { jumpWindowDefinition } from './trace';
+import { jumpWindowDefinition } from './trace.js';
 
 const base = jumpWindowDefinition(definitions[1871], []);
 
