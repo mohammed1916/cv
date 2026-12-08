@@ -1,5 +1,9 @@
 // Scenes for the guided story. Each edge case has its own scene; implementation scenes draw from the trace frames.
-import { edgeExamples } from './learningSteps';
+import { edgeExamples, CASES, FLOW } from './learningSteps';
+import { formatInput } from './flow.js';
+import { teachingDefinition } from './teaching';
+import { AssignmentView } from './AssignmentView.jsx';
+import { CaseScene } from '../../components/shared/CaseScene';
 export { getLearningSteps } from './learningSteps';
 
 const chip = { fontFamily: 'monospace', padding: '3px 8px', border: '1px solid var(--border)', borderRadius: 6, background: 'var(--surface2)', color: 'var(--text)' };
@@ -26,8 +30,12 @@ function StepState({ step }) {
   </div>;
 }
 
-export default function LearningScenes({ scene, beat, run }) {
+export default function LearningScenes({ scene, beat, run, seekBeat }) {
   const id = scene.id;
+  const item = CASES.find(entry => entry.id === id);
+  // The before/after cards reuse the normal-view mask assignment, unchanged.
+  if (item) return <CaseScene definition={teachingDefinition} cases={CASES} item={item} flow={FLOW} formatInput={formatInput}
+    renderState={step => <AssignmentView step={step} />} seekBeat={seekBeat} />;
   if (id === 'input-output') return <>
     <p>Input: two arrays of the same length, nums1 and nums2. Output: the smallest XOR sum after rearranging nums2.</p>
     {run?.input && <PairSummary nums1={run.input.nums1} nums2={run.input.nums2} answer={run.result} />}

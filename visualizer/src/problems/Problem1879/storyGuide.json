@@ -93,6 +93,10 @@
         "label": "Implement",
         "title": "Build the solution",
         "scenes": [
+          { "id": "case-first-pick", "title": "First candidate from the empty mask" },
+          { "id": "case-improve", "title": "A candidate beats the stored cost" },
+          { "id": "case-keep", "title": "A candidate does not beat the stored cost" },
+          { "id": "case-done", "title": "The full mask holds the answer" },
           { "id": "start", "title": "Start from the empty mask" },
           { "id": "inspect", "title": "Price one candidate pair" },
           { "id": "update", "title": "Store the cheaper cost" },

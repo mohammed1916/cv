@@ -1,4 +1,11 @@
 // Scene-to-beat planner for the guided story. Pure JS (no JSX) so the node test can import it directly.
+import { teachingDefinition } from './teaching';
+import { CASES, FLOW, formatInput, describeState } from './flow.js';
+import { caseLearningSteps } from '../../components/shared/caseLessons.js';
+
+export { CASES, FLOW };
+// Case beats: each case reaches its own state in the teaching trace.
+const caseBeats = caseLearningSteps(teachingDefinition, CASES, { describeState, formatInput });
 
 // Authored teaching inputs. They are independently written for the visualizer, not copied from any statement.
 // Each answer is the minimum XOR sum over all rearrangements of nums2.
@@ -122,6 +129,8 @@ const IMPLEMENTATION = ['start', 'inspect', 'update', 'done']
 
 // Frames for an implementation scene come from the same trace the walkthrough uses.
 export function getLearningSteps({ scene, run }) {
+  const cased = caseBeats(scene);
+  if (cased) return cased;
   if (IMPLEMENTATION.includes(scene.id)) {
     const frames = (run?.frames ?? []).filter(frame => frame.phase === scene.id)
     if (frames.length) {
