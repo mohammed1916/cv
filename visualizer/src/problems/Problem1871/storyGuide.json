@@ -92,6 +92,12 @@
         "label": "Implement",
         "title": "Build the solution",
         "scenes": [
+          { "id": "case-first-destination", "title": "Start, then the first destination" },
+          { "id": "case-enter-open", "title": "A reachable position enters the window" },
+          { "id": "case-too-early", "title": "Too early for any entrant" },
+          { "id": "case-leave", "title": "A position expires from the window" },
+          { "id": "case-nothing-leaves", "title": "Nothing leaves the window yet" },
+          { "id": "case-done", "title": "Every destination decided" },
           { "id": "init", "title": "Seed the first landing" },
           { "id": "loop", "title": "Find the launch window" },
           { "id": "enter_check", "title": "Test the new right edge" },

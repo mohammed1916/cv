@@ -1,6 +1,12 @@
 // Scene-to-frame mapping for the guided story. Pure JS (no JSX) so the node test can import it directly.
 // Examples are authored here for teaching; they are not copied from any problem statement.
 import { definitions } from '../families/collectionStories/definitionGroups/broad.js'
+import { teachingDefinition } from './teaching'
+import { CASES, FLOW, formatInput, describeState } from './flow.js'
+import { caseLearningSteps } from '../../components/shared/caseLessons.js'
+
+export { CASES, FLOW }
+const caseBeats = caseLearningSteps(teachingDefinition, CASES, { describeState, formatInput })
 
 export const edgeExamples = {
   lastBlocked: { s: '00101', minJump: 2, maxJump: 3 },
@@ -95,6 +101,8 @@ const TEXT = { ...PROBLEM, ...RULES, ...INTUITION, ...ALTERNATIVES, ...SELECTION
 
 // Beats for every scene. Implementation scenes take one beat per trace frame with the matching codeStage.
 export function getLearningSteps({ scene, run }) {
+  const cased = caseBeats(scene)
+  if (cased) return cased
   if (IMPLEMENTATION.includes(scene.id)) {
     if (!run) return []
     const steps = run.frames.filter(frame => frame.codeStage === scene.id)

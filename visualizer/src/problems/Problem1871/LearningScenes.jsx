@@ -1,5 +1,9 @@
 // Scenes for the guided story. Edge-case scenes show their authored example; implementation scenes show the trace state.
 import { edgeExamples, solveExample, getLearningSteps } from './learningSteps.js'
+import { CASES, FLOW, formatInput } from './learningSteps.js'
+import { teachingDefinition } from './teaching'
+import { FullJumpWindow } from './JumpWindowView.jsx'
+import { CaseScene } from '../../components/shared/CaseScene'
 export { getLearningSteps }
 
 const chip = { fontFamily: 'monospace', padding: '3px 8px', border: '1px solid var(--border)', borderRadius: 6, background: 'var(--surface2)', color: 'var(--text)' }
@@ -38,7 +42,10 @@ function StepState({ step }) {
   </div>
 }
 
-export default function LearningScenes({ scene, beat }) {
+export default function LearningScenes({ scene, beat, seekBeat }) {
+  const item = CASES.find(entry => entry.id === scene.id)
+  if (item) return <CaseScene definition={teachingDefinition} cases={CASES} item={item} flow={FLOW} formatInput={formatInput}
+    renderState={step => <FullJumpWindow step={step} />} seekBeat={seekBeat} />
   if (beat?.step) return <StepState step={beat.step} />
   if (EXAMPLE_FOR[scene.id]) return <ExampleCells example={EXAMPLE_FOR[scene.id]} />
   if (scene.id === 'walkthrough') return null
