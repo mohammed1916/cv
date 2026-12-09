@@ -1,6 +1,7 @@
 // Scenes for the guided story. Edge-case scenes show their authored example; implementation scenes show the trace state.
 import { edgeExamples, solveExample, getLearningSteps } from './learningSteps.js'
-import { CASES, FLOW, formatInput } from './learningSteps.js'
+import { CASES, FLOW } from './learningSteps.js'
+import { formatInput } from './flow.js'
 import { teachingDefinition } from './teaching'
 import { FullJumpWindow } from './JumpWindowView.jsx'
 import { CaseScene } from '../../components/shared/CaseScene'
