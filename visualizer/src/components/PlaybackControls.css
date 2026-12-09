@@ -202,3 +202,15 @@
   color: var(--primary);
   background: var(--surface2);
 }
+
+/* Icon buttons: square and compact. */
+.pc-btn:has(> .pc-icon), .pc-play-chrome:has(.pc-icon) { padding: 6px; }
+.pc-icon { display: block; flex: 0 0 auto; }
+
+/* Speed: an icon button that opens a popover with the slider. */
+.pc-speed-pop-anchor { position: relative; }
+.pc-speed-pop {
+  position: fixed; transform: translate(-50%, -100%);
+  z-index: 3000; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+}
+.pc-speed-pop--below { transform: translateX(-50%); }

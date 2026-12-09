@@ -193,8 +193,9 @@
 .floating-panel-body {
   padding: 10px;
 
+  /* Header only: the zoom slider overlays the bottom edge when shown. */
   height:
-    calc(100% - 68px);
+    calc(100% - 42px);
 
   overflow: auto;
 }
@@ -215,9 +216,28 @@
       1);
 }
 
+/* Zoom slider: overlays the panel's bottom edge (inside it, never clipped)
+   and fades in only after the resizer is used. */
 .floating-panel-scale-area {
-  padding-right: 36px;
+  position: absolute;
+  left: 0;
+  right: 36px;
+  bottom: 0;
+  z-index: 19;
+  background: var(--surface);
+  border-bottom-left-radius: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .2s ease, visibility 0s linear .2s;
 }
+.floating-panel-scale-area.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity .2s ease;
+}
+.floating-panel.is-docked .floating-panel-scale-area { position: static; }
 
 /*
  * Bottom-right diagonal resize control.

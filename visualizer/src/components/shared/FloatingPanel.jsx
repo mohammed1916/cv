@@ -65,6 +65,21 @@ export default function FloatingPanel({
   const [position, setPosition] = useState(null);
   const [isPinned, setIsPinned] = useState(false);
   const [controlScale, setControlScale] = useState(100);
+  // The zoom control stays hidden until the resizer is pressed or dragged,
+  // then shows for 3 seconds after the last interaction.
+  const [scaleVisible, setScaleVisible] = useState(false);
+  const scaleTimerRef = useRef(null);
+  // Show and hold (no timer) while the resizer or slider is in use.
+  const holdScale = () => {
+    clearTimeout(scaleTimerRef.current);
+    setScaleVisible(true);
+  };
+  // Start the 3-second countdown to hide it again.
+  const releaseScale = () => {
+    clearTimeout(scaleTimerRef.current);
+    scaleTimerRef.current = setTimeout(() => setScaleVisible(false), 3000);
+  };
+  useEffect(() => () => clearTimeout(scaleTimerRef.current), []);
 
   const [size, setSize] = useState(() => {
     try {
@@ -131,7 +146,7 @@ export default function FloatingPanel({
       return point;
     }
 
-    const rect = node.getBoundingClientRect();
+    const rect = node.getBoundingClientRect();  
 
     return {
       x: Math.min(
@@ -239,6 +254,7 @@ export default function FloatingPanel({
   const startResize = (event) => {
     event.preventDefault();
     event.stopPropagation();
+    holdScale();
 
     const node = panelRef.current;
 
@@ -325,6 +341,7 @@ export default function FloatingPanel({
     }
 
     resizeState.current = null;
+    releaseScale();
 
     if (
       event.currentTarget.hasPointerCapture(
@@ -394,22 +411,37 @@ export default function FloatingPanel({
           </span>
         )}
 
-        {railKey && onRailDrop && <button type="button" className="floating-panel-pin" onClick={() => onRailDrop(railSide)} title="Minimize: move this panel onto the divider slider as a tab">Minimize</button>}
-        {onDock && <button type="button" className="floating-panel-pin floating-panel-anchor" onClick={onDock} aria-label="Dock panel back into the page" title="Dock back into the page">
+        {!collapsed && railKey && onRailDrop && <button type="button" className="floating-panel-pin floating-panel-anchor" onClick={() => onRailDrop(railSide)} title="Minimize: move this panel onto the divider slider as a tab" aria-label="Minimize panel">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12" /></svg>
+        </button>}
+        {!collapsed && onDock && <button type="button" className="floating-panel-pin floating-panel-anchor" onClick={onDock} aria-label="Dock panel back into the page" title="Dock back into the page">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
             <circle cx="12" cy="5" r="2.2" /><line x1="12" y1="7.2" x2="12" y2="20" /><line x1="8" y1="11" x2="16" y2="11" />
             <path d="M5 13.5C5 17.5 8.1 20 12 20C15.9 20 19 17.5 19 13.5" /><polyline points="3.2 15.2 5 13.2 7 15" /><polyline points="17 15 19 13.2 20.8 15.2" />
           </svg>
         </button>}
-        {canDock && allowDock && <button type="button" className="floating-panel-pin" onClick={() => docked ? floatPanel() : dockPanel()} title={docked ? 'Float panel over workspace' : 'Dock panel into the workspace panels'}>{docked ? 'Float' : 'Dock'}</button>}
-        <span className="floating-panel-menu">
+        {!collapsed && canDock && allowDock && <button type="button" className="floating-panel-pin floating-panel-anchor" onClick={() => docked ? floatPanel() : dockPanel()} title={docked ? 'Float panel over workspace' : 'Dock panel into the workspace panels'} aria-label={docked ? 'Float panel over workspace' : 'Dock panel into the workspace panels'}>
+          {docked ? (
+            /* Float: a window lifted off the page, with an up arrow. */
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <rect x="7" y="3" width="14" height="11" rx="2" /><path d="M3 9v10a2 2 0 0 0 2 2h10" /><polyline points="11 10 14 7 17 10" />
+            </svg>
+          ) : (
+            /* Dock: anchor. */
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="5" r="2.2" /><line x1="12" y1="7.2" x2="12" y2="20" /><line x1="8" y1="11" x2="16" y2="11" />
+              <path d="M5 13.5C5 17.5 8.1 20 12 20C15.9 20 19 17.5 19 13.5" /><polyline points="3.2 15.2 5 13.2 7 15" /><polyline points="17 15 19 13.2 20.8 15.2" />
+            </svg>
+          )}
+        </button>}
+        {!collapsed && <span className="floating-panel-menu">
           <button type="button" className="floating-panel-pin" aria-label="Panel options" aria-expanded={menuOpen} title="Panel options" onClick={() => setMenuOpen(open => !open)}>⋯</button>
           {menuOpen && <span className="floating-panel-menu-list" role="menu">
             <button type="button" role="menuitem" onClick={() => { setIsPinned(current => !current); setMenuOpen(false); }}>{isPinned ? 'Unpin panel' : 'Pin panel'}</button>
             <button type="button" role="menuitem" onClick={() => { setBarHidden(hidden => !hidden); setMenuOpen(false); }}>{barHidden ? 'Show controls' : 'Hide controls'}</button>
             {!docked && <button type="button" role="menuitem" onClick={() => { setSize(defaultSize); setControlScale(100); setMenuOpen(false); }}>Reset to compact size</button>}
           </span>}
-        </span>
+        </span>}
 
         <button
           type="button"
@@ -435,7 +467,14 @@ export default function FloatingPanel({
       )}
 
       {!collapsed && !barHidden && (
-          <div className="floating-panel-scale-area">
+          <div
+            className={`floating-panel-scale-area${docked || scaleVisible ? " is-visible" : ""}`}
+            aria-hidden={!(docked || scaleVisible)}
+            onPointerEnter={() => scaleVisible && holdScale()}
+            onPointerLeave={() => scaleVisible && releaseScale()}
+            onFocus={holdScale}
+            onBlur={releaseScale}
+          >
             <PanelScaleControl
               value={controlScale}
               onChange={setControlScale}
