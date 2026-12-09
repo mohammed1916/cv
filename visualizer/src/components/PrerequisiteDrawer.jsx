@@ -4,7 +4,7 @@ import './PrerequisiteDrawer.css';
 
 const Map = lazy(() => import('./PrerequisitesPage'));
 
-export default function PrerequisiteDrawer({ open, onOpen, onClose, onSelect, pro }) {
+export default function PrerequisiteDrawer({ open, onOpen, onClose, onHome, onSelect, pro }) {
   const dialog = useRef(null);
   const handle = useRef(null);
   const start = useRef(null);
@@ -47,8 +47,7 @@ export default function PrerequisiteDrawer({ open, onOpen, onClose, onSelect, pr
       onCancel={event => { event.preventDefault(); onClose(); }}
       onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
       {open && <motion.div className="prerequisite-drawer-surface" initial={{ x: reduce ? 0 : '-100%', opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 230, damping: 29 }}>
-        <div className="prerequisite-drawer-bar"><span>YOUR LEARNING PATH</span><button autoFocus onClick={onClose} aria-label="Close prerequisite map">Close ×</button></div>
-        <Suspense fallback={<p className="prerequisite-loading">Loading prerequisite map…</p>}><Map onBack={onClose} onSelect={problem => { onClose(); onSelect(problem); }} pro={pro} /></Suspense>
+        <Suspense fallback={<p className="prerequisite-loading">Loading prerequisite map…</p>}><Map onBack={() => { onClose(); onHome?.(); }} onSelect={problem => { onClose(); onSelect(problem); }} pro={pro} /></Suspense>
       </motion.div>}
     </dialog>
   </>;
