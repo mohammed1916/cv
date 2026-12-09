@@ -8,6 +8,7 @@ import { openPrerequisiteMap, openAskAI, openFeedback } from './components/share
 import { resolveVisualSelection } from './components/shared/visualSelection.js';
 import WelcomeHero from "./components/marketing/WelcomeHero";
 import PrerequisiteDrawer from './components/PrerequisiteDrawer';
+import ProgressPage from './components/shared/ProgressPage';
 import CreateVisualizerButton from './components/CreateVisualizerButton';
 import './components/shared/FluidMotion.css';
 import './components/shared/RecoveredVisualizerTheme.css';
@@ -427,7 +428,7 @@ class ErrorBoundary extends Component {
 /* ── Sub-components ──────────────────────────────────────────────────── */
 
 // One help control: a question-mark trigger that opens Help & Tutorial and About & Info.
-function HelpMenu({ onTutorial, onAbout }) {
+function HelpMenu({ onTutorial, onAbout, onProgress }) {
   const ref = useRef(null);
   useEffect(() => {
     const close = (event) => {
@@ -460,6 +461,15 @@ function HelpMenu({ onTutorial, onAbout }) {
             <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
           </svg>
           Help &amp; Tutorial
+        </button>
+        <button type="button" role="menuitem" onClick={() => choose(onProgress)}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 20V10" />
+            <path d="M10 20V4" />
+            <path d="M16 20v-7" />
+            <path d="M22 20H2" />
+          </svg>
+          My progress
         </button>
         <button type="button" role="menuitem" onClick={() => choose(onAbout)}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1046,6 +1056,7 @@ export default function App() {
   });
   const [track, setTrack] = useState(TRACKS.LEETCODE);
   const [showPrerequisites, setShowPrerequisites] = useState(() => window.location.hash === '#prerequisites');
+  const [showProgress, setShowProgress] = useState(() => window.location.hash === '#progress');
   useEffect(() => {
     const path = showPrerequisites ? '/prerequisites' : showPlayground ? '/playground' : active ? `/problems/${active.slug}` : '/';
     const title = showPrerequisites ? 'Learning prerequisites' : showPlayground ? 'Code playground' : active ? `${active.number || ''} ${active.title}`.trim() : 'Algorithm catalogue';
@@ -1069,6 +1080,7 @@ export default function App() {
       );
       setShowPlayground(window.location.hash === "#playground");
       setShowPrerequisites(window.location.hash === '#prerequisites');
+      setShowProgress(window.location.hash === '#progress');
     };
     window.addEventListener("popstate", onPop);
     window.addEventListener("hashchange", onPop);
@@ -1099,6 +1111,15 @@ export default function App() {
   const closePrerequisites = () => {
     setShowPrerequisites(false);
     if (window.location.hash === '#prerequisites') window.history.replaceState({}, '', window.location.pathname + window.location.search);
+  };
+
+  const openProgress = () => {
+    window.history.pushState({ view: "progress" }, "", "#progress");
+    setShowProgress(true);
+  };
+  const closeProgress = () => {
+    setShowProgress(false);
+    if (window.location.hash === '#progress') window.history.replaceState({}, '', window.location.pathname + window.location.search);
   };
 
   const openPlayground = () => {
@@ -1190,6 +1211,7 @@ export default function App() {
         <HelpMenu
           onTutorial={() => navigateTour(0)}
           onAbout={() => setAboutOpen(true)}
+          onProgress={openProgress}
         />
       </div>
     </>
@@ -1281,6 +1303,7 @@ export default function App() {
       <DesktopSignIn access={access}/>
       <ZoomProvider>
         <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} onSelect={selectProblem} pro={access.pro} />
+        <ProgressPage open={showProgress} problems={ALL_PROBLEMS} onClose={closeProgress} onSelect={problem => { closeProgress(); selectProblem(problem); }} />
         <div className={`app layout-${layoutWidth}`}>
           <PrivacyPreferences />
           <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
