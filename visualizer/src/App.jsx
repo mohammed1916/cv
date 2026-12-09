@@ -764,7 +764,8 @@ export default function App() {
     <ThemeProvider>
       <DesktopSignIn access={access}/>
       <ZoomProvider>
-        <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} items={navProblems} signedIn={Boolean(access.user)} onSelect={selectProblem} pro={access.pro} />
+        {/* The 'Try any LeetCode problem' bar belongs to the home page, not problem pages. */}
+        {(!active || showPrerequisites) && <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} items={navProblems} signedIn={Boolean(access.user)} onSelect={selectProblem} pro={access.pro} />}
         <ProgressPage open={showProgress} problems={ALL_PROBLEMS} onClose={closeProgress} onSelect={problem => { closeProgress(); selectProblem(problem); }} />
         <div className={`app layout-${layoutWidth}`}>
           <PrivacyPreferences />

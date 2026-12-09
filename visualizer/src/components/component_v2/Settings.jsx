@@ -27,14 +27,29 @@ export function VisualizationSettings({ supportedControls } = {}) {
   const available = key => key === 'explanation' || !supportedControls || supportedControls.includes(key) || mountedControls.has(key);
   if (!update) return null;
   return <><button ref={trigger} type="button" aria-label="Visualization settings" onClick={() => dialog.current.showModal()}>⚙ Visual settings</button>
-    <dialog className="viz2-settings" ref={dialog} onClose={() => trigger.current?.focus()} aria-label="Visualization settings">
-      <h2>Visualization settings</h2>
-      <p>Settings apply to the upgraded shared views visible in this workspace and its supporting visuals. Disabled controls are not implemented by the mounted views. Custom problem-specific drawing keeps its own presentation.</p>
-      {Object.keys(families).length>0 && <p aria-label="Upgraded view families">Active shared families: {[...new Set(Object.values(families))].join(', ')}</p>}
-      <label>Indices <select disabled={!available('indices')} aria-label="Indices" value={settings.indices} onChange={e => update({ indices: e.target.value })}><option value="below">Below</option><option value="inside">Inside</option><option value="hidden">Hidden</option></select></label>
-      {Object.entries({ labels: 'Labels', overlays: 'Segments and pointers', degrees: 'Node degrees', weights: 'Edge weights', motion: 'Animate transitions', explanation: 'Goal before visual' }).map(([key, label]) => <label key={key}><input type="checkbox" disabled={!available(key)} checked={settings[key]} onChange={e => update({ [key]: e.target.checked })} />{label}</label>)}
-      <button type="button" onClick={() => update(DEFAULT_SETTINGS)}>Reset settings</button>
-      <button type="button" onClick={() => dialog.current.close()}>Close</button>
+    <dialog className="viz2-settings" ref={dialog} onClose={() => trigger.current?.focus()} aria-labelledby="viz2-settings-title"
+      onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
+      <div className="viz2-settings__inner">
+        <button type="button" className="viz2-settings__close" aria-label="Close settings" onClick={() => dialog.current.close()}>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+        <p className="viz2-settings__eyebrow">Display</p>
+        <h2 id="viz2-settings-title">Visualization settings</h2>
+        <p className="viz2-settings__lede">Applies to the shared views in this workspace. Greyed-out options aren't supported by the views shown here; custom problem drawings keep their own style.</p>
+        {Object.keys(families).length>0 && <p className="viz2-settings__chips" aria-label="Upgraded view families">{[...new Set(Object.values(families))].map(f => <span key={f}>{f}</span>)}</p>}
+        <div className="viz2-settings__list">
+          <label className="viz2-settings__row">
+            <span>Indices</span>
+            <select disabled={!available('indices')} aria-label="Indices" value={settings.indices} onChange={e => update({ indices: e.target.value })}><option value="below">Below</option><option value="inside">Inside</option><option value="hidden">Hidden</option></select>
+          </label>
+          {Object.entries({ labels: 'Labels', overlays: 'Segments and pointers', degrees: 'Node degrees', weights: 'Edge weights', motion: 'Animate transitions', explanation: 'Goal before visual' }).map(([key, label]) => <label key={key} className="viz2-settings__row">
+            <span>{label}</span>
+            <input type="checkbox" role="switch" className="viz2-switch" disabled={!available(key)} checked={settings[key]} onChange={e => update({ [key]: e.target.checked })} />
+          </label>)}
+        </div>
+        <button type="button" className="viz2-settings__primary" onClick={() => dialog.current.close()}>Done</button>
+        <button type="button" className="viz2-settings__link" onClick={() => update(DEFAULT_SETTINGS)}>Reset to defaults</button>
+      </div>
     </dialog></>
 }
 export function GoalFirst({ goal, question, children }) {
