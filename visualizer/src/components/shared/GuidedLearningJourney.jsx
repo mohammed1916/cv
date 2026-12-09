@@ -46,6 +46,8 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     try { return guide.navigation?.rememberProgress ? JSON.parse(localStorage.getItem(key)) || {} : {}; } catch { return {}; }
   });
   const [playing, setPlaying] = useState(false);
+  // Tutorial: play every stage in order from the start, with narration on. Stops at a stage that runs its own trace.
+  const [touring, setTouring] = useState(false);
   // On phones the stage bar lives in the app's bottom bar (its slot), full width, with the prerequisite map in the middle.
   const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches);
   const [dockSlot, setDockSlot] = useState(null);
@@ -105,8 +107,17 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     setPlaying(false);
     setProgress(previous => ({ ...previous, [stage.id]: Math.max(0, Math.min(count - 1, value)) }));
   }
+  function startTutorial() {
+    const first = stages[0];
+    onLeaveStage();
+    setProgress(previous => ({ ...previous, stage: first.id, [first.id]: 0 }));
+    toggleNarration(true);
+    setTouring(true);
+    setPlaying(true);
+  }
   function jump(next) {
     setPlaying(false);
+    setTouring(false);
     onLeaveStage();
     setProgress(previous => ({ ...previous, stage: stages[next].id }));
   }
@@ -116,18 +127,28 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     }
   }, [key, progress, guide]);
   useEffect(() => {
-    if (!playing || execution) return;
+    if (!playing) return;
+    if (execution) { setPlaying(false); setTouring(false); return; }
     let timer;
     const advance = () => {
-      if (index === count - 1) setPlaying(false);
-      else setProgress(previous => ({ ...previous, [stage.id]: index + 1 }));
+      if (index < count - 1) {
+        setProgress(previous => ({ ...previous, [stage.id]: index + 1 }));
+      } else if (touring && stageIndex < stages.length - 1) {
+        // Tutorial: the stage is finished, so move on to the next one and keep playing.
+        const next = stages[stageIndex + 1];
+        onLeaveStage();
+        setProgress(previous => ({ ...previous, stage: next.id, [next.id]: 0 }));
+      } else {
+        setPlaying(false);
+        setTouring(false);
+      }
     };
     const timed = () => { timer = setTimeout(advance, Math.max(2200, spoken.split(/\s+/).length * 340)); };
     const stop = narrationOn && 'speechSynthesis' in window
       ? speakScene(spoken, { onEnd: () => { timer = setTimeout(advance, 650); }, onError: timed })
       : (timed(), null);
     return () => { clearTimeout(timer); stop?.(); };
-  }, [playing, execution, index, count, stage.id, spoken, narrationOn]);
+  }, [playing, execution, index, count, stage.id, spoken, narrationOn, touring, stageIndex]);
   return <section className={`guided-learning${guide.layout === 'split' ? ' guided-learning--split' : ''}`} aria-label="Guided learning"
     onClickCapture={guide.layout === 'split' ? event => {
       // Dialog content bubbles here through the portal. Run input and built-in presets close it; other dialog controls keep it open.
@@ -172,7 +193,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
         { id: 'execution', title: 'Complete execution', open: true, content: walkthrough }] : []),
     ]} />
     {/* Step controls: see where you are, then play or step before reading. */}
-    {!execution && <div className="guided-learning__controls">{<><button onClick={() => seek(0)}>↻ Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}>‹ Back</button><button aria-pressed={playing} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? 'Ⅱ Pause' : index === count - 1 ? '↻ Replay' : '▶ Play'}</button><button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next ›</button></div><span>Learning step {index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></>}</div>}
+    {!execution && <div className="guided-learning__controls">{<><button onClick={() => seek(0)}>↻ Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}>‹ Back</button><button type="button" className="guided-tutorial" onClick={startTutorial} disabled={playing && touring}>▶▶ Tutorial</button><button aria-pressed={playing} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setTouring(false); setPlaying(!playing); }}>{playing ? 'Ⅱ Pause' : index === count - 1 ? '↻ Replay' : '▶ Play'}</button><button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next ›</button></div><span>Learning step {index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></>}</div>}
     {!execution && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
     <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : <>{renderScene({ stage, scene: current.scene, index, beat: current, run, onExit, seekBeat: match => { const i = steps.findIndex(match); if (i >= 0) seek(i); } })}{guide.layout === 'split' && current?.step?.decision && <div role="status" className="guided-decision" data-status={current.step.decision.status}>{current.step.decision.text}</div>}</>}</div>
     {!execution && <div className="guided-learning__caption" role="status"><strong>{current?.title}</strong><p>{spoken}</p></div>}
