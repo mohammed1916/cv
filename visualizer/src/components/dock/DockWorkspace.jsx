@@ -252,7 +252,7 @@ function readGroupRatio() {
   }
 }
 
-export default function DockWorkspace({ panels, onPanelReady, initialCollapsed = [], focusPanel = null, groupSplit = false, railLeft = null, railRight = null, floatingIds = [], onFloatToggle = null }) {
+export default function DockWorkspace({ panels, onPanelReady, initialCollapsed = [], focusPanel = null, groupSplit = false, railLeft = null, railRight = null, floatingIds = [], onFloatToggle = null, panelActions = null }) {
   const container = useRef(null);
   const parking = useRef(null);
 
@@ -838,6 +838,7 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
                 {floatingIds.includes(node.active) ? <DockPanelIcon /> : <FloatPanelIcon />}
               </button>
             )}
+            {panelActions?.[node.active]}
             <select
               className="local-dock-move"
               aria-label={`Move ${activeTitle}`}

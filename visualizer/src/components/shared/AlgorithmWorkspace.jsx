@@ -302,6 +302,10 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
       <p className="algorithm-workspace__current-state">{definition.phases.find(phase => phase.id === step.phase)?.label} · Pseudocode line {step.activeLine}</p>
     </div>
   </section>
+  const visualSettings = <VisualizationSettings supportedControls={ADAPTERS[adapterId]?.controls ?? []} />
+  // Desktop: the button sits in the Algorithm state panel header, beside Move. Phones and the
+  // directed walkthrough (which hides that dock) keep it in the top bar.
+  const settingsInTabs = narrow || (directed && !adaptive)
   const railControls = !narrow && !!rail.controls
   const railWhy = !narrow && !!rail.why
   const railTabs = side => [
@@ -323,14 +327,13 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
         <button type="button" className="algorithm-workspace__exit-guided" aria-label="Exit Guided Walkthrough and stop playback" title="Exit Guided Walkthrough"
           onClick={() => { changeMode('off'); requestAnimationFrame(() => document.querySelector('.algorithm-workspace button[data-mode="off"]')?.focus()) }}>×</button>
       </div>}
-      {!labTop && <VisualizationSettings supportedControls={ADAPTERS[adapterId]?.controls ?? []} />}
+      {settingsInTabs && visualSettings}
       {supportsTutorial && !(narrow && directed) && <LearningModeSwitch label="Learning mode" className="tutorial-mode-switch" value={tutorialMode === 'off' ? 'off' : 'steps'} onChange={changeMode}
         options={MODE_OPTIONS} />}
       {labStack}
       {supportsTutorial && !narrow && <button type="button" className="panel-layout-toggle" aria-pressed={floatingOn}
         title={floatingOn ? 'Dock the playback and explanation panels into the page' : 'Float the playback and explanation panels over the page'}
         onClick={() => setFloating(!floatingOn)}>{floatingOn ? 'Dock panels' : 'Float panels'}</button>}
-      {labTop && <div className="lab-settings"><VisualizationSettings supportedControls={ADAPTERS[adapterId]?.controls ?? []} /></div>}
     </div>
     {!narrow && tutorial && !adaptive && <div className="algorithm-workspace__dock" style={!directed ? {display:'none'} : undefined}>
       <LuminoDockPanel panels={TUTORIAL_PANELS} initialCollapsed={['input']} onPanelReady={setTutorialDivs} />
@@ -354,6 +357,7 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
       {labTop && labFull && <div className="lab-full-timeline" aria-label="Run timeline">{labTimeline}</div>}
       <div className="algorithm-workspace__dock">
         <LuminoDockPanel panels={labTop ? LAB_TOP_PANELS : PANELS} initialCollapsed={SECONDARY_PANELS} focusPanel={adaptive && directed ? "visual" : null} onPanelReady={setPanelDivs} groupSplit={!directed && !labTop}
+          panelActions={settingsInTabs ? null : { visual: visualSettings }}
           railLeft={directed || labTop ? null : railTabs('left')} railRight={directed || labTop ? null : railTabs('right')} />
         {Object.entries(labTop ? views : {...views, input: inputPanel}).map(([id, content]) => panelDivs?.[id]
           ? createPortal(<div className={`algorithm-workspace__panel${id === "visual" ? " is-visual" : ""}`}>{content}</div>, panelDivs[id], id) : null)}
