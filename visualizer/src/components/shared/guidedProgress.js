@@ -51,3 +51,34 @@ export function toRemoteDoc(progress = {}) {
   if (typeof progress.stage === 'string' && progress.stage) doc.stage = progress.stage;
   return doc;
 }
+
+// Share of the whole lesson finished, from 0 to 100. Completed stages count fully; the current stage counts by its step.
+export function lessonPercent({ stageIndex = 0, stepIndex = 0, stepCount = 1, stageCount = 1 } = {}) {
+  if (!stageCount || stageCount < 1) return 0;
+  const within = stepCount > 0 ? Math.min(stepCount, Math.max(0, stepIndex) + 1) / stepCount : 0;
+  const fraction = (Math.max(0, stageIndex) + within) / stageCount;
+  return Math.max(0, Math.min(100, Math.round(fraction * 100)));
+}
+
+// Builds the rows for the progress page. docs: [{ number, data, updatedAtMs }]. problems: [{ number, title, slug }].
+// Lessons without a matching problem are skipped; the most recently studied come first.
+export function summarizeLessons(docs = [], problems = []) {
+  const byNumber = new Map(problems.map(problem => [String(problem.number), problem]));
+  const rows = [];
+  for (const { number, data = {}, updatedAtMs = 0 } of docs) {
+    const problem = byNumber.get(String(number));
+    if (!problem) continue;
+    const percent = Number.isInteger(data.percent) ? Math.max(0, Math.min(100, data.percent)) : 0;
+    rows.push({
+      number: String(number),
+      title: problem.title,
+      slug: problem.slug,
+      percent,
+      stage: typeof data.stage === 'string' ? data.stage : '',
+      stepsSaved: Object.values(fromRemoteDoc(data)).filter(value => Number.isInteger(value)).length,
+      updatedAtMs,
+      complete: percent >= 100,
+    });
+  }
+  return rows.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
+}
