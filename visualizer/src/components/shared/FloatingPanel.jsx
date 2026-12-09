@@ -28,6 +28,9 @@ export default function FloatingPanel({
   allowDock = true,
   // When given, the header shows an anchor button that calls this to return the panel to its owner.
   onDock = null,
+  // Optional explanation shown under the controls (borderless), toggled by an info button beside collapse.
+  info = null,
+  infoLabel = "explanation",
 }) {
   const panelRef = useRef(null);
   const [host] = useState(() => document.createElement('div'));
@@ -65,6 +68,13 @@ export default function FloatingPanel({
   const [position, setPosition] = useState(null);
   const [isPinned, setIsPinned] = useState(false);
   const [controlScale, setControlScale] = useState(100);
+  const [infoOpen, setInfoOpen] = useState(() => {
+    try { return window.localStorage.getItem(`${storageKey}.info`) !== "off"; } catch { return true; }
+  });
+  useEffect(() => {
+    try { window.localStorage.setItem(`${storageKey}.info`, infoOpen ? "on" : "off"); } catch { /* storage unavailable */ }
+  }, [infoOpen, storageKey]);
+  const showInfo = Boolean(info) && infoOpen;
   // The zoom control stays hidden until the resizer is pressed or dragged,
   // then shows for 3 seconds after the last interaction.
   const [scaleVisible, setScaleVisible] = useState(false);
@@ -370,6 +380,7 @@ export default function FloatingPanel({
         collapsed ? "collapsed" : "",
         isPinned ? "pinned" : "",
         "has-size-control",
+        showInfo ? "has-info" : "",
       ]
         .filter(Boolean)
         .join(" ")}
@@ -443,6 +454,14 @@ export default function FloatingPanel({
           </span>}
         </span>}
 
+        {info && <button type="button" className={`floating-panel-pin floating-panel-anchor floating-panel-info-toggle${infoOpen ? " is-on" : ""}`}
+          aria-pressed={infoOpen} aria-label={`${infoOpen ? "Hide" : "Show"} ${infoLabel}`} title={`${infoOpen ? "Hide" : "Show"} ${infoLabel}`}
+          onClick={() => setInfoOpen(open => !open)}>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" /><line x1="12" y1="11" x2="12" y2="16.5" /><circle cx="12" cy="7.5" r=".6" fill="currentColor" />
+          </svg>
+        </button>}
+
         <button
           type="button"
           className="floating-panel-collapse"
@@ -465,6 +484,8 @@ export default function FloatingPanel({
           {children}
         </div>
       )}
+
+      {showInfo && <div className="floating-panel-info">{info}</div>}
 
       {!collapsed && !barHidden && (
           <div

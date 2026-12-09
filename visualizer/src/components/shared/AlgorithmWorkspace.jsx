@@ -373,8 +373,9 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
         onPrev={() => seek(Math.max(0, playback.stepIndex - 1))}
         onNext={() => seek(Math.min(total - 1, position + 1))}
         prevDisabled={!playback.canPrev} nextDisabled={!playback.canNext}
-        stepIndex={position} total={total} onSeek={seek} />}>{controls}</FloatingPanel>, document.body) : railControls ? null : <div className="algorithm-workspace__tools">{controls}</div>}
-    {narrow && directed ? null : !railWhy && floatingOn && !narrow ? createPortal(<FloatingPanel title="Why it works" storageKey="algorithm-workspace-why-size"
+        stepIndex={position} total={total} onSeek={seek} />}
+      info={railWhy || directed ? null : whyPanel} infoLabel="how it works">{controls}</FloatingPanel>, document.body) : railControls ? null : <div className="algorithm-workspace__tools">{controls}</div>}
+    {narrow && directed ? null : !railWhy && floatingOn && !narrow ? !directed ? null /* shown inside the Playback panel's info area */ : createPortal(<FloatingPanel title="Why it works" storageKey="algorithm-workspace-why-size"
       railKey={directed ? null : 'why'} railSide="right" onRailDrop={side => setRail(current => ({ ...current, why: side }))}
       defaultSize={{ width: Math.min(360, window.innerWidth - 16), height: 150 }}
       defaultPosition={{ x: Math.max(8, window.innerWidth - Math.min(360, window.innerWidth - 16) - 16), y: 96 }}>{whyPanel}</FloatingPanel>, document.body) : railWhy ? null : <div className="algorithm-workspace__tools">{whyPanel}</div>}

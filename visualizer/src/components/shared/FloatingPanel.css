@@ -338,3 +338,12 @@ body.resizing-playback * {
 .floating-panel-menu-list { position: absolute; top: 100%; right: 0; z-index: 5; display: flex; flex-direction: column; min-width: 180px; padding: 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
 .floating-panel-menu-list button { text-align: start; padding: 6px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--text); cursor: pointer; font-size: 12px; }
 .floating-panel-menu-list button:hover { background: var(--surface2); }
+
+/* Borderless explanation under the controls (toggled by the header info button). */
+.floating-panel.has-info:not(.collapsed):not(.is-docked) { display: flex; flex-direction: column; }
+.floating-panel.has-info:not(.collapsed):not(.is-docked) .floating-panel-body { flex: 1 1 auto; height: auto; min-height: 0; }
+.floating-panel-info { flex: 0 0 auto; max-height: 45%; overflow: auto; padding: 4px 12px 10px; border-top: 1px solid var(--border); }
+.floating-panel.collapsed .floating-panel-info { max-height: 40vh; }
+.floating-panel-info .algorithm-workspace__why { border: 0; border-radius: 0; background: none; padding: 0; }
+.floating-panel-info-toggle { opacity: .55; }
+.floating-panel-info-toggle.is-on { opacity: 1; color: var(--primary); }
