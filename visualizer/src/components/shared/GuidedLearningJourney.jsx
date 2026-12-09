@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ProblemStatementLink } from '../ProblemNotes';
 import { createPortal } from 'react-dom';
-import { openPrerequisiteMap, PHONE_QUERY } from './phoneDock';
+import { PHONE_QUERY } from './phoneDock';
 import { speakScene } from './narrationSpeech';
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, getFirestore, runTransaction, serverTimestamp } from 'firebase/firestore';
@@ -219,14 +219,13 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       <span>Learning input updated{run?.input?.s !== undefined ? <>: <code>{JSON.stringify(run.input.s)}</code></> : ''}{run?.result !== undefined ? <> → answer <strong>{JSON.stringify(run.result)}</strong></> : ''}. Scenes that use your input now show it.</span>
       <button type="button" aria-label="Dismiss" onClick={() => setNotice(false)}>×</button>
     </div>}
-    <header><span><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><button onClick={onExit}>Interactive mode</button></header>
-    <nav className={`guided-learning__chain${guide.layout === 'split' && scrolled ? ' is-scrolled' : ''}`} aria-label="Learning stages">{stages.map((item, i) => {
+    <nav className={`guided-learning__chain${guide.layout === 'split' && scrolled ? ' is-scrolled' : ''}`} aria-label="Learning stages"><span className="guided-learning__chain-title"><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><div className="guided-learning__chain-steps">{stages.map((item, i) => {
       const state = i < stageIndex ? 'done' : i === stageIndex ? 'current' : 'todo';
       return <button key={item.id} className="guided-learning__step" data-state={state} aria-current={i === stageIndex ? 'step' : undefined} onClick={() => jump(i)} disabled={guide.navigation?.allowStageJump === false && i > stageIndex + 1}>
         <span className="guided-learning__dot" aria-hidden="true">{STAGE_ICON_PATHS[item.id] ? <StageIcon id={item.id} /> : i + 1}</span>
         <span className="guided-learning__label">{item.label || item.title}</span>
       </button>;
-    })}</nav>
+    })}</div></nav>
     {stage.id === 'problem' && <ProblemStatementLink />}
     <h2>{stage.title}</h2>
     <StackAccordion items={[
@@ -250,7 +249,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
         {playbackOpen && <div className="guided-float__body">{playback}<button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></div>}
       </div> : null}
 {(() => {
-      const stageNav = <footer className="guided-learning__stage-nav"><button disabled={stageIndex === 0} onClick={() => jump(stageIndex - 1)}>← Previous stage</button>{dockSlot && <button type="button" className="guided-learning__map" onClick={openPrerequisiteMap}>Prerequisite map</button>}<button disabled={stageIndex === stages.length - 1} onClick={() => jump(stageIndex + 1)}>Next stage →</button></footer>;
+      const stageNav = <footer className="guided-learning__stage-nav"><button disabled={stageIndex === 0} onClick={() => jump(stageIndex - 1)}>← Previous stage</button><button disabled={stageIndex === stages.length - 1} onClick={() => jump(stageIndex + 1)}>Next stage →</button></footer>;
       return dockSlot ? createPortal(stageNav, dockSlot) : stageNav;
     })()}
   </section>;

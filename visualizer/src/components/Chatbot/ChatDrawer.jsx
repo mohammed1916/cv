@@ -1,4 +1,5 @@
 import { COACHING_MODE_KEY, readCoachingMode, coachingInstructions } from './coachingMode';
+import { PHONE_QUERY } from "../shared/phoneDock";
 import { useEffect, useRef, useCallback, useState } from "react";
 import { createPortal } from "react-dom";
 import { useChatContext } from "../../context/ChatContext";
@@ -697,6 +698,16 @@ When asked about code or data structures, be precise and educational.`,
     ],
   );
 
+  // Phones: the assistant opens as a bottom sheet instead of a side or floating panel.
+  const [phone, setPhone] = useState(() => window.matchMedia(PHONE_QUERY).matches);
+  useEffect(() => {
+    const query = window.matchMedia(PHONE_QUERY);
+    const update = () => setPhone(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  const sheetDrag = useRef(null);
+  const [sheetOffset, setSheetOffset] = useState(0);
   if (!isOpen) return null;
   // Floating position (persisted)
   const startDrag = (e) => {
@@ -807,9 +818,9 @@ When asked about code or data structures, be precise and educational.`,
         {/* Header */}
         <div
           className="chat-header"
-          onMouseDown={floatingMode ? startDrag : undefined}
-          onTouchStart={floatingMode ? startDrag : undefined}
-          style={floatingMode ? { cursor: "move" } : {}}
+          onMouseDown={floatingMode && !phone ? startDrag : undefined}
+          onTouchStart={floatingMode && !phone ? startDrag : undefined}
+          style={floatingMode && !phone ? { cursor: "move" } : {}}
         >
           <div className="chat-header-nav">
             <button
@@ -1229,6 +1240,32 @@ When asked about code or data structures, be precise and educational.`,
     </div>
   );
 
+  if (phone) {
+    // Swipe the grabber down past 90px to close; shorter swipes spring back.
+    const onSheetStart = (e) => { sheetDrag.current = e.touches[0].clientY; };
+    const onSheetMove = (e) => {
+      if (sheetDrag.current == null) return;
+      setSheetOffset(Math.max(0, e.touches[0].clientY - sheetDrag.current));
+    };
+    const onSheetEnd = () => {
+      sheetDrag.current = null;
+      if (sheetOffset > 90) closeChat();
+      setSheetOffset(0);
+    };
+    return (
+      <>
+        <div className="chat-backdrop" style={selectMode ? { pointerEvents: "none" } : {}} onClick={() => { if (!selectMode) closeChat(); }} />
+        <div className="chat-sheet" role="dialog" aria-label="AI Chat Assistant"
+          style={sheetOffset ? { transform: `translateY(${sheetOffset}px)`, transition: "none" } : undefined}>
+          <div className="chat-sheet-grabber" onTouchStart={onSheetStart} onTouchMove={onSheetMove} onTouchEnd={onSheetEnd} onTouchCancel={onSheetEnd}>
+            <span aria-hidden="true" />
+            <button type="button" className="chat-sheet-close" aria-label="Close AI assistant" onClick={closeChat}>×</button>
+          </div>
+          {chatContent}
+        </div>
+      </>
+    );
+  }
   return (
     <>
       {/* Backdrop (click to close) — ignore when select or floating mode is active */}

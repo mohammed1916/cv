@@ -2002,3 +2002,77 @@ body.chat-select-mode .selectable.selected {
 .chat-input-notice.is-info { color:var(--text); }
 .chat-input-notice.is-ok { border-color:var(--success); color:var(--success); background:color-mix(in srgb, var(--success) 10%, var(--surface2)); }
 .chat-input-notice.is-error { border-color:var(--error); color:var(--error); background:color-mix(in srgb, var(--error) 8%, var(--surface2)); }
+
+/* Phones: bottom sheet that slides up from the bottom bar. */
+.chat-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1002;
+  display: flex;
+  flex-direction: column;
+  height: 85dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  animation: chatSheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.2s ease;
+}
+
+@keyframes chatSheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.chat-sheet-grabber {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 6px;
+  touch-action: none;
+}
+
+.chat-sheet-grabber > span {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--border);
+}
+
+.chat-sheet-close {
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted, #64748b);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chat-sheet .chat-drawer {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: auto !important; /* the inline 100% would push the input below the grabber's extra height */
+  border: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+.chat-sheet .chat-float-toggle {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-sheet { animation: none; transition: none; }
+}

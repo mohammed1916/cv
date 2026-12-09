@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import './LearningModeSwitch.css';
 
 // Inline SVG icons: a multi-panel lab for Interactive Lab, a presentation screen with a play mark for
@@ -24,10 +24,46 @@ const ICONS = {
   ),
 };
 
+// Last value shown per selector label. The workspace renders a different tree for each mode, so the switch
+// remounts on a mode change; starting the thumb at the previous value lets it still slide across.
+const lastValue = new Map();
+
 // Segmented selector for the two learning modes. Arrow keys move between modes and select them,
 // Home and End jump to the ends. Each button carries a tooltip with its subtitle.
 export default function LearningModeSwitch({ label = 'Learning mode', options, value, onChange, className = '' }) {
   const buttons = useRef([]);
+  const [thumb, setThumb] = useState(null);
+
+  // The highlight is one thumb that springs between segments, measured from the selected button.
+  useLayoutEffect(() => {
+    const rectOf = v => {
+      const node = buttons.current[options.findIndex(option => option.value === v)];
+      return node ? { x: node.offsetLeft, width: node.offsetWidth, animate: true } : null;
+    };
+    const target = rectOf(value);
+    const previous = lastValue.get(label);
+    lastValue.set(label, value);
+    if (!target) return;
+    if (thumb === null && previous !== undefined && previous !== value) {
+      setThumb({ ...rectOf(previous), animate: false });
+      const frame = requestAnimationFrame(() => requestAnimationFrame(() => setThumb(target)));
+      return () => cancelAnimationFrame(frame);
+    }
+    setThumb(current => (current && current.x === target.x && current.width === target.width ? current : { ...target, animate: current !== null }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value, label, options]);
+
+  // Keep the thumb on its segment when the switch resizes (window or layout changes).
+  useLayoutEffect(() => {
+    const root = buttons.current[0]?.parentElement;
+    if (!root || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => {
+      const node = buttons.current[options.findIndex(option => option.value === lastValue.get(label))];
+      if (node) setThumb({ x: node.offsetLeft, width: node.offsetWidth, animate: false });
+    });
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [label, options]);
 
   function move(index, next) {
     const target = (index + next + options.length) % options.length;
@@ -43,7 +79,9 @@ export default function LearningModeSwitch({ label = 'Learning mode', options, v
   }
 
   return (
-    <div className={`learning-mode-switch ${className}`.trim()} role="group" aria-label={label}>
+    <div className={`learning-mode-switch${thumb ? ' has-thumb' : ''} ${className}`.trim()} role="group" aria-label={label}>
+      {thumb && <span className={`mode-thumb${thumb.animate ? ' is-animated' : ''}`} aria-hidden="true"
+        style={{ width: thumb.width, transform: `translateX(${thumb.x}px)` }} />}
       {options.map((option, index) => {
         const selected = option.value === value;
         return (

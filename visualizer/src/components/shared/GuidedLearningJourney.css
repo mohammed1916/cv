@@ -194,15 +194,39 @@
 
 /* Stage stepper: dots joined by connectors. Done stages carry a check; the connector after a done stage is lit. */
 .guided-learning__chain {
-  display: flex;
-  align-items: flex-start;
-  overflow-x: auto;
   padding: 6px 0 4px;
   position: sticky;
   top: 0;
   /* Must sit above every .guided-stack__item (z-index: var(--stack), 1..n), or stacked items slide over it on scroll. */
   z-index: 20;
   background: var(--surface);
+  border-radius: 12px;
+}
+
+/* "Guided learning · Stage n of m" sits above the steps, inside the sticky chain. */
+.guided-learning__chain-title {
+  flex: 0 0 auto;
+  margin: 0 0 0 10px;
+  padding: 4px 10px;
+  font-size: .8rem;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--surface2);
+  color: var(--text-dim);
+}
+
+.guided-learning__chain-title strong {
+  color: var(--text);
+}
+
+.guided-learning__chain-steps {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  /* overflow-x also clips vertically, so leave room for the current dot's 4px focus ring. */
+  padding: 5px 0 3px;
 }
 
 .guided-learning .guided-learning__step {
@@ -271,7 +295,6 @@
   color: var(--text-dim);
   white-space: nowrap;
   padding: 3px 8px;
-  border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--surface2);
 }
@@ -279,7 +302,6 @@
 .guided-learning__step[data-state=current] .guided-learning__label {
   color: var(--primary);
   font-weight: 700;
-  border-color: var(--primary);
 }
 
 .guided-learning__step[data-state=done] .guided-learning__label {
@@ -869,6 +891,7 @@
   flex-wrap: nowrap;
   padding-bottom: 0;
 }
+
 /* Phones: the page is the only vertical scroller (see App.css). The guided view grows with its content instead of
    being a contained, page-height scroll box, so a swipe anywhere in it scrolls the page. Sticky stage chain and
    playback stay pinned against the page. */
@@ -882,11 +905,12 @@
 }
 
 /* Step controls right under the accordion. */
-.guided-stack + .guided-learning__controls {
+.guided-stack+.guided-learning__controls {
   margin-top: 12px;
 }
 
 @media (max-width: 768px) {
+
   /* Phones: Back / Play / Next share the row as large thumb targets; reset and narration wrap below. */
   .guided-learning__controls {
     gap: 8px;
@@ -902,7 +926,7 @@
     min-width: 0;
   }
 
-  .guided-learning__controls > span {
+  .guided-learning__controls>span {
     margin-inline-start: auto;
     font-size: .8rem;
     color: var(--text-dim);
@@ -915,7 +939,12 @@
 
 /* Phones: the stage bar fills the app's bottom bar (see App.css .phone-bottom-nav). */
 @media (max-width: 768px) {
+
+  /* Portaled outside .guided-learning, so it needs its own flex row: Previous at the left end, Next at the right. */
   .phone-bottom-slot .guided-learning__stage-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
     margin: 0;
     padding: 0;
@@ -923,8 +952,17 @@
     border: 0;
     background: transparent;
   }
-  .phone-bottom-slot .guided-learning__stage-nav button { min-height: 44px; flex: 1 1 0; min-width: 0; }
-  .guided-learning__map { font-size: .8rem; }
+
+  .phone-bottom-slot .guided-learning__stage-nav button {
+    min-height: 44px;
+    flex: 0 1 auto;
+    max-width: 48%;
+    min-width: 0;
+  }
+
+  .guided-learning__map {
+    font-size: .8rem;
+  }
 }
 
 /* Opt-in split layout (storyGuide.guidedTutorial.layout = "split").
@@ -936,44 +974,84 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 }
 
-.guided-learning--split > .guided-learning__scenes { grid-area: scenes; }
-.guided-learning--split > .guided-learning__caption { grid-area: lesson; }
-.guided-learning--split > .guided-learning__scene { grid-area: scene; }
-.guided-learning--split > .guided-learning__stage-nav { grid-area: footer; }
+.guided-learning--split>.guided-learning__scenes {
+  grid-area: scenes;
+}
+
+.guided-learning--split>.guided-learning__caption {
+  grid-area: lesson;
+}
+
+.guided-learning--split>.guided-learning__scene {
+  grid-area: scene;
+}
+
+.guided-learning--split>.guided-learning__stage-nav {
+  grid-area: footer;
+}
+
 /* Playback: one floating pill at bottom centre, out of the lesson column. */
-.guided-learning--split > .guided-learning__controls {
+.guided-learning--split>.guided-learning__controls {
   position: fixed;
   left: 50%;
   bottom: calc(12px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   border-radius: 999px;
 }
+
 /* Text-only steps: no empty visual column; the lesson spans the full width. */
-.guided-learning--split > .guided-learning__scene:empty { display: none; }
-.guided-learning--split:has(> .guided-learning__scene:empty) > .guided-learning__caption { grid-column: 1 / -1; }
+.guided-learning--split>.guided-learning__scene:empty {
+  display: none;
+}
+
+.guided-learning--split:has(> .guided-learning__scene:empty)>.guided-learning__caption {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 900px) {
-  .guided-learning--split { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
-  .guided-learning--split > * { grid-area: auto !important; }
-  .guided-learning--split > .guided-learning__controls { position: sticky; transform: none; left: auto; bottom: 8px; margin-inline: auto; }
+  .guided-learning--split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+  }
+
+  .guided-learning--split>* {
+    grid-area: auto !important;
+  }
+
+  .guided-learning--split>.guided-learning__controls {
+    position: sticky;
+    transform: none;
+    left: auto;
+    bottom: 8px;
+    margin-inline: auto;
+  }
 }
 
 /* Surface polish for the split layout only. Colours come from the theme variables so dark mode still works. */
-.guided-learning--split > .guided-learning__caption {
+.guided-learning--split>.guided-learning__caption {
   border: 1px solid var(--border);
   font-size: 15px;
 }
-.guided-learning--split > .guided-learning__caption p { margin: 0; }
-.guided-learning--split > .guided-learning__scene {
+
+.guided-learning--split>.guided-learning__caption p {
+  margin: 0;
+}
+
+.guided-learning--split>.guided-learning__scene {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 20px;
   box-shadow: 0 1px 3px rgb(15 23 42 / .04);
 }
-.guided-learning--split > .guided-learning__scene output { font-size: 18px; font-family: monospace; }
+
+.guided-learning--split>.guided-learning__scene output {
+  font-size: 18px;
+  font-family: monospace;
+}
 
 /* Floating pill: translucent glass with a light border and soft shadow. */
-.guided-learning--split > .guided-learning__controls {
+.guided-learning--split>.guided-learning__controls {
   display: flex;
   padding: 8px 14px;
   max-width: calc(100vw - 24px);
@@ -1001,13 +1079,30 @@
     "lesson scene"
     "footer footer";
 }
-.guided-learning--split > header { grid-area: head; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.guided-learning--split > .guided-learning__chain { grid-area: chain; }
-.guided-learning--split > h2 { grid-area: title; margin: 0; align-self: center; }
-.guided-learning--split > .guided-stack {
+
+.guided-learning--split>header {
+  grid-area: head;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.guided-learning--split>.guided-learning__chain {
+  grid-area: chain;
+}
+
+.guided-learning--split>h2 {
+  grid-area: title;
+  margin: 0;
+  align-self: center;
+}
+
+.guided-learning--split>.guided-stack {
   justify-self: end;
 }
-.guided-learning--split > .guided-learning__caption {
+
+.guided-learning--split>.guided-learning__caption {
   background: var(--surface);
   box-shadow: 0 1px 3px rgb(15 23 42 / .04);
   line-height: 1.6;
@@ -1015,23 +1110,38 @@
   border-radius: 12px;
   padding: 24px;
 }
+
 /* Text-only steps: keep the lesson card to a readable measure. */
-.guided-learning--split:has(> .guided-learning__scene:empty) > .guided-learning__caption {
+.guided-learning--split:has(> .guided-learning__scene:empty)>.guided-learning__caption {
   max-width: 760px;
   margin-inline: 0;
 }
+
 @media (max-width: 900px) {
-  .guided-learning--split { padding: 12px 12px calc(100px + env(safe-area-inset-bottom)); }
-  .guided-learning--split > h2, .guided-learning--split > .guided-stack, .guided-learning--split > header { justify-self: stretch; }
+  .guided-learning--split {
+    padding: 12px 12px calc(100px + env(safe-area-inset-bottom));
+  }
+
+  .guided-learning--split>h2,
+  .guided-learning--split>.guided-stack,
+  .guided-learning--split>header {
+    justify-self: stretch;
+  }
 }
 
 /* Layout pass 3 (split only, light theme only). */
 /* Page canvas: the light theme's lavender --bg is replaced while a split guided view is mounted. Dark theme untouched. */
-:root:not([data-theme="dark"]):has(.guided-learning--split) { --bg: #F8FAFC; }
+:root:not([data-theme="dark"]):has(.guided-learning--split) {
+  --bg: #F8FAFC;
+}
+
 /* Equal-height cards with the same white surface. */
-.guided-learning--split { align-items: stretch; }
-.guided-learning--split > .guided-learning__caption,
-.guided-learning--split > .guided-learning__scene {
+.guided-learning--split {
+  align-items: stretch;
+}
+
+.guided-learning--split>.guided-learning__caption,
+.guided-learning--split>.guided-learning__scene {
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
   border-radius: 12px;
@@ -1039,15 +1149,25 @@
   height: 100%;
   box-sizing: border-box;
 }
-.guided-learning--split > .guided-learning__scene { display: flex; flex-direction: column; justify-content: center; }
+
+.guided-learning--split>.guided-learning__scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 /* Learning input: a compact trigger; the expanded form floats over the lesson instead of pushing it down. */
-.guided-learning--split > .guided-stack {
+.guided-learning--split>.guided-stack {
   align-self: center;
   max-width: 100%;
   grid-area: input;
   position: relative;
 }
-.guided-learning--split > .guided-stack > .guided-stack__item:first-child { position: relative; }
+
+.guided-learning--split>.guided-stack>.guided-stack__item:first-child {
+  position: relative;
+}
+
 /* Learning input dialog (split layout): portalled to body, centred over a dimmed backdrop. Header with title and round close; Run input above the built-in examples, which scroll in their own bordered list. */
 .guided-dialog {
   padding: 20px;
@@ -1071,8 +1191,13 @@
   max-height: 80vh;
   align-self: start;
 }
-.guided-dialog .guided-dialog__close { width: 32px; height: 32px; }
-.guided-dialog .algorithm-workspace__input > button[type="submit"] {
+
+.guided-dialog .guided-dialog__close {
+  width: 32px;
+  height: 32px;
+}
+
+.guided-dialog .algorithm-workspace__input>button[type="submit"] {
   order: 1;
   align-self: flex-start;
   background: var(--teach-accent);
@@ -1082,6 +1207,7 @@
   padding: 8px 16px;
   font-weight: 600;
 }
+
 .guided-dialog .algorithm-workspace__examples {
   border-top: 1px solid var(--teach-line-soft);
   overflow: visible;
@@ -1100,6 +1226,7 @@
   max-height: 260px;
   overflow-y: auto;
 }
+
 .guided-dialog .algorithm-workspace__examples::before {
   content: 'Built-in examples';
   display: block;
@@ -1116,6 +1243,7 @@
   margin: 0 -8px 2px;
   border-bottom: 1px solid var(--teach-line-soft);
 }
+
 .guided-dialog .guided-dialog__head {
   display: flex;
   align-items: center;
@@ -1127,6 +1255,7 @@
   color: var(--teach-ink);
   font-size: 16px;
 }
+
 .guided-dialog .algorithm-workspace__examples button {
   white-space: normal;
   display: flex;
@@ -1144,6 +1273,7 @@
   cursor: pointer;
   transition: all 150ms ease;
 }
+
 .guided-dialog .algorithm-workspace__examples button::after {
   content: "→";
   color: var(--teach-faint);
@@ -1151,16 +1281,21 @@
   margin-left: 12px;
   transition: transform 150ms ease, color 150ms ease;
 }
-.guided-dialog .algorithm-workspace__examples button:hover, .guided-dialog .algorithm-workspace__examples button:focus-visible {
+
+.guided-dialog .algorithm-workspace__examples button:hover,
+.guided-dialog .algorithm-workspace__examples button:focus-visible {
   background: var(--teach-accent-soft);
   border-color: var(--teach-accent-border);
   color: var(--teach-accent-strong);
   outline: none;
 }
-.guided-dialog .algorithm-workspace__examples button:hover::after, .guided-dialog .algorithm-workspace__examples button:focus-visible::after {
+
+.guided-dialog .algorithm-workspace__examples button:hover::after,
+.guided-dialog .algorithm-workspace__examples button:focus-visible::after {
   transform: translateX(2px);
   color: var(--teach-accent);
 }
+
 .guided-dialog .algorithm-workspace__input {
   flex-direction: column;
   min-height: 0;
@@ -1168,7 +1303,8 @@
   display: flex;
   flex: 0 0 auto;
 }
-.guided-dialog .algorithm-workspace__input > :not(.algorithm-workspace__examples) {
+
+.guided-dialog .algorithm-workspace__input> :not(.algorithm-workspace__examples) {
   flex: 0 0 auto;
 }
 
@@ -1180,7 +1316,9 @@
 }
 
 /* The Learning input accordion body stays empty in split mode: the dialog is rendered in a portal (see .guided-dialog). */
-.guided-learning--split > .guided-stack > .guided-stack__item:first-child > .guided-stack__body { display: none; }
+.guided-learning--split>.guided-stack>.guided-stack__item:first-child>.guided-stack__body {
+  display: none;
+}
 
 /* Layout pass 16 (split only): stop the dialog stretching. With top:0 and bottom:0 set for centring, height:auto
    fills the viewport; an explicit max-content height keeps it to its content, capped at 80vh. */
@@ -1200,17 +1338,29 @@
   justify-self: center;
   margin-top: 12px;
 }
-.guided-learning--split .guided-decision[data-status="match"] { border-color: #4F46E5; background: #EEF2FF; color: #312E81; }
-.guided-learning--split .guided-decision[data-status="fail"] { border-color: #E11D48; background: #FFF1F2; color: #9F1239; }
+
+.guided-learning--split .guided-decision[data-status="match"] {
+  border-color: #4F46E5;
+  background: #EEF2FF;
+  color: #312E81;
+}
+
+.guided-learning--split .guided-decision[data-status="fail"] {
+  border-color: #E11D48;
+  background: #FFF1F2;
+  color: #9F1239;
+}
 
 /* Split layout: the section is a fixed-height scroll box, and the stage chain scrolls sideways. A scrolling grid item's
    automatic minimum height is 0, so when the lesson is taller than the box its row collapsed and squashed the
    stage pipeline. Keep the top rows at their content height. */
-.guided-learning--split > .guided-learning__chain,
-.guided-learning--split > header,
-.guided-learning--split > h2,
-.guided-learning--split > .guided-stack,
-.guided-learning--split > .guided-learning__scenes { min-height: max-content; }
+.guided-learning--split>.guided-learning__chain,
+.guided-learning--split>header,
+.guided-learning--split>h2,
+.guided-learning--split>.guided-stack,
+.guided-learning--split>.guided-learning__scenes {
+  min-height: max-content;
+}
 
 /* Split layout: the guided section is the scroll container (the app bar is outside it). A sticky element sticks at
    the scroll box's padding edge, so the section's top padding left a strip above the stepper where text showed.
@@ -1227,72 +1377,140 @@
   --split-pad-top: 24px;
   padding-top: var(--split-pad-top);
 }
+
 /* Stepper divider: thin and light. */
 /* Split layout: the pinned stage stepper is frosted glass, so lesson cards blur softly underneath it on scroll.
    It sticks at the top of the guided scroll box (top: 0), which sits directly under the app bar, so nothing peeks
    above it. z-index 20 keeps it above the cards and below the Learning input dialog (1000). */
-.guided-learning--split > .guided-learning__chain {
+.guided-learning--split>.guided-learning__chain {
   z-index: 20;
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border, #E2E8F0);
   box-shadow: 0 4px 12px rgb(15 23 42 / .05);
   top: calc(-1 * var(--split-pad-top));
-  padding-block: 10px;
+  padding-block: 4px;
   background: color-mix(in srgb, var(--surface, #F8FAFC) 92%, transparent);
 }
+
 @media (max-width: 900px) {
-  .guided-learning--split { --split-pad-top: 12px; }
+  .guided-learning--split {
+    --split-pad-top: 12px;
+  }
 }
 
 /* Split layout: compact stage stepper once the lesson is scrolled (.is-scrolled, set in GuidedLearningJourney.jsx).
    Each stage becomes one inline pill (small icon + label) and the bar's padding shrinks. The connector line moves to
    mid-height so it still joins the stages. */
-.guided-learning--split > .guided-learning__chain,
-.guided-learning--split > .guided-learning__chain .guided-learning__step,
-.guided-learning--split > .guided-learning__chain .guided-learning__dot,
-.guided-learning--split > .guided-learning__chain .guided-learning__label {
+.guided-learning--split>.guided-learning__chain,
+.guided-learning--split>.guided-learning__chain .guided-learning__step,
+.guided-learning--split>.guided-learning__chain .guided-learning__dot,
+.guided-learning--split>.guided-learning__chain .guided-learning__label {
   transition: padding 150ms ease, width 150ms ease, height 150ms ease, font-size 150ms ease, gap 150ms ease;
 }
-.guided-learning--split > .guided-learning__chain.is-scrolled {
+
+.guided-learning--split>.guided-learning__chain.is-scrolled {
   padding-block: 6px;
   background: color-mix(in srgb, var(--surface, #F8FAFC) 94%, transparent);
 }
-.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__step {
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__step {
   flex-direction: row;
   justify-content: center;
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
 }
+
 /* In one compact row the connector would run through the labels, so it is hidden; the icons still mark done stages. */
-.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__step::after { display: none; }
-.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__dot {
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__step::after {
+  display: none;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__dot {
   width: 20px;
   height: 20px;
   font-size: 11px;
 }
-.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__dot svg { width: 12px; height: 12px; }
-.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__step[data-state=current] .guided-learning__dot {
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__dot svg {
+  width: 12px;
+  height: 12px;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__step[data-state=current] .guided-learning__dot {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
 }
-.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__label {
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__label {
   font-size: 12.5px;
   font-weight: 500;
   padding: 2px 8px;
 }
-.guided-learning--split > .guided-learning__chain.is-scrolled .guided-learning__step[data-state=current] .guided-learning__label { font-weight: 600; }
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__step[data-state=current] .guided-learning__label {
+  font-weight: 600;
+}
 
 /* Split layout: confirmation after Run input succeeds. Fixed near the top so it does not shift the layout. */
 .guided-notice {
-  position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 50;
-  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px);
-  padding: 8px 10px 8px 14px; border-radius: 999px; font-size: 13px;
-  background: #EEF2FF; color: #312E81; border: 1px solid #C7D2FE; box-shadow: 0 8px 24px rgb(15 23 42 / .1);
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 10px 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: #EEF2FF;
+  color: #312E81;
+  border: 1px solid #C7D2FE;
+  box-shadow: 0 8px 24px rgb(15 23 42 / .1);
 }
-.guided-notice code { font-size: 12px; }
+
+.guided-notice code {
+  font-size: 12px;
+}
+
 .guided-notice button {
-  width: 24px; height: 24px; padding: 0; flex: none; border: none; border-radius: 999px; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; background: transparent; color: #475569; font-size: 16px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  flex: none;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #475569;
+  font-size: 16px;
 }
-.guided-notice button:hover { background: #E0E7FF; }
+
+.guided-notice button:hover {
+  background: #E0E7FF;
+}
+
+/* Compact chain: the stage title sits on the same row as the steps (its own row on phones), with smaller dots. */
+.guided-learning__chain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0;
+}
+.guided-learning .guided-learning__dot { width: 28px; height: 28px; }
+.guided-learning .guided-learning__dot svg { width: 16px; height: 16px; }
+.guided-learning .guided-learning__step::after { top: 14px; }
+.guided-learning .guided-learning__step { gap: 2px; }
+.guided-learning__label { padding: 1px 6px; }
+@media (max-width: 768px) {
+  .guided-learning__chain { flex-wrap: wrap; row-gap: 4px; }
+  .guided-learning__chain-steps { flex-basis: 100%; }
+  .guided-learning .guided-learning__dot { width: 26px; height: 26px; }
+  .guided-learning .guided-learning__step::after { top: 13px; }
+}

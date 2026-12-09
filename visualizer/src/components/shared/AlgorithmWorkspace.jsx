@@ -58,13 +58,11 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
   const [panelDivs, setPanelDivs] = useState(null)
   const [tutorialDivs, setTutorialDivs] = useState(null)
   // Problems with a story guide open in Guided Walkthrough; everything else keeps the Interactive Lab default.
+  // The top-bar slot is rendered by App before the (lazily loaded) workspace mounts.
+  const [modeSlot] = useState(() => document.getElementById('problem-mode-slot'))
   const [tutorialMode, setTutorialMode] = useState(storyguide?.guidedTutorial && (tutorial || visuals) ? 'steps' : 'off')
-  // Floating or docked is remembered per learning mode: Lab floats by default, Guided docks by default,
-  // and each mode's own toggle changes only that mode.
-  const [floatingByMode, setFloatingByMode] = useState({ off: true, steps: false })
-  const modeKey = tutorialMode === 'off' ? 'off' : 'steps'
-  const floatingOn = !!floatingByMode[modeKey]
-  const setFloating = value => setFloatingByMode(current => ({ ...current, [modeKey]: value }))
+  // Interactive Lab floats the playback and explanation panels; Guided Walkthrough docks them.
+  const floatingOn = tutorialMode === 'off'
   // Docked onto the group divider in Interactive Lab: null while floating or inline, otherwise 'left' or 'right'.
   const [desktopHintDismissed, setDesktopHintDismissed] = useState(false)
   // Lab top bar (problems whose story guide opts into the split layout): Problem, Learning input and Timeline open from a
@@ -312,9 +310,9 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
     </div>
   </section>
   const visualSettings = <VisualizationSettings supportedControls={ADAPTERS[adapterId]?.controls ?? []} />
-  // Desktop: the button sits in the Algorithm state panel header, beside Move. Phones and the
-  // directed walkthrough (which hides that dock) keep it in the top bar.
-  const settingsInTabs = narrow || (directed && !adaptive)
+  // The button sits in the Algorithm state panel header: beside Move on desktop, beside the panel
+  // title on phones. Only the desktop directed walkthrough (which hides that dock) keeps it in the top bar.
+  const settingsInTabs = !narrow && directed && !adaptive
   const railControls = !narrow && !!rail.controls
   const railWhy = !narrow && !!rail.why
   const railTabs = side => [
@@ -323,26 +321,25 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
     rail.why === side && !narrow && <RailTab key="why" title="Why it works" icon={BULB_ICON}
       onFloat={() => setRail(current => ({ ...current, why: null }))}>{whyPanel}</RailTab>,
   ]
-  if (directed && storyguide?.guidedTutorial && renderLearningScene && run) return <GuidedLearningJourney
+  // Phones: one sticky Guided | Lab switch is the only way to change mode (no back links, no history entries).
+  const modeValue = directed ? 'steps' : 'off'
+  const modeSwitchControl = <LearningModeSwitch label="Learning mode" value={modeValue} onChange={mode => { if (mode !== modeValue) changeMode(mode) }} options={MODE_OPTIONS} />
+  // Desktop: centred in the app's top bar when that slot exists; otherwise inline in the workspace tabs.
+  const headerSwitch = !narrow && supportsTutorial && modeSlot ? createPortal(modeSwitchControl, modeSlot) : null
+  const phoneModeSwitch = narrow && supportsTutorial ? <div className="algorithm-workspace__phone-modes">{modeSwitchControl}</div> : headerSwitch
+  if (directed && storyguide?.guidedTutorial && renderLearningScene && run) return <>{phoneModeSwitch}<GuidedLearningJourney
     key={`${definition.number}:${runVersion}`} getSteps={getLearningSteps} run={run} inputPanel={inputPanel} narrationOn={narrationOn} onNarrationChange={setNarrationOn} number={definition.number} guide={storyguide.guidedTutorial} renderScene={renderLearningScene}
     onLeaveStage={() => { setNarrating(false); playback.setIsPlaying(false) }} onExit={() => changeMode('off')}
     controls={controls} playback={playbackControls} timeline={timelineControls} onNarrationToggle={toggleNarration} walkthrough={<>
-      {run ? <div className="guided-learning__walkthrough"><div><TutorialContext.Provider value={beat?.scene ?? null}>{renderVisual({ run, step })}</TutorialContext.Provider><p role="status">{beat?.kind === 'reason' ? (beat.scene?.reason ?? beat.lesson?.reason) : step.message}</p><details><summary>Full matrices and buffers</summary>{renderVisual({ run, step })}</details></div>{views.code}</div> : <p role="status">Enter valid input to begin.</p>}</>} />
+      {run ? <div className="guided-learning__walkthrough"><div><TutorialContext.Provider value={beat?.scene ?? null}>{renderVisual({ run, step })}</TutorialContext.Provider><p role="status">{beat?.kind === 'reason' ? (beat.scene?.reason ?? beat.lesson?.reason) : step.message}</p><details><summary>Full matrices and buffers</summary>{renderVisual({ run, step })}</details></div>{views.code}</div> : <p role="status">Enter valid input to begin.</p>}</>} /></>
   // The layout class mirrors `narrow`, so the CSS sizes the workspace for the layout that is actually rendered.
   return <div className={`algorithm-workspace ${narrow ? 'algorithm-workspace--stack' : 'algorithm-workspace--dock'}${directed ? ' algorithm-workspace--tutorial' : ''}`}>
     <div className="algorithm-workspace__tabs">
-      {narrow && directed && <div className="algorithm-workspace__player-header">
-        <span>Guided Walkthrough</span>
-        <button type="button" className="algorithm-workspace__exit-guided" aria-label="Exit Guided Walkthrough and stop playback" title="Exit Guided Walkthrough"
-          onClick={() => { changeMode('off'); requestAnimationFrame(() => document.querySelector('.algorithm-workspace button[data-mode="off"]')?.focus()) }}>×</button>
-      </div>}
+      {phoneModeSwitch}
       {settingsInTabs && visualSettings}
-      {supportsTutorial && !(narrow && directed) && <LearningModeSwitch label="Learning mode" className="tutorial-mode-switch" value={tutorialMode === 'off' ? 'off' : 'steps'} onChange={changeMode}
+      {supportsTutorial && !narrow && !modeSlot && <LearningModeSwitch label="Learning mode" className="tutorial-mode-switch" value={modeValue} onChange={changeMode}
         options={MODE_OPTIONS} />}
       {labStack}
-      {supportsTutorial && !narrow && <button type="button" className="panel-layout-toggle" aria-pressed={floatingOn}
-        title={floatingOn ? 'Dock the playback and explanation panels into the page' : 'Float the playback and explanation panels over the page'}
-        onClick={() => setFloating(!floatingOn)}>{floatingOn ? 'Dock panels' : 'Float panels'}</button>}
     </div>
     {!narrow && tutorial && !adaptive && <div className="algorithm-workspace__dock" style={!directed ? {display:'none'} : undefined}>
       <LuminoDockPanel panels={TUTORIAL_PANELS} initialCollapsed={['input']} onPanelReady={setTutorialDivs} />
@@ -359,7 +356,7 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
             <p className="algorithm-workspace__player-caption" role="status">{beat?.kind === 'reason' ? beat.lesson.reason : step.message}</p></>
           : views[id]
         const title = PANELS.find(panel => panel.id === id)?.title || id
-        return content ? <section key={id} className={`algorithm-workspace__stack-panel${id === 'visual' ? ' is-visual' : ''}`} aria-label={PANELS.find(panel => panel.id === id)?.title || id}><h2>{title}</h2>{content}</section> : null
+        return content ? <section key={id} className={`algorithm-workspace__stack-panel${id === 'visual' ? ' is-visual' : ''}`} aria-label={title}>{id === 'visual' ? <div className="algorithm-workspace__stack-head"><h2>{title}</h2>{visualSettings}</div> : <h2>{title}</h2>}{content}</section> : null
       })}
     </div> : <div className={`lab-body${labTop ? ' lab-body--top' : ''}${labTop && labFull ? ' is-full' : ''}`} style={directed && !adaptive ? {display:'none'} : undefined}>
       {labDivider}

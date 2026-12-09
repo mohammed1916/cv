@@ -4,7 +4,7 @@ import { ProblemNotesProvider } from "./components/ProblemNotes";
 import ViewMenu from './components/ViewMenu';
 import { ALL_PROBLEMS, PROBLEM_CATALOG_READY_EVENT } from './data/problemRoutes.js';
 import { createPortal } from 'react-dom';
-import { openPrerequisiteMap, openAskAI, openFeedback } from './components/shared/phoneDock';
+import { openPrerequisiteMap, openAskAI, openFeedback, openGuided } from './components/shared/phoneDock';
 import { resolveVisualSelection } from './components/shared/visualSelection.js';
 import WelcomeHero from "./components/marketing/WelcomeHero";
 import PrerequisiteDrawer from './components/PrerequisiteDrawer';
@@ -315,6 +315,8 @@ function ProblemPage({
             {problem.difficulty}
           </span>
         </div>
+        {/* Desktop: the workspace portals its learning-mode switch here, centred in the top bar. */}
+        <div id="problem-mode-slot" className="problem-mode-slot" />
         <div className="problem-utilities">{utilityControls}</div>
       </header>
       <ProblemNotesProvider problem={problem}>
@@ -342,7 +344,8 @@ function ProblemPage({
       {createPortal(
         <nav className="phone-bottom-nav" aria-label="Quick actions">
           <div className="phone-proxies">
-            <button type="button" onClick={openPrerequisiteMap}>Try a problem</button>
+            <button type="button" className="phone-try-problem" onClick={openPrerequisiteMap}>Try a problem</button>
+            <button type="button" className="phone-guided" onClick={openGuided}>← Guided</button>
             <button type="button" onClick={openAskAI}>Ask AI</button>
             <button type="button" onClick={openFeedback}>Feedback</button>
           </div>
@@ -629,16 +632,18 @@ export default function App() {
     <>
       <button
         className={`access-toolbar-btn pro${access.user ? " pro-toolbar-btn" : ""}`} data-dev-pro={access.debugPro || undefined}
+        title={access.pro || BETA_FREE_ACCESS ? undefined : `Pro · ${PLANS.monthly.display}/month`}
         onClick={() => {
           setLockedTitle("");
           setDialog("plans");
         }}
       >
+        <svg className="pro-crown" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z" /></svg>
         {BETA_FREE_ACCESS ? "Free beta · Pro access" : access.debugPro
           ? "Pro · DEV"
           : access.pro
             ? (access.account?.trialActive ? "Free 30 days · Pro" : "Pro account")
-            : `Get Pro · ${PLANS.monthly.display}/month`}
+            : "Upgrade to Pro"}
       </button>
       {/* Grouped so they wrap together and stay right-aligned on narrow screens. */}
       <div className="utility-trailing">

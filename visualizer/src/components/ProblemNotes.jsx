@@ -27,7 +27,7 @@ export function ProblemStatementLink() {
   const url = notes ? notes.url : isLeetCode(problem) ? `https://leetcode.com/problems/${problem.slug}/` : null;
   if (!url) return null;
   return <p className="problem-notes__statement">
-    <a className="problem-notes__statement-btn" href={url} target="_blank" rel="noreferrer">View the original statement on LeetCode ↗</a>
+    <a className="problem-notes__statement-btn" href={url} target="_blank" rel="noreferrer">View original statement on LeetCode&nbsp;↗</a>
   </p>;
 }
 
@@ -55,7 +55,7 @@ export default function ProblemNotes({ problem: problemProp, panel = false }) {
   // No accordion and no repeated "Problem" heading: the Lumino panel already carries that title.
   return <div ref={ref} className="problem-notes" onScroll={update}>
     {url && <p className="problem-notes__statement">
-      <a className="problem-notes__statement-btn" href={url} target="_blank" rel="noreferrer">View the original statement on LeetCode ↗</a>
+      <a className="problem-notes__statement-btn" href={url} target="_blank" rel="noreferrer">View original statement on LeetCode&nbsp;↗</a>
     </p>}
     {notes?.goal && <section className="problem-notes__section" aria-label="Goal">
       <h3>Goal</h3>
@@ -67,10 +67,19 @@ export default function ProblemNotes({ problem: problemProp, panel = false }) {
     {(notes?.question || notes?.approaches?.length) && <section className="problem-notes__section" aria-label="Question and approaches">
       <h3>Question and approaches</h3>
       {notes.question && <p>{notes.question}</p>}
-      {notes.approaches?.length ? <table className="problem-notes__approaches">
-        <thead><tr><th>Approach</th><th>Intuition</th><th>Time</th><th>Space</th></tr></thead>
-        <tbody>{notes.approaches.map(row => <tr key={row.name}><td>{row.name}</td><td>{row.intuition}</td><td>{row.time}</td><td>{row.space}</td></tr>)}</tbody>
-      </table> : null}
+      {notes.approaches?.length ? <ul className="problem-notes__approaches">
+        {notes.approaches.map(row => <li key={row.name} className="approach-card">
+          <div className="approach-card__head">
+            <span className="approach-card__eyebrow">Approach →</span>
+            <h4 className="approach-card__name">{row.name}</h4>
+          </div>
+          <dl className="approach-card__stats">
+            <div className="approach-card__stat approach-card__stat--time"><dt><span aria-hidden="true">⏱</span> Time</dt><dd>{row.time}</dd></div>
+            <div className="approach-card__stat approach-card__stat--space"><dt><span aria-hidden="true">💾</span> Space</dt><dd>{row.space}</dd></div>
+          </dl>
+          {row.intuition && <div className="approach-card__intuition"><h5>Intuition</h5><p>{row.intuition}</p></div>}
+        </li>)}
+      </ul> : null}
     </section>}
     {edgeCases.length > 0 && <section className="problem-notes__section" aria-label="Edge cases">
       <h3>Edge cases</h3>

@@ -1646,6 +1646,11 @@ button.access-toolbar-btn.pro[data-dev-pro=true] {
     display: none !important;
   }
 
+  /* Problem pages with a Guided mode: the first action goes to Guided instead of the problem list. */
+  .phone-bottom-nav .phone-guided { display: none; }
+  body:has(.algorithm-workspace__phone-modes) .phone-bottom-nav .phone-guided { display: block; }
+  body:has(.algorithm-workspace__phone-modes) .phone-bottom-nav .phone-try-problem { display: none; }
+
   /* Guided Walkthrough has its own stage bar, so the Lab actions step aside. */
   body:has(.guided-learning) .phone-bottom-nav .phone-proxies {
     display: none;
@@ -1806,3 +1811,15 @@ html[data-host="vscode"] .runtime-playground--normal,
 html[data-host="vscode"] .runtime-playground--wide {
   max-width: none;
 }
+
+/* Desktop learning-mode switch in the top bar, between the title and the utilities. */
+.problem-mode-slot { flex: 0 1 auto; display: flex; justify-content: center; min-width: 0; }
+.problem-mode-slot:empty { display: none; }
+.problem-mode-slot .learning-mode-switch { padding: 3px; gap: 4px; border-radius: 10px; }
+.problem-mode-slot .learning-mode-switch .mode-thumb { top: 3px; bottom: 3px; }
+.problem-mode-slot .learning-mode-switch .mode-button { min-height: 32px; padding: 5px 12px; gap: 8px; }
+.problem-mode-slot .learning-mode-switch .mode-button svg { width: 18px; height: 18px; }
+.problem-mode-slot .learning-mode-switch .mode-description { display: none; }
+.problem-mode-slot .learning-mode-switch .mode-title { font-size: 12.5px; white-space: nowrap; }
+@media (max-width: 768px) { .problem-mode-slot { display: none; } }
+.access-toolbar-btn .pro-crown { flex-shrink: 0; margin-right: 6px; vertical-align: -2px; }

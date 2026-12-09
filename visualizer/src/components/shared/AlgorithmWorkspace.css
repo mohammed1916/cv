@@ -267,3 +267,14 @@ body.lab-full-page .floating-panel { z-index: 2100; }
 .lab-stack { flex: 0 1 340px; min-width: 0; }
 .lab-stack__rows { width: 340px; max-width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .lab-stack__title { min-width: 0; }
+
+/* Phones: sticky mode switch (the shared LearningModeSwitch), the single place to change learning mode. */
+.algorithm-workspace__phone-modes { position: sticky; top: 0; z-index: 45; flex: 1 0 100%; width: 100%; margin: 0 0 8px; background: var(--surface); }
+/* Three-class selectors so the Lab's .algorithm-workspace__tabs rules can't resize it: identical in both modes. */
+.algorithm-workspace__phone-modes .learning-mode-switch.learning-mode-switch { display: flex; width: 100%; }
+.algorithm-workspace__phone-modes .learning-mode-switch .mode-button { flex: 1 1 0; justify-content: center; gap: 6px; min-width: 0; min-height: 44px; padding: 8px; }
+.algorithm-workspace__phone-modes .learning-mode-switch .mode-title { font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.algorithm-workspace__phone-modes .learning-mode-switch .mode-description { display: none; }
+.algorithm-workspace__phone-modes .learning-mode-switch .mode-button svg { width: 22px; height: 22px; flex-shrink: 0; }
+.algorithm-workspace__stack-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.algorithm-workspace__stack-head h2 { margin: 0; }
