@@ -31,7 +31,7 @@ export function VisualizationSettings({ supportedControls } = {}) {
       onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
       <div className="viz2-settings__inner">
         <button type="button" className="viz2-settings__close" aria-label="Close settings" onClick={() => dialog.current.close()}>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
         <p className="viz2-settings__eyebrow">Display</p>
         <h2 id="viz2-settings-title">Visualization settings</h2>
