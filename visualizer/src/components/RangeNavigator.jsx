@@ -25,6 +25,17 @@ export default function RangeNavigator({
     const lastJumpRef = useRef(-1);
 
     const [active, setActive] = useState(false);
+    // Desktop keeps the navigator visible at all times; on phones it still appears only when needed.
+    const DESKTOP_QUERY = "(min-width: 701px)";
+    const [desktop, setDesktop] = useState(
+        () => typeof window !== "undefined" && window.matchMedia(DESKTOP_QUERY).matches
+    );
+    useEffect(() => {
+        const media = window.matchMedia(DESKTOP_QUERY);
+        const update = () => setDesktop(media.matches);
+        media.addEventListener("change", update);
+        return () => media.removeEventListener("change", update);
+    }, []);
     const [dragging, setDragging] = useState(false);
     const [previewIndex, setPreviewIndex] = useState(null);
     const [position, setPosition] = useState({
@@ -280,12 +291,12 @@ export default function RangeNavigator({
         <aside
             className={[
                 "range-navigator",
-                position.ready && active ? "is-visible" : "",
+                desktop || (position.ready && active) ? "is-visible" : "",
                 dragging ? "is-dragging" : ""
             ].join(" ")}
             style={{ "--range-top": `${position.top}px` }}
             aria-label="Problem catalogue navigator"
-            aria-hidden={!position.ready || !active}
+            aria-hidden={!desktop && (!position.ready || !active)}
             onPointerEnter={() => {
                 if (position.ready) {
                     clearTimeout(hideTimerRef.current);
