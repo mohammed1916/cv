@@ -5,9 +5,11 @@ service cloud.firestore {
     match /users/{userId}/guidedProgress/{number} {
       allow read: if request.auth != null && request.auth.uid == userId;
       allow create, update: if request.auth != null && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly(['stage', 'steps', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['stage', 'steps', 'percent', 'stageCount', 'updatedAt'])
         && request.resource.data.steps is map
         && (!('stage' in request.resource.data) || request.resource.data.stage is string)
+        && (!('percent' in request.resource.data) || (request.resource.data.percent is int && request.resource.data.percent >= 0 && request.resource.data.percent <= 100))
+        && (!('stageCount' in request.resource.data) || (request.resource.data.stageCount is int && request.resource.data.stageCount >= 0 && request.resource.data.stageCount <= 100))
         && request.resource.data.updatedAt == request.time;
       allow delete: if false;
     }

@@ -6,7 +6,7 @@ import { speakScene } from './narrationSpeech';
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, getFirestore, runTransaction, serverTimestamp } from 'firebase/firestore';
 import { auth, firebaseApp } from '../../access/firebase';
-import { fromRemoteDoc, mergeProgress, toRemoteDoc } from './guidedProgress';
+import { fromRemoteDoc, lessonPercent, mergeProgress, toRemoteDoc } from './guidedProgress';
 import './GuidedLearningJourney.css';
 
 // Line icons drawn in-house (24×24 grid, currentColor stroke), one per stage id.
@@ -157,7 +157,17 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
         const snap = await transaction.get(ref);
         const existing = snap.exists() ? fromRemoteDoc(snap.data()) : {};
         const merged = mergeProgress(existing, progress, stageIds);
-        transaction.set(ref, { ...toRemoteDoc(merged), updatedAt: serverTimestamp() });
+        // Percent never moves backwards, even if this device is behind the server.
+        const percent = Math.max(
+          Number(snap.exists() ? snap.data().percent : 0) || 0,
+          lessonPercent({ stageIndex, stepIndex: index, stepCount: count, stageCount: stages.length }),
+        );
+        transaction.set(ref, {
+          ...toRemoteDoc(merged),
+          percent,
+          stageCount: stages.length,
+          updatedAt: serverTimestamp(),
+        });
       }).catch(() => { /* Retried on the next change; local progress is kept. */ });
     }, 800);
     return () => clearTimeout(timer);
