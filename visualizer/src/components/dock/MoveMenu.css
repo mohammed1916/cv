@@ -1,0 +1,153 @@
+.dock-move-popover {
+  position: fixed;
+  z-index: 1000;
+  width: 248px;
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--surface, #fff);
+  color: var(--text, #1e293b);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  user-select: none;
+}
+
+.dock-move-label {
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted, #64748b);
+}
+
+.dock-move-box {
+  position: relative;
+  height: 50px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 8px;
+  background: var(--surface2, #f8fafc);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dock-move-name {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Four diagonal hit zones: each edge's triangle docks on that side. */
+.dock-move-popover .dock-move-zone {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.dock-move-zone--top    { clip-path: polygon(0 0, 100% 0, 50% 50%); }
+.dock-move-zone--bottom { clip-path: polygon(0 100%, 100% 100%, 50% 50%); }
+.dock-move-zone--left   { clip-path: polygon(0 0, 50% 50%, 0 100%); }
+.dock-move-zone--right  { clip-path: polygon(100% 0, 100% 100%, 50% 50%); }
+.dock-move-zone:focus-visible { outline: none; }
+
+.dock-move-edge {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: var(--text-muted, #64748b);
+  opacity: 0.4;
+  pointer-events: none;
+  transition: opacity 0.12s ease, color 0.12s ease, background 0.12s ease;
+}
+.dock-move-edge--top    { top: 0; left: 0; right: 0; height: 13px; border-top: 3px solid transparent; border-radius: 7px 7px 0 0; }
+.dock-move-edge--bottom { bottom: 0; left: 0; right: 0; height: 13px; border-bottom: 3px solid transparent; border-radius: 0 0 7px 7px; }
+.dock-move-edge--left   { top: 0; bottom: 0; left: 0; width: 15px; border-left: 3px solid transparent; border-radius: 7px 0 0 7px; }
+.dock-move-edge--right  { top: 0; bottom: 0; right: 0; width: 15px; border-right: 3px solid transparent; border-radius: 0 7px 7px 0; }
+
+.dock-move-edge.is-active { opacity: 1; color: var(--primary, #2563eb); }
+.dock-move-edge--top.is-active    { border-top-color: var(--primary, #2563eb); background: linear-gradient(to bottom, color-mix(in srgb, var(--primary, #2563eb) 14%, transparent), transparent); }
+.dock-move-edge--bottom.is-active { border-bottom-color: var(--primary, #2563eb); background: linear-gradient(to top, color-mix(in srgb, var(--primary, #2563eb) 14%, transparent), transparent); }
+.dock-move-edge--left.is-active   { border-left-color: var(--primary, #2563eb); background: linear-gradient(to right, color-mix(in srgb, var(--primary, #2563eb) 14%, transparent), transparent); }
+.dock-move-edge--right.is-active  { border-right-color: var(--primary, #2563eb); background: linear-gradient(to left, color-mix(in srgb, var(--primary, #2563eb) 14%, transparent), transparent); }
+
+/* Action label, shown outside the popover's left edge. */
+.dock-move-tip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #334155;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dock-move-edge--left .dock-move-tip { right: calc(100% + 14px); }
+.dock-move-edge--top .dock-move-tip,
+.dock-move-edge--bottom .dock-move-tip { right: calc(100% + 26px); }
+.dock-move-edge--right .dock-move-tip { right: auto; left: calc(100% + 26px); }
+
+.dock-move-divider {
+  height: 1px;
+  margin: 10px 0;
+  background: var(--border, #e2e8f0);
+}
+
+.dock-move-group { position: relative; }
+
+.dock-move-popover .dock-move-group-trigger,
+.dock-move-popover .dock-move-sub-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.dock-move-popover .dock-move-group-trigger:hover,
+.dock-move-popover .dock-move-group-trigger[aria-expanded="true"] {
+  background: var(--surface2, #f1f5f9);
+}
+
+.dock-move-sub {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 6px);
+  width: 180px;
+  padding: 4px;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+/* Bridge the 6px gap so the pointer can travel into the submenu. */
+.dock-move-sub--flip { left: auto; right: calc(100% + 6px); }
+.dock-move-sub--flip::before { left: auto; right: -8px; }
+.dock-move-sub::before { content: ""; position: absolute; top: 0; bottom: 0; left: -8px; width: 8px; }
+.dock-move-popover .dock-move-sub-item:hover,
+.dock-move-popover .dock-move-sub-item:focus-visible {
+  background: color-mix(in srgb, var(--primary, #2563eb) 10%, transparent);
+  color: var(--primary, #2563eb);
+}

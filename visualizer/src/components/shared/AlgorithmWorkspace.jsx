@@ -122,7 +122,7 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
   const publishNotes = usePublishProblemNotes()
   // The story text is the visualizer's renderReasoning; it lives in the Problem section, not a panel.
   const reasoningRef = useRef(renderReasoning)
-  reasoningRef.current = renderReasoning
+  useEffect(() => { reasoningRef.current = renderReasoning })
   useEffect(() => {
     const story = run && reasoningRef.current && step ? reasoningRef.current({ run, step }) : null
     publishNotes({ hosted: true, goal: definition.goal, goalDiagram: definition.goalDiagram, question: definition.question, approaches: definition.approaches, complexity: definition.complexity, url: definition.url ?? null, story })
@@ -179,8 +179,17 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [narrated, narrating, position])
-  useEffect(() => { if (!narrated) setNarrating(false) }, [narrated])
-  useEffect(() => { setLabOpen(current => (current === 'input' ? null : current)) }, [runVersion])
+  // Adjust state during render when these inputs change, instead of in effects.
+  const [seenNarrated, setSeenNarrated] = useState(narrated)
+  if (seenNarrated !== narrated) {
+    setSeenNarrated(narrated)
+    if (!narrated) setNarrating(false)
+  }
+  const [seenRunVersion, setSeenRunVersion] = useState(runVersion)
+  if (seenRunVersion !== runVersion) {
+    setSeenRunVersion(runVersion)
+    setLabOpen(current => (current === 'input' ? null : current))
+  }
   function execute(text) {
     setDraft(text)
     setPresetIndex(definition.examples.findIndex(example => example.input === text))

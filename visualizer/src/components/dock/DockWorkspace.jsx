@@ -21,6 +21,7 @@ import {
 import "./DockWorkspace.css";
 import { minimizeMotion } from "./minimizeMotion";
 import ScrollHints from "./ScrollHints";
+import MoveMenu from "./MoveMenu";
 
 // Move stable DOM hosts, never React portal destinations.
 // Inputs, editors, playback state, scroll state, etc. survive
@@ -475,11 +476,12 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
 
   useEffect(() => {
     const active = flights.current;
+    const opening = openingAnimations.current;
 
     return () => {
       active.forEach((cancel) => cancel());
       active.clear();
-      openingAnimations.current.forEach(animation => animation.cancel());
+      opening.forEach(animation => animation.cancel());
     };
   }, []);
 
@@ -670,27 +672,11 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
 
   // If the maximized group disappears because every panel in it
   // was collapsed/removed, automatically return to the normal layout.
-  useEffect(() => {
-    if (!maximizedGroupKey) return;
-
-    const groupExists = (() => {
-      function visit(node) {
-        if (!node) return false;
-
-        if (node.type === "split") {
-          return visit(node.first) || visit(node.second);
-        }
-
-        return node.key === maximizedGroupKey;
-      }
-
-      return visit(layout);
-    })();
-
-    if (!groupExists) {
-      setMaximizedGroupKey(null);
-    }
-  }, [layout, maximizedGroupKey]);
+  // Adjusted during render (React's recommended pattern) rather than in an effect.
+  if (maximizedGroupKey) {
+    const visit = (node) => !!node && (node.type === "split" ? visit(node.first) || visit(node.second) : node.key === maximizedGroupKey);
+    if (!visit(layout)) setMaximizedGroupKey(null);
+  }
 
   const relocate = (id, target, side) => {
     // Moving panels while maximized would be visually confusing
@@ -785,6 +771,28 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
         data-maximized={isMaximized ? "true" : undefined}
       >
         <header className="local-dock-header">
+          <span
+            className="local-dock-grip"
+            aria-hidden="true"
+            title={isMaximized ? undefined : `Drag to move ${activeTitle}`}
+            draggable={!isMaximized}
+            onDragStart={(event) => {
+              if (isMaximized) {
+                event.preventDefault();
+                return;
+              }
+              event.dataTransfer.setData("application/x-cpviz-panel", node.active);
+              event.dataTransfer.effectAllowed = "move";
+              setDragged(node.active);
+            }}
+            onDragEnd={() => setDragged(null)}
+          >
+            <svg viewBox="0 0 10 16" width="8" height="14" fill="currentColor">
+              <circle cx="2.5" cy="3" r="1.5" /><circle cx="7.5" cy="3" r="1.5" />
+              <circle cx="2.5" cy="8" r="1.5" /><circle cx="7.5" cy="8" r="1.5" />
+              <circle cx="2.5" cy="13" r="1.5" /><circle cx="7.5" cy="13" r="1.5" />
+            </svg>
+          </span>
           <div
             className="local-dock-tabs"
             role="tablist"
@@ -839,44 +847,15 @@ export default function DockWorkspace({ panels, onPanelReady, initialCollapsed =
               </button>
             )}
             {panelActions?.[node.active]}
-            <select
-              className="local-dock-move"
-              aria-label={`Move ${activeTitle}`}
-              title={
-                isMaximized
-                  ? "Restore panel before moving it"
-                  : `Move ${activeTitle}`
-              }
-              value=""
+            <MoveMenu
+              title={activeTitle}
               disabled={isMaximized}
-              onChange={(event) => {
-                if (!event.target.value) {
-                  return;
-                }
-
-                const [side, target] = JSON.parse(event.target.value);
-
-                relocate(node.active, target, side);
-              }}
-            >
-              <option value="" disabled>
-                Move
-              </option>
-
-              {ids(tree)
+              disabledReason="Restore panel before moving it"
+              targets={ids(tree)
                 .filter((id) => id !== node.active && !hidden.has(id))
-                .flatMap((id) =>
-                  ["left", "right", "top", "bottom", "tab"].map((side) => (
-                    <option
-                      key={`${id}:${side}`}
-                      value={JSON.stringify([side, id])}
-                    >
-                      {side === "tab" ? "Group with" : `${side} of`}{" "}
-                      {recordFor(id)?.title || id}
-                    </option>
-                  )),
-                )}
-            </select>
+                .map((id) => ({ id, title: recordFor(id)?.title || id }))}
+              onMove={(side, target) => relocate(node.active, target, side)}
+            />
 
             {isMaximized && <span className="local-dock-maximized-hint">Esc to restore</span>}
             <button
