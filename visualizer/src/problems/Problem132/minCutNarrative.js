@@ -1,4 +1,9 @@
 export const minCutNarrative = {
+  edgeCases: [
+    "A single character is already a palindrome, so it needs 0 cuts.",
+    "A whole palindrome such as \"aa\" needs 0 cuts.",
+    "\"ab\" needs 1 cut between the two characters."
+  ],
   goal: "Find the minimum cuts needed to partition a string into palindrome substrings using 1D dynamic programming combined with center-expansion.",
   chapters: [
     "Initialize worst-case cuts",
@@ -35,7 +40,7 @@ export const minCutNarrative = {
     dp: ({ step }) => ({
       chapter: 2,
       why: "Update DP transition: if palindrome starts at index 0, 0 cuts needed; otherwise 1 cut after optimal prefix s[0..l-1].",
-      achieved: `dp[${step.r}] = ${step.dp?.[step.r]}${step.improved ? " (new minimum!)" : ""}.`,
+      achieved: `dp[${step.r}] = ${step.dp?.[step.r]} cuts for the prefix s[0..${step.r}]${step.improved ? " (new minimum!)" : ""}.`,
       next: "Widen pointers (l -= 1, r += 1) to test larger palindrome substring.",
     }),
     done: ({ step }) => ({
@@ -61,7 +66,7 @@ export const minCutNarrative = {
     8: ({ step }) => ({
       chapter: 2,
       why: "dp[r] = 0 if l == 0 else min(dp[r], dp[l - 1] + 1).",
-      achieved: `dp[${step.r}] = ${step.dp?.[step.r]}.`,
+      achieved: `dp[${step.r}] = ${step.dp?.[step.r]} cuts for the prefix s[0..${step.r}].`,
       next: "Expand pointers.",
     }),
     12: ({ step }) => ({
@@ -73,14 +78,14 @@ export const minCutNarrative = {
     13: ({ step }) => ({
       chapter: 2,
       why: "dp[r] = 0 if l == 0 else min(dp[r], dp[l - 1] + 1).",
-      achieved: `dp[${step.r}] = ${step.dp?.[step.r]}.`,
+      achieved: `dp[${step.r}] = ${step.dp?.[step.r]} cuts for the prefix s[0..${step.r}].`,
       next: "Expand pointers.",
     }),
     15: ({ step }) => ({
       chapter: 3,
       why: "return dp[-1].",
       achieved: `Final minimum cuts: ${step.minCuts}.`,
-      next: "Completed.",
+      next: "Return dp[n-1] as the minimum cut count.",
     }),
   },
 };

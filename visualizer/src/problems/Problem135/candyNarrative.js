@@ -1,4 +1,9 @@
 export const candyNarrative = {
+  edgeCases: [
+    "A single child needs exactly 1 candy.",
+    "Equal neighbouring ratings need no extra candy: [1,1] gives 1 each.",
+    "A valley is raised on both sides: [1,2,2] gives 1, 2, 1 for a total of 4."
+  ],
   goal: "Find the minimum number of candies needed to distribute to children in a line such that every child gets at least 1 candy, and higher-rated neighbors receive strictly more candies than their adjacent peers.",
   chapters: [
     "Give each child 1 candy",
@@ -113,7 +118,7 @@ export const candyNarrative = {
       chapter: 3,
       why: "Return sum of all distributed candies.",
       achieved: `Total candies: ${step.totalCandies}.`,
-      next: "Completed.",
+      next: "Return the total candy count as the answer.",
     }),
   },
 };

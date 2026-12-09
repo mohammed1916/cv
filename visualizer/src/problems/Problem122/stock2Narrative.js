@@ -5,6 +5,10 @@ export const stock2Narrative = {
     "Capture price rise",
     "Total accumulated profit",
   ],
+  edgeCases: [
+    "An empty price list or a single day offers no sale, so the profit is 0.",
+    "A strictly falling series such as [5,4,3] has no rise to capture, so the profit is 0.",
+  ],
   ready: {
     why: "Because we can make unlimited transactions without cooldown or fee, any multi-day upward price run (prices[j] - prices[i]) equals the sum of its daily increases.",
     achieved: "No trading days scanned yet.",

@@ -1,4 +1,9 @@
 export const wordBreakNarrative = {
+  edgeCases: [
+    "A single character found in the dictionary can be segmented: \"a\" with [\"a\"] is True.",
+    "A string with no matching dictionary word is False: \"abc\" with [\"a\"] is False.",
+    "An empty string is not a valid input (length must be 1 to 50)."
+  ],
   goal: "Determine whether string s can be segmented into space-separated dictionary words using 1D dynamic programming.",
   chapters: [
     "Base case (dp[0] = True)",
@@ -94,7 +99,7 @@ export const wordBreakNarrative = {
       chapter: 3,
       why: "return dp[len(s)].",
       achieved: `Final result: ${step.result ? "True" : "False"}.`,
-      next: "Completed.",
+      next: "Return dp[n] as the segmentability answer.",
     }),
   },
 };

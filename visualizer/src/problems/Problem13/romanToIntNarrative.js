@@ -5,6 +5,11 @@ export const romanToIntNarrative = {
     "Apply additive/subtractive rule",
     "Result value",
   ],
+  edgeCases: [
+    "A single symbol such as I has no lookahead and simply adds its own value.",
+    "IV is read as 5 - 1 = 4: a smaller symbol before a larger one is subtracted.",
+    "Equal neighbours such as III are added, never subtracted.",
+  ],
   ready: {
     why: "Roman numerals usually decrease left-to-right (additive), but if a smaller symbol precedes a larger symbol (e.g. IV, IX, XL, XC, CD, CM), it is subtracted.",
     achieved: "Accumulator is not started yet.",
@@ -82,8 +87,8 @@ export const romanToIntNarrative = {
       achieved: `${step.currVal} < ${step.nextVal} is ${step.currVal < step.nextVal ? "True" : "False"}.`,
       next:
         step.currVal < step.nextVal
-          ? `Subtract ${step.currVal}.`
-          : `Add ${step.currVal}.`,
+          ? `Subtract ${step.currVal} from the running total.`
+          : `Add ${step.currVal} to the running total.`,
     }),
     11: ({ step }) => ({
       chapter: 1,

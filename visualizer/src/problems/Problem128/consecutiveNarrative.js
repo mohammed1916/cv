@@ -1,4 +1,9 @@
 export const consecutiveNarrative = {
+  edgeCases: [
+    "An empty array has no run, so the answer is 0.",
+    "A single value forms a run of length 1.",
+    "Duplicates are ignored: [1,1,2] gives a run of 2 (1, 2)."
+  ],
   goal: "Find the length of the longest sequence of consecutive elements in an unsorted array in O(n) time using O(1) hash set lookups.",
   chapters: [
     "Build hash set",
@@ -99,7 +104,7 @@ export const consecutiveNarrative = {
       chapter: 3,
       why: "Return final longest consecutive length.",
       achieved: `Final longest streak: ${step.longest}.`,
-      next: "Completed.",
+      next: "Return the longest run found as the answer.",
     }),
   },
 };

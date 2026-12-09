@@ -1,4 +1,9 @@
 export const cloneGraphNarrative = {
+  edgeCases: [
+    "An empty graph (no root node) returns None.",
+    "A single node with no neighbours is still copied as a new node.",
+    "Neighbours that are already cloned are reused from the map instead of copied again."
+  ],
   goal: "Create a deep copy of a connected undirected graph using Breadth-First Search (BFS) and a hash map tracking original-to-clone node mappings.",
   chapters: [
     "Clone root & start BFS queue",
@@ -140,7 +145,7 @@ export const cloneGraphNarrative = {
       chapter: 3,
       why: "return clones[node.val].",
       achieved: "Returned clone root.",
-      next: "Completed.",
+      next: "Return the cloned root; the copy is a separate graph.",
     },
   },
 };

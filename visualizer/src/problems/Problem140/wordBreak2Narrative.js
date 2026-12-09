@@ -1,4 +1,9 @@
 export const wordBreak2Narrative = {
+  edgeCases: [
+    "A single word that is in the dictionary gives one sentence.",
+    "If no split is possible, the result is an empty list: \"cat\" with [\"dog\"].",
+    "Multiple words combine into one sentence only when every piece is in wordDict: \"catdog\" with [\"cat\",\"dog\"]."
+  ],
   goal: "Construct all possible valid sentences from string s such that each space-separated word exists in wordDict, using memoized DFS.",
   chapters: [
     "Initialize cache & word dictionary",
@@ -107,7 +112,7 @@ export const wordBreak2Narrative = {
       chapter: 3,
       why: "return sentences.",
       achieved: `All ${step.sentences?.length} sentences formatted.`,
-      next: "Completed.",
+      next: "Return the list of valid sentences.",
     }),
   },
 };

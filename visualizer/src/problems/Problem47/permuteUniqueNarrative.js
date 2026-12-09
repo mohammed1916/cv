@@ -6,6 +6,11 @@ export const permuteUniqueNarrative = {
     "Prune duplicate branches",
     "Collect unique permutation",
   ],
+  edgeCases: [
+    "A single value such as [1] has exactly one arrangement.",
+    "Duplicates collapse: [2,2,2] produces only one unique permutation.",
+    "[1,1,2] produces 3 unique permutations, not the 6 raw orderings.",
+  ],
   ready: {
     why: "Sorting places duplicate values next to each other. By enforcing the rule that a duplicate value can only be chosen if its preceding identical copy is already used, duplicate permutation branches are pruned at O(1) decision time.",
     achieved: "Backtracking has not started yet.",
@@ -60,7 +65,7 @@ export const permuteUniqueNarrative = {
       chapter: 3,
       why: "Base case: if len(path) == len(nums), record permutation.",
       achieved: `Permutation #${step.resultCount} recorded.`,
-      next: "Backtrack.",
+      next: "Backtrack to search for other unique permutations.",
     }),
     11: ({ step }) => ({
       chapter: 2,
@@ -90,7 +95,7 @@ export const permuteUniqueNarrative = {
       chapter: 3,
       why: "Return all unique permutations.",
       achieved: `All ${step.resultCount} unique permutations found.`,
-      next: "Completed.",
+      next: "Finished: the unique permutation list is complete.",
     }),
   },
 };

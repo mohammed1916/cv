@@ -11,6 +11,10 @@ export const stock3Narrative = {
     "Reinvest into 2nd transaction",
     "Final maximum profit",
   ],
+  edgeCases: [
+    "An empty list or a single price allows no completed sale, so the profit is 0.",
+    "A strictly falling series such as [5,4,3] never buys low before selling high, so the profit stays 0.",
+  ],
   ready: {
     why: "Four state variables (b1, s1, b2, s2) allow tracking the optimal net cash after 1st buy, 1st sell, 2nd buy, and 2nd sell in a single O(n) pass.",
     achieved: "States not initialized yet.",
@@ -32,7 +36,7 @@ export const stock3Narrative = {
     buy1: ({ step }) => ({
       chapter: 1,
       why: "b1 = max(b1, -price): find the lowest purchase price for transaction 1 (highest remaining cash).",
-      achieved: `b1 = max(${fmt(step.prevStates?.b1)}, -${step.currentPrice}) = ${fmt(step.b1)}.${step.updated ? " Lower buy price found!" : " Kept earlier buy."}`,
+      achieved: `Transaction 1 buy state: b1 = max(${fmt(step.prevStates?.b1)}, -${step.currentPrice}) = ${fmt(step.b1)}.${step.updated ? " Lower buy price found!" : " Kept earlier buy."}`,
       next: "Evaluate selling today for transaction 1 (s1).",
     }),
     sell1: ({ step }) => ({
@@ -76,32 +80,32 @@ export const stock3Narrative = {
     5: ({ step }) => ({
       chapter: 1,
       why: "Update 1st buy net cash: b1 = max(b1, -p).",
-      achieved: `b1 = ${fmt(step.b1)}.`,
-      next: "Update s1.",
+      achieved: `Transaction 1 buy state: b1 = max(previous b1, -${step.currentPrice}) = ${fmt(step.b1)}.`,
+      next: "Next, update the first sell profit s1.",
     }),
     6: ({ step }) => ({
       chapter: 1,
       why: "Update 1st sell profit: s1 = max(s1, b1 + p).",
-      achieved: `s1 = ${step.s1}.`,
-      next: "Update b2.",
+      achieved: `First transaction profit: s1 = max(previous s1, b1 + price) = ${step.s1}.`,
+      next: "Next, update the second buy balance b2.",
     }),
     7: ({ step }) => ({
       chapter: 2,
       why: "Update 2nd buy net balance: b2 = max(b2, s1 - p).",
-      achieved: `b2 = ${fmt(step.b2)}.`,
-      next: "Update s2.",
+      achieved: `Second buy balance: b2 = max(previous b2, s1 - price) = ${fmt(step.b2)}.`,
+      next: "Next, update the total profit s2.",
     }),
     8: ({ step }) => ({
       chapter: 2,
       why: "Update 2nd sell total profit: s2 = max(s2, b2 + p).",
-      achieved: `s2 = ${step.s2}.`,
+      achieved: `Total profit: s2 = max(previous s2, b2 + price) = ${step.s2}.`,
       next: "Continue loop with next price.",
     }),
     9: ({ step }) => ({
       chapter: 3,
       why: "Return final value of s2.",
       achieved: `Final profit s2 = ${step.s2}.`,
-      next: "Completed.",
+      next: "Finished: no further prices remain to examine.",
     }),
   },
 };

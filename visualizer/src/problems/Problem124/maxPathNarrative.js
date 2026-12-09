@@ -6,6 +6,10 @@ export const maxPathNarrative = {
     "Update global max sum",
     "Pass single branch gain upward",
   ],
+  edgeCases: [
+    "A single node such as [-3] is a valid non-empty path, so the answer is -3.",
+    "When every value is negative, the best path is the single largest node: [-3,-2,-1] gives -1.",
+  ],
   ready: {
     why: "At each node, the turnaround path connects the best left branch, the node itself, and the best right branch (clamping negative branch gains to 0). The function returns only a single branch (node.val + max(left, right)) upward to the parent.",
     achieved: "Tree traversal not started yet.",
@@ -90,7 +94,7 @@ export const maxPathNarrative = {
       chapter: 3,
       why: "return max_sum.",
       achieved: `Final max path sum: ${step.maxSum}.`,
-      next: "Completed.",
+      next: "Playback is complete; compare the path with the goal.",
     }),
   },
 };

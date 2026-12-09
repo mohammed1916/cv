@@ -1,4 +1,9 @@
 export const copyRandomNarrative = {
+  edgeCases: [
+    "An empty list returns None.",
+    "A single node with a null random pointer is copied with random = null.",
+    "A node whose random pointer points to itself keeps that self-link in the copy."
+  ],
   goal: "Create a deep copy of a linked list with random pointers in O(1) extra space by interleaving clone nodes directly with original nodes.",
   chapters: [
     "Interleave clone nodes (A → A')",

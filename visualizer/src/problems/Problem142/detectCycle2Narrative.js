@@ -1,4 +1,9 @@
 export const detectCycle2Narrative = {
+  edgeCases: [
+    "An empty list has no cycle, so the result is None.",
+    "A list with no cycle returns None.",
+    "A single node whose next points to itself returns that node as the cycle start."
+  ],
   goal: "Find the node where the cycle begins in O(N) time and O(1) space using Floyd's Two-Phase Cycle Algorithm.",
   chapters: [
     "Phase 1: Pointers Initialization",
@@ -13,7 +18,7 @@ export const detectCycle2Narrative = {
   },
   phases: {
     init: ({ step }) => ({
-      chapter: "Phase 1: Pointers Initialization",
+      chapter: 0,
       why: "Initialize slow and fast pointers at head to begin collision search.",
       achieved:
         step && step.slow !== null
@@ -22,7 +27,7 @@ export const detectCycle2Narrative = {
       next: "Evaluate while loop condition for Phase 1.",
     }),
     phase1: ({ step }) => ({
-      chapter: "Phase 1: Chase & Collision Detection",
+      chapter: 1,
       why: "Advance slow by 1 hop and fast by 2 hops until collision or end of list.",
       achieved:
         step && step.isMeeting
@@ -36,7 +41,7 @@ export const detectCycle2Narrative = {
           : "Continue Phase 1 traversal.",
     }),
     phase2: ({ step }) => ({
-      chapter: "Phase 2: Cycle Entrance Traversal",
+      chapter: 2,
       why: "By mathematical invariant F = nC - a, advancing ptr1 from head and ptr2 from meeting point at speed 1 meets precisely at cycle entrance.",
       achieved:
         step && step.isEntrance
@@ -48,7 +53,7 @@ export const detectCycle2Narrative = {
           : "Advance both ptr1 and ptr2 by 1 node.",
     }),
     done: ({ step }) => ({
-      chapter: "Result Confirmation",
+      chapter: 3,
       why: "Conclude algorithm and return cycle entrance or None.",
       achieved:
         step && step.result !== null
@@ -59,13 +64,13 @@ export const detectCycle2Narrative = {
   },
   lines: {
     1: ({ step }) => ({
-      chapter: "Phase 1: Pointers Initialization",
+      chapter: 0,
       why: "Enter detectCycle function and inspect linked list structure.",
       achieved: step?.message ?? "Function detectCycle entered.",
       next: "Initialize slow and fast pointers to head.",
     }),
     2: ({ step }) => ({
-      chapter: "Phase 1: Pointers Initialization",
+      chapter: 0,
       why: "Assign slow = fast = head.",
       achieved:
         step && step.slow !== null
@@ -74,7 +79,7 @@ export const detectCycle2Narrative = {
       next: "Test while loop condition (fast and fast.next).",
     }),
     3: ({ step }) => ({
-      chapter: "Phase 1: Chase & Collision Detection",
+      chapter: 1,
       why: "Ensure fast pointer can take two forward steps safely.",
       achieved:
         step && step.fast !== null
@@ -86,13 +91,13 @@ export const detectCycle2Narrative = {
           : "Break to else clause (no cycle).",
     }),
     4: ({ step }) => ({
-      chapter: "Phase 1: Chase & Collision Detection",
+      chapter: 1,
       why: "Advance slow pointer 1 step (slow = slow.next).",
       achieved: `Slow pointer advanced to Node ${step?.slow}.`,
       next: "Advance fast pointer 2 steps.",
     }),
     5: ({ step }) => ({
-      chapter: "Phase 1: Chase & Collision Detection",
+      chapter: 1,
       why: "Advance fast pointer 2 steps (fast = fast.next.next).",
       achieved:
         step && step.fast !== null
@@ -101,7 +106,7 @@ export const detectCycle2Narrative = {
       next: "Compare slow and fast positions.",
     }),
     6: ({ step }) => ({
-      chapter: "Phase 1: Chase & Collision Detection",
+      chapter: 1,
       why: "Check if slow and fast pointers meet (slow == fast).",
       achieved:
         step && step.isMeeting
@@ -113,37 +118,37 @@ export const detectCycle2Narrative = {
           : "Continue Phase 1 loop.",
     }),
     7: ({ step }) => ({
-      chapter: "Phase 1: Chase & Collision Detection",
+      chapter: 1,
       why: "Break Phase 1 loop to transition to Phase 2.",
       achieved: `Phase 1 loop broken with collision node ${step?.meetingPoint}.`,
       next: "Set up Phase 2 pointers at head and meeting node.",
     }),
     8: ({ step }) => ({
-      chapter: "Phase 1: Chase & Collision Detection",
+      chapter: 1,
       why: "Fast reached end without cycle; execute while-else block.",
       achieved: "Loop completed without collision.",
       next: "Return None.",
     }),
     9: () => ({
-      chapter: "Result Confirmation",
+      chapter: 3,
       why: "Return None for acyclic linked list.",
       achieved: "Returned None.",
       next: "Algorithm complete.",
     }),
     10: ({ step }) => ({
-      chapter: "Phase 2: Cycle Entrance Traversal",
+      chapter: 2,
       why: "Initialize ptr1 at head of linked list.",
       achieved: `ptr1 initialized at head (Node ${step?.ptr1}).`,
       next: "Set ptr2 to meeting point.",
     }),
     11: ({ step }) => ({
-      chapter: "Phase 2: Cycle Entrance Traversal",
+      chapter: 2,
       why: "Initialize ptr2 at collision node slow.",
       achieved: `ptr2 initialized at collision Node ${step?.ptr2}.`,
       next: "Compare ptr1 and ptr2 positions.",
     }),
     12: ({ step }) => ({
-      chapter: "Phase 2: Cycle Entrance Traversal",
+      chapter: 2,
       why: "Check if ptr1 has collided with ptr2 (ptr1 != ptr2).",
       achieved:
         step && step.isEntrance
@@ -155,19 +160,19 @@ export const detectCycle2Narrative = {
           : "Advance both ptr1 and ptr2 by 1 step.",
     }),
     13: ({ step }) => ({
-      chapter: "Phase 2: Cycle Entrance Traversal",
+      chapter: 2,
       why: "Advance ptr1 1 step towards entrance (ptr1 = ptr1.next).",
       achieved: `ptr1 moved to Node ${step?.ptr1}.`,
       next: "Advance ptr2 1 step.",
     }),
     14: ({ step }) => ({
-      chapter: "Phase 2: Cycle Entrance Traversal",
+      chapter: 2,
       why: "Advance ptr2 1 step around cycle (ptr2 = ptr2.next).",
       achieved: `ptr2 moved to Node ${step?.ptr2}.`,
       next: "Check if ptr1 and ptr2 have collided.",
     }),
     15: ({ step }) => ({
-      chapter: "Result Confirmation",
+      chapter: 3,
       why: "Return ptr1 (the cycle entrance node).",
       achieved: `Returned Node ${step?.result} as the cycle entrance.`,
       next: "Algorithm complete.",

@@ -5,6 +5,11 @@ export const palindromeNarrative = {
     "Two-pointer mirror check",
     "Validation result",
   ],
+  edgeCases: [
+    "An empty string, or one with no letters or digits, has nothing to mismatch, so it returns True.",
+    "Punctuation is ignored: '!!!' cleans to an empty string and is a palindrome.",
+    "'race a car' has a mismatch between 'e' and 'a' once spaces are removed, so it returns False.",
+  ],
   ready: {
     why: "Palindrome verification requires ignoring spaces, punctuation, and letter casing so only relevant alphanumeric characters are compared.",
     achieved: "String has not been processed yet.",
