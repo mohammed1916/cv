@@ -1,6 +1,16 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Guided lesson progress: a signed-in user reads and writes only their own documents.
+    match /users/{userId}/guidedProgress/{number} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['stage', 'steps', 'updatedAt'])
+        && request.resource.data.steps is map
+        && (!('stage' in request.resource.data) || request.resource.data.stage is string)
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
     // All access, usage and billing data is owned by the authenticated backend.
     match /{document=**} { allow read, write: if false; }
   }

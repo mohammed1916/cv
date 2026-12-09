@@ -3,6 +3,10 @@ import { ProblemStatementLink } from '../ProblemNotes';
 import { createPortal } from 'react-dom';
 import { openPrerequisiteMap, PHONE_QUERY } from './phoneDock';
 import { speakScene } from './narrationSpeech';
+import { onAuthStateChanged } from 'firebase/auth';
+import { doc, getDoc, getFirestore, runTransaction, serverTimestamp } from 'firebase/firestore';
+import { auth, firebaseApp } from '../../access/firebase';
+import { fromRemoteDoc, mergeProgress, toRemoteDoc } from './guidedProgress';
 import './GuidedLearningJourney.css';
 
 // Line icons drawn in-house (24×24 grid, currentColor stroke), one per stage id.
@@ -45,6 +49,9 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   const [progress, setProgress] = useState(() => {
     try { return guide.navigation?.rememberProgress ? JSON.parse(localStorage.getItem(key)) || {} : {}; } catch { return {}; }
   });
+  // Signed-in learners also keep progress under users/{uid}/guidedProgress/{number}; local storage stays the cache.
+  const [uid, setUid] = useState(() => auth.currentUser?.uid || null);
+  const remember = Boolean(guide.navigation?.rememberProgress);
   const [playing, setPlaying] = useState(false);
   // Tutorial: play every stage in order from the start, with narration on. Stops at a stage that runs its own trace.
   const [touring, setTouring] = useState(false);
@@ -126,6 +133,36 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       try { localStorage.setItem(key, JSON.stringify(progress)); } catch { /* Storage is optional. */ }
     }
   }, [key, progress, guide]);
+  useEffect(() => onAuthStateChanged(auth, next => setUid(next?.uid || null)), []);
+  // Load the account's saved progress and merge it in, so neither device moves backwards.
+  const stageIds = stages.map(item => item.id);
+  useEffect(() => {
+    if (!uid || !remember) return undefined;
+    let live = true;
+    getDoc(doc(getFirestore(firebaseApp), 'users', uid, 'guidedProgress', String(number)))
+      .then(snap => {
+        if (live && snap.exists()) setProgress(previous => mergeProgress(previous, fromRemoteDoc(snap.data()), stageIds));
+      })
+      .catch(() => { /* Local progress still applies. */ });
+    return () => { live = false; };
+    // stageIds is derived from guide.stages, which is stable for a given guide.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uid, remember, number]);
+  // Writes are merged inside a transaction with what the server already holds, so a stale device cannot regress it.
+  useEffect(() => {
+    if (!uid || !remember) return undefined;
+    const timer = setTimeout(() => {
+      const ref = doc(getFirestore(firebaseApp), 'users', uid, 'guidedProgress', String(number));
+      runTransaction(getFirestore(firebaseApp), async transaction => {
+        const snap = await transaction.get(ref);
+        const existing = snap.exists() ? fromRemoteDoc(snap.data()) : {};
+        const merged = mergeProgress(existing, progress, stageIds);
+        transaction.set(ref, { ...toRemoteDoc(merged), updatedAt: serverTimestamp() });
+      }).catch(() => { /* Retried on the next change; local progress is kept. */ });
+    }, 800);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uid, remember, number, progress]);
   useEffect(() => {
     if (!playing) return;
     if (execution) { setPlaying(false); setTouring(false); return; }
