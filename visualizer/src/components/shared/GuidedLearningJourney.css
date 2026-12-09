@@ -1074,6 +1074,7 @@
   padding: 24px 32px calc(100px + env(safe-area-inset-bottom));
   grid-template-areas: "head head"
     "chain chain"
+    "link link"
     "title input"
     "scenes scenes"
     "lesson scene"
@@ -1513,4 +1514,18 @@
   .guided-learning__chain-steps { flex-basis: 100%; }
   .guided-learning .guided-learning__dot { width: 26px; height: 26px; }
   .guided-learning .guided-learning__step::after { top: 13px; }
+}
+
+/* Split layout: the original-statement link (Problem stage) gets its own row under the stage chain. Without an
+   area it was auto-placed into the now-empty header row and hidden under the sticky chain. */
+.guided-learning--split > .problem-notes__statement {
+  grid-area: link;
+  justify-self: start;
+  margin: 8px 0 4px;
+}
+
+/* Phones: the stage chain scrolls with the page instead of sticking to the top. */
+@media (max-width: 768px) {
+  .guided-learning .guided-learning__chain,
+  .guided-learning--split > .guided-learning__chain { position: static; }
 }

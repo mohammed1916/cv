@@ -30,14 +30,14 @@ const CYCLES = {
   lifetime: { period: 'one time', key: 'lifetime' },
 };
 
-export function AccessDialog({ title, onClose, children, glass = false }) {
+export function AccessDialog({ title, onClose, children, glass = false, compact = false }) {
   const ref = useRef(null);
   useEffect(() => {
     const dialog = ref.current;
     dialog.showModal();
     return () => dialog.close();
   }, []);
-  return createPortal(<dialog className={`access-dialog${glass ? " access-dialog-glass" : ""}`} ref={ref} onCancel={onClose} aria-labelledby="access-title">
+  return createPortal(<dialog className={`access-dialog${glass ? " access-dialog-glass" : ""}${compact ? " access-dialog-compact" : ""}`} ref={ref} onCancel={onClose} aria-labelledby="access-title">
     <div className="access-dialog-head">
       <h2 id="access-title">{title}</h2>
       <button className="access-close" onClick={onClose} aria-label="Close">×</button>
@@ -111,6 +111,61 @@ export function UpdatesPrompt({ access }) {
 }
 
 // Account-dialog control to change the update-email choice at any time.
+// Signed-out account view: what signing in gives you, the Google button, and a privacy note.
+export function SignInPanel({ access }) {
+  return <div className="signin-panel">
+    <div className="signin-hero">
+      <span className="signin-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z" /></svg>
+      </span>
+      <div>
+        <h3>Welcome to Visualizer Pro</h3>
+        <p>Sign in with Google to restore the Pro subscription linked to your account.</p>
+      </div>
+    </div>
+    <ul className="signin-benefits">
+      <li>Every implemented visualizer, unlocked</li>
+      <li>Guided walkthroughs with narration</li>
+      <li>Your plan follows you to any device</li>
+    </ul>
+    <GoogleSignIn access={access} />
+    <p className="signin-note">We only use your Google name and email to find your subscription.</p>
+  </div>;
+}
+
+// Signed-in account summary: identity card with plan badge, preferences, then account actions.
+export function AccountPanel({ access, status, tone = 'free', showRefresh = true, children }) {
+  const user = access.user;
+  const name = user.displayName || user.email || 'Your account';
+  const initial = (name.trim()[0] || '?').toUpperCase();
+  return <div className="account-panel">
+    <section className="account-card" aria-label="Signed-in account">
+      {user.photoURL
+        ? <img className="account-avatar" src={user.photoURL} alt="" referrerPolicy="no-referrer" />
+        : <span className="account-avatar" aria-hidden="true">{initial}</span>}
+      <div className="account-identity">
+        <strong>{name}</strong>
+        {user.email && user.email !== name && <span>{user.email}</span>}
+      </div>
+      <span className={`account-badge account-badge--${tone}`}>
+        {tone !== 'free' && <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z" /></svg>}
+        {status}
+      </span>
+    </section>
+    <section className="account-section" aria-label="Preferences">
+      <h3>Preferences</h3>
+      <UpdatesToggle access={access} />
+    </section>
+    {children}
+    <div className="account-actions">
+      {showRefresh && <button type="button" className="account-btn" onClick={access.refresh}>
+        <span aria-hidden="true">↻</span> Refresh access
+      </button>}
+      <button type="button" className="account-btn account-btn--danger" onClick={access.logout}>Sign out</button>
+    </div>
+  </div>;
+}
+
 export function UpdatesToggle({ access }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');

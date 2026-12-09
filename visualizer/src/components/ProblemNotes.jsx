@@ -24,7 +24,8 @@ export function ProblemStatementLink() {
   const problem = context?.problem;
   const notes = context?.notes ?? null;
   if (!problem) return null;
-  const url = notes ? notes.url : isLeetCode(problem) ? `https://leetcode.com/problems/${problem.slug}/` : null;
+  // A visualizer's own url wins; otherwise LeetCode problems link by slug (most definitions don't set url).
+  const url = notes?.url ?? (isLeetCode(problem) ? `https://leetcode.com/problems/${problem.slug}/` : null);
   if (!url) return null;
   return <p className="problem-notes__statement">
     <a className="problem-notes__statement-btn" href={url} target="_blank" rel="noreferrer">View original statement on LeetCode&nbsp;↗</a>
@@ -51,7 +52,8 @@ export default function ProblemNotes({ problem: problemProp, panel = false }) {
     return () => observer?.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [notes]);
-  const url = notes ? notes.url : isLeetCode(problem) ? `https://leetcode.com/problems/${problem.slug}/` : null;
+  // A visualizer's own url wins; otherwise LeetCode problems link by slug (most definitions don't set url).
+  const url = notes?.url ?? (isLeetCode(problem) ? `https://leetcode.com/problems/${problem.slug}/` : null);
   // No accordion and no repeated "Problem" heading: the Lumino panel already carries that title.
   return <div ref={ref} className="problem-notes" onScroll={update}>
     {url && <p className="problem-notes__statement">
@@ -68,16 +70,24 @@ export default function ProblemNotes({ problem: problemProp, panel = false }) {
       <h3>Question and approaches</h3>
       {notes.question && <p>{notes.question}</p>}
       {notes.approaches?.length ? <ul className="problem-notes__approaches">
-        {notes.approaches.map(row => <li key={row.name} className="approach-card">
-          <div className="approach-card__head">
-            <span className="approach-card__eyebrow">Approach →</span>
-            <h4 className="approach-card__name">{row.name}</h4>
-          </div>
-          <dl className="approach-card__stats">
-            <div className="approach-card__stat approach-card__stat--time"><dt><span aria-hidden="true">⏱</span> Time</dt><dd>{row.time}</dd></div>
-            <div className="approach-card__stat approach-card__stat--space"><dt><span aria-hidden="true">💾</span> Space</dt><dd>{row.space}</dd></div>
-          </dl>
-          {row.intuition && <div className="approach-card__intuition"><h5>Intuition</h5><p>{row.intuition}</p></div>}
+        {notes.approaches.map((row, index) => <li key={row.name} className="approach-card">
+          {/* Accordion: the first approach starts open; the rest show their name until expanded. */}
+          <details open={index === 0}>
+            <summary className="approach-card__head">
+              <span className="approach-card__text">
+                <span className="approach-card__eyebrow">Approach {notes.approaches.length > 1 ? index + 1 : ''}</span>
+                <span className="approach-card__name">{row.name}</span>
+              </span>
+              <span className="approach-card__chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg></span>
+            </summary>
+            <div className="approach-card__body">
+              <dl className="approach-card__stats">
+                <div className="approach-card__stat approach-card__stat--time"><dt><span aria-hidden="true">⏱</span> Time</dt><dd>{row.time}</dd></div>
+                <div className="approach-card__stat approach-card__stat--space"><dt><span aria-hidden="true">💾</span> Space</dt><dd>{row.space}</dd></div>
+              </dl>
+              {row.intuition && <div className="approach-card__intuition"><h5>Intuition</h5><p>{row.intuition}</p></div>}
+            </div>
+          </details>
         </li>)}
       </ul> : null}
     </section>}

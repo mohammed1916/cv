@@ -107,29 +107,68 @@
   }
 }
 
-/* One highlight that springs between segments; the active button itself stays transparent. */
+/* Pill track with one solid indicator that glides between segments: it stretches across both, then settles
+   (cubic-bezier(0.25, 1, 0.5, 1), 240ms). Text cross-fades to white as the indicator arrives. */
+.learning-mode-switch.has-thumb {
+  border-radius: 999px;
+  background: var(--surface2, #F1F3F7);
+  border-color: color-mix(in srgb, var(--border, #e2e8f0) 60%, transparent);
+}
+
+.learning-mode-switch.has-thumb .mode-button {
+  border-radius: 999px;
+  transition: color 240ms cubic-bezier(0.25, 1, 0.5, 1), background 160ms ease, transform 160ms ease;
+}
+
 .learning-mode-switch .mode-thumb {
   position: absolute;
   top: 5px;
   bottom: 5px;
   left: 0;
   z-index: 0;
-  border: 1px solid var(--primary, #a78bfa);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--primary, #a78bfa) 14%, var(--surface, #29233f));
-  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--mode-pill, #5C369C);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--mode-pill, #5C369C) 35%, transparent);
   pointer-events: none;
 }
 
 .learning-mode-switch .mode-thumb.is-animated {
-  transition: transform 420ms cubic-bezier(0.34, 1.45, 0.64, 1), width 420ms cubic-bezier(0.34, 1.45, 0.64, 1);
+  transition: transform 240ms cubic-bezier(0.25, 1, 0.5, 1), width 240ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.learning-mode-switch.has-thumb .mode-button.active {
+/* While stretching, the trailing half fades out like a motion trail (State 2 in the motion spec). */
+.learning-mode-switch .mode-thumb[data-phase="stretch"][data-dir="right"] {
+  background: linear-gradient(to right, color-mix(in srgb, var(--mode-pill, #5C369C) 0%, transparent), var(--mode-pill, #5C369C) 55%);
+  box-shadow: none;
+}
+.learning-mode-switch .mode-thumb[data-phase="stretch"][data-dir="left"] {
+  background: linear-gradient(to left, color-mix(in srgb, var(--mode-pill, #5C369C) 0%, transparent), var(--mode-pill, #5C369C) 55%);
+  box-shadow: none;
+}
+
+.learning-mode-switch.has-thumb .mode-button.active,
+.learning-mode-switch.has-thumb .mode-button.active:hover {
   background: transparent;
   border-color: transparent;
+  color: #fff;
+}
+
+.learning-mode-switch.has-thumb .mode-button.active .mode-title,
+.learning-mode-switch.has-thumb .mode-button.active .mode-description {
+  color: #fff;
+}
+
+.learning-mode-switch.has-thumb .mode-button:not(.active):hover {
+  background: color-mix(in srgb, var(--mode-pill, #5C369C) 8%, transparent);
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+
+.learning-mode-switch.has-thumb .mode-title {
+  transition: color 240ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .learning-mode-switch .mode-thumb.is-animated { transition: none; }
+  .learning-mode-switch.has-thumb .mode-button:not(.active):hover { transform: none; }
 }

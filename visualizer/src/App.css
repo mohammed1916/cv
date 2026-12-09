@@ -1815,7 +1815,7 @@ html[data-host="vscode"] .runtime-playground--wide {
 /* Desktop learning-mode switch in the top bar, between the title and the utilities. */
 .problem-mode-slot { flex: 0 1 auto; display: flex; justify-content: center; min-width: 0; }
 .problem-mode-slot:empty { display: none; }
-.problem-mode-slot .learning-mode-switch { padding: 3px; gap: 4px; border-radius: 10px; }
+.problem-mode-slot .learning-mode-switch { padding: 3px; gap: 4px; border-radius: 999px; }
 .problem-mode-slot .learning-mode-switch .mode-thumb { top: 3px; bottom: 3px; }
 .problem-mode-slot .learning-mode-switch .mode-button { min-height: 32px; padding: 5px 12px; gap: 8px; }
 .problem-mode-slot .learning-mode-switch .mode-button svg { width: 18px; height: 18px; }
@@ -1823,3 +1823,21 @@ html[data-host="vscode"] .runtime-playground--wide {
 .problem-mode-slot .learning-mode-switch .mode-title { font-size: 12.5px; white-space: nowrap; }
 @media (max-width: 768px) { .problem-mode-slot { display: none; } }
 .access-toolbar-btn .pro-crown { flex-shrink: 0; margin-right: 6px; vertical-align: -2px; }
+
+/* Account dropdown: avatar + identity header, plan badge, then icon menu items (Sign out in red). */
+.account-menu-popover { min-width: 260px; padding: 12px; gap: 10px; border-radius: 14px; }
+.account-menu-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.account-menu-head .account-avatar--sm { width: 38px; height: 38px; font-size: .95rem; }
+.account-menu-who { min-width: 0; }
+.account-menu-popover .account-menu-name { font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu-popover .account-menu-email { word-break: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu-popover .account-menu-plan { justify-self: start; margin: 0; font-size: .75rem; }
+.account-menu-items { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--border); }
+.account-menu-popover .account-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font-weight: 500; text-align: left; }
+.account-menu-popover .account-menu-item:hover { background: var(--surface2); }
+.account-menu-popover .account-menu-item svg { flex-shrink: 0; color: var(--text-muted); }
+.account-menu-popover .account-menu-signout, .account-menu-popover .account-menu-signout svg { color: #dc2626; }
+.account-menu-popover .account-menu-signout:hover { background: color-mix(in srgb, #dc2626 8%, transparent); }
+.account-menu-popover .account-menu-upgrade { background: color-mix(in srgb, #f59e0b 12%, transparent); color: #b45309; font-weight: 600; }
+.account-menu-popover .account-menu-upgrade svg { color: #d97706; }
+.account-menu-popover .account-menu-upgrade:hover { background: color-mix(in srgb, #f59e0b 20%, transparent); }

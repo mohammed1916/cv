@@ -46,14 +46,14 @@ import { loadLeetCodeCatalog } from './data/leetcodeCatalogLoader';
 import { useAccess } from "./access/useAccess";
 import { isFreeProblem, accessLabel, PLANS, BETA_FREE_ACCESS, visualizerAccessBlocked, unlockedToday } from "./access/policy";
 import {
+  AccountPanel,
+  SignInPanel,
   AccessDialog,
   BetaSignIn,
-  GoogleSignIn,
   Plans,
   PlaygroundGate,
   RefundRequest,
   UpdatesPrompt,
-  UpdatesToggle,
   VisualizerSignInGate,
 } from "./access/AccessUI";
 import LockedProblemPage from "./access/LockedProblemPage";
@@ -655,12 +655,34 @@ export default function App() {
               </span>
             </summary>
             <div className="account-menu-popover">
-              <p className="account-menu-name">{access.user.displayName || "Signed in"}</p>
-              {access.user.email && <p className="account-menu-email">{access.user.email}</p>}
+              <div className="account-menu-head">
+                {access.user.photoURL
+                  ? <img className="account-avatar account-avatar--sm" src={access.user.photoURL} alt="" referrerPolicy="no-referrer" />
+                  : <span className="account-avatar account-avatar--sm" aria-hidden="true">{String(access.user.displayName || access.user.email || "?").trim().charAt(0).toUpperCase() || "?"}</span>}
+                <div className="account-menu-who">
+                  <p className="account-menu-name">{access.user.displayName || "Signed in"}</p>
+                  {access.user.email && <p className="account-menu-email">{access.user.email}</p>}
+                </div>
+              </div>
               {/* Plan status moved here from the toolbar on phones; Upgrade opens the pricing dialog. */}
-              <p className="account-menu-plan">{BETA_FREE_ACCESS ? "Free beta · Pro access" : access.debugPro ? "Pro · DEV" : access.pro ? (access.account?.trialActive ? "Free 30 days · Pro" : "Pro account") : "Free plan"}</p>
-              {!access.pro && !BETA_FREE_ACCESS && <button type="button" className="account-menu-upgrade" onClick={() => { setLockedTitle(""); setDialog("plans"); }}>Upgrade to Pro · {PLANS.monthly.display}/month</button>}
-              <button type="button" onClick={access.logout} disabled={access.busy}>Sign out</button>
+              <span className={`account-badge account-menu-plan account-badge--${BETA_FREE_ACCESS ? "beta" : access.debugPro ? "dev" : access.pro ? "pro" : "free"}`}>
+                {(access.pro || BETA_FREE_ACCESS) && <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z" /></svg>}
+                {BETA_FREE_ACCESS ? "Free beta · Pro access" : access.debugPro ? "Pro · DEV" : access.pro ? (access.account?.trialActive ? "Free 30 days · Pro" : "Pro account") : "Free plan"}
+              </span>
+              <div className="account-menu-items">
+                {!access.pro && !BETA_FREE_ACCESS && <button type="button" className="account-menu-item account-menu-upgrade" onClick={() => { setLockedTitle(""); setDialog("plans"); }}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z" /></svg>
+                  Upgrade to Pro · {PLANS.monthly.display}/month
+                </button>}
+                <button type="button" className="account-menu-item" onClick={() => setDialog("account")}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+                  Manage account
+                </button>
+                <button type="button" className="account-menu-item account-menu-signout" onClick={access.logout} disabled={access.busy}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" /></svg>
+                  Sign out
+                </button>
+              </div>
             </div>
           </details>
         ) : (
@@ -812,7 +834,7 @@ export default function App() {
               glass={dialog === "account" && !access.user && BETA_FREE_ACCESS}
               title={
                 dialog === "account"
-                  ? "Your Visualizer Pro account"
+                  ? access.user || BETA_FREE_ACCESS ? "Your Visualizer Pro account" : "Sign in"
                   : "Unlock Visualizer Pro"
               }
               onClose={() => setDialog(null)}
@@ -820,31 +842,25 @@ export default function App() {
               {dialog === "account" ? (
                 <>
                   {access.user ? (
-                    <>
-                      <p>
-                        {access.user.displayName} · {access.user.email}
-                      </p>
-                      <p>
-                        {BETA_FREE_ACCESS ? "Free beta · All features unlocked" : access.debugPro
-                          ? "Pro enabled locally for development"
-                          : access.pro && access.account?.expiresAt
-                            ? `${access.account.trialActive ? 'Free 30 days' : 'Pro'} active until ${new Date(
-                              access.account.expiresAt,
-                            ).toLocaleString()}`
-                            : access.pro
-                              ? "Pro account"
-                              : "Free account"}
-                      </p>
-                      <button onClick={access.logout}>Sign out</button>
-                      <UpdatesToggle access={access} />
+                    <AccountPanel
+                      access={access}
+                      showRefresh={!BETA_FREE_ACCESS}
+                      tone={BETA_FREE_ACCESS ? "beta" : access.debugPro ? "dev" : access.pro ? "pro" : "free"}
+                      status={BETA_FREE_ACCESS ? "Free beta · All features unlocked" : access.debugPro
+                        ? "Pro · local development"
+                        : access.pro && access.account?.expiresAt
+                          ? `${access.account.trialActive ? 'Free 30 days' : 'Pro'} until ${new Date(access.account.expiresAt).toLocaleDateString()}`
+                          : access.pro
+                            ? "Pro account"
+                            : "Free account"}
+                    >
                       <RefundRequest access={access} />
-                      {!BETA_FREE_ACCESS && <button className="access-refresh" onClick={access.refresh}>Refresh access</button>}
-                    </>
+                    </AccountPanel>
                   ) : (
                     <>
                       {BETA_FREE_ACCESS ? <BetaSignIn access={access} /> : <>
-                        <p>Use Google to access the Pro subscription linked to your account.</p>
-                        <GoogleSignIn access={access} />
+                        <SignInPanel access={access} />
+              compact={dialog === "account" && (Boolean(access.user) || !BETA_FREE_ACCESS)}
                       </>}
                     </>
                   )}
