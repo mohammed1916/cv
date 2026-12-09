@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import VirtualCardGrid from './VirtualCardGrid';
 import './PrerequisiteDrawer.css';
 
-// Bottom bar that opens a popup drawer holding the problem catalogue (with its range navigator).
+// Bottom bar that opens a popup drawer with the problem catalogue (including the range navigator).
 export default function PrerequisiteDrawer({ open, onOpen, onClose, items, signedIn, onSelect, pro }) {
   const dialog = useRef(null);
   const handle = useRef(null);
@@ -26,10 +26,12 @@ export default function PrerequisiteDrawer({ open, onOpen, onClose, items, signe
         transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 30 }}>
         <div className="prerequisite-drawer-bar">
           <span>TRY ANY LEETCODE PROBLEM</span>
-          <button autoFocus onClick={onClose} aria-label="Close problem list">Close ×</button>
+          <button type="button" autoFocus onClick={onClose} aria-label="Close problem list">Close ×</button>
         </div>
         <div className="prerequisite-drawer-body">
-          <VirtualCardGrid items={items} pro={pro} signedIn={signedIn} onSelect={problem => { onClose(); onSelect(problem); }} />
+          <div className="prerequisite-drawer-scroll">
+            <VirtualCardGrid items={items} pro={pro} signedIn={signedIn} onSelect={problem => { onClose(); onSelect(problem); }} />
+          </div>
         </div>
       </motion.div>}
     </dialog>

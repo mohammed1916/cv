@@ -15,12 +15,16 @@
 .prerequisite-drawer { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); overflow: hidden; }
 .prerequisite-drawer::backdrop { background: #060b1866; backdrop-filter: blur(6px); }
 /* No transform here: a transformed ancestor would trap the range navigator's fixed positioning. */
-.prerequisite-drawer-surface { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(1180px, 100vw); height: 88dvh; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-bottom: 0; border-radius: 24px 24px 0 0; box-shadow: 0 -20px 90px #0005; overflow: hidden; }
-.prerequisite-drawer-bar { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+.prerequisite-drawer-surface { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(1040px, 100vw); height: 88dvh; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-bottom: 0; border-radius: 24px 24px 0 0; box-shadow: 0 -20px 90px #0005; overflow: hidden; }
+.prerequisite-drawer-bar { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding: 14px 24px; border-bottom: 1px solid var(--border); }
 .prerequisite-drawer-bar > span { font-size: 10px; letter-spacing: .18em; color: var(--text-muted); }
 .prerequisite-drawer-bar button { padding: 9px 16px; border: 1px solid var(--border); border-radius: 20px; color: var(--text); background: var(--surface2); cursor: pointer; }
-.prerequisite-drawer-body { flex: 1; min-height: 0; overflow: auto; }
+/* Equal padding on all four sides. The padding sits outside the scroll element, because the catalogue's
+   virtual list measures its rows from the top of that element. */
+.prerequisite-drawer-body { flex: 1; min-height: 0; display: flex; padding: 24px; box-sizing: border-box; }
+.prerequisite-drawer-scroll { flex: 1; min-width: 0; min-height: 0; overflow: auto; }
 @media (max-width: 640px) {
+  .prerequisite-drawer-body { padding: 12px; }
   .prerequisite-drawer-surface { width: 100vw; height: 92dvh; border-radius: 18px 18px 0 0; }
   .try-problem-bar { font-size: 13px; padding: 10px 16px; }
 }
