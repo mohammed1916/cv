@@ -71,7 +71,7 @@ function ConceptWindow({ id, onClose, onConcept, onBrowse, onSelect, pro }) {
   </dialog>;
 }
 
-export default function PrerequisitesPage({ onBack, onSelect, pro }) {
+export default function PrerequisitesPage({ onSelect, pro }) {
   const [hovered, setHovered] = useState(null);
   const [selected, setSelected] = useState(null);
   const [expanded, setExpanded] = useState(null);
@@ -101,7 +101,7 @@ export default function PrerequisitesPage({ onBack, onSelect, pro }) {
     }
   }, [expanded]);
   return <main className="learning-page" onKeyDown={event => { if (event.key === 'Escape' && !selected) { if (expanded) overview(); setHovered(null); } }}>
-    <header className="learning-header"><button type="button" onClick={onBack}>← Back to catalogue</button><span className="learning-eyebrow">LEARNING MAP / {LEARNING_TOPICS.length} AREAS / {LEARNING_CONCEPTS.length} CONCEPTS</span></header>
+    <header className="learning-header"><span className="learning-eyebrow">LEARNING MAP / {LEARNING_TOPICS.length} AREAS / {LEARNING_CONCEPTS.length} CONCEPTS</span></header>
     <div className="learning-intro"><div><h1>One concept. One home.<br /><em>Many ways to connect.</em></h1><p>Expand an area, follow its prerequisites, and find a small practice path. Cross-topic links take you to the same concept wherever you start.</p></div><label className="learning-search">Find any concept<input ref={searchInput} type="search" placeholder="Prefix sums, knapsack, alpha-beta…" value={query} onChange={event => { setQuery(event.target.value); setSearchLimit(12); }} /></label></div>
     {searching && <section className="learning-search-results" aria-label="Concept search results"><span role="status">{results.length} concepts found</span><div className="learning-chips">{results.slice(0, searchLimit).map(item => <button key={item.id} onClick={() => browse(item.id)}><small>{conceptPath(item.id).slice(0, -1).map(label).join(' / ') || 'Topic'}</small><strong>{item.title}</strong></button>)}</div>{results.length > searchLimit && <button onClick={() => setSearchLimit(value => value + 12)}>Show more results</button>}<button onClick={() => setQuery('')}>Clear search</button></section>}
     <div className="learning-legend"><span><i />{expanded ? 'Dotted branches = belongs under' : 'Hover or focus = prerequisite connections'}</span><span>Title → guide · + subtopics → expand</span><span>Concept-only entries remain visible</span></div>
