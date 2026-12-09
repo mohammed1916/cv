@@ -630,7 +630,7 @@ function ProblemPage({
       {createPortal(
         <nav className="phone-bottom-nav" aria-label="Quick actions">
           <div className="phone-proxies">
-            <button type="button" onClick={openPrerequisiteMap}>Prerequisite map</button>
+            <button type="button" onClick={openPrerequisiteMap}>Try a problem</button>
             <button type="button" onClick={openAskAI}>Ask AI</button>
             <button type="button" onClick={openFeedback}>Feedback</button>
           </div>
@@ -1113,14 +1113,6 @@ export default function App() {
     if (window.location.hash === '#prerequisites') window.history.replaceState({}, '', window.location.pathname + window.location.search);
   };
 
-  // Back to the problem catalogue: closes the learning map and any open problem or playground.
-  const goHome = () => {
-    setShowPrerequisites(false);
-    setShowPlayground(false);
-    setActive(null);
-    window.history.pushState({}, "", window.location.pathname + window.location.search);
-  };
-
   const openProgress = () => {
     window.history.pushState({ view: "progress" }, "", "#progress");
     setShowProgress(true);
@@ -1310,7 +1302,7 @@ export default function App() {
     <ThemeProvider>
       <DesktopSignIn access={access}/>
       <ZoomProvider>
-        <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} onHome={goHome} onSelect={selectProblem} pro={access.pro} />
+        <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} items={navProblems} signedIn={Boolean(access.user)} onSelect={selectProblem} pro={access.pro} />
         <ProgressPage open={showProgress} problems={ALL_PROBLEMS} onClose={closeProgress} onSelect={problem => { closeProgress(); selectProblem(problem); }} />
         <div className={`app layout-${layoutWidth}`}>
           <PrivacyPreferences />
