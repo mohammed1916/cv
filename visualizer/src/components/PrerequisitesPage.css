@@ -115,3 +115,6 @@
   .learning-cluster-parent::after { left: 0; border-color: var(--primary); }
   .learning-concept-card::before, .learning-concept-card:nth-child(n+4)::before { top: 50%; left: -18px; width: 16px; height: 0; border: 0; border-top: 2px dotted var(--primary); }
 }
+
+/* On the home page the map sits in the page flow and the window scrolls, not the map itself. */
+.home-page > .learning-page { height: auto; overflow: visible; }
