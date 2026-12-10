@@ -578,8 +578,13 @@ export default function App() {
     if (window.location.hash === '#prerequisites') window.history.replaceState({}, '', window.location.pathname + window.location.search);
   };
 
+  // My progress is a full page like the playground, not an overlay: an open problem's header and
+  // learning-mode switch would otherwise paint over it, so the problem is unmounted while it is shown.
   const openProgress = () => {
+    setShowPrerequisites(false);
     window.history.pushState({ view: "progress" }, "", "#progress");
+    setActive(null);
+    setShowPlayground(false);
     setShowProgress(true);
   };
   const closeProgress = () => {
@@ -711,7 +716,24 @@ export default function App() {
   });
   const utilityControls = renderUtilityControls();
 
-  const pageContent = showPlayground ? (
+  const pageContent = showProgress ? (
+    <div
+      key="progress-page"
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        minHeight: 0,
+      }}
+    >
+      <ProgressPage
+        problems={ALL_PROBLEMS}
+        onBack={closeProgress}
+        utilityControls={utilityControls}
+        onSelect={problem => { closeProgress(); selectProblem(problem); }}
+      />
+    </div>
+  ) : showPlayground ? (
     <div
       key="playground-page"
       style={{
@@ -792,12 +814,11 @@ export default function App() {
       <DesktopSignIn access={access}/>
       <ZoomProvider>
         {/* The 'Try any LeetCode problem' bar belongs to the home page, not problem pages. */}
-        {(!active || showPrerequisites) && <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} items={navProblems} signedIn={Boolean(access.user)} onSelect={selectProblem} pro={access.pro} />}
-        <ProgressPage open={showProgress} problems={ALL_PROBLEMS} onClose={closeProgress} onSelect={problem => { closeProgress(); selectProblem(problem); }} />
+        {(!active || showPrerequisites) && !showProgress && <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} items={navProblems} signedIn={Boolean(access.user)} onSelect={selectProblem} pro={access.pro} />}
         <div className={`app layout-${layoutWidth}`}>
           <PrivacyPreferences />
           <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
-          {!active && !showPlayground && !showPrerequisites && (
+          {!active && !showPlayground && !showPrerequisites && !showProgress && (
             <nav
               className="app-toolbar marketing-nav"
               aria-label="Main navigation"

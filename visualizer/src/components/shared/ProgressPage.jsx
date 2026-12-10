@@ -6,13 +6,14 @@ import { summarizeLessons } from './guidedProgress';
 import './ProgressPage.css';
 
 // My progress: every lesson the signed-in learner has started, across devices.
-export default function ProgressPage({ open, problems, onClose, onSelect }) {
+// Rendered as a full page (like the playground) with its own header, so no problem chrome shows through.
+export default function ProgressPage({ problems, onBack, utilityControls = null, onSelect }) {
   const [uid, setUid] = useState(undefined);
   const [rows, setRows] = useState(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => onAuthStateChanged(auth, next => setUid(next?.uid || null)), []);
   useEffect(() => {
-    if (!open || !uid) return undefined;
+    if (!uid) return undefined;
     let live = true;
     getDocs(collection(getFirestore(firebaseApp), 'users', uid, 'guidedProgress'))
       .then(snap => {
@@ -27,25 +28,31 @@ export default function ProgressPage({ open, problems, onClose, onSelect }) {
       })
       .catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
-  }, [open, uid, problems]);
+  }, [uid, problems]);
   const overall = useMemo(() => {
     if (!rows?.length) return 0;
     return Math.round(rows.reduce((sum, row) => sum + row.percent, 0) / rows.length);
   }, [rows]);
-  if (!open) return null;
   const choose = row => {
     const problem = problems.find(item => item.slug === row.slug);
     if (problem) onSelect(problem);
   };
   return (
-    <section className="progress-page" role="dialog" aria-modal="true" aria-label="My progress"
-      onKeyDown={event => { if (event.key === 'Escape') onClose(); }}>
+    <section className="progress-page" aria-label="My progress">
       <header className="progress-page-bar">
-        <div>
-          <p className="progress-page-kicker">MY PROGRESS</p>
-          <h2>Your lessons</h2>
+        <div className="progress-page-title">
+          {onBack && (
+            <button type="button" className="progress-page-back" onClick={onBack} aria-label="Back to problems">
+              <span aria-hidden="true">&larr;</span>
+              Problems
+            </button>
+          )}
+          <div>
+            <p className="progress-page-kicker">MY PROGRESS</p>
+            <h2>Your lessons</h2>
+          </div>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close my progress">Close ×</button>
+        {utilityControls && <div className="progress-page-utilities">{utilityControls}</div>}
       </header>
       <div className="progress-page-body">
         {uid === null && (
