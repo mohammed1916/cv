@@ -8,6 +8,7 @@
 //   edges: [{ from, to, label, why, labelAt? }]
 //          label: short plain description drawn on the arrow; why: why the code takes this transition
 //          labelAt: 0..1 position of the label along the arrow (default 0.5)
+//   groups: optional [{ id, label, nodeIds }]; each draws a dashed box around its nodes with a label pill
 //   active: id of the current state; route: ids passed through, in order, whose arrows are highlighted
 //   reached: optional set of ids this input reaches; the others are drawn dashed
 //   renderDetails(item): optional extra content for the popup; item is { kind: 'node' | 'edge', id }
@@ -17,6 +18,14 @@ import './StateFlowGraph.css';
 
 const NODE_W = 170;
 const NODE_H = 32;
+const GROUP_PAD = 14;
+
+// Shapes: 'rect' (default), 'hex' (a decision) and 'pill' (start or end). tone 'rose' marks a failure state.
+const hexPoints = node => {
+  const inset = 14;
+  const { x, y } = node;
+  return [[x + inset, y], [x + NODE_W - inset, y], [x + NODE_W, y + NODE_H / 2], [x + NODE_W - inset, y + NODE_H], [x + inset, y + NODE_H], [x, y + NODE_H / 2]].map(p => p.join(',')).join(' ');
+};
 
 const centre = node => ({ x: node.x + NODE_W / 2, y: node.y + NODE_H / 2 });
 
@@ -28,13 +37,23 @@ function exitPoint(c, dx, dy) {
 
 const edgeKey = edge => `${edge.from}>${edge.to}`;
 
-export default function StateFlowGraph({ nodes, edges, active, route = [], reached, width = 650, height = 320, label = 'Solution flow', renderDetails, onOpen }) {
+export default function StateFlowGraph({ nodes, edges, groups, active, route = [], reached, width = 650, height = 320, label = 'Solution flow', renderDetails, onOpen }) {
   const [hover, setHover] = useState(null);
   const [open, setOpen] = useState(null);
   const byId = Object.fromEntries(nodes.map(node => [node.id, node]));
   const taken = new Set();
   for (let i = 1; i < route.length; i += 1) taken.add(`${route[i - 1]}>${route[i]}`);
   const passed = new Set(route);
+  // Group boxes: the bounding box of each group's nodes, padded. Groups with no known node are skipped.
+  const groupBoxes = (groups ?? []).map(group => {
+    const members = group.nodeIds.map(id => byId[id]).filter(Boolean);
+    if (!members.length) return null;
+    const x = Math.min(...members.map(node => node.x)) - GROUP_PAD;
+    const y = Math.min(...members.map(node => node.y)) - GROUP_PAD;
+    const right = Math.max(...members.map(node => node.x + NODE_W)) + GROUP_PAD;
+    const bottom = Math.max(...members.map(node => node.y + NODE_H)) + GROUP_PAD;
+    return { id: group.id, label: group.label, x, y, w: right - x, h: bottom - y };
+  }).filter(Boolean);
 
   const geometry = Object.fromEntries(edges.map(edge => {
     const a = centre(byId[edge.from]);
@@ -89,7 +108,7 @@ export default function StateFlowGraph({ nodes, edges, active, route = [], reach
   const popup = open ? describe(open) : null;
 
   return <div className="state-flow-wrap">
-    <svg className="state-flow" viewBox={`0 0 ${width} ${height}`} role="group" aria-label={`${label}. Hover a state or arrow for a short explanation, click for details.`}>
+    <svg className={`state-flow${groupBoxes.length ? ' state-flow--grouped' : ''}`} viewBox={`0 0 ${width} ${height}`} role="group" aria-label={`${label}. Hover a state or arrow for a short explanation, click for details.`}>
       <defs>
         <marker id="state-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" className="state-flow__arrowhead" />
@@ -98,6 +117,13 @@ export default function StateFlowGraph({ nodes, edges, active, route = [], reach
           <path d="M0,0 L10,5 L0,10 z" className="state-flow__arrowhead state-flow__arrowhead--on" />
         </marker>
       </defs>
+      {groupBoxes.map(box => <g key={`group-${box.id}`} className="state-flow__group">
+        <rect x={box.x} y={box.y} width={box.w} height={box.h} rx="12" />
+        <g className="state-flow__group-label" transform={`translate(${box.x + 10}, ${box.y - 8})`}>
+          <rect width={box.label.length * 6.6 + 14} height="16" rx="8" />
+          <text x="7" y="11.5">{box.label}</text>
+        </g>
+      </g>)}
       {edges.map(edge => {
         const key = edgeKey(edge);
         const { start, end, label: at } = geometry[key];
@@ -117,9 +143,11 @@ export default function StateFlowGraph({ nodes, edges, active, route = [], reach
       {nodes.map(node => {
         const state = node.id === active ? 'active' : passed.has(node.id) ? 'passed' : reached && !reached.has(node.id) ? 'unreached' : 'idle';
         const item = { kind: 'node', id: node.id };
-        return <g key={node.id} className="state-flow__node" data-state={state} data-open={same(open, item)}
+        return <g key={node.id} className={`state-flow__node${node.tone ? ` state-flow__node--${node.tone}` : ''}`} data-shape={node.shape ?? 'rect'} data-state={state} data-open={same(open, item)}
           aria-label={`State: ${node.title ?? node.label}. ${node.plain ?? ''}`} {...interact(item)}>
-          <rect x={node.x} y={node.y} width={NODE_W} height={NODE_H} rx="8" />
+          {node.shape === 'hex'
+            ? <polygon points={hexPoints(node)} />
+            : <rect x={node.x} y={node.y} width={NODE_W} height={NODE_H} rx={node.shape === 'pill' ? NODE_H / 2 : 8} />}
           <text x={node.x + NODE_W / 2} y={node.y + NODE_H / 2 + 4} textAnchor="middle">{node.label}</text>
         </g>;
       })}

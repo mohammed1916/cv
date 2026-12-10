@@ -28,7 +28,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import PrivacyPreferences from './analytics/PrivacyPreferences';
 import { trackPage, trackEvent, openPrivacyPreferences } from './analytics/client';
 
-import ProblemScaffold from "./components/panels/ProblemScaffold";
 
 import { ZoomProvider } from "./context/ZoomContext";
 import ThemeToggle from "./components/ThemeToggle";
@@ -46,9 +45,9 @@ import { loadLeetCodeCatalog } from './data/leetcodeCatalogLoader';
 import { useAccess } from "./access/useAccess";
 import { isFreeProblem, accessLabel, PLANS, BETA_FREE_ACCESS, visualizerAccessBlocked, unlockedToday } from "./access/policy";
 import {
+  AccessDialog,
   AccountPanel,
   SignInPanel,
-  AccessDialog,
   BetaSignIn,
   Plans,
   PlaygroundGate,
@@ -95,6 +94,10 @@ class ErrorBoundary extends Component {
   }
 
   render() {
+    // A lazy visualizer chunk that failed to download (offline, or a newer deploy): offer refresh, not a stack message.
+    if (this.state.error && /dynamically imported module|Importing a module script failed|Loading chunk|Failed to fetch/i.test(this.state.error.message || "")) {
+      return <BootSplashInline slowAfter={1} />;
+    }
     if (this.state.error) {
       return (
         <div
@@ -330,13 +333,14 @@ function ProblemPage({
           {Component ? (
             <Suspense
               fallback={
-                <BootSplashInline />
+                <BootSplashInline slowAfter={8000} />
               }
             >
               <Component problem={problem} />
             </Suspense>
           ) : (
-            <ProblemScaffold problem={problem} />
+            /* The visualizer isn't registered yet (catalog still loading): keep the splash, then offer a retry. */
+            <BootSplashInline slowAfter={3000} />
           )}
         </ErrorBoundary>
       </div>
@@ -454,11 +458,34 @@ function HomePage({
 
 /* ── Root App ────────────────────────────────────────────────────────── */
 // Splash shown only while lazy content is pending (same CSS as index.html's boot splash).
-function BootSplashInline() {
+// Loading splash. After slowAfter ms it adds a short note with a connection check and a Refresh button.
+function BootSplashInline({ slowAfter = 0 }) {
+  const [slow, setSlow] = useState(false);
+  const [online, setOnline] = useState(() => navigator.onLine);
+  useEffect(() => {
+    if (!slowAfter) return undefined;
+    const timer = setTimeout(() => setSlow(true), slowAfter);
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    return () => { clearTimeout(timer); window.removeEventListener("online", update); window.removeEventListener("offline", update); };
+  }, [slowAfter]);
   return (
-    <div className="boot-splash boot-splash--inline" role="status" aria-label="Loading">
+    <div className="boot-splash boot-splash--inline" role="status" aria-label={slow ? "Still loading" : "Loading"}>
       <span className="boot-title">VISUALIZER</span>
       <span className="boot-subtitle">PRO</span>
+      {slow && (
+        <div className={`boot-slow boot-slow--${online ? "slow" : "offline"}`} aria-live="polite">
+          <span className="boot-slow-icon" aria-hidden="true">{online ? "⏳" : "⚠"}</span>
+          <strong className="boot-slow-title">{online ? "Still loading" : "You're offline"}</strong>
+          <p>{online
+            ? "This is taking longer than usual. The connection may be slow; trying again usually fixes it."
+            : "Check your internet connection, then try again."}</p>
+          <button type="button" className="boot-slow-retry" onClick={() => window.location.reload()}>
+            <span aria-hidden="true">↻</span> Try again
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -573,6 +600,11 @@ export default function App() {
   };
 
   const openPrerequisites = () => setShowPrerequisites(true);
+  useEffect(() => {
+    const open = () => setShowPrerequisites(true);
+    window.addEventListener('cpviz-open-prerequisites', open);
+    return () => window.removeEventListener('cpviz-open-prerequisites', open);
+  }, []);
   const closePrerequisites = () => {
     setShowPrerequisites(false);
     if (window.location.hash === '#prerequisites') window.history.replaceState({}, '', window.location.pathname + window.location.search);
@@ -858,6 +890,7 @@ export default function App() {
                   ? access.user || BETA_FREE_ACCESS ? "Your Visualizer Pro account" : "Sign in"
                   : "Unlock Visualizer Pro"
               }
+              compact={dialog === "account" && (Boolean(access.user) || !BETA_FREE_ACCESS)}
               onClose={() => setDialog(null)}
             >
               {dialog === "account" ? (
@@ -881,7 +914,6 @@ export default function App() {
                     <>
                       {BETA_FREE_ACCESS ? <BetaSignIn access={access} /> : <>
                         <SignInPanel access={access} />
-              compact={dialog === "account" && (Boolean(access.user) || !BETA_FREE_ACCESS)}
                       </>}
                     </>
                   )}

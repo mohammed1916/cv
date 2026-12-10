@@ -1,5 +1,6 @@
 // Case lessons: teach an algorithm one case at a time ("if the state is this, the code produces that").
 // Pure JS (no JSX) so node tests can import it.
+import { mentionedFocus } from './narrationFocus.js';
 //
 // A problem supplies:
 //   definition.build(input)  a trace whose frames carry flowPath (flow-state ids passed since the previous frame)
@@ -50,7 +51,9 @@ export function casesUsedBy(definition, cases, run) {
 
 // Learning beats for case scenes. describeState(step) names the state ("house = 0, buckets = 0");
 // describeAfter(before, after) may override how the new state is described.
-export function caseLearningSteps(definition, cases, { describeState, describeAfter, formatInput = JSON.stringify } = {}) {
+// terms (optional) maps focus keys to the words that name them in the narration; each beat gets `terms` and the
+// `focus` keys its narration mentions, so the caption and the visual highlight the same things.
+export function caseLearningSteps(definition, cases, { describeState, describeAfter, formatInput = JSON.stringify, terms } = {}) {
   const byId = Object.fromEntries(cases.map(item => [item.id, item]));
   return scene => {
     const item = byId[scene.id];
@@ -58,11 +61,15 @@ export function caseLearningSteps(definition, cases, { describeState, describeAf
     const { before, after } = caseFrames(definition, item);
     const label = item.inputLabel ?? formatInput(item.input);
     const result = after.result !== undefined ? `, and the code returns ${JSON.stringify(after.result)}` : '';
+    const narration = `If the state is ${describeState(before)} on ${label}: ${item.rule} The new state is ${describeAfter ? describeAfter(before, after) : describeState(after)}${result}.`;
     return [{
       title: item.title,
-      narration: `If the state is ${describeState(before)} on ${label}: ${item.rule} The new state is ${describeAfter ? describeAfter(before, after) : describeState(after)}${result}.`,
+      narration,
       step: after,
+      before,
       caseId: item.id,
+      terms,
+      focus: mentionedFocus(narration, terms),
     }];
   };
 }

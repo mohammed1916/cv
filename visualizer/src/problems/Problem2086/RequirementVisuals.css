@@ -1,0 +1,26 @@
+/* Requirement scenes: street on top, result below. Purple marks the cells a rule is about; rose marks a trapped hamster. */
+.rv { display: grid; gap: 10px; justify-items: center; width: 100%; }
+.rv-section { display: grid; gap: 8px; justify-items: center; width: 100%; }
+.rv-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted, #64748b); }
+.rv-street { display: flex; gap: 14px; align-items: flex-end; justify-content: center; }
+.rv-cell-wrap { position: relative; display: grid; justify-items: center; gap: 4px; min-width: 64px; }
+.rv-cell {
+  width: 56px; height: 56px; display: grid; place-items: center; box-sizing: border-box;
+  border: 2px solid #cbd5e1; border-radius: 10px; background: #f8fafc; font-size: 22px; font-weight: 600; color: var(--text, #1e293b);
+}
+.rv-cell--empty { font-size: 14px; color: #94a3b8; }
+.rv-cell--current, .rv-cell--valid { border-color: #7c3aed; background: #ede9fe; }
+.rv-cell--current { background: #fff; }
+.rv-cell--muted { opacity: .45; }
+.rv-cell--hungry { border-color: #f59e0b; background: #fffbeb; }
+.rv-cell--blocked { border-color: #ef4444; background: #fef2f2; }
+.rv-cell--rose { border-color: #fb7185; background: #fff1f2; color: #be123c; box-shadow: 0 0 0 3px #ffe4e6; }
+.rv-index { font-family: monospace; font-size: 11px; color: var(--text-muted, #64748b); }
+.rv-note { font-size: 11px; color: var(--text-muted, #64748b); text-align: center; max-width: 92px; line-height: 1.3; }
+.rv-badge { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #fee2e2; color: #b91c1c; }
+.rv-check { position: absolute; top: -4px; right: -6px; font-size: 14px; font-weight: 700; color: #16a34a; }
+.rv-arrow { font-size: 12px; color: #6d28d9; font-weight: 600; }
+.rv-down { color: var(--text-muted, #94a3b8); font-size: 18px; line-height: 1; }
+.rv-pill { padding: 8px 16px; border-radius: 999px; border: 2px solid #fb7185; background: #fff1f2; color: #be123c; font-weight: 700; font-size: 14px; }
+.rv-caption { margin: 0; font-size: 13px; color: var(--text-muted, #64748b); text-align: center; }
+.rv-badge--ok { background: #dcfce7; color: #15803d; }

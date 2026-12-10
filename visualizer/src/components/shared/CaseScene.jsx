@@ -9,11 +9,15 @@ import { caseFrames, caseForFlowItems, casesUsedBy } from './caseLessons';
 
 // Styling: ui-card, ui-muted and ui-link come from ui-primitives.css.
 
-export function CaseScene({ definition, cases, item: sceneCase, flow, renderState, seekBeat, formatInput = JSON.stringify }) {
+// focus: the keys the beat's narration names (from caseLearningSteps). A case picked in the graph was not narrated,
+// so every key is in focus for it. renderState(step, { focus, previous }) receives the focus and, for the state the
+// case produces, the state before it, so the visual can animate what changed from i to i+1.
+export function CaseScene({ definition, cases, item: sceneCase, flow, renderState, seekBeat, formatInput = JSON.stringify, focus, terms }) {
   const caseFor = useMemo(() => caseForFlowItems(definition, cases), [definition, cases]);
   const [shownId, setShownId] = useState(sceneCase.id);
   const item = cases.find(entry => entry.id === shownId) ?? sceneCase;
   const { before, after } = caseFrames(definition, item);
+  const activeFocus = item.id === sceneCase.id ? (focus ?? []) : Object.keys(terms ?? {});
   const route = [before.node, ...after.flowPath];
   const names = Object.fromEntries(flow.nodes.map(node => [node.id, node.title ?? node.label]));
   const renderDetails = open => {
@@ -30,11 +34,11 @@ export function CaseScene({ definition, cases, item: sceneCase, flow, renderStat
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, alignItems: 'stretch' }}>
       <section className="ui-card" aria-label="State before this case">
         <strong style={{ fontSize: 13 }}>If the state is</strong>
-        {renderState(before)}
+        {renderState(before, { focus: activeFocus, previous: null })}
       </section>
       <section className="ui-card ui-card--accent" aria-label="State this case produces">
         <strong style={{ fontSize: 13, color: 'var(--teach-accent-strong)' }}>→ the code produces</strong>
-        {renderState(after)}
+        {renderState(after, { focus: activeFocus, previous: before })}
       </section>
     </div>
     <p className="ui-muted" style={{ textAlign: 'center' }}>

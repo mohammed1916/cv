@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { ProblemStatementLink } from '../ProblemNotes';
 import { createPortal } from 'react-dom';
 import { PHONE_QUERY } from './phoneDock';
@@ -17,6 +17,7 @@ const STAGE_ICON_PATHS = {
   alternatives: <><circle cx="6" cy="5" r="2" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="8" r="2" /><path d="M6 7v10M18 10c0 5-12 3-12 7" /></>,
   selection: <><circle cx="12" cy="12" r="9" /><path d="M8 12l3 3 5-6" /></>,
   implementation: <><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></>,
+  'edge-cases': '🧪',
   walkthrough: <><circle cx="12" cy="12" r="9" /><path d="M10 8.5l5.5 3.5-5.5 3.5z" /></>,
 };
 function SpeakerIcon({ on }) {
@@ -25,7 +26,26 @@ function SpeakerIcon({ on }) {
     {on ? <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /> : <path d="M22 9l-6 6M16 9l6 6" />}
   </svg>;
 }
+// One set of single-stroke controls for this view. Plain shapes, no glyph characters: arrows are chevrons, the stage
+// check is a short stroke with a round cap, and every icon uses the same 2px stroke so the controls read as one set.
+const GLYPHS = {
+  reset: 'M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4',
+  back: 'M14.5 6.5 9 12l5.5 5.5',
+  forward: 'M9.5 6.5 15 12l-5.5 5.5',
+  tutorial: 'M5.5 6.5 10.5 12l-5 5.5M12.5 6.5 17.5 12l-5 5.5',
+  play: 'M8 5.5v13l10.5-6.5z',
+  pause: 'M8.5 5.5v13M15.5 5.5v13',
+  replay: 'M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4',
+  check: 'M5 12.6 9.9 17.4 19 7',
+  arrow: 'M5 12h13M13 6.5 18.5 12 13 17.5',
+  up: 'M6.5 14.5 12 9l5.5 5.5',
+  down: 'M6.5 9.5 12 15l5.5-5.5',
+};
+function Glyph({ name, size = 16 }) {
+  return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={GLYPHS[name]} /></svg>;
+}
 function StageIcon({ id }) {
+  if (typeof STAGE_ICON_PATHS[id] === 'string') return <span className="guided-learning__emoji" aria-hidden="true">{STAGE_ICON_PATHS[id]}</span>;
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{STAGE_ICON_PATHS[id]}</svg>;
 }
 
@@ -35,6 +55,161 @@ function StackAccordion({ items }) {
   return <div className="guided-stack">{items.map((item, i) => <details key={item.id} ref={item.ref} onToggle={item.onToggle} className="guided-stack__item" style={{ '--stack': i + 1 }} open={item.open}>
     <summary>{item.title}</summary><div className={`guided-stack__body${item.scroll ? ' guided-stack__body--scroll' : ''}`}>{item.content}</div>
   </details>)}</div>;
+}
+
+// Complexity text such as "O(n) time, O(1) space" becomes one pill per part; a part without a keyword is read as time.
+function complexityPills(text = '') {
+  return String(text).split(',').map(part => part.trim()).filter(Boolean).map(part => ({
+    text: /time|space/i.test(part) ? part : `${part} time`,
+    space: /space/i.test(part),
+  }));
+}
+
+// Complexity split on "·" for the approach menu: "O(n) time · O(1) space" gives one pill per part.
+function complexityParts(text = '') {
+  return String(text).split('·').map(part => part.trim()).filter(Boolean);
+}
+
+// Approach menu: a popover under the approach header, portalled to body so the clipping stage bar cannot cut it off.
+// Outside pointerdown and Escape close it; picking a row closes it too. The listbox handles arrows, Home/End and Enter.
+function ApproachMenu({ approaches, index, onPick, label }) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(index);
+  const [pos, setPos] = useState(null);
+  const headRef = useRef(null);
+  const panelRef = useRef(null);
+  const listRef = useRef(null);
+  const place = () => {
+    const rect = headRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const width = Math.max(rect.width, 340);
+    setPos({ top: rect.bottom + 6, left: Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)), width });
+  };
+  const show = () => { place(); setActive(index); setOpen(true); };
+  const pick = id => { onPick(id); setOpen(false); headRef.current?.focus(); };
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = event => {
+      if (panelRef.current?.contains(event.target) || headRef.current?.contains(event.target)) return;
+      setOpen(false);
+    };
+    const onKey = event => {
+      if (event.key === 'Escape') { setOpen(false); headRef.current?.focus(); }
+    };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+    listRef.current?.focus();
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place, true);
+    };
+    // place reads only refs, so it does not need to re-subscribe.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+  const onListKey = event => {
+    const total = approaches.length;
+    if (!total) return;
+    if (event.key === 'ArrowDown') { event.preventDefault(); setActive(value => (value + 1) % total); }
+    else if (event.key === 'ArrowUp') { event.preventDefault(); setActive(value => (value - 1 + total) % total); }
+    else if (event.key === 'Home') { event.preventDefault(); setActive(0); }
+    else if (event.key === 'End') { event.preventDefault(); setActive(total - 1); }
+    else if (event.key === 'Enter') { event.preventDefault(); pick(approaches[active].id); }
+    else if (event.key === 'Tab') setOpen(false);
+  };
+  const activeItem = approaches[active];
+  return <>
+    <button type="button" ref={headRef} className="guided-learning__chain-group-title guided-approach-menu__head" aria-haspopup="listbox" aria-expanded={open}
+      onClick={() => (open ? setOpen(false) : show())}>
+      <span>{label}</span><span className="guided-approach-menu__caret" aria-hidden="true"><Glyph name="down" size={12} /></span>
+    </button>
+    {open && pos && createPortal(<div ref={panelRef} className="guided-approach-menu" style={{ top: pos.top, left: pos.left, width: pos.width }}>
+      <div className="guided-approach-menu__title">Select an approach ({approaches.length} total)</div>
+      <div ref={listRef} className="guided-approach-menu__list" role="listbox" tabIndex={0} aria-label="Solution approaches"
+        aria-activedescendant={activeItem ? `guided-approach-opt-${activeItem.id}` : undefined} onKeyDown={onListKey}>
+        {approaches.map((item, k) => {
+          const selected = k === index;
+          return <div key={item.id} id={`guided-approach-opt-${item.id}`} role="option" aria-selected={selected}
+            className={`guided-approach-menu__row${selected ? ' is-selected' : ''}${k === active ? ' is-active' : ''}`}
+            onMouseEnter={() => setActive(k)} onClick={() => pick(item.id)}>
+            <span className="guided-approach-menu__index">{k + 1}.</span>
+            <span className="guided-approach-menu__body">
+              <span className="guided-approach-menu__name">{item.label}{item.optimal && <span className="guided-approach-menu__badge">Optimal</span>}</span>
+              <span className="guided-approach-menu__pills">{complexityParts(item.complexity).map(part => <span key={part} className="guided-approach-menu__pill">{part}</span>)}</span>
+            </span>
+            <span className="guided-approach-menu__check" aria-hidden="true">{selected && <Glyph name="check" size={14} />}</span>
+          </div>;
+        })}
+      </div>
+    </div>, document.body)}
+  </>;
+}
+
+// Approach drum: a camera-roll shutter wheel. The current approach sits in the lens; the neighbours are muted above and
+// below. Wheel (throttled), vertical drag (one step per 18px), clicking a neighbour, the bracket buttons and ArrowUp/Down
+// all step through onStep, which wraps around and saves the choice.
+function ApproachDrum({ approaches, index, onStep, onOpen, state }) {
+  const count = approaches.length;
+  const drumRef = useRef(null);
+  const stepRef = useRef(onStep);
+  const wheelAt = useRef(0);
+  const drag = useRef(null);
+  useEffect(() => { stepRef.current = onStep; });
+  // React attaches wheel listeners as passive, so the non-passive listener is added by hand to stop the page scrolling.
+  useEffect(() => {
+    const node = drumRef.current;
+    if (!node) return undefined;
+    const onWheel = event => {
+      event.preventDefault();
+      if (!event.deltaY) return;
+      const now = Date.now();
+      if (now - wheelAt.current < 140) return;
+      wheelAt.current = now;
+      stepRef.current(event.deltaY > 0 ? 1 : -1);
+    };
+    node.addEventListener('wheel', onWheel, { passive: false });
+    return () => node.removeEventListener('wheel', onWheel);
+  }, []);
+  const current = approaches[index];
+  const prev = count > 1 ? approaches[(index - 1 + count) % count] : null;
+  const next = count > 2 ? approaches[(index + 1) % count] : null;
+  const onKeyDown = event => {
+    if (event.key === 'ArrowUp') { event.preventDefault(); onStep(-1); }
+    else if (event.key === 'ArrowDown') { event.preventDefault(); onStep(1); }
+  };
+  // Dragging up moves to the next approach. Capture starts only after 4px of movement, so a plain click still reaches its label.
+  const onPointerDown = event => { if (event.button === 0) drag.current = { y: event.clientY, captured: false }; };
+  const onPointerMove = event => {
+    const state = drag.current;
+    if (!state) return;
+    if (!state.captured) {
+      if (Math.abs(event.clientY - state.y) < 4) return;
+      state.captured = true;
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+    }
+    const steps = Math.trunc((state.y - event.clientY) / 18);
+    if (steps) { onStep(steps); state.y -= steps * 18; }
+  };
+  const endDrag = () => { drag.current = null; };
+  return <div className="guided-drum-wrap" data-state={state} onClick={() => { if (state !== 'current') onOpen?.(); }}>
+    <button type="button" className="guided-drum__bracket" aria-label="Previous approach" onClick={() => onStep(-1)}><Glyph name="up" size={14} /></button>
+    <div ref={drumRef} className="guided-drum" role="listbox" tabIndex={0} aria-label="Select solution approach"
+      aria-activedescendant={current ? `guided-approach-${current.id}` : undefined}
+      onKeyDown={onKeyDown} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag}>
+      <span className="guided-drum__ticks" aria-hidden="true" />
+      <span className="guided-drum__pips" aria-hidden="true">{approaches.map((item, k) => <span key={item.id} className={k === index ? 'is-active' : ''} />)}</span>
+      {prev && <span role="option" aria-selected="false" className="guided-drum__item" onClick={() => onStep(-1)}>{prev.label}</span>}
+      {current && <span id={`guided-approach-${current.id}`} role="option" aria-selected="true" aria-live="polite" className="guided-drum__item guided-drum__item--current">
+        <StageIcon id="alternatives" /><span className="guided-drum__name">{current.label}</span>
+        {complexityPills(current.complexity).filter(part => !part.space).slice(0, 1).map(part => <span key={part.text} className="guided-approach-pill guided-approach-pill--time">{part.text}</span>)}
+      </span>}
+      {next && <span role="option" aria-selected="false" className="guided-drum__item" onClick={() => onStep(1)}>{next.label}</span>}
+    </div>
+    <button type="button" className="guided-drum__bracket" aria-label="Next approach" onClick={() => onStep(1)}><Glyph name="down" size={14} /></button>
+  </div>;
 }
 
 // A story owns its scenes; the application owns navigation, progress and playback.
@@ -53,8 +228,8 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   const [uid, setUid] = useState(() => auth.currentUser?.uid || null);
   const remember = Boolean(guide.navigation?.rememberProgress);
   const [playing, setPlaying] = useState(false);
-  // Tutorial: play every stage in order from the start, with narration on. Stops at a stage that runs its own trace.
-  const [touring, setTouring] = useState(false);
+  // Auto next: when a stage finishes during playback, start the next stage and keep playing.
+  const [autoNext, setAutoNext] = useState(false);
   // On phones the stage bar lives in the app's bottom bar (its slot), full width, with the prerequisite map in the middle.
   const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches);
   const [dockSlot, setDockSlot] = useState(null);
@@ -97,6 +272,58 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   const stages = guide.stages;
   const stageIndex = Math.max(0, stages.findIndex(stage => stage.id === progress.stage));
   const stage = stages[stageIndex];
+  // Approaches (guide.approaches) let the learner pick one strategy; the choice is kept in progress and names the
+  // Selection stage, e.g. "Selection · One-pass greedy". The approach drum in the Alternatives stage changes it.
+  const approaches = guide.approaches || [];
+  const chosenApproach = approaches.find(item => item.id === progress.approach) || null;
+  const approachIndex = Math.max(0, approaches.findIndex(item => item.id === progress.approach));
+  // The drum shows approaches[approachIndex] even before a choice is saved, so the stage tags use that same approach.
+  const shownApproach = approaches[approachIndex] || null;
+  // Edge cases and Implement name the approach they apply to; Problem and Requirements show that they cover all approaches.
+  const stageLabel = item => {
+    const text = item.label || item.title;
+    if ((item.id === 'edge-cases' || item.id === 'implementation') && shownApproach) {
+      return <>{text}<span className="guided-stage-tag guided-stage-tag--approach">{shownApproach.label}</span></>;
+    }
+    if ((item.id === 'problem' || item.id === 'requirements') && approaches.length) {
+      return <>{text}<span className="guided-stage-tag guided-stage-tag--scope">All approaches</span></>;
+    }
+    return text;
+  };
+  const pickApproach = id => setProgress(previous => ({ ...previous, approach: id }));
+  // Steps the approach by a signed count, wrapping around both ends.
+  const stepApproach = count => {
+    const total = approaches.length;
+    if (!total) return;
+    pickApproach(approaches[(((approachIndex + count) % total) + total) % total].id);
+  };
+  // Stages grouped for the stage bar: Global setup (problem, requirements) and Approach workflow (the rest).
+  // Global setup has no heading; the approach group reads "Approach workflow · n of m".
+  const GROUP_TITLES = { global: '', branch: approaches.length ? `Approach workflow · ${approachIndex + 1} of ${approaches.length}` : 'Approach workflow' };
+  const groupsOf = stages.reduce((acc, item, i) => {
+    const key = item.group || 'global';
+    const last = acc.at(-1);
+    if (last && last.key === key) last.items.push({ item, i }); else acc.push({ key, items: [{ item, i }] });
+    return acc;
+  }, []);
+  // One stage button. The Alternatives stage also gets the approach drum, as a sibling placed just before it.
+  const renderStep = (item, i) => {
+      const state = i < stageIndex ? 'done' : i === stageIndex ? 'current' : 'todo';
+      const isApproachStep = item.id === 'alternatives' && approaches.length > 0;
+      if (isApproachStep) {
+        // The drum is this stage's control, so there is no separate Alternatives node. A line joins it to Edge cases.
+        return <Fragment key={item.id}>
+          <ApproachDrum approaches={approaches} index={approachIndex} onStep={stepApproach} onOpen={() => jump(i)} state={state} />
+          <span className={`guided-drum-link${state === 'done' ? ' is-done' : ''}`} aria-hidden="true" />
+        </Fragment>;
+      }
+      return <button key={item.id} className="guided-learning__step" data-state={state} aria-current={i === stageIndex ? 'step' : undefined}
+        onClick={() => jump(i)}
+        disabled={guide.navigation?.allowStageJump === false && i > stageIndex + 1}>
+        <span className="guided-learning__dot" aria-hidden="true">{state === 'done' ? <Glyph name="check" size={16} /> : STAGE_ICON_PATHS[item.id] ? <StageIcon id={item.id} /> : i + 1}</span>
+        <span className="guided-learning__label">{stageLabel(item)}</span>
+      </button>;
+  };
   const execution = stage.source === 'algorithm-trace';
   // Learning input appears only in stages where a new input changes what is shown: guide.inputStages when given,
   // otherwise every stage, except in the split layout, where only the first stage (the problem) uses it.
@@ -114,17 +341,8 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     setPlaying(false);
     setProgress(previous => ({ ...previous, [stage.id]: Math.max(0, Math.min(count - 1, value)) }));
   }
-  function startTutorial() {
-    const first = stages[0];
-    onLeaveStage();
-    setProgress(previous => ({ ...previous, stage: first.id, [first.id]: 0 }));
-    toggleNarration(true);
-    setTouring(true);
-    setPlaying(true);
-  }
   function jump(next) {
     setPlaying(false);
-    setTouring(false);
     onLeaveStage();
     setProgress(previous => ({ ...previous, stage: stages[next].id }));
   }
@@ -172,19 +390,18 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   }, [uid, remember, number, progress]);
   useEffect(() => {
     if (!playing) return;
-    if (execution) { setPlaying(false); setTouring(false); return; }
+    if (execution) { setPlaying(false); return; }
     let timer;
     const advance = () => {
       if (index < count - 1) {
         setProgress(previous => ({ ...previous, [stage.id]: index + 1 }));
-      } else if (touring && stageIndex < stages.length - 1) {
-        // Tutorial: the stage is finished, so move on to the next one and keep playing.
+      } else if (autoNext && stageIndex < stages.length - 1) {
+        // Auto next: the stage is finished, so move on to the next one and keep playing.
         const next = stages[stageIndex + 1];
         onLeaveStage();
         setProgress(previous => ({ ...previous, stage: next.id, [next.id]: 0 }));
       } else {
         setPlaying(false);
-        setTouring(false);
       }
     };
     const timed = () => { timer = setTimeout(advance, Math.max(2200, spoken.split(/\s+/).length * 340)); };
@@ -192,8 +409,8 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       ? speakScene(spoken, { onEnd: () => { timer = setTimeout(advance, 650); }, onError: timed })
       : (timed(), null);
     return () => { clearTimeout(timer); stop?.(); };
-  }, [playing, execution, index, count, stage.id, spoken, narrationOn, touring, stageIndex]);
-  return <section className={`guided-learning${guide.layout === 'split' ? ' guided-learning--split' : ''}`} aria-label="Guided learning"
+  }, [playing, execution, index, count, stage.id, spoken, narrationOn, autoNext, stageIndex]);
+  return <section className={`guided-learning${guide.layout === 'split' ? ' guided-learning--split' : ''}${current?.scene.id === 'edge-cases' ? ' guided-learning--wide' : ''}`} aria-label="Guided learning"
     onClickCapture={guide.layout === 'split' ? event => {
       // Dialog content bubbles here through the portal. Run input and built-in presets close it; other dialog controls keep it open.
       const target = event.target;
@@ -213,18 +430,21 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       if (event.key === 'Escape' && inputOpen) closeInput();
     } : undefined}>
     {notice && <div className="guided-notice" role="status">
-      <span>Learning input updated{run?.input?.s !== undefined ? <>: <code>{JSON.stringify(run.input.s)}</code></> : ''}{run?.result !== undefined ? <> → answer <strong>{JSON.stringify(run.result)}</strong></> : ''}. Scenes that use your input now show it.</span>
+      <span>Learning input updated{run?.input?.s !== undefined ? <>: <code>{JSON.stringify(run.input.s)}</code></> : ''}{run?.result !== undefined ? <> <Glyph name="arrow" size={13} /> answer <strong>{JSON.stringify(run.result)}</strong></> : ''}. Scenes that use your input now show it.</span>
       <button type="button" aria-label="Dismiss" onClick={() => setNotice(false)}>×</button>
     </div>}
-    <nav className={`guided-learning__chain${guide.layout === 'split' && scrolled ? ' is-scrolled' : ''}`} aria-label="Learning stages"><span className="guided-learning__chain-title"><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><div className="guided-learning__chain-steps">{stages.map((item, i) => {
-      const state = i < stageIndex ? 'done' : i === stageIndex ? 'current' : 'todo';
-      return <button key={item.id} className="guided-learning__step" data-state={state} aria-current={i === stageIndex ? 'step' : undefined} onClick={() => jump(i)} disabled={guide.navigation?.allowStageJump === false && i > stageIndex + 1}>
-        <span className="guided-learning__dot" aria-hidden="true">{STAGE_ICON_PATHS[item.id] ? <StageIcon id={item.id} /> : i + 1}</span>
-        <span className="guided-learning__label">{item.label || item.title}</span>
-      </button>;
-    })}</div></nav>
+    <nav className={`guided-learning__chain${guide.layout === 'split' && scrolled ? ' is-scrolled' : ''}`} aria-label="Learning stages"><span className="guided-learning__chain-title"><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><div className="guided-learning__chain-steps">{groupsOf.map((group, gi) => [
+        gi > 0 && <span key={`sep-${group.key}`} className="guided-learning__chain-sep" aria-hidden="true"><Glyph name="forward" size={14} /></span>,
+        <section key={group.key} className="guided-learning__chain-group" data-group={group.key} aria-label={GROUP_TITLES[group.key] || 'Global setup'}>
+          {GROUP_TITLES[group.key] && (group.key === 'branch' && approaches.length
+            ? <ApproachMenu approaches={approaches} index={approachIndex} onPick={pickApproach} label={GROUP_TITLES.branch} />
+            : <span className="guided-learning__chain-group-title">{GROUP_TITLES[group.key]}</span>)}
+          <div className="guided-learning__chain-row">{group.items.map(({ item, i }) => renderStep(item, i))}</div>
+        </section>,
+      ])}</div></nav>
     {stage.id === 'problem' && <ProblemStatementLink />}
     <h2>{stage.title}</h2>
+
     <StackAccordion items={[
 ...(showInput ? [{ id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, ref: inputDetails, onToggle: event => setInputOpen(event.currentTarget.open), content: guide.layout === 'split'
         ? (inputOpen && dialogRoot ? createPortal(<div className="guided-dialog ui-popover" role="dialog" aria-label="Learning input">
@@ -236,17 +456,39 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
         { id: 'execution', title: 'Complete execution', open: true, content: walkthrough }] : []),
     ]} />
     {/* Step controls: see where you are, then play or step before reading. */}
-    {!execution && <div className="guided-learning__controls">{<><button onClick={() => seek(0)}>↻ Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}>‹ Back</button><button type="button" className="guided-tutorial" onClick={startTutorial} disabled={playing && touring}>▶▶ Tutorial</button><button aria-pressed={playing} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setTouring(false); setPlaying(!playing); }}>{playing ? 'Ⅱ Pause' : index === count - 1 ? '↻ Replay' : '▶ Play'}</button><button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next ›</button></div><span>Learning step {index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></>}</div>}
+    {!execution && <div className="guided-learning__controls">{<><button onClick={() => seek(0)}><Glyph name="reset" />Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}><Glyph name="back" />Back</button><button aria-pressed={playing} title={playing ? "Pause this stage" : index === count - 1 ? "Replay this stage from the beginning" : "Play this stage step by step. It stops at the end of the stage."} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? <><Glyph name="pause" />Pause</> : index === count - 1 ? <><Glyph name="replay" />Replay</> : <><Glyph name="play" />Play</>}</button><button type="button" role="switch" aria-checked={autoNext} className="guided-autonext" onClick={() => setAutoNext(on => !on)} title="Auto next: when a stage ends during playback, start the next stage and keep playing.">
+          <span className="guided-autonext__track" aria-hidden="true"><span /></span>Auto next
+        </button>{index === count - 1 && stageIndex === stages.length - 1
+  ? <button type="button" className="guided-transport__next-stage" onClick={onExit}>Open Interactive Lab<Glyph name="arrow" /></button>
+  : index === count - 1
+    ? <button type="button" className="guided-transport__next-stage" onClick={() => jump(stageIndex + 1)}>Next: {stages[stageIndex + 1].label || stages[stageIndex + 1].title}<Glyph name="arrow" /></button>
+    : <button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next<Glyph name="forward" /></button>}</div><span>Learning step {index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></>}</div>}
     {!execution && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
-    <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : <>{renderScene({ stage, scene: current.scene, index, beat: current, run, onExit, seekBeat: match => { const i = steps.findIndex(match); if (i >= 0) seek(i); } })}{guide.layout === 'split' && current?.step?.decision && <div role="status" className="guided-decision" data-status={current.step.decision.status}>{current.step.decision.text}</div>}</>}</div>
+    <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : <>{renderScene({ stage, scene: current.scene, index, beat: current, run, onExit, approach: chosenApproach, seekBeat: match => { const i = steps.findIndex(match); if (i >= 0) seek(i); } })}{guide.layout === 'split' && current?.step?.decision && <div role="status" className="guided-decision" data-status={current.step.decision.status}>{current.step.decision.text}</div>}</>}</div>
     {!execution && <div className="guided-learning__caption" role="status"><strong>{current?.title}</strong><p>{spoken}</p></div>}
-    {execution && !playbackOpen ? <footer className="local-dock-restore"><button type="button" className="local-dock-shelf" aria-expanded={false} onClick={() => setPlaybackOpen(true)}>▴ Playback</button></footer>
+    {execution && !playbackOpen ? <footer className="local-dock-restore"><button type="button" className="local-dock-shelf" aria-expanded={false} onClick={() => setPlaybackOpen(true)}><Glyph name="up" />Playback</button></footer>
       : execution ? <div className="guided-float" data-open={playbackOpen} aria-label="Walkthrough playback">
         <div className="guided-float__head"><strong>Playback</strong><button type="button" onClick={() => setPlaybackOpen(false)} aria-expanded={true}>Collapse to dock</button></div>
         {playbackOpen && <div className="guided-float__body">{playback}<button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></div>}
       </div> : null}
 {(() => {
-      const stageNav = <footer className="guided-learning__stage-nav"><button disabled={stageIndex === 0} onClick={() => jump(stageIndex - 1)}>← Previous stage</button><button disabled={stageIndex === stages.length - 1} onClick={() => jump(stageIndex + 1)}>Next stage →</button></footer>;
+      // The stage ends on its last step: the bar becomes a completion banner with a clear next action.
+      const next = stages[stageIndex + 1];
+      const finished = !execution && index === count - 1;
+      const nextLabel = next ? next.label || next.title : '';
+      const stageNav = <footer className="guided-learning__stage-nav"><button disabled={stageIndex === 0} onClick={() => jump(stageIndex - 1)}><Glyph name="back" />Previous stage</button>
+        {finished && next ? <div className="guided-stage-complete" role="status">
+          <span className="guided-stage-complete__mark"><Glyph name="check" size={14} /></span>
+          <span className="guided-stage-complete__text"><strong>{stage.label || stage.title} complete</strong><small>Next up: {nextLabel}</small></span>
+          <button type="button" className="guided-stage-complete__cta" onClick={() => jump(stageIndex + 1)}>Start {nextLabel}<Glyph name="arrow" /></button>
+        </div>
+        : finished ? <div className="guided-stage-complete" role="status">
+          <span className="guided-stage-complete__mark"><Glyph name="check" size={14} /></span>
+          <span className="guided-stage-complete__text"><strong>All stages complete</strong><small>Carry on with the full visualizer</small></span>
+          <button type="button" className="guided-stage-complete__cta" onClick={onExit}>Open Interactive Lab<Glyph name="arrow" /></button>
+        </div>
+        : <button disabled={stageIndex === stages.length - 1} onClick={() => jump(stageIndex + 1)}>Next stage<Glyph name="arrow" /></button>}
+      </footer>;
       return dockSlot ? createPortal(stageNav, dockSlot) : stageNav;
     })()}
   </section>;

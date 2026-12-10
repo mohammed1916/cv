@@ -42,3 +42,15 @@
 .state-flow__pop-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .state-flow__pop-head strong { color: var(--teach-accent-strong); }
 .state-flow__pop-code { font-size: 12px; padding: 4px 8px; border-radius: 6px; background: var(--teach-chip); color: var(--teach-ink-mid); justify-self: start; }
+
+/* Shapes and tones from data: hexagon decisions, pill start/end, rose failure states. */
+.state-flow__node--rose rect, .state-flow__node--rose polygon { fill: #fff1f2; stroke: #fda4af; }
+.state-flow__node--rose text { fill: #be123c; }
+
+/* Groups (optional `groups` prop): a dashed box around each group's nodes with a label pill on its top-left edge.
+   The pill sits half above the box, so the graph must not clip it. Groups never take pointer events. */
+.state-flow--grouped { overflow: visible; }
+.state-flow__group { pointer-events: none; }
+.state-flow__group rect { fill: none; stroke: var(--border, #CBD5E1); stroke-width: 1; stroke-dasharray: 5 4; }
+.state-flow__group-label rect { fill: var(--surface, #fff); stroke: var(--border, #CBD5E1); stroke-width: .8; stroke-dasharray: none; }
+.state-flow__group-label text { font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; fill: var(--text-dim, #64748B); }

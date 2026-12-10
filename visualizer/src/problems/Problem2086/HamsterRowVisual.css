@@ -1,0 +1,38 @@
+/* Narration focus and step-to-step motion for the hamster arrays. Reduced motion keeps the highlight, drops the motion. */
+.hv-tracks { display: grid; gap: 8px; justify-items: center; max-width: 100%; overflow-x: auto; }
+.hv-summary { font-family: monospace; }
+.hv-stepper { display: grid; gap: 10px; justify-items: center; width: 100%; }
+.hv-controls { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+.hv-controls button { padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); cursor: pointer; }
+.hv-controls button:disabled { opacity: .45; cursor: default; }
+
+.algorithm-sequence__cell[data-role$='· focus'] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teach-accent, #4F46E5) 45%, transparent);
+  animation: hv-introduce .5s ease-out;
+}
+@keyframes hv-introduce { 0% { transform: scale(.9); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.algorithm-sequence__cell[data-role^='hamster'][data-role$='· focus'] { background: #f59e0b; color: #111; }
+.algorithm-sequence__cell[data-role^='bucket'][data-role$='· focus'] { background: #0e7490; color: #fff; }
+.algorithm-sequence__cell[data-role^='empty'][data-role$='· focus'] { background: color-mix(in srgb, var(--teach-accent, #4F46E5) 30%, transparent); }
+.algorithm-sequence__cell[data-role^='bucket'][data-role$='· new'] { background: #0891b2; color: #fff; animation: hv-arrive .6s ease-out; }
+
+@keyframes hv-arrive {
+  0% { transform: scale(.4); opacity: .2; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .algorithm-sequence__cell[data-role$='· new'], .algorithm-sequence__cell[data-role$='· focus'] { animation: none; }
+}
+
+/* Alternatives: roles used by AlternativeVisuals.jsx. */
+.algorithm-sequence__cell[data-role='pad'] { opacity: .45; background: transparent; }
+.algorithm-sequence__cell[data-role='pair · focus'] { background: #7c3aed; color: #fff; }
+.algorithm-sequence__cell[data-role='checked · focus'] { background: #f59e0b; color: #111; }
+.alt-viz { display: grid; gap: 10px; width: 100%; }
+.alt-viz__note { margin: 0; font-size: 13px; color: var(--text-muted, #64748b); }
+.alt-viz__row { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--border); border-radius: 10px; }
+.alt-viz__row[data-best='true'] { border-color: #16a34a; }
+.alt-viz__row[data-valid='false'] { opacity: .55; }
+.alt-viz__counters { display: flex; gap: 14px; font-family: monospace; font-size: 13px; }
+.alt-viz output { font-family: monospace; font-size: 16px; font-weight: 700; }

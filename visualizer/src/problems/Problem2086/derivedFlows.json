@@ -1,0 +1,3660 @@
+{
+ "minimumBuckets_brute": {
+  "example": "H.H.",
+  "result": 1,
+  "flow": {
+   "nodes": [
+    {
+     "id": "n0",
+     "label": "start minimumBuckets_brute",
+     "title": "start minimumBuckets_brute",
+     "plain": "Function starts here with its arguments.",
+     "x": 10,
+     "y": 10,
+     "shape": "pill",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H."
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H."
+     }
+    },
+    {
+     "id": "n1",
+     "label": "n = len(hamsters)",
+     "title": "n = len(hamsters)",
+     "plain": "Update: n = len(hamsters).",
+     "x": 220,
+     "y": 10,
+     "shape": "rect",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H."
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H."
+     }
+    },
+    {
+     "id": "n2",
+     "label": "best = -1",
+     "title": "best = -1",
+     "plain": "Update: best = -1.",
+     "x": 430,
+     "y": 10,
+     "shape": "rect",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.",
+       "n": 4
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.",
+      "n": 4
+     }
+    },
+    {
+     "id": "n3",
+     "label": "for mask in …",
+     "title": "for mask in …",
+     "plain": "Loop over range(1 << n). Each item runs the body; when none are left, the loop ends.",
+     "x": 640,
+     "y": 10,
+     "shape": "hex",
+     "tone": null,
+     "visitCount": 17,
+     "visits": [
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 0,
+       "chosen": [],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 1,
+       "chosen": [
+        0
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 2,
+       "chosen": [
+        1
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 3,
+       "chosen": [
+        0,
+        1
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 4,
+       "chosen": [
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 5,
+       "chosen": [
+        0,
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 6,
+       "chosen": [
+        1,
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 7,
+       "chosen": [
+        0,
+        1,
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 8,
+       "chosen": [
+        3
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 9,
+       "chosen": [
+        0,
+        3
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 10,
+       "chosen": [
+        1,
+        3
+       ],
+       "fed": true
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 15,
+      "chosen": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "fed": true
+     }
+    },
+    {
+     "id": "n4",
+     "label": "chosen = [i for i in range(n)…",
+     "title": "chosen = [i for i in range(n) if mask >> i & 1]",
+     "plain": "Update: chosen = [i for i in range(n) if mask >> i & 1].",
+     "x": 850,
+     "y": 10,
+     "shape": "rect",
+     "tone": null,
+     "visitCount": 16,
+     "visits": [
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 0
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 1,
+       "chosen": [],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 2,
+       "chosen": [
+        0
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 3,
+       "chosen": [
+        1
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 4,
+       "chosen": [
+        0,
+        1
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 5,
+       "chosen": [
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 6,
+       "chosen": [
+        0,
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 7,
+       "chosen": [
+        1,
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 8,
+       "chosen": [
+        0,
+        1,
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 9,
+       "chosen": [
+        3
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 10,
+       "chosen": [
+        0,
+        3
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 11,
+       "chosen": [
+        1,
+        3
+       ],
+       "fed": true
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 15,
+      "chosen": [
+       1,
+       2,
+       3
+      ],
+      "fed": true
+     }
+    },
+    {
+     "id": "n5",
+     "label": "any((hamsters[i] != '.' for i…",
+     "title": "any((hamsters[i] != '.' for i in chosen)) ?",
+     "plain": "Condition: any((hamsters[i] != '.' for i in chosen)). Yes goes into the first branch, no into the else.",
+     "x": 1060,
+     "y": 10,
+     "shape": "hex",
+     "tone": null,
+     "visitCount": 16,
+     "visits": [
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 0,
+       "chosen": []
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 1,
+       "chosen": [
+        0
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 2,
+       "chosen": [
+        1
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 3,
+       "chosen": [
+        0,
+        1
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 4,
+       "chosen": [
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 5,
+       "chosen": [
+        0,
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 6,
+       "chosen": [
+        1,
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 7,
+       "chosen": [
+        0,
+        1,
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 8,
+       "chosen": [
+        3
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 9,
+       "chosen": [
+        0,
+        3
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 10,
+       "chosen": [
+        1,
+        3
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 11,
+       "chosen": [
+        0,
+        1,
+        3
+       ],
+       "fed": true
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 15,
+      "chosen": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "fed": true
+     }
+    },
+    {
+     "id": "n6",
+     "label": "continue",
+     "title": "continue",
+     "plain": "Update: continue.",
+     "x": 1270,
+     "y": 10,
+     "shape": "rect",
+     "tone": null,
+     "visitCount": 12,
+     "visits": [
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 1,
+       "chosen": [
+        0
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 3,
+       "chosen": [
+        0,
+        1
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 4,
+       "chosen": [
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 5,
+       "chosen": [
+        0,
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 6,
+       "chosen": [
+        1,
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 7,
+       "chosen": [
+        0,
+        1,
+        2
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 9,
+       "chosen": [
+        0,
+        3
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 11,
+       "chosen": [
+        0,
+        1,
+        3
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 12,
+       "chosen": [
+        2,
+        3
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 13,
+       "chosen": [
+        0,
+        2,
+        3
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 14,
+       "chosen": [
+        1,
+        2,
+        3
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 15,
+       "chosen": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "fed": true
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 15,
+      "chosen": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "fed": true
+     }
+    },
+    {
+     "id": "n7",
+     "label": "fed = all((hamsters[i] != 'H'…",
+     "title": "fed = all((hamsters[i] != 'H' or i - 1 in chosen or i + 1 in chosen for i in range(n)))",
+     "plain": "Update: fed = all((hamsters[i] != 'H' or i - 1 in chosen or i + 1 in chosen for i in range(n))).",
+     "x": 1270,
+     "y": 90,
+     "shape": "rect",
+     "tone": null,
+     "visitCount": 4,
+     "visits": [
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 0,
+       "chosen": []
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 2,
+       "chosen": [
+        1
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 8,
+       "chosen": [
+        3
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 10,
+       "chosen": [
+        1,
+        3
+       ],
+       "fed": false
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 10,
+      "chosen": [
+       1,
+       3
+      ],
+      "fed": false
+     }
+    },
+    {
+     "id": "n8",
+     "label": "fed and (best < 0 or len(chos…",
+     "title": "fed and (best < 0 or len(chosen) < best) ?",
+     "plain": "Condition: fed and (best < 0 or len(chosen) < best). Yes goes into the first branch, no into the else.",
+     "x": 1480,
+     "y": 10,
+     "shape": "hex",
+     "tone": null,
+     "visitCount": 4,
+     "visits": [
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 0,
+       "chosen": [],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 2,
+       "chosen": [
+        1
+       ],
+       "fed": true
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 8,
+       "chosen": [
+        3
+       ],
+       "fed": false
+      },
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 10,
+       "chosen": [
+        1,
+        3
+       ],
+       "fed": true
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 10,
+      "chosen": [
+       1,
+       3
+      ],
+      "fed": true
+     }
+    },
+    {
+     "id": "n9",
+     "label": "best = len(chosen)",
+     "title": "best = len(chosen)",
+     "plain": "Update: best = len(chosen).",
+     "x": 1690,
+     "y": 10,
+     "shape": "rect",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": -1,
+       "mask": 2,
+       "chosen": [
+        1
+       ],
+       "fed": true
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 2,
+      "chosen": [
+       1
+      ],
+      "fed": true
+     }
+    },
+    {
+     "id": "n10",
+     "label": "return best",
+     "title": "return best",
+     "plain": "The function returns here, so nothing after this runs.",
+     "x": 850,
+     "y": 90,
+     "shape": "pill",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.",
+       "n": 4,
+       "best": 1,
+       "mask": 15,
+       "chosen": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "fed": true
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 15,
+      "chosen": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "fed": true
+     }
+    }
+   ],
+   "edges": [
+    {
+     "from": "n0",
+     "to": "n1",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n1",
+     "to": "n2",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "label": "next",
+     "why": "Takes the next item of range(1 << n)."
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n5",
+     "to": "n6",
+     "label": "yes",
+     "why": "Taken when any((hamsters[i] != '.' for i in chosen)) is true."
+    },
+    {
+     "from": "n6",
+     "to": "n7",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n5",
+     "to": "n7",
+     "label": "no",
+     "why": "Taken when any((hamsters[i] != '.' for i in chosen)) is false."
+    },
+    {
+     "from": "n7",
+     "to": "n8",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n8",
+     "to": "n9",
+     "label": "yes",
+     "why": "Taken when fed and (best < 0 or len(chosen) < best) is true."
+    },
+    {
+     "from": "n9",
+     "to": "n3",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n8",
+     "to": "n3",
+     "label": "no",
+     "why": "Taken when fed and (best < 0 or len(chosen) < best) is false."
+    },
+    {
+     "from": "n3",
+     "to": "n10",
+     "label": "done",
+     "why": "No items left in range(1 << n)."
+    }
+   ],
+   "groups": [
+    {
+     "id": "init",
+     "label": "Initialization",
+     "nodeIds": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "id": "loop-1",
+     "label": "FOR LOOP · mask in range(1 << n)",
+     "nodeIds": [
+      "n3",
+      "n4",
+      "n5",
+      "n6",
+      "n7",
+      "n8",
+      "n9"
+     ]
+    }
+   ],
+   "width": 1880,
+   "height": 150
+  },
+  "route": [
+   "n0",
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n7",
+   "n8",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n3",
+   "n4",
+   "n5",
+   "n7",
+   "n8",
+   "n9",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n3",
+   "n4",
+   "n5",
+   "n7",
+   "n8",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n3",
+   "n4",
+   "n5",
+   "n7",
+   "n8",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n3",
+   "n10"
+  ],
+  "states": [
+   {
+    "hamsters": "H.H."
+   },
+   {
+    "hamsters": "H.H."
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 0
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 0,
+    "chosen": []
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 0,
+    "chosen": []
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 0,
+    "chosen": [],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 0,
+    "chosen": [],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 1,
+    "chosen": [],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 1,
+    "chosen": [
+     0
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 1,
+    "chosen": [
+     0
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 1,
+    "chosen": [
+     0
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 2,
+    "chosen": [
+     0
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 2,
+    "chosen": [
+     1
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 2,
+    "chosen": [
+     1
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 2,
+    "chosen": [
+     1
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": -1,
+    "mask": 2,
+    "chosen": [
+     1
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 2,
+    "chosen": [
+     1
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 3,
+    "chosen": [
+     1
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 3,
+    "chosen": [
+     0,
+     1
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 3,
+    "chosen": [
+     0,
+     1
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 3,
+    "chosen": [
+     0,
+     1
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 4,
+    "chosen": [
+     0,
+     1
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 4,
+    "chosen": [
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 4,
+    "chosen": [
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 4,
+    "chosen": [
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 5,
+    "chosen": [
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 5,
+    "chosen": [
+     0,
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 5,
+    "chosen": [
+     0,
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 5,
+    "chosen": [
+     0,
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 6,
+    "chosen": [
+     0,
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 6,
+    "chosen": [
+     1,
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 6,
+    "chosen": [
+     1,
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 6,
+    "chosen": [
+     1,
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 7,
+    "chosen": [
+     1,
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 7,
+    "chosen": [
+     0,
+     1,
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 7,
+    "chosen": [
+     0,
+     1,
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 7,
+    "chosen": [
+     0,
+     1,
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 8,
+    "chosen": [
+     0,
+     1,
+     2
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 8,
+    "chosen": [
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 8,
+    "chosen": [
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 8,
+    "chosen": [
+     3
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 8,
+    "chosen": [
+     3
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 9,
+    "chosen": [
+     3
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 9,
+    "chosen": [
+     0,
+     3
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 9,
+    "chosen": [
+     0,
+     3
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 9,
+    "chosen": [
+     0,
+     3
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 10,
+    "chosen": [
+     0,
+     3
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 10,
+    "chosen": [
+     1,
+     3
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 10,
+    "chosen": [
+     1,
+     3
+    ],
+    "fed": false
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 10,
+    "chosen": [
+     1,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 10,
+    "chosen": [
+     1,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 11,
+    "chosen": [
+     1,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 11,
+    "chosen": [
+     0,
+     1,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 11,
+    "chosen": [
+     0,
+     1,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 11,
+    "chosen": [
+     0,
+     1,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 12,
+    "chosen": [
+     0,
+     1,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 12,
+    "chosen": [
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 12,
+    "chosen": [
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 12,
+    "chosen": [
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 13,
+    "chosen": [
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 13,
+    "chosen": [
+     0,
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 13,
+    "chosen": [
+     0,
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 13,
+    "chosen": [
+     0,
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 14,
+    "chosen": [
+     0,
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 14,
+    "chosen": [
+     1,
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 14,
+    "chosen": [
+     1,
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 14,
+    "chosen": [
+     1,
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 15,
+    "chosen": [
+     1,
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 15,
+    "chosen": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 15,
+    "chosen": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 15,
+    "chosen": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fed": true
+   },
+   {
+    "hamsters": "H.H.",
+    "n": 4,
+    "best": 1,
+    "mask": 15,
+    "chosen": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fed": true
+   }
+  ],
+  "visits": {
+   "n0": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H."
+     }
+    ]
+   },
+   "n1": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H."
+     }
+    ]
+   },
+   "n2": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.",
+      "n": 4
+     }
+    ]
+   },
+   "n3": {
+    "count": 17,
+    "states": [
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 0,
+      "chosen": [],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 1,
+      "chosen": [
+       0
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 2,
+      "chosen": [
+       1
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 3,
+      "chosen": [
+       0,
+       1
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 4,
+      "chosen": [
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 5,
+      "chosen": [
+       0,
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 6,
+      "chosen": [
+       1,
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 7,
+      "chosen": [
+       0,
+       1,
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 8,
+      "chosen": [
+       3
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 9,
+      "chosen": [
+       0,
+       3
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 10,
+      "chosen": [
+       1,
+       3
+      ],
+      "fed": true
+     }
+    ]
+   },
+   "n4": {
+    "count": 16,
+    "states": [
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 0
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 1,
+      "chosen": [],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 2,
+      "chosen": [
+       0
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 3,
+      "chosen": [
+       1
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 4,
+      "chosen": [
+       0,
+       1
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 5,
+      "chosen": [
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 6,
+      "chosen": [
+       0,
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 7,
+      "chosen": [
+       1,
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 8,
+      "chosen": [
+       0,
+       1,
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 9,
+      "chosen": [
+       3
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 10,
+      "chosen": [
+       0,
+       3
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 11,
+      "chosen": [
+       1,
+       3
+      ],
+      "fed": true
+     }
+    ]
+   },
+   "n5": {
+    "count": 16,
+    "states": [
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 0,
+      "chosen": []
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 1,
+      "chosen": [
+       0
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 2,
+      "chosen": [
+       1
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 3,
+      "chosen": [
+       0,
+       1
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 4,
+      "chosen": [
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 5,
+      "chosen": [
+       0,
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 6,
+      "chosen": [
+       1,
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 7,
+      "chosen": [
+       0,
+       1,
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 8,
+      "chosen": [
+       3
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 9,
+      "chosen": [
+       0,
+       3
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 10,
+      "chosen": [
+       1,
+       3
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 11,
+      "chosen": [
+       0,
+       1,
+       3
+      ],
+      "fed": true
+     }
+    ]
+   },
+   "n6": {
+    "count": 12,
+    "states": [
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 1,
+      "chosen": [
+       0
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 3,
+      "chosen": [
+       0,
+       1
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 4,
+      "chosen": [
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 5,
+      "chosen": [
+       0,
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 6,
+      "chosen": [
+       1,
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 7,
+      "chosen": [
+       0,
+       1,
+       2
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 9,
+      "chosen": [
+       0,
+       3
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 11,
+      "chosen": [
+       0,
+       1,
+       3
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 12,
+      "chosen": [
+       2,
+       3
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 13,
+      "chosen": [
+       0,
+       2,
+       3
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 14,
+      "chosen": [
+       1,
+       2,
+       3
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 15,
+      "chosen": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "fed": true
+     }
+    ]
+   },
+   "n7": {
+    "count": 4,
+    "states": [
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 0,
+      "chosen": []
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 2,
+      "chosen": [
+       1
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 8,
+      "chosen": [
+       3
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 10,
+      "chosen": [
+       1,
+       3
+      ],
+      "fed": false
+     }
+    ]
+   },
+   "n8": {
+    "count": 4,
+    "states": [
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 0,
+      "chosen": [],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 2,
+      "chosen": [
+       1
+      ],
+      "fed": true
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 8,
+      "chosen": [
+       3
+      ],
+      "fed": false
+     },
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 10,
+      "chosen": [
+       1,
+       3
+      ],
+      "fed": true
+     }
+    ]
+   },
+   "n9": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": -1,
+      "mask": 2,
+      "chosen": [
+       1
+      ],
+      "fed": true
+     }
+    ]
+   },
+   "n10": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.",
+      "n": 4,
+      "best": 1,
+      "mask": 15,
+      "chosen": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "fed": true
+     }
+    ]
+   }
+  }
+ },
+ "minimumBuckets_padded": {
+  "example": "H.H.H",
+  "result": 2,
+  "flow": {
+   "nodes": [
+    {
+     "id": "n0",
+     "label": "start minimumBuckets_padded",
+     "title": "start minimumBuckets_padded",
+     "plain": "Function starts here with its arguments.",
+     "x": 10,
+     "y": 10,
+     "shape": "pill",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H"
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H"
+     }
+    },
+    {
+     "id": "n1",
+     "label": "'HHH' in 'H' + hamsters + 'H'…",
+     "title": "'HHH' in 'H' + hamsters + 'H' ?",
+     "plain": "Condition: 'HHH' in 'H' + hamsters + 'H'. Yes goes into the first branch, no into the else.",
+     "x": 220,
+     "y": 10,
+     "shape": "hex",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H"
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H"
+     }
+    },
+    {
+     "id": "n2",
+     "label": "return -1",
+     "title": "return -1",
+     "plain": "The function returns here, so nothing after this runs.",
+     "x": 430,
+     "y": 10,
+     "shape": "pill",
+     "tone": "rose",
+     "visitCount": 0,
+     "visits": [],
+     "lastState": null
+    },
+    {
+     "id": "n3",
+     "label": "return hamsters.count('H') - …",
+     "title": "return hamsters.count('H') - hamsters.count('H.H')",
+     "plain": "The function returns here, so nothing after this runs.",
+     "x": 430,
+     "y": 90,
+     "shape": "pill",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H"
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "from": "n0",
+     "to": "n1",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n1",
+     "to": "n2",
+     "label": "impossible",
+     "why": "Taken when 'HHH' in 'H' + hamsters + 'H' is true."
+    },
+    {
+     "from": "n1",
+     "to": "n3",
+     "label": "continue",
+     "why": "Taken when 'HHH' in 'H' + hamsters + 'H' is false."
+    }
+   ],
+   "groups": [],
+   "width": 620,
+   "height": 150
+  },
+  "route": [
+   "n0",
+   "n1",
+   "n3"
+  ],
+  "states": [
+   {
+    "hamsters": "H.H.H"
+   },
+   {
+    "hamsters": "H.H.H"
+   },
+   {
+    "hamsters": "H.H.H"
+   }
+  ],
+  "visits": {
+   "n0": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H"
+     }
+    ]
+   },
+   "n1": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H"
+     }
+    ]
+   },
+   "n2": {
+    "count": 0,
+    "states": []
+   },
+   "n3": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H"
+     }
+    ]
+   }
+  }
+ },
+ "minimumBuckets_constant": {
+  "example": "H.H.H",
+  "result": 2,
+  "flow": {
+   "nodes": [
+    {
+     "id": "n0",
+     "label": "start minimumBuckets_constant",
+     "title": "start minimumBuckets_constant",
+     "plain": "Function starts here with its arguments.",
+     "x": 10,
+     "y": 10,
+     "shape": "pill",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H"
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H"
+     }
+    },
+    {
+     "id": "n1",
+     "label": "'HHH' in hamsters or hamsters…",
+     "title": "'HHH' in hamsters or hamsters[:2] in 'HH' or hamsters[-2:] in 'HH' ?",
+     "plain": "Condition: 'HHH' in hamsters or hamsters[:2] in 'HH' or hamsters[-2:] in 'HH'. Yes goes into the first branch, no into the else.",
+     "x": 220,
+     "y": 10,
+     "shape": "hex",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H"
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H"
+     }
+    },
+    {
+     "id": "n2",
+     "label": "return -1",
+     "title": "return -1",
+     "plain": "The function returns here, so nothing after this runs.",
+     "x": 430,
+     "y": 10,
+     "shape": "pill",
+     "tone": "rose",
+     "visitCount": 0,
+     "visits": [],
+     "lastState": null
+    },
+    {
+     "id": "n3",
+     "label": "return hamsters.count('H') - …",
+     "title": "return hamsters.count('H') - hamsters.count('H.H')",
+     "plain": "The function returns here, so nothing after this runs.",
+     "x": 430,
+     "y": 90,
+     "shape": "pill",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H"
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "from": "n0",
+     "to": "n1",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n1",
+     "to": "n2",
+     "label": "impossible",
+     "why": "Taken when 'HHH' in hamsters or hamsters[:2] in 'HH' or hamsters[-2:] in 'HH' is true."
+    },
+    {
+     "from": "n1",
+     "to": "n3",
+     "label": "continue",
+     "why": "Taken when 'HHH' in hamsters or hamsters[:2] in 'HH' or hamsters[-2:] in 'HH' is false."
+    }
+   ],
+   "groups": [],
+   "width": 620,
+   "height": 150
+  },
+  "route": [
+   "n0",
+   "n1",
+   "n3"
+  ],
+  "states": [
+   {
+    "hamsters": "H.H.H"
+   },
+   {
+    "hamsters": "H.H.H"
+   },
+   {
+    "hamsters": "H.H.H"
+   }
+  ],
+  "visits": {
+   "n0": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H"
+     }
+    ]
+   },
+   "n1": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H"
+     }
+    ]
+   },
+   "n2": {
+    "count": 0,
+    "states": []
+   },
+   "n3": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H"
+     }
+    ]
+   }
+  }
+ },
+ "minimumBuckets_oneliner": {
+  "example": "H.H.H",
+  "result": 2,
+  "flow": {
+   "nodes": [
+    {
+     "id": "n0",
+     "label": "start minimumBuckets_oneliner",
+     "title": "start minimumBuckets_oneliner",
+     "plain": "Function starts here with its arguments.",
+     "x": 10,
+     "y": 10,
+     "shape": "pill",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H"
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H"
+     }
+    },
+    {
+     "id": "n1",
+     "label": "return -1 if 'HHH' in 'H' + h…",
+     "title": "return -1 if 'HHH' in 'H' + hamsters + 'H' else hamsters.count('H') - hamsters.count('H.H')",
+     "plain": "The function returns here, so nothing after this runs.",
+     "x": 220,
+     "y": 10,
+     "shape": "pill",
+     "tone": "rose",
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H"
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "from": "n0",
+     "to": "n1",
+     "label": "",
+     "why": ""
+    }
+   ],
+   "groups": [],
+   "width": 410,
+   "height": 70
+  },
+  "route": [
+   "n0",
+   "n1"
+  ],
+  "states": [
+   {
+    "hamsters": "H.H.H"
+   },
+   {
+    "hamsters": "H.H.H"
+   }
+  ],
+  "visits": {
+   "n0": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H"
+     }
+    ]
+   },
+   "n1": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H"
+     }
+    ]
+   }
+  }
+ },
+ "minimumBuckets_greedy": {
+  "example": "H.H.H",
+  "result": 2,
+  "flow": {
+   "nodes": [
+    {
+     "id": "n0",
+     "label": "start minimumBuckets_greedy",
+     "title": "start minimumBuckets_greedy",
+     "plain": "Function starts here with its arguments.",
+     "x": 10,
+     "y": 10,
+     "shape": "pill",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H"
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H"
+     }
+    },
+    {
+     "id": "n1",
+     "label": "total = len(hamsters)",
+     "title": "total = len(hamsters)",
+     "plain": "Update: total = len(hamsters).",
+     "x": 220,
+     "y": 10,
+     "shape": "rect",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H"
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H"
+     }
+    },
+    {
+     "id": "n2",
+     "label": "house = buckets = 0",
+     "title": "house = buckets = 0",
+     "plain": "Update: house = buckets = 0.",
+     "x": 430,
+     "y": 10,
+     "shape": "rect",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H",
+       "total": 5
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H",
+      "total": 5
+     }
+    },
+    {
+     "id": "n3",
+     "label": "house < total ?",
+     "title": "house < total ?",
+     "plain": "Loop condition: house < total. Yes runs the body again, no leaves the loop.",
+     "x": 640,
+     "y": 10,
+     "shape": "hex",
+     "tone": null,
+     "visitCount": 4,
+     "visits": [
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 0,
+       "buckets": 0
+      },
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 3,
+       "buckets": 1
+      },
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 4,
+       "buckets": 1
+      },
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 5,
+       "buckets": 2
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 5,
+      "buckets": 2
+     }
+    },
+    {
+     "id": "n4",
+     "label": "hamsters[house] == 'H' ?",
+     "title": "hamsters[house] == 'H' ?",
+     "plain": "Condition: hamsters[house] == 'H'. Yes goes into the first branch, no into the else.",
+     "x": 850,
+     "y": 10,
+     "shape": "hex",
+     "tone": null,
+     "visitCount": 3,
+     "visits": [
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 0,
+       "buckets": 0
+      },
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 3,
+       "buckets": 1
+      },
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 4,
+       "buckets": 1
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 4,
+      "buckets": 1
+     }
+    },
+    {
+     "id": "n5",
+     "label": "house + 1 < total and hamster…",
+     "title": "house + 1 < total and hamsters[house + 1] == '.' ?",
+     "plain": "Condition: house + 1 < total and hamsters[house + 1] == '.'. Yes goes into the first branch, no into the else.",
+     "x": 1060,
+     "y": 10,
+     "shape": "hex",
+     "tone": null,
+     "visitCount": 2,
+     "visits": [
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 0,
+       "buckets": 0
+      },
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 4,
+       "buckets": 1
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 4,
+      "buckets": 1
+     }
+    },
+    {
+     "id": "n6",
+     "label": "buckets += 1",
+     "title": "buckets += 1",
+     "plain": "Update: buckets += 1.",
+     "x": 1270,
+     "y": 10,
+     "shape": "rect",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 0,
+       "buckets": 0
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 0,
+      "buckets": 0
+     }
+    },
+    {
+     "id": "n7",
+     "label": "house += 2",
+     "title": "house += 2",
+     "plain": "Update: house += 2.",
+     "x": 1480,
+     "y": 10,
+     "shape": "rect",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 0,
+       "buckets": 1
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 0,
+      "buckets": 1
+     }
+    },
+    {
+     "id": "n8",
+     "label": "house - 1 >= 0 and hamsters[h…",
+     "title": "house - 1 >= 0 and hamsters[house - 1] == '.' ?",
+     "plain": "Condition: house - 1 >= 0 and hamsters[house - 1] == '.'. Yes goes into the first branch, no into the else.",
+     "x": 1270,
+     "y": 90,
+     "shape": "hex",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 4,
+       "buckets": 1
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 4,
+      "buckets": 1
+     }
+    },
+    {
+     "id": "n9",
+     "label": "buckets += 1",
+     "title": "buckets += 1",
+     "plain": "Update: buckets += 1.",
+     "x": 1480,
+     "y": 90,
+     "shape": "rect",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 4,
+       "buckets": 1
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 4,
+      "buckets": 1
+     }
+    },
+    {
+     "id": "n10",
+     "label": "return -1",
+     "title": "return -1",
+     "plain": "The function returns here, so nothing after this runs.",
+     "x": 1480,
+     "y": 170,
+     "shape": "pill",
+     "tone": "rose",
+     "visitCount": 0,
+     "visits": [],
+     "lastState": null
+    },
+    {
+     "id": "n11",
+     "label": "house += 1",
+     "title": "house += 1",
+     "plain": "Update: house += 1.",
+     "x": 1060,
+     "y": 90,
+     "shape": "rect",
+     "tone": null,
+     "visitCount": 3,
+     "visits": [
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 2,
+       "buckets": 1
+      },
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 3,
+       "buckets": 1
+      },
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 4,
+       "buckets": 2
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 4,
+      "buckets": 2
+     }
+    },
+    {
+     "id": "n12",
+     "label": "return buckets",
+     "title": "return buckets",
+     "plain": "The function returns here, so nothing after this runs.",
+     "x": 850,
+     "y": 90,
+     "shape": "pill",
+     "tone": null,
+     "visitCount": 1,
+     "visits": [
+      {
+       "hamsters": "H.H.H",
+       "total": 5,
+       "house": 5,
+       "buckets": 2
+      }
+     ],
+     "lastState": {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 5,
+      "buckets": 2
+     }
+    }
+   ],
+   "edges": [
+    {
+     "from": "n0",
+     "to": "n1",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n1",
+     "to": "n2",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n2",
+     "to": "n3",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n3",
+     "to": "n4",
+     "label": "cells left",
+     "why": "Taken when house < total is true."
+    },
+    {
+     "from": "n4",
+     "to": "n5",
+     "label": "hamster here",
+     "why": "Taken when hamsters[house] == 'H' is true."
+    },
+    {
+     "from": "n5",
+     "to": "n6",
+     "label": "right cell empty",
+     "why": "Taken when house + 1 < total and hamsters[house + 1] == '.' is true."
+    },
+    {
+     "from": "n6",
+     "to": "n7",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n5",
+     "to": "n8",
+     "label": "right blocked",
+     "why": "Taken when house + 1 < total and hamsters[house + 1] == '.' is false."
+    },
+    {
+     "from": "n8",
+     "to": "n9",
+     "label": "left cell empty",
+     "why": "Taken when house - 1 >= 0 and hamsters[house - 1] == '.' is true."
+    },
+    {
+     "from": "n8",
+     "to": "n10",
+     "label": "left blocked",
+     "why": "Taken when house - 1 >= 0 and hamsters[house - 1] == '.' is false."
+    },
+    {
+     "from": "n7",
+     "to": "n11",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n9",
+     "to": "n11",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n4",
+     "to": "n11",
+     "label": "empty cell",
+     "why": "Taken when hamsters[house] == 'H' is false."
+    },
+    {
+     "from": "n11",
+     "to": "n3",
+     "label": "",
+     "why": ""
+    },
+    {
+     "from": "n3",
+     "to": "n12",
+     "label": "no cells left",
+     "why": "Taken when house < total is false."
+    }
+   ],
+   "groups": [
+    {
+     "id": "init",
+     "label": "Initialization",
+     "nodeIds": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "id": "loop-1",
+     "label": "FORWARD PASS · WHILE LOOP",
+     "nodeIds": [
+      "n3",
+      "n4",
+      "n5",
+      "n6",
+      "n7",
+      "n8",
+      "n9",
+      "n10",
+      "n11"
+     ]
+    }
+   ],
+   "width": 1670,
+   "height": 230
+  },
+  "route": [
+   "n0",
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n11",
+   "n3",
+   "n4",
+   "n11",
+   "n3",
+   "n4",
+   "n5",
+   "n8",
+   "n9",
+   "n11",
+   "n3",
+   "n12"
+  ],
+  "states": [
+   {
+    "hamsters": "H.H.H"
+   },
+   {
+    "hamsters": "H.H.H"
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 0,
+    "buckets": 0
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 0,
+    "buckets": 0
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 0,
+    "buckets": 0
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 0,
+    "buckets": 0
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 0,
+    "buckets": 1
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 2,
+    "buckets": 1
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 3,
+    "buckets": 1
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 3,
+    "buckets": 1
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 3,
+    "buckets": 1
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 4,
+    "buckets": 1
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 4,
+    "buckets": 1
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 4,
+    "buckets": 1
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 4,
+    "buckets": 1
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 4,
+    "buckets": 1
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 4,
+    "buckets": 2
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 5,
+    "buckets": 2
+   },
+   {
+    "hamsters": "H.H.H",
+    "total": 5,
+    "house": 5,
+    "buckets": 2
+   }
+  ],
+  "visits": {
+   "n0": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H"
+     }
+    ]
+   },
+   "n1": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H"
+     }
+    ]
+   },
+   "n2": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H",
+      "total": 5
+     }
+    ]
+   },
+   "n3": {
+    "count": 4,
+    "states": [
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 0,
+      "buckets": 0
+     },
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 3,
+      "buckets": 1
+     },
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 4,
+      "buckets": 1
+     },
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 5,
+      "buckets": 2
+     }
+    ]
+   },
+   "n4": {
+    "count": 3,
+    "states": [
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 0,
+      "buckets": 0
+     },
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 3,
+      "buckets": 1
+     },
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 4,
+      "buckets": 1
+     }
+    ]
+   },
+   "n5": {
+    "count": 2,
+    "states": [
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 0,
+      "buckets": 0
+     },
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 4,
+      "buckets": 1
+     }
+    ]
+   },
+   "n6": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 0,
+      "buckets": 0
+     }
+    ]
+   },
+   "n7": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 0,
+      "buckets": 1
+     }
+    ]
+   },
+   "n8": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 4,
+      "buckets": 1
+     }
+    ]
+   },
+   "n9": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 4,
+      "buckets": 1
+     }
+    ]
+   },
+   "n10": {
+    "count": 0,
+    "states": []
+   },
+   "n11": {
+    "count": 3,
+    "states": [
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 2,
+      "buckets": 1
+     },
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 3,
+      "buckets": 1
+     },
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 4,
+      "buckets": 2
+     }
+    ]
+   },
+   "n12": {
+    "count": 1,
+    "states": [
+     {
+      "hamsters": "H.H.H",
+      "total": 5,
+      "house": 5,
+      "buckets": 2
+     }
+    ]
+   }
+  }
+ }
+}

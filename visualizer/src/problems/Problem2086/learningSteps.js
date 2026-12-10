@@ -13,6 +13,13 @@ export const edgeExamples = {
 };
 
 export const scenes = {
+  'edge-cases': 'Each edge case comes either from a requirement or from the chosen strategy. Pick one to see its input, its expected answer and the array it produces.',
+  // Requirements come from the question only. They name what a valid answer must satisfy, not how to build it.
+  'req-each-hamster': 'Every H in the string needs a bucket on an adjacent cell. Each hamster must be fed.',
+  'req-adjacent': 'The bucket must sit on a cell next to its hamster, so the candidates for each H are its two neighbours.',
+  'req-only-empty': 'A bucket can only go on an empty cell (.). A cell with a hamster cannot hold a bucket.',
+  'req-impossible': 'If some hamster has no empty neighbour, no valid placement exists, and the answer is -1.',
+
   'input-output': 'Input: a string of H (hamster) and . (empty) characters. Output: the least number of buckets placed on . cells so every H has a bucket on an adjacent cell, or -1 if impossible.',
   'expected-answer': 'The answer is the least bucket count for the current input, or -1 when some hamster has no empty neighbour.',
   'rule-right-first': 'Prefer the right neighbour. A bucket there also serves the next hamster, so the scan can skip the cell it covers.',
@@ -25,11 +32,11 @@ export const scenes = {
   'edge-impossible': 'In .HHH. the middle hamster has no empty neighbour, so the answer is -1.',
   'edge-shared': 'In H.H..HH...H.H. one bucket can serve two hamsters at once, which is why the right-first rule matters.',
   'intuition-scan': 'A single left-to-right pass is enough, because each hamster is decided before the scan moves past it.',
-  'alt-brute': 'Trying every subset of empty cells is correct but exponential. The greedy scan does the same job in one pass.',
-  'alt-padded': 'Pad the string with a hamster on each end, so every edge looks like a hamster. A line of three hamsters then marks an impossible case. Otherwise, every hamster gets a bucket, and each H.H saves one shared bucket.',
-  'alt-constant': 'The same count with no padded copy: check the first and last two characters for an edge that fails, then count hamsters minus shared pairs. This uses constant extra memory.',
-  'alt-oneliner': 'The padded method in one expression: return -1 when HHH appears in the padded string, otherwise subtract the shared pairs from the hamster count.',
-  'chosen-greedy': 'Scan left to right, place on the right when it is empty, otherwise on the left, otherwise return -1.',
+  'alt-brute': 'Data structure: a set of chosen cells (one bit per cell). Every placement is a choice, so trying all sets covers every answer. It is correct but exponential, so it is the baseline.',
+  'alt-padded': 'Data structure: a padded string (an H added at each end), so an edge hamster looks like any other. Neighbour checks become string lookups, and a count of H and H.H gives the answer.',
+  'alt-constant': 'Data structure: two integers only, no string copy. Only the first and last two characters are checked for an edge failure, so memory stays constant.',
+  'alt-oneliner': 'Data structure: built-in substring search and counting. The padded idea in one expression, which is shortest to write but hides the reason for each step.',
+  'chosen-greedy': 'Intuition (why one pass with one position counter): each hamster can only be fed from a neighbour, so once the scan has passed a hamster, its choice cannot change. The right cell is tried first because a bucket there also feeds the next hamster. The data structure is one integer, the position.',
 };
 
 // Alternative solutions shown as code in the alternatives stage. Each was checked against brute force before use.
@@ -62,6 +69,14 @@ export const CASES = [
     rule: 'house has reached n without Rule 3, so every hamster is fed. The code returns buckets.' },
 ];
 
+// Narration words that name parts of the state. Mentioning one in a sentence highlights it in the caption and visual.
+export const HAMSTER_TERMS = {
+  hamsters: ['hamster', 'hamsters', 'H'],
+  buckets: ['bucket', 'buckets'],
+  house: ['house'],
+  empty: ['empty'],
+};
+
 export const describeState = step => `house = ${step.house}, buckets = ${step.buckets}`;
 export const formatInput = input => `"${input}"`;
 
@@ -70,6 +85,7 @@ const caseBeats = caseLearningSteps(definition, CASES, {
   describeState,
   describeAfter: (before, after) => `${after.house !== before.house ? `house = ${after.house}, ` : ''}buckets = ${after.buckets}`,
   formatInput,
+  terms: HAMSTER_TERMS,
 });
 
 // Case scenes take one beat from their own trace; the closing scene uses your input; other scenes are text.

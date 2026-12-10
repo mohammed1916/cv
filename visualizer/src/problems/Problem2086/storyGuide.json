@@ -44,7 +44,8 @@
             "id": "expected-answer",
             "title": "Expected answer"
           }
-        ]
+        ],
+        "group": "global"
       },
       {
         "id": "requirements",
@@ -52,53 +53,23 @@
         "title": "Understand the requirements",
         "scenes": [
           {
-            "id": "rule-right-first",
-            "title": "Prefer the right neighbour"
+            "id": "req-each-hamster",
+            "title": "Every hamster needs a bucket"
           },
           {
-            "id": "rule-left-fallback",
-            "title": "Left neighbour as fallback"
+            "id": "req-adjacent",
+            "title": "The bucket sits next to it"
           },
           {
-            "id": "edge-end",
-            "title": "Edge case: hamster at the end"
+            "id": "req-only-empty",
+            "title": "Buckets go only on empty cells"
           },
           {
-            "id": "edge-none",
-            "title": "Edge case: no hamsters"
-          },
-          {
-            "id": "edge-impossible",
-            "title": "Edge case: impossible"
-          },
-          {
-            "id": "edge-shared",
-            "title": "Edge case: one bucket feeds two"
-          },
-          {
-            "id": "edge-lone",
-            "title": "Edge case: lone hamster"
-          },
-          {
-            "id": "edge-pair",
-            "title": "Edge case: hamsters at the edge"
-          },
-          {
-            "id": "edge-chain",
-            "title": "Edge case: shared bucket in a chain"
+            "id": "req-impossible",
+            "title": "No empty neighbour: impossible"
           }
-        ]
-      },
-      {
-        "id": "intuition",
-        "label": "Intuition",
-        "title": "Develop intuition",
-        "scenes": [
-          {
-            "id": "intuition-scan",
-            "title": "One left-to-right pass"
-          }
-        ]
+        ],
+        "group": "global"
       },
       {
         "id": "alternatives",
@@ -107,32 +78,38 @@
         "scenes": [
           {
             "id": "alt-brute",
-            "title": "Try every subset"
+            "title": "Try every subset (set of cells)"
           },
           {
             "id": "alt-padded",
-            "title": "Padded count"
+            "title": "Padded string (sentinel ends)"
           },
           {
             "id": "alt-constant",
-            "title": "Constant memory"
+            "title": "Two counters, no array"
           },
           {
             "id": "alt-oneliner",
-            "title": "One-line count"
-          }
-        ]
-      },
-      {
-        "id": "selection",
-        "label": "Selection",
-        "title": "Select an approach",
-        "scenes": [
+            "title": "Substring count in one line"
+          },
           {
             "id": "chosen-greedy",
-            "title": "Chosen strategy"
+            "title": "One-pass greedy: why it works"
           }
-        ]
+        ],
+        "group": "branch"
+      },
+      {
+        "id": "edge-cases",
+        "label": "Edge cases",
+        "title": "Check the edge cases",
+        "scenes": [
+          {
+            "id": "edge-cases",
+            "title": "Check the edge cases"
+          }
+        ],
+        "group": "branch"
       },
       {
         "id": "implementation",
@@ -163,7 +140,36 @@
             "id": "your-input",
             "title": "Your input"
           }
-        ]
+        ],
+        "group": "branch"
+      }
+    ],
+    "approaches": [
+      {
+        "id": "alt-brute",
+        "label": "Brute force (every subset)",
+        "complexity": "O(2^n)"
+      },
+      {
+        "id": "alt-padded",
+        "label": "Padded string",
+        "complexity": "O(n)"
+      },
+      {
+        "id": "alt-constant",
+        "label": "Two counters",
+        "complexity": "O(n) time, O(1) space"
+      },
+      {
+        "id": "alt-oneliner",
+        "label": "Substring count",
+        "complexity": "O(n)"
+      },
+      {
+        "id": "chosen-greedy",
+        "label": "One-pass greedy",
+        "complexity": "O(n)",
+        "optimal": true
       }
     ]
   }
